@@ -543,7 +543,7 @@ private def circleArc (x y : CircleDoubledSequence) (hxy : x ≠ y) (θ : ℝ)
         simp only [hs0, hs1, ↓reduceIte]
   exact ⟨⟨⟨f, hf_cont⟩, by simp [f], by simp [f]⟩, hf_inj⟩
 
-/-- `CircleDoubledSequence` is arc connected. -/
+/-- `CircleDoubledSequence` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CircleDoubledSequence := by
   refine ⟨fun x y hxy ↦ ?_⟩
   by_cases hp : proj x = proj y
@@ -661,7 +661,7 @@ private theorem exists_nonSeq_angle (n : ℕ) {v : ℝ} (hv : v ≠ seqAngle n) 
     have hk_nat2 : k < n := by exact_mod_cast (show (k : ℝ) < (n : ℝ) by linarith)
     omega
 
-/-- `CircleDoubledSequence` is not locally arc connected at `pt 1`. -/
+/-- `CircleDoubledSequence` is not locally injectively path connected at `pt 1`. -/
 theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
     CircleDoubledSequence := by
   intro hLA

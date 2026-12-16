@@ -21,7 +21,8 @@ open Set Topology Metric
 
 namespace TopologyByExample
 
-/-- A space locally modelled on a locally arc-connected space is locally arc connected. -/
+/-- A space locally modelled on a locally injectively path connected space is locally injectively
+path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_of_chartedSpace (H X : Type*) [TopologicalSpace H]
     [TopologicalSpace X] [ChartedSpace H X] [LocallyInjectivelyPathConnectedSpace H] :
     LocallyInjectivelyPathConnectedSpace X := by
@@ -37,7 +38,7 @@ theorem locallyInjectivelyPathConnectedSpace_of_chartedSpace (H X : Type*) [Topo
 local notation "E" => EuclideanSpace ℝ (Fin 3)
 local notation "S²" => sphere (0 : E) 1
 
-/-- The stereographic charts give arc-connected open neighbourhoods on the sphere. -/
+/-- The stereographic charts give injectively path connected open neighbourhoods on the sphere. -/
 theorem Sphere.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace S² := by
   let := locallyInjectivelyPathConnectedSpace_of_normedSpace (F := EuclideanSpace ℝ (Fin 2))
   exact locallyInjectivelyPathConnectedSpace_of_chartedSpace (EuclideanSpace ℝ (Fin 2)) _
@@ -63,7 +64,7 @@ theorem isOpenMap_ofSphere : IsOpenMap ofSphere := by
   rw [he]
   exact hU.union (hU.preimage continuous_neg)
 
-/-- The quotient by antipodal identification is locally arc connected. -/
+/-- The quotient by antipodal identification is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     RealProjectivePlane := by
   let := Sphere.locallyInjectivelyPathConnectedSpace

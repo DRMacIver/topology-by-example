@@ -56,7 +56,7 @@ theorem NoSimpleClosedCurve.arc_subset_of_isPreconnected {X : Type*} [Topologica
   have hzK : z ∈ K := ht ▸ hq t
   exact (connectedComponentIn_subset ({z}ᶜ) a hzK) (mem_singleton z)
 
-/-- In a locally path connected arc-connected space without simple closed curves,
+/-- In a locally path connected injectively path connected space without simple closed curves,
 intersections of arbitrary connected subsets are connected. -/
 theorem NoSimpleClosedCurve.isPreconnected_inter {X : Type*} [TopologicalSpace X]
     [T2Space X] [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X]

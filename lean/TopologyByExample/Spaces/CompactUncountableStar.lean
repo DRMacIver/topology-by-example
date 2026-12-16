@@ -263,7 +263,7 @@ private theorem radialPath_mem_spike {r : WithTopology ℝ ⊥} {u : Set.Ico (0 
     change (if h : t.val < 1 then _ else ∞) = ∞
     rw [dite_eq_right hlt]
 
-/-- `CompactUncountableStar` is arc connected. -/
+/-- `CompactUncountableStar` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CompactUncountableStar := by
   refine ⟨fun x y hxy ↦ ?_⟩
   induction x using OnePoint.rec with
@@ -327,7 +327,8 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CompactUnc
               OnePoint.coe_injective (a₁ := (p.1, u')) (a₂ := (q.1, v')) h1
             exact hr (by simpa using congrArg Prod.fst hpair)
 
-/-- Every open neighbourhood of `∞` contains an open arc-connected neighbourhood of `∞`. -/
+/-- Every open neighbourhood of `∞` contains an open injectively path connected neighbourhood of
+`∞`. -/
 private theorem exists_injectivelyPathConnected_nbhd_infty {U : Set CompactUncountableStar}
     (hUo : IsOpen U) (hzU : ∞ ∈ U) :
     ∃ V, IsOpen V ∧ ∞ ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V := by
@@ -470,7 +471,8 @@ private theorem exists_injectivelyPathConnected_nbhd_infty {U : Set CompactUncou
           · rw [Path.trans_apply, dite_eq_right ht]
             exact hrad_mem q.1 q.2 hxbV _
 
-/-- Every open neighbourhood of a finite point contains an open arc-connected neighbourhood. -/
+/-- Every open neighbourhood of a finite point contains an open injectively path connected
+neighbourhood. -/
 private theorem exists_injectivelyPathConnected_nbhd_coe {p : UncountableHalfOpenIntervals}
     {U : Set CompactUncountableStar} (hUo : IsOpen U) (hzU : (↑p : CompactUncountableStar) ∈ U) :
     ∃ V, IsOpen V ∧ (↑p : CompactUncountableStar) ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V
@@ -548,7 +550,7 @@ private theorem exists_injectivelyPathConnected_nbhd_coe {p : UncountableHalfOpe
   · exact Subtype.ext (by linarith)
   · exact (hvne (by linarith)).elim
 
-/-- `CompactUncountableStar` is locally arc connected. -/
+/-- `CompactUncountableStar` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     CompactUncountableStar := by
   refine ⟨fun z U hUo hzU ↦ ?_⟩

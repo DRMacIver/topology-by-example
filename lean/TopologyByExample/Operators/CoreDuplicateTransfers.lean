@@ -184,7 +184,7 @@ theorem locallyPathConnectedSpace_of_duplicate
   exact Filter.mem_of_superset (continuous_inner.continuousAt.preimage_mem_nhds hWnhds)
     fun z hz ↦ ⟨inner z, hz, rfl⟩
 
-/-- Local arc connectedness passes from the duplicate to the base space. -/
+/-- Local injective path connectedness passes from the duplicate to the base space. -/
 theorem locallyInjectivelyPathConnectedSpace_of_duplicate
     (h : LocallyInjectivelyPathConnectedSpace (AlexandroffDuplicate X)) :
     LocallyInjectivelyPathConnectedSpace X := by

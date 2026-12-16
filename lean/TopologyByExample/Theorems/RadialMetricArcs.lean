@@ -21,7 +21,8 @@ open Set Topology Complex Metric
 
 namespace TopologyByExample.RadialMetric
 
-/-- A ball with all its points collinear with its centre in the radial metric is arc connected. -/
+/-- A ball with all its points collinear with its centre in the radial metric is injectively path
+connected. -/
 private theorem injectivelyPathConnectedSpace_ball {c : ℂ} {r : ℝ} (hr : 0 < r)
     (hc : ∀ y, toRad y ∈ ball (toRad c) r → Coll c y) :
     InjectivelyPathConnectedSpace (ball (toRad c) r) := by
@@ -51,7 +52,7 @@ private theorem injectivelyPathConnectedSpace_ball {c : ℂ} {r : ℝ} (hr : 0 <
   have hy : ‖y - c‖ ≠ 0 := norm_ne_zero_iff.mpr (sub_ne_zero.mpr hne)
   exact sub_eq_zero.mp (abs_eq_zero.mp (hd.resolve_right hy))
 
-/-- Small balls give an arc-connected neighbourhood basis for the radial metric. -/
+/-- Small balls give an injectively path connected neighbourhood basis for the radial metric. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace RadialMetric
     := by
   refine ⟨fun x U hU hx ↦ ?_⟩

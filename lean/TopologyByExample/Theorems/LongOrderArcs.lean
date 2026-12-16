@@ -26,7 +26,7 @@ namespace TopologyByExample
 variable {X : Type*} [LinearOrder X] [TopologicalSpace X]
 
 /-- If each nondegenerate closed interval is homeomorphic to the unit interval, every
-order-convex set is arc connected in the subspace topology. -/
+order-convex set is injectively path connected in the subspace topology. -/
 theorem injectivelyPathConnectedSpace_ordConnected_of_intervals
     (h : ∀ a b : X, a < b → Nonempty (Icc a b ≃ₜ unitInterval))
     {s : Set X} (hs : OrdConnected s) : InjectivelyPathConnectedSpace s := by
@@ -46,7 +46,7 @@ theorem injectivelyPathConnectedSpace_ordConnected_of_intervals
   exact ⟨p.map hf, hi.comp hp⟩
 
 /-- If every nondegenerate closed order interval is a real interval, the order topology is
-locally arc connected. -/
+locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_of_intervals [OrderTopology X]
     (h : ∀ a b : X, a < b → Nonempty (Icc a b ≃ₜ unitInterval)) :
     LocallyInjectivelyPathConnectedSpace X := by
@@ -54,23 +54,24 @@ theorem locallyInjectivelyPathConnectedSpace_of_intervals [OrderTopology X]
   obtain ⟨V, hV, hVc, hxV, hVU⟩ := exists_isOpen_ordConnected_mem_subset hU hx
   exact ⟨V, hV, hxV, hVU, injectivelyPathConnectedSpace_ordConnected_of_intervals h hVc⟩
 
-/-- The long line is locally arc connected. -/
+/-- The long line is locally injectively path connected. -/
 theorem LongLine.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     LongLine :=
   locallyInjectivelyPathConnectedSpace_of_intervals (fun _ _ h ↦ nonempty_homeomorph_Icc h)
 
-/-- The long ray is locally arc connected. -/
+/-- The long ray is locally injectively path connected. -/
 theorem LongRay.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace LongRay
     :=
   locallyInjectivelyPathConnectedSpace_of_intervals (fun _ _ h ↦ nonempty_homeomorph_Icc h)
 
-/-- The open long ray is locally arc connected. -/
+/-- The open long ray is locally injectively path connected. -/
 theorem OpenLongRay.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     OpenLongRay := by
   let := LongRay.locallyInjectivelyPathConnectedSpace
   exact locallyInjectivelyPathConnectedSpace_open isOpen_Ioi
 
-/-- The long circle is arc connected, through the continuous bijection from the long ray. -/
+/-- The long circle is injectively path connected, through the continuous bijection from the long
+ray. -/
 theorem LongCircle.injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
     (OnePoint OpenLongRay) := by
   let := (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ LongRay)).mp

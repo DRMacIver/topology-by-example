@@ -44,7 +44,7 @@ theorem ultraconnectedSpace : UltraconnectedSpace ReverseNatExtensionBernstein :
 /-- `ReverseNatExtensionBernstein` is completely normal. -/
 theorem completelyNormalSpace : CompletelyNormalSpace ReverseNatExtensionBernstein := inferInstance
 
-/-- `ReverseNatExtensionBernstein` is not arc connected. -/
+/-- `ReverseNatExtensionBernstein` is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
     ReverseNatExtensionBernstein := by
   let _ : TotallyPathDisconnectedSpace BernsteinPlane.carrier :=

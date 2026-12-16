@@ -63,5 +63,5 @@ Finally, $\alpha$ is injective. Since $p$ is injective, $r$ is injective on
 $[0, \tfrac{1}{2})$ and on $(\tfrac{1}{2}, 1]$, and $r(t) = w$ holds only at
 $t = \tfrac{1}{2}$, so $\alpha(\tfrac{1}{2}) = (z, w)$ is not attained
 elsewhere. Any $s \in [0, \tfrac{1}{2})$ and $t \in (\tfrac{1}{2}, 1]$ have
-distinct first coordinates $q(s) = x \ne y = q(t)$. Thus $X \times Y$ is arc
-connected. $\blacksquare$
+distinct first coordinates $q(s) = x \ne y = q(t)$. Thus $X \times Y$ is injectively
+path connected. $\blacksquare$

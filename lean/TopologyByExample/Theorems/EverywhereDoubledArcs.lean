@@ -72,7 +72,7 @@ theorem not_injective_between_origins (p : Path (pt 0 false) (pt 0 true)) :
   have he : m = g t := ham.symm.trans (congrArg g hat)
   exact right_notMem_uIoo (he ▸ hm)
 
-/-- The everywhere doubled line is not arc connected. -/
+/-- The everywhere doubled line is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace : ¬ InjectivelyPathConnectedSpace EverywhereDoubledLine
     := by
   intro h

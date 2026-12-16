@@ -51,7 +51,7 @@ private theorem arcJoined_infty (p : ConeLexicographicSquare) :
     simp only [f, homeomorphUnitInterval_symm_coe, homeomorphUnitInterval_symm_one] at h
     exact h
 
-/-- Joining the rays at their common apex makes the cone arc connected. -/
+/-- Joining the rays at their common apex makes the cone injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace ConeLexicographicSquare :=
   ⟨fun p q ↦ (arcJoined_infty p).trans (arcJoined_infty q).symm⟩
 

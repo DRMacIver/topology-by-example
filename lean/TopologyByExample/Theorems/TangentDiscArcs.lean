@@ -21,8 +21,8 @@ open Set Topology
 
 namespace TopologyByExample
 
-/-- An arc-connected subset stays arc connected when a point is adjoined that can be
-joined to it by an arc in the enlarged subspace. -/
+/-- An injectively path connected subset stays injectively path connected when a point is adjoined
+that can be joined to it by an arc in the enlarged subspace. -/
 theorem injectivelyPathConnectedSpace_insert_of_arcJoined {X : Type*} [TopologicalSpace X]
     [T2Space X]
     {D : Set X} (hD : InjectivelyPathConnectedSpace D) {x z : X} (hz : z ∈ D)
@@ -39,7 +39,7 @@ theorem injectivelyPathConnectedSpace_insert_of_arcJoined {X : Type*} [Topologic
 
 namespace Niemytzki
 
-/-- Each open tangent disc is arc connected. -/
+/-- Each open tangent disc is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_disc (x : ℝ) {r : ℝ}
     (hr : 0 < r) : InjectivelyPathConnectedSpace (disc x r) := by
   have he : disc x r = ofPlane '' planeDisc x r := by
@@ -54,7 +54,7 @@ theorem injectivelyPathConnectedSpace_disc (x : ℝ) {r : ℝ}
     simpa only [toPlane_ofPlane (hp _ hz).le, toPlane_ofPlane (hp _ hw).le] using congrArg toPlane h
   · exact injectivelyPathConnectedSpace_of_starConvex (starConvex_planeDisc x r)
 
-/-- Adding the point of tangency to a disc preserves its arc connectedness. -/
+/-- Adding the point of tangency to a disc preserves its injective path connectedness. -/
 theorem injectivelyPathConnectedSpace_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < r) :
     InjectivelyPathConnectedSpace (insert (axisPt x) (disc x r) : Set Niemytzki) := by
   let S : Set Niemytzki := insert (axisPt x) (disc x r)
@@ -82,7 +82,7 @@ theorem injectivelyPathConnectedSpace_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < 
     toPlane_ofPlane (mul_nonneg hr.le t.property.1)] at he
   exact mul_left_cancel₀ hr.ne' he
 
-/-- The Niemytzki plane is locally arc connected. -/
+/-- The Niemytzki plane is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Niemytzki := by
   refine ⟨fun p U hU hp ↦ ?_⟩
   by_cases h : p.toPlane.2 = 0
@@ -115,7 +115,7 @@ theorem isOpen_carrier : IsOpen carrier := by
   · exact Filter.mem_of_superset (Niemytzki.isOpen_compl_axis.mem_nhds h)
       fun z hz ↦ mem_carrier_of_pos (z.snd_nonneg.lt_of_ne (Ne.symm hz))
 
-/-- The rational tangent disc space is locally arc connected. -/
+/-- The rational tangent disc space is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     RationalTangentDisc := by
   let := Niemytzki.locallyInjectivelyPathConnectedSpace

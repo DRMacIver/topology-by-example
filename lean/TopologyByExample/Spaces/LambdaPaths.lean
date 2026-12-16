@@ -55,7 +55,7 @@ theorem not_pathPreconnectedSpace : ¬PathPreconnectedSpace GillmanJerisonLambda
   exact (Cardinal.mk_congr (Equiv.ofBijective real ⟨isEmbedding_real.injective, hs⟩)).symm.trans
     Cardinal.mk_real
 
-/-- Λ is not arc connected. -/
+/-- Λ is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace GillmanJerisonLambda
     := by
   intro h
@@ -68,7 +68,7 @@ theorem not_locallyPathConnectedSpace : ¬LocallyPathConnectedSpace GillmanJeris
   let := h
   exact not_pathPreconnectedSpace pathPreconnectedSpace_of_locallyPathConnectedSpace
 
-/-- Λ is not locally arc connected. -/
+/-- Λ is not locally injectively path connected. -/
 theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
     GillmanJerisonLambda := by
   intro h

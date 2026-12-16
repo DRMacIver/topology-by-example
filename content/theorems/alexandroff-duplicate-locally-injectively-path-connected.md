@@ -10,8 +10,8 @@ lean: TopologyByExample.AlexandroffDuplicate.locallyInjectivelyPathConnectedSpac
 ## Statement
 
 If the [Alexandroff duplicate](../operators/alexandroff-duplicate.md) $D(X)$ is
-[locally injectively path connected](../properties/locally-injectively-path-connected.md), then $X$ is locally arc
-connected.
+[locally injectively path connected](../properties/locally-injectively-path-connected.md), then $X$ is locally injectively
+path connected.
 
 ## Proof
 

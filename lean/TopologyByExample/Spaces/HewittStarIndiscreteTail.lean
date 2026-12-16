@@ -756,15 +756,15 @@ private theorem no_injective_path_blownPt_twin
   have huv : u = v := hγ_inj ((hpre_unique (γ u) hγu).trans (hpre_unique (γ v) hγv).symm)
   exact (hu.2.trans (ht₁_lt_t₂.trans hv.1)).ne huv
 
-/-- `HewittStarIndiscreteTail` is not arc connected: no injective path joins `of blownPt` to
-`twin`. -/
+/-- `HewittStarIndiscreteTail` is not injectively path connected: no injective path joins
+`of blownPt` to `twin`. -/
 theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace HewittStarIndiscreteTail
     := by
   intro hAC
   obtain ⟨γ, hγ_inj⟩ := hAC.exists_injective_path (of blownPt) twin (fun h ↦ by cases h)
   exact no_injective_path_blownPt_twin γ hγ_inj
 
-/-- `HewittStarIndiscreteTail` is not locally arc connected at `of blownPt`: every open
+/-- `HewittStarIndiscreteTail` is not locally injectively path connected at `of blownPt`: every open
 neighbourhood of `of blownPt` also contains `twin`, yet no injective path joins them. -/
 theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
     HewittStarIndiscreteTail := by

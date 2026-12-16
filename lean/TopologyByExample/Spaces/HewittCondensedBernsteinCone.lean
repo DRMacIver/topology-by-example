@@ -59,7 +59,7 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace HewittCondensedBernstein
 theorem pathPreconnectedSpace : PathPreconnectedSpace HewittCondensedBernsteinCone :=
   inferInstance
 
-/-- `HewittCondensedBernsteinCone` is arc connected. -/
+/-- `HewittCondensedBernsteinCone` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittCondensedBernsteinCone
     :=
   HewittBaseCondensation.injectivelyPathConnectedSpace

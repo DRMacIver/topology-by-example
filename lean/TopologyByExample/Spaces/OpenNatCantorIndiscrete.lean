@@ -76,7 +76,7 @@ theorem completelyNormalSpace : CompletelyNormalSpace OpenNatCantorIndiscrete :=
   let _ : CompletelyNormalSpace ((ℕ → Bool) × WithTopology Bool ⊤) := hind.completelyNormalSpace
   exact inferInstance
 
-/-- `OpenNatCantorIndiscrete` is not arc connected. -/
+/-- `OpenNatCantorIndiscrete` is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace OpenNatCantorIndiscrete
     := by
   refine OpenNatExtension.not_injectivelyPathConnectedSpace_of_tpd_map Prod.fst continuous_fst fun x

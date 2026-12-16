@@ -45,5 +45,5 @@ because their second coordinates are $i$ and $j \ne i$. $\blacksquare$
 
 The hypothesis that $X$ has at least two points is necessary: if $X$ is a
 one-point space and $Y$ is the two-point indiscrete space, then $X \times Y$
-has only two points and admits no injective map from $I$, so it is not arc
-connected.
+has only two points and admits no injective map from $I$, so it is not injectively
+path connected.

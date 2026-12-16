@@ -744,7 +744,7 @@ private noncomputable def crossArc (c1 c2 : ℝ → ℝ ⊕ ℝ)
   · simp [f, half]
     norm_num
 
-/-- The open extension of `ℝ ⊕ ℝ` (the punctured open interval) is arc connected. -/
+/-- The open extension of `ℝ ⊕ ℝ` (the punctured open interval) is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_openExtension_realSum :
     InjectivelyPathConnectedSpace (OpenExtension (ℝ ⊕ ℝ)) := by
   classical

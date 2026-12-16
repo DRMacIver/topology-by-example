@@ -41,11 +41,12 @@ theorem injectivelyPathConnectedSpace_of_convex {s : Set E}
       target' := Subtype.ext p.target }
   exact ⟨q, fun a b h ↦ Path.segment_injective_of_ne hne (congrArg Subtype.val h)⟩
 
-/-- Real topological vector spaces are arc connected. -/
+/-- Real topological vector spaces are injectively path connected. -/
 theorem injectivelyPathConnectedSpace_of_real_vector_space : InjectivelyPathConnectedSpace E :=
   ⟨fun x y hxy ↦ ⟨Path.segment x y, Path.segment_injective_of_ne hxy⟩⟩
 
-/-- Real normed spaces have open convex balls as an arc-connected neighborhood basis. -/
+/-- Real normed spaces have open convex balls as an injectively path connected neighborhood basis.
+-/
 theorem locallyInjectivelyPathConnectedSpace_of_normedSpace {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] : LocallyInjectivelyPathConnectedSpace F := by
   refine ⟨fun x U hU hx ↦ ?_⟩
@@ -53,7 +54,7 @@ theorem locallyInjectivelyPathConnectedSpace_of_normedSpace {F : Type*} [NormedA
   exact ⟨Metric.ball x r, Metric.isOpen_ball, Metric.mem_ball_self hr, hsub,
     injectivelyPathConnectedSpace_of_convex (convex_ball x r)⟩
 
-/-- An arc-connected countable space has at most one point. -/
+/-- An injectively path connected countable space has at most one point. -/
 theorem subsingleton_of_countable_of_injectivelyPathConnectedSpace {X : Type*} [TopologicalSpace X]
     [Countable X] [InjectivelyPathConnectedSpace X] : Subsingleton X := by
   refine ⟨fun x y ↦ ?_⟩
@@ -64,7 +65,7 @@ theorem subsingleton_of_countable_of_injectivelyPathConnectedSpace {X : Type*} [
   rw [Cardinal.mk_unitInterval] at hle
   exact (not_le_of_gt Cardinal.aleph0_lt_continuum) hle
 
-/-- Countable spaces with two distinct points cannot be arc connected. -/
+/-- Countable spaces with two distinct points cannot be injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace_of_countable_of_nontrivial {X : Type*}
     [TopologicalSpace X]
     [Countable X] [Nontrivial X] : ¬ InjectivelyPathConnectedSpace X := by
@@ -72,7 +73,7 @@ theorem not_injectivelyPathConnectedSpace_of_countable_of_nontrivial {X : Type*}
   have := subsingleton_of_countable_of_injectivelyPathConnectedSpace (X := X)
   exact not_subsingleton X this
 
-/-- The closed unit interval is arc connected. -/
+/-- The closed unit interval is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_unitInterval : InjectivelyPathConnectedSpace unitInterval :=
   injectivelyPathConnectedSpace_of_convex (convex_Icc (0 : ℝ) 1)
 

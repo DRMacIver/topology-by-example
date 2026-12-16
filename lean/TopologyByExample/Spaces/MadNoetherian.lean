@@ -278,8 +278,8 @@ theorem isCompact (S : Set Space) : IsCompact S := by
 theorem noetherianSpace : NoetherianSpace Space :=
   noetherianSpace_iff_isCompact.2 isCompact
 
-/-- Every open set is arc connected: two of its points are joined by an injective path through
-real points. -/
+/-- Every open set is injectively path connected: two of its points are joined by an injective path
+through real points. -/
 theorem injectivelyPathConnectedSpace_of_isOpen {U : Set Space}
     (hU : IsOpen U) : InjectivelyPathConnectedSpace U := by
   classical
@@ -375,7 +375,7 @@ theorem injectivelyPathConnectedSpace_of_isOpen {U : Set Space}
   · intro s t h
     exact hfinj (congrArg Subtype.val h)
 
-/-- The space is locally arc connected. -/
+/-- The space is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space :=
   ⟨fun _ U hU hx ↦ ⟨U, hU, hx, subset_rfl, injectivelyPathConnectedSpace_of_isOpen hU⟩⟩
 

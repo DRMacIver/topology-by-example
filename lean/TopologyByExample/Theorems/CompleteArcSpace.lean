@@ -780,7 +780,7 @@ instance pathConnectedSpace [Nonempty X] : PathConnectedSpace (CompleteArcSpace 
 /-- `CompleteArcSpace X` is connected whenever `X` is nonempty. -/
 instance connectedSpace [Nonempty X] : ConnectedSpace (CompleteArcSpace X) := inferInstance
 
-/-- `CompleteArcSpace X` is arc connected whenever `X` is Hausdorff. -/
+/-- `CompleteArcSpace X` is injectively path connected whenever `X` is Hausdorff. -/
 instance injectivelyPathConnectedSpace [T2Space X] : InjectivelyPathConnectedSpace
     (CompleteArcSpace X) :=
   injectivelyPathConnectedSpace_of_t2_pathPreconnected
@@ -882,7 +882,7 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace (CompleteArcSpace
 /-- `CompleteArcSpace X` is locally connected. -/
 instance locallyConnectedSpace : LocallyConnectedSpace (CompleteArcSpace X) := inferInstance
 
-/-- `CompleteArcSpace X` is locally arc connected whenever `X` is Hausdorff. -/
+/-- `CompleteArcSpace X` is locally injectively path connected whenever `X` is Hausdorff. -/
 instance locallyInjectivelyPathConnectedSpace [T2Space X] : LocallyInjectivelyPathConnectedSpace
     (CompleteArcSpace X) :=
   locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected

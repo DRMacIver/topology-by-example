@@ -331,7 +331,7 @@ private theorem onePointIocRadialPath_injective {X : Type*} [TopologicalSpace X]
   · exact Subtype.ext (le_antisymm (s₁.property.2.trans (not_lt.1 h2))
       (s₂.property.2.trans (not_lt.1 h1)))
 
-/-- For any topological space `X`, `OnePoint (X × (0, 1])` is arc connected. -/
+/-- For any topological space `X`, `OnePoint (X × (0, 1])` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_onePoint_prod_Ioc {X : Type*} [TopologicalSpace X] :
     InjectivelyPathConnectedSpace (OnePoint (X × Set.Ioc (0 : ℝ) 1)) := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
@@ -443,7 +443,7 @@ namespace ConeMrowkaQSetClosures
 variable {hMA : SetTheory.MartinsAxiomSigmaCentredFull}
   {hNCH : Cardinal.continuum.{0} ≠ Cardinal.aleph 1}
 
-/-- `ConeMrowkaQSet.Space` is arc connected. -/
+/-- `ConeMrowkaQSet.Space` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
     (ConeMrowkaQSet.Space hMA hNCH) :=
   injectivelyPathConnectedSpace_of_homeomorph (ConeMrowkaQSet.homeoOnePoint (hMA := hMA) (hNCH
@@ -560,7 +560,7 @@ private theorem not_locallyConnected_kunenBase :
   let _ : TotallyDisconnectedSpace (KunenUnitInterval.Base hCH) := totallyDisconnected_kunenBase
   not_discrete_kunenBase discreteTopology_of_totallyDisconnected_locallyConnected
 
-/-- `ConeKunenLine.Space` is arc connected. -/
+/-- `ConeKunenLine.Space` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (ConeKunenLine.Space hCH) :=
   injectivelyPathConnectedSpace_of_homeomorph (ConeKunenLine.homeoOnePoint (hCH := hCH)).symm
     injectivelyPathConnectedSpace_onePoint_prod_Ioc
@@ -716,7 +716,7 @@ private theorem spinePath_injective {c₁ c₂ : I} (hne : c₁ ≠ c₂) :
   · exact Subtype.ext (by linarith)
   · exact (hne (Subtype.ext (by linarith))).elim
 
-/-- `LuzinCombCompact.Space` is arc connected. -/
+/-- `LuzinCombCompact.Space` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (LuzinCombCompact.Space hCH)
     := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
@@ -911,7 +911,7 @@ theorem not_mk_le_two_pow_continuum : ¬(#TychonoffCubeTwoToC.Space ≤ 2 ^ 𝔠
   rw [hpow] at h2
   exact (Cardinal.cantor ((2 : Cardinal) ^ 𝔠)).not_ge (h2.trans hle)
 
-/-- `[0, 1]^{2^𝔠}` is arc connected. -/
+/-- `[0, 1]^{2^𝔠}` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace TychonoffCubeTwoToC.Space
     := by
   refine ⟨fun f g hne ↦ ?_⟩
@@ -937,7 +937,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace TychonoffC
   · exact Subtype.ext (by linarith)
   · exact (hs₀ (Subtype.ext (by linarith))).elim
 
-/-- `[0, 1]^{2^𝔠}` is locally arc connected. -/
+/-- `[0, 1]^{2^𝔠}` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     TychonoffCubeTwoToC.Space := by
   refine ⟨fun f U hUo hfU ↦ ?_⟩
@@ -1064,7 +1064,7 @@ private theorem radialPath_injective (r : WithDiscreteTopology (Set ℝ)) (u : S
   · exact Subtype.ext (le_antisymm (s₁.property.2.trans (not_lt.1 h2))
       (s₂.property.2.trans (not_lt.1 h1)))
 
-/-- `CompactSupercontinuumStar.Space` is arc connected. -/
+/-- `CompactSupercontinuumStar.Space` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
     CompactSupercontinuumStar.Space := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
@@ -1132,7 +1132,8 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
           have hσ1 : (1 : ℝ) - (t : ℝ) = 1 := le_antisymm (σ t).property.2 (not_lt.1 ht)
           exact Subtype.ext (by change (t : ℝ) = 0; linarith)
 
-/-- Local arc-connectedness of `CompactSupercontinuumStar.Space` at a finite ray point. -/
+/-- Local injective path connectedness of `CompactSupercontinuumStar.Space` at a finite ray point.
+-/
 private theorem locallyInjectivelyPathConnected_some (p : CompactSupercontinuumStar.Base)
     (U : Set CompactSupercontinuumStar.Space) (hUo : IsOpen U)
     (hzU : (OnePoint.some p : CompactSupercontinuumStar.Space) ∈ U) :
@@ -1205,7 +1206,7 @@ private theorem locallyInjectivelyPathConnected_some (p : CompactSupercontinuumS
     · exact Subtype.ext (by linarith)
     · exact (hune (by linarith)).elim
 
-/-- `CompactSupercontinuumStar.Space` is locally arc connected. -/
+/-- `CompactSupercontinuumStar.Space` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     CompactSupercontinuumStar.Space := by
   classical

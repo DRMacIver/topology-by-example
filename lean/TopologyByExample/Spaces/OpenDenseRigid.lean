@@ -45,7 +45,7 @@ variable {A : Type} [TopologicalSpace A]
 /-- The identity on the underlying points, from the coarser topology to the original one. -/
 def toOrig : X A → A := fun x ↦ x
 
-/-- Arc connectedness passes to the coarser dense-open topology. -/
+/-- Injective path connectedness passes to the coarser dense-open topology. -/
 theorem injectivelyPathConnectedSpace
     [InjectivelyPathConnectedSpace A] : InjectivelyPathConnectedSpace (X A) := by
   refine ⟨fun x y hxy => ?_⟩

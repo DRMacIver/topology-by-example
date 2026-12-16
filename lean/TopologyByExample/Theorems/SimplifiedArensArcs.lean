@@ -21,7 +21,7 @@ open Set Topology
 
 namespace TopologyByExample.SimplifiedArensSquare
 
-/-- Basic neighbourhoods in the simplified Arens square are arc connected. -/
+/-- Basic neighbourhoods in the simplified Arens square are injectively path connected. -/
 theorem injectivelyPathConnectedSpace_basic (z : SimplifiedArensSquare) {ε : ℝ} (hε : 0 < ε) :
     InjectivelyPathConnectedSpace (basic z ε) := by
   let S := toPlane '' basic z ε
@@ -35,7 +35,7 @@ theorem injectivelyPathConnectedSpace_basic (z : SimplifiedArensSquare) {ε : �
   exact injectivelyPathConnectedSpace_image_of_continuousOn (continuousOn_ofPlane.mono hS) hi
     (injectivelyPathConnectedSpace_of_starConvex (starConvex_basic z hε))
 
-/-- The simplified Arens square is locally arc connected. -/
+/-- The simplified Arens square is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     SimplifiedArensSquare := by
   refine ⟨fun z U hU hz ↦ ?_⟩

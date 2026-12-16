@@ -1,5 +1,5 @@
 ---
-name: 'Local arcs in real vector spaces'
+name: Local injective paths in real vector spaces
 kind: implication
 hypotheses: [real-tvs-topology]
 conclusion: locally-injectively-path-connected
@@ -23,5 +23,5 @@ a Euclidean space is continuous and injective. The inverse image of
 the open set is star-shaped about the preimage of the centre, so it
 is path connected. In this Hausdorff subspace we can erase loops to
 join the two preimages by an injective path. Its image under the
-parametrisation gives the required arc.
+parametrisation gives the required injective path.
 $\blacksquare$

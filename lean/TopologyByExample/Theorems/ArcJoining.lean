@@ -101,7 +101,7 @@ theorem isOpen_arcJoined [T2Space X] [LocallyInjectivelyPathConnectedSpace X] (x
   have harc : ArcJoined (⟨y, hyU⟩ : U) ⟨z, hz⟩ := hA.exists_injective_path _ _
   exact ArcJoined.trans hy (harc.map continuous_subtypeVal Subtype.val_injective)
 
-/-- A connected locally arc-connected Hausdorff space is arc connected. -/
+/-- A connected locally injectively path connected Hausdorff space is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_of_preconnected_locally [T2Space X] [PreconnectedSpace X]
     [LocallyInjectivelyPathConnectedSpace X] : InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y ↦ ?_⟩
@@ -138,7 +138,8 @@ theorem arcJoined_of_segment_subset {s : Set E} {x y : s}
   have hne : (x : E) ≠ (y : E) := fun e ↦ hxy (Subtype.ext e)
   exact ⟨q, fun _ _ he ↦ Path.segment_injective_of_ne hne (congrArg Subtype.val he)⟩
 
-/-- Every star-convex subset of a Hausdorff real topological vector space is arc connected. -/
+/-- Every star-convex subset of a Hausdorff real topological vector space is injectively path
+connected. -/
 theorem injectivelyPathConnectedSpace_of_starConvex [T2Space E] {s : Set E} {o : E}
     (hs : StarConvex ℝ o s) : InjectivelyPathConnectedSpace s := by
   refine ⟨fun x y ↦ ?_⟩

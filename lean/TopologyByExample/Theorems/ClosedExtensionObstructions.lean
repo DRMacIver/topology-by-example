@@ -38,14 +38,14 @@ namespace ClosedExtension
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- The closed extension of a nonempty space is not arc connected. -/
+/-- The closed extension of a nonempty space is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace [Nonempty X] : ¬InjectivelyPathConnectedSpace
     (ClosedExtension X) := by
   obtain ⟨x⟩ := ‹Nonempty X›
   let : Nontrivial (ClosedExtension X) := ⟨⟨point, some x, point_ne_some x⟩⟩
   exact not_injectivelyPathConnectedSpace_of_isOpen_singleton point isOpen_singleton_point
 
-/-- The closed extension of a nonempty space is not locally arc connected. -/
+/-- The closed extension of a nonempty space is not locally injectively path connected. -/
 theorem not_locallyInjectivelyPathConnectedSpace [Nonempty X] :
     ¬LocallyInjectivelyPathConnectedSpace (ClosedExtension X) := by
   intro h
@@ -74,7 +74,7 @@ theorem not_injectivelyPathConnectedSpace_of_not_totallyPathDisconnected
     exact not_injectivelyPathConnectedSpace
 
 /-- Failure of total path disconnectedness supplies the nonempty base needed to
-exclude local arc connectedness in a closed extension. -/
+exclude local injective path connectedness in a closed extension. -/
 theorem not_locallyInjectivelyPathConnectedSpace_of_not_totallyPathDisconnected
     (hX : ¬TotallyPathDisconnectedSpace X) : ¬LocallyInjectivelyPathConnectedSpace
         (ClosedExtension X) := by

@@ -25,7 +25,8 @@ variable {X : Type*} [ConditionallyCompleteLinearOrder X] [DenselyOrdered X]
   [TopologicalSpace X] [OrderTopology X] [SeparableSpace X]
 
 /-- In the right order topology on a separable, densely ordered, conditionally complete
-linear order, each open set is arc connected. Separability is for the ordinary order topology. -/
+linear order, each open set is injectively path connected. Separability is for the ordinary order
+topology. -/
 theorem injectivelyPathConnectedSpace_open {U : Set (WithUpper X)}
     (hU : IsOpen U) : InjectivelyPathConnectedSpace U := by
   let s : Set X := WithUpper.toUpper ⁻¹' U
@@ -43,13 +44,13 @@ theorem injectivelyPathConnectedSpace_open {U : Set (WithUpper X)}
   · exact fun x y h ↦ Subtype.ext (WithUpper.toUpper.injective (congrArg Subtype.val h))
   · exact fun y ↦ ⟨⟨WithUpper.ofUpper y.val, y.property⟩, rfl⟩
 
-/-- The right order topology is arc connected when the original order topology is separable
-and the order is densely ordered and conditionally complete. -/
+/-- The right order topology is injectively path connected when the original order topology is
+separable and the order is densely ordered and conditionally complete. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (WithUpper X) :=
   (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ (WithUpper X))).mp
     (injectivelyPathConnectedSpace_open isOpen_univ)
 
-/-- The right order topology on the same orders is locally arc connected. -/
+/-- The right order topology on the same orders is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace (WithUpper X) :=
   ⟨fun _ U hU hx ↦ ⟨U, hU, hx, subset_rfl, injectivelyPathConnectedSpace_open hU⟩⟩
 

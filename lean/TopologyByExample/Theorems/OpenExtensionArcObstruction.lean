@@ -32,7 +32,7 @@ namespace TopologyByExample
 
 namespace OpenExtension
 
-/-- The open extension of a totally path-disconnected space is not arc connected. -/
+/-- The open extension of a totally path-disconnected space is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace_of_totallyPathDisconnectedSpace {X : Type*}
     [TopologicalSpace X]
     [Nonempty X] [TotallyPathDisconnectedSpace X] :

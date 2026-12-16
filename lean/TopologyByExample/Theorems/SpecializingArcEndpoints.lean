@@ -56,7 +56,7 @@ theorem arcJoined_of_specializing_endpoints {X : Type*} [TopologicalSpace X]
 
 namespace InterlockingInterval
 
-/-- Every open subspace of the interlocking interval is arc connected. -/
+/-- Every open subspace of the interlocking interval is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_open {U : Set InterlockingInterval} (hU : IsOpen U) :
     InjectivelyPathConnectedSpace U := by
   refine ⟨fun x y ↦ ?_⟩
@@ -111,12 +111,12 @@ theorem injectivelyPathConnectedSpace_open {U : Set InterlockingInterval} (hU : 
     have hdy : d ≤ toReal y := (min_le_left _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
     exact ((hr t).2.trans_le hdy).ne he'
 
-/-- The interlocking interval is locally arc connected. -/
+/-- The interlocking interval is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     InterlockingInterval :=
   ⟨fun _ U hU hx ↦ ⟨U, hU, hx, Subset.rfl, injectivelyPathConnectedSpace_open hU⟩⟩
 
-/-- The interlocking interval is arc connected. -/
+/-- The interlocking interval is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace InterlockingInterval :=
   (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ _)).mp
       (injectivelyPathConnectedSpace_open isOpen_univ)
@@ -125,7 +125,8 @@ end InterlockingInterval
 
 namespace NestedIntervalContinuum
 
-/-- Every open subspace of the continuum-sized nested interval topology is arc connected. -/
+/-- Every open subspace of the continuum-sized nested interval topology is injectively path
+connected. -/
 theorem injectivelyPathConnectedSpace_open {U : Set Space}
     (hU : IsOpen U) : InjectivelyPathConnectedSpace U := by
   refine ⟨fun x y ↦ ?_⟩
@@ -163,11 +164,11 @@ theorem injectivelyPathConnectedSpace_open {U : Set Space}
     dsimp [c] at h
     linarith [le_max_right (e x.val.2) (e y.val.2), t.property.1]
 
-/-- The continuum-sized nested interval topology is locally arc connected. -/
+/-- The continuum-sized nested interval topology is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space :=
   ⟨fun _ U hU hx ↦ ⟨U, hU, hx, Subset.rfl, injectivelyPathConnectedSpace_open hU⟩⟩
 
-/-- The continuum-sized nested interval topology is arc connected. -/
+/-- The continuum-sized nested interval topology is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space :=
   (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ _)).mp
       (injectivelyPathConnectedSpace_open isOpen_univ)

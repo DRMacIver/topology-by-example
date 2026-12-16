@@ -14,7 +14,7 @@ A [locally injectively path connected](../properties/locally-injectively-path-co
 
 ## Proof
 
-An arc joining two distinct points would give an injection of $[0,1]$ into the
+An injective path joining two distinct points would give an injection of $[0,1]$ into the
 space, contrary to its cardinality being less than $\mathfrak c$. Consequently,
 every injectively path connected subset has at most one point. Each point has an open
 injectively path connected neighbourhood, which must therefore be its singleton. Every

@@ -9,8 +9,8 @@ lean: instance
 ---
 ## Statement
 
-The product of two [injectively path connected](../properties/injectively-path-connected.md) spaces is arc
-connected.
+The product of two [injectively path connected](../properties/injectively-path-connected.md) spaces is injectively
+path connected.
 
 ## Proof
 

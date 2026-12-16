@@ -62,7 +62,7 @@ but [the only point joined to a point $x$ by a path is $x$ itself](results/path-
 so for infinite $X$ the space is [not path connected](values/not-path-connected.md). If
 $X$ is uncountable, the space is [not first countable](values/not-first-countable.md).
 Since [every injective map from a T₁ space into the space is continuous](results/injective-maps-continuous.md),
-any injection of $[0, 1]$ into $X$ is an arc. So when $X$ has at least the
+any injection of $[0, 1]$ into $X$ is an injective path. So when $X$ has at least the
 cardinality of the continuum, the space is [injectively path connected](values/injectively-path-connected.md)
 and [locally injectively path connected](values/locally-injectively-path-connected.md), and hence
 [path connected](../../theorems/injectively-path-connected-implies-path-connected.md)

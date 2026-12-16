@@ -68,7 +68,8 @@ theorem segment_frame {s t : Set ℝ} (hs : Convex ℝ s) (ht : Convex ℝ t)
     ⟨y.property.1, y.property.2.1⟩ hp
   exact ⟨hrect.1, hrect.2, hirr hp⟩
 
-/-- Every such convex rectangle containing an irrational grid point is arc connected. -/
+/-- Every such convex rectangle containing an irrational grid point is injectively path connected.
+-/
 theorem injectivelyPathConnectedSpace_frame {s t : Set ℝ} (hs : Convex ℝ s) (ht : Convex ℝ t)
     {a b : ℝ} (ha : a ∈ s) (hb : b ∈ t) (hia : Irrational a) (hib : Irrational b) :
     InjectivelyPathConnectedSpace (frame s t) := by

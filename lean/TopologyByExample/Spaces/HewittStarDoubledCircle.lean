@@ -925,8 +925,9 @@ private theorem copy_injective_of_clean {i : CircleDoubledSequence ⊕ ℝ}
       cases this
       rfl
 
-/-- `HewittStarDoubledCircle` is arc connected: every non-anchor point joins to `anchorPt` by an
-injective corkscrew arc, and any two distinct non-anchor points choose clean copies meeting only at
+/-- `HewittStarDoubledCircle` is injectively path connected: every non-anchor point joins to
+`anchorPt` by an injective corkscrew arc, and any two distinct non-anchor points choose clean copies
+meeting only at
 `anchorPt`. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittStarDoubledCircle := by
   refine ⟨fun x y hxy ↦ ?_⟩
@@ -1328,7 +1329,7 @@ private theorem exists_real_btwn_not_seqIm {u v : ℝ} (huv : u < v) :
   obtain ⟨s, hsI, hsNot⟩ := hne
   exact ⟨s, hsI, fun n hEq ↦ hsNot ⟨n, hEq.symm⟩⟩
 
-/-- `HewittStarDoubledCircle` is not locally arc connected at `base (pt 1)`. -/
+/-- `HewittStarDoubledCircle` is not locally injectively path connected at `base (pt 1)`. -/
 theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
     HewittStarDoubledCircle := by
   intro hLAC

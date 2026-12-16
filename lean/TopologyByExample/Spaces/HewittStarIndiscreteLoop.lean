@@ -493,8 +493,8 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace HewittStarIndiscre
   rw [this]
   exact hp t
 
-/-- `HewittStarIndiscreteLoop` is arc connected: `of blownPt` and `twin` are joined by an injective
-loop around `Circle`, and all other pairs lift injective paths in `BaseSpace`. -/
+/-- `HewittStarIndiscreteLoop` is injectively path connected: `of blownPt` and `twin` are joined by
+an injective loop around `Circle`, and all other pairs lift injective paths in `BaseSpace`. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittStarIndiscreteLoop := by
   have hloop : ∃ p : Path (of blownPt) twin, Function.Injective p := by
     let loopFun : unitInterval → HewittStarIndiscreteLoop :=
@@ -953,7 +953,7 @@ private theorem exists_cut_point_of_cross {γH : unitInterval → BaseSpace}
     (fun t ht ↦ hpart t ht) hne1 hne2
   exact hdisj.le_bot ⟨ht1, ht2⟩
 
-/-- `HewittStarIndiscreteLoop` is not locally arc connected at `of blownPt`. -/
+/-- `HewittStarIndiscreteLoop` is not locally injectively path connected at `of blownPt`. -/
 theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
     HewittStarIndiscreteLoop := by
   intro hLAC

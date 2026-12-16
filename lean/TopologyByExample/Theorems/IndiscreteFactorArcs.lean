@@ -30,7 +30,8 @@ private noncomputable def changeLabel (i j : Y) : Path i j where
   source' := by simp
   target' := by simp
 
-/-- The product of a nontrivial arc-connected space with an indiscrete space is arc connected. -/
+/-- The product of a nontrivial injectively path connected space with an indiscrete space is
+injectively path connected. -/
 theorem injectivelyPathConnectedSpace_prod_indiscrete [InjectivelyPathConnectedSpace X]
     [Nontrivial X] :
     InjectivelyPathConnectedSpace (X × Y) := by
@@ -55,8 +56,8 @@ theorem injectivelyPathConnectedSpace_prod_indiscrete [InjectivelyPathConnectedS
   · obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y he
     exact ⟨p.prod (changeLabel i j), fun _ _ hh ↦ hp (congrArg Prod.fst hh)⟩
 
-/-- If every nonempty open set in a locally arc-connected space has at least two points,
-its product with any indiscrete space is locally arc connected. -/
+/-- If every nonempty open set in a locally injectively path connected space has at least two
+points, its product with any indiscrete space is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_prod_indiscrete
     [LocallyInjectivelyPathConnectedSpace X]
     (hn : ∀ U : Set X, IsOpen U → U.Nonempty → U.Nontrivial) :
@@ -95,15 +96,15 @@ theorem nontrivial_open_of_injectivelyPathConnectedSpace [InjectivelyPathConnect
   have : (1 : unitInterval) ∈ ({0} : Set unitInterval) := hall ▸ mem_univ 1
   exact one_ne_zero this
 
-/-- A nontrivial arc-connected locally arc-connected space remains locally arc connected
-when multiplied by an indiscrete space. -/
+/-- A nontrivial injectively path connected locally injectively path connected space remains locally
+injectively path connected when multiplied by an indiscrete space. -/
 theorem locallyInjectivelyPathConnectedSpace_injectivelyPathConnected_prod_indiscrete
     [InjectivelyPathConnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] [Nontrivial X] :
     LocallyInjectivelyPathConnectedSpace (X × Y) :=
   locallyInjectivelyPathConnectedSpace_prod_indiscrete fun _ hU hne ↦
     nontrivial_open_of_injectivelyPathConnectedSpace hU hne
 
-/-- The real line times an indiscrete space is locally arc connected. -/
+/-- The real line times an indiscrete space is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_real_prod_indiscrete :
     LocallyInjectivelyPathConnectedSpace (ℝ × Y) := by
   let : LocallyInjectivelyPathConnectedSpace ℝ
@@ -113,21 +114,22 @@ theorem locallyInjectivelyPathConnectedSpace_real_prod_indiscrete :
   obtain ⟨a, b, hab, hsub⟩ := hU.exists_Ioo_subset hne
   exact (Ioo_infinite hab).nontrivial.mono hsub
 
-/-- The real line times an indiscrete space is arc connected. -/
+/-- The real line times an indiscrete space is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_real_prod_indiscrete : InjectivelyPathConnectedSpace (ℝ × Y)
     := by
   let : InjectivelyPathConnectedSpace ℝ := injectivelyPathConnectedSpace_of_real_vector_space
   exact injectivelyPathConnectedSpace_prod_indiscrete
 
-/-- An indiscrete space times a nontrivial arc-connected space is arc connected. -/
+/-- An indiscrete space times a nontrivial injectively path connected space is injectively path
+connected. -/
 theorem injectivelyPathConnectedSpace_indiscrete_prod [InjectivelyPathConnectedSpace X]
     [Nontrivial X] :
     InjectivelyPathConnectedSpace (Y × X) :=
   (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
     injectivelyPathConnectedSpace_prod_indiscrete
 
-/-- An indiscrete space times a nontrivial arc-connected locally arc-connected space
-is locally arc connected. -/
+/-- An indiscrete space times a nontrivial injectively path connected locally injectively path
+connected space is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_indiscrete_prod_injectivelyPathConnected
     [InjectivelyPathConnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] [Nontrivial X] :
     LocallyInjectivelyPathConnectedSpace (Y × X) :=

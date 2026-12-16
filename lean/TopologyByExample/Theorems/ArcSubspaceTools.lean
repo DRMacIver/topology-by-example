@@ -20,7 +20,8 @@ open Set Topology Metric
 
 namespace TopologyByExample
 
-/-- An injection continuous on an arc-connected subspace has arc-connected image there. -/
+/-- An injection continuous on an injectively path connected subspace has injectively path connected
+image there. -/
 theorem injectivelyPathConnectedSpace_image_of_continuousOn {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {s : Set X} {f : X → Y} (hf : ContinuousOn f s)
     (hi : InjOn f s) (hs : InjectivelyPathConnectedSpace s) : InjectivelyPathConnectedSpace (f '' s)
@@ -31,7 +32,7 @@ theorem injectivelyPathConnectedSpace_image_of_continuousOn {X Y : Type*} [Topol
   · rintro ⟨_, x, hx, rfl⟩
     exact ⟨⟨x, hx⟩, rfl⟩
 
-/-- An open chart carries a local basis of arc-connected open sets to its image. -/
+/-- An open chart carries a local basis of injectively path connected open sets to its image. -/
 theorem LocallyInjectivelyPathConnectedSpace.exists_open_image {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [LocallyInjectivelyPathConnectedSpace X]
     {f : X → Y} (hf : IsOpenEmbedding f) (x : X) {U : Set Y} (hU : IsOpen U) (hx : f x ∈ U) :

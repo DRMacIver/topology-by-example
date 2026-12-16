@@ -917,8 +917,9 @@ private theorem t2Space_compl_origin (b : Bool) :
     hU.preimage continuous_subtypeVal, hV.preimage continuous_subtypeVal,
     hxU, hyV, hUV.preimage Subtype.val⟩
 
-/-- `HewittTelophase` is locally arc connected: the complements of the two origins are open
-Hausdorff locally path connected (hence locally arc connected) subspaces covering the space. -/
+/-- `HewittTelophase` is locally injectively path connected: the complements of the two origins are
+open Hausdorff locally path connected (hence locally injectively path connected) subspaces covering
+the space. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace HewittTelophase
     := by
   refine ⟨fun x U hU hxU ↦ ?_⟩
@@ -1197,8 +1198,8 @@ private theorem exists_hit_pos_of_origin_to_gt (b : Bool)
     (fun t ht ↦ hpart t ht) hne1 hne2
   exact hdisj.le_bot ⟨ht1, ht2⟩
 
-/-- `HewittTelophase` is not arc connected: no injective path joins `base (origin false)` to
-`base (origin true)`. -/
+/-- `HewittTelophase` is not injectively path connected: no injective path joins
+`base (origin false)` to `base (origin true)`. -/
 theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace HewittTelophase := by
   intro hArc
   have hne : base starAttach (.origin false) ≠ base starAttach (.origin true) := fun h ↦ by

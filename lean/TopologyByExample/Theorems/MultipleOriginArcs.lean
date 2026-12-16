@@ -29,7 +29,8 @@ namespace TopologyByExample
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- An open embedding transfers an arc-connected neighborhood basis at each point in its range. -/
+/-- An open embedding transfers an injectively path connected neighborhood basis at each point in
+its range. -/
 private theorem exists_open_arc_of_openEmbedding [LocallyInjectivelyPathConnectedSpace X] {f : X →
     Y}
     (hf : IsOpenEmbedding f) (x : X) (U : Set Y) (hU : IsOpen U) (hx : f x ∈ U) :
@@ -39,7 +40,7 @@ private theorem exists_open_arc_of_openEmbedding [LocallyInjectivelyPathConnecte
   exact ⟨f '' W, hf.isOpenMap W ho, mem_image_of_mem f hw, image_subset_iff.mpr hs,
     (Homeomorph.injectivelyPathConnectedSpace_iff (hf.isEmbedding.homeomorphImage W)).mp hArc⟩
 
-/-- Multiplying a point preserves local arc connectedness in a T₁ space. -/
+/-- Multiplying a point preserves local injective path connectedness in a T₁ space. -/
 theorem WithOrigins.locallyInjectivelyPathConnectedSpace {ι : Type*} {p : X} [T1Space X]
     [LocallyInjectivelyPathConnectedSpace X] : LocallyInjectivelyPathConnectedSpace
         (WithOrigins X p ι) := by
@@ -129,26 +130,26 @@ theorem WithOrigins.not_injectivelyPathConnectedSpace {ι : Type*} [Nontrivial �
   have h1 : (1 : unitInterval) ∈ A := hfull ▸ trivial
   exact hij (origin_injective (by simpa [A] using h1 : origin j = origin i)).symm
 
-/-- The line with any number of origins is locally arc connected. -/
+/-- The line with any number of origins is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_lineWithOrigins {ι : Type*} :
     LocallyInjectivelyPathConnectedSpace (LineWithOrigins ι) := by
   let : LocallyInjectivelyPathConnectedSpace ℝ
       := locallyInjectivelyPathConnectedSpace_of_normedSpace
   exact WithOrigins.locallyInjectivelyPathConnectedSpace
 
-/-- The line with at least two origins is not arc connected. -/
+/-- The line with at least two origins is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace_lineWithOrigins {ι : Type*} [Nontrivial ι] :
     ¬ InjectivelyPathConnectedSpace (LineWithOrigins ι) :=
   WithOrigins.not_injectivelyPathConnectedSpace id continuous_id Function.injective_id
 
-/-- The telophase space is locally arc connected. -/
+/-- The telophase space is locally injectively path connected. -/
 theorem Telophase.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     Telophase := by
   let : LocallyInjectivelyPathConnectedSpace unitInterval
       := locallyInjectivelyPathConnectedSpace_unitInterval
   exact WithOrigins.locallyInjectivelyPathConnectedSpace
 
-/-- The two copies of the endpoint prevent arc connectedness of the telophase space. -/
+/-- The two copies of the endpoint prevent injective path connectedness of the telophase space. -/
 theorem Telophase.not_injectivelyPathConnectedSpace : ¬ InjectivelyPathConnectedSpace Telophase :=
   WithOrigins.not_injectivelyPathConnectedSpace Subtype.val continuous_subtypeVal
       Subtype.val_injective

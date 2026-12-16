@@ -21,7 +21,7 @@ open Set Topology
 
 namespace TopologyByExample
 
-/-- An arc-connected scattered space has at most one point. -/
+/-- An injectively path connected scattered space has at most one point. -/
 theorem subsingleton_of_injectivelyPathConnectedSpace_of_scatteredSpace
     {X : Type*} [TopologicalSpace X] [InjectivelyPathConnectedSpace X] [ScatteredSpace X] :
     Subsingleton X := by
@@ -32,7 +32,7 @@ theorem subsingleton_of_injectivelyPathConnectedSpace_of_scatteredSpace
   have : Subsingleton unitInterval := subsingleton_of_preconnected_totallyDisconnected
   exact zero_ne_one (Subsingleton.elim (0 : unitInterval) 1)
 
-/-- A locally arc-connected scattered space is discrete. -/
+/-- A locally injectively path connected scattered space is discrete. -/
 theorem discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_scatteredSpace
     {X : Type*} [TopologicalSpace X] [LocallyInjectivelyPathConnectedSpace X] [ScatteredSpace X] :
     DiscreteTopology X := by

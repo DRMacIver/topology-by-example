@@ -85,7 +85,7 @@ theorem component_injectivelyPathConnected : InjectivelyPathConnectedSpace (D.Co
   let := D.component_pathConnected p
   injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
-/-- Every CW complex is locally path connected, hence locally arc connected. -/
+/-- Every CW complex is locally path connected, hence locally injectively path connected. -/
 theorem component_locallyInjectivelyPathConnected : LocallyInjectivelyPathConnectedSpace
     (D.Component p) :=
   let := D.component_cw p

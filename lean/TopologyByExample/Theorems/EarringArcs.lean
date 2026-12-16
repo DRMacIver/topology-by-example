@@ -103,7 +103,7 @@ private theorem isOpenEmbedding_circleChart (n : ℕ) : IsOpenEmbedding (circleC
   subst m
   exact ⟨_, hz.2.2, Subtype.ext (eq_lineMap hm hz.1).symm⟩
 
-/-- The Hawaiian earring is locally arc connected. -/
+/-- The Hawaiian earring is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace HawaiianEarring
     := by
   let : LocallyInjectivelyPathConnectedSpace ℝ

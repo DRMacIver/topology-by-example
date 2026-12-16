@@ -33,7 +33,7 @@ $\gamma : [0, 1] \to X$ by $\gamma(u) = \alpha(2u t_0)$ for $u < 1/2$, $\gamma(1
 $\gamma(u) = \beta(s_0 + (2u - 1)(1 - s_0))$ for $u > 1/2$. Because every open neighbourhood of
 $z$ contains both $\alpha(t_0)$ and $\beta(s_0)$, $\gamma$ is continuous at $1/2$ as well as on
 $[0, 1/2)$ and $(1/2, 1]$. Minimality of $t_0$ and maximality of $s_0$ ensure that $\gamma$ is
-injective, giving an arc from $x$ to $w'$.
+injective, giving an injective path from $x$ to $w'$.
 
 We next show that $\sim$ is transitive. Given $x \sim w$ and $w \sim w'$ with $x \ne w'$, we may
 assume $\overline{\{x\}} \cap \overline{\{w'\}} = \emptyset$ and take injective paths $\alpha$ from
@@ -43,13 +43,13 @@ Let $S_0 = \{s \in [0, 1] : \overline{\{x\}} \cap \overline{\{\beta(s)\}} \ne \e
 is closed. If $S_0$ is nonempty, let $s_0 = \max S_0 < 1$, pick
 $z_0 \in \overline{\{x\}} \cap \overline{\{\beta(s_0)\}}$, and take an open injectively path connected
 neighbourhood $V_0 \subseteq f^{-1}((-\infty, 1/3))$ of $z_0$. Then $x, \beta(s_0) \in V_0$, so
-some $s_2 \in (s_0, 1)$ satisfies $\beta(s_2) \in V_0$; joining $x$ to $\beta(s_2)$ by an arc
+some $s_2 \in (s_0, 1)$ satisfies $\beta(s_2) \in V_0$; joining $x$ to $\beta(s_2)$ by an injective path
 $\eta$ inside $V_0$ and applying the splicing lemma to $\eta$ and $\beta|_{[s_2, 1]}$ yields
 $x \sim w'$. If $S_0$ is empty, let
 $T_1 = \{t \in [0, 1] : \overline{\{\alpha(t)\}} \cap \overline{\{w'\}} \ne \emptyset\}$: if
 $T_1$ is empty the splicing lemma applies directly to $\alpha$ and $\beta$, while if $T_1$ is
 nonempty the symmetric construction around $t_1 = \min T_1 > 0$ inside $f^{-1}((2/3, \infty))$
-applies the splicing lemma to $\alpha|_{[0, t_2]}$ and an arc from $\alpha(t_2)$ to $w'$.
+applies the splicing lemma to $\alpha|_{[0, t_2]}$ and an injective path from $\alpha(t_2)$ to $w'$.
 
 Finally, fix $x \in X$ and put $C = \{z \in X : x \sim z\}$. By local injective path connectedness and
 transitivity of $\sim$, both $C$ and $X \setminus C$ are open in $X$. Since $x \in C$ and $X$ is

@@ -711,7 +711,7 @@ theorem secondCountableTopology : SecondCountableTopology Space := by
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space
     := Peano.injectivelyPathConnectedSpace
 
-/-- The constructed dendrite is locally arc connected. -/
+/-- The constructed dendrite is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space
     := Peano.locallyInjectivelyPathConnectedSpace
 

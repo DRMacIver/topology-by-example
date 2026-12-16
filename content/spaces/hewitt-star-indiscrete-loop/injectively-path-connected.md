@@ -14,6 +14,6 @@ To join any two distinct points $u, v \in H$ by an injective continuous path in 
 - Because each $z \in A$ has three copies $m \in \{0, 1, 2\}$, for any $u, v \in A$ we can pick copies $i_u$ for $u$ and $i_v$ for $v$ such that $u$ does not lie in $c_{i_v}(T)$, $v$ does not lie in $c_{i_u}(T)$, and $i_u \ne i_v$. Concatenating the injective path $u \to \iota(-1)$ in $c_{i_u}(T)$ with the reversed injective path $\iota(-1) \to v$ in $c_{i_v}(T)$ gives an injective path in $H$ from $u$ to $v$.
 - If $u = \iota(1)$ and $v = \iota(-1)$, the upper semicircle $t \mapsto \iota(e^{\pi i t})$ ($t \in [0, 1]$) is an injective path in $\iota(S^1) \subseteq H$.
 - If $u = \iota(1)$ and $v \in A$, choose a copy $i_v$ for $v$ whose interior avoids $u$ (automatic since $u \in \iota(S^1)$) and avoids $\iota(S^1)$; concatenating the upper semicircle $\iota(1) \to \iota(-1)$ with the reversed injective path $\iota(-1) \to v$ in $c_{i_v}(T)$ (or going directly along the upper or lower semicircle if $v \in \iota(S^1)$) gives an injective path in $H$.
-- If $u = \iota(-1)$ and $v \in A$, a single corkscrew arc from $\iota(-1)$ to $v$ suffices.
+- If $u = \iota(-1)$ and $v \in A$, a single injective path along a corkscrew from $\iota(-1)$ to $v$ suffices.
 
 Reversing paths handles the symmetric cases. Thus $X$ is injectively path connected. $\blacksquare$

@@ -22,7 +22,7 @@ open scoped unitInterval
 
 namespace TopologyByExample.HalfDisc
 
-/-- Each open half-disc is arc connected. -/
+/-- Each open half-disc is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_disc (x : ℝ) {r : ℝ}
     (hr : 0 < r) : InjectivelyPathConnectedSpace (disc x r) := by
   have he : disc x r = ofPlane '' planeDisc x r := by
@@ -36,7 +36,7 @@ theorem injectivelyPathConnectedSpace_disc (x : ℝ) {r : ℝ}
     simpa only [toPlane_ofPlane hz.2.le, toPlane_ofPlane hw.2.le] using congrArg toPlane h
   · exact injectivelyPathConnectedSpace_of_starConvex (starConvex_planeDisc x hr)
 
-/-- The open half-disc with its centre adjoined is arc connected. -/
+/-- The open half-disc with its centre adjoined is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < r) :
     InjectivelyPathConnectedSpace (insert (axisPt x) (disc x r) : Set HalfDisc) := by
   let S : Set HalfDisc := insert (axisPt x) (disc x r)
@@ -71,7 +71,7 @@ theorem injectivelyPathConnectedSpace_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < 
         (by fun_prop) (Set.inclusion_injective _)
   exact ⟨fun y z ↦ (hub y).trans (hub z).symm⟩
 
-/-- The half-disc topology is locally arc connected. -/
+/-- The half-disc topology is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace HalfDisc := by
   refine ⟨fun p U hU hp ↦ ?_⟩
   by_cases h : p.toPlane.2 = 0

@@ -21,7 +21,7 @@ open Set Topology
 
 namespace TopologyByExample
 
-/-- Any comb of vertical teeth over a horizontal interval is arc connected. -/
+/-- Any comb of vertical teeth over a horizontal interval is injectively path connected. -/
 theorem CombSpace.injectivelyPathConnectedSpace_combOf {T : Set ℝ} (hT : T ⊆ Icc 0 1) :
     InjectivelyPathConnectedSpace (CombSpace.combOf T) := by
   let s := CombSpace.combOf T
@@ -46,7 +46,7 @@ theorem CombSpace.injectivelyPathConnectedSpace_combOf {T : Set ℝ} (hT : T ⊆
     exact hxf.trans (arcJoined_of_segment_subset ((hB.segment_subset hf h0).trans hb))
   exact ⟨fun x y ↦ (hub x).trans (hub y).symm⟩
 
-/-- The comb space is arc connected. -/
+/-- The comb space is injectively path connected. -/
 theorem CombSpace.injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CombSpace :=
   injectivelyPathConnectedSpace_combOf teeth_subset_Icc
 
@@ -59,7 +59,7 @@ theorem Broom.starConvex_spread_image (S : Set ℝ) :
   refine ⟨(b * t, s), ⟨hbt, hs⟩, ?_⟩
   ext <;> simp [spread, mul_assoc]
 
-/-- The closed broom is arc connected. -/
+/-- The closed broom is injectively path connected. -/
 theorem ClosedInfiniteBroom.injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
     ClosedInfiniteBroom := by
   change InjectivelyPathConnectedSpace Broom.closedInfiniteBroom

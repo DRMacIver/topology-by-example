@@ -34,7 +34,8 @@ private noncomputable def specializationStep {x z : X} (h : x ⤳ z) : Path x z 
   source' := by simp
   target' := by simp
 
-/-- An ultraconnected space times a nontrivial arc-connected space is arc connected. -/
+/-- An ultraconnected space times a nontrivial injectively path connected space is injectively path
+connected. -/
 theorem injectivelyPathConnectedSpace_ultraconnected_prod [UltraconnectedSpace X]
     [InjectivelyPathConnectedSpace Y] [Nontrivial Y] : InjectivelyPathConnectedSpace (X × Y) := by
   refine ⟨fun ⟨x, i⟩ ⟨y, j⟩ hxy ↦ ?_⟩
@@ -64,14 +65,15 @@ theorem injectivelyPathConnectedSpace_ultraconnected_prod [UltraconnectedSpace X
     obtain ⟨q, hq⟩ := InjectivelyPathConnectedSpace.exists_injective_path i j hij
     exact ⟨p.prod q, fun _ _ h ↦ hq (congrArg Prod.snd h)⟩
 
-/-- A nontrivial arc-connected space times an ultraconnected space is arc connected. -/
+/-- A nontrivial injectively path connected space times an ultraconnected space is injectively path
+connected. -/
 theorem injectivelyPathConnectedSpace_prod_ultraconnected [UltraconnectedSpace X]
     [InjectivelyPathConnectedSpace Y] [Nontrivial Y] : InjectivelyPathConnectedSpace (Y × X) :=
   (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
     injectivelyPathConnectedSpace_ultraconnected_prod
 
-/-- An ultraconnected space times an arc-connected space that is not totally path
-disconnected is arc connected. -/
+/-- An ultraconnected space times an injectively path connected space that is not totally path
+disconnected is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_ultraconnected_prod_of_not_totallyPathDisconnected
     [UltraconnectedSpace X] [InjectivelyPathConnectedSpace Y]
     (hY : ¬TotallyPathDisconnectedSpace Y) : InjectivelyPathConnectedSpace (X × Y) := by
@@ -81,8 +83,8 @@ theorem injectivelyPathConnectedSpace_ultraconnected_prod_of_not_totallyPathDisc
   · let := h
     exact injectivelyPathConnectedSpace_ultraconnected_prod
 
-/-- An arc-connected space that is not totally path disconnected times an ultraconnected
-space is arc connected. -/
+/-- An injectively path connected space that is not totally path disconnected times an
+ultraconnected space is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_prod_ultraconnected_of_not_totallyPathDisconnected
     [UltraconnectedSpace X] [InjectivelyPathConnectedSpace Y]
     (hY : ¬TotallyPathDisconnectedSpace Y) : InjectivelyPathConnectedSpace (Y × X) :=

@@ -1380,7 +1380,7 @@ private theorem continuous_extra_novak :
     Continuous (extra (X := NovakSpace.Carrier)) :=
   continuous_def.2 fun _ h ↦ _root_.CofiniteTopology.isOpen_iff.2 fun ⟨a, ha⟩ ↦ h.2 ⟨extra a, ha⟩
 
-/-- Every nonempty open subset of `NovakCofiniteExtension.Space` is arc connected. -/
+/-- Every nonempty open subset of `NovakCofiniteExtension.Space` is injectively path connected. -/
 private theorem injectivelyPathConnectedSpace_of_isOpen
     {U : Set Spaces.NovakCofiniteExtension.Space}
     (hUo : IsOpen U) : InjectivelyPathConnectedSpace U := by
@@ -1463,7 +1463,7 @@ private theorem injectivelyPathConnectedSpace_of_isOpen
             target' := Subtype.ext (by simp [g]) },
     fun s t h ↦ hg_inj (congrArg Subtype.val h)⟩
 
-/-- `NovakCofiniteExtension.Space` is arc connected. -/
+/-- `NovakCofiniteExtension.Space` is injectively path connected. -/
 theorem novakCofiniteExtension_injectivelyPathConnected :
     InjectivelyPathConnectedSpace Spaces.NovakCofiniteExtension.Space := by
   have : InjectivelyPathConnectedSpace (univ : Set Spaces.NovakCofiniteExtension.Space) :=
@@ -1471,7 +1471,7 @@ theorem novakCofiniteExtension_injectivelyPathConnected :
   exact injectivelyPathConnectedSpace_of_homeomorph
     (Homeomorph.Set.univ Spaces.NovakCofiniteExtension.Space) inferInstance
 
-/-- `NovakCofiniteExtension.Space` is locally arc connected. -/
+/-- `NovakCofiniteExtension.Space` is locally injectively path connected. -/
 theorem novakCofiniteExtension_locallyInjectivelyPathConnected :
     LocallyInjectivelyPathConnectedSpace Spaces.NovakCofiniteExtension.Space where
   exists_open _ U hUo hxU := ⟨U, hUo, hxU, Subset.rfl, injectivelyPathConnectedSpace_of_isOpen hUo⟩

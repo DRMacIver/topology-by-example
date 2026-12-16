@@ -25,7 +25,8 @@ namespace TopologyByExample
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X]
 
-/-- The points that can be joined to a given point by arcs form an arc-connected set. -/
+/-- The points that can be joined to a given point by arcs form an injectively path connected set.
+-/
 theorem injectivelyPathConnectedSpace_arcComponent (x : X) :
     InjectivelyPathConnectedSpace {y | ArcJoined x y} := by
   let s := {y | ArcJoined x y}
@@ -45,7 +46,7 @@ theorem injectivelyPathConnectedSpace_arcComponent (x : X) :
   exact ⟨q, fun _ _ e ↦ hp (congrArg Subtype.val e)⟩
 
 /-- A Hausdorff final topology determined by locally injective maps from locally
-arc-connected spaces is locally arc connected. -/
+injectively path connected spaces is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_of_final {ι : Type*} {Y : ι → Type*}
     [∀ i, TopologicalSpace (Y i)] [∀ i, LocallyInjectivelyPathConnectedSpace (Y i)]
     (f : ∀ i, Y i → X) (hc : ∀ i, Continuous (f i))
@@ -78,7 +79,7 @@ theorem locallyInjectivelyPathConnectedSpace_of_final {ι : Type*} {Y : ι → T
     injectivelyPathConnectedSpace_image_of_continuousOn continuous_subtypeVal.continuousOn
       Subtype.val_injective.injOn (injectivelyPathConnectedSpace_arcComponent c)⟩
 
-/-- Collapsing a closed discrete subset to a point preserves local arc connectedness if
+/-- Collapsing a closed discrete subset to a point preserves local injective path connectedness if
 the resulting quotient is Hausdorff. -/
 theorem Collapse.locallyInjectivelyPathConnectedSpace_of_isClosed_isDiscrete {Y : Type*}
     [TopologicalSpace Y] [LocallyInjectivelyPathConnectedSpace Y] {A : Set Y} [T2Space (Collapse A)]
@@ -99,7 +100,7 @@ theorem Collapse.locallyInjectivelyPathConnectedSpace_of_isClosed_isDiscrete {Y 
   · exact ⟨Aᶜ, hA.isOpen_compl, hy, fun _ hu _ _ e ↦
       (mk_eq_mk_iff.mp e).resolve_right (fun h ↦ hu h.1)⟩
 
-/-- The countable bouquet of circles is locally arc connected. -/
+/-- The countable bouquet of circles is locally injectively path connected. -/
 theorem CountableBouquet.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     CountableBouquet := by
   let : LocallyInjectivelyPathConnectedSpace ℝ
@@ -107,7 +108,8 @@ theorem CountableBouquet.locallyInjectivelyPathConnectedSpace : LocallyInjective
   exact Collapse.locallyInjectivelyPathConnectedSpace_of_isClosed_isDiscrete isClosed_integerPoints
     isDiscrete_integerPoints
 
-/-- Testing openness on the lines through the origin gives a locally arc-connected topology. -/
+/-- Testing openness on the lines through the origin gives a locally injectively path connected
+topology. -/
 theorem RadialInterval.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     RadialInterval := by
   let : LocallyInjectivelyPathConnectedSpace ℝ
@@ -119,7 +121,7 @@ theorem RadialInterval.locallyInjectivelyPathConnectedSpace : LocallyInjectively
   exact ⟨univ, isOpen_univ, trivial, fun a _ b _ he ↦
     Complex.ofReal_injective (mul_right_cancel₀ u.property (toRI.injective he))⟩
 
-/-- Testing openness on all affine lines gives a locally arc-connected topology. -/
+/-- Testing openness on all affine lines gives a locally injectively path connected topology. -/
 theorem RadialPlane.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     RadialPlane := by
   let : LocallyInjectivelyPathConnectedSpace ℝ

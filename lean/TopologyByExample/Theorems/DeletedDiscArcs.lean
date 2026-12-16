@@ -43,7 +43,7 @@ variable {S : Set ℝ} (hS0 : (0 : ℝ) ∉ S)
 
 include hS0 hS
 
-/-- A basic deleted disc of positive radius is arc connected. -/
+/-- A basic deleted disc of positive radius is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_nbhd (p : ℝ × ℝ) {r : ℝ} (hr : 0 < r) :
     InjectivelyPathConnectedSpace (ofPlane '' nbhd S p r : Set (DeletedDiscPlane S)) := by
   let F : Set (DeletedDiscPlane S) := ofPlane '' nbhd S p r
@@ -86,7 +86,7 @@ theorem injectivelyPathConnectedSpace_nbhd (p : ℝ × ℝ) {r : ℝ} (hr : 0 < 
     · exact join p q hp hq rfl hq₂
   exact ⟨fun x y ↦ (hub x).symm.trans (hub y)⟩
 
-/-- Basic deleted discs supply a neighbourhood basis of arc-connected open sets. -/
+/-- Basic deleted discs supply a neighbourhood basis of injectively path connected open sets. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     (DeletedDiscPlane S) := by
   refine ⟨fun x U hU hx ↦ ?_⟩
@@ -96,12 +96,12 @@ theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSp
 
 end DeletedDiscPlane
 
-/-- The deleted radius topology is locally arc connected. -/
+/-- The deleted radius topology is locally injectively path connected. -/
 theorem DeletedRadius.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     DeletedRadius :=
   DeletedDiscPlane.locallyInjectivelyPathConnectedSpace zero_notMem add_notMem
 
-/-- The deleted diameter topology is locally arc connected. -/
+/-- The deleted diameter topology is locally injectively path connected. -/
 theorem DeletedDiameter.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     DeletedDiameter :=
   DeletedDiscPlane.locallyInjectivelyPathConnectedSpace zero_notMem add_notMem

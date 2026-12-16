@@ -22,7 +22,7 @@ open scoped unitInterval
 
 namespace TopologyByExample.Butterfly
 
-/-- The parabolic arcs in a bow-tie give arc connectedness. -/
+/-- The parabolic arcs in a bow-tie give injective path connectedness. -/
 theorem injectivelyPathConnectedSpace_insert_wings (x ε : ℝ) :
     InjectivelyPathConnectedSpace (insert (axisPt x) (wings x ε) : Set Butterfly) := by
   let S : Set Butterfly := insert (axisPt x) (wings x ε)
@@ -47,7 +47,7 @@ theorem injectivelyPathConnectedSpace_insert_wings (x ε : ℝ) :
     exact mul_right_cancel₀ (sub_ne_zero.mpr hd) (add_left_cancel he)
   exact ⟨fun p q ↦ (hub p).symm.trans (hub q)⟩
 
-/-- The butterfly space is locally arc connected. -/
+/-- The butterfly space is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Butterfly := by
   refine ⟨fun p U hU hp ↦ ?_⟩
   by_cases h : p.toPlane.2 = 0

@@ -50,7 +50,7 @@ theorem not_compact_space : ¬CompactSpace Space := by
 /-- The three components make the sum disconnected. -/
 theorem not_preconnected_space : ¬PreconnectedSpace Space := not_preconnectedSpace_sum
 
-/-- Convex interval components make the sum locally arc connected. -/
+/-- Convex interval components make the sum locally injectively path connected. -/
 theorem locallyInjectivelyPathConnected_space : LocallyInjectivelyPathConnectedSpace Space := by
   have hr := locallyInjectivelyPathConnectedSpace_of_convex (convex_Ici (0 : ℝ))
   have hi := locallyInjectivelyPathConnectedSpace_unitInterval

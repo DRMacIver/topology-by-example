@@ -21,7 +21,8 @@ open Set Topology Real
 
 namespace TopologyByExample
 
-/-- Two intersecting arc-connected subsets of a Hausdorff space have arc-connected union. -/
+/-- Two intersecting injectively path connected subsets of a Hausdorff space have injectively path
+connected union. -/
 theorem injectivelyPathConnectedSpace_union {X : Type*} [TopologicalSpace X] [T2Space X]
     {s t : Set X}
     (hs : InjectivelyPathConnectedSpace s) (ht : InjectivelyPathConnectedSpace t) (hne :
@@ -44,7 +45,7 @@ private theorem injectivelyPathConnectedSpace_graph : InjectivelyPathConnectedSp
       (continuousOn_graphMap.mono Ioc_subset_Ioi_self)
     (fun _ _ _ _ h ↦ congrArg Prod.fst h) (injectivelyPathConnectedSpace_of_convex (convex_Ioc _ _))
 
-/-- The extended topologist's sine curve is arc connected. -/
+/-- The extended topologist's sine curve is injectively path connected. -/
 theorem ExtendedTopologistsSineCurve.injectivelyPathConnectedSpace :
     InjectivelyPathConnectedSpace ExtendedTopologistsSineCurve := by
   have hseg : InjectivelyPathConnectedSpace (limitSegment ∪ topSegment : Set (ℝ × ℝ)) :=
@@ -59,7 +60,7 @@ theorem ExtendedTopologistsSineCurve.injectivelyPathConnectedSpace :
   exact injectivelyPathConnectedSpace_union injectivelyPathConnectedSpace_graph hseg ⟨(2 / π, 1),
     hsin ▸ mk_mem_graph hpi, Or.inr ⟨⟨hpi.1.le, hpi.2⟩, rfl⟩⟩
 
-/-- The Warsaw circle is arc connected. -/
+/-- The Warsaw circle is injectively path connected. -/
 theorem WarsawCircle.injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace WarsawCircle
     := by
   have hsin : (-2 : ℝ) ≤ sin 1 := by linarith [neg_one_le_sin 1]

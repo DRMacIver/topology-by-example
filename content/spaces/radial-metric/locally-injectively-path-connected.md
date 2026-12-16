@@ -17,5 +17,5 @@ The straight segment joining $c$ to $y$ therefore stays inside the ball and,
 for $y \ne c$, is an arc from $c$ to $y$. Given any two distinct points $x, y$
 in the ball, their arcs to $c$ can be
 [joined to form an arc from $x$ to $y$ inside the ball](../../theorems/joining-arcs-in-hausdorff-spaces.md),
-since the metric space $X$ is Hausdorff. Hence these open balls are arc
+since the metric space $X$ is Hausdorff. Hence these open balls are injectively path
 connected and form a neighbourhood base at every point. $\blacksquare$

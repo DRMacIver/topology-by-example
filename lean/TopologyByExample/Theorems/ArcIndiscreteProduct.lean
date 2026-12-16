@@ -94,7 +94,7 @@ theorem Path.exists_injective_prod_indiscrete [IndiscreteTopology Y]
   exact f.injective (by simpa [q, hs₀, hs₁, ht₀, ht₁] using hsnd)
 
 /-- A path-connected space times an indiscrete space containing an injection of the reals
-is arc connected, with the empty space allowed. -/
+is injectively path connected, with the empty space allowed. -/
 theorem injectivelyPathConnectedSpace_prod_indiscrete_of_real_embedding [PathPreconnectedSpace X]
     [IndiscreteTopology Y] (e : ℝ ↪ Y) : InjectivelyPathConnectedSpace (X × Y) := by
   refine ⟨fun ⟨x, i⟩ ⟨y, j⟩ hne ↦ ?_⟩
@@ -102,7 +102,7 @@ theorem injectivelyPathConnectedSpace_prod_indiscrete_of_real_embedding [PathPre
   exact Path.exists_injective_prod_indiscrete p e i j hne
 
 /-- A path-connected space times an indiscrete space of cardinality at least continuum
-is arc connected, with the empty space allowed. -/
+is injectively path connected, with the empty space allowed. -/
 theorem injectivelyPathConnectedSpace_prod_indiscrete_of_not_small [PathPreconnectedSpace X]
     [IndiscreteTopology Y] (hY : ¬CardinalityLessThanContinuum Y) :
     InjectivelyPathConnectedSpace (X × Y) := by
@@ -112,7 +112,7 @@ theorem injectivelyPathConnectedSpace_prod_indiscrete_of_not_small [PathPreconne
   exact injectivelyPathConnectedSpace_prod_indiscrete_of_real_embedding he.some
 
 /-- An indiscrete space of cardinality at least continuum times a path-connected space
-is arc connected, with the empty space allowed. -/
+is injectively path connected, with the empty space allowed. -/
 theorem injectivelyPathConnectedSpace_indiscrete_prod_of_not_small [PathPreconnectedSpace X]
     [IndiscreteTopology Y] (hY : ¬CardinalityLessThanContinuum Y) :
     InjectivelyPathConnectedSpace (Y × X) :=

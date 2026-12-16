@@ -70,7 +70,8 @@ private theorem exists_injective_path_from_point [InjectivelyPathConnectedSpace 
   obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path y x hy
   exact ⟨replaceSource p, replaceSource_injective p hp⟩
 
-/-- The open extension of a nontrivial arc-connected space is arc connected. -/
+/-- The open extension of a nontrivial injectively path connected space is injectively path
+connected. -/
 theorem injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace X] [Nontrivial X] :
     InjectivelyPathConnectedSpace (OpenExtension X) := by
   refine ⟨fun a b hab ↦ ?_⟩
@@ -89,8 +90,8 @@ theorem injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace X] [Nontriv
         (fun he ↦ hab (congrArg some he))
       exact ⟨p.map continuous_some, some_injective.comp hp⟩
 
-/-- An arc-connected space that is not totally path disconnected has an arc-connected
-open extension. -/
+/-- An injectively path connected space that is not totally path disconnected has an injectively
+path connected open extension. -/
 theorem injectivelyPathConnectedSpace_of_not_totallyPathDisconnected
     [InjectivelyPathConnectedSpace X]
     (hX : ¬TotallyPathDisconnectedSpace X) : InjectivelyPathConnectedSpace (OpenExtension X) := by
@@ -100,8 +101,8 @@ theorem injectivelyPathConnectedSpace_of_not_totallyPathDisconnected
   · let := h
     exact injectivelyPathConnectedSpace
 
-/-- The open extension is locally arc connected exactly when the original space is locally
-arc connected and the whole extension is arc connected. -/
+/-- The open extension is locally injectively path connected exactly when the original space is
+locally injectively path connected and the whole extension is injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_iff :
     LocallyInjectivelyPathConnectedSpace (OpenExtension X) ↔
       LocallyInjectivelyPathConnectedSpace X ∧ InjectivelyPathConnectedSpace (OpenExtension X) := by

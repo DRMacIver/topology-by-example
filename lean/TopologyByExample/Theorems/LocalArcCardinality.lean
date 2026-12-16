@@ -19,7 +19,7 @@ David R. MacIver, who reviews it and is responsible for it.
 open Set Topology
 namespace TopologyByExample
 
-/-- An arc-connected set in a space smaller than continuum has at most one point. -/
+/-- An injectively path connected set in a space smaller than continuum has at most one point. -/
 theorem subsingleton_of_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum
     {X : Type*} [TopologicalSpace X] [InjectivelyPathConnectedSpace X]
     (h : CardinalityLessThanContinuum X) : Subsingleton X := by
@@ -30,7 +30,7 @@ theorem subsingleton_of_injectivelyPathConnectedSpace_of_cardinalityLessThanCont
   rw [Cardinal.mk_unitInterval, Cardinal.lift_continuum, Cardinal.lift_uzero] at hc
   exact (not_le_of_gt h) hc
 
-/-- A locally arc-connected space smaller than continuum is discrete. -/
+/-- A locally injectively path connected space smaller than continuum is discrete. -/
 theorem discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_cardinalityLessThanContinuum
     {X : Type*} [TopologicalSpace X] [LocallyInjectivelyPathConnectedSpace X]
     (h : CardinalityLessThanContinuum X) : DiscreteTopology X := by

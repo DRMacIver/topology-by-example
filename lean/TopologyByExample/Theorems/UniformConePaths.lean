@@ -93,7 +93,7 @@ instance : PathConnectedSpace (UniformCone X) where
   nonempty := ⟨apex⟩
   joined x y := (joined_apex x).symm.trans (joined_apex y)
 
-/-- A uniform-height cone over a Hausdorff space is arc connected. -/
+/-- A uniform-height cone over a Hausdorff space is injectively path connected. -/
 theorem injectivelyPathConnectedSpace [T2Space X] : InjectivelyPathConnectedSpace (UniformCone X) :=
   injectivelyPathConnectedSpace_of_t2_pathPreconnected
 

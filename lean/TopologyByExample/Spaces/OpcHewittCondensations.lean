@@ -823,7 +823,7 @@ theorem not_t2Space : ¬T2Space OpcHewittCondensedComb := by
 theorem stronglyConnectedSpace : StronglyConnectedSpace OpcHewittCondensedComb :=
   stronglyConnectedSpace_onePoint not_compactSpace_condensed
 
-/-- `OpcHewittCondensedComb` is arc connected. -/
+/-- `OpcHewittCondensedComb` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OpcHewittCondensedComb := by
   refine ⟨fun a b hne ↦ ?_⟩
   have hsymm_inj : Function.Injective unitInterval.symm :=
@@ -889,7 +889,7 @@ theorem not_t2Space : ¬T2Space OpcHewittCondensedBernsteinCone := by
 theorem stronglyConnectedSpace : StronglyConnectedSpace OpcHewittCondensedBernsteinCone :=
   stronglyConnectedSpace_onePoint not_compactSpace_condensed
 
-/-- `OpcHewittCondensedBernsteinCone` is arc connected. -/
+/-- `OpcHewittCondensedBernsteinCone` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
     OpcHewittCondensedBernsteinCone := by
   refine ⟨fun a b hne ↦ ?_⟩
@@ -1001,7 +1001,7 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace OpcHewittStarDoubledCirc
   let _ := HewittStarDoubledCircle.stronglyConnectedSpace
   exact stronglyConnectedSpace_onePoint not_compactSpace_condensed
 
-/-- `OpcHewittStarDoubledCircle` is arc connected. -/
+/-- `OpcHewittStarDoubledCircle` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OpcHewittStarDoubledCircle
     := by
   refine ⟨fun a b hne ↦ ?_⟩
@@ -1048,7 +1048,7 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OpcHewittStarDoubl
       · obtain ⟨k, y, hEq, hyW⟩ := hmem (unitInterval.symm t) ht0 ht1
         rw [hEq]; exact hyW
 
-/-- `OpcHewittStarDoubledCircle` is not locally arc connected. -/
+/-- `OpcHewittStarDoubledCircle` is not locally injectively path connected. -/
 theorem not_locallyInjectivelyPathConnectedSpace :
     ¬LocallyInjectivelyPathConnectedSpace OpcHewittStarDoubledCircle := fun _ ↦
   HewittStarDoubledCircle.not_locallyInjectivelyPathConnectedSpace
@@ -1140,8 +1140,8 @@ private theorem exists_distinct_cork_anchors {x y : HewittTelophase} (hne : x �
         hne (hix_anch.symm.trans ((congrArg (fun i ↦ anchor starAttach i true) h).trans hiy_anch))
       exact ⟨ix, iy, true, true, hixy, hix_anch, hiy_anch⟩
 
-/-- `OpcHewittTelophase` is locally arc connected: removing the two origins from any open
-neighbourhood of `∞` leaves an open arc-connected neighbourhood of `∞`. -/
+/-- `OpcHewittTelophase` is locally injectively path connected: removing the two origins from any
+open neighbourhood of `∞` leaves an open injectively path connected neighbourhood of `∞`. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     OpcHewittTelophase := by
   let _ := HewittTelophase.locallyInjectivelyPathConnectedSpace
@@ -1543,7 +1543,8 @@ private theorem exists_hit_pos_of_origin_to_gt (b : Bool)
     (fun t ht ↦ hpart t ht) hne1 hne2
   exact hdisj.le_bot ⟨ht1, ht2⟩
 
-/-- `OpcHewittTelophase` is not arc connected: no injective path joins the two origins. -/
+/-- `OpcHewittTelophase` is not injectively path connected: no injective path joins the two origins.
+-/
 theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace OpcHewittTelophase := by
   intro hArc
   have hne : (base starAttach (.origin false) : OpcHewittTelophase) ≠

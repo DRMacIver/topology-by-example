@@ -5,7 +5,7 @@ lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_real_prod_indiscret
 ---
 The sets $J \times \{0, 1\}$, where $J = (a, b)$ ranges over nonempty open intervals in
 $\mathbb{R}$, form a base of open sets for $\mathbb{R} \times \{0, 1\}$. The
-[arc construction for the whole space](injectively-path-connected.md) stays inside each $J \times \{0, 1\}$:
+[construction of injective paths for the whole space](injectively-path-connected.md) stays inside each $J \times \{0, 1\}$:
 for $(x, i)$ and $(y, j)$ with $x \ne y$ in $J$, the straight-line segment between $x$ and $y$
 lies in $J$; for $(x, i)$ and $(x, j)$ with $i \ne j$ and $x \in J$, choose any $w \in J$ with
 $w \ne x$ and use the linear path from $x$ to $w$ (with second coordinate $i$) on $[0, 1/2]$

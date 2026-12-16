@@ -1045,7 +1045,7 @@ theorem pathPreconnectedSpace_iff :
         exact ⟨(p.map continuous_inr).cast inr_base.symm (inr_of_ne y.property).symm⟩
     exact ⟨fun a b ↦ (hj a).symm.trans (hj b)⟩
 
-/-- Arc connectedness of a closed-point wedge passes to its left summand. -/
+/-- Injective path connectedness of a closed-point wedge passes to its left summand. -/
 theorem injectivelyPathConnectedSpace_left (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : IsClosed
     ({y₀} : Set Y))
     [h : InjectivelyPathConnectedSpace (WedgeAt X Y x₀ y₀)] : InjectivelyPathConnectedSpace X := by

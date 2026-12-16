@@ -261,10 +261,10 @@ theorem preconnectedSpace : PreconnectedSpace RudinArcSpace := inferInstance
 /-- `RudinArcSpace` is locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace RudinArcSpace := inferInstance
 
-/-- `RudinArcSpace` is arc connected. -/
+/-- `RudinArcSpace` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace RudinArcSpace := inferInstance
 
-/-- `RudinArcSpace` is locally arc connected. -/
+/-- `RudinArcSpace` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace RudinArcSpace
     := inferInstance
 

@@ -13,4 +13,4 @@ Let $p, q \in X$ be distinct points. We construct an injective continuous map $\
 
 *From $d$ to $\iota(z)$ with $z \ne -1$.* Because $S^1$ is [injectively path connected](../circle/injectively-path-connected.md), choose an injective continuous map $\alpha : I \to S^1$ with $\alpha(0) = -1$ and $\alpha(1) = z$. Define $\gamma : I \to X$ by $\gamma(0) = d$ and $\gamma(t) = \iota(\alpha(t))$ for $t \in (0, 1]$. Then $\gamma$ is injective, joins $d$ to $\iota(z)$, and is continuous by the same preimage check as in the previous case: $\gamma^{-1}(W)$ equals $\alpha^{-1}(\iota^{-1}(W))$ when $d \in W$ and $(0, 1] \cap \alpha^{-1}(\iota^{-1}(W))$ when $d \notin W$.
 
-*From $\iota(z)$ to $d$.* Reversing the parameter via $t \mapsto \gamma(1 - t)$ on the arc from $d$ to $\iota(z)$ constructed above gives an injective continuous map from $\iota(z)$ to $d$. $\blacksquare$
+*From $\iota(z)$ to $d$.* Reversing the parameter via $t \mapsto \gamma(1 - t)$ on the injective path from $d$ to $\iota(z)$ constructed above gives an injective continuous map from $\iota(z)$ to $d$. $\blacksquare$

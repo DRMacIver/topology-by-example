@@ -564,7 +564,7 @@ private theorem linearPathI_mem_Icc (x y t : I) :
     exact ⟨show y.val ≤ (1 - t.val) * x.val + t.val * y.val by nlinarith,
       show (1 - t.val) * x.val + t.val * y.val ≤ x.val by nlinarith⟩
 
-instance arcConnectedSpace : InjectivelyPathConnectedSpace Space := by
+instance injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space := by
   refine ⟨fun x y hxy ↦ ?_⟩
   refine ⟨(linearPathI x y).map continuous_toSpace, ?_⟩
   exact linearPathI_injective hxy
@@ -633,7 +633,8 @@ private theorem exists_Ioo_subset_Ioo_diff_finite {a b : ℝ} (hab : a < b) {F :
       · exact hr hz'.1
       · exact hz'.2 hzs
 
-private theorem arcConnectedSpace_cofinite_gap {x : I} {U : Set Space} (hU : (U : Set I) ⊆ gap x)
+private theorem injectivelyPathConnectedSpace_cofinite_gap {x : I} {U : Set Space}
+    (hU : (U : Set I) ⊆ gap x)
     (hfin : (gap x \ (U : Set I)).Finite) : InjectivelyPathConnectedSpace U := by
   refine ⟨fun p q hpq ↦ ?_⟩
   have hpx : (p.val : I) ∈ gap x := hU p.prop
@@ -950,7 +951,7 @@ private theorem isCompact_basicInterval {a b x : I} (hx : x ∈ cantorSetI)
       obtain ⟨i, hit, hi⟩ := mem_iUnion₂.1 (ht ⟨sInf (gap b), ⟨hax.trans hmem.1, hmem.2⟩, rfl⟩)
       exact mem_iUnion₂.2 ⟨i, hit, (hO i).2.2 _ hi b hcl hng hzb⟩
 
-private theorem arcConnectedSpace_basicInterval {a b : I} (hab : a ≤ b)
+private theorem injectivelyPathConnectedSpace_basicInterval {a b : I} (hab : a ≤ b)
     (ha : a = 0 ∨ a ∈ cantorSetIᶜ) (hb : b = 1 ∨ b ∈ cantorSetIᶜ) :
     InjectivelyPathConnectedSpace (basicIntervalSpace a b) := by
   have hord := ordConnected_basicInterval hab ha hb
@@ -1052,7 +1053,7 @@ instance prespectralSpace : PrespectralSpace Space := by
     refine ⟨W, ⟨isOpen_cofinite_gap inter_subset_right hfin,
       isCompact_cofinite_gap inter_subset_right⟩, ⟨hxU, hxmem⟩, inter_subset_left⟩
 
-instance locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
+instance locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   refine ⟨fun x U hU hxU ↦ ?_⟩
   by_cases hx : (x : I) ∈ cantorSetI
   · obtain ⟨a, b, hax, hxb, ha, hb, hsub⟩ := exists_basicInterval_subset hx hU hxU
@@ -1060,14 +1061,14 @@ instance locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace Space :
     have hb' : b = 1 ∨ b ∈ cantorSetIᶜ := hb.imp_right And.left
     refine ⟨basicIntervalSpace a b, isOpen_basicInterval (hax.trans hxb) ha' hb',
       Or.inl (Or.inl ⟨hax, hxb⟩), hsub,
-      arcConnectedSpace_basicInterval (hax.trans hxb) ha' hb'⟩
+      injectivelyPathConnectedSpace_basicInterval (hax.trans hxb) ha' hb'⟩
   · have hxmem : (x : I) ∈ gap x := mem_gap_self.2 hx
     let W : Set Space := U ∩ (gap x : Set Space)
     have hfin : (gap x \ (W : Set I)).Finite := by
       refine (hU.2.1 x hxU).subset fun z hz ↦ ⟨hz.1, fun hzu ↦ hz.2 ⟨hzu, hz.1⟩⟩
     refine ⟨W, isOpen_cofinite_gap inter_subset_right hfin,
       ⟨hxU, hxmem⟩, inter_subset_left,
-      arcConnectedSpace_cofinite_gap inter_subset_right hfin⟩
+      injectivelyPathConnectedSpace_cofinite_gap inter_subset_right hfin⟩
 
 /-! ### Separation axioms: T₀ and not T₁ -/
 

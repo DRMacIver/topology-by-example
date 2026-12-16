@@ -22,5 +22,5 @@ images of the limiting pair, which must therefore agree.
 The quotient of the interval by this closed relation is Hausdorff. Erase
 loops from the quotient path to obtain an injective path between the
 classes of the endpoints. Its composite with the continuous injection
-from the quotient into the space is the required arc.
+from the quotient into the space is the required injective path.
 $\blacksquare$

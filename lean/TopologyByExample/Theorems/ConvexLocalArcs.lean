@@ -21,7 +21,7 @@ David R. MacIver, who reviews it and is responsible for it.
 open Set Topology
 namespace TopologyByExample
 
-/-- Convex subsets of real normed spaces are locally arc connected. -/
+/-- Convex subsets of real normed spaces are locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_of_convex {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {s : Set E} (hs : Convex ℝ s) : LocallyInjectivelyPathConnectedSpace s := by
   refine ⟨fun x U hU hx => ?_⟩
@@ -40,7 +40,8 @@ theorem locallyInjectivelyPathConnectedSpace_of_convex {E : Type*} [NormedAddCom
   rw [he]
   exact hs.inter (convex_ball _ _)
 
-/-- A product of arc-connected subspaces is arc connected in the product topology. -/
+/-- A product of injectively path connected subspaces is injectively path connected in the product
+topology. -/
 theorem injectivelyPathConnectedSpace_pi_set {ι : Type*} {Z : ι → Type*}
     [∀ i, TopologicalSpace (Z i)] (D : ∀ i, Set (Z i)) [∀ i, InjectivelyPathConnectedSpace (D i)] :
     InjectivelyPathConnectedSpace (Set.pi univ D) := by
@@ -55,7 +56,8 @@ theorem injectivelyPathConnectedSpace_pi_set {ι : Type*} {Z : ι → Type*}
         ((continuous_apply i).comp continuous_subtypeVal).subtype_mk _ }
   exact (Homeomorph.injectivelyPathConnectedSpace_iff e).mp inferInstance
 
-/-- Products of globally and locally arc-connected factors are locally arc connected. -/
+/-- Products of globally and locally injectively path connected factors are locally injectively path
+connected. -/
 theorem locallyInjectivelyPathConnectedSpace_pi {ι : Type*} {Z : ι → Type*}
     [∀ i, TopologicalSpace (Z i)] [∀ i, InjectivelyPathConnectedSpace (Z i)]
     [∀ i, LocallyInjectivelyPathConnectedSpace (Z i)] : LocallyInjectivelyPathConnectedSpace (∀ i,
@@ -89,17 +91,17 @@ theorem locallyInjectivelyPathConnectedSpace_pi {ι : Type*} {Z : ι → Type*}
     exact isOpen_set_pi I.finite_toSet (fun i _ => hDo i)
   · exact fun f hf => hAU (fun i hi => hDA i hi (hf i (mem_univ i)))
 
-/-- The closed unit interval is locally arc connected. -/
+/-- The closed unit interval is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_unitInterval : LocallyInjectivelyPathConnectedSpace
     unitInterval :=
   locallyInjectivelyPathConnectedSpace_of_convex (convex_Icc (0 : ℝ) 1)
 
-/-- The half-open unit interval is arc connected. -/
+/-- The half-open unit interval is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_halfOpenInterval : InjectivelyPathConnectedSpace (Ico
     (0 : ℝ) 1) :=
   injectivelyPathConnectedSpace_of_convex (convex_Ico (0 : ℝ) 1)
 
-/-- The half-open unit interval is locally arc connected. -/
+/-- The half-open unit interval is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_halfOpenInterval : LocallyInjectivelyPathConnectedSpace
     (Ico (0 : ℝ) 1) :=
   locallyInjectivelyPathConnectedSpace_of_convex (convex_Ico (0 : ℝ) 1)

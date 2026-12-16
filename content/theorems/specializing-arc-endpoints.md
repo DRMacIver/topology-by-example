@@ -1,5 +1,5 @@
 ---
-name: Specializing the endpoints of an arc
+name: Specializing the endpoints of an injective path
 kind: general
 concerns: {properties: [injectively-path-connected]}
 status: lean
@@ -7,7 +7,7 @@ lean: TopologyByExample.arcJoined_of_specializing_endpoints
 ---
 ## Statement
 
-Let $f : I \to X$ be a continuous injection into a topological space $X$, and let $x, y \in X$ be distinct points outside $f(I)$ such that $x \in \overline{\{f(0)\}}$ and $y \in \overline{\{f(1)\}}$. Then there is an injective continuous map $g : I \to X$ with $g(0) = x$ and $g(1) = y$ (an [arc](../properties/injectively-path-connected.md) from $x$ to $y$).
+Let $f : I \to X$ be a continuous injection into a topological space $X$, and let $x, y \in X$ be distinct points outside $f(I)$ such that $x \in \overline{\{f(0)\}}$ and $y \in \overline{\{f(1)\}}$. Then there is an injective continuous map $g : I \to X$ with $g(0) = x$ and $g(1) = y$ (an [injective path](../properties/injectively-path-connected.md) from $x$ to $y$).
 
 ## Proof
 

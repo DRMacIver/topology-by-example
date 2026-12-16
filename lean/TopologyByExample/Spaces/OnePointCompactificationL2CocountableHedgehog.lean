@@ -353,8 +353,8 @@ theorem radialPath_mem_starNhd {C : Set OmegaOne} {ε : OmegaOne → ℝ} {i : O
         _ = t.val := one_mul _
         _ < ε i := hlt
 
-/-- Every `starNhd C ε` is arc connected. -/
-theorem arcConnectedSpace_starNhd (C : Set OmegaOne) (ε : OmegaOne → ℝ) :
+/-- Every `starNhd C ε` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace_starNhd (C : Set OmegaOne) (ε : OmegaOne → ℝ) :
     InjectivelyPathConnectedSpace (starNhd C ε) := by
   constructor
   rintro ⟨x, hx⟩ ⟨y, hy⟩ hxy
@@ -703,8 +703,9 @@ theorem exists_ray_subset_open {U : Set Space} (hU : IsOpen U) (hinf : OnePoint.
     have hkm : k ≠ m := fun h' ↦ hmF (h' ▸ hk)
     simpa [Function.update_of_ne hkm] using (hu k hk).2
 
-/-- Every open neighbourhood of `∞` in `Space` is arc connected. -/
-theorem arcConnectedSpace_open_infty {U : Set Space} (hU : IsOpen U) (hinf : OnePoint.infty ∈ U) :
+/-- Every open neighbourhood of `∞` in `Space` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace_open_infty {U : Set Space} (hU : IsOpen U)
+    (hinf : OnePoint.infty ∈ U) :
     InjectivelyPathConnectedSpace U := by
   constructor
   rintro ⟨u, hu⟩ ⟨v, hv⟩ huv
@@ -805,14 +806,14 @@ theorem arcConnectedSpace_open_infty {U : Set Space} (hU : IsOpen U) (hinf : One
         simp only [unitInterval.symm_symm] at h2
         exact Subtype.ext (by linarith)
 
-/-- `Space` is arc connected (hence path connected). -/
-instance arcConnectedSpace : InjectivelyPathConnectedSpace Space := by
-  have h := arcConnectedSpace_open_infty isOpen_univ (mem_univ OnePoint.infty)
+/-- `Space` is injectively path connected (hence path connected). -/
+instance injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space := by
+  have h := injectivelyPathConnectedSpace_open_infty isOpen_univ (mem_univ OnePoint.infty)
   exact injectivelyPathConnectedSpace_of_homeomorph (Homeomorph.Set.univ Space) h
 
 /-- A product of a convex subset of `ℕ → ℝ` and an injectively path-connected subset of `Hedgehog`
 is injectively path connected. -/
-theorem arcConnectedSpace_prod_convex {B : Set (ℕ → ℝ)} (hB : Convex ℝ B)
+theorem injectivelyPathConnectedSpace_prod_convex {B : Set (ℕ → ℝ)} (hB : Convex ℝ B)
     {W : Set Hedgehog} (hW : InjectivelyPathConnectedSpace W) :
     InjectivelyPathConnectedSpace (B ×ˢ W) := by
   constructor
@@ -855,9 +856,10 @@ theorem arcConnectedSpace_prod_convex {B : Set (ℕ → ℝ)} (hB : Convex ℝ B
     refine ⟨p, fun a b hab ↦ hγ (Subtype.ext ?_)⟩
     exact congrArg (fun z : B ×ˢ W ↦ z.val.2) hab
 
-/-- Every open neighbourhood of a point in `Hedgehog` contains an arc-connected open
+/-- Every open neighbourhood of a point in `Hedgehog` contains an injectively path connected open
 neighbourhood. -/
-theorem locallyArcConnectedSpace_hedgehog : LocallyInjectivelyPathConnectedSpace Hedgehog := by
+theorem locallyInjectivelyPathConnectedSpace_hedgehog : LocallyInjectivelyPathConnectedSpace
+    Hedgehog := by
   constructor
   intro h U hU hhU
   cases h with
@@ -865,7 +867,8 @@ theorem locallyArcConnectedSpace_hedgehog : LocallyInjectivelyPathConnectedSpace
     obtain ⟨hcnt, hε⟩ := hU.2 hhU
     let C := {i : OmegaOne | ∃ t : Set.Ioc (0 : ℝ) 1, Hedgehog.spine i t ∉ U}
     choose ε hεpos hεmem using hε
-    refine ⟨starNhd C ε, isOpen_starNhd hcnt hεpos, Or.inl rfl, ?_, arcConnectedSpace_starNhd C ε⟩
+    refine ⟨starNhd C ε, isOpen_starNhd hcnt hεpos, Or.inl rfl, ?_,
+        injectivelyPathConnectedSpace_starNhd C ε⟩
     rintro x (rfl | ⟨i, t, rfl, hi | hlt⟩)
     · exact hhU
     · by_contra hnot
@@ -939,13 +942,13 @@ theorem locallyArcConnectedSpace_hedgehog : LocallyInjectivelyPathConnectedSpace
       · exact Subtype.ext (sub_eq_zero.mp h1)
       · exact (hne (sub_eq_zero.mp h2).symm).elim
 
-/-- `Space` is locally arc connected (hence locally path connected). -/
-instance locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
+/-- `Space` is locally injectively path connected (hence locally path connected). -/
+instance locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   constructor
   intro u U hU huU
   cases u with
   | none =>
-    exact ⟨U, hU, huU, subset_rfl, arcConnectedSpace_open_infty hU huU⟩
+    exact ⟨U, hU, huU, subset_rfl, injectivelyPathConnectedSpace_open_infty hU huU⟩
   | some x =>
     have hpre : IsOpen (((↑) : (ℕ → ℝ) × Hedgehog → Space) ⁻¹' U) :=
       hU.preimage OnePoint.continuous_coe
@@ -968,7 +971,7 @@ instance locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace Space :
     have hxB : x.1 ∈ B := fun k hk ↦ Metric.mem_ball_self (hδpos k hk)
     have hBU₁ : B ⊆ U₁ := fun y hy ↦ hv_sub fun k hk ↦ hδsub k hk (hy k hk)
     obtain ⟨W, hWopen, hxW, hWU₂, hWarc⟩ :=
-      locallyArcConnectedSpace_hedgehog.exists_open x.2 U₂ hU₂ hx₂
+      locallyInjectivelyPathConnectedSpace_hedgehog.exists_open x.2 U₂ hU₂ hx₂
     let V : Set Space := (↑) '' (B ×ˢ W)
     have hVopen : IsOpen V :=
       OnePoint.isOpenEmbedding_coe.isOpenMap _ (hBopen.prod hWopen)
@@ -997,7 +1000,7 @@ instance locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace Space :
             rw [hcomp]
             exact continuous_subtypeVal }
       exact injectivelyPathConnectedSpace_of_homeomorph he
-        (arcConnectedSpace_prod_convex hBconv hWarc)
+        (injectivelyPathConnectedSpace_prod_convex hBconv hWarc)
     exact ⟨V, hVopen, hxV, hVU, hVarc⟩
 
 end TopologyByExample.SatW2CocountableHedgehog

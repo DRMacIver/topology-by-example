@@ -1267,7 +1267,7 @@ theorem arcUnique_of_stages {T : ℕ → Set X} {Y : Set X} (hmono : Monotone T)
   exact h (max m n) x y γ δ hγ hδ (hm.trans (hmono (le_max_left m n)))
     (hn.trans (hmono (le_max_right m n)))
 
-/-- An increasing union of arc-connected sets is arc-connected. -/
+/-- An increasing union of injectively path connected sets is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_iUnion_of_monotone {T : ℕ → Set X} (hmono : Monotone T)
     (h : ∀ n, InjectivelyPathConnectedSpace (T n)) : InjectivelyPathConnectedSpace (⋃ n,
         T n : Set X) := by

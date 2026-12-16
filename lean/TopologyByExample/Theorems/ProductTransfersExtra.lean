@@ -47,16 +47,16 @@ theorem nontrivial_open_of_t1_preconnected [T1Space X] [PreconnectedSpace X] [No
   have : y ∈ ({x} : Set X) := heq ▸ (hall ▸ mem_univ y)
   exact hy this
 
-/-- A nontrivial connected T₁ locally arc-connected space remains locally arc connected
-when multiplied by an indiscrete space. -/
+/-- A nontrivial connected T₁ locally injectively path connected space remains locally injectively
+path connected when multiplied by an indiscrete space. -/
 theorem locallyInjectivelyPathConnectedSpace_t1_preconnected_prod_indiscrete
     [T1Space X] [PreconnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] [Nontrivial X]
     [IndiscreteTopology Y] : LocallyInjectivelyPathConnectedSpace (X × Y) :=
   locallyInjectivelyPathConnectedSpace_prod_indiscrete fun _ hU hne ↦
     nontrivial_open_of_t1_preconnected hU hne
 
-/-- An indiscrete space times a nontrivial connected T₁ locally arc-connected space is
-locally arc connected. -/
+/-- An indiscrete space times a nontrivial connected T₁ locally injectively path connected space is
+locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_indiscrete_prod_t1_preconnected
     [IndiscreteTopology X] [T1Space Y] [PreconnectedSpace Y]
         [LocallyInjectivelyPathConnectedSpace Y]

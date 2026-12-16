@@ -522,7 +522,8 @@ private theorem exists_injective_path_inl_inr [InjectivelyPathConnectedSpace X] 
     dsimp only [g]
     rw [dite_eq_right hlt]
 
-/-- Every open ray `ray a` is arc connected whenever `X` is arc connected and nontrivial. -/
+/-- Every open ray `ray a` is injectively path connected whenever `X` is injectively path connected
+and nontrivial. -/
 theorem injectivelyPathConnectedSpace_ray [InjectivelyPathConnectedSpace X] [Nontrivial X] (a : ℝ) :
     InjectivelyPathConnectedSpace (ray (X := X) a) := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
@@ -582,7 +583,8 @@ theorem injectivelyPathConnectedSpace_ray [InjectivelyPathConnectedSpace X] [Non
       have hprod2 : 0 < t.val * (r₂ - a) := mul_pos htpos (sub_pos.2 h2)
       linarith
 
-/-- `RayExtension X` is arc connected whenever `X` is arc connected and nontrivial. -/
+/-- `RayExtension X` is injectively path connected whenever `X` is injectively path connected and
+nontrivial. -/
 instance injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace X] [Nontrivial X] :
     InjectivelyPathConnectedSpace (RayExtension X) := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
@@ -615,8 +617,8 @@ instance injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace X] [Nontri
              target' := by change inr ((1 - (1 : ℝ)) * r₁ + 1 * r₂) = inr r₂; simp },
       inr_injective.comp hf_inj⟩
 
-/-- `RayExtension X` is locally arc connected whenever `X` is locally arc connected, arc connected,
-and nontrivial. -/
+/-- `RayExtension X` is locally injectively path connected whenever `X` is locally injectively path
+connected, injectively path connected, and nontrivial. -/
 instance locallyInjectivelyPathConnectedSpace [LocallyInjectivelyPathConnectedSpace X]
     [InjectivelyPathConnectedSpace X]
     [Nontrivial X] : LocallyInjectivelyPathConnectedSpace (RayExtension X) := by
@@ -980,7 +982,8 @@ theorem locallyPathConnectedSpace_iff :
     · exact hWS (hW.2.2 ⟨n, hzW⟩ x)
     · exact hWS (hW.2.1 n k hw hzW)
 
-/-- If `X` is totally path disconnected, then `ReverseNatExtension X` is not arc connected. -/
+/-- If `X` is totally path disconnected, then `ReverseNatExtension X` is not injectively path
+connected. -/
 theorem not_injectivelyPathConnectedSpace [TotallyPathDisconnectedSpace X] :
     ¬InjectivelyPathConnectedSpace (ReverseNatExtension X) := by
   classical

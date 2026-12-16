@@ -24,7 +24,8 @@ open Cardinal hiding univ
 namespace TopologyByExample
 namespace ArcExampleCoverage
 
-/-- Every cofinite subset of a cofinite space of at least continuum size is arc connected. -/
+/-- Every cofinite subset of a cofinite space of at least continuum size is injectively path
+connected. -/
 theorem cofinite_subspace {X : Type*} (hX : 𝔠 ≤ #X)
     {U : Set (_root_.CofiniteTopology X)} (hU : Uᶜ.Finite) : InjectivelyPathConnectedSpace U := by
   classical
@@ -63,33 +64,33 @@ theorem cofinite_subspace {X : Type*} (hX : 𝔠 ≤ #X)
       target' := Subtype.ext (by simp [g]) }
   exact ⟨p, fun a b hab => hg (congrArg Subtype.val hab)⟩
 
-/-- Cofinite spaces of at least continuum size are arc connected. -/
+/-- Cofinite spaces of at least continuum size are injectively path connected. -/
 theorem cofinite_arc {X : Type*} (hX : 𝔠 ≤ #X) : InjectivelyPathConnectedSpace
     (_root_.CofiniteTopology X) := by
   have : InjectivelyPathConnectedSpace (univ : Set (_root_.CofiniteTopology X)) :=
     cofinite_subspace hX (by simp)
   exact (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ _)).mp this
 
-/-- Cofinite spaces of at least continuum size are locally arc connected. -/
+/-- Cofinite spaces of at least continuum size are locally injectively path connected. -/
 theorem cofinite_local {X : Type*} (hX : 𝔠 ≤ #X) :
     LocallyInjectivelyPathConnectedSpace (_root_.CofiniteTopology X) := by
   refine ⟨fun x U hU hx => ⟨U, hU, hx, Subset.rfl, ?_⟩⟩
   exact cofinite_subspace hX (_root_.CofiniteTopology.isOpen_iff.mp hU ⟨x, hx⟩)
 
-/-- The compact-complement real line is arc connected. -/
+/-- The compact-complement real line is injectively path connected. -/
 theorem compactComplement_arc : InjectivelyPathConnectedSpace CompactComplement := by
   let : InjectivelyPathConnectedSpace ℝ := injectivelyPathConnectedSpace_of_real_vector_space
   exact injectivelyPathConnectedSpace_of_continuous_bijective CompactComplement.continuous_ofReal
     CompactComplement.toReal.symm.injective CompactComplement.ofReal_surjective
 
-/-- The indiscrete real line is arc connected. -/
+/-- The indiscrete real line is injectively path connected. -/
 theorem indiscrete_arc : InjectivelyPathConnectedSpace (WithTopology ℝ ⊤) := by
   let : InjectivelyPathConnectedSpace ℝ := injectivelyPathConnectedSpace_of_real_vector_space
   exact injectivelyPathConnectedSpace_of_continuous_bijective
     (f := (WithTopology.equiv ℝ ⊤).symm) continuous_of_indiscreteTopology
     (WithTopology.equiv ℝ ⊤).symm.injective (WithTopology.equiv ℝ ⊤).symm.surjective
 
-/-- An indiscrete arc-connected space is locally arc connected. -/
+/-- An indiscrete injectively path connected space is locally injectively path connected. -/
 theorem indiscrete_local_general {X : Type*} [TopologicalSpace X] [IndiscreteTopology X]
     [InjectivelyPathConnectedSpace X] : LocallyInjectivelyPathConnectedSpace X := by
   refine ⟨fun x U hU hx => ?_⟩
@@ -98,7 +99,7 @@ theorem indiscrete_local_general {X : Type*} [TopologicalSpace X] [IndiscreteTop
   refine ⟨univ, isOpen_univ, mem_univ _, by rw [he], ?_⟩
   exact (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ X)).mpr inferInstance
 
-/-- The indiscrete real line is locally arc connected. -/
+/-- The indiscrete real line is locally injectively path connected. -/
 theorem indiscrete_local : LocallyInjectivelyPathConnectedSpace (WithTopology ℝ ⊤) := by
   let := indiscrete_arc
   exact indiscrete_local_general

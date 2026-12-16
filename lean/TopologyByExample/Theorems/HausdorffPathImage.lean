@@ -93,7 +93,7 @@ theorem Path.metrizableSpace_range (p : Path x y) : MetrizableSpace (Set.range p
   infer_instance
 
 omit [T2Space X] in
-/-- If the image of a path is arc connected, its endpoints can be joined by an arc
+/-- If the image of a path is injectively path connected, its endpoints can be joined by an arc
 in the ambient space. -/
 theorem Path.arcJoined_of_injectivelyPathConnectedSpace_range (p : Path x y)
     [InjectivelyPathConnectedSpace (Set.range p)] : ArcJoined x y := by

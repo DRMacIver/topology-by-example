@@ -463,7 +463,8 @@ private theorem arcRel_trans [NormalSpace X] [LocallyInjectivelyPathConnectedSpa
         fun t ht ↦ hT₁_ne ⟨t, ht⟩
       exact Or.inr (exists_injective_path_splice α hα β hβ hstart₀ hend₀)
 
-/-- Every normal, connected, locally arc-connected space is arc connected. -/
+/-- Every normal, connected, locally injectively path connected space is injectively path connected.
+-/
 theorem injectivelyPathConnectedSpace_of_normal_preconnected_locally
     [NormalSpace X] [PreconnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] :
     InjectivelyPathConnectedSpace X := by

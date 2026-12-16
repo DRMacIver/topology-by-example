@@ -32,7 +32,8 @@ namespace TopologyByExample
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- A regular, path-connected, locally arc-connected space is arc connected. -/
+/-- A regular, path-connected, locally injectively path connected space is injectively path
+connected. -/
 theorem injectivelyPathConnectedSpace_of_regular_pathPreconnected_locally
     [RegularSpace X] [PathPreconnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] :
     InjectivelyPathConnectedSpace X := by
@@ -81,7 +82,7 @@ theorem injectivelyPathConnectedSpace_of_regular_pathPreconnected_locally
     · simp [lift]
     · simp [lift]
 
-/-- An ultraconnected, locally arc-connected space is arc connected. -/
+/-- An ultraconnected, locally injectively path connected space is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_of_ultraconnected_locally
     [UltraconnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] :
     InjectivelyPathConnectedSpace X := by

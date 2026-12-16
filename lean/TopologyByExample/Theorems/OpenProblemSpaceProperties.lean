@@ -85,7 +85,7 @@ theorem countablePower_sorgenfreyLine_not_countablyParacompact :
   exact SorgenfreyLine.not_countablyParacompactSpace_prod
     (hleft.isClosedEmbedding hr he).countablyParacompactSpace
 
-/-- The countable power of the line with two origins is arc-connected. -/
+/-- The countable power of the line with two origins is injectively path connected. -/
 theorem countablePower_lineTwoOrigins_injectivelyPathConnected :
     InjectivelyPathConnectedSpace (ℕ → LineWithOrigins Bool) :=
   TopologyByExample.SpaceProperties.LineTwoOriginsPowerArc.injectivelyPathConnectedSpace

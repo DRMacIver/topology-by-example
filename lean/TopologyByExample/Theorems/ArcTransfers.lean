@@ -27,7 +27,7 @@ namespace TopologyByExample
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Products of two arc connected spaces are arc connected. -/
+/-- Products of two injectively path connected spaces are injectively path connected. -/
 instance (priority := 100) injectivelyPathConnectedSpace_prod [InjectivelyPathConnectedSpace X]
     [InjectivelyPathConnectedSpace Y] :
     InjectivelyPathConnectedSpace (X × Y) := by
@@ -42,7 +42,7 @@ instance (priority := 100) injectivelyPathConnectedSpace_prod [InjectivelyPathCo
     obtain ⟨q⟩ := PathPreconnectedSpace.joined a.2 b.2
     exact ⟨p.prod q, fun _ _ h ↦ hp (congrArg Prod.fst h)⟩
 
-/-- Arbitrary products of arc connected spaces are arc connected. -/
+/-- Arbitrary products of injectively path connected spaces are injectively path connected. -/
 instance (priority := 100) injectivelyPathConnectedSpace_pi {ι : Type*} {Z : ι → Type*}
     [∀ i, TopologicalSpace (Z i)] [∀ i, InjectivelyPathConnectedSpace (Z i)] :
     InjectivelyPathConnectedSpace (∀ i, Z i) := by
@@ -63,7 +63,7 @@ instance (priority := 100) injectivelyPathConnectedSpace_pi {ι : Type*} {Z : ι
   simp only [q, dite_eq_right hi] at he
   exact hp i hi he
 
-/-- Products of locally arc connected spaces are locally arc connected. -/
+/-- Products of locally injectively path connected spaces are locally injectively path connected. -/
 instance (priority := 100) locallyInjectivelyPathConnectedSpace_prod
     [LocallyInjectivelyPathConnectedSpace X] [LocallyInjectivelyPathConnectedSpace Y] :
     LocallyInjectivelyPathConnectedSpace (X × Y) := by

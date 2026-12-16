@@ -81,7 +81,8 @@ private theorem arc_between_origins (i j : ι) (hij : i ≠ j) :
       exact (hij (origin_mem_range_chart_iff.mp hr).symm).elim
     · exact loop_injective_except_one hs ht (chart_injective i (by simpa [f, hs, ht] using he))
 
-/-- Replacing the point one of a circle by any number of origins preserves arc connectedness. -/
+/-- Replacing the point one of a circle by any number of origins preserves injective path
+connectedness. -/
 theorem injectivelyPathConnectedSpace_circle : InjectivelyPathConnectedSpace
     (WithOrigins Circle 1 ι) := by
   refine ⟨fun a b hab ↦ ?_⟩

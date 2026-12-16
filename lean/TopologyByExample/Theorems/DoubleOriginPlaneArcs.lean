@@ -24,7 +24,7 @@ namespace TopologyByExample
 namespace DoubleOriginPlane
 
 /-- The two kinds of half-ball at the origins and the balls away from them are images
-of convex sets, yielding local arc connectedness. -/
+of convex sets, yielding local injective path connectedness. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     DoubleOriginPlane := by
   refine ⟨fun q U hU hq ↦ ?_⟩

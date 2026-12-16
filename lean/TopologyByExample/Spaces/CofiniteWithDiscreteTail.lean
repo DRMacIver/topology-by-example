@@ -168,7 +168,8 @@ theorem continuous_of_injective_interior {γ : I → CofiniteWithDiscreteTail}
     exact (hfin.image inl).preimage hγ.injOn
   exact hfin_pre.isClosed
 
-/-- Every open subset of `CofiniteWithDiscreteTail` is arc connected in its subspace topology. -/
+/-- Every open subset of `CofiniteWithDiscreteTail` is injectively path connected in its subspace
+topology. -/
 theorem injectivelyPathConnectedSpace_of_isOpen {U : Set CofiniteWithDiscreteTail} (hU : IsOpen U) :
     InjectivelyPathConnectedSpace U := by
   classical
@@ -225,20 +226,21 @@ theorem injectivelyPathConnectedSpace_of_isOpen {U : Set CofiniteWithDiscreteTai
   · exact Subtype.ext (by simp [f, g])
   · exact Subtype.ext (by simp [f, g])
 
-/-- The space is arc connected. -/
+/-- The space is injectively path connected. -/
 instance : InjectivelyPathConnectedSpace CofiniteWithDiscreteTail :=
   (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ CofiniteWithDiscreteTail)).1
     (injectivelyPathConnectedSpace_of_isOpen isOpen_univ)
 
-/-- The space is arc connected. -/
+/-- The space is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CofiniteWithDiscreteTail
     := inferInstance
 
-/-- Every open set is arc connected, so the space is locally arc connected. -/
+/-- Every open set is injectively path connected, so the space is locally injectively path
+connected. -/
 instance : LocallyInjectivelyPathConnectedSpace CofiniteWithDiscreteTail where
   exists_open _ U hU hx := ⟨U, hU, hx, Subset.rfl, injectivelyPathConnectedSpace_of_isOpen hU⟩
 
-/-- The space is locally arc connected. -/
+/-- The space is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     CofiniteWithDiscreteTail :=
   inferInstance

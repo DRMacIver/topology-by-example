@@ -19,8 +19,8 @@ If $X$ is nontrivial, [injectively path connected](../properties/injectively-pat
 
 We first show that every nonempty open subset of $X$ has at least two points.
 Suppose for contradiction that $\{x\}$ is open in $X$. Because $X$ has at least
-two points, there exists $x' \in X \setminus \{x\}$, and because $X$ is arc
-connected there is an injective continuous path $\gamma : I \to X$ from $x$ to
+two points, there exists $x' \in X \setminus \{x\}$, and because $X$ is injectively
+path connected there is an injective continuous path $\gamma : I \to X$ from $x$ to
 $x'$. Then $\gamma^{-1}(\{x\}) = \{0\}$ would be open in $I$, a contradiction.
 
 Now let $(x, y) \in U$ with $U \subseteq X \times Y$ open. Choose open

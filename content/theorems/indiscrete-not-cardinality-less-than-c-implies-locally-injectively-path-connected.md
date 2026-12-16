@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [indiscrete, ~cardinality-less-than-c]
 conclusion: locally-injectively-path-connected
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_of_large_indiscrete
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_of_large_indiscrete
 cross_ids:
   pi-base: [T000451]
 ---

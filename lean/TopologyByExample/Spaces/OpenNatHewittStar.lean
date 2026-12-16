@@ -49,7 +49,7 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace OpenNatHewittStar :=
   let _ : T1Space HewittStarDoubledCircle := HewittStarDoubledCircle.t1Space
   exact HewittStarDoubledCircle.not_t2Space inferInstance
 
-/-- `OpenNatHewittStar` is arc connected. -/
+/-- `OpenNatHewittStar` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OpenNatHewittStar := by
   let _ : InjectivelyPathConnectedSpace HewittStarDoubledCircle
       := HewittStarDoubledCircle.injectivelyPathConnectedSpace
@@ -61,7 +61,7 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OpenNatHewittStar 
     HewittStarDoubledCircle.locallyPathConnectedSpace
   exact OpenNatExtension.locallyPathConnectedSpace_iff.2 inferInstance
 
-/-- `OpenNatHewittStar` is not locally arc connected. -/
+/-- `OpenNatHewittStar` is not locally injectively path connected. -/
 theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
     OpenNatHewittStar :=
   OpenNatExtension.not_locallyInjectivelyPathConnectedSpace_of_not

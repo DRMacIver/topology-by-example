@@ -22,7 +22,7 @@ namespace TopologyByExample
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Local arc connectedness pulls back along an open embedding. -/
+/-- Local injective path connectedness pulls back along an open embedding. -/
 theorem locallyInjectivelyPathConnectedSpace_of_isOpenEmbedding
     [LocallyInjectivelyPathConnectedSpace Y]
     {f : X → Y} (hf : IsOpenEmbedding f) : LocallyInjectivelyPathConnectedSpace X := by
@@ -39,7 +39,8 @@ theorem locallyInjectivelyPathConnectedSpace_of_isOpenEmbedding
   obtain ⟨z, hz, hzy⟩ := hVU hy
   exact hf.injective hzy ▸ hz
 
-/-- An open embedding carries local arc-connected neighborhoods into the ambient space. -/
+/-- An open embedding carries local injectively path connected neighborhoods into the ambient space.
+-/
 theorem exists_open_arc_of_isOpenEmbedding [LocallyInjectivelyPathConnectedSpace X] {f : X → Y}
     (hf : IsOpenEmbedding f) (x : X) {U : Set Y} (hU : IsOpen U) (hx : f x ∈ U) :
     ∃ V : Set Y, IsOpen V ∧ f x ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V := by
@@ -48,7 +49,8 @@ theorem exists_open_arc_of_isOpenEmbedding [LocallyInjectivelyPathConnectedSpace
   exact ⟨f '' W, hf.isOpenMap W ho, mem_image_of_mem f hw, image_subset_iff.mpr hs,
     (Homeomorph.injectivelyPathConnectedSpace_iff (hf.isEmbedding.homeomorphImage W)).mp hArc⟩
 
-/-- A disjoint sum of locally arc-connected spaces is locally arc connected. -/
+/-- A disjoint sum of locally injectively path connected spaces is locally injectively path
+connected. -/
 instance (priority := 100) locallyInjectivelyPathConnectedSpace_sum
     [LocallyInjectivelyPathConnectedSpace X] [LocallyInjectivelyPathConnectedSpace Y] :
     LocallyInjectivelyPathConnectedSpace (X ⊕ Y) := by
@@ -58,7 +60,7 @@ instance (priority := 100) locallyInjectivelyPathConnectedSpace_sum
   | inl x => exact exists_open_arc_of_isOpenEmbedding IsOpenEmbedding.inl x hU hx
   | inr y => exact exists_open_arc_of_isOpenEmbedding IsOpenEmbedding.inr y hU hx
 
-/-- A disjoint sum is locally arc connected exactly when both summands are. -/
+/-- A disjoint sum is locally injectively path connected exactly when both summands are. -/
 theorem locallyInjectivelyPathConnectedSpace_sum_iff :
     LocallyInjectivelyPathConnectedSpace (X ⊕ Y) ↔ LocallyInjectivelyPathConnectedSpace X ∧
         LocallyInjectivelyPathConnectedSpace Y :=
@@ -68,7 +70,7 @@ theorem locallyInjectivelyPathConnectedSpace_sum_iff :
         := Y))⟩,
     fun ⟨_, _⟩ ↦ inferInstance⟩
 
-/-- An indiscrete locally arc-connected space is arc connected. -/
+/-- An indiscrete locally injectively path connected space is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_of_indiscrete_of_locallyInjectivelyPathConnectedSpace
     [IndiscreteTopology X]
         [LocallyInjectivelyPathConnectedSpace X] : InjectivelyPathConnectedSpace X := by

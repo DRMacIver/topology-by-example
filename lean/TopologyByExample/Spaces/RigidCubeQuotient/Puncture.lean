@@ -75,7 +75,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace X := by
   funext i
   exact le_antisymm ((le_max_left _ _).trans_eq (congrFun hzero i)) (unitInterval.nonneg _)
 
-/-- Local arc connectedness survives the puncture. -/
+/-- Local injective path connectedness survives the puncture. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace X := by
   have : LocallyPathConnectedSpace RigidCubeQuotient.Continuum := Continuum.locallyPathConnected
   have : LocallyPathConnectedSpace X := isClosed_singleton.isOpen_compl.locallyPathConnectedSpace

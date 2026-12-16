@@ -22,7 +22,7 @@ open Set Topology
 
 namespace TopologyByExample.RightRayArcs
 
-/-- Every open subset of the right-ray real line is arc connected. -/
+/-- Every open subset of the right-ray real line is injectively path connected. -/
 theorem open_arc {U : Set (WithUpper ℝ)} (hU : IsOpen U) : InjectivelyPathConnectedSpace U := by
   let V : Set ℝ := WithUpper.toUpper ⁻¹' U
   have hv : IsUpperSet V := fun x y hxy hx ↦
@@ -36,11 +36,11 @@ theorem open_arc {U : Set (WithUpper ℝ)} (hU : IsOpen U) : InjectivelyPathConn
       WithUpper.continuous_toUpper.continuousOn
     WithUpper.toUpper.injective.injOn ha
 
-/-- The right-ray real line is arc connected. -/
+/-- The right-ray real line is injectively path connected. -/
 theorem arc : InjectivelyPathConnectedSpace (WithUpper ℝ) :=
   (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ _)).mp (open_arc isOpen_univ)
 
-/-- The right-ray real line is locally arc connected. -/
+/-- The right-ray real line is locally injectively path connected. -/
 theorem local_arc : LocallyInjectivelyPathConnectedSpace (WithUpper ℝ) :=
   ⟨fun _ U hU hx ↦ ⟨U, hU, hx, Subset.rfl, open_arc hU⟩⟩
 

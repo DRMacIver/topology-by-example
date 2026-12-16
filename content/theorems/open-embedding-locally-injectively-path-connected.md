@@ -17,5 +17,5 @@ locally injectively path connected.
 Let $x\in U$, where $U$ is open in $X$. The image $f(U)$ is open in $Y$,
 so it contains an open injectively path connected set $V$ containing $f(x)$. The set
 $f^{-1}(V)$ is open in $X$, contains $x$, and lies in $U$. The restriction of
-$f$ is a homeomorphism from $f^{-1}(V)$ onto $V$, so $f^{-1}(V)$ is arc
-connected. These sets form the required neighbourhood bases. $\blacksquare$
+$f$ is a homeomorphism from $f^{-1}(V)$ onto $V$, so $f^{-1}(V)$ is injectively
+path connected. These sets form the required neighbourhood bases. $\blacksquare$

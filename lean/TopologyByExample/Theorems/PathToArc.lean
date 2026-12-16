@@ -73,7 +73,7 @@ end TopologyByExample.PathLoopErasure
 
 namespace TopologyByExample
 
-/-- A Hausdorff path-preconnected space is arc connected. -/
+/-- A Hausdorff path-preconnected space is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_of_t2_pathPreconnected {X : Type*} [TopologicalSpace X]
     [T2Space X] [PathPreconnectedSpace X] : InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y hxy ↦ ?_⟩
@@ -81,7 +81,7 @@ theorem injectivelyPathConnectedSpace_of_t2_pathPreconnected {X : Type*} [Topolo
   obtain ⟨r, hr, _⟩ := PathLoopErasure.path_contains_injective p hxy
   exact ⟨r, hr⟩
 
-/-- A locally path-connected Hausdorff space is locally arc connected. -/
+/-- A locally path-connected Hausdorff space is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected {X : Type*}
     [TopologicalSpace X]
     [T2Space X] [LocallyPathConnectedSpace X] : LocallyInjectivelyPathConnectedSpace X := by

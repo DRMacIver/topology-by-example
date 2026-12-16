@@ -33,7 +33,7 @@ instance : InjectivelyPathConnectedSpace IrrationalCoordinatePlane := by
   rw [← he]
   exact injectivelyPathConnectedSpace_frame convex_univ convex_univ (mem_univ a) (mem_univ a) ha ha
 
-/-- The trace of a rectangle containing an irrational grid point is arc connected. -/
+/-- The trace of a rectangle containing an irrational grid point is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_rectangle {s t : Set ℝ} (hs : Convex ℝ s) (ht : Convex ℝ t)
     {a b : ℝ} (ha : a ∈ s) (hb : b ∈ t) (hia : Irrational a) (hib : Irrational b) :
     InjectivelyPathConnectedSpace {p : IrrationalCoordinatePlane | p.val.1 ∈ s ∧ p.val.2 ∈ t} := by

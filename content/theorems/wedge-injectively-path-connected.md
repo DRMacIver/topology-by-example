@@ -1,5 +1,5 @@
 ---
-name: Closed-point wedges and injectively path connected
+name: Closed-point wedges and injective path connectedness
 kind: transfer
 operator: wedge
 clauses:
@@ -19,4 +19,4 @@ For spaces $X$ and $Y$ that each
 
 ## Proof
 
-For the forward direction, an injective path in $X \vee Y$ between two points of $X$ cannot enter the open set $Y \setminus \{y_0\}$ without returning twice to the glued point, so it stays inside $X$. Conversely, two points in the same summand are joined by an arc there, and two points in opposite summands are joined by concatenating an arc to the glued point with an arc from it.
+For the forward direction, an injective path in $X \vee Y$ between two points of $X$ cannot enter the open set $Y \setminus \{y_0\}$ without returning twice to the glued point, so it stays inside $X$. Conversely, two points in the same summand are joined by an injective path there, and two points in opposite summands are joined by concatenating an injective path to the glued point with an injective path from it.

@@ -416,7 +416,7 @@ theorem perfectlyNormalSpace_prod_iff_of_indiscreteTopology_left
     perfectlyNormalSpace_prod_iff_of_indiscreteTopology
 
 /-- If `X` is locally path connected and `Y` is indiscrete of cardinality at least continuum, then
-`X × Y` is locally arc connected. -/
+`X × Y` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_prod_indiscrete_of_not_small
     [LocallyPathConnectedSpace X] [IndiscreteTopology Y]
     (hY : ¬CardinalityLessThanContinuum Y) :
@@ -472,7 +472,7 @@ theorem locallyInjectivelyPathConnectedSpace_prod_indiscrete_of_not_small
   exact (Homeomorph.injectivelyPathConnectedSpace_iff e).1 hAC
 
 /-- If `X` is indiscrete of cardinality at least continuum and `Y` is locally path connected, then
-`X × Y` is locally arc connected. -/
+`X × Y` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_indiscrete_prod_of_not_small
     [IndiscreteTopology X] (hX : ¬CardinalityLessThanContinuum X)
     [LocallyPathConnectedSpace Y] :

@@ -54,7 +54,7 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace HewittCondensedRudinArc 
 theorem pathPreconnectedSpace : PathPreconnectedSpace HewittCondensedRudinArc :=
   inferInstance
 
-/-- `HewittCondensedRudinArc` is arc connected. -/
+/-- `HewittCondensedRudinArc` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittCondensedRudinArc :=
   HewittBaseCondensation.injectivelyPathConnectedSpace
 
@@ -62,7 +62,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittCond
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace HewittCondensedRudinArc :=
   HewittBaseCondensation.locallyPathConnectedSpace
 
-/-- `HewittCondensedRudinArc` is locally arc connected. -/
+/-- `HewittCondensedRudinArc` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     HewittCondensedRudinArc :=
   HewittBaseCondensation.locallyInjectivelyPathConnectedSpace

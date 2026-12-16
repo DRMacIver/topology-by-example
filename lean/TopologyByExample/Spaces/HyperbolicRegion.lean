@@ -74,7 +74,7 @@ def productHomeomorph : HyperbolicRegion ≃ₜ ({x : ℝ | x ≠ 0} × Ici (1 :
           rw [mul_div_cancel₀ _ p.1.property]
           exact p.2.property)
 
-/-- The region has locally arc-connected neighbourhoods. -/
+/-- The region has locally injectively path connected neighbourhoods. -/
 instance : LocallyInjectivelyPathConnectedSpace HyperbolicRegion := by
   let : LocallyInjectivelyPathConnectedSpace ℝ
       := locallyInjectivelyPathConnectedSpace_of_normedSpace

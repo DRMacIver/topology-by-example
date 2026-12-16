@@ -37,7 +37,7 @@ theorem not_discreteTopology : ¬ DiscreteTopology Space := by
   exact IndiscretePair.not_t0Space
     (isEmbedding_prodMkRight (WithTopology.toTopology ⊥ (0 : ℝ))).t0Space
 
-/-- The doubled discrete real line is not locally arc connected. -/
+/-- The doubled discrete real line is not locally injectively path connected. -/
 theorem not_locallyInjectivelyPathConnectedSpace : ¬ LocallyInjectivelyPathConnectedSpace Space :=
   (not_injectivelyPathConnected_and_not_locally_of_countable_ranges
     countable_path_range not_discreteTopology).2

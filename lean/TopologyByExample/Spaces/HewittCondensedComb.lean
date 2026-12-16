@@ -54,7 +54,7 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace HewittCondensedComb :=
 theorem pathPreconnectedSpace : PathPreconnectedSpace HewittCondensedComb :=
   inferInstance
 
-/-- `HewittCondensedComb` is arc connected. -/
+/-- `HewittCondensedComb` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittCondensedComb :=
   HewittBaseCondensation.injectivelyPathConnectedSpace
 

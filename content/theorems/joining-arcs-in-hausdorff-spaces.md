@@ -28,5 +28,6 @@ $p|_{[0, a]}$ gives an arc from $x$ to $z$. Otherwise $a > 0$ and $b < 1$:
 define $r : I \to X$ by $r(t) = p(2 a t)$ for $0 \le t \le 1/2$ and
 $r(t) = q(b + (1 - b)(2 t - 1))$ for $1/2 \le t \le 1$. Since $p(a) = q(b)$,
 $r$ is continuous by the pasting lemma, joins $x$ to $z$, and is injective
-because $p$ and $q$ are injective and $p(s) \notin q(I)$ for all $s < a$.
-$\blacksquare$
+because $p$ and $q$ are injective and $p(s) \notin q(I)$ for all $s < a$. A
+continuous injection of $I$ into a Hausdorff space is an embedding, so $r$ is
+an arc. $\blacksquare$

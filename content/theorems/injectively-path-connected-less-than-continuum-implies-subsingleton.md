@@ -14,6 +14,6 @@ has [at most one point](../properties/subsingleton.md).
 
 ## Proof
 
-An arc between distinct points would give an injection of $[0,1]$ into the
+An injective path between distinct points would give an injection of $[0,1]$ into the
 space. Since $[0,1]$ has cardinality $\mathfrak c$, this contradicts the assumed
 cardinality bound. $\blacksquare$

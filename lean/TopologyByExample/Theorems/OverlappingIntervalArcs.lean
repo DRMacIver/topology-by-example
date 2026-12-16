@@ -39,7 +39,8 @@ theorem convex_image_of_isOpen {U : Set OverlappingInterval} (hU : IsOpen U) (hn
     exact ⟨scale t x, scale_mem hU hx t, by simp [t, smul_eq_mul]⟩
   exact (hstar.ordConnected hzero).convex
 
-/-- Every point in the overlapping interval has a basis of arc-connected open neighborhoods. -/
+/-- Every point in the overlapping interval has a basis of injectively path connected open
+neighborhoods. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     OverlappingInterval := by
   refine ⟨fun x U hU hx ↦ ⟨U, hU, hx, subset_rfl, ?_⟩⟩

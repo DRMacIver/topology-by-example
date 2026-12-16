@@ -78,7 +78,7 @@ theorem isOpen_singleton_extraPoint : IsOpen ({extraPoint} : Set Space) := by
   rw [h]
   exact (isOpen_univ.prod isOpen_singleton_true).preimage continuous_subtypeVal
 
-/-- `Space` is not arc connected. -/
+/-- `Space` is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace : ¬ InjectivelyPathConnectedSpace Space := by
   intro h
   obtain ⟨p, hp⟩ := h.exists_injective_path (realPoint 1) extraPoint (by

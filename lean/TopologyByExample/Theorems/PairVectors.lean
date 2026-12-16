@@ -125,8 +125,8 @@ theorem locallyContractible_of_vector [h : RealVectorTopologySpace X] :
   exact (e.isEmbedding.homeomorphImage V).contractibleSpace_iff.mp
     (hb.starConvex.contractibleSpace ⟨0, hv⟩)
 
-/-- Open balanced neighbourhoods and their translates are arc connected. -/
-theorem locallyArcConnected_of_vector [h : RealVectorTopologySpace X] :
+/-- Open balanced neighbourhoods and their translates are injectively path connected. -/
+theorem locallyInjectivelyPathConnected_of_vector [h : RealVectorTopologySpace X] :
     LocallyInjectivelyPathConnectedSpace X := by
   obtain ⟨g, m, ht, hs⟩ := h.out
   refine ⟨fun x U hU hx ↦ ?_⟩

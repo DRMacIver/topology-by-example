@@ -125,7 +125,7 @@ private theorem arcJoined_of_le {p q : ℚ} {n : ℕ} (x y : basicSet p q n)
     (congrArg (fun z : basicSet p q n ↦ toReal z.val) he)
   exact (h.map ((continuous_ofReal.comp continuous_subtypeVal).subtype_mk _) hi) hne
 
-/-- The compact complement topology on the real line is locally arc connected. -/
+/-- The compact complement topology on the real line is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     CompactComplement := by
   refine ⟨fun x U hU hx ↦ ?_⟩

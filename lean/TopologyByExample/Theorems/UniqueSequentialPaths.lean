@@ -81,7 +81,7 @@ theorem path_contains_injective_of_uniqueSequentialLimitsSpace {x y : X} (p : Pa
   obtain ⟨s, hs⟩ := hrange (mem_range_self t)
   exact ⟨s, congrArg g hs⟩
 
-/-- A path-preconnected space with unique sequential limits is arc connected. -/
+/-- A path-preconnected space with unique sequential limits is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace [PathPreconnectedSpace X] :
     InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y hxy ↦ ?_⟩
@@ -89,7 +89,8 @@ theorem injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace [PathPrecon
   obtain ⟨r, hr, _⟩ := path_contains_injective_of_uniqueSequentialLimitsSpace p hxy
   exact ⟨r, hr⟩
 
-/-- A locally path-connected space with unique sequential limits is locally arc connected. -/
+/-- A locally path-connected space with unique sequential limits is locally injectively path
+connected. -/
 theorem locallyInjectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace
     [LocallyPathConnectedSpace X] :
     LocallyInjectivelyPathConnectedSpace X := by
