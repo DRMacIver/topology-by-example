@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MarkedBalogh
-public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 import all TopologyByExample.Spaces.MarkedBalogh
+public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 
 /-!
 # Point-countable neighbourhood assignments and the D-property

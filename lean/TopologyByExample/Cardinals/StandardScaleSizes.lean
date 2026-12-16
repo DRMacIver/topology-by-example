@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Cardinals.StandardDominatingOne
 public import TopologyByExample.Spaces.ScaleDcpo
-public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 import all TopologyByExample.Spaces.ScaleDcpo
+public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.EuclideanCharts
+import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.GridProperties
-import all TopologyByExample.Theorems.EuclideanCharts
 import TopologyByExample.Theorems.PathToArc
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 

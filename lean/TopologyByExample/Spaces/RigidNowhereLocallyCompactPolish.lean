@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Theorems.PolishSpacesProperties
-import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Theorems.PolishSpacesOperators
 import Mathlib.Topology.Separation.Connected
 import Mathlib.Topology.Separation.GDelta

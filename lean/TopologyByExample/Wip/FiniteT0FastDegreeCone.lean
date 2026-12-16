@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertValues
+public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
 
 /-!
 # Homology after attaching along a double cover of a circle

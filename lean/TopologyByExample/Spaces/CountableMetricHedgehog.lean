@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import TopologyByExample.Theorems.PolishSpacesProperties
-import Mathlib.Analysis.Normed.Lp.lpSpace
 import Mathlib.Topology.MetricSpace.Polish
 
 /-!

@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PiOrdered
-public import TopologyByExample.Theorems.CompleteProperties
 import all TopologyByExample.Theorems.PiOrdered
+public import TopologyByExample.Theorems.CompleteProperties
 import all TopologyByExample.Theorems.PolishSpacesOrderDim
 
 /-!

@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ProximalCovers
+import all TopologyByExample.Theorems.ProximalCovers
 public import TopologyByExample.Theorems.Collectionwise
 import Mathlib.Topology.ShrinkingLemma
-import all TopologyByExample.Theorems.ProximalCovers
 
 /-!
 # Proximal spaces are strongly collectionwise normal

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Wip.FiniteT0ConcreteCylinder
 public import TopologyByExample.Wip.FiniteT0FastPuncturedAcyclic
-public import TopologyByExample.Wip.FiniteT0FastFixedRows
-public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionFinite
+public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart02
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 import TopologyByExample.Slices.FiniteT0.DimensionRules
 import TopologyByExample.Slices.FiniteT0.VanKampenCover
 import TopologyByExample.Crosswalk.AssertDecl

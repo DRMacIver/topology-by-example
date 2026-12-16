@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Spaces.KannanPorts
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CozeroComplements
+import all TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.SeparationMore
 import all TopologyByExample.Spaces.KannanUltrafilters
-import all TopologyByExample.Theorems.CozeroComplements
 
 /-!
 # Countably many continuous self-maps and disconnected quasicomponents

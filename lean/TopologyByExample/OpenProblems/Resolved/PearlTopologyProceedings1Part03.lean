@@ -27,7 +27,6 @@ public import TopologyByExample.Theorems.Consolidated.TbeOp0219
 import TopologyByExample.Theorems.PseudocompactCovers
 import TopologyByExample.Theorems.RankedCuts
 import all TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings2
-import TopologyByExample.OpenProblems.Resolved.Helpers.KelleySpiral
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings1Part03`

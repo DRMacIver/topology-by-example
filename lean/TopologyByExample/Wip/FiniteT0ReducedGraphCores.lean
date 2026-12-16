@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullPi1CertBridge
-public import TopologyByExample.Wip.FiniteT0FullAsphericalCertGraph
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertValues
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
+public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
 
 /-!
 # Homotopy data of connected graph cores

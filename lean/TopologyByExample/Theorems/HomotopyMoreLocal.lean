@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.HomotopyMoreLong
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
+import all TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Spaces.AlexandroffPlank
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.RealsCocountablePoint
@@ -14,7 +15,6 @@ public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.SimpleProducts
-import all TopologyByExample.Theorems.PolishSpacesAtlasV3
 import all TopologyByExample.Theorems.LocalHomotopy
 import Mathlib.Topology.Subpath
 /-!

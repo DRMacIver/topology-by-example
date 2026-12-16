@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PointGames
-public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 import all TopologyByExample.Theorems.PointGames
+public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 import all TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 import Mathlib.Analysis.Real.Cardinality
 

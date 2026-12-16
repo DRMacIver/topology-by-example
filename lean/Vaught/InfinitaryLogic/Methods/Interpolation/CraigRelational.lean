@@ -11,7 +11,6 @@ public import InfinitaryLogic.Methods.Interpolation.RootGate
 public import InfinitaryLogic.Methods.Interpolation.BaseOccurrenceProjections
 public import InfinitaryLogic.Methods.ConstantSupport
 public import InfinitaryLogic.Methods.LanguageMapOccurrence
-public import InfinitaryLogic.Methods.Interpolation.RootGate
 public import InfinitaryLogic.Methods.SchemaCompletion
 
 /-!

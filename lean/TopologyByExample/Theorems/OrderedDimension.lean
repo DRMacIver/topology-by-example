@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
-public import TopologyByExample.Theorems.PolishSpacesProperties
 import all TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
+public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # A two-colouring of a linear order

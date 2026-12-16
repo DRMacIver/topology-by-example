@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0ReductionQuillenCertificates
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart04
 public import TopologyByExample.Slices.FiniteT0.Maps
 public import Mathlib.Data.Fintype.Sum
 import TopologyByExample.Slices.FiniteT0.Stong

@@ -15,10 +15,10 @@ public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Basic
 public import TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
-public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
-public import TopologyByExample.Spaces.IntegerBroom
 import all TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
+public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 import all TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
+public import TopologyByExample.Spaces.IntegerBroom
 
 /-!
 # Noetherian spaces and subspaces

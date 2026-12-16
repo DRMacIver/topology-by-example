@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CozeroComplements
+import all TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.Networks
-import all TopologyByExample.Theorems.CozeroComplements
 
 /-!
 # Finite words in a space with two functionally inseparable points

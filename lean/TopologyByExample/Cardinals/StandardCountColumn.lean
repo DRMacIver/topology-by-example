@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Cardinals.StandardCountArens
 public import TopologyByExample.Spaces.ColumnLimitGrid
-public import TopologyByExample.Cardinals.StandardSequentialFan
 import all TopologyByExample.Spaces.ColumnLimitGrid
+public import TopologyByExample.Cardinals.StandardSequentialFan
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CWAspherical
-public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.CWAspherical
+public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 
 /-!

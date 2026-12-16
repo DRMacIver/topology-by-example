@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullPi1CertIcosahedral
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertFastIcosahedral
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
+public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
 public import TopologyByExample.Slices.FiniteT0.McCord
 public import TopologyByExample.Slices.FiniteT0.McCordLift
 

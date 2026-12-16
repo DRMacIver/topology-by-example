@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
-public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
-public import TopologyByExample.Theorems.DomainTheoryProperties
 import all TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
+public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 import all TopologyByExample.Spaces.WilanskyUltrafilterSpace
+public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!
 # Separation and compactness for the marker and Wilansky examples

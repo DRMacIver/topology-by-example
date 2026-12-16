@@ -37,7 +37,6 @@ import TopologyByExample.Theorems.StoneCechRemainderCopies
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.GroupTheory.SemidirectProduct
-import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
 import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
 import TopologyByExample.Theorems.Consolidated.General
 import TopologyByExample.Theorems.Consolidated.GeneralPart02

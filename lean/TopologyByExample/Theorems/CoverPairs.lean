@@ -7,9 +7,9 @@ module
 
 import all TopologyByExample.ForbiddenTriples.Games
 public import TopologyByExample.Theorems.CoverGames
+import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.DomainTheoryProperties
-import all TopologyByExample.Theorems.CoverGames
 public import Mathlib.Topology.Compactness.CompactlyCoherentSpace
 
 /-!

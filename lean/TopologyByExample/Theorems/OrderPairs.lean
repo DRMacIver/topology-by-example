@@ -9,8 +9,8 @@ public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.SeparationMore
 import all TopologyByExample.Theorems.CompactHausdorffCore
+public import TopologyByExample.Theorems.SeparationMore
 
 /-!
 # Convex neighbourhoods and radial convergence

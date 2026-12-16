@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.StationaryGraphQuotients
+import all TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import Mathlib.SetTheory.Cardinal.Cofinality.Basic
-import all TopologyByExample.Spaces.StationaryGraphQuotients
 import all TopologyByExample.Theorems.StationaryOrdinal
 
 /-!

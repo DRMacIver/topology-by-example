@@ -12,7 +12,6 @@ import TopologyByExample.Spaces.NovakSquare
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Topology.NoetherianSpace
 
 /-!
 # TBE-OP-4939: a countably compact T₁ space whose square fails countable metacompactness

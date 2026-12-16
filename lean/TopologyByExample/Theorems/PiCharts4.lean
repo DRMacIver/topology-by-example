@@ -6,13 +6,13 @@ Authors: David R. MacIver
 module
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-
 public import TopologyByExample.Theorems.PiCharts
+import all TopologyByExample.Theorems.PiCharts
 public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CutPoints
 public import Mathlib.Analysis.Normed.Module.Connected
 import all TopologyByExample.Theorems.EuclideanCharts
-import all TopologyByExample.Theorems.PiCharts
+
 
 /-!
 # Dimension, cut points and homogeneity of locally Euclidean spaces

@@ -8,7 +8,6 @@ module
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.ConnectednessExtremes
-import Mathlib.Topology.Order.UpperLowerSetTopology
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 
 /-!

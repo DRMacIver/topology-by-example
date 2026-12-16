@@ -8,9 +8,9 @@ module
 public import Mathlib.Topology.CWComplex.Classical.Subcomplex
 public import Mathlib.Topology.GDelta.Basic
 public import TopologyByExample.Spaces.RealDirectSum
+import all TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.CWComplexOfClosed
-import all TopologyByExample.Spaces.RealDirectSum
 
 /-!
 # The wedge of two copies of `ℝ^∞`

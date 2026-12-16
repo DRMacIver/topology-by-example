@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Spaces.OmegaOneOmegaTwoPSpace
 public import TopologyByExample.Spaces.FiniteSupportScott
+import all TopologyByExample.Spaces.FiniteSupportScott
 public import TopologyByExample.Theorems.RadialMore
 import all TopologyByExample.Theorems.RadialMore
-import all TopologyByExample.Spaces.FiniteSupportScott
 
 /-!
 # Pseudoradiality tests on two spaces with exceptional points

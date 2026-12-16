@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0ReducedFinitePiCores
-public import TopologyByExample.Wip.FiniteT0ReducedFreeObstruction
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart02
 
 /-!
 # Homology obstructions to asphericity

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullFixedPoint
+public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart01
 public import TopologyByExample.Slices.FiniteT0.DismantleCode
 
 /-!

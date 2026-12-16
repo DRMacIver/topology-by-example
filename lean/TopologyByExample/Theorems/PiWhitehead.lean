@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CWWhiteheadContractible
-public import TopologyByExample.Theorems.PiHomotopy
 import all TopologyByExample.Theorems.CWWhiteheadContractible
+public import TopologyByExample.Theorems.PiHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 
 /-!

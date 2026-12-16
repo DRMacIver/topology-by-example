@@ -22,6 +22,7 @@ import TopologyByExample.Operators.WedgeBlowUpCovering
 import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
+import all TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
 import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
@@ -47,7 +48,6 @@ public import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.UniformConeCompact
 import all TopologyByExample.OpenProblems.Resolved.MultiCataloguePart11
-import all TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
 import all TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 import all TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 import all TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
@@ -56,8 +56,6 @@ import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 import TopologyByExample.Spaces.ConcentricCircles
 import TopologyByExample.Spaces.DoubleArrow
 import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-import TopologyByExample.Theorems.CompactHausdorffTransfers
 import TopologyByExample.Theorems.Consolidated.Sweep29
 import TopologyByExample.Theorems.Katetov
 

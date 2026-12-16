@@ -10,13 +10,13 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.PairLoops
-public import TopologyByExample.Theorems.LinesWithOrigins
 import all TopologyByExample.Theorems.PairLoops
+public import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.ForbiddenTriples.LocalSpheres
 public import TopologyByExample.Theorems.DispersionHomotopy
+import all TopologyByExample.Theorems.DispersionHomotopy
 public import TopologyByExample.Theorems.CutPointExamples
 import all TopologyByExample.Theorems.CutPointExamples
-import all TopologyByExample.Theorems.DispersionHomotopy
 public import TopologyByExample.Theorems.PathlessDegreeZero
 
 /-!

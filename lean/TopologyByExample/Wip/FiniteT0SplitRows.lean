@@ -6,16 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.MapSearchCode
-
 public import TopologyByExample.Wip.FiniteT0SeifertProfile
 public import TopologyByExample.Wip.FiniteT0SmallOrders.Split82
 public import TopologyByExample.Wip.FiniteT0SmallFibres
-public import TopologyByExample.Wip.FiniteT0CompactPart1
-public import TopologyByExample.Wip.FiniteT0FastPerm
-public import TopologyByExample.Wip.FiniteT0FastPairs
-public import TopologyByExample.Wip.FiniteT0FastPieces
-
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart06
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 import TopologyByExample.Crosswalk.AssertDecl
+
+
 
 /-!
 # Fixed points on the split Seifert order

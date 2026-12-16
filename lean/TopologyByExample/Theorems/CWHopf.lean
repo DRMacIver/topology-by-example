@@ -8,12 +8,12 @@ module
 public import TopologyByExample.Theorems.CWHopfCap
 public import TopologyByExample.Theorems.CWHopfDetect
 public import TopologyByExample.Theorems.CWHopfEuler
-
 import Mathlib.Algebra.Field.ZMod
 public import TopologyByExample.Theorems.CWCoverEulerMod
 public import TopologyByExample.Theorems.CWCoverEulerHSpace
-public import TopologyByExample.Wip.HurewiczAcyclicProof
+public import TopologyByExample.Theorems.AlgebraicTopology.Hurewicz
 public import TopologyByExample.Theorems.CWAspherical
+
 
 /-!
 # The Euler characteristic of a compact connected H-space

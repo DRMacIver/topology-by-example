@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Spaces.KannanPropagation
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CoverGames
+import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PolishSpacesProperties
-import all TopologyByExample.Theorems.CoverGames
 import Mathlib.Topology.Piecewise
 
 /-!

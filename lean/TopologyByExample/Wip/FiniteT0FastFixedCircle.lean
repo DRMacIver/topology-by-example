@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FastFixedRows
-public import TopologyByExample.Wip.FiniteT0FullFPPModelsCircle
+public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart02
+public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart01
 import TopologyByExample.Wip.FiniteT0ReducedWeakPoint
-import TopologyByExample.Wip.FiniteT0FullHomologyCertExamples
-import TopologyByExample.Wip.FiniteT0FullHomologyCertValues
-import TopologyByExample.Wip.FiniteT0FullPi1CertCircle
-import TopologyByExample.Wip.FiniteT0FullAsphericalCertGraph
+import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
+import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
+import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

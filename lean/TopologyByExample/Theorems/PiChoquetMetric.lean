@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PointGames
-public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 import all TopologyByExample.Theorems.PointGames
+public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 import all TopologyByExample.Theorems.CompleteProperties
 import Mathlib.Topology.ShrinkingLemma
 

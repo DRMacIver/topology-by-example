@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.AlphaProperties
+import all TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.PSpaces
@@ -15,7 +16,6 @@ public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CozeroComplements
 public import Mathlib.Topology.NoetherianSpace
-import all TopologyByExample.Theorems.AlphaProperties
 
 /-!
 # Sequence selection on ordered spaces and extensions

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullHomologyRBridge
-public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionVanishing
+public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

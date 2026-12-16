@@ -10,13 +10,13 @@ public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.EuclideanCharts
+import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.OrderExtra
-import all TopologyByExample.Theorems.EuclideanCharts
 
 /-!
 # Values on recorded spaces, parcel V3: closed extensions

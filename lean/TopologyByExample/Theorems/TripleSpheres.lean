@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.CWComplexProperties
 import all TopologyByExample.Theorems.LocalHomotopy
+public import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Spaces.CWManifoldLandmarks
 import TopologyByExample.Theorems.BinaryCW
 import TopologyByExample.Theorems.CWAspherical

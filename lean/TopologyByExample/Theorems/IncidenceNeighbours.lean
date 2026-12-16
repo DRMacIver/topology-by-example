@@ -6,8 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.UltrafilterIncidence
-public import TopologyByExample.Theorems.SquareGrid
 import all TopologyByExample.Spaces.UltrafilterIncidence
+public import TopologyByExample.Theorems.SquareGrid
 import all TopologyByExample.Spaces.NoncompactIncidence
 import all TopologyByExample.Spaces.IncidenceTopology
 

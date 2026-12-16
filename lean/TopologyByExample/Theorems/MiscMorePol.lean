@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Collectionwise
-
 import all TopologyByExample.Theorems.Collectionwise
+
 
 /-!
 # Perfect normality of Pol’s space

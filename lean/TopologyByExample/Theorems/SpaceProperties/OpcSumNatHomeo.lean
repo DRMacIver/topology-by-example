@@ -6,7 +6,6 @@ Authors: David R. MacIver, Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
 # TBE-OP-4940: compact-open inversion can fail on a disjoint sum

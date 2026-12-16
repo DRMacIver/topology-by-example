@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CoverGames
+import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.Developments
 public import TopologyByExample.Theorems.Door
@@ -13,7 +14,6 @@ public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SeparationMore
-import all TopologyByExample.Theorems.CoverGames
 import Mathlib.Topology.PartitionOfUnity
 
 /-!

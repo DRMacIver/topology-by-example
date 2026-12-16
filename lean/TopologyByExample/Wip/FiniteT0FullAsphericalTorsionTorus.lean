@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.Aspherical.ComponentHomology
 public import TopologyByExample.Slices.FiniteT0.Aspherical.TorusCover
-public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionMain
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 
 /-!
 # Aspherical finite spaces with abelian fundamental group

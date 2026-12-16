@@ -199,9 +199,9 @@ public import TopologyByExample.Theorems.UpperRayLinearOrder
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
-public import TopologyByExample.Wip.FiniteT0Acyclic84
-public import TopologyByExample.Wip.FiniteT0FastFixedAbelian
-public import TopologyByExample.Wip.FiniteT0FullFPPModelsCircle
+public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart03
+public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart02
+public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart01
 import all TopologyByExample.Theorems.CompactHausdorffBatch12GruenhageKoszmider
 import TopologyByExample.Theorems.CompleteLocallyConnected
 

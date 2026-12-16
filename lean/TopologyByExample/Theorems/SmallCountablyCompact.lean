@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.SetTheoryFoundation
+import all TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Disconnectedness
-import all TopologyByExample.Axioms.SetTheoryFoundation
 
 /-!
 # Countably compact spaces smaller than the tower number

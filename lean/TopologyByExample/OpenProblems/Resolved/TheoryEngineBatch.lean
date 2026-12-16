@@ -25,7 +25,8 @@ public import TopologyByExample.ForbiddenTriples.Separation
 public import TopologyByExample.ForbiddenTriples.SeparationSequences
 public import TopologyByExample.ForbiddenTriples.SeparationTransitive
 public import TopologyByExample.ForbiddenTriples.SeparationUniform
-public import TopologyByExample
+public import TopologyByExample.Spaces.IntervalFan
+public import TopologyByExample.Spaces.MarkedKernel
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03

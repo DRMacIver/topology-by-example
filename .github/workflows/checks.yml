@@ -80,6 +80,9 @@ jobs:
         env:
           TBX_SITE_JOBS: "1"
 
+      - name: Check no non-Wip imports of Wip
+        run: uv run tools/check_no_wip_imports.py
+
       - name: Check that tests leave Lean sources unchanged
         run: |
           git diff --exit-code -- '*.lean'

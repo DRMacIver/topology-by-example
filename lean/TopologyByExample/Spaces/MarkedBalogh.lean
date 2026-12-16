@@ -6,12 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.BaloghDiagonal
+import all TopologyByExample.Theorems.BaloghDiagonal
 public import TopologyByExample.Spaces.BaloghLayers
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RealcompactFibres
 import TopologyByExample.Theorems.EngelkingIntegration
-import all TopologyByExample.Theorems.BaloghDiagonal
 
 /-!
 # A marked layered Dowker space

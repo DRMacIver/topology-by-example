@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CantorBendixsonRank
+import all TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.GeneralTopologyDefinitions
@@ -13,7 +14,6 @@ public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
 public import TopologyByExample.Theorems.CountableExtent
 public import Mathlib.Topology.JacobsonSpace
-import all TopologyByExample.Theorems.CantorBendixsonRank
 
 /-!
 # Closed discrete kernels for neighbourhood assignments

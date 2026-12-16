@@ -11,8 +11,7 @@ public import TopologyByExample.Wip.FiniteT0FastBundleHomology
 public import TopologyByExample.Wip.FiniteT0SmallBundle
 public import TopologyByExample.Wip.FiniteT0FastPerfectModel
 public import TopologyByExample.Wip.FiniteT0FastAcyclicCollapse
-public import TopologyByExample.Wip.FiniteT0Concrete
-public import TopologyByExample.Wip.FiniteT0FastRigidSemi
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

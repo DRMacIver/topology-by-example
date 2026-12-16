@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.RigidStarTree
-public import TopologyByExample.Spaces.FewMapsLimits
-import Mathlib.Analysis.Normed.Module.Connected
 import all TopologyByExample.Theorems.RigidStarTree
-import all TopologyByExample.Spaces.LargeBlockTrees
+public import TopologyByExample.Spaces.FewMapsLimits
 import all TopologyByExample.Spaces.FewMapsLimits
+import Mathlib.Analysis.Normed.Module.Connected
+import all TopologyByExample.Spaces.LargeBlockTrees
 
 /-!
 # A uniquely homogeneous space failing cozero complementation

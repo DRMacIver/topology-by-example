@@ -8,11 +8,11 @@ module
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.LocalHomotopy
+import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.CoverGames
+import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.CompactTests
-import all TopologyByExample.Theorems.LocalHomotopy
-import all TopologyByExample.Theorems.CoverGames
 
 /-!
 # Generic points, focal points and testing by compact spaces

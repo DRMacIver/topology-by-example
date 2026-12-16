@@ -8,7 +8,6 @@ module
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
-import Mathlib.Topology.Order.UpperLowerSetTopology
 
 /-!
 # A homogeneous non-T₁ space with a compact-open topological homeomorphism group

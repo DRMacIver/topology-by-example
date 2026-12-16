@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BlockTrees
-public import TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Spaces.BlockTrees
+public import TopologyByExample.Theorems.AlphaProperties
 
 /-!
 # A uniquely homogeneous tree with convergent fans

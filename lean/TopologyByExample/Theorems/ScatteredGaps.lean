@@ -15,15 +15,15 @@ public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.NovakScattered
 public import TopologyByExample.Spaces.DeletedFortCube
 public import TopologyByExample.Spaces.OrdinalFan
+import all TopologyByExample.Spaces.OrdinalFan
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
-public import TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
-public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
-import all TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
-import all TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 import all TopologyByExample.Spaces.WilanskyUltrafilterSpace
-import all TopologyByExample.Spaces.OrdinalFan
+public import TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
+import all TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
+public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
+import all TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 
 /-!
 # Scattered spaces and obstructions to scatteredness

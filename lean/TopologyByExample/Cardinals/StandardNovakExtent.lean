@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Cardinals.Subspaces
 public import TopologyByExample.Spaces.NovakCofiniteExtension
-public import Mathlib.Topology.Maps.Proper.Basic
 import all TopologyByExample.Spaces.NovakCofiniteExtension
+public import Mathlib.Topology.Maps.Proper.Basic
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

@@ -10,11 +10,11 @@ public import Mathlib.Topology.Separation.Regular
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.LocalHomotopy
+import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.HomotopyMoreCross
 public import TopologyByExample.Spaces.Pseudocircle
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Slices.FiniteT0.DimensionGroup
-import all TopologyByExample.Theorems.LocalHomotopy
 
 /-!
 # The Babel cube

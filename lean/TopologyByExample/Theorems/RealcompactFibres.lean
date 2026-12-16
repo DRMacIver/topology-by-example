@@ -7,12 +7,12 @@ module
 
 public import TopologyByExample.Theorems.ParacompactRealcompactness
 public import TopologyByExample.Theorems.MetricRealcompactness
+import all TopologyByExample.Theorems.MetricRealcompactness
 public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.Collectionwise
-import all TopologyByExample.Theorems.MetricRealcompactness
 
 /-!
 # Hereditary realcompactness and countable fibres

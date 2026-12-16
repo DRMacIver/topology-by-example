@@ -7,14 +7,14 @@ module
 
 public import TopologyByExample.Theorems.RectangleIVT
 public import TopologyByExample.Theorems.LocalHomotopy
+import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
+import all TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.WheelWithoutHub
-import all TopologyByExample.Theorems.PolishSpacesAtlasV3
-import all TopologyByExample.Theorems.LocalHomotopy
 import Mathlib.Topology.UrysohnsLemma
 /-!
 # Detecting nontrivial paths by open covers

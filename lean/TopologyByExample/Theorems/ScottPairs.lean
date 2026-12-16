@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.AlphaProperties
+import all TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import all TopologyByExample.Theorems.DomainTheoryProperties
-import all TopologyByExample.Theorems.AlphaProperties
 
 /-!
 # Paths in Scott spaces and a power of the Sierpiński space

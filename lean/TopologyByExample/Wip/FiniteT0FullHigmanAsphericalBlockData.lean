@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.DismantleCode
-public import TopologyByExample.Wip.AsphericalUnionCircle
+public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
 public import TopologyByExample.Wip.AsphericalUnionCode
 public import TopologyByExample.Wip.FiniteT0FullAsphericalCertCovering
 public import TopologyByExample.Wip.GroupTheoryBSAsphericalAffine

@@ -184,9 +184,7 @@ public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
 import all TopologyByExample.OpenProblems.Resolved.MultiCataloguePart12
-import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Spaces.DoubleEndpointUS
-import TopologyByExample.Theorems.DomainTheoryCore
 import TopologyByExample.Theorems.UniqueSequentialPaths
 
 /-!

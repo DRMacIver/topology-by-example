@@ -561,7 +561,7 @@ MODELS = [
     Model("higman", "Higman",
           "the 97-point finite model of the presentation complex of Higman's group",
           {"op": "presentation", "name": "higman"}, "higmanPres",
-          ("TopologyByExample.Wip.FiniteT0FullHigmanPres",)),
+          ("TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01",)),
     Model("sphere", "Sphere", "the non-Hausdorff suspension of the four-point circle (a sphere)",
           {"op": "suspension", "of": "circle-4"}, "trivialPres"),
 ]
@@ -638,7 +638,7 @@ def main(argv: list[str] | None = None) -> int:
         md = Model(args.name, args.name[:1].upper() + args.name[1:], args.title, order,
                    auto_target(order))
         if md.target == "higmanPres":
-            md.imports = ("TopologyByExample.Wip.FiniteT0FullHigmanPres",)
+            md.imports = ("TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01",)
         c = certify(md, targets()[md.target])
         print(f"{len(c.order)} points, {c.pres.gens} generators, {len(c.pres.rels)} relators, "
               f"target {md.target}")

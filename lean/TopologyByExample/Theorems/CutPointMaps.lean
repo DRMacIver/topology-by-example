@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CutPointExamples
-public import TopologyByExample.Theorems.FewMapsConsequences
 import all TopologyByExample.Theorems.CutPointExamples
+public import TopologyByExample.Theorems.FewMapsConsequences
 import all TopologyByExample.Theorems.BiconnectedFiniteRemoval
 
 /-!

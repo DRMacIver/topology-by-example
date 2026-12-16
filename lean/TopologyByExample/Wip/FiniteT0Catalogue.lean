@@ -13,7 +13,7 @@ public import TopologyByExample.Wip.FiniteT0PairedOrders6
 public import TopologyByExample.Wip.FiniteT0FastHigman
 public import TopologyByExample.Wip.FiniteT0FullUpperBoundFinal
 public import TopologyByExample.Wip.FiniteT0CompactPart0
-public import TopologyByExample.Wip.FiniteT0CompactPart1
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart06
 public import TopologyByExample.Wip.FiniteT0CompactPart2
 public import TopologyByExample.Wip.FiniteT0CompactPart3
 public import TopologyByExample.Wip.FiniteT0CompactPart4
@@ -27,7 +27,7 @@ public import TopologyByExample.Wip.FiniteT0CompactPart11
 public import TopologyByExample.Wip.FiniteT0FastAttachmentRows
 public import TopologyByExample.Wip.FiniteT0FastBundleRows
 public import TopologyByExample.Wip.FiniteT0FastDoubleRows
-public import TopologyByExample.Wip.FiniteT0FastFixedAbelian
+public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart02
 public import TopologyByExample.Wip.FiniteT0FastFixedCircle
 public import TopologyByExample.Wip.FiniteT0FastFreeCross
 public import TopologyByExample.Wip.FiniteT0FastHigmanRows
@@ -41,11 +41,8 @@ public import TopologyByExample.Wip.FiniteT0FastLowDim0
 public import TopologyByExample.Wip.FiniteT0FastLowDim1
 public import TopologyByExample.Wip.FiniteT0FastLowDim2
 public import TopologyByExample.Wip.FiniteT0FastLowDim3
-public import TopologyByExample.Wip.FiniteT0FastPacked
-public import TopologyByExample.Wip.FiniteT0FastFixedRows
-public import TopologyByExample.Wip.FiniteT0FastTwins
-public import TopologyByExample.Wip.FiniteT0FastSphereRows
-public import TopologyByExample.Wip.FiniteT0FastRigidSemi
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart07
 public import TopologyByExample.Wip.FiniteT0FastKlein
 public import TopologyByExample.Wip.FiniteT0FastMarkedWedge
 public import TopologyByExample.Wip.FiniteT0FastMarkedPair
@@ -65,7 +62,6 @@ public import TopologyByExample.Wip.FiniteT0SeifertRows
 public import TopologyByExample.Wip.FiniteT0JoinedRow
 public import TopologyByExample.Wip.FiniteT0SplitRows
 public import TopologyByExample.Wip.FiniteT0SplitWedges
-public import TopologyByExample.Wip.FiniteT0FastFence
 public import TopologyByExample.Wip.FiniteT0FastFan
 public import TopologyByExample.Wip.FiniteT0SparseProduct
 import TopologyByExample.Crosswalk.AssertDecl

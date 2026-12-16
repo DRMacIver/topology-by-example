@@ -11,8 +11,8 @@ public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.PolishSpacesOrderDim
-public import Mathlib.Order.PiLex
 import all TopologyByExample.Theorems.PolishSpacesOrderDim
+public import Mathlib.Order.PiLex
 
 /-!
 # Ultrametric spaces, orders and discrete kernels

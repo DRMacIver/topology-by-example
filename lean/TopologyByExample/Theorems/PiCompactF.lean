@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CozeroComplements
+import all TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.PolishSpacesProperties
-import all TopologyByExample.Theorems.CozeroComplements
 import TopologyByExample.Theorems.WeakPPoints
 import TopologyByExample.Theorems.StoneCechClosedCopies
 import TopologyByExample.Theorems.UltrafilterCardinalities

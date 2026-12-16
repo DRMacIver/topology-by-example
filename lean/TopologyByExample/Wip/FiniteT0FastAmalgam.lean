@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastGlueFunctor
-public import TopologyByExample.Wip.FiniteT0ReductionAsphericalGluing
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart07
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

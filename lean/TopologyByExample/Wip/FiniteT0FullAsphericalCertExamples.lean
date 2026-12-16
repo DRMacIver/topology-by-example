@@ -9,8 +9,7 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Slices.FiniteT0.Code
 public import TopologyByExample.Wip.FiniteT0FullAsphericalCertRetract
 public import TopologyByExample.Wip.FiniteT0FullAsphericalCertCovering
-public import TopologyByExample.Wip.FiniteT0FullAsphericalCertGraph
-public import TopologyByExample.Wip.FiniteT0FullAsphericalCertProduct
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 
 /-!
 # Examples of the asphericity certificates

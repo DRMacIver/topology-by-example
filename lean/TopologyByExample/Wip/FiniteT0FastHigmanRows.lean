@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0Concrete
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 public import TopologyByExample.Wip.FiniteT0FastHigmanSphere
-public import TopologyByExample.Wip.FiniteT0FastTwins
 public import TopologyByExample.Slices.FiniteT0.UpperBoundHomotopy
 public import TopologyByExample.Slices.FiniteT0.DimensionRules
 public import TopologyByExample.Slices.FiniteT0.VanKampenCover

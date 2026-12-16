@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PointGames
+import all TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.DowkerInterval
 import Mathlib.Topology.Metrizable.Uniformity
 import Mathlib.Topology.EMetricSpace.Paracompact
-import all TopologyByExample.Theorems.PointGames
 
 /-!
 # Collectionwise normality and countable paracompactness of proximal spaces

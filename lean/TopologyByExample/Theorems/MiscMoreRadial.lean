@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+import all TopologyByExample.Spaces.CWManifoldLandmarks
 public import Mathlib.Topology.Order.AtTopBotIxx
 
-import all TopologyByExample.Spaces.CWManifoldLandmarks
 
 /-!
 # A one-dimensional CW structure on the radial interval

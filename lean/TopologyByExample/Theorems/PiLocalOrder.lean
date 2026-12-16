@@ -9,12 +9,12 @@ public import TopologyByExample.Theorems.PiOrdered
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocallyConnectedOrder
 public import TopologyByExample.Theorems.LocalHomotopy
+import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.HomotopyMoreLong
 public import TopologyByExample.Theorems.EuclideanCharts
+import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.PolishSpacesCore
 import all TopologyByExample.Theorems.AlphaProperties
-import all TopologyByExample.Theorems.LocalHomotopy
-import all TopologyByExample.Theorems.EuclideanCharts
 
 /-!
 # Local properties of ordered spaces

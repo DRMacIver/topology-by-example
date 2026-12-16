@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Spaces.DomainTheorySpaces
-public import TopologyByExample.Spaces.NoetherianMAD
 import all TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Spaces.NoetherianMAD
 import all TopologyByExample.Spaces.NoetherianMAD
 import TopologyByExample.Crosswalk.AssertDecl
 

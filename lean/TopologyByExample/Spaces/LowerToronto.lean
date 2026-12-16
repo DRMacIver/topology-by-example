@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.CoherentTotallyDisconnected
 import all TopologyByExample.Theorems.CozeroComplements
+public import TopologyByExample.Theorems.CoherentTotallyDisconnected
 
 /-!
 # A Toronto topology on the countable ordinals

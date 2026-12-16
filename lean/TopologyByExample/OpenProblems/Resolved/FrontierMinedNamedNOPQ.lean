@@ -20,8 +20,8 @@ public import TopologyByExample.Theorems.PolishSpacesCompactDim
 public import TopologyByExample.Theorems.PolishSpacesDimDecomp
 public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
 public import TopologyByExample.Theorems.PolishSpacesPseudoArc
-public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
 import all TopologyByExample.Theorems.PolishSpacesPseudoArc
+public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedNOPQ`

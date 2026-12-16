@@ -4,10 +4,6 @@ import TopologyByExample.Spaces.CuratedPruningPass3Spaces
 import TopologyByExample.Theorems.CuratedPruningPass1
 import TopologyByExample.Theorems.CuratedPruningPass2
 import TopologyByExample.Theorems.CuratedPruningPass3
-import TopologyByExample.Spaces.CuratedPruningPass3Spaces
-import TopologyByExample.Theorems.CuratedPruningPass1
-import TopologyByExample.Theorems.CuratedPruningPass2
-import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.Independence.BinarySouslinTree
@@ -2899,3 +2895,20 @@ public import TopologyByExample.Theorems.YokoyamaDeGrootDual
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSetExtension
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart01
+public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart02
+public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart01
+public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
+public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart03
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart02
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart04
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart05
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart06
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart07
+public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
+public import TopologyByExample.Theorems.AlgebraicTopology.Hurewicz
+public import TopologyByExample.Theorems.AlgebraicTopology.KanHomotopy

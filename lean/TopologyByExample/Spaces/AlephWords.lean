@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.BlockWords
-public import TopologyByExample.Spaces.IncidenceChain
 import all TopologyByExample.Theorems.BlockWords
+public import TopologyByExample.Spaces.IncidenceChain
 import all TopologyByExample.Spaces.IncidenceChain
 
 /-!

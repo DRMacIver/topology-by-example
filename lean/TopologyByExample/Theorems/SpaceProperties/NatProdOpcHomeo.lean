@@ -6,7 +6,6 @@ Authors: David R. MacIver, Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroupCore
 import Mathlib.Topology.Compactification.OnePoint.Basic
 
 /-!

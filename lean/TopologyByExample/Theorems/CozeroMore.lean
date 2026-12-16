@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CozeroComplements
+import all TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.Telophase
@@ -26,7 +27,6 @@ public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Topology.Order.Separable
-import all TopologyByExample.Theorems.CozeroComplements
 
 /-!
 # Cozero complementation in examples

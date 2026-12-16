@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.AlphaProperties
+import all TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.RadialMore
-import all TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.RadialMore
 
 /-!

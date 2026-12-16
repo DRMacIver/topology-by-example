@@ -11,13 +11,13 @@ public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.BrownMonotoneExtension
 public import TopologyByExample.Theorems.EuclideanCharts
+import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.LocalHomotopy
+import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.CutPoints
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
-import all TopologyByExample.Theorems.EuclideanCharts
-import all TopologyByExample.Theorems.LocalHomotopy
 
 /-!
 # Open planar stages of Good's Dowker manifold

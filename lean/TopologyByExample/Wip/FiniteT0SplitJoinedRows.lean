@@ -6,16 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.MapSearchCode
-
-public import TopologyByExample.Wip.FiniteT0FastPerm
-public import TopologyByExample.Wip.FiniteT0FastPairs
-public import TopologyByExample.Wip.FiniteT0FastPieces
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 public import TopologyByExample.Wip.FiniteT0SmallJoined
 public import TopologyByExample.Wip.FiniteT0SmallOrders.Split156
 public import TopologyByExample.Wip.FiniteT0SmallSupport
 public import TopologyByExample.Wip.FiniteT0SplitRows
-
 import TopologyByExample.Crosswalk.AssertDecl
+
+
 
 /-!
 # Fixed points on the split double cylinder

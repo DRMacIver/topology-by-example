@@ -16,6 +16,7 @@ public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
 import TopologyByExample.Spaces.RealLayeredSpace
 public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
+import all TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 public import TopologyByExample.Spaces.UltrafilterCantorCube
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.Composants
@@ -26,7 +27,6 @@ public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesKeller
 public import TopologyByExample.Theorems.PolishSpacesPseudoArc
-import all TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedHomeomorphisms`

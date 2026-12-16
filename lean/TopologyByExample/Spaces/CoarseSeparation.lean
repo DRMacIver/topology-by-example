@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
-public import TopologyByExample.Spaces.NovakCofiniteExtension
 import all TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
+public import TopologyByExample.Spaces.NovakCofiniteExtension
 import all TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Rigid
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic

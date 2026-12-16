@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertValues
+public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
 
 /-!
 # Homology of a mapping cone on the Klein bottle

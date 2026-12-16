@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullPi1CertBridge
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 
 /-!
 # The fundamental group of the product of two four-point circles (a torus)

@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ColumnLimitGrid
-public import TopologyByExample.Theorems.Disconnectedness
 import all TopologyByExample.Spaces.ColumnLimitGrid
+public import TopologyByExample.Theorems.Disconnectedness
 
 /-!
 # Scatteredness and local character of the column-limit grid

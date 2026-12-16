@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.SmallClasses
 import all TopologyByExample.Theorems.CoverGames
+public import TopologyByExample.Theorems.SmallClasses
 import Mathlib.Topology.DiscreteSubset
 
 /-!

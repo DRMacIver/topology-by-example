@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.LuzinSets
 import all TopologyByExample.Theorems.AlphaProperties
+public import TopologyByExample.Theorems.LuzinSets
 
 /-!
 # Convergence on a countable matrix under CH

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Spaces.ThreeColourGraph
 public import TopologyByExample.Theorems.FiniteCovers
-public import TopologyByExample.Theorems.Disconnectedness
 import all TopologyByExample.Theorems.FiniteCovers
+public import TopologyByExample.Theorems.Disconnectedness
 import all TopologyByExample.Theorems.LocalHomotopy
 
 /-!

@@ -18,10 +18,12 @@ public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.NovakCofiniteExtension
+import all TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NovakTightness
 public import TopologyByExample.Spaces.VanMillPolBaire.BaireStationary
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
+import all TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactHausdorffProperties
@@ -33,8 +35,6 @@ public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-import all TopologyByExample.Spaces.WilanskyUltrafilterSpace
-import all TopologyByExample.Spaces.NovakCofiniteExtension
 
 /-!
 # Main-property closures for seven transfer-counterexample base spaces

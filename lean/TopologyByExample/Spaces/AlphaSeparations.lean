@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.AlphaMatrices
+import all TopologyByExample.Spaces.AlphaMatrices
 import TopologyByExample.Theorems.InfiniteThinning
 import all TopologyByExample.Theorems.AlphaProperties
-import all TopologyByExample.Spaces.AlphaMatrices
 
 /-!
 # Four separations of the sequence amalgamation properties

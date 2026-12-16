@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UltraconnectedSupports
-public import TopologyByExample.Theorems.PolishSpacesProperties
 import all TopologyByExample.Spaces.UltraconnectedSupports
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SpecializationContractions
 import all TopologyByExample.Theorems.PairLoops
 import all TopologyByExample.Theorems.LocalHomotopy

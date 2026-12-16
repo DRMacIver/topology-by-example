@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Wip.FiniteT0FullGroupCertRep
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
 
 /-!
 # Torsion in presentations from the pending pool

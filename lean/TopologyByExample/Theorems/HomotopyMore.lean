@@ -15,9 +15,9 @@ public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.Helly
+import all TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialInterval
-import all TopologyByExample.Spaces.Helly
 
 /-!
 # Contractions in examples

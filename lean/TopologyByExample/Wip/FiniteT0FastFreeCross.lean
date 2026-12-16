@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastAcyclicProduct
-public import TopologyByExample.Wip.FiniteT0FastPairedWedge
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart07
 public import TopologyByExample.Wip.FiniteT0FastFreeSeam
 public import TopologyByExample.Wip.FiniteT0FastHigmanRows
-public import TopologyByExample.Wip.FiniteT0FastSphereRows
 
 /-!
 # An aspherical homology three-sphere with a free involution

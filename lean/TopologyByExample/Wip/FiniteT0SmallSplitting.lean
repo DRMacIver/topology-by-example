@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
-public import TopologyByExample.Wip.FiniteT0FullEdgePathTree
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

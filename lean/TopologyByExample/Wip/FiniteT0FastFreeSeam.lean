@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastHigmanCross
-public import TopologyByExample.Wip.FiniteT0FastCap
-public import TopologyByExample.Wip.FiniteT0ReductionQuillenCylinder
-public import TopologyByExample.Wip.FiniteT0FullPi1CertCircle
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 
 /-!
 # An open circle with a free involution in a model of the Higman square

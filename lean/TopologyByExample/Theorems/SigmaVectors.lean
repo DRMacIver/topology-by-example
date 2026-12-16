@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PointGames
+import all TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.DowkerTransfers
 import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
 import Mathlib.Topology.Algebra.Module.Basic
-import all TopologyByExample.Theorems.PointGames
 
 /-!
 # Countably supported vectors in a product of real lines

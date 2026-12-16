@@ -7,13 +7,13 @@ module
 
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.CoverGames
+import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.EuclideanCharts
+import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.PolishSpacesOperators
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
-import all TopologyByExample.Theorems.CoverGames
-import all TopologyByExample.Theorems.EuclideanCharts
 
 /-!
 # Dimension, selection and local coordinates

@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FewMapsLimits
+import all TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.CutPoints
 public import Mathlib.GroupTheory.FreeGroup.Reduce
 public import Mathlib.SetTheory.Cardinal.Free
-import all TopologyByExample.Spaces.FewMapsLimits
 
 /-!
 # Trees of hyperconnected blocks

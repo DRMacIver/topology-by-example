@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.IncidenceChain
-public import TopologyByExample.Theorems.PolishSpacesProperties
 import all TopologyByExample.Spaces.IncidenceChain
+public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # A clopen basis without finite covering dimension

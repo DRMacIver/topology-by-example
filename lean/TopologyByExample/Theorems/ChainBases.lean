@@ -11,9 +11,9 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.AlphaProperties
+import all TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
-import all TopologyByExample.Theorems.AlphaProperties
 
 /-!
 # Bases in chains and selection in Cantor spaces

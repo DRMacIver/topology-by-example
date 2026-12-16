@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CoverGames
+import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.ClosedRetracts
 import TopologyByExample.ForbiddenTriples.GamesCompact
-import all TopologyByExample.Theorems.CoverGames
 import Mathlib.Logic.Equiv.List
 
 /-!

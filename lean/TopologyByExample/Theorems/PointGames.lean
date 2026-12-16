@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.MetricSpace.Kuratowski
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import TopologyByExample.Theorems.AlphaProperties
+import all TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.Door
@@ -24,7 +25,6 @@ public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedRadius
-import all TopologyByExample.Theorems.AlphaProperties
 
 /-!
 # Point selection games

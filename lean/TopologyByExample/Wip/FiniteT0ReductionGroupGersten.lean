@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.GroupTheory.HNNExtension
-public import TopologyByExample.Wip.FiniteT0FullGroupCertRep
-public import TopologyByExample.Wip.GroupTheoryBaumslagSolitar
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
+public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
 import Mathlib.Tactic.Group
 
 /-!

@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.LocalOrder
+import all TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.OrderExtra
+import all TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.GolombSpace
@@ -14,8 +16,6 @@ public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedRadius
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import Mathlib.Data.Nat.Factorization.Basic
-import all TopologyByExample.Theorems.OrderExtra
-import all TopologyByExample.Theorems.LocalOrder
 
 /-!
 # Obstructions to metrizable and orderable neighbourhoods

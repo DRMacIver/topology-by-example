@@ -18,8 +18,8 @@ public import TopologyByExample.OpenProblems.Resolved.SelectionAndRealsPart02
 public import TopologyByExample.OpenProblems.SelectionAndReals
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.OrdinalCardinalities
 import all TopologyByExample.Theorems.CoverGames
+public import TopologyByExample.Theorems.OrdinalCardinalities
 import TopologyByExample.Theorems.SpecialLuzinProduct
 
 /-!

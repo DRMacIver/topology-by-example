@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.ArcJoining
 public import TopologyByExample.Theorems.EuclideanCharts
+import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.OrderCountablyMetacompact

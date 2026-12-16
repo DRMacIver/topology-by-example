@@ -5,7 +5,6 @@ Authors: David R. MacIver, Lucas Wiman, Deklan Webster
 -/
 module
 
-public import Mathlib
 public import Mathlib.Algebra.Order.Group.End
 public import Mathlib.Topology.Algebra.Semigroup
 public import Mathlib.Topology.Baire.CompleteMetrizable

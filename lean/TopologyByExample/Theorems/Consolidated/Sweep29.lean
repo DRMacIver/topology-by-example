@@ -20,6 +20,7 @@ public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
+import all TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.DisjointCubes
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
@@ -55,7 +56,6 @@ public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 public import TopologyByExample.Theorems.StrongTwoHomogeneity
 public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.WithTopology
-import all TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep29`

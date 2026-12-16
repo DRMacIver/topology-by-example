@@ -200,7 +200,7 @@ public import TopologyByExample.Theorems.UniformConeFixedPoint
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
-public import TopologyByExample.Wip.FiniteT0FullFPPModelsCircle
+public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart01
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard07`

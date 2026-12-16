@@ -6,12 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.MapSearchCode
-
 public import TopologyByExample.Wip.FiniteT0FullAsphericalCertExamples
 public import TopologyByExample.Wip.FiniteT0FullPi1CertKleinQuotient
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertValues
-public import TopologyByExample.Wip.FiniteT0FastPerm
-public import TopologyByExample.Wip.FiniteT0FastPairs
+public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
+
 
 /-!
 # Two semiregular spaces with the homotopy type of the Klein bottle model

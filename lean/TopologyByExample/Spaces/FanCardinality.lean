@@ -8,13 +8,13 @@ module
 public import TopologyByExample.Spaces.CoherentFan
 public import TopologyByExample.Spaces.CrossFan
 import all TopologyByExample.Spaces.CrossFan
+public import TopologyByExample.Spaces.MultiFan
 import all TopologyByExample.Spaces.MultiFan
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Spaces.InjectiveMADCompact
-public import TopologyByExample.Spaces.MultiFan
 public import TopologyByExample.Spaces.RankExtension
 
 /-!
