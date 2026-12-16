@@ -24,6 +24,33 @@ supercompact cardinal. The replay uses the same axiom records as the
 original restricted search. To omit that extra consistency hypothesis,
 return those 100 cases to the unresolved set.
 
+## Choosing examples to construct
+
+After replay, run
+`uv run python notes/sat-sampling/main-68/fully-normal/generators.py --steps`.
+The report treats each unresolved row as a hypothetical space. It looks
+for other rows obtainable by sums and closed-point wedges, using either
+another unresolved row or a witnessed row in this ledger. It checks all
+68 conclusions of each selected step using the catalogue's transfer
+rules. Every operand is nontrivial since all targets are nondiscrete.
+
+A direct target has no proposed recipe in this search. The conditional
+rows follow by taking the closure of those direct targets. The cyclic
+column counts anything still unreachable, including dependants of a
+cycle. The ranking greedily chooses a direct or unreached target giving
+the most additional rows after closure. For example, pass
+`biconnected '~has-dispersion-point'` to restrict the choice of targets
+while counting their effects on the whole ledger.
+
+These are conditional lower bounds on what the chosen examples would
+generate together. An exclusion of a proposed example leaves its
+dependants unresolved. Rerun the report when the ledger changes.
+The [apex wedge](../../../../lean/TopologyByExample/Operators/ApexWedge.lean)
+requires compatible marked families and a retraction after deletion.
+The 68 signs alone do not certify these hypotheses, so the search
+does not assume them. The [fan and uniform tree example](../../../../content/spaces/fan-uniform-wedge/index.md)
+verifies the hypotheses for row 7838.
+
 ## The seven countable cases
 
 All seven are witnessed in ZFC. The first four are sequential spaces.
