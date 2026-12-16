@@ -1060,9 +1060,9 @@ row,witness,exclusion
 1058,"sum(cantor-set, large-rigid-tree-2-to-2-to-c)",
 1059,"sum(sum(metric-fan, discrete-supercontinuum), fortissimo-two-to-c)",
 1060,"sum(sum(metric-fan, discrete-supercontinuum), rigid-tree-root-layer)",
-1061,,
+1061,,TBE-OP-5151
 1062,,
-1063,,
+1063,,TBE-OP-5151
 1064,,
 1065,"sum(closed-ordinal-c-plus, sum(circle, discrete-supercontinuum))",
 1066,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-supercontinuum), closed-ordinal-c-plus)",
@@ -1070,7 +1070,7 @@ row,witness,exclusion
 1068,"sum(discrete-supercontinuum, closed-ordinal-c-plus)",
 1069,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 1070,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-1071,,
+1071,,TBE-OP-5151
 1072,,
 1073,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 1074,"sum(rational-grid, product(discrete-three, rational-bouquet-cocountable-large))",
@@ -1228,17 +1228,17 @@ row,witness,exclusion
 1226,"sum(sum(metric-fan, discrete-supercontinuum), appert-space)",
 1227,"sum(arens-space, sum(discrete-supercontinuum, fort-two-to-c))",
 1228,"sum(discrete-supercontinuum, arens-space)",
-1229,,
+1229,,TBE-OP-5151
 1230,,
-1231,,
+1231,,TBE-OP-5151
 1232,,
-1233,,
+1233,,TBE-OP-5151
 1234,,
-1235,,
+1235,,TBE-OP-5151
 1236,,
-1237,,
+1237,,TBE-OP-5151
 1238,,
-1239,,
+1239,,TBE-OP-5151
 1240,,
 1241,"sum(sum(rational-grid-with-diagonal, rigid-tree-layer), rational-bouquet-cofinite-large)",
 1242,"sum(appert-space, sum(fourteen-set-complement, compactification-discrete-supercontinuum))",
@@ -1360,9 +1360,9 @@ row,witness,exclusion
 1358,"sum(sum(rationals, discrete-supercontinuum), sequential-fan)",
 1359,"sum(discrete-supercontinuum, real-cofinite-fan)",
 1360,"sum(discrete-supercontinuum, sequential-fan)",
-1361,,
+1361,,TBE-OP-5151
 1362,"sum(discrete-supercontinuum, wedge(countable-star, dense-segment-fan))",
-1363,,
+1363,,TBE-OP-5151
 1364,,
 1365,"sum(sum(circle, discrete-supercontinuum), fort-two-to-c)",
 1366,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-supercontinuum), fort-two-to-c)",
@@ -1370,7 +1370,7 @@ row,witness,exclusion
 1368,"sum(discrete-supercontinuum, fort-two-to-c)",
 1369,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 1370,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-1371,,
+1371,,TBE-OP-5151
 1372,"sum(discrete-supercontinuum, countable-star)",
 1373,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 1374,"sum(rational-grid-with-diagonal, rational-bouquet-cofinite-large)",
@@ -1453,9 +1453,9 @@ row,witness,exclusion
 1451,"sum(discrete-supercontinuum, sorgenfrey-line)",
 1452,,first-countable-scattered-paracompact-t2-implies-metrizable
 1453,,first-countable-scattered-paracompact-t2-implies-metrizable
-1454,,
+1454,,TBE-OP-5151
 1455,,
-1456,,
+1456,,TBE-OP-5151
 1457,,
 1458,"sum(discrete-supercontinuum, concentric-circles)",
 1459,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-supercontinuum), alexandroff-duplicate-cantor)",
@@ -1466,7 +1466,7 @@ row,witness,exclusion
 1464,"sum(discrete-supercontinuum, double-arrow)",
 1465,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 1466,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-1467,,
+1467,,TBE-OP-5151
 1468,,
 1469,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 1470,,lindelof-ccc-complete-normality
@@ -3397,9 +3397,9 @@ row,witness,exclusion
 3395,"sum(cantor-set, large-rigid-tree-2-to-c)",
 3396,"sum(fortissimo-two-to-c, real-cofinite-fan)",
 3397,"sum(sum(metric-fan, discrete-power-set-reals), rigid-tree-root-layer)",
-3398,,
+3398,,TBE-OP-5151
 3399,,
-3400,,
+3400,,TBE-OP-5151
 3401,,
 3402,"sum(sum(closed-ordinal-c-plus, unit-interval), discrete-reals)",
 3403,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-reals), closed-ordinal-c-plus)",
@@ -3407,7 +3407,7 @@ row,witness,exclusion
 3405,"sum(closed-ordinal-c-plus, discrete-reals)",
 3406,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 3407,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-3408,,
+3408,,TBE-OP-5151
 3409,,
 3410,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 3411,"sum(rational-grid, product(discrete-three, rational-bouquet-cocountable-power))",
@@ -3565,17 +3565,17 @@ row,witness,exclusion
 3563,"sum(sum(metric-fan, discrete-power-set-reals), appert-space)",
 3564,"sum(arens-space, sum(fort-two-to-c, discrete-reals))",
 3565,"sum(discrete-power-set-reals, arens-space)",
-3566,,
+3566,,TBE-OP-5151
 3567,,
-3568,,
+3568,,TBE-OP-5151
 3569,,
-3570,,
+3570,,TBE-OP-5151
 3571,,
-3572,,
+3572,,TBE-OP-5151
 3573,,
-3574,,
+3574,,TBE-OP-5151
 3575,,
-3576,,
+3576,,TBE-OP-5151
 3577,,
 3578,"sum(sum(rational-grid-with-diagonal, rigid-tree-layer), rational-bouquet-cofinite-power)",
 3579,"sum(appert-space, sum(fourteen-set-complement, fort-two-to-c))",
@@ -3697,9 +3697,9 @@ row,witness,exclusion
 3695,"sum(sum(rationals, discrete-power-set-reals), sequential-fan)",
 3696,"sum(fort-two-to-c, real-cofinite-fan)",
 3697,"sum(discrete-power-set-reals, sequential-fan)",
-3698,,
+3698,,TBE-OP-5151
 3699,"sum(discrete-power-set-reals, wedge(countable-star, dense-segment-fan))",
-3700,,
+3700,,TBE-OP-5151
 3701,,
 3702,"sum(sum(circle, discrete-power-set-reals), fort-two-to-c)",
 3703,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-reals), fort-two-to-c)",
@@ -3707,7 +3707,7 @@ row,witness,exclusion
 3705,"sum(fort-two-to-c, discrete-reals)",
 3706,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 3707,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-3708,,
+3708,,TBE-OP-5151
 3709,"sum(countable-star, discrete-power-set-reals)",
 3710,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 3711,"sum(rational-grid-with-diagonal, rational-bouquet-cofinite-power)",
@@ -3790,9 +3790,9 @@ row,witness,exclusion
 3788,"sum(discrete-power-set-reals, sorgenfrey-line)",
 3789,,first-countable-scattered-paracompact-t2-implies-metrizable
 3790,,first-countable-scattered-paracompact-t2-implies-metrizable
-3791,,
+3791,,TBE-OP-5151
 3792,,
-3793,,
+3793,,TBE-OP-5151
 3794,,
 3795,"sum(concentric-circles, discrete-power-set-reals)",
 3796,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-power-set-reals), alexandroff-duplicate-cantor)",
@@ -3803,7 +3803,7 @@ row,witness,exclusion
 3801,"sum(double-arrow, discrete-power-set-reals)",
 3802,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 3803,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-3804,,
+3804,,TBE-OP-5151
 3805,,
 3806,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 3807,,lindelof-ccc-complete-normality
@@ -5984,9 +5984,9 @@ row,witness,exclusion
 5982,"sum(large-rigid-tree-continuum, rationals)",
 5983,"sum(cantor-set, large-rigid-tree-continuum)",
 5984,"sum(metric-fan, rigid-tree-root-layer)",
-5985,,
+5985,,TBE-OP-5151
 5986,,
-5987,,
+5987,,TBE-OP-5151
 5988,,
 5989,"sum(sum(discrete-ordinal-limit-successors, open-rigid-dendrite), sum(cantor-set, omega-one-plus-one))",
 5990,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-reals), sum(cantor-set, omega-one-plus-one))",
@@ -5994,7 +5994,7 @@ row,witness,exclusion
 5992,"sum(sum(fort-uncountable, omega-one-plus-one), discrete-reals)",
 5993,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 5994,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-5995,,
+5995,,TBE-OP-5151
 5996,,
 5997,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 5998,"sum(rational-grid, product(discrete-three, rational-bouquet-cocountable-continuum))",
@@ -6150,17 +6150,17 @@ row,witness,exclusion
 6148,"sum(post-office-metric, appert-space)",
 6149,"sum(real-cofinite-fan, arens-space)",
 6150,"sum(discrete-reals, arens-space)",
-6151,,
+6151,,TBE-OP-5151
 6152,,
-6153,,
+6153,,TBE-OP-5151
 6154,,
-6155,,
+6155,,TBE-OP-5151
 6156,,
-6157,,
+6157,,TBE-OP-5151
 6158,,
-6159,,
+6159,,TBE-OP-5151
 6160,,
-6161,,
+6161,,TBE-OP-5151
 6162,,
 6163,"sum(sum(rational-grid-with-diagonal, rigid-tree-layer), rational-bouquet-cofinite-continuum)",
 6164,"sum(appert-space, sum(baire-space, concentric-circles))",
@@ -6273,16 +6273,16 @@ row,witness,exclusion
 6271,"sum(rationals-times-discrete-reals, rational-fan)",
 6272,"sum(real-cofinite-fan, rationals)",
 6273,"sum(kulesza-space, sequential-fan)",
-6274,,
+6274,,TBE-OP-5151
 6275,"sum(discrete-reals, wedge(countable-star, dense-segment-fan))",
-6276,,
+6276,,TBE-OP-5151
 6277,,
 6278,"sum(product(discrete-ordinal-limit-successors, fort-uncountable), circle)",
 6279,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-reals), fort-uncountable)",
 6280,"sum(todorcevic-corson-compact, discrete-reals)",
 6281,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 6282,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-6283,,
+6283,,TBE-OP-5151
 6284,"sum(countable-star, discrete-reals)",
 6285,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 6286,"sum(rational-grid-with-diagonal, rational-bouquet-cofinite-continuum)",
@@ -6369,9 +6369,9 @@ row,witness,exclusion
 6367,"sum(sum(double-arrow, unit-interval), kulesza-space)",
 6368,"sum(double-arrow, erdos-fan(discrete-reals))",
 6369,,first-countable-scattered-paracompact-t2-implies-metrizable
-6370,,
+6370,,TBE-OP-5151
 6371,,
-6372,,
+6372,,TBE-OP-5151
 6373,,
 6374,"sum(concentric-circles, discrete-reals)",
 6375,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-reals), alexandroff-duplicate-cantor)",
@@ -6381,7 +6381,7 @@ row,witness,exclusion
 6379,"sum(sum(discrete-ordinal-limit-successors, double-arrow), punctured-arcless-comb)",
 6380,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 6381,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-6382,,
+6382,,TBE-OP-5151
 6383,,
 6384,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 6385,,
@@ -9890,7 +9890,7 @@ row,witness,exclusion
 9888,,
 9889,,
 9890,,
-9891,,
+9891,ultrafilter-sequence,
 9892,,
 9893,,
 9894,,

@@ -69,6 +69,9 @@ def main():
     a8 = problems["TBE-OP-1681"]
     assert a8.state == "open" and a8.lean_name.endswith(
         ".RudinA8HereditarilyNormalCccCountablyTightCardLeC")
+    core = problems["TBE-OP-5151"]
+    assert core.state == "open" and core.lean_name.endswith(
+        ".OtherPropertiesRowMUA4x001RegularAndCompletelyNormalAndNotPerfectlyNormalHD66C26")
     open_cases = Counter()
     witnessed = 0
     exclusions = defaultdict(list)
@@ -98,6 +101,14 @@ def main():
                     set(pattern) <= target for pattern in problem.combinations), (i, exclusion)
                 assert theory.solver.solve(assumptions=theory.encode(target)), i
                 open_cases[exclusion] += 1
+            elif exclusion == core.id:
+                # dispersionCore produces a subspace with exactly the four
+                # signs required by the catalogue question.
+                assert {("locally-connected", True), ("has-countable-dispersion-set", True),
+                        ("t1", True), ("completely-normal", True),
+                        ("perfectly-normal", False)} <= target
+                assert theory.solver.solve(assumptions=theory.encode(target)), i
+                open_cases[core.id] += 1
             elif exclusion == g4.id:
                 assert {("completely-normal", True), ("t2", True),
                         ("countable-chain-condition", True), ("first-countable", True)} <= target

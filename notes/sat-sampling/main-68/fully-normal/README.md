@@ -40,9 +40,6 @@ gives 9848 and the sum with a three-point discrete space gives 9849.
 The product has no isolated points, while both sums have isolated points.
 Only the last is extremally disconnected.
 
-This note was written by Codex (OpenAI's AI model) working under the direction
-of David R. MacIver, who reviews it and is responsible for it.
-
 ## Catalogue problems
 
 A problem identifier in the exclusion column marks an open case. These
@@ -65,3 +62,22 @@ does not witness the full rows. [Larson and Tall, Theorem 3 I(1)](https://www.ma
 give a model ruling out all these rows. The latter direction is still
 unformalised here, so these cases use the half-solved catalogue
 problem rule and are kept out of the certified exclusion count.
+
+For [TBE-OP-5151](../../../../lean/TopologyByExample/OpenProblems/FrontierMined/OtherProperties.lean#L268),
+the space itself need not be separable. The
+[dispersion argument](../../../../lean/TopologyByExample/Theorems/DispersionCore.lean)
+gives the required subspace. Outside the closure of a countable
+dispersion set, every point has a connected open neighbourhood missing
+the set, hence is isolated. In a T₁ space such a point forms a component.
+The closure is therefore a union of open components, so it is clopen.
+If it were perfectly normal then so would be the entire space, by
+taking the sum with its discrete complement.
+
+For the [Lindelöf question](../../../../content/problems/lindelof-ccc-complete-normality.md)
+the replay checks all five signs directly and verifies the conditional
+example separately under diamond. That example establishes consistency
+only for the five signs together. None of these open cases contributes
+to the count of unconditional witnesses.
+
+This note was written by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver, who reviews it and is responsible for it.
