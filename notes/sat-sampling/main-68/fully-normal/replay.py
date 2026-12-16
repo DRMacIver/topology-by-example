@@ -92,6 +92,12 @@ def main():
             if witness:
                 assert not exclusion and target <= facts[witness], (i, witness, target - facts[witness])
                 witnessed += 1
+            elif exclusion in c.open_problems:
+                problem = c.open_problems[exclusion]
+                assert problem.status == "open" and any(
+                    set(pattern) <= target for pattern in problem.combinations), (i, exclusion)
+                assert theory.solver.solve(assumptions=theory.encode(target)), i
+                open_cases[exclusion] += 1
             elif exclusion == g4.id:
                 assert {("completely-normal", True), ("t2", True),
                         ("countable-chain-condition", True), ("first-countable", True)} <= target
@@ -120,6 +126,17 @@ def main():
         assert len(removed) == 1256, len(removed)
         for target in removed:
             assert not theory.solver.solve(assumptions=theory.encode(target)), target
+    # The diamond example establishes one consistency direction for the
+    # partial assignment only. Never import its facts into the witness pool.
+    problem = c.open_problems["lindelof-ccc-complete-normality"]
+    assert consistency_covered(c, ["diamond"])
+    diamond = axiom_closure(c, ["diamond"])
+    key = "ostaszewski-compactification"
+    with closing(p.Theory(*p.canonical_rules(c, diamond))) as context:
+        example = p.space_row(c, key, diamond)
+        assert not example.contradictions and set(p.space_requirements(c, key)) <= diamond
+        pattern, = problem.combinations
+        assert set(pattern) <= context.consequences(p._row_bool_map(example).items())
     # Check each cited rule in isolation from the other ledger exclusions.
     counts = Counter()
     for label, group in exclusions.items():
