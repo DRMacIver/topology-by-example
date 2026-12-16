@@ -28,7 +28,7 @@ Because the space is the disjoint sum of the
 [completely metrizable](../../theorems/sum-completely-metrizable.md),
 [σ-compact](../../theorems/sum-sigma-compact.md),
 [weakly locally compact](../../theorems/sum-weakly-locally-compact.md) and
-[locally arc connected](../../theorems/sum-locally-arc-connected.md), while it
+[locally injectively path connected](../../theorems/sum-locally-injectively-path-connected.md), while it
 is [not compact](../../theorems/sum-compact.md),
 [not connected](../../theorems/sum-not-connected.md) and
 [not totally disconnected](../../theorems/sum-totally-disconnected.md). As a

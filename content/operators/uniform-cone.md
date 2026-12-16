@@ -34,7 +34,7 @@ to $X$.
 
 The cone $C_u(X)$ is always
 [path connected](../theorems/uniform-cone-path-connected.md), and when $X$ is
-Hausdorff it is [arc connected](../theorems/uniform-cone-arc-connected.md).
+Hausdorff it is [injectively path connected](../theorems/uniform-cone-injectively-path-connected.md).
 When $X$ is nonempty, $C_u(X)$ is
 [not strongly connected](../theorems/uniform-cone-not-strongly-connected.md).
 

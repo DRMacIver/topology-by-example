@@ -26,4 +26,4 @@ the subspace topology from the Euclidean plane $\mathbb{R}^2$.
 
 The region $A$ is [closed in the plane](results/closed-subset.md), yet its [first-coordinate projection is not closed](results/nonclosed-projection.md). The map $(x, y) \mapsto (x, xy)$ is a [homeomorphism onto $(\mathbb{R} \setminus \{0\}) \times [1, \infty)$](results/product-homeomorphism.md).
 
-The space is [disconnected](connected.md) and [locally arc connected](locally-arc-connected.md), with [no isolated points](has-isolated-point.md). It is [metrizable](metrizable.md), [second countable](second-countable.md), and [weakly locally compact](weakly-locally-compact.md), but [not compact](compact.md), and it has [cardinality $\mathfrak{c}$](cardinality-c.md).
+The space is [disconnected](connected.md) and [locally injectively path connected](locally-injectively-path-connected.md), with [no isolated points](has-isolated-point.md). It is [metrizable](metrizable.md), [second countable](second-countable.md), and [weakly locally compact](weakly-locally-compact.md), but [not compact](compact.md), and it has [cardinality $\mathfrak{c}$](cardinality-c.md).

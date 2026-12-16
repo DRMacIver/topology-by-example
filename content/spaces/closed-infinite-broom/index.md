@@ -27,8 +27,8 @@ for the set of slopes, $C$ is the set of points $(t, ts)$ with $t \in [0, 1]$ an
 ## Description
 
 The closed infinite broom is [compact](compact.md) and [metrizable](metrizable.md), and it is
-[arc connected](arc-connected.md) (hence path connected, since
-[arc connected spaces are path connected](../../theorems/arc-connected-implies-path-connected.md)),
+[injectively path connected](injectively-path-connected.md) (hence path connected, since
+[injectively path connected spaces are path connected](../../theorems/injectively-path-connected-implies-path-connected.md)),
 because every bristle and the handle pass through $o$. But it is
 [not locally connected](locally-connected.md): near the point $(1, 0)$ it consists of pieces of
 infinitely many bristles, and

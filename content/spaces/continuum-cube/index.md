@@ -26,7 +26,7 @@ values at finitely many coordinates to prescribed open subsets of $I$.
 ## Description
 
 The continuum cube is [compact](compact.md), [Hausdorff](t2.md),
-[separable](separable.md), and [locally arc connected](locally-arc-connected.md).
+[separable](separable.md), and [locally injectively path connected](locally-injectively-path-connected.md).
 It is [not sequentially compact](sequentially-compact.md): a sequence of
 coordinate indicators has no convergent subsequence. The
 [Sorgenfrey plane embeds in it](results/sorgenfrey-plane-embeds.md), so it is

@@ -1,7 +1,7 @@
 ---
 name: Joining arcs in Hausdorff spaces
 kind: general
-concerns: {properties: [arc-connected, t2]}
+concerns: {properties: [injectively-path-connected, t2]}
 status: lean
 lean: TopologyByExample.ArcJoined.trans
 ---

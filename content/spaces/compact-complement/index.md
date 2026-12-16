@@ -40,7 +40,7 @@ Numbers of large absolute value lie in every nonempty open set, so
 [a sequence that eventually leaves every bounded set converges to every point](results/sequences-tending-to-infinity.md).
 A path can therefore run off to infinity in finite time, and
 [every nonempty open set is path connected](results/open-sets-path-connected.md);
-in fact, the space is [locally arc connected](locally-arc-connected.md) (and hence locally path connected).
+in fact, the space is [locally injectively path connected](locally-injectively-path-connected.md) (and hence locally path connected).
 
 The closures of two distinct points are the points themselves, so the space is
 [not ultraconnected](ultraconnected.md). Being hyperconnected, it is strongly connected, since

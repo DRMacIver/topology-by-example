@@ -18,15 +18,15 @@ continuum power of the countable discrete space. The pinned π-Base proof altern
 uses a copy of the Sorgenfrey plane. These are alternative proof plans, not imported facts.
 
 Formal infrastructure already verified in the canonical library:
-- Arbitrary products of globally and locally arc-connected spaces are locally arc connected
-  (ConvexLocalArcs); arbitrary products preserve arc connectedness.
+- Arbitrary products of globally and locally injectively path connected spaces are locally injectively path connected
+  (ConvexLocalArcs); arbitrary products preserve injective path connectedness.
 - Unit interval cardinality is continuum; basic product cardinal arithmetic is available.
 - Ultrafilters on naturals are not sequentially compact (StoneCechNaturals).
 - The Sorgenfrey plane is completely regular and not normal.
 Mathlib contains separability of C(I,I) in the compact-open topology.
 
 Proof stages to implement and check:
-1. Exact carrier, compactness, Hausdorffness, arc/local arc connectedness, cardinality 2^c.
+1. Exact carrier, compactness, Hausdorffness, arc/local injective path connectedness, cardinality 2^c.
 2. Separability: continuous maps I→I are dense in the full pointwise function space by
    finite interpolation; evaluation from the separable continuous-map space has dense range.
 3. Non-sequential compactness: either direct alternating-coordinate diagonal proof or a
@@ -61,7 +61,7 @@ source predictions must not be inferred just from the positive factor properties
 ## Continuum-cube implementation update
 
 The selected space now has a staged complete 57-property main row from eight direct facts.
-Compactness, Hausdorffness, arc/local arc connectedness, cardinality 2^c, separability, and
+Compactness, Hausdorffness, arc/local injective path connectedness, cardinality 2^c, separability, and
 non-sequential compactness have compiled in Wip/ContinuumCube. The last obstruction uses
 an explicit embedding instead of a general weight theorem: send a Sorgenfrey point x to
 the function a↦1 if a≤x and 0 otherwise. Clopen rays make it continuous; the two coordinate

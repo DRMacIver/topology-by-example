@@ -3,7 +3,7 @@ name: "Local connectedness, dispersion, and complete normality questions on Efim
 origin: here
 literature_search: "We have not found published answers for all of these local connectedness, countable dispersion set, sequential compactness, and complete normality questions on these specific compact Hausdorff constructions, and we have not searched exhaustively."
 status: open
-properties: [cardinality-at-most-2-to-c, completely-normal, has-countable-dispersion-set, locally-arc-connected, locally-connected, locally-path-connected, separable, totally-path-disconnected]
+properties: [cardinality-at-most-2-to-c, completely-normal, has-countable-dispersion-set, locally-injectively-path-connected, locally-connected, locally-path-connected, separable, totally-path-disconnected]
 cells:
   - {space: beta-half-line-remainder, property: has-countable-dispersion-set}
   - {space: beta-half-line-remainder, property: locally-connected}
@@ -45,7 +45,7 @@ cells:
   - {space: fedorchuk-stalk-dup-full, property: locally-connected}
   - {space: fedorchuk-stalk-dup-part, property: locally-connected}
   - {space: gruenhage-nyikos-non-zd, property: has-countable-dispersion-set}
-  - {space: gruenhage-nyikos-non-zd, property: locally-arc-connected}
+  - {space: gruenhage-nyikos-non-zd, property: locally-injectively-path-connected}
   - {space: gruenhage-nyikos-non-zd, property: locally-connected}
   - {space: gruenhage-nyikos-non-zd, property: locally-path-connected}
   - {space: gruenhage-nyikos-non-zd, property: totally-path-disconnected}
@@ -56,7 +56,7 @@ cells:
   - {space: split-interval-pseudo-arc, property: has-countable-dispersion-set}
   - {space: split-interval-pseudo-arc, property: separable}
   - {space: suslin-parovicenko-interval, property: has-countable-dispersion-set}
-  - {space: suslin-parovicenko-interval, property: locally-arc-connected}
+  - {space: suslin-parovicenko-interval, property: locally-injectively-path-connected}
   - {space: suslin-parovicenko-interval, property: locally-connected}
   - {space: suslin-parovicenko-interval, property: locally-path-connected}
   - {space: suslin-parovicenko-interval, property: totally-path-disconnected}
