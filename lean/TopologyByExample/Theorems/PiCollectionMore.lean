@@ -82,7 +82,8 @@ theorem hereditaryCollectionwise_of_almostDiscrete [AlmostDiscreteSpace X] :
         have hxy : x = y := Subtype.ext (he.trans hf.symm)
         exact (disjoint_left.mp (hd.pairwiseDisjoint hst) hx (hxy.symm ▸ hy)).elim
 
-private theorem closed_specialization [LocallyRelativelyCompactSpace X] [T0Space X] (a : X) :
+/-- Every point has a closed specialization in a locally relatively compact T₀ space. -/
+theorem closed_specialization [LocallyRelativelyCompactSpace X] [T0Space X] (a : X) :
     ∃ p : X, IsClosed ({p} : Set X) ∧ a ⤳ p := by
   obtain ⟨U, -, ha, hc⟩ := LocallyRelativelyCompactSpace.exists_isOpen_isCompact_closure a
   have hk := hc.of_isClosed_subset isClosed_closure (closure_mono (singleton_subset_iff.mpr ha))

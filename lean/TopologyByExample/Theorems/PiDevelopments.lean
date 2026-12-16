@@ -132,4 +132,21 @@ theorem network [Developable X] : SigmaLocallyFiniteNetwork X := by
     rw [eq]
     exact ((hd _ _).comp_injective inj).locallyFinite
 
+/-- Countable subcovers of the levels of a development give a countable base. -/
+theorem second_countable [LindelofSpace X] [Developable X] : SecondCountableTopology X := by
+  obtain ⟨D⟩ := exists_development (X := X)
+  have step (n : ℕ) : ∃ B ⊆ D.cover n, B.Countable ∧ univ ⊆ ⋃ U ∈ B, U := by
+    apply isLindelof_univ.elim_countable_subcover_image (c := id) (D.isOpen n)
+    intro x _
+    obtain ⟨U, hU, hx⟩ := D.exists_mem n x
+    exact mem_iUnion₂.mpr ⟨U, hU, hx⟩
+  choose B hs hc hu using step
+  suffices h : IsTopologicalBasis (⋃ n, B n) from h.secondCountableTopology (countable_iUnion hc)
+  refine isTopologicalBasis_of_isOpen_of_nhds (fun U hU ↦ ?_) fun x U hx ho ↦ ?_
+  · obtain ⟨n, hn⟩ := mem_iUnion.mp hU
+    exact D.isOpen n U (hs n hn)
+  · obtain ⟨n, hn⟩ := D.refines x U ho hx
+    obtain ⟨V, hv, hxv⟩ := mem_iUnion₂.mp (hu n (mem_univ x))
+    exact ⟨V, mem_iUnion.mpr ⟨n, hv⟩, hxv, hn V (hs n hv) hxv⟩
+
 end TopologyByExample.Develop
