@@ -2190,6 +2190,7 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedTightness
 public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FanCardinality
+public import TopologyByExample.Theorems.FanDecoration
 public import TopologyByExample.Theorems.FewMapsConsequences
 public import TopologyByExample.Theorems.FewOrbitActions
 public import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
