@@ -954,6 +954,7 @@ public import TopologyByExample.Spaces.GridAttachment
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.HalfOpenInterval
+public import TopologyByExample.Spaces.HalfOpenLexCube
 public import TopologyByExample.Spaces.HartInfiniteLibrary
 public import TopologyByExample.Spaces.HartModifiedCocountable
 public import TopologyByExample.Spaces.HartModifiedProperties
@@ -1226,6 +1227,7 @@ public import TopologyByExample.Spaces.PathlessConstruction
 public import TopologyByExample.Spaces.PathlessCube
 public import TopologyByExample.Spaces.PathlessJoint
 public import TopologyByExample.Spaces.PathlessLimit
+public import TopologyByExample.Spaces.PathlessPuncture
 public import TopologyByExample.Spaces.PathlessSplit
 public import TopologyByExample.Spaces.PathlessStage
 public import TopologyByExample.Spaces.PeriodicComponents
@@ -1405,6 +1407,7 @@ public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThinBridgeTree
+public import TopologyByExample.Spaces.ThinRim
 public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.ThreeColourGraph
@@ -2768,6 +2771,7 @@ public import TopologyByExample.Theorems.RightRayArcs
 public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.RigidRetraction
 public import TopologyByExample.Theorems.RigidStarTree
+public import TopologyByExample.Theorems.RimTree
 public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.Sapirovskii.Basic
 public import TopologyByExample.Theorems.Sapirovskii.Converse
