@@ -790,7 +790,7 @@ row,witness,exclusion
 788,"wedge(arcless-dense-comb, knaster-bouquet(sum(discrete-supercontinuum, franklin-compact)))",
 789,"wedge(rational-grid, knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-large)))",
 790,"wedge(circle, knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-large)))",
-791,,
+791,"wedge(finite-label-fan-double-powerset-reals, wedge(knaster-quotient(product(alexandroff-duplicate-cantor, rationals)), grid-comb))",
 792,"wedge(circle, knaster-quotient(sum(compactification-discrete-supercontinuum, franklin-compact)))",
 793,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 794,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -798,7 +798,7 @@ row,witness,exclusion
 796,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 797,"wedge(arcless-dense-comb, knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-large)))",
 798,"wedge(deleted-arcless-comb, knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-large)))",
-799,,
+799,"wedge(finite-label-fan-double-powerset-reals, wedge(knaster-quotient(product(alexandroff-duplicate-cantor, rationals)), network-comb))",
 800,"wedge(arcless-dense-comb, knaster-quotient(sum(compactification-discrete-supercontinuum, franklin-compact)))",
 801,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 802,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -838,11 +838,11 @@ row,witness,exclusion
 836,"wedge(wedge(double-power-set-erdos-star, countable-star), knaster-bouquet(double-arrow-square))",
 837,"wedge(wedge(arcless-dense-comb, erdos-fan(product(rationals, discrete-supercontinuum))), knaster-quotient(product(alexandroff-duplicate-cantor, rationals)))",
 838,"wedge(wedge(wedge(double-power-set-erdos-star, oscillatory-punctiform-graph), collapsed-erdos-dispersion-space), knaster-bouquet(double-arrow-square))",
-839,,
+839,"wedge(finite-label-fan-double-powerset-reals, wedge(rational-grid, knaster-quotient(product(alexandroff-duplicate-cantor, rationals))))",
 840,"wedge(circle, knaster-quotient(sum(compactification-discrete-supercontinuum, rational-sequence-compactification)))",
 841,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 842,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-843,,
+843,"wedge(finite-label-fan-double-powerset-reals, wedge(arcless-dense-comb, knaster-quotient(product(alexandroff-duplicate-cantor, rationals))))",
 844,"wedge(arcless-dense-comb, knaster-quotient(sum(compactification-discrete-supercontinuum, rational-sequence-compactification)))",
 845,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 846,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -943,16 +943,16 @@ row,witness,exclusion
 941,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 942,"wedge(rational-grid, knaster-quotient(sum(rigid-tree-layer, sigma-product-cantor-cube-double-powerset-reals)))",
 943,"wedge(circle, knaster-quotient(sum(rigid-tree-layer, sigma-product-cantor-cube-double-powerset-reals)))",
-944,,
-945,,
+944,"wedge(finite-label-fan-double-powerset-reals, grid-comb)",
+945,"wedge(finite-label-fan-double-powerset-reals, weak-comb)",
 946,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 947,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 948,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 949,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 950,"wedge(arcless-dense-comb, knaster-quotient(sum(rigid-tree-layer, sigma-product-cantor-cube-double-powerset-reals)))",
 951,"wedge(deleted-arcless-comb, knaster-quotient(sum(rigid-tree-layer, sigma-product-cantor-cube-double-powerset-reals)))",
-952,,
-953,,
+952,"wedge(finite-label-fan-double-powerset-reals, network-comb)",
+953,"wedge(finite-label-fan-double-powerset-reals, wedge(erdos-star, network-comb))",
 954,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 955,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 956,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -979,12 +979,12 @@ row,witness,exclusion
 977,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 978,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 979,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-980,,
-981,,
+980,"wedge(finite-label-fan-double-powerset-reals, grid-bouquet)",
+981,"wedge(finite-label-fan-double-powerset-reals, circle)",
 982,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 983,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-984,,
-985,,
+984,"wedge(finite-label-fan-double-powerset-reals, network-bouquet)",
+985,"wedge(finite-label-fan-double-powerset-reals, deleted-arcless-comb)",
 986,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 987,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 988,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -3039,7 +3039,7 @@ row,witness,exclusion
 3037,"wedge(arcless-dense-comb, knaster-bouquet(sum(fort-two-to-c, franklin-compact)))",
 3038,"wedge(rational-grid, knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-power)))",
 3039,"wedge(circle, knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-power)))",
-3040,,
+3040,"wedge(finite-label-fan-powerset-reals, wedge(knaster-quotient(product(alexandroff-duplicate-cantor, rationals)), grid-comb))",
 3041,"wedge(circle, knaster-quotient(sum(fort-two-to-c, franklin-compact)))",
 3042,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3043,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -3047,7 +3047,7 @@ row,witness,exclusion
 3045,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3046,"wedge(arcless-dense-comb, knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-power)))",
 3047,"wedge(deleted-arcless-comb, knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-power)))",
-3048,,
+3048,"wedge(finite-label-fan-powerset-reals, wedge(knaster-quotient(product(alexandroff-duplicate-cantor, rationals)), network-comb))",
 3049,"wedge(arcless-dense-comb, knaster-quotient(sum(fort-two-to-c, franklin-compact)))",
 3050,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3051,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -3087,11 +3087,11 @@ row,witness,exclusion
 3085,"wedge(wedge(countable-star, power-set-erdos-star), knaster-bouquet(double-arrow-square))",
 3086,"wedge(wedge(arcless-dense-comb, erdos-fan(product(rationals, discrete-power-set-reals))), knaster-quotient(product(alexandroff-duplicate-cantor, rationals)))",
 3087,"wedge(wedge(wedge(power-set-erdos-star, oscillatory-punctiform-graph), collapsed-erdos-dispersion-space), knaster-bouquet(double-arrow-square))",
-3088,,
+3088,"wedge(finite-label-fan-powerset-reals, wedge(rational-grid, knaster-quotient(product(alexandroff-duplicate-cantor, rationals))))",
 3089,"wedge(circle, knaster-quotient(product(cantor-set, fort-two-to-c)))",
 3090,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3091,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-3092,,
+3092,"wedge(finite-label-fan-powerset-reals, wedge(arcless-dense-comb, knaster-quotient(product(alexandroff-duplicate-cantor, rationals))))",
 3093,"wedge(arcless-dense-comb, knaster-quotient(product(cantor-set, fort-two-to-c)))",
 3094,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3095,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -3264,16 +3264,16 @@ row,witness,exclusion
 3262,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 3263,"wedge(rational-grid, knaster-quotient(sum(sigma-product-cantor-cube-powerset-reals, rigid-tree-layer)))",
 3264,"wedge(circle, knaster-quotient(sum(sigma-product-cantor-cube-powerset-reals, rigid-tree-layer)))",
-3265,,
-3266,,
+3265,"wedge(finite-label-fan-powerset-reals, grid-comb)",
+3266,"wedge(finite-label-fan-powerset-reals, weak-comb)",
 3267,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3268,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3269,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3270,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3271,"wedge(arcless-dense-comb, knaster-quotient(sum(sigma-product-cantor-cube-powerset-reals, rigid-tree-layer)))",
 3272,"wedge(deleted-arcless-comb, knaster-quotient(sum(sigma-product-cantor-cube-powerset-reals, rigid-tree-layer)))",
-3273,,
-3274,,
+3273,"wedge(finite-label-fan-powerset-reals, network-comb)",
+3274,"wedge(finite-label-fan-powerset-reals, wedge(erdos-star, network-comb))",
 3275,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3276,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3277,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -3316,12 +3316,12 @@ row,witness,exclusion
 3314,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 3315,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 3316,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-3317,,
-3318,,
+3317,"wedge(finite-label-fan-powerset-reals, grid-bouquet)",
+3318,"wedge(finite-label-fan-powerset-reals, circle)",
 3319,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3320,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-3321,,
-3322,,
+3321,"wedge(finite-label-fan-powerset-reals, network-bouquet)",
+3322,"wedge(finite-label-fan-powerset-reals, deleted-arcless-comb)",
 3323,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3324,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3325,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -7795,7 +7795,7 @@ row,witness,exclusion
 7793,,
 7794,"wedge(erdos-fan(product(rationals, discrete-supercontinuum)), knaster-quotient(product(alexandroff-duplicate-cantor, rationals)))",
 7795,,
-7796,,
+7796,"wedge(finite-label-fan-double-powerset-reals, knaster-quotient(product(alexandroff-duplicate-cantor, rationals)))",
 7797,,
 7798,"wedge(wedge(double-power-set-erdos-star, collapsed-erdos-dispersion-space), knaster-bouquet(double-arrow-square))",
 7799,,
@@ -7829,13 +7829,13 @@ row,witness,exclusion
 7827,,
 7828,,
 7829,,
-7830,,
+7830,"wedge(finite-label-fan-double-powerset-reals, knaster-quotient(franklin-compact))",
 7831,,
 7832,,
 7833,,
-7834,,
+7834,finite-label-fan-double-powerset-reals,
 7835,,
-7836,,
+7836,"wedge(finite-label-fan-double-powerset-reals, erdos-star)",
 7837,,
 7838,fan-uniform-wedge,
 7839,,
@@ -7999,7 +7999,7 @@ row,witness,exclusion
 7997,,
 7998,"wedge(erdos-fan(product(rationals, discrete-power-set-reals)), knaster-quotient(product(alexandroff-duplicate-cantor, rationals)))",
 7999,,
-8000,,
+8000,"wedge(finite-label-fan-powerset-reals, knaster-quotient(product(alexandroff-duplicate-cantor, rationals)))",
 8001,,
 8002,"wedge(wedge(collapsed-erdos-dispersion-space, power-set-erdos-star), knaster-bouquet(double-arrow-square))",
 8003,,
@@ -8047,7 +8047,7 @@ row,witness,exclusion
 8045,,
 8046,,
 8047,,
-8048,,
+8048,"wedge(finite-label-fan-powerset-reals, knaster-quotient(franklin-compact))",
 8049,,pfa-lindelof-countable-tightness-weight
 8050,,pfa-lindelof-countable-tightness-weight
 8051,,pfa-lindelof-countable-tightness-weight
@@ -8055,9 +8055,9 @@ row,witness,exclusion
 8053,,
 8054,,
 8055,,
-8056,,
+8056,finite-label-fan-powerset-reals,
 8057,,
-8058,,
+8058,"wedge(finite-label-fan-powerset-reals, erdos-star)",
 8059,,
 8060,,
 8061,,
