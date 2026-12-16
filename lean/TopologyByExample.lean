@@ -417,6 +417,7 @@ public import TopologyByExample.Operators.DomainPowers
 public import TopologyByExample.Operators.DuplicateKC
 public import TopologyByExample.Operators.DuplicateSeparation
 public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.FenceEnvelope
 public import TopologyByExample.Operators.GapTransfers
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
