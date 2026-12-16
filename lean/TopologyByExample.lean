@@ -2695,6 +2695,7 @@ public import TopologyByExample.Theorems.RadialGraph
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RadialSequentiallyDiscrete
 public import TopologyByExample.Theorems.RadialTests
+public import TopologyByExample.Theorems.RationalCross
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealEmbeddings
