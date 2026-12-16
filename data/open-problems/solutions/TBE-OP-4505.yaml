@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4505
+resolution: equivalent
+equivalent_to: TBE-OP-4504
+date: "2026-12-16"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ScatteredSeparation.op4505_iff_op4504
+points: 60
+notes: >-
+  A scattered space is T₀, so a clopen basis would give total separation.
+  Conversely, failure of a clopen basis gives a point and a nonempty closed set
+  with no clopen separator. Collapsing the closed set to one point preserves
+  scatteredness and perfect normality, and the two distinguished points
+  admit no clopen separator. The equivalence concerns existence of spaces.
