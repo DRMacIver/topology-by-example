@@ -5,14 +5,62 @@ Authors: A. Dabrowski, Lucas Wiman
 -/
 module
 
-public import HSFormal.Cubical.Part04
-public import HSFormal.LTheory.Part11
-public import HSFormal.LTheory.Part09
-public import HSFormal.LTheory.Part07
-public import HSFormal.LTheory.Part08
-public import HSFormal.LTheory.Part06
-public import HSFormal.Core.Part06
-public import HSFormal.Newman.All
+public import HSFormal.Layer075
+public import HSFormal.Layer076
+public import HSFormal.Layer079
+public import HSFormal.Layer080
+public import HSFormal.Layer087
+public import HSFormal.Layer095
+public import HSFormal.Layer100
+public import HSFormal.Layer103
+public import HSFormal.Layer108
+public import HSFormal.Layer112
+public import HSFormal.Layer114
+public import HSFormal.Layer117
+public import HSFormal.Layer057
+public import HSFormal.Layer064
+public import HSFormal.Layer098
+public import HSFormal.Layer101
+public import HSFormal.Layer102
+public import HSFormal.Layer107
+public import HSFormal.Layer111
+public import HSFormal.Layer116
+public import HSFormal.Layer060
+public import HSFormal.Layer069
+public import HSFormal.Layer073
+public import HSFormal.Layer082
+public import HSFormal.Layer089
+public import HSFormal.Layer092
+public import HSFormal.Layer099
+public import HSFormal.Layer115
+public import HSFormal.Layer071
+public import HSFormal.Layer081
+public import HSFormal.Layer093
+public import HSFormal.Layer094
+public import HSFormal.Layer097
+public import HSFormal.Layer104
+public import HSFormal.Layer110
+public import HSFormal.Layer113
+public import HSFormal.Layer072
+public import HSFormal.Layer084
+public import HSFormal.Layer085
+public import HSFormal.Layer088
+public import HSFormal.Layer096
+public import HSFormal.Layer106
+public import HSFormal.Layer109
+public import HSFormal.Layer078
+public import HSFormal.Layer083
+public import HSFormal.Layer002
+public import HSFormal.Layer006
+public import HSFormal.Layer011
+public import HSFormal.Layer016
+public import HSFormal.Layer021
+public import HSFormal.Layer024
+public import HSFormal.Layer029
+public import HSFormal.Layer031
+public import HSFormal.Layer032
+public import HSFormal.Layer034
+public import HSFormal.Layer037
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.ExternalHilbertSmith`

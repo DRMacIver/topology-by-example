@@ -2993,7 +2993,9 @@ def embedCheck (k : Code) (emb : List ℕ) (t : ℕ) : Bool :=
   Nat.beq emb.length k.n && allIdx (fun _ e ↦ Nat.blt e c.n) emb 0 &&
     Nat.beq (orIdx (fun _ e ↦ 2 ^ e) emb 0) t &&
     allIdx (fun i e ↦ allIdx (fun j f ↦ Nat.beq i j || !Nat.beq e f) emb 0) emb 0 &&
-    allIdx (fun j r ↦ allIdx (fun i e ↦ bit r i == bit (c.row (emb.getD j 0)) e) emb 0)
+    allIdx (fun j r ↦
+      let rowJ := c.row (emb.getD j 0)
+      allIdx (fun i e ↦ bit r i == bit rowJ e) emb 0)
       k.rows 0
 
 variable {c}

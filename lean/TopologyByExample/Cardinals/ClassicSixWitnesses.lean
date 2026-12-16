@@ -264,15 +264,70 @@ theorem condSingChain_strictMono (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0
 
 /-! ### Computable dense rank of a `Nat`-valued 8-tuple -/
 
+/-- Fast kernel-friendly deduplication of a small list of `Nat`s using primitive `Nat.beq`. -/
+def natDedup : List Nat → List Nat
+  | [] => []
+  | a :: t =>
+    let rest := natDedup t
+    if rest.any (Nat.beq a) then rest else a :: rest
+
+private theorem mem_natDedup (x : Nat) : ∀ l : List Nat, x ∈ natDedup l ↔ x ∈ l
+  | [] => Iff.rfl
+  | a :: t => by
+    simp only [natDedup]
+    split
+    · rename_i h
+      rw [mem_natDedup x t, List.mem_cons]
+      have ha : a ∈ natDedup t := by
+        obtain ⟨y, hy, hxy⟩ := List.any_eq_true.mp h
+        exact (Nat.beq_eq.mp hxy) ▸ hy
+      exact ⟨Or.inr, fun hx ↦ hx.elim (fun hxa ↦ hxa ▸ (mem_natDedup a t).mp ha) id⟩
+    · simp only [List.mem_cons, mem_natDedup x t]
+
+private theorem nodup_natDedup : ∀ l : List Nat, (natDedup l).Nodup
+  | [] => List.nodup_nil
+  | a :: t => by
+    simp only [natDedup]
+    split
+    · exact nodup_natDedup t
+    · rename_i h
+      refine List.nodup_cons.mpr ⟨fun ha ↦ h ?_, nodup_natDedup t⟩
+      exact List.any_eq_true.mpr ⟨a, ha, Nat.beq_refl a⟩
+
+/-- Fast count of elements strictly less than `x` using primitive `Nat.blt`. -/
+def countNatLt (x : Nat) : List Nat → Nat
+  | [] => 0
+  | a :: t => if Nat.blt a x then countNatLt x t + 1 else countNatLt x t
+
+private theorem countNatLt_eq_filter_length (x : Nat) : ∀ l : List Nat,
+    countNatLt x l = (l.filter (· < x)).length
+  | [] => rfl
+  | a :: t => by
+    simp only [countNatLt, List.filter_cons]
+    by_cases h : a < x
+    · simp [h, Nat.blt_eq.mpr h, countNatLt_eq_filter_length x t]
+    · have hf : Nat.blt a x = false :=
+        Bool.eq_false_iff.mpr fun hb ↦ h (Nat.blt_eq.mp hb)
+      simp [h, hf, countNatLt_eq_filter_length x t]
+
 /-- Computable dense rank of a single coordinate inside a `Nat`-valued 8-tuple. -/
 def denseRankNatCoord (f : Fin 8 → Nat) (i : Fin 8) : Nat :=
   let vals : List Nat := [f 0, f 1, f 2, f 3, f 4, f 5, f 6, f 7]
-  (vals.dedup.filter (· < f i)).length
+  countNatLt (f i) (natDedup vals)
 
-/-- Computable `Rank8` of a `Nat`-valued 8-tuple. -/
+/-- Computable `Rank8` of a `Nat`-valued 8-tuple, evaluating `f` and deduplicating once. -/
 def denseRankNat8 (f : Fin 8 → Nat) : Rank8 :=
-  ⟨denseRankNatCoord f 0, denseRankNatCoord f 1, denseRankNatCoord f 2, denseRankNatCoord f 3,
-   denseRankNatCoord f 4, denseRankNatCoord f 5, denseRankNatCoord f 6, denseRankNatCoord f 7⟩
+  let v0 := f 0
+  let v1 := f 1
+  let v2 := f 2
+  let v3 := f 3
+  let v4 := f 4
+  let v5 := f 5
+  let v6 := f 6
+  let v7 := f 7
+  let u := natDedup [v0, v1, v2, v3, v4, v5, v6, v7]
+  ⟨countNatLt v0 u, countNatLt v1 u, countNatLt v2 u, countNatLt v3 u,
+   countNatLt v4 u, countNatLt v5 u, countNatLt v6 u, countNatLt v7 u⟩
 
 /-- Composing a `Nat`-valued 8-tuple with any strictly monotone chain `g : Nat → Cardinal`
 computes `denseRank8` purely from `Nat` comparisons. -/
@@ -282,14 +337,15 @@ theorem denseRank8_comp_strictMono {g : Nat → Cardinal.{0}} (hg : StrictMono g
   have hcoord : ∀ i : Fin 8, denseRankCoord (fun j ↦ g (f j)) i = denseRankNatCoord f i := by
     intro i
     unfold denseRankCoord denseRankNatCoord
+    rw [countNatLt_eq_filter_length]
     let vals : List Nat := [f 0, f 1, f 2, f 3, f 4, f 5, f 6, f 7]
-    let filt : List Nat := vals.dedup.filter (· < f i)
-    have hnodup : filt.Nodup := (List.nodup_dedup vals).filter _
+    let filt : List Nat := (natDedup vals).filter (· < f i)
+    have hnodup : filt.Nodup := (nodup_natDedup vals).filter _
     have hset : {x ∈ range (fun j : Fin 8 ↦ g (f j)) | x < g (f i)} =
         ((filt.map g).toFinset : Set Cardinal.{0}) := by
       ext x
       simp only [mem_ofPred_eq, mem_range, Finset.mem_coe, List.mem_toFinset, List.mem_map,
-        filt, List.mem_filter, List.mem_dedup, decide_eq_true_eq]
+        filt, List.mem_filter, mem_natDedup, decide_eq_true_eq]
       constructor
       · rintro ⟨⟨j, rfl⟩, hlt⟩
         refine ⟨f j, ⟨?_, hg.lt_iff_lt.mp hlt⟩, rfl⟩
@@ -310,7 +366,8 @@ theorem denseRank8_comp_strictMono {g : Nat → Cardinal.{0}} (hg : StrictMono g
         exact ⟨⟨j, rfl⟩, hg hlt⟩
     rw [hset, Set.ncard_coe_finset,
       List.toFinset_card_of_nodup (hnodup.map hg.injective), List.length_map]
-  simp only [denseRank8, denseRankNat8, hcoord]
+  simp only [denseRank8, denseRankNat8, denseRankNatCoord] at hcoord ⊢
+  simp only [hcoord]
 
 /-! ### Linear-time `Nodup` certification via strictly sorted `Rank8.key` -/
 
@@ -322,13 +379,13 @@ def Rank8.key (r : Rank8) : Nat :=
 def isStrictlySorted : List Nat → Bool
   | [] => true
   | [_] => true
-  | a :: b :: l => decide (a < b) && isStrictlySorted (b :: l)
+  | a :: b :: l => Nat.blt a b && isStrictlySorted (b :: l)
 
 theorem lt_of_mem_of_isStrictlySorted : ∀ {a : Nat} {l : List Nat},
     isStrictlySorted (a :: l) = true → ∀ x ∈ l, a < x
   | _, [], _, _, hx => by cases hx
   | a, b :: t, h, x, hx => by
-    simp only [isStrictlySorted, Bool.and_eq_true, decide_eq_true_eq] at h
+    simp only [isStrictlySorted, Bool.and_eq_true, Nat.blt_eq] at h
     rcases List.mem_cons.mp hx with rfl | hxt
     · exact h.1
     · exact h.1.trans (lt_of_mem_of_isStrictlySorted h.2 x hxt)
