@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 import sys
 
@@ -853,63 +852,7 @@ def previous() -> list[tuple[str, Order]]:
     return known
 
 
-def header(imports: list[str], title: str, description: str) -> str:
-    return support.header(imports, title, description).replace("gen_finite_t0_top_cycle.py",
-                                                               "gen_finite_t0_reuse.py")
-
-
-def generate_part(index: int, known: list[tuple[str, Order]]) -> str:
-    namespace = f"TopologyByExample.FinitePoset.{PREFIX}{index}"
-    imports = [support.PREFIX, "ReducedReverseDomains", "ReducedForcedProducts"]
-    body = [header(imports, f"Reusing component certificates, part {index + 1}",
-                   """The specified embeddings identify the beat cores of the components.
-The automorphism and fixed-point checks apply to the entire space."""),
-            f"""namespace {namespace}
-
-open MapSearch Pi1Cert.Examples ReducedWeakCores
-"""]
-    return higher.finite.row_body(body, namespace, known, ROWS, list(ROWS)[index::PARTS],
-                                  try_squares=True, reuse_free_aut=True, sat_maps=True,
-                                  reverse_domains=True, compact_maps=True)
-
-
 def count() -> int:
     return (higher.mixed.count() + len(higher.weak.ROWS) + len(higher.ROWS)
              + len(support.fixed.ROWS) + len(torsion.ROWS) + len(support.regular.ROWS)
              + len(support.ROWS) + len(ROWS))
-
-
-def aggregate() -> str:
-    parts = [f"{PREFIX}{i}" for i in range(PARTS)]
-    result = header(parts, "Reusing component certificates",
-                    "Check the cumulative list of words for repetitions.")
-    return higher.mixed.combine(result, PREFIX, parts + [support.PREFIX], count())
-
-
-def generate() -> dict[Path, str]:
-    known = previous()
-    base = "FiniteT0" + PREFIX
-    files = {higher.finite.DIRECTORY / f"{base}{i}.lean": generate_part(i, known)
-             for i in range(PARTS)}
-    files[higher.finite.DIRECTORY / f"{base}.lean"] = aggregate()
-    return files
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--study", type=Path)
-    args = parser.parse_args()
-    if args.study:
-        higher.finite.check_snapshot(args.study, ROWS)
-    for path, text in generate().items():
-        if args.check:
-            if not path.exists() or path.read_text() != text:
-                raise SystemExit(f"stale generated file {path}")
-        elif not path.exists() or path.read_text() != text:
-            path.write_text(text)
-    print(f"{len(ROWS)} full words using previously certified cores")
-
-
-if __name__ == "__main__":
-    main()

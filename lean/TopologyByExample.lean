@@ -286,7 +286,6 @@ public import TopologyByExample.Cardinals.SuccessorGaps
 public import TopologyByExample.Cardinals.Width
 public import TopologyByExample.Core
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Crosswalk.MathlibCheck
 public import TopologyByExample.ForbiddenTriples.Generated.Sharpness
 public import TopologyByExample.Forcing.Absoluteness
 public import TopologyByExample.Forcing.AxiomConsistency
@@ -401,10 +400,6 @@ public import TopologyByExample.Forcing.Semantics
 public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Forcing.Syntax
 public import TopologyByExample.Forcing.Theorem
-public import TopologyByExample.Generated.CardinalRanks
-public import TopologyByExample.Generated.ContentCheck
-public import TopologyByExample.Generated.SliceCheck
-public import TopologyByExample.Generated.SliceCheckSparse
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement

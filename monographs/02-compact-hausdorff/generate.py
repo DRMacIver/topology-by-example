@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -1126,7 +1125,7 @@ def generate_bib(bib_entries: list[dict]) -> str:
 def build_all() -> dict[str, str]:
     c = load_content()
     sl = c.slices[STUDY_ID]
-    m = json.loads((ROOT / "content" / "certificates" / STUDY_ID / "manifest.json").read_text(encoding="utf-8"))
+    m = c.slices[STUDY_ID].sparse.manifest
     props = m["properties"]
     ambient = tuple(m.get("ambient") or ())
     space_names = {sid: sp.name for sid, sp in c.spaces.items()}

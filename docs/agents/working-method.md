@@ -33,12 +33,11 @@ other active parcels before developing a foundation. Cross-parcel needs go to th
 coordinator, who either exposes the existing interface or assigns it to one owner.
 
 Workers build their changed module endpoints and run only relevant focused checks. One
-scratch-generated content check covers the complete parcel. The coordinator owns the
+check of the original claims against the compiled modules covers the complete parcel. The coordinator owns the
 global gates and applies the [change matrix](../../plans/unified-completion.md#study-workflow-and-validation-budget):
 one full pytest for a completed executable/content batch; one incremental own-library `lake build --wfail`
 and lint when Lean inputs changed (a clean build only as `lean.md` says); inventory/certificate checks only for relevant
-mathematical changes. Default pytest already covers content validation, generated-file
-freshness and strict/draft site builds, so do not repeat those standalone checks on the
+mathematical changes. Default pytest already covers content validation, study replay and strict/draft site builds, so do not repeat those standalone checks on the
 same inputs. Preserve Lean caches during development and reuse successful clean evidence
 for identical Lean inputs. Documentation-only changes do not trigger executable checks.
 Record commands, relevant input fingerprints, results and log locations. Rerun affected
@@ -74,7 +73,7 @@ already integrated space must not remain an apparent unfinished work item.
 3. **Parallel workers.** Mathematical workers write only under `staging/` (`staging/spaces/<id>/`, `staging/families/<id>/`,
    `staging/theory/<parcel>/`) and in its own `lean/TopologyByExample/Wip/<Name>.lean`, builds only its own modules
    (`lake build TopologyByExample.Wip.<Name>`), and **never runs a state-changing git command** (no commit, add,
-   stash, reset or checkout). Shared and generated files (`content/`, `data/`, the generated Lean files,
+   stash, reset or checkout). Shared and generated files (`content/`, `data/`, the library root,
    `lean/TopologyByExample.lean`, `lean/README.md`) are left to the integrator; what they need goes in the
    hand-back. Tooling workers may edit an explicit coordinator-assigned list of source,
    template and test paths; this exception does not grant ownership of shared content or generated files.
@@ -117,10 +116,9 @@ contents and proceeds, and the owner gives feedback from the published site.
 - **Assert the minimal set**: start from `remaining <id>`'s suggestion and edit it to the natural facts; prefer the
   strongest natural negative fact; record a secondary fact where it factors a proof; never store a derived value;
   a general argument is a theorem, not part of a value proof.
-- **Before handing back**, run `new_space.py <id> --check` for each row, and **run the real generator on a scratch
-  copy** of `content/` with the staged records added, adding imports of the worker's `Wip` modules, and build its
-  output; then delete the scratch file. The statement shapes the generator writes (universes, binders, how a
-  condition is bound) have broken hand-tested code before. The recipe is in any batch-3 parcel brief.
+- **Before handing back**, run `new_space.py <id> --check` for each row and build the staged
+  Lean modules. Use `catalogue.run_checks` on the original claims with the compiled `Wip` modules
+  as additional imports. Check the universes, binders and conditions recorded for each claim.
 - Lean: no errors, no warnings, no `sorry`, standard axioms only, Mathlib style, every declaration documented.
   Coordinate build use with the coordinator; do not start competing full builds or clear caches.
 - **Hand-back**: rows finished; for each, the values asserted with their declarations, facts and results; what
@@ -138,7 +136,7 @@ contents and proceeds, and the owner gives feedback from the published site.
   page's own values, its results, results on linked pages, and classical homeomorphisms stated as such with a
   verified reference: no claim that two spaces are not homeomorphic unless a result proves it, and no "unlike X"
   comparison that is not a pair of proved values.
-- **Run the real generator** on a scratch copy before handing back (above).
+- **Check the staged claims** against the compiled modules before handing back.
 - **Keep a notebook.** A long-running worker keeps a short notebook under `work/<batch>-<parcel>/` (gitignored):
   the plan, decisions, and a progress log appended after each step, so that it can be resumed after an
   interruption. Ask workers for concrete deliverables in stages (results, lemmas, constructions, a short status

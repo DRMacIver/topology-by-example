@@ -1,6 +1,5 @@
 """Certify semiregular, dimension-one rows with fixed-point-free automorphisms."""
 
-import argparse
 
 import gen_finite_t0_higher as higher
 
@@ -47,46 +46,3 @@ ROWS = {
         1125904491238661, 2251808982477322, 4503603922358277, 9007207844716554, 22518002431840261,
         45036004863680522, 76561199105332485, 153122398210664970),
 }
-
-
-def generate():
-    import gen_finite_t0_compact as compact
-
-    files = {}
-    for i, (word, down) in enumerate(ROWS.items()):
-        name = f"FastLowDim{i}"
-        namespace = "TopologyByExample.FinitePoset." + name
-        header = higher.graphs.header(
-            ["FullPi1CertSphere", "FullAsphericalTorsionFinite", "ReducedFreeObstruction",
-             "FastLiteral", "FastPieces", "FastPerm", "FastPairs"],
-            f"A dimension-one witness for word {word}",
-            """An automorphism moves every point, and all automorphisms commute.
-The core has nonzero higher integral homology. Its fundamental group
-is free, which excludes asphericity in the presence of higher homology.""")
-        header = header.replace("gen_finite_t0_graphs.py", "gen_finite_t0_low_dim.py")
-        header = header.replace("module\n", "module\n\npublic import "
-                                "TopologyByExample.Slices.FiniteT0.MapSearchCode\n", 1)
-        core = higher.pi.core(down)
-        em = higher.pi.gc.Emitter()
-        higher.emit_core_body(em, [(i, core)], "LowDim", direct_trivial=True)
-        proof = em.render()
-        body = [header, proof, f"namespace {namespace}\n\nopen MapSearch Pi1Cert.Examples\n"]
-        text = higher.finite.row_body(body, namespace, [(f"lowDim{i}", core)], ROWS, [word],
-                                      reuse_free_aut=True, compact_maps=True)
-        text = text.replace("orderAutomorphismsCommute_of_involutions",
-                            "orderAutomorphismsCommute_of_run")
-        text = compact.reuse_upper_sets(compact.column_checks(text), packed=True)
-        files[higher.finite.DIRECTORY / f"FiniteT0{name}.lean"] = compact.group_literals(text)
-    return files
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
-    for path, data in generate().items():
-        if args.check:
-            if data != path.read_text():
-                raise SystemExit(f"stale generated file {path}")
-        else:
-            path.write_text(data)

@@ -8,12 +8,10 @@ only that missing-resolution diagnostic. It never exempts source freshness,
 coverage, carrier/property bindings, complete recipe evaluation or explicit
 conditional assumptions. Do not add open-problem records for unexplored candidates.
 
-The 28-property study is the first published incomplete sparse study. Its
-manifest is the sole selected-recipe inventory: `selected_inventory` restores
-proof-index order, and `regenerate_bundle` delegates to the existing generator
-with the stored import plan. Both canonical manifest copies and every generated
-source must reproduce exactly. The generated SliceCheck binds conditional recipes
-to their current formal meanings. See [sparse studies](sparse-studies.md).
+Each installed study keeps selected unconditional recipes in `witnesses.json`
+and conditional choices in the slice record. The manifest is a derived cache.
+Lean checks the implications and indexed constructions. Python verifies the
+projection with an external SAT solver. See [sparse studies](sparse-studies.md).
 
 
 Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this, with `content/README.md` (the full schema) and `content/STYLE.md` (prose), before editing `content/`.
@@ -47,21 +45,20 @@ argument of a construction, and it heads the member's column on the family page)
   members wherever they are listed, the grid included; smaller parameters first); it
   inherits as asserted values every family value its hypothesis implies (`content.inherited_values`),
   its own value files hold for the witness only (`content.witness_only`, `Cell.witness_only`), and the
-  generated check proves each inherited value for every parameter of the hypothesis and that the witness
-  satisfies it. Members are used wherever space ids are (slices, links, cross-ids). A space's `cross_ids.pi-base`
+  catalogue verifier checks each family law, condition implication and witness hypothesis.
+  Python applies the laws to derive inherited values. Members are used wherever space ids are (slices, links, cross-ids). A space's `cross_ids.pi-base`
   is one id or a list: a member lists every π-Base space its row covers (each compared with the row; add one only
   once the comparison agrees), and a π-Base id is on one space only; book example numbers may be on several. `operators/`, `theorems/` (`implication`, `transfer`, or `general`: a result stated in
   prose with the Lean declaration that proves it, cited by proofs but never used by the
-  derivation; the generated check confirms the declaration and its standard axioms, the content
-  checker that the prose says exactly what it says; or `characterisation`: every space satisfying its
+  derivation. The catalogue verifier checks the declaration and its standard axioms. Reviewers
+  compare the prose to its formal statement. or `characterisation`: every space satisfying its
   `hypotheses` is homeomorphic to one of its listed `spaces`; for each property with a homeomorphism-
   invariance lemma (`lean_invariant` on the property record, lemmas in
   `lean/TopologyByExample/Theorems/HomeomorphInvariance.lean`) on which the listed spaces agree, derived
   without characterisations, it induces the clause "hypotheses ⇒ that value", which the derivation, the
   slice theory guard and `frontier` use; an induced clause gives a shown derivation only where the content's own theorems give none at the same status; the
-  validator checks the list is sharp (each listed space satisfies the hypotheses) and the generated check
-  proves each induced clause from the characterisation, the invariance lemma and the listed spaces'
-  derivations; content/README.md, "Characterisations"), `axioms/` (beyond ZFC), `slices/`,
+  validator checks the list is sharp (each listed space satisfies the hypotheses) and Python derives
+  each induced clause from the verified characterisation, invariance lemma and space values. See content/README.md, "Characterisations"), `axioms/` (beyond ZFC), `slices/`,
   `problems/` (open problems: from the literature, or questions of our own, `origin: here`, with an honest
   `literature_search` sentence that never claims novelty), `conditions.yaml` (side conditions such as "$X$ is nonempty":
   a theorem with conditions applies to a space only where the space records them as established or
@@ -142,7 +139,7 @@ argument of a construction, and it heads the member's column on the family page)
   that no open problem is in fact settled. Optional `conditional_spaces` are searched for examples
   of open rows under the problem's `axioms` (`slices.conditional_results`). A slice's optional `lean` field names the
   Lean module and its correctness, completeness and (optional) `count` theorems (shape and axioms checked by
-  the generated `SliceCheck.lean`); its optional `conditional` list (`{axioms, completeness, count?, except?}`) names
+  the catalogue test); its optional `conditional` list (`{axioms, completeness, count?, except?}`) names
   results under axioms beyond ZFC (checked with the axiom statements as hypotheses; the slice check requires
   every open row to occur under them, except those an `except: {combinations, lean}` leaves out: exactly the
   open rows with no witness under the axioms, the Lean list checked to be them, the completeness theorem
@@ -153,8 +150,5 @@ argument of a construction, and it heads the member's column on the family page)
   including that field under `algorithm`. A slice may be `in_progress` (checked like any other, left
   out of publishing builds; no current study sets it), may give its Lean module name (`lean_name`, e.g. `S2`) and its position
   on the front page (`order`). A space's results may carry an `order` (their position on its page).
-- `uv run tools/gen_content_check.py` generates `lean/TopologyByExample/Generated/ContentCheck.lean`,
-  which states every `lean`-status theorem and value from the content and proves it (general theorems and
-  results about spaces: the declaration exists and uses only the standard axioms); `lake build`
-  checks it. Never edit the generated file. Hand-written Lean the content names goes under
-  `lean/TopologyByExample/{Axioms,Operators,Spaces,Theorems}/` (imported by the generated file).
+- Run `uv run python -m topology_by_example.catalogue` after the library build.
+  [Verification](../verification.md) describes the proof and data checks.

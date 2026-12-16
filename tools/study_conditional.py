@@ -1,34 +1,23 @@
-"""Resume conditional study witnesses under cited, jointly consistent axiom contexts.
-
-Defaults replay existing recipes and named spaces, with zero new expansion. Each
-context has its own full-state search cache and witness-only Lean batch. Generated
-or SAT-refuted rows are never counted as checked. This tool neither republishes a
-study nor rebuilds the unconditional candidate/classification certificate.
-"""
+"""Search and verify conditional examples separately for each consistent assumption set."""
 from __future__ import annotations
 
 import argparse
 from dataclasses import asdict
-import hashlib
 import json
 import math
 from pathlib import Path
 import re
-import subprocess
 import sys
-import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT / 'tools'))
 
-from study_certificate_bundle import environment_digest
 from study_inventory import canonical_patterns
 from study_update import _atomic, _artifact, _inputs, _locked, _matches, _read, _safe_paths, _sha, _validate_spec
 from topology_by_example.construct import ConstructionSearch, _defer_sigint, fingerprint
 from topology_by_example.construction_knowledge import lean_only_content
-from topology_by_example.construction_lean import render_witnesses
 from topology_by_example.construction_queries import _load_study_inventory, load_recipe_file, parse_recipe
 from topology_by_example.content import (
     CONTENT_DIR, Row, _asserted_facts, axiom_closure, consistency_covered,
@@ -40,9 +29,8 @@ from topology_by_example.recipe_validation import ConditionalRecipe, validate_re
 from topology_by_example.sparse_studies import input_digest, json_digest
 from topology_by_example.yaml_load import safe_load_yaml
 
-FORMAT = 'topology-by-example.study-conditional.v1'
+FORMAT = 'topology-by-example.study-conditional.v2'
 CONTEXT_FORMAT = FORMAT + '.context'
-SOURCE = 'ConditionalWitnesses.lean'
 
 
 def _save(path, payload):
@@ -127,78 +115,18 @@ def recorded_contexts(content):
     return sorted(contexts)
 
 
-def _proof_identity(manifest, lean_dir):
-    return {'manifest_sha256': json_digest(manifest),
-            'environment_sha256': environment_digest(lean_dir),
-            'verifier_sha256': _sha(Path(__file__))}
-
-
-def _valid_proof_evidence(evidence, manifest, output, lean_dir):
-    """Read-only evidence validation shared by reuse and unselected contexts."""
-    if not isinstance(evidence, dict):
-        return False
-    hashes = evidence.get('compiled', {})
-    return (evidence.get('status') == 'lean-verified'
-            and evidence.get('identity') == _proof_identity(manifest, lean_dir)
-            and isinstance(hashes, dict) and 'ConditionalWitnesses.olean' in hashes
-            and set(hashes) <= {'ConditionalWitnesses.olean' + suffix for suffix in ('', '.private', '.server')}
-            and evidence.get('checks') == [{'module': SOURCE, 'returncode': 0}]
-            and all(_matches(output, {'path': name, 'sha256': sha}) for name, sha in hashes.items()))
-
-
-def verify_witnesses(source, manifest, output, *, lean_dir=LEAN_DIR, runner=None):
-    """Check only this witness batch, after a no-build dependency freshness check.
-
-    Reuse requires exact source, manifest, environment and compiled-artifact
-    hashes. No status label alone is evidence. Failed checks erase old success.
-    ``runner`` is solely the subprocess boundary used by synthetic unit tests.
-    """
-    output, lean_dir = Path(output).resolve(), Path(lean_dir).resolve()
-    _managed(output)
-    record = output / 'verification.json'
-    try:
-        if ((output / SOURCE).read_text(encoding='utf-8') != source
-                or _read(output / 'manifest.json') != manifest
-                or manifest.get('status') != 'generated-unchecked'
-                or manifest.get('source_sha256') != hashlib.sha256(source.encode()).hexdigest()):
-            raise ValueError('witness source or manifest is stale or tampered')
-        runner = runner or subprocess.run
-        imports = sorted(set(re.findall(r'^(?:public )?import ([A-Za-z0-9_.]+)$', source, re.M)))
-        if imports:
-            cmd = ['lake', '--no-build', '--rehash', '--wfail', 'build', *['+' + m + ':olean' for m in imports]]
-            ready = runner(cmd, cwd=lean_dir, capture_output=True, text=True, check=False)
-            _atomic(output / 'dependencies.verify.log', ready.stdout + ready.stderr)
-            if ready.returncode:
-                raise ValueError('canonical Lean dependencies are stale or unavailable; prepare the pinned library once (dependencies.verify.log)')
-        identity = _proof_identity(manifest, lean_dir)
-        if record.exists():
-            old = _read(record)
-            if _valid_proof_evidence(old, manifest, output, lean_dir):
-                return dict(old, reused=True)
-        record.unlink(missing_ok=True)
-        with tempfile.TemporaryDirectory(prefix='.conditional-check-', dir=output) as scratch:
-            scratch = Path(scratch)
-            proof = scratch / SOURCE
-            proof.write_text(source, encoding='utf-8')
-            target = proof.with_suffix('.olean')
-            cmd = ['lake', 'env', 'lean', '--error=warning', '-R', str(scratch), '-o', str(target), str(proof)]
-            result = runner(cmd, cwd=lean_dir, capture_output=True, text=True, check=False)
-            _atomic(output / 'witnesses.verify.log', result.stdout + result.stderr)
-            if result.returncode or not target.is_file():
-                raise ValueError('Lean witness verification failed; see witnesses.verify.log')
-            compiled = {}
-            for artifact in sorted(scratch.glob('ConditionalWitnesses.olean*')):
-                if artifact.name not in {'ConditionalWitnesses.olean' + suffix for suffix in ('', '.private', '.server')}:
-                    continue
-                artifact.replace(output / artifact.name)
-                compiled[artifact.name] = _sha(output / artifact.name)
-        evidence = {'status': 'lean-verified', 'identity': identity, 'compiled': compiled,
-                    'checks': [{'module': SOURCE, 'returncode': 0}]}
-        _atomic(record, evidence)
-        return dict(evidence, reused=False)
-    except BaseException:
-        record.unlink(missing_ok=True)
-        raise
+def verify_witnesses(content, inventory, expected):
+    """Re-evaluate the claimed signed combinations in their exact axiom context."""
+    from topology_by_example.sparse_studies import recipe_pattern, word
+    for pattern in expected:
+        names = inventory['witnesses'][pattern]
+        if not names:
+            raise ValueError(f'no witness for {pattern}')
+        for name in names:
+            value, _ = recipe_pattern(content, inventory['properties'], name, tuple(inventory['assumptions']))
+            if value != word(pattern):
+                raise ValueError(f'wrong pattern for {name} under {inventory["assumptions"]}')
+    return {'status': 'checked', 'inventory_sha256': json_digest(inventory)}
 
 
 def _recipe_requests(content, properties, recipe_paths, inventory_path, assumptions):
@@ -423,8 +351,6 @@ def _advance_priority(search, requests, jobs, state, *, max_evaluations, max_sta
 def _cached_context(directory, run, context, properties, candidates, baseline):
     """Bind reusable counts to the exact generated queries, never a status label."""
     required = {'search': 'search.json', 'recipes': 'recipes.json', 'inventory': 'inventory.json'}
-    if run.get('generated_patterns'):
-        required.update(source=SOURCE, manifest='manifest.json')
     artifacts = run.get('artifacts', {})
     if any(artifacts.get(key, {}).get('path') != path for key, path in required.items()):
         raise ValueError('cached context lacks required artifacts')
@@ -440,24 +366,9 @@ def _cached_context(directory, run, context, properties, candidates, baseline):
         raise ValueError('mixed cached context or recipe provenance')
     expected = sorted(set(inventory['witnesses']) - baseline)
     if (set(expected) - set(candidates) or inventory.get('additional_patterns') != expected
-            or run.get('discovered_patterns') != expected or run.get('generated_patterns') != expected):
+            or run.get('discovered_patterns') != expected):
         raise ValueError('cached context counts disagree with witness inventory')
-    if expected:
-        manifest = _read(directory / 'manifest.json')
-        if (manifest.get('status') != 'generated-unchecked'
-                or manifest.get('study_context') != context or manifest.get('assumptions') != context['assumptions']
-                or manifest.get('assumption_closure') != context['closure']
-                or manifest.get('properties') != properties or manifest.get('patterns') != expected
-                or manifest.get('source_sha256') != artifacts['source']['sha256']):
-            raise ValueError('cached proof manifest has a different context or row table')
-        entries = manifest.get('witnesses', [])
-        if len(entries) != len(expected):
-            raise ValueError('cached proof does not contain every reported witness')
-        for pattern, entry in zip(expected, entries):
-            assignment = [[prop, bit == '1'] for prop, bit in zip(properties, pattern)]
-            if (entry.get('query_index') != candidates.index(pattern) or entry.get('assignment') != assignment
-                    or entry.get('recipe') not in inventory['witnesses'][pattern]):
-                raise ValueError('cached proof query differs from reported pattern')
+    return inventory
 
 
 def _context_id(context):
@@ -483,7 +394,7 @@ def _retained_context(output, cid, previous, content, properties, candidates, ba
         historical_patterns={
             'checked': previous.get('checked_patterns') or previous.get('historical_patterns', {}).get('checked', []),
             'discovered': previous.get('discovered_patterns') or previous.get('historical_patterns', {}).get('discovered', [])},
-        checked_patterns=[], discovered_patterns=[], generated_patterns=[], refuted_unverified_patterns=[])
+        checked_patterns=[], discovered_patterns=[], refuted_unverified_patterns=[])
     try:
         if (not re.fullmatch(r'context-[a-f0-9]{20}', cid)
                 or previous.get('path') != cid + '/run.json'
@@ -505,29 +416,26 @@ def _retained_context(output, cid, previous, content, properties, candidates, ba
             entry['reason'] = 'context closure, cited evidence or study inputs changed; select this context to refresh'
             return entry
         if saved.get('phase') != 'complete' or saved.get('status') not in {
-                'generated-unchecked', 'lean-verified', 'no-additional-witnesses'}:
+                'replayed', 'checked', 'no-additional-witnesses'}:
             entry['reason'] = 'context has no completed current checkpoint'
             return entry
         _cached_context(directory, saved, current_context, properties, candidates, baseline)
-        entry.update(status='generated-unchecked' if saved['generated_patterns'] else 'no-additional-witnesses',
+        entry.update(status='replayed' if saved['discovered_patterns'] else 'no-additional-witnesses',
             recorded_status=saved['status'], evidence_state='current-unchecked',
             assumptions=current_context['assumptions'], closure=current_context['closure'],
-            discovered_patterns=saved['discovered_patterns'], generated_patterns=saved['generated_patterns'],
+            discovered_patterns=saved['discovered_patterns'],
             refuted_unverified_patterns=saved['refuted_unverified_patterns'])
         entry.pop('reason', None)
-        proof = saved.get('artifacts', {}).get('verification')
-        if proof and proof.get('path') == 'verification.json' and saved['generated_patterns']:
-            evidence = _read(directory / 'verification.json')
-            manifest = _read(directory / 'manifest.json')
-            if _valid_proof_evidence(evidence, manifest, directory, lean_dir):
-                entry.update(status='lean-verified', evidence_state='current-checked',
-                             checked_patterns=saved['generated_patterns'])
-            else:
-                entry.update(status='historical', evidence_state='stale', reason='compiled witness evidence is stale or tampered')
+        if saved['status'] == 'checked':
+            inventory = _read(directory / 'inventory.json')
+            result = verify_witnesses(content, inventory, saved['discovered_patterns'])
+            if result != saved['verification']:
+                raise ValueError('stale conditional witness evidence')
+            entry.update(status='checked', evidence_state='current-checked', checked_patterns=saved['discovered_patterns'])
         return entry
     except (ValueError, OSError, TypeError, KeyError) as exc:
         entry.update(status='historical', evidence_state='invalid', reason=str(exc), checked_patterns=[],
-                     discovered_patterns=[], generated_patterns=[], refuted_unverified_patterns=[])
+                     discovered_patterns=[], refuted_unverified_patterns=[])
         return entry
 
 
@@ -564,20 +472,18 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
 
     try:
         unchanged = (previous and previous.get('input_sha256') == key and previous.get('phase') == 'complete'
-                     and previous.get('status') in {'generated-unchecked', 'lean-verified', 'no-additional-witnesses'})
+                     and previous.get('status') in {'replayed', 'checked', 'no-additional-witnesses'})
         if unchanged:
             _cached_context(directory, previous, context, properties, candidates, baseline)
         if unchanged and search_steps == 0:
-            run = dict(previous, status='generated-unchecked', checked_patterns=[], reused=True)
+            run = dict(previous, status='replayed', checked_patterns=[], reused=True)
             run['verification'] = {'status': 'not-requested'}
-            if not run['generated_patterns']:
+            if not run['discovered_patterns']:
                 run['status'] = 'no-additional-witnesses'
             elif verify:
-                run['verification'] = verify_witnesses((directory / SOURCE).read_text(encoding='utf-8'),
-                    _read(directory / 'manifest.json'), directory, lean_dir=lean_dir)
-                run['checked_patterns'] = list(run['generated_patterns'])
-                run['status'] = 'lean-verified'
-                run['artifacts']['verification'] = _artifact(directory, 'verification.json')
+                run['verification'] = verify_witnesses(content, _read(directory / 'inventory.json'), run['discovered_patterns'])
+                run['checked_patterns'] = list(run['discovered_patterns'])
+                run['status'] = 'checked'
             run['search'] = dict(run['search'], new_evaluations=0, stopped='not-requested')
             run['seconds'] = time.monotonic() - started
             _save(directory / 'run.json', run)
@@ -673,43 +579,20 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
             'recipes': [{'recipe': r, 'origins': sorted(o)} for r, o in sorted(requests.items())], 'skipped': skipped}
         inventory = {'properties': properties, 'assumptions': list(assumptions), 'input_sha256': key,
             'witnesses': witnesses, 'additional_patterns': extra, 'incomplete_witnesses': partial,
-            'refutations': refuted, 'evidence': 'canonical replay only; compilation evidence is in run.json'}
+            'refutations': refuted, 'evidence': 'canonical replay only; verification results are in run.json'}
         _atomic(directory / 'recipes.json', provenance)
         _atomic(directory / 'inventory.json', inventory)
         run['timings']['materialization'] = time.monotonic() - phase_started
         run['artifacts'].update({name: _artifact(directory, name + '.json') for name in ('recipes', 'inventory')})
-        run.update(discovered_patterns=extra, generated_patterns=[], refuted_unverified_patterns=[r['pattern'] for r in refuted],
+        run.update(discovered_patterns=extra, refuted_unverified_patterns=[r['pattern'] for r in refuted],
                    verification={'status': 'not-requested'}, reused=False)
-        # Persist recipes before proof generation, so interruption never loses them.
-        run['phase'] = 'generating'
-        checkpoint()
-        if extra:
-            phase_started = time.monotonic()
-            entries = [{'query_index': candidates.index(pattern),
-                        'recipe': min(witnesses[pattern], key=lambda r: (len(r), r)),
-                        'assignment': list(zip(properties, (b == '1' for b in pattern)))} for pattern in extra]
-            source, manifest = render_witnesses(content, entries, assume=assumptions)
-            manifest.update(study_context=context, properties=properties, patterns=extra,
-                            canonical_input_sha256=input_digest(content),
-                            refutations='unsupported; SAT cores are not Lean evidence')
-            _atomic(directory / SOURCE, source)
-            _atomic(directory / 'manifest.json', manifest)
-            run['artifacts'].update(source=_artifact(directory, SOURCE), manifest=_artifact(directory, 'manifest.json'))
-            run['generated_patterns'] = extra
-            run['timings']['proof_generation'] = time.monotonic() - phase_started
-            run['status'] = 'generated-unchecked'
-            if verify:
-                run['phase'] = 'verifying'
-                checkpoint()
-                run['verification'] = verify_witnesses(source, manifest, directory, lean_dir=lean_dir)
-                run['checked_patterns'] = extra
-                run['status'] = 'lean-verified'
-                run['artifacts']['verification'] = _artifact(directory, 'verification.json')
-        else:
-            # An old successful batch is no longer current if all its rows vanish.
-            for name in (SOURCE, 'manifest.json', 'verification.json'):
-                (directory / name).unlink(missing_ok=True)
-            run['status'] = 'no-additional-witnesses'
+        run['status'] = 'replayed' if extra else 'no-additional-witnesses'
+        if verify and extra:
+            run['phase'] = 'verifying'
+            checkpoint()
+            run['verification'] = verify_witnesses(content, inventory, extra)
+            run['checked_patterns'] = extra
+            run['status'] = 'checked'
         run['phase'] = 'complete'
         run['seconds'] = time.monotonic() - started
         checkpoint()
@@ -718,7 +601,6 @@ def _context_run(content, properties, candidates, baseline, context, directory, 
         run.update(status='interrupted' if isinstance(exc, KeyboardInterrupt) else 'failed',
                    checked_patterns=[], verification={'status': 'failed'}, error=str(exc) or type(exc).__name__)
         run['artifacts'].pop('verification', None)
-        (directory / 'verification.json').unlink(missing_ok=True)
         checkpoint()
         raise
     finally:
@@ -737,7 +619,7 @@ def update(spec_path, output_dir, *, assumptions=None, inventory_path=None, reci
     provide a *replayed* baseline only and the checked ZFC count remains zero.
     Additional conditional rows are relative to that baseline; their checked union
     counts each row once, preserving every context's proof and consistency record.
-    Narrow selections retain prior contexts. Their exact current compiled evidence
+    Narrow selections retain prior contexts. Their current evidence
     is validated read-only; stale contexts remain visible without checked credit.
     """
     if (type(search_steps) is not int or search_steps < 0 or type(max_evaluations) is not int or max_evaluations < 0
@@ -804,7 +686,7 @@ def update(spec_path, output_dir, *, assumptions=None, inventory_path=None, reci
                 for entry in provenance['recipes']:
                     requests.setdefault(entry['recipe'], set()).update(entry['origins'])
                 baseline, _ = _patterns(view, properties, requests, (), candidates)
-                if saved['status'] == 'lean-verified':
+                if saved['status'] == 'checked':
                     checked_zfc = {r['pattern'] for r in inv['rows'] if r['verified_witnesses']}
                 zfc_evidence = {'path': str(zfc_run), 'sha256': _sha(zfc_run / 'run.json'),
                                 'status': saved['status'], 'checked_patterns': sorted(checked_zfc)}
@@ -874,7 +756,7 @@ def update(spec_path, output_dir, *, assumptions=None, inventory_path=None, reci
                         'checked': prior['checked_patterns'] or prior.get('historical_patterns', {}).get('checked', []),
                         'discovered': prior['discovered_patterns'] or prior.get('historical_patterns', {}).get('discovered', [])}
                     prior.update(status='running', evidence_state='refreshing', pending=False,
-                                 checked_patterns=[], discovered_patterns=[], generated_patterns=[],
+                                 checked_patterns=[], discovered_patterns=[],
                                  refuted_unverified_patterns=[])
                     summarize()
                     _save(output / 'run.json', run)
@@ -885,8 +767,8 @@ def update(spec_path, output_dir, *, assumptions=None, inventory_path=None, reci
                 run['contexts'][cid] = {'path': cid + '/run.json', 'sha256': _sha(output / cid / 'run.json'),
                     'assumptions': context['assumptions'], 'closure': context['closure'],
                     'status': result['status'], 'selected': True, 'pending': False,
-                    'evidence_state': 'current-checked' if result['status'] == 'lean-verified' else 'current-unchecked',
-                    'discovered_patterns': result['discovered_patterns'], 'generated_patterns': result['generated_patterns'],
+                    'evidence_state': 'current-checked' if result['status'] == 'checked' else 'current-unchecked',
+                    'discovered_patterns': result['discovered_patterns'],
                     'checked_patterns': result['checked_patterns'], 'refuted_unverified_patterns': result['refuted_unverified_patterns']}
                 summarize()
                 _save(output / 'run.json', run)

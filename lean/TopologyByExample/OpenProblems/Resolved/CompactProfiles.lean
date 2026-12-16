@@ -20,6 +20,7 @@ public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactSequenceClosure
 public import TopologyByExample.Theorems.CompactSequentiality
 import all TopologyByExample.OpenProblems.Resolved.FrontierMinedCompactHausdorff
+import all TopologyByExample.StudyCertificates.LargeSequentialProfiles
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CompactProfiles`

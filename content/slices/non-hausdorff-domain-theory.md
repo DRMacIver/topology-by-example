@@ -28,13 +28,8 @@ properties:
 - baire
 order: 11
 sparse:
-  certificate: certificates/non-hausdorff-domain-theory/manifest.json
+  witnesses: certificates/non-hausdorff-domain-theory/witnesses.json
   allow_unresolved: true
-lean:
-  module: TopologyByExample.Slices.NonHausdorffDomainTheory.StudyClassification
-  correctness: TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify_correct
-  coverage: TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.topology_cover
-  bounds: TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.bounds
 ---
 This work-in-progress collection investigates twenty-three properties of
 [$T_0$](../properties/t0.md) topological spaces central to non-Hausdorff topology, domain theory,

@@ -112,11 +112,9 @@ note: >-                           # mandatory: why the bonus exists
    lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.<YourModule>
    ```
 3. Add or extend `data/open-problems/solutions/<PROBLEM-ID>.yaml`, then run
-   `uv run tools/gen_open_problem_solution_check.py` and `lake build --wfail` again: the generator
-   writes the link check (`lean/TopologyByExample/OpenProblems/Solutions/LinkCheck/`), in which
-   each award's declaration must have a type its `side` accepts. The link check is gitignored and
-   never committed or edited by hand; CI's Lean job generates and builds it on every pull request
-   that changes a solution record.
+   `uv run tools/check_awards.py` from the repository root. It checks that the
+   compiled theorem proves the recorded side of the catalogue statement. Use
+   `--only TBE-OP-4633` to focus on one record. CI checks the whole ledger.
 
 A full resolution (a single YAML mapping):
 

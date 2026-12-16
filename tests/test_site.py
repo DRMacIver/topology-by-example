@@ -806,37 +806,14 @@ def test_lean_highlight_escapes_tokens_and_links():
     assert own.links == [] and "".join(own.text) == code.rstrip("\n")
 
 
-def _toy_lean(root: Path, content: Path, drop: str | None = None) -> Path:
-    """A Lean library for the fixture: one hand-written module with the declaration that proves
-    alpha-implies-beta, and a generated content check stating every other lean-status item."""
-    from topology_by_example.content import load_content
-
-    c = load_content(content)
+def _toy_lean(root: Path, content: Path) -> Path:
+    """One handwritten theorem. The remaining proofs live in the records."""
     lib = root / "lean" / "TopologyByExample"
     (lib / "Spaces").mkdir(parents=True)
-    (lib / "Generated").mkdir(parents=True)
     (lib / "Spaces" / "Toy.lean").write_text(
         "/-!\n# Toy spaces\n\nThe toy library; see `TopologyByExample.Toy.alpha_beta`.\n-/\n\n"
         "namespace TopologyByExample.Toy\n\n/-- Alpha implies beta. -/\ntheorem alpha_beta : True := by\n  trivial\n\n"
         "end TopologyByExample.Toy\n")
-    lines = ["/-!\n# Check\n-/\n", "namespace TopologyByExample.Generated.ContentCheck\n"]
-    for pid in c.properties:
-        lines.append(f"-- {pid}\nexample : Prop := True\n")
-    for oid in c.operators:
-        lines.append(f"-- {oid}\nexample : Prop := True\n")
-    for sid, sp in c.spaces.items():
-        lines.append(f"-- {sid}\nexample : Prop := True\n")
-        for pid, v in sp.values.items():
-            if v.status == "lean" and f"{sid}/{pid}" != drop:
-                lines.append(f"-- {sid}: {pid} = {v.value}\nexample : True := TopologyByExample.Toy.alpha_beta\n")
-        for r in sp.results.values():
-            if r.status == "lean" and r.key != drop:
-                lines.append(f"-- Result {r.key}: {r.name}\nexample : True := trivial\n")
-    for tid, t in c.theorems.items():
-        if t.status == "lean" and tid != drop:
-            lines.append(f"-- {tid}: {t.name}\nexample : True := trivial\n")
-    lines.append("end TopologyByExample.Generated.ContentCheck\n")
-    (lib / "Generated" / "ContentCheck.lean").write_text("\n".join(lines))
     return root / "lean"
 
 
@@ -856,20 +833,15 @@ def test_lean_pages_and_see_it_in_lean(tmp_path):
     page = (out / "theorems" / "alpha-implies-beta.html").read_text(encoding="utf-8")
     assert '<a class="see-lean" href="../lean/Spaces/Toy.html#TopologyByExample.Toy.alpha_beta">See it in Lean</a>' in page
     s110 = (out / "spaces" / "s110.html").read_text(encoding="utf-8")
-    assert 'href="../lean/Generated/ContentCheck.html#check-s110--alpha"' in s110
-    check = (out / "lean" / "Generated" / "ContentCheck.html").read_text(encoding="utf-8")
-    assert 'id="check-s110--alpha"' in check and 'id="check-sum-alpha"' in check
-    # a result about a space: its "See it in Lean" goes to its statement in the check
-    assert 'href="../lean/Generated/ContentCheck.html#check-result-s110--toy-lemma"' in s110
-    assert 'id="check-result-s110--toy-lemma"' in check
-    # every "See it in Lean" link lands on a declaration block (or a module page)
+    assert 'href="../lean/terms/value.html#value-s110--alpha"' in s110
+    assert 'href="../lean/terms/result.html#result-s110--toy-lemma"' in s110
     for p in out.rglob("*.html"):
         for href in re.findall(r'class="see-lean" href="([^"]+)"', p.read_text(encoding="utf-8")):
             path, _, frag = href.partition("#")
             target = (p.parent / path).resolve()
             assert target.is_file(), (p, href)
             if frag:
-                assert f'<section class="lean-decl" id="{frag}"' in target.read_text(encoding="utf-8"), (p, href)
+                assert f'id="{frag}"' in target.read_text(encoding="utf-8"), (p, href)
     # without a library (the default for a fixture) there are no Lean pages and no links
     plain = build_site(tmp_path / "plain", content, with_sources=False)
     assert not (plain.out / "lean").exists()
@@ -883,10 +855,6 @@ def test_missing_lean_declaration_fails_the_build(tmp_path):
     lean = _toy_lean(tmp_path, content)
     with pytest.raises(SiteError, match="no_such_theorem"):
         build_site(tmp_path / "site", content, SiteConfig(lean_dir=lean), with_sources=False)
-    content2 = leanify(_copy_fixture(tmp_path, "content2"))
-    lean2 = _toy_lean(tmp_path / "b", content2, drop="sum-alpha")
-    with pytest.raises(SiteError, match="sum-alpha"):
-        build_site(tmp_path / "site2", content2, SiteConfig(lean_dir=lean2), with_sources=False)
 
 
 def test_facts(tmp_path):
@@ -1941,7 +1909,7 @@ def test_reason_leaves_out_conditions_the_clause_does_not_use(tmp_path):
     two sentences; a theorem without the field still names its conditions, and the converse
     direction (a value false because a factor's is) names them too. The forward direction is
     checked in Lean with no condition."""
-    from topology_by_example.content_lean import render
+    from topology_by_example.catalogue import laws
     from topology_by_example.content import validate_content
 
     content = _square_of_s011(tmp_path)
@@ -1958,9 +1926,10 @@ def test_reason_leaves_out_conditions_the_clause_does_not_use(tmp_path):
     assert re.search(r"If \\\(X\\\) and \\\(Y\\\) are beta, then \\\(X \\times Y\\\) is beta\. Conversely, if "
                      r"\\\(X\\\) and \\\(Y\\\) are nonempty and \\\(X \\times Y\\\) is beta, then \\\(X\\\) and "
                      r"\\\(Y\\\) are beta\.", thm), thm
-    lean = render(c)
-    assert ("example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [ToyBeta X] [ToyBeta Y] :\n"
-            "    ToyBeta (X × Y) :=\n    inferInstance") in lean
+    forward = next(r for r in laws(c) if r["label"] == "product-beta/forward")
+    assert forward["proof"] == "inferInstance"
+    assert [v[1] for v in forward["vars"]] == ["X", "t", "Y", "ty", "h1", "h2"]
+    assert forward["target"][1] == "ToyBeta X"
     # a forward_lean on anything but a Lean-verified iff-all theorem with conditions is refused
     gamma = content / "theorems" / "product-gamma.md"
     gamma.write_text(gamma.read_text().replace("conditions: [arg1.nonempty, arg2.nonempty]\n", "")

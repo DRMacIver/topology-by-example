@@ -177,7 +177,7 @@ FEATURED_LINK_RE = re.compile(
 PROBLEM_ORIGINS = ("literature", "here")
 PROBLEM_STATUSES = ("open", "solved-here", "solved-elsewhere")
 #: The Lean theorems about a slice's algorithm: the module that states them, the correctness
-#: theorem and the completeness theorem (checked for shape by the generated ``SliceCheck.lean``).
+#: theorem and the completeness theorem (audited by the catalogue verifier).
 SLICE_LEAN_KEYS = frozenset({"module", "correctness", "completeness"})
 #: Optional keys of a slice's ``lean`` field: ``count``, the theorem that counts the realised rows
 #: (exactly the consistent rows; for a study with open rows, between that number less the open
@@ -429,7 +429,7 @@ class Condition:
     forms: Forms  # reader-facing wording ("is nonempty")
     lean: str  # a Lean proposition in the space variable X
     #: property literals ``(property id, value)`` each of which implies the condition for every
-    #: space (``not compact`` implies ``nonempty``); the generated Lean check proves each
+    #: space (``not compact`` implies ``nonempty``); the fixed verifier proves each
     implied_by: tuple[tuple[str, bool], ...] = ()
     #: a Lean term proving ``<literal> → <condition>`` for each literal of ``implied_by`` (the same
     #: term for all of them, elaborated at each)
@@ -1186,7 +1186,7 @@ def _load_dir(root: Path, sub: str, content: Content, parse) -> None:
             content.problems.append(f"{rel}: {exc}")
 
 
-def load_content(root: Path | str = CONTENT_DIR) -> Content:
+def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True) -> Content:
     """Load ``content/``. Malformed files are reported in ``Content.problems`` and skipped."""
     root = Path(root)
     c = Content(root)
@@ -1355,21 +1355,21 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             if dense_fields & set(meta):
                 raise _Bad("a sparse study cannot specify dense algorithm fields: " + ", ".join(sorted(dense_fields & set(meta))))
             try:
-                sparse = load_sparse(root, meta["sparse"], _str_list(meta, "properties"), ambient)
+                sparse = load_sparse(root, meta["sparse"], _str_list(meta, "properties"), ambient,
+                                     read_manifest=study_manifests)
             except ValueError as exc:
                 raise _Bad(str(exc)) from exc
         elif ambient:
             raise _Bad("'ambient' hypotheses are currently supported only on sparse studies")
         lean = meta.get("lean")
         if lean is not None:
-            from .sparse_studies import LEAN_KEYS as SPARSE_LEAN_KEYS
-            required = SPARSE_LEAN_KEYS if sparse is not None else SLICE_LEAN_KEYS
-            optional = frozenset() if sparse is not None else SLICE_LEAN_OPTIONAL_KEYS
+            if sparse is not None:
+                raise _Bad("sparse studies use witness inventories and SAT, omit the lean field")
+            required, optional = SLICE_LEAN_KEYS, SLICE_LEAN_OPTIONAL_KEYS
             if (not isinstance(lean, dict) or not required <= set(lean)
                     or set(lean) - required - optional
                     or not all(isinstance(v, str) and LEAN_NAME_RE.match(v) for v in lean.values())):
-                raise _Bad("sparse 'lean' must name module, correctness, coverage and bounds" if sparse is not None else
-                           "'lean' must be null or {module: <module>, correctness: <declaration>, "
+                raise _Bad("'lean' must be null or {module: <module>, correctness: <declaration>, "
                            "completeness: <declaration>, count?: <declaration>}, each a Lean name")
         conditional = []
         raw_cond = meta.get("conditional") or []
@@ -1497,7 +1497,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             finite_profiles(c)
         except (ValueError, yaml.YAMLError) as exc:
             c.problems.append(f"cardinals.yaml: {exc}")
-    if any(s.sparse is not None and s.sparse.witnesses_path is not None for s in c.slices.values()):
+    if study_manifests and any(s.sparse is not None and s.sparse.witnesses_path is not None for s in c.slices.values()):
         from .sparse_studies import ensure_sparse_manifests
         ensure_sparse_manifests(c)
     return c

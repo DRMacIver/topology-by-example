@@ -1,7 +1,4 @@
-"""Generate executable Lean models from the compact finite space construction plan.
-
-Run with the project Python environment. No old Lean reference index is needed.
-"""
+"""Finite T₀ catalogue data and checks."""
 
 from __future__ import annotations
 
@@ -10,7 +7,6 @@ from functools import partial
 import json
 from pathlib import Path
 import subprocess
-import textwrap
 
 import gen_finite_t0_compact as compact
 import gen_finite_t0_seifert_rows as seifert
@@ -54,7 +50,6 @@ ACYCLIC_WEDGES = compact.MARKED_WEDGES | {2761434304: (2090345664, 2778211520)}
 # Use the uncut torsion summand first and the semiregular completion second.
 HOMOLOGY_WEDGES = {2216174784: (1465398464, 2753045696)}
 WEDGES = ACYCLIC_WEDGES | compact.FIXED_WEDGES | HOMOLOGY_WEDGES
-OUTPUT = compact.doubles.DIRECTORY / "FiniteT0Catalogue.lean"
 
 
 def direct_wedges(p: compact.Plan) -> dict[int, tuple[int, int, int]]:
@@ -258,260 +253,6 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     return result, costs
 
 
-def recipes(p: compact.Plan) -> dict[int, str]:
-    """Build in dependency order, retaining only fully concrete derivations."""
-    roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
-    roots.difference_update(SPLIT_WEDGES)
-    roots.update(w for w, source in p.direct.items() if source.namespace in SMALL_ORDERS)
-    # Decorated orders support general model operations, but have no literal Code.
-    roots.difference_update(DECORATED_MODELS)
-    entries = {w: f".ofCode {compact.row(p.direct[w])}" for w in sorted(roots)}
-    for w, source in sorted(p.direct.items()):
-        if w in DECORATED_MODELS:
-            entries[w] = compact.row(source)
-        elif source.namespace == "SplitWedges":
-            entries[w] = SPLIT_WEDGES[w][0]
-    for w, (x, y) in sorted(p.pairs.items()):
-        if x in roots and y in roots and distinct_sum(x, y) != w:
-            term = compact.proof(p, w)
-            assert term.startswith("(pair_word ")
-            entries[w] = term[1:-1].replace("pair_word ", "Certified.pair ", 1)
-    for w, (module, term, _) in sorted(compact.STRUCTURAL.items()):
-        if w not in p.direct or w in ACYCLIC_WEDGES or w in entries:
-            continue
-        if (w in compact.FENCED_SEEDS and module != "FastAttachmentRows") or module in {
-            "FastFixedAbelian", "FastFixedCircle", "FastPuncturedRows",
-            "FastJoinRows",
-        }:
-            entries[w] = term + "Model"
-        elif module == "FastHigmanRows":
-            entries[w] = "HigmanAspherical.doubleTwinsModel"
-        elif module in {"FastFreeCross", "FastPerfectRows", "FastKleinRows", "FastTorsionRows"}:
-            assert term.startswith("(") and term.endswith(")")
-            name, args = term[1:-1].split(" ", 1)
-            entries[w] = f"{name}Model {args}"
-        elif module == "FastAttachmentRows":
-            if term == "attachedWedge":
-                right = compact.row(p.direct[compact.ATTACHMENT_SUMMAND])
-                entries[w] = (f"DoubleCylinder.KleinAttachment.wedgeModel {right}\n"
-                              f"    {compact.CHECK} attachmentWalk")
-            else:
-                assert term == "DoubleCylinder.KleinAttachment.asphericalRow"
-                entries[w] = "DoubleCylinder.KleinAttachment.asphericalModel"
-    orders = compact.unions.codes({x: p.direct[x] for x in p.fences.values()}, projected=True)
-    for w, x in sorted(p.fences.items()):
-        peaks, valleys, visits = fence(orders[x])
-        data = ",\n      ".join(textwrap.fill(str(xs), width=92, subsequent_indent="        ")
-                                 for xs in (peaks, valleys, visits))
-        entries[w] = (f"Fence.certified (n := {len(peaks)}) {compact.row(p.direct[x])}\n"
-                      f"    ⟨{data}⟩\n    {compact.CHECK} {compact.CHECK}\n"
-                      f"    {compact.CHECK} {compact.CHECK} {compact.CHECK}")
-    direct = direct_wedges(p)
-    rigid = {w: x for w, x in compact.MARKED_EXTENSIONS.items() if w in p.direct} | p.rigid
-    assert all(w & 1024 for w in rigid)
-    while True:
-        before = len(entries)
-        for w, (x, y) in sorted(compact.FIXED_WEDGES.items()):
-            if w in HOMOLOGY_WEDGES and w in direct:
-                code, other = HOMOLOGY_WEDGES[w]
-                if other in entries and w not in entries:
-                    i, start, steps = direct[w]
-                    check = compact.CHECK
-                    entries[w] = (
-                        f"FixedWedge.homologyWedge (FixedWedge.choosePoint row{other} {check})\n"
-                        f"    {compact.row(p.direct[code])} ⟨{i}, {check}⟩\n"
-                        f"    (Code.uncut_sound _ ⟨{start}, {check}⟩ {steps} {check} {check})\n"
-                        f"    {check} {check}")
-                continue
-            if w in p.direct and x in roots and y in roots:
-                if w in direct:
-                    i, start, steps = direct[w]
-                    b = compact.wedges.source_code(p.direct[y])
-                    j = max(range(len(b)), key=lambda k: b[k].bit_count())
-                    check = compact.CHECK
-                    entries[w] = (
-                        f"FixedWedge.fixedDirect {compact.row(p.direct[x])} "
-                        f"{compact.row(p.direct[y])}\n"
-                        f"    ⟨{i}, {check}⟩ ⟨{j}, {check}⟩\n"
-                        f"    (Code.uncut_sound _ ⟨{start}, {check}⟩ {steps} {check} {check})\n"
-                        f"    {check} {check}\n    {check} {check} {check}")
-                    continue
-                entries[w] = (f"FixedWedge.certified {compact.row(p.direct[x])} "
-                              f"{compact.row(p.direct[y])}\n    {compact.CHECK} {compact.CHECK}")
-        for w, (x, y) in sorted(ACYCLIC_WEDGES.items()):
-            if w in p.direct and w not in entries and x in roots and y in entries:
-                if w in direct:
-                    i, start, steps = direct[w]
-                    check = compact.CHECK
-                    left = compact.row(p.direct[x])
-                    right = f"(FixedWedge.choosePoint row{y} {check})"
-                    if y & ~x & (1 << 26):
-                        obstruction = f"(FixedWedge.torsionObstruction {left} _ {check})"
-                    elif y in compact.FENCED_SEEDS:
-                        obstruction = f"(FixedWedge.modelSizeObstruction {left}\n      row{y} {check})"
-                    else:
-                        obstruction = f"(FixedWedge.sizeObstruction {left}\n      {compact.row(p.direct[y])} {check})"
-                    entries[w] = (
-                        f"FixedWedge.directWedge {left}\n    {right}\n"
-                        f"    euler{x} ⟨{i}, {check}⟩\n"
-                        f"    (Code.uncut_sound _ ⟨{start}, {check}⟩ {steps} {check} {check})\n"
-                        f"    {check}\n    {obstruction}\n    {check} {check} {check}")
-                    continue
-                entries[w] = (f"FixedWedge.markedCertified {compact.row(p.direct[x])} euler{x}\n"
-                              f"    row{y} {compact.CHECK} {compact.CHECK}")
-        for w, (x, k) in sorted(p.fans.items()):
-            if x in entries and w not in entries:
-                entries[w] = f"Fan.certified {k} row{x} {compact.CHECK}"
-        for name, edges in [("double", p.copies), ("twins", p.twins),
-                            ("cap", p.caps), ("rigid", rigid)]:
-            for w, x in sorted(edges.items()):
-                if x in entries and w not in entries:
-                    op = "Rigidify.completeRigid" if name == "rigid" and x & 64 else f".{name}"
-                    entries[w] = f"{op} row{x} {compact.CHECK}"
-        for w, (x, y) in sorted(p.pairs.items()):
-            if w not in entries and x in entries and y in entries:
-                assert distinct_sum(x, y) == w
-                entries[w] = f"FastSum.distinctSum row{x} row{y} {compact.CHECK}"
-        for circle, edges in [(True, p.circles), (False, p.spheres)]:
-            for w, x in sorted(edges.items()):
-                if x in entries and w not in entries:
-                    args = f"{str(circle).lower()} {str(bool(w & 128)).lower()}"
-                    if w & 64:
-                        op = f"SphereProduct.sparseSeparatedCertified {str(circle).lower()}"
-                        entries[w] = f"{op} row{x} {compact.CHECK}"
-                        continue
-                    if (x & 1088 == 1088 if w & 128 else not x & 128):
-                        ctor = "sparseLayeredCertified" if w & x & 1024 else "layeredCertified"
-                        op = f"SphereProduct.{ctor} {args} {str(bool(w & 1024)).lower()}"
-                        entries[w] = f"{op} row{x} {compact.CHECK}"
-                        continue
-                    entries[w] = f"SphereProduct.certified {args} row{x} {compact.CHECK}"
-        if len(entries) == before:
-            assert entries.keys() == compact.doubles.allowed()
-            return entries
-
-
-COVERAGE = """/-- The exact coordinate vector of the model at each position. -/
-def profileAt (i : Fin models.length) : Slices.Row 32 := wordRow32 (models.get i).1
-
-/-- Instantiate just one witness, retaining its exact type. -/
-def witnessAt (i : Fin models.length) : Certified (models.get i).1 := (models.get i).2 ()
-
-theorem agrees (i : Fin models.length) (j : Fin 32) :
-    (coordinate j).holds (witnessAt i).model.carrier ↔ profileAt i j = true :=
-  (witnessAt i).correct j
-
-private theorem profiles_injective (l : List (Σ w, Unit → Certified w))
-    (hd : (l.map Sigma.fst).Nodup)
-    (hb : (l.map Sigma.fst).all (fun w ↦ Nat.blt w (2 ^ 32)) = true) :
-    Function.Injective (fun i : Fin l.length ↦ wordRow32 (l.get i).1) := by
-  apply Slices.Sparse.bitRows_injective (fun i : Fin l.length ↦ (l.get i).1)
-  · intro i
-    exact Nat.blt_eq.mp (List.all_eq_true.mp hb _ (List.mem_map_of_mem (List.get_mem l i)))
-  · intro i j eq
-    have h := List.nodup_iff_injective_get.mp hd
-    have e := h (a₁ := ⟨i.val, by simp⟩) (a₂ := ⟨j.val, by simp⟩) (by
-      simpa only [List.get_eq_getElem, List.getElem_map] using eq)
-    exact Fin.ext (congrArg (@Fin.val (l.map Sigma.fst).length) e)
-
-theorem unique_profile : Function.Injective profileAt :=
-  profiles_injective models distinct (by decide +kernel)
-
-/-- Every realised profile occurs, and the model at its position has that profile. -/
-theorem exhaustive : Set.range profileAt = realisedRows := by
-  refine Set.eq_of_subset_of_ncard_le ?_ ?_ (Set.toFinite _)
-  · rintro _ ⟨i, rfl⟩
-    exact (witnessAt i).mem
-  · rw [Set.ncard_range_of_injective unique_profile, Nat.card_fin, count]
-    exact FullUpperBound.ncard_realisedRows_le
-
-assert_standard_axioms agrees
-assert_standard_axioms unique_profile
-assert_standard_axioms exhaustive
-"""
-
-
-def generate(p: compact.Plan, count: int = 12) -> str:
-    p, _ = smaller_plan(p)
-    entries = recipes(p)
-    imports = compact.table_imports([
-        f"public import TopologyByExample.Wip.FiniteT0CompactPart{i}" for i in range(count)
-    ])
-    for name in SMALL_ORDERS:
-        imports.insert(-1, f"public import TopologyByExample.Wip.FiniteT0{name}")
-    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0SplitWedges")
-    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFence")
-    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFan")
-    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0SparseProduct")
-    # Discover the long Seifert, group and bubble proof chains before queuing all
-    # the independent seed modules. Keep the same set of direct imports.
-    priority = ("SplitJoinedRows", "SeamRows3", "SmallGroups", "BubbleRows", "PairedOrders6")
-    for name in reversed(priority):
-        line = f"public import TopologyByExample.Wip.FiniteT0{name}"
-        imports.remove(line)
-        imports.insert(0, line)
-    lines = ["""/-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
--/
-module
-
-""" + "\n".join(imports) + """
-
-/-!
-# Concrete finite space witnesses indexed by their 32-bit profiles
-
-Generated by `tools/gen_finite_t0_catalogue.py`. Each definition contains both
-a point enumeration with comparison and a proof of its complete profile.
-
-The generator was written by Codex (OpenAI's AI model) working under the direction
-of David R. MacIver, who reviews this work and is responsible for it.
-The sparse product recipes were added by Codex under the direction of Deklan Webster.
--/
-
-@[expose] public section
-
-namespace TopologyByExample.FinitePoset.Catalogue
-
-set_option Elab.async true
-"""]
-    # Start the expensive walk check asynchronously, before the row definitions.
-    if "attachmentWalk" in entries.get(337126592, ""):
-        right = compact.row(p.direct[compact.ATTACHMENT_SUMMAND])
-        lines.extend(["theorem attachmentWalk :",
-                      f"    DoubleCylinder.KleinAttachment.Valid {right} {compact.CHECK} :=",
-                      "  by decide +kernel", ""])
-    for w in sorted({x for x, _ in compact.MARKED_WEDGES.values()}):
-        lines.extend([f"theorem euler{w} : FixedWedge.unitEuler {compact.row(p.direct[w])} :=",
-                      "  by decide +kernel", ""])
-    for w, term in entries.items():
-        lines.extend([f"/-- A finite model of profile {w}. -/",
-                      f"def row{w} : Certified {w} :=", "  " + term, ""])
-    words = sorted(entries, key=lambda w: (w | 1024, not (w & 1024)))
-    # Share the tail by name. Kernel checks can read each cons directly
-    # without reducing an append at every block boundary.
-    tail = "[]"
-    for i in reversed(range(0, len(words), 40)):
-        name = f"suffix{i}"
-        lines.extend([f"/-- The enumeration from index {i} onwards. -/",
-                      f"def {name} : List (Σ w, Unit → Certified w) :="])
-        lines.extend(f"  ⟨{w}, fun _ ↦ row{w}⟩ ::" for w in words[i:i + 40])
-        lines.extend([f"  {tail}", ""])
-        tail = name
-    lines.extend(["/-- The concrete models, paired with the profiles they realise. -/",
-                  f"def models : List (Σ w, Unit → Certified w) := {tail}", "",
-                  f"theorem count : models.length = {len(words)} := by decide +kernel", "",
-                  "theorem distinct : (models.map Sigma.fst).Nodup :=",
-                  "  (Compact.orderedFrom_sound (lo := 0) (by decide +kernel)).1", "",
-                  "theorem sound (e : Σ w, Unit → Certified w) : wordRow32 e.1 ∈ realisedRows :=",
-                  "  (e.2 ()).mem", "",
-                  "assert_standard_axioms count", "assert_standard_axioms distinct",
-                  "assert_standard_axioms models", "", COVERAGE,
-                  "end TopologyByExample.FinitePoset.Catalogue", ""])
-    return "\n".join(lines)
-
-
 def check_sizes(p: compact.Plan) -> None:
     """Require the complete plan to agree with every built Lean enumeration."""
     plan, costs = smaller_plan(p)
@@ -541,28 +282,8 @@ def check_sizes(p: compact.Plan) -> None:
         raise ValueError("A planned witness exceeded the point limit")
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--check-sizes", action="store_true",
-                        help="check freshness and compare all sizes with built Lean models")
-    parser.add_argument("--output", type=Path, default=OUTPUT)
-    args = parser.parse_args()
-    if args.check_sizes and args.output != OUTPUT:
-        parser.error("--check-sizes requires the project's catalogue")
-    plan = compact.plan()
-    files = {args.output: generate(plan)}
-    if args.output == OUTPUT:
-        files[OUTPUT.with_name("FiniteT0Compact.lean")] = compact.classification(plan)
-    for path, text in files.items():
-        if args.check or args.check_sizes:
-            if not path.exists() or path.read_text() != text:
-                parser.error(f"missing or stale file: {path}")
-        else:
-            path.write_text(text)
-    if args.check_sizes:
-        check_sizes(plan)
-
-
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-sizes", action="store_true", help="compare all sizes to compiled models")
+    parser.parse_args()
+    check_sizes(compact.plan())

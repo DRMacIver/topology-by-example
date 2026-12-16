@@ -70,7 +70,7 @@ CONSTANTS = {
 STANDARD = NS + "Standard."
 CHARACTERISTICS = "TopologyByExample.CardinalCharacteristics."
 SUCCESSORS = (("aleph0", "aleph1"), ("aleph1", "aleph2"), ("c", "succC"))
-# Relations on the constants. The generator verifies the indicated bounds on
+# Relations on the constants. The catalogue verifier checks the indicated bounds on
 # each characteristic, including the two fixed choices of ultrafilter.
 INTERVALS = {
     "boundingStar": ("aleph1", "dominating", STANDARD + "aleph_one_le_boundingStar",
@@ -591,8 +591,8 @@ class FiniteProfile:
 def finite_profiles(c) -> dict[str, FiniteProfile]:
     """Read the five independent inputs. Size comes from the ordinary profile.
 
-    The Lean generator checks the profile parameters and every displayed value
-    on the named type, including the T₁ constraint on pseudocharacter.
+    Lean checks the profile parameters on the named type. Python computes
+    the displayed values and enforces the T₁ constraint on pseudocharacter.
     """
     path = c.root / "finite-cardinals.yaml"
     if not path.exists():
