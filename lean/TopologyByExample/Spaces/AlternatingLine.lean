@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Connectedness.Bundle12
+public import TopologyByExample.Theorems.LocalOrder
 import Mathlib.Topology.Order.Separable
 import Mathlib.Topology.Order.LeftRightNhds
 

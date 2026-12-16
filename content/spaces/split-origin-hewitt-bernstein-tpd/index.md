@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SplitOriginHewittBernsteinTPD.Space
-  module: TopologyByExample.Spaces.Polish.Bundle14
+  module: TopologyByExample.Spaces.SparseTwin040
 forms:
   subject: the split-origin Hewitt condensed Bernstein TPD corkscrew
 ---

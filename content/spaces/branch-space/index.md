@@ -3,7 +3,7 @@ name: The branch space over ω₁
 construction: base
 lean:
   type: TopologyByExample.BranchSpace
-  module: TopologyByExample.Spaces.General.Bundle06
+  module: TopologyByExample.Spaces.BranchSpace
 forms:
   subject: the branch space over ω₁
 ---

@@ -5,6 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
+import Mathlib.Topology.ShrinkingLemma
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.Floor.Defs
 import Mathlib.Algebra.Order.ZeroLEOne

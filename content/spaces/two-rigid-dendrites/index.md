@@ -9,7 +9,7 @@ construction:
   - rigid-dendrite
 lean:
   type: TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle04
+  module: TopologyByExample.Spaces.HomeomorphismGroupSpaces
 forms:
   subject: the sum of two rigid compact dendrites
 ---

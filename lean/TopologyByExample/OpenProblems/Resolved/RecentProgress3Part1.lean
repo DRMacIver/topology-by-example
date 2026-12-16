@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Lucas Wiman, Evgenii Pavlov, Deklan Webster, David R. MacIver
 -/
@@ -23,23 +23,24 @@ public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.ShrinkingLemma
 public import TopologyByExample.OpenProblems.RecentProgress3Part1
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle09
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer005
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
+public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.SigmaProduct.Bundle01
-import TopologyByExample.Theorems.CompactHausdorff.Bundle03
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
-import TopologyByExample.Theorems.Consolidated.GeneralPart03
+public import TopologyByExample.Spaces.SparseTwin017
+import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+import TopologyByExample.Theorems.Consolidated.GeneralLayer030
 public import TopologyByExample.Theorems.Consolidated.TbeOp0149
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.CompactHausdorff.Bundle04
+import TopologyByExample.Theorems.StoneCechRemainderCopies
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.GroupTheory.SemidirectProduct
-import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
-import TopologyByExample.Theorems.Consolidated.General
-import TopologyByExample.Theorems.Consolidated.GeneralPart02
+import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010
+import TopologyByExample.Theorems.Consolidated.GeneralLayer038
+import TopologyByExample.Theorems.Consolidated.GeneralLayer035
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1`

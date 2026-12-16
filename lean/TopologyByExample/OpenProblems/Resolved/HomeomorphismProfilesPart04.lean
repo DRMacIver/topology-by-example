@@ -11,9 +11,9 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.Spaces.General.Bundle03
-import TopologyByExample.Spaces.VanMill.Bundle01
-import TopologyByExample.Theorems.Polish.Bundle16
+import TopologyByExample.Spaces.SparseTwin011
+import TopologyByExample.Spaces.VanMill.Main
+import TopologyByExample.Theorems.CdhOrbits
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart04`

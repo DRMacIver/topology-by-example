@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.OpenNatCantorIndiscrete.nontrivial
 lean:
   type: TopologyByExample.OpenNatCantorIndiscrete
-  module: TopologyByExample.Spaces.Polish.Bundle06
+  module: TopologyByExample.Spaces.OpenNatCantorIndiscrete
 forms:
   subject: the open-natural extension of the Cantor set times the two-point indiscrete space
 ---

@@ -5,17 +5,32 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
-public import TopologyByExample.Cardinals.ConsolidatedPart01
-public import TopologyByExample.Cardinals.ConsolidatedPart08
-public import TopologyByExample.Cardinals.ConsolidatedPart09
-public import TopologyByExample.Cardinals.ConsolidatedPart10
+public import TopologyByExample.Cardinals.SparseTwin002
+public import TopologyByExample.Cardinals.BranchSums
+public import TopologyByExample.Cardinals.LargeContinuumWitness
+public import TopologyByExample.Cardinals.LargePowerPeak
+public import TopologyByExample.Cardinals.LargePowerPeakApex
+public import TopologyByExample.Cardinals.LargePowerPeakCone
+public import TopologyByExample.Cardinals.SparseTwin003
+public import TopologyByExample.Cardinals.SparseTwin004
+public import TopologyByExample.Cardinals.CoreCoverage
+public import TopologyByExample.Cardinals.LargePowerPlateauRecipes
+public import TopologyByExample.Cardinals.RankedCubeWitness
+public import TopologyByExample.Cardinals.LargePowerSingularRecipes
+public import TopologyByExample.Cardinals.SpectrumRelative
+public import TopologyByExample.Cardinals.StandardOrdinals
 import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.ConsolidatedPart09
-public import TopologyByExample.Forcing.ConsolidatedPart10
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
-public import TopologyByExample.Spaces.CWComplexes.Bundle08
+public import TopologyByExample.Forcing.Layer021
+public import TopologyByExample.Forcing.Layer024
+public import TopologyByExample.Forcing.Layer026
+public import TopologyByExample.Forcing.Layer029
+public import TopologyByExample.Forcing.Layer036
+public import TopologyByExample.Forcing.Layer038
+public import TopologyByExample.Forcing.Layer039
+public import TopologyByExample.Spaces.CohenModifiedPlank
+public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
 
 /-!
 # `TopologyByExample.Cardinals.ConsolidatedPart13`
@@ -1004,7 +1019,7 @@ private theorem spectrum_keys_nodup : (spectrum.map Rank8.key).Nodup := by
       (List.Perm.refl _ |>.append (List.Perm.refl _ |>.append (List.Perm.refl _ |>.append
       (List.Perm.refl _ |>.append (List.Perm.refl _ |>.append (List.Perm.refl _ |>.append
       (List.Perm.refl _ |>.append (List.Perm.refl _ |>.append (List.Perm.refl _ |>.append
-      (List.Perm.refl _ |>.append (hpa.append (hpc.append hsg))))))))))))))))
+      (List.Perm.refl _ |>.append (hpa.append (hpc.append hsg)))))))))))))))))
   apply hperm.nodup_iff.mp
   apply (mergeBalanced_perm 5 _).nodup
   apply nodup_of_isStrictlySorted
@@ -1018,8 +1033,8 @@ private def violatesSchFast (r : Rank8) : Bool :=
   Nat.beq r.chi r.a0 && Nat.blt r.cont r.d && Nat.blt (r.d + 1) r.card
 
 private theorem violatesSchFast_eq (r : Rank8) : violatesSchFast r = r.violatesSch := by
-  simp only [violatesSchFast, Rank8.violatesSch, Nat.beq_eq_decide_eq, Nat.blt_eq_decide_lt,
-    Bool.and_assoc, decide_and]
+  apply Bool.eq_iff_iff.mpr
+  simp [violatesSchFast, Rank8.violatesSch, Nat.blt_eq, and_assoc]
 
 -- Evaluate the countable power test on all 2822 keys using primitive Nat comparisons.
 theorem spectrum_test : (spectrum.all fun r ↦ !r.violatesSch) = true := by

@@ -13,7 +13,7 @@ conditions:
   lean_proof: TopologyByExample.RigidNonCoherent.instNontrivial
 lean:
   type: TopologyByExample.RigidNonCoherent
-  module: TopologyByExample.Spaces.General.Bundle26
+  module: TopologyByExample.Spaces.CuratedPruningPass2Spaces
 forms:
   subject: the rigid non-coherent upper-set extension
 ---

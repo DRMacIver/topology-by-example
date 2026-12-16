@@ -8,9 +8,8 @@ module
 public import Mathlib.Topology.Algebra.Module.Cardinality
 public import Mathlib.Topology.MetricSpace.Thickening
 public import TopologyByExample.OpenProblems.Resolved.CompactOpenQuestions
-public import TopologyByExample.Spaces.General.Bundle02
-public import TopologyByExample.Spaces.General.Bundle03
-public import TopologyByExample.Spaces.General.Bundle05
+public import TopologyByExample.Spaces.SparseTwin052
+public import TopologyByExample.Spaces.WheelWithoutHub
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CompactOpenQuestionsPart02`

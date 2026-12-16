@@ -8,7 +8,9 @@ module
 public import Mathlib.Topology.MetricSpace.PiNat
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Theorems.Consolidated.GammaSets
-public import TopologyByExample.Theorems.Compactness.Bundle03
+public import TopologyByExample.Theorems.FinitePowerSelection
+public import TopologyByExample.Theorems.SelectionSequences
+public import TopologyByExample.Theorems.SparseTwin066
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.GammaSets`

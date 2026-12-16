@@ -5,7 +5,13 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.KappaDowker.Bundle01
+public import TopologyByExample.Theorems.KappaDowker.Closed
+public import TopologyByExample.Theorems.KappaDowker.Cone
+public import TopologyByExample.Theorems.KappaDowker.Limit
+public import TopologyByExample.Theorems.KappaDowker.Normal
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin070
+public import TopologyByExample.Theorems.SparseTwin071
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0019`

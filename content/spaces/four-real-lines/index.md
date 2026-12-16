@@ -7,7 +7,7 @@ construction:
   args: [punctured-open-interval, punctured-open-interval]
 lean:
   type: (ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ)
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
+  module: TopologyByExample.Spaces.ClosureComplementComplement
 references:
   - {source: steen-seebach-2e, locator: 'Example 32, item 9, pp. 61–62, Figure 12'}
 forms:

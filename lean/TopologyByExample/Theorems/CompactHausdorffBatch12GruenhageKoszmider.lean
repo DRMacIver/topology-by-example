@@ -8,8 +8,8 @@ module
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import Mathlib.SetTheory.Cardinal.Regular
 public import TopologyByExample.Theorems.CompactHausdorffBatch11LocallyCompactParacompact
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle09
+public import TopologyByExample.Theorems.CompactHausdorffBatch7Yakovlev
+public import TopologyByExample.Theorems.CompactHausdorffBatch9Exclusions
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 
 /-!

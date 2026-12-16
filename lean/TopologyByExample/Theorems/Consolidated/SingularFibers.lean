@@ -17,7 +17,7 @@ public import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Separation.PerfectlyNormal
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.SparseTwin007
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.SingularFibers`

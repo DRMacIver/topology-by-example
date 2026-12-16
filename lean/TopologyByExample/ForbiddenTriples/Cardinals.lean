@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PiBase.Bundle01
-public import TopologyByExample.Theorems.General.Bundle08
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
-public import TopologyByExample.Theorems.General.Bundle03
+public import TopologyByExample.Theorems.PiBases
+public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Theorems.SparseTwin090
 public import TopologyByExample.Cardinals.Inequalities
 
 /-!

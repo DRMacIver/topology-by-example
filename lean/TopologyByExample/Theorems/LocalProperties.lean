@@ -12,12 +12,13 @@ public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Order.LowerUpperTopology
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
-public import TopologyByExample.Spaces.General.Bundle07
-public import TopologyByExample.Spaces.DomainTheory.Bundle02
-public import TopologyByExample.Spaces.RealAndMetric.Bundle06
-public import TopologyByExample.Spaces.RealAndMetric.Bundle03
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle03
+public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
+public import TopologyByExample.Spaces.LeftRay
+public import TopologyByExample.Spaces.SparseTwin029
+public import TopologyByExample.Spaces.KhalimskyLine
+public import TopologyByExample.Spaces.SparseTwin051
+public import TopologyByExample.Spaces.RealExtensions
+public import TopologyByExample.Spaces.StrongUltrafilter
 
 
 /-!

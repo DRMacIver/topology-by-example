@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle13
+public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 

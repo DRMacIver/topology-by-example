@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.OmegaOneTailLongCircle.nontrivial
 lean:
   type: TopologyByExample.OmegaOneTailLongCircle
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+  module: TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 forms:
   subject: 'the $\omega_1$ tail extension of the long circle'
 ---

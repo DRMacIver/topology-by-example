@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Slices.Open
-public import TopologyByExample.Spaces.General.Bundle05
+public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.Connectedness

@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Domains
-public import TopologyByExample.Theorems.DomainTheory.Bundle01
+public import TopologyByExample.Theorems.SparseTwin047
 
 /-!
 # Open traces and the core-compact Scott frontier

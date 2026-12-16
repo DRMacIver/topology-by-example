@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.EvaluationGlue.Ambient
-  module: TopologyByExample.Spaces.General.Bundle30
+  module: TopologyByExample.Spaces.LeafBundle012
 forms:
   subject: the evaluation power of the compactified rationals
 ---

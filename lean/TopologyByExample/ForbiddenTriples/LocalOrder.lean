@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.Connectedness.Bundle12
-public import TopologyByExample.Theorems.Connectedness.Bundle07
+public import TopologyByExample.Theorems.LocalOrder
+public import TopologyByExample.Theorems.PathToArc
 public import Mathlib.Analysis.Convex.Contractible
 
 /-!

@@ -14,7 +14,7 @@ import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UnitInterval
-import TopologyByExample.Theorems.Connectedness.Bundle01
+import TopologyByExample.Theorems.SparseTwin042
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.DimensionGap`

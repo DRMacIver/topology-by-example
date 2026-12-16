@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver, Evgenii Pavlov, Lucas Wiman, Deklan Webster
 -/
@@ -34,11 +34,12 @@ import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import TopologyByExample.OpenProblems.Opit2Ch38To55
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.Wallace.Bundle02
-public import TopologyByExample.Spaces.Wallace.Bundle01
-public import TopologyByExample.Theorems.CompactAbelian.Bundle01
+public import TopologyByExample.Spaces.Wallace.FullTopologyMain
+public import TopologyByExample.Spaces.SparseTwin011
+public import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
 import TopologyByExample.Theorems.Consolidated.Bohr
-public import TopologyByExample.Theorems.Consolidated.General
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55`

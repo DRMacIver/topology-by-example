@@ -6,7 +6,7 @@ construction:
   args: [countable-subsets-omega-one, omega-one]
 lean:
   type: "TopologyByExample.CountableSubsetsOmegaOne × TopologyByExample.OmegaOne"
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+  module: TopologyByExample.Spaces.CountableSubsetsOmegaOne
 forms:
   subject: the product of the space of countable subsets of ω₁ with ω₁
 ---

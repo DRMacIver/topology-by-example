@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle18
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
+public import TopologyByExample.Theorems.BelowMeasurable
+public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 
 /-!
 # Sequentially continuous two-valued maps on cubes

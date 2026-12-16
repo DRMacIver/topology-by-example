@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver, Evgenii Pavlov, Lucas Wiman, Deklan Webster
 -/
@@ -14,18 +14,21 @@ import Mathlib.Topology.Semicontinuity.Hemicontinuity
 import Mathlib.Topology.Semicontinuity.Michael
 import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
-import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
+import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer008
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer011
 public import TopologyByExample.OpenProblems.Resolved.Helpers.KelleySpiral
 import TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings1Part02
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.Consolidated.GeneralPart07
-import TopologyByExample.Theorems.Consolidated.GeneralPart08
-public import TopologyByExample.Theorems.Consolidated.GeneralPart10
+public import TopologyByExample.Theorems.ArcPathTools
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
+import TopologyByExample.Theorems.Consolidated.GeneralLayer020
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer016
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer018
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer020
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer021
 public import TopologyByExample.Theorems.Consolidated.TbeOp0219
-import TopologyByExample.Theorems.Compactness.Bundle03
-import TopologyByExample.Theorems.General.Bundle03
+import TopologyByExample.Theorems.PseudocompactCovers
+import TopologyByExample.Theorems.SparseTwin004
 import all TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings2
 
 /-!

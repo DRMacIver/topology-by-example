@@ -10,33 +10,34 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer001
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Spaces.RealAndMetric.Bundle05
-public import TopologyByExample.Spaces.RealAndMetric.Bundle01
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle06
-public import TopologyByExample.Spaces.SetTheoretic.Bundle05
-public import TopologyByExample.Spaces.Polish.Bundle16
-public import TopologyByExample.Spaces.Polish.Bundle15
-public import TopologyByExample.Spaces.General.Bundle22
-public import TopologyByExample.Spaces.Polish.Bundle06
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Spaces.General.Bundle13
-import TopologyByExample.Spaces.General.Bundle02
-public import TopologyByExample.Theorems.Connectedness.Bundle12
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.SetTheoretic.Bundle02
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
+public import TopologyByExample.Spaces.SparseTwin003
+public import TopologyByExample.Spaces.SparseTwin007
+public import TopologyByExample.Spaces.AttachedDispersionFan
+public import TopologyByExample.Spaces.BaloghSpaces
+public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
+public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.SparseTwin001
+public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
+import TopologyByExample.Spaces.SparseTwin014
+public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
+public import TopologyByExample.Theorems.SparseTwin042
+public import TopologyByExample.Theorems.CofiniteTopology
+public import TopologyByExample.Theorems.ScatteredSobriety
+public import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.Consolidated.CompleteErdos
-public import TopologyByExample.Theorems.Consolidated.General
-public import TopologyByExample.Theorems.Consolidated.GeneralPart02
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.PseudoArcExtension
 public import TopologyByExample.Theorems.Consolidated.Sweep29
 public import TopologyByExample.Theorems.Consolidated.Sweep30
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.Polish.Bundle15
+public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedABC`

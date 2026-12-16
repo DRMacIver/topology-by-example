@@ -10,7 +10,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OpenExtension ℚ"
-  module: TopologyByExample.Operators.ConsolidatedPart02
+  module: TopologyByExample.Operators.SparseTwin001
 ---
 ## Definition
 

@@ -6,19 +6,49 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.StudyCertificates.CompactLaws
-import TopologyByExample.Theorems.Consolidated.General
-import TopologyByExample.Spaces.CompactHausdorff.Bundle11
+import TopologyByExample.Theorems.Consolidated.GeneralLayer001
+import TopologyByExample.Theorems.Consolidated.GeneralLayer002
+import TopologyByExample.Theorems.Consolidated.GeneralLayer004
+import TopologyByExample.Theorems.Consolidated.GeneralLayer006
+import TopologyByExample.Theorems.Consolidated.GeneralLayer011
+import TopologyByExample.Theorems.Consolidated.GeneralLayer012
+import TopologyByExample.Theorems.Consolidated.GeneralLayer013
+import TopologyByExample.Theorems.Consolidated.GeneralLayer025
+import TopologyByExample.Theorems.Consolidated.GeneralLayer028
+import TopologyByExample.Theorems.Consolidated.GeneralLayer029
+import TopologyByExample.Theorems.Consolidated.GeneralLayer030
+import TopologyByExample.Theorems.Consolidated.GeneralLayer031
+import TopologyByExample.Theorems.Consolidated.GeneralLayer034
+import TopologyByExample.Theorems.Consolidated.GeneralLayer036
+import TopologyByExample.Theorems.Consolidated.GeneralLayer037
+import TopologyByExample.Theorems.Consolidated.GeneralLayer038
+import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 import TopologyByExample.OpenProblems.Resolved.FrontierMinedCompactHausdorff
-import TopologyByExample.Spaces.CompactHausdorff.Bundle07
-import TopologyByExample.Theorems.CompactHausdorff.Bundle03
-import TopologyByExample.Theorems.CompactHausdorff.Bundle06
-import TopologyByExample.Operators.ConsolidatedPart04
-import TopologyByExample.Theorems.Compactness.Bundle02
-import all TopologyByExample.OpenProblems.Resolved.MultiCataloguePart11
-import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+import TopologyByExample.Theorems.CompactHausdorffExamples
+import TopologyByExample.Theorems.CompactHausdorffTransfers
+import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+import TopologyByExample.Operators.WedgeBlowUpCovering
+import TopologyByExample.Theorems.LindelofCharacterBound
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer006
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer011
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer013
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer014
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer015
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer029
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer034
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer035
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer038
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer040
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer060
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer061
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer062
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer064
+import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer065
+import TopologyByExample.Spaces.DoubleArrow
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.General.Bundle08
+import TopologyByExample.Theorems.Katetov
 import TopologyByExample.Operators.Sum
 import TopologyByExample.Theorems.Consolidated.Sweep29
 

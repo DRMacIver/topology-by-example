@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.Sphere.nontrivial}
 lean:
   type: "Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle01
+  module: TopologyByExample.Spaces.Sphere
 forms:
   subject: the sphere
 ---

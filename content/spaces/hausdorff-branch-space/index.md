@@ -3,7 +3,7 @@ name: The Hausdorff branch space over ω₁
 construction: base
 lean:
   type: TopologyByExample.HausdorffBranchSpace
-  module: TopologyByExample.Spaces.General.Bundle07
+  module: TopologyByExample.Spaces.HausdorffBranchSpace
 forms:
   subject: the Hausdorff branch space over ω₁
 ---

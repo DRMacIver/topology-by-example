@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniformBridgeTreeSeparation
-public import TopologyByExample.Theorems.Polish.Bundle07
-public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.BiconnectedBridgeParacompact
+public import TopologyByExample.Theorems.DiscreteOpenRefinements
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.Networks
 public import Mathlib.Topology.Separation.GDelta
 
 /-!

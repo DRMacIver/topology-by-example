@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SierpinskiLevels.Space
-  module: TopologyByExample.Spaces.General.Bundle28
+  module: TopologyByExample.Spaces.BaseLevels
 forms:
   subject: the space of Sierpiński levels
 ---

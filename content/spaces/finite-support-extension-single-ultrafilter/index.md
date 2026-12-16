@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: "⟨⟨TopologyByExample.FiniteSupportExtension.vertex ∅, TopologyByExample.FiniteSupportExtension.vertex {TopologyByExample.SingleUltrafilter.point (Filter.hyperfilter ℕ)}, by simp⟩⟩"}
 lean:
   type: "TopologyByExample.FiniteSupportExtension.SingleFilter"
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
+  module: TopologyByExample.Spaces.FiniteSupportFilters
 forms:
   subject: "the finite support extension of the single ultrafilter space"
 ---

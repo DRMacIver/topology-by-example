@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CombSpace
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+  module: TopologyByExample.Spaces.SparseTwin001
 references:
   - {source: willard, locator: "27.8(b)", note: "a similar subset of the plane, made of horizontal segments accumulating at a segment, that is path connected but not locally connected"}
 forms:

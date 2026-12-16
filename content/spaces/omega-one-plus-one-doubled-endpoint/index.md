@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OmegaOnePlusOneDoubledEndpoint"
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle06
+  module: TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 forms:
   subject: 'the space $[0, \omega_1]$ with its endpoint doubled'
 ---

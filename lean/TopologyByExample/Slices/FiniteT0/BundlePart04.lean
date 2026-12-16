@@ -25,10 +25,10 @@ public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Slices.FiniteT0.BundlePart03
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.General.Bundle13
+public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle01
+public import TopologyByExample.Theorems.HomotopyGroupInseparable
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SmallClasses
 

@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import Mathlib.Topology.Order.ProjIcc
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer008
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.CpPointwiseDimension`

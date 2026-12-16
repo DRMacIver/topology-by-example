@@ -10,7 +10,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.ClopenTransversalSeed.Space
-  module: TopologyByExample.Spaces.General.Bundle22
+  module: TopologyByExample.Spaces.ClopenTransversalSeed
 forms:
   subject: the compact-transversal Cantor strip
 ---

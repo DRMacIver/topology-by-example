@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniformBridgeTree
-public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Theorems.CollectionwiseNormal
 
 /-!
 # Collectionwise normality of the uniform bridge tree

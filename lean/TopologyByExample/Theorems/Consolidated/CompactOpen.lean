@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.SparseTwin037
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.CompactOpen`

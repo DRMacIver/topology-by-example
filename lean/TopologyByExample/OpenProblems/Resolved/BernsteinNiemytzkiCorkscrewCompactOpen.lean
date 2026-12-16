@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CompactOpenQuestions
-public import TopologyByExample.Theorems.Connectedness.Bundle07
+public import TopologyByExample.Theorems.DoubleJonesConnected
 
 /-!
 # Compact-open homeomorphism groups of the Bernstein–Niemytzki corkscrews

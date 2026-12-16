@@ -12,7 +12,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.NyikosBernsteinSpace required_pos_diamond
-  module: TopologyByExample.Spaces.General.Bundle21
+  module: TopologyByExample.Spaces.NyikosPart03
 forms:
   subject: the complete Bernstein space over Nyikos’s diamond Dowker space
 references:

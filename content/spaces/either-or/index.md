@@ -9,7 +9,7 @@ construction:
   args: [excluded-point-uncountable, finite-discrete]
 lean:
   type: "TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool"
-  module: TopologyByExample.Spaces.General.Bundle14
+  module: TopologyByExample.Spaces.EitherOr
 forms:
   subject: the either–or topology
 ---

@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨⟨⟨0, 0⟩⟩⟩"}
 lean:
   type: TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.GapGrid.X
-  module: TopologyByExample.Spaces.General.Bundle28
+  module: TopologyByExample.Spaces.GapGrid
 forms:
   subject: the gap grid with finite deletions
 ---

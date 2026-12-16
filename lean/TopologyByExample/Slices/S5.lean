@@ -10,7 +10,7 @@ public import Mathlib.Topology.Metrizable.Urysohn
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Slices.Open
 public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Theorems.SparseTwin008
 
 /-!
 # The highlights study: metrizability, normality and compactness

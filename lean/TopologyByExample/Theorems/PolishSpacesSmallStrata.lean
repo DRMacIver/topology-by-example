@@ -10,17 +10,19 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Topology.Connected.Clopen
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.Polish.Bundle08
-public import TopologyByExample.Theorems.Polish.Bundle04
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesCompactDim
+public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.Polish.Bundle05
-public import TopologyByExample.Theorems.Polish.Bundle06
+public import TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.PolishSpacesOperators2
+public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
-public import TopologyByExample.Spaces.RealAndMetric.Bundle03
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
-public import TopologyByExample.Spaces.General.Bundle18
-public import TopologyByExample.Spaces.General.Bundle07
-public import TopologyByExample.Spaces.RealAndMetric.Bundle02
+public import TopologyByExample.Spaces.ClosedHalfPlane
+public import TopologyByExample.Spaces.ClosedRealRayProperties
+public import TopologyByExample.Spaces.ClosureComplementClosure
+public import TopologyByExample.Spaces.HyperbolicRegionProperties
+public import TopologyByExample.Spaces.RationalTangentDisc
 
 /-!
 # Small-strata exclusions and base-space evaluations for Polish spaces

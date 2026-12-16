@@ -8,27 +8,34 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import TopologyByExample.Spaces.General.Bundle20
-public import TopologyByExample.Spaces.Polish.Bundle06
-public import TopologyByExample.Spaces.General.Bundle24
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
-public import TopologyByExample.Spaces.General.Bundle21
-public import TopologyByExample.Spaces.SetTheoretic.Bundle04
-public import TopologyByExample.Spaces.SetTheoretic.Bundle08
-public import TopologyByExample.Spaces.Polish.Bundle13
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Spaces.CoCompact
+public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
+public import TopologyByExample.Spaces.CollapsedSpine
+public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRudin
+public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohnRudin
+public import TopologyByExample.Spaces.DispersionTailSolomonScattered
+public import TopologyByExample.Spaces.DoubleNovak
+public import TopologyByExample.Spaces.NovakProperties
+public import TopologyByExample.Spaces.NovakScattered
+public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
+public import TopologyByExample.Spaces.KnasterDeletedCorkscrewBouquet
+public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
+public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
+public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Connectedness.Bundle10
+public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.NagataSmirnov
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.SetTheoretic.Bundle12
+public import TopologyByExample.Theorems.SwingleMillerMainClosures
 
 /-!
 # Main-property closures for medium cluster 8 base spaces

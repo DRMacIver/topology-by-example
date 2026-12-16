@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SetTheoretic.Bundle09
-public import TopologyByExample.Theorems.AlgebraicTopology.Bundle01
+public import TopologyByExample.Theorems.MillerAvoidingCurves
+public import TopologyByExample.Theorems.MillerGraphCircles
 
 /-!
 # Exact dense traces and projected avoidance on the constructed curves

@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.WeakHilbert.Space
-  module: TopologyByExample.Spaces.General.Bundle11
+  module: TopologyByExample.Spaces.WeakHilbert
 forms:
   subject: the weak topology on separable Hilbert space
 references:

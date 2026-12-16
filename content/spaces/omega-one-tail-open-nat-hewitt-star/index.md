@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.OmegaOneTailOpenNatHewittStar.nontrivial
 lean:
   type: TopologyByExample.OmegaOneTailOpenNatHewittStar
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+  module: TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 forms:
   subject: 'the $\omega_1$ tail extension of the open natural extension of the Hewitt star'
 ---

@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov, Lucas Wiman, Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.QagtPartQ2
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer009
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2
 
 /-!

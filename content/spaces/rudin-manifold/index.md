@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RudinManifold.Space
-  module: TopologyByExample.Spaces.CWComplexes.Bundle08
+  module: TopologyByExample.Spaces.LeafBundle002
 references:
   - {source: pi-base, locator: S000197}
   - {source: rudin-1990-two-manifolds, locator: "§1, pp. 138–140"}

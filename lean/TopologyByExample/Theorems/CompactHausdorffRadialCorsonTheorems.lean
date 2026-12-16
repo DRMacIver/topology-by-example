@@ -11,10 +11,10 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Separation.Connected
 public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Theorems.Connectedness.Bundle03
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
+public import TopologyByExample.Theorems.ForcingBaseTwin092
+public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
+public import TopologyByExample.Theorems.SparseTwin005
 
 /-!
 # Cardinality, metrizability, and embedding theorems for radial, Corson, and dyadic compacta

@@ -21,7 +21,7 @@ public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.General.Bundle13
+public import TopologyByExample.Theorems.FiniteT0
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.PromotedCorePart03`

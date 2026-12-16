@@ -16,8 +16,8 @@ import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Slices.FiniteT0.BundlePart05
-public import TopologyByExample.Theorems.General.Bundle13
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
+public import TopologyByExample.Theorems.FiniteT0
+public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.PromotedCorePart02`

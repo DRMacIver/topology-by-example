@@ -10,7 +10,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.General.Bundle14
+public import TopologyByExample.Theorems.GenericPoints
 
 
 /-!

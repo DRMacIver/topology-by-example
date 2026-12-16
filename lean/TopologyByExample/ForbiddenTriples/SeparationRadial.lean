@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle18
-public import TopologyByExample.Theorems.General.Bundle19
+public import TopologyByExample.Theorems.ClosedRetracts
+public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!

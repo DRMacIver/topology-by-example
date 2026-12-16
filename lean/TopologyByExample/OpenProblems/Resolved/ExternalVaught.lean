@@ -6,9 +6,9 @@ Authors: Deklan Webster
 module
 
 public import Palomar.Solution
-public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.OpenProblems.Resolved.EncyclopediaAndHandbook
-public import TopologyByExample.OpenProblems.Resolved.MultiCataloguePart07
+public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer033
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ExternalVaught`

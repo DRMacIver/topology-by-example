@@ -22,7 +22,7 @@ public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Subpath
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.CWComplexes.Bundle01
+public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexExclusions
 
 /-!

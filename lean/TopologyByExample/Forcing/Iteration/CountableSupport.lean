@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Proper.Basic
-public import TopologyByExample.Forcing.ConsolidatedPart06
+public import TopologyByExample.Forcing.Layer016
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!

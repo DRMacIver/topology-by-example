@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FortRows.Space
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle11
+  module: TopologyByExample.Spaces.LeafBundle025
 forms:
   subject: the space of uncountable rows with a distinguished bottom row
 ---

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle10
+public import TopologyByExample.Theorems.SequentialInverseLimit
 public import Mathlib.Topology.Connected.Clopen
 
 /-!

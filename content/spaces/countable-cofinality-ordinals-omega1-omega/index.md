@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace
-  module: TopologyByExample.Spaces.General.Bundle26
+  module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
 forms:
   subject: the space of countable-cofinality ordinals up to $\omega_1 \cdot \omega$
 ---

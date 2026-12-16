@@ -18,8 +18,8 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Slices.FiniteT0.BundlePart01
 public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle04
-public import TopologyByExample.Theorems.General.Bundle13
+public import TopologyByExample.Theorems.FinitePosetDimension
+public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris

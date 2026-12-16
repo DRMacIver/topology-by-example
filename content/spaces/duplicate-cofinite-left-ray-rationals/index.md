@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.AlexandroffDuplicate.nontrivial}
 lean:
   type: TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+  module: TopologyByExample.Spaces.CofiniteLeftRayRat
 forms:
   subject: the Alexandroff duplicate of the rational left ray space with finite deletions
 ---

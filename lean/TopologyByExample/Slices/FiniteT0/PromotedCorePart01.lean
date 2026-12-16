@@ -17,7 +17,7 @@ public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexes.Bundle02
+public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 
 /-!

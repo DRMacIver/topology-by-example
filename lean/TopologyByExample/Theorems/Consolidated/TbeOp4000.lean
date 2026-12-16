@@ -25,8 +25,7 @@ public import Mathlib.Topology.MetricSpace.Defs
 public import Mathlib.Topology.MetricSpace.Perfect
 public import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Theorems.Polish.Bundle01
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.SparseTwin022
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp4000`

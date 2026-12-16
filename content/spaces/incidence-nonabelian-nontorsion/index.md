@@ -11,7 +11,7 @@ witness_proofs:
 example: '$S_3\times\mathbb Z$'
 construction: base
 lean:
-  module: TopologyByExample.Spaces.General.Bundle04
+  module: TopologyByExample.Spaces.IncidenceExamples
 forms:
   subject: an incidence space of a nonabelian group with an element of infinite order
 ---

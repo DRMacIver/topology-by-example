@@ -14,7 +14,7 @@ public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Separation.Connected
-public import TopologyByExample.Spaces.Polish.Bundle07
+public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!

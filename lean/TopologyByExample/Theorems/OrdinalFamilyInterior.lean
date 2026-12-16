@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Connectedness.Bundle06
+public import TopologyByExample.Theorems.SeparatedFamilyLocal
 public import TopologyByExample.Spaces.OmegaOne
 public import Mathlib.Order.Interval.Set.Infinite
 

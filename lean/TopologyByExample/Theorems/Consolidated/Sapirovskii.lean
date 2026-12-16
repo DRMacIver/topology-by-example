@@ -5,7 +5,11 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Sapirovskii.Bundle01
+public import TopologyByExample.Theorems.Sapirovskii.Basic
+public import TopologyByExample.Theorems.Sapirovskii.Dyadic
+public import TopologyByExample.Theorems.Sapirovskii.Mapping
+public import TopologyByExample.Theorems.Sapirovskii.Splitting
+public import TopologyByExample.Theorems.SparseTwin088
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sapirovskii`

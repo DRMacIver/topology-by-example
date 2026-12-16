@@ -18,9 +18,11 @@ import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+import TopologyByExample.Theorems.ForcingBaseTwin092
+import TopologyByExample.Theorems.SparseTwin003
+import TopologyByExample.Theorems.SparseTwin004
 import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.Separation.Bundle01
+import TopologyByExample.Theorems.SparseTwin007
 import TopologyByExample.Theorems.SeparationVariants
 
 /-!

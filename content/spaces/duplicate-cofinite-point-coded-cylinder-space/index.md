@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.AlexandroffDuplicate.nontrivial}
 lean:
   type: TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)
-  module: TopologyByExample.Spaces.General.Bundle28
+  module: TopologyByExample.Spaces.CodedCylinderSpace
 forms:
   subject: the Alexandroff duplicate of the cofinite-point extension of the coded cylinder space
 ---

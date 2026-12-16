@@ -3,7 +3,7 @@ name: 'Compact complements on the weak P-point deletion'
 construction: base
 lean:
   type: TopologyByExample.CoWeakPPointDeletion
-  module: TopologyByExample.Spaces.General.Bundle20
+  module: TopologyByExample.Spaces.CoCompact
 forms:
   subject: 'the compact-complement space of the weak P-point deletion'
 ---

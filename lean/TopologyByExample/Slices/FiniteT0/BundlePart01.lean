@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Data.Finsupp.Pointwise
 public import Mathlib.Algebra.Module.LinearMap.Rat
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.Convex.GaugeRescale
@@ -41,11 +42,11 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexes.Bundle02
+public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle04
-public import TopologyByExample.Theorems.General.Bundle13
+public import TopologyByExample.Theorems.FinitePosetDimension
+public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris

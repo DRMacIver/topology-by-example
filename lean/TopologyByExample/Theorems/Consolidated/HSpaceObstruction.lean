@@ -5,6 +5,7 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
+import Mathlib.Data.Finsupp.Pointwise
 public import Mathlib.Algebra.Module.Projective
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.BilinearMap
@@ -16,7 +17,7 @@ import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.Topology.Homeomorph.TransferInstance
 public import Mathlib.Topology.Homotopy.HSpaces
 import Mathlib.Topology.MetricSpace.PiNat
-public import TopologyByExample.Theorems.CWComplexes.Bundle01
+public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 

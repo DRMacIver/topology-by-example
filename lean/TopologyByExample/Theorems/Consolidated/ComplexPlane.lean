@@ -15,7 +15,7 @@ public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 public import Mathlib.Topology.Compactification.OnePoint.Sphere
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.CWCompact1D
-public import TopologyByExample.Theorems.CWComplexes.Bundle01
+public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.Consolidated.AsphericalCW
 public import TopologyByExample.Theorems.Consolidated.HSpaceObstruction
 import all TopologyByExample.Theorems.Consolidated.HSpaceObstruction

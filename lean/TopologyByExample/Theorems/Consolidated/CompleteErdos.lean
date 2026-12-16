@@ -10,10 +10,10 @@ public import Mathlib.Data.Finset.Preimage
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Order.Filter.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
-public import TopologyByExample.Spaces.Polish.Bundle01
-public import TopologyByExample.Spaces.Polish.Bundle03
+public import TopologyByExample.Spaces.SparseTwin013
+public import TopologyByExample.Spaces.ErdosNormTopology
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.SparseTwin021
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.CompleteErdos`

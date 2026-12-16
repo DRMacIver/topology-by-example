@@ -3,7 +3,7 @@ name: 'Cross fan'
 construction: base
 lean:
   type: TopologyByExample.CrossFan
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+  module: TopologyByExample.Spaces.CrossFan
 forms:
   subject: 'the cross fan'
 ---

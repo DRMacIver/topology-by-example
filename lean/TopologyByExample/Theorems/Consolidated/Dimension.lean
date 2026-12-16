@@ -23,7 +23,7 @@ public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.Consolidated.FreeBoolean
 
 /-!

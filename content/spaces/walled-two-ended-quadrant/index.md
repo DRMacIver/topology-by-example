@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.WalledQuadrant"
-  module: TopologyByExample.Spaces.General.Bundle25
+  module: TopologyByExample.Spaces.LeafBundle011
 ---
 ## Definition
 

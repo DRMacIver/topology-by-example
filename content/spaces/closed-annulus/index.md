@@ -6,7 +6,7 @@ construction:
   args: [circle, unit-interval]
 lean:
   type: "Circle × unitInterval"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle02
+  module: TopologyByExample.Spaces.CWCompactLandmarks
 forms:
   subject: the closed annulus
 ---

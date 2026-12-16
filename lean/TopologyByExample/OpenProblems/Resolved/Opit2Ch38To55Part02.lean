@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver, Deklan Webster, Evgenii Pavlov, Lucas Wiman
 -/
@@ -25,12 +25,16 @@ public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Theorems.Consolidated.Bohr
 public import TopologyByExample.Theorems.Consolidated.FreeBoolean
-public import TopologyByExample.Theorems.Consolidated.General
-public import TopologyByExample.Theorems.Consolidated.GeneralPart02
-public import TopologyByExample.Theorems.Consolidated.GeneralPart03
-public import TopologyByExample.Theorems.Consolidated.GeneralPart04
-public import TopologyByExample.Theorems.Consolidated.GeneralPart06
-import TopologyByExample.Theorems.Consolidated.GeneralPart07
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
+import TopologyByExample.Theorems.Consolidated.GeneralLayer017
+import TopologyByExample.Theorems.Consolidated.GeneralLayer020
+import TopologyByExample.Theorems.Consolidated.GeneralLayer021
 public import TopologyByExample.Theorems.Consolidated.Glasner
 public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
 public import TopologyByExample.Theorems.Consolidated.TbeOp1003

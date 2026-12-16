@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ForwardGrid.Forward
-  module: TopologyByExample.Spaces.General.Bundle28
+  module: TopologyByExample.Spaces.LeafBundle014
 forms:
   subject: the Kannan grid with the forward topology
 ---

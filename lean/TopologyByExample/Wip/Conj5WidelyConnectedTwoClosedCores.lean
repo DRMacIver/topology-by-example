@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Wip.Conj5ClosedCoreObstruction
-public import TopologyByExample.Theorems.Connectedness.Bundle06
+public import TopologyByExample.Theorems.MillerWideConnected
 public import Mathlib.Topology.UrysohnsLemma
 
 /-!

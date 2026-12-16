@@ -19,20 +19,22 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.WithTop
 import Mathlib.Topology.Separation.Regular
 import TopologyByExample.Spaces.CantorSet
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle06
-import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongRay
 import TopologyByExample.Theorems.CompactHausdorffClasses
-import TopologyByExample.Theorems.CompactHausdorff.Bundle02
+import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
+import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
-import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+import TopologyByExample.Theorems.CompactHausdorffTransfers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.General.Bundle02
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.ForcingBaseTwin092
+public import TopologyByExample.Theorems.SparseTwin083
 
 /-!
 # Batch 4 ZFC compact Hausdorff spaces

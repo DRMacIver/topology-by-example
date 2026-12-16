@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.ConsolidatedPart02
-public import TopologyByExample.Cardinals.ConsolidatedPart05
-public import TopologyByExample.Cardinals.ConsolidatedPart06
+public import TopologyByExample.Cardinals.ClassicSix
+public import TopologyByExample.Cardinals.SpacesGchFrontier
+public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

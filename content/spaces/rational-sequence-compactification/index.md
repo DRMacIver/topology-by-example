@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "OnePoint TopologyByExample.RationalSequence"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle06
+  module: TopologyByExample.Spaces.RationalSequenceCompactification
 forms:
   subject: the one-point compactification of the rational sequence topology
 ---

@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OverlappingInterval"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle02
+  module: TopologyByExample.Spaces.SparseTwin005
 references:
   - {source: steen-seebach-2e, locator: "Example 53, p. 77", note: "definition"}
 forms:

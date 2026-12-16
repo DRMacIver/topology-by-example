@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ConsolidatedPart05
+public import TopologyByExample.Forcing.Layer007
 
 /-!
 # The Sentence `axL`, Condensation Lemma, and Constructible CTM

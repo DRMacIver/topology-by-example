@@ -9,7 +9,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.BabelCube
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle11
+  module: TopologyByExample.Spaces.BabelCube
 forms:
   subject: the Babel cube
 references:

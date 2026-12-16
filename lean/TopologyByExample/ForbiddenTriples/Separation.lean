@@ -5,17 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle18
-public import TopologyByExample.Theorems.Compactness.Bundle06
-public import TopologyByExample.Theorems.General.Bundle15
-public import TopologyByExample.Theorems.General.Bundle07
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle01
+public import TopologyByExample.Theorems.ClosedRetracts
+public import TopologyByExample.Theorems.CompactTests
+public import TopologyByExample.Theorems.CompleteProperties
+public import TopologyByExample.Theorems.CozeroComplements
+public import TopologyByExample.Theorems.SparseTwin065
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Separation.Bundle01
-public import TopologyByExample.Theorems.Compactness.Bundle07
-import TopologyByExample.Theorems.General.Bundle14
+public import TopologyByExample.Theorems.LeafBundle031
+public import TopologyByExample.Theorems.Refinements
+import TopologyByExample.Theorems.ZeroSetExtension
 
 /-!
 # Clopen separation, metrization and compact tests

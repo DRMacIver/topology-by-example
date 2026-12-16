@@ -18,7 +18,7 @@ import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.SparseTwin002
 import TopologyByExample.Theorems.SeparationVariants
 
 /-!

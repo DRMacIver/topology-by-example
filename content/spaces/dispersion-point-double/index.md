@@ -7,7 +7,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.DispersionDouble.Space
-  module: TopologyByExample.Spaces.General.Bundle06
+  module: TopologyByExample.Spaces.DispersionDouble
 forms:
   subject: the two-point Erdős dispersion double
 ---

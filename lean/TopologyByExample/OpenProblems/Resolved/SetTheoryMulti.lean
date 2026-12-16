@@ -12,11 +12,13 @@ public import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Sequences
-public import TopologyByExample.Axioms.ConsolidatedPart02
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Axioms.ConsolidatedPart04
-public import TopologyByExample.Axioms.ConsolidatedPart03
-public import TopologyByExample.Cardinals.ConsolidatedPart06
+public import TopologyByExample.Axioms.Independence.BinarySouslinTree
+public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.Independence.SigmaCentred
+public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
+public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
@@ -32,13 +34,13 @@ public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.QagtPartQ3
 public import TopologyByExample.OpenProblems.SelectionAndReals
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
-public import TopologyByExample.Spaces.RealAndMetric.Bundle10
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
+public import TopologyByExample.Spaces.BoxRealPower
+public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Theorems.FullNormalCountableParacompact
 public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Theorems.SetTheoretic.Bundle03
+public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.UltrafilterCardinalities
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoryMulti`

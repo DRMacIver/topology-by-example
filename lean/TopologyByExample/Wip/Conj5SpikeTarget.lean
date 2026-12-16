@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.LeafBundle028
 
 /-!
 # A Polish hedgehog with countably many axes

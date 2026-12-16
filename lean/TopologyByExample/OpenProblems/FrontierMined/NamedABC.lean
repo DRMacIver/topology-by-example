@@ -6,19 +6,21 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Spaces.RealAndMetric.Bundle05
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle06
-public import TopologyByExample.Spaces.Polish.Bundle16
-public import TopologyByExample.Spaces.General.Bundle22
+public import TopologyByExample.Spaces.SparseTwin003
+public import TopologyByExample.Spaces.SparseTwin006
+public import TopologyByExample.Spaces.AttachedDispersionFan
+public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
+public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.CWComplexes.Bundle03
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
-public import TopologyByExample.Spaces.Polish.Bundle06
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle02
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle01
-public import TopologyByExample.Spaces.RealAndMetric.Bundle01
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
+public import TopologyByExample.Spaces.CWStar
+public import TopologyByExample.Spaces.ClopenDispersionTree
+public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
+public import TopologyByExample.Spaces.SparseTwin025
+public import TopologyByExample.Spaces.SparseTwin024
+public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!

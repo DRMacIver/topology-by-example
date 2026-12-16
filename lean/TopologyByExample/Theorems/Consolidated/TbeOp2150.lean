@@ -5,7 +5,7 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.SetTheoretic.Bundle06
+public import TopologyByExample.Theorems.OKUltrafilters
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp2150`

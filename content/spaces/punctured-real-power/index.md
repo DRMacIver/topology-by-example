@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.AntipodalSequences.punctured_nontrivial}
 lean:
   type: TopologyByExample.AntipodalSequences.Punctured
-  module: TopologyByExample.Spaces.General.Bundle26
+  module: TopologyByExample.Spaces.AntipodalSequences
 forms:
   subject: the punctured countable power of the real line
 ---

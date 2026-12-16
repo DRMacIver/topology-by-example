@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.DomainTheorySpaces
-public import TopologyByExample.Spaces.DomainTheory.Bundle03
+public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Connectedness
@@ -15,7 +15,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!
 # Main-property closures for domain-theory and non-Hausdorff base spaces

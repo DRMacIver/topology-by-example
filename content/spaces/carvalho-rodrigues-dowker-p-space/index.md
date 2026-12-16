@@ -7,7 +7,7 @@ conditions:
 - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle02
+  module: TopologyByExample.Spaces.CarvalhoRodriguesDowker
 forms:
   subject: the Carvalho–Rodrigues Dowker P-space
 references:

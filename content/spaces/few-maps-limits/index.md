@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FewMapsLimits.Space
-  module: TopologyByExample.Spaces.General.Bundle24
+  module: TopologyByExample.Spaces.FewMapsLimits
 forms:
   subject: the space of two limits of hyperconnected blocks
 ---

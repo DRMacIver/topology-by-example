@@ -17,11 +17,11 @@ public import TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblems
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.Consolidated.General
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
 public import TopologyByExample.Theorems.Consolidated.TbeOp0442
 public import TopologyByExample.Theorems.Consolidated.TbeOp0838Part02
-public import TopologyByExample.Theorems.Compactness.Bundle03
-public import TopologyByExample.Theorems.General.Bundle12
+public import TopologyByExample.Theorems.PseudocompactCovers
+public import TopologyByExample.Theorems.WeakPPoints
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblemsPart02`

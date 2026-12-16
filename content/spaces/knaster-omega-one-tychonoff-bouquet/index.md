@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.KnasterOmegaOneTychonoffBouquet.nontrivial
 lean:
   type: TopologyByExample.KnasterOmegaOneTychonoffBouquet
-  module: TopologyByExample.Spaces.Polish.Bundle16
+  module: TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 forms:
   subject: 'the Knaster–Kuratowski bouquet over $\omega_1 \sqcup T$'
 ---

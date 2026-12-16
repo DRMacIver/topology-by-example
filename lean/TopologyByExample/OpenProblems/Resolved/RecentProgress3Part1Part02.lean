@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Lucas Wiman, Deklan Webster, Heather Macbeth, Alexander Bentkamp, Evgenii Pavlov
 -/
@@ -20,13 +20,13 @@ import Mathlib.Topology.Algebra.Star.Unitary
 import Mathlib.Topology.Semicontinuity.Basic
 public import TopologyByExample.OpenProblems.RecentProgress3Part1
 public import TopologyByExample.OpenProblems.Resolved.Helpers.AffineRotations
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer011
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle10
+public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Theorems.Consolidated.AffineRotations
-import TopologyByExample.Theorems.Consolidated.General
-import TopologyByExample.Theorems.Consolidated.GeneralPart05
-public import TopologyByExample.Theorems.Consolidated.GeneralPart09
+import TopologyByExample.Theorems.Consolidated.GeneralLayer013
+import TopologyByExample.Theorems.Consolidated.GeneralLayer011
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer020
 public import TopologyByExample.Theorems.Consolidated.Sapirovskii
 public import TopologyByExample.Theorems.Consolidated.TbeOp0322
 public import TopologyByExample.Theorems.Consolidated.WeakDimension

@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.OpenNatHewittStar.nontrivial
 lean:
   type: TopologyByExample.OpenNatHewittStar
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle08
+  module: TopologyByExample.Spaces.OpenNatHewittStar
 forms:
   subject: the open-natural extension of the Hewitt star condensation over the doubled-sequence circle
 ---

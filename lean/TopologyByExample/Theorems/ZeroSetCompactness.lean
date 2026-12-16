@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle04
+public import TopologyByExample.Theorems.SparseTwin005
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Bases
 

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Constructible.Condensation
-public import TopologyByExample.Forcing.ConsolidatedPart04
+public import TopologyByExample.Forcing.Layer012
 
 /-!
 # Gödel's `GCH`, `♢*`, and `♢` in Constructible Models of `ZFC + V = L`

@@ -6,8 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
-import TopologyByExample.Theorems.CompactHausdorff.Bundle05
+public import TopologyByExample.Spaces.DeletedTychonoffPlank
+import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 
 /-!
 # One-point compactification need not preserve radiality

@@ -12,7 +12,7 @@ public import Mathlib.Topology.Connected.Separation
 public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Irreducible
 public import Mathlib.Topology.Order.T5
-import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+import TopologyByExample.Theorems.ForcingBaseTwin092
 import TopologyByExample.Theorems.Separation
 
 /-!

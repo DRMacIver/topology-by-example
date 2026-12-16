@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Spaces.RealAndMetric.Bundle10
-public import TopologyByExample.Spaces.General.Bundle14
-public import TopologyByExample.Spaces.General.Bundle07
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
-public import TopologyByExample.Spaces.SetTheoretic.Bundle04
+public import TopologyByExample.Spaces.BoxRealPower
+public import TopologyByExample.Spaces.DuncanSpace
+public import TopologyByExample.Spaces.Ellentuck
+public import TopologyByExample.Spaces.FranklinRajagopalanInitial
+public import TopologyByExample.Spaces.NovakSpace
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.Metacompactness

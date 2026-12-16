@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DescendingCircles.Point
-  module: TopologyByExample.Spaces.General.Bundle31
+  module: TopologyByExample.Spaces.LeafBundle013
 forms:
   subject: the space of descending circles
 ---

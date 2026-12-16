@@ -10,7 +10,7 @@ import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.General.Bundle19
+public import TopologyByExample.Theorems.MapConsequences
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 
 /-!

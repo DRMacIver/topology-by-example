@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.CompactUncountableStar.nontrivial
 lean:
   type: TopologyByExample.CompactUncountableStar
-  module: TopologyByExample.Spaces.General.Bundle17
+  module: TopologyByExample.Spaces.CompactUncountableStar
 forms:
   subject: the compact uncountable star
 ---

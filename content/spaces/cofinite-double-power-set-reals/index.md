@@ -13,7 +13,7 @@ example: the double power set of the reals $\mathcal P(\mathcal P(\mathbb R))$
 example_name: the cofinite double power set of the reals
 construction: base
 lean:
-  module: TopologyByExample.Theorems.SetTheoretic.Bundle08
+  module: TopologyByExample.Theorems.CofinitePairs
 forms:
   subject: the cofinite double power set of the reals
 ---

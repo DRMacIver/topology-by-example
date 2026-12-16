@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SatW2SumFiniteIndiscrete.Space
-  module: TopologyByExample.Spaces.General.Bundle03
+  module: TopologyByExample.Spaces.LeafBundle012
 forms:
   subject: the disjoint sum of indiscrete spaces of all finite sizes
 ---

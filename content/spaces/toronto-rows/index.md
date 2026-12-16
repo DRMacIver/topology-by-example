@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.TorontoRows.Space
-  module: TopologyByExample.Spaces.General.Bundle25
+  module: TopologyByExample.Spaces.LeafBundle008
 forms:
   subject: the topology of complements of row-finite sets on $\aleph_\omega$
 ---

@@ -7,25 +7,28 @@ module
 
 import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-public import TopologyByExample.Spaces.ConeDihedral.Bundle01
-import TopologyByExample.Spaces.General.Bundle24
-import TopologyByExample.Spaces.General.Bundle13
-public import TopologyByExample.Spaces.CosetTopologyGroup.Bundle01
-public import TopologyByExample.Spaces.General.Bundle05
-import TopologyByExample.Spaces.General.Bundle03
-import TopologyByExample.Theorems.Compactness.Bundle06
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle05
+public import TopologyByExample.Spaces.ConeDihedral.Properties
+import TopologyByExample.Spaces.ContactExtras
+import TopologyByExample.Spaces.ContactLimits
+public import TopologyByExample.Spaces.CosetTopologyGroup.Space
+public import TopologyByExample.Spaces.NoncompactIncidence
+import TopologyByExample.Spaces.SparseTwin011
+import TopologyByExample.Theorems.CompactComponentSumRealisation
+public import TopologyByExample.Theorems.CompactOpenTranslates
 import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle01
-import TopologyByExample.Theorems.General.Bundle05
-import TopologyByExample.Theorems.MetricAndDimension.Bundle06
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle04
-public import TopologyByExample.Theorems.General.Bundle11
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle04
-public import TopologyByExample.Theorems.Connectedness.Bundle05
-import TopologyByExample.Theorems.OrderAndOrdinal.Bundle07
-public import TopologyByExample.Theorems.SetTheoretic.Bundle03
+import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.IncidenceExtensionOrbits
+public import TopologyByExample.Theorems.UltrafilterIncidenceActions
+import TopologyByExample.Theorems.IncidenceNeighbours
+import TopologyByExample.Theorems.IncidenceRealisation
+import TopologyByExample.Theorems.UncountableIncidenceRealisation
+public import TopologyByExample.Theorems.LongCycles
+public import TopologyByExample.Theorems.SparseTwin041
+public import TopologyByExample.Theorems.SquareCompactOpen
+public import TopologyByExample.Theorems.TorsionLocalOrbits
+public import TopologyByExample.Theorems.TotallySeparatedInversion
+import TopologyByExample.Theorems.TreeIncidenceRealisation
+public import TopologyByExample.Theorems.UltrafilterIncidenceConvergence
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfiles`

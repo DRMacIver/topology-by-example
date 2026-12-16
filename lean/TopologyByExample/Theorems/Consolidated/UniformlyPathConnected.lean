@@ -18,7 +18,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.Path
 public import Mathlib.Topology.Separation.GDelta
 public import Mathlib.Topology.Sequences
-public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.UniformlyPathConnected`

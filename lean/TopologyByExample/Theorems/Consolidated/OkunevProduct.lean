@@ -10,7 +10,7 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Instances.ZMod
 public import Mathlib.Topology.MetricSpace.PiNat
-public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 
 /-!

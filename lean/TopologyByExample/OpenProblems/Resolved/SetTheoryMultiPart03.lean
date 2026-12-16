@@ -8,10 +8,11 @@ module
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import TopologyByExample.Axioms.ConsolidatedPart02
-public import TopologyByExample.Axioms.ConsolidatedPart04
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Cardinals.ConsolidatedPart06
+public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.Independence.OCA
+public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
@@ -25,8 +26,8 @@ public import TopologyByExample.OpenProblems.QagtPartQ3
 public import TopologyByExample.OpenProblems.SelectionAndReals
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Theorems.General.Bundle04
+public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.SplittingNumber
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoryMultiPart03`

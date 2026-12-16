@@ -9,21 +9,23 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Covering.AddCircle
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.InductiveDimension.Functions
-public import TopologyByExample.Operators.ConsolidatedPart01
-public import TopologyByExample.Operators.ConsolidatedPart03
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Spaces.General.Bundle06
-public import TopologyByExample.Spaces.Polish.Bundle03
-public import TopologyByExample.Spaces.General.Bundle17
-public import TopologyByExample.Spaces.Polish.Bundle04
-public import TopologyByExample.Spaces.Polish.Bundle02
-public import TopologyByExample.Spaces.General.Bundle30
-public import TopologyByExample.Theorems.Connectedness.Bundle07
+public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Spaces.SparseTwin018
+public import TopologyByExample.Spaces.DispersionDouble
+public import TopologyByExample.Spaces.ErdosDimension
+public import TopologyByExample.Spaces.IndecomposableExamples
+public import TopologyByExample.Spaces.RationalErdosDimension
+public import TopologyByExample.Spaces.SparseTwin005
+public import TopologyByExample.Spaces.UniversalDendrite
+public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.Polish.Bundle08
-public import TopologyByExample.Theorems.Polish.Bundle04
-public import TopologyByExample.Theorems.Polish.Bundle05
-public import TopologyByExample.Theorems.Polish.Bundle06
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesCompactDim
+public import TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.PolishSpacesOrderDim
 
 /-!
 # Polish-space atlas v3: operator transfers, dimension engines, and classic space evaluations

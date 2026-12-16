@@ -28,8 +28,8 @@ public import TopologyByExample.Slices.FiniteT0.BundlePart01
 public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle04
-public import TopologyByExample.Theorems.General.Bundle13
+public import TopologyByExample.Theorems.FinitePosetDimension
+public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 

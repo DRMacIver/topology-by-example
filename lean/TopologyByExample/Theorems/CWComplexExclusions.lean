@@ -18,10 +18,10 @@ public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.ShrinkingLemma
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle05
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.Polish.Bundle17
+public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!

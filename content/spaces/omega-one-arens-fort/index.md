@@ -13,7 +13,7 @@ conditions:
   lean_proof: TopologyByExample.OmegaOneArensFort.instNontrivial
 lean:
   type: TopologyByExample.OmegaOneArensFort
-  module: TopologyByExample.Spaces.General.Bundle26
+  module: TopologyByExample.Spaces.CuratedPruningPass2Spaces
 forms:
   subject: the $\omega_1$-Arens–Fort space
 ---

@@ -16,14 +16,14 @@ public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Topology.Order.IntermediateValue
-public import TopologyByExample.Spaces.Polish.Bundle07
+public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.Polish.Bundle05
+public import TopologyByExample.Theorems.PolishSpacesOperators
 public import TopologyByExample.Theorems.PolishSpacesProperties
-import all TopologyByExample.Spaces.General.Bundle14
-import all TopologyByExample.Theorems.Polish.Bundle06
+import all TopologyByExample.Spaces.RSWPol
+import all TopologyByExample.Theorems.PolishSpacesDimDecomp
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Deep`

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HewittCondensedLongPlank.Space
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle10
+  module: TopologyByExample.Spaces.HewittCondensedLongPlank
 forms:
   subject: Hewitt's condensed connected long-plank corkscrew
 ---

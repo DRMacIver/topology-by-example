@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OrbitArray.Point true
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle07
+  module: TopologyByExample.Spaces.OrbitPairs
 forms:
   subject: the sum of finite stars of every positive size
 ---

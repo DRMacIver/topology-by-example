@@ -16,7 +16,7 @@ conditions:
   lean_proof: TopologyByExample.NsvGammaNCompactSigmaCentred.nontrivial required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
 lean:
   type: TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle12
+  module: TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 references:
 - source: nyikos-soukup-velickovic-1995
   locator: Theorem 0.6 and Lemma 2.1, pp. 14–16

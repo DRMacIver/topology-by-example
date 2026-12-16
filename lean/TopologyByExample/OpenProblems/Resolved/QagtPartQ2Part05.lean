@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 public import TopologyByExample.OpenProblems.QagtPartQ2
-import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
+import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0316
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp2703
 import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3216
@@ -19,7 +19,7 @@ public import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.Consolidated.KorovinOrbits
 public import TopologyByExample.Theorems.Consolidated.TbeOp3279Part02
 public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
-import TopologyByExample.Theorems.SetTheoretic.Bundle03
+import TopologyByExample.Theorems.UltrafilterCardinalities
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part05`

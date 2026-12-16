@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+  module: TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 forms:
   subject: the ultrafilter corkscrew tree over the countable non-Urysohn space and Rudin’s Dowker space
 references:

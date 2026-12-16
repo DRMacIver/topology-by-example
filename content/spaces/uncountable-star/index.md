@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.CWStar.nonempty}
 lean:
   type: "TopologyByExample.UncountableStar"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle03
+  module: TopologyByExample.Spaces.CWStar
 forms:
   subject: the uncountable star
 ---

@@ -8,11 +8,12 @@ module
 public import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
 public import TopologyByExample.OpenProblems.Resolved.Helpers.JonesTContinuous
 public import TopologyByExample.OpenProblems.Resolved.HoustonAndNadlerContinua
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.Consolidated.GeneralPart12
+public import TopologyByExample.Theorems.SparseTwin014
+public import TopologyByExample.Theorems.SparseTwin019
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer027
 public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
 public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuumPart02
-public import TopologyByExample.Theorems.Connectedness.Bundle03
+public import TopologyByExample.Theorems.SineCurveArcs
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HoustonAndNadlerContinuaPart02`

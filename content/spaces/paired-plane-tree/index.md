@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.PairedPlane.Stars.Example
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle14
+  module: TopologyByExample.Spaces.LeafBundle019
 forms:
   subject: the tree of planes with paired attachments
 ---

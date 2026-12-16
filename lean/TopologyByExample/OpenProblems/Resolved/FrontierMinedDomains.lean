@@ -6,23 +6,24 @@ Authors: David R. MacIver, Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Domains
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.Operators.ConsolidatedPart02
-public import TopologyByExample.Spaces.DomainTheory.Bundle06
-public import TopologyByExample.Spaces.General.Bundle06
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
+public import TopologyByExample.Operators.SmythPowerdomain
+public import TopologyByExample.Spaces.ChenDcpo
+public import TopologyByExample.Spaces.CountableCoreExample
 import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.ManyChainsTop.Basic
 import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.General.Bundle26
-public import TopologyByExample.Spaces.General.Bundle20
+import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.SparseTwin056
 public import TopologyByExample.Theorems.Consolidated.CoSober
-public import TopologyByExample.Theorems.Consolidated.GeneralPart03
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.DomainTheory.Bundle01
+public import TopologyByExample.Theorems.SparseTwin051
 public import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.DomainTheory.Bundle03
+import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.DomainTheory.Bundle02
+public import TopologyByExample.Theorems.NoetherianCountability
+public import TopologyByExample.Theorems.SparseTwin056
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedDomains`

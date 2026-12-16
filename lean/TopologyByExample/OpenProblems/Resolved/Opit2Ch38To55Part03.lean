@@ -21,16 +21,16 @@ import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Topology.UniformSpace.OfCompactT2
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.OpenProblems.Opit2Ch38To55
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer005
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part02
-public import TopologyByExample.Theorems.CompactAbelian.Bundle01
-public import TopologyByExample.Theorems.Consolidated.GeneralPart07
-public import TopologyByExample.Theorems.Consolidated.GeneralPart10
-public import TopologyByExample.Theorems.Consolidated.GeneralPart11
+public import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer017
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer015
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
 public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
 public import TopologyByExample.Theorems.Consolidated.TbeOp0879
 
@@ -3340,8 +3340,8 @@ private theorem defect (T : V →L[ℂ] V) (ht : ∀ x, ‖T x‖ ≤ ‖x‖) :
   have : CompleteSpace V := FiniteDimensional.completeSpace ℂ V
   let P := 1 - star T * T
   have hp (x : V) : inner ℂ (P x) x = ((‖x‖ ^ 2 - ‖T x‖ ^ 2 : ℝ) : ℂ) := by
-    simp [P, inner_sub_left, ContinuousLinearMap.star_eq_adjoint,
-      ContinuousLinearMap.adjoint_inner_left, inner_self_eq_norm_sq_to_K]
+    simp [P, ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_left,
+      inner_self_eq_norm_sq_to_K]
   have hP : 0 ≤ P := by
     rw [ContinuousLinearMap.nonneg_iff_isPositive, ContinuousLinearMap.isPositive_iff_complex]
     intro x

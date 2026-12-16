@@ -15,26 +15,28 @@ public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.General.Bundle22
-public import TopologyByExample.Spaces.Polish.Bundle03
-public import TopologyByExample.Spaces.CompleteQBranchingTree.Bundle01
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle03
-public import TopologyByExample.Spaces.General.Bundle14
-import TopologyByExample.Spaces.GroupsAndActions.Bundle06
-import TopologyByExample.Theorems.Polish.Bundle02
-import TopologyByExample.Theorems.MetricAndDimension.Bundle01
-import TopologyByExample.Theorems.Polish.Bundle03
-public import TopologyByExample.Theorems.Connectedness.Bundle02
+public import TopologyByExample.Spaces.ClopenTransversalSeed
+public import TopologyByExample.Spaces.CompleteErdosInfinity
+public import TopologyByExample.Spaces.CompleteQBranchingTree.Noncompact
+public import TopologyByExample.Spaces.SparseTwin013
+public import TopologyByExample.Spaces.DyadicL2Group
+public import TopologyByExample.Spaces.RSWPol
+import TopologyByExample.Spaces.RigidCompactCombAttachment
+import TopologyByExample.Theorems.BiconnectedProducts
+import TopologyByExample.Theorems.SparseTwin045
+import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.Consolidated.Deep
-public import TopologyByExample.Theorems.Consolidated.General
-public import TopologyByExample.Theorems.Connectedness.Bundle08
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
+public import TopologyByExample.Theorems.DendriteArcs
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.Polish.Bundle04
+public import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.Polish.Bundle05
-public import TopologyByExample.Theorems.Polish.Bundle06
+public import TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.PolishSpacesOperators2
+public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.General.Bundle21
+public import TopologyByExample.Theorems.SolenoidProducts
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedPolish`

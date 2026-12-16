@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Theorems.SparseTwin053
 public import Mathlib.Topology.TietzeExtension
 
 /-!

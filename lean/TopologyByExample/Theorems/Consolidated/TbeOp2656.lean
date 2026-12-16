@@ -15,7 +15,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Separation.Hausdorff
-public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.SparseTwin023
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp2656`

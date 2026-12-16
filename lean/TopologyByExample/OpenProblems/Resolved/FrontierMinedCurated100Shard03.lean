@@ -6,26 +6,28 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
-public import TopologyByExample.Spaces.General.Bundle16
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle01
-public import TopologyByExample.Spaces.Polish.Bundle02
-public import TopologyByExample.Spaces.General.Bundle03
-public import TopologyByExample.Spaces.General.Bundle09
+public import TopologyByExample.Spaces.CountableDeletion
+public import TopologyByExample.Spaces.SparseTwin024
+public import TopologyByExample.Spaces.KnasterKuratowskiFan
+public import TopologyByExample.Spaces.SparseTwin047
+public import TopologyByExample.Spaces.Strands
+public import TopologyByExample.Spaces.ThetaSpace
 public import TopologyByExample.Spaces.UltraconnectedBetaNat
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Polish.Bundle01
-public import TopologyByExample.Theorems.Separation.Bundle06
-public import TopologyByExample.Theorems.Connectedness.Bundle04
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin027
+public import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
+public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.DomainTheory.Bundle02
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
-public import TopologyByExample.Theorems.General.Bundle08
-public import TopologyByExample.Theorems.General.Bundle03
-public import TopologyByExample.Theorems.Connectedness.Bundle05
+public import TopologyByExample.Theorems.KCSquareSober
+public import TopologyByExample.Theorems.SparseTwin074
+public import TopologyByExample.Theorems.SparseTwin084
+public import TopologyByExample.Theorems.SparseTwin045
+public import TopologyByExample.Theorems.SparseTwin058
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.General.Bundle09
-import TopologyByExample.Theorems.Connectedness.Bundle07
+public import TopologyByExample.Theorems.SmallSetTopology
+import TopologyByExample.Theorems.UniqueSequentialPaths
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard03`

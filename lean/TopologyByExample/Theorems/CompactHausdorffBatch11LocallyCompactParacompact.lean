@@ -5,16 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
+
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.General.Bundle21
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle09
+public import TopologyByExample.Spaces.TodorcevicStrongS
+public import TopologyByExample.Theorems.CompactHausdorffBatch7Yakovlev
+public import TopologyByExample.Theorems.CompactHausdorffBatch9Exclusions
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle02
-public import TopologyByExample.Theorems.SetTheoretic.Bundle04
+public import TopologyByExample.Theorems.CompactHausdorffHereditarilyParacompactTheorems
+public import TopologyByExample.Theorems.DiamondLadders
 
 /-!
 # Locally compact paracompactness reductions and partial Gruenhage–Koszmider results

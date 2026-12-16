@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ScottPowerSetOmegaOne
-  module: TopologyByExample.Spaces.DomainTheory.Bundle01
+  module: TopologyByExample.Spaces.LeafBundle007
 forms:
   subject: 'the Scott topology on the power set of $\omega_1$'
 ---

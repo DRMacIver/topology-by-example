@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.OmegaOneTailBernsteinIndiscrete.nontrivial
 lean:
   type: TopologyByExample.OmegaOneTailBernsteinIndiscrete
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+  module: TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 forms:
   subject: 'the $\omega_1$ tail extension of the Bernstein connected set times an indiscrete pair plus a point'
 ---

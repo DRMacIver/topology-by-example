@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.IndiscreteIrrationalExtension"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle03
+  module: TopologyByExample.Spaces.RealExtensions
 forms:
   subject: the indiscrete irrational extension of the real line
 ---

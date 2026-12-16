@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactAbelian.Bundle01
+public import TopologyByExample.Theorems.SparseTwin007
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.Order.Zorn
 

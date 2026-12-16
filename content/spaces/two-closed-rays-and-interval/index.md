@@ -8,7 +8,7 @@ forms:
 construction: base
 lean:
   type: TopologyByExample.ClosedRealRaySums.Space
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
+  module: TopologyByExample.Spaces.ClosedRealRayProperties
 references:
 - source: steen-seebach-2e
   locator: Example 32, item 9, pp. 61–62, Figure 12

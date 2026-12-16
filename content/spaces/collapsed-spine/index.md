@@ -3,7 +3,7 @@ name: 'One-point compactification of a collapsed ultrafilter spine'
 construction: base
 lean:
   type: TopologyByExample.CollapsedSpine.Compactification
-  module: TopologyByExample.Spaces.General.Bundle24
+  module: TopologyByExample.Spaces.CollapsedSpine
 forms:
   subject: 'the compactified ultrafilter spine'
 ---

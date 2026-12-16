@@ -5,7 +5,7 @@ construction:
   args: [sphere-cross-rp2, unit-interval]
 lean:
   type: "(TopologyByExample.EuclSphere 2 × TopologyByExample.RealProjectivePlane) × unitInterval"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: the cylinder on the product of the two-sphere and the real projective plane
 ---

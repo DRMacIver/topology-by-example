@@ -12,7 +12,7 @@ cross_ids:
   pi-base: S000008
 construction: base
 lean:
-  module: TopologyByExample.Theorems.General.Bundle10
+  module: TopologyByExample.Theorems.ParticularPointTopologies
 forms:
   subject: the countable particular point topology
 ---

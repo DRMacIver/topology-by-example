@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.ConnectedLongPlankJones
 public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.General.Bundle23
+public import TopologyByExample.Spaces.TychonoffCorkscrew
 
 /-!
 # The connected long-plank corkscrew

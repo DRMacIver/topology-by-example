@@ -9,11 +9,12 @@ public import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.PiLex
 import Mathlib.Tactic.NormNum
 public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.ConsolidatedPart02
+public import TopologyByExample.Forcing.Layer009
+public import TopologyByExample.Forcing.Layer014
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.ConsolidatedPart03
-public import TopologyByExample.Forcing.ConsolidatedPart04
+import TopologyByExample.Forcing.Layer010
+public import TopologyByExample.Forcing.Layer012
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!

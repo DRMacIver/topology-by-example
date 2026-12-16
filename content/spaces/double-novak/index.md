@@ -3,7 +3,7 @@ name: 'Novák’s space with a nonprincipal point doubled'
 construction: base
 lean:
   type: TopologyByExample.DoubleNovak.Space
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle04
+  module: TopologyByExample.Spaces.DoubleNovak
 forms:
   subject: 'the doubled Novák space'
 ---

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ConsolidatedPart07
+public import TopologyByExample.Forcing.Layer018
 
 /-!
 # Finite-Support CCC Iteration of Length `ω₂`

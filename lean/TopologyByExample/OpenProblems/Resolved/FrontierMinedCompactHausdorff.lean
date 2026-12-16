@@ -8,50 +8,55 @@ module
 import Mathlib.Topology.NatEmbedding
 import Mathlib.Topology.TietzeExtension
 import Mathlib.Topology.UniformSpace.HeineCantor
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Axioms.ConsolidatedPart03
-public import TopologyByExample.Axioms.ConsolidatedPart02
-public import TopologyByExample.Axioms.ConsolidatedPart04
-import TopologyByExample.Cardinals.ConsolidatedPart02
+public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.Independence.Diamond
+public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.Independence.NSVTower
+import TopologyByExample.Cardinals.SpacesAdvanced
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer008
 import TopologyByExample.Operators.Sum
-import TopologyByExample.Operators.ConsolidatedPart04
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
+import TopologyByExample.Operators.WedgeBlowUpCovering
+public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
+public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
 import all TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
 import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
-import TopologyByExample.Spaces.CompactHausdorff.Bundle11
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle03
-import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle01
-import TopologyByExample.Theorems.CompactHausdorff.Bundle07
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle09
+import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
+public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
+import TopologyByExample.Spaces.CompactSuslinInterval
+public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
+import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
+public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
+public import TopologyByExample.Theorems.CompactHausdorffBatch9Exclusions
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffTransfers
 import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Consolidated.General
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.SetTheoretic.Bundle02
-import all TopologyByExample.Theorems.CompactHausdorff.Bundle05
-import TopologyByExample.Theorems.Compactness.Bundle02
-import TopologyByExample.Theorems.General.Bundle12
+import TopologyByExample.Theorems.DiamondScatteredQuotient
+import all TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
+import all TopologyByExample.Theorems.DyadicCardinalCriteria
+import TopologyByExample.Theorems.LindelofCharacterBound
+import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.Compactness.Bundle03
-import TopologyByExample.Theorems.Compactness.Bundle05
-import all TopologyByExample.OpenProblems.Resolved.MultiCataloguePart11
+import TopologyByExample.Theorems.SparseTwin009
+import TopologyByExample.Theorems.UniformConeCompact
 import all TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
-import all TopologyByExample.Theorems.CompactHausdorff.Bundle06
+import all TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 import Mathlib.Topology.EMetricSpace.Paracompact
-import TopologyByExample.Spaces.CompactHausdorff.Bundle12
-import TopologyByExample.Spaces.General.Bundle01
-import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
+import TopologyByExample.Spaces.ConcentricCircles
+import TopologyByExample.Spaces.DoubleArrow
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.Consolidated.Sweep29
-import TopologyByExample.Theorems.General.Bundle08
+import TopologyByExample.Theorems.Katetov
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCompactHausdorff`

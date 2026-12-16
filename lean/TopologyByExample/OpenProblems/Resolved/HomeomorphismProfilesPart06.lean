@@ -11,9 +11,9 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Order.Filter.AtTopBot.Finset
 import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.Spaces.General.Bundle03
+import TopologyByExample.Spaces.SparseTwin011
 import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
+import TopologyByExample.Theorems.HomeomorphismGroupOperators
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart06`

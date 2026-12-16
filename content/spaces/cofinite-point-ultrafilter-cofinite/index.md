@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofinitePoint TopologyByExample.UltrafilterCofinite
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle08
+  module: TopologyByExample.Spaces.UltrafilterCofinite
 forms:
   subject: the cofinite-point extension of the cofinite space with isolated points along an ultrafilter
 ---

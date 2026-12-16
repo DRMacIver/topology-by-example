@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
+public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import Mathlib.Topology.Compactness.LocallyCompact
 
 /-!

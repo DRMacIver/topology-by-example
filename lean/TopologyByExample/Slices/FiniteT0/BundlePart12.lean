@@ -21,8 +21,11 @@ public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
 public import TopologyByExample.Slices.FiniteT0.Witnesses
 public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch17
-public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
-public import TopologyByExample.Theorems.AlgebraicTopology.Hurewicz
+public import TopologyByExample.Theorems.PromotedAsphericalUnion
+public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
+public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
+public import TopologyByExample.Theorems.SparseTwin011
+public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
 public import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!

@@ -16,7 +16,7 @@ public import Mathlib.Topology.MetricSpace.Closeds
 public import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Sets.VietorisTopology
-public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.NestedSubcontinua
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0932`

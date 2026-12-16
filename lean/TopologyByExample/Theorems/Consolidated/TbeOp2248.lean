@@ -13,8 +13,8 @@ public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.EMetricSpace.Paracompact
 public import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Theorems.Separation.Bundle01
-public import TopologyByExample.Theorems.Consolidated.GeneralPart06
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer038
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp2248`

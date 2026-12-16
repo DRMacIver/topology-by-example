@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ConvergentRows.Point
-  module: TopologyByExample.Spaces.General.Bundle06
+  module: TopologyByExample.Spaces.SparseTwin023
 forms:
   subject: the space of convergent rows
 ---

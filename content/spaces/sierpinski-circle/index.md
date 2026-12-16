@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.SierpinskiCircle.nontrivial
 lean:
   type: TopologyByExample.SierpinskiCircle
-  module: TopologyByExample.Spaces.DomainTheory.Bundle02
+  module: TopologyByExample.Spaces.SierpinskiCircle
 forms:
   subject: 'the Sierpiński circle'
 ---

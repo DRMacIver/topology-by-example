@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver, Lucas Wiman, Deklan Webster, Evgenii Pavlov
 -/
@@ -14,22 +14,23 @@ import Mathlib.Topology.Piecewise
 import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Subpath
 public import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Spaces.Polish.Bundle07
-public import TopologyByExample.Spaces.Polish.Bundle02
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer009
+public import TopologyByExample.Spaces.SparseTwin001
+public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
+public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.Connectedness.Bundle04
-public import TopologyByExample.Theorems.Consolidated.GeneralPart03
-public import TopologyByExample.Theorems.Consolidated.GeneralPart06
-public import TopologyByExample.Theorems.Consolidated.GeneralPart10
+public import TopologyByExample.Theorems.ArcJoining
+public import TopologyByExample.Theorems.ArcLikeCharacterization
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
 public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuumPart02
 public import TopologyByExample.Theorems.Consolidated.TbeOp4000
 public import TopologyByExample.Theorems.Consolidated.TbeOp4000Part02
 public import TopologyByExample.Theorems.Consolidated.TbeOp4204
-import TopologyByExample.Theorems.Connectedness.Bundle06
-public import TopologyByExample.Theorems.Connectedness.Bundle03
+import TopologyByExample.Theorems.MillerLocalSubcontinua
+public import TopologyByExample.Theorems.ForcingBaseTwin092
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HoustonAndNadlerContinua`

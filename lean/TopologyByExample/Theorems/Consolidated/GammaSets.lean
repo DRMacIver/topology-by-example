@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.SetTheory.Cardinal.Aleph
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.SparseTwin010
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.GammaSets`

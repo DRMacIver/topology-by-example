@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Lucas Wiman, Deklan Webster, Evgenii Pavlov, David R. MacIver
 -/
@@ -24,18 +24,19 @@ import Mathlib.Topology.Instances.AddCircle.Real
 import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.OpenProblems.QagtPartQ3
-import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
+import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part02
-import TopologyByExample.Spaces.General.Bundle02
+import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.SigmaProduct.Bundle01
-import TopologyByExample.Theorems.SetTheoretic.Bundle01
-import TopologyByExample.Theorems.Consolidated.GeneralPart03
-import TopologyByExample.Theorems.Consolidated.GeneralPart04
-public import TopologyByExample.Theorems.Consolidated.GeneralPart05
-public import TopologyByExample.Theorems.Consolidated.GeneralPart06
-public import TopologyByExample.Theorems.Consolidated.GeneralPart09
+import TopologyByExample.Spaces.SparseTwin017
+import TopologyByExample.Theorems.SparseTwin022
+import TopologyByExample.Theorems.Consolidated.GeneralLayer012
+import TopologyByExample.Theorems.Consolidated.GeneralLayer030
+import TopologyByExample.Theorems.Consolidated.GeneralLayer029
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer032
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer017
 import all TopologyByExample.Spaces.ManyChainsTop.Basic
 
 /-!

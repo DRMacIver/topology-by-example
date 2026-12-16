@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.PengWu.Space
-  module: TopologyByExample.Spaces.General.Bundle14
+  module: TopologyByExample.Spaces.PengWu
 references:
   - {source: peng-wu-2018-lindelof-group, locator: "Definitions 2–8 and 10–11, pp. 218–220 and 226"}
   - {source: pi-base, locator: S000179}

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.General.Bundle07
+public import TopologyByExample.Spaces.LambdaNaturalGDelta
 
 /-!
 # Connected subsets between two real points of Λ

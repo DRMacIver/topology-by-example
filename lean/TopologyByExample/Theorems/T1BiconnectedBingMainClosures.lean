@@ -8,17 +8,18 @@ module
 public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
-public import TopologyByExample.Spaces.Polish.Bundle06
-public import TopologyByExample.Spaces.General.Bundle22
-public import TopologyByExample.Spaces.Polish.Bundle14
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.ParacompactCantorChains
+public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.Separation.Bundle02
+public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SetTheoretic.Bundle12
+public import TopologyByExample.Theorems.SwingleMillerMainClosures
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!

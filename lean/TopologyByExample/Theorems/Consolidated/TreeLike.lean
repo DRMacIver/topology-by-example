@@ -35,8 +35,8 @@ public import Mathlib.Topology.Separation.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Theorems.General.Bundle11
-public import TopologyByExample.Theorems.General.Bundle10
+public import TopologyByExample.Theorems.InverseLimitConjugacy
+public import TopologyByExample.Theorems.SequentialInverseLimit
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TreeLike`
