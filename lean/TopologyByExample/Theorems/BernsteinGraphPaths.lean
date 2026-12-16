@@ -100,4 +100,3 @@ theorem pathless {K : Type*} [TopologicalSpace K] [CompactSpace K]
   · exact fun _ hs hc ↦ compact_countable hc (hs.trans h)
 
 end TopologyByExample.BernsteinGraph
-

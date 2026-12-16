@@ -18,7 +18,8 @@ Inside the square of the iterated radial sine continuum, take a horizontal spine
 a sequence of vertical teeth. The first comb omits the limiting tooth except at the
 spine. The second retains all but one point of that tooth. Both combs are connected
 and have a countable dispersion set, and neither admits nonconstant paths. Only the
-second comb is locally compact.
+second comb is locally compact. The third comb uses a countable dense family of teeth
+and is meagre in itself.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

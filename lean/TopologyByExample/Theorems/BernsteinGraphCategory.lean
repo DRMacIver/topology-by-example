@@ -98,4 +98,3 @@ theorem baire [BaireSpace (ℝ × Y)] {S : Set (ℝ × Y)} (h : graph Y ⊆ S) :
   exact fun x _ ↦ closure_mono (inter_subset_inter_right _ h) (ha x)
 
 end TopologyByExample.BernsteinGraph
-

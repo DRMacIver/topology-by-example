@@ -124,5 +124,3 @@ theorem horizontal_not_isSigmaCompact (y : Y) : ¬ IsSigmaCompact (horizontal y)
     ((subset_iUnion F n).trans (he.le.trans inter_subset_left))
 
 end TopologyByExample.BernsteinGraph
-
-
