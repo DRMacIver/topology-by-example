@@ -7740,7 +7740,7 @@ row,witness,exclusion
 7738,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7739,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
 7740,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
-7741,,
+7741,"uniform-bridge-bouquet(sum(discrete-supercontinuum, double-arrow-square))",
 7742,,
 7743,,
 7744,,
@@ -7836,7 +7836,7 @@ row,witness,exclusion
 7834,finite-label-fan-double-powerset-reals,
 7835,,
 7836,"wedge(finite-label-fan-double-powerset-reals, erdos-star)",
-7837,,
+7837,"uniform-bridge-bouquet(sum(discrete-supercontinuum, alexandroff-duplicate-cantor))",
 7838,fan-uniform-wedge,
 7839,,
 7840,,
@@ -7944,7 +7944,7 @@ row,witness,exclusion
 7942,,TBE-OP-1681
 7943,,TBE-OP-1681
 7944,,TBE-OP-1681
-7945,,
+7945,"uniform-bridge-bouquet(sum(discrete-power-set-reals, double-arrow-square))",
 7946,,
 7947,,
 7948,,
@@ -8058,8 +8058,8 @@ row,witness,exclusion
 8056,finite-label-fan-powerset-reals,
 8057,,
 8058,"wedge(finite-label-fan-powerset-reals, erdos-star)",
-8059,,
-8060,,
+8059,"uniform-bridge-bouquet(sum(discrete-power-set-reals, alexandroff-duplicate-cantor))",
+8060,uniform-bridge-bouquet(discrete-power-set-reals),
 8061,,
 8062,,
 8063,,
@@ -8166,7 +8166,7 @@ row,witness,exclusion
 8164,,TBE-OP-1681
 8165,,TBE-OP-1681
 8166,,TBE-OP-1681
-8167,,
+8167,uniform-bridge-bouquet(double-arrow-square),
 8168,,
 8169,,
 8170,,
@@ -8284,7 +8284,7 @@ row,witness,exclusion
 8282,,
 8283,,
 8284,knaster-quotient(double-arrow-square),
-8285,,
+8285,uniform-bridge-bouquet(alexandroff-duplicate-cantor),
 8286,uniform-bridge-tree,
 8287,,
 8288,,

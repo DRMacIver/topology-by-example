@@ -2327,6 +2327,7 @@ public import TopologyByExample.Theorems.LindelofSequentialSubcover
 public import TopologyByExample.Theorems.LindelofSubparacompact
 public import TopologyByExample.Theorems.LindelofTightPFA
 public import TopologyByExample.Theorems.LinesWithOrigins
+public import TopologyByExample.Theorems.LiphamBouquet
 public import TopologyByExample.Theorems.LiphamCompactAndT2Harvest
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 public import TopologyByExample.Theorems.LiphamObstructionsWave2
