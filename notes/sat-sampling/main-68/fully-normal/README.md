@@ -42,3 +42,16 @@ Only the last is extremally disconnected.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+
+## Catalogue problems
+
+A problem identifier in the exclusion column marks an open case. These
+are counted separately from mathematical exclusions. For
+[TBE-OP-1681](../../../../lean/TopologyByExample/OpenProblems/PearlTopologyProceedings2.lean#L662),
+Arhangel’skii’s question A8, the replay checks all four hypotheses and
+the failure of the conclusion. Countable cellularity means that every
+disjoint family of nonempty open sets is countable. The definition of
+cellularity takes the supremum of the sizes of those families. The
+negative signs for both equality with and strict inequality below the
+continuum force size strictly above the continuum. Thus any example in
+one of these rows would answer A8 negatively. The converse need not hold.

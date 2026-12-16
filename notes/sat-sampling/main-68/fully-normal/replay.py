@@ -11,6 +11,7 @@ from pysat.solvers import Solver
 from topology_by_example import pair_coverage as p
 from topology_by_example.construction_queries import parse_recipe
 from topology_by_example.content import axiom_closure, consistency_covered, load_content
+from topology_by_example.open_problems import load_open_problems_catalogue
 
 HERE = Path(__file__).resolve().parent
 
@@ -61,6 +62,10 @@ def main():
                              p.established_conditions(c, key).items() if status == "lean")
 
     variables, rules = p.canonical_rules(c)
+    a8 = load_open_problems_catalogue().by_id["TBE-OP-1681"]
+    assert a8.state == "open" and a8.lean_name.endswith(
+        ".RudinA8HereditarilyNormalCccCountablyTightCardLeC")
+    open_cases = Counter()
     witnessed = 0
     exclusions = defaultdict(list)
     pending = []
@@ -83,6 +88,14 @@ def main():
             if witness:
                 assert not exclusion and target <= facts[witness], (i, witness, target - facts[witness])
                 witnessed += 1
+            elif exclusion == a8.id:
+                # Countable cellularity is the ccc. The two negative cardinal
+                # signs together give strict inequality by trichotomy.
+                assert {("completely-normal", True), ("t2", True),
+                        ("countable-chain-condition", True), ("countable-tightness", True),
+                        ("cardinality-less-than-c", False), ("cardinality-c", False)} <= target
+                assert theory.solver.solve(assumptions=theory.encode(target)), i
+                open_cases[a8.id] += 1
             elif exclusion:
                 assert exclusion in c.theorems
                 exclusions[exclusion].append((i, target))
@@ -109,7 +122,9 @@ def main():
         counts[axioms] += len(group)
     excluded = sum(counts.values())
     print("Exclusions by assumption", dict(counts))
-    print(f"{witnessed} witnessed, {excluded} excluded, {len(pending)} remaining")
+    print("Open cases by problem", dict(open_cases))
+    print(f"{witnessed} witnessed, {excluded} excluded, "
+          f"{sum(open_cases.values())} open, {len(pending)} remaining")
     print("Countable rows left", [i for i in pending if rows[i]["countable"] == "1"])
 
 
