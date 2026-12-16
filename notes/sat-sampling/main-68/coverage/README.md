@@ -40,6 +40,15 @@ The calculation used a binary decision diagram in the original DIMACS
 variable order. Counting after adjoining the five clauses together
 and counting after the successive exclusions gave the same result.
 
+As a separate check at `430d87930`, we enumerated all
+$8\binom{68}{3}=400{,}928$ signed triples. We asked a SAT solver which
+extended to a row of the original 348 clauses plus the five above.
+Exactly 41,851 were filtered out. For each sign we indexed the
+unconditional profiles carrying it among the extended search's 11,574
+profiles. For **all 359,077 surviving triples** the three index sets
+had nonempty intersection. Thus no triple gap remains even when we
+start from the formula independently of the original query list.
+
 ## Replay
 
 From the repository root run
