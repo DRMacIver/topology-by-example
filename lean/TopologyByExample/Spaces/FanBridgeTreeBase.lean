@@ -342,4 +342,215 @@ theorem sigmaLocallyFiniteBase : SigmaLocallyFiniteBase FanBridgeTree := by
   · intro n
     exact layer_locallyFinite (radius_pos _) (radius_lt _) fun _ _ hm ↦ hm.1.2
 
+
+private inductive ClosedReach (r : ℝ) (U : Set FanBridgeTree) : FanBridgeTree → Prop
+  | start {x} (h : x ∈ U) : ClosedReach r U x
+  | step {w s j t} (h : ClosedReach r U (target w s j)) (ht : dist t.val q ≤ r) :
+      ClosedReach r U (port w s j t)
+
+private theorem closed_expand {U : Set FanBridgeTree} {r : ℝ} (hr : 0 < r)
+    (hr' : r < dist p q) (hu : BlockOpen Uᶜ)
+    (hfar : ∀ w s j t, port w s j t ∈ U → r < dist t.val q) :
+    IsClosed {x | ClosedReach r U x} := by
+  apply isOpen_compl_iff.mp
+  apply Good.isOpen
+  refine ⟨⟨?_, ?_⟩, r, hr, ?_⟩
+  · intro w s j
+    apply isOpen_iff_forall_mem_open.mpr
+    intro t ht
+    change ¬ClosedReach r U (port w s j t) at ht
+    have h : t ∈ port w s j ⁻¹' Uᶜ := fun h ↦ ht (.start h)
+    by_cases he : ClosedReach r U (target w s j)
+    · refine ⟨(port w s j ⁻¹' Uᶜ) ∩ far r, ?_, (hu.1 w s j).inter (open_far _),
+        h, lt_of_not_ge fun hh ↦ ht (.step he hh)⟩
+      rintro z ⟨hz,hd⟩ hc
+      cases hc with
+      | start a => exact hz a
+      | step _ b => exact (not_lt.mpr b) hd
+    · refine ⟨_, ?_, hu.1 w s j, h⟩
+      rintro z hz hc
+      cases hc with
+      | start a => exact hz a
+      | step a _ => exact he a
+  · intro w s hh
+    obtain ⟨e, he, hg⟩ := hu.2 w s (fun h ↦ hh (ClosedReach.start h))
+    obtain ⟨d, hd, hsub⟩ := Metric.isOpen_iff.mp (open_far r) foot hr'
+    refine ⟨min e d, lt_min he hd, ?_⟩
+    filter_upwards [hg] with n hn
+    intro z hz hc
+    cases hc with
+    | start h => exact hn z (ball_subset_ball (min_le_left _ _) hz) h
+    | step _ ht => exact (not_lt.mpr ht) (hsub (ball_subset_ball (min_le_right _ _) hz))
+  · intro w s j h t ht hc
+    cases hc with
+    | start a => exact ht.asymm (hfar _ _ _ _ a)
+    | step a _ => exact h a
+
+private theorem closed_block {w : FanBridgeTree} {s : Test} {B : Option ℕ → Set Tip}
+    (ho : ∀ j, IsClosed (B j))
+    (ht : foot ∉ B none → ∀ᶠ n in atTop, B (some n) = ∅) :
+    BlockOpen (block w s B)ᶜ := by
+  have eq (u : FanBridgeTree) (a : Test) (j : Option ℕ) (z : Tip) :
+      port u a j z ∈ block w s B ↔ u = w ∧ a = s ∧ z ∈ B j := by
+    constructor
+    · rintro ⟨k,t,h,e⟩
+      cases e
+      exact ⟨rfl,rfl,h⟩
+    · rintro ⟨rfl,rfl,h⟩
+      exact ⟨_,_,h,rfl⟩
+  constructor
+  · intro u a j
+    simp only [preimage, mem_compl_iff, eq]
+    by_cases h : u = w ∧ a = s
+    · simpa [h.1,h.2, compl_def] using (ho j).isOpen_compl
+    · simp [← and_assoc, h]
+  · intro u a h
+    refine ⟨1,one_pos,?_⟩
+    by_cases e : u = w ∧ a = s
+    · obtain ⟨rfl,rfl⟩ := e
+      filter_upwards [ht (fun hm ↦ h ((eq _ _ _ _).mpr ⟨rfl,rfl,hm⟩))] with n hn
+      intro t _ hh
+      simpa [hn] using ((eq _ _ _ _).mp hh).2.2
+    · exact Eventually.of_forall fun _ _ _ hh ↦
+        e ⟨((eq _ _ _ _).mp hh).1, ((eq _ _ _ _).mp hh).2.1⟩
+
+private def Fits (x : FanBridgeTree) (U : Set FanBridgeTree) : Prop :=
+  ∃ V W : Set FanBridgeTree, x ∈ V ∧ BlockOpen V ∧ BlockOpen Wᶜ ∧ V ⊆ W ∧ W ⊆ U ∧
+    ∃ d > 0, ∀ w s j t, port w s j t ∈ W → d < dist t.val q
+
+private theorem fits_rows {w : FanBridgeTree} {s : Test} {j : Option ℕ} {t : Tip}
+    {U : Set FanBridgeTree} (J : Set (Option ℕ)) (hj : j ∈ J)
+    (ht : none ∈ J → t = foot → ∀ᶠ n in atTop, some n ∈ J)
+    (hf : (none ∉ J ∨ t ≠ foot) → ∀ᶠ n in atTop, some n ∉ J)
+    {V : Set Tip} (hv : IsOpen V) (hm : t ∈ V)
+    (hu : ∀ k ∈ J, ∀ z ∈ V, port w s k z ∈ U) : Fits (port w s j t) U := by
+  classical
+  let d := dist t.val q / 2
+  have hd : 0 < d := half_pos (dist_pos.mpr t.property)
+  have hfar : t ∈ far d := half_lt_self (dist_pos.mpr t.property)
+  have hp : IsOpen {z : Tip | z = foot → t = foot} := by
+    by_cases h : t = foot
+    · simp [h]
+    · simpa [h,compl_def] using (isClosed_singleton (x := foot)).isOpen_compl
+  obtain ⟨a,ha,hs⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
+    ((hv.inter ((open_far d).inter hp)).mem_nhds
+      (show t ∈ _ from ⟨hm,hfar,fun h ↦ h⟩))
+  let S (A : Set Tip) (k : Option ℕ) := if k ∈ J then A else ∅
+  refine ⟨block w s (S (ball t a)), block w s (S (closedBall t a)),
+    ⟨j,t,by simp [S,ha,hj],rfl⟩, block_open ?_ ?_, closed_block ?_ ?_, ?_, ?_,d,hd,?_⟩
+  · intro k
+    unfold S
+    split <;> simp
+  · intro hh
+    simp only [S, mem_ite_empty_right] at hh
+    have e := (hs (ball_subset_closedBall hh.2)).2.2 rfl
+    refine ⟨a,ha,?_⟩
+    filter_upwards [ht hh.1 e] with n hn
+    simp [S,hn,e]
+  · intro k
+    unfold S
+    split <;> simp [isClosed_closedBall]
+  · intro h
+    have he : none ∉ J ∨ t ≠ foot := by
+      by_contra! hn
+      exact h (by simp [S, hn.1, hn.2, ha.le])
+    filter_upwards [hf he] with n hn
+    simp [S,hn]
+  · rintro _ ⟨k,z,hz,rfl⟩
+    simp only [S,mem_ite_empty_right] at hz
+    exact ⟨k,z,by simpa [S,hz.1] using (ball_subset_closedBall hz.2),rfl⟩
+  · rintro _ ⟨k,z,hz,rfl⟩
+    simp only [S,mem_ite_empty_right] at hz
+    exact hu k hz.1 z (hs hz.2).1
+  · rintro u b k z ⟨_,_,hz,e⟩
+    cases e
+    simp only [S,mem_ite_empty_right] at hz
+    exact (hs hz.2).2.1
+
+private theorem small_closed {x : FanBridgeTree} {U : Set FanBridgeTree} (hx : x ∈ U)
+    (hu : Good U) : Fits x U := by
+  cases x with
+  | apex i | child w z =>
+    refine ⟨{_}, {_}, rfl, ?_, ?_, Subset.rfl, singleton_subset_iff.mpr hx, 1, one_pos, ?_⟩ <;>
+      simp [BlockOpen, preimage, show ∃ r : ℝ, 0 < r from ⟨1, one_pos⟩]
+  | port w s j t =>
+    by_cases h : j = none ∧ t = foot
+    · obtain ⟨rfl,rfl⟩ := h
+      obtain ⟨e,he,hg⟩ := hu.1.2 w s hx
+      obtain ⟨N,hN⟩ := eventually_atTop.mp hg
+      refine fits_rows {k | k = none ∨ ∃ n ≥ N, k = some n} (Or.inl rfl)
+        (fun _ _ ↦ (eventually_ge_atTop N).mono fun n hn ↦ Or.inr ⟨n,hn,rfl⟩)
+        (by simp) ((hu.1.1 w s none).inter isOpen_ball) ⟨hx,mem_ball_self he⟩ ?_
+      rintro k (rfl | ⟨n,hn,rfl⟩) z hz
+      · exact hz.1
+      · exact hN n hn z hz.2
+    · refine fits_rows {j} rfl (fun hj ht ↦ (h ⟨(mem_singleton_iff.mp hj).symm,ht⟩).elim)
+        ?_ (hu.1.1 w s j) hx (fun k hk z hz ↦ by rwa [mem_singleton_iff.mp hk])
+      intro _
+      cases j with
+      | none => simp
+      | some n =>
+        filter_upwards [eventually_gt_atTop n] with m hm
+        simp [hm.ne']
+
+instance : RegularSpace FanBridgeTree := by
+  apply RegularSpace.of_exists_mem_nhds_isClosed_subset
+  intro x S hs
+  obtain ⟨O,hO,ho,hx⟩ := mem_nhds_iff.mp hs
+  obtain ⟨U,hx',hu,hg⟩ := isOpen_iff.mp ho x hx
+  obtain ⟨V,W,hv,hv',hw,hvw,hwu,d,hd,hfar⟩ := small_closed hx' hg
+  obtain ⟨b,hb,hth⟩ := hg.2
+  let r := min d (min (dist p q / 2) (b / 2))
+  have hr : 0 < r := lt_min hd (lt_min (half_pos (dist_pos.mpr p_ne_q)) (half_pos hb))
+  have hp : r < dist p q := (min_le_of_right_le (min_le_left _ _)).trans_lt
+    (half_lt_self (dist_pos.mpr p_ne_q))
+  have hbr : r < b := (min_le_of_right_le (min_le_right _ _)).trans_lt (half_lt_self hb)
+  refine ⟨_, mem_of_superset ((open_expand hr hp hv').mem_nhds
+    (show x ∈ expand r V from Reach.start hv)) ?_,
+    closed_expand hr hp hw (fun _ _ _ _ h ↦ (min_le_left _ _).trans_lt (hfar _ _ _ _ h)), ?_⟩
+  · intro y hy
+    induction hy with
+    | start a => exact ClosedReach.start (hvw a)
+    | step _ ht ih => exact ClosedReach.step ih ht.le
+  · intro y hy
+    apply hO
+    apply hu
+    induction hy with
+    | start a => exact hwu a
+    | step _ ht ih => exact hth _ _ _ ih _ (ht.trans_lt hbr)
+
+instance : T1Space FanBridgeTree where
+  t1 x := by
+    apply isOpen_compl_iff.mp
+    apply Good.isOpen
+    cases x with
+    | apex i | child w z =>
+      refine ⟨?_,1,one_pos,?_⟩ <;>
+        simp [BlockOpen, preimage, Thick, show ∃ r : ℝ, 0 < r from ⟨1, one_pos⟩]
+    | port w s j t =>
+      refine ⟨?_, dist t.val q, dist_pos.mpr t.property, ?_⟩
+      · let B (k : Option ℕ) : Set Tip := if k = j then {t} else ∅
+        have he : {port w s j t} = block w s B := by
+          ext x
+          constructor
+          · rintro rfl
+            exact ⟨j,t,by simp [B],rfl⟩
+          · rintro ⟨k,z,hz,rfl⟩
+            simp [B] at hz
+            simp [hz.1,hz.2]
+        rw [he]
+        apply closed_block
+        · intro k
+          unfold B
+          split <;> simp
+        · intro _
+          cases j with
+          | none => simp [B]
+          | some n =>
+            filter_upwards [eventually_gt_atTop n] with m hm
+            simp [B,hm.ne']
+      · intro u a k _ z hz hh
+        cases mem_singleton_iff.mp hh
+        exact lt_irrefl _ hz
+
 end TopologyByExample.FanBridgeTree

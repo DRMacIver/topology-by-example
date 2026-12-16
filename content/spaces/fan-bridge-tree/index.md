@@ -58,3 +58,5 @@ The fan bridge tree is [biconnected](biconnected.md) and has
 [no countable dispersion set](has-countable-dispersion-set.md).
 Giving each test its own block allows a
 [σ-locally finite base](sigma-locally-finite-base.md).
+Together with [regularity](regular.md) and the [T₁ property](t1.md),
+this gives [metrizability](../../theorems/regular-t0-sigma-locally-finite-base-implies-metrizable.md).
