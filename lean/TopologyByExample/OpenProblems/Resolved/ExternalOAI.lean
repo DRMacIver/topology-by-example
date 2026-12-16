@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import OAI.Analysis.Nonexpansive.Main
+public import OAI.Analysis.Part03
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 
 /-!

@@ -5,19 +5,14 @@ Authors: A. Dabrowski, Lucas Wiman
 -/
 module
 
-public import HSFormal.Cubical.CubeCutSteps
-public import HSFormal.LTheory.Model.CutInjDecBij
-public import HSFormal.LTheory.Model.HalfLineSplit
-public import HSFormal.LTheory.Model.Instance
-public import HSFormal.LTheory.Model.LiftingClosedSub
-public import HSFormal.LTheory.Model.LiftingPairNull
-public import HSFormal.LTheory.Model.NegK.Final
-public import HSFormal.LTheory.Model.NegK.High.BassSplitting
-public import HSFormal.LTheory.Model.NegK.High.Induction
-public import HSFormal.LTheory.Model.NegK.High.RegKar
-public import HSFormal.LTheory.Model.UnionRel
-public import HSFormal.MainWeak
-public import HSFormal.Newman.Newman
+public import HSFormal.Cubical.Part04
+public import HSFormal.LTheory.Part11
+public import HSFormal.LTheory.Part09
+public import HSFormal.LTheory.Part07
+public import HSFormal.LTheory.Part08
+public import HSFormal.LTheory.Part06
+public import HSFormal.Core.Part06
+public import HSFormal.Newman.All
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.ExternalHilbertSmith`
