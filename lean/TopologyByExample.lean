@@ -877,6 +877,12 @@ public import TopologyByExample.Spaces.FanBridgeTreeBase
 public import TopologyByExample.Spaces.FanBridgeTreeConnected
 public import TopologyByExample.Spaces.FanBridgeTreeLabels
 public import TopologyByExample.Spaces.FanCardinality
+public import TopologyByExample.Spaces.FanTestTree
+public import TopologyByExample.Spaces.FanTests
+public import TopologyByExample.Spaces.FanTestsConnected
+public import TopologyByExample.Spaces.FanTestsCover
+public import TopologyByExample.Spaces.FanTestsLabels
+public import TopologyByExample.Spaces.FanTestsSize
 public import TopologyByExample.Spaces.FanTree
 public import TopologyByExample.Spaces.FedorchukSpine
 public import TopologyByExample.Spaces.FewMapsLimits
