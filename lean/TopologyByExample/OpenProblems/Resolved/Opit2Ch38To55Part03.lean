@@ -3340,7 +3340,7 @@ private theorem defect (T : V →L[ℂ] V) (ht : ∀ x, ‖T x‖ ≤ ‖x‖) :
   have : CompleteSpace V := FiniteDimensional.completeSpace ℂ V
   let P := 1 - star T * T
   have hp (x : V) : inner ℂ (P x) x = ((‖x‖ ^ 2 - ‖T x‖ ^ 2 : ℝ) : ℂ) := by
-    simp [P, ContinuousLinearMap.star_eq_adjoint,
+    simp [P, inner_sub_left, ContinuousLinearMap.star_eq_adjoint,
       ContinuousLinearMap.adjoint_inner_left, inner_self_eq_norm_sq_to_K]
   have hP : 0 ≤ P := by
     rw [ContinuousLinearMap.nonneg_iff_isPositive, ContinuousLinearMap.isPositive_iff_complex]

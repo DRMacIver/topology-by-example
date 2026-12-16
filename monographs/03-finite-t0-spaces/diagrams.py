@@ -53,7 +53,23 @@ def sample_22851dff_order() -> tuple[int, ...]:
 
 
 def _load_lean_code(rel_path: str, def_name: str) -> tuple[int, ...]:
-    txt = (ROOT / rel_path).read_text(encoding="utf-8")
+    path = ROOT / rel_path
+    if path.exists():
+        txt = path.read_text(encoding="utf-8")
+    else:
+        # Handle promoted Wip modules consolidated under Slices/FiniteT0/
+        stem = Path(rel_path).stem
+        marker = f"-- Source: TopologyByExample.Wip.{stem}\n"
+        promoted_dir = ROOT / "lean/TopologyByExample/Slices/FiniteT0"
+        txt = ""
+        if promoted_dir.exists():
+            for cand in sorted(promoted_dir.rglob("*.lean")):
+                cand_txt = cand.read_text(encoding="utf-8")
+                if marker in cand_txt:
+                    txt = cand_txt
+                    break
+        if not txt:
+            raise FileNotFoundError(path)
     m = re.search(rf"def {def_name}\s*:\s*Code\s*:=\s*.\s*\[([^\]]*)\]", txt, re.S)
     if not m:
         raise ValueError(f"Code definition {def_name!r} not found in {rel_path}")

@@ -613,7 +613,7 @@ theorem not_eberlein : ¬ EberleinCompactSpace Tree := by
     (CompactHausdorff.eberleinCompactSpace_of_isClosedEmbedding (vertex_emb.comp path_emb))
 
 /-- The edge between the two principal chains at a node. -/
-def edge (t : T) (r : Set.Icc (0 : ℝ) 1) : Tree := by
+private def edge (t : T) (r : Set.Icc (0 : ℝ) 1) : Tree := by
   classical
   refine ⟨fun s ↦ if s = t then r.val else (vertex (principal t)).val s, ?_⟩
   refine ⟨fun s ↦ ?_, fun s u ↦ ?_, fun s u h ↦ ?_⟩
@@ -630,7 +630,7 @@ def edge (t : T) (r : Set.Icc (0 : ℝ) 1) : Tree := by
       simp [vertex, principal_apply, hs.le, hs.ne]
     · simp [vertex, principal_apply, hu, ne_of_not_le hu]
 
-theorem edge_cont (t : T) : Continuous (edge t) := by
+private theorem edge_cont (t : T) : Continuous (edge t) := by
   refine Continuous.subtype_mk (continuous_pi fun s ↦ ?_) _
   by_cases h : s = t
   · simpa [h] using (continuous_subtypeVal : Continuous (@Subtype.val ℝ (· ∈ Icc 0 1)))

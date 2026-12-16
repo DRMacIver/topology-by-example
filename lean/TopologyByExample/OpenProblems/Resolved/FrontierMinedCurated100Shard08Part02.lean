@@ -111,7 +111,8 @@ open TopologyByExample.ShrinkingBouquet
 connected, and is not well-filtered. -/
 theorem curated100Frontier10996 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10996 :=
-  ⟨Bouquet, inferInstance, inferInstance, inferInstance, Bouquet.notWellFilteredSpace⟩
+  ⟨ShrinkingBouquet.Bouquet, inferInstance, inferInstance, inferInstance,
+    ShrinkingBouquet.Bouquet.notWellFilteredSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10996
 
