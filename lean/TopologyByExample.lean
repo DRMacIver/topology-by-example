@@ -884,6 +884,7 @@ public import TopologyByExample.Spaces.FanTestsCover
 public import TopologyByExample.Spaces.FanTestsLabels
 public import TopologyByExample.Spaces.FanTestsSize
 public import TopologyByExample.Spaces.FanTree
+public import TopologyByExample.Spaces.FanWedge
 public import TopologyByExample.Spaces.FedorchukSpine
 public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.FibreLine
@@ -1150,6 +1151,7 @@ public import TopologyByExample.Spaces.NestedInterval
 public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.NetworkAttachment
+public import TopologyByExample.Spaces.NetworkWedge
 public import TopologyByExample.Spaces.NiemytzkiOver
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NoetherianMAD
