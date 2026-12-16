@@ -926,6 +926,10 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Spaces.FranklinTriangles
+public import TopologyByExample.Spaces.FranklinTrianglesLocal
+public import TopologyByExample.Spaces.FranklinTrianglesMap
+public import TopologyByExample.Spaces.FranklinTrianglesSize
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.Gao
 public import TopologyByExample.Spaces.GapGrid
