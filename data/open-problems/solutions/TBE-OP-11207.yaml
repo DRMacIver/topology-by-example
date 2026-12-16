@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11207
+resolution: proved
+date: "2026-12-16"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TreeExamples.op11207
+points: 10
+notes: >-
+  In the binary tree with countable deletions at the leaves, points of rational height
+  below one form a countable dispersion set. The tree is connected by embedded arcs.
+  Failure of countable tightness at the leaves precludes the Fréchet–Urysohn property.

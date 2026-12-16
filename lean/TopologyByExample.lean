@@ -561,6 +561,7 @@ public import TopologyByExample.Spaces.BiconnectedGroups.DenseSubgroup
 public import TopologyByExample.Spaces.BiconnectedGroups.Example
 public import TopologyByExample.Spaces.BiconnectedGroups.Seed
 public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
+public import TopologyByExample.Spaces.BinaryLeafTree
 public import TopologyByExample.Spaces.BingExampleHCone
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
