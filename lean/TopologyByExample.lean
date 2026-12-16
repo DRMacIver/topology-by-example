@@ -964,6 +964,7 @@ public import TopologyByExample.Spaces.HomogeneousCellularity.RowSpace
 public import TopologyByExample.Spaces.HyperKannan
 public import TopologyByExample.Spaces.HyperbolicRegion
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
+public import TopologyByExample.Spaces.HyperconnectedTelophase
 public import TopologyByExample.Spaces.IncidenceActions
 public import TopologyByExample.Spaces.IncidenceBases
 public import TopologyByExample.Spaces.IncidenceChain
