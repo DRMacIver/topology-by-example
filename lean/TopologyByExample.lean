@@ -2192,6 +2192,7 @@ public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.FanDecoration
 public import TopologyByExample.Theorems.FanTestBouquet
+public import TopologyByExample.Theorems.SmallFanTree
 public import TopologyByExample.Theorems.ThinProduct
 public import TopologyByExample.Theorems.FewMapsConsequences
 public import TopologyByExample.Theorems.FewOrbitActions

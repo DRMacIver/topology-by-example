@@ -153,7 +153,7 @@ private theorem foot_limit (w : Tree) (i : I) :
   simpa only [show (test i).x = centre from rfl, point_centre] using
     tendsto_feet w (test i)
 
-private theorem closed_short (g : Tree → ℕ) :
+theorem closed_short (g : Tree → ℕ) :
     IsClosed {x | ∃ w t n, n ≤ g w ∧ x = feet w t n} := by
   apply isOpen_compl_iff.mp
   apply isOpen_iff.mpr

@@ -49,7 +49,7 @@ theorem large : ¬CardinalityAtMostTwoToContinuum Tree := by
   exact (lt_trans (cantor (2 ^ 𝔠)) (cantor _)).not_ge hle
 
 /-- Children and interiors at the same vertex add one step. -/
-private def height : Tree → ℕ
+def height : Tree → ℕ
   | apex _ => 0
   | child w _ => height w + 1
   | inner w _ _ _ => height w + 1
@@ -59,7 +59,7 @@ private theorem arm_height (w : Tree) (t : Test) (n : ℕ) (z : Z) :
   unfold arm
   split <;> rfl
 
-private theorem closed_height (k : ℕ) : IsClosed {w | height w ≤ k} := by
+theorem closed_height (k : ℕ) : IsClosed {w | height w ≤ k} := by
   apply isOpen_compl_iff.mp
   apply isOpen_iff.mpr
   constructor
