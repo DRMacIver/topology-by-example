@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.OpcHewittCondensedBernsteinCone.nontrivial}
 lean:
   type: TopologyByExample.OpcHewittCondensedBernsteinCone
-  module: TopologyByExample.Spaces.OpcHewittCondensations
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle09
 forms:
   subject: the one-point compactification of the Hewitt condensation over the Bernstein cone
 ---

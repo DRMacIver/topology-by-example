@@ -33,9 +33,9 @@ public import TopologyByExample.Theorems.Consolidated.GeneralPart09
 public import TopologyByExample.Theorems.Consolidated.GeneralPart10
 public import TopologyByExample.Theorems.Consolidated.GeneralPart12
 public import TopologyByExample.Theorems.Consolidated.TbeOp0838
-public import TopologyByExample.Theorems.ContinuousSelections
-public import TopologyByExample.Theorems.LuzinSets
-public import TopologyByExample.Theorems.OmegaBounded
+public import TopologyByExample.Theorems.Compactness.Bundle03
+public import TopologyByExample.Theorems.Polish.Bundle09
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04`

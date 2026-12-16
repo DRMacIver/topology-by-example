@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.SetTheory.Ordinal.FixedPointApproximants
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0201`
@@ -180,7 +180,7 @@ theorem mad_exists_infinite_inter {𝒜 : Set (Set ℕ)} (h : IsMADFamily 𝒜) 
     (hY : Y.Infinite) : ∃ A ∈ 𝒜, (Y ∩ A).Infinite := by
   by_contra! hfin
   have hYn : Y ∉ 𝒜 := fun hY𝒜 => hY (by simpa using hfin Y hY𝒜)
-  have had : IsAlmostDisjointFamily (insert Y 𝒜) := by
+  have had : CardinalCharacteristics.IsAlmostDisjointFamily (insert Y 𝒜) := by
     refine ⟨?_, ?_⟩
     · rintro x (rfl | hx)
       · exact hY
@@ -1672,7 +1672,7 @@ theorem exists_ad_subset_of_card_lt {D : Set (Set ℕ)} (had : PairwiseAD D)
     rw [this]
     exact hpre (had B hB.1 B' hB'.1 hne)
   set D' := (fun B => e ⁻¹' B) '' D₀
-  have hD'ad : IsAlmostDisjointFamily D' := by
+  have hD'ad : CardinalCharacteristics.IsAlmostDisjointFamily D' := by
     refine ⟨?_, ?_⟩
     · rintro _ ⟨B, hB, rfl⟩
       exact hpreinf B hB

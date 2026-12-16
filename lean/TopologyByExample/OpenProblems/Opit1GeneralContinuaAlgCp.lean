@@ -8,8 +8,8 @@ module
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Spaces.WeakHilbert
+public import TopologyByExample.Spaces.Polish.Bundle07
+public import TopologyByExample.Spaces.General.Bundle11
 
 /-!
 # Open Problems in Topology I (1990): General, Continua, Groups, Domains & Incomplete Spaces

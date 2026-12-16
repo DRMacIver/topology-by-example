@@ -4,7 +4,7 @@ aliases: []
 construction: base
 lean:
   type: TopologyByExample.Spaces.DenseTree.Y
-  module: TopologyByExample.Spaces.RigidTreeProperties
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle08
 forms:
   subject: the rigid cardinal-labelled tree with its dense open sets
 ---

@@ -10,7 +10,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.Balogh.Bernstein
-  module: TopologyByExample.Spaces.BaloghSpaces
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
 forms:
   subject: the complete Bernstein space over Balogh’s Dowker space
 ---

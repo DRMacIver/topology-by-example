@@ -13,7 +13,7 @@ conditions:
   lean_proof: TopologyByExample.RigidNonCountablyTight.instNontrivial
 lean:
   type: TopologyByExample.RigidNonCountablyTight
-  module: TopologyByExample.Spaces.CuratedPruningPass2Spaces
+  module: TopologyByExample.Spaces.General.Bundle26
 forms:
   subject: the rigid non-countably-tight upper-set Lindelöfication
 ---

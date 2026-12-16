@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BridgeProfiles.Point
-  module: TopologyByExample.Spaces.BiconnectedBridgeProfiles
+  module: TopologyByExample.Spaces.Polish.Bundle15
 forms:
   subject: the ultrafilter bridge tree over a point
 ---

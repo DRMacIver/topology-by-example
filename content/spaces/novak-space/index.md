@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.NovakSpace.Carrier
-  module: TopologyByExample.Spaces.NovakNotNormal
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle04
 references:
   - {source: steen-seebach-2e, locator: 'Example 112, pp. 134–135'}
   - {source: gillman-jerison, locator: 'Example 9.15, pp. 135–136'}

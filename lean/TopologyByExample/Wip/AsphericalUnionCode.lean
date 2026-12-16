@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Code
-public import TopologyByExample.Wip.FiniteT0FullEdgePathCharts
+public import TopologyByExample.Slices.FiniteT0.BundlePart01
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 
 /-!
 # Edge labellings of codes checked by computation

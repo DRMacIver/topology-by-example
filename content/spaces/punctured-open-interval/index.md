@@ -7,7 +7,7 @@ construction:
   args: [real-line, real-line]
 lean:
   type: ℝ ⊕ ℝ
-  module: TopologyByExample.Spaces.PuncturedInterval
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle04
 references:
   - {source: steen-seebach-2e, locator: 'Example 32, item 5, p. 61'}
 forms:

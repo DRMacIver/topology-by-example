@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.OmegaOneTailPosetIndiscrete.nontrivial
 lean:
   type: TopologyByExample.OmegaOneTailPosetIndiscrete
-  module: TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
 forms:
   subject: 'the $\omega_1$ tail extension of the two-zero poset times an indiscrete pair'
 ---

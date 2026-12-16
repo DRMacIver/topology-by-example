@@ -5,7 +5,7 @@ construction:
   args: [sphere, unit-interval]
 lean:
   type: "TopologyByExample.EuclSphere 2 × unitInterval"
-  module: TopologyByExample.Spaces.CWCylinderExamples
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the cylinder on the sphere
 ---

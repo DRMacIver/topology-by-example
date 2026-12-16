@@ -11,7 +11,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.OscillatoryGraph.Space
-  module: TopologyByExample.Spaces.OscillatoryGraph
+  module: TopologyByExample.Spaces.General.Bundle24
 forms:
   subject: the oscillatory punctiform graph
 ---

@@ -12,17 +12,39 @@ BOTH = sum(1 << i for i in (6, 7, 8, 9, 10, 11, 12, 23, 24, 25, 26, 29, 30))
 EITHER = (1 << 20) | (1 << 21)
 
 
+def _read_ns_source(ns: str) -> str:
+    direct = doubles.DIRECTORY / f"FiniteT0{ns}.lean"
+    if direct.exists():
+        return direct.read_text()
+    marker = f"-- Source: TopologyByExample.Wip.FiniteT0{ns}\n"
+    promoted_dir = doubles.DIRECTORY.parent / "Slices/FiniteT0"
+    if promoted_dir.exists():
+        for path in sorted(promoted_dir.rglob("*.lean")):
+            txt = path.read_text()
+            if marker in txt:
+                return txt
+    raise FileNotFoundError(direct)
+
+
 def codes(base: dict[int, doubles.Source], *, projected: bool = False) -> dict[int, tuple[int, ...]]:
     """Read explicit order masks, optionally including the early shared witnesses."""
     shared = {}
     if projected:
-        batches = doubles.DIRECTORY.parent / "Slices/FiniteT0/Witnesses"
-        for path in sorted(batches.glob("Batch*.lean")):
-            for name, rows in re.findall(r"def (w\d+) : Code := ⟨\[([\d\s,]*)\]", path.read_text()):
+        finite_t0_dir = doubles.DIRECTORY.parent / "Slices/FiniteT0"
+        batches = finite_t0_dir / "Witnesses"
+        batch_texts = [path.read_text() for path in sorted(batches.glob("Batch*.lean"))]
+        if finite_t0_dir.exists():
+            for path in sorted(finite_t0_dir.glob("BundlePart*.lean")):
+                txt = path.read_text()
+                for part in re.split(r"(?=^-- Source: )", txt, flags=re.M):
+                    if part.startswith("-- Source: TopologyByExample.Slices.FiniteT0.Witnesses.Batch"):
+                        batch_texts.append(part)
+        for text in batch_texts:
+            for name, rows in re.findall(r"def (w\d+) : Code := ⟨\[([\d\s,]*)\]", text):
                 shared["Witnesses." + name] = tuple(map(int, rows.split(","))) if rows else ()
     result = {}
     for ns in sorted({s.namespace for s in base.values()}):
-        text = (doubles.DIRECTORY / f"FiniteT0{ns}.lean").read_text()
+        text = _read_ns_source(ns)
         codes = {name: tuple(map(int, rows.split(","))) for name, rows in
                  re.findall(r"def (w\d+) : Code := ⟨\[([\d\s,]+)\]", text)}
         codes.update(shared)

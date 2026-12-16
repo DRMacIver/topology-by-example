@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.OpenProblemLiteratureSpaces.dowVanMillEDDowker_not_countablyParacompact)"}
 lean:
   type: TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillExtremallyDisconnectedDowker
-  module: TopologyByExample.Spaces.OpenProblemLiteratureSpaces
+  module: TopologyByExample.Spaces.General.Bundle20
 forms:
   subject: the Dow–van Mill extremally disconnected Dowker space
 ---

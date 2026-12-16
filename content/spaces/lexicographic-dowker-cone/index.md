@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LexicographicDowkerCone
-  module: TopologyByExample.Spaces.LexicographicDowkerCone
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle10
 forms:
   subject: the lexicographic Dowker cone
 references:

@@ -5,11 +5,11 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.OpenProblems.FrontierMined.Questions
-public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
+public import TopologyByExample.Spaces.Polish.Bundle12
 import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.EllentuckCountableMetacompactness
+public import TopologyByExample.Theorems.Compactness.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedQuestions`

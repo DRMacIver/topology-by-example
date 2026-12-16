@@ -7,7 +7,7 @@ conditions:
 - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.VanMill.Carrier
-  module: TopologyByExample.Spaces.VanMill.All
+  module: TopologyByExample.Spaces.VanMill.Bundle01
 forms:
   subject: van Mill’s Boolean group
 references:

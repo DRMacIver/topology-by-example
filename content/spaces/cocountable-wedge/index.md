@@ -5,7 +5,7 @@ construction:
   args: [cocountable-reals, cocountable-reals]
 lean:
   type: TopologyByExample.ClosedPointWedge (TopologyByExample.CocountableTopology ℝ) (TopologyByExample.CocountableTopology ℝ)
-  module: TopologyByExample.Operators.Wedge
+  module: TopologyByExample.Operators.ConsolidatedPart03
 forms:
   subject: the wedge of two cocountable lines
 ---

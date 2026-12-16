@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.MapSearchCode
-
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 public import TopologyByExample.Wip.FiniteT0FullHigmanAsphericalTop
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertValues
-public import TopologyByExample.Wip.FiniteT0FastPerm
-public import TopologyByExample.Wip.FiniteT0FastPairs
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
+
 
 /-!
 # A rigid semiregular space with Higman's fundamental group

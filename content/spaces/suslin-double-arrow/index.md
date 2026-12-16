@@ -12,7 +12,7 @@ conditions:
     lean: TopologyByExample.SuslinDoubleArrow.Conditional.nontrivial
 lean:
   type: TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree
-  module: TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle04
 forms:
   subject: the Suslin double arrow
 ---

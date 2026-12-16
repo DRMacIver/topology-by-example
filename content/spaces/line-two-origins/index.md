@@ -14,7 +14,7 @@ construction: base
 conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: "(TopologyByExample.WithOrigins.chart_injective (p := (0 : ℝ)) false).nontrivial"}
 lean:
-  module: TopologyByExample.Theorems.LinesWithOrigins
+  module: TopologyByExample.Theorems.General.Bundle02
 forms:
   subject: the line with finitely many (at least two) origins
 ---

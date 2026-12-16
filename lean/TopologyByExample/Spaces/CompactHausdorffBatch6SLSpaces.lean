@@ -10,31 +10,28 @@ public import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.MonotoneContinuity
-public import TopologyByExample.Axioms.BinarySouslinTree
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-public import TopologyByExample.Spaces.CompactSuslinInterval
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.ClopenBackAndForth
-public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
+public import TopologyByExample.Theorems.Connectedness.Bundle04
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle07
 public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle02
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.OrderJumps
-public import TopologyByExample.Theorems.ParovicenkoConditions
-public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.RemainderParovicenko
-public import TopologyByExample.Theorems.ScatteredMetricRefinement
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
+public import TopologyByExample.Theorems.Compactness.Bundle04
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SuslinTreeCompletion
-public import TopologyByExample.Theorems.UniformConeCompact
+public import TopologyByExample.Theorems.Polish.Bundle08
+public import TopologyByExample.Theorems.Compactness.Bundle05
 
 /-!
 # Compact S- and L-space results: `MA(ℵ₁)` exclusion and Parovičenko–Suslin compactifications

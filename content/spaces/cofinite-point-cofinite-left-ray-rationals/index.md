@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofinitePoint TopologyByExample.CofiniteLeftRayRat
-  module: TopologyByExample.Spaces.CofiniteLeftRayRat
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
 forms:
   subject: the cofinite-point extension of the rational left ray space with finite deletions
 ---

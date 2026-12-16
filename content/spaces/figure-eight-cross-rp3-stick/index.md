@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.GraphManifoldSticks.RealProjectiveThreeSpace.Stick"
-  module: TopologyByExample.Spaces.CWGraphManifoldSticks
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the product of the figure-eight and the real projective three-space with an attached interval
 ---

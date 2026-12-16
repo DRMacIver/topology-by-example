@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactTests
+public import TopologyByExample.Theorems.Compactness.Bundle06
 import Mathlib.Topology.TietzeExtension
 
 /-!

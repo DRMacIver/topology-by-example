@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import HSFormal.Statement
+public import HSFormal.Core.Part02
 public import TopologyByExample.OpenProblems.Resolved.EncyclopediaAndHandbook
 public import TopologyByExample.Theorems.Consolidated.ExternalHilbertSmith
 

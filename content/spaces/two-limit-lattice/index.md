@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.TwoLimitLattice"
-  module: TopologyByExample.Spaces.TwoLimitLattice
+  module: TopologyByExample.Spaces.General.Bundle15
 ---
 ## Definition
 

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Wild.PTorus
-  module: TopologyByExample.Spaces.CWWildPaired
+  module: TopologyByExample.Spaces.CWComplexes.Bundle08
 forms:
   subject: the prism over the torus with paired oscillating cylinders
 ---

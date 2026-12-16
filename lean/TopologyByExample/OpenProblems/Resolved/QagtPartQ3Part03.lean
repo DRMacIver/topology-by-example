@@ -27,10 +27,10 @@ public import TopologyByExample.OpenProblems.QagtPartQ3
 import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part02
-import TopologyByExample.Spaces.ManyChainsTop
+import TopologyByExample.Spaces.General.Bundle02
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.SigmaProduct.Basic
-import TopologyByExample.Theorems.CardinalityBounds
+import TopologyByExample.Spaces.SigmaProduct.Bundle01
+import TopologyByExample.Theorems.SetTheoretic.Bundle01
 import TopologyByExample.Theorems.Consolidated.GeneralPart03
 import TopologyByExample.Theorems.Consolidated.GeneralPart04
 public import TopologyByExample.Theorems.Consolidated.GeneralPart05

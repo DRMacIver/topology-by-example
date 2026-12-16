@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.RigidContinuumCube.Space
-  module: TopologyByExample.Spaces.RigidContinuumCube
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle06
 forms:
   subject: the rigid continuum cube
 ---

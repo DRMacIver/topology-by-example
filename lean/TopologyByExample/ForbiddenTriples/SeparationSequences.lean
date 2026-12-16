@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CozeroComplements
+public import TopologyByExample.Theorems.General.Bundle07
 import TopologyByExample.Theorems.CompactHausdorffCore
 import Mathlib.Topology.Separation.PerfectlyNormal
 import Mathlib.Topology.Metrizable.Basic

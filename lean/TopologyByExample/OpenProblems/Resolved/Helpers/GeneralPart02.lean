@@ -24,16 +24,16 @@ public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.PsiSpace
-public import TopologyByExample.Theorems.ArcLikeCharacterization
-public import TopologyByExample.Theorems.CompactAbelian.WeightBridge
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
+public import TopologyByExample.Theorems.Connectedness.Bundle04
+public import TopologyByExample.Theorems.CompactAbelian.Bundle01
 public import TopologyByExample.Theorems.Consolidated.General
 public import TopologyByExample.Theorems.Consolidated.GeneralPart02
 public import TopologyByExample.Theorems.Consolidated.GeneralPart03
-public import TopologyByExample.Theorems.IndecomposableContinua
+public import TopologyByExample.Theorems.Connectedness.Bundle05
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesExamples
-public import TopologyByExample.Theorems.WeakPPoints
+public import TopologyByExample.Theorems.Polish.Bundle04
+public import TopologyByExample.Theorems.General.Bundle12
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02`

@@ -3,7 +3,7 @@ name: 'Noetherian space of a maximal almost disjoint family'
 construction: base
 lean:
   type: TopologyByExample.NoetherianMAD.Space
-  module: TopologyByExample.Spaces.NoetherianMAD
+  module: TopologyByExample.Spaces.DomainTheory.Bundle02
 forms:
   subject: 'the Noetherian space of a maximal almost disjoint family'
 ---

@@ -15,26 +15,24 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CWComplexes.Bundle02
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-import TopologyByExample.Spaces.ConnectedLongPlankCorkscrew
-public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+import TopologyByExample.Spaces.OrderAndOrdinal.Bundle10
+public import TopologyByExample.Spaces.DomainTheory.Bundle03
 import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.OmegaOneOmegaTwoPSpace
-import TopologyByExample.Spaces.TychonoffPlank
-public import TopologyByExample.Theorems.AlexandrovCountablyParacompact
-import TopologyByExample.Theorems.AlexandrovGroup
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
+import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
+public import TopologyByExample.Theorems.DomainTheory.Bundle01
 import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.FirstCountableGroup
-public import TopologyByExample.Theorems.FixedPointProduct
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle01
+public import TopologyByExample.Theorems.AlgebraicTopology.Bundle01
 public import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.LocallyCompactGroup
 public import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.PolishSpacesSphereRP2
-public import TopologyByExample.Theorems.StoneFactors
+public import TopologyByExample.Theorems.Polish.Bundle15
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.MultiCataloguePart09`

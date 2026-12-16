@@ -19,7 +19,7 @@ conditions:
 lean:
   binders: "(α : Ordinal.{0})"
   space: Set.Iio α
-  module: TopologyByExample.Theorems.CountableOrdinalSpaces
+  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
 references:
   - {source: steen-seebach-2e, locator: "Examples 40-41", note: 'as the open and closed ordinal spaces $[0, \Gamma)$ and $[0, \Gamma]$ for countable $\Gamma$'}
 forms:

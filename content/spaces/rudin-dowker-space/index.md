@@ -13,7 +13,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.RudinDowker.Space
-  module: TopologyByExample.Spaces.RudinPart04
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
 forms:
   subject: Rudin’s Dowker space
 references:

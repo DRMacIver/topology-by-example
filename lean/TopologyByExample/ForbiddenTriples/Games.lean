@@ -7,13 +7,13 @@ module
 
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.CountableExtent
-public import TopologyByExample.Theorems.GeneralTopologyDefinitions
+public import TopologyByExample.Theorems.Compactness.Bundle06
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.General.Bundle02
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.HasClosedPoint
-import TopologyByExample.Theorems.NetworkExtensions
-import TopologyByExample.Theorems.OmegaRothberger
+public import TopologyByExample.Theorems.General.Bundle13
+import TopologyByExample.Theorems.General.Bundle15
+import TopologyByExample.Theorems.Compactness.Bundle03
 import TopologyByExample.Theorems.Compactness
 
 /-!

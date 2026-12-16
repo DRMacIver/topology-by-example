@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.SequentialBridgeTree
 public import TopologyByExample.Theorems.SequentialCube
-public import TopologyByExample.Theorems.BiconnectedBridge
+public import TopologyByExample.Theorems.Polish.Bundle07
 
 /-!
 # A tree of converging families of punctured fans

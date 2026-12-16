@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick"
-  module: TopologyByExample.Spaces.CWGraphManifoldSticks
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the product of the cylinder on the theta graph and the real projective plane with an attached interval
 ---

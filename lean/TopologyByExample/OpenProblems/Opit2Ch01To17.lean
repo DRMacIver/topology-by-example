@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.Spaces.ArensSpace
+public import TopologyByExample.Spaces.RealAndMetric.Bundle05
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.Metacompactness
 
@@ -949,21 +949,21 @@ def GomesDaSilvaFirstCountableCccPropertyAUncountableClosedDiscrete : Prop :=
 Ch. 2, §Property (a), pp. 11–12; Type A (ZFC)]. For every almost disjoint family `A` on `ℕ` with
 `#A < 𝔡`, must the Mrówka–Isbell space `Ψ(A)` have property `(a)`? -/
 def GomesDaSilvaPsiSpaceCardBelowDominatingHasPropertyA : Prop :=
-  ∀ A : Set (Set ℕ), IsAlmostDisjointFamily A → #A < dominatingNumber →
+  ∀ A : Set (Set ℕ), CardinalCharacteristics.IsAlmostDisjointFamily A → #A < dominatingNumber →
     @HasPropertyA (ℕ ⊕ A) (psiTopology A)
 
 /-- Normal `Ψ(A)` spaces and property `(a)` [pearl-2007-open-problems-ii, Ch. 2, Question 11
 (normal case), p. 12; Type A (ZFC)]. Must every normal Mrówka–Isbell space `Ψ(A)` have property
 `(a)`? -/
 def GomesDaSilvaNormalPsiSpaceHasPropertyA : Prop :=
-  ∀ A : Set (Set ℕ), IsAlmostDisjointFamily A →
+  ∀ A : Set (Set ℕ), CardinalCharacteristics.IsAlmostDisjointFamily A →
     @NormalSpace (ℕ ⊕ A) (psiTopology A) → @HasPropertyA (ℕ ⊕ A) (psiTopology A)
 
 /-- Countably paracompact `Ψ(A)` spaces and property `(a)` [pearl-2007-open-problems-ii, Ch. 2,
 Question 11 (countably paracompact case), p. 12; Type A (ZFC)]. Must every countably paracompact
 Mrówka–Isbell space `Ψ(A)` have property `(a)`? -/
 def GomesDaSilvaCountablyParacompactPsiSpaceHasPropertyA : Prop :=
-  ∀ A : Set (Set ℕ), IsAlmostDisjointFamily A →
+  ∀ A : Set (Set ℕ), CardinalCharacteristics.IsAlmostDisjointFamily A →
     @CountablyParacompactSpace (ℕ ⊕ A) (psiTopology A) →
     @HasPropertyA (ℕ ⊕ A) (psiTopology A)
 
@@ -1472,7 +1472,7 @@ def OkunevOrderedLSigmaSquareBound : Prop :=
 Does there exist an almost disjoint family `A` on `ℕ` of cardinality `ℵ₁` such that the square of
 the one-point compactification of `Ψ(A)` is an `LΣ(≤ 3)`-space? -/
 def OkunevOnePointCompactificationPsiSquareDegreeThree : Prop :=
-  ∃ A : Set (Set ℕ), IsAlmostDisjointFamily A ∧ #A = ℵ₁ ∧
+  ∃ A : Set (Set ℕ), CardinalCharacteristics.IsAlmostDisjointFamily A ∧ #A = ℵ₁ ∧
     @IsLSigmaLeFin (Option (ℕ ⊕ A) × Option (ℕ ⊕ A))
       (@instTopologicalSpaceProd _ _
         (onePointCompactificationTopology (psiTopology A))
@@ -1483,7 +1483,7 @@ def OkunevOnePointCompactificationPsiSquareDegreeThree : Prop :=
 Does there exist an almost disjoint family `A` on `ℕ` of cardinality `ℵ₁` such that the square of
 the one-point compactification of `Ψ(A)` is not an `LΣ(≤ 3)`-space? -/
 def OkunevOnePointCompactificationPsiSquareDegreeFour : Prop :=
-  ∃ A : Set (Set ℕ), IsAlmostDisjointFamily A ∧ #A = ℵ₁ ∧
+  ∃ A : Set (Set ℕ), CardinalCharacteristics.IsAlmostDisjointFamily A ∧ #A = ℵ₁ ∧
     ¬ @IsLSigmaLeFin (Option (ℕ ⊕ A) × Option (ℕ ⊕ A))
       (@instTopologicalSpaceProd _ _
         (onePointCompactificationTopology (psiTopology A))

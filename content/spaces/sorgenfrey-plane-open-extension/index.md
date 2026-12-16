@@ -5,7 +5,7 @@ construction:
   args: [sorgenfrey-plane]
 lean:
   type: "TopologyByExample.OpenExtension (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine)"
-  module: TopologyByExample.Operators.OpenExtension
+  module: TopologyByExample.Operators.ConsolidatedPart02
 forms:
   subject: the open extension of the Sorgenfrey plane
 ---

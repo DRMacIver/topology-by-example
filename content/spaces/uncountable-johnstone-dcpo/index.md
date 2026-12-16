@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo
-  module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
+  module: TopologyByExample.Spaces.General.Bundle26
 forms:
   subject: the uncountable Johnstone dcpo
 ---

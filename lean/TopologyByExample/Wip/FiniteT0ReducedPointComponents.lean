@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.Witnesses
-public import TopologyByExample.Slices.FiniteT0.MapSearchCode
-public import TopologyByExample.Wip.FiniteT0FullCode
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 
 /-!
 # Finite T₀ witnesses with dismantlable components

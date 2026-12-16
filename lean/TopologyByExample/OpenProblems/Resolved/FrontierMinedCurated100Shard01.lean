@@ -6,21 +6,17 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
-public import TopologyByExample.Spaces.BiconnectedGroups.Example
-public import TopologyByExample.Spaces.CountableDeletionApex
-public import TopologyByExample.Spaces.DiagonalSequenceLine
-public import TopologyByExample.Spaces.DiscreteErdosStars
-public import TopologyByExample.Spaces.FiniteSupportExtension
-public import TopologyByExample.Spaces.FiniteSupportPaths
-public import TopologyByExample.Spaces.LargeRigidTree
-public import TopologyByExample.Spaces.ListDispersion
-public import TopologyByExample.Spaces.NonseparableRigidCW
-public import TopologyByExample.Spaces.PuncturedRigidSquareSum
-public import TopologyByExample.Spaces.RigidRationalSequence
-public import TopologyByExample.Spaces.RigidTreeExtensions
-public import TopologyByExample.Spaces.RigidTreeLayer
-public import TopologyByExample.Spaces.RigidTreeRefinement
-public import TopologyByExample.Spaces.RigidTreeWithApex
+public import TopologyByExample.Spaces.BiconnectedGroups.Bundle01
+public import TopologyByExample.Spaces.General.Bundle24
+public import TopologyByExample.Spaces.RealAndMetric.Bundle07
+public import TopologyByExample.Spaces.Polish.Bundle16
+public import TopologyByExample.Spaces.General.Bundle07
+public import TopologyByExample.Spaces.General.Bundle31
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle03
+public import TopologyByExample.Spaces.General.Bundle02
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle07
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle08
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle05
 import TopologyByExample.Theorems.FullNormality
 
 /-!

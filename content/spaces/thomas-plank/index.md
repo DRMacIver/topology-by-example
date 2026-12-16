@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.ThomasPlank"
-  module: TopologyByExample.Spaces.ThomasPlank
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
 forms:
   subject: the Thomas plank
 ---

@@ -5,7 +5,7 @@ construction:
   args: [klein-bottle, unit-interval]
 lean:
   type: TopologyByExample.CWKleinBottle × unitInterval
-  module: TopologyByExample.Spaces.CWKleinAttachments
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the cylinder on the Klein bottle
 ---

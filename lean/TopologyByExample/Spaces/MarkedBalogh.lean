@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BaloghDiagonal
-public import TopologyByExample.Spaces.BaloghLayers
-public import TopologyByExample.Theorems.GDeltaProperties
-public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.RealcompactFibres
-import TopologyByExample.Theorems.EngelkingIntegration
-import all TopologyByExample.Theorems.BaloghDiagonal
+public import TopologyByExample.Theorems.General.Bundle01
+import all TopologyByExample.Theorems.General.Bundle01
+public import TopologyByExample.Spaces.SetTheoretic.Bundle02
+public import TopologyByExample.Theorems.General.Bundle18
+public import TopologyByExample.Theorems.Compactness.Bundle07
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle07
+import TopologyByExample.Theorems.General.Bundle07
 
 /-!
 # A marked layered Dowker space

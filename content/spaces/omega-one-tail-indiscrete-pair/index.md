@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.OmegaOneTailIndiscretePair.nontrivial
 lean:
   type: TopologyByExample.OmegaOneTailIndiscretePair
-  module: TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
 forms:
   subject: 'the $\omega_1$ tail extension of the indiscrete two-point space'
 ---

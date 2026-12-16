@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RigidHomotopyExtension.Space
-  module: TopologyByExample.Theorems.RigidCountableHomotopy
+  module: TopologyByExample.Theorems.HomeomorphismGroups.Bundle08
 forms:
   subject: the rigid extension of the fan, earring and two surfaces
 ---

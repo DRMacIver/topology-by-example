@@ -7,14 +7,14 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedCompactHausdorff
 public import TopologyByExample.StudyCertificates.CompactLaws
-import TopologyByExample.Theorems.UniformConeCompact
+import TopologyByExample.Theorems.Compactness.Bundle05
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
-public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
-import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
+import TopologyByExample.Theorems.CompactHausdorff.Bundle07
+import TopologyByExample.Theorems.CompactHausdorff.Bundle06
+import TopologyByExample.Theorems.CompactHausdorff.Bundle03
 import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
+import TopologyByExample.Theorems.CompactHausdorff.Bundle09
 import TopologyByExample.Operators.Sum
 
 /-!

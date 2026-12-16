@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.EverywhereDoubledLine"
-  module: TopologyByExample.Spaces.EverywhereDoubledLine
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle04
 forms:
   subject: the everywhere doubled line
 ---

@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → OnePoint TopologyByExample.SequentialFan"
-  module: TopologyByExample.Operators.CorePowerTransfers
+  module: TopologyByExample.Operators.ConsolidatedPart03
 forms:
   subject: the countable power of the one-point compactification of the sequential fan
 ---

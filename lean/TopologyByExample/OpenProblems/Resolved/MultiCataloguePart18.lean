@@ -10,7 +10,7 @@ public import Mathlib.SetTheory.Cardinal.Free
 public import Mathlib.Topology.Algebra.GroupCompletion
 public import Mathlib.Topology.UniformSpace.Completion
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Forcing.Internal.SouslinTree
+public import TopologyByExample.Forcing.ConsolidatedPart04
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin
@@ -44,7 +44,7 @@ public import TopologyByExample.OpenProblems.TkachukCpVol4
 public import TopologyByExample.Theorems.Consolidated.PerfectNormal
 public import TopologyByExample.Theorems.Consolidated.PerfectNormalPart02
 import TopologyByExample.Theorems.Consolidated.TbeOp0442
-public import TopologyByExample.Theorems.CrookedWalkRealization
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.MultiCataloguePart18`
@@ -884,7 +884,7 @@ theorem Triangular.compact (ht : Triangular M κ R) (hk : κ ∈ M)
     (mem_powersetIn hk).mpr ⟨empty_mem M, ZFSet.empty_subset _⟩
   obtain ⟨f, hf', hstep⟩ := exists_ord_seq_of_step hk ho hx he (step_definable hx hr hf)
     (fun _ hi _ hf' hfun ↦ choose_bit hk ho ht hi hbad hf' hfun)
-  obtain ⟨hfM, hfun⟩ := (mem_funsIn hk hx).mp hf'
+  obtain ⟨hfM, hfun⟩ := (TransitiveModel.mem_funsIn hk hx).mp hf'
   let p := diagonal (powersetIn M κ) κ f
   have hp : p ∈ powersetIn M κ :=
     (mem_powersetIn hk).mpr ⟨diagonal_mem hx hk hfM, ZFSet.sep_subset⟩
@@ -949,7 +949,7 @@ theorem exists_enum : ∃ E ∈ M, ∀ α ∈ aleph1In M, ∃ e ∈ M,
     intro p hp'
     obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hi.1.1 hp')
     exact ZFSet.pair_mem_prod.mpr ⟨ho.isTransitive _ hα hx, hy⟩)
-  obtain ⟨hEM, hf⟩ := (mem_funsIn hk hA).mp hE
+  obtain ⟨hEM, hf⟩ := (TransitiveModel.mem_funsIn hk hA).mp hE
   have h := isFunction_of_isFunc hf
   refine ⟨E, hEM, fun α hα ↦ ⟨apply E α, ht hA (apply_mem_codomain hf hα),
     pair_apply_mem h ?_, hsteps α hα, fun _ hp' ↦ (apply_eq_of_mem h hp').symm⟩⟩

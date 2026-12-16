@@ -8,7 +8,7 @@ construction:
   args: [right-order-reals, discrete-reals]
 lean:
   type: Topology.WithUpper ℝ × WithDiscreteTopology ℝ
-  module: TopologyByExample.Spaces.SimpleProducts
+  module: TopologyByExample.Spaces.General.Bundle15
 forms:
   subject: the product of the right order reals and the discrete reals
 ---

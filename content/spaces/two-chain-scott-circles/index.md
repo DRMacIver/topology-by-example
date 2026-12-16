@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ScottCircles.Point
-  module: TopologyByExample.Spaces.ScottCircles
+  module: TopologyByExample.Spaces.DomainTheory.Bundle05
 forms:
   subject: the two-chain Scott space with shrinking circles
 ---

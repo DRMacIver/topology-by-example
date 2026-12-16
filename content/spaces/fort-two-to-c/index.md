@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.FortTwoToC.nontrivial
 lean:
   type: TopologyByExample.FortTwoToC.Space
-  module: TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle06
 forms:
   subject: the Fort space of cardinality $2^{\mathfrak{c}}$
 ---

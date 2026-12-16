@@ -23,7 +23,7 @@ public import TopologyByExample.Theorems.Consolidated.TbeOp0172
 public import TopologyByExample.Theorems.Consolidated.TbeOp0932
 import TopologyByExample.Theorems.Consolidated.TbeOp2900
 public import TopologyByExample.Theorems.Consolidated.UniformlyPathConnected
-public import TopologyByExample.Theorems.IndecomposableContinua
+public import TopologyByExample.Theorems.Connectedness.Bundle05
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37Part02`

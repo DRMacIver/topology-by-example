@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.IrregularLattice.corner⟩"}
 lean:
   type: TopologyByExample.IrregularLattice
-  module: TopologyByExample.Spaces.IrregularLattice
+  module: TopologyByExample.Spaces.General.Bundle07
 ---
 ## Definition
 

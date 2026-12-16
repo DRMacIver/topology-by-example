@@ -5,7 +5,7 @@ construction:
   args: [theta-graph, unit-interval]
 lean:
   type: TopologyByExample.ThetaGraph × unitInterval
-  module: TopologyByExample.Spaces.CWThetaProducts
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the cylinder on the theta graph
 ---

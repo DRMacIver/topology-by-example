@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.ForkTips.centre⟩"}
 lean:
   type: "TopologyByExample.ForkTips"
-  module: TopologyByExample.Spaces.ForkTips
+  module: TopologyByExample.Spaces.General.Bundle28
 forms:
   subject: "the fork with fortissimo tips"
 ---

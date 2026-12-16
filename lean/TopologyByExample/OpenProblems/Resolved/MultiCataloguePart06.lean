@@ -23,46 +23,40 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 import TopologyByExample.Spaces.CWManifoldLandmarks
-import TopologyByExample.Spaces.CWStar
-import TopologyByExample.Spaces.DoubleUltrafilter
-import TopologyByExample.Spaces.IrrationalSlope
-import TopologyByExample.Spaces.MADPsiSpace
-import TopologyByExample.Spaces.MillerCorkscrewAttachments
-import TopologyByExample.Spaces.NonseparableRigidCW
-import TopologyByExample.Spaces.OrderedRigidity
-import TopologyByExample.Spaces.RigidDendrite
-import TopologyByExample.Spaces.RigidTreeExamples
-import TopologyByExample.Spaces.RigidTreeProperties
-public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
-public import TopologyByExample.Theorems.AnticompactCoherent
+import TopologyByExample.Spaces.CWComplexes.Bundle03
+import TopologyByExample.Spaces.CofiniteAndFilter.Bundle06
+import TopologyByExample.Spaces.RealAndMetric.Bundle04
+import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
+import TopologyByExample.Spaces.SetTheoretic.Bundle06
+import TopologyByExample.Spaces.GroupsAndActions.Bundle07
+import all TopologyByExample.Spaces.GroupsAndActions.Bundle01
+import TopologyByExample.Spaces.GroupsAndActions.Bundle04
+import TopologyByExample.Spaces.GroupsAndActions.Bundle08
+public import TopologyByExample.Spaces.SigmaProduct.Bundle01
+public import TopologyByExample.Theorems.General.Bundle07
 import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.CuratedPruningPass1
-import TopologyByExample.Theorems.CuratedPruningPass2
+public import TopologyByExample.Theorems.General.Bundle21
 import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.EngelkingIntegration
 import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.FullParacompact
+import TopologyByExample.Theorems.Compactness.Bundle02
 public import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.Metacompactness
-import TopologyByExample.Theorems.MetricSigmaBasis
-import TopologyByExample.Theorems.OmegaBounded
+import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
 import TopologyByExample.Theorems.PSpaces
-import TopologyByExample.Theorems.PathToArc
+import TopologyByExample.Theorems.Connectedness.Bundle07
 import TopologyByExample.Theorems.PolishSpacesCore
-import TopologyByExample.Theorems.Realcompact
-import TopologyByExample.Theorems.RigidEnvelopeProperties
+import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
 import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
+public import TopologyByExample.Theorems.SetTheoretic.Bundle13
 import TopologyByExample.Theorems.SmallClasses
-import all TopologyByExample.Spaces.RigidCW
 import Mathlib.Topology.Baire.BaireMeasurable
-import TopologyByExample.Spaces.RigidCWComponent
-import TopologyByExample.Spaces.StarMetrization
-import TopologyByExample.Theorems.CWSubmetrizable
+import TopologyByExample.Spaces.General.Bundle27
+import TopologyByExample.Theorems.CWComplexes.Bundle03
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.MultiCataloguePart06`

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SymmetricRows.Space
-  module: TopologyByExample.Spaces.SymmetricRows
+  module: TopologyByExample.Spaces.General.Bundle12
 forms:
   subject: the space of symmetric rows
 ---

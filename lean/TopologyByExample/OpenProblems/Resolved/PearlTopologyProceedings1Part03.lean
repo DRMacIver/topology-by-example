@@ -19,15 +19,14 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
 public import TopologyByExample.OpenProblems.Resolved.Helpers.KelleySpiral
 import TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings1Part02
-public import TopologyByExample.Theorems.ArcPathTools
+public import TopologyByExample.Theorems.Connectedness.Bundle01
 public import TopologyByExample.Theorems.Consolidated.GeneralPart07
 import TopologyByExample.Theorems.Consolidated.GeneralPart08
 public import TopologyByExample.Theorems.Consolidated.GeneralPart10
 public import TopologyByExample.Theorems.Consolidated.TbeOp0219
-import TopologyByExample.Theorems.PseudocompactCovers
-import TopologyByExample.Theorems.RankedCuts
+import TopologyByExample.Theorems.Compactness.Bundle03
+import TopologyByExample.Theorems.General.Bundle03
 import all TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings2
-import TopologyByExample.OpenProblems.Resolved.Helpers.KelleySpiral
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings1Part03`

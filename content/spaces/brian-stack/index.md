@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BrianStack.Space
-  module: TopologyByExample.Spaces.BrianStack
+  module: TopologyByExample.Spaces.General.Bundle06
 references:
   - {source: pi-base, locator: S000171}
 forms:

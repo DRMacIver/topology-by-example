@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.SeparableLevelsMatrix
-public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
 public import Mathlib.Order.Prod.Lex.Basic
 
 /-!

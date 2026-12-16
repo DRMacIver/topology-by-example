@@ -13,7 +13,7 @@ conditions:
   lean_proof: TopologyByExample.RigidSupercontinuumUpperSetSum.instNontrivial
 lean:
   type: TopologyByExample.RigidSupercontinuumUpperSetSum
-  module: TopologyByExample.Spaces.CuratedPruningPass2Spaces
+  module: TopologyByExample.Spaces.General.Bundle26
 forms:
   subject: the rigid supercontinuum upper-set sum
 ---

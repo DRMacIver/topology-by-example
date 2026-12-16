@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.IncidenceChain.Space
-  module: TopologyByExample.Spaces.IncidenceChain
+  module: TopologyByExample.Spaces.General.Bundle29
 forms:
   subject: the incidence chain
 ---

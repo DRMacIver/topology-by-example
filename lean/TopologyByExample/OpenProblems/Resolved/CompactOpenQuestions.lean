@@ -7,33 +7,26 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import TopologyByExample.OpenProblems.CompactOpenQuestions
-public import TopologyByExample.Spaces.BaloghSpaces
-public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
-public import TopologyByExample.Spaces.BingPart02
-import TopologyByExample.Spaces.CollapsedErdosInfinityHomeomorphisms
-import TopologyByExample.Spaces.CompleteErdosHomeomorphisms
-import TopologyByExample.Spaces.CompleteErdosInfinityHomeomorphisms
-public import TopologyByExample.Spaces.DeletedRatNiemytzkiHomeomorphisms
-import TopologyByExample.Spaces.DispersionDoubleHomeomorphisms
-import TopologyByExample.Spaces.DuncanSpaceHomeomorphisms
-import TopologyByExample.Spaces.ErdosNormExtensionHomeomorphisms
+public import TopologyByExample.Spaces.SetTheoretic.Bundle05
+public import TopologyByExample.Spaces.Polish.Bundle15
+public import TopologyByExample.Spaces.General.Bundle22
+import TopologyByExample.Spaces.Polish.Bundle03
+import TopologyByExample.Spaces.Polish.Bundle08
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle07
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle03
+import TopologyByExample.Spaces.GroupsAndActions.Bundle06
 import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.CompactOpen
-public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
-public import TopologyByExample.Spaces.KnasterDeletedCorkscrewBouquet
-public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
-public import TopologyByExample.Spaces.KnasterOmegaOneBouquet
-public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
-public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
-public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
-public import TopologyByExample.Spaces.KuleszaComposition
-public import TopologyByExample.Spaces.RSWHomeoGroup
-public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
-public import TopologyByExample.Spaces.SeqCompactCorkscrewHomeomorphisms
-public import TopologyByExample.Spaces.UniformCorkscrewCone
+public import TopologyByExample.Spaces.General.Bundle28
+public import TopologyByExample.Spaces.Polish.Bundle13
+public import TopologyByExample.Spaces.Polish.Bundle04
+public import TopologyByExample.Spaces.Polish.Bundle16
+public import TopologyByExample.Spaces.Polish.Bundle09
+public import TopologyByExample.Spaces.SetTheoretic.Bundle02
+public import TopologyByExample.Spaces.RealAndMetric.Bundle04
+public import TopologyByExample.Spaces.General.Bundle23
 public import TopologyByExample.Theorems.Consolidated.CompactOpen
-import TopologyByExample.Theorems.HomeomorphismGroupExamples3
-public import TopologyByExample.Theorems.IsolatedComposition
+import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
+public import TopologyByExample.Theorems.General.Bundle08
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CompactOpenQuestions`

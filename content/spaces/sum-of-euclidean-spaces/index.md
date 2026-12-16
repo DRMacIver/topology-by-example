@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SumOfEuclideanSpaces.Space
-  module: TopologyByExample.Spaces.SumOfEuclideanSpaces
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle12
 forms:
   subject: the disjoint sum of Euclidean spaces
 ---

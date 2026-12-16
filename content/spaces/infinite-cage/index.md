@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.InfiniteCage"
-  module: TopologyByExample.Spaces.InfiniteCage
+  module: TopologyByExample.Spaces.General.Bundle07
 ---
 ## Definition
 

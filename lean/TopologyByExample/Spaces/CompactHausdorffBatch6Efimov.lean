@@ -11,17 +11,16 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.Separation.Basic
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
-public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle03
+public import TopologyByExample.Spaces.General.Bundle01
 public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle02
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.DiamondLadders
+public import TopologyByExample.Theorems.SetTheoretic.Bundle04
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Separation
 

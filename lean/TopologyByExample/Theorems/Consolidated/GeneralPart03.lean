@@ -64,22 +64,18 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.Ultrafilter
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Basic
-public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Rigid
-public import TopologyByExample.Spaces.ConcentricCircles
-public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
-public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Moves
-public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Scale
+public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Bundle01
+public import TopologyByExample.Spaces.General.Bundle01
+public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Bundle01
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
-public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotient
-public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
-public import TopologyByExample.Theorems.FirstCountableWellFilteredSober
-public import TopologyByExample.Theorems.PSets
+public import TopologyByExample.Theorems.CompactAbelian.Bundle01
+public import TopologyByExample.Theorems.DowkerAlephTwo.Bundle01
+public import TopologyByExample.Theorems.DomainTheory.Bundle01
+public import TopologyByExample.Theorems.General.Bundle12
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PuncturedLoops
-public import TopologyByExample.Theorems.WellFilteredBridge
+public import TopologyByExample.Theorems.AlgebraicTopology.Bundle01
+public import TopologyByExample.Theorems.DomainTheory.Bundle02
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.GeneralPart03`

@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.RayExtensionBernsteinCone.nontrivial
 lean:
   type: TopologyByExample.RayExtensionBernsteinCone
-  module: TopologyByExample.Spaces.RayExtensionBernsteinCone
+  module: TopologyByExample.Spaces.Polish.Bundle13
 forms:
   subject: the right-order real extension of the uniform-height cone over Bernstein's connected set
 ---

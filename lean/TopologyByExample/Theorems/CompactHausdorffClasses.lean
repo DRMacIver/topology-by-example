@@ -11,11 +11,11 @@ import Mathlib.Data.Nat.Nth
 import Mathlib.Order.Zorn
 import Mathlib.SetTheory.Ordinal.Arithmetic
 import TopologyByExample.Spaces.CantorSet
-import TopologyByExample.Spaces.ContinuumCube
+import TopologyByExample.Spaces.General.Bundle06
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.UltrafilterCardinalities
+import TopologyByExample.Theorems.SetTheoretic.Bundle03
 
 /-!
 # Structural classes of Compact Hausdorff spaces

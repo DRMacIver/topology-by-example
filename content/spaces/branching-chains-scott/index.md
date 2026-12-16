@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BranchingChains.Point
-  module: TopologyByExample.Spaces.BranchingChains
+  module: TopologyByExample.Spaces.General.Bundle06
 forms:
   subject: the space of branching chains
 ---

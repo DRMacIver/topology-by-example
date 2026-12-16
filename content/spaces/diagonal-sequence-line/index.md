@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨⟨0⟩⟩"}
 lean:
   type: TopologyByExample.DiagonalSequenceLine
-  module: TopologyByExample.Spaces.DiagonalSequenceLine
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle07
 forms:
   subject: the diagonal sequence line
 ---

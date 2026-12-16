@@ -8,58 +8,50 @@ module
 import Mathlib.Topology.NatEmbedding
 import Mathlib.Topology.TietzeExtension
 import Mathlib.Topology.UniformSpace.HeineCantor
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-public import TopologyByExample.Axioms.Independence.Diamond
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Axioms.Independence.NSVTower
-public import TopologyByExample.Axioms.SetTheoryFoundation
-import TopologyByExample.Cardinals.SpacesAdvanced
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart03
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.ConsolidatedPart04
+import TopologyByExample.Cardinals.ConsolidatedPart02
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
 import TopologyByExample.Operators.Sum
-import TopologyByExample.Operators.WedgeBlowUpCovering
-import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
-public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+import TopologyByExample.Operators.ConsolidatedPart04
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
 public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
+import all TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
 import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
-import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
-public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
-public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
-import TopologyByExample.Spaces.CompactSuslinInterval
-public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
-import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
-public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
-public import TopologyByExample.Theorems.CompactHausdorffBatch9Exclusions
+import TopologyByExample.Spaces.CompactHausdorff.Bundle11
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle03
+import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle01
+import TopologyByExample.Theorems.CompactHausdorff.Bundle07
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle09
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-import TopologyByExample.Theorems.CompactHausdorffExamples
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
 import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Consolidated.General
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.DiamondScatteredQuotient
-import TopologyByExample.Theorems.DyadicCardinalCriteria
-import TopologyByExample.Theorems.LindelofCharacterBound
-import TopologyByExample.Theorems.OpenProblemTheorems
+import TopologyByExample.Theorems.SetTheoretic.Bundle02
+import all TopologyByExample.Theorems.CompactHausdorff.Bundle05
+import TopologyByExample.Theorems.Compactness.Bundle02
+import TopologyByExample.Theorems.General.Bundle12
 public import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SeqCompactProduct
-import TopologyByExample.Theorems.UniformConeCompact
+import TopologyByExample.Theorems.Compactness.Bundle03
+import TopologyByExample.Theorems.Compactness.Bundle05
 import all TopologyByExample.OpenProblems.Resolved.MultiCataloguePart11
-import all TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
 import all TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
-import all TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
-import all TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+import all TopologyByExample.Theorems.CompactHausdorff.Bundle06
 import Mathlib.Topology.EMetricSpace.Paracompact
-import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
-import TopologyByExample.Spaces.ConcentricCircles
-import TopologyByExample.Spaces.DoubleArrow
+import TopologyByExample.Spaces.CompactHausdorff.Bundle12
+import TopologyByExample.Spaces.General.Bundle01
+import TopologyByExample.Spaces.CompactHausdorff.Bundle01
 import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-import TopologyByExample.Theorems.CompactHausdorffTransfers
 import TopologyByExample.Theorems.Consolidated.Sweep29
-import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.General.Bundle08
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCompactHausdorff`
@@ -614,10 +606,9 @@ theorem not_eberlein : ¬ EberleinCompactSpace Tree := by
   exact not_eberleinCompactSpace
     (CompactHausdorff.eberleinCompactSpace_of_isClosedEmbedding (vertex_emb.comp path_emb))
 
-/-- The edge between the two principal chains at a node. -/
-def edge (t : T) (r : Set.Icc (0 : ℝ) 1) : Tree := by
-  classical
-  refine ⟨fun s ↦ if s = t then r.val else (vertex (principal t)).val s, ?_⟩
+open Classical in
+lemma edge_mem (t : T) (r : Set.Icc (0 : ℝ) 1) :
+    valid (fun s ↦ if s = t then r.val else (vertex (principal t)).val s) := by
   refine ⟨fun s ↦ ?_, fun s u ↦ ?_, fun s u h ↦ ?_⟩
   · dsimp only; split
     · exact r.property
@@ -625,12 +616,17 @@ def edge (t : T) (r : Set.Icc (0 : ℝ) 1) : Tree := by
   · by_cases hs : s ≤ t
     · by_cases hu : u ≤ t
       · exact Or.inr (Or.inr (tree_comparable hs hu))
-      · simp [vertex, principal_apply, hu, ne_of_not_le hu]
-    · simp [vertex, principal_apply, hs, ne_of_not_le hs]
+      · right; left; simp [vertex, principal_apply, hu, ne_of_not_le hu]
+    · left; simp [vertex, principal_apply, hs, ne_of_not_le hs]
   · by_cases hu : u ≤ t
     · have hs := h.trans_le hu
       simp [vertex, principal_apply, hs.le, hs.ne]
     · simp [vertex, principal_apply, hu, ne_of_not_le hu]
+
+open Classical in
+/-- The edge between the two principal chains at a node. -/
+def edge (t : T) (r : Set.Icc (0 : ℝ) 1) : Tree :=
+  ⟨fun s ↦ if s = t then r.val else (vertex (principal t)).val s, edge_mem t r⟩
 
 theorem edge_cont (t : T) : Continuous (edge t) := by
   refine Continuous.subtype_mk (continuous_pi fun s ↦ ?_) _

@@ -5,25 +5,23 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Spaces.CWCompactLandmarks
-public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Operators.ConsolidatedPart03
+public import TopologyByExample.Spaces.CWComplexes.Bundle02
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.IndecomposableContinua
+public import TopologyByExample.Theorems.Connectedness.Bundle05
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
-public import TopologyByExample.Theorems.PolishSpacesClassic1
-public import TopologyByExample.Theorems.PolishSpacesDimDecomp
-public import TopologyByExample.Theorems.PolishSpacesExamples
-public import TopologyByExample.Theorems.PolishSpacesKeller
-public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PolishSpacesOperators2
-public import TopologyByExample.Theorems.UniformCone
-public import TopologyByExample.Theorems.UniformConeCompact
-public import TopologyByExample.Theorems.UniformConeTransfers
+public import TopologyByExample.Theorems.Polish.Bundle14
+public import TopologyByExample.Theorems.Polish.Bundle08
+public import TopologyByExample.Theorems.Polish.Bundle06
+public import TopologyByExample.Theorems.Polish.Bundle04
+public import TopologyByExample.Theorems.Polish.Bundle05
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle05
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle05
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30Part03`

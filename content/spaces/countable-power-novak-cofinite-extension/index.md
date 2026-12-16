@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → TopologyByExample.Spaces.NovakCofiniteExtension.Space"
-  module: TopologyByExample.Operators.CorePowerTransfers
+  module: TopologyByExample.Operators.ConsolidatedPart03
 forms:
   subject: the countable power of the cofinite extension of Novak's space
 ---

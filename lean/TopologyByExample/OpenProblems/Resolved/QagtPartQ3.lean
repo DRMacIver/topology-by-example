@@ -21,15 +21,15 @@ public import Mathlib.Topology.LocallyFinite
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
 import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.OpenProblems.QagtPartQ3
-public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.SigmaProduct.Basic
+import TopologyByExample.Spaces.SigmaProduct.Bundle01
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PseudocompactCovers
-import TopologyByExample.Theorems.SeparatedRealSubsets
+public import TopologyByExample.Theorems.Compactness.Bundle03
+import TopologyByExample.Theorems.MetricAndDimension.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ3`
@@ -89,6 +89,8 @@ namespace TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5CBella
 open TopologyByExample.OpenProblems
 open TopologyByExample.OpenProblems.QagtPartQ3
 open TopologyByExample.CardinalCharacteristics
+local notation "IsAlmostDisjointFamily" =>
+  TopologyByExample.CardinalCharacteristics.IsAlmostDisjointFamily
 
 /-! ### 1. General lower bounds for non-Fréchet–Urysohn spaces -/
 

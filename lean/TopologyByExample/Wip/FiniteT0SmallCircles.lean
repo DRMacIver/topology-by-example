@@ -7,11 +7,10 @@ module
 
 public import TopologyByExample.Wip.FiniteT0SmallOrders
 public import TopologyByExample.Wip.FiniteT0FastCylinderGlue
-public import TopologyByExample.Wip.FiniteT0FastPerm
-public import TopologyByExample.Wip.FiniteT0FullPi1CertCircle
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 import TopologyByExample.Wip.FiniteT0FullHigmanAsphericalBlock
-import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionMain
-import TopologyByExample.Wip.AsphericalUnionCircle
+import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

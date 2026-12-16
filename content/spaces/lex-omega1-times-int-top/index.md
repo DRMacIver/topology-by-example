@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.LexOmegaOneIntTop
-  module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
+  module: TopologyByExample.Spaces.General.Bundle26
 forms:
   subject: 'the lexicographic order $\omega_1 \times \mathbb{Z}$ with a top point'
 ---

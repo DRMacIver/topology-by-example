@@ -6,7 +6,7 @@ construction:
 requires: [ch]
 lean:
   type: TopologyByExample.SpecialLuzinSpace × TopologyByExample.SpecialLuzinSpace
-  module: TopologyByExample.Spaces.SpecialLuzinMenger
+  module: TopologyByExample.Spaces.Polish.Bundle11
 forms:
   subject: the square of the special Luzin set
 ---

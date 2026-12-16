@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofiniteSuspension.Space
-  module: TopologyByExample.Spaces.CofiniteSuspension
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle09
 forms:
   subject: the cofinite naturals with two excluded points
 ---

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop
-  module: TopologyByExample.Spaces.ManyChainsTop
+  module: TopologyByExample.Spaces.General.Bundle02
 forms:
   subject: countably many chains with a common top
 ---

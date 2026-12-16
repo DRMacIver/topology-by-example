@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LongRationalRay
-  module: TopologyByExample.Spaces.LongRationalRay
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle10
 forms:
   subject: the long rational ray
 ---

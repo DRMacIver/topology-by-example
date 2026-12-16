@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SphereStick
-  module: TopologyByExample.Spaces.CWThetaProductsSurface
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the sphere with an attached interval
 ---

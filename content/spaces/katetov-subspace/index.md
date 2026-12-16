@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)"
-  module: TopologyByExample.Spaces.KatetovSubspace
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
 forms:
   subject: Katětov's subspace of βℕ
 ---

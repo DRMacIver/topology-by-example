@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Aspherical.CoveringAspherical
+public import TopologyByExample.Slices.FiniteT0.BundlePart01
 public import TopologyByExample.Theorems.CWComplexExclusions
 
 /-!

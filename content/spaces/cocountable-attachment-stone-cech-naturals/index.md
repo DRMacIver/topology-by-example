@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CocountableAttachment.WithBeta
-  module: TopologyByExample.Spaces.CocountableAttachment
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle08
 forms:
   subject: the cocountable attachment to the Stone–Čech compactification of the naturals
 ---

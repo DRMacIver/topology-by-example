@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullFixedPoint
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 
 /-!
 # A fixed-point-free map from a shortest cycle of minimal points

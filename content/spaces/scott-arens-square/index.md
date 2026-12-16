@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨⟨TopologyByExample.ArensPlane.mk 0 0, TopologyByExample.ScottArensSquare.isArensSet.left_mem⟩⟩"}
 lean:
   type: TopologyByExample.ScottArensSquare
-  module: TopologyByExample.Spaces.ScottArensSquare
+  module: TopologyByExample.Spaces.DomainTheory.Bundle01
 ---
 ## Definition
 

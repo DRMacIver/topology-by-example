@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.BetaNatIdentifiedPair.nontrivial
 lean:
   type: TopologyByExample.BetaNatIdentifiedPair.Space
-  module: TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle05
 forms:
   subject: the quotient of $\beta\mathbb{N}$ identifying two non-principal ultrafilters
 ---

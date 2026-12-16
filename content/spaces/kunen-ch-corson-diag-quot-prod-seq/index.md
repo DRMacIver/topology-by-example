@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.KunenChCorsonDiagQuotProdSeq.nontrivial
 lean:
   type: TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch
-  module: TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle09
 references:
   - source: handbook-set-theoretic-topology
     locator: Chapter 22 (Gardner and Pfeffer), §5.10

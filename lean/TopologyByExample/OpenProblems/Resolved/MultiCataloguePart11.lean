@@ -17,7 +17,7 @@ public import Mathlib.Topology.Order
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib.Topology.Ultrafilter
-public import TopologyByExample.Axioms.OCAReduction
+public import TopologyByExample.Axioms.ConsolidatedPart04
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
@@ -56,34 +56,34 @@ public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 public import TopologyByExample.OpenProblems.TkachukCpVol4
 public import TopologyByExample.Operators.Product
 import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.ColumnRefinement
-import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
-import TopologyByExample.Spaces.CountableBouquetOfCircles
-public import TopologyByExample.Spaces.DoubleArrow
-import TopologyByExample.Spaces.FranklinRajagopalan
-public import TopologyByExample.Theorems.AntiSequential
+public import TopologyByExample.Spaces.General.Bundle26
+import TopologyByExample.Spaces.CompactHausdorff.Bundle09
+import TopologyByExample.Spaces.General.Bundle05
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
+public import TopologyByExample.Theorems.General.Bundle07
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
 public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompleteArcSpace
+public import TopologyByExample.Theorems.Connectedness.Bundle07
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Consolidated.General
 public import TopologyByExample.Theorems.Consolidated.GeneralPart03
 public import TopologyByExample.Theorems.Consolidated.OcaTrivial
 import TopologyByExample.Theorems.Consolidated.Sweep29
-public import TopologyByExample.Theorems.DomainTheoryLandmarks
-import TopologyByExample.Theorems.FinalTopologyArcs
+public import TopologyByExample.Theorems.DomainTheory.Bundle01
+import TopologyByExample.Theorems.Connectedness.Bundle01
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.KCSquare
-import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.General.Bundle08
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic1
-public import TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.Polish.Bundle08
+public import TopologyByExample.Theorems.Polish.Bundle05
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.PolishSpacesSphereRP2
+public import TopologyByExample.Theorems.Polish.Bundle15
 import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!

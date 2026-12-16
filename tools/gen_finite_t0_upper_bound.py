@@ -83,12 +83,26 @@ CLAUSES: tuple[tuple[str, tuple[tuple[int, bool], ...]], ...] = (
 
 def witness_words() -> list[int]:
     """The 230 words of the witness modules, in order."""
-    words: list[int] = []
+    by_batch: dict[str, list[int]] = {}
     for path in sorted((LEAN_DIR / "Witnesses").glob("Batch*.lean")):
         match = re.search(r"Words : List ℕ :=\s*\[([^\]]*)\]", path.read_text(encoding="utf-8"))
         if match is None:
             raise ValueError(f"no word list in {path}")
-        words += [int(x) for x in re.findall(r"\d+", match.group(1))]
+        by_batch[path.stem] = [int(x) for x in re.findall(r"\d+", match.group(1))]
+    for path in sorted(LEAN_DIR.glob("BundlePart*.lean")):
+        txt = path.read_text(encoding="utf-8")
+        for part in re.split(r"(?=^-- Source: )", txt, flags=re.M):
+            m_src = re.match(r"-- Source: TopologyByExample\.Slices\.FiniteT0\.Witnesses\.(Batch\d+)", part)
+            if not m_src:
+                continue
+            batch_name = m_src.group(1)
+            match = re.search(r"Words : List ℕ :=\s*\[([^\]]*)\]", part)
+            if match is None:
+                raise ValueError(f"no word list in {path} ({batch_name})")
+            by_batch[batch_name] = [int(x) for x in re.findall(r"\d+", match.group(1))]
+    words: list[int] = []
+    for batch_name in sorted(by_batch):
+        words += by_batch[batch_name]
     return words
 
 

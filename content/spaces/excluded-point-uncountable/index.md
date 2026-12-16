@@ -17,7 +17,7 @@ construction: base
 conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
-  module: TopologyByExample.Spaces.DiscreteReals
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle04
 forms:
   subject: the excluded point topology on an uncountable set
 ---

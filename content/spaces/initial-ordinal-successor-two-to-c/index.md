@@ -8,7 +8,7 @@ conditions:
     lean: TopologyByExample.InitialOrdinal.successor_nonempty
 lean:
   type: TopologyByExample.InitialOrdinal (Order.succ (2 ^ Cardinal.continuum))
-  module: TopologyByExample.Theorems.OrdinalExamples
+  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle08
 forms:
   subject: the initial ordinal of $(2^{\mathfrak c})^+$
 ---

@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.IrregularLatticeBernsteinSpace.nontrivial
 lean:
   type: TopologyByExample.IrregularLatticeBernsteinSpace
-  module: TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
+  module: TopologyByExample.Spaces.Polish.Bundle06
 forms:
   subject: the complete Bernstein space over the irregular lattice topology
 ---

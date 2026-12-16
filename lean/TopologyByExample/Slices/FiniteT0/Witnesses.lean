@@ -5,34 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch00
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch01
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch02
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch03
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch04
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch05
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch06
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch07
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch08
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch09
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch10
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch11
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch12
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch13
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch14
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch15
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch16
+public import TopologyByExample.Slices.FiniteT0.BundlePart06
+public import TopologyByExample.Slices.FiniteT0.BundlePart08
+public import TopologyByExample.Slices.FiniteT0.BundlePart09
 public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch17
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch18
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch19
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch20
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch21
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch22
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch23
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch24
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch25
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch26
-public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch27
+public import TopologyByExample.Slices.FiniteT0.BundlePart07
+public import TopologyByExample.Slices.FiniteT0.BundlePart10
 
 /-!
 # The projected finite T₀ rows are realised

@@ -14,7 +14,7 @@ conditions:
   lean_proof: "not_subsingleton_iff_nontrivial.mp fun _ ↦ TopologyByExample.polCompactum_not_connected inferInstance"
 lean:
   type: TopologyByExample.PolCompactum
-  module: TopologyByExample.Spaces.RSWPol
+  module: TopologyByExample.Spaces.General.Bundle14
 forms:
   subject: Pol's compactum
 ---

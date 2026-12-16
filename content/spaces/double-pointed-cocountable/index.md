@@ -9,7 +9,7 @@ construction:
   args: [cocountable-reals, indiscrete-pair]
 lean:
   type: TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤
-  module: TopologyByExample.Spaces.CocountableReals
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle05
 references:
   - {source: steen-seebach-2e, locator: "Example 21, pp. 50–51", note: "defined as the product of the countable complement topology on an uncountable set with the two-point indiscrete space"}
 forms:

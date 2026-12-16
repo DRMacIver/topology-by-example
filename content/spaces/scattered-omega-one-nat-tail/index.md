@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ScatteredOmegaOneNatTail
-  module: TopologyByExample.Spaces.ScatteredOmegaOneNatTail
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
 forms:
   subject: 'the scattered product of $[0, 1]$ and $\omega_1$ with a natural tail'
 ---

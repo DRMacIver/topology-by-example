@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HewittCondensedBernsteinCone
-  module: TopologyByExample.Spaces.HewittCondensedBernsteinCone
+  module: TopologyByExample.Spaces.Polish.Bundle13
 forms:
   subject: the Hewitt condensation of the uniform cone over Bernstein’s connected set
 ---

@@ -34,8 +34,8 @@ import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
 import TopologyByExample.OpenProblems.Resolved.QagtPartQ3
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part02
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part03
-public import TopologyByExample.Spaces.StoneCechRemainder
-import TopologyByExample.Theorems.CompactAbelian.Independent
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+import TopologyByExample.Theorems.CompactAbelian.Bundle01
 public import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.Consolidated.GeneralPart03
 public import TopologyByExample.Theorems.Consolidated.GeneralPart08

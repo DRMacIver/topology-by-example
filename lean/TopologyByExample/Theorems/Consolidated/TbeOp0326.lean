@@ -9,11 +9,8 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Topology.Algebra.FilterBasis
-public import TopologyByExample.Spaces.MooreLSpace.Interface
-import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
-import TopologyByExample.Spaces.MooreLSpace.Oscillation
+public import TopologyByExample.Spaces.MooreLSpace.Bundle01
 public import TopologyByExample.Spaces.MooreLSpace.Space
-import TopologyByExample.Spaces.MooreLSpace.Walks
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 
 /-!

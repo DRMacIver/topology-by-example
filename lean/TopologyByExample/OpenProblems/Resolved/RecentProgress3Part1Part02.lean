@@ -22,7 +22,7 @@ public import TopologyByExample.OpenProblems.RecentProgress3Part1
 public import TopologyByExample.OpenProblems.Resolved.Helpers.AffineRotations
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1
-public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle10
 public import TopologyByExample.Theorems.Consolidated.AffineRotations
 import TopologyByExample.Theorems.Consolidated.General
 import TopologyByExample.Theorems.Consolidated.GeneralPart05

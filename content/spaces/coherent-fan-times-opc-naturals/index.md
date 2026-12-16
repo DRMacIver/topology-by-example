@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨(TopologyByExample.CoherentFan.q, OnePoint.infty)⟩"}
 lean:
   type: "TopologyByExample.CoherentFan × OnePoint ℕ"
-  module: TopologyByExample.Operators.CoreProductTransfers
+  module: TopologyByExample.Operators.ConsolidatedPart03
 forms:
   subject: the product of the coherent row fan and the one-point compactification of the naturals
 ---

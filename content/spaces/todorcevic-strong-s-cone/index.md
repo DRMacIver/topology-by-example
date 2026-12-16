@@ -12,7 +12,7 @@ conditions:
   lean: TopologyByExample.TodorcevicStrongSCone.nontrivial
 lean:
   type: TopologyByExample.TodorcevicStrongSCone.Space
-  module: TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle12
 references:
 - source: todorcevic-1989-partition
   locator: Section 7

@@ -9,7 +9,7 @@ conditions:
 construction: base
 lean:
   type: TopologyByExample.ArensFort
-  module: TopologyByExample.Spaces.ArensFort
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle05
 references:
   - {source: steen-seebach-2e, locator: "Example 26", note: "the same space, with the same special point"}
 forms:

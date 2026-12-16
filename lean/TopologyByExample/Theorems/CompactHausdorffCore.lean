@@ -8,7 +8,7 @@ module
 public import Mathlib.Data.Nat.Nth
 public import Mathlib.Order.Zorn
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation

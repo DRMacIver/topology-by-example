@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.MooreWords.Words
-  module: TopologyByExample.Spaces.MooreWords
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle09
 forms:
   subject: the space of words in the layered Moore space
 ---

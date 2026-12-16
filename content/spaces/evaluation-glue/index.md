@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.EvaluationGlue.Space
-  module: TopologyByExample.Spaces.EvaluationGlue
+  module: TopologyByExample.Spaces.General.Bundle30
 forms:
   subject: the double of the evaluation power
 ---

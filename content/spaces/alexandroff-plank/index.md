@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.AlexandroffPlank"
-  module: TopologyByExample.Spaces.AlexandroffPlank
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle04
 forms:
   subject: the Alexandroff plank
 ---

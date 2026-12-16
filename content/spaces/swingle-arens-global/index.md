@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.SwingleArensGlobal.nontrivial}
 lean:
   type: TopologyByExample.SwingleArensGlobal
-  module: TopologyByExample.Spaces.SwingleProfiles
+  module: TopologyByExample.Spaces.General.Bundle25
 forms:
   subject: the global Swingle expansion with an Arens square summand
 ---

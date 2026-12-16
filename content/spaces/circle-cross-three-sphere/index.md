@@ -6,7 +6,7 @@ construction:
   args: [circle, three-sphere]
 lean:
   type: "Circle × TopologyByExample.ThreeSphere"
-  module: TopologyByExample.Spaces.CWCompactLandmarks
+  module: TopologyByExample.Spaces.CWComplexes.Bundle02
 forms:
   subject: 'the product $S^1 \times S^3$'
 ---

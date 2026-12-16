@@ -4,7 +4,7 @@ aliases: []
 construction: base
 lean:
   type: TopologyByExample.PoincareMinusBall.Space
-  module: TopologyByExample.Spaces.PoincareHomologySphereMinusOpenBall
+  module: TopologyByExample.Spaces.CWComplexes.Bundle06
 forms:
   subject: the acyclic binary icosahedral 2-complex
 ---

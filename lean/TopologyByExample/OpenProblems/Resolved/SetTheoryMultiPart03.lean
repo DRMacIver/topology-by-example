@@ -8,11 +8,10 @@ module
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Axioms.Independence.OCA
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Cardinals.GchConsistency
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.ConsolidatedPart04
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Cardinals.ConsolidatedPart06
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
@@ -26,8 +25,8 @@ public import TopologyByExample.OpenProblems.QagtPartQ3
 public import TopologyByExample.OpenProblems.SelectionAndReals
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.SplittingNumber
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Theorems.General.Bundle04
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoryMultiPart03`
@@ -80,6 +79,8 @@ open TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 open TopologyByExample.OpenProblems.Opit2Ch18To37
 open TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 open TopologyByExample.CardinalCharacteristics
+local notation "IsAlmostDisjointFamily" =>
+  TopologyByExample.CardinalCharacteristics.IsAlmostDisjointFamily
 
 /-! ### 1. Every nowhere dense subset of `ℕ*` is a `𝔠`-set under CH (TBE-OP-0043, TBE-OP-0277) -/
 
@@ -449,6 +450,8 @@ open TopologyByExample.OpenProblems.Opit2Ch01To17
 open TopologyByExample.OpenProblems.QagtPartQ3
 open TopologyByExample.OpenProblems.SelectionAndReals
 open TopologyByExample.CardinalCharacteristics
+local notation "IsAlmostDisjointFamily" =>
+  TopologyByExample.CardinalCharacteristics.IsAlmostDisjointFamily
 
 /-! ### 1. ZFC equivalence `TBE-OP-0394 ↔ TBE-OP-0191` -/
 
@@ -1582,6 +1585,8 @@ open TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 open TopologyByExample.OpenProblems.Opit2Ch18To37
 open TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 open TopologyByExample.CardinalCharacteristics
+local notation "IsAlmostDisjointFamily" =>
+  TopologyByExample.CardinalCharacteristics.IsAlmostDisjointFamily
 
 private abbrev W1 : Type := TopologyByExample.OmegaOne
 

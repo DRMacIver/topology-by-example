@@ -9,7 +9,7 @@ import Mathlib.Data.Finsupp.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.Spaces.ThinTopology
+import TopologyByExample.Spaces.General.Bundle03
 import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!

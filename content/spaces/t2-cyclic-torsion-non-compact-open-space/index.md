@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point
-  module: TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle06
 forms:
   subject: the Hausdorff cyclic-torsion non-compact-open space
 ---

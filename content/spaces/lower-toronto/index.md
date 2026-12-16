@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LowerToronto.Space
-  module: TopologyByExample.Spaces.LowerToronto
+  module: TopologyByExample.Spaces.General.Bundle18
 forms:
   subject: the topology of initial intervals with finite deletions on $\omega_1$
 ---

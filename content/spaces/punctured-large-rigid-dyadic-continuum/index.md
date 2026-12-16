@@ -4,7 +4,7 @@ aliases: []
 construction: base
 lean:
   type: TopologyByExample.RigidCubeQuotient.Puncture.X
-  module: TopologyByExample.Spaces.RigidCubeQuotient.Puncture
+  module: TopologyByExample.Spaces.RigidCubeQuotient.Bundle01
 forms:
   subject: the punctured large rigid dyadic continuum
 ---

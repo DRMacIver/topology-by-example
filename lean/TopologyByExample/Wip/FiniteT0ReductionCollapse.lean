@@ -8,7 +8,7 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Topology.Homotopy.Equiv
-public import TopologyByExample.Slices.FiniteT0.McCord
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
 
 /-!
 # Elementary collapses of finite simplicial complexes

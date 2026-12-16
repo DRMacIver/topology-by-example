@@ -1659,7 +1659,7 @@ operator `T : C(F(𝒜)) → C(F(𝒜))` decomposes as `cI + S` where `range S` 
 Banach-isomorphic to `c₀`? -/
 def KoszmiderZfcPsiCompactFewOperators : Prop :=
   ∃ (𝒜 : Set (Set ℕ)) (K : Type) (_ : TopologicalSpace K) (infPt : K),
-    IsAlmostDisjointFamily 𝒜 ∧ ¬ 𝒜.Countable ∧ CompactSpace K ∧ T2Space K ∧
+    CardinalCharacteristics.IsAlmostDisjointFamily 𝒜 ∧ ¬ 𝒜.Countable ∧ CompactSpace K ∧ T2Space K ∧
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜) {x : K // x ≠ infPt} (psiTopology 𝒜) _) ∧
     ∀ T : C(K, ℝ) → C(K, ℝ), IsBoundedLinearCK T →
       ∃ (c : ℝ) (i : C(OnePoint ℕ, ℝ) → C(K, ℝ)),
@@ -1677,7 +1677,8 @@ consistent. -/
 def KoszmiderMaSmallEqualCardAdIsomorphicCf : Prop :=
   ∀ (𝒜 𝒜' : Set (Set ℕ)) (K K' : Type) [TopologicalSpace K] [TopologicalSpace K']
     (p : K) (p' : K'),
-    IsAlmostDisjointFamily 𝒜 → IsAlmostDisjointFamily 𝒜' →
+    CardinalCharacteristics.IsAlmostDisjointFamily 𝒜 →
+    CardinalCharacteristics.IsAlmostDisjointFamily 𝒜' →
     #𝒜 = #𝒜' → #𝒜 < Cardinal.continuum.{0} →
     CompactSpace K → T2Space K → CompactSpace K' → T2Space K' →
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜) {x : K // x ≠ p} (psiTopology 𝒜) _) →
@@ -1691,7 +1692,7 @@ must `C(F(𝒜))` be Banach-isomorphic to `C(F(𝒜)) × C(F(𝒜))`? The source
 statement here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def KoszmiderMaSmallAdCfIsomorphicSquare : Prop :=
   ∀ (𝒜 : Set (Set ℕ)) (K : Type) [TopologicalSpace K] (p : K),
-    IsAlmostDisjointFamily 𝒜 → #𝒜 < Cardinal.continuum.{0} →
+    CardinalCharacteristics.IsAlmostDisjointFamily 𝒜 → #𝒜 < Cardinal.continuum.{0} →
     CompactSpace K → T2Space K →
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜) {x : K // x ≠ p} (psiTopology 𝒜) _) →
     AreBanachIsomorphicCK K (K ⊕ K)
@@ -1703,7 +1704,8 @@ Type A (ZFC)]. Do there exist in ZFC two AD families `𝒜` and `𝒜'` of equal
 def KoszmiderZfcEqualCardAdNonisomorphicCf : Prop :=
   ∃ (𝒜 𝒜' : Set (Set ℕ)) (K K' : Type) (_ : TopologicalSpace K) (_ : TopologicalSpace K')
     (p : K) (p' : K'),
-    IsAlmostDisjointFamily 𝒜 ∧ IsAlmostDisjointFamily 𝒜' ∧ #𝒜 = #𝒜' ∧
+    CardinalCharacteristics.IsAlmostDisjointFamily 𝒜 ∧
+    CardinalCharacteristics.IsAlmostDisjointFamily 𝒜' ∧ #𝒜 = #𝒜' ∧
     CompactSpace K ∧ T2Space K ∧ CompactSpace K' ∧ T2Space K' ∧
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜) {x : K // x ≠ p} (psiTopology 𝒜) _) ∧
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜') {x : K' // x ≠ p'} (psiTopology 𝒜') _) ∧
@@ -1723,7 +1725,7 @@ def JuhaszZfcCountableFrechetUncountablePiWeight : Prop :=
 family on `ℕ` of size `ℵ₁` extends to a MAD family by adding at most `ℵ₁` many sets? -/
 def FuchinoGeschkeSoukupAPlusAlephOneEqualsAlephOneLtContinuum : Prop :=
   ℵ₁ < Cardinal.continuum.{0} ∧
-  ∀ 𝒜 : Set (Set ℕ), IsAlmostDisjointFamily 𝒜 → #𝒜 = ℵ₁ →
+  ∀ 𝒜 : Set (Set ℕ), CardinalCharacteristics.IsAlmostDisjointFamily 𝒜 → #𝒜 = ℵ₁ →
     ∃ ℬ : Set (Set ℕ), #ℬ ≤ ℵ₁ ∧ IsMADFamily (𝒜 ∪ ℬ)
 
 /-! ## Section 6: Repovš & Semenov — Continuous Selections of Multivalued Mappings -/

@@ -7,13 +7,12 @@ module
 
 public import Mathlib.Data.Set.Finite.Basic
 public import TopologyByExample.Forcing.AxiomConsistency
-public import TopologyByExample.Forcing.Bridge.Universe
-public import TopologyByExample.Forcing.Examples.CohenCardinals
+public import TopologyByExample.Forcing.ConsolidatedPart02
+public import TopologyByExample.Forcing.ConsolidatedPart07
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Forcing.Internal.Axioms
-public import TopologyByExample.Forcing.Mostowski
-public import TopologyByExample.Forcing.Preservation
-public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Forcing.ConsolidatedPart04
+public import TopologyByExample.Forcing.ConsolidatedPart06
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0555`

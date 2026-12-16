@@ -6,14 +6,14 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.Spaces.VanMill.Main
-import TopologyByExample.Theorems.CdhOrbits
+import TopologyByExample.Spaces.VanMill.Bundle01
+import TopologyByExample.Theorems.Polish.Bundle16
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroupExamples
-import TopologyByExample.Theorems.HomeomorphismGroupOperators
+import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
+import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
 import TopologyByExample.Theorems.SeparationVariants
-import TopologyByExample.Theorems.TriageBatch9Theorems
+import TopologyByExample.Theorems.General.Bundle20
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart10`

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.TwoOmegaOneTopScottSpace
-  module: TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+  module: TopologyByExample.Spaces.DomainTheory.Bundle03
 forms:
   subject: the two parallel $\omega_1$-chains with a top point under the Scott topology
 ---

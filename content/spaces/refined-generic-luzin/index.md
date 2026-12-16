@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: TopologyByExample.GenericLuzinSpace.nontrivial required_pos_ch}
 lean:
   type: TopologyByExample.LuzinDeletion.Space
-  module: TopologyByExample.Spaces.LuzinDeletion
+  module: TopologyByExample.Spaces.Polish.Bundle16
 forms:
   subject: the generic Luzin set with countable deletions
 ---

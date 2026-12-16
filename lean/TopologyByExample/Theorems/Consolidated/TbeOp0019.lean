@@ -5,16 +5,7 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.KappaDowker.Basic
-public import TopologyByExample.Theorems.KappaDowker.Cardinals
-public import TopologyByExample.Theorems.KappaDowker.Closed
-public import TopologyByExample.Theorems.KappaDowker.Cone
-public import TopologyByExample.Theorems.KappaDowker.Defs
-public import TopologyByExample.Theorems.KappaDowker.Limit
-public import TopologyByExample.Theorems.KappaDowker.Normal
-public import TopologyByExample.Theorems.KappaDowker.Params
-public import TopologyByExample.Theorems.KappaDowker.Reduction
-public import TopologyByExample.Theorems.KappaDowker.Transfer
+public import TopologyByExample.Theorems.KappaDowker.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0019`

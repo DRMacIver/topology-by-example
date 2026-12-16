@@ -11,9 +11,9 @@ public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Compactification.StoneCech
 import Mathlib.Topology.Ultrafilter
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Axioms.Independence.BinarySouslinTree
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.SigmaCentred
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart04
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.CompactaAndHomogeneity
@@ -51,22 +51,20 @@ public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 public import TopologyByExample.OpenProblems.TkachukCpVol4
 public import TopologyByExample.OpenProblems.TopologicalGroups
-public import TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos
-public import TopologyByExample.Spaces.CompactSuslinInterval
-public import TopologyByExample.Spaces.HilbertCube
-public import TopologyByExample.Theorems.BanachCK.Miljutin
-import TopologyByExample.Theorems.ClosedDiscreteContinuum
-import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle10
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
+public import TopologyByExample.Spaces.General.Bundle02
+public import TopologyByExample.Theorems.BanachCK.Bundle01
+public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.Separation.Bundle01
 public import TopologyByExample.Theorems.Consolidated.GeneralPart03
 public import TopologyByExample.Theorems.Consolidated.GeneralPart11
 public import TopologyByExample.Theorems.Consolidated.TbeOp1608
 public import TopologyByExample.Theorems.Consolidated.TbeOp3236
 public import TopologyByExample.Theorems.Consolidated.TreeLike
-public import TopologyByExample.Theorems.CountableMetrizableTotallyDisconnected
-public import TopologyByExample.Theorems.CountablyParacompactSeparation
-public import TopologyByExample.Theorems.HausdorffPathImage
-public import TopologyByExample.Theorems.OmegaBounded
-public import TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.Connectedness.Bundle02
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Theorems.Polish.Bundle05
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 
 /-!

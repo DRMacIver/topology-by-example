@@ -10,7 +10,7 @@ witness_proofs: {three: rfl}
 example: 'the matrix with the finiteness test within each row and the ultrafilter test on the exceptional indices'
 example_name: 'the $\alpha_{3}$ matrix space failing $\alpha_{2}$'
 lean:
-  module: TopologyByExample.Spaces.AlphaSeparations
+  module: TopologyByExample.Spaces.General.Bundle24
 forms:
   subject: 'the $\alpha_{3}$ matrix space failing $\alpha_{2}$'
 ---

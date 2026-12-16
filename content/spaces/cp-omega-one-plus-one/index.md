@@ -6,7 +6,7 @@ construction:
   args: [omega-one-plus-one, real-line]
 lean:
   type: TopologyByExample.PointwiseFunctionSpace (OnePoint TopologyByExample.OmegaOne) ℝ
-  module: TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
+  module: TopologyByExample.Theorems.CpOmegaOnePlusOne.Bundle01
 forms:
   subject: 'the pointwise function space $C_p([0, \omega_1])$'
 ---

@@ -8,16 +8,16 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Spaces.CompactUltrafilterSpaces
-public import TopologyByExample.Spaces.DeletedFortCube
-public import TopologyByExample.Spaces.HeDcpo
-public import TopologyByExample.Spaces.HewittStarDoubledCircle
-public import TopologyByExample.Spaces.HewittTelophase
-public import TopologyByExample.Spaces.NyikosPart03
-public import TopologyByExample.Spaces.PuncturedFedorchuk
-public import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
-public import TopologyByExample.Spaces.RudinPart04
-public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.RealAndMetric.Bundle10
+public import TopologyByExample.Spaces.DomainTheory.Bundle05
+public import TopologyByExample.Spaces.SetTheoretic.Bundle08
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle07
+public import TopologyByExample.Spaces.General.Bundle21
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
+public import TopologyByExample.Spaces.RealAndMetric.Bundle02
+public import TopologyByExample.Spaces.SetTheoretic.Bundle05
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -126,13 +126,6 @@ theorem secondCountableTopology : SecondCountableTopology Interval := by
       (fun _ _ hS ↦ isOpen_sUnion hS)
     rintro _ ⟨x, rfl⟩
     exact isOpen_Ici x
-
-/-- The rational open intervals upper-set space is hyperconnected. -/
-theorem preirreducibleSpace : PreirreducibleSpace Interval := by
-  refine ⟨fun U V hU hV ⟨x, _, hxU⟩ ⟨y, _, hyV⟩ ↦ ?_⟩
-  refine ⟨joinInterval x y, mem_univ _,
-    (Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hU) (le_joinInterval_left x y) hxU,
-    (Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hV) (le_joinInterval_right x y) hyV⟩
 
 private theorem joinedIn_of_le {U : Set Interval} {x y : Interval}
     (hxU : x ∈ U) (hyU : y ∈ U) (hxy : x ≤ y) : JoinedIn U x y := by
@@ -682,30 +675,6 @@ private theorem isOpenEmbedding_base :
       exact hUo.2.2.1
   isOpen_range := isOpen_range_base
 
-/-- `CompactUltrafilterDoubledCantor` is separable. -/
-theorem separableSpace : SeparableSpace CompactUltrafilterDoubledCantor := by
-  obtain ⟨D, hDc, hDd⟩ := TopologicalSpace.exists_countable_dense (ℕ → Bool)
-  refine ⟨⟨range nat ∪ base '' D, (countable_range nat).union (hDc.image base), ?_⟩⟩
-  rw [dense_iff_inter_open]
-  intro U hUo hUne
-  obtain ⟨x, hxU⟩ := hUne
-  cases x with
-  | infty =>
-    have hfin := hUo.2.1 hxU
-    have hmem : {n : ℕ | nat n ∈ U} ∈ (hyperfilter ℕ : Filter ℕ) :=
-      hyperfilter_le_cofinite (mem_cofinite.mpr hfin)
-    obtain ⟨n, hn⟩ := Filter.nonempty_of_mem hmem
-    exact ⟨nat n, hn, Or.inl ⟨n, rfl⟩⟩
-  | nat k =>
-    exact ⟨nat k, hxU, Or.inl ⟨k, rfl⟩⟩
-  | base c =>
-    obtain ⟨c', hc'U, hc'D⟩ := hDd.inter_open_nonempty (base ⁻¹' U) hUo.2.2.1 ⟨c, hxU⟩
-    exact ⟨base c', hc'U, Or.inr ⟨c', hc'D, rfl⟩⟩
-  | dup c =>
-    obtain ⟨_, _, _, _, _, hu⟩ := hUo.2.2.2 c hxU
-    obtain ⟨n, hn⟩ := Filter.nonempty_of_mem hu
-    exact ⟨nat n, hn, Or.inl ⟨n, rfl⟩⟩
-
 /-- `CompactUltrafilterDoubledCantor` does not have unique sequential limits. -/
 theorem not_uniqueSequentialLimitsSpace :
     ¬UniqueSequentialLimitsSpace CompactUltrafilterDoubledCantor := by
@@ -1112,168 +1081,6 @@ theorem not_isMeagre_univ : ¬IsMeagre (univ : Set CompactUltrafilterDoubledCant
   have hres : (∅ : Set (ℕ → Bool)) ∈ residual (ℕ → Bool) := by
     rwa [IsMeagre, compl_univ] at hmeag_cantor
   exact (dense_of_mem_residual hres).nonempty.ne_empty rfl
-
-/-- `CompactUltrafilterDoubledCantor` has a countable dispersion set. -/
-theorem hasCountableDispersionSet : HasCountableDispersionSet CompactUltrafilterDoubledCantor := by
-  refine ⟨⟨range nat ∪ {infty}, (countable_range nat).union (countable_singleton infty), ?_⟩⟩
-  intro C hCsub hCpc
-  have hproj_eq : ∀ x ∈ C, ∀ y ∈ C,
-      (match x with | .base c => c | .dup c => c | _ => fun _ ↦ false) =
-      (match y with | .base c => c | .dup c => c | _ => fun _ ↦ false) := by
-    intro x hxC y hyC
-    by_contra hne
-    let proj : CompactUltrafilterDoubledCantor → (ℕ → Bool)
-      | .base c => c
-      | .dup c => c
-      | _ => fun _ ↦ false
-    obtain ⟨k, hk⟩ : ∃ k, proj x k ≠ proj y k := by
-      by_contra hall; push Not at hall; exact hne (funext hall)
-    let W : Set (ℕ → Bool) := {c | c k = proj x k}
-    have hWo : IsOpen W := by
-      change IsOpen ((fun c : ℕ → Bool ↦ c k) ⁻¹' {proj x k})
-      exact (isOpen_discrete ({proj x k} : Set Bool)).preimage (continuous_apply k)
-    let U : Set CompactUltrafilterDoubledCantor := base '' W ∪ dup '' W ∪ range nat
-    let V : Set CompactUltrafilterDoubledCantor := base '' Wᶜ ∪ dup '' Wᶜ ∪ range nat
-    have hUo : IsOpen U := by
-      rw [isOpen_iff]
-      refine ⟨fun _ ↦ Filter.mem_of_superset Filter.univ_mem fun n _ ↦ Or.inr ⟨n, rfl⟩,
-        fun h ↦ (by rcases h with (⟨_, _, h⟩ | ⟨_, _, h⟩) | ⟨_, h⟩ <;> cases h), ?_, fun c hc ↦ ?_⟩
-      · have hEq : base ⁻¹' U = W := by
-          ext c; simp only [U, mem_preimage, mem_union, mem_image, mem_range]
-          constructor
-          · rintro ((⟨c', hc', h⟩ | ⟨_, _, h⟩) | ⟨_, h⟩)
-            · cases h; exact hc'
-            · cases h
-            · cases h
-          · intro hc; exact Or.inl (Or.inl ⟨c, hc, rfl⟩)
-        rw [hEq]; exact hWo
-      · have hcW : c ∈ W := by
-          rcases hc with (⟨_, _, h⟩ | ⟨c', hc', h⟩) | ⟨_, h⟩
-          · cases h
-          · cases h; exact hc'
-          · cases h
-        exact ⟨W, hWo, hcW, fun d hd ↦ Or.inl (Or.inr ⟨d, hd, rfl⟩),
-          fun d hd _ ↦ Or.inl (Or.inl ⟨d, hd, rfl⟩),
-          Filter.mem_of_superset Filter.univ_mem fun n _ ↦ Or.inr ⟨n, rfl⟩⟩
-    have hVo : IsOpen V := by
-      have hWc_open : IsOpen Wᶜ := by
-        change IsOpen ((fun c : ℕ → Bool ↦ c k) ⁻¹' {proj x k})ᶜ
-        exact ((isClosed_discrete ({proj x k} : Set Bool)).preimage
-          (continuous_apply k)).isOpen_compl
-      rw [isOpen_iff]
-      refine ⟨fun _ ↦ Filter.mem_of_superset Filter.univ_mem fun n _ ↦ Or.inr ⟨n, rfl⟩,
-        fun h ↦ (by rcases h with (⟨_, _, h⟩ | ⟨_, _, h⟩) | ⟨_, h⟩ <;> cases h), ?_, fun c hc ↦ ?_⟩
-      · have hEq : base ⁻¹' V = Wᶜ := by
-          ext c; simp only [V, mem_preimage, mem_union, mem_image, mem_range]
-          constructor
-          · rintro ((⟨c', hc', h⟩ | ⟨_, _, h⟩) | ⟨_, h⟩)
-            · cases h; exact hc'
-            · cases h
-            · cases h
-          · intro hc; exact Or.inl (Or.inl ⟨c, hc, rfl⟩)
-        rw [hEq]; exact hWc_open
-      · have hcW : c ∈ Wᶜ := by
-          rcases hc with (⟨_, _, h⟩ | ⟨c', hc', h⟩) | ⟨_, h⟩
-          · cases h
-          · cases h; exact hc'
-          · cases h
-        exact ⟨Wᶜ, hWc_open, hcW, fun d hd ↦ Or.inl (Or.inr ⟨d, hd, rfl⟩),
-          fun d hd _ ↦ Or.inl (Or.inl ⟨d, hd, rfl⟩),
-          Filter.mem_of_superset Filter.univ_mem fun n _ ↦ Or.inr ⟨n, rfl⟩⟩
-    have hcov : C ⊆ U ∪ V := by
-      intro z hzC
-      have hznot := hCsub hzC
-      cases z with
-      | infty => exact (hznot (Or.inr rfl)).elim
-      | nat n => exact (hznot (Or.inl ⟨n, rfl⟩)).elim
-      | base c =>
-        by_cases hcW : c ∈ W
-        · exact Or.inl (Or.inl (Or.inl ⟨c, hcW, rfl⟩))
-        · exact Or.inr (Or.inl (Or.inl ⟨c, hcW, rfl⟩))
-      | dup c =>
-        by_cases hcW : c ∈ W
-        · exact Or.inl (Or.inl (Or.inr ⟨c, hcW, rfl⟩))
-        · exact Or.inr (Or.inl (Or.inr ⟨c, hcW, rfl⟩))
-    have hxU : x ∈ U := by
-      have hxnot := hCsub hxC
-      cases x with
-      | infty => exact (hxnot (Or.inr rfl)).elim
-      | nat n => exact (hxnot (Or.inl ⟨n, rfl⟩)).elim
-      | base c => exact Or.inl (Or.inl ⟨c, rfl, rfl⟩)
-      | dup c => exact Or.inl (Or.inr ⟨c, rfl, rfl⟩)
-    have hyV : y ∈ V := by
-      have hynot := hCsub hyC
-      cases y with
-      | infty => exact (hynot (Or.inr rfl)).elim
-      | nat n => exact (hynot (Or.inl ⟨n, rfl⟩)).elim
-      | base c => exact Or.inl (Or.inl ⟨c, hk.symm, rfl⟩)
-      | dup c => exact Or.inl (Or.inr ⟨c, hk.symm, rfl⟩)
-    obtain ⟨z, hzC, hzU, hzV⟩ := hCpc U V hUo hVo hcov ⟨x, hxC, hxU⟩ ⟨y, hyC, hyV⟩
-    have hznot := hCsub hzC
-    cases z with
-    | infty => exact hznot (Or.inr rfl)
-    | nat n => exact hznot (Or.inl ⟨n, rfl⟩)
-    | base c =>
-      have hcW : c ∈ W := by
-        rcases hzU with (⟨c', hc', h⟩ | ⟨_, _, h⟩) | ⟨_, h⟩ <;> [cases h; cases h; cases h]
-        exact hc'
-      have hcWc : c ∈ Wᶜ := by
-        rcases hzV with (⟨c', hc', h⟩ | ⟨_, _, h⟩) | ⟨_, h⟩ <;> [cases h; cases h; cases h]
-        exact hc'
-      exact hcWc hcW
-    | dup c =>
-      have hcW : c ∈ W := by
-        rcases hzU with (⟨_, _, h⟩ | ⟨c', hc', h⟩) | ⟨_, h⟩ <;> [cases h; cases h; cases h]
-        exact hc'
-      have hcWc : c ∈ Wᶜ := by
-        rcases hzV with (⟨_, _, h⟩ | ⟨c', hc', h⟩) | ⟨_, h⟩ <;> [cases h; cases h; cases h]
-        exact hc'
-      exact hcWc hcW
-  intro x hxC y hyC
-  have hpeq := hproj_eq x hxC y hyC
-  have hxnot := hCsub hxC
-  have hynot := hCsub hyC
-  cases x with
-  | infty => exact (hxnot (Or.inr rfl)).elim
-  | nat n => exact (hxnot (Or.inl ⟨n, rfl⟩)).elim
-  | base c₁ =>
-    cases y with
-    | infty => exact (hynot (Or.inr rfl)).elim
-    | nat n => exact (hynot (Or.inl ⟨n, rfl⟩)).elim
-    | base c₂ => exact congrArg base hpeq
-    | dup c₂ =>
-      have hc : c₁ = c₂ := hpeq
-      subst hc
-      have hU : IsOpen (range base) := isOpen_range_base
-      have hV : IsOpen ({base c₁}ᶜ : Set CompactUltrafilterDoubledCantor) :=
-        isClosed_singleton.isOpen_compl
-      have hcov : C ⊆ range base ∪ {base c₁}ᶜ := fun z _ ↦ by
-        by_cases hz : z = base c₁
-        · exact Or.inl (hz ▸ ⟨c₁, rfl⟩)
-        · exact Or.inr hz
-      obtain ⟨z, hzC, ⟨c', rfl⟩, hzV⟩ :=
-        hCpc _ _ hU hV hcov ⟨base c₁, hxC, ⟨c₁, rfl⟩⟩ ⟨dup c₁, hyC, fun h ↦ by cases h⟩
-      have : c₁ = c' := hproj_eq (base c₁) hxC (base c') hzC
-      exact (hzV (congrArg base this.symm)).elim
-  | dup c₁ =>
-    cases y with
-    | infty => exact (hynot (Or.inr rfl)).elim
-    | nat n => exact (hynot (Or.inl ⟨n, rfl⟩)).elim
-    | dup c₂ => exact congrArg dup hpeq
-    | base c₂ =>
-      have hc : c₁ = c₂ := hpeq
-      subst hc
-      have hU : IsOpen (range base) := isOpen_range_base
-      have hV : IsOpen ({base c₁}ᶜ : Set CompactUltrafilterDoubledCantor) :=
-        isClosed_singleton.isOpen_compl
-      have hcov : C ⊆ range base ∪ {base c₁}ᶜ := fun z _ ↦ by
-        by_cases hz : z = base c₁
-        · exact Or.inl (hz ▸ ⟨c₁, rfl⟩)
-        · exact Or.inr hz
-      obtain ⟨z, hzC, ⟨c', rfl⟩, hzV⟩ :=
-        hCpc _ _ hU hV hcov ⟨base c₁, hyC, ⟨c₁, rfl⟩⟩ ⟨dup c₁, hxC, fun h ↦ by cases h⟩
-      have : c₁ = c' := hproj_eq (dup c₁) hxC (base c') hzC
-      exact (hzV (congrArg base this.symm)).elim
 
 end CompactUltrafilterDoubledCantor
 

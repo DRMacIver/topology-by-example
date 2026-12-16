@@ -55,7 +55,7 @@ conditions:
 lean:
   binders: "(X : Type u) [LinearOrder X]"
   space: Topology.WithUpper X
-  module: TopologyByExample.Theorems.RightOrderTopologies
+  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
 references:
   - {source: steen-seebach-2e, locator: "Examples 49–50, p. 74", note: "the right order topology on a linearly ordered set, and on the real line"}
 forms:

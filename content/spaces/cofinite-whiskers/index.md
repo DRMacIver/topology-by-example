@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofiniteWhiskers
-  module: TopologyByExample.Spaces.CofiniteWhiskers
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle08
 forms:
   subject: the cofinite space with a sequence at each point
 ---

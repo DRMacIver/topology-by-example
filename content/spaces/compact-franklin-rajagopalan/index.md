@@ -10,7 +10,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.CompactFranklinRajagopalan
-  module: TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
+  module: TopologyByExample.Theorems.CompactHausdorff.Bundle05
 forms:
   subject: the one-point compactification of the Franklin–Rajagopalan space
 ---

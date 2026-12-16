@@ -3,7 +3,7 @@ name: 93-point presentation space
 construction: base
 lean:
   type: TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space
-  module: TopologyByExample.Spaces.FinitePresentation22851dff
+  module: TopologyByExample.Spaces.CWComplexes.Bundle06
 forms:
   subject: the 93-point presentation space
 ---

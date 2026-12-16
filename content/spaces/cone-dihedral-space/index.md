@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ConeDihedral.Pt
-  module: TopologyByExample.Spaces.ConeDihedral.Properties
+  module: TopologyByExample.Spaces.ConeDihedral.Bundle01
 forms:
   subject: the cone-dihedral space
 ---

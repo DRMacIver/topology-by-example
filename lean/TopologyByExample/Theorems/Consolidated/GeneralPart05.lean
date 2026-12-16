@@ -72,15 +72,15 @@ public import Mathlib.Topology.UniformSpace.Separation
 public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.BernsteinRecursion
-public import TopologyByExample.Theorems.CardinalityBounds
+public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DenseIntervalHomeomorphisms
-public import TopologyByExample.Theorems.HereditaryUnicoherence
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle01
+public import TopologyByExample.Theorems.General.Bundle12
 public import TopologyByExample.Theorems.IndecomposableInverseLimits
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.RemainderParovicenko
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
 public import TopologyByExample.Theorems.Submetrizable
 
 /-!

@@ -4,7 +4,7 @@ aliases: []
 construction: base
 lean:
   type: TopologyByExample.CountableSubsetsOmegaOne
-  module: TopologyByExample.Spaces.CountableSubsetsOmegaOne
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
 forms:
   subject: the space of countable subsets of ω₁
 ---

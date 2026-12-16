@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0FastArms
 public import TopologyByExample.Wip.FiniteT0ConcreteCylinder
-public import TopologyByExample.Wip.FiniteT0FastSphereRows
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
 public import TopologyByExample.Wip.FiniteT0FastPuncturedAcyclic
 public import TopologyByExample.Wip.FiniteT0FastJoinCuts
 import TopologyByExample.Crosswalk.AssertDecl

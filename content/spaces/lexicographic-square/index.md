@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LexicographicSquare
-  module: TopologyByExample.Spaces.LexicographicSquare
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
 forms:
   subject: the lexicographically ordered unit square
 ---

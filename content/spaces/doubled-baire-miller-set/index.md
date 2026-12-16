@@ -13,7 +13,7 @@ conditions:
     lean_proof: TopologyByExample.DoubledBaireMillerSet.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.DoubledBaireMillerSet
-  module: TopologyByExample.Spaces.DoubledBaireMillerSet
+  module: TopologyByExample.Spaces.Polish.Bundle12
 forms:
   subject: the doubled-point Baire Miller biconnected set
 ---

@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.OpenProblems.DomainProfiles
 import TopologyByExample.Spaces.DomainTheorySpaces
-import TopologyByExample.Spaces.HeightTails
-import TopologyByExample.Spaces.TaggedHeights
+import TopologyByExample.Spaces.SetTheoretic.Bundle02
+import TopologyByExample.Spaces.SetTheoretic.Bundle05
 import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+import TopologyByExample.Theorems.DomainTheory.Bundle03
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.DomainProfiles`

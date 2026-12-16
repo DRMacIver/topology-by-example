@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0DualFilling
-public import TopologyByExample.Wip.HurewiczAcyclicProof
-public import TopologyByExample.Wip.FiniteT0FullWedgeAspherical
+public import TopologyByExample.Theorems.AlgebraicTopology.Hurewicz
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

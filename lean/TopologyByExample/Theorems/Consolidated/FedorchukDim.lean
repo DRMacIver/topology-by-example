@@ -5,7 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib
+public import Mathlib.SetTheory.Ordinal.Arithmetic
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.ContinuousOn
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.FedorchukDim`

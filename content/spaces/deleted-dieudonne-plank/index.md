@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.DeletedDieudonnePlank"
-  module: TopologyByExample.Spaces.DeletedDieudonnePlank
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
 references:
   - {source: steen-seebach-2e, locator: "Example 89, p. 108", note: "calls this space the Dieudonné plank"}
 forms:

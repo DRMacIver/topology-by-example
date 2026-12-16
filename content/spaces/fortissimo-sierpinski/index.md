@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.FortissimoSierpinski"
-  module: TopologyByExample.Spaces.FortissimoSierpinski
+  module: TopologyByExample.Spaces.DomainTheory.Bundle02
 ---
 ## Definition
 

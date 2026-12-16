@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0SeifertAspherical
 public import TopologyByExample.Wip.FiniteT0SmallBundle
-import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionFinite
+import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionTorus
 import TopologyByExample.Crosswalk.AssertDecl
 

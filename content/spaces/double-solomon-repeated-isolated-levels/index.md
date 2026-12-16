@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SolomonVariantDouble.Space
-  module: TopologyByExample.Spaces.SolomonVariantDouble
+  module: TopologyByExample.Spaces.General.Bundle18
 forms:
   subject: the double of the Solomon space with repeated isolated levels
 ---

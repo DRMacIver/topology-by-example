@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Homology
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Wip.FiniteT0SmallSplittingTwelve
 import TopologyByExample.Crosswalk.AssertDecl
 

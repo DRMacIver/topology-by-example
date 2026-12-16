@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RealsCocountablePoint"
-  module: TopologyByExample.Spaces.RealsCocountablePoint
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle09
 forms:
   subject: the real line with a cocountable point
 ---

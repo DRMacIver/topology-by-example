@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FiniteSupportExtension (TopologyByExample.RealProjectivePlane)
-  module: TopologyByExample.Spaces.UltraconnectedSupports
+  module: TopologyByExample.Spaces.General.Bundle31
 forms:
   subject: the finite support extension of the real projective plane
 ---

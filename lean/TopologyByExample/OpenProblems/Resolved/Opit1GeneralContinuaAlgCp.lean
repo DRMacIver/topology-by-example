@@ -14,7 +14,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
-import TopologyByExample.Spaces.DoubleArrow
+import TopologyByExample.Spaces.CompactHausdorff.Bundle01
 public import TopologyByExample.Theorems.Consolidated.TbeOp0051
 public import TopologyByExample.Theorems.IndecomposableInverseLimits
 

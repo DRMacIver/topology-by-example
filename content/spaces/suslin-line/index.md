@@ -15,7 +15,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree
-  module: TopologyByExample.Spaces.SuslinLine
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
 forms:
   subject: the selected Suslin line
 references:

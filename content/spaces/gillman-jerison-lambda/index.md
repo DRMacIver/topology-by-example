@@ -7,7 +7,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.GillmanJerisonLambda
-  module: TopologyByExample.Spaces.LambdaProfile
+  module: TopologyByExample.Spaces.General.Bundle18
 references:
 - source: gillman-jerison
   locator: 6P, p. 97

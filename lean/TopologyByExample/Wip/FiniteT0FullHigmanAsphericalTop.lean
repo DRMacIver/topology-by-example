@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FullHigmanAsphericalMiddle
-public import TopologyByExample.Wip.FiniteT0FullHigmanPres
-public import TopologyByExample.Wip.FiniteT0FullAsphericalCertOpposite
-public import TopologyByExample.Wip.FiniteT0FullPi1CertBridge
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 
 /-!
 # The 161-point Higman model is aspherical

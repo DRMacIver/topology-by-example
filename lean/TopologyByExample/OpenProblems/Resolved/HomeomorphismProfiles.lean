@@ -7,28 +7,25 @@ module
 
 import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-public import TopologyByExample.Spaces.ConeDihedral.Properties
-import TopologyByExample.Spaces.ContactExtras
-import TopologyByExample.Spaces.ContactLimits
-public import TopologyByExample.Spaces.CosetTopologyGroup.Space
-public import TopologyByExample.Spaces.NoncompactIncidence
-import TopologyByExample.Spaces.ThinTopology
-import TopologyByExample.Theorems.CompactComponentSumRealisation
-public import TopologyByExample.Theorems.CompactOpenTranslates
+public import TopologyByExample.Spaces.ConeDihedral.Bundle01
+import TopologyByExample.Spaces.General.Bundle24
+import TopologyByExample.Spaces.General.Bundle13
+public import TopologyByExample.Spaces.CosetTopologyGroup.Bundle01
+public import TopologyByExample.Spaces.General.Bundle05
+import TopologyByExample.Spaces.General.Bundle03
+import TopologyByExample.Theorems.Compactness.Bundle06
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle05
 import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroupExamples
-public import TopologyByExample.Theorems.IncidenceExtensionOrbits
-import TopologyByExample.Theorems.IncidenceNeighbours
-import TopologyByExample.Theorems.IncidenceRealisation
-public import TopologyByExample.Theorems.LongCycles
-public import TopologyByExample.Theorems.SmallTranslations
-import TopologyByExample.Theorems.SquareCompactOpen
-public import TopologyByExample.Theorems.TorsionLocalOrbits
-public import TopologyByExample.Theorems.TotallySeparatedInversion
-import TopologyByExample.Theorems.TreeIncidenceRealisation
-public import TopologyByExample.Theorems.UltrafilterIncidenceActions
-public import TopologyByExample.Theorems.UltrafilterIncidenceConvergence
-import TopologyByExample.Theorems.UncountableIncidenceRealisation
+import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle01
+import TopologyByExample.Theorems.General.Bundle05
+import TopologyByExample.Theorems.MetricAndDimension.Bundle06
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle04
+public import TopologyByExample.Theorems.General.Bundle11
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle04
+public import TopologyByExample.Theorems.Connectedness.Bundle05
+import TopologyByExample.Theorems.OrderAndOrdinal.Bundle07
+public import TopologyByExample.Theorems.SetTheoretic.Bundle03
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfiles`
@@ -3196,7 +3193,7 @@ public theorem op6375 : HomeomorphismProfile00100010001100001001000 := by
   have := A.sharp
   have := cyclic.preconnectedW (Fin 0)
   have ht := cyclic.notT2W (Fin 0)
-  have h : RigidSquare (cyclic.W (Fin 0)) := square_rigid cyclic.neighboursW
+  have h : HomeoGroups.RigidSquare (cyclic.W (Fin 0)) := square_rigid cyclic.neighboursW
   exact ⟨cyclic.W (Fin 0) × cyclic.W (Fin 0), inferInstance,
     h.countHomeo, h.finiteOrbits, h.notAbelian,
     (fun htors ↦ A.aperiodic cyclic_order (h.torsion_iff.mp htors)),
@@ -3212,7 +3209,7 @@ public theorem op6393 : HomeomorphismProfile00100110001100001001000 := by
   have := A.sharp
   have := cyclic.preconnectedY
   have ht := cyclic.notT2Y
-  have h : RigidSquare (cyclic.Y) := square_rigid cyclic.neighboursY
+  have h : HomeoGroups.RigidSquare (cyclic.Y) := square_rigid cyclic.neighboursY
   exact ⟨cyclic.Y × cyclic.Y, inferInstance,
     h.countHomeo, h.finiteOrbits, h.notAbelian,
     (fun htors ↦ A.aperiodic cyclic_order (h.torsion_iff.mp htors)),
@@ -3228,7 +3225,7 @@ public theorem op6411 : HomeomorphismProfile00101010001100001001000 := by
   have := A.sharp
   have := ternary.preconnectedW (Fin 0)
   have ht := ternary.notT2W (Fin 0)
-  have h : RigidSquare (ternary.W (Fin 0)) := square_rigid ternary.neighboursW
+  have h : HomeoGroups.RigidSquare (ternary.W (Fin 0)) := square_rigid ternary.neighboursW
   exact ⟨ternary.W (Fin 0) × ternary.W (Fin 0), inferInstance,
     h.countHomeo, h.finiteOrbits, h.notAbelian,
     h.torsion_iff.mpr (A.periodic ternary_torsion),
@@ -3244,7 +3241,7 @@ public theorem op6415 : HomeomorphismProfile00101011001100001001000 := by
   have := A.sharp
   have := boolean.preconnectedW (Fin 0)
   have ht := boolean.notT2W (Fin 0)
-  have h : RigidSquare (boolean.W (Fin 0)) := square_rigid boolean.neighboursW
+  have h : HomeoGroups.RigidSquare (boolean.W (Fin 0)) := square_rigid boolean.neighboursW
   exact ⟨boolean.W (Fin 0) × boolean.W (Fin 0), inferInstance,
     h.countHomeo, h.finiteOrbits, h.notAbelian,
     h.torsion_iff.mpr (A.periodic boolean_torsion),
@@ -3260,7 +3257,7 @@ public theorem op6427 : HomeomorphismProfile00101110001100001001000 := by
   have := A.sharp
   have := ternary.preconnectedY
   have ht := ternary.notT2Y
-  have h : RigidSquare (ternary.Y) := square_rigid ternary.neighboursY
+  have h : HomeoGroups.RigidSquare (ternary.Y) := square_rigid ternary.neighboursY
   exact ⟨ternary.Y × ternary.Y, inferInstance,
     h.countHomeo, h.finiteOrbits, h.notAbelian,
     h.torsion_iff.mpr (A.periodic ternary_torsion),
@@ -3276,7 +3273,7 @@ public theorem op6431 : HomeomorphismProfile00101111001100001001000 := by
   have := A.sharp
   have := boolean.preconnectedY
   have ht := boolean.notT2Y
-  have h : RigidSquare (boolean.Y) := square_rigid boolean.neighboursY
+  have h : HomeoGroups.RigidSquare (boolean.Y) := square_rigid boolean.neighboursY
   exact ⟨boolean.Y × boolean.Y, inferInstance,
     h.countHomeo, h.finiteOrbits, h.notAbelian,
     h.torsion_iff.mpr (A.periodic boolean_torsion),

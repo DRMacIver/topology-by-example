@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Wild.WTheta
-  module: TopologyByExample.Spaces.CWWildProfiles
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the cylinder on the theta graph with an oscillating mapping cylinder
 ---

@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.UltrafilterRudinDowker
-  module: TopologyByExample.Spaces.UltrafilterRudinDowker
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle06
 forms:
   subject: the ultrafilter closed extension of Rudin’s Dowker space
 ---

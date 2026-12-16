@@ -3,7 +3,7 @@ name: The fan of fences
 construction: base
 lean:
   type: TopologyByExample.Spaces.FenceFan.Space
-  module: TopologyByExample.Spaces.FenceFan
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
 forms:
   subject: the fan of fences
 ---

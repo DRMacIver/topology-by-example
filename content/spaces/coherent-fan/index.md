@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.CoherentFan.q⟩"}
 lean:
   type: TopologyByExample.CoherentFan
-  module: TopologyByExample.Spaces.CoherentFan
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
 forms:
   subject: 'the coherent row fan'
 ---

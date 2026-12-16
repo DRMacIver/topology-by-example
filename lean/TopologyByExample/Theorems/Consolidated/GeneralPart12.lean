@@ -22,9 +22,8 @@ import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Separation.GDelta
 import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
-public import TopologyByExample.Spaces.MooreLSpace.Walks
-import TopologyByExample.Theorems.CompactAbelian.L2ConvolutionBasic
+public import TopologyByExample.Spaces.MooreLSpace.Bundle01
+import TopologyByExample.Theorems.CompactAbelian.Bundle01
 public import TopologyByExample.Theorems.Consolidated.DoubleMidset
 public import TopologyByExample.Theorems.Consolidated.GeneralPart11
 public import TopologyByExample.Theorems.Consolidated.TbeOp0149

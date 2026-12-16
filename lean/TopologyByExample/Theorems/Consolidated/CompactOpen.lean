@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-public import TopologyByExample.Theorems.ClopenComposition
+public import TopologyByExample.Theorems.Connectedness.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.CompactOpen`

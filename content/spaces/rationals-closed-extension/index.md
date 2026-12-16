@@ -5,7 +5,7 @@ construction:
   args: [rationals]
 lean:
   type: "TopologyByExample.ClosedExtension ℚ"
-  module: TopologyByExample.Operators.ClosedExtension
+  module: TopologyByExample.Operators.ConsolidatedPart01
 forms:
   subject: the closed extension of the rational numbers
 ---

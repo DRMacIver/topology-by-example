@@ -14,7 +14,7 @@ public import TopologyByExample.OpenProblems.Resolved.MultiCataloguePart15
 public import TopologyByExample.OpenProblems.Resolved.MultiCataloguePart19
 public import TopologyByExample.OpenProblems.Resolved.MultiCataloguePart20
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37
-import TopologyByExample.Spaces.HalfOpenInterval
+import TopologyByExample.Spaces.RealAndMetric.Bundle03
 import TopologyByExample.Theorems.Consolidated.GeneralPart05
 
 /-!

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.Spaces.BucketHandle
+public import TopologyByExample.Spaces.Polish.Bundle08
 public import TopologyByExample.Theorems.Consolidated.UniformlyPathConnected
 
 /-!

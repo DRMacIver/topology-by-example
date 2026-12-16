@@ -18,7 +18,7 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.Theorems.Consolidated.GeneralPart04
 public import TopologyByExample.Theorems.Consolidated.GeneralPart05
 public import TopologyByExample.Theorems.Consolidated.GeneralPart06
-import TopologyByExample.Theorems.DenseTranslates
+import TopologyByExample.Theorems.General.Bundle02
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.RecentProgress3Part2`

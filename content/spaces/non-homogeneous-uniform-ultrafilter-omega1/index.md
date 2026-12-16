@@ -12,7 +12,7 @@ conditions:
     lean_proof: "TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.nontrivial"
 lean:
   type: TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
-  module: TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
 forms:
   subject: the non-homogeneous uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$
 ---

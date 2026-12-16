@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RadialMetric"
-  module: TopologyByExample.Spaces.RadialMetric
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle04
 forms:
   subject: the radial metric space
 ---
