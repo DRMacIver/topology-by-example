@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10738
+resolution: disproved
+date: '2026-12-16'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryEngineFrontierZfc.op10738
+notes: Refuted in ZFC by completely-normal-core-compact-implies-weakly-locally-compact.
+  Discovered by the topological space query engine.
+points: 10

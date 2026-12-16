@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8074
+resolution: disproved
+date: '2026-12-16'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryEngineFrontierZfc.op8074
+notes: 'Refuted in ZFC: weakly locally compact KC spaces are locally relatively compact,
+  sigma-compact spaces are Lindelof, and Lindelof locally relatively compact spaces
+  are strongly paracompact (hence paracompact). Discovered by the topological space
+  query engine.'
+points: 20

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11019
+resolution: proved
+date: '2026-12-16'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryEngineFrontierZfc.op11019
+notes: Witnessed by the suspension of the real projective plane, found automatically
+  by the topological space query engine.
+points: 10

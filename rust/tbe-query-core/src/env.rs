@@ -1,0 +1,1959 @@
+//! Multi-space DPLL(T) reasoning environment.
+//!
+//! Combines:
+//! - One propositional SAT slice per registered space term (302+ properties + side conditions)
+//! - Canonical implications, characterisations, family axioms, operator transfer clauses
+//! - Relational property transfer clauses (hereditary, closed-hereditary, continuous-image, homeo)
+//! - Multi-space `CardinalGraph` exchanged bidirectionally with SAT via `BRIDGES`
+//! - Selector-tracked UNSAT core extraction with exact rule attribution.
+
+use crate::ast::{Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, SpaceExpr};
+use crate::cardinal::{CardConflict, CardKey, CardReason, CardinalGraph};
+use crate::kb::KbIndex;
+use crate::relation::{RelProvenance, RelationGraph};
+use crate::sat::{Lit, SatSolver, SolveResult};
+use std::collections::{HashMap, HashSet};
+
+/// Structural homeomorphism kind for concrete cardinal powers `X^0`, `X^1`, `X^2`, `X^aleph_0`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PowerEquivKind {
+    ZeroToUnit,
+    OneToBase,
+    TwoToProd,
+    Aleph0ToCountablePower,
+}
+
+/// Attribution label for a selector-guarded SAT clause.
+#[derive(Debug, Clone)]
+pub enum ClauseLabel {
+    /// Compact implication attribution (zero heap allocations per space interned!).
+    Implication {
+        space: usize,
+        imp_idx: usize,
+    },
+    ConditionImpliedBy {
+        space: usize,
+        space_expr: SpaceExpr,
+        cond_id: String,
+        prop_id: String,
+        positive: bool,
+    },
+    SpaceFact {
+        space: usize,
+        space_expr: SpaceExpr,
+        space_id: String,
+        prop_id: String,
+        value: bool,
+        lean: Option<String>,
+    },
+    SpaceCondition {
+        space: usize,
+        space_expr: SpaceExpr,
+        space_id: String,
+        cond_id: String,
+        lean: Option<String>,
+    },
+    FamilyValue {
+        space: usize,
+        space_expr: SpaceExpr,
+        family_id: String,
+        value_id: String,
+        prop_id: String,
+        value: bool,
+        lean: Option<String>,
+    },
+    Transfer {
+        result_space: usize,
+        result_expr: SpaceExpr,
+        arg_spaces: Vec<usize>,
+        arg_exprs: Vec<SpaceExpr>,
+        theorem_id: String,
+        name: String,
+        operator: String,
+        lean: Option<String>,
+    },
+    RelationalTransfer {
+        source: usize,
+        target: usize,
+        source_expr: SpaceExpr,
+        target_expr: SpaceExpr,
+        relation: String,
+        edge_embed_quals: EmbedQuals,
+        edge_map_quals: MapQuals,
+        req_embed_quals: EmbedQuals,
+        transfer_id: String,
+        premise_prop: String,
+        conclusion_prop: String,
+        lean_term: String,
+        lean_module: String,
+    },
+    HomeoInvariance {
+        left: usize,
+        right: usize,
+        left_expr: SpaceExpr,
+        right_expr: SpaceExpr,
+        prop_id: String,
+        lean_invariant: String,
+    },
+    PowerPreservation {
+        base_expr: SpaceExpr,
+        power_expr: SpaceExpr,
+        prop_id: String,
+        lean_tactic: String,
+        english: String,
+    },
+    PowerStructuralEquiv {
+        power_expr: SpaceExpr,
+        equiv_expr: SpaceExpr,
+        prop_id: String,
+        forward: bool,
+        lean_invariant: String,
+        equiv_kind: PowerEquivKind,
+    },
+    PowerNonzeroReflection {
+        base_expr: SpaceExpr,
+        power_expr: SpaceExpr,
+        exp: CardExpr,
+        relation: String,
+        premise_prop: String,
+        conclusion_prop: String,
+        lean_term: String,
+        lean_module: String,
+    },
+    RelationalReflexivity {
+        space_expr: SpaceExpr,
+        relation: String,
+        embed_quals: EmbedQuals,
+        map_quals: MapQuals,
+    },
+    CardinalBridge {
+        space: usize,
+        space_expr: SpaceExpr,
+        prop_id: String,
+        value: bool,
+        lean: String,
+    },
+    QueryAssumption {
+        desc: String,
+    },
+    NegatedGoal {
+        desc: String,
+    },
+}
+
+/// Metadata for a registered space node in `DpllEnv`.
+#[derive(Debug, Clone)]
+pub struct SpaceNode {
+    pub id: usize,
+    pub label: String,
+    pub expr: SpaceExpr,
+    /// Base SAT variable index for this space (`prop_vars = base..base+num_props`, `cond_vars = base+num_props..`).
+    pub sat_base: usize,
+    pub named_id: Option<String>,
+    pub family_id: Option<String>,
+    pub op: Option<(String, Vec<usize>)>,
+}
+
+/// Explanation returned when a `DpllEnv` proves `False`.
+#[derive(Debug, Clone)]
+pub struct Contradiction {
+    pub labels: Vec<ClauseLabel>,
+    pub space_exprs: Vec<SpaceExpr>,
+    pub cardinal_conflict: Option<CardConflict>,
+    pub summary: String,
+}
+
+/// Multi-space incremental DPLL(T) environment.
+#[derive(Clone)]
+pub struct DpllEnv {
+    pub axioms: HashSet<String>,
+    pub num_props: usize,
+    pub num_conds: usize,
+    pub sat: SatSolver,
+    pub selectors: Vec<Lit>,
+    /// Parallel to `selectors`: compact Vec for O(1) lookup via `sel_var_to_idx` and fast cloning.
+    pub selector_labels: Vec<ClauseLabel>,
+    sel_var_to_idx: Vec<u32>,
+    pub has_query_assumptions: bool,
+    pub spaces: Vec<SpaceNode>,
+    pub space_by_expr: HashMap<SpaceExpr, usize>,
+    pub cards: CardinalGraph,
+    pub rels: RelationGraph,
+    /// Pairs `(space_id, prop_idx, val)` already asserted from cardinal bridges.
+    pub asserted_bridges: HashSet<(usize, usize, bool)>,
+    /// Pairs `(source, target, transfer_id)` already wired into SAT.
+    pub wired_rel_transfers: HashSet<(usize, usize, String)>,
+    /// Pairs `(a, b)` already wired for homeomorphism invariance.
+    pub wired_homeo: HashSet<(usize, usize)>,
+    /// Power space ids already wired for nonzero-exponent reflection (`k >= 1 => X ↪ X^k, X^k ↠ X`).
+    pub wired_power_nonzero: HashSet<usize>,
+    /// Assumed natural-number / dimension / sequential-order comparisons (e.g. `dim(x) <= 2`).
+    pub nat_assumptions: Vec<(NatExpr, CmpOp, NatExpr)>,
+    /// Cached contradiction if the cardinal graph or SAT hit UNSAT eagerly.
+    pub eager_conflict: Option<Contradiction>,
+}
+
+/// Compute the closure of a set of signed axiom literals under KB `axiom_implications`.
+pub fn close_axioms(kb: &KbIndex, initial: &[String]) -> Result<HashSet<String>, String> {
+    let mut set: HashSet<String> = initial.iter().cloned().collect();
+    loop {
+        let mut changed = false;
+        for imp in &kb.kb.axiom_implications {
+            if set.contains(&imp.hypothesis) && set.insert(imp.conclusion.clone()) {
+                changed = true;
+            }
+            let neg_c = negate_lit(&imp.conclusion);
+            let neg_h = negate_lit(&imp.hypothesis);
+            if set.contains(&neg_c) && set.insert(neg_h) {
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    for a in &set {
+        if set.contains(&negate_lit(a)) {
+            return Err(format!("contradictory axiom assumptions involving `{a}`"));
+        }
+    }
+    Ok(set)
+}
+
+pub fn negate_lit(s: &str) -> String {
+    if let Some(rest) = s.strip_prefix('~') {
+        rest.to_string()
+    } else {
+        format!("~{s}")
+    }
+}
+
+impl DpllEnv {
+    pub fn new(kb: &KbIndex, axioms: HashSet<String>) -> Self {
+        let cards = CardinalGraph::new(&axioms);
+        Self {
+            axioms,
+            num_props: kb.kb.properties.len(),
+            num_conds: kb.kb.conditions.len(),
+            sat: SatSolver::new(),
+            selectors: Vec::new(),
+            selector_labels: Vec::new(),
+            sel_var_to_idx: Vec::new(),
+            has_query_assumptions: false,
+            spaces: Vec::new(),
+            space_by_expr: HashMap::new(),
+            cards,
+            rels: RelationGraph::new(),
+            asserted_bridges: HashSet::new(),
+            wired_rel_transfers: HashSet::new(),
+            wired_homeo: HashSet::new(),
+            wired_power_nonzero: HashSet::new(),
+            nat_assumptions: Vec::new(),
+            eager_conflict: None,
+        }
+    }
+
+    /// Add top-level model cardinal assumptions (`assuming b < d : ...`) into the cardinal graph.
+    pub fn assert_card_assumptions(
+        &mut self,
+        assumptions: &[(CardExpr, CmpOp, CardExpr)],
+        kb: &KbIndex,
+    ) -> Result<(), String> {
+        for (left, op, right) in assumptions {
+            let nl = self.intern_card_expr(left, kb);
+            let nr = self.intern_card_expr(right, kb);
+            let desc = format!("{left} {} {right}", op.symbol());
+            if let Err(conflict) =
+                self.cards
+                    .add_cmp(nl, *op, nr, CardReason::QueryAssumption { desc })
+            {
+                return Err(format!(
+                    "contradictory cardinal assumption: {}",
+                    conflict.summary
+                ));
+            }
+        }
+        Ok(())
+    }
+
+    #[inline]
+    pub fn prop_var(&self, sid: usize, prop_idx: usize) -> usize {
+        self.spaces[sid].sat_base + prop_idx
+    }
+
+    #[inline]
+    pub fn cond_var(&self, sid: usize, cond_idx: usize) -> usize {
+        self.spaces[sid].sat_base + self.num_props + cond_idx
+    }
+
+    #[inline]
+    pub fn label_for(&self, lit: Lit) -> Option<&ClauseLabel> {
+        let v = lit.var();
+        let idx = *self.sel_var_to_idx.get(v)?;
+        if idx == u32::MAX {
+            None
+        } else {
+            self.selector_labels.get(idx as usize)
+        }
+    }
+
+    fn space_exprs_vec(&self) -> Vec<SpaceExpr> {
+        self.spaces.iter().map(|s| s.expr.clone()).collect()
+    }
+
+    fn add_labelled(&mut self, lits: Vec<Lit>, label: ClauseLabel) -> Lit {
+        if matches!(label, ClauseLabel::QueryAssumption { .. }) {
+            self.has_query_assumptions = true;
+        }
+        let sel = self.sat.add_guarded_clause(lits);
+        let idx = self.selectors.len() as u32;
+        self.selectors.push(sel);
+        self.selector_labels.push(label);
+        let v = sel.var();
+        if self.sel_var_to_idx.len() <= v {
+            self.sel_var_to_idx.resize(v + 1, u32::MAX);
+        }
+        self.sel_var_to_idx[v] = idx;
+        sel
+    }
+
+    /// Intern a `SpaceExpr` into the environment, wiring its implications, named facts,
+    /// family facts, operator transfers, structural relations, and cardinal floors.
+    pub fn intern_space(&mut self, expr: &SpaceExpr, kb: &KbIndex) -> usize {
+        if let Some(&id) = self.space_by_expr.get(expr) {
+            return id;
+        }
+        // First intern sub-expressions for operators/powers.
+        let op_info = match expr {
+            SpaceExpr::Op { op, args } => {
+                let arg_ids: Vec<usize> = args.iter().map(|a| self.intern_space(a, kb)).collect();
+                Some((op.clone(), arg_ids))
+            }
+            SpaceExpr::Power { base, .. } => {
+                let b_id = self.intern_space(base, kb);
+                Some(("power".to_string(), vec![b_id]))
+            }
+            _ => None,
+        };
+
+        let sid = self.spaces.len();
+        let sat_base = self.sat.num_vars();
+        self.sat.ensure_vars(sat_base + self.num_props + self.num_conds);
+
+        let named_id = match expr {
+            SpaceExpr::Named { id } => Some(id.clone()),
+            _ => None,
+        };
+        let family_id = match expr {
+            SpaceExpr::Family { family, .. } => Some(family.clone()),
+            _ => None,
+        };
+
+        self.spaces.push(SpaceNode {
+            id: sid,
+            label: expr.to_string(),
+            expr: expr.clone(),
+            sat_base,
+            named_id: named_id.clone(),
+            family_id: family_id.clone(),
+            op: op_info.clone(),
+        });
+        self.space_by_expr.insert(expr.clone(), sid);
+        self.cards.register_space(sid);
+
+        // 1. If named space: assert its verified direct/inherited Lean facts and conditions FIRST,
+        //    so SAT unit-propagation immediately knows direct facts before chaining implications!
+        let mut deferred_construction: Option<(String, Vec<String>)> = None;
+        if let Some(ref sp_id) = named_id {
+            if let Some(&sp_i) = kb.space_idx.get(sp_id) {
+                let sp = kb.kb.spaces[sp_i].clone();
+                let reqs_met = sp.requires.iter().all(|r| self.axioms.contains(r));
+                if reqs_met {
+                    for fact in &sp.facts {
+                        if let Some(&pi) = kb.prop_idx.get(&fact.property) {
+                            self.add_labelled(
+                                vec![Lit::from_signed(sat_base + pi, fact.value)],
+                                ClauseLabel::SpaceFact {
+                                    space: sid,
+                                    space_expr: expr.clone(),
+                                    space_id: sp.id.clone(),
+                                    prop_id: fact.property.clone(),
+                                    value: fact.value,
+                                    lean: fact.lean_expr.clone().or_else(|| fact.lean.clone()),
+                                },
+                            );
+                        }
+                    }
+                    if let Some(ref constr) = sp.construction {
+                        deferred_construction =
+                            Some((constr.operator.clone(), constr.args.clone()));
+                    }
+                    for ic in &sp.independent_cases {
+                        if ic.axioms.iter().all(|a| self.axioms.contains(a)) {
+                            if let Some(&pi) = kb.prop_idx.get(&ic.property) {
+                                self.add_labelled(
+                                    vec![Lit::from_signed(sat_base + pi, ic.value)],
+                                    ClauseLabel::SpaceFact {
+                                        space: sid,
+                                        space_expr: expr.clone(),
+                                        space_id: sp.id.clone(),
+                                        prop_id: ic.property.clone(),
+                                        value: ic.value,
+                                        lean: ic.lean.clone(),
+                                    },
+                                );
+                            }
+                        }
+                    }
+                    for c in &sp.conditions {
+                        if let Some(&ci) = kb.cond_idx.get(&c.condition) {
+                            self.add_labelled(
+                                vec![Lit::pos(sat_base + self.num_props + ci)],
+                                ClauseLabel::SpaceCondition {
+                                    space: sid,
+                                    space_expr: expr.clone(),
+                                    space_id: sp.id.clone(),
+                                    cond_id: c.condition.clone(),
+                                    lean: c.lean_expr.clone().or_else(|| c.lean.clone()),
+                                },
+                            );
+                        }
+                    }
+                    for cf in &sp.cardinals {
+                        let nl = self.cards.intern_space_symbol(sid, &cf.left);
+                        let nr = self.cards.intern_space_symbol(sid, &cf.right);
+                        let op = match cf.op.as_str() {
+                            "=" => CmpOp::Eq,
+                            "<=" | "≤" => CmpOp::Le,
+                            "<" => CmpOp::Lt,
+                            _ => continue,
+                        };
+                        if let Err(conflict) = self.cards.add_cmp(
+                            nl,
+                            op,
+                            nr,
+                            CardReason::SpaceComputation {
+                                space_id: sp.id.clone(),
+                                desc: format!("{} {} {}", cf.left, cf.op, cf.right),
+                                lean: cf.lean.clone(),
+                            },
+                        ) {
+                            self.set_card_conflict(conflict);
+                        }
+                    }
+                }
+            }
+        }
+
+        // 2. Wire all single-space implications valid in `self.axioms` (pre-compiled, zero String clones!).
+        for cimp in &kb.compiled_implications {
+            if !cimp.axioms.is_empty() && !cimp.axioms.iter().all(|a| self.axioms.contains(a)) {
+                continue;
+            }
+            let clause: Vec<Lit> = cimp
+                .clause
+                .iter()
+                .map(|&(off, pos)| Lit::from_signed(sat_base + off, pos))
+                .collect();
+            self.add_labelled(
+                clause,
+                ClauseLabel::Implication {
+                    space: sid,
+                    imp_idx: cimp.imp_idx,
+                },
+            );
+        }
+
+        // 3. Wire `condition.implied_by` rules.
+        for &(ci, pi, pos) in &kb.compiled_cond_implied_by {
+            self.add_labelled(
+                vec![
+                    Lit::from_signed(sat_base + pi, !pos),
+                    Lit::pos(sat_base + self.num_props + ci),
+                ],
+                ClauseLabel::ConditionImpliedBy {
+                    space: sid,
+                    space_expr: expr.clone(),
+                    cond_id: kb.kb.conditions[ci].id.clone(),
+                    prop_id: kb.kb.properties[pi].id.clone(),
+                    positive: pos,
+                },
+            );
+        }
+
+        // 3b. Wire deferred construction transfers for named constructed spaces.
+        if let Some((op_name, arg_names)) = deferred_construction {
+            let arg_ids: Vec<usize> = arg_names
+                .iter()
+                .map(|a| self.intern_space(&SpaceExpr::Named { id: a.clone() }, kb))
+                .collect();
+            self.wire_operator(sid, &op_name, &arg_ids, expr, kb);
+        }
+
+        // 4. If parametrized family term `Family(args...)`: wire unconditional family values + cardinal size.
+        if let SpaceExpr::Family { family, args } = expr {
+            self.assert_family_membership(sid, family, &[], kb);
+            self.wire_parametric_family_cardinals(sid, family, args, kb);
+        }
+
+        // 5. If operator construction: wire transfer clauses + structural relations + condition transfers!
+        if let Some((op_id, arg_ids)) = op_info {
+            self.wire_operator(sid, &op_id, &arg_ids, expr, kb);
+        }
+
+        sid
+    }
+
+    /// Assert `sid in family` (optionally with family condition tags) into SAT.
+    pub fn assert_family_membership(
+        &mut self,
+        sid: usize,
+        family_id: &str,
+        active_conditions: &[String],
+        kb: &KbIndex,
+    ) {
+        let Some(&fi) = kb.family_idx.get(family_id) else {
+            return;
+        };
+        let fam = &kb.kb.families[fi];
+        let sat_base = self.spaces[sid].sat_base;
+        let mut cond_set: HashSet<String> = active_conditions.iter().cloned().collect();
+        // Close family conditions under `implies`.
+        loop {
+            let mut changed = false;
+            for c in &fam.conditions {
+                if cond_set.contains(&c.id) {
+                    for imp in &c.implies {
+                        if cond_set.insert(imp.clone()) {
+                            changed = true;
+                        }
+                    }
+                }
+            }
+            if !changed {
+                break;
+            }
+        }
+        // Any unconditional family value (when.is_empty()), or whose `when` is satisfied by `cond_set`
+        // OR whose `when` conditions correspond to properties (`c.property`) can be wired as clauses!
+        let cond_prop_map: HashMap<&str, (usize, bool)> = fam
+            .conditions
+            .iter()
+            .filter_map(|c| {
+                c.property.as_ref().and_then(|lit| {
+                    let (p, pos) = if let Some(rest) = lit.strip_prefix('~') {
+                        (rest, false)
+                    } else {
+                        (lit.as_str(), true)
+                    };
+                    kb.prop_idx.get(p).map(|&pi| (c.id.as_str(), (pi, pos)))
+                })
+            })
+            .collect();
+
+        for val in &fam.values {
+            let mut clause = Vec::new();
+            let mut possible = true;
+            for w in &val.when {
+                if cond_set.contains(w) {
+                    continue;
+                }
+                if let Some(&(pi, pos)) = cond_prop_map.get(w.as_str()) {
+                    clause.push(Lit::from_signed(sat_base + pi, !pos));
+                } else {
+                    possible = false;
+                    break;
+                }
+            }
+            if !possible {
+                continue;
+            }
+            if let Some(ref prop) = val.property {
+                if let Some(&pi) = kb.prop_idx.get(prop) {
+                    clause.push(Lit::from_signed(sat_base + pi, val.value));
+                    self.add_labelled(
+                        clause,
+                        ClauseLabel::FamilyValue {
+                            space: sid,
+                            space_expr: self.spaces[sid].expr.clone(),
+                            family_id: fam.id.clone(),
+                            value_id: val.id.clone(),
+                            prop_id: prop.clone(),
+                            value: val.value,
+                            lean: val.lean.clone(),
+                        },
+                    );
+                }
+            } else if let Some(ref cid) = val.condition {
+                if val.value {
+                    if let Some(&ci) = kb.cond_idx.get(cid) {
+                        clause.push(Lit::pos(sat_base + self.num_props + ci));
+                        self.add_labelled(
+                            clause,
+                            ClauseLabel::FamilyValue {
+                                space: sid,
+                                space_expr: self.spaces[sid].expr.clone(),
+                                family_id: fam.id.clone(),
+                                value_id: val.id.clone(),
+                                prop_id: cid.clone(),
+                                value: true,
+                                lean: val.lean.clone(),
+                            },
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    fn wire_parametric_family_cardinals(
+        &mut self,
+        sid: usize,
+        family_id: &str,
+        args: &[CardExpr],
+        kb: &KbIndex,
+    ) {
+        let Some(&fi) = kb.family_idx.get(family_id) else {
+            return;
+        };
+        let kind = kb.kb.families[fi].parametric_kind.as_deref();
+        if let Some(arg0) = args.first() {
+            let param_node = self.intern_card_expr(arg0, kb);
+            let size_node = self.cards.intern(CardKey::Func(sid, "size".to_string()));
+            match kind {
+                Some("discrete") | Some("indiscrete") | Some("cofinite") | Some("cocountable")
+                | Some("particular-point") | Some("excluded-point") | Some("ordinal") => {
+                    if let Err(c) = self.cards.add_cmp(
+                        size_node,
+                        CmpOp::Eq,
+                        param_node,
+                        CardReason::Arithmetic {
+                            desc: format!("|{family_id}({arg0})| = {arg0}"),
+                            lean: "Cardinal.mk_eq".to_string(),
+                        },
+                    ) {
+                        self.set_card_conflict(c);
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+
+    fn wire_operator(
+        &mut self,
+        sid: usize,
+        op_id: &str,
+        arg_ids: &[usize],
+        expr: &SpaceExpr,
+        kb: &KbIndex,
+    ) {
+        // 1. Canonical transfer theorems for `op_id`.
+        for tr in &kb.kb.transfers {
+            if tr.operator != op_id {
+                continue;
+            }
+            if !tr.axioms.iter().all(|a| self.axioms.contains(a)) {
+                continue;
+            }
+            for cl in &tr.clauses {
+                let mut lits = Vec::new();
+                let mut ok = true;
+                for l in &cl.literals {
+                    let target_sid = match l.role.as_str() {
+                        "result" => Some(sid),
+                        r if r.starts_with("arg") => r[3..]
+                            .parse::<usize>()
+                            .ok()
+                            .and_then(|k| arg_ids.get(k.saturating_sub(1)).copied()),
+                        _ => None,
+                    };
+                    if let (Some(ts), Some(&pi)) = (target_sid, kb.prop_idx.get(&l.property)) {
+                        lits.push(Lit::from_signed(self.prop_var(ts, pi), l.positive));
+                    } else {
+                        ok = false;
+                        break;
+                    }
+                }
+                for (role, cid) in &cl.conditions {
+                    let target_sid = match role.as_str() {
+                        "result" => Some(sid),
+                        r if r.starts_with("arg") => r[3..]
+                            .parse::<usize>()
+                            .ok()
+                            .and_then(|k| arg_ids.get(k.saturating_sub(1)).copied()),
+                        _ => None,
+                    };
+                    if let (Some(ts), Some(&ci)) = (target_sid, kb.cond_idx.get(cid)) {
+                        lits.push(Lit::neg(self.cond_var(ts, ci)));
+                    } else {
+                        ok = false;
+                        break;
+                    }
+                }
+                if ok && !lits.is_empty() {
+                    let arg_exprs: Vec<SpaceExpr> = arg_ids
+                        .iter()
+                        .map(|&aid| self.spaces[aid].expr.clone())
+                        .collect();
+                    self.add_labelled(
+                        lits,
+                        ClauseLabel::Transfer {
+                            result_space: sid,
+                            result_expr: expr.clone(),
+                            arg_spaces: arg_ids.to_vec(),
+                            arg_exprs,
+                            theorem_id: tr.id.clone(),
+                            name: tr.name.clone(),
+                            operator: op_id.to_string(),
+                            lean: cl.lean.clone().or_else(|| tr.lean_expr.clone()).or_else(|| tr.lean.clone()),
+                        },
+                    );
+                }
+            }
+        }
+
+        // 2. Condition transfers (`nonempty` for `product` and `sum`).
+        if let Some(&nonempty_ci) = kb.cond_idx.get("nonempty") {
+            let res_ne = self.cond_var(sid, nonempty_ci);
+            if op_id == "product" && arg_ids.len() == 2 {
+                let a = self.cond_var(arg_ids[0], nonempty_ci);
+                let b = self.cond_var(arg_ids[1], nonempty_ci);
+                self.sat.add_clause(vec![Lit::neg(a), Lit::neg(b), Lit::pos(res_ne)]);
+                self.sat.add_clause(vec![Lit::neg(res_ne), Lit::pos(a)]);
+                self.sat.add_clause(vec![Lit::neg(res_ne), Lit::pos(b)]);
+            } else if op_id == "sum" && arg_ids.len() == 2 {
+                let a = self.cond_var(arg_ids[0], nonempty_ci);
+                let b = self.cond_var(arg_ids[1], nonempty_ci);
+                self.sat.add_clause(vec![Lit::neg(a), Lit::pos(res_ne)]);
+                self.sat.add_clause(vec![Lit::neg(b), Lit::pos(res_ne)]);
+                self.sat.add_clause(vec![Lit::neg(res_ne), Lit::pos(a), Lit::pos(b)]);
+            }
+        }
+
+        // 3. Structural relations induced by operators!
+        match (op_id, arg_ids) {
+            ("sum", [a, b]) => {
+                self.rels.add_embed(
+                    *a,
+                    sid,
+                    EmbedQuals::CLOPEN,
+                    RelProvenance::Structural {
+                        desc: "left summand embeds as a clopen subspace of A + B".to_string(),
+                        lean: "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inl".to_string(),
+                    },
+                );
+                self.rels.add_embed(
+                    *b,
+                    sid,
+                    EmbedQuals::CLOPEN,
+                    RelProvenance::Structural {
+                        desc: "right summand embeds as a clopen subspace of A + B".to_string(),
+                        lean: "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inr".to_string(),
+                    },
+                );
+            }
+            ("countable-power", [a]) => {
+                self.rels.add_embed(
+                    *a,
+                    sid,
+                    EmbedQuals::BARE,
+                    RelProvenance::Structural {
+                        desc: "diagonal embedding A ↪ A^ℕ".to_string(),
+                        lean: "TopologyByExample.countablePower_diagonal_isEmbedding".to_string(),
+                    },
+                );
+                self.rels.add_surject(
+                    sid,
+                    *a,
+                    MapQuals {
+                        open: true,
+                        ..MapQuals::CONTINUOUS
+                    }
+                    .close(),
+                    RelProvenance::Structural {
+                        desc: "coordinate projection A^ℕ ↠ A".to_string(),
+                        lean: "continuous_apply 0".to_string(),
+                    },
+                );
+            }
+            ("alexandroff-duplicate", [a]) => {
+                self.rels.add_embed(
+                    *a,
+                    sid,
+                    EmbedQuals::CLOSED,
+                    RelProvenance::Structural {
+                        desc: "base embeds as a closed subspace of its Alexandroff duplicate".to_string(),
+                        lean: "TopologyByExample.AlexandroffDuplicate.isClosedEmbedding_base".to_string(),
+                    },
+                );
+                self.rels.add_surject(
+                    sid,
+                    *a,
+                    MapQuals::CONTINUOUS,
+                    RelProvenance::Structural {
+                        desc: "projection from Alexandroff duplicate onto base".to_string(),
+                        lean: "TopologyByExample.AlexandroffDuplicate.continuous_proj".to_string(),
+                    },
+                );
+            }
+            ("one-point-compactification", [a]) => {
+                self.rels.add_embed(
+                    *a,
+                    sid,
+                    EmbedQuals::OPEN,
+                    RelProvenance::Structural {
+                        desc: "space embeds openly into its one-point compactification".to_string(),
+                        lean: "OnePoint.isOpenEmbedding_coe".to_string(),
+                    },
+                );
+            }
+            ("uniform-cone", [a]) => {
+                self.rels.add_embed(
+                    *a,
+                    sid,
+                    EmbedQuals::CLOSED,
+                    RelProvenance::Structural {
+                        desc: "space embeds as a closed subspace of its uniform cone".to_string(),
+                        lean: "TopologyByExample.UniformCone.isClosedEmbedding_base".to_string(),
+                    },
+                );
+            }
+            ("closed-extension", [a]) => {
+                self.rels.add_embed(
+                    *a,
+                    sid,
+                    EmbedQuals::CLOSED,
+                    RelProvenance::Structural {
+                        desc: "space embeds as a closed subspace of its closed extension".to_string(),
+                        lean: "TopologyByExample.ClosedExtension.isClosedEmbedding_some".to_string(),
+                    },
+                );
+            }
+            ("open-extension", [a]) => {
+                self.rels.add_embed(
+                    *a,
+                    sid,
+                    EmbedQuals::OPEN,
+                    RelProvenance::Structural {
+                        desc: "space embeds openly into its open extension".to_string(),
+                        lean: "TopologyByExample.OpenExtension.isOpenEmbedding_some".to_string(),
+                    },
+                );
+            }
+            ("power", [a]) => {
+                if let SpaceExpr::Power { base, exp } = expr {
+                    let exp_node = self.intern_card_expr(exp, kb);
+                    let size_a = self.cards.intern(CardKey::Func(*a, "size".to_string()));
+                    let size_res = self.cards.intern(CardKey::Func(sid, "size".to_string()));
+                    let pow_node = self.cards.intern(CardKey::Pow(size_a, exp_node));
+                    if let Err(c) = self.cards.add_cmp(
+                        size_res,
+                        CmpOp::Eq,
+                        pow_node,
+                        CardReason::Arithmetic {
+                            desc: "|A^κ| = |A|^κ".to_string(),
+                            lean: "Cardinal.mk_arrow".to_string(),
+                        },
+                    ) {
+                        self.set_card_conflict(c);
+                    }
+
+                    // 1. Arbitrary-product preservation laws valid for EVERY cardinal `exp` (including 0!).
+                    const POWER_PRESERVED: &[(&str, &str, &str)] = &[
+                        ("compact", "exact Pi.compactSpace", "Tychonoff's theorem (`Pi.compactSpace`): any power of a compact space is compact"),
+                        ("t0", "exact inferInstance", "any power of a T₀ space is T₀ (`Pi.instT0Space`)"),
+                        ("t1", "exact inferInstance", "any power of a T₁ space is T₁ (`Pi.t1Space`)"),
+                        ("t2", "exact inferInstance", "any power of a Hausdorff space is Hausdorff (`Pi.t2Space`)"),
+                        ("regular", "exact inferInstance", "any power of a regular space is regular (`Pi.regularSpace`)"),
+                        ("t3", "exact inferInstance", "any power of a T₃ space is T₃ (`Pi.t3Space`)"),
+                        ("completely-regular", "exact inferInstance", "any power of a completely regular space is completely regular (`Pi.completelyRegularSpace`)"),
+                        ("tychonoff-space", "exact ⟨inferInstance, inferInstance⟩", "any power of a Tychonoff space is Tychonoff"),
+                        ("connected", "exact inferInstance", "any power of a connected space is connected (`Pi.connectedSpace`)"),
+                        ("path-connected", "exact inferInstance", "any power of a path-connected space is path-connected (`Pi.pathConnectedSpace`)"),
+                        ("totally-disconnected", "exact inferInstance", "any power of a totally disconnected space is totally disconnected (`Pi.totallyDisconnectedSpace`)"),
+                        ("totally-separated", "exact inferInstance", "any power of a totally separated space is totally separated (`Pi.totallySeparatedSpace`)"),
+                    ];
+                    for &(prop_id, tactic, eng) in POWER_PRESERVED {
+                        if let Some(&pi) = kb.prop_idx.get(prop_id) {
+                            self.add_labelled(
+                                vec![Lit::neg(self.prop_var(*a, pi)), Lit::pos(self.prop_var(sid, pi))],
+                                ClauseLabel::PowerPreservation {
+                                    base_expr: (**base).clone(),
+                                    power_expr: expr.clone(),
+                                    prop_id: prop_id.to_string(),
+                                    lean_tactic: tactic.to_string(),
+                                    english: eng.to_string(),
+                                },
+                            );
+                        }
+                    }
+
+                    // 2. Structural homeomorphisms for concrete exponents 0, 1, 2, aleph_0:
+                    let equiv_target: Option<(SpaceExpr, PowerEquivKind)> = match exp.as_ref() {
+                        CardExpr::Nat { value: 0 } => kb
+                            .space_idx
+                            .contains_key("one-point-space")
+                            .then(|| {
+                                (
+                                    SpaceExpr::Named {
+                                        id: "one-point-space".to_string(),
+                                    },
+                                    PowerEquivKind::ZeroToUnit,
+                                )
+                            }),
+                        CardExpr::Const { id } if id == "zero" => kb
+                            .space_idx
+                            .contains_key("one-point-space")
+                            .then(|| {
+                                (
+                                    SpaceExpr::Named {
+                                        id: "one-point-space".to_string(),
+                                    },
+                                    PowerEquivKind::ZeroToUnit,
+                                )
+                            }),
+                        CardExpr::Nat { value: 1 } => {
+                            Some(((**base).clone(), PowerEquivKind::OneToBase))
+                        }
+                        CardExpr::Const { id } if id == "one" => {
+                            Some(((**base).clone(), PowerEquivKind::OneToBase))
+                        }
+                        CardExpr::Nat { value: 2 } => Some((
+                            SpaceExpr::Op {
+                                op: "product".to_string(),
+                                args: vec![(**base).clone(), (**base).clone()],
+                            },
+                            PowerEquivKind::TwoToProd,
+                        )),
+                        CardExpr::Const { id } if id == "aleph0" => Some((
+                            SpaceExpr::Op {
+                                op: "countable-power".to_string(),
+                                args: vec![(**base).clone()],
+                            },
+                            PowerEquivKind::Aleph0ToCountablePower,
+                        )),
+                        _ => None,
+                    };
+                    if let Some((equiv_expr, kind)) = equiv_target {
+                        let eq_id = self.intern_space(&equiv_expr, kb);
+                        self.rels.homeos.insert((sid, eq_id));
+                        self.rels.homeos.insert((eq_id, sid));
+                        let pair = if sid < eq_id { (sid, eq_id) } else { (eq_id, sid) };
+                        self.wired_homeo.insert(pair);
+                        for (pi, prop) in kb.kb.properties.iter().enumerate() {
+                            if let Some(ref inv) = prop.lean_invariant {
+                                self.add_labelled(
+                                    vec![
+                                        Lit::neg(self.prop_var(sid, pi)),
+                                        Lit::pos(self.prop_var(eq_id, pi)),
+                                    ],
+                                    ClauseLabel::PowerStructuralEquiv {
+                                        power_expr: expr.clone(),
+                                        equiv_expr: equiv_expr.clone(),
+                                        prop_id: prop.id.clone(),
+                                        forward: true,
+                                        lean_invariant: inv.clone(),
+                                        equiv_kind: kind,
+                                    },
+                                );
+                                self.add_labelled(
+                                    vec![
+                                        Lit::neg(self.prop_var(eq_id, pi)),
+                                        Lit::pos(self.prop_var(sid, pi)),
+                                    ],
+                                    ClauseLabel::PowerStructuralEquiv {
+                                        power_expr: expr.clone(),
+                                        equiv_expr: equiv_expr.clone(),
+                                        prop_id: prop.id.clone(),
+                                        forward: false,
+                                        lean_invariant: inv.clone(),
+                                        equiv_kind: kind,
+                                    },
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+
+    pub fn intern_card_expr(&mut self, expr: &CardExpr, kb: &KbIndex) -> usize {
+        // Intern spaces first to avoid borrow conflicts with `self.cards`.
+        self.intern_spaces_in_card(expr, kb);
+        let space_map = self.space_by_expr.clone();
+        let mut resolver = |s: &SpaceExpr| space_map[s];
+        self.cards.intern_expr(expr, &mut resolver)
+    }
+
+    fn intern_spaces_in_card(&mut self, expr: &CardExpr, kb: &KbIndex) {
+        match expr {
+            CardExpr::Func { space, .. } => {
+                self.intern_space(space, kb);
+            }
+            CardExpr::Succ { inner } => self.intern_spaces_in_card(inner, kb),
+            CardExpr::Pow { base, exp }
+            | CardExpr::Max { left: base, right: exp }
+            | CardExpr::Min { left: base, right: exp }
+            | CardExpr::Mul { left: base, right: exp } => {
+                self.intern_spaces_in_card(base, kb);
+                self.intern_spaces_in_card(exp, kb);
+            }
+            CardExpr::Const { .. } | CardExpr::Nat { .. } | CardExpr::Var { .. } => {}
+        }
+    }
+
+    fn card_conflict_contradiction(
+        &mut self,
+        conflict: CardConflict,
+        kb: &KbIndex,
+    ) -> Contradiction {
+        let mut seen_sel: HashSet<Lit> = HashSet::new();
+        let mut labels: Vec<ClauseLabel> = Vec::new();
+        let mut seen_bridge: HashSet<(usize, String, bool)> = HashSet::new();
+        for reason in &conflict.steps {
+            if let CardReason::Bridge {
+                space_id,
+                property,
+                positive,
+                ..
+            } = reason
+            {
+                if !seen_bridge.insert((*space_id, property.clone(), *positive)) {
+                    continue;
+                }
+                if let Some(&pi) = kb.prop_idx.get(property) {
+                    let neg_lit = Lit::from_signed(self.prop_var(*space_id, pi), !*positive);
+                    let mut assump = self.selectors.clone();
+                    assump.push(neg_lit);
+                    if let SolveResult::Unsat(core) = self.sat.solve(&assump) {
+                        let min_core = self.minimize_core_preferring_facts(core);
+                        for sel in min_core {
+                            if sel != neg_lit && seen_sel.insert(sel) {
+                                if let Some(lbl) = self.label_for(sel) {
+                                    labels.push(lbl.clone());
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        Contradiction {
+            labels,
+            space_exprs: self.space_exprs_vec(),
+            summary: conflict.summary.clone(),
+            cardinal_conflict: Some(conflict),
+        }
+    }
+
+    fn set_card_conflict(&mut self, conflict: CardConflict) {
+        if self.eager_conflict.is_none() {
+            self.eager_conflict = Some(Contradiction {
+                labels: Vec::new(),
+                space_exprs: self.space_exprs_vec(),
+                summary: conflict.summary.clone(),
+                cardinal_conflict: Some(conflict),
+            });
+        }
+    }
+
+    /// Assert a signed atomic formula (`Atom` or `Not(Atom)`) into the environment.
+    pub fn assert_signed_atom(
+        &mut self,
+        atom: &Atom,
+        positive: bool,
+        kb: &KbIndex,
+        is_negated_goal: bool,
+    ) {
+        let mk_label = |desc: String| {
+            if is_negated_goal {
+                ClauseLabel::NegatedGoal { desc }
+            } else {
+                ClauseLabel::QueryAssumption { desc }
+            }
+        };
+        match atom {
+            Atom::Prop { prop, space } => {
+                let sid = self.intern_space(space, kb);
+                if let Some(&pi) = kb.prop_idx.get(prop) {
+                    let desc = if positive {
+                        format!("{prop}({space})")
+                    } else {
+                        format!("~{prop}({space})")
+                    };
+                    self.add_labelled(
+                        vec![Lit::from_signed(self.prop_var(sid, pi), positive)],
+                        mk_label(desc),
+                    );
+                }
+            }
+            Atom::Cond { cond, space } => {
+                let sid = self.intern_space(space, kb);
+                if let Some(&ci) = kb.cond_idx.get(cond) {
+                    let desc = if positive {
+                        format!("{cond}({space})")
+                    } else {
+                        format!("~{cond}({space})")
+                    };
+                    self.add_labelled(
+                        vec![Lit::from_signed(self.cond_var(sid, ci), positive)],
+                        mk_label(desc),
+                    );
+                }
+            }
+            Atom::InFamily {
+                space,
+                family,
+                conditions,
+            } => {
+                let sid = self.intern_space(space, kb);
+                if positive {
+                    self.assert_family_membership(sid, family, conditions, kb);
+                }
+            }
+            Atom::Embeds {
+                source,
+                target,
+                quals,
+            } => {
+                let s = self.intern_space(source, kb);
+                let t = self.intern_space(target, kb);
+                if positive {
+                    self.rels
+                        .add_embed(s, t, *quals, RelProvenance::QueryAssumption);
+                } else {
+                    // Negated embedding `~(S ↪ T)`: reflexivity (`s == t`) gives an immediate witness!
+                    if s == t {
+                        self.add_labelled(
+                            vec![],
+                            ClauseLabel::RelationalReflexivity {
+                                space_expr: source.clone(),
+                                relation: "embeds".to_string(),
+                                embed_quals: *quals,
+                                map_quals: MapQuals::CONTINUOUS,
+                            },
+                        );
+                    }
+                }
+            }
+            Atom::Surjects {
+                source,
+                target,
+                quals,
+            } => {
+                let s = self.intern_space(source, kb);
+                let t = self.intern_space(target, kb);
+                if positive {
+                    self.rels
+                        .add_surject(s, t, *quals, RelProvenance::QueryAssumption);
+                } else if s == t {
+                    self.add_labelled(
+                        vec![],
+                        ClauseLabel::RelationalReflexivity {
+                            space_expr: source.clone(),
+                            relation: "surjects".to_string(),
+                            embed_quals: EmbedQuals::BARE,
+                            map_quals: quals.close(),
+                        },
+                    );
+                }
+            }
+            Atom::Homeo { left, right } => {
+                let a = self.intern_space(left, kb);
+                let b = self.intern_space(right, kb);
+                if positive {
+                    self.rels.add_homeo(a, b, RelProvenance::QueryAssumption);
+                } else if a == b {
+                    self.add_labelled(
+                        vec![],
+                        ClauseLabel::RelationalReflexivity {
+                            space_expr: left.clone(),
+                            relation: "homeo".to_string(),
+                            embed_quals: EmbedQuals::BARE,
+                            map_quals: MapQuals::CONTINUOUS,
+                        },
+                    );
+                }
+            }
+            Atom::CardCmp { left, op, right } => {
+                let eff_op = if positive { *op } else { op.negate() };
+                let nl = self.intern_card_expr(left, kb);
+                let nr = self.intern_card_expr(right, kb);
+                let desc = format!("{left} {} {right}", eff_op.symbol());
+                if let Err(conflict) = self.cards.add_cmp(
+                    nl,
+                    eff_op,
+                    nr,
+                    CardReason::QueryAssumption { desc },
+                ) {
+                    self.set_card_conflict(conflict);
+                }
+            }
+            Atom::NatCmp { left, op, right } => {
+                let eff_op = if positive { *op } else { op.negate() };
+                self.nat_assumptions
+                    .push((left.clone(), eff_op, right.clone()));
+                // Bridge `dim(x) <= k` / `dim(x) = k` / `dim(x) < inf` into `finite-dimensional(x)`
+                // (and `dim(x) <= 1` into `dim-at-most-one(x)`) inside SAT!
+                if let NatExpr::Func { func, space } = left {
+                    if func == "dim" {
+                        let sid = self.intern_space(space, kb);
+                        let is_finite_bound = match (eff_op, right) {
+                            (CmpOp::Le | CmpOp::Eq, NatExpr::Lit { .. } | NatExpr::Var { .. }) => true,
+                            (CmpOp::Lt, NatExpr::Lit { .. } | NatExpr::Var { .. } | NatExpr::Inf) => true,
+                            _ => false,
+                        };
+                        if is_finite_bound {
+                            if let Some(&pi) = kb.prop_idx.get("finite-dimensional") {
+                                self.add_labelled(
+                                    vec![Lit::pos(self.prop_var(sid, pi))],
+                                    ClauseLabel::QueryAssumption {
+                                        desc: format!(
+                                            "finite-dimensional({space}) (from {left} {} {right})",
+                                            eff_op.symbol()
+                                        ),
+                                    },
+                                );
+                            }
+                        }
+                        if matches!((eff_op, right), (CmpOp::Le | CmpOp::Eq, NatExpr::Lit { value: 0 | 1 }) | (CmpOp::Lt, NatExpr::Lit { value: 1 | 2 })) {
+                            if let Some(&pi) = kb.prop_idx.get("dim-at-most-one") {
+                                self.add_labelled(
+                                    vec![Lit::pos(self.prop_var(sid, pi))],
+                                    ClauseLabel::QueryAssumption {
+                                        desc: format!(
+                                            "dim-at-most-one({space}) (from {left} {} {right})",
+                                            eff_op.symbol()
+                                        ),
+                                    },
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+            Atom::Axiom { id } => {
+                let lit = if positive {
+                    id.clone()
+                } else {
+                    format!("~{id}")
+                };
+                let mut combined: Vec<String> = self.axioms.iter().cloned().collect();
+                combined.push(lit.clone());
+                match close_axioms(kb, &combined) {
+                    Ok(closed) => {
+                        self.axioms = closed;
+                        if let Err(conflict) = self.cards.apply_axiom_edges(&self.axioms) {
+                            self.set_card_conflict(conflict);
+                        }
+                    }
+                    Err(msg) => {
+                        if self.eager_conflict.is_none() {
+                            self.eager_conflict = Some(Contradiction {
+                                labels: vec![ClauseLabel::QueryAssumption {
+                                    desc: format!("axiom `{lit}` contradicts active model axioms"),
+                                }],
+                                space_exprs: self.space_exprs_vec(),
+                                cardinal_conflict: None,
+                                summary: msg,
+                            });
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// Assert a quantifier-free NNF formula into the environment (using Tseitin clauses for disjunctions!).
+    pub fn assert_qf_nnf(&mut self, f: &Formula, kb: &KbIndex, is_negated_goal: bool) {
+        match f {
+            Formula::True => {}
+            Formula::False => {
+                self.add_labelled(
+                    vec![],
+                    if is_negated_goal {
+                        ClauseLabel::NegatedGoal {
+                            desc: "false".to_string(),
+                        }
+                    } else {
+                        ClauseLabel::QueryAssumption {
+                            desc: "false".to_string(),
+                        }
+                    },
+                );
+            }
+            Formula::Atom(a) => self.assert_signed_atom(a, true, kb, is_negated_goal),
+            Formula::Not(inner) => {
+                if let Formula::Atom(a) = inner.as_ref() {
+                    self.assert_signed_atom(a, false, kb, is_negated_goal);
+                }
+            }
+            Formula::And(items) => {
+                for item in items {
+                    self.assert_qf_nnf(item, kb, is_negated_goal);
+                }
+            }
+            Formula::Or(items) => {
+                // Encode pure property/condition disjunction directly as a SAT clause!
+                if let Some(clause) = self.try_encode_disjunction(items, kb) {
+                    let desc = f.to_string();
+                    self.add_labelled(
+                        clause,
+                        if is_negated_goal {
+                            ClauseLabel::NegatedGoal { desc }
+                        } else {
+                            ClauseLabel::QueryAssumption { desc }
+                        },
+                    );
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn try_encode_disjunction(&mut self, items: &[Formula], kb: &KbIndex) -> Option<Vec<Lit>> {
+        let mut lits = Vec::new();
+        for item in items {
+            match item {
+                Formula::Atom(Atom::Prop { prop, space }) => {
+                    let sid = self.intern_space(space, kb);
+                    let &pi = kb.prop_idx.get(prop)?;
+                    lits.push(Lit::pos(self.prop_var(sid, pi)));
+                }
+                Formula::Not(inner) => match inner.as_ref() {
+                    Formula::Atom(Atom::Prop { prop, space }) => {
+                        let sid = self.intern_space(space, kb);
+                        let &pi = kb.prop_idx.get(prop)?;
+                        lits.push(Lit::neg(self.prop_var(sid, pi)));
+                    }
+                    Formula::Atom(Atom::Cond { cond, space }) => {
+                        let sid = self.intern_space(space, kb);
+                        let &ci = kb.cond_idx.get(cond)?;
+                        lits.push(Lit::neg(self.cond_var(sid, ci)));
+                    }
+                    _ => return None,
+                },
+                Formula::Atom(Atom::Cond { cond, space }) => {
+                    let sid = self.intern_space(space, kb);
+                    let &ci = kb.cond_idx.get(cond)?;
+                    lits.push(Lit::pos(self.cond_var(sid, ci)));
+                }
+                _ => return None,
+            }
+        }
+        Some(lits)
+    }
+
+    /// Run DPLL(T) fixed-point propagation across SAT, Relations, and Cardinals.
+    /// Returns `Err(Contradiction)` if unsatisfiable, or `Ok(known_props_per_space)` if consistent!
+    pub fn check_consistency(&mut self, kb: &KbIndex) -> Result<Vec<HashSet<String>>, Contradiction> {
+        if let Some(ref c) = self.eager_conflict {
+            return Err(c.clone());
+        }
+
+        let mut known_true: Vec<HashSet<String>> = vec![HashSet::new(); self.spaces.len()];
+        let mut known_false: Vec<HashSet<String>> = vec![HashSet::new(); self.spaces.len()];
+
+        let mut sat_verified = false;
+        for _round in 0..16 {
+            let mut changed = false;
+
+            // 1. Wire relational property transfers & homeomorphism invariance for all active relation edges.
+            changed |= self.wire_relational_sat_clauses(kb);
+
+            // 2. Fast unit propagation first (microseconds). If it conflicts, immediately run full
+            //    SAT to extract the minimal UNSAT core.
+            match self.sat.unit_propagate_under(&self.selectors) {
+                Err(()) => {
+                    if let SolveResult::Unsat(core) = self.sat.solve(&self.selectors) {
+                        let min_core = self.minimize_core_preferring_facts(core);
+                        let labels: Vec<ClauseLabel> = min_core
+                            .iter()
+                            .filter_map(|l| self.label_for(*l).cloned())
+                            .collect();
+                        let summary =
+                            format!("propositional/topological contradiction ({} rules)", labels.len());
+                        return Err(Contradiction {
+                            labels,
+                            space_exprs: self.space_exprs_vec(),
+                            cardinal_conflict: None,
+                            summary,
+                        });
+                    }
+                }
+                Ok(up) => {
+                    for (v, val) in up {
+                        for sid in 0..self.spaces.len() {
+                            let base = self.spaces[sid].sat_base;
+                            if v >= base && v < base + self.num_props {
+                                let pi = v - base;
+                                let pid = kb.kb.properties[pi].id.clone();
+                                if val {
+                                    if known_true[sid].insert(pid) {
+                                        changed = true;
+                                    }
+                                } else if known_false[sid].insert(pid) {
+                                    changed = true;
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 3. Close relation upgrades (compact + t2 => closed, closed + dense => homeo) & transitivity.
+            //    Also wire product structural embeddings when other factor is known nonempty!
+            if self.rels.close(&known_true) {
+                changed = true;
+            }
+            // Check product structural relations (`A ↪ A × B` and `A × B ↠ A` when `B` is nonempty)
+            if let Some(&ne_ci) = kb.cond_idx.get("nonempty") {
+                for sid in 0..self.spaces.len() {
+                    if let Some((ref op, ref args)) = self.spaces[sid].op.clone() {
+                        if op == "product" && args.len() == 2 {
+                            let (a, b) = (args[0], args[1]);
+                            let a_ne = self.is_cond_forced(a, ne_ci);
+                            let b_ne = self.is_cond_forced(b, ne_ci);
+                            if b_ne {
+                                let quals = if known_true[b].contains("t1") {
+                                    EmbedQuals::CLOSED
+                                } else {
+                                    EmbedQuals::BARE
+                                };
+                                changed |= self.rels.add_embed(
+                                    a,
+                                    sid,
+                                    quals,
+                                    RelProvenance::Structural {
+                                        desc: "first factor embeds in product with nonempty second factor".to_string(),
+                                        lean: "IsEmbedding.prodMk_const".to_string(),
+                                    },
+                                );
+                                changed |= self.rels.add_surject(
+                                    sid,
+                                    a,
+                                    MapQuals { open: true, ..MapQuals::CONTINUOUS }.close(),
+                                    RelProvenance::Structural {
+                                        desc: "first projection A × B ↠ A".to_string(),
+                                        lean: "continuous_fst".to_string(),
+                                    },
+                                );
+                            }
+                            if a_ne {
+                                let quals = if known_true[a].contains("t1") {
+                                    EmbedQuals::CLOSED
+                                } else {
+                                    EmbedQuals::BARE
+                                };
+                                changed |= self.rels.add_embed(
+                                    b,
+                                    sid,
+                                    quals,
+                                    RelProvenance::Structural {
+                                        desc: "second factor embeds in product with nonempty first factor".to_string(),
+                                        lean: "IsEmbedding.const_prodMk".to_string(),
+                                    },
+                                );
+                                changed |= self.rels.add_surject(
+                                    sid,
+                                    b,
+                                    MapQuals { open: true, ..MapQuals::CONTINUOUS }.close(),
+                                    RelProvenance::Structural {
+                                        desc: "second projection A × B ↠ B".to_string(),
+                                        lean: "continuous_snd".to_string(),
+                                    },
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Check nonzero-exponent power reflection (`k >= 1` / `k > 0` / `k != 0` => `X ↪ X^k` and `X^k ↠ X`)
+            {
+                let zero_node = self.cards.intern(CardKey::Nat(0));
+                let one_node = self.cards.intern(CardKey::Nat(1));
+                let open_map = MapQuals {
+                    open: true,
+                    ..MapQuals::CONTINUOUS
+                }
+                .close();
+                let power_nodes: Vec<(usize, usize, SpaceExpr, SpaceExpr, CardExpr)> = self
+                    .spaces
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(sid, node)| {
+                        if self.wired_power_nonzero.contains(&sid) {
+                            return None;
+                        }
+                        if let (
+                            SpaceExpr::Power { base, exp },
+                            Some((ref op, ref args)),
+                        ) = (&node.expr, &node.op)
+                        {
+                            if op == "power" && args.len() == 1 {
+                                return Some((
+                                    sid,
+                                    args[0],
+                                    (**base).clone(),
+                                    node.expr.clone(),
+                                    (**exp).clone(),
+                                ));
+                            }
+                        }
+                        None
+                    })
+                    .collect();
+                for (sid, b_id, base_expr, power_expr, exp) in power_nodes {
+                    let exp_node = self.intern_card_expr(&exp, kb);
+                    let is_nonzero = self.cards.is_le(one_node, exp_node)
+                        || self.cards.is_lt(zero_node, exp_node)
+                        || self.cards.is_ne(exp_node, zero_node);
+                    if !is_nonzero {
+                        continue;
+                    }
+                    self.wired_power_nonzero.insert(sid);
+                    for tr in &kb.kb.relational_transfers {
+                        if !tr.guards.is_empty() {
+                            continue;
+                        }
+                        let (Some(&pi), Some(&ci)) = (
+                            kb.prop_idx.get(&tr.premise_prop),
+                            kb.prop_idx.get(&tr.conclusion_prop),
+                        ) else {
+                            continue;
+                        };
+                        let applies = if tr.relation == "embeds" {
+                            tr.embed_quals.is_bare()
+                        } else if tr.relation == "surjects" {
+                            open_map.entails(tr.map_quals)
+                        } else {
+                            false
+                        };
+                        if applies {
+                            self.add_labelled(
+                                vec![
+                                    Lit::neg(self.prop_var(sid, pi)),
+                                    Lit::pos(self.prop_var(b_id, ci)),
+                                ],
+                                ClauseLabel::PowerNonzeroReflection {
+                                    base_expr: base_expr.clone(),
+                                    power_expr: power_expr.clone(),
+                                    exp: exp.clone(),
+                                    relation: tr.relation.clone(),
+                                    premise_prop: tr.premise_prop.clone(),
+                                    conclusion_prop: tr.conclusion_prop.clone(),
+                                    lean_term: tr.lean_term.clone(),
+                                    lean_module: tr.lean_module.clone(),
+                                },
+                            );
+                            changed = true;
+                        }
+                    }
+                }
+            }
+
+            // 4. Push SAT binary facts into CardinalGraph via BRIDGES, propagate RULES & relational cardinals!
+            for sid in 0..self.spaces.len() {
+                for b in &kb.kb.cardinal_bridges {
+                    if let Some(ref dom) = b.domain {
+                        if !known_true[sid].contains(dom) {
+                            continue;
+                        }
+                    }
+                    let known_val = if known_true[sid].contains(&b.property) {
+                        Some(true)
+                    } else if known_false[sid].contains(&b.property) {
+                        Some(false)
+                    } else {
+                        None
+                    };
+                    let Some(val) = known_val else { continue };
+                    let nl = self.cards.intern_space_symbol(sid, &b.left);
+                    let nr = self.cards.intern_space_symbol(sid, &b.right);
+                    let base_op = match b.op.as_str() {
+                        "=" => CmpOp::Eq,
+                        "<=" | "≤" => CmpOp::Le,
+                        "<" => CmpOp::Lt,
+                        _ => continue,
+                    };
+                    let eff_op = if val { base_op } else { base_op.negate() };
+                    let prev_known = self.cards.check_cmp(nl, eff_op, nr);
+                    if prev_known != Some(true) {
+                        let space_name = match &self.spaces[sid].expr {
+                            SpaceExpr::Named { id } => Some(id.clone()),
+                            _ => None,
+                        };
+                        if let Err(conflict) = self.cards.add_cmp(
+                            nl,
+                            eff_op,
+                            nr,
+                            CardReason::Bridge {
+                                space_id: sid,
+                                space_name,
+                                property: b.property.clone(),
+                                positive: val,
+                                lean: b.lean.clone(),
+                            },
+                        ) {
+                            return Err(self.card_conflict_contradiction(conflict, kb));
+                        }
+                        changed = true;
+                    }
+                }
+                match self.cards.propagate_space_rules(sid, kb, &known_true[sid]) {
+                    Ok(true) => changed = true,
+                    Ok(false) => {}
+                    Err(conflict) => return Err(self.card_conflict_contradiction(conflict, kb)),
+                }
+            }
+
+            match self.rels.propagate_cardinals(&mut self.cards, &known_true) {
+                Ok(true) => changed = true,
+                Ok(false) => {}
+                Err(conflict) => return Err(self.card_conflict_contradiction(conflict, kb)),
+            }
+            match self.cards.close_powers_and_unequals() {
+                Ok(true) => changed = true,
+                Ok(false) => {}
+                Err(conflict) => return Err(self.card_conflict_contradiction(conflict, kb)),
+            }
+
+            // 5. Push cardinal-implied binary properties back into SAT!
+            for sid in 0..self.spaces.len() {
+                let implied = self.cards.implied_bridges(sid, kb, &known_true[sid]);
+                for (prop_id, val, lean) in implied {
+                    if let Some(&pi) = kb.prop_idx.get(&prop_id) {
+                        if self.asserted_bridges.insert((sid, pi, val)) {
+                            self.add_labelled(
+                                vec![Lit::from_signed(self.prop_var(sid, pi), val)],
+                                ClauseLabel::CardinalBridge {
+                                    space: sid,
+                                    space_expr: self.spaces[sid].expr.clone(),
+                                    prop_id,
+                                    value: val,
+                                    lean,
+                                },
+                            );
+                            changed = true;
+                        }
+                    }
+                }
+            }
+
+            if changed {
+                sat_verified = false;
+                continue;
+            }
+
+            // 6. Fast unit+cardinal fixed point stabilized! Now run exact SAT + forced-literal
+            //    probing on remaining `kb.trigger_props` (once per stabilized clause set).
+            if sat_verified {
+                break;
+            }
+            let mut probe_vars = Vec::new();
+            let mut probe_map = Vec::new();
+            for sid in 0..self.spaces.len() {
+                // Skip spaces homeomorphic to an earlier space: all their topological properties are identical.
+                if (0..sid).any(|prev| self.rels.homeos.contains(&(prev, sid))) {
+                    continue;
+                }
+                for &pi in &kb.trigger_props {
+                    let prop = &kb.kb.properties[pi];
+                    if !known_true[sid].contains(&prop.id) && !known_false[sid].contains(&prop.id) {
+                        probe_vars.push(self.prop_var(sid, pi));
+                        probe_map.push((sid, pi));
+                    }
+                }
+            }
+            if !probe_vars.is_empty() {
+                match self.sat.forced_literals(&self.selectors, &probe_vars) {
+                    Err(core) => {
+                        let min_core = self.minimize_core_preferring_facts(core);
+                        let labels: Vec<ClauseLabel> = min_core
+                            .iter()
+                            .filter_map(|l| self.label_for(*l).cloned())
+                            .collect();
+                        let summary =
+                            format!("propositional/topological contradiction ({} rules)", labels.len());
+                        return Err(Contradiction {
+                            labels,
+                            space_exprs: self.space_exprs_vec(),
+                            cardinal_conflict: None,
+                            summary,
+                        });
+                    }
+                    Ok(forced) => {
+                        let var_to_sp: HashMap<usize, (usize, usize)> = probe_vars
+                            .iter()
+                            .copied()
+                            .zip(probe_map.iter().copied())
+                            .collect();
+                        for (v, val) in forced {
+                            if let Some(&(sid, pi)) = var_to_sp.get(&v) {
+                                let pid = kb.kb.properties[pi].id.clone();
+                                if val {
+                                    if known_true[sid].insert(pid) {
+                                        changed = true;
+                                    }
+                                } else if known_false[sid].insert(pid) {
+                                    changed = true;
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if let SolveResult::Unsat(core) = self.sat.solve(&self.selectors) {
+                let min_core = self.minimize_core_preferring_facts(core);
+                let labels: Vec<ClauseLabel> = min_core
+                    .iter()
+                    .filter_map(|l| self.label_for(*l).cloned())
+                    .collect();
+                let summary =
+                    format!("propositional/topological contradiction ({} rules)", labels.len());
+                return Err(Contradiction {
+                    labels,
+                    space_exprs: self.space_exprs_vec(),
+                    cardinal_conflict: None,
+                    summary,
+                });
+            }
+            sat_verified = true;
+            if !changed {
+                break;
+            }
+        }
+
+        Ok(known_true)
+    }
+
+    /// Minimize an UNSAT core while preferring to drop implications/transfers before direct space facts.
+    /// Does a single fast greedy pass (plus one reverse pass if still > 6 implications), keeping runtime < 5ms.
+    fn minimize_core_preferring_facts(&mut self, mut core: Vec<Lit>) -> Vec<Lit> {
+        let drop_priority = |env: &DpllEnv, l: &Lit| -> u8 {
+            match env.label_for(*l) {
+                Some(ClauseLabel::Implication { .. })
+                | Some(ClauseLabel::Transfer { .. })
+                | Some(ClauseLabel::RelationalTransfer { .. })
+                | Some(ClauseLabel::HomeoInvariance { .. })
+                | Some(ClauseLabel::PowerPreservation { .. })
+                | Some(ClauseLabel::PowerStructuralEquiv { .. })
+                | Some(ClauseLabel::PowerNonzeroReflection { .. })
+                | Some(ClauseLabel::ConditionImpliedBy { .. }) => 0,
+                Some(ClauseLabel::CardinalBridge { .. }) => 1,
+                Some(ClauseLabel::FamilyValue { .. })
+                | Some(ClauseLabel::SpaceFact { .. })
+                | Some(ClauseLabel::SpaceCondition { .. })
+                | Some(ClauseLabel::RelationalReflexivity { .. }) => 2,
+                Some(ClauseLabel::QueryAssumption { .. })
+                | Some(ClauseLabel::NegatedGoal { .. })
+                | None => 3,
+            }
+        };
+        core.sort_by_key(|l| drop_priority(self, l));
+        self.sat.minimize_core(core, &[])
+    }
+
+    fn is_cond_forced(&mut self, sid: usize, cond_idx: usize) -> bool {
+        let mut trial = self.selectors.clone();
+        trial.push(Lit::neg(self.cond_var(sid, cond_idx)));
+        matches!(self.sat.solve(&trial), SolveResult::Unsat(_))
+    }
+
+    pub(crate) fn wire_relational_sat_clauses(&mut self, kb: &KbIndex) -> bool {
+        let mut changed = false;
+
+        // 1. Embeddings & Surjections
+        let embeds: Vec<_> = self.rels.embeds.values().cloned().collect();
+        let surjs: Vec<_> = self.rels.surjects.values().cloned().collect();
+
+        for tr in &kb.kb.relational_transfers {
+            if tr.relation == "embeds" {
+                for e in &embeds {
+                    if self.rels.homeos.contains(&(e.source, e.target)) {
+                        continue;
+                    }
+                    if !e.quals.entails(tr.embed_quals) {
+                        continue;
+                    }
+                    if !self
+                        .wired_rel_transfers
+                        .insert((e.source, e.target, tr.id.clone()))
+                    {
+                        continue;
+                    }
+                    // For embedding `source ↪ target`: premise holds on TARGET => conclusion holds on SOURCE!
+                    if let (Some(&pi), Some(&ci)) = (
+                        kb.prop_idx.get(&tr.premise_prop),
+                        kb.prop_idx.get(&tr.conclusion_prop),
+                    ) {
+                        let mut clause = vec![
+                            Lit::neg(self.prop_var(e.target, pi)),
+                            Lit::pos(self.prop_var(e.source, ci)),
+                        ];
+                        let mut ok = true;
+                        for (role, gp, gpos) in &tr.guards {
+                            let gs = if role == "source" { e.source } else { e.target };
+                            if let Some(&gpi) = kb.prop_idx.get(gp) {
+                                clause.push(Lit::from_signed(self.prop_var(gs, gpi), !*gpos));
+                            } else {
+                                ok = false;
+                                break;
+                            }
+                        }
+                        if ok {
+                            let source_expr = self.spaces[e.source].expr.clone();
+                            let target_expr = self.spaces[e.target].expr.clone();
+                            self.add_labelled(
+                                clause,
+                                ClauseLabel::RelationalTransfer {
+                                    source: e.source,
+                                    target: e.target,
+                                    source_expr,
+                                    target_expr,
+                                    relation: "embeds".to_string(),
+                                    edge_embed_quals: e.quals,
+                                    edge_map_quals: MapQuals::CONTINUOUS,
+                                    req_embed_quals: tr.embed_quals,
+                                    transfer_id: tr.id.clone(),
+                                    premise_prop: tr.premise_prop.clone(),
+                                    conclusion_prop: tr.conclusion_prop.clone(),
+                                    lean_term: tr.lean_term.clone(),
+                                    lean_module: tr.lean_module.clone(),
+                                },
+                            );
+                            changed = true;
+                        }
+                    }
+                }
+            } else if tr.relation == "surjects" {
+                for e in &surjs {
+                    if self.rels.homeos.contains(&(e.source, e.target)) {
+                        continue;
+                    }
+                    if !e.quals.entails(tr.map_quals) {
+                        continue;
+                    }
+                    if !self
+                        .wired_rel_transfers
+                        .insert((e.source, e.target, tr.id.clone()))
+                    {
+                        continue;
+                    }
+                    // For surjection `source ↠ target`: premise holds on SOURCE => conclusion holds on TARGET!
+                    if let (Some(&pi), Some(&ci)) = (
+                        kb.prop_idx.get(&tr.premise_prop),
+                        kb.prop_idx.get(&tr.conclusion_prop),
+                    ) {
+                        let mut clause = vec![
+                            Lit::neg(self.prop_var(e.source, pi)),
+                            Lit::pos(self.prop_var(e.target, ci)),
+                        ];
+                        let mut ok = true;
+                        for (role, gp, gpos) in &tr.guards {
+                            let gs = if role == "source" { e.source } else { e.target };
+                            if let Some(&gpi) = kb.prop_idx.get(gp) {
+                                clause.push(Lit::from_signed(self.prop_var(gs, gpi), !*gpos));
+                            } else {
+                                ok = false;
+                                break;
+                            }
+                        }
+                        if ok {
+                            let source_expr = self.spaces[e.source].expr.clone();
+                            let target_expr = self.spaces[e.target].expr.clone();
+                            self.add_labelled(
+                                clause,
+                                ClauseLabel::RelationalTransfer {
+                                    source: e.source,
+                                    target: e.target,
+                                    source_expr,
+                                    target_expr,
+                                    relation: "surjects".to_string(),
+                                    edge_embed_quals: EmbedQuals::BARE,
+                                    edge_map_quals: e.quals,
+                                    req_embed_quals: EmbedQuals::BARE,
+                                    transfer_id: tr.id.clone(),
+                                    premise_prop: tr.premise_prop.clone(),
+                                    conclusion_prop: tr.conclusion_prop.clone(),
+                                    lean_term: tr.lean_term.clone(),
+                                    lean_module: tr.lean_module.clone(),
+                                },
+                            );
+                            changed = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        // 2. Homeomorphism invariance (`P(A) <-> P(B)` for all properties with `lean_invariant`).
+        let homeos: Vec<(usize, usize)> = self.rels.homeos.iter().copied().collect();
+        for (a, b) in homeos {
+            if a >= b || !self.wired_homeo.insert((a, b)) {
+                continue;
+            }
+            let left_expr = self.spaces[a].expr.clone();
+            let right_expr = self.spaces[b].expr.clone();
+            for (pi, prop) in kb.kb.properties.iter().enumerate() {
+                if let Some(ref inv) = prop.lean_invariant {
+                    self.add_labelled(
+                        vec![
+                            Lit::neg(self.prop_var(a, pi)),
+                            Lit::pos(self.prop_var(b, pi)),
+                        ],
+                        ClauseLabel::HomeoInvariance {
+                            left: a,
+                            right: b,
+                            left_expr: left_expr.clone(),
+                            right_expr: right_expr.clone(),
+                            prop_id: prop.id.clone(),
+                            lean_invariant: inv.clone(),
+                        },
+                    );
+                    self.add_labelled(
+                        vec![
+                            Lit::neg(self.prop_var(b, pi)),
+                            Lit::pos(self.prop_var(a, pi)),
+                        ],
+                        ClauseLabel::HomeoInvariance {
+                            left: b,
+                            right: a,
+                            left_expr: right_expr.clone(),
+                            right_expr: left_expr.clone(),
+                            prop_id: prop.id.clone(),
+                            lean_invariant: inv.clone(),
+                        },
+                    );
+                    changed = true;
+                }
+            }
+        }
+
+        changed
+    }
+
+    /// Return the known-true and known-false property bitmasks for `sid` from the current SAT state.
+    /// Uses fast unit propagation first, avoiding 300+ SAT calls during candidate filtering!
+    pub fn forced_bitmasks(&mut self, sid: usize, kb: &KbIndex) -> Option<(Vec<u64>, Vec<u64>)> {
+        let mut pos = vec![0u64; kb.prop_words];
+        let mut neg = vec![0u64; kb.prop_words];
+        let base = self.spaces[sid].sat_base;
+        let up = self.sat.unit_propagate_under(&self.selectors).ok()?;
+        for (v, val) in up {
+            if v >= base && v < base + self.num_props {
+                let pi = v - base;
+                if val {
+                    pos[pi / 64] |= 1u64 << (pi % 64);
+                } else {
+                    neg[pi / 64] |= 1u64 << (pi % 64);
+                }
+            }
+        }
+        Some((pos, neg))
+    }
+}

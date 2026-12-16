@@ -1,0 +1,2636 @@
+//! Structured Proof DAG with dual English and kernel-compilable Lean 4 renderers.
+//!
+//! Every leaf references a verified KB declaration (space fact, family value,
+//! implication, transfer theorem, cardinal computation/rule/bridge, or relational lemma).
+//! Emitted Lean proofs are direct, readable compositions of library declarations.
+
+use crate::ast::{
+    Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, Quantifier, Sort, SpaceExpr,
+};
+use crate::cardinal::CardReason;
+use crate::env::{ClauseLabel, Contradiction, PowerEquivKind};
+use crate::kb::KbIndex;
+use crate::parser::{
+    subst_card_formula, subst_family_const_formula, subst_nat_formula, subst_space_formula,
+};
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeSet, HashMap};
+
+/// A structured proof tree for either `Φ` (Yes) or `¬Φ` (No).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum ProofNode {
+    /// Trivial truth (`True.intro`).
+    Trivial,
+    /// Universal introduction (`intro x`).
+    ForallIntro {
+        var: String,
+        sort: Sort,
+        body: Box<ProofNode>,
+    },
+    /// Existential space witness (`refine ⟨T, inferInstance, ?_⟩`).
+    ExistsSpace {
+        var: String,
+        witness: SpaceExpr,
+        body: Box<ProofNode>,
+    },
+    /// Existential cardinal/ordinal witness.
+    ExistsCard {
+        var: String,
+        witness: CardExpr,
+        body: Box<ProofNode>,
+    },
+    /// Existential natural-number witness.
+    ExistsNat {
+        var: String,
+        witness: NatExpr,
+        body: Box<ProofNode>,
+    },
+    /// Existential constant-family witness `ℕ → member` (product = `countable-power(member)`).
+    ExistsConstFamily {
+        var: String,
+        member: SpaceExpr,
+        prod: SpaceExpr,
+        body: Box<ProofNode>,
+    },
+    /// Direct arbitrary-product preservation proof (e.g. Tychonoff's theorem `Pi.compactSpace`).
+    FamilyProductPreservation {
+        family: String,
+        prop_id: String,
+        english: String,
+        lean_tactic: String,
+        imports: Vec<String>,
+    },
+    /// Conjunction introduction (`⟨left, right⟩`).
+    AndIntro { items: Vec<ProofNode> },
+    /// Disjunction introduction (`Or.inl` / `Or.inr`).
+    OrIntro {
+        branch: usize,
+        total: usize,
+        inner: Box<ProofNode>,
+    },
+    /// Guarded disjunction / implication introduction (`intro h_guard; <inner>`):
+    /// assumes the negation of all other branches into the context before proving `branch`.
+    OrGuarded {
+        branch: usize,
+        total: usize,
+        inner: Box<ProofNode>,
+    },
+    /// Establish local intermediate lemmas (registering typeclass instances via `let :=`) before `body`.
+    WithLemmas {
+        lemmas: Vec<LocalLemma>,
+        body: Box<ProofNode>,
+    },
+    /// Direct atomic justification (verified space fact, relation witness, cardinal fact, family membership).
+    DirectAtom {
+        atom: String,
+        english: String,
+        lean_term: String,
+        imports: Vec<String>,
+        cited_theorems: Vec<String>,
+        cited_spaces: Vec<String>,
+    },
+    /// Proof by contradiction from a minimal DPLL(T) UNSAT core (SAT + cardinals + relational transfers).
+    ByContradiction {
+        goal_desc: String,
+        steps: Vec<ProofStep>,
+        has_cardinal: bool,
+        cited_theorems: Vec<String>,
+        cited_spaces: Vec<String>,
+        imports: Vec<String>,
+    },
+}
+
+/// Local intermediate lemma proven before the main body (e.g. synthesizing typeclasses from a guard).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LocalLemma {
+    pub formula: Formula,
+    pub is_class: bool,
+    pub proof: ProofNode,
+}
+
+/// One elementary step inside a `ByContradiction` derivation.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ProofStep {
+    pub english: String,
+    /// Complete Lean 4 tactic lines establishing a local `have` fact for `tauto`/`order`.
+    pub lean_lines: Vec<String>,
+    pub theorem_id: Option<String>,
+    pub space_id: Option<String>,
+}
+
+/// Rendered output bundle for a proof.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RenderedProof {
+    pub english: String,
+    pub lean: String,
+    pub cited_theorems: Vec<String>,
+    pub cited_spaces: Vec<String>,
+    pub witness_assignments: Vec<(String, String)>,
+}
+
+fn prop_lean_at(kb: &KbIndex, prop_id: &str, space_lean: &str, positive: bool) -> String {
+    let base = kb
+        .prop_idx
+        .get(prop_id)
+        .and_then(|&pi| kb.kb.properties[pi].lean.as_ref())
+        .map(|tmpl| subst_x_lean(tmpl, space_lean))
+        .unwrap_or_else(|| format!("{prop_id} ({space_lean})"));
+    if positive {
+        base
+    } else {
+        format!("¬({base})")
+    }
+}
+
+fn cond_lean_at(kb: &KbIndex, cond_id: &str, space_lean: &str) -> String {
+    kb.cond_idx
+        .get(cond_id)
+        .map(|&ci| subst_x_lean(&kb.kb.conditions[ci].lean, space_lean))
+        .unwrap_or_else(|| format!("{cond_id} ({space_lean})"))
+}
+
+fn is_prop_class(kb: &KbIndex, prop_id: &str, positive: bool) -> bool {
+    positive
+        && kb
+            .prop_idx
+            .get(prop_id)
+            .is_some_and(|&pi| kb.kb.properties[pi].is_class)
+}
+
+fn is_cond_class(kb: &KbIndex, cond_id: &str) -> bool {
+    kb.cond_idx
+        .get(cond_id)
+        .is_some_and(|&ci| kb.kb.conditions[ci].is_class)
+}
+
+/// Emit Lean lines defining `_e : ({p_lean}) ≃ₜ ({e_lean})` for concrete power identities
+/// (`X^0 ≃ₜ Unit`, `X^1 ≃ₜ X`, `X^2 ≃ₜ X × X`, `X^aleph_0 ≃ₜ (ℕ → X)`).
+pub(crate) fn power_equiv_lean_lines(
+    kind: PowerEquivKind,
+    p_lean: &str,
+    e_lean: &str,
+    power_expr: &SpaceExpr,
+    kb: &KbIndex,
+) -> Vec<String> {
+    let b_lean = match power_expr {
+        SpaceExpr::Power { base, .. } => render_space_lean(base, kb),
+        _ => e_lean.to_string(),
+    };
+    let exp_lean = match power_expr {
+        SpaceExpr::Power { exp, .. } => render_card_lean(exp, kb),
+        _ => "0".to_string(),
+    };
+    match kind {
+        PowerEquivKind::ZeroToUnit => vec![
+            format!(
+                "haveI : IsEmpty (Cardinal.out ({exp_lean})) := Cardinal.mk_eq_zero_iff.mp (by rw [Cardinal.mk_out])"
+            ),
+            format!("let _e : ({p_lean}) ≃ₜ ({e_lean}) := Homeomorph.homeomorphOfUnique ({p_lean}) ({e_lean})"),
+        ],
+        PowerEquivKind::OneToBase => vec![
+            format!(
+                "have _ei : Cardinal.out ({exp_lean}) ≃ Unit := (Cardinal.eq.mp (by simp [Cardinal.mk_out])).some"
+            ),
+            format!(
+                "let _e : ({p_lean}) ≃ₜ ({e_lean}) := (Homeomorph.piCongrLeft (Y := fun _ => ({b_lean})) _ei).trans (Homeomorph.funUnique Unit ({b_lean}))"
+            ),
+        ],
+        PowerEquivKind::TwoToProd => vec![
+            format!(
+                "have _ei : Cardinal.out ({exp_lean}) ≃ Fin 2 := (Cardinal.eq.mp (by simp [Cardinal.mk_out])).some"
+            ),
+            format!(
+                "let _e : ({p_lean}) ≃ₜ ({e_lean}) := (Homeomorph.piCongrLeft (Y := fun _ => ({b_lean})) _ei).trans (Homeomorph.piFinTwo (fun _ => ({b_lean})))"
+            ),
+        ],
+        PowerEquivKind::Aleph0ToCountablePower => vec![
+            format!(
+                "have _ei : Cardinal.out ({exp_lean}) ≃ ℕ := (Cardinal.eq.mp (by simp [Cardinal.mk_out])).some"
+            ),
+            format!(
+                "let _e : ({p_lean}) ≃ₜ ({e_lean}) := Homeomorph.piCongrLeft (Y := fun _ => ({b_lean})) _ei"
+            ),
+        ],
+    }
+}
+
+fn concrete_card_ne_zero_lean(exp: &CardExpr) -> Option<String> {
+    match exp {
+        CardExpr::Nat { value } if *value >= 1 => Some("by norm_num".to_string()),
+        CardExpr::Const { id } if id == "one" => Some("one_ne_zero".to_string()),
+        CardExpr::Const { id } if id == "aleph0" => Some("Cardinal.aleph0_ne_zero".to_string()),
+        CardExpr::Const { id } if matches!(id.as_str(), "aleph1" | "aleph2" | "alephOmega") => {
+            Some("ne_of_gt (Cardinal.aleph_pos _)".to_string())
+        }
+        CardExpr::Const { id } if id == "c" => Some("ne_of_gt Cardinal.continuum_pos".to_string()),
+        _ => None,
+    }
+}
+
+/// Build a `ProofNode::ByContradiction` from a DPLL(T) `Contradiction`.
+pub fn proof_from_contradiction(
+    goal_desc: String,
+    c: &Contradiction,
+    kb: &KbIndex,
+) -> ProofNode {
+    let mut steps = Vec::new();
+    let mut cited_theorems = BTreeSet::new();
+    let mut cited_spaces = BTreeSet::new();
+    let mut imports = BTreeSet::new();
+    let mut step_counter = 0usize;
+
+    let tr_by_id: HashMap<&str, usize> = kb
+        .kb
+        .transfers
+        .iter()
+        .enumerate()
+        .map(|(i, t)| (t.id.as_str(), i))
+        .collect();
+
+    for label in &c.labels {
+        match label {
+            ClauseLabel::Implication { space, imp_idx } => {
+                let th = &kb.kb.implications[*imp_idx];
+                let theorem_id = &th.id;
+                let name = &th.name;
+                let fallback_expr = SpaceExpr::Var {
+                    name: format!("X{space}"),
+                };
+                let space_expr = c.space_exprs.get(*space).unwrap_or(&fallback_expr);
+                cited_theorems.insert(theorem_id.clone());
+                let sp_lean = render_space_lean(space_expr, kb);
+                collect_space_imports(space_expr, kb, &mut imports);
+
+                let mut lean_lines = Vec::new();
+                {
+                    for m in &th.lean_modules {
+                        imports.insert(m.clone());
+                    }
+                    for (p, _) in &th.hypotheses {
+                        if let Some(&pi) = kb.prop_idx.get(p) {
+                            imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                        }
+                    }
+                    if let Some((cp, _)) = &th.conclusion {
+                        if let Some(&pi) = kb.prop_idx.get(cp) {
+                            imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                        }
+                    }
+                    for cid in &th.conditions {
+                        if let Some(&ci) = kb.cond_idx.get(cid) {
+                            imports.extend(kb.kb.conditions[ci].lean_modules.iter().cloned());
+                        }
+                    }
+
+                    let mut arrow_parts = Vec::new();
+                    let mut intro_names = Vec::new();
+                    let mut let_insts = Vec::new();
+
+                    for (i, ax) in th.axioms.iter().enumerate() {
+                        let an = format!("a{}", i + 1);
+                        arrow_parts.push(format!("({})", render_axiom_lit_lean(ax, kb)));
+                        intro_names.push(an);
+                    }
+                    for (i, (p, pos)) in th.hypotheses.iter().enumerate() {
+                        let hn = format!("h{}", i + 1);
+                        arrow_parts.push(format!("({})", prop_lean_at(kb, p, "X", *pos)));
+                        intro_names.push(hn.clone());
+                        if is_prop_class(kb, p, *pos) {
+                            let_insts.push(hn);
+                        }
+                    }
+                    for (i, cid) in th.conditions.iter().enumerate() {
+                        let cn = format!("c{}", i + 1);
+                        arrow_parts.push(format!("({})", cond_lean_at(kb, cid, "X")));
+                        intro_names.push(cn.clone());
+                        if is_cond_class(kb, cid) {
+                            let_insts.push(cn);
+                        }
+                    }
+                    let concl_x = match &th.conclusion {
+                        Some((cp, cpos)) => prop_lean_at(kb, cp, "X", *cpos),
+                        None => "False".to_string(),
+                    };
+                    arrow_parts.push(format!("({concl_x})"));
+
+                    let expr = th
+                        .lean_expr
+                        .as_deref()
+                        .or(th.lean.as_deref())
+                        .unwrap_or("inferInstance");
+                    let expr = if expr == "instance" { "inferInstance" } else { expr };
+
+                    let k = step_counter;
+                    step_counter += 1;
+                    lean_lines.push(format!(
+                        "have _imp_gen{k} : ∀ (X : Type _) [TopologicalSpace X], {} := by",
+                        arrow_parts.join(" → ")
+                    ));
+                    lean_lines.push(format!("  intro X _ {}", intro_names.join(" ")));
+                    for li in &let_insts {
+                        lean_lines.push(format!("  let := {li}"));
+                    }
+                    lean_lines.push(format!("  exact ({expr} : {concl_x})"));
+                    lean_lines.push(format!("have _imp{k} := @_imp_gen{k} ({sp_lean}) inferInstance"));
+                    lean_lines.push(format!("clear _imp_gen{k}"));
+                }
+
+                steps.push(ProofStep {
+                    english: format!("By theorem \"{name}\" (`{theorem_id}`)."),
+                    lean_lines,
+                    theorem_id: Some(theorem_id.clone()),
+                    space_id: None,
+                });
+            }
+            ClauseLabel::Transfer {
+                result_expr,
+                arg_exprs,
+                theorem_id,
+                name,
+                operator,
+                ..
+            } => {
+                cited_theorems.insert(theorem_id.clone());
+                collect_space_imports(result_expr, kb, &mut imports);
+                for ae in arg_exprs {
+                    collect_space_imports(ae, kb, &mut imports);
+                }
+                let mut lean_lines = Vec::new();
+                let mut is_hypothetical = false;
+                if let Some(&ti) = tr_by_id.get(theorem_id.as_str()) {
+                    let th = &kb.kb.transfers[ti];
+                    is_hypothetical = th.hypothetical;
+                    for m in &th.lean_modules {
+                        imports.insert(m.clone());
+                    }
+                    if is_hypothetical {
+                        lean_lines.push(format!(
+                            "-- HYPOTHETICAL transfer law `{theorem_id}` (not formalised in Lean)"
+                        ));
+                    } else if let Some(&oi) = kb.op_idx.get(operator) {
+                        let op = &kb.kb.operators[oi];
+                        imports.extend(op.lean_modules.iter().cloned());
+                        if let Some(ref op_tmpl) = op.lean {
+                            let arg_names: Vec<String> =
+                                (1..=op.arity).map(|i| format!("X{i}")).collect();
+                            let mut res_tmpl = op_tmpl.clone();
+                            for (i, an) in arg_names.iter().enumerate() {
+                                res_tmpl = res_tmpl.replace(&format!("{{arg{}}}", i + 1), an);
+                            }
+                            let binders: Vec<String> = arg_names
+                                .iter()
+                                .map(|a| format!("({a} : Type _) [TopologicalSpace {a}]"))
+                                .collect();
+                            let mut cond_parts = Vec::new();
+                            let mut cond_names = Vec::new();
+                            let mut cond_insts = Vec::new();
+                            for (i, (role, cid)) in th.conditions.iter().enumerate() {
+                                let target_v = if role == "result" {
+                                    res_tmpl.as_str()
+                                } else if let Some(rest) = role.strip_prefix("arg") {
+                                    let idx = rest.parse::<usize>().unwrap_or(1).saturating_sub(1);
+                                    arg_names.get(idx).map(|s| s.as_str()).unwrap_or("X1")
+                                } else {
+                                    "X1"
+                                };
+                                let cn = format!("c{}", i + 1);
+                                cond_parts.push(format!("({})", cond_lean_at(kb, cid, target_v)));
+                                cond_names.push(cn.clone());
+                                if is_cond_class(kb, cid) {
+                                    cond_insts.push(cn);
+                                }
+                            }
+                            let mut ax_parts = Vec::new();
+                            let mut ax_names = Vec::new();
+                            for (i, ax) in th.axioms.iter().enumerate() {
+                                ax_parts.push(format!("({})", render_axiom_lit_lean(ax, kb)));
+                                ax_names.push(format!("a{}", i + 1));
+                            }
+                            let proof_expr = th
+                                .lean_expr
+                                .as_deref()
+                                .or(th.lean.as_deref())
+                                .unwrap_or("inferInstance");
+                            let proof_expr = if proof_expr == "instance" {
+                                "inferInstance"
+                            } else {
+                                proof_expr
+                            };
+
+                            let body_prop = match th.rule.as_deref() {
+                                Some("iff-all") => {
+                                    let p = th.rule_property.as_deref().unwrap_or("");
+                                    let rhs = arg_names
+                                        .iter()
+                                        .map(|a| format!("({})", prop_lean_at(kb, p, a, true)))
+                                        .collect::<Vec<_>>()
+                                        .join(" ∧ ");
+                                    format!("({}) ↔ ({rhs})", prop_lean_at(kb, p, &res_tmpl, true))
+                                }
+                                Some("all-implies") => {
+                                    let p = th.rule_property.as_deref().unwrap_or("");
+                                    let lhs = arg_names
+                                        .iter()
+                                        .map(|a| format!("({})", prop_lean_at(kb, p, a, true)))
+                                        .collect::<Vec<_>>()
+                                        .join(" → ");
+                                    format!("{lhs} → ({})", prop_lean_at(kb, p, &res_tmpl, true))
+                                }
+                                _ => {
+                                    let mut parts = Vec::new();
+                                    for cl in &th.clauses {
+                                        let mut negs = Vec::new();
+                                        let mut poss = Vec::new();
+                                        for lit in &cl.literals {
+                                            let tv = if lit.role == "result" {
+                                                res_tmpl.as_str()
+                                            } else if let Some(rest) = lit.role.strip_prefix("arg") {
+                                                let idx = rest.parse::<usize>().unwrap_or(1).saturating_sub(1);
+                                                arg_names.get(idx).map(|s| s.as_str()).unwrap_or("X1")
+                                            } else {
+                                                "X1"
+                                            };
+                                            if lit.positive {
+                                                poss.push(format!("({})", prop_lean_at(kb, &lit.property, tv, true)));
+                                            } else {
+                                                negs.push(format!("({})", prop_lean_at(kb, &lit.property, tv, true)));
+                                            }
+                                        }
+                                        let concl = if poss.is_empty() {
+                                            "False".to_string()
+                                        } else {
+                                            poss.join(" ∨ ")
+                                        };
+                                        negs.push(concl);
+                                        parts.push(format!("({})", negs.join(" → ")));
+                                    }
+                                    parts.join(" ∧ ")
+                                }
+                            };
+
+                            let mut prefix_parts = ax_parts;
+                            prefix_parts.extend(cond_parts);
+                            let full_ty = if prefix_parts.is_empty() {
+                                body_prop.clone()
+                            } else {
+                                format!("{} → ({body_prop})", prefix_parts.join(" → "))
+                            };
+                            let k = step_counter;
+                            step_counter += 1;
+                            let mut intros: Vec<String> = Vec::new();
+                            for a in &arg_names {
+                                intros.push(a.clone());
+                                intros.push("_".to_string());
+                            }
+                            intros.extend(ax_names.iter().cloned());
+                            intros.extend(cond_names.iter().cloned());
+                            lean_lines.push(format!(
+                                "have _tr_gen{k} : ∀ {}, {} := by",
+                                binders.join(" "),
+                                full_ty
+                            ));
+                            lean_lines.push(format!("  intro {}", intros.join(" ")));
+                            for ci in &cond_insts {
+                                lean_lines.push(format!("  let := {ci}"));
+                            }
+                            if th.rule.as_deref() == Some("all-implies") {
+                                let p = th.rule_property.as_deref().unwrap_or("");
+                                let hnames: Vec<String> =
+                                    (1..=op.arity).map(|i| format!("h{i}")).collect();
+                                lean_lines.push(format!("  intro {}", hnames.join(" ")));
+                                if is_prop_class(kb, p, true) {
+                                    for hn in &hnames {
+                                        lean_lines.push(format!("  let := {hn}"));
+                                    }
+                                }
+                            }
+                            lean_lines.push(format!("  exact {proof_expr}"));
+                            let mut app = format!("@_tr_gen{k}");
+                            for ae in arg_exprs {
+                                app.push_str(&format!(" ({}) inferInstance", render_space_lean(ae, kb)));
+                            }
+                            lean_lines.push(format!("have _tr{k} := {app}"));
+                            lean_lines.push(format!("clear _tr_gen{k}"));
+
+                            // If forward_lean_expr exists (for `iff-all` with side conditions), also emit unconditional forward direction!
+                            if let (Some("iff-all"), Some(fwd)) =
+                                (th.rule.as_deref(), th.forward_lean_expr.as_deref())
+                            {
+                                let p = th.rule_property.as_deref().unwrap_or("");
+                                let lhs = arg_names
+                                    .iter()
+                                    .map(|a| format!("({})", prop_lean_at(kb, p, a, true)))
+                                    .collect::<Vec<_>>()
+                                    .join(" → ");
+                                let fty = format!("{lhs} → ({})", prop_lean_at(kb, p, &res_tmpl, true));
+                                let hnames: Vec<String> =
+                                    (1..=op.arity).map(|i| format!("h{i}")).collect();
+                                lean_lines.push(format!(
+                                    "have _tr_fwd_gen{k} : ∀ {}, {} := by",
+                                    binders.join(" "),
+                                    fty
+                                ));
+                                let mut fintros = Vec::new();
+                                for a in &arg_names {
+                                    fintros.push(a.clone());
+                                    fintros.push("_".to_string());
+                                }
+                                fintros.extend(hnames.iter().cloned());
+                                lean_lines.push(format!("  intro {}", fintros.join(" ")));
+                                if is_prop_class(kb, p, true) {
+                                    for hn in &hnames {
+                                        lean_lines.push(format!("  let := {hn}"));
+                                    }
+                                }
+                                lean_lines.push(format!("  exact {fwd}"));
+                                let mut fapp = format!("@_tr_fwd_gen{k}");
+                                for ae in arg_exprs {
+                                    fapp.push_str(&format!(" ({}) inferInstance", render_space_lean(ae, kb)));
+                                }
+                                lean_lines.push(format!("have _tr_fwd{k} := {fapp}"));
+                                lean_lines.push(format!("clear _tr_fwd_gen{k}"));
+                            }
+                        }
+                    }
+                }
+                steps.push(ProofStep {
+                    english: if is_hypothetical {
+                        format!(
+                            "[HYPOTHETICAL] By temporary `{operator}` transfer law \"{name}\" (`{theorem_id}`)."
+                        )
+                    } else {
+                        format!("By `{operator}` transfer theorem \"{name}\" (`{theorem_id}`).")
+                    },
+                    lean_lines,
+                    theorem_id: Some(theorem_id.clone()),
+                    space_id: None,
+                });
+            }
+            ClauseLabel::SpaceFact {
+                space_expr,
+                space_id,
+                prop_id,
+                value,
+                lean,
+                ..
+            } => {
+                cited_spaces.insert(space_id.clone());
+                collect_space_imports(space_expr, kb, &mut imports);
+                if let Some(&pi) = kb.prop_idx.get(prop_id) {
+                    imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                }
+                if let Some(&si) = kb.space_idx.get(space_id) {
+                    let sp = &kb.kb.spaces[si];
+                    imports.extend(sp.lean_modules.iter().cloned());
+                    if let Some(ref m) = sp.lean_module {
+                        imports.insert(m.clone());
+                    }
+                }
+                let sp_lean = render_space_lean(space_expr, kb);
+                let pred = property_phrase(kb, prop_id, *value);
+                let sp_name = space_subject(kb, space_id);
+                let expr = lean.as_deref().unwrap_or("inferInstance");
+                let expr = if expr == "instance" { "inferInstance" } else { expr };
+                let k = step_counter;
+                step_counter += 1;
+                let lean_lines = vec![format!(
+                    "have _fact{k} : {} := {expr}",
+                    prop_lean_at(kb, prop_id, &sp_lean, *value)
+                )];
+                steps.push(ProofStep {
+                    english: format!("{sp_name} {pred}."),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: Some(space_id.clone()),
+                });
+            }
+            ClauseLabel::SpaceCondition {
+                space_expr,
+                space_id,
+                cond_id,
+                lean,
+                ..
+            } => {
+                cited_spaces.insert(space_id.clone());
+                collect_space_imports(space_expr, kb, &mut imports);
+                if let Some(&ci) = kb.cond_idx.get(cond_id) {
+                    imports.extend(kb.kb.conditions[ci].lean_modules.iter().cloned());
+                }
+                let sp_lean = render_space_lean(space_expr, kb);
+                let expr = lean.as_deref().unwrap_or("inferInstance");
+                let expr = if expr == "instance" { "inferInstance" } else { expr };
+                let k = step_counter;
+                step_counter += 1;
+                steps.push(ProofStep {
+                    english: format!(
+                        "{} satisfies side condition `{cond_id}`.",
+                        space_subject(kb, space_id)
+                    ),
+                    lean_lines: vec![format!(
+                        "have _cond{k} : {} := {expr}",
+                        cond_lean_at(kb, cond_id, &sp_lean)
+                    )],
+                    theorem_id: None,
+                    space_id: Some(space_id.clone()),
+                });
+            }
+            ClauseLabel::ConditionImpliedBy {
+                space_expr,
+                cond_id,
+                prop_id,
+                positive,
+                ..
+            } => {
+                collect_space_imports(space_expr, kb, &mut imports);
+                if let Some(&ci) = kb.cond_idx.get(cond_id) {
+                    let cond = &kb.kb.conditions[ci];
+                    imports.extend(cond.lean_modules.iter().cloned());
+                    let sp_lean = render_space_lean(space_expr, kb);
+                    let k = step_counter;
+                    step_counter += 1;
+                    let mut lean_lines = Vec::new();
+                    if let Some(ref pterm) = cond.implied_by_proof {
+                        lean_lines.push(format!(
+                            "have _cimp{k} : ({}) → ({}) := by",
+                            prop_lean_at(kb, prop_id, &sp_lean, *positive),
+                            cond_lean_at(kb, cond_id, &sp_lean)
+                        ));
+                        lean_lines.push("  intro h1".to_string());
+                        if is_prop_class(kb, prop_id, *positive) {
+                            lean_lines.push("  let := h1".to_string());
+                        }
+                        lean_lines.push(format!("  exact ({pterm})"));
+                    }
+                    steps.push(ProofStep {
+                        english: format!(
+                            "Property `{}{prop_id}` implies side condition `{cond_id}`.",
+                            if *positive { "" } else { "~" }
+                        ),
+                        lean_lines,
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+            }
+            ClauseLabel::FamilyValue {
+                space_expr,
+                family_id,
+                prop_id,
+                value,
+                lean,
+                ..
+            } => {
+                let sp_lean = render_space_lean(space_expr, kb);
+                let pred = property_phrase(kb, prop_id, *value);
+                let expr = lean.as_deref().unwrap_or("inferInstance");
+                let expr = if expr == "instance" { "inferInstance" } else { expr };
+                let k = step_counter;
+                step_counter += 1;
+                steps.push(ProofStep {
+                    english: format!("Every space in family `{family_id}` {pred}."),
+                    lean_lines: vec![format!(
+                        "have _fam{k} : {} := {expr}",
+                        prop_lean_at(kb, prop_id, &sp_lean, *value)
+                    )],
+                    theorem_id: None,
+                    space_id: None,
+                });
+            }
+            ClauseLabel::RelationalTransfer {
+                source_expr,
+                target_expr,
+                relation,
+                edge_embed_quals,
+                edge_map_quals,
+                req_embed_quals,
+                transfer_id,
+                premise_prop,
+                conclusion_prop,
+                lean_term,
+                lean_module,
+                ..
+            } => {
+                if !lean_module.is_empty() {
+                    imports.insert(lean_module.clone());
+                }
+                collect_space_imports(source_expr, kb, &mut imports);
+                collect_space_imports(target_expr, kb, &mut imports);
+                if let Some(&pi) = kb.prop_idx.get(premise_prop) {
+                    imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                }
+                if let Some(&pi) = kb.prop_idx.get(conclusion_prop) {
+                    imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                }
+
+                let s_lean = render_space_lean(source_expr, kb);
+                let t_lean = render_space_lean(target_expr, kb);
+                let k = step_counter;
+                step_counter += 1;
+                let mut lean_lines = Vec::new();
+                if relation == "embeds" {
+                    let edge_pred = embed_quals_lean(*edge_embed_quals);
+                    lean_lines.push(format!(
+                        "have _rel{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → ({}) → ({}) := by",
+                        prop_lean_at(kb, premise_prop, &t_lean, true),
+                        prop_lean_at(kb, conclusion_prop, &s_lean, true)
+                    ));
+                    match (edge_embed_quals.closed, edge_embed_quals.open, edge_embed_quals.dense) {
+                        (true, true, false) => {
+                            lean_lines.push("  rintro ⟨f, hf_c, hf_o⟩ hp".to_string());
+                            if req_embed_quals.closed {
+                                lean_lines.push("  have hf := hf_c".to_string());
+                            } else if req_embed_quals.open {
+                                lean_lines.push("  have hf := hf_o".to_string());
+                            } else {
+                                lean_lines.push("  have hf := hf_c.isEmbedding".to_string());
+                            }
+                        }
+                        (true, true, true) => {
+                            lean_lines.push("  rintro ⟨f, hf_c, hf_o, _⟩ hp".to_string());
+                            if req_embed_quals.closed {
+                                lean_lines.push("  have hf := hf_c".to_string());
+                            } else if req_embed_quals.open {
+                                lean_lines.push("  have hf := hf_o".to_string());
+                            } else {
+                                lean_lines.push("  have hf := hf_c.isEmbedding".to_string());
+                            }
+                        }
+                        (false, true, true) => {
+                            lean_lines.push("  rintro ⟨f, hf_o, _⟩ hp".to_string());
+                            if req_embed_quals.open {
+                                lean_lines.push("  have hf := hf_o".to_string());
+                            } else {
+                                lean_lines.push("  have hf := hf_o.isEmbedding".to_string());
+                            }
+                        }
+                        (true, false, true) => {
+                            lean_lines.push("  rintro ⟨f, hf_c, _⟩ hp".to_string());
+                            if req_embed_quals.closed {
+                                lean_lines.push("  have hf := hf_c".to_string());
+                            } else {
+                                lean_lines.push("  have hf := hf_c.isEmbedding".to_string());
+                            }
+                        }
+                        (false, false, true) => {
+                            lean_lines.push("  rintro ⟨f, hf, _⟩ hp".to_string());
+                        }
+                        _ => {
+                            lean_lines.push("  rintro ⟨f, hf⟩ hp".to_string());
+                            if (edge_embed_quals.closed || edge_embed_quals.open)
+                                && req_embed_quals.is_bare()
+                            {
+                                lean_lines.push("  have hf := hf.isEmbedding".to_string());
+                            }
+                        }
+                    }
+                    if is_prop_class(kb, premise_prop, true) {
+                        lean_lines.push("  let := hp".to_string());
+                    }
+                    lean_lines.push(format!("  exact {lean_term}"));
+                } else {
+                    let edge_pred = map_quals_lean(*edge_map_quals);
+                    lean_lines.push(format!(
+                        "have _rel{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → ({}) → ({}) := by",
+                        prop_lean_at(kb, premise_prop, &s_lean, true),
+                        prop_lean_at(kb, conclusion_prop, &t_lean, true)
+                    ));
+                    let mq = edge_map_quals.close();
+                    if mq.open && !mq.closed && !mq.perfect {
+                        lean_lines.push("  rintro ⟨f, hf, hopen, hsurj⟩ hp".to_string());
+                    } else if mq.closed && !mq.open && !mq.perfect {
+                        lean_lines.push("  rintro ⟨f, hf, hclosed, hsurj⟩ hp".to_string());
+                    } else if mq.perfect {
+                        lean_lines.push("  rintro ⟨f, hf, hclosed, hsurj, _⟩ hp".to_string());
+                    } else if mq.quotient && !mq.open && !mq.closed {
+                        lean_lines.push("  rintro ⟨f, hq⟩ hp".to_string());
+                        lean_lines.push("  have hf := hq.continuous".to_string());
+                        lean_lines.push("  have hsurj := hq.surjective".to_string());
+                    } else {
+                        lean_lines.push("  rintro ⟨f, hf, hsurj⟩ hp".to_string());
+                    }
+                    if is_prop_class(kb, premise_prop, true) {
+                        lean_lines.push("  let := hp".to_string());
+                    }
+                    lean_lines.push(format!("  exact {lean_term}"));
+                }
+                steps.push(ProofStep {
+                    english: format!(
+                        "By relational transfer `{transfer_id}` (`{premise_prop}` transfers to `{conclusion_prop}`)."
+                    ),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                });
+            }
+            ClauseLabel::HomeoInvariance {
+                left_expr,
+                right_expr,
+                prop_id,
+                lean_invariant,
+                ..
+            } => {
+                collect_space_imports(left_expr, kb, &mut imports);
+                collect_space_imports(right_expr, kb, &mut imports);
+                if let Some(&pi) = kb.prop_idx.get(prop_id) {
+                    imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                }
+                let l_lean = render_space_lean(left_expr, kb);
+                let r_lean = render_space_lean(right_expr, kb);
+                let k = step_counter;
+                step_counter += 1;
+                let lean_lines = vec![
+                    format!(
+                        "have _inv{k} : Nonempty (({l_lean}) ≃ₜ ({r_lean})) → ({}) → ({}) := by",
+                        prop_lean_at(kb, prop_id, &l_lean, true),
+                        prop_lean_at(kb, prop_id, &r_lean, true)
+                    ),
+                    format!("  rintro ⟨e⟩ hp; exact ({lean_invariant} e).mp hp"),
+                    format!(
+                        "have _inv_symm{k} : Nonempty (({r_lean}) ≃ₜ ({l_lean})) → ({}) → ({}) := by",
+                        prop_lean_at(kb, prop_id, &l_lean, true),
+                        prop_lean_at(kb, prop_id, &r_lean, true)
+                    ),
+                    format!("  rintro ⟨e⟩ hp; exact ({lean_invariant} e.symm).mp hp"),
+                ];
+                steps.push(ProofStep {
+                    english: format!("Property `{prop_id}` is invariant under homeomorphism."),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                });
+            }
+            ClauseLabel::PowerPreservation {
+                base_expr,
+                power_expr,
+                prop_id,
+                lean_tactic,
+                english: eng,
+            } => {
+                collect_space_imports(base_expr, kb, &mut imports);
+                collect_space_imports(power_expr, kb, &mut imports);
+                if let Some(&pi) = kb.prop_idx.get(prop_id) {
+                    imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                }
+                let b_lean = render_space_lean(base_expr, kb);
+                let p_lean = render_space_lean(power_expr, kb);
+                let k = step_counter;
+                step_counter += 1;
+                let mut lean_lines = vec![format!(
+                    "have _pp{k} : ({}) → ({}) := by",
+                    prop_lean_at(kb, prop_id, &b_lean, true),
+                    prop_lean_at(kb, prop_id, &p_lean, true)
+                )];
+                lean_lines.push("  intro hp".to_string());
+                if is_prop_class(kb, prop_id, true) {
+                    lean_lines.push("  let := hp".to_string());
+                }
+                lean_lines.push(format!("  {lean_tactic}"));
+                steps.push(ProofStep {
+                    english: format!("{eng}."),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                });
+            }
+            ClauseLabel::PowerStructuralEquiv {
+                power_expr,
+                equiv_expr,
+                prop_id,
+                forward,
+                lean_invariant,
+                equiv_kind,
+            } => {
+                collect_space_imports(power_expr, kb, &mut imports);
+                collect_space_imports(equiv_expr, kb, &mut imports);
+                if let Some(&pi) = kb.prop_idx.get(prop_id) {
+                    imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                }
+                let p_lean = render_space_lean(power_expr, kb);
+                let e_lean = render_space_lean(equiv_expr, kb);
+                let (src_lean, dst_lean, dir_fn) = if *forward {
+                    (&p_lean, &e_lean, "mp")
+                } else {
+                    (&e_lean, &p_lean, "mpr")
+                };
+                let k = step_counter;
+                step_counter += 1;
+                let mut lean_lines = vec![format!(
+                    "have _peq{k} : ({}) → ({}) := by",
+                    prop_lean_at(kb, prop_id, src_lean, true),
+                    prop_lean_at(kb, prop_id, dst_lean, true)
+                )];
+                lean_lines.push("  intro hp".to_string());
+                for line in power_equiv_lean_lines(*equiv_kind, &p_lean, &e_lean, power_expr, kb) {
+                    lean_lines.push(format!("  {line}"));
+                }
+                lean_lines.push(format!("  exact ({lean_invariant} _e).{dir_fn} hp"));
+                let eng = match equiv_kind {
+                    PowerEquivKind::ZeroToUnit => format!(
+                        "{} is homeomorphic to the one-point space, preserving `{prop_id}`.",
+                        render_space_english(power_expr, kb)
+                    ),
+                    PowerEquivKind::OneToBase => format!(
+                        "{} is homeomorphic to {}, preserving `{prop_id}`.",
+                        render_space_english(power_expr, kb),
+                        render_space_english(equiv_expr, kb)
+                    ),
+                    PowerEquivKind::TwoToProd => format!(
+                        "{} is homeomorphic to the binary square {}, preserving `{prop_id}`.",
+                        render_space_english(power_expr, kb),
+                        render_space_english(equiv_expr, kb)
+                    ),
+                    PowerEquivKind::Aleph0ToCountablePower => format!(
+                        "{} is homeomorphic to the countable power {}, preserving `{prop_id}`.",
+                        render_space_english(power_expr, kb),
+                        render_space_english(equiv_expr, kb)
+                    ),
+                };
+                steps.push(ProofStep {
+                    english: eng,
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                });
+            }
+            ClauseLabel::PowerNonzeroReflection {
+                base_expr,
+                power_expr,
+                exp,
+                relation,
+                premise_prop,
+                conclusion_prop,
+                lean_term,
+                lean_module,
+            } => {
+                collect_space_imports(base_expr, kb, &mut imports);
+                collect_space_imports(power_expr, kb, &mut imports);
+                collect_card_imports(exp, kb, &mut imports);
+                if !lean_module.is_empty() {
+                    imports.insert(lean_module.clone());
+                }
+                if let Some(&pi) = kb.prop_idx.get(premise_prop) {
+                    imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                }
+                if let Some(&pi) = kb.prop_idx.get(conclusion_prop) {
+                    imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                }
+                let b_lean = render_space_lean(base_expr, kb);
+                let p_lean = render_space_lean(power_expr, kb);
+                let exp_lean = render_card_lean(exp, kb);
+                let k = step_counter;
+                step_counter += 1;
+                let mut lean_lines = vec![
+                    format!(
+                        "have _pne{k} : ({exp_lean}) ≠ 0 → ({}) → ({}) := by",
+                        prop_lean_at(kb, premise_prop, &p_lean, true),
+                        prop_lean_at(kb, conclusion_prop, &b_lean, true)
+                    ),
+                    "  intro hne hp".to_string(),
+                    format!(
+                        "  have h_nonempty : Nonempty (Cardinal.out ({exp_lean})) := Cardinal.mk_ne_zero_iff.mp (by rwa [Cardinal.mk_out])"
+                    ),
+                    "  obtain ⟨i₀⟩ := h_nonempty".to_string(),
+                ];
+                if is_prop_class(kb, premise_prop, true) {
+                    lean_lines.push("  let := hp".to_string());
+                }
+                if relation == "embeds" {
+                    lean_lines.push(format!(
+                        "  have hf : Topology.IsEmbedding (fun x : ({b_lean}) => fun _ : Cardinal.out ({exp_lean}) => x) := Function.LeftInverse.isEmbedding (f := fun u : ({p_lean}) => u i₀) (fun _ => rfl) (continuous_apply i₀) (continuous_pi fun _ => continuous_id)"
+                    ));
+                    lean_lines.push(format!("  exact {lean_term}"));
+                } else {
+                    lean_lines.push(format!(
+                        "  have hf : Continuous (fun u : ({p_lean}) => u i₀) := continuous_apply i₀"
+                    ));
+                    lean_lines.push(format!(
+                        "  have hopen : IsOpenMap (fun u : ({p_lean}) => u i₀) := isOpenMap_eval i₀"
+                    ));
+                    lean_lines.push(format!(
+                        "  have hsurj : Function.Surjective (fun u : ({p_lean}) => u i₀) := fun x => ⟨fun _ => x, rfl⟩"
+                    ));
+                    lean_lines.push(format!("  exact {lean_term}"));
+                }
+                if let Some(ne_proof) = concrete_card_ne_zero_lean(exp) {
+                    lean_lines.push(format!(
+                        "have _pne_z{k} : ({exp_lean}) ≠ 0 := {ne_proof}"
+                    ));
+                } else {
+                    lean_lines.push(format!(
+                        "have _pne_gt{k} : (0 : Cardinal) < ({exp_lean}) → ({exp_lean}) ≠ 0 := ne_of_gt"
+                    ));
+                    lean_lines.push(format!(
+                        "have _pne_ge{k} : (1 : Cardinal) ≤ ({exp_lean}) → ({exp_lean}) ≠ 0 := fun h => ne_of_gt (lt_of_lt_of_le zero_lt_one h)"
+                    ));
+                    lean_lines.push(format!(
+                        "have _pne_ge_rev{k} : ({exp_lean}) ≥ (1 : Cardinal) → ({exp_lean}) ≠ 0 := fun h => ne_of_gt (lt_of_lt_of_le zero_lt_one h)"
+                    ));
+                }
+                let eng = if relation == "embeds" {
+                    format!(
+                        "Since `{exp}` ≥ 1, {} embeds diagonally into {}, reflecting `{premise_prop}` to `{conclusion_prop}`.",
+                        render_space_english(base_expr, kb),
+                        render_space_english(power_expr, kb)
+                    )
+                } else {
+                    format!(
+                        "Since `{exp}` ≥ 1, coordinate projection maps {} openly and continuously onto {}, transferring `{premise_prop}` to `{conclusion_prop}`.",
+                        render_space_english(power_expr, kb),
+                        render_space_english(base_expr, kb)
+                    )
+                };
+                steps.push(ProofStep {
+                    english: eng,
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                });
+            }
+            ClauseLabel::RelationalReflexivity {
+                space_expr,
+                relation,
+                embed_quals,
+                map_quals,
+            } => {
+                collect_space_imports(space_expr, kb, &mut imports);
+                let sp_lean = render_space_lean(space_expr, kb);
+                let k = step_counter;
+                step_counter += 1;
+                let (english, ty, proof_term) = match relation.as_str() {
+                    "embeds" => (
+                        format!(
+                            "The identity embeds {} into itself.",
+                            render_space_english(space_expr, kb)
+                        ),
+                        format!("∃ f : ({sp_lean}) → ({sp_lean}), {}", embed_quals_lean(*embed_quals)),
+                        embed_refl_lean(*embed_quals).to_string(),
+                    ),
+                    "surjects" => (
+                        format!(
+                            "The identity surjects {} onto itself.",
+                            render_space_english(space_expr, kb)
+                        ),
+                        format!("∃ f : ({sp_lean}) → ({sp_lean}), {}", map_quals_lean(*map_quals)),
+                        surject_refl_lean(*map_quals).to_string(),
+                    ),
+                    _ => (
+                        format!(
+                            "{} is homeomorphic to itself.",
+                            render_space_english(space_expr, kb)
+                        ),
+                        format!("Nonempty (({sp_lean}) ≃ₜ ({sp_lean}))"),
+                        "⟨Homeomorph.refl _⟩".to_string(),
+                    ),
+                };
+                steps.push(ProofStep {
+                    english,
+                    lean_lines: vec![format!("have _refl{k} : {ty} := {proof_term}")],
+                    theorem_id: None,
+                    space_id: None,
+                });
+            }
+            ClauseLabel::CardinalBridge {
+                prop_id,
+                value,
+                lean,
+                ..
+            } => {
+                let pred = property_phrase(kb, prop_id, *value);
+                steps.push(ProofStep {
+                    english: format!("Cardinal bounds imply the space {pred} ({lean})."),
+                    lean_lines: Vec::new(),
+                    theorem_id: None,
+                    space_id: None,
+                });
+            }
+            ClauseLabel::QueryAssumption { desc } => {
+                steps.push(ProofStep {
+                    english: format!("By assumption: `{desc}`."),
+                    lean_lines: Vec::new(),
+                    theorem_id: None,
+                    space_id: None,
+                });
+            }
+            ClauseLabel::NegatedGoal { .. } => {}
+        }
+    }
+
+    let has_cardinal = c.cardinal_conflict.is_some();
+    if let Some(ref cc) = c.cardinal_conflict {
+        imports.insert("Mathlib.Tactic.Order".to_string());
+        imports.insert("TopologyByExample.Cardinals.Basic".to_string());
+        let mut emitted_bridge_facts: BTreeSet<(String, String, bool)> = BTreeSet::new();
+        for reason in &cc.steps {
+            match reason {
+                CardReason::BuiltinOrder { desc, lean } => {
+                    if lean.contains("CardinalCharacteristics") || lean.contains("towerNumber") {
+                        imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
+                    }
+                    let lean_lines = if !lean.contains(" _")
+                        && !lean.starts_with("by ")
+                        && !lean.contains("Ordinal.cof_ord_le")
+                        && !lean.contains("Cardinals.Standard.")
+                    {
+                        let k = step_counter;
+                        step_counter += 1;
+                        vec![format!("have _ord{k} := {lean}")]
+                    } else {
+                        vec![format!("-- {lean}")]
+                    };
+                    steps.push(ProofStep {
+                        english: format!("Cardinal order: {desc}."),
+                        lean_lines,
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+                CardReason::Arithmetic { desc, lean } => {
+                    steps.push(ProofStep {
+                        english: format!("Cardinal order: {desc}."),
+                        lean_lines: vec![format!("-- {lean}")],
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+                CardReason::AxiomOrder { axiom, desc, lean } => {
+                    let mut lean_lines = vec![format!("-- {lean}")];
+                    if axiom == "~ch" {
+                        let k = step_counter;
+                        step_counter += 1;
+                        lean_lines.push(format!("have _ord{k} := Cardinal.aleph_one_le_continuum.{{0}}"));
+                        let k2 = step_counter;
+                        step_counter += 1;
+                        lean_lines.push(format!(
+                            "have _ord{k2} : Cardinal.aleph.{{0}} 1 < Cardinal.aleph.{{0}} 2 := Cardinal.aleph_lt_aleph.mpr (by norm_num)"
+                        ));
+                    }
+                    steps.push(ProofStep {
+                        english: format!("Under active axioms: {desc}."),
+                        lean_lines,
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+                CardReason::SpaceComputation {
+                    space_id,
+                    desc,
+                    lean,
+                } => {
+                    cited_spaces.insert(space_id.clone());
+                    let k = step_counter;
+                    step_counter += 1;
+                    steps.push(ProofStep {
+                        english: format!("For {}: {desc}.", space_subject(kb, space_id)),
+                        lean_lines: vec![format!("have _card{k} := {lean}")],
+                        theorem_id: None,
+                        space_id: Some(space_id.clone()),
+                    });
+                }
+                CardReason::Bridge {
+                    space_name,
+                    property,
+                    positive,
+                    lean,
+                    ..
+                } => {
+                    let mut lean_lines = Vec::new();
+                    if let Some(sid) = space_name {
+                        if emitted_bridge_facts.insert((sid.clone(), property.clone(), *positive)) {
+                            if let Some(&si) = kb.space_idx.get(sid) {
+                                let sp = &kb.kb.spaces[si];
+                                if let Some(fact) = sp
+                                    .facts
+                                    .iter()
+                                    .find(|f| f.property == *property && f.value == *positive)
+                                {
+                                    if let Some(raw) = fact
+                                        .lean_expr
+                                        .as_ref()
+                                        .or(fact.lean_proof.as_ref())
+                                        .or(fact.lean.as_ref())
+                                    {
+                                        cited_spaces.insert(sid.clone());
+                                        imports.extend(sp.lean_modules.iter().cloned());
+                                        imports.extend(fact.lean_modules.iter().cloned());
+                                        if let Some(&pi) = kb.prop_idx.get(property) {
+                                            imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                                        }
+                                        let sp_lean =
+                                            render_space_lean(&SpaceExpr::Named { id: sid.clone() }, kb);
+                                        let goal_ty =
+                                            prop_lean_at(kb, property, &sp_lean, *positive);
+                                        let expr = if raw == "instance" {
+                                            "inferInstance".to_string()
+                                        } else {
+                                            raw.clone()
+                                        };
+                                        let k = step_counter;
+                                        step_counter += 1;
+                                        lean_lines.push(format!(
+                                            "have _cardbr{k} : {goal_ty} := {expr}"
+                                        ));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    steps.push(ProofStep {
+                        english: format!(
+                            "Cardinal equivalence for `{}{property}` ({lean}).",
+                            if *positive { "" } else { "~" }
+                        ),
+                        lean_lines,
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+                CardReason::GeneralRule { desc, lean, .. }
+                | CardReason::RelationalRule { desc, lean, .. } => {
+                    steps.push(ProofStep {
+                        english: format!("Cardinal inequality: {desc} ({lean})."),
+                        lean_lines: Vec::new(),
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+                CardReason::QueryAssumption { desc } => {
+                    steps.push(ProofStep {
+                        english: format!("By assumption: {desc}."),
+                        lean_lines: Vec::new(),
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+                CardReason::NeqUpgrade { desc } => {
+                    steps.push(ProofStep {
+                        english: format!("{desc}."),
+                        lean_lines: Vec::new(),
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+            }
+        }
+    }
+
+    ProofNode::ByContradiction {
+        goal_desc,
+        steps,
+        has_cardinal,
+        cited_theorems: cited_theorems.into_iter().collect(),
+        cited_spaces: cited_spaces.into_iter().collect(),
+        imports: imports.into_iter().collect(),
+    }
+}
+
+fn render_axiom_lit_lean(ax: &str, kb: &KbIndex) -> String {
+    let (aid, pos) = if let Some(rest) = ax.strip_prefix('~') {
+        (rest, false)
+    } else {
+        (ax, true)
+    };
+    let st = kb
+        .axiom_idx
+        .get(aid)
+        .and_then(|&ai| kb.kb.axioms[ai].lean.clone())
+        .unwrap_or_else(|| aid.to_string());
+    if pos {
+        st
+    } else {
+        format!("¬ ({st})")
+    }
+}
+
+fn collect_space_imports(expr: &SpaceExpr, kb: &KbIndex, imports: &mut BTreeSet<String>) {
+    match expr {
+        SpaceExpr::Var { .. } => {}
+        SpaceExpr::Named { id } => {
+            if let Some(&si) = kb.space_idx.get(id) {
+                let sp = &kb.kb.spaces[si];
+                imports.extend(sp.lean_modules.iter().cloned());
+                if let Some(ref m) = sp.lean_module {
+                    imports.insert(m.clone());
+                }
+            }
+        }
+        SpaceExpr::Family { family, args } => {
+            if let Some(&fi) = kb.family_idx.get(family) {
+                if let Some(ref m) = kb.kb.families[fi].lean_module {
+                    imports.insert(m.clone());
+                }
+            }
+            for a in args {
+                collect_card_imports(a, kb, imports);
+            }
+        }
+        SpaceExpr::Op { op, args } => {
+            if let Some(&oi) = kb.op_idx.get(op) {
+                imports.extend(kb.kb.operators[oi].lean_modules.iter().cloned());
+            }
+            for a in args {
+                collect_space_imports(a, kb, imports);
+            }
+        }
+        SpaceExpr::Power { base, exp } => {
+            collect_space_imports(base, kb, imports);
+            collect_card_imports(exp, kb, imports);
+        }
+        SpaceExpr::IndexedProd { .. } => {}
+    }
+}
+
+fn collect_nat_imports(expr: &NatExpr, kb: &KbIndex, imports: &mut BTreeSet<String>) {
+    match expr {
+        NatExpr::Var { .. } | NatExpr::Lit { .. } | NatExpr::Inf => {}
+        NatExpr::Func { func, space } => {
+            collect_space_imports(space, kb, imports);
+            if func == "dim" {
+                imports.insert("TopologyByExample.Theorems.PolishSpacesProperties".to_string());
+            }
+        }
+        NatExpr::Add { left, right }
+        | NatExpr::Max { left, right }
+        | NatExpr::Min { left, right } => {
+            collect_nat_imports(left, kb, imports);
+            collect_nat_imports(right, kb, imports);
+        }
+    }
+}
+
+fn collect_card_imports(expr: &CardExpr, kb: &KbIndex, imports: &mut BTreeSet<String>) {
+    match expr {
+        CardExpr::Const { id } => {
+            if matches!(
+                id.as_str(),
+                "bounding" | "dominating" | "splitting" | "tower" | "pseudoIntersection"
+            ) {
+                imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
+            }
+        }
+        CardExpr::Nat { .. } | CardExpr::Var { .. } => {}
+        CardExpr::Func { func, space } => {
+            collect_space_imports(space, kb, imports);
+            if func != "size" {
+                imports.insert("TopologyByExample.Cardinals.Basic".to_string());
+            }
+        }
+        CardExpr::Succ { inner } => collect_card_imports(inner, kb, imports),
+        CardExpr::Pow { base, exp }
+        | CardExpr::Max { left: base, right: exp }
+        | CardExpr::Min { left: base, right: exp }
+        | CardExpr::Mul { left: base, right: exp } => {
+            collect_card_imports(base, kb, imports);
+            collect_card_imports(exp, kb, imports);
+        }
+    }
+}
+
+fn collect_formula_imports(f: &Formula, kb: &KbIndex, imports: &mut BTreeSet<String>) {
+    match f {
+        Formula::True | Formula::False => {}
+        Formula::Not(a) => collect_formula_imports(a, kb, imports),
+        Formula::And(fs) | Formula::Or(fs) => {
+            for x in fs {
+                collect_formula_imports(x, kb, imports);
+            }
+        }
+        Formula::Implies(a, b) | Formula::Iff(a, b) => {
+            collect_formula_imports(a, kb, imports);
+            collect_formula_imports(b, kb, imports);
+        }
+        Formula::Quant { body, .. } | Formula::MemberQuant { body, .. } => {
+            collect_formula_imports(body, kb, imports)
+        }
+        Formula::Atom(atom) => match atom {
+            Atom::Prop { prop, space } => {
+                collect_space_imports(space, kb, imports);
+                if let Some(&pi) = kb.prop_idx.get(prop) {
+                    imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                }
+            }
+            Atom::Cond { cond, space } => {
+                collect_space_imports(space, kb, imports);
+                if let Some(&ci) = kb.cond_idx.get(cond) {
+                    imports.extend(kb.kb.conditions[ci].lean_modules.iter().cloned());
+                }
+            }
+            Atom::InFamily { space, family, .. } => {
+                collect_space_imports(space, kb, imports);
+                if let Some(&fi) = kb.family_idx.get(family) {
+                    if let Some(ref m) = kb.kb.families[fi].lean_module {
+                        imports.insert(m.clone());
+                    }
+                }
+            }
+            Atom::Embeds { source, target, .. } | Atom::Surjects { source, target, .. } => {
+                collect_space_imports(source, kb, imports);
+                collect_space_imports(target, kb, imports);
+            }
+            Atom::Homeo { left, right } => {
+                collect_space_imports(left, kb, imports);
+                collect_space_imports(right, kb, imports);
+            }
+            Atom::CardCmp { left, right, .. } => {
+                collect_card_imports(left, kb, imports);
+                collect_card_imports(right, kb, imports);
+            }
+            Atom::NatCmp { left, right, .. } => {
+                collect_nat_imports(left, kb, imports);
+                collect_nat_imports(right, kb, imports);
+            }
+            Atom::Axiom { id } => {
+                if let Some(&ai) = kb.axiom_idx.get(id) {
+                    imports.extend(kb.kb.axioms[ai].lean_modules.iter().cloned());
+                }
+            }
+        },
+    }
+}
+
+pub fn property_phrase(kb: &KbIndex, prop_id: &str, positive: bool) -> String {
+    if let Some(&pi) = kb.prop_idx.get(prop_id) {
+        let f = &kb.kb.properties[pi].forms;
+        let s = if positive { &f.predicate } else { &f.negation };
+        if !s.is_empty() {
+            return s.clone();
+        }
+    }
+    if positive {
+        format!("is {prop_id}")
+    } else {
+        format!("is not {prop_id}")
+    }
+}
+
+pub fn space_subject(kb: &KbIndex, space_id: &str) -> String {
+    if let Some(&si) = kb.space_idx.get(space_id) {
+        let s = &kb.kb.spaces[si];
+        if !s.subject.is_empty() {
+            return s.subject.clone();
+        }
+        return s.name.clone();
+    }
+    space_id.to_string()
+}
+
+pub fn render_space_english(expr: &SpaceExpr, kb: &KbIndex) -> String {
+    match expr {
+        SpaceExpr::Var { name } => name.clone(),
+        SpaceExpr::Named { id } => space_subject(kb, id),
+        SpaceExpr::Family { family, args } => {
+            let arg_s: Vec<_> = args.iter().map(|a| a.to_string()).collect();
+            format!("{family}({})", arg_s.join(", "))
+        }
+        SpaceExpr::Op { op, args } => {
+            let rendered: Vec<_> = args.iter().map(|a| render_space_english(a, kb)).collect();
+            if let Some(&oi) = kb.op_idx.get(op) {
+                if let Some(ref phrase) = kb.kb.operators[oi].phrase {
+                    let mut s = phrase.clone();
+                    for (i, r) in rendered.iter().enumerate() {
+                        s = s.replace(&format!("{{arg{}}}", i + 1), r);
+                    }
+                    return s;
+                }
+            }
+            format!("{op}({})", rendered.join(", "))
+        }
+        SpaceExpr::Power { base, exp } => {
+            format!("({}) ^ {exp}", render_space_english(base, kb))
+        }
+        SpaceExpr::IndexedProd { family } => {
+            format!("the Tychonoff product of family `{family}`")
+        }
+    }
+}
+
+/// Render a `SpaceExpr` to its Lean 4 type expression.
+pub fn render_space_lean(expr: &SpaceExpr, kb: &KbIndex) -> String {
+    match expr {
+        SpaceExpr::Var { name } => name.clone(),
+        SpaceExpr::Named { id } => {
+            if let Some(&si) = kb.space_idx.get(id) {
+                if let Some(ref ty) = kb.kb.spaces[si].lean_type {
+                    return ty.clone();
+                }
+            }
+            id.clone()
+        }
+        SpaceExpr::Family { family, args } => {
+            if let Some(&fi) = kb.family_idx.get(family) {
+                let fam = &kb.kb.families[fi];
+                match fam.parametric_kind.as_deref() {
+                    Some("discrete") => {
+                        if let Some(k) = args.first() {
+                            return format!("Discrete ({})", render_card_carrier_lean(k, kb));
+                        }
+                    }
+                    Some("indiscrete") => {
+                        if let Some(k) = args.first() {
+                            return format!("Indiscrete ({})", render_card_carrier_lean(k, kb));
+                        }
+                    }
+                    Some("cofinite") => {
+                        if let Some(k) = args.first() {
+                            return format!("CofiniteTopology ({})", render_card_carrier_lean(k, kb));
+                        }
+                    }
+                    Some("ordinal") => {
+                        if let Some(a) = args.first() {
+                            return format!("Set.Iio ({}).ord", render_card_lean(a, kb));
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            format!(
+                "{family} {}",
+                args.iter()
+                    .map(|a| render_card_lean(a, kb))
+                    .collect::<Vec<_>>()
+                    .join(" ")
+            )
+        }
+        SpaceExpr::Op { op, args } => {
+            if let Some(&oi) = kb.op_idx.get(op) {
+                if let Some(ref tmpl) = kb.kb.operators[oi].lean {
+                    let mut s = tmpl.clone();
+                    for (i, a) in args.iter().enumerate() {
+                        s = s.replace(
+                            &format!("{{arg{}}}", i + 1),
+                            &format!("({})", render_space_lean(a, kb)),
+                        );
+                    }
+                    return s;
+                }
+            }
+            format!(
+                "{op} {}",
+                args.iter()
+                    .map(|a| render_space_lean(a, kb))
+                    .collect::<Vec<_>>()
+                    .join(" ")
+            )
+        }
+        SpaceExpr::Power { base, exp } => {
+            format!(
+                "(Cardinal.out ({})) → ({})",
+                render_card_lean(exp, kb),
+                render_space_lean(base, kb)
+            )
+        }
+        SpaceExpr::IndexedProd { family } => format!("(∀ _i, {family} _i)"),
+    }
+}
+
+fn render_card_carrier_lean(c: &CardExpr, kb: &KbIndex) -> String {
+    match c {
+        CardExpr::Nat { value } => format!("Fin {value}"),
+        CardExpr::Const { id } if id == "zero" => "Empty".to_string(),
+        CardExpr::Const { id } if id == "one" => "Unit".to_string(),
+        CardExpr::Const { id } if id == "aleph0" => "ℕ".to_string(),
+        CardExpr::Const { id } if id == "c" => "ℝ".to_string(),
+        CardExpr::Const { id } if id == "aleph1" => "Ordinal.Iio Cardinal.aleph_one.ord".to_string(),
+        CardExpr::Pow { base, exp } => {
+            if matches!(base.as_ref(), CardExpr::Nat { value: 2 }) {
+                if let CardExpr::Func { func, space } = exp.as_ref() {
+                    if func == "size" {
+                        return format!("Set ({})", render_space_lean(space, kb));
+                    }
+                }
+            }
+            format!("Cardinal.out ({})", render_card_lean(c, kb))
+        }
+        other => format!("Cardinal.out ({})", render_card_lean(other, kb)),
+    }
+}
+
+pub fn render_card_lean(c: &CardExpr, kb: &KbIndex) -> String {
+    match c {
+        CardExpr::Nat { value } => format!("({value} : Cardinal)"),
+        CardExpr::Const { id } => match id.as_str() {
+            "zero" => "0".to_string(),
+            "one" => "1".to_string(),
+            "aleph0" => "Cardinal.aleph0".to_string(),
+            "aleph1" => "Cardinal.aleph 1".to_string(),
+            "aleph2" => "Cardinal.aleph 2".to_string(),
+            "alephOmega" => "Cardinal.aleph Ordinal.omega0".to_string(),
+            "c" => "Cardinal.continuum".to_string(),
+            "succC" => "Order.succ Cardinal.continuum".to_string(),
+            "powerOne" => "(2 : Cardinal) ^ Cardinal.aleph 1".to_string(),
+            "power" => "(2 : Cardinal) ^ Cardinal.continuum".to_string(),
+            "bounding" => "TopologyByExample.CardinalCharacteristics.boundingNumber".to_string(),
+            "dominating" => "TopologyByExample.CardinalCharacteristics.dominatingNumber".to_string(),
+            "splitting" => "TopologyByExample.CardinalCharacteristics.splittingNumber".to_string(),
+            "tower" => "TopologyByExample.towerNumber".to_string(),
+            "pseudoIntersection" => {
+                "TopologyByExample.CardinalCharacteristics.pseudoIntersectionNumber".to_string()
+            }
+            other => format!("TopologyByExample.Cardinals.{other}"),
+        },
+        CardExpr::Var { name } => name.clone(),
+        CardExpr::Func { func, space } => {
+            let sp = render_space_lean(space, kb);
+            if func == "size" {
+                format!("#({sp})")
+            } else {
+                format!("TopologyByExample.Cardinals.{func} ({sp})")
+            }
+        }
+        CardExpr::Succ { inner } => format!("Order.succ ({})", render_card_lean(inner, kb)),
+        CardExpr::Pow { base, exp } => {
+            format!("({}) ^ ({})", render_card_lean(base, kb), render_card_lean(exp, kb))
+        }
+        CardExpr::Max { left, right } => {
+            format!("max ({}) ({})", render_card_lean(left, kb), render_card_lean(right, kb))
+        }
+        CardExpr::Min { left, right } => {
+            format!("min ({}) ({})", render_card_lean(left, kb), render_card_lean(right, kb))
+        }
+        CardExpr::Mul { left, right } => {
+            format!("({}) * ({})", render_card_lean(left, kb), render_card_lean(right, kb))
+        }
+    }
+}
+
+/// Render a `Formula` into a valid Lean 4 `Prop` statement.
+/// Note: Lean 4 `∃` uses `(_ : TopologicalSpace x)` while `∀` uses `[TopologicalSpace x]`.
+pub fn render_formula_lean(f: &Formula, kb: &KbIndex) -> String {
+    match f {
+        Formula::True => "True".to_string(),
+        Formula::False => "False".to_string(),
+        Formula::Not(inner) => format!("¬ ({})", render_formula_lean(inner, kb)),
+        Formula::And(items) => items
+            .iter()
+            .map(|i| format!("({})", render_formula_lean(i, kb)))
+            .collect::<Vec<_>>()
+            .join(" ∧ "),
+        Formula::Or(items) => items
+            .iter()
+            .map(|i| format!("({})", render_formula_lean(i, kb)))
+            .collect::<Vec<_>>()
+            .join(" ∨ "),
+        Formula::Implies(a, b) => {
+            format!("({}) → ({})", render_formula_lean(a, kb), render_formula_lean(b, kb))
+        }
+        Formula::Iff(a, b) => {
+            format!("({}) ↔ ({})", render_formula_lean(a, kb), render_formula_lean(b, kb))
+        }
+        Formula::Quant {
+            quant,
+            var,
+            sort,
+            body,
+        } => match (quant, sort) {
+            (Quantifier::Exists, Sort::Space) => {
+                format!(
+                    "∃ ({var} : Type) (_ : TopologicalSpace {var}), {}",
+                    render_formula_lean(body, kb)
+                )
+            }
+            (Quantifier::Forall, Sort::Space) => {
+                format!(
+                    "∀ ({var} : Type) [TopologicalSpace {var}], {}",
+                    render_formula_lean(body, kb)
+                )
+            }
+            (Quantifier::Exists, Sort::Card) => {
+                format!("∃ ({var} : Cardinal.{{0}}), {}", render_formula_lean(body, kb))
+            }
+            (Quantifier::Forall, Sort::Card) => {
+                format!("∀ ({var} : Cardinal.{{0}}), {}", render_formula_lean(body, kb))
+            }
+            (Quantifier::Exists, Sort::Ord) => {
+                format!("∃ ({var} : Ordinal.{{0}}), {}", render_formula_lean(body, kb))
+            }
+            (Quantifier::Forall, Sort::Ord) => {
+                format!("∀ ({var} : Ordinal.{{0}}), {}", render_formula_lean(body, kb))
+            }
+            (Quantifier::Exists, Sort::Nat) => {
+                format!("∃ ({var} : ℕ), {}", render_formula_lean(body, kb))
+            }
+            (Quantifier::Forall, Sort::Nat) => {
+                format!("∀ ({var} : ℕ), {}", render_formula_lean(body, kb))
+            }
+            (Quantifier::Exists, Sort::Family) => {
+                format!(
+                    "∃ (_ι_{var} : Type) ({var} : _ι_{var} → Type) (_ : ∀ _i, TopologicalSpace ({var} _i)), {}",
+                    render_formula_lean(body, kb)
+                )
+            }
+            (Quantifier::Forall, Sort::Family) => {
+                format!(
+                    "∀ (_ι_{var} : Type) ({var} : _ι_{var} → Type) [∀ _i, TopologicalSpace ({var} _i)], {}",
+                    render_formula_lean(body, kb)
+                )
+            }
+        },
+        Formula::MemberQuant {
+            quant,
+            var,
+            family,
+            body,
+        } => {
+            let member = SpaceExpr::Var {
+                name: format!("({family} _i)"),
+            };
+            let inst = subst_space_formula(body, var, &member);
+            match quant {
+                Quantifier::Forall => format!("∀ _i, {}", render_formula_lean(&inst, kb)),
+                Quantifier::Exists => format!("∃ _i, {}", render_formula_lean(&inst, kb)),
+            }
+        }
+        Formula::Atom(atom) => render_atom_lean(atom, kb),
+    }
+}
+
+pub fn render_atom_lean(atom: &Atom, kb: &KbIndex) -> String {
+    match atom {
+        Atom::Prop { prop, space } => {
+            let sp = render_space_lean(space, kb);
+            if let Some(&pi) = kb.prop_idx.get(prop) {
+                if let Some(ref expr) = kb.kb.properties[pi].lean {
+                    return subst_x_lean(expr, &sp);
+                }
+            }
+            format!("{prop} ({sp})")
+        }
+        Atom::Cond { cond, space } => {
+            let sp = render_space_lean(space, kb);
+            if let Some(&ci) = kb.cond_idx.get(cond) {
+                return subst_x_lean(&kb.kb.conditions[ci].lean, &sp);
+            }
+            format!("{cond} ({sp})")
+        }
+        Atom::InFamily { space, family, .. } => {
+            let sp = render_space_lean(space, kb);
+            if family == "discrete-spaces" {
+                format!("DiscreteTopology ({sp})")
+            } else if family == "indiscrete-spaces" {
+                format!("IndiscreteTopology ({sp})")
+            } else {
+                format!("Nonempty (∃ p, ({sp}) ≃ₜ {family} p)")
+            }
+        }
+        Atom::Embeds {
+            source,
+            target,
+            quals,
+        } => {
+            let s = render_space_lean(source, kb);
+            let t = render_space_lean(target, kb);
+            let pred = embed_quals_lean(*quals);
+            format!("∃ f : ({s}) → ({t}), {pred}")
+        }
+        Atom::Surjects {
+            source,
+            target,
+            quals,
+        } => {
+            let s = render_space_lean(source, kb);
+            let t = render_space_lean(target, kb);
+            let pred = map_quals_lean(*quals);
+            format!("∃ f : ({s}) → ({t}), {pred}")
+        }
+        Atom::Homeo { left, right } => {
+            let l = render_space_lean(left, kb);
+            let r = render_space_lean(right, kb);
+            format!("Nonempty (({l}) ≃ₜ ({r}))")
+        }
+        Atom::CardCmp { left, op, right } => {
+            let l = render_card_lean(left, kb);
+            let r = render_card_lean(right, kb);
+            let sym = match op {
+                CmpOp::Eq => "=",
+                CmpOp::Ne => "≠",
+                CmpOp::Lt => "<",
+                CmpOp::Le => "≤",
+                CmpOp::Gt => ">",
+                CmpOp::Ge => "≥",
+            };
+            format!("({l}) {sym} ({r})")
+        }
+        Atom::NatCmp { left, op, right } => render_nat_cmp_lean(left, *op, right, kb),
+        Atom::Axiom { id } => kb
+            .axiom_idx
+            .get(id)
+            .and_then(|&ai| kb.kb.axioms[ai].lean.clone())
+            .unwrap_or_else(|| id.clone()),
+    }
+}
+
+pub fn render_nat_expr_lean(n: &NatExpr) -> String {
+    match n {
+        NatExpr::Var { name } => name.clone(),
+        NatExpr::Lit { value } => format!("({value} : ℕ)"),
+        NatExpr::Inf => "(⊤ : ℕ∞)".to_string(),
+        NatExpr::Func { func, space } => format!("{func}({space})"),
+        NatExpr::Add { left, right } => {
+            format!("({} + {})", render_nat_expr_lean(left), render_nat_expr_lean(right))
+        }
+        NatExpr::Max { left, right } => {
+            format!("max ({}) ({})", render_nat_expr_lean(left), render_nat_expr_lean(right))
+        }
+        NatExpr::Min { left, right } => {
+            format!("min ({}) ({})", render_nat_expr_lean(left), render_nat_expr_lean(right))
+        }
+    }
+}
+
+fn is_pure_nat(n: &NatExpr) -> bool {
+    match n {
+        NatExpr::Var { .. } | NatExpr::Lit { .. } => true,
+        NatExpr::Add { left, right }
+        | NatExpr::Max { left, right }
+        | NatExpr::Min { left, right } => is_pure_nat(left) && is_pure_nat(right),
+        NatExpr::Inf | NatExpr::Func { .. } => false,
+    }
+}
+
+fn render_nat_cmp_lean(left: &NatExpr, op: CmpOp, right: &NatExpr, kb: &KbIndex) -> String {
+    // Clean exact Lean 4 translations for `CoveringDimLe` and `FiniteDimensionalSpace`!
+    if let NatExpr::Func { func, space } = left {
+        if func == "dim" {
+            let sp = render_space_lean(space, kb);
+            if matches!((op, right), (CmpOp::Lt, NatExpr::Inf)) {
+                return format!("TopologyByExample.FiniteDimensionalSpace ({sp})");
+            }
+            if matches!((op, right), (CmpOp::Eq, NatExpr::Inf) | (CmpOp::Ge, NatExpr::Inf)) {
+                return format!("¬ TopologyByExample.FiniteDimensionalSpace ({sp})");
+            }
+            if is_pure_nat(right) {
+                let r = render_nat_expr_lean(right);
+                return match op {
+                    CmpOp::Le => format!("TopologyByExample.CoveringDimLe ({sp}) ({r})"),
+                    CmpOp::Gt => format!("¬ TopologyByExample.CoveringDimLe ({sp}) ({r})"),
+                    CmpOp::Lt => format!("∃ _d : ℕ, _d < ({r}) ∧ TopologyByExample.CoveringDimLe ({sp}) _d"),
+                    CmpOp::Ge => format!("∀ _d : ℕ, _d < ({r}) → ¬ TopologyByExample.CoveringDimLe ({sp}) _d"),
+                    CmpOp::Eq => match right {
+                        NatExpr::Lit { value: 0 } => {
+                            format!("TopologyByExample.CoveringDimLe ({sp}) 0")
+                        }
+                        _ => format!(
+                            "TopologyByExample.CoveringDimLe ({sp}) ({r}) ∧ ∀ _d : ℕ, _d < ({r}) → ¬ TopologyByExample.CoveringDimLe ({sp}) _d"
+                        ),
+                    },
+                    CmpOp::Ne => match right {
+                        NatExpr::Lit { value: 0 } => {
+                            format!("¬ TopologyByExample.CoveringDimLe ({sp}) 0")
+                        }
+                        _ => format!(
+                            "¬ (TopologyByExample.CoveringDimLe ({sp}) ({r}) ∧ ∀ _d : ℕ, _d < ({r}) → ¬ TopologyByExample.CoveringDimLe ({sp}) _d)"
+                        ),
+                    },
+                };
+            }
+        }
+    }
+    if is_pure_nat(left) && is_pure_nat(right) {
+        let sym = match op {
+            CmpOp::Eq => "=",
+            CmpOp::Ne => "≠",
+            CmpOp::Lt => "<",
+            CmpOp::Le => "≤",
+            CmpOp::Gt => ">",
+            CmpOp::Ge => "≥",
+        };
+        return format!("({}) {sym} ({})", render_nat_expr_lean(left), render_nat_expr_lean(right));
+    }
+    let sym = op.symbol();
+    format!("True /- {left} {sym} {right} -/")
+}
+
+pub fn embed_refl_lean(q: EmbedQuals) -> &'static str {
+    match (q.closed, q.open, q.dense) {
+        (false, false, false) => "⟨id, Topology.IsEmbedding.id⟩",
+        (true, false, false) => "⟨id, Topology.IsClosedEmbedding.id⟩",
+        (false, true, false) => "⟨id, Topology.IsOpenEmbedding.id⟩",
+        (false, false, true) => "⟨id, Topology.IsEmbedding.id, denseRange_id⟩",
+        (true, true, false) => "⟨id, Topology.IsClosedEmbedding.id, Topology.IsOpenEmbedding.id⟩",
+        (false, true, true) => "⟨id, Topology.IsOpenEmbedding.id, denseRange_id⟩",
+        (true, false, true) => "⟨id, Topology.IsClosedEmbedding.id, denseRange_id⟩",
+        (true, true, true) => {
+            "⟨id, Topology.IsClosedEmbedding.id, Topology.IsOpenEmbedding.id, denseRange_id⟩"
+        }
+    }
+}
+
+pub fn surject_refl_lean(q: MapQuals) -> &'static str {
+    let q = q.close();
+    if q.perfect || q.proper {
+        "⟨id, continuous_id, IsClosedMap.id, Function.surjective_id, fun _ => by simpa using isCompact_singleton⟩"
+    } else if q.cell_like {
+        "⟨id, continuous_id, Function.surjective_id, fun _ => ⟨by simpa using isCompact_singleton, by simpa using isConnected_singleton⟩⟩"
+    } else if q.monotone {
+        "⟨id, continuous_id, Function.surjective_id, fun _ => by simpa using isConnected_singleton⟩"
+    } else if q.finite_to_one {
+        "⟨id, continuous_id, Function.surjective_id, fun _ => by simpa using Set.finite_singleton _⟩"
+    } else if q.light {
+        "⟨id, continuous_id, Function.surjective_id, fun _ => by simpa using isTotallyDisconnected_singleton⟩"
+    } else if q.open && q.closed {
+        "⟨id, continuous_id, IsOpenMap.id, IsClosedMap.id, Function.surjective_id⟩"
+    } else if q.open {
+        "⟨id, continuous_id, IsOpenMap.id, Function.surjective_id⟩"
+    } else if q.closed {
+        "⟨id, continuous_id, IsClosedMap.id, Function.surjective_id⟩"
+    } else if q.quotient {
+        "⟨id, Topology.IsQuotientMap.id⟩"
+    } else {
+        "⟨id, continuous_id, Function.surjective_id⟩"
+    }
+}
+
+fn embed_quals_lean(q: EmbedQuals) -> &'static str {
+    match (q.closed, q.open, q.dense) {
+        (false, false, false) => "Topology.IsEmbedding f",
+        (true, false, false) => "Topology.IsClosedEmbedding f",
+        (false, true, false) => "Topology.IsOpenEmbedding f",
+        (false, false, true) => "Topology.IsEmbedding f ∧ DenseRange f",
+        (true, true, false) => "Topology.IsClosedEmbedding f ∧ Topology.IsOpenEmbedding f",
+        (false, true, true) => "Topology.IsOpenEmbedding f ∧ DenseRange f",
+        (true, false, true) => "Topology.IsClosedEmbedding f ∧ DenseRange f",
+        (true, true, true) => {
+            "Topology.IsClosedEmbedding f ∧ Topology.IsOpenEmbedding f ∧ DenseRange f"
+        }
+    }
+}
+
+fn map_quals_lean(q: MapQuals) -> &'static str {
+    let q = q.close();
+    if q.perfect || q.proper {
+        "Continuous f ∧ IsClosedMap f ∧ Function.Surjective f ∧ ∀ y, IsCompact (f ⁻¹' {y})"
+    } else if q.cell_like {
+        "Continuous f ∧ Function.Surjective f ∧ ∀ y, IsCompact (f ⁻¹' {y}) ∧ IsConnected (f ⁻¹' {y})"
+    } else if q.monotone {
+        "Continuous f ∧ Function.Surjective f ∧ ∀ y, IsConnected (f ⁻¹' {y})"
+    } else if q.finite_to_one {
+        "Continuous f ∧ Function.Surjective f ∧ ∀ y, (f ⁻¹' {y}).Finite"
+    } else if q.light {
+        "Continuous f ∧ Function.Surjective f ∧ ∀ y, IsTotallyDisconnected (f ⁻¹' {y})"
+    } else if q.open && q.closed {
+        "Continuous f ∧ IsOpenMap f ∧ IsClosedMap f ∧ Function.Surjective f"
+    } else if q.open {
+        "Continuous f ∧ IsOpenMap f ∧ Function.Surjective f"
+    } else if q.closed {
+        "Continuous f ∧ IsClosedMap f ∧ Function.Surjective f"
+    } else if q.quotient {
+        "Topology.IsQuotientMap f"
+    } else {
+        "Continuous f ∧ Function.Surjective f"
+    }
+}
+
+fn subst_x_lean(template: &str, space: &str) -> String {
+    let mut out = String::with_capacity(template.len() + space.len());
+    let chars: Vec<char> = template.chars().collect();
+    for (i, &c) in chars.iter().enumerate() {
+        if c == 'X' {
+            let prev_ok = i == 0 || !(chars[i - 1].is_alphanumeric() || chars[i - 1] == '_');
+            let next_ok =
+                i + 1 == chars.len() || !(chars[i + 1].is_alphanumeric() || chars[i + 1] == '_');
+            if prev_ok && next_ok {
+                out.push('(');
+                out.push_str(space);
+                out.push(')');
+                continue;
+            }
+        }
+        out.push(c);
+    }
+    out
+}
+
+/// Render a full `ProofNode` into English prose + self-contained Lean 4 theorem.
+pub fn render_proof(
+    node: &ProofNode,
+    formula: &Formula,
+    is_positive: bool,
+    axioms: &[String],
+    card_assumptions: &[(CardExpr, CmpOp, CardExpr)],
+    kb: &KbIndex,
+) -> RenderedProof {
+    let mut english_lines = Vec::new();
+    let mut lean_lines = Vec::new();
+    let mut cited_theorems = BTreeSet::new();
+    let mut cited_spaces = BTreeSet::new();
+    let mut imports = BTreeSet::new();
+    let mut witnesses = Vec::new();
+
+    imports.insert("TopologyByExample.Prelude".to_string());
+    collect_formula_imports(formula, kb, &mut imports);
+
+    // Emit polarity-aligned proof against the surface `formula` (with `negated = !is_positive`).
+    emit_proof(
+        node,
+        formula,
+        !is_positive,
+        kb,
+        0,
+        &mut english_lines,
+        &mut lean_lines,
+        &mut cited_theorems,
+        &mut cited_spaces,
+        &mut imports,
+        &mut witnesses,
+    );
+
+    let stmt = if is_positive {
+        render_formula_lean(formula, kb)
+    } else {
+        format!("¬ ({})", render_formula_lean(formula, kb))
+    };
+
+    let mut axiom_binders = String::new();
+    for (i, ax) in axioms.iter().enumerate() {
+        let (aid, pos) = if let Some(rest) = ax.strip_prefix('~') {
+            (rest, false)
+        } else {
+            (ax.as_str(), true)
+        };
+        if let Some(&ai) = kb.axiom_idx.get(aid) {
+            imports.extend(kb.kb.axioms[ai].lean_modules.iter().cloned());
+            if let Some(ref lean_stmt) = kb.kb.axioms[ai].lean {
+                let st = if pos {
+                    lean_stmt.clone()
+                } else {
+                    format!("¬ ({lean_stmt})")
+                };
+                axiom_binders.push_str(&format!(" (h_ax{i} : {st})"));
+            }
+        }
+    }
+    for (i, (left, op, right)) in card_assumptions.iter().enumerate() {
+        collect_card_imports(left, kb, &mut imports);
+        collect_card_imports(right, kb, &mut imports);
+        let atom = Atom::CardCmp {
+            left: left.clone(),
+            op: *op,
+            right: right.clone(),
+        };
+        let st = render_atom_lean(&atom, kb);
+        axiom_binders.push_str(&format!(" (h_card{i} : {st})"));
+    }
+
+    let mut lean = String::new();
+    for imp in &imports {
+        lean.push_str(&format!("import {imp}\n"));
+    }
+    lean.push_str("\nopen Set Filter Topology Cardinal\n\n");
+    lean.push_str(&format!(
+        "theorem query_result{axiom_binders} :\n    {stmt} := by\n"
+    ));
+    for line in &lean_lines {
+        lean.push_str(line);
+        lean.push('\n');
+    }
+    // Bind `required_pos_<ax>` / `required_neg_<ax>` placeholders used by axiom-dependent spaces to `h_ax<i>`!
+    for (i, ax) in axioms.iter().enumerate() {
+        let (aid, pos) = if let Some(rest) = ax.strip_prefix('~') {
+            (rest, false)
+        } else {
+            (ax.as_str(), true)
+        };
+        let prefix = if pos { "required_pos_" } else { "required_neg_" };
+        let snake = aid.replace('-', "_");
+        lean = lean.replace(&format!("{prefix}{snake}"), &format!("h_ax{i}"));
+        lean = lean.replace(&format!("{prefix}{aid}"), &format!("h_ax{i}"));
+    }
+
+    RenderedProof {
+        english: english_lines.join("\n"),
+        lean,
+        cited_theorems: cited_theorems.into_iter().collect(),
+        cited_spaces: cited_spaces.into_iter().collect(),
+        witness_assignments: witnesses,
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn emit_proof(
+    node: &ProofNode,
+    surface: &Formula,
+    negated: bool,
+    kb: &KbIndex,
+    indent: usize,
+    english: &mut Vec<String>,
+    lean: &mut Vec<String>,
+    theorems: &mut BTreeSet<String>,
+    spaces: &mut BTreeSet<String>,
+    imports: &mut BTreeSet<String>,
+    witnesses: &mut Vec<(String, String)>,
+) {
+    let pad = "  ".repeat(indent + 1);
+    let epad = "  ".repeat(indent);
+
+    // Unwrap surface `Not` cleanly:
+    // - If `negated` is true, Lean goal is `¬ (¬ A)` -> `classical; rw [not_not]` and recurse on `(A, false)`.
+    // - If `negated` is false, Lean goal is already `¬ A` -> recurse on `(A, true)` with zero extra tactics.
+    if let Formula::Not(inner) = surface {
+        if negated {
+            lean.push(format!("{pad}classical"));
+            lean.push(format!("{pad}rw [not_not]"));
+            emit_proof(
+                node, inner, false, kb, indent, english, lean, theorems, spaces, imports, witnesses,
+            );
+        } else {
+            emit_proof(
+                node, inner, true, kb, indent, english, lean, theorems, spaces, imports, witnesses,
+            );
+        }
+        return;
+    }
+
+    match node {
+        ProofNode::Trivial => {
+            english.push(format!("{epad}Holds trivially."));
+            lean.push(format!("{pad}trivial"));
+        }
+        ProofNode::ForallIntro { var, sort, body } => {
+            english.push(format!("{epad}Let `{var}` be an arbitrary {sort}."));
+            let next_surface = match surface {
+                Formula::Quant { body: b, .. } => b.as_ref(),
+                other => other,
+            };
+            if negated {
+                // Goal is `¬ (∃ (var : ...), B)`
+                lean.push(format!("{pad}classical"));
+                match sort {
+                    Sort::Space => {
+                        lean.push(format!("{pad}rw [not_exists]; intro {var}"));
+                        lean.push(format!("{pad}rw [not_exists]; intro _t_{var}; let := _t_{var}"));
+                    }
+                    Sort::Family => {
+                        lean.push(format!("{pad}rw [not_exists]; intro _ι_{var}"));
+                        lean.push(format!("{pad}rw [not_exists]; intro {var}"));
+                        lean.push(format!("{pad}rw [not_exists]; intro _tf_{var}; let := _tf_{var}"));
+                    }
+                    Sort::Card | Sort::Ord | Sort::Nat => {
+                        lean.push(format!("{pad}rw [not_exists]; intro {var}"));
+                    }
+                }
+            } else {
+                // Goal is `∀ (var : ...), B`
+                match sort {
+                    Sort::Space => lean.push(format!("{pad}intro {var} _")),
+                    Sort::Family => lean.push(format!("{pad}intro _ι_{var} {var} _")),
+                    Sort::Card | Sort::Ord | Sort::Nat => lean.push(format!("{pad}intro {var}")),
+                }
+            }
+            emit_proof(
+                body, next_surface, negated, kb, indent, english, lean, theorems, spaces, imports,
+                witnesses,
+            );
+        }
+        ProofNode::ExistsSpace { var, witness, body } => {
+            let eng_w = render_space_english(witness, kb);
+            let lean_w = render_space_lean(witness, kb);
+            collect_space_imports(witness, kb, imports);
+            if let SpaceExpr::Named { id } = witness {
+                spaces.insert(id.clone());
+            }
+            witnesses.push((var.clone(), witness.to_string()));
+            english.push(format!("{epad}Take `{var}` = {eng_w} (`{witness}`)."));
+
+            let next_surface = match surface {
+                Formula::Quant { body: b, .. } => subst_space_formula(b, var, witness),
+                other => subst_space_formula(other, var, witness),
+            };
+
+            if negated {
+                // Goal is `¬ (∀ (var : Type) [TopologicalSpace var], B)`
+                lean.push(format!("{pad}classical"));
+                lean.push(format!("{pad}rw [not_forall]; refine ⟨{lean_w}, ?_⟩"));
+                lean.push(format!("{pad}rw [not_forall]; refine ⟨inferInstance, ?_⟩"));
+            } else {
+                // Goal is `∃ (var : Type) (_ : TopologicalSpace var), B`
+                lean.push(format!("{pad}refine ⟨{lean_w}, inferInstance, ?_⟩"));
+            }
+            emit_proof(
+                body,
+                &next_surface,
+                negated,
+                kb,
+                indent,
+                english,
+                lean,
+                theorems,
+                spaces,
+                imports,
+                witnesses,
+            );
+        }
+        ProofNode::ExistsNat { var, witness, body } => {
+            let lean_w = render_nat_expr_lean(witness);
+            collect_nat_imports(witness, kb, imports);
+            witnesses.push((var.clone(), witness.to_string()));
+            english.push(format!("{epad}Take `{var}` = {witness}."));
+            let next_surface = match surface {
+                Formula::Quant { body: b, .. } => subst_nat_formula(b, var, witness),
+                other => subst_nat_formula(other, var, witness),
+            };
+            if negated {
+                lean.push(format!("{pad}classical"));
+                lean.push(format!("{pad}rw [not_forall]; refine ⟨{lean_w}, ?_⟩"));
+            } else {
+                lean.push(format!("{pad}refine ⟨{lean_w}, ?_⟩"));
+            }
+            emit_proof(
+                body,
+                &next_surface,
+                negated,
+                kb,
+                indent,
+                english,
+                lean,
+                theorems,
+                spaces,
+                imports,
+                witnesses,
+            );
+        }
+        ProofNode::ExistsConstFamily {
+            var,
+            member,
+            prod,
+            body,
+        } => {
+            let eng_m = render_space_english(member, kb);
+            let lean_m = render_space_lean(member, kb);
+            collect_space_imports(member, kb, imports);
+            collect_space_imports(prod, kb, imports);
+            if let SpaceExpr::Named { id } = member {
+                spaces.insert(id.clone());
+            }
+            witnesses.push((var.clone(), format!("ℕ → {member}")));
+            english.push(format!(
+                "{epad}Take `{var}` = the constant countable family of copies of {eng_m} (`ℕ → {member}`), whose Tychonoff product is `{prod}`."
+            ));
+            let next_surface = match surface {
+                Formula::Quant { body: b, .. } => subst_family_const_formula(b, var, member, prod),
+                other => subst_family_const_formula(other, var, member, prod),
+            };
+            if negated {
+                lean.push(format!("{pad}classical"));
+                lean.push(format!("{pad}rw [not_forall]; refine ⟨ℕ, ?_⟩"));
+                lean.push(format!("{pad}rw [not_forall]; refine ⟨fun _ => ({lean_m}), ?_⟩"));
+                lean.push(format!("{pad}rw [not_forall]; refine ⟨fun _ => inferInstance, ?_⟩"));
+            } else {
+                lean.push(format!(
+                    "{pad}refine ⟨ℕ, fun _ => ({lean_m}), fun _ => inferInstance, ?_⟩"
+                ));
+            }
+            emit_proof(
+                body,
+                &next_surface,
+                negated,
+                kb,
+                indent,
+                english,
+                lean,
+                theorems,
+                spaces,
+                imports,
+                witnesses,
+            );
+        }
+        ProofNode::FamilyProductPreservation {
+            family,
+            prop_id,
+            english: eng,
+            lean_tactic,
+            imports: imps,
+        } => {
+            let _ = (family, prop_id);
+            english.push(format!("{epad}{eng}"));
+            for imp in imps {
+                imports.insert(imp.clone());
+            }
+            for line in lean_tactic.lines() {
+                lean.push(format!("{pad}{line}"));
+            }
+        }
+        ProofNode::ExistsCard { var, witness, body } => {
+            let lean_w = render_card_lean(witness, kb);
+            collect_card_imports(witness, kb, imports);
+            witnesses.push((var.clone(), witness.to_string()));
+            english.push(format!("{epad}Take `{var}` = {witness}."));
+            let next_surface = match surface {
+                Formula::Quant { body: b, .. } => subst_card_formula(b, var, witness),
+                other => subst_card_formula(other, var, witness),
+            };
+            if negated {
+                lean.push(format!("{pad}classical"));
+                lean.push(format!("{pad}rw [not_forall]; refine ⟨{lean_w}, ?_⟩"));
+            } else {
+                lean.push(format!("{pad}refine ⟨{lean_w}, ?_⟩"));
+            }
+            emit_proof(
+                body,
+                &next_surface,
+                negated,
+                kb,
+                indent,
+                english,
+                lean,
+                theorems,
+                spaces,
+                imports,
+                witnesses,
+            );
+        }
+        ProofNode::AndIntro { items } => {
+            // Determine matching child surface formulas, polarities, and whether each split needs `rw [not_or]`.
+            let mut per_split_not_or = false;
+            let children: Vec<(Formula, bool)> = match (negated, surface) {
+                (false, Formula::And(fs)) if fs.len() == items.len() => {
+                    fs.iter().map(|f| (f.clone(), false)).collect()
+                }
+                (true, Formula::Or(fs)) if fs.len() == items.len() => {
+                    per_split_not_or = true;
+                    fs.iter().map(|f| (f.clone(), true)).collect()
+                }
+                (true, Formula::Implies(a, b)) if items.len() == 2 => {
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!("{pad}rw [not_imp]"));
+                    vec![((**a).clone(), false), ((**b).clone(), true)]
+                }
+                (false, Formula::Iff(a, b)) if items.len() == 2 => {
+                    vec![
+                        (Formula::Implies(a.clone(), b.clone()), false),
+                        (Formula::Implies(b.clone(), a.clone()), false),
+                    ]
+                }
+                _ => items.iter().map(|_| (Formula::True, false)).collect(),
+            };
+
+            if items.len() == 1 {
+                emit_proof(
+                    &items[0],
+                    &children[0].0,
+                    children[0].1,
+                    kb,
+                    indent,
+                    english,
+                    lean,
+                    theorems,
+                    spaces,
+                    imports,
+                    witnesses,
+                );
+                return;
+            }
+            for (i, item) in items.iter().enumerate() {
+                if i + 1 < items.len() {
+                    if per_split_not_or {
+                        lean.push(format!("{pad}classical"));
+                        lean.push(format!("{pad}rw [not_or]"));
+                    }
+                    lean.push(format!("{pad}constructor"));
+                }
+                lean.push(format!("{pad}·"));
+                emit_proof(
+                    item,
+                    &children[i].0,
+                    children[i].1,
+                    kb,
+                    indent + 1,
+                    english,
+                    lean,
+                    theorems,
+                    spaces,
+                    imports,
+                    witnesses,
+                );
+            }
+        }
+        ProofNode::OrIntro {
+            branch,
+            total,
+            inner,
+        } => {
+            let mut per_step_not_and_or = false;
+            let (child_surface, child_neg) = match (negated, surface) {
+                (false, Formula::Or(fs)) if *branch < fs.len() => (fs[*branch].clone(), false),
+                (false, Formula::Implies(a, b)) if *total == 2 => {
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!("{pad}rw [imp_iff_not_or]"));
+                    if *branch == 0 {
+                        ((**a).clone(), true)
+                    } else {
+                        ((**b).clone(), false)
+                    }
+                }
+                (true, Formula::And(fs)) if *branch < fs.len() => {
+                    per_step_not_and_or = true;
+                    (fs[*branch].clone(), true)
+                }
+                (true, Formula::Iff(a, b)) if *total == 2 => {
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!("{pad}rw [iff_iff_implies_and_implies, not_and_or]"));
+                    if *branch == 0 {
+                        (Formula::Implies(a.clone(), b.clone()), true)
+                    } else {
+                        (Formula::Implies(b.clone(), a.clone()), true)
+                    }
+                }
+                _ => (Formula::True, false),
+            };
+            for _ in 0..*branch {
+                if per_step_not_and_or {
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!("{pad}rw [not_and_or]"));
+                }
+                lean.push(format!("{pad}right"));
+            }
+            if *branch + 1 < *total {
+                if per_step_not_and_or {
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!("{pad}rw [not_and_or]"));
+                }
+                lean.push(format!("{pad}left"));
+            }
+            emit_proof(
+                inner,
+                &child_surface,
+                child_neg,
+                kb,
+                indent,
+                english,
+                lean,
+                theorems,
+                spaces,
+                imports,
+                witnesses,
+            );
+        }
+        ProofNode::OrGuarded {
+            branch,
+            total,
+            inner,
+        } => {
+            let (guard_ax, child_surface, child_neg) = match (negated, surface) {
+                (false, Formula::Implies(a, b)) if *total == 2 && *branch == 1 => {
+                    lean.push(format!("{pad}intro h_guard"));
+                    let gax = match a.as_ref() {
+                        Formula::Atom(Atom::Axiom { id }) => Some((id.clone(), true)),
+                        Formula::Not(inner_a) => match inner_a.as_ref() {
+                            Formula::Atom(Atom::Axiom { id }) => Some((id.clone(), false)),
+                            _ => None,
+                        },
+                        _ => None,
+                    };
+                    (gax, (**b).clone(), false)
+                }
+                (false, Formula::Or(fs)) if *total == 2 && *branch == 1 => {
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!("{pad}rw [or_iff_not_imp_left]; intro h_guard"));
+                    (None, fs[1].clone(), false)
+                }
+                (false, Formula::Or(fs)) if *total == 2 && *branch == 0 => {
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!("{pad}rw [or_iff_not_imp_right]; intro h_guard"));
+                    (None, fs[0].clone(), false)
+                }
+                (true, Formula::And(fs)) if *total == 2 && *branch == 1 => {
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!("{pad}rw [not_and]; intro h_guard"));
+                    (None, fs[1].clone(), true)
+                }
+                (true, Formula::And(fs)) if *total == 2 && *branch == 0 => {
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!("{pad}rw [not_and']; intro h_guard"));
+                    (None, fs[0].clone(), true)
+                }
+                _ => (None, surface.clone(), negated),
+            };
+            let start_idx = lean.len();
+            emit_proof(
+                inner,
+                &child_surface,
+                child_neg,
+                kb,
+                indent,
+                english,
+                lean,
+                theorems,
+                spaces,
+                imports,
+                witnesses,
+            );
+            if let Some((aid, pos)) = guard_ax {
+                let prefix = if pos { "required_pos_" } else { "required_neg_" };
+                let snake = aid.replace('-', "_");
+                let pat1 = format!("{prefix}{snake}");
+                let pat2 = format!("{prefix}{aid}");
+                for line in &mut lean[start_idx..] {
+                    if line.contains(&pat1) || line.contains(&pat2) {
+                        *line = line.replace(&pat1, "h_guard").replace(&pat2, "h_guard");
+                    }
+                }
+            }
+        }
+        ProofNode::WithLemmas { lemmas, body } => {
+            for (i, lem) in lemmas.iter().enumerate() {
+                collect_formula_imports(&lem.formula, kb, imports);
+                let ty = render_formula_lean(&lem.formula, kb);
+                lean.push(format!("{pad}have _lem{i} : {ty} := by"));
+                emit_proof(
+                    &lem.proof,
+                    &lem.formula,
+                    false,
+                    kb,
+                    indent + 1,
+                    english,
+                    lean,
+                    theorems,
+                    spaces,
+                    imports,
+                    witnesses,
+                );
+                if lem.is_class {
+                    lean.push(format!("{pad}let := _lem{i}"));
+                }
+            }
+            emit_proof(
+                body,
+                surface,
+                negated,
+                kb,
+                indent,
+                english,
+                lean,
+                theorems,
+                spaces,
+                imports,
+                witnesses,
+            );
+        }
+        ProofNode::DirectAtom {
+            english: e,
+            lean_term,
+            imports: imps,
+            cited_theorems: ts,
+            cited_spaces: ss,
+            ..
+        } => {
+            english.push(format!("{epad}- {e}"));
+            if let Some(rest) = lean_term.strip_prefix("by\n") {
+                for line in rest.lines() {
+                    let trimmed = line.trim();
+                    if !trimmed.is_empty() {
+                        lean.push(format!("{pad}{trimmed}"));
+                    }
+                }
+            } else {
+                lean.push(format!("{pad}exact {lean_term}"));
+            }
+            for i in imps {
+                imports.insert(i.clone());
+            }
+            for t in ts {
+                theorems.insert(t.clone());
+            }
+            for s in ss {
+                spaces.insert(s.clone());
+            }
+        }
+        ProofNode::ByContradiction {
+            goal_desc,
+            steps,
+            has_cardinal,
+            cited_theorems: ts,
+            cited_spaces: ss,
+            imports: imps,
+        } => {
+            english.push(format!("{epad}Goal `{goal_desc}` follows from the theory:"));
+            for st in steps {
+                english.push(format!("{epad}  - {}", st.english));
+            }
+            lean.push(format!("{pad}-- Refutation of negated goal `{goal_desc}`:"));
+            lean.push(format!("{pad}classical"));
+            lean.push(format!("{pad}by_contra h_neg"));
+            for st in steps {
+                if !st.lean_lines.is_empty() {
+                    lean.push(format!("{pad}-- {}", st.english));
+                    for line in &st.lean_lines {
+                        lean.push(format!("{pad}{line}"));
+                    }
+                }
+            }
+            if *has_cardinal {
+                lean.push(format!("{pad}first | grind | tauto | order"));
+            } else {
+                lean.push(format!("{pad}first | grind | tauto"));
+            }
+            for i in imps {
+                imports.insert(i.clone());
+            }
+            for t in ts {
+                theorems.insert(t.clone());
+            }
+            for s in ss {
+                spaces.insert(s.clone());
+            }
+        }
+    }
+}

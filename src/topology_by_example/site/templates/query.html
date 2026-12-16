@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Find &amp; query{% endblock %}
+{% block head_links %}
+<meta http-equiv="refresh" content="0; url={{ root }}find.html">
+<script>
+  (function () {
+    var target = "{{ root }}find.html" + window.location.search + window.location.hash;
+    window.location.replace(target);
+  })();
+</script>
+{% endblock %}
+{% block main %}
+<h1>Moved to Find &amp; query</h1>
+<p>The query engine is now integrated with the property builder on <a href="{{ root }}find.html">Find &amp; query</a>.</p>
+{% endblock %}

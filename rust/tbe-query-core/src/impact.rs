@@ -1,0 +1,472 @@
+//! Open-problem impact analyzer (ported from `topology_by_example.theory_engine`).
+//!
+//! When a query returns `Unknown`, computes which open problems in the catalogue
+//! would be resolved (proved or disproved) if the query turns out to be `Yes`,
+//! and which would be resolved if the query turns out to be `No`.
+
+use crate::ast::{Atom, Formula, Quantifier, Sort, SpaceExpr};
+use crate::env::negate_lit;
+use crate::kb::KbIndex;
+use crate::sat::{Lit, SatSolver, SolveResult};
+use serde::{Deserialize, Serialize};
+use std::collections::{HashMap, HashSet, VecDeque};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ResolvedOpenProblem {
+    pub id: String,
+    pub title: String,
+    /// `"proved"` or `"disproved"`
+    pub resolution: String,
+    pub reason: String,
+    pub domain: String,
+    pub tier: String,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct OpenProblemImpact {
+    pub if_yes: Vec<ResolvedOpenProblem>,
+    pub if_no: Vec<ResolvedOpenProblem>,
+}
+
+/// Extract a single-space profile or ground cell `(space, prop, val)` for impact analysis.
+enum SingleSpacePattern {
+    /// `exists(x, lits)` — `Yes` creates a witness with `lits`, `No` forbids `lits`.
+    Existence(Vec<(usize, bool)>),
+    /// `forall(x, ¬(lits))` — `Yes` forbids `lits`, `No` creates a witness with `lits`.
+    UniversalExclusion(Vec<(usize, bool)>),
+    /// `prop(space)` or `~prop(space)` — `Yes` establishes `(space, prop = positive)`, `No` establishes `(space, prop = !positive)`.
+    GroundCell {
+        space_id: String,
+        prop_idx: usize,
+        positive: bool,
+    },
+}
+
+fn extract_single_space_pattern(formula: &Formula, kb: &KbIndex) -> Option<SingleSpacePattern> {
+    let nnf = formula.to_nnf();
+    match &nnf {
+        Formula::Atom(Atom::Prop {
+            prop,
+            space: SpaceExpr::Named { id },
+        }) => {
+            let &pi = kb.prop_idx.get(prop)?;
+            return Some(SingleSpacePattern::GroundCell {
+                space_id: id.clone(),
+                prop_idx: pi,
+                positive: true,
+            });
+        }
+        Formula::Not(inner) => {
+            if let Formula::Atom(Atom::Prop {
+                prop,
+                space: SpaceExpr::Named { id },
+            }) = inner.as_ref()
+            {
+                let &pi = kb.prop_idx.get(prop)?;
+                return Some(SingleSpacePattern::GroundCell {
+                    space_id: id.clone(),
+                    prop_idx: pi,
+                    positive: false,
+                });
+            }
+        }
+        Formula::Quant {
+            quant: Quantifier::Exists,
+            var,
+            sort: Sort::Space,
+            body,
+        } => {
+            let lits = extract_conjunction_lits(var, body, kb)?;
+            if !lits.is_empty() {
+                return Some(SingleSpacePattern::Existence(lits));
+            }
+        }
+        Formula::Quant {
+            quant: Quantifier::Forall,
+            var,
+            sort: Sort::Space,
+            body,
+        } => {
+            // `forall(x, A | B | ...)` forbids `~A & ~B & ...`!
+            let neg_body = body.negate_nnf();
+            let lits = extract_conjunction_lits(var, &neg_body, kb)?;
+            if !lits.is_empty() {
+                return Some(SingleSpacePattern::UniversalExclusion(lits));
+            }
+        }
+        _ => {}
+    }
+    None
+}
+
+fn extract_conjunction_lits(var: &str, f: &Formula, kb: &KbIndex) -> Option<Vec<(usize, bool)>> {
+    let mut out = Vec::new();
+    match f {
+        Formula::And(items) => {
+            for item in items {
+                out.extend(extract_conjunction_lits(var, item, kb)?);
+            }
+        }
+        Formula::Atom(Atom::Prop { prop, space }) => {
+            if matches!(space, SpaceExpr::Var { name } if name == var) {
+                let &pi = kb.prop_idx.get(prop)?;
+                out.push((pi, true));
+            } else {
+                return None;
+            }
+        }
+        Formula::Not(inner) => {
+            if let Formula::Atom(Atom::Prop { prop, space }) = inner.as_ref() {
+                if matches!(space, SpaceExpr::Var { name } if name == var) {
+                    let &pi = kb.prop_idx.get(prop)?;
+                    out.push((pi, false));
+                } else {
+                    return None;
+                }
+            } else {
+                return None;
+            }
+        }
+        _ => return None,
+    }
+    Some(out)
+}
+
+/// Analyze which open problems in `kb` would be settled by a `Yes` or `No` answer to `formula`.
+pub fn analyze_impact(formula: &Formula, kb: &KbIndex, axioms: &HashSet<String>) -> OpenProblemImpact {
+    if kb.kb.open_problems.is_empty() {
+        return OpenProblemImpact::default();
+    }
+    let Some(pattern) = extract_single_space_pattern(formula, kb) else {
+        return OpenProblemImpact::default();
+    };
+
+    match pattern {
+        SingleSpacePattern::Existence(lits) => OpenProblemImpact {
+            if_yes: simulate_consequences(kb, axioms, Some(&lits), None, None),
+            if_no: simulate_consequences(kb, axioms, None, Some(&lits), None),
+        },
+        SingleSpacePattern::UniversalExclusion(lits) => OpenProblemImpact {
+            if_yes: simulate_consequences(kb, axioms, None, Some(&lits), None),
+            if_no: simulate_consequences(kb, axioms, Some(&lits), None, None),
+        },
+        SingleSpacePattern::GroundCell {
+            space_id,
+            prop_idx,
+            positive,
+        } => OpenProblemImpact {
+            if_yes: simulate_consequences(kb, axioms, None, None, Some((&space_id, prop_idx, positive))),
+            if_no: simulate_consequences(kb, axioms, None, None, Some((&space_id, prop_idx, !positive))),
+        },
+    }
+}
+
+fn simulate_consequences(
+    kb: &KbIndex,
+    axioms: &HashSet<String>,
+    witness_lits: Option<&[(usize, bool)]>,
+    forbidden_lits: Option<&[(usize, bool)]>,
+    ground_cell: Option<(&str, usize, bool)>,
+) -> Vec<ResolvedOpenProblem> {
+    let mut sat = SatSolver::new();
+    let num_props = kb.kb.properties.len();
+    let num_conds = kb.kb.conditions.len();
+    sat.ensure_vars(num_props + num_conds);
+
+    // Load all valid implications for the active axiom context.
+    for imp in &kb.kb.implications {
+        if !imp.axioms.iter().all(|a| axioms.contains(a)) {
+            continue;
+        }
+        let mut clause = Vec::new();
+        let mut ok = true;
+        for (p, pos) in &imp.hypotheses {
+            if let Some(&pi) = kb.prop_idx.get(p) {
+                clause.push(Lit::from_signed(pi, !*pos));
+            } else {
+                ok = false;
+                break;
+            }
+        }
+        for cid in &imp.conditions {
+            if let Some(&ci) = kb.cond_idx.get(cid) {
+                clause.push(Lit::neg(num_props + ci));
+            } else {
+                ok = false;
+                break;
+            }
+        }
+        if let Some((cp, cpos)) = &imp.conclusion {
+            if let Some(&pi) = kb.prop_idx.get(cp) {
+                clause.push(Lit::from_signed(pi, *cpos));
+            } else {
+                ok = false;
+            }
+        }
+        if ok {
+            sat.add_clause(clause);
+        }
+    }
+    for (ci, cond) in kb.kb.conditions.iter().enumerate() {
+        for (p, pos) in &cond.implied_by {
+            if let Some(&pi) = kb.prop_idx.get(p) {
+                sat.add_clause(vec![Lit::from_signed(pi, !*pos), Lit::pos(num_props + ci)]);
+            }
+        }
+    }
+
+    // Build signed link graph.
+    let mut link_graph: HashMap<String, Vec<String>> = HashMap::new();
+    for e in &kb.kb.problem_links {
+        link_graph.entry(e.from.clone()).or_default().push(e.to.clone());
+        link_graph
+            .entry(negate_lit(&e.to))
+            .or_default()
+            .push(negate_lit(&e.from));
+    }
+
+    let prob_by_id: HashMap<&str, usize> = kb
+        .kb
+        .open_problems
+        .iter()
+        .enumerate()
+        .map(|(i, p)| (p.id.as_str(), i))
+        .collect();
+
+    let mut newly_settled: HashMap<String, (bool, String)> = HashMap::new();
+    let mut queue: VecDeque<String> = VecDeque::new();
+
+    // Case 1: Adding a witness `W` satisfies every open existence/counterexample problem
+    // whose required literals are all implied by `W`!
+    if let Some(wlits) = witness_lits {
+        let assump: Vec<Lit> = wlits
+            .iter()
+            .map(|&(pi, pos)| Lit::from_signed(pi, pos))
+            .collect();
+        let probe: Vec<usize> = (0..num_props).collect();
+        if let Ok(forced) = sat.forced_literals(&assump, &probe) {
+            let forced_set: HashSet<(usize, bool)> = forced.into_iter().collect();
+            for p in &kb.kb.open_problems {
+                if p.resolved.is_some() || p.necessary_only || p.facts.is_empty() || p.carrier.is_some() {
+                    continue;
+                }
+                let matched = p.facts.iter().all(|(pid, pos)| {
+                    kb.prop_idx
+                        .get(pid)
+                        .is_some_and(|&pi| forced_set.contains(&(pi, *pos)))
+                });
+                if matched {
+                    let proved = !p.counterexample;
+                    let signed = if proved {
+                        p.id.clone()
+                    } else {
+                        format!("~{}", p.id)
+                    };
+                    if newly_settled
+                        .insert(
+                            p.id.clone(),
+                            (
+                                proved,
+                                "witness directly realizes this problem's target profile".to_string(),
+                            ),
+                        )
+                        .is_none()
+                    {
+                        queue.push_back(signed);
+                    }
+                }
+            }
+        }
+    }
+
+    // Case 2: Adding an exclusion clause `¬(forbidden_lits)` refutes every open problem
+    // whose profile becomes UNSAT with the added clause!
+    if let Some(flits) = forbidden_lits {
+        let excl: Vec<Lit> = flits
+            .iter()
+            .map(|&(pi, pos)| Lit::from_signed(pi, !pos))
+            .collect();
+        sat.add_clause(excl);
+        for p in &kb.kb.open_problems {
+            if p.resolved.is_some() || p.facts.is_empty() || p.carrier.is_some() {
+                continue;
+            }
+            let mut assump = Vec::new();
+            let mut ok = true;
+            for (pid, pos) in &p.facts {
+                if let Some(&pi) = kb.prop_idx.get(pid) {
+                    assump.push(Lit::from_signed(pi, *pos));
+                } else {
+                    ok = false;
+                    break;
+                }
+            }
+            if ok && matches!(sat.solve(&assump), SolveResult::Unsat(_)) {
+                let proved = p.counterexample;
+                let signed = if proved {
+                    p.id.clone()
+                } else {
+                    format!("~{}", p.id)
+                };
+                if newly_settled
+                    .insert(
+                        p.id.clone(),
+                        (
+                            proved,
+                            "exclusion rules out this problem's target profile".to_string(),
+                        ),
+                    )
+                    .is_none()
+                {
+                    queue.push_back(signed);
+                }
+            }
+        }
+    }
+
+    // Case 3: Settling a ground cell `(space_id, prop_idx = val)` closes every open cell on
+    // `space_id` implied by its known profile + `(prop_idx = val)`, and every open existence
+    // problem whose target profile is realized by `space_id` under that closure!
+    if let Some((space_id, prop_idx, val)) = ground_cell {
+        let mut assump: Vec<Lit> = vec![Lit::from_signed(prop_idx, val)];
+        if let Some(&si) = kb.space_idx.get(space_id) {
+            let sp = &kb.kb.spaces[si];
+            for &pi in &sp.pos_props {
+                assump.push(Lit::pos(pi));
+            }
+            for &pi in &sp.neg_props {
+                assump.push(Lit::neg(pi));
+            }
+            for ic in &sp.independent_cases {
+                if ic.axioms.iter().all(|a| axioms.contains(a)) {
+                    if let Some(&pi) = kb.prop_idx.get(&ic.property) {
+                        assump.push(Lit::from_signed(pi, ic.value));
+                    }
+                }
+            }
+        }
+        let probe: Vec<usize> = (0..num_props).collect();
+        if let Ok(forced) = sat.forced_literals(&assump, &probe) {
+            let forced_set: HashSet<(usize, bool)> = forced.into_iter().collect();
+            for p in &kb.kb.open_problems {
+                if p.resolved.is_some() || p.facts.is_empty() {
+                    continue;
+                }
+                if p.carrier.as_deref() == Some(space_id) {
+                    if let Some((pid, pval)) = p.facts.first() {
+                        if let Some(&pi) = kb.prop_idx.get(pid) {
+                            let settled = if forced_set.contains(&(pi, *pval)) {
+                                Some(true)
+                            } else if forced_set.contains(&(pi, !*pval)) {
+                                Some(false)
+                            } else {
+                                None
+                            };
+                            if let Some(proved) = settled {
+                                let signed = if proved {
+                                    p.id.clone()
+                                } else {
+                                    format!("~{}", p.id)
+                                };
+                                let reason = if pi == prop_idx {
+                                    format!("directly settles cell `{pid}({space_id})`")
+                                } else {
+                                    format!("follows from `{space_id}`'s known properties together with this cell")
+                                };
+                                if newly_settled.insert(p.id.clone(), (proved, reason)).is_none() {
+                                    queue.push_back(signed);
+                                }
+                            }
+                        }
+                    }
+                } else if p.carrier.is_none() && !p.necessary_only {
+                    let matched = p.facts.iter().all(|(pid, pos)| {
+                        kb.prop_idx
+                            .get(pid)
+                            .is_some_and(|&pi| forced_set.contains(&(pi, *pos)))
+                    });
+                    if matched {
+                        let proved = !p.counterexample;
+                        let signed = if proved {
+                            p.id.clone()
+                        } else {
+                            format!("~{}", p.id)
+                        };
+                        if newly_settled
+                            .insert(
+                                p.id.clone(),
+                                (
+                                    proved,
+                                    format!("`{space_id}` would realize this problem's target profile"),
+                                ),
+                            )
+                            .is_none()
+                        {
+                            queue.push_back(signed);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Propagate through checked `problem_links`!
+    while let Some(ans) = queue.pop_front() {
+        if let Some(targets) = link_graph.get(&ans) {
+            for next in targets {
+                let (pid, proved) = if let Some(rest) = next.strip_prefix('~') {
+                    (rest, false)
+                } else {
+                    (next.as_str(), true)
+                };
+                if let Some(&idx) = prob_by_id.get(pid) {
+                    if kb.kb.open_problems[idx].resolved.is_some() {
+                        continue;
+                    }
+                    if newly_settled
+                        .insert(
+                            pid.to_string(),
+                            (proved, format!("via checked implication from `{ans}`")),
+                        )
+                        .is_none()
+                    {
+                        queue.push_back(next.clone());
+                    }
+                }
+            }
+        }
+    }
+
+    let mut out: Vec<ResolvedOpenProblem> = newly_settled
+        .into_iter()
+        .filter_map(|(pid, (proved, reason))| {
+            let &idx = prob_by_id.get(pid.as_str())?;
+            let p = &kb.kb.open_problems[idx];
+            Some(ResolvedOpenProblem {
+                id: p.id.clone(),
+                title: p.title.clone(),
+                resolution: if proved {
+                    "proved".to_string()
+                } else {
+                    "disproved".to_string()
+                },
+                reason,
+                domain: p.domain.clone(),
+                tier: p.tier.clone(),
+            })
+        })
+        .collect();
+    let tier_rank = |t: &str| match t {
+        "S" => 0u8,
+        "A" => 1,
+        "B" => 2,
+        "C" => 3,
+        _ => 4,
+    };
+    out.sort_by(|a, b| {
+        tier_rank(&a.tier)
+            .cmp(&tier_rank(&b.tier))
+            .then_with(|| a.id.cmp(&b.id))
+    });
+    out
+}

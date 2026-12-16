@@ -2167,6 +2167,10 @@
     possible.sort(function (a, b) { return a.unknown.length - b.unknown.length; });
     return { examples, conditional, possible, proof };
   }
+  if (typeof window !== "undefined") {
+    window.TBX_FIND_EXAMPLES = findExamples;
+    window.TBX_COMPUTE_DETERMINED = computeDeterminedByPins;
+  }
 
   function initFinder(box) {
     var data = window.TBX_GRID;
@@ -2573,7 +2577,7 @@
     if (diagrams) initDiagramBrowser(diagrams);
     initContents();
     var finder = document.getElementById("finder");
-    if (finder) {
+    if (finder && finder.dataset.managedBy !== "query-ui") {
       if (window.TBX_GRID) initFinder(finder);
       else window.addEventListener("load", function () {
         if (window.TBX_GRID) initFinder(finder);

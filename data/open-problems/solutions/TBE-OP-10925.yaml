@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10925
+resolution: proved
+date: '2026-12-16'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryEngineFrontierZfc.op10925
+notes: Witnessed by the countable tightness modification of Novak space, found automatically
+  by the topological space query engine.
+points: 10
