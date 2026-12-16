@@ -1135,6 +1135,7 @@ public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedInterval
 public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.NestedRectangles
+public import TopologyByExample.Spaces.NetworkAttachment
 public import TopologyByExample.Spaces.NiemytzkiOver
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NoetherianMAD
@@ -1213,6 +1214,7 @@ public import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PeriodicSpectrum
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PoincareHomologySphereMinusOpenBall
+public import TopologyByExample.Spaces.PointAttachment
 public import TopologyByExample.Spaces.PointStar
 public import TopologyByExample.Spaces.PolishBiconnectedVL
 public import TopologyByExample.Spaces.PolynomialShears
@@ -2564,6 +2566,7 @@ public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PathlessClosedCover
 public import TopologyByExample.Theorems.PathlessConeTransfers
 public import TopologyByExample.Theorems.PathlessDegreeZero
+public import TopologyByExample.Theorems.PathlessGraph
 public import TopologyByExample.Theorems.PathlessHomology
 public import TopologyByExample.Theorems.PathlessNetwork
 public import TopologyByExample.Theorems.PathlessPlacement
