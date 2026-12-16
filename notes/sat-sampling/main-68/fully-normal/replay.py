@@ -102,11 +102,14 @@ def main():
                 assert theory.solver.solve(assumptions=theory.encode(target)), i
                 open_cases[exclusion] += 1
             elif exclusion == core.id:
-                # dispersionCore produces a subspace with exactly the four
-                # signs required by the catalogue question.
-                assert {("locally-connected", True), ("has-countable-dispersion-set", True),
-                        ("t1", True), ("completely-normal", True),
-                        ("perfectly-normal", False)} <= target
+                # Both reductions give a separable, regular, completely
+                # normal subspace failing perfect normality.
+                assert {("completely-normal", True), ("perfectly-normal", False)} <= target
+                assert ({("locally-connected", True), ("has-countable-dispersion-set", True),
+                         ("t1", True)} <= target or
+                        {("extremally-disconnected", True), ("scattered", True),
+                         ("countable-tightness", True), ("regular", True),
+                         ("paracompact", True)} <= target)
                 assert theory.solver.solve(assumptions=theory.encode(target)), i
                 open_cases[core.id] += 1
             elif exclusion == g4.id:

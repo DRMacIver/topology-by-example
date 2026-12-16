@@ -1431,6 +1431,7 @@ public import TopologyByExample.Spaces.VanMillPolBaire.Product
 public import TopologyByExample.Spaces.VaughanLocalCountability
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WalledTwoEndedQuadrant
+public import TopologyByExample.Spaces.WeakComb
 public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Spaces.WedgeTwoAcyclicIcosahedralComplexes
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -2032,6 +2033,7 @@ public import TopologyByExample.Theorems.DendriteRetractions
 public import TopologyByExample.Theorems.DendriteTreeRepresentation
 public import TopologyByExample.Theorems.DendriteUniversality
 public import TopologyByExample.Theorems.Dendrites
+public import TopologyByExample.Theorems.DenseBernsteinGraph
 public import TopologyByExample.Theorems.DenseCompleteGDelta
 public import TopologyByExample.Theorems.DenseFilterData
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -2248,6 +2250,7 @@ public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
 public import TopologyByExample.Theorems.KnasterQuotient
 public import TopologyByExample.Theorems.KnasterQuotientExtras
+public import TopologyByExample.Theorems.KnasterQuotientLindelof
 public import TopologyByExample.Theorems.Lawrence.Closed
 public import TopologyByExample.Theorems.Lawrence.Code
 public import TopologyByExample.Theorems.Lawrence.Coding
@@ -2258,6 +2261,7 @@ public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LindelofCharacterBound
 public import TopologyByExample.Theorems.LindelofSequentialSubcover
 public import TopologyByExample.Theorems.LindelofSubparacompact
+public import TopologyByExample.Theorems.LindelofTightPFA
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LiphamCompactAndT2Harvest
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
@@ -2733,6 +2737,7 @@ public import TopologyByExample.Theorems.Sapirovskii.Splitting
 public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.ScatteredAnticompact
 public import TopologyByExample.Theorems.ScatteredED
+public import TopologyByExample.Theorems.ScatteredEDReduction
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredMetrization

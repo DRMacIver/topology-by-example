@@ -16,6 +16,14 @@ exclusion rules, and tests the assignment for unsatisfiability. In
 particular, an exclusion under Martin’s axiom at $\aleph_1$ does not also
 assume $2^{\aleph_1}>\mathfrak c$.
 
+The [PFA size bound](../../../../content/theorems/pfa-lindelof-countable-tightness-weight.md)
+accounts for 100 exclusions. The Proper Forcing Axiom has a stronger
+consistency hypothesis than the other assumptions used here. Its
+[consistency record](../../../../content/axioms/pfa.md) assumes a
+supercompact cardinal. The replay uses the same axiom records as the
+original restricted search. To omit that extra consistency hypothesis,
+return those 100 cases to the unresolved set.
+
 ## The seven countable cases
 
 All seven are witnessed in ZFC. The first four are sequential spaces.
@@ -72,6 +80,14 @@ the set, hence is isolated. In a T₁ space such a point forms a component.
 The closure is therefore a union of open components, so it is clopen.
 If it were perfectly normal then so would be the entire space, by
 taking the sum with its discrete complement.
+
+The other reduction to TBE-OP-5151 uses
+[scattered extremally disconnected spaces](../../../../lean/TopologyByExample/Theorems/ScatteredEDReduction.lean).
+Their isolated points are dense, so countable tightness puts each
+point in the closure of countably many isolated points. This closure
+is clopen by extremal disconnectedness. If each of these separable
+neighbourhoods were perfectly normal, a locally finite open refinement
+would give perfect normality of the whole space.
 
 For the [Lindelöf question](../../../../content/problems/lindelof-ccc-complete-normality.md)
 the replay checks all five signs directly and verifies the conditional

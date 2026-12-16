@@ -94,7 +94,7 @@ variable {B : Type} [TopologicalSpace B]
 
 /-- Over a totally disconnected seed, `BiconnectedBridgeTree B` has a countable dispersion set
 (namely the countable set of global apexes `range apex`). -/
-theorem hasCountableDispersionSet [TotallyDisconnectedSpace B] :
+private theorem hasCountableDispersionSet [TotallyDisconnectedSpace B] :
     HasCountableDispersionSet (BiconnectedBridgeTree B) := by
   refine ⟨Set.range apex, Set.countable_range apex, ?_⟩
   have h := isTotallyDisconnected_compl_apex (B := B) (D := Set.univ) Filter.univ_mem
@@ -102,7 +102,7 @@ theorem hasCountableDispersionSet [TotallyDisconnectedSpace B] :
 
 /-- `BiconnectedBridgeTree B` is not Lindelöf: `{child (child (apex 0) r) ordZero | r : Ord}` is
 an uncountable closed discrete subset. -/
-theorem not_lindelofSpace : ¬ LindelofSpace (BiconnectedBridgeTree B) := by
+private theorem not_lindelofSpace : ¬ LindelofSpace (BiconnectedBridgeTree B) := by
   intro hlind
   let f : BiconnectedBridge.Ord → BiconnectedBridgeTree B :=
     fun r ↦ child (child (apex 0) r) ordZero
