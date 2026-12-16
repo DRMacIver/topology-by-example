@@ -35,7 +35,6 @@ def toy(tmp_path) -> Path:
 #: single slow tests that use no shared fixture of their file, each given a group of its own
 _SOLO = {
     "test_remaining.py::test_remaining_on_real_data",
-    "test_study_interface_check.py::test_real_lean_rejects_new_notation_and_inferred_topology",
 }
 #: groups started first, longest first, so that they do not end up queued behind short ones
 _HEAVY = (
@@ -44,7 +43,6 @@ _HEAVY = (
     "test_content_data.py",
     "test_remaining.py::test_remaining_on_real_data",
     "test_monograph_data.py",
-    "test_study_interface_check.py::test_real_lean_rejects_new_notation_and_inferred_topology",
 )
 
 

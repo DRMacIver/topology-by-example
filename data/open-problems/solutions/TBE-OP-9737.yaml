@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9737
+resolution: disproved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BiconnectedHomotopy.op9737
+points: 20
+notes: >-
+  Every path component of a biconnected space contracts. All positive homotopy
+  groups therefore vanish at every basepoint.
+  A biconnected space has torsion-free fundamental groups.

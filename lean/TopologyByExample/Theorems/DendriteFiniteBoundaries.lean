@@ -27,7 +27,7 @@ open Set Topology TopologicalSpace unitInterval
 
 namespace TopologyByExample.DendriteTheory
 
-variable {X : Type*} [MetricSpace X] [LocallyPathConnectedSpace X] [ArcConnectedSpace X]
+variable {X : Type*} [MetricSpace X] [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X]
 variable (hX : NoSimpleClosedCurve X)
 
 include hX in
@@ -36,7 +36,7 @@ theorem exists_pointBoundary_cut {p y : X} {U : Set X} (hU : IsOpen U)
     (hp : p ∈ U) (hy : y ∉ U) :
     ∃ c ∈ U, ∃ V : Set X, PointBoundary V c ∧ p ∈ V ∧ y ∉ closure V := by
   have hpy : p ≠ y := fun he ↦ hy (he ▸ hp)
-  obtain ⟨f, hf⟩ := ArcConnectedSpace.exists_injective_path p y hpy
+  obtain ⟨f, hf⟩ := InjectivelyPathConnectedSpace.exists_injective_path p y hpy
   have hd : Dense (Ioo (0 : I) 1) := by
     apply dense_iff_exists_between.mpr
     intro a b hab

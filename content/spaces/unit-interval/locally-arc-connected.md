@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_unitInterval
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
 ---
 ## Proof
 

@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.RayExtensionBernsteinCone.arcConnectedSpace
+lean: TopologyByExample.RayExtensionBernsteinCone.injectivelyPathConnectedSpace
 ---
 ## Proof
 

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8393
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8393.curated100Frontier8393
+notes: >-
+  Refine the remainder ω* of βℕ by declaring open the tails of a countable family of chosen points,
+  one in each basic clopen set at each level. The tails are dense with empty intersection, so the
+  space is not Baire; clopen sets stay clopen, so it is totally separated; and every infinite set
+  has an unchosen accumulation point, whose neighbourhoods are unchanged, so it is countably
+  compact. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness,
+  simplified. An earlier formalization attempt skipped the problem; this retry succeeded. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

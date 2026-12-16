@@ -22,8 +22,8 @@ open Set Topology
 namespace TopologyByExample
 
 /-- Any comb of vertical teeth over a horizontal interval is arc connected. -/
-theorem CombSpace.arcConnectedSpace_combOf {T : Set ℝ} (hT : T ⊆ Icc 0 1) :
-    ArcConnectedSpace (CombSpace.combOf T) := by
+theorem CombSpace.injectivelyPathConnectedSpace_combOf {T : Set ℝ} (hT : T ⊆ Icc 0 1) :
+    InjectivelyPathConnectedSpace (CombSpace.combOf T) := by
   let s := CombSpace.combOf T
   let B := Icc (0 : ℝ) 1 ×ˢ ({0} : Set ℝ)
   have hB : Convex ℝ B := (convex_Icc 0 1).prod (convex_singleton 0)
@@ -47,8 +47,8 @@ theorem CombSpace.arcConnectedSpace_combOf {T : Set ℝ} (hT : T ⊆ Icc 0 1) :
   exact ⟨fun x y ↦ (hub x).trans (hub y).symm⟩
 
 /-- The comb space is arc connected. -/
-theorem CombSpace.arcConnectedSpace : ArcConnectedSpace CombSpace :=
-  arcConnectedSpace_combOf teeth_subset_Icc
+theorem CombSpace.injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CombSpace :=
+  injectivelyPathConnectedSpace_combOf teeth_subset_Icc
 
 /-- The union of the segments of any set of slopes is star-convex at the origin. -/
 theorem Broom.starConvex_spread_image (S : Set ℝ) :
@@ -60,9 +60,10 @@ theorem Broom.starConvex_spread_image (S : Set ℝ) :
   ext <;> simp [spread, mul_assoc]
 
 /-- The closed broom is arc connected. -/
-theorem ClosedInfiniteBroom.arcConnectedSpace : ArcConnectedSpace ClosedInfiniteBroom := by
-  change ArcConnectedSpace Broom.closedInfiniteBroom
+theorem ClosedInfiniteBroom.injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
+    ClosedInfiniteBroom := by
+  change InjectivelyPathConnectedSpace Broom.closedInfiniteBroom
   rw [Broom.closedInfiniteBroom_eq]
-  exact arcConnectedSpace_of_starConvex (Broom.starConvex_spread_image _)
+  exact injectivelyPathConnectedSpace_of_starConvex (Broom.starConvex_spread_image _)
 
 end TopologyByExample

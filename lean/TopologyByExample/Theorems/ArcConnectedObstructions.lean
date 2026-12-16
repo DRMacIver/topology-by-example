@@ -70,20 +70,21 @@ theorem no_injective_path [WeakHausdorffSpace X] {x y : X} (p : Path x y)
     ring
 
 /-- An arc connected weak Hausdorff Rothberger space has at most one point. -/
-theorem subsingleton_of_rothberger [ArcConnectedSpace X] [WeakHausdorffSpace X]
+theorem subsingleton_of_rothberger [InjectivelyPathConnectedSpace X] [WeakHausdorffSpace X]
     (h : CoverGames.Wins .point .one .sequence X) : Subsingleton X := by
   refine ⟨fun x y ↦ ?_⟩
   by_contra hxy
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y hxy
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hxy
   exact no_injective_path p hp h
 
 /-- An arc connected space in which every point has a countable neighbourhood has at most one
 point. -/
-theorem subsingleton_of_locallyCountable [ArcConnectedSpace X] [h : LocallyCountableSpace X] :
+theorem subsingleton_of_locallyCountable [InjectivelyPathConnectedSpace X]
+    [h : LocallyCountableSpace X] :
     Subsingleton X := by
   refine ⟨fun x y ↦ ?_⟩
   by_contra hxy
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y hxy
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hxy
   obtain ⟨N, hN, hc⟩ := h.out x
   have hn : p ⁻¹' N ∈ 𝓝 (0 : unitInterval) := by
     exact p.continuous.continuousAt.preimage_mem_nhds (by simpa using hN)

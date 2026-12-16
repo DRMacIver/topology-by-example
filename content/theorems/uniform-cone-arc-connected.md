@@ -5,8 +5,8 @@ operator: uniform-cone
 clauses:
 - - ~arg1.t2
   - result.arc-connected
-lean_proof: fun h ↦ by let := h; exact TopologyByExample.UniformCone.arcConnectedSpace
-lean: TopologyByExample.UniformCone.arcConnectedSpace
+lean_proof: fun h ↦ by let := h; exact TopologyByExample.UniformCone.injectivelyPathConnectedSpace
+lean: TopologyByExample.UniformCone.injectivelyPathConnectedSpace
 status: lean
 ---
 ## Statement

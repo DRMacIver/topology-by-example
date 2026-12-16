@@ -107,8 +107,8 @@ are not references.
 | `lean` | the property as a Lean `Prop` in a space variable `X`, e.g. `FirstCountableTopology X`. Mathlib's definition is canonical where one exists, and must equal the Mathlib crosswalk's expression for the book id (with `book_bundles`, that expression is the conjunction) |
 | `book_bundles` | optional: the properties the book builds into its notion, e.g. `[t2]` where the book defines the property for Hausdorff spaces only. The book's column is then this property *and* those: the grid compares the book's mark with the conjunction of our values (false if any is false, true if all are true, else unknown), so the book is not pinned as differing where it is right about its own notion; the Mathlib crosswalk's expression for the book id must be the conjunction of the Lean expressions (in any order), and the π-Base crosswalk's formula exactly this property's π-Base literal with the bundled properties'. Our own property stays unbundled (a terminology note in its body says what the book bundles) |
 | `forms` | required: the property's grammatical forms, which the site's generated sentences use (see "Grammatical forms") |
-| `lean_invariant` | optional: the Lean declaration proving the property invariant under homeomorphism, `∀ {X Y} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y), P X ↔ P Y` with `e` its only explicit argument (the generated check states it at `X : Type u`, `Y : Type v`); the hand-written lemmas are in `lean/TopologyByExample/Theorems/HomeomorphInvariance.lean`. A characterisation induces clauses only for properties that have one (see "Characterisations") |
-| `definition_note` | optional, for the content checker and never shown to readers: when the prose definition is an equivalent form of the `lean` one (countable open covers for a definition through filters, say), `{note, lean}`: `note` says how they differ, `lean` lists the declarations that prove the equivalence (the generated check confirms that they exist). Record it wherever the equivalence is more than an unfolding of the definitions |
+| `lean_invariant` | optional: the Lean declaration proving the property invariant under homeomorphism, `∀ {X Y} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y), P X ↔ P Y` with `e` its only explicit argument (the fixed verifier states it at `X : Type u`, `Y : Type v`); the hand-written lemmas are in `lean/TopologyByExample/Theorems/HomeomorphInvariance.lean`. A characterisation induces clauses only for properties that have one (see "Characterisations") |
+| `definition_note` | optional, for the content checker and never shown to readers: when the prose definition is an equivalent form of the `lean` one (countable open covers for a definition through filters, say), `{note, lean}`: `note` says how they differ, `lean` lists the declarations that prove the equivalence (the fixed verifier confirms that they exist). Record it wherever the equivalence is more than an unfolding of the definitions |
 
 ### Grammatical forms
 
@@ -253,7 +253,7 @@ diagram to a property of another are listed after the diagrams.
 | `cross_ids` | the source spaces the row covers: `steen-seebach`, a list of book example numbers (second edition); `pi-base`, a π-Base space id `S000000` or a list of them (`[S000003, S000219]`: a row covers several π-Base spaces when it holds for every parameter of a family's member, see "Members"). Each π-Base id must be in the snapshot, and on **one space only** (the row it is compared with); a book example number may be on several spaces (a book example that is a family can be split into several members). Where the book--π-Base crosswalk maps the listed book examples, each π-Base id must be among their counterparts |
 | `construction` | `base`, or `{operator: <operator id>, args: [<space id>, ...]}` |
 | `requires` | optional list of axiom literals (`ch`, `~ch`) the space's construction needs beyond ZFC |
-| `conditions` | optional list of side conditions established for the space, each `{condition: <id in conditions.yaml>, status, lean?, lean_proof?}` (see "Side conditions"); a `lean` one is checked by the generated file at the space's Lean type |
+| `conditions` | optional list of side conditions established for the space, each `{condition: <id in conditions.yaml>, status, lean?, lean_proof?}` (see "Side conditions"); a `lean` one is checked by the catalogue verifier at the space's Lean type |
 | `lean` | `null` until formalised, else `{type: <Lean type with its topology instance>, module: <module>}` |
 | `forms` | `{subject: <the name as the subject of a sentence>}` ("the Sorgenfrey line", "the first uncountable ordinal"); required for a space that is an argument of another space's construction, since the site names it in reasons ("because the Sorgenfrey line is separable"); a member of a family may give `example_name` instead (see "Members") |
 
@@ -262,7 +262,7 @@ constructions. Row deduction uses these assumptions locally; a witness search ma
 space only in a context that supplies them. The site displays the inherited assumptions too.
 The combined requirements must have a recorded consistency justification.
 
-Generated checks bind these assumptions explicitly. For `requires: [ch]`, a `lean_proof`
+The catalogue verifier binds these assumptions explicitly. For `requires: [ch]`, a `lean_proof`
 may refer to `required_pos_ch`; for `~ch`, use `required_neg_ch`. The space's `lean.type`
 may also refer to these names. For other axiom identifiers, each non-ASCII-alphanumeric
 character is encoded as its hexadecimal code point between underscores (for example,
@@ -364,7 +364,7 @@ In ZFC an independent value contributes nothing to the derivation. Under axiom l
 axiom implications, apply the theorems whose axioms are among them, and give an independent value
 the value of a case whose axioms are among them (the derivation records the case's axioms as
 `Derivation.case`). So a space with an independent value can be a conditional example (a slice's
-`conditional_spaces`) with no further record. The generated Lean check states and proves each
+`conditional_spaces`) with no further record. The fixed verifier checks each
 `lean` case. The site shows the cell as independent of ZFC, and the space's page lists the cases,
 each with the axioms it assumes, its own "See it in Lean" link, and (in a drafts build) a label on
 the cases not yet formalised.
@@ -388,7 +388,7 @@ derivation of rows**.
 | `sources`, `references` | as for other records |
 
 Body: `## Statement` (required) and `## Proof`, as for a general theorem: the statement must say
-exactly what the Lean declaration says (the content checker's responsibility). The generated check
+exactly what the Lean declaration says (the content checker's responsibility). The fixed verifier
 confirms that the declaration exists and depends only on the standard axioms. Proofs anywhere cite
 a result by a relative link to its file (`[…](results/<id>.md)` from the space's value pages,
 `[…](../<space>/results/<id>.md)` from another space's page, `[…](../spaces/<space>/results/<id>.md)`
@@ -427,9 +427,9 @@ property id) and `value` (`true`/`false`), or `condition` (a side condition of `
 such as `nonempty`) with `value: true`; `when` (condition ids of the family; absent: every
 parameter); `status`, `lean`, `lean_proof`, `sources`, `references` as for a value. With status
 `lean` the declaration proves the value at the family's space for every parameter satisfying
-`when`: the generated check states `example <binders> <when> : P (space) := <proof>`, each
+`when`: the fixed verifier states `example <binders> <when> : P (space) := <proof>`, each
 condition bound by name, `[h_<id> : C]` if it is a class applied to parameters and `(h_<id> : C)`
-otherwise (the generator takes a condition of the form `Name param ...` for a class; write a
+otherwise (the verifier takes a condition of the form `Name param ...` for a class; write a
 predicate of that form that is not a class in parentheses, as `(Order.IsSuccLimit α)`); a named declaration is applied to the explicit (non-class) conditions in order, as an
 implication is, and a `lean_proof` may use the names (`⟨CofiniteTopology.joined h_continuum⟩`).
 Body: the proof, in terms of the parameters.
@@ -531,8 +531,8 @@ it lists one of its members, and shows only its Lean-verified values and results
 
 A new family and its members are prepared outside `content/` like any new space ("Adding a space"
 below): `uv run tools/new_space.py <family-id> --new-family --name "…" [--parameters "a set $X$"]`
-writes `staging/families/<family-id>/index.md` (to fill in) and a Lean stub for the family's theory in
-`Wip/`; `uv run tools/new_space.py <id> --family <family-id> --hypothesis c,d --witness X=ℕ --example "…" [--pibase
+writes `staging/families/<family-id>/index.md` and creates a starter module in
+`Wip/` if one does not exist. `uv run tools/new_space.py <id> --family <family-id> --hypothesis c,d --witness X=ℕ --example "…" [--pibase
 S…] [--book N]` writes a member (of a family in `content/` or staged). `--check` on a member checks it
 together with its staged family, and `--promote` moves both into `content/` (a family never joins
 without a member). Before adding a member for a source space, check whether an existing member's
@@ -556,8 +556,7 @@ it) and compared with the row. The steps:
    instance search cannot prove a condition at the witness), cross-ids and a description. Only what
    is genuinely about the witness goes in the member's own value files (marked on the site as shown
    for the example only).
-4. Check each member's recorded profile (`content check`), regenerate the Lean check
-   (`tools/gen_content_check.py`) and `lake build`.
+4. Check each member's recorded profile (`content check`), build the library and run the catalogue test.
 
 ## Partial space profiles
 
@@ -585,7 +584,7 @@ pinned list in `data/crosswalks/content--sources/differences.yaml` (each with a 
 
 Many agents prepare spaces in parallel, so a space is written **outside `content/`** until it is
 ready for integration, in `staging/spaces/<id>/` (at the repository root, tracked by git, laid out exactly like
-`content/spaces/<id>/`). The loader, `content check`, the site and the generated Lean check never
+`content/spaces/<id>/`). The loader, `content check`, the site and the catalogue check never
 read `staging/`, so the shared check passes while spaces are half-written, and a parcel can commit
 its progress at any time. From start to finish:
 
@@ -604,9 +603,9 @@ its progress at any time. From start to finish:
    [--construction "op(a, b)"]` writes `staging/spaces/<id>/index.md` (name, cross-ids, the book
    number filled in from the π-Base id or the other way through the crosswalk, construction, Lean
    type and module, a description marked `TODO-NEW-SPACE` to write; the tool prints what it filled in
-   and why: check each is the same space, and give `--book N`, or `--book ''` for none, to override) and a Lean stub
-   `lean/TopologyByExample/Wip/<Name>.lean` with the project header. Check the human author and
-   fill in the disclosure placeholder as described in `AGENTS.md`. The references the
+   and why: check each is the same space, and give `--book N`, or `--book ''` for none, to override).
+   The tool creates a starter module in `Wip/` if it is missing. Follow `AGENTS.md`
+   for the header and disclosure. The references the
    cross-ids imply are added on the site; add only others.
 3. **Write.** The definition and description (to `STYLE.md`), one value file per value to assert
    (prefer the suggested set; record facts of secondary properties where they factor the proofs),
@@ -627,7 +626,7 @@ its progress at any time. From start to finish:
    Then the integrator (serially, since these files are shared): moves the Lean file out of `Wip/`
    and names its module in the space's `lean.module` (`content check` reports a `lean.module` of ours that is
    under `Wip/` or names no file; `--check` lists it as a step for the integrator), `lean/TopologyByExample.lean` and
-   `lean/README.md`; runs `uv run tools/gen_content_check.py` and `lake build`; pins the space's
+   `lean/README.md`; builds the library and runs the catalogue test; pins the space's
    source differences in `data/crosswalks/content--sources/differences.yaml` with notes; runs
    `content check`.
 
@@ -672,7 +671,7 @@ countable").
   {properties: [...], operators: [...], spaces: [...]}` names what it is about (cross-links on
   the site), and `axiom_implication: {hypothesis: <axiom literal>, conclusion: <axiom literal>}`
   marks a relation between axioms (see "Axioms"). With status `lean`, `lean` names the
-  declaration that proves it (no `instance`, no `lean_proof`); the generated check confirms that
+  declaration that proves it (no `instance`, no `lean_proof`); the fixed verifier confirms that
   the declaration exists and depends only on the standard axioms (`assert_standard_axioms`), but
   it cannot compare the prose statement with the declaration's: **that the page states exactly
   what the Lean declaration says (no more, no less: the same hypotheses, the same direction) is
@@ -684,7 +683,7 @@ countable").
   `conditions` (condition ids) and `spaces` (one or more space ids). It states that **every space
   satisfying the hypotheses (and conditions) is homeomorphic to one of the listed spaces**: "a space
   with at most one point is the empty space or the one-point space". With status `lean`, `lean` names
-  a declaration (no `instance`, no `lean_proof`) whose statement the generated check confirms: for `X :
+  a declaration (no `instance`, no `lean_proof`) whose statement the fixed verifier confirms: for `X :
   Type u` with the hypotheses as binders (classes by instance search, others explicit, in order, then the
   conditions), `Nonempty (X ≃ₜ T₁) ∨ … ∨ Nonempty (X ≃ₜ Tₖ)` for the listed spaces' Lean types, the space
   argument named `X` (it is passed as `(X := X)`, so it may be explicit or implicit); and that it uses only
@@ -704,7 +703,7 @@ countable").
   that the forward direction, "if every argument has the property, so does the result", holds with
   no side condition: it names the Lean declaration that proves it, or `instance` when instance search
   does (a product of Hausdorff spaces is Hausdorff, while "if $X \times Y$ is Hausdorff then $X$ is"
-  needs $Y$ nonempty). The generated check proves that direction from it, without the conditions.
+  needs $Y$ nonempty). The fixed verifier proves that direction from it, without the conditions.
   The forward clause is then applied to every space, conditions or not (its status is the
   theorem's), and only the converse clauses need the conditions; the site's statement and reasons
   name the conditions only with the converse. Record it wherever such a declaration exists.
@@ -736,11 +735,8 @@ invariance lemma yields no induced clause. In choosing the derivation shown, an 
 last resort: at each status, values are first derived without induced clauses, and an induced clause
 gives only the values that remain (see "Reasons").
 
-The generated `ContentCheck.lean` proves each Lean-verified induced clause from the characterisation,
-the invariance lemma and the listed spaces' values, each proved by compiling its derivation (asserted
-values by their declarations, then each implication step stated at the space's type and applied
-directly or by contraposition; a value given by a transfer theorem is not supported, so a listed
-space should be a base space). So the composition itself is checked, not only its parts.
+The fixed verifier checks the characterisation, the invariance lemma and the
+original values. Python derives the induced clauses from those premises.
 
 The validator checks that the list is **sharp**: every listed space satisfies the hypotheses and has
 the conditions established (from its row derived without characterisations); otherwise the list names
@@ -761,11 +757,11 @@ reader-facing wording, with the keys of a property's (see "Grammatical forms"; `
 nonempty`), `lean` a Lean proposition in the space variable `X` (e.g. `Nonempty X`). `implied_by`
 lists property literals each of which implies the condition for every space (for `nonempty`, the
 negation of each property the empty space has: a space that is not compact is nonempty), and
-`implied_by_proof` (required exactly when `implied_by` is non-empty) is a Lean term that the generated
-check uses to prove `<literal> → <condition>` for an arbitrary space, once per literal, so the list
+`implied_by_proof` (required exactly when `implied_by` is non-empty) is a Lean term that the catalogue
+verifier checks against `<literal> → <condition>` for an arbitrary space, once per literal, so the list
 cannot be wrong. It is used only to word reasons (see "Reasons"), never by the derivation. A
 theorem lists them in `conditions`: condition ids for an implication, `argN.<id>` or
-`result.<id>` for a transfer theorem. The generated check adds each as a hypothesis of the
+`result.<id>` for a transfer theorem. The fixed verifier adds each as a hypothesis of the
 theorem's Lean statement (an instance binder if it is a class, after the property hypotheses).
 
 The derivation engine applies a theorem with conditions to a space **only if every condition is
@@ -793,7 +789,7 @@ hold:
 
 - its statement can be formalised in Lean: `lean` is the statement as a proposition (or a
   definition of our library under `lean/TopologyByExample/Axioms/`), checked to elaborate by the
-  generated file; its consistency is *not* formalised;
+  catalogue verifier. Consistency requires separate evidence.
 - the literature proves its consistency relative to ZFC: `references` must include one with a
   `note` starting "consistency" citing a bibliography entry of kind `reference`, and, if the
   negation `~<id>` is used anywhere (a theorem's `axioms`, a space's `requires`, a value's
@@ -847,7 +843,7 @@ they are tackled where encountered, but solving them is not the aim.
 | `combinations` | the combinations it decides, each a list of property literals |
 | `cells` | the grid cells it asks, each `{space: <space id>, property: <property id>}`; each must be the space's `value: unknown` file with `problem: <this id>` while the problem is open (see "Open cells and the problems that ask them") |
 | `notes` | paths under `notes/` to working notes on attempts (they must exist) |
-| `lean` | optional: the Lean results the page relies on, a list of `{declaration: <Lean name>, statement: <one sentence>}`; the statement is reader-facing prose (written like a body) saying exactly what the declaration proves; the site lists them under "Proved results" with "See it in Lean", and the generated `SliceCheck.lean` checks that each declaration exists and uses only the standard axioms |
+| `lean` | optional: the Lean results the page relies on, a list of `{declaration: <Lean name>, statement: <one sentence>}`; the statement is reader-facing prose (written like a body) saying exactly what the declaration proves; the site lists them under "Proved results" with "See it in Lean", and the catalogue test checks that each declaration exists and uses only the standard axioms |
 | `references` | the literature |
 
 Body: `## Statement` (required), then what is known (conditional results, with the axioms they
@@ -891,7 +887,7 @@ them (below); `lean`
 required. `correctness` must state that the Lean algorithm's outcome on every row is correct (for
 some base library in `Type`), and `completeness` that, in every universe, a row is realised by a
 space iff it satisfies the slice's clauses. Setting it needs the hand-written slice module
-`lean/TopologyByExample/Slices/<LeanName>.lean`, which the generated `SliceCheck.lean`
+`lean/TopologyByExample/Slices/<LeanName>.lean`, which the catalogue test
 checks against the content; that file imports `module` and checks both statements and that they
 use only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). For a slice with
 open rows, the module must also define `openRows : List (Row n)` (the content's open rows, in
@@ -919,7 +915,7 @@ binary, and a product study needs the condition `nonempty` in `conditions.yaml`.
 with open combinations (and so `conditional` or `conditional_spaces`) is not supported: the
 validator and the slice check refuse it. The Lean side reads the same witness trees through the
 product combinator: the slice's `correctness` theorem has the shape `(data.solve r).CorrectBy .prod
-data prop B r` (checked by the generated `SliceCheck.lean`). The site names the operation from the
+data prop B r` (checked by the catalogue test). The site names the operation from the
 operator's record: "products of 2 basic examples", "binary products of them give the other …", the
 formulas with ×, and the decide control writes its witnesses the same way.
 
@@ -945,8 +941,8 @@ conditional:
 
 `completeness` states that, given the axioms' Lean statements as hypotheses (in order), every row
 is realised (in every universe) iff it is consistent; `count`, that exactly the consistent rows are
-realised. The generated `SliceCheck.lean` checks both shapes and that they use only the standard
-axioms. Validation: the axioms exist with Lean statements and are jointly consistent (see
+realised. The fixed checker audits the named declarations for standard axioms.
+The axioms must exist with Lean statements and be jointly consistent (see
 "Joint consistency"), the slice gives `lean`; the slice check: the slice has open rows, and each
 of them is realised under the axioms (and what Lean-verified axiom implications derive from them) by
 a base or conditional space or a sum of them (`slices.conditional_witness`). The site states each
@@ -970,7 +966,7 @@ conditional:
 `completeness` then states that, given the axioms, every row **not in that list** is realised iff
 it is consistent (`∀ r, r ∉ L → (...)`); `count`, that the number of realised rows lies between the
 number of consistent rows less the excepted ones and the number of consistent rows (`∈ Set.Icc`).
-The generated check also confirms that the Lean list holds exactly the content's excepted rows (as
+The fixed verifier also confirms that the Lean list holds exactly the content's excepted rows (as
 a permutation). The slice check computes which open rows the base and conditional spaces realise
 under the axioms; the excepted rows must be exactly the others: each `except` combination must
 contain some open row, the exception must not be every open row, an open row left out must have no
@@ -1088,48 +1084,28 @@ build time.
 
 ## Lean
 
-`uv run tools/gen_content_check.py` writes `lean/TopologyByExample/Generated/ContentCheck.lean`,
-which states every `lean`-status theorem and value from the content (property expressions
-instantiated at the space's Lean type or the operator's construction) and proves it by the named
-declaration or instance search; `lake build` checks it. Facts are checked like any other value;
-each `lean` case of an independent value is stated as "the case's axiom statements imply the
-value" (see "Independent values").
-A theorem's named declaration takes the hypotheses that are type classes by instance search and
-the others (e.g. a secondary property stated as a formula), in order, as explicit arguments,
-followed by its side conditions (classes by instance search, others explicit). General theorems
-and results about spaces are checked for existence and standard axioms only; axioms' statements
-are elaborated; space conditions with status `lean` are proved at the space's type.
-Property expressions are elaborated with `open Set Filter Topology Cardinal`, as in the Mathlib
-crosswalk. Hand-written Lean that the content names
-lives under `lean/TopologyByExample/{Axioms,Operators,Spaces,Theorems}/` and is imported by the
-generated file. The same command writes `lean/TopologyByExample/Generated/SliceCheck.lean`, which
-checks each formalised slice's Lean data and algorithm against the content and the theorems its
-`lean` field names (see "Slices"): the properties, the clauses (a chain's hypotheses in order of
-first appearance along the chain, each theorem's hypotheses in content order, then its
-conclusion; `StudyClause.order`), the base rows and the top space, and the Lean algorithm against
-Python's `decide` on every row. For a slice with open rows it also checks the module's `openRows`
-against the content's open rows, and compares the algorithm with Python through a compact table
-(`List OutcomeCode`: the refuting clause's index, the witness's base spaces from left to right,
-or `open`) by `decide +kernel`.
+After building the library, run `uv run python -m topology_by_example.catalogue`.
+The [verification guide](../docs/verification.md) explains how original proof
+expressions, declarations, axioms, families and decisions are checked.
 
 ### Sparse studies
 
 A study with many properties can use an explicit sparse candidate cover and
 verified witness recipes instead of a dense table or a meet-closed construction.
-The record schema, proof bindings, generated manifests and change-aware
+The record schema, recipe inputs, SAT projection and change-aware
 verification commands are documented in
 [`docs/agents/sparse-studies.md`](../docs/agents/sparse-studies.md).
 
 ```yaml
 sparse:
-  certificate: certificates/study-id/manifest.json
+  witnesses: certificates/study-id/witnesses.json
   allow_unresolved: true
   conditional_recipes:
     - recipe: some-space
       axioms: [some-axiom]
 ```
 
-`certificate` is required and relative to the content root. Both other keys are
+`witnesses` is required and relative to the content root. Both other keys are
 optional. `allow_unresolved` must be a YAML boolean and defaults to `false`.
 The default requires each unresolved candidate to have a researched question
 before strict publication. An explicit `true` permits an incomplete published
@@ -1142,14 +1118,11 @@ Conditional recipes record their assumptions explicitly and are re-evaluated;
 their signs are not stored. Conditional examples, ZFC examples and independence
 remain distinct. Additional coverage counts use unions of patterns, so overlapping
 contexts do not inflate progress or the ZFC lower bound. The status report marks
-whether its checked-resolution counts passed the current formal-interface and
-content checks.
+whether its checked-resolution counts passed the current content checks.
 
-The generated manifest is the selected recipe inventory. Regenerate the bundle
-with `sparse_studies.regenerate_bundle`, supplying the existing bundle generator,
-to preserve proof-index order and any explicit import plan. Compare the three
-generated sources and both manifest copies; do not add a second maintained recipe
-table. Neither a manifest status nor an import plan establishes proof validity.
+The selected recipe inventory contains unconditional pattern and recipe pairs.
+The candidate projection and counts are computed in memory. After changing
+the inventory, run `uv run python -m topology_by_example.study_replay`.
 
 ## Cardinal functions
 
@@ -1168,14 +1141,13 @@ The relations are `=`, `≤` and `<`. A family member denotes its chosen example
 Only use pseudocharacter with verified T₁. Give the fully qualified name of
 a theorem proving the statement at the space's Lean type. Put its module under
 `Cardinals/` to include it in import discovery. For a new symbolic constant,
-supply its expression in `cardinal_lean.py` and its proven bounds in
-`cardinals.py`. The generator checks these bounds before they are used.
+supply its expression in `catalogue.py` and its proven bounds in
+`cardinals.py`. The catalogue verifier checks these bounds.
 
-The generated CardinalFunctions check verifies these declarations, the binary
-property equivalences and the inequality rules in `cardinals.py`. Regenerate
-using `uv run tools/gen_content_check.py`. When a direct proof supplies a
-binary property, its projection joins the ordinary grid. Regenerate affected
-study bundles with `uv run tools/gen_study_bundles.py`. Do not repeat values already implied
+The catalogue test checks the cardinal declarations and comparison rules.
+Run `uv run python -m topology_by_example.catalogue cardinals`. When a direct
+proof supplies a binary property, its projection joins the ordinary grid.
+Run the study replay to check affected constructions. Do not repeat values already implied
 by the property profile and comparison rules. In particular, leave an unchecked
 value absent. A serious unsuccessful attempt belongs in the open problems
 catalogue, distinguishing a formalisation gap from a mathematical question.
@@ -1186,6 +1158,6 @@ inputs to its unfloored profile. Each item has the form
 These are nonnegative integers. The declaration proves
 `Unfloored.Profile X n w d L s e` for the space's actual type and verified
 size `n`. The remaining values follow from the finite-space theorems.
-The generator checks each projection separately and includes pseudocharacter
+Python projects these profiles and includes pseudocharacter
 only for T₁ examples. This table uses the same family representatives as the
 ordinary cardinal computations.

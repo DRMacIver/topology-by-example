@@ -1955,7 +1955,7 @@ private theorem exists_exact_two_components_of_cutPoint
 simple closed curves where every point has at most two complementary components, three points
 cannot pairwise lie in each other's connected complements. -/
 private theorem not_mutual_branch_of_two_components
-    [T2Space X] [LocallyPathConnectedSpace X] [ArcConnectedSpace X]
+    [T2Space X] [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X]
     (hnscc : NoSimpleClosedCurve X)
     (htwo : ∀ x : X, ∃ A B : Set X, IsOpen A ∧ IsOpen B ∧ IsConnected A ∧ IsConnected B ∧
       Disjoint A B ∧ A ∪ B = ({x} : Set X)ᶜ)
@@ -2192,7 +2192,7 @@ theorem connected_locallyConnected_homogeneous_polish_of_cutPoint_linearlyOrdera
     locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
   have _ : PathPreconnectedSpace X :=
     pathPreconnectedSpace_iff_preconnectedSpace.2 inferInstance
-  have _ : ArcConnectedSpace X := arcConnectedSpace_of_t2_pathPreconnected
+  have _ : InjectivelyPathConnectedSpace X := injectivelyPathConnectedSpace_of_t2_pathPreconnected
   obtain ⟨hcut, htwo⟩ := exists_exact_two_components_of_cutPoint hcut_one
   have hnscc : NoSimpleClosedCurve X := noSimpleClosedCurve_of_forall_cutPoint hcut
   -- Choose a basepoint `x₀` and its two components `L₀, R₀`.

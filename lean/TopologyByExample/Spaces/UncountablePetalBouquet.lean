@@ -405,8 +405,8 @@ theorem radialPath_mem_starNbhd {F : Finset OmegaOne} {δ : ℝ} {α : OmegaOne}
       exact lt_of_le_of_lt (mul_le_of_le_one_left r.property.1.le t.property.2) hlt
 
 /-- Every star neighbourhood `starNbhd F δ` is arc connected. -/
-theorem arcConnectedSpace_starNbhd (F : Finset OmegaOne) (δ : ℝ) :
-    ArcConnectedSpace (starNbhd F δ) := by
+theorem injectivelyPathConnectedSpace_starNbhd (F : Finset OmegaOne) (δ : ℝ) :
+    InjectivelyPathConnectedSpace (starNbhd F δ) := by
   refine ⟨fun ⟨x, hx⟩ ⟨y, hy⟩ hxy ↦ ?_⟩
   have hne : x ≠ y := fun h ↦ hxy (Subtype.ext h)
   suffices h : ∃ p : Path x y, Function.Injective p ∧ ∀ t : I, p t ∈ starNbhd F δ by
@@ -565,19 +565,21 @@ theorem arcConnectedSpace_starNbhd (F : Finset OmegaOne) (δ : ℝ) :
             exact radialPath_mem_starNbhd hy _
 
 /-- `UncountablePetalBouquet` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace UncountablePetalBouquet := by
-  have h := arcConnectedSpace_starNbhd ∅ 1
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace UncountablePetalBouquet := by
+  have h := injectivelyPathConnectedSpace_starNbhd ∅ 1
   rw [starNbhd_empty_one] at h
-  exact (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ UncountablePetalBouquet)).mp h
+  exact (Homeomorph.injectivelyPathConnectedSpace_iff
+      (Homeomorph.Set.univ UncountablePetalBouquet)).mp h
 
 /-- `UncountablePetalBouquet` is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace UncountablePetalBouquet := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    UncountablePetalBouquet := by
   refine ⟨fun x U hUo hxU ↦ ?_⟩
   cases x using OnePoint.rec with
   | infty =>
     obtain ⟨F, δ, hδpos, -, hsub⟩ := exists_starNbhd_subset hUo hxU
     exact ⟨starNbhd F δ, isOpen_starNbhd F hδpos, infty_mem_starNbhd F δ, hsub,
-      arcConnectedSpace_starNbhd F δ⟩
+      injectivelyPathConnectedSpace_starNbhd F δ⟩
   | coe p =>
     rcases p with ⟨α, r⟩
     let emb : Ioc (0 : ℝ) 1 → UncountablePetalBouquet :=
@@ -587,7 +589,7 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace UncountablePetalBouq
     obtain ⟨ε, hεpos, hball⟩ := Metric.isOpen_iff.mp hpre r hxU
     let W : Set (Ioc (0 : ℝ) 1) := Metric.ball r ε
     have hWo : IsOpen W := Metric.isOpen_ball
-    have hWarc : ArcConnectedSpace W := by
+    have hWarc : InjectivelyPathConnectedSpace W := by
       refine ⟨fun ⟨s₁, hs₁⟩ ⟨s₂, hs₂⟩ hne ↦ ?_⟩
       have hne' : s₁.val ≠ s₂.val := fun h ↦ hne (Subtype.ext (Subtype.ext h))
       let seg (t : I) : Ioc (0 : ℝ) 1 :=
@@ -632,7 +634,7 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace UncountablePetalBouq
       · exact (hne' (sub_eq_zero.mp h0).symm).elim
     refine ⟨emb '' W, hemb.isOpenMap W hWo, ⟨r, Metric.mem_ball_self hεpos, rfl⟩,
       image_subset_iff.mpr hball, ?_⟩
-    exact (Homeomorph.arcConnectedSpace_iff (hemb.homeomorphImage W)).mp hWarc
+    exact (Homeomorph.injectivelyPathConnectedSpace_iff (hemb.homeomorphImage W)).mp hWarc
 
 end UncountablePetalBouquet
 

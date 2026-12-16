@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [anticompact, arc-connected]
 conclusion: discrete
 status: lean
-lean: TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_arcConnected
+lean: TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_injectivelyPathConnected
 ---
 ## Statement
 

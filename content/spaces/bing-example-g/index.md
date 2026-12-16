@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [142]
   pi-base: S000136
 construction: base
+forms:
+  subject: Bing’s Example G
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
   - {condition: nontrivial, status: lean, lean: instance}

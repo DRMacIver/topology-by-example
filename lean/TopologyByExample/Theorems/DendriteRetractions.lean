@@ -28,7 +28,7 @@ open Set Topology TopologicalSpace
 namespace TopologyByExample.DendriteTheory
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X]
-variable [ArcConnectedSpace X] (hX : NoSimpleClosedCurve X)
+variable [InjectivelyPathConnectedSpace X] (hX : NoSimpleClosedCurve X)
 
 include hX in
 /-- Any point of an initial gate arc has the same gate. -/

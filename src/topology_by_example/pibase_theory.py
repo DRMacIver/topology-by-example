@@ -1,8 +1,9 @@
 """Replay the pinned pi-Base implications from canonical, unconditional Lean rules.
 
 The source supplies queries only. SAT finds a small set of canonical theorems
-for each replay. The generated Lean declarations check the actual implication
-in the source direction, independently of SAT and of any cross-id on a theorem.
+for each replay. Lean checks those original rules. A separate propositional
+check verifies their sufficiency in the source direction without using SAT
+or relying on any cross-id on a theorem.
 """
 
 from __future__ import annotations
@@ -82,113 +83,43 @@ def replays(c: Content, pb: PiBase) -> list[Replay]:
     return result
 
 
-def _refutation(c: Content, query: Replay, proofs: dict[str, str]) -> list[str]:
-    """Unit propagation with case splits. Each unit step refutes the opposite literal."""
-    from .content_lean import _lit
-
-    def opposite(lit):
-        return lit[0], not lit[1]
-
-    rules = []
+def check_support(c: Content, query: Replay) -> bool:
+    """Refute a counterexample using only the named rules, independently of SAT."""
+    if not query.support:
+        return False
+    forbidden = []
     for tid in query.support:
         t = c.theorems[tid]
-        premises = list(t.hypotheses)
+        if t.kind != "implication" or t.status != "lean" or t.axioms:
+            return False
+        literals = set(t.hypotheses)
+        if t.conclusion is not None:
+            p, sign = t.conclusion
+            literals.add((p, not sign))
         if t.conditions:
-            premises.append(("empty-space-property", False))
-        rules.append((t, premises + ([opposite(t.conclusion)] if t.conclusion else [])))
+            if t.conditions != ((None, "nonempty"),):
+                return False
+            literals.add(("empty-space-property", False))
+        forbidden.append(literals)
 
-    def contradiction(t, facts):
-        args = [facts[h] for h in t.hypotheses]
-        if t.conditions:
-            args.append(f"(not_isEmpty_iff.mp {facts['empty-space-property', False]})")
-        term = " ".join([proofs[t.id], *args])
-        if t.conclusion is None:
-            return term
-        other = facts[opposite(t.conclusion)]
-        return f"{other} ({term})" if t.conclusion[1] else f"{term} {other}"
-
-    def prove(facts, indent):
-        lines = []
+    def refuted(facts):
+        # A forbidden conjunction with one missing literal forces its opposite.
+        # If propagation stalls, both choices must rule out a counterexample.
         while True:
-            active = [(t, [h for h in clause if h not in facts]) for t, clause in rules
-                      if not any(opposite(h) in facts for h in clause)]
-            t, missing = min(active, key=lambda item: len(item[1]))
+            active = [rule - facts for rule in forbidden
+                      if not any((p, not v) in facts for p, v in rule)]
+            if not active:
+                return False
+            missing = min(active, key=len)
             if not missing:
-                return lines + [indent + "exact " + contradiction(t, facts)]
-            lit = missing[0]
-            name = f"h{len(facts)}"
-            if len(missing) > 1:
-                lines.append(f"{indent}by_cases {name} : {_lit(c, *lit, 'X')}")
-                for case in (lit, opposite(lit)):
-                    value = name if lit[1] or case == lit else f"(Classical.byContradiction {name})"
-                    branch = prove({**facts, case: value}, indent + "  ")
-                    branch[0] = indent + "· " + branch[0][len(indent) + 2:]
-                    lines.extend(branch)
-                return lines
-            body = contradiction(t, {**facts, lit: "h"})
-            proof = f"fun h ↦ {body}" if lit[1] else f"Classical.byContradiction fun h ↦ {body}"
-            lines.append(f"{indent}have {name} : {_lit(c, *opposite(lit), 'X')} := {proof}")
-            facts[opposite(lit)] = name
+                return True
+            p, sign = next(iter(missing))
+            if len(missing) > 1 and not refuted(facts | {(p, sign)}):
+                return False
+            facts.add((p, not sign))
 
-    facts = {lit: f"h{i}" for i, lit in enumerate(query.hypotheses)}
-    names = " ".join(facts.values())
-    name = f"h{len(facts)}"
-    if query.conclusion[1]:
-        lines = [f"  intro {names}"] if names else []
-        lines.extend(["  apply Classical.byContradiction", f"  intro {name}"])
-    else:
-        lines = ["  intro " + " ".join([*facts.values(), name])]
-    facts[opposite(query.conclusion)] = name
-    return lines + prove(facts, "  ")
-
-
-def render_replays(c: Content, pb: PiBase) -> list[str]:
-    """Specialize the canonical proofs to X before propositional reasoning."""
-    from .content_lean import _implication, _lit
-
-    lines = [
-        "-- Statements adapted from pi-Base/data (CC BY 4.0). See data/sources/pi-base/NOTICE.md.",
-        "-- Replay generator by Codex (OpenAI), directed by David R. MacIver.",
-    ]
-    # A private lemma about cardinalities alone has no topology parameter.
-    size_properties = {
-        "empty-space-property", "subsingleton", "nondegenerate", "at-least-three-points",
-        "at-least-four-points", "finite", "countable", "countably-infinite", "below-measurable",
-        "cardinality-aleph-one", "cardinality-less-than-c", "cardinality-at-most-c",
-        "cardinality-c", "cardinality-less-than-2-to-c", "cardinality-at-most-2-to-c",
-        "cardinality-2-to-c",
-    }
-    proofs = {}
-    for query in replays(c, pb):
-        if not query.support:
-            continue
-        for tid in query.support:
-            if tid not in proofs:
-                name = f"rule{len(proofs)}"
-                rule = c.theorems[tid]
-                first, *rest = _implication(c, rule)
-                if rule.properties() <= size_properties:
-                    first = first.replace(" [TopologicalSpace X]", "", 1)
-                    proofs[tid] = f"@{name} X"
-                else:
-                    proofs[tid] = f"@{name} X _"
-                lines.extend(["", f"-- {tid}", first.replace("example ", f"private theorem {name} "), *rest])
-        target = " → ".join(f"({_lit(c, p, v, 'X')})" for p, v in (*query.hypotheses, query.conclusion))
-        topology = " [TopologicalSpace X]"
-        if ({p for p, _ in (*query.hypotheses, query.conclusion)} <= size_properties
-                and all(c.theorems[tid].properties() <= size_properties for tid in query.support)):
-            topology = ""
-        lines.extend(["", f"/-- pi-Base {query.uid}. -/",
-                      f"public theorem {query.uid} (X : Type u){topology} :"])
-        direct = c.theorems[query.support[0]]
-        if (len(query.support) == 1 and not direct.conditions and direct.hypotheses == query.hypotheses
-                and direct.conclusion == query.conclusion):
-            lines.append(f"    {target} := {proofs[direct.id]}")
-        else:
-            lines.append(f"    {target} := by")
-            lines.extend(_refutation(c, query, proofs))
-        lines.append(f"assert_standard_axioms {query.uid}")
-    return lines
+    p, sign = query.conclusion
+    return refuted(set(query.hypotheses) | {(p, not sign)})
 
 
 def deduce(queries: list[Replay], given: dict[str, bool]):

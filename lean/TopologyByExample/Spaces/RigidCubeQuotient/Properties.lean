@@ -50,13 +50,13 @@ theorem containsBetaNat : ContainsBetaNat Continuum :=
   dyadic_not_weightAtMostContinuum_containsBetaNat not_weightAtMostContinuum
 
 /-- The quotient is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace Continuum :=
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Continuum :=
   have : PathConnectedSpace Continuum := pathConnected
-  arcConnectedSpace_of_t2_pathPreconnected
+  injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
 /-- The quotient is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Continuum :=
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Continuum :=
   have : LocallyPathConnectedSpace Continuum := locallyPathConnected
-  locallyArcConnectedSpace_of_t2_locallyPathConnected
+  locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 end TopologyByExample.RigidCubeQuotient.Continuum

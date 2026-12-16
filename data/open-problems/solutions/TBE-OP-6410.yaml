@@ -1,0 +1,11 @@
+problem_id: TBE-OP-6410
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoContactGroups.op6410
+points: 60
+notes: >-
+  Realized by the disjoint sum X(direct sum S3, thin) + Unit (T2 disconnected nonmetrizable non-homogeneous open finitely many orbits, countable nonabelian torsion, not COHG, HFPP).

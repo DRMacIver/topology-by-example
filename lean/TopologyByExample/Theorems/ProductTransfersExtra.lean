@@ -14,7 +14,7 @@ import TopologyByExample.Theorems.HomeomorphInvariance
 
 This file exposes two high-yield product transfers:
 
-* `locallyArcConnectedSpace_preconnected_prod_indiscrete` (and its symmetric form):
+* `locallyInjectivelyPathConnectedSpace_preconnected_prod_indiscrete` (and its symmetric form):
   the product of a nontrivial connected locally arc-connected space with an indiscrete
   space is locally arc connected.
 * `normalSpace_prod_of_compact_regular_secondCountable_left`: symmetric form of
@@ -49,19 +49,20 @@ theorem nontrivial_open_of_t1_preconnected [T1Space X] [PreconnectedSpace X] [No
 
 /-- A nontrivial connected T₁ locally arc-connected space remains locally arc connected
 when multiplied by an indiscrete space. -/
-theorem locallyArcConnectedSpace_t1_preconnected_prod_indiscrete
-    [T1Space X] [PreconnectedSpace X] [LocallyArcConnectedSpace X] [Nontrivial X]
-    [IndiscreteTopology Y] : LocallyArcConnectedSpace (X × Y) :=
-  locallyArcConnectedSpace_prod_indiscrete fun _ hU hne ↦
+theorem locallyInjectivelyPathConnectedSpace_t1_preconnected_prod_indiscrete
+    [T1Space X] [PreconnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] [Nontrivial X]
+    [IndiscreteTopology Y] : LocallyInjectivelyPathConnectedSpace (X × Y) :=
+  locallyInjectivelyPathConnectedSpace_prod_indiscrete fun _ hU hne ↦
     nontrivial_open_of_t1_preconnected hU hne
 
 /-- An indiscrete space times a nontrivial connected T₁ locally arc-connected space is
 locally arc connected. -/
-theorem locallyArcConnectedSpace_indiscrete_prod_t1_preconnected
-    [IndiscreteTopology X] [T1Space Y] [PreconnectedSpace Y] [LocallyArcConnectedSpace Y]
-    [Nontrivial Y] : LocallyArcConnectedSpace (X × Y) :=
-  (Homeomorph.locallyArcConnectedSpace_iff (Homeomorph.prodComm X Y)).mpr
-    locallyArcConnectedSpace_t1_preconnected_prod_indiscrete
+theorem locallyInjectivelyPathConnectedSpace_indiscrete_prod_t1_preconnected
+    [IndiscreteTopology X] [T1Space Y] [PreconnectedSpace Y]
+        [LocallyInjectivelyPathConnectedSpace Y]
+    [Nontrivial Y] : LocallyInjectivelyPathConnectedSpace (X × Y) :=
+  (Homeomorph.locallyInjectivelyPathConnectedSpace_iff (Homeomorph.prodComm X Y)).mpr
+    locallyInjectivelyPathConnectedSpace_t1_preconnected_prod_indiscrete
 
 /-- Symmetric form of Dowker's compact-metric product normality theorem. -/
 theorem normalSpace_prod_of_compact_regular_secondCountable_left

@@ -656,9 +656,10 @@ instance stageFirstCountable (a : Index) : FirstCountableTopology (D.Stage a) :=
 instance stageLocallyCompact (a : Index) : LocallyCompactSpace (D.Stage a) :=
   (D.planeChart a).isOpenEmbedding.locallyCompactSpace
 
-instance stageLocallyArcConnected (a : Index) : LocallyArcConnectedSpace (D.Stage a) :=
-  (Homeomorph.locallyArcConnectedSpace_iff (D.planeChart a)).2
-    locallyArcConnectedSpace_of_normedSpace
+instance stageLocallyInjectivelyPathConnected (a : Index) : LocallyInjectivelyPathConnectedSpace
+    (D.Stage a) :=
+  (Homeomorph.locallyInjectivelyPathConnectedSpace_iff (D.planeChart a)).2
+    locallyInjectivelyPathConnectedSpace_of_normedSpace
 
 instance : Nonempty D.Space := by
   let p : D.Stage zero := (D.planeChart zero).symm (0, 0)
@@ -673,30 +674,30 @@ theorem locallyEuclidean (x : D.Space) :
     ⟨e.isEmbedding.toHomeomorph.symm.trans (D.planeChart a)⟩⟩
 
 /-- Open plane charts give an open arc-connected neighbourhood basis. -/
-instance : LocallyArcConnectedSpace D.Space := by
+instance : LocallyInjectivelyPathConnectedSpace D.Space := by
   constructor
   intro x U hU hx
   obtain ⟨a, y, rfl⟩ := D.unionData.exists_stage x
-  exact LocallyArcConnectedSpace.exists_open_image
+  exact LocallyInjectivelyPathConnectedSpace.exists_open_image
     (D.unionData.isOpenEmbedding_inclusion a) y hU hx
 
 /-- Two points belong to one plane stage and can be joined by an arc there. -/
-instance : ArcConnectedSpace D.Space := by
+instance : InjectivelyPathConnectedSpace D.Space := by
   constructor
   intro x y hxy
   obtain ⟨a, p, q, rfl, rfl⟩ := D.unionData.exists_common_stage x y
   have hpq : p ≠ q := fun h ↦ hxy (congrArg (D.unionData.inclusion a) h)
-  let : ArcConnectedSpace (D.Stage a) :=
-    (Homeomorph.arcConnectedSpace_iff (D.planeChart a)).2
-      arcConnectedSpace_of_real_vector_space
-  obtain ⟨c, hc⟩ := ArcConnectedSpace.exists_injective_path p q hpq
+  let : InjectivelyPathConnectedSpace (D.Stage a) :=
+    (Homeomorph.injectivelyPathConnectedSpace_iff (D.planeChart a)).2
+      injectivelyPathConnectedSpace_of_real_vector_space
+  obtain ⟨c, hc⟩ := InjectivelyPathConnectedSpace.exists_injective_path p q hpq
   exact ⟨c.map (D.unionData.continuous_inclusion a),
     (D.unionData.isOpenEmbedding_inclusion a).injective.comp hc⟩
 
 /-- The separation and local properties follow before the global normality proof. -/
 theorem local_properties :
     T2Space D.Space ∧ FirstCountableTopology D.Space ∧ LocallyCompactSpace D.Space ∧
-    ArcConnectedSpace D.Space ∧ LocallyArcConnectedSpace D.Space :=
+    InjectivelyPathConnectedSpace D.Space ∧ LocallyInjectivelyPathConnectedSpace D.Space :=
   ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
 
 end StageData

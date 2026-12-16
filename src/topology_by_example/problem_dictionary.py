@@ -1,17 +1,10 @@
-"""Checked local vocabulary for reasoning about catalogue-only predicates.
-
-Each entry is an equivalence on the *same* Type and topology. Its conjuncts
-can be negative. Both projections and the converse have to elaborate before
-the clauses become available. These aliases never become grid properties.
-"""
+"""Research aliases. Only independently supported rules may extend the theory."""
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from pathlib import Path
 
 from .content import Property
-from .content_lean import _lit
-from .harvesting import CATALOGUE_IMPORTS, certificate
 from .reconstruction import Rule
 
 
@@ -32,16 +25,12 @@ class Definition:
     def rules(self, content):
         """Generate directional rules from a single typed equivalence."""
         whole = (self.atom, True)
-        rhs = ' ∧ '.join('(' + _lit(content, *lit, 'X') + ')' for lit in self.facts)
-        equiv = f"by\n  have eqv : {self.name} X ↔ {rhs} := " + self.proof.replace('\n', '\n  ')
-        def rule(premises, conclusion, direction, term):
+        def rule(premises, conclusion, direction):
             return Rule('dictionary/' + self.name + '/' + direction, premises, conclusion,
-                        equiv + '\n  exact ' + term, CATALOGUE_IMPORTS, 'dictionary', True)
+                        self.name, (), 'dictionary', True)
         for i, lit in enumerate(self.facts):
-            path = '.2' * i + ('.1' if i < len(self.facts) - 1 else '')
-            yield rule((whole,), lit, str(i), '(eqv.mp h0)' + path)
-        args = ', '.join(f'h{i}' for i in range(len(self.facts)))
-        yield rule(self.facts, whole, 'intro', 'eqv.mpr ' + ('⟨' + args + '⟩' if len(self.facts) > 1 else args))
+            yield rule((whole,), lit, str(i))
+        yield rule(self.facts, whole, 'intro')
 
 
 OP = 'TopologyByExample.OpenProblems.'
@@ -71,20 +60,6 @@ def vocabulary(content, definitions=DEFINITIONS):
     for atom in ['@Nontrivial', *(d.atom for d in definitions)]:
         properties[atom] = Property(atom, atom[1:], (), {}, atom[1:] + ' X', '', Path(__file__), role='secondary')
     return replace(content, properties=properties)
-
-
-def check_dictionary(content, checker, definitions=DEFINITIONS):
-    view = vocabulary(content, definitions)
-    groups = {d: [(r, certificate(view, r)) for r in d.rules(view)] for d in definitions}
-    checker.check([c for group in groups.values() for _, c in group], 'Dictionary')
-    accepted, rules, proofs = [], [], {}
-    for d, group in groups.items():
-        if all(c.label in checker.files for _, c in group):
-            accepted.append(d)
-            for rule, cert in group:
-                proofs[rule.source] = checker.files[cert.label]
-                rules.append(rule)
-    return vocabulary(content, accepted), rules, proofs
 
 
 def extend(data, rules, proofs, properties=()):

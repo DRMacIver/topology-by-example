@@ -55,24 +55,27 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace OpenNatIndiscreteLoo
       (OpenNatExtension.completelyNormalSpace_iff.1 h))
 
 /-- `OpenNatIndiscreteLoopCube` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OpenNatIndiscreteLoopCube := by
-  let _ : ArcConnectedSpace ContinuumCube := ContinuumCube.arcConnectedSpace
-  let _ : ArcConnectedSpace (IndiscreteLoopBlowUp ContinuumCube) :=
-    IndiscreteLoopBlowUp.arcConnectedSpace_iff.2 inferInstance
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OpenNatIndiscreteLoopCube
+    := by
+  let _ : InjectivelyPathConnectedSpace ContinuumCube := ContinuumCube.injectivelyPathConnectedSpace
+  let _ : InjectivelyPathConnectedSpace (IndiscreteLoopBlowUp ContinuumCube) :=
+    IndiscreteLoopBlowUp.injectivelyPathConnectedSpace_iff.2 inferInstance
   exact inferInstance
 
 /-- `OpenNatIndiscreteLoopCube` is locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OpenNatIndiscreteLoopCube := by
-  let _ : LocallyArcConnectedSpace ContinuumCube := ContinuumCube.locallyArcConnectedSpace
+  let _ : LocallyInjectivelyPathConnectedSpace ContinuumCube
+      := ContinuumCube.locallyInjectivelyPathConnectedSpace
   let _ : LocallyPathConnectedSpace ContinuumCube := inferInstance
   let _ : LocallyPathConnectedSpace (IndiscreteLoopBlowUp ContinuumCube) :=
     IndiscreteLoopBlowUp.locallyPathConnectedSpace_iff.2 inferInstance
   exact OpenNatExtension.locallyPathConnectedSpace_iff.2 inferInstance
 
 /-- `OpenNatIndiscreteLoopCube` is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace OpenNatIndiscreteLoopCube :=
-  OpenNatExtension.not_locallyArcConnectedSpace_of_not
-    IndiscreteLoopBlowUp.not_locallyArcConnectedSpace
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    OpenNatIndiscreteLoopCube :=
+  OpenNatExtension.not_locallyInjectivelyPathConnectedSpace_of_not
+    IndiscreteLoopBlowUp.not_locallyInjectivelyPathConnectedSpace
 
 /-- `OpenNatIndiscreteLoopCube` is not countably metacompact. -/
 theorem not_countablyMetacompactSpace : ¬CountablyMetacompactSpace OpenNatIndiscreteLoopCube :=

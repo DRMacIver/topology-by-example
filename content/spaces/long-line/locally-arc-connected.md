@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.LongLine.locallyArcConnectedSpace
+lean: TopologyByExample.LongLine.locallyInjectivelyPathConnectedSpace
 ---
 Every closed interval with distinct endpoints is
 [homeomorphic to $[0,1]$](results/closed-intervals-arcs.md). The order

@@ -35,15 +35,15 @@ private noncomputable def specializationStep {x z : X} (h : x ⤳ z) : Path x z 
   target' := by simp
 
 /-- An ultraconnected space times a nontrivial arc-connected space is arc connected. -/
-theorem arcConnectedSpace_ultraconnected_prod [UltraconnectedSpace X]
-    [ArcConnectedSpace Y] [Nontrivial Y] : ArcConnectedSpace (X × Y) := by
+theorem injectivelyPathConnectedSpace_ultraconnected_prod [UltraconnectedSpace X]
+    [InjectivelyPathConnectedSpace Y] [Nontrivial Y] : InjectivelyPathConnectedSpace (X × Y) := by
   refine ⟨fun ⟨x, i⟩ ⟨y, j⟩ hxy ↦ ?_⟩
   by_cases hij : i = j
   · subst j
     have hne : x ≠ y := fun h ↦ hxy (Prod.ext h rfl)
     obtain ⟨z, hx, hy⟩ := UltraconnectedSpace.exists_specializes x y
     obtain ⟨w, hw⟩ := exists_ne i
-    obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path i w hw.symm
+    obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path i w hw.symm
     let a := (specializationStep hx).prod p
     let b := (specializationStep hy).symm.prod p.symm
     have ha : Function.Injective a := fun _ _ h ↦ hp (congrArg Prod.snd h)
@@ -61,32 +61,32 @@ theorem arcConnectedSpace_ultraconnected_prod [UltraconnectedSpace X]
     exact (hne (by simpa [a, b, specializationStep, unitInterval.symm_eq_one, hs, ht]
       using he)).elim
   · obtain ⟨p⟩ := PathPreconnectedSpace.joined x y
-    obtain ⟨q, hq⟩ := ArcConnectedSpace.exists_injective_path i j hij
+    obtain ⟨q, hq⟩ := InjectivelyPathConnectedSpace.exists_injective_path i j hij
     exact ⟨p.prod q, fun _ _ h ↦ hq (congrArg Prod.snd h)⟩
 
 /-- A nontrivial arc-connected space times an ultraconnected space is arc connected. -/
-theorem arcConnectedSpace_prod_ultraconnected [UltraconnectedSpace X]
-    [ArcConnectedSpace Y] [Nontrivial Y] : ArcConnectedSpace (Y × X) :=
-  (Homeomorph.arcConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
-    arcConnectedSpace_ultraconnected_prod
+theorem injectivelyPathConnectedSpace_prod_ultraconnected [UltraconnectedSpace X]
+    [InjectivelyPathConnectedSpace Y] [Nontrivial Y] : InjectivelyPathConnectedSpace (Y × X) :=
+  (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
+    injectivelyPathConnectedSpace_ultraconnected_prod
 
 /-- An ultraconnected space times an arc-connected space that is not totally path
 disconnected is arc connected. -/
-theorem arcConnectedSpace_ultraconnected_prod_of_not_totallyPathDisconnected
-    [UltraconnectedSpace X] [ArcConnectedSpace Y]
-    (hY : ¬TotallyPathDisconnectedSpace Y) : ArcConnectedSpace (X × Y) := by
+theorem injectivelyPathConnectedSpace_ultraconnected_prod_of_not_totallyPathDisconnected
+    [UltraconnectedSpace X] [InjectivelyPathConnectedSpace Y]
+    (hY : ¬TotallyPathDisconnectedSpace Y) : InjectivelyPathConnectedSpace (X × Y) := by
   rcases subsingleton_or_nontrivial Y with h | h
   · let := h
     exact (hY inferInstance).elim
   · let := h
-    exact arcConnectedSpace_ultraconnected_prod
+    exact injectivelyPathConnectedSpace_ultraconnected_prod
 
 /-- An arc-connected space that is not totally path disconnected times an ultraconnected
 space is arc connected. -/
-theorem arcConnectedSpace_prod_ultraconnected_of_not_totallyPathDisconnected
-    [UltraconnectedSpace X] [ArcConnectedSpace Y]
-    (hY : ¬TotallyPathDisconnectedSpace Y) : ArcConnectedSpace (Y × X) :=
-  (Homeomorph.arcConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
-    (arcConnectedSpace_ultraconnected_prod_of_not_totallyPathDisconnected hY)
+theorem injectivelyPathConnectedSpace_prod_ultraconnected_of_not_totallyPathDisconnected
+    [UltraconnectedSpace X] [InjectivelyPathConnectedSpace Y]
+    (hY : ¬TotallyPathDisconnectedSpace Y) : InjectivelyPathConnectedSpace (Y × X) :=
+  (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
+    (injectivelyPathConnectedSpace_ultraconnected_prod_of_not_totallyPathDisconnected hY)
 
 end TopologyByExample

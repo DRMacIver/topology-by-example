@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11021
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11021.not_curated100Frontier11021
+notes: >-
+  If deleting a countable set from a CW-complex leaves a totally disconnected space, the complex has
+  no cells of dimension two or more, since the complement of a countable set in ℝⁿ is connected for
+  n ≥ 2. A CW-complex of dimension at most one is a Baire space: every nonempty open set meets an
+  open edge or is an isolated vertex. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's argument. An earlier formalization attempt skipped the problem; this retry
+  succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

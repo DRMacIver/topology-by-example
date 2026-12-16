@@ -42,9 +42,9 @@ public import TopologyByExample.OpenProblems.RecentProgress2
 public import TopologyByExample.OpenProblems.RecentProgress3Part1
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
-public import TopologyByExample.OpenProblems.Solutions.AsphericalCW.Torsion
-public import TopologyByExample.OpenProblems.Solutions.Lefschetz.Results
-public import TopologyByExample.OpenProblems.Solutions.PseudoArcSwaps
+public import TopologyByExample.Theorems.Consolidated.AsphericalCW
+public import TopologyByExample.OpenProblems.Resolved.FrontierMinedCWComplexes
+public import TopologyByExample.OpenProblems.Resolved.MultiCataloguePart12
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 public import TopologyByExample.OpenProblems.TkachukCpVol4
 public import TopologyByExample.OpenProblems.TopologicalGroups

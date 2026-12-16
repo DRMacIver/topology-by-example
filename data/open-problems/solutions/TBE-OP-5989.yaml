@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5989
+resolution: disproved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Haiku 5.5 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.KnasterBouquetsCompactOpen.op5989
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/872
+notes: Corollary of the general theorem that compact-open inversion fails on the Knaster-Kuratowski bouquet
+  over any infinite space (proved for TBE-OP-5995); the base deleted Tychonoff corkscrew is infinite.
+  The proof uses no hypothesis beyond ZFC. Not checked by a human. Not claimed as new.
+points: 20

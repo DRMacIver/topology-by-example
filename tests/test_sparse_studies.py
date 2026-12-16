@@ -1,7 +1,5 @@
 """Sparse studies bind exact data to proofs and never expand the Boolean cube."""
-from copy import deepcopy
 from dataclasses import replace
-import importlib.util
 import json
 from pathlib import Path
 import re
@@ -11,15 +9,15 @@ import pytest
 import yaml
 
 from topology_by_example.content import load_content, validate_content, expr_str
-from topology_by_example.content_lean import render_slices
 from topology_by_example import sparse_studies as sparse
 from topology_by_example.slices import check_slice, decide, result_json, status_rollup, Witness
 from topology_by_example.site import SiteConfig, SiteError, build_site
-from topology_by_example.site.jscheck import decide_in_node, node
+from topology_by_example.site.jscheck import decide_in_node
 
-spec = importlib.util.spec_from_file_location("sparse_bundle_tests", Path(__file__).parents[1] / "tools/study_certificate_bundle.py")
-bundle = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(bundle)
+def select(path, rows):
+    config = {"format": sparse.WITNESSES_FORMAT, "witnesses": [
+        {"pattern": r["pattern"], "recipe": r["verified_witnesses"][0]} for r in rows]}
+    sparse.write_witnesses_config(path, config)
 
 
 def fixture(tmp_path, monkeypatch, *, all_witnesses=False, conditional=False,
@@ -42,22 +40,16 @@ def fixture(tmp_path, monkeypatch, *, all_witnesses=False, conditional=False,
         if isinstance(res, Witness) and (all_witnesses or r == 3):
             rows.append({"pattern": "".join(str((r >> i) & 1) for i in range(3)),
                          "verified_witnesses": [expr_str(res.expression)]})
-    sources, manifest = bundle.generate(c, list(s.properties), {"properties": list(s.properties), "rows": rows},
-                                        module_prefix="TopologyByExample.Slices.SparseToy")
-    lean = tmp_path / "lean"
-    monkeypatch.setattr(sparse, "LEAN_DIR", lean)
-    dest = lean.joinpath(*manifest["module_prefix"].split("."))
-    bundle.write_bundle(sources, manifest, dest)
-    (root / "certificates").mkdir()
-    (root / "certificates/toy.json").write_text(json.dumps(manifest))
+    select(root / "certificates/toy.json", rows)
     metadata = {"name": "Toy sparse study", "properties": list(s.properties),
-                "sparse": {"certificate": "certificates/toy.json"}, "lean": manifest["lean"]}
+                "sparse": {"witnesses": "certificates/toy.json"}}
     if conditional:
         metadata["sparse"]["conditional_recipes"] = [{"recipe": "s001", "axioms": ["toy-axiom"]}]
     if allow_unresolved is not None:
         metadata["sparse"]["allow_unresolved"] = allow_unresolved
     (root / "slices/toy.md").write_text("---\n" + yaml.safe_dump(metadata) + "---\nStudy of three properties.\n")
-    return root, load_content(root), sources, manifest
+    c = load_content(root)
+    return root, c, None, c.slices["toy"].sparse.manifest
 
 
 def test_bound_data_and_bit_order(tmp_path, monkeypatch):
@@ -71,13 +63,8 @@ def test_bound_data_and_bit_order(tmp_path, monkeypatch):
     report = check_slice(c, s)
     assert len(report.results) == 6
     assert any('researched question' in p for p in report.problems)
-    text = render_slices(c)
-    assert '(3 : Nat).testBit j.val' in text
-    assert 'studyRow (Toy)' in text
-    assert 'Outcome.Correct' in text
-    assert 'assert_standard_axioms TopologyByExample.Slices.SparseToy.Classification.topology_cover' in text
-    assert 'Slices.Toy' not in text
-    assert manifest['status'] == 'generated-unchecked'
+    assert manifest["external_sat"] and "lean" not in manifest
+    assert not list(tmp_path.rglob("*.lean"))
     assert s.sparse.allow_unresolved is False
 
 
@@ -93,18 +80,17 @@ def test_stale_input_and_witness_carrier(tmp_path, monkeypatch):
     assert any('stale canonical' in p for p in check_slice(c, c.slices['toy']).problems)
 
 
-def test_forged_status_and_source_mutation(tmp_path, monkeypatch):
-    _, c, _, _ = fixture(tmp_path, monkeypatch)
-    s = c.slices['toy']
-    s.sparse.manifest['status'] = 'lean-verified'
-    s.lean = None
-    assert decide(c, s, 1).kind == 'unresolved'
-    assert not check_slice(c, s).ok
-    s.lean = dict(s.sparse.manifest['lean'])
-    path = tmp_path / 'lean/TopologyByExample/Slices/SparseToy/CandidateCoverage.lean'
-    path.write_text(path.read_text() + '\n-- changed\n')
-    with pytest.raises(ValueError, match='source missing or stale'):
-        decide(c, s, 1)
+def test_forged_status_and_missing_projection_fail(tmp_path, monkeypatch):
+    _, c, _, m = fixture(tmp_path, monkeypatch)
+    m["status"] = "lean-verified"
+    with pytest.raises(ValueError, match="external SAT"):
+        decide(c, c.slices["toy"], 1)
+    del m["status"]
+    m["candidate_patterns"].pop(0)
+    m["candidate_count"] -= 1
+    m["unresolved_candidate_count"] -= 1
+    with pytest.raises(ValueError, match="missing SAT projection"):
+        decide(c, c.slices["toy"], 1)
 
 
 def test_malformed_order_recipe_and_path(tmp_path, monkeypatch):
@@ -112,10 +98,10 @@ def test_malformed_order_recipe_and_path(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match='property order'):
         sparse.validate_manifest(m, tuple(reversed(m['properties'])))
     with pytest.raises(ValueError, match='escapes'):
-        sparse.load_sparse(root, {'certificate': '../outside.json'}, m['properties'])
+        sparse.load_sparse(root, {'witnesses': '../outside.json'}, m['properties'])
     s = c.slices['toy']
     s.sparse.manifest['witnesses'][0]['recipe'] = 'top'
-    with pytest.raises(ValueError, match='pattern does not match'):
+    with pytest.raises(ValueError, match='selections differ'):
         decide(c, s, 3)
 
 
@@ -124,8 +110,6 @@ def test_conditional_witness_does_not_assert_independence(tmp_path, monkeypatch)
     s = c.slices['toy']
     assert sparse.conditional_witnesses(c, s)[4][0].requires == ('toy-axiom',)
     assert decide(c, s, 4).kind == 'open'
-    text = render_slices(c)
-    assert 'conditionalWitness0' in text and 'branchAxiom1' in text
 
 
 def test_conditional_carrier_requirements_are_bound_in_an_isolated_context(tmp_path, monkeypatch):
@@ -138,11 +122,9 @@ def test_conditional_carrier_requirements_are_bound_in_an_isolated_context(tmp_p
                               lean={'type': carrier, 'module': 'Toy'})
     s = c.slices['toy']
     s.sparse.conditional_recipes *= 2
-    text = '\n'.join(sparse.render_check(c, s))
-    assert name not in text
-    assert 'ToyCarrier branchAxiom1' in text
-    assert 'theorem conditionalWitness0 (branchAxiom1' in text
-    assert 'theorem conditionalWitness1 (branchAxiom1' in text
+    assert sum(map(len, sparse.conditional_witnesses(c, s).values())) == 2
+    with pytest.raises(ValueError):
+        sparse.recipe_pattern(c, s.properties, "s001")
     assert c.spaces['s001'].lean['type'] == carrier
 
 
@@ -170,15 +152,10 @@ def test_large_sparse_model_never_calls_dense_solver(tmp_path, monkeypatch):
     m['witnesses'][0]['pattern'] = '110' + '0' * 25
     m['input_sha256'] = sparse.input_digest(c)
     s.sparse.allow_unresolved = True
-    report = check_slice(c, s)
-    assert report.ok, report.problems
-    assert len(report.results) == 2
-    summary = status_rollup(c, s, report)
-    assert summary['rows']['total'] == 2 ** 28
-    assert summary['rows']['refuted'] == 2 ** 28 - 2
-    text = render_slices(c)
-    assert len(text) < 20000
-    assert text.count('SparseToy.Candidates.candidates ⟨') == 2
+    # This toy table deliberately omits models. It must fail exact coverage
+    # without enumerating the Boolean cube.
+    assert not check_slice(c, s).ok
+    assert len(check_slice(c, s).results) == 2
 
 
 def test_explicit_incomplete_publication_keeps_unresolved_outcomes(tmp_path, monkeypatch):
@@ -206,17 +183,15 @@ def test_allow_unresolved_requires_a_boolean(tmp_path, monkeypatch):
     root, _, _, manifest = fixture(tmp_path, monkeypatch)
     for value in (None, 0, 1, '', 'true', 'false', [], {}):
         with pytest.raises(ValueError, match='allow_unresolved must be a boolean'):
-            sparse.load_sparse(root, {'certificate': 'certificates/toy.json',
+            sparse.load_sparse(root, {'witnesses': 'certificates/toy.json',
                                       'allow_unresolved': value}, manifest['properties'])
 
 
 @pytest.mark.parametrize('mutation,diagnostic', [
-    ('coverage', 'coverage is not yet formalised'),
-    ('source', 'source missing or stale'),
+    ('coverage', 'external SAT'),
     ('carrier', 'stale canonical'),
     ('sign', 'pattern does not match'),
     ('recipe', 'unknown space'),
-    ('interface', 'interface differs'),
 ])
 def test_incomplete_opt_in_preserves_proof_guards(tmp_path, monkeypatch, mutation, diagnostic):
     _, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
@@ -224,17 +199,12 @@ def test_incomplete_opt_in_preserves_proof_guards(tmp_path, monkeypatch, mutatio
     if mutation == 'coverage':
         s.lean = None
         s.sparse.manifest['status'] = 'lean-verified'
-    elif mutation == 'source':
-        path = tmp_path / 'lean/TopologyByExample/Slices/SparseToy/AllWitnessRows.lean'
-        path.write_text(path.read_text() + '\n-- stale\n')
     elif mutation == 'carrier':
         c.spaces['s110'] = replace(c.spaces['s110'], lean={'type': 'Changed'})
     elif mutation == 'sign':
         s.sparse.manifest['witnesses'][0]['recipe'] = 'top'
     elif mutation == 'recipe':
         s.sparse.manifest['witnesses'][0]['recipe'] = 'missing-space'
-    else:
-        s.lean = dict(s.lean, coverage='Wrong.coverage')
     report = check_slice(c, s)
     assert not report.ok
     assert any(diagnostic in p for p in report.problems), report.problems
@@ -322,19 +292,6 @@ def test_unformalised_conditional_assumption_has_no_checked_count(tmp_path, monk
     summary = status_rollup(c, s, report)
     assert summary['resolution_counts_checked'] is False
     assert summary['conditional_contexts'] == []
-
-
-def test_unformalised_draft_has_no_checked_counts(tmp_path, monkeypatch):
-    _, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
-    s = c.slices['toy']
-    s.lean = None
-    s.in_progress = True
-    report = check_slice(c, s)
-    assert report.ok, report.problems
-    summary = status_rollup(c, s, report)
-    assert summary['resolution_counts_checked'] is False
-    assert summary['rows']['checked_resolved'] == 0
-    assert summary['rows']['without_checked_resolution'] == 6
 
 
 def test_independent_patterns_are_not_also_counted_as_conditional_only(tmp_path, monkeypatch):
@@ -425,55 +382,16 @@ def test_complete_recipe_can_use_an_incomplete_ingredient(tmp_path, monkeypatch)
     assert expr_str(expression) == 'sum(s011, s110)'
 
 
-@pytest.mark.parametrize('stable_imports', [False, True])
-def test_selected_inventory_round_trip_preserves_sources_and_proof_order(
-        tmp_path, monkeypatch, stable_imports):
-    _, c, _, original = fixture(tmp_path, monkeypatch, all_witnesses=True)
+def test_selected_inventory_round_trip_and_fresh_load(tmp_path, monkeypatch):
+    root, c, _, original = fixture(tmp_path, monkeypatch, all_witnesses=True)
     inventory = sparse.selected_inventory(original)
-    inventory['rows'].reverse()
-    sources, manifest = bundle.generate(c, inventory['properties'], inventory,
-                                       module_prefix=original['module_prefix'],
-                                       stable_imports=stable_imports)
-    assert [w['proof_index'] for w in manifest['witnesses']] != list(range(6))
-    if stable_imports:
-        plan = deepcopy(manifest['import_plan'])
-        for module in plan['modules'].values():
-            module['imports'].reverse()
-        sources, manifest = bundle.generate(c, inventory['properties'], inventory,
-                                           module_prefix=original['module_prefix'], import_plan=plan)
-    snapshot = deepcopy(manifest)
-    regenerated_sources, regenerated_manifest = sparse.regenerate_bundle(c, manifest, generate=bundle.generate)
-    assert regenerated_sources == sources
-    assert regenerated_manifest == manifest
-    assert manifest == snapshot
-    assert sparse.selected_inventory(manifest) == inventory
-    selected = sparse.selected_inventory(manifest)
-    selected['properties'].reverse()
-    selected['rows'][0]['verified_witnesses'].append('tampering')
-    assert manifest == snapshot
+    select(root / "certificates/toy.json", inventory["rows"])
+    assert load_content(root).slices["toy"].sparse.manifest == original
+    select(root / "certificates/toy.json", inventory["rows"][:-1])
+    assert load_content(root).slices["toy"].sparse.manifest["witness_count"] == len(inventory["rows"]) - 1
+    assert sparse.proof_problems(c, c.slices["toy"])
 
 
-def test_selected_inventory_adapter_rechecks_current_recipe_claims(tmp_path, monkeypatch):
-    _, c, _, manifest = fixture(tmp_path, monkeypatch)
-    manifest['witnesses'][0]['recipe'] = 'top'
-    with pytest.raises(ValueError, match='inventory value is not verified'):
-        sparse.regenerate_bundle(c, manifest, generate=bundle.generate)
-
-
-@pytest.mark.parametrize('change', ['index', 'properties', 'plan'])
-def test_selected_inventory_adapter_rejects_malformed_inputs(tmp_path, monkeypatch, change):
-    _, c, _, manifest = fixture(tmp_path, monkeypatch)
-    if change == 'index':
-        manifest['witnesses'][0]['proof_index'] = 7
-    elif change == 'properties':
-        manifest['properties'] = None
-    else:
-        manifest['import_plan'] = None
-    with pytest.raises(ValueError):
-        sparse.regenerate_bundle(c, manifest, generate=bundle.generate)
-
-
-@pytest.mark.skipif(node() is None, reason='Node is unavailable')
 def test_sparse_site_and_browser(tmp_path, monkeypatch):
     root, c, _, _ = fixture(tmp_path, monkeypatch, all_witnesses=True)
     result = build_site(tmp_path / 'site', root, SiteConfig(strict=True), with_sources=False)
@@ -557,9 +475,7 @@ def test_sparse_source_projection_respects_signed_coordinates_and_cap(tmp_path, 
 
 def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
     from topology_by_example import reconstruction
-    from gen_study_bundles import add_solution
-    from study_interface_check import render as render_guard
-    from study_witness_certificate import render_sharded_parts
+    from select_study_witnesses import add_solution
 
     root, c, _, old = fixture(tmp_path, monkeypatch, allow_unresolved=True)
     s = c.slices["toy"]
@@ -578,22 +494,11 @@ def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
         add_solution(c, s, inventory, "TBE-OP-0001", "000")
     with pytest.raises(ValueError, match='full study pattern'):
         sparse.check_solution(c, 'TBE-OP-0001', ['gamma'], '1', ('beta',))
-    sources, m = bundle.generate(c, list(s.properties), inventory, module_prefix=old['module_prefix'])
-    assert sparse.selected_inventory(m) == inventory
-    assert 'theorem realises1 : ∃ X : Type' in sources['AllWitnessRows.lean']
-    assert 'Example.result' in sources['AllWitnessRows.lean']
-    assert 'Witnesses.existsRow1' in render_guard(c, m, current_imports=[])
-    sharded, _ = render_sharded_parts(c, inventory, shard_count=2)
-    assert sum('Example.result' in source.body for source in sharded.values()) == 1
-    assert sparse.regenerate_bundle(c, m, generate=bundle.generate) == (sources, m)
-    dest = sparse.LEAN_DIR.joinpath(*m["module_prefix"].split("."))
-    bundle.write_bundle(sources, m, dest)
-    (root / "certificates/toy.json").write_text(json.dumps(m))
+    select(root / "certificates/toy.json", inventory["rows"])
     c = load_content(root)
     s = c.slices['toy']
     assert sparse.sparse_spaces(c, s) == ['s110']
     assert result_json(decide(c, s, 4))['expression'] == {'solution': 'TBE-OP-0001'}
-    assert 'Witnesses.realises1' in '\n'.join(sparse.render_check(c, s))
     result = build_site(tmp_path / 'site', root, SiteConfig(strict=True), with_sources=False)
     model = result.site.decide_model('toy', '../')
     assert model['answers']['001']['kind'] == 'witness'
@@ -607,33 +512,3 @@ def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
 def test_malformed_solution_recipe(recipe):
     with pytest.raises(ValueError, match='invalid solution recipe'):
         sparse.solution_id(recipe)
-
-
-def test_on_demand_manifest_generation_from_witnesses_json(tmp_path, monkeypatch):
-    root, _, _, old_manifest = fixture(tmp_path, monkeypatch)
-    manifest_dir = root / 'certificates' / 'toy'
-    manifest_dir.mkdir(parents=True)
-    (root / 'certificates/toy.json').unlink()
-    wits = sorted(old_manifest['witnesses'], key=lambda w: w['proof_index'])
-    sparse.write_witnesses_config(manifest_dir / 'witnesses.json', {
-        'format': sparse.WITNESSES_FORMAT,
-        'module_prefix': old_manifest['module_prefix'],
-        'small_copies': True,
-        'stable_imports': False,
-        'witnesses': [{'pattern': w['pattern'], 'recipe': w['recipe']} for w in wits],
-    })
-    slice_path = root / 'slices/toy.md'
-    slice_path.write_text(slice_path.read_text().replace('certificates/toy.json', 'certificates/toy/manifest.json'))
-    manifest_path = manifest_dir / 'manifest.json'
-    assert not manifest_path.exists()
-
-    c = load_content(root)
-    assert manifest_path.is_file()
-    assert c.slices['toy'].sparse.manifest == old_manifest
-    assert sparse.proof_problems(c, c.slices['toy']) == []
-
-    # Stale manifest on disk is automatically refreshed on the next load_content().
-    stale = dict(old_manifest, input_sha256='0' * 64)
-    manifest_path.write_text(json.dumps(stale))
-    c2 = load_content(root)
-    assert c2.slices['toy'].sparse.manifest['input_sha256'] == old_manifest['input_sha256']

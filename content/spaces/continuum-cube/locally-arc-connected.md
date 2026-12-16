@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.ContinuumCube.locallyArcConnectedSpace
+lean: TopologyByExample.ContinuumCube.locallyInjectivelyPathConnectedSpace
 ---
 Let $f \in I^I$ and let $U$ be a neighbourhood of $f$. By definition of the product topology, $U$
 contains a basic neighbourhood $\prod_{x \in I} V_x$ of $f$ where $V_x = I$ for all but finitely

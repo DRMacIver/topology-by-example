@@ -6,8 +6,8 @@ clauses:
   - [~arg1.arc-connected, result.arc-connected]
 conditions: [arg1.nontrivial]
 status: lean
-lean: TopologyByExample.OpenExtension.arcConnectedSpace
-lean_proof: "fun _ ↦ TopologyByExample.OpenExtension.arcConnectedSpace"
+lean: TopologyByExample.OpenExtension.injectivelyPathConnectedSpace
+lean_proof: "fun _ ↦ TopologyByExample.OpenExtension.injectivelyPathConnectedSpace"
 ---
 ## Statement
 

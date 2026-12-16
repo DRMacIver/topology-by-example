@@ -91,7 +91,7 @@ namespace Space
 instance instNonempty : Nonempty Space := ⟨ClusterSpace.mk CircleHalfPlane.origin⟩
 
 /-- `Y_{D,z}(S¹)` is connected by embedded arcs. -/
-theorem embeddedArcConnected : EmbeddedArcs.Connected Space := by
+theorem embeddedArcConnected : ArcConnectedSpace Space := by
   refine ⟨fun x y hxy ↦ ?_⟩
   have hne : x.val ≠ y.val := fun h ↦ hxy (ClusterSpace.ext h)
   obtain ⟨p, hinj, hsub⟩ := CircleHalfPlane.exists_good_path x.val y.val hne

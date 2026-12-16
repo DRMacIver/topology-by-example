@@ -1,0 +1,239 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+import Lean
+import TopologyByExample.Prelude
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Slices.Open
+
+/-!
+# Tests of the mathematical records against the compiled library
+
+The test input supplies the original property expressions, carriers, hypotheses and
+proof fields. Only terms from those records are parsed. The checker interprets signs,
+logical connectives and binder roles, then asks the kernel to typecheck each result.
+No declaration is installed in the library.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+open Lean Elab Term Meta Set Filter Topology Cardinal
+open TopologyByExample.Crosswalk
+set_option maxRecDepth 8000
+set_option maxHeartbeats 0
+set_option autoImplicit false
+
+namespace Catalogue
+
+structure Claim where
+  label : String
+  vars : Array Json
+  target : Json
+  proof : String
+  args : Array String
+  deriving FromJson
+
+private def parse (src : String) : TermElabM Term := do
+  return ⟨← ofExcept (Parser.runParserCategory (← getEnv) `term src)⟩
+
+private partial def substitute (s : Syntax) (n : Name) (v : Syntax) : Syntax :=
+  if s.isIdent && s.getId == n then v else s.modifyArgs (·.map fun a => substitute a n v)
+
+private def txt (j : Json) : TermElabM String := ofExcept j.getStr?
+
+private def existsSpace (body : Term) : TermElabM Term := do
+  let template ← parse "∃ (X : Type) (_ : TopologicalSpace X), property"
+  return ⟨substitute template.raw `property body.raw⟩
+
+-- The declarations in the original six studies have three possible conclusions.
+-- Supply the actual data and property functions, so a different study's theorem
+-- cannot stand in for a missing result with the same number of coordinates.
+private def studyGoal (a : Array Json) : TermElabM Term := do
+  let ns := (← txt a[1]!).toName
+  let d := mkIdent (ns ++ `data)
+  let p := mkIdent (ns ++ `prop)
+  let lib := mkIdent (ns ++ `library)
+  let n := Syntax.mkNumLit (toString (← ofExcept a[2]!.getNat?))
+  let row ← `(TopologyByExample.Slices.Row $n)
+  let holes := mkIdent (← txt a[4]!).toName
+  let univ := mkIdent `u
+  match ← txt a[3]! with
+  | "sum" =>
+    `(∀ r : $row, (($d).solve r).Correct $d $p ($lib).space r)
+  | "product" =>
+    `(∀ r : $row, (($d).solve r).CorrectBy .prod $d $p ($lib).space r)
+  | "except" =>
+    `(∀ r : $row, (($d).solveExcept $holes r).Correct $d $holes $p ($lib).space r)
+  | "complete" =>
+    `(∀ r : $row, (∃ X : TopCat.{$univ}, TopologyByExample.Slices.Realises $p X r) ↔
+      ($d).Consistent r)
+  | "partial" =>
+    `(∀ {r : $row}, r ∉ $holes →
+      ((∃ X : TopCat.{$univ}, TopologyByExample.Slices.Realises $p X r) ↔ ($d).Consistent r))
+  | "count" =>
+    let lo := Syntax.mkNumLit (toString (← ofExcept a[5]!.getNat?))
+    let hi := Syntax.mkNumLit (toString (← ofExcept a[6]!.getNat?))
+    let size ← `({r : $row | ∃ X : TopCat.{$univ}, TopologyByExample.Slices.Realises $p X r}.ncard)
+    if a[5]! == a[6]! then `($size = $hi) else `($size ∈ Set.Icc $lo $hi)
+  | _ => throwError "invalid study claim"
+
+private partial def formula (j : Json) : TermElabM Term := do
+  if let .str s := j then return ← parse s
+  let a ← ofExcept j.getArr?
+  let op ← txt a[0]!
+  if op == "study" then return ← studyGoal a
+  if op == "op" then
+    return ← parse (((← txt a[1]!).replace "{arg1}" "X").replace "{arg2}" "Y")
+  let x ← formula a[1]!
+  match op with
+  | "at" => return ⟨substitute x.raw `X (← formula a[2]!).raw⟩
+  | "assign" =>
+    let n := mkIdent (← txt a[2]!).toName
+    `(let $n := $(← formula a[3]!); $x)
+  | "not" => `(¬ $x)
+  | "existsSpace" => existsSpace x
+  | "coordinate" =>
+    let i := Syntax.mkNumLit (toString (← ofExcept a[2]!.getNat?))
+    `(($x $i).Holds $(mkIdent `X))
+  | "topology" => `(TopologicalSpace $x)
+  | "equiv" => `($x ≃ₜ $(← formula a[2]!))
+  | "local" => `(letI : TopologicalSpace $x := $(← formula a[2]!); $(← formula a[3]!))
+  | "homeo" => `(Nonempty ($x ≃ₜ $(← formula a[2]!)))
+  | "and" => `($x ∧ $(← formula a[2]!))
+  | "or" => `($x ∨ $(← formula a[2]!))
+  | "iff" => `($x ↔ $(← formula a[2]!))
+  | "implies" => `($x → $(← formula a[2]!))
+  | "apply" => `($x $(← formula a[2]!))
+  | "cardinal" => `(($x : Cardinal))
+  | "≤" => `($x ≤ $(← formula a[2]!))
+  | "<" => `($x < $(← formula a[2]!))
+  | "=" => `($x = $(← formula a[2]!))
+  | _ => throwError "unknown catalogue relation {op}"
+
+private def standard (n : Name) : TermElabM Unit := do
+  discard <| getConstInfo n
+  let bad := (← collectAxioms n).filter (· ∉ standardAxioms)
+  unless bad.isEmpty do throwError "{n} depends on {bad}"
+
+private def verify (c : Claim) (xs : Array Expr) : TermElabM Unit := do
+  let expected ← elabType (← formula c.target)
+  let mut pr ← parse c.proof
+  for name in c.args do
+    let v := mkIdent name.toName
+    pr ← match name with
+      | "@X" => `($pr (X := $(mkIdent `X)))
+      | "_" => `($pr _)
+      | _ => `($pr $v)
+  let e ← elabTermEnsuringType pr expected
+  synthesizeSyntheticMVarsNoPostponing
+  -- Check the expected type and its inhabitant together, in a closed context.
+  let t ← instantiateMVars (← mkLambdaFVars xs (.letE `w expected e (.bvar 0) false))
+  let t ← levelMVarToParam t
+  if t.hasMVar || t.hasFVar || t.hasSorry then throwError "incomplete proof"
+  if let .error _ := Kernel.check (← getEnv) {} t then
+    throwError "kernel rejected the proof of {expected}"
+  for n in t.getUsedConstants do standard n
+
+private def parameters (b : String) : TermElabM (Array Syntax) := do
+  let env ← getEnv
+  let ctx := Parser.mkInputContext b "<parameters>"
+  let p := Parser.andthenFn Parser.whitespace
+    (Parser.many1 (Parser.Term.bracketedBinder false)).fn
+  let s := p.run ctx {env, options := {}} (Parser.getTokenTable env) (Parser.mkParserState b)
+  unless s.allErrors.isEmpty && ctx.atEnd s.pos do throwError "invalid parameters {b}"
+  return s.stxStack.back.getArgs
+
+private def binders (inputs : Array Json) : TermElabM (Array Syntax) := do
+  let mut out := #[]
+  for input in inputs do
+    if let .str b := input then
+      out := out ++ (← parameters b)
+    else
+      let a ← ofExcept input.getArr?
+      let role ← txt a[0]!
+      let n := mkIdent (← txt a[1]!).toName
+      let ty ← formula a[2]!
+      let b ← match role with
+      | "inst" => `(bracketedBinder| [$n : $ty])
+      | "hyp" => `(bracketedBinder| ($n : $ty))
+      | _ => throwError "unknown binder kind {role}"
+      out := out.push b.raw
+  return out
+
+private def checkClaim (c : Claim) : TermElabM Unit := withLevelNames [`u, `v] do
+  if c.target == .null then
+    let n := c.proof.toName
+    standard n
+    if let #[kind, mod] := c.args then
+      let env ← getEnv
+      let some i := env.getModuleIdxFor? n | throwError "no defining module for {n}"
+      unless (← declKind n) == kind && env.header.moduleNames[i.toNat]! == mod.toName do
+        throwError "expected {kind} {n} in {mod}"
+  else
+    elabBinders (← binders c.vars) (verify c)
+
+-- A structural index for problem matching. This deliberately discards universe
+-- levels and binder names. It is never used to decide whether a proof passes.
+private partial def encode (e : Expr) : Json := Id.run do
+  match e with
+  | .forallE _ a b bi => return toJson #[toJson "all", encode a, encode b, toJson (reprStr bi)]
+  | .lam _ a b _ => return toJson #[toJson "lam", encode a, encode b]
+  | .letE _ _ v b _ => return encode (b.instantiate1 v)
+  | .mdata _ b => return encode b
+  | .app .. => return toJson (#[encode e.getAppFn] ++ e.getAppArgs.map encode)
+  | .const n _ => return toJson n.toString
+  | .bvar n => return toJson n
+  | _ => return toJson (toString e)
+
+private def indexTerm (c : Claim) : TermElabM Json := do
+  if c.target == .null then
+    let .defnInfo info ← getConstInfo c.proof.toName | throwError "expected a definition"
+    return encode info.value
+  let ty ← elabType (← existsSpace (← parse c.proof))
+  synthesizeSyntheticMVarsNoPostponing
+  return encode (← instantiateMVars ty)
+
+def test (checks : Array Claim) (scopes : List Name) (mode : String) : MetaM Nat := do
+  for ns in scopes do activateScoped ns
+  let mut failures := 0
+  for c in checks do
+    try
+      withoutModifyingState do
+        let data ← if mode == "terms" then
+            (withoutErrToSorry <| indexTerm c).run'
+          else do
+            (withoutErrToSorry <| checkClaim c).run'
+            pure Json.null
+        if (← Core.getMessageLog).hasErrors then
+          for msg in (← Core.getMessageLog).toList do
+            if msg.severity == .error then throwError "{← msg.data.toString}"
+        if mode != "check" then IO.println (toJson (c.label, data)).compress
+    catch e =>
+      if mode != "probe" && failures < 30 then
+        IO.eprintln s!"{c.label}: {← e.toMessageData.toString}"
+      failures := failures + 1
+  return failures
+
+end Catalogue
+
+unsafe def main (args : List String) : IO UInt32 := do
+  let path :: imports :: modes := args | throw <| IO.userError "expected claim and module lists"
+  let mode := modes.headD "check"
+  unless ["check", "terms", "probe"].contains mode do throw <| IO.userError "invalid mode"
+  let raw ← IO.FS.readFile path
+  let checks : Array Catalogue.Claim ← IO.ofExcept (Json.parse raw >>= fromJson?)
+  let modules : Array String ← IO.ofExcept (Json.parse (← IO.FS.readFile imports) >>= fromJson?)
+  initSearchPath (← findSysroot)
+  enableInitializersExecution
+  let env ← importModules (modules.map fun m => { module := m.toName }) {} (loadExts := true)
+  let scopes := [`Cardinal, `Topology, `Filter, `Set]
+  let ctx : Core.Context := {
+    fileName := path, fileMap := default, maxHeartbeats := 0,
+    maxRecDepth := 8000, openDecls := scopes.map fun n => .simple n [] }
+  let (count, _, _) ← (Catalogue.test checks scopes mode).toIO ctx {env}
+  if mode == "probe" then return 0
+  if mode == "check" then IO.println s!"Checked {checks.size} claims with {count} failures"
+  return if count == 0 then 0 else 1

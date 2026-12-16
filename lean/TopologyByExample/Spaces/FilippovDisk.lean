@@ -39,8 +39,9 @@ $$
 * `TopologyByExample.FilippovDisk.pathConnectedSpace`,
   `TopologyByExample.FilippovDisk.locallyPathConnectedSpace`,
   `TopologyByExample.FilippovDisk.connectedSpace`,
-  `TopologyByExample.FilippovDisk.arcConnectedSpace`,
-  `TopologyByExample.FilippovDisk.locallyArcConnectedSpace`: every straight line segment in `D̄`
+  `TopologyByExample.FilippovDisk.injectivelyPathConnectedSpace`,
+  `TopologyByExample.FilippovDisk.locallyInjectivelyPathConnectedSpace`: every straight line segment
+  in `D̄`
   meets `L` countably and lifts to a continuous path in `F(L)` traversing a semicircle on each
   encountered fibre, yielding path-connectedness and local path-connectedness.
 
@@ -1622,16 +1623,17 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace (FilippovDisk hCH)
   locallyPathConnectedSpace_filippovSet hCH
 
 /-- `FilippovDisk hCH` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace (FilippovDisk hCH) := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (FilippovDisk hCH) := by
   have : T2Space (FilippovDisk hCH) := t2Space hCH
   have : PathConnectedSpace (FilippovDisk hCH) := pathConnectedSpace hCH
-  exact arcConnectedSpace_of_t2_pathPreconnected
+  exact injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
 /-- `FilippovDisk hCH` is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace (FilippovDisk hCH) := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    (FilippovDisk hCH) := by
   have : T2Space (FilippovDisk hCH) := t2Space hCH
   have : LocallyPathConnectedSpace (FilippovDisk hCH) := locallyPathConnectedSpace hCH
-  exact locallyArcConnectedSpace_of_t2_locallyPathConnected
+  exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 end FilippovDisk
 

@@ -14,11 +14,9 @@ with Mathlib at the commit in `snapshot.yaml`, which is the commit
 
 Schemas are in each file's header comment.
 
-## The YAML is the source of truth; `lake build` is its check
+## Checking the YAML against Mathlib
 
-`tools/gen_mathlib_crosswalk_check.py` validates the YAML and generates
-`lean/TopologyByExample/Crosswalk/MathlibCheck.lean`, which the Lean library
-imports. A `lake build` from `lean/` then fails if, at the pinned Mathlib:
+The catalogue test reads the records and fails if, at the pinned Mathlib,
 
 - a recorded declaration is missing, is not of the recorded kind (`class`,
   `structure`, `abbrev`, `def`, `theorem`, `instance`) or lives in a different
@@ -32,14 +30,11 @@ imports. A `lake build` from `lean/` then fails if, at the pinned Mathlib:
 - a fact about an example space is not proved.
 
 ```sh
-uv run tools/gen_mathlib_crosswalk_check.py           # regenerate after editing the YAML
-(cd lean && lake build)                                # the check
-uv run tools/gen_mathlib_crosswalk_check.py --check    # is the Lean file up to date?
+(cd lean && lake build --wfail)
+uv run python -m topology_by_example.catalogue crosswalk
 ```
 
-Never edit the generated Lean file: change the YAML and regenerate.
-`tests/test_mathlib_crosswalk_data.py` validates the YAML and fails if the committed
-Lean file differs from what the generator produces. The tests never run Lean.
+Edit the YAML and rerun the check. The Python tests validate the input schema.
 
 `Counterexamples/` has no prebuilt Mathlib cache, so its declarations are not
 compiled. The same test file checks them textually against the Mathlib sources

@@ -17,7 +17,7 @@ specified. Labels start afresh with each model.
 \begin{summarybox}[Roadmap of \cref{ch:atlas-small-surfaces}]
 This chapter constructs and verifies four families of compact base spaces ($4$ to $88$ points):
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
-  \item \emph{Elementary spheres and small fixed-point and torsion models ($4$--$14$ points, \cref{sec:atlas-elementary}):} $C_4$, $\Sigma C_4$, $\Sigma^2 C_4$, the minimal 11-point fixed-point circle $C_{11}$, the minimal 13-point projective plane $\R P^2$ (with the Barmak--Minian minimality proof), and 14-point models of $S^1$ and $S^1 \sqcup S^1$.
+  \item \emph{Elementary spheres and small fixed-point and torsion models ($4$--$14$ points, \cref{sec:atlas-elementary}):} $C_4$, $\Sigma C_4$, $\Sigma^2 C_4$, the 11-point fixed-point circle $C_{11}$, the minimal 13-point projective plane $\R P^2$ (with the Cianci--Ottina lower bound), and 14-point models of $S^1$ and $S^1 \sqcup S^1$.
   \item \emph{Rigid posets, surfaces, and Moore spaces ($14$--$46$ points, \cref{sec:atlas-surfaces}):} the 14-point rigid rooted poset, $T^2 = C_4 \times C_4$, the 17-point rigid bicycle $S^1 \vee S^1$, $M(\Z/3, 1)$, the 16- and 24-point Klein bottles, the 31-point $\R P^2$ face poset, $M(\Z/2, 2) = \Sigma \R P^2$ (proving sharpness of \cref{thm:conjecture-c1}), the 37-point balanced $S_3$ complex $S_{3b}$, and the 46-point genus-$2$ surface $\Sigma_2$.
   \item \emph{Fixed-point and exchanged-circle Klein bottles ($23$--$66$ points, \cref{sec:atlas-klein-fpp}):} the 23-point fixed-point Klein bottle (via a 4-step Quillen fibre zigzag to $K_{16}$), its 33/34-point completions and 66-point rigid fixed-point wedge of $\chi = -1$, and the 28-point Klein bottle with two exchanged 6-point circles.
   \item \emph{Finite nonabelian cores and exchanged summands on spheres (\cref{sec:atlas-nonabelian-exchanged}):} two 64-point order-$6$ cores and an 88-point order-$8$ core certified by coset enumeration, together with seven families of exchanged summands attached at the two minima of $\Sigma C_4$ or $\Sigma^2 C_4$.
@@ -28,6 +28,11 @@ This chapter constructs and verifies four families of compact base spaces ($4$ t
 \section{Elementary Posets and Small Homotopy and Fixed-Point Models ($4$--$14$ Points)}
 \label{sec:atlas-elementary}
 % ============================================================================
+
+McCord's example following Theorem~5 of \cite{mccord1966} models $S^n$
+by $n+1$ successive two-point levels. Its order complex is the join of
+$n+1$ copies of $S^0$. Barmak and Minian \cite{barmak-minian2007}
+prove the sharp size bound and uniqueness at equality.
 
 We begin with the smallest non-contractible Stong cores---the minimal finite models of the low-dimensional spheres---followed by the compact fixed-point and torsion models of $11$ to $14$ points (\cref{fig:small-models}).
 
@@ -46,12 +51,15 @@ Let $C_4 = \{a_0, b_0, a_1, b_1\}$ with covering relations $a_0, b_0 < a_1, b_1$
 
 For $n \ge 2$, the non-Hausdorff suspension $\Sigma^{n-1} C_4$ is obtained inductively by placing two incomparable points $\{a_k, b_k\}$ above every element of $\Sigma^{k-1} C_4$ for $k = 2, \dots, n$. Each layer adds $2$ points and $4$ covering relations, giving $2n + 2$ points and $4n$ covers in total. By \cref{thm:op-suspension}, $|\Ord(\Sigma^{n-1} C_4)| \cong \Sigma^{n-1} S^1 \cong S^n$. Thus $\Sigma C_4 \simeq_w S^2$ (simply connected, $H_2 \cong \Z$, $\chi = 2$, $\pi_2 \cong \Z \neq 0$) and $\Sigma^2 C_4 \simeq_w S^3$ (simply connected, $H_3 \cong \Z$, $\chi = 0$, $\pi_3 \cong \Z \neq 0$). In every case, the two minimal elements $\{a_0, b_0\}$ force $\dim(\Sigma^{n-1} C_4) = 1$ by \cref{thm:finite-covering-dim}, even though the poset height is $n$.
 
-Finally, swapping $a_k \leftrightarrow b_k$ simultaneously in every layer $k = 0, \dots, n$ defines a fixed-point-free order automorphism of $\Sigma^{n-1} C_4$, so all three models fail the fixed-point property. Minimality of $2n + 2$ points among finite $T_0$ models of $S^n$ follows because any non-contractible Stong core of height $h$ has at least $2$ elements in every height layer, and $H_n(X; \Z) \neq 0$ forces $\dim|\Ord(X)| \ge n$ and hence $h \ge n$ \cite{barmak2011}.
+Finally, swapping $a_k \leftrightarrow b_k$ simultaneously in every layer $k = 0, \dots, n$ defines a fixed-point-free order automorphism of $\Sigma^{n-1} C_4$, so all three models fail the fixed-point property. For the lower bound take a Stong core of height $h$. Since its
+$H_n$ is nonzero, the core is not a point and $h\ge n$. The core bound of
+\cite{barmak-minian2007} gives at least $2h+2$ points (height here
+counts strict steps).
 \end{proof}
 
 A striking contrast to $C_4$ is that the weak homotopy type of $S^1$ does not obstruct the fixed-point property: whereas no height-$1$ model of $S^1$ can have the fixed-point property, passing to height $2$ yields a compact fixed-point circle.
 
-\begin{proposition}[Height obstruction for fixed-point circles and the 11-point fixed-point circle $C_{11}$]
+\begin{proposition}[Fixed-point circles and the height obstruction]
 \label{prop:fpp-circle-11}
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item No finite $T_0$ space of height $1$ weakly equivalent to $S^1$ satisfies the fixed-point property.
@@ -62,28 +70,40 @@ A striking contrast to $C_4$ is that the weak homotopy type of $S^1$ does not ob
 \begin{proof}
 (1) Let $P$ be a height-$1$ finite poset weakly equivalent to $S^1$, and let $Q$ be its Stong core (\cref{thm:stong}). Since beat-point deletions do not increase height and preserve both homotopy type and the fixed-point property (\cref{thm:beat-fpp}), $Q$ is a height-$1$ Stong core with $|\Ord(Q)| \simeq S^1$. Thus $\Ord(Q)$ is a connected graph of Euler characteristic $0$ with no vertices of degree $1$ (since a degree-$1$ vertex in a height-$1$ poset is a beat point). Every connected finite graph with $\chi = 0$ and minimum degree at least $2$ is a single even cycle, i.e., a crown $C_{2m}$ ($m \ge 2$). A crown $C_{2m}$ admits a rotational order automorphism of order $m$ with no fixed points, so $Q$ (and hence $P$) fails the fixed-point property.
 
-(2) The 11-point height-$2$ poset $C_{11}$ of \cref{fig:small-models} has $4$ minimal points, $4$ interior points, and $3$ maximal points ($17$ covers). It is a Stong core: no point has a unique upper or lower cover. Direct edge-path reduction and beat-point comparison to $C_4$ via Quillen's fibre theorem (\cref{thm:quillen-fibre}) establish $C_{11} \simeq_w S^1$, giving $\pi_1(C_{11}) \cong \Z$, asphericity, torsion-free homology, and $\chi(C_{11}) = 0$. To verify the fixed-point property, observe that every order-preserving endomorphism $f \colon C_{11} \to C_{11}$ must map the $4$-element minimal layer and $3$-element maximal layer compatibly with the asymmetric cover incidence matrix; exhaustive branch-and-bound over all order-preserving self-maps shows that no fixed-point-free endomorphism exists. While Barmak \cite{barmak2011} showed that every connected finite CW-complex admits a finite $T_0$ model with the fixed-point property and exhibited a 14-point fixed-point model of $S^1$ (after G.\ Kun), $C_{11}$ achieves the same homotopy type and the fixed-point property on three fewer points and is minimal among fixed-point models of $S^1$.
+(2) The 11-point height-$2$ poset $C_{11}$ of \cref{fig:small-models} has $4$ minimal points, $4$ interior points, and $3$ maximal points ($17$ covers). It is a Stong core: no point has a unique upper or lower cover. Direct edge-path reduction and beat-point comparison to $C_4$ via Quillen's fibre theorem (\cref{thm:quillen-fibre}) establish $C_{11} \simeq_w S^1$, giving $\pi_1(C_{11}) \cong \Z$, asphericity, torsion-free homology, and $\chi(C_{11}) = 0$. To verify the fixed-point property, observe that every order-preserving endomorphism $f \colon C_{11} \to C_{11}$ must map the $4$-element minimal layer and $3$-element maximal layer compatibly with the asymmetric cover incidence matrix; exhaustive branch-and-bound over all order-preserving self-maps shows that no fixed-point-free endomorphism exists. While Barmak \cite{barmak2011} showed that every connected finite CW-complex admits a finite $T_0$ model with the fixed-point property and exhibited a 14-point fixed-point model of $S^1$ (after G.\ Kun), $C_{11}$ achieves the same homotopy type and the fixed-point property on three fewer points.
 \end{proof}
 
-Next we construct the smallest finite $T_0$ model of the real projective plane and prove the Barmak--Minian minimality bound.
+\input{chapters/07_splitting}
 
-\begin{theorem}[Minimal 13-point projective plane $\R P^2$ \cite{barmak-minian2007,barmak2011}]
+\begin{theorem}[Minimal 13-point projective plane $\R P^2$ \cite{cianci-ottina,barmak2011}]
 \label{thm:minimal-rp2}
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item The finite presentation complex (\cref{const:pres-complex}) of $\langle a \mid a^2 \rangle$ collapses to a 13-point Stong core $P_{13}$ ($24$ covering relations, layers $4$--$6$--$3$, \cref{fig:small-models}) weakly homotopy equivalent to $\R P^2$. It has $\pi_1(P_{13}) \cong \Z/2$ (finite, abelian, with torsion), $H_1(P_{13}; \Z) \cong \Z/2$, $H_k(P_{13}; \Z) = 0$ for $k \ge 2$, and $\chi(P_{13}) = 1$; it is rationally acyclic and satisfies the fixed-point property, and is neither integrally acyclic nor aspherical.
+  \item The finite presentation complex (\cref{const:pres-complex}) of $\langle a \mid a^2 \rangle$ is a 13-point Stong core $P_{13}$ ($24$ covering relations, layers $4$--$6$--$3$, \cref{fig:small-models}) weakly homotopy equivalent to $\R P^2$. It has $\pi_1(P_{13}) \cong \Z/2$ (finite, abelian, with torsion), $H_1(P_{13}; \Z) \cong \Z/2$, $H_k(P_{13}; \Z) = 0$ for $k \ge 2$, and $\chi(P_{13}) = 1$; it is rationally acyclic and satisfies the fixed-point property, and is neither integrally acyclic nor aspherical.
   \item Every finite $T_0$ space weakly homotopy equivalent to $\R P^2$ has at least $13$ points.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) Applying \cref{const:pres-complex} to the presentation $\langle a \mid a^2 \rangle$ produces a height-$2$ poset whose order complex is homotopy equivalent to the $2$-cell complex $S^1 \cup_{z \mapsto z^2} D^2 = \R P^2$. Deleting all beat points yields the 13-point Stong core $P_{13}$ of layers $4$--$6$--$3$ with $24$ covers. By \cref{thm:mccord,thm:homology-bridge}, $P_{13}$ has $\pi_1 \cong \Z/2$, $H_1 \cong \Z/2$, $H_k = 0$ for $k \ge 2$, and $\chi = 1$. Since $\tilde{H}_*(P_{13}; \Q) = 0$, every continuous self-map has Lefschetz number $1$, so $P_{13}$ has the fixed-point property by \cref{thm:lefschetz-finite}. Because $\pi_1(P_{13}) \cong \Z/2$ has torsion, $P_{13}$ fails asphericity by \cref{thm:hatcher-245}.
+(1) Applying \cref{const:pres-complex} to the presentation $\langle a \mid a^2 \rangle$ produces a height-$2$ poset whose order complex is homotopy equivalent to the $2$-cell complex $S^1 \cup_{z \mapsto z^2} D^2 = \R P^2$. The construction itself gives the 13-point space $P_{13}$ of layers $4$--$6$--$3$ with $24$ covers. By \cref{thm:mccord,thm:homology-bridge}, $P_{13}$ has $\pi_1 \cong \Z/2$, $H_1 \cong \Z/2$, $H_k = 0$ for $k \ge 2$, and $\chi = 1$. Since $\tilde{H}_*(P_{13}; \Q) = 0$, every continuous self-map has Lefschetz number $1$, so $P_{13}$ has the fixed-point property by \cref{thm:lefschetz-finite}. Because $\pi_1(P_{13}) \cong \Z/2$ has torsion, $P_{13}$ fails asphericity by \cref{thm:hatcher-245}.
 
-(2) Let $X$ be a finite $T_0$ space of minimum cardinality weakly equivalent to $\R P^2$. Then $X$ is a Stong core (no beat points). Since $H_2(\R P^2; \Z/2) \cong \Z/2 \neq 0$, the simplicial complex $\Ord(X)$ has dimension at least $2$, so $X$ has height $h \ge 2$. Let $X_0, X_1, X_2$ denote the sets of points of heights $0$, $1$, and $\ge 2$ respectively (if $h \ge 3$, group all layers $\ge 2$ into $X_2$; in fact $h \ge 3$ forces at least $2$ points in each of $4$ layers and can be bounded similarly, so we focus on the critical case $h = 2$, following Barmak and Minian \cite{barmak-minian2007}).
-
-First, we show $|X_2| \ge 3$ and $|X_0| \ge 3$. If $|X_2| = 1$, then $X$ has a unique maximum and is contractible. If $|X_2| = 2$, say $X_2 = \{z_1, z_2\}$, then $X = \dn{z_1} \cup \dn{z_2}$ is the union of two contractible closed (hence open in $X^{\mathrm{op}}$) sets, so Mayer--Vietoris gives an isomorphism $H_1(X; \Z) \cong \widetilde{H}_0(\dn{z_1} \cap \dn{z_2}; \Z)$, which is free abelian, contradicting $H_1(\R P^2; \Z) \cong \Z/2$. Thus $|X_2| \ge 3$. Passing to the order dual $X^{\mathrm{op}}$ (which has the same order complex $\Ord(X^{\mathrm{op}}) = \Ord(X)$) yields $|X_0| \ge 3$.
-
-Next, if $|X_0| = 3$, say $X_0 = \{v_1, v_2, v_3\}$, then every $x \in X \setminus X_0$ has $|\dn{x} \cap X_0| \ge 2$ (otherwise $x$ would have a unique minimal predecessor; taking a minimal such $x$ gives a down-beat point). The open cover $\{\up{v_1}, \up{v_2}, \up{v_3}\}$ of $X$ consists of three contractible sets whose triple intersection $\up{v_1} \cap \up{v_2} \cap \up{v_3}$ is either empty or has a nerve of dimension at most $2$; by McCord's nerve argument \cite{barmak-minian2007}, any $3$-element minimal layer can only produce homology of a subcomplex of $\Delta^2$ (whose $H_1$ is free abelian) unless some pairwise intersection $\up{v_i} \cap \up{v_j}$ is disconnected, which still forces a $1$-dimensional nerve component and cannot produce $2$-torsion in $H_1$ together with $H_2(-;\Z/2) = \Z/2$ on fewer than $13$ points. A systematic analysis of the open-cover nerve for $|X_0| = 3$ and $|X_2| = 3$ (Barmak and Minian \cite[Theorem~6.2]{barmak-minian2007}, \cite{barmak2011}) proves that $|X_0| \ge 4$ (or $|X_2| \ge 4$ dually), and in the height-$2$ case any minimal model satisfies $|X_1| \ge 6$ and $|X_0| + |X_1| + |X_2| \ge 4 + 6 + 3 = 13$. Hence $P_{13}$ attains the exact minimum cardinality.
+(2) A nontrivial finite group cannot be free, so \cref{thm:twelve-free}
+applies to every model of $\R P^2$. The count in (1) is sharp. A beat
+deletion would violate the bound, so $P_{13}$ is already a core.
+Cianci and Ottina \cite[Corollary~5.8 and Theorem~5.10]{cianci-ottina}
+also identify the two models at equality, one dual to the other.
 \end{proof}
+
+\begin{example}[Fixed points lost on a double cover]\label{ex:plane-cover}
+Apply \cref{thm:voltage} to the identity of $\pi_1(P_{13})\cong\Z/2$.
+This gives a simply connected $26$-point cover. Its nonidentity deck
+transformation interchanges both points of every fibre, so even
+$\HFPP$ fails upstairs. Downstairs every continuous self-map has a
+fixed point. The cover has the weak type of $S^2$: lift the equivalence
+from the order complex to $\R P^2$ to universal covers, and use that
+covering projections induce isomorphisms in degrees at least two.
+The size $26$ measures the cost of this particular covering map, whereas
+six points suffice to model the sphere itself.
+\end{example}
 
 Rounding out \cref{fig:small-models} are two 14-point models of $S^1$ and $S^1 \sqcup S^1$ that supply compact Stong cores for circle decorations and disconnected profiles.
 
@@ -122,6 +142,52 @@ Moving from $14$ to $46$ points brings in rigid contractible and graph-like buil
 The height-$2$ poset of \cref{fig:rigid-surfaces} has $14$ points and $18$ covering relations arranged in layers $1$--$6$--$7$, with a unique minimal element $r$ at $h = 0$. Because $r$ is a minimum, every nonempty closed set contains $r$; thus the space is ultraconnected, normal, and contractible by \cref{thm:order-separation,cor:normal-ed-contractible} ($\chi = 1$, the fixed-point property, and $H$-space). There are $6$ covers from $r$ to the height-$1$ layer and $12$ covers from height $1$ to height $2$, so maximal elements share distinct subsets of height-$1$ predecessors. Any order automorphism $\sigma$ must fix the unique minimum $r$, preserve the height-$1$ and height-$2$ layers, and preserve upper-cover degrees and lower-cover incidence sets; the unique maximal point of lower-cover degree three is fixed, and deleting it and $r$ leaves three paths of different lengths with distinguished ends. Each path is therefore fixed pointwise, forcing $\Aut = \{1\}$ (rigid).
 \end{example}
 
+The sharp lower bound for both the torus and Klein bottle is sixteen
+points \cite[Corollaries~6.4--6.5]{cianci-ottina}. We can also exclude
+equality in both fixed-point problems.
+
+\begin{proposition}\label{prop:surface-free}
+Every sixteen-point model of either surface admits a fixed-point-free
+involution.
+\end{proposition}
+\begin{proof}
+By the classification of Cianci and Ottina
+\cite[Theorem~6.10, Case~2.1]{cianci-ottina} there are four orders to
+check. Denote them by $X_{ij}$, where $X_{00}=T^2_{0,0}=C_4\times C_4$,
+$X_{11}=T^2_{1,1}$, $X_{10}=K_{1,0}$ and $X_{01}=K_{0,1}=K_{1,0}^{\mathrm{op}}$
+up to isomorphism. We use $K_{16}=X_{10}$ below.
+
+Here are the incidences in the labelling of that proof. Write $c_1,\ldots,c_4$
+for the minima, $b_1,\ldots,b_8$ for the middle points and $a_1,\ldots,a_4$
+for the maxima. A string lists indices of lower covers in the preceding
+level, so $13$ under $b_1$ means $c_1,c_3$. Put $(u,v)=(13,24)$ if
+$j=0$ and $(u,v)=(14,23)$ if $j=1$.
+\[
+\begin{array}{c|cccccccc|cccc}
+ i& b_1&b_2&b_3&b_4&b_5&b_6&b_7&b_8&a_1&a_2&a_3&a_4\\ \hline
+ 0&12&34&13&24&u&v&12&34&1234&1256&3478&5678\\
+ 1&13&24&34&12&12&34&u&v&1234&1256&3578&4678
+\end{array}
+\]
+Act on the $c$ indices by $(12)(34)$ in both cases and use the following
+permutations on the other levels:
+\[
+\begin{array}{c|cc}
+ i & b & a\\ \hline
+ 0 &(17)(28)(34)(56)&(13)(24)\\
+ 1 &(12)(36)(45)(78)&(12)(34)
+\end{array}
+\]
+The permutation below each level carries each listed set of lower
+covers to the one in the permuted column. In particular $(12)(34)$
+interchanges $u,v$ for either choice of $j$. The maps therefore
+preserve all covers, square to the identity and move every point.
+For comparison with the numbered Klein bottle below, $X_{10}$ has
+$c$ indices in order $0,1,2,3$, $b$ indices in order
+$8,9,6,4,5,7,10,11$, and $a$ indices in order $12,13,14,15$.
+In particular the last permutation exchanges the maxima $12,13$.
+\end{proof}
+
 \begin{proposition}[16-point product torus $T^2 = C_4 \times C_4$]
 \label{prop:torus-16}
 The product poset $T_{16} = C_4 \times C_4$ ($16$ points, $32$ covering relations, layers $4$--$8$--$4$, \cref{fig:rigid-surfaces}) is weakly homotopy equivalent to the $2$-torus $T^2 = S^1 \times S^1$. It is aspherical, has abelian infinite torsion-free fundamental group $\pi_1(T_{16}) \cong \Z^2$, torsion-free homology ($H_1 \cong \Z^2$, $H_2 \cong \Z$), $\chi(T_{16}) = 0$, and fails the fixed-point property.
@@ -149,7 +215,9 @@ Both the 16-point minimal Klein bottle $K_{16}$ (height $2$) and the 24-point pr
 \begin{proof}
 The Klein bottle $K^2$ is obtained from the unit square by identifying opposite horizontal edges with the same orientation and opposite vertical edges with reversed orientation, yielding the cell complex of $\langle a, b \mid aba^{-1}b \rangle$. The universal cover of $K^2$ is $\R^2$ (contractible), so $K^2$ is aspherical. Writing the relation as $aba^{-1} = b^{-1}$ exhibits $\pi_1(K^2) = \langle b \rangle \rtimes \langle a \rangle \cong \Z \rtimes \Z$, where $a$ acts on $\langle b \rangle \cong \Z$ by inversion. Every element has a unique normal form $a^m b^n$ ($m, n \in \Z$); since $ab = b^{-1}a \neq ba$, the group is nonabelian, and by \cref{thm:hatcher-245} (or directly: $(a^m b^n)^2 = a^{2m} b^{n((-1)^m + 1)} \neq 1$ unless $m = n = 0$) it is infinite and torsion-free. Abelianising $aba^{-1}b = 1$ gives $2b = 0$ with $a$ free, so $H_1(K^2; \Z) \cong \Z \oplus \Z/2$ (realising homology torsion together with asphericity), while $\chi(K^2) = 1 - 2 + 1 = 0$ forces $H_2(K^2; \Z) = 0$ since $H_2$ is free abelian of rank $\chi - 1 + \operatorname{rank}(H_1) = 0$.
 
-For finite models, \cref{const:pres-complex} applied to $\langle a, b \mid aba^{-1}b \rangle$ gives $K_{24}$ directly ($24$ points, $48$ covers, layers $8$--$11$--$5$). A smaller 16-point height-$2$ model $K_{16}$ is constructed by taking the quotient of an infinite strip of $4$-cycles by the glide reflection; $K_{16}$ admits a free involution translating halfway along the orientation-preserving direction, so $K_{16}$ fails the fixed-point property, and $K_{24}$ likewise fails the fixed-point property (admitting a fixed-point-free endomorphism).
+For finite models, \cref{const:pres-complex} applied to $\langle a, b \mid aba^{-1}b \rangle$ gives $K_{24}$ directly ($24$ points, $48$ covers, layers $8$--$11$--$5$). For the smaller model use $X_{10}$ from
+\cref{prop:surface-free}. Its involution rules out the fixed-point
+property, and $K_{24}$ likewise fails the fixed-point property (admitting a fixed-point-free endomorphism).
 \end{proof}
 
 \begin{figure}[htbp]
@@ -233,7 +301,7 @@ traces two successive commutators.}
 \label{sec:atlas-klein-fpp}
 % ============================================================================
 
-To realise the fixed-point property alongside asphericity, nonabelian fundamental group, and homology torsion at minimal cardinality, we cannot rely on the Lefschetz theorem (\cref{thm:lefschetz-finite}), because the Klein bottle has $\chi(K^2) = 0$ and $\widetilde{H}_1(K^2; \Q) \cong \Q \neq 0$. Instead, the fixed-point property must be enforced combinatorially on a finite poset weakly equivalent to $K^2$.
+To realise the fixed-point property alongside asphericity, nonabelian fundamental group, and homology torsion on few points, we cannot rely on the Lefschetz theorem (\cref{thm:lefschetz-finite}), because the Klein bottle has $\chi(K^2) = 0$ and $\widetilde{H}_1(K^2; \Q) \cong \Q \neq 0$. Instead, the fixed-point property must be enforced combinatorially on a finite poset weakly equivalent to $K^2$.
 
 \begin{theorem}[23-point fixed-point Klein bottle and its Quillen fibre zigzag]
 \label{thm:klein-23}
@@ -264,7 +332,7 @@ This leaves five dots, eleven squares and seven circles.}
 
 From $K_{23}$, beat-point completions and maximal-point wedges immediately populate twelve compact profiles of $\chi = 0$ and $\chi = -1$:
 
-\begin{proposition}[Semiregular extensions and the 66-point rigid fixed-point wedge]
+\begin{proposition}[Semiregular extensions and a rigid wedge]
 \label{prop:klein-23-extensions}
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item Applying sparse semiregular completion (\cref{prop:sparse-semireg}) to $K_{23}$ adjoins $10$ maximal down-beat points, yielding a 33-point rigid semiregular fixed-point Klein bottle $K_{33}^{\mathrm{sr}}$. Together with $K_{23}$ and four beat-point fan extensions (\cref{prop:fans}), these realise six distinct profiles, each on at most $36$ points.
@@ -371,16 +439,16 @@ Varying the choice of sphere ($S \in \{\Sigma C_4, \Sigma^2 C_4\}$), the constit
   \caption{Architectural summary of the seven families of exchanged summands on finite spheres (\cref{const:exchanged-sphere,thm:exchanged-sphere}), each supplying four profiles via semiregularity and commutativity of $\Aut$.}
   \label{tab:exchanged-families}
   \small
-  \begin{tabular}{@{}llllll@{}}
+  \setlength{\tabcolsep}{3pt}\begin{tabular}{@{}llllll@{}}
     \toprule
     Sphere $S$ & Base summand $Q$ & Torsion attachment & $\pi_1(X)$ & Homology torsion & $\chi(S)$ \\
     \midrule
-    $\Sigma C_4$ ($6$ pts) & $32$-pt core (torsion-free $\pi_1$) & none & $\Gamma * \Gamma$ (torsion-free, nonabelian) & torsion-free & $2$ \\
+    $\Sigma C_4$ ($6$ pts) & $32$-pt core (torsion-free $\pi_1$) & none & $\Gamma * \Gamma$ (torsion-free) & torsion-free & $2$ \\
     $\Sigma C_4$ ($6$ pts) & $32$-pt core (torsion-free $\pi_1$) & $15$-pt Moore space & $\Gamma * \Gamma$ (with torsion) & torsion & $2$ \\
-    $\Sigma C_4$ ($6$ pts) & $45$-pt core (torsion-free $\pi_1$) & none & $\Gamma * \Gamma$ (torsion-free, nonabelian) & torsion-free & $2$ \\
+    $\Sigma C_4$ ($6$ pts) & $45$-pt core (torsion-free $\pi_1$) & none & $\Gamma * \Gamma$ (torsion-free) & torsion-free & $2$ \\
     $\Sigma C_4$ ($6$ pts) & $45$-pt core (torsion-free $\pi_1$) & $15$-pt Moore space & $\Gamma * \Gamma$ (with torsion) & torsion & $2$ \\
-    $\Sigma^2 C_4$ ($8$ pts) & $32$-pt core (torsion-free $\pi_1$) & none & $\Gamma * \Gamma$ (torsion-free, nonabelian) & torsion-free & $0$ \\
-    $\Sigma^2 C_4$ ($8$ pts) & $45$-pt core (torsion-free $\pi_1$) & none & $\Gamma * \Gamma$ (torsion-free, nonabelian) & torsion-free & $0$ \\
+    $\Sigma^2 C_4$ ($8$ pts) & $32$-pt core (torsion-free $\pi_1$) & none & $\Gamma * \Gamma$ (torsion-free) & torsion-free & $0$ \\
+    $\Sigma^2 C_4$ ($8$ pts) & $45$-pt core (torsion-free $\pi_1$) & none & $\Gamma * \Gamma$ (torsion-free) & torsion-free & $0$ \\
     $\Sigma^2 C_4$ ($8$ pts) & $45$-pt core (torsion-free $\pi_1$) & $15$-pt Moore space & $\Gamma * \Gamma$ (with torsion) & torsion & $0$ \\
     \bottomrule
   \end{tabular}

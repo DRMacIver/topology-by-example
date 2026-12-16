@@ -616,14 +616,14 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Space := by
   exact gluing.locallyPathConnectedSpace gluing_H_nonempty gluing_K_nonempty
 
 /-- The Bernstein–Niemytzki corkscrew is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace Space := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space := by
   let _ := pathConnectedSpace
-  exact arcConnectedSpace_of_t2_pathPreconnected
+  exact injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
 /-- The Bernstein–Niemytzki corkscrew is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   let _ := locallyPathConnectedSpace
-  exact locallyArcConnectedSpace_of_t2_locallyPathConnected
+  exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-- The Bernstein–Niemytzki corkscrew is countably metacompact. -/
 theorem countablyMetacompactSpace : CountablyMetacompactSpace Space := by
@@ -675,14 +675,14 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Deleted := by
     gluing_H_nonempty gluing_K_nonempty
 
 /-- The deleted Bernstein–Niemytzki corkscrew is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace Deleted := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Deleted := by
   let _ := pathConnectedSpace
-  exact arcConnectedSpace_of_t2_pathPreconnected
+  exact injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
 /-- The deleted Bernstein–Niemytzki corkscrew is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Deleted := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Deleted := by
   let _ := locallyPathConnectedSpace
-  exact locallyArcConnectedSpace_of_t2_locallyPathConnected
+  exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-- The deleted Bernstein–Niemytzki corkscrew is countably metacompact. -/
 theorem countablyMetacompactSpace : CountablyMetacompactSpace Deleted := by

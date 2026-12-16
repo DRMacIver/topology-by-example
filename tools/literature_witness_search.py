@@ -1,22 +1,10 @@
-"""Test existing counterexamples against one-space literature questions in Lean.
-
-Run with a populated Lean cache:
-  python tools/literature_witness_search.py --reserved work/reserved.txt --out work/literature
-
-Add --controls to replay the source answers, including a constructed group.
-The JSON report distinguishes a proof of the whole proposition (or its negation)
-from a specialization to a witness. A specialization still needs a refutation
-of its conclusion. A CONDITIONAL result names an additional unproved premise on
-the extracted group. Hits are replayed as standalone signed declarations with
-#print axioms. Printed-source fidelity and axiom review remain separate checks.
-"""
+"""Rank possible witnesses by the form of the catalogue statement."""
 import argparse
 from collections import Counter
 from dataclasses import dataclass
 import json
 from pathlib import Path
 import re
-import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 SOL = "TopologyByExample.OpenProblems.Solutions."
@@ -146,101 +134,9 @@ def catalogue_queries(problems, excluded, root):
     return queries, scope
 
 
-def solver(w):
-    terms = " | ".join("exact " + term for term in w.terms)
-    return "first | infer_instance | " + terms
-
-
-def existential_steps(witness, arity):
-    parts = [witness.space] + ["inferInstance"] * arity + ["?_"]
-    return ["refine ⟨" + ", ".join(parts) + "⟩",
-            "repeat' first | (" + solver(witness) + ") | apply And.intro", "done"]
-
-
-def specialize_step(witness, arity):
-    return "have hc := h " + witness.space + (" (by " + solver(witness) + ")") * arity
-
-
-def refutation(witness):
-    return " | ".join("(" + tactic + ")" for tactic in witness.refuters)
-
-
-def probe(item, witness, signature):
-    pid, name = item["id"], item["lean_name"]
-    direction, arity = signature
-    tag = f"{pid} {witness.label}"
-    setup = [witness.setup] if witness.setup else []
-    if direction == "exists":
-        steps = "".join("      " + line + "\n" for line in existential_steps(witness, arity))
-        code = "example : True := by\n  classical\n" + "".join("  " + line + "\n" for line in setup)
-        code += f'  first\n  | have _proof : {name} := by\n{steps}    trace "PROVED {tag}"\n    trivial\n'
-        if witness.extra_premise:
-            code += (f"  | have _conditional : {witness.extra_premise} → {name} := by\n"
-                     f'      intro extra\n      let _ := extra\n{steps}    trace "CONDITIONAL {tag}"\n    trivial\n')
-        return code + "  | trivial\n"
-    # Each supplied argument is checked against the dependent type inferred for
-    # this particular declaration, including its actual instance arguments.
-    checks = refutation(witness)
-    body = "".join("    " + line + "\n" for line in [*setup, specialize_step(witness, arity)])
-    return (f"example (h : {name}) : True := by\n  classical\n  first\n  |\n" + body +
-            f'    first\n    | have _refuted : False := by first | {checks}\n'
-            f'      trace "REFUTED {tag}"\n      trivial\n'
-            f'    | trace "SPECIALIZED {tag}"\n      trivial\n  | trivial\n')
-
-
-def certificate(item, witness, signature):
-    """Replay a hit as a declaration of the exact signed catalogue proposition."""
-    direction, arity = signature
-    name = f"checked{item['id'][-4:]}{witness.label.replace('-', '')}"
-    goal = item["lean_name"]
-    steps = [witness.setup] if witness.setup else []
-    if direction == "exists":
-        steps.extend(existential_steps(witness, arity))
-    else:
-        goal = "¬ " + goal
-        steps.insert(0, "intro h")
-        steps.extend([specialize_step(witness, arity), "first | " + refutation(witness)])
-    return f"theorem {name} : {goal} := by\n  classical\n" + "".join(
-        f"  {step}\n" for step in steps) + f"#print axioms {name}\n"
-
-
-def check_file(path):
-    run = subprocess.run(["lake", "env", "lean", str(path.resolve())], cwd=ROOT / "lean",
-                         text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    path.with_suffix(".log").write_text(run.stdout)
-    if run.returncode or "sorryAx" in run.stdout or "declaration uses 'sorry'" in run.stdout:
-        raise RuntimeError(f"Lean failed; see {path.with_suffix('.log')}")
-    return run.stdout
-
-
-def run_batch(domain, queries, out):
-    imports = {item["lean_module"] for item, _, _ in queries}
-    imports.update(SOL + w.module for _, w, _ in queries)
-    code = "".join(f"import {mod}\n" for mod in sorted(imports))
-    code += "open TopologyByExample TopologyByExample.OpenProblems TopologyByExample.OpenProblems.Solutions\n"
-    code += "set_option linter.unusedVariables false\n"
-    code += "set_option linter.unreachableTactic false\nset_option linter.unusedTactic false\n"
-    path = out / f"{domain}.lean"
-    path.write_text(code + "\n".join(probe(*q) for q in queries))
-    output = check_file(path)
-    outcomes = [{"status": s, "id": i, "witness": w} for s, i, w in re.findall(
-        r"^(PROVED|REFUTED|SPECIALIZED|CONDITIONAL) (TBE-OP-\d+) ([\w-]+)$", output, re.M)]
-    hits = {(r["id"], r["witness"]) for r in outcomes if r["status"] in ("PROVED", "REFUTED")}
-    if hits:
-        replay = out / f"{domain}_certificates.lean"
-        replay.write_text(code + "\n".join(certificate(item, w, sig) for item, w, sig in queries
-                                          if (item["id"], w.label) in hits))
-        check_file(replay)
-    for row in outcomes:
-        if row["status"] == "CONDITIONAL":
-            row["additional_premise"] = next(w.extra_premise for w in WITNESSES if w.label == row["witness"])
-    return outcomes
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reserved", type=Path, help="one pending problem ID per line")
-    parser.add_argument("--controls", action="store_true", help="also verify the source answers")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--domain", action="append", choices=list(DOMAINS.values()),
                         help="only check this domain (repeatable)")
@@ -255,25 +151,13 @@ def main():
     if args.reserved:
         excluded.update(args.reserved.read_text().splitlines())
     records = [r for r in records if DOMAINS.get(r["domain"]) in domains]
-    if args.controls:
-        controls, _ = catalogue_queries([r for r in records if r["id"] in CONTROLS], set(), ROOT)
-        results = run_batch("controls", controls, args.out)
-        signed = {(p["id"], w.label): "PROVED" if shape[0] == "exists" else "REFUTED"
-                  for p, w, shape in controls}
-        found = {(r["id"], r["witness"]) for r in results
-                 if r["status"] == signed[r["id"], r["witness"]]}
-        expected = {(i, w) for i, w in CONTROLS.items() if any(r["id"] == i for r in records)}
-        if missing := expected - found:
-            raise RuntimeError(f"Failed calibration: {sorted(missing)}")
-        print(f"Replayed {len(expected)} known answers", flush=True)
     queries, scope = catalogue_queries(records, excluded, ROOT)
     report = {}
     for domain in domains:
         batch = [q for q in queries if q[1].domain == domain][:args.limit]
-        outcomes = run_batch(domain, batch, args.out) if batch else []
         counts = {k: n for (d, k), n in scope.items() if d == domain}
-        counts.update(attempted=len(batch), **Counter(row["status"] for row in outcomes))
-        report[domain] = {"counts": counts, "outcomes": outcomes,
+        counts.update(candidates=len(batch))
+        report[domain] = {"counts": counts, "checked": False,
                           "attempts": [(p["id"], w.label, *s) for p, w, s in batch]}
         print(domain, counts, flush=True)
     (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")

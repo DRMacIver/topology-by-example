@@ -27,63 +27,31 @@ open scoped OnePoint
 
 namespace TopologyByExample.EmbeddedArcs
 
-/-- Each pair of distinct points can be joined by a copy of the unit interval. -/
-class Connected (X : Type*) [TopologicalSpace X] : Prop where
-  /-- The path is a homeomorphism onto its range. -/
-  arc : ∀ x y : X, x ≠ y → ∃ p : Path x y, IsEmbedding p
-
-/-- There is a basis of open sets connected by embedded arcs. -/
-class Local (X : Type*) [TopologicalSpace X] : Prop where
-  /-- An open neighbourhood with the required property inside any given one. -/
-  out : ∀ x : X, ∀ U : Set X, IsOpen U → x ∈ U →
-    ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ Connected V
-
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem transport (e : X ≃ₜ Y) (h : Connected X) : Connected Y := by
-  refine ⟨fun x y hxy ↦ ?_⟩
-  obtain ⟨p, hp⟩ := h.arc (e.symm x) (e.symm y) (e.symm.injective.ne hxy)
-  simpa using (show ∃ q : Path (e (e.symm x)) (e (e.symm y)), IsEmbedding q from
-    ⟨p.map e.continuous, e.isEmbedding.comp hp⟩)
-
 /-- Connectedness by embedded arcs is invariant under a homeomorphism. -/
-theorem connected_iff (e : X ≃ₜ Y) : Connected X ↔ Connected Y :=
-  ⟨transport e, transport e.symm⟩
-
-private theorem local_transport (e : X ≃ₜ Y) (h : Local X) : Local Y := by
-  refine ⟨fun y U hu hy ↦ ?_⟩
-  obtain ⟨V, hv, hx, hs, hc⟩ :=
-    h.out (e.symm y) _ (hu.preimage e.continuous) (by simpa using hy)
-  exact ⟨e '' V, e.isOpenMap _ hv, ⟨_, hx, e.apply_symm_apply y⟩, image_subset_iff.mpr hs,
-    transport (e.image V) hc⟩
+theorem connected_iff (e : X ≃ₜ Y) : ArcConnectedSpace X ↔ ArcConnectedSpace Y :=
+  Homeomorph.arcConnectedSpace_iff e
 
 /-- The local property is invariant under a homeomorphism. -/
-theorem local_iff (e : X ≃ₜ Y) : Local X ↔ Local Y :=
-  ⟨local_transport e, local_transport e.symm⟩
+theorem local_iff (e : X ≃ₜ Y) : LocallyArcConnectedSpace X ↔ LocallyArcConnectedSpace Y :=
+  Homeomorph.locallyArcConnectedSpace_iff e
 
 /-- An embedded path is injective. -/
-theorem arc [Connected X] : ArcConnectedSpace X := by
-  refine ⟨fun x y hxy ↦ ?_⟩
-  obtain ⟨p, hp⟩ := Connected.arc x y hxy
-  exact ⟨p, hp.injective⟩
+theorem arc [ArcConnectedSpace X] : InjectivelyPathConnectedSpace X := inferInstance
 
 /-- A compact domain and a Hausdorff target make injective paths embeddings. -/
-theorem of_arc [ArcConnectedSpace X] [T2Space X] : Connected X := by
-  refine ⟨fun x y hxy ↦ ?_⟩
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y hxy
-  exact ⟨p, (p.continuous.isClosedEmbedding hp).isEmbedding⟩
+theorem of_arc [InjectivelyPathConnectedSpace X] [T2Space X] : ArcConnectedSpace X :=
+  .of_injectivelyPathConnectedSpace
 
 /-- The same open neighbourhoods work with injective paths. -/
-theorem local_arc [Local X] : LocallyArcConnectedSpace X := by
-  refine ⟨fun x U hu hx ↦ ?_⟩
-  obtain ⟨V, hv, hxv, hs, hc⟩ := Local.out x U hu hx
-  exact ⟨V, hv, hxv, hs, arc⟩
+theorem local_arc [LocallyArcConnectedSpace X] : LocallyInjectivelyPathConnectedSpace X :=
+  inferInstance
 
 /-- Hausdorff subspaces also turn injective paths into embeddings. -/
-theorem of_local_arc [LocallyArcConnectedSpace X] [T2Space X] : Local X := by
-  refine ⟨fun x U hu hx ↦ ?_⟩
-  obtain ⟨V, hv, hxv, hs, hc⟩ := LocallyArcConnectedSpace.exists_open x U hu hx
-  exact ⟨V, hv, hxv, hs, of_arc⟩
+theorem of_local_arc [LocallyInjectivelyPathConnectedSpace X] [T2Space X] :
+    LocallyArcConnectedSpace X :=
+  .of_locallyInjectivelyPathConnectedSpace
 
 /-- Open sets around the endpoints of an embedding can meet only off its image. -/
 theorem endpoint_opens {f : unitInterval → X} (hf : IsEmbedding f) :
@@ -96,18 +64,18 @@ theorem endpoint_opens {f : unitInterval → X} (hf : IsEmbedding f) :
   exact ⟨U, V, hU, hV, h0, h1, fun t h ↦ disjoint_left.mp hd (show t ∈ f ⁻¹' U from h)⟩
 
 /-- The two endpoints are separated in the subspace topology on an embedded arc. -/
-theorem t1 [Connected X] : T1Space X := by
+theorem t1 [ArcConnectedSpace X] : T1Space X := by
   apply t1Space_iff_exists_open.mpr
   intro x y hxy
-  obtain ⟨p, hp⟩ := Connected.arc x y hxy
+  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_arc x y hxy
   obtain ⟨U, V, hu, -, hx, hy, hd⟩ := endpoint_opens hp
   exact ⟨U, hu, p.source ▸ hx, p.target ▸ (fun h ↦ hd 1 h hy : p 1 ∉ U)⟩
 
 /-- The local property also separates distinct points. -/
-theorem local_t1 [Local X] : T1Space X := by
+theorem local_t1 [LocallyArcConnectedSpace X] : T1Space X := by
   apply t1Space_iff_exists_open.mpr
   intro x y hxy
-  obtain ⟨V, hv, hx, -, hc⟩ := Local.out x _ isOpen_univ (mem_univ _)
+  obtain ⟨V, hv, hx, -, hc⟩ := LocallyArcConnectedSpace.exists_open x _ isOpen_univ (mem_univ _)
   by_cases hy : y ∈ V
   · have : T1Space V := t1
     obtain ⟨W, hw, ha, hb⟩ := t1Space_iff_exists_open.mp this
@@ -134,24 +102,24 @@ theorem no_cofinite_embedding {f : unitInterval → _root_.CofiniteTopology Z} :
   exact fun t _ ↦ or_iff_not_imp_left.mpr fun ht ↦ hd t (not_not.mp ht)
 
 /-- An infinite cofinite space admits no embedded arc between distinct points. -/
-theorem cofinite [Infinite Z] : ¬Connected (_root_.CofiniteTopology Z) := by
+theorem cofinite [Infinite Z] : ¬ArcConnectedSpace (_root_.CofiniteTopology Z) := by
   intro h
   obtain ⟨x, y, hxy⟩ := exists_pair_ne Z
-  obtain ⟨_, hp⟩ := h.arc _ _ (_root_.CofiniteTopology.of.injective.ne hxy)
+  obtain ⟨_, hp⟩ := h.exists_arc _ _ (_root_.CofiniteTopology.of.injective.ne hxy)
   exact no_cofinite_embedding hp
 
 /-- Nonempty opens of an infinite cofinite space still contain two distinct points. -/
-theorem cofinite_local [Infinite Z] : ¬Local (_root_.CofiniteTopology Z) := by
+theorem cofinite_local [Infinite Z] : ¬LocallyArcConnectedSpace (_root_.CofiniteTopology Z) := by
   intro h
   let e := _root_.CofiniteTopology.of (X := Z)
   have : Infinite (_root_.CofiniteTopology Z) := Infinite.of_injective e e.injective
   obtain ⟨x⟩ := (inferInstance : Nonempty (_root_.CofiniteTopology Z))
-  obtain ⟨V, hv, hx, -, hc⟩ := h.out x _ isOpen_univ (mem_univ _)
+  obtain ⟨V, hv, hx, -, hc⟩ := h.exists_open x _ isOpen_univ (mem_univ _)
   have hi : V.Infinite := fun hf ↦ infinite_univ (by
     simpa using hf.union (_root_.CofiniteTopology.isOpen_iff.mp hv ⟨_, hx⟩))
   have := infinite_coe_iff.mpr hi
   obtain ⟨y, z, hyz⟩ := exists_pair_ne V
-  obtain ⟨_, hp⟩ := hc.arc y z hyz
+  obtain ⟨_, hp⟩ := hc.exists_arc y z hyz
   exact no_cofinite_embedding (IsEmbedding.subtypeVal.comp hp)
 
 end Cofinite
@@ -161,10 +129,11 @@ section CompactComplement
 open CompactComplement
 
 /-- Ordinary simple paths into the line are still closed embeddings in this topology. -/
-theorem compactComplement : Connected CompactComplement := by
-  have : ArcConnectedSpace ℝ := arcConnectedSpace_of_real_vector_space
+theorem compactComplement : ArcConnectedSpace CompactComplement := by
+  have : InjectivelyPathConnectedSpace ℝ := injectivelyPathConnectedSpace_of_real_vector_space
   refine ⟨fun x y hxy ↦ ?_⟩
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path _ _ (toReal.injective.ne hxy)
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path _ _
+      (toReal.injective.ne hxy)
   have hi : Function.Injective ofReal := toReal.symm.injective
   refine ⟨p.map continuous_ofReal, IsClosedEmbedding.isEmbedding ?_⟩
   apply IsClosedEmbedding.isClosedEmbedding_iff_continuous_injective_isClosedMap.mpr
@@ -200,9 +169,9 @@ theorem continuous_toReal {f : unitInterval → CompactComplement} (hf : IsEmbed
 
 /-- Every nonempty open set contains points of both signs. In an open set missing
 zero they cannot be joined by an embedded arc. -/
-theorem compactComplement_local : ¬Local CompactComplement := by
+theorem compactComplement_local : ¬LocallyArcConnectedSpace CompactComplement := by
   intro h
-  obtain ⟨V, hv, hx, hs, hc⟩ := h.out (ofReal 1) _
+  obtain ⟨V, hv, hx, hs, hc⟩ := h.exists_open (ofReal 1) _
     (isOpen_compl_singleton (x := ofReal 0))
     (show ofReal 1 ≠ ofReal 0 from toReal.symm.injective.ne one_ne_zero)
   have hk := isCompact_compl_of_isOpen hv ⟨_, hx⟩
@@ -215,7 +184,7 @@ theorem compactComplement_local : ¬Local CompactComplement := by
   have hxy : x ≠ y := fun he ↦ by
     have ht : min a 0 - 1 = 1 := congrArg (fun z : V ↦ toReal z.val) he
     linarith [min_le_right a 0]
-  obtain ⟨p, hp⟩ := hc.arc x y hxy
+  obtain ⟨p, hp⟩ := hc.exists_arc x y hxy
   have hg := continuous_toReal (IsEmbedding.subtypeVal.comp hp)
   obtain ⟨t, ht⟩ := intermediate_value_univ 0 1 hg (show (0 : ℝ) ∈
       Icc (toReal (p 0).val) (toReal (p 1).val) by
@@ -286,9 +255,10 @@ private theorem lift_punctured {f : unitInterval → Circle} (hf : Continuous f)
 
 /-- An embedded arc between the origins would project onto the circle and hence
 fill the whole space. Its endpoints could not then have disjoint relative neighbourhoods. -/
-theorem circle : ¬Connected CircleTwoOrigins := by
+theorem circle : ¬ArcConnectedSpace CircleTwoOrigins := by
   intro h
-  obtain ⟨p, hp⟩ := h.arc (origin false) (origin true) (origin_injective.ne Bool.false_ne_true)
+  obtain ⟨p, hp⟩ :=
+    h.exists_arc (origin false) (origin true) (origin_injective.ne Bool.false_ne_true)
   obtain ⟨U, V, hu, hv, h0, h1, hd⟩ := endpoint_opens hp
   have h0' := p.source ▸ h0
   have h1' := p.target ▸ h1

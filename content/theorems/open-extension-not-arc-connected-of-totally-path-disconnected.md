@@ -6,8 +6,8 @@ clauses:
   - [~arg1.totally-path-disconnected, ~result.arc-connected]
 conditions: [arg1.nonempty]
 status: lean
-lean: TopologyByExample.OpenExtension.not_arcConnectedSpace_of_totallyPathDisconnectedSpace
-lean_proof: "fun _ ↦ TopologyByExample.OpenExtension.not_arcConnectedSpace_of_totallyPathDisconnectedSpace"
+lean: TopologyByExample.OpenExtension.not_injectivelyPathConnectedSpace_of_totallyPathDisconnectedSpace
+lean_proof: "fun _ ↦ TopologyByExample.OpenExtension.not_injectivelyPathConnectedSpace_of_totallyPathDisconnectedSpace"
 ---
 ## Statement
 

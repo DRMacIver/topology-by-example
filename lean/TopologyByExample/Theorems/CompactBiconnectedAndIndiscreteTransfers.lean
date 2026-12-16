@@ -417,10 +417,10 @@ theorem perfectlyNormalSpace_prod_iff_of_indiscreteTopology_left
 
 /-- If `X` is locally path connected and `Y` is indiscrete of cardinality at least continuum, then
 `X × Y` is locally arc connected. -/
-theorem locallyArcConnectedSpace_prod_indiscrete_of_not_small
+theorem locallyInjectivelyPathConnectedSpace_prod_indiscrete_of_not_small
     [LocallyPathConnectedSpace X] [IndiscreteTopology Y]
     (hY : ¬CardinalityLessThanContinuum Y) :
-    LocallyArcConnectedSpace (X × Y) := by
+    LocallyInjectivelyPathConnectedSpace (X × Y) := by
   refine ⟨fun ⟨x, y⟩ W hWo hxyW ↦ ?_⟩
   obtain ⟨U, hUo, rfl⟩ := isOpen_prod_iff_of_indiscreteTopology.1 hWo
   let C : Set X := pathComponentIn U x
@@ -460,7 +460,8 @@ theorem locallyArcConnectedSpace_prod_indiscrete_of_not_small
              source' := Subtype.ext γ.source
              target' := Subtype.ext γ.target }⟩
   refine ⟨C ×ˢ univ, hCo.prod isOpen_univ, ⟨hxC, trivial⟩, prod_mono hCU Subset.rfl, ?_⟩
-  have hAC : ArcConnectedSpace (C × Y) := arcConnectedSpace_prod_indiscrete_of_not_small hY
+  have hAC : InjectivelyPathConnectedSpace (C × Y)
+      := injectivelyPathConnectedSpace_prod_indiscrete_of_not_small hY
   let e : C × Y ≃ₜ (C ×ˢ (univ : Set Y)) :=
     { toFun := fun p ↦ ⟨(p.1.val, p.2), p.1.property, trivial⟩
       invFun := fun q ↦ (⟨q.val.1, q.property.1⟩, q.val.2)
@@ -468,16 +469,16 @@ theorem locallyArcConnectedSpace_prod_indiscrete_of_not_small
       right_inv := fun _ ↦ rfl
       continuous_toFun := by fun_prop
       continuous_invFun := by fun_prop }
-  exact (Homeomorph.arcConnectedSpace_iff e).1 hAC
+  exact (Homeomorph.injectivelyPathConnectedSpace_iff e).1 hAC
 
 /-- If `X` is indiscrete of cardinality at least continuum and `Y` is locally path connected, then
 `X × Y` is locally arc connected. -/
-theorem locallyArcConnectedSpace_indiscrete_prod_of_not_small
+theorem locallyInjectivelyPathConnectedSpace_indiscrete_prod_of_not_small
     [IndiscreteTopology X] (hX : ¬CardinalityLessThanContinuum X)
     [LocallyPathConnectedSpace Y] :
-    LocallyArcConnectedSpace (X × Y) :=
-  (Homeomorph.locallyArcConnectedSpace_iff (Homeomorph.prodComm X Y)).2
-    (locallyArcConnectedSpace_prod_indiscrete_of_not_small hX)
+    LocallyInjectivelyPathConnectedSpace (X × Y) :=
+  (Homeomorph.locallyInjectivelyPathConnectedSpace_iff (Homeomorph.prodComm X Y)).2
+    (locallyInjectivelyPathConnectedSpace_prod_indiscrete_of_not_small hX)
 
 end ProductIndiscreteLeft
 

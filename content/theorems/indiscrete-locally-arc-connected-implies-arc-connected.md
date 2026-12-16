@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [indiscrete, locally-arc-connected]
 conclusion: arc-connected
 status: lean
-lean: TopologyByExample.arcConnectedSpace_of_indiscrete_of_locallyArcConnectedSpace
+lean: TopologyByExample.injectivelyPathConnectedSpace_of_indiscrete_of_locallyInjectivelyPathConnectedSpace
 ---
 ## Statement
 

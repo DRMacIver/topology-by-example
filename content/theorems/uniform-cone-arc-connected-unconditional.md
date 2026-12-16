@@ -5,7 +5,7 @@ operator: uniform-cone
 clauses:
   - [result.arc-connected]
 status: lean
-lean: TopologyByExample.UniformCone.arcConnectedSpace_any
+lean: TopologyByExample.UniformCone.injectivelyPathConnectedSpace_any
 ---
 ## Statement
 

@@ -928,14 +928,16 @@ private theorem copy_injective_of_clean {i : CircleDoubledSequence ⊕ ℝ}
 /-- `HewittStarDoubledCircle` is arc connected: every non-anchor point joins to `anchorPt` by an
 injective corkscrew arc, and any two distinct non-anchor points choose clean copies meeting only at
 `anchorPt`. -/
-theorem arcConnectedSpace : ArcConnectedSpace HewittStarDoubledCircle := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittStarDoubledCircle := by
   refine ⟨fun x y hxy ↦ ?_⟩
   have hneg_pos : (DoubleJones.Space.neg : BernsteinNiemytzkiCorkscrew.Space) ≠ .pos :=
     fun h ↦ by cases h
   obtain ⟨pUp, hpUp⟩ :=
-    BernsteinNiemytzkiCorkscrew.arcConnectedSpace.exists_injective_path .neg .pos hneg_pos
+    BernsteinNiemytzkiCorkscrew.injectivelyPathConnectedSpace.exists_injective_path .neg .pos
+        hneg_pos
   obtain ⟨pDown, hpDown⟩ :=
-    BernsteinNiemytzkiCorkscrew.arcConnectedSpace.exists_injective_path .pos .neg hneg_pos.symm
+    BernsteinNiemytzkiCorkscrew.injectivelyPathConnectedSpace.exists_injective_path .pos .neg
+        hneg_pos.symm
   by_cases hx : x = anchorPt
   · subst hx
     have hyne : y.toRaw ≠ .base anchorBase := fun h ↦ hxy (Condensed.ext h.symm)
@@ -1327,7 +1329,8 @@ private theorem exists_real_btwn_not_seqIm {u v : ℝ} (huv : u < v) :
   exact ⟨s, hsI, fun n hEq ↦ hsNot ⟨n, hEq.symm⟩⟩
 
 /-- `HewittStarDoubledCircle` is not locally arc connected at `base (pt 1)`. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace HewittStarDoubledCircle := by
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    HewittStarDoubledCircle := by
   intro hLAC
   have h1U₀ : pt 1 ∈ rightSemi := by simp [rightSemi, proj]
   let W₀ : Set HewittStarDoubledCircle := starTailGrow rightSemi

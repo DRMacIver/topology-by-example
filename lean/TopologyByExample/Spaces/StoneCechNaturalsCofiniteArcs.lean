@@ -597,7 +597,7 @@ private theorem halfEdgePath_injective {x : Ultrafilter ℕ} {e : Edge} (hxe : x
     exact Subtype.ext (mul_left_cancel₀ s.prop.1.ne' hv)
 
 private theorem arcConnectedSpace_cofinite_edge {e : Edge} {U : Set Space} (hU : U ⊆ edgeSet e)
-    (hfin : (edgeSet e \ U).Finite) : ArcConnectedSpace U := by
+    (hfin : (edgeSet e \ U).Finite) : InjectivelyPathConnectedSpace U := by
   refine ⟨fun p q hpq ↦ ?_⟩
   obtain ⟨sp, hsp⟩ := mem_edgeSet_iff.1 (hU p.prop)
   obtain ⟨sq, hsq⟩ := mem_edgeSet_iff.1 (hU q.prop)
@@ -782,9 +782,9 @@ private theorem exists_injective_path_in_basicOpen {V : Set (Ultrafilter ℕ)}
       have hsub : edgeSet e₁ ⊆ basicOpen V := by
         obtain ⟨x, hx, hxe⟩ := hp
         exact edgeSet_subset_basicOpen hx hxe
-      have : ArcConnectedSpace (edgeSet e₁) :=
+      have : InjectivelyPathConnectedSpace (edgeSet e₁) :=
         arcConnectedSpace_cofinite_edge Subset.rfl (by simp)
-      obtain ⟨γ, hγinj⟩ := ArcConnectedSpace.exists_injective_path
+      obtain ⟨γ, hγinj⟩ := InjectivelyPathConnectedSpace.exists_injective_path
         (⟨Space.arc e₁ s₁, ⟨s₁, rfl⟩⟩ : edgeSet e₁)
         (⟨Space.arc e₁ s₂, ⟨s₂, rfl⟩⟩ : edgeSet e₁)
         (fun h ↦ hpq (congrArg Subtype.val h))
@@ -855,7 +855,7 @@ private theorem exists_injective_path_in_basicOpen {V : Set (Ultrafilter ℕ)}
                   exact he₂_ne (Space.arc.inj hmeet).1
 
 private theorem arcConnectedSpace_basicOpen (V : Set (Ultrafilter ℕ)) :
-    ArcConnectedSpace (basicOpen V) := by
+    InjectivelyPathConnectedSpace (basicOpen V) := by
   refine ⟨fun p q hpq ↦ ?_⟩
   obtain ⟨γ, hγinj, hγin⟩ := exists_injective_path_in_basicOpen p.prop q.prop
     (fun h ↦ hpq (Subtype.ext h))
@@ -866,7 +866,7 @@ private theorem arcConnectedSpace_basicOpen (V : Set (Ultrafilter ℕ)) :
       target' := Subtype.ext γ.target }
   exact ⟨γ', fun s t h ↦ hγinj (congrArg Subtype.val h)⟩
 
-instance arcConnectedSpace : ArcConnectedSpace Space := by
+instance arcConnectedSpace : InjectivelyPathConnectedSpace Space := by
   refine ⟨fun p q hpq ↦ ?_⟩
   have hp : p ∈ basicOpen univ := by rw [basicOpen_univ]; trivial
   have hq : q ∈ basicOpen univ := by rw [basicOpen_univ]; trivial
@@ -878,7 +878,7 @@ instance connectedSpace : ConnectedSpace Space := by
   have : PathConnectedSpace Space := PathPreconnectedSpace.pathConnectedSpace
   exact inferInstance
 
-instance locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
+instance locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   refine ⟨fun z U hU hzU ↦ ?_⟩
   rcases z with x | ⟨e, s⟩
   · have hx : x ∈ Space.base ⁻¹' U := hzU

@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OmegaOneTailOpenNatHewittStar.not_locallyArcConnectedSpace
+lean: TopologyByExample.OmegaOneTailOpenNatHewittStar.not_locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

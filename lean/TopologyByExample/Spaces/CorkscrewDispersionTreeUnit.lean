@@ -91,8 +91,9 @@ theorem not_pathPreconnectedSpace : ¬PathPreconnectedSpace CorkscrewDispersionT
   CorkscrewDispersionTree.not_pathPreconnectedSpace
 
 /-- `CorkscrewDispersionTreeUnit` is not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace CorkscrewDispersionTreeUnit :=
-  CorkscrewDispersionTree.not_arcConnectedSpace
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    CorkscrewDispersionTreeUnit :=
+  CorkscrewDispersionTree.not_injectivelyPathConnectedSpace
 
 /-- `CorkscrewDispersionTreeUnit` is not locally connected. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace CorkscrewDispersionTreeUnit :=
@@ -103,8 +104,9 @@ theorem not_locallyPathConnectedSpace : ¬LocallyPathConnectedSpace CorkscrewDis
   CorkscrewDispersionTree.not_locallyPathConnectedSpace
 
 /-- `CorkscrewDispersionTreeUnit` is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace CorkscrewDispersionTreeUnit :=
-  CorkscrewDispersionTree.not_locallyArcConnectedSpace
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    CorkscrewDispersionTreeUnit :=
+  CorkscrewDispersionTree.not_locallyInjectivelyPathConnectedSpace
 
 /-- `CorkscrewDispersionTreeUnit` is biconnected. -/
 theorem biconnectedSpace : BiconnectedSpace CorkscrewDispersionTreeUnit :=

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9634
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointDowker.op9634
+points: 10
+notes: >-
+  The interval fan over the marked Balogh space is normal and has the fixed-point property.
+  Its closed base rules out countable metacompactness.
+  The marked Balogh space is totally path disconnected.

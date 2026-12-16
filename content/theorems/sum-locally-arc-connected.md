@@ -5,7 +5,7 @@ operator: sum
 rule: iff-all
 property: locally-arc-connected
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_sum_iff
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_sum_iff
 ---
 ## Statement
 

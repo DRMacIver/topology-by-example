@@ -52,8 +52,8 @@ theorem rigidSpace : RigidSpace X := by
 
 /-- Raising all coordinates to a common lower bound joins any nonzero vector to the top
 of the cube through nonzero vectors. -/
-theorem arcConnectedSpace : ArcConnectedSpace X := by
-  suffices PathConnectedSpace X from arcConnectedSpace_of_t2_pathPreconnected
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace X := by
+  suffices PathConnectedSpace X from injectivelyPathConnectedSpace_of_t2_pathPreconnected
   apply isPathConnected_iff_pathConnectedSpace.mp
   have ht : endpoints.proj (fun _ ↦ 1) ≠ origin := by
     intro h
@@ -76,10 +76,10 @@ theorem arcConnectedSpace : ArcConnectedSpace X := by
   exact le_antisymm ((le_max_left _ _).trans_eq (congrFun hzero i)) (unitInterval.nonneg _)
 
 /-- Local arc connectedness survives the puncture. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace X := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace X := by
   have : LocallyPathConnectedSpace RigidCubeQuotient.Continuum := Continuum.locallyPathConnected
   have : LocallyPathConnectedSpace X := isClosed_singleton.isOpen_compl.locallyPathConnectedSpace
-  exact locallyArcConnectedSpace_of_t2_locallyPathConnected
+  exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-- Removing a point still leaves a copy of the Stone–Čech compactification of the naturals. -/
 theorem containsBetaNat : ContainsBetaNat X := by

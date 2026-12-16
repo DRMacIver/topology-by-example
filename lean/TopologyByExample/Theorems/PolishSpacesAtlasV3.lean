@@ -4958,13 +4958,13 @@ theorem universalDendrite_hasCountableDispersionSet :
     TopologicalSpace.metrizableSpaceMetric UniversalDendriteConstruction.Space
   have _ : LocallyPathConnectedSpace UniversalDendriteConstruction.Space :=
     LocallyConnectedPaths.locallyPathConnectedSpace
-  have _ : ArcConnectedSpace UniversalDendriteConstruction.Space :=
-    UniversalDendriteConstruction.arcConnectedSpace
+  have _ : InjectivelyPathConnectedSpace UniversalDendriteConstruction.Space :=
+    UniversalDendriteConstruction.injectivelyPathConnectedSpace
   refine ⟨UniversalDendriteConstruction.retainedPorts,
     UniversalDendriteConstruction.countable_retainedPorts, ?_⟩
   intro S hSsub hSconn a ha b hb
   by_contra hab
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path a b hab
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path a b hab
   have hpsub : range p ⊆ S :=
     UniversalDendriteConstruction.dendriteSpace.2.2.2.2.arc_subset_of_isPreconnected
       hSconn ha hb p hp

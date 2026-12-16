@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.RealProjectivePlane.locallyArcConnectedSpace
+lean: TopologyByExample.RealProjectivePlane.locallyInjectivelyPathConnectedSpace
 ---
 Let $q : S^2 \to \mathbb{R}P^2$ be the
 [antipodal quotient map](results/sphere-quotient.md) from the unit sphere $S^2$.

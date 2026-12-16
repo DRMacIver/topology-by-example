@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10008
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10008.curated100Frontier10008
+notes: >-
+  Call a subset of ω₁ × ω₁ small when all but countably many of its rows are countable. The grid ω₁
+  × ω₁, an apex whose neighbourhoods are the sets with small complement in the grid, and continuum
+  many isolated points form a P-space of cardinality 𝔠. The apex is in the closure of the grid, but
+  no well-ordered set of grid points converges to it, so the space is not radial. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness, with a simpler proof of
+  non-radiality. An earlier formalization attempt skipped the problem; this retry succeeded.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-6159
+resolution: equivalent
+equivalent_to: TBE-OP-6158
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesDomainEquiv2.op6159_iff_op6158"
+points: 120
+notes: >-
+  ZFC equivalence between TBE-OP-6159 (Baire) and TBE-OP-6158 (non-Baire) for T_D, non-T_1,
+  non-Scott, core-compact, coherent d-spaces. Taking the disjoint sum X ⊕ NatCofinite with ℕ in
+  the cofinite topology destroys the Baire property while preserving TDSpace, ¬T1Space, DSpace,
+  CoreCompactSpace, CoherentSpace, and all remaining profile predicates; conversely, adjoining an
+  isolated dense specialisation top point via TopExt X restores the Baire property while preserving
+  TDSpace, ¬T1Space, DSpace, ¬ScottTopologySpace, CoreCompactSpace, CoherentSpace,
+  ¬WellFilteredSpace, and all remaining predicates.

@@ -161,7 +161,8 @@ private theorem pathPreconnectedSpace_base : PathPreconnectedSpace BaseSpace := 
       · have hne0 : z.toRaw ≠ .base (0 : unitInterval) := fun h ↦ hz0 (Condensed.ext h)
         have hne1 : z.toRaw ≠ .base (1 : unitInterval) := fun h ↦ hza (Condensed.ext h)
         let i := starEnum.symm ⟨z.toRaw, hne0, hne1⟩
-        obtain ⟨p, _⟩ := BernsteinNiemytzkiCorkscrew.arcConnectedSpace.exists_injective_path
+        obtain ⟨p, _⟩ :=
+            BernsteinNiemytzkiCorkscrew.injectivelyPathConnectedSpace.exists_injective_path
           .pos .neg (by intro h; cases h)
         have hpos : copy starAttach i .pos = z := Condensed.ext (by
           change (starEnum i).val = z.toRaw
@@ -757,14 +758,16 @@ private theorem no_injective_path_blownPt_twin
 
 /-- `HewittStarIndiscreteTail` is not arc connected: no injective path joins `of blownPt` to
 `twin`. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace HewittStarIndiscreteTail := by
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace HewittStarIndiscreteTail
+    := by
   intro hAC
   obtain ⟨γ, hγ_inj⟩ := hAC.exists_injective_path (of blownPt) twin (fun h ↦ by cases h)
   exact no_injective_path_blownPt_twin γ hγ_inj
 
 /-- `HewittStarIndiscreteTail` is not locally arc connected at `of blownPt`: every open
 neighbourhood of `of blownPt` also contains `twin`, yet no injective path joins them. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace HewittStarIndiscreteTail := by
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    HewittStarIndiscreteTail := by
   intro hLAC
   obtain ⟨V, hV_open, h0V, _, hV_ac⟩ := hLAC.exists_open (of blownPt) univ
     isOpen_univ (mem_univ _)

@@ -147,19 +147,21 @@ theorem exists_injective_radial_path {x y : WheelWithoutHub}
   have hrx : radius (direction x) r = x := radius_direction x
   have hsy : radius (direction x) s = y := by rw [hdir]; exact radius_direction y
   have hrs : r ≠ s := fun he ↦ hxy (by rw [← hrx, ← hsy, he])
-  let : ArcConnectedSpace (Ioc (0 : ℝ) 1) := arcConnectedSpace_of_convex (convex_Ioc (0 : ℝ) 1)
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path r s hrs
+  let : InjectivelyPathConnectedSpace (Ioc (0 : ℝ) 1) := injectivelyPathConnectedSpace_of_convex
+      (convex_Ioc (0 : ℝ) 1)
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path r s hrs
   let q : Path x y := (p.map (continuous_radius (direction x))).cast hrx.symm hsy.symm
   refine ⟨q, (radius_injective _).comp hp, fun t ↦ ?_⟩
   exact direction_radius _ _
 
 /-- Every pair of distinct wheel points can be joined by an injective path. -/
-instance : ArcConnectedSpace WheelWithoutHub := by
+instance : InjectivelyPathConnectedSpace WheelWithoutHub := by
   refine ⟨fun x y hxy ↦ ?_⟩
   by_cases hdir : direction x = direction y
   · obtain ⟨p, hp, _⟩ := exists_injective_radial_path hdir hxy
     exact ⟨p, hp⟩
-  obtain ⟨c, hc⟩ := ArcConnectedSpace.exists_injective_path (direction x) (direction y) hdir
+  obtain ⟨c, hc⟩ := InjectivelyPathConnectedSpace.exists_injective_path (direction x)
+      (direction y) hdir
   let q : Path (rim (direction x)) (rim (direction y)) := c.map continuous_rim
   have hq : Function.Injective q := rim_injective.comp hc
   have hqrim : ∀ t, ‖val (q t)‖ = 1 := by
@@ -212,14 +214,15 @@ instance : ArcConnectedSpace WheelWithoutHub := by
   exact ⟨k.trans p, injective_path_trans k p hk hp hmeet⟩
 
 /-- Collars over arc-connected parts of the rim are arc connected. -/
-theorem arcConnectedSpace_collar {a : ℝ} (ha : 0 ≤ a) (ha1 : a < 1)
-    {V : Set Circle} [ArcConnectedSpace V] : ArcConnectedSpace (collar a V) := by
+theorem injectivelyPathConnectedSpace_collar {a : ℝ} (ha : 0 ≤ a) (ha1 : a < 1)
+    {V : Set Circle} [InjectivelyPathConnectedSpace V] : InjectivelyPathConnectedSpace (collar a V)
+        := by
   let d : collar a V → V := fun x ↦ ⟨direction x.val, x.property.2⟩
   have hmem : ∀ u ∈ V, rim u ∈ collar a V := by
     intro u hu
     exact ⟨by simpa [rim, radius, val] using ha1, by simpa [direction_rim] using hu⟩
   let e : V → collar a V := fun u ↦ ⟨rim u, hmem u u.property⟩
-  apply arcConnectedSpace_of_section d e
+  apply injectivelyPathConnectedSpace_of_section d e
     ((continuous_rim.comp continuous_subtypeVal).subtype_mk _)
   · intro u
     exact Subtype.ext (direction_rim u)
@@ -248,8 +251,9 @@ theorem arcConnectedSpace_collar {a : ℝ} (ha : 0 ≤ a) (ha1 : a < 1)
       change radius (direction x.val) _ = y.val
       rw [hd]
       exact radius_direction y.val
-    let : ArcConnectedSpace (Ioc a (1 : ℝ)) := arcConnectedSpace_of_convex (convex_Ioc a 1)
-    obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path r s
+    let : InjectivelyPathConnectedSpace (Ioc a (1 : ℝ)) := injectivelyPathConnectedSpace_of_convex
+        (convex_Ioc a 1)
+    obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path r s
       (fun h ↦ hxy (hfr.symm.trans ((congrArg f h).trans hfs)))
     let q : Path x y := (p.map hf).cast hfr.symm hfs.symm
     refine ⟨q, hfi.comp hp, fun t ↦ ?_⟩
@@ -258,39 +262,41 @@ theorem arcConnectedSpace_collar {a : ℝ} (ha : 0 ≤ a) (ha1 : a < 1)
     exact direction_radius _ _
 
 /-- Interior points have arbitrarily small open arc-connected radial neighborhoods. -/
-theorem exists_arcConnected_nhds_interior {z : WheelWithoutHub} (hz : ‖val z‖ < 1)
+theorem exists_injectivelyPathConnected_nhds_interior {z : WheelWithoutHub} (hz : ‖val z‖ < 1)
     {U : Set WheelWithoutHub} (hU : IsOpen U) (hzU : z ∈ U) :
-    ∃ W : Set WheelWithoutHub, IsOpen W ∧ z ∈ W ∧ W ⊆ U ∧ ArcConnectedSpace W := by
+    ∃ W : Set WheelWithoutHub, IsOpen W ∧ z ∈ W ∧ W ⊆ U ∧ InjectivelyPathConnectedSpace W := by
   let r : Ioo (0 : ℝ) 1 := ⟨‖val z‖, z.property.1, hz⟩
   have he : radiusOpen (direction z) r = z := radius_direction z
-  let : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
-  let : LocallyArcConnectedSpace (Ioo (0 : ℝ) 1) := locallyArcConnectedSpace_open isOpen_Ioo
-  obtain ⟨W, hWo, hrW, hWU, hWa⟩ := LocallyArcConnectedSpace.exists_open r
+  let : LocallyInjectivelyPathConnectedSpace ℝ
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
+  let : LocallyInjectivelyPathConnectedSpace (Ioo (0 : ℝ) 1)
+      := locallyInjectivelyPathConnectedSpace_open isOpen_Ioo
+  obtain ⟨W, hWo, hrW, hWU, hWa⟩ := LocallyInjectivelyPathConnectedSpace.exists_open r
     (radiusOpen (direction z) ⁻¹' U) (hU.preimage (continuous_radiusOpen _))
     (by change radiusOpen (direction z) r ∈ U; rw [he]; exact hzU)
-  let : ArcConnectedSpace W := hWa
+  let : InjectivelyPathConnectedSpace W := hWa
   have hinj : Function.Injective (radiusOpen (direction z)) := by
     intro x y h
     exact Subtype.ext (congrArg (fun r : Ioc (0 : ℝ) 1 ↦ (r : ℝ)) (radius_injective _ h))
   exact ⟨radiusOpen (direction z) '' W, isOpenMap_radiusOpen _ W hWo, ⟨r, hrW, he⟩,
-    image_subset_iff.mpr hWU, arcConnectedSpace_image (continuous_radiusOpen _) hinj W⟩
+    image_subset_iff.mpr hWU, injectivelyPathConnectedSpace_image (continuous_radiusOpen _) hinj W⟩
 
 /-- Rim points have arbitrarily small open arc-connected collars. -/
-theorem exists_arcConnected_nhds_rim {z : WheelWithoutHub} (hz : ‖val z‖ = 1)
+theorem exists_injectivelyPathConnected_nhds_rim {z : WheelWithoutHub} (hz : ‖val z‖ = 1)
     {U : Set WheelWithoutHub} (hU : IsOpen U) (hzU : z ∈ U) :
-    ∃ W : Set WheelWithoutHub, IsOpen W ∧ z ∈ W ∧ W ⊆ U ∧ ArcConnectedSpace W := by
+    ∃ W : Set WheelWithoutHub, IsOpen W ∧ z ∈ W ∧ W ⊆ U ∧ InjectivelyPathConnectedSpace W := by
   obtain ⟨O, hO, hzO, hOU⟩ := exists_euclidean_nhds_of_rim hU z hz hzU
   obtain ⟨ε, hε, hεO⟩ := Metric.isOpen_iff.mp hO (val z) hzO
-  obtain ⟨V, hVo, hzV, hVB, hVa⟩ := LocallyArcConnectedSpace.exists_open (direction z)
+  obtain ⟨V, hVo, hzV, hVB, hVa⟩ := LocallyInjectivelyPathConnectedSpace.exists_open (direction z)
     (Metric.ball (direction z) (ε / 2)) Metric.isOpen_ball
     (Metric.mem_ball_self (by positivity))
-  let : ArcConnectedSpace V := hVa
+  let : InjectivelyPathConnectedSpace V := hVa
   let a : ℝ := max 0 (1 - ε / 2)
   have ha : 0 ≤ a := le_max_left _ _
   have ha1 : a < 1 := max_lt_iff.mpr ⟨by norm_num, by linarith⟩
   have haε : 1 - ε / 2 ≤ a := le_max_right _ _
   refine ⟨collar a V, isOpen_collar hVo, ⟨by rw [hz]; exact ha1, hzV⟩,
-    ?_, arcConnectedSpace_collar ha ha1⟩
+    ?_, injectivelyPathConnectedSpace_collar ha ha1⟩
   intro w hw
   apply hOU
   apply hεO
@@ -316,10 +322,10 @@ theorem exists_arcConnected_nhds_rim {z : WheelWithoutHub} (hz : ‖val z‖ = 1
   linarith
 
 /-- Radial intervals and arc-connected collars give local arc connectedness. -/
-instance : LocallyArcConnectedSpace WheelWithoutHub := by
+instance : LocallyInjectivelyPathConnectedSpace WheelWithoutHub := by
   refine ⟨fun z U hU hzU ↦ ?_⟩
   by_cases hz : ‖val z‖ = 1
-  · exact exists_arcConnected_nhds_rim hz hU hzU
-  · exact exists_arcConnected_nhds_interior (lt_of_le_of_ne z.property.2 hz) hU hzU
+  · exact exists_injectivelyPathConnected_nhds_rim hz hU hzU
+  · exact exists_injectivelyPathConnected_nhds_interior (lt_of_le_of_ne z.property.2 hz) hU hzU
 
 end TopologyByExample.WheelWithoutHub

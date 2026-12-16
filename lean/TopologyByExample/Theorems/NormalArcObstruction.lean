@@ -14,7 +14,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 This file proves that every normal, connected, locally arc-connected space is arc connected,
 without assuming any lower separation axiom (`T₀`, `T₁`, `T₂`, or regularity):
 
-* `TopologyByExample.arcConnectedSpace_of_normal_preconnected_locallyArcConnected`:
+* `TopologyByExample.injectivelyPathConnectedSpace_of_normal_preconnected_locally`:
   every normal, connected, locally arc-connected space is arc connected.
 
 This file was written by Gemini (Google's AI model) working under the direction of
@@ -37,13 +37,13 @@ private theorem arcRel_refl (x : X) : ArcRel x x := Or.inl rfl
 
 /-- If the closures of two points meet in a locally arc-connected space, the points are
 arc-related. -/
-private theorem arcRel_of_closure_inter_nonempty [LocallyArcConnectedSpace X] {x y : X}
+private theorem arcRel_of_closure_inter_nonempty [LocallyInjectivelyPathConnectedSpace X] {x y : X}
     (hne : (closure ({x} : Set X) ∩ closure ({y} : Set X)).Nonempty) : ArcRel x y := by
   by_cases hxy : x = y
   · exact Or.inl hxy
   · obtain ⟨z, hzx, hzy⟩ := hne
     obtain ⟨V, hV, hzV, -, hArc⟩ :=
-      LocallyArcConnectedSpace.exists_open z univ isOpen_univ trivial
+      LocallyInjectivelyPathConnectedSpace.exists_open z univ isOpen_univ trivial
     have hxV : x ∈ V := by
       obtain ⟨w, hwV, hwx⟩ := mem_closure_iff.mp hzx V hV hzV
       rwa [mem_singleton_iff.mp hwx] at hwV
@@ -284,7 +284,7 @@ private theorem exists_injective_path_splice [NormalSpace X]
     exact Subtype.ext (by simp; ring)
 
 /-- In a normal locally arc-connected space, `ArcRel` is transitive. -/
-private theorem arcRel_trans [NormalSpace X] [LocallyArcConnectedSpace X] {x w w' : X}
+private theorem arcRel_trans [NormalSpace X] [LocallyInjectivelyPathConnectedSpace X] {x w w' : X}
     (hxw : ArcRel x w) (hww' : ArcRel w w') : ArcRel x w' := by
   by_cases hxw' : x = w'
   · exact Or.inl hxw'
@@ -321,7 +321,7 @@ private theorem arcRel_trans [NormalSpace X] [LocallyArcConnectedSpace X] {x w w
       rw [hf0 hz₀x]
       norm_num
     obtain ⟨V₀, hV₀o, hz₀V₀, hV₀sub, hV₀arc⟩ :=
-      LocallyArcConnectedSpace.exists_open z₀ (f ⁻¹' Iio (1 / 3 : ℝ)) hUx_open hz₀_in
+      LocallyInjectivelyPathConnectedSpace.exists_open z₀ (f ⁻¹' Iio (1 / 3 : ℝ)) hUx_open hz₀_in
     have hxV₀ : x ∈ V₀ := by
       obtain ⟨u, huV₀, hux⟩ := mem_closure_iff.mp hz₀x V₀ hV₀o hz₀V₀
       rwa [mem_singleton_iff.mp hux] at huV₀
@@ -402,7 +402,7 @@ private theorem arcRel_trans [NormalSpace X] [LocallyArcConnectedSpace X] {x w w
         rw [hf1 hz₁w']
         norm_num
       obtain ⟨V₁, hV₁o, hz₁V₁, hV₁sub, hV₁arc⟩ :=
-        LocallyArcConnectedSpace.exists_open z₁ (f ⁻¹' Ioi (2 / 3 : ℝ)) hUw'_open hz₁_in
+        LocallyInjectivelyPathConnectedSpace.exists_open z₁ (f ⁻¹' Ioi (2 / 3 : ℝ)) hUw'_open hz₁_in
       have hw'V₁ : w' ∈ V₁ := by
         obtain ⟨u, huV₁, huw'⟩ := mem_closure_iff.mp hz₁w' V₁ hV₁o hz₁V₁
         rwa [mem_singleton_iff.mp huw'] at huV₁
@@ -464,16 +464,16 @@ private theorem arcRel_trans [NormalSpace X] [LocallyArcConnectedSpace X] {x w w
       exact Or.inr (exists_injective_path_splice α hα β hβ hstart₀ hend₀)
 
 /-- Every normal, connected, locally arc-connected space is arc connected. -/
-theorem arcConnectedSpace_of_normal_preconnected_locallyArcConnected
-    [NormalSpace X] [PreconnectedSpace X] [LocallyArcConnectedSpace X] :
-    ArcConnectedSpace X := by
+theorem injectivelyPathConnectedSpace_of_normal_preconnected_locally
+    [NormalSpace X] [PreconnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] :
+    InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y hxy ↦ ?_⟩
   let C : Set X := {z : X | ArcRel x z}
   have hC_open : IsOpen C := by
     rw [isOpen_iff_forall_mem_open]
     intro z hz
     obtain ⟨V, hV, hzV, -, hArc⟩ :=
-      LocallyArcConnectedSpace.exists_open z univ isOpen_univ trivial
+      LocallyInjectivelyPathConnectedSpace.exists_open z univ isOpen_univ trivial
     refine ⟨V, fun w hw ↦ ?_, hV, hzV⟩
     by_cases hzw : z = w
     · exact hzw ▸ hz
@@ -484,7 +484,7 @@ theorem arcConnectedSpace_of_normal_preconnected_locallyArcConnected
     rw [isOpen_iff_forall_mem_open]
     intro z hz
     obtain ⟨V, hV, hzV, -, hArc⟩ :=
-      LocallyArcConnectedSpace.exists_open z univ isOpen_univ trivial
+      LocallyInjectivelyPathConnectedSpace.exists_open z univ isOpen_univ trivial
     refine ⟨V, fun w hw hxw ↦ hz ?_, hV, hzV⟩
     by_cases hzw : z = w
     · exact hzw ▸ hxw

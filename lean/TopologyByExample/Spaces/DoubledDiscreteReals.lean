@@ -38,8 +38,8 @@ theorem not_discreteTopology : ¬ DiscreteTopology Space := by
     (isEmbedding_prodMkRight (WithTopology.toTopology ⊥ (0 : ℝ))).t0Space
 
 /-- The doubled discrete real line is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace : ¬ LocallyArcConnectedSpace Space :=
-  (not_arcConnectedSpace_and_not_locallyArcConnectedSpace_of_countable_ranges
+theorem not_locallyInjectivelyPathConnectedSpace : ¬ LocallyInjectivelyPathConnectedSpace Space :=
+  (not_injectivelyPathConnected_and_not_locally_of_countable_ranges
     countable_path_range not_discreteTopology).2
 
 end TopologyByExample.DoubledDiscreteReals

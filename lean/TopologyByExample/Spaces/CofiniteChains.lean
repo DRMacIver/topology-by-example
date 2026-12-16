@@ -937,7 +937,7 @@ private def realCoord : CofiniteRealChain → ℝ
   | .link _ r => r
 
 /-- `CofiniteRealChain` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace CofiniteRealChain := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CofiniteRealChain := by
   refine ⟨fun x y hxy ↦ ?_⟩
   wlog hle : linkIdx x ≤ linkIdx y generalizing x y
   · obtain ⟨p, hp⟩ := this y x hxy.symm (le_of_not_ge hle)
@@ -1094,9 +1094,10 @@ theorem arcConnectedSpace : ArcConnectedSpace CofiniteRealChain := by
 
 /-- Every open neighbourhood of `glue n` in `CofiniteRealChain` contains an open arc-connected
 neighbourhood. -/
-private theorem exists_open_arcConnected_glue (n : ℤ) (U : Set CofiniteRealChain)
+private theorem exists_open_injectivelyPathConnected_glue (n : ℤ) (U : Set CofiniteRealChain)
     (hUo : IsOpen U) (hxU : glue n ∈ U) :
-    ∃ V : Set CofiniteRealChain, IsOpen V ∧ glue n ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+    ∃ V : Set CofiniteRealChain, IsOpen V ∧ glue n ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V
+        := by
   let F₁ : Set ℝ := {r | link (n - 1) r ∉ U}
   let F₂ : Set ℝ := {r | link n r ∉ U}
   have hF₁ : F₁.Finite := (hUo.1 n hxU).1
@@ -1265,10 +1266,11 @@ private theorem exists_open_arcConnected_glue (n : ℤ) (U : Set CofiniteRealCha
     · obtain ⟨p, hp, -⟩ := hside2 a b hab (Or.inr ha2) (Or.inr hb2); exact ⟨p, hp⟩
 
 /-- `CofiniteRealChain` is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace CofiniteRealChain := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    CofiniteRealChain := by
   refine ⟨fun x U hUo hxU ↦ ?_⟩
   cases x with
-  | glue n => exact exists_open_arcConnected_glue n U hUo hxU
+  | glue n => exact exists_open_injectivelyPathConnected_glue n U hUo hxU
   | link n r₀ =>
     let F : Set ℝ := {r | link n r ∉ U}
     have hF : F.Finite := hUo.2 n r₀ hxU

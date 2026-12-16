@@ -5,8 +5,8 @@ operator: indiscrete-loop-blowup
 clauses:
   - [~arg1.has-closed-point, ~result.locally-arc-connected]
 status: lean
-lean: TopologyByExample.IndiscreteLoopBlowUp.not_locallyArcConnectedSpace
-lean_proof: "fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.not_locallyArcConnectedSpace h"
+lean: TopologyByExample.IndiscreteLoopBlowUp.not_locallyInjectivelyPathConnectedSpace
+lean_proof: "fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.not_locallyInjectivelyPathConnectedSpace h"
 ---
 ## Statement
 

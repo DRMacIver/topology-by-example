@@ -50,8 +50,9 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace OpenNatHewittStar :=
   exact HewittStarDoubledCircle.not_t2Space inferInstance
 
 /-- `OpenNatHewittStar` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OpenNatHewittStar := by
-  let _ : ArcConnectedSpace HewittStarDoubledCircle := HewittStarDoubledCircle.arcConnectedSpace
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OpenNatHewittStar := by
+  let _ : InjectivelyPathConnectedSpace HewittStarDoubledCircle
+      := HewittStarDoubledCircle.injectivelyPathConnectedSpace
   exact inferInstance
 
 /-- `OpenNatHewittStar` is locally path connected. -/
@@ -61,9 +62,10 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OpenNatHewittStar 
   exact OpenNatExtension.locallyPathConnectedSpace_iff.2 inferInstance
 
 /-- `OpenNatHewittStar` is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace OpenNatHewittStar :=
-  OpenNatExtension.not_locallyArcConnectedSpace_of_not
-    HewittStarDoubledCircle.not_locallyArcConnectedSpace
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    OpenNatHewittStar :=
+  OpenNatExtension.not_locallyInjectivelyPathConnectedSpace_of_not
+    HewittStarDoubledCircle.not_locallyInjectivelyPathConnectedSpace
 
 /-- `OpenNatHewittStar` is not countably metacompact. -/
 theorem not_countablyMetacompactSpace : ¬CountablyMetacompactSpace OpenNatHewittStar :=

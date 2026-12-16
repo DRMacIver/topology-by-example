@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.HawaiianEarring.locallyArcConnectedSpace
+lean: TopologyByExample.HawaiianEarring.locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

@@ -140,9 +140,9 @@ for a general theorem nothing cites; a result cited elsewhere gets a "Used in" l
 their citations too. A **References** section at the bottom of each page is exactly `record_references` (a value's own
 references sit with its proof). The Lean library `lean/TopologyByExample/**` (except the holding directory `Wip/`) is presented as reading pages under
 `lean/` (one per module: docstrings as prose, each declaration with an anchor, its statement highlighted at build time
-with Pygments and its proof collapsed); every space, theorem, proof, property, construction and slice has a **"See it
-in Lean"** link to its declaration, or, for `instance` or Mathlib-proved results, to its statement in the rendered
-`Generated/ContentCheck.lean`. A built space's construction line, the spaces list and a study's sums and products
+with Pygments and its proof collapsed). Links to original evidence point to its declaration or
+the record's own proof expression on the HTML term pages. A built space's construction line,
+the spaces list and a study's sums and products
 say the construction in words: the operator's `phrase` (`"the product of {arg1} and {arg2}"`; default "the <name> of
 ..."; a product of a space with itself is "the square of X", `build.SQUARE_OPERATORS`), the words before "of" linking to the operator, each argument by its subject form, or, for a member, by its
 `example_name` linked to the member's section (in a formula, without its article: "Discrete space $\mathbb{N}$ ×

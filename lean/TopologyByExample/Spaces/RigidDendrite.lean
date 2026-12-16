@@ -2606,6 +2606,107 @@ theorem not_embeddableInRealLine : ¬EmbeddableInRealLine RigidDendrite := by
     V' hV'c hV'cov
   omega
 
+/-- An injective continuous map from `[0, 1]` into `RigidDendrite` has range with empty interior:
+the dendrite contains no free arc. A nonempty open subset of the range contains a branch point
+`branchPoint k`, and a small open arc around it would split into `k + 3 ≥ 3` nonempty disjoint
+open pieces while being covered by the images of the two half-arcs. -/
+theorem interior_range_eq_empty_of_injective {γ : I → RigidDendrite} (hγ : Continuous γ)
+    (hinj : Injective γ) : interior (range γ) = ∅ := by
+  have _ : ConnectedSpace RigidDendrite := connectedSpace
+  by_contra hne
+  obtain ⟨b, hbU, k, rfl⟩ := dense_range_branchPoint.inter_open_nonempty _ isOpen_interior
+    (ne_empty_iff_nonempty.1 hne)
+  obtain ⟨t₀, ht₀⟩ := interior_subset hbU
+  have hW : IsOpen (γ ⁻¹' interior (range γ)) := isOpen_interior.preimage hγ
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hW t₀ (by rw [mem_preimage, ht₀]; exact hbU)
+  have hpre : ∀ a c : ℝ, IsPreconnected {t : I | a < (t : ℝ) ∧ (t : ℝ) < c} := fun a c ↦ by
+    rw [← Topology.IsInducing.subtypeVal.isPreconnected_image]
+    have himg : Subtype.val '' {t : I | a < (t : ℝ) ∧ (t : ℝ) < c} = Icc (0 : ℝ) 1 ∩ Ioo a c := by
+      ext r
+      constructor
+      · rintro ⟨t, ht, rfl⟩; exact ⟨t.property, ht⟩
+      · rintro ⟨hr, hr'⟩; exact ⟨⟨r, hr⟩, hr', rfl⟩
+    rw [himg]
+    exact (ordConnected_Icc.inter ordConnected_Ioo).isPreconnected
+  let J : Set I := {t | (t₀ : ℝ) - ε < t ∧ (t : ℝ) < t₀ + ε}
+  have hJW : J ⊆ γ ⁻¹' interior (range γ) := fun t ht ↦ hball (by
+    rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, abs_sub_lt_iff]
+    constructor <;> linarith [ht.1, ht.2])
+  have hJo : IsOpen J := (isOpen_lt continuous_const continuous_subtypeVal).inter
+    (isOpen_lt continuous_subtypeVal continuous_const)
+  have hV : IsOpen (γ '' J) := by
+    have heq : γ '' J = interior (range γ) ∩ (γ '' Jᶜ)ᶜ := by
+      ext y
+      constructor
+      · rintro ⟨t, ht, rfl⟩
+        exact ⟨hJW ht, fun ⟨s, hs, hst⟩ ↦ hs (hinj hst ▸ ht)⟩
+      · rintro ⟨hyU, hy⟩
+        obtain ⟨t, rfl⟩ := interior_subset hyU
+        exact ⟨t, by_contra fun h ↦ hy ⟨t, h, rfl⟩, rfl⟩
+    rw [heq]
+    exact isOpen_interior.inter (hγ.isClosedMap _ hJo.isClosed_compl).isOpen_compl
+  have hbV : branchPoint k ∈ γ '' J := ⟨t₀, ⟨by linarith, by linarith⟩, ht₀⟩
+  obtain ⟨P, hPo, hPne, hPdisj, -, -, hPcov⟩ := branchPoint_complement_partition k
+  have hPb : ∀ i, P i ⊆ {branchPoint k}ᶜ := fun i ↦ hPcov ▸ subset_iUnion P i
+  have hPcl : ∀ i, branchPoint k ∈ closure (P i) := fun i ↦ by
+    by_contra hni
+    have hcl : IsClosed (P i) := by
+      refine closure_subset_iff_isClosed.1 fun x hx ↦ ?_
+      have hxb : x ∈ ({branchPoint k}ᶜ : Set RigidDendrite) := fun h ↦ hni (h ▸ hx)
+      obtain ⟨j, hj⟩ := mem_iUnion.1 (hPcov.symm ▸ hxb)
+      by_cases hij : i = j
+      · exact hij ▸ hj
+      · obtain ⟨w, hwj, hwi⟩ := mem_closure_iff.1 hx (P j) (hPo j) hj
+        exact (Set.disjoint_left.1 (hPdisj hij) hwi hwj).elim
+    obtain ⟨x, hx, -⟩ := hPne i
+    have huniv := IsClopen.eq_univ ⟨hcl, hPo i⟩ ⟨x, hx⟩
+    exact hPb i (huniv ▸ mem_univ (branchPoint k)) rfl
+  let S : Set RigidDendrite := γ '' J \ {branchPoint k}
+  let U' : Fin (k + 3) → Set S := fun i ↦ Subtype.val ⁻¹' P i
+  have hU'o : ∀ i, IsOpen (U' i) := fun i ↦ (hPo i).preimage continuous_subtypeVal
+  have hU'ne : ∀ i, (U' i).Nonempty := fun i ↦ by
+    obtain ⟨y, hyV, hyP⟩ := mem_closure_iff.1 (hPcl i) _ hV hbV
+    exact ⟨⟨y, hyV, hPb i hyP⟩, hyP⟩
+  have hU'disj : Pairwise (Disjoint on U') := fun i₁ i₂ hne ↦
+    Set.disjoint_left.2 fun y hy₁ hy₂ ↦ Set.disjoint_left.1 (hPdisj hne) hy₁ hy₂
+  have hU'cov : (⋃ i, U' i) = univ := by
+    ext ⟨y, hy⟩
+    simp only [U', mem_iUnion, mem_preimage, mem_univ, iff_true]
+    exact mem_iUnion.1 (hPcov.symm ▸ (show y ∈ ({branchPoint k}ᶜ : Set RigidDendrite) from hy.2))
+  let a : Fin 2 → ℝ := ![(t₀ : ℝ) - ε, t₀]
+  let c : Fin 2 → ℝ := ![(t₀ : ℝ), t₀ + ε]
+  let Jf : Fin 2 → Set I := fun j ↦ {t | a j < (t : ℝ) ∧ (t : ℝ) < c j}
+  have hJfS : ∀ j, γ '' Jf j ⊆ S := fun j ↦ by
+    rintro _ ⟨t, ht, rfl⟩
+    have hJ : t ∈ J ∧ (t : ℝ) ≠ t₀ := by
+      fin_cases j
+      · have h : (t₀ : ℝ) - ε < t ∧ (t : ℝ) < t₀ := ht
+        exact ⟨⟨h.1, by linarith [h.2]⟩, h.2.ne⟩
+      · have h : (t₀ : ℝ) < t ∧ (t : ℝ) < t₀ + ε := ht
+        exact ⟨⟨by linarith [h.1], h.2⟩, h.1.ne'⟩
+    refine ⟨⟨t, hJ.1, rfl⟩, fun h ↦ hJ.2 ?_⟩
+    rw [← ht₀] at h
+    exact congrArg Subtype.val (hinj h)
+  let V : Fin 2 → Set S := fun j ↦ Subtype.val ⁻¹' (γ '' Jf j)
+  have hVc : ∀ j, IsPreconnected (V j) := fun j ↦ by
+    rw [← Topology.IsInducing.subtypeVal.isPreconnected_image]
+    have himg : Subtype.val '' V j = γ '' Jf j := by
+      rw [image_preimage_eq_inter_range, Subtype.range_coe]
+      exact inter_eq_left.2 (hJfS j)
+    rw [himg]
+    exact (hpre (a j) (c j)).image γ hγ.continuousOn
+  have hVcov : (⋃ j, V j) = univ := by
+    ext ⟨y, hy⟩
+    simp only [V, mem_iUnion, mem_preimage, mem_univ, iff_true]
+    obtain ⟨⟨t, htJ, rfl⟩, hyb⟩ := hy
+    have htne : (t : ℝ) ≠ t₀ := fun h ↦ hyb (by rw [Subtype.ext h, ht₀]; rfl)
+    rcases lt_or_gt_of_ne htne with hlt | hgt
+    · exact ⟨0, t, ⟨htJ.1, hlt⟩, rfl⟩
+    · exact ⟨1, t, ⟨hgt, htJ.2⟩, rfl⟩
+  have hle := card_le_of_open_disjoint_and_preconnected_cover U' hU'o hU'ne hU'disj hU'cov
+    V hVc hVcov
+  omega
+
 /-- `RigidDendrite` is not homogeneous. -/
 theorem not_homogeneousSpace : ¬HomogeneousSpace RigidDendrite := by
   have _ : RigidSpace RigidDendrite := rigidSpace

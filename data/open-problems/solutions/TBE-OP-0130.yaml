@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0130
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12D1.dowExtremallyDisconnectedImageBetaNat_not_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Half-award independence resolution (consistent_not) under CH (c = aleph_1), via Parovicenko's
+  theorem (1963) applied to the Stone space of the Lebesgue measure algebra on [0, 1], which is
+  nonempty, compact, Hausdorff, extremally disconnected (measure algebra completeness),
+  non-separable (via dyadic coverings of total measure <= 1/2), and has at most c = aleph_1 clopen
+  sets (via G_delta outer regularity).

@@ -2895,6 +2895,53 @@
   publisher: Advances in Mathematics 335, 170–179
   doi: 10.1016/j.aim.2018.06.016
   url: https://arxiv.org/abs/1806.10385
+- id: caruvana-clontz-holshouser-2024-selection
+  kind: reference
+  authors: [Christopher Caruvana, Steven Clontz, Jared Holshouser]
+  title: On traditional Menger and Rothberger variations
+  year: 2024
+  journal: Applied General Topology
+  volume: '25'
+  number: '2'
+  pages: 519–552
+  doi: 10.4995/agt.2024.21437
+  url: https://arxiv.org/abs/2403.19789
+- id: mathoverflow-510750
+  kind: reference
+  authors: [Christopher Sorg]
+  title: Answer to “Is countable box product of real lines a cozero complemented space?”
+  publisher: MathOverflow
+  year: 2026
+  url: https://mathoverflow.net/a/510750
+- id: clontz-dow-2018-almost-compatible
+  kind: reference
+  authors: [Steven Clontz, Alan Dow]
+  title: Almost compatible functions and infinite length games
+  year: 2018
+  journal: Rocky Mountain Journal of Mathematics
+  doi: 10.1216/RMJ-2018-48-2-463
+  url: https://webpages.charlotte.edu/adow/InfiniteGames.pdf
+- id: tsaban-zdomskyy-2016-amalgamation
+  kind: reference
+  authors: [Boaz Tsaban, Lyubomyr Zdomskyy]
+  title: Arhangel’skiĭ sheaf amalgamations in topological groups
+  year: 2016
+  journal: Fundamenta Mathematicae
+  doi: 10.4064/fm994-1-2016
+  url: https://u.cs.biu.ac.il/~tsaban/Pdf/PublishedBackUp/ArhanGpsBU.pdf
+- id: yajima-1989-shrinking
+  kind: reference
+  authors: [Yukinobu Yajima]
+  title: The shrinking property of Σ-products
+  year: 1989
+  journal: Tsukuba Journal of Mathematics
+  url: https://scispace.com/pdf/the-shrinking-property-of-sigma-products-2pre69y97m.pdf
+- id: nyikos-screenable-dowker
+  kind: reference
+  authors: [Peter Nyikos]
+  title: Some screenable, σ-relatively discrete Dowker spaces
+  year: null
+  url: https://citeseerx.ist.psu.edu/document?doi=c80bb78f74412ea0862c63b5c6c12ba3b3c186ef&repid=rep1&type=pdf
 - id: pikul-2020-locally-ordered
   kind: reference
   authors: [Piotr Pikul]
@@ -2903,6 +2950,61 @@
   publisher: Reports on Mathematical Logic 55, 113–141
   doi: 10.4467/20842589RM.20.006.12438
   url: https://rml.tcs.uj.edu.pl/rml-55/06-Pikul.pdf
+- id: friedl-nagel-orson-powell-2025
+  kind: reference
+  authors: [Stefan Friedl, Matthias Nagel, Patrick Orson, Mark Powell]
+  title: The foundations of four-manifold theory in the topological category
+  year: 2025
+  journal: NYJM Monographs
+  url: https://nyjm.albany.edu/m/2025/6p.pdf
+- id: hart-junnila-van-mill-1985
+  kind: reference
+  authors: [Klaas Pieter Hart, Heikki Junnila, Jan van Mill]
+  title: A Dowker group
+  year: 1985
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  url: https://www.dml.cz/bitstream/handle/10338.dmlcz/106416/CommentatMathUnivCarol_026-1985-4_16.pdf
+- id: balogh-rudin-1992
+  kind: reference
+  authors: [Zoltán Balogh, Mary Ellen Rudin]
+  title: Monotone normality
+  year: 1992
+  journal: Topology and its Applications
+  doi: 10.1016/0166-8641(92)90066-9
+  url: https://www.sciencedirect.com/science/article/pii/0166864192900669
+- id: clontz-gruenhage-2014
+  kind: reference
+  authors: [Steven Clontz, Gary Gruenhage]
+  title: Proximal compact spaces are Corson compact
+  year: 2014
+  journal: Topology and its Applications
+  doi: 10.1016/j.topol.2014.05.010
+  url: https://www.sciencedirect.com/science/article/pii/S0166864114002223
+- id: tkachuk-2024
+  kind: reference
+  authors: [V. V. Tkachuk]
+  title: A compact space K is Corson compact if and only if Cₚ(K) has a dense lc-scattered subspace
+  year: 2024
+  journal: Journal of Mathematical Analysis and Applications
+  doi: 10.1016/j.jmaa.2023.127992
+  url: https://www.sciencedirect.com/science/article/abs/pii/S0022247X23009952
+- id: mccord-1966-finite-spaces
+  kind: reference
+  authors: [Michael C. McCord]
+  title: Singular homology groups and homotopy groups of finite topological spaces
+  year: 1966
+  journal: Duke Mathematical Journal
+  volume: 33
+  pages: 465–474
+  doi: 10.1215/S0012-7094-66-03352-7
+- id: barmak-2011-finite-spaces
+  kind: reference
+  authors: [Jonathan A. Barmak]
+  title: Algebraic Topology of Finite Topological Spaces and Applications
+  year: 2011
+  publisher: Springer
+  notes: Lecture Notes in Mathematics 2032
+  doi: 10.1007/978-3-642-22003-6
 
 - id: mathse-5012078
   kind: reference

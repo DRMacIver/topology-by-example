@@ -41,7 +41,7 @@ private theorem star_basis (x : X) {U : Set X} (hu : U ∈ 𝓝 x) :
     image_subset_iff.mpr hs, by simpa using hbal.starConvex.add_left x⟩
 
 private theorem star_arc {s : Set X} {x : X} (hs : StarConvex ℝ x s) (hx : x ∈ s) :
-    ArcConnectedSpace s := by
+    InjectivelyPathConnectedSpace s := by
   refine ⟨fun a b hab ↦ ?_⟩
   let S : Set X := {x, a.val, b.val}
   let E := Submodule.span ℝ S
@@ -60,7 +60,7 @@ private theorem star_arc {s : Set X} {x : X} (hs : StarConvex ℝ x s) (hx : x �
   have ht : StarConvex ℝ u T := StarConvex.linear_preimage f (by rwa [hu])
   have : PathConnectedSpace T := isPathConnected_iff_pathConnectedSpace.mp
     (ht.isPathConnected (show f u ∈ s by rwa [hu]))
-  have : ArcConnectedSpace T := arcConnectedSpace_of_t2_pathPreconnected
+  have : InjectivelyPathConnectedSpace T := injectivelyPathConnectedSpace_of_t2_pathPreconnected
   let g : T → s := fun z ↦ ⟨f z, z.property⟩
   have hg : Continuous g := (hf.comp continuous_subtypeVal).subtype_mk _
   have hj : Function.Injective g := fun p q h ↦
@@ -69,7 +69,7 @@ private theorem star_arc {s : Set X} {x : X} (hs : StarConvex ℝ x s) (hx : x �
   let w' : T := ⟨w, show f w ∈ s by rw [hw]; exact b.property⟩
   have ha : g v' = a := Subtype.ext hv
   have hb : g w' = b := Subtype.ext hw
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path v' w'
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path v' w'
     (fun h ↦ hab (ha.symm.trans ((congrArg g h).trans hb)))
   exact ⟨(p.map hg).cast ha.symm hb.symm, hj.comp hp⟩
 
@@ -84,7 +84,7 @@ theorem local_contractible [h : RealVectorTopologySpace X] :
   exact ⟨V, ho.mem_nhds hx, ho, hV, hc.contractibleSpace ⟨x, hx⟩⟩
 
 /-- The finite-dimensional span of two points and a centre suffices to find an arc. -/
-theorem local_arc [h : RealVectorTopologySpace X] : LocallyArcConnectedSpace X := by
+theorem local_arc [h : RealVectorTopologySpace X] : LocallyInjectivelyPathConnectedSpace X := by
   obtain ⟨g, m, ht, hs⟩ := h.out
   refine ⟨fun x U ho hx ↦ ?_⟩
   obtain ⟨V, hv, hxv, hV, hc⟩ := star_basis x (ho.mem_nhds hx)

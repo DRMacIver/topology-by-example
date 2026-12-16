@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OpenNatSierpinskiCircle.not_locallyArcConnectedSpace
+lean: TopologyByExample.OpenNatSierpinskiCircle.not_locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

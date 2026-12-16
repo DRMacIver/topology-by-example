@@ -84,14 +84,15 @@ private theorem pathPreconnectedSpace_of_preconnected_locallyPathConnected {X : 
   rw [hCuniv]
   exact mem_univ y
 
-private theorem locallyPathConnectedSpace_of_locallyArcConnectedSpace {X : Type*}
-    [TopologicalSpace X] [LocallyArcConnectedSpace X] : LocallyPathConnectedSpace X := by
+private theorem locallyPathConnectedSpace_of_locallyInjectivelyPathConnectedSpace {X : Type*}
+    [TopologicalSpace X] [LocallyInjectivelyPathConnectedSpace X] : LocallyPathConnectedSpace X
+        := by
   constructor
   intro x
   rw [hasBasis_self]
   intro S hS
   obtain ⟨U, hUS, hUo, hxU⟩ := mem_nhds_iff.1 hS
-  obtain ⟨V, hVo, hxV, hVU, hVarc⟩ := LocallyArcConnectedSpace.exists_open x U hUo hxU
+  obtain ⟨V, hVo, hxV, hVU, hVarc⟩ := LocallyInjectivelyPathConnectedSpace.exists_open x U hUo hxU
   refine ⟨V, hVo.mem_nhds hxV, ⟨x, hxV, fun y hy ↦ ?_⟩, hVU.trans hUS⟩
   by_cases hxy : x = y
   · subst hxy; exact JoinedIn.refl hxV
@@ -174,9 +175,9 @@ theorem circle_hasClosedPoint : HasClosedPoint Circle :=
 
 private theorem not_pathPreconnectedSpace_of_t2_countable {X : Type*} [TopologicalSpace X]
     [T2Space X] [Countable X] [Nontrivial X] : ¬PathPreconnectedSpace X := fun _ ↦ by
-  have : ArcConnectedSpace X := arcConnectedSpace_of_t2_pathPreconnected
+  have : InjectivelyPathConnectedSpace X := injectivelyPathConnectedSpace_of_t2_pathPreconnected
   obtain ⟨x, y, hxy⟩ := exists_pair_ne X
-  obtain ⟨γ, hγ⟩ := ArcConnectedSpace.exists_injective_path x y hxy
+  obtain ⟨γ, hγ⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hxy
   have hcard : Cardinal.mk (ULift unitInterval) ≤ Cardinal.mk X :=
     Cardinal.mk_le_of_injective (fun a b h ↦ ULift.ext (hγ h))
   have hcont : Cardinal.continuum = Cardinal.mk (ULift unitInterval) := by
@@ -226,8 +227,8 @@ theorem not_paracompactSpace : ¬ParacompactSpace OmegaOneTailRationals :=
 theorem not_biconnectedSpace : ¬BiconnectedSpace OmegaOneTailRationals :=
   RightOrderOmegaOneTail.not_biconnectedSpace
 /-- Not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OmegaOneTailRationals :=
-  RightOrderOmegaOneTail.not_arcConnectedSpace_of_cardinalityLessThanContinuum
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace OmegaOneTailRationals :=
+  RightOrderOmegaOneTail.not_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum
     cardinalityLessThanContinuum_of_countable
 /-- Not locally connected. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace OmegaOneTailRationals := fun h ↦
@@ -307,10 +308,11 @@ theorem not_locallyPathConnectedSpace : ¬LocallyPathConnectedSpace OmegaOneTail
     have : Subsingleton BernsteinPlane.carrier := TotallyPathDisconnectedSpace.subsingleton
     exact BernsteinPlane.not_sigmaCompactSpace inferInstance
 /-- Not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OmegaOneTailBernstein := by
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace OmegaOneTailBernstein
+    := by
   have : TotallyPathDisconnectedSpace BernsteinPlane.carrier :=
     BernsteinPlane.totally_path_disconnected
-  exact RightOrderOmegaOneTail.not_arcConnectedSpace_of_totallyPathDisconnectedSpace
+  exact RightOrderOmegaOneTail.not_injectivelyPathConnectedSpace_of_totallyPathDisconnectedSpace
 /-- Not scattered. -/
 theorem not_scatteredSpace : ¬ScatteredSpace OmegaOneTailBernstein := fun h ↦ by
   have : ScatteredSpace BernsteinPlane.carrier := RightOrderOmegaOneTail.scatteredSpace_iff.1 h
@@ -348,15 +350,17 @@ theorem completelyNormalSpace : CompletelyNormalSpace OmegaOneTailCirclePlusPoin
 theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailCirclePlusPoint := inferInstance
 /-- Locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OmegaOneTailCirclePlusPoint := by
-  have : LocallyArcConnectedSpace Circle := locallyArcConnectedSpace_circle
+  have : LocallyInjectivelyPathConnectedSpace Circle := locallyInjectivelyPathConnectedSpace_circle
   have : LocallyPathConnectedSpace Circle :=
-    locallyPathConnectedSpace_of_locallyArcConnectedSpace
+    locallyPathConnectedSpace_of_locallyInjectivelyPathConnectedSpace
   have : LocallyPathConnectedSpace (Circle ⊕ Unit) :=
     locallyPathConnectedSpace_sum_iff.2 ⟨inferInstance, inferInstance⟩
   exact RightOrderOmegaOneTail.locallyPathConnectedSpace_iff.2 ‹_›
 /-- Not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OmegaOneTailCirclePlusPoint :=
-  RightOrderOmegaOneTail.not_arcConnectedSpace_of_hasIsolatedPoint hasIsolatedPoint_sum_unit
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    OmegaOneTailCirclePlusPoint :=
+  RightOrderOmegaOneTail.not_injectivelyPathConnectedSpace_of_hasIsolatedPoint
+      hasIsolatedPoint_sum_unit
 /-- Not scattered. -/
 theorem not_scatteredSpace : ¬ScatteredSpace OmegaOneTailCirclePlusPoint := fun h ↦ by
   have : ScatteredSpace (Circle ⊕ Unit) := RightOrderOmegaOneTail.scatteredSpace_iff.1 h
@@ -392,8 +396,9 @@ theorem completelyNormalSpace : CompletelyNormalSpace OmegaOneTailComb := inferI
 /-- Countably compact. -/
 theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailComb := inferInstance
 /-- Arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OmegaOneTailComb := by
-  have : ArcConnectedSpace CombSpace := arcConnectedSpace_of_t2_pathPreconnected
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OmegaOneTailComb := by
+  have : InjectivelyPathConnectedSpace CombSpace
+      := injectivelyPathConnectedSpace_of_t2_pathPreconnected
   exact inferInstance
 /-- Not locally connected. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace OmegaOneTailComb := fun h ↦
@@ -428,9 +433,10 @@ theorem completelyNormalSpace : CompletelyNormalSpace OmegaOneTailLongCircle := 
 /-- Countably compact. -/
 theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailLongCircle := inferInstance
 /-- Arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OmegaOneTailLongCircle := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OmegaOneTailLongCircle := by
   have : PathPreconnectedSpace (OnePoint OpenLongRay) := LongCircle.pathPreconnectedSpace
-  have : ArcConnectedSpace (OnePoint OpenLongRay) := arcConnectedSpace_of_t2_pathPreconnected
+  have : InjectivelyPathConnectedSpace (OnePoint OpenLongRay)
+      := injectivelyPathConnectedSpace_of_t2_pathPreconnected
   exact inferInstance
 /-- Locally connected. -/
 theorem locallyConnectedSpace : LocallyConnectedSpace OmegaOneTailLongCircle := by
@@ -472,17 +478,20 @@ theorem completelyNormalSpace : CompletelyNormalSpace OmegaOneTailSierpinskiCirc
 /-- Countably compact. -/
 theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailSierpinskiCircle := inferInstance
 /-- Arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OmegaOneTailSierpinskiCircle := by
-  have : ArcConnectedSpace SierpinskiCircle := SierpinskiCircle.arcConnectedSpace
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OmegaOneTailSierpinskiCircle
+    := by
+  have : InjectivelyPathConnectedSpace SierpinskiCircle
+      := SierpinskiCircle.injectivelyPathConnectedSpace
   exact inferInstance
 /-- Locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OmegaOneTailSierpinskiCircle := by
   have : LocallyPathConnectedSpace SierpinskiCircle := SierpinskiCircle.locallyPathConnectedSpace
   exact RightOrderOmegaOneTail.locallyPathConnectedSpace_iff.2 ‹_›
 /-- Not locally arc connected. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace OmegaOneTailSierpinskiCircle :=
-  RightOrderOmegaOneTail.not_locallyArcConnectedSpace_of_not
-    SierpinskiCircle.not_locallyArcConnectedSpace
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    OmegaOneTailSierpinskiCircle :=
+  RightOrderOmegaOneTail.not_locallyInjectivelyPathConnectedSpace_of_not
+    SierpinskiCircle.not_locallyInjectivelyPathConnectedSpace
 /-- Not compact. -/
 theorem not_compactSpace : ¬CompactSpace OmegaOneTailSierpinskiCircle :=
   RightOrderOmegaOneTail.not_compactSpace
@@ -511,15 +520,16 @@ theorem completelyNormalSpace : CompletelyNormalSpace OmegaOneTailCircle := infe
 /-- Countably compact. -/
 theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailCircle := inferInstance
 /-- Arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OmegaOneTailCircle := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OmegaOneTailCircle := by
   have : Nontrivial Circle := circle_nontrivial
-  have : ArcConnectedSpace Circle := arcConnectedSpace_circle
+  have : InjectivelyPathConnectedSpace Circle := injectivelyPathConnectedSpace_circle
   exact inferInstance
 /-- Locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace OmegaOneTailCircle := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    OmegaOneTailCircle := by
   have : Nontrivial Circle := circle_nontrivial
-  have : ArcConnectedSpace Circle := arcConnectedSpace_circle
-  have : LocallyArcConnectedSpace Circle := locallyArcConnectedSpace_circle
+  have : InjectivelyPathConnectedSpace Circle := injectivelyPathConnectedSpace_circle
+  have : LocallyInjectivelyPathConnectedSpace Circle := locallyInjectivelyPathConnectedSpace_circle
   exact inferInstance
 /-- Not compact. -/
 theorem not_compactSpace : ¬CompactSpace OmegaOneTailCircle :=
@@ -569,8 +579,9 @@ theorem not_paracompactSpace : ¬ParacompactSpace OmegaOneTailRationalsIndiscret
 theorem not_biconnectedSpace : ¬BiconnectedSpace OmegaOneTailRationalsIndiscrete :=
   RightOrderOmegaOneTail.not_biconnectedSpace
 /-- Not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OmegaOneTailRationalsIndiscrete :=
-  RightOrderOmegaOneTail.not_arcConnectedSpace_of_cardinalityLessThanContinuum
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    OmegaOneTailRationalsIndiscrete :=
+  RightOrderOmegaOneTail.not_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum
     cardinalityLessThanContinuum_of_countable
 /-- Not locally connected. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace OmegaOneTailRationalsIndiscrete :=
@@ -627,8 +638,10 @@ theorem not_locallyPathConnectedSpace :
   have : Subsingleton BernsteinPlane.carrier := TotallyPathDisconnectedSpace.subsingleton
   exact BernsteinPlane.not_sigmaCompactSpace inferInstance
 /-- Not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OmegaOneTailBernsteinIndiscrete :=
-  RightOrderOmegaOneTail.not_arcConnectedSpace_of_hasIsolatedPoint hasIsolatedPoint_sum_unit
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    OmegaOneTailBernsteinIndiscrete :=
+  RightOrderOmegaOneTail.not_injectivelyPathConnectedSpace_of_hasIsolatedPoint
+      hasIsolatedPoint_sum_unit
 /-- Not compact. -/
 theorem not_compactSpace : ¬CompactSpace OmegaOneTailBernsteinIndiscrete :=
   RightOrderOmegaOneTail.not_compactSpace
@@ -665,8 +678,9 @@ theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailIndiscretePair
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OmegaOneTailIndiscretePair :=
   RightOrderOmegaOneTail.locallyPathConnectedSpace_iff.2 inferInstance
 /-- Not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OmegaOneTailIndiscretePair :=
-  RightOrderOmegaOneTail.not_arcConnectedSpace_of_cardinalityLessThanContinuum
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    OmegaOneTailIndiscretePair :=
+  RightOrderOmegaOneTail.not_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum
     cardinalityLessThanContinuum_of_countable
 /-- Not compact. -/
 theorem not_compactSpace : ¬CompactSpace OmegaOneTailIndiscretePair :=
@@ -708,10 +722,11 @@ theorem completelyNormalSpace : CompletelyNormalSpace OmegaOneTailIndiscreteLoop
 theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailIndiscreteLoopCircle :=
   inferInstance
 /-- Arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OmegaOneTailIndiscreteLoopCircle := by
-  have : ArcConnectedSpace Circle := arcConnectedSpace_circle
-  have : ArcConnectedSpace (IndiscreteLoopBlowUp Circle) :=
-    IndiscreteLoopBlowUp.arcConnectedSpace_iff.2 inferInstance
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
+    OmegaOneTailIndiscreteLoopCircle := by
+  have : InjectivelyPathConnectedSpace Circle := injectivelyPathConnectedSpace_circle
+  have : InjectivelyPathConnectedSpace (IndiscreteLoopBlowUp Circle) :=
+    IndiscreteLoopBlowUp.injectivelyPathConnectedSpace_iff.2 inferInstance
   have : Nontrivial (IndiscreteLoopBlowUp Circle) := by
     by_contra h
     rw [not_nontrivial_iff_subsingleton] at h
@@ -720,17 +735,17 @@ theorem arcConnectedSpace : ArcConnectedSpace OmegaOneTailIndiscreteLoopCircle :
 /-- Locally path connected. -/
 theorem locallyPathConnectedSpace :
     LocallyPathConnectedSpace OmegaOneTailIndiscreteLoopCircle := by
-  have : LocallyArcConnectedSpace Circle := locallyArcConnectedSpace_circle
+  have : LocallyInjectivelyPathConnectedSpace Circle := locallyInjectivelyPathConnectedSpace_circle
   have : LocallyPathConnectedSpace Circle :=
-    locallyPathConnectedSpace_of_locallyArcConnectedSpace
+    locallyPathConnectedSpace_of_locallyInjectivelyPathConnectedSpace
   have : LocallyPathConnectedSpace (IndiscreteLoopBlowUp Circle) :=
     IndiscreteLoopBlowUp.locallyPathConnectedSpace_iff.2 inferInstance
   exact RightOrderOmegaOneTail.locallyPathConnectedSpace_iff.2 ‹_›
 /-- Not locally arc connected. -/
-theorem not_locallyArcConnectedSpace :
-    ¬LocallyArcConnectedSpace OmegaOneTailIndiscreteLoopCircle :=
-  RightOrderOmegaOneTail.not_locallyArcConnectedSpace_of_not
-    (IndiscreteLoopBlowUp.not_locallyArcConnectedSpace (X := Circle))
+theorem not_locallyInjectivelyPathConnectedSpace :
+    ¬LocallyInjectivelyPathConnectedSpace OmegaOneTailIndiscreteLoopCircle :=
+  RightOrderOmegaOneTail.not_locallyInjectivelyPathConnectedSpace_of_not
+    (IndiscreteLoopBlowUp.not_locallyInjectivelyPathConnectedSpace (X := Circle))
 /-- Not compact. -/
 theorem not_compactSpace : ¬CompactSpace OmegaOneTailIndiscreteLoopCircle :=
   RightOrderOmegaOneTail.not_compactSpace
@@ -762,8 +777,9 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace OmegaOneTailNovak :=
 /-- Countably compact. -/
 theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailNovak := inferInstance
 /-- Not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OmegaOneTailNovak :=
-  RightOrderOmegaOneTail.not_arcConnectedSpace_of_hasIsolatedPoint NovakSpace.hasIsolatedPoint
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace OmegaOneTailNovak :=
+  RightOrderOmegaOneTail.not_injectivelyPathConnectedSpace_of_hasIsolatedPoint
+      NovakSpace.hasIsolatedPoint
 /-- Not locally connected. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace OmegaOneTailNovak := fun h ↦ by
   have : LocallyConnectedSpace NovakSpace.Carrier :=
@@ -820,8 +836,8 @@ theorem not_locallyPathConnectedSpace : ¬LocallyPathConnectedSpace OmegaOneTail
   exact not_pathPreconnectedSpace_of_t2_countable (X := KirchSpace)
     pathPreconnectedSpace_of_preconnected_locallyPathConnected
 /-- Not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OmegaOneTailKirch :=
-  RightOrderOmegaOneTail.not_arcConnectedSpace_of_cardinalityLessThanContinuum
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace OmegaOneTailKirch :=
+  RightOrderOmegaOneTail.not_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum
     cardinalityLessThanContinuum_of_countable
 /-- Not scattered. -/
 theorem not_scatteredSpace : ¬ScatteredSpace OmegaOneTailKirch := fun h ↦ by
@@ -911,15 +927,18 @@ theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailHalfDiscPlusPo
   inferInstance
 /-- Locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OmegaOneTailHalfDiscPlusPoint := by
-  have : LocallyArcConnectedSpace HalfDisc := HalfDisc.locallyArcConnectedSpace
+  have : LocallyInjectivelyPathConnectedSpace HalfDisc
+      := HalfDisc.locallyInjectivelyPathConnectedSpace
   have : LocallyPathConnectedSpace HalfDisc :=
-    locallyPathConnectedSpace_of_locallyArcConnectedSpace
+    locallyPathConnectedSpace_of_locallyInjectivelyPathConnectedSpace
   have : LocallyPathConnectedSpace (HalfDisc ⊕ Unit) :=
     locallyPathConnectedSpace_sum_iff.2 ⟨inferInstance, inferInstance⟩
   exact RightOrderOmegaOneTail.locallyPathConnectedSpace_iff.2 ‹_›
 /-- Not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OmegaOneTailHalfDiscPlusPoint :=
-  RightOrderOmegaOneTail.not_arcConnectedSpace_of_hasIsolatedPoint hasIsolatedPoint_sum_unit
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    OmegaOneTailHalfDiscPlusPoint :=
+  RightOrderOmegaOneTail.not_injectivelyPathConnectedSpace_of_hasIsolatedPoint
+      hasIsolatedPoint_sum_unit
 /-- Not scattered. -/
 theorem not_scatteredSpace : ¬ScatteredSpace OmegaOneTailHalfDiscPlusPoint := fun h ↦ by
   have : ScatteredSpace (HalfDisc ⊕ Unit) := RightOrderOmegaOneTail.scatteredSpace_iff.1 h
@@ -961,17 +980,20 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace OmegaOneTailOpenNatH
 theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailOpenNatHewittStar :=
   inferInstance
 /-- Arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OmegaOneTailOpenNatHewittStar := by
-  have : ArcConnectedSpace OpenNatHewittStar := OpenNatHewittStar.arcConnectedSpace
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OmegaOneTailOpenNatHewittStar
+    := by
+  have : InjectivelyPathConnectedSpace OpenNatHewittStar
+      := OpenNatHewittStar.injectivelyPathConnectedSpace
   exact inferInstance
 /-- Locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OmegaOneTailOpenNatHewittStar :=
   RightOrderOmegaOneTail.locallyPathConnectedSpace_iff.2
     OpenNatHewittStar.locallyPathConnectedSpace
 /-- Not locally arc connected. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace OmegaOneTailOpenNatHewittStar :=
-  RightOrderOmegaOneTail.not_locallyArcConnectedSpace_of_not
-    OpenNatHewittStar.not_locallyArcConnectedSpace
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    OmegaOneTailOpenNatHewittStar :=
+  RightOrderOmegaOneTail.not_locallyInjectivelyPathConnectedSpace_of_not
+    OpenNatHewittStar.not_locallyInjectivelyPathConnectedSpace
 /-- Not compact. -/
 theorem not_compactSpace : ¬CompactSpace OmegaOneTailOpenNatHewittStar :=
   RightOrderOmegaOneTail.not_compactSpace
@@ -1003,19 +1025,23 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace OmegaOneTailHalfDisc
 /-- Countably compact. -/
 theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailHalfDisc := inferInstance
 /-- Arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OmegaOneTailHalfDisc := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OmegaOneTailHalfDisc := by
   have : PathPreconnectedSpace HalfDisc := HalfDisc.pathPreconnectedSpace
-  have : ArcConnectedSpace HalfDisc := arcConnectedSpace_of_t2_pathPreconnected
+  have : InjectivelyPathConnectedSpace HalfDisc
+      := injectivelyPathConnectedSpace_of_t2_pathPreconnected
   have : Nontrivial HalfDisc := by
     by_contra h
     rw [not_nontrivial_iff_subsingleton] at h
     exact HalfDisc.not_semiregularSpace inferInstance
   exact inferInstance
 /-- Locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace OmegaOneTailHalfDisc := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    OmegaOneTailHalfDisc := by
   have : PathPreconnectedSpace HalfDisc := HalfDisc.pathPreconnectedSpace
-  have : ArcConnectedSpace HalfDisc := arcConnectedSpace_of_t2_pathPreconnected
-  have : LocallyArcConnectedSpace HalfDisc := HalfDisc.locallyArcConnectedSpace
+  have : InjectivelyPathConnectedSpace HalfDisc
+      := injectivelyPathConnectedSpace_of_t2_pathPreconnected
+  have : LocallyInjectivelyPathConnectedSpace HalfDisc
+      := HalfDisc.locallyInjectivelyPathConnectedSpace
   have : Nontrivial HalfDisc := by
     by_contra h
     rw [not_nontrivial_iff_subsingleton] at h
@@ -1059,8 +1085,10 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace OmegaOneTailNovakInd
 /-- Countably compact. -/
 theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailNovakIndiscrete := inferInstance
 /-- Not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OmegaOneTailNovakIndiscrete :=
-  RightOrderOmegaOneTail.not_arcConnectedSpace_of_hasIsolatedPoint hasIsolatedPoint_sum_unit
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    OmegaOneTailNovakIndiscrete :=
+  RightOrderOmegaOneTail.not_injectivelyPathConnectedSpace_of_hasIsolatedPoint
+      hasIsolatedPoint_sum_unit
 /-- Not locally connected. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace OmegaOneTailNovakIndiscrete :=
   fun h ↦ by
@@ -1133,8 +1161,10 @@ theorem not_locallyPathConnectedSpace : ¬LocallyPathConnectedSpace OmegaOneTail
     exact not_pathPreconnectedSpace_of_t2_countable (X := KirchSpace)
       pathPreconnectedSpace_of_preconnected_locallyPathConnected
 /-- Not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OmegaOneTailKirchIndiscrete :=
-  RightOrderOmegaOneTail.not_arcConnectedSpace_of_hasIsolatedPoint hasIsolatedPoint_sum_unit
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    OmegaOneTailKirchIndiscrete :=
+  RightOrderOmegaOneTail.not_injectivelyPathConnectedSpace_of_hasIsolatedPoint
+      hasIsolatedPoint_sum_unit
 /-- Not compact. -/
 theorem not_compactSpace : ¬CompactSpace OmegaOneTailKirchIndiscrete :=
   RightOrderOmegaOneTail.not_compactSpace
@@ -1178,8 +1208,9 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OmegaOneTailPosetI
     locallyPathConnectedSpace_prod_iff.2 ⟨inferInstance, inferInstance⟩
   exact RightOrderOmegaOneTail.locallyPathConnectedSpace_iff.2 ‹_›
 /-- Not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OmegaOneTailPosetIndiscrete :=
-  RightOrderOmegaOneTail.not_arcConnectedSpace_of_cardinalityLessThanContinuum
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    OmegaOneTailPosetIndiscrete :=
+  RightOrderOmegaOneTail.not_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum
     cardinalityLessThanContinuum_of_countable
 /-- Not compact. -/
 theorem not_compactSpace : ¬CompactSpace OmegaOneTailPosetIndiscrete :=
@@ -1221,8 +1252,10 @@ theorem not_completelyNormalSpace :
 theorem countablyCompactSpace : CountablyCompactSpace OmegaOneTailHewittStarIndiscreteLoop :=
   inferInstance
 /-- Arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OmegaOneTailHewittStarIndiscreteLoop := by
-  have : ArcConnectedSpace HewittStarIndiscreteLoop := HewittStarIndiscreteLoop.arcConnectedSpace
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
+    OmegaOneTailHewittStarIndiscreteLoop := by
+  have : InjectivelyPathConnectedSpace HewittStarIndiscreteLoop
+      := HewittStarIndiscreteLoop.injectivelyPathConnectedSpace
   exact inferInstance
 /-- Locally path connected. -/
 theorem locallyPathConnectedSpace :
@@ -1230,10 +1263,10 @@ theorem locallyPathConnectedSpace :
   RightOrderOmegaOneTail.locallyPathConnectedSpace_iff.2
     HewittStarIndiscreteLoop.locallyPathConnectedSpace
 /-- Not locally arc connected. -/
-theorem not_locallyArcConnectedSpace :
-    ¬LocallyArcConnectedSpace OmegaOneTailHewittStarIndiscreteLoop :=
-  RightOrderOmegaOneTail.not_locallyArcConnectedSpace_of_not
-    HewittStarIndiscreteLoop.not_locallyArcConnectedSpace
+theorem not_locallyInjectivelyPathConnectedSpace :
+    ¬LocallyInjectivelyPathConnectedSpace OmegaOneTailHewittStarIndiscreteLoop :=
+  RightOrderOmegaOneTail.not_locallyInjectivelyPathConnectedSpace_of_not
+    HewittStarIndiscreteLoop.not_locallyInjectivelyPathConnectedSpace
 /-- Not compact. -/
 theorem not_compactSpace : ¬CompactSpace OmegaOneTailHewittStarIndiscreteLoop :=
   RightOrderOmegaOneTail.not_compactSpace

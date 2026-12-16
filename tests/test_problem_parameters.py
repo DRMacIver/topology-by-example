@@ -47,11 +47,11 @@ def test_parameter_transfer_cannot_drop_its_guard():
 
     body = ['all', 'Type', ['all', ['TopologicalSpace', 0], ['P', 1, 0]]]
     terms = {'plain': body, 'ch': ['all', 'CH', body], 'other': ['all', 'MA', body]}
-    names = {k: k for k in terms}
     dictionary = Dictionary({'p': body})
     shapes = {k: dictionary.describe(t) for k, t in terms.items()}
     with closing(IncrementalSAT({'p': 1}, [])) as sat:
-        pairs = list(parameter_transfers(SimpleNamespace(properties={'p'}), [], names, shapes,
+        pairs = list(parameter_transfers(SimpleNamespace(properties={'p'}), [], shapes,
                                          terms, dictionary, sat))
-    assert {(i['source'], i['target']) for _, i in pairs} == {('plain', 'ch'), ('plain', 'other')}
-    assert all('intro p0 X t' in proof for proof, _ in pairs)
+    assert {(i['source'], i['target']) for i in pairs} == {('plain', 'ch'), ('plain', 'other')}
+    assert {tuple(i['binders']) for i in pairs} == {('CH',), ('MA',)}
+    assert all(i['instantiated'] == 0 for i in pairs)

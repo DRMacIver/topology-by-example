@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_circle
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_circle
 ---
 ## Proof
 

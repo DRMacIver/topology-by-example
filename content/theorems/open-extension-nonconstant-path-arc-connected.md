@@ -5,12 +5,12 @@ operator: open-extension
 clauses:
   - [~arg1.arc-connected, arg1.totally-path-disconnected, result.arc-connected]
 status: lean
-lean: TopologyByExample.OpenExtension.arcConnectedSpace_of_not_totallyPathDisconnected
+lean: TopologyByExample.OpenExtension.injectivelyPathConnectedSpace_of_not_totallyPathDisconnected
 lean_proof: |
   fun _ ↦ by
     by_cases h : TopologyByExample.TotallyPathDisconnectedSpace X
     · exact Or.inl h
-    · exact Or.inr (TopologyByExample.OpenExtension.arcConnectedSpace_of_not_totallyPathDisconnected h)
+    · exact Or.inr (TopologyByExample.OpenExtension.injectivelyPathConnectedSpace_of_not_totallyPathDisconnected h)
 ---
 ## Statement
 

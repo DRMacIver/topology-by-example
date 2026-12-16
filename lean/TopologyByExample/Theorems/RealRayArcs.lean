@@ -26,7 +26,8 @@ variable {X : Type*} [ConditionallyCompleteLinearOrder X] [DenselyOrdered X]
 
 /-- In the right order topology on a separable, densely ordered, conditionally complete
 linear order, each open set is arc connected. Separability is for the ordinary order topology. -/
-theorem arcConnectedSpace_open {U : Set (WithUpper X)} (hU : IsOpen U) : ArcConnectedSpace U := by
+theorem injectivelyPathConnectedSpace_open {U : Set (WithUpper X)}
+    (hU : IsOpen U) : InjectivelyPathConnectedSpace U := by
   let s : Set X := WithUpper.toUpper ⁻¹' U
   have hs : OrdConnected s := ⟨fun _ hx _ _ _ hz ↦
     Topology.IsUpper.isUpperSet_of_isOpen hU (WithUpper.toUpper_le_toUpper.mpr hz.1) hx⟩
@@ -35,21 +36,21 @@ theorem arcConnectedSpace_open {U : Set (WithUpper X)} (hU : IsOpen U) : ArcConn
     nonempty_homeomorph_Icc_of_countable_dense hxy hD fun a b _ hab _ ↦ by
       obtain ⟨d, hdi, hdD⟩ := hd.inter_open_nonempty (Ioo a b) isOpen_Ioo (nonempty_Ioo.mpr hab)
       exact ⟨d, hdD, hdi⟩
-  let := arcConnectedSpace_ordConnected_of_intervals hint hs
+  let := injectivelyPathConnectedSpace_ordConnected_of_intervals hint hs
   let f : s → U := fun x ↦ ⟨WithUpper.toUpper x.val, x.property⟩
-  apply arcConnectedSpace_of_continuous_bijective (f := f)
+  apply injectivelyPathConnectedSpace_of_continuous_bijective (f := f)
     ((WithUpper.continuous_toUpper.comp continuous_subtypeVal).subtype_mk _)
   · exact fun x y h ↦ Subtype.ext (WithUpper.toUpper.injective (congrArg Subtype.val h))
   · exact fun y ↦ ⟨⟨WithUpper.ofUpper y.val, y.property⟩, rfl⟩
 
 /-- The right order topology is arc connected when the original order topology is separable
 and the order is densely ordered and conditionally complete. -/
-theorem arcConnectedSpace : ArcConnectedSpace (WithUpper X) :=
-  (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ (WithUpper X))).mp
-    (arcConnectedSpace_open isOpen_univ)
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (WithUpper X) :=
+  (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ (WithUpper X))).mp
+    (injectivelyPathConnectedSpace_open isOpen_univ)
 
 /-- The right order topology on the same orders is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace (WithUpper X) :=
-  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, subset_rfl, arcConnectedSpace_open hU⟩⟩
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace (WithUpper X) :=
+  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, subset_rfl, injectivelyPathConnectedSpace_open hU⟩⟩
 
 end TopologyByExample.RealRayArcs

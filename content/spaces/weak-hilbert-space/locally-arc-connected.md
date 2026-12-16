@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.WeakHilbert.locallyArcConnectedSpace
+lean: TopologyByExample.WeakHilbert.locallyInjectivelyPathConnectedSpace
 ---
 Every basic weak neighbourhood $U$ is a finite intersection of open strips
 $\{y \in H : |\langle y - x, u_j \rangle| < \varepsilon\}$ and is therefore

@@ -5,7 +5,7 @@ hypotheses: [linearly-orderable]
 conclusion: countably-metacompact
 status: lean
 lean: TopologyByExample.OrderTopology.countablyMetacompactSpace
-lean_proof: "by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.OrderTopology.countablyMetacompactSpace"
+lean_proof: "by obtain ⟨o, h⟩ := h1; exact @TopologyByExample.OrderTopology.countablyMetacompactSpace X _ o h"
 ---
 ## Statement
 

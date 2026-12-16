@@ -27,27 +27,7 @@ Because every indiscrete finite $T_0$ space is discrete (\cref{thm:obs-size-disc
 \input{generated/regime_table}
 
 The global reduction from $2{,}260$ profiles to $274$ direct seeds is carried out by nine finite-poset operators whose transfer laws are proved in \cref{ch:operators}:
-\begin{center}
-\small
-\begin{tabular}{llr}
-\toprule
-Operator Family & Action on Finite Posets & Profiles Realised \\
-\midrule
-Direct seeds & Atomic base spaces (Part~\ref{part:atlas}) & 274 \\
-Distinct disjoint pairs & $P \sqcup Q$ with non-isomorphic components & 712 \\
-Largest-ideal fans & $\operatorname{Fan}_r(P)$ (symmetry and homeomorphism-group commutativity control) & 664 \\
-Self-unions & $P \sqcup P$ (free involution and $\chi$-doubling) & 252 \\
-Semiregular caps & $P^{\mathrm{sr}}$ (sparse semiregular completion) & 132 \\
-Twin decorations & Beat-point twin attachments (non-abelian homeomorphism group and homeomorphism fixed-point property) & 92 \\
-Sphere products & $(\Sigma C_4) \times P$ (killing asphericity while preserving the fundamental group) & 77 \\
-Circle products & $C_4 \times P$ (forcing $\chi = 0$ and adding a $\Z$ factor to the fundamental group) & 39 \\
-Rigidifications & Automorphism-breaking leaf attachments & 11 \\
-Zigzag fences & Rigid semiregular decoration fences & 7 \\
-\midrule
-\textbf{Total} & $274$ seeds $+$ $1{,}986$ operator-derived (max $987$ pts) & \textbf{2,260} \\
-\bottomrule
-\end{tabular}
-\end{center}
+\input{generated/operator_counts}
 Nearly $88\%$ of all $2{,}260$ profiles ($1{,}986 / 2{,}260 = 87.9\%$) are produced automatically from the $274$ direct seeds by these nine operators, and every single witness across all eight regimes has at most $987$ points (\cref{tab:witness-2260-sizes}).
 
 \section{The Symmetry and Semiregularity Fibre}
@@ -102,7 +82,7 @@ Thus all $70$ profiles in $\mathrm{R1}$ vary purely in the point-set, order, con
 \end{enumerate}
 Because every component is a small rooted poset (tree, fan, co-fan, or bounded-height lattice), all $70$ profiles in $\mathrm{R1}$ are realised by tiny posets of at most $16$ points ($55$ direct seeds and $15$ operator-derived spaces).
 
-\subsection{Regime $\mathrm{R2}$: Disconnected Non-Discrete, Non-Normal, Non-Extremally-Disconnected Spaces (1,220 Profiles)}
+\subsection[Regime R2. Disconnected spaces outside R0 and R1]{Regime $\mathrm{R2}$: Disconnected Non-Discrete, Non-Normal, Non-Extremally-Disconnected Spaces (1,220 Profiles)}
 
 Regime $\mathrm{R2}$ accounts for \textbf{54.0\% of the entire classification} ($1{,}220$ of $2{,}260$ profiles), yet requires only \textbf{13 direct seeds}---the remaining $1{,}207$ profiles ($98.9\%$) are generated mechanically by operators (chiefly distinct disjoint pairs $P \sqcup Q$ and self-unions $P \sqcup P$)!
 
@@ -129,7 +109,7 @@ What survives? Spaces with $r = 0$ (simply connected, e.g., suspensions $\Sigma 
 The final four regimes partition all connected finite $T_0$ spaces of covering dimension $\dim(X) \ge 2$ (which are necessarily non-discrete, non-normal, not extremally disconnected, not biconnected, and without a dispersion point) along the two fundamental homotopy invariants, the fundamental group $\pi_1(X)$ and asphericity:
 
 \begin{itemize}[leftmargin=1.5em,itemsep=3pt]
-  \item \textbf{Regime $\mathrm{R4}$: Simply connected ($82$ profiles, $11$ seeds, max $428$ pts).}
+  \item \textbf{Regime $\mathrm{R4}$: Simply connected ($82$ profiles, $11$ seeds, max $348$ pts).}
   Since $\pi_1(X) = 1$, the fundamental group is automatically finite, abelian, and torsion-free, and $H_1(X; \Z) = 0$. By \cref{cor:hatcher-245} (Clause~(64)) and the Hurewicz--Whitehead criterion (\cref{thm:hurewicz-acyclic}, Clause~(65)), inside $\mathrm{R4}$ a space is aspherical if and only if it is integrally acyclic, which in turn holds if and only if it is rationally acyclic with torsion-free integral homology.
   Furthermore, any connected $H$-space is contractible (\cref{thm:finite-hspaces}(1)), so every $H$-space in $\mathrm{R4}$ is integrally acyclic, aspherical, and has the fixed-point property; whereas non-contractible acyclic spaces (which are weakly contractible, e.g., a $9$-point contractible-core-free acyclic poset, or beat-free collapsible complexes of covering dimension at least $2$) separate integrally acyclic spaces from $H$-spaces. Among non-aspherical simply connected spaces, varying rational acyclicity (e.g., rationally acyclic Moore spaces with torsion in $H_2$, which still have the fixed-point property by \cref{thm:lefschetz-finite}), torsion-free integral homology, vanishing Euler characteristic, and the fixed-point property against the symmetry and semiregularity fibre accounts for all $82$ profiles from only $11$ seeds.
 
@@ -140,7 +120,7 @@ The final four regimes partition all connected finite $T_0$ spaces of covering d
     \item \emph{Non-abelian torsion-free fundamental group:} Here all combinations of integral acyclicity, rational acyclicity, torsion-free integral homology, trivial first integral homology, vanishing Euler characteristic, and the fixed-point property consistent with \cref{thm:obs-elem-alg,thm:lefschetz-finite} occur! Realising the integrally acyclic and rationally acyclic slices requires finite poset models of aspherical acyclic $2$-complexes with non-trivial torsion-free perfect fundamental groups (such as Higman's $4$-generator group~\cite{higman1951} and Dyer--Vasquez / Baumslag--Dyer--Heller constructions~\cite{dyer-vasquez1973,bdh1980,kan-thurston1976}), developed in \cref{ch:flagship-acyclic-3manifolds}.
   \end{enumerate}
 
-  \item \textbf{Regime $\mathrm{R6}$: Non-aspherical with finite nontrivial fundamental group ($152$ profiles, $30$ seeds, max $931$ pts).}
+  \item \textbf{Regime $\mathrm{R6}$: Non-aspherical with finite nontrivial fundamental group ($152$ profiles, $30$ seeds, max $654$ pts).}
   Because $\pi_1(X)$ is finite and nontrivial, the fundamental group is not torsion-free (Clause~(71)) and $X$ cannot be an $H$-space (Clause~(63)). By Clause~(68), a non-simply-connected space cannot have both an abelian fundamental group and trivial first integral homology, and by Clause~(73), torsion-free integral homology forces $H_1(X; \Z) = 0$ (so torsion-free integral homology forces a non-abelian, hence finite \emph{perfect}, fundamental group such as the binary icosahedral group $\mathrm{SL}(2, 5)$!). Finite poset models of the real projective plane $\mathbb{R}P^2$ ($\pi_1 \cong \Z/2\Z$, rationally acyclic with the fixed-point property), lens spaces, and homology $3$-spheres with $\pi_1 \cong \mathrm{SL}(2, 5)$ (integrally acyclic with the fixed-point property) anchor the $30$ seeds of $\mathrm{R6}$, while sphere products and beat-point decorations sweep out all $152$ profiles.
 
   \item \textbf{Regime $\mathrm{R7}$: Non-aspherical with infinite fundamental group ($388$ profiles, $78$ seeds, max $987$ pts).}

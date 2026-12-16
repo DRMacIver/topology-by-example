@@ -35,6 +35,12 @@ their text is not reproduced.
 
 ## Third-party material
 
+- [UltraconnectedSupports.lean](lean/TopologyByExample/Spaces/UltraconnectedSupports.lean)
+  adapts the finite-point collapse argument from Evgenii Pavlov's
+  [solution of TBE-OP-6956](lean/TopologyByExample/OpenProblems/Solutions/FiniteSupports.lean)
+  (Copyright 2026 Evgenii Pavlov, Apache-2.0) to the finite support extension
+  and uses compact supports of singular chains to prove injectivity on homology.
+
 - **pi-Base** data: CC BY 4.0, vendored in `data/sources/pi-base/` (see above).
 - **Mathlib**: Apache-2.0, a dependency of the Lean code, not vendored.
 - **MathJax** (<https://www.mathjax.org>, <https://github.com/mathjax/MathJax>), Apache-2.0: version 4.1.3, vendored unmodified in

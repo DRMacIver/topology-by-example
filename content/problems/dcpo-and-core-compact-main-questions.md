@@ -7,7 +7,6 @@ properties: [arc-connected, connected, countable-chain-condition, countable-tigh
 cells:
   - {space: chen-dcpo, property: arc-connected}
   - {space: chen-dcpo, property: locally-arc-connected}
-  - {space: chen-dcpo, property: locally-path-connected}
   - {space: countable-branch-space, property: frechet-urysohn}
   - {space: countable-branch-space, property: sequential}
   - {space: countable-scott-lattice, property: frechet-urysohn}
@@ -15,9 +14,7 @@ cells:
   - {space: he-dcpo, property: countable-tightness}
   - {space: he-dcpo, property: frechet-urysohn}
   - {space: he-dcpo, property: locally-arc-connected}
-  - {space: he-dcpo, property: locally-path-connected}
   - {space: he-dcpo, property: normal}
-  - {space: he-dcpo, property: path-connected}
   - {space: he-dcpo, property: sequential}
   - {space: he-dcpo, property: ultraconnected}
   - {space: hofmann-lawson-space, property: arc-connected}
@@ -29,10 +26,8 @@ cells:
   - {space: scale-dcpo, property: has-countable-dispersion-set}
   - {space: scale-dcpo, property: limit-point-compact}
   - {space: scale-dcpo, property: locally-arc-connected}
-  - {space: scale-dcpo, property: locally-path-connected}
   - {space: scale-dcpo, property: metacompact}
   - {space: scale-dcpo, property: normal}
-  - {space: scale-dcpo, property: path-connected}
   - {space: scale-dcpo, property: sigma-compact}
   - {space: scale-dcpo, property: sigma-locally-compact}
   - {space: scale-dcpo, property: ultraconnected}

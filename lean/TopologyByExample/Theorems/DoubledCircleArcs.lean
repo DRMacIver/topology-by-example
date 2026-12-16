@@ -82,13 +82,14 @@ private theorem arc_between_origins (i j : ι) (hij : i ≠ j) :
     · exact loop_injective_except_one hs ht (chart_injective i (by simpa [f, hs, ht] using he))
 
 /-- Replacing the point one of a circle by any number of origins preserves arc connectedness. -/
-theorem arcConnectedSpace_circle : ArcConnectedSpace (WithOrigins Circle 1 ι) := by
+theorem injectivelyPathConnectedSpace_circle : InjectivelyPathConnectedSpace
+    (WithOrigins Circle 1 ι) := by
   refine ⟨fun a b hab ↦ ?_⟩
   obtain ⟨x, i, rfl⟩ := exists_mk a
   obtain ⟨y, j, rfl⟩ := exists_mk b
   have inChart {x y : Circle} (k : ι) (hne : x ≠ y) :
       ∃ p : Path (mk x k : WithOrigins Circle 1 ι) (mk y k), Function.Injective p := by
-    obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y hne
+    obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hne
     exact ⟨p.map (continuous_chart k), (chart_injective k).comp hp⟩
   by_cases hx : x = 1
   · subst x

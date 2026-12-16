@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OmegaOneTailKirchIndiscrete.not_arcConnectedSpace
+lean: TopologyByExample.OmegaOneTailKirchIndiscrete.not_injectivelyPathConnectedSpace
 ---
 ## Proof
 

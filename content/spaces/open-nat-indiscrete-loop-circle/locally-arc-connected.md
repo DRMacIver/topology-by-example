@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OpenNatIndiscreteLoopCircle.not_locallyArcConnectedSpace
+lean: TopologyByExample.OpenNatIndiscreteLoopCircle.not_locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

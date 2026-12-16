@@ -246,9 +246,9 @@ theorem exists_injective_path_avoiding {C : Set Ell2} (hC : C.Countable) {p q : 
   · intro t ht
     exact ha (mem_iUnion₂.2 ⟨_, ht, t, rfl⟩)
 
-/-- Every open subset of `HilbertCountableComplement` is arc connected. -/
+/-- Every open subset of `HilbertCountableComplement` is injectively path connected. -/
 theorem arcConnectedSpace_of_isOpen {U : Set HilbertCountableComplement} (hU : IsOpen U) :
-    ArcConnectedSpace U := by
+    InjectivelyPathConnectedSpace U := by
   refine ⟨fun x y hxy ↦ ?_⟩
   have hC : (toX ⁻¹' U)ᶜ.Countable := (isOpen_iff.1 hU).2 ⟨ofX x.val, x.property⟩
   have hpq : ofX x.val ≠ ofX y.val := fun h ↦ hxy (Subtype.ext (ofX_injective h))
@@ -260,8 +260,8 @@ theorem arcConnectedSpace_of_isOpen {U : Set HilbertCountableComplement} (hU : I
       Subtype.ext (by simpa using congrArg toX hγ1)⟩,
     fun t t' h ↦ hγi (toX_injective (congrArg Subtype.val h))⟩
 
-/-- The space is arc connected. -/
-instance arcConnectedSpace : ArcConnectedSpace HilbertCountableComplement := by
+/-- The space is injectively path connected. -/
+instance arcConnectedSpace : InjectivelyPathConnectedSpace HilbertCountableComplement := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨γ, hγc, hγi, hγ0, hγ1, _⟩ :=
     exists_injective_path_avoiding countable_empty (ofX_injective.ne hxy)
@@ -270,16 +270,18 @@ instance arcConnectedSpace : ArcConnectedSpace HilbertCountableComplement := by
       by simpa using congrArg toX hγ0, by simpa using congrArg toX hγ1⟩,
     toX_injective.comp hγi⟩
 
-/-- The space is locally arc connected: every open set is arc connected. -/
-instance locallyArcConnectedSpace : LocallyArcConnectedSpace HilbertCountableComplement :=
+/-- The space is locally injectively path connected: every open set is injectively path
+connected. -/
+instance locallyArcConnectedSpace :
+    LocallyInjectivelyPathConnectedSpace HilbertCountableComplement :=
   ⟨fun _ U hU hx ↦ ⟨U, hU, hx, Subset.rfl, arcConnectedSpace_of_isOpen hU⟩⟩
 
 /-- The space is not connected by embedded arcs: any two nonempty open sets have countable
 complements, so their traces on an uncountable set meet. -/
-theorem not_embeddedArcConnected : ¬ EmbeddedArcs.Connected HilbertCountableComplement := by
+theorem not_embeddedArcConnected : ¬ ArcConnectedSpace HilbertCountableComplement := by
   intro h
   obtain ⟨x, y, hxy⟩ := exists_pair_ne HilbertCountableComplement
-  obtain ⟨p, hp⟩ := h.arc x y hxy
+  obtain ⟨p, hp⟩ := h.exists_arc x y hxy
   obtain ⟨u, v, hu, hv, h0u, h1v, huv⟩ := t2_separation (show (0 : unitInterval) ≠ 1 by simp)
   obtain ⟨U, hU, rfl⟩ := hp.isInducing.isOpen_iff.1 hu
   obtain ⟨V, hV, rfl⟩ := hp.isInducing.isOpen_iff.1 hv

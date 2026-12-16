@@ -3,7 +3,7 @@
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
 
-from generate import CONDITIONAL, ch_example, faces, signed, targets, triple, words
+from triples import CONDITIONAL, ch_example, faces, signed, targets, triple, words
 from topology_by_example.content import load_content
 from topology_by_example.neighborhood import all_space_profiles
 

@@ -29,7 +29,6 @@ from .content import (
     load_content, parse_expr,
 )
 from .construction_knowledge import lean_only_content
-from .construction_lean import render_witnesses
 from .construction_agenda import FairAgenda, StateAntichain
 from .construction_queries import _load_study_inventory, load_recipe_file, parse_recipe, format_summary
 from .frontier import Node, _Bits, _CandidateEvaluator, _apply, _expr_size
@@ -518,8 +517,6 @@ def main(argv=None):
     parser.add_argument('--saturate', action='store_true', help='continue beyond answered queries')
     parser.add_argument('--near', type=int, default=5)
     parser.add_argument('--output', type=Path)
-    parser.add_argument('--lean-output', type=Path, help='emit Lean witness proofs; compile separately')
-    parser.add_argument('--lean-manifest', type=Path, help='save witness declaration mapping (requires --lean-output)')
     args = parser.parse_args(argv)
     search = None
     can_checkpoint = False
@@ -530,12 +527,10 @@ def main(argv=None):
     try:
         if args.output and args.cache and args.output.resolve() == args.cache.resolve():
             raise ValueError('report output and search cache must be different files')
-        if args.lean_manifest and not args.lean_output:
-            raise ValueError('--lean-manifest requires --lean-output')
-        outputs = [p.resolve() for p in (args.output, args.cache, args.lean_output, args.lean_manifest) if p]
+        outputs = [p.resolve() for p in (args.output, args.cache) if p]
         inputs = {p.resolve() for p in (args.queries, args.study_inventory, args.recipes_file) if p}
         if len(set(outputs)) != len(outputs) or inputs.intersection(outputs):
-            raise ValueError('output, cache, proof, manifest and input files must be different files')
+            raise ValueError('output, cache and input files must be different files')
         if args.cache and args.cache.with_suffix(args.cache.suffix + '.lock').resolve() in inputs | set(outputs):
             raise ValueError('cache lock must be a different file from inputs and outputs')
         if args.cache:
@@ -586,20 +581,6 @@ def main(argv=None):
         results = [dict(query=text, **search.answer(q, near=args.near)) for text, q in zip(texts, queries)]
         if args.cache:
             search.save(args.cache)
-        proof = None
-        if args.lean_output:
-            progress({'phase': 'exporting_lean'})
-            witnesses = [dict(query_index=i, recipe=result['recipe'], assignment=queries[i])
-                         for i, result in enumerate(results) if result['status'] == 'witness']
-            source, manifest = render_witnesses(content, witnesses, assume=args.assume)
-            args.lean_output.parent.mkdir(parents=True, exist_ok=True)
-            args.lean_output.write_text(source)
-            if args.lean_manifest:
-                args.lean_manifest.parent.mkdir(parents=True, exist_ok=True)
-                args.lean_manifest.write_text(json.dumps(manifest, indent=2) + '\n')
-            proof = dict(status='generated-unchecked', source=str(args.lean_output),
-                         source_sha256=hashlib.sha256(source.encode()).hexdigest(),
-                         manifest=manifest)
         opportunities = {}
         for index, result in enumerate(results):
             for item in result.get('near_misses', []):
@@ -623,7 +604,7 @@ def main(argv=None):
                   'inventory': {'counts': inventory.counts, 'skipped_recipes': inventory.skipped_recipes,
                                 'stale_witnesses': inventory.stale_witnesses}
                                if inventory is not None else None,
-                  'lean_proof': proof, 'results': results}
+                  'results': results}
         output = format_summary(report) if args.format == 'text' else json.dumps(report, indent=2) + '\n'
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)

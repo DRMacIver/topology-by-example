@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.UniversalDendriteConstruction.arcConnectedSpace
+lean: TopologyByExample.UniversalDendriteConstruction.injectivelyPathConnectedSpace
 ---
 The space is a nonempty compact connected metrizable locally connected
 space by its [dendrite construction](results/dendrite.md).

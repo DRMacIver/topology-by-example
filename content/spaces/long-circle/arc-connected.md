@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.LongCircle.arcConnectedSpace
+lean: TopologyByExample.LongCircle.injectivelyPathConnectedSpace
 ---
 Define $f : L \to M^*$ by sending the least point $0$ of the long ray $L$ to $\infty$ and fixing
 every point of $M = L \setminus \{0\}$. Then $f$ is a bijection. It is continuous: on the open

@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OpenNatCantorIndiscrete.not_arcConnectedSpace
+lean: TopologyByExample.OpenNatCantorIndiscrete.not_injectivelyPathConnectedSpace
 ---
 ## Proof
 

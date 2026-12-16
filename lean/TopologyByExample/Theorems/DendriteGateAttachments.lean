@@ -28,7 +28,7 @@ open Set Topology unitInterval
 namespace TopologyByExample.DendriteTheory
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [CompactSpace X]
-variable [LocallyPathConnectedSpace X] [ArcConnectedSpace X]
+variable [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X]
 variable (hX : NoSimpleClosedCurve X) (K : Set X) (hK : IsClosed K) (hne : K.Nonempty)
 variable (y : X) (hy : y ∉ K)
 
@@ -44,12 +44,12 @@ theorem gatePoint_ne : (gatePoint K hK hne y).val ≠ y := by
 
 /-- An actual injective path along the newly added gate arc. -/
 def gateArc : Path (gatePoint K hK hne y).val y :=
-  (ArcConnectedSpace.exists_injective_path _ _ (gatePoint_ne K hK hne y hy)).choose
+  (InjectivelyPathConnectedSpace.exists_injective_path _ _ (gatePoint_ne K hK hne y hy)).choose
 
 omit [T2Space X] [CompactSpace X] [LocallyPathConnectedSpace X] in
 /-- The new gate arc is injective. -/
 theorem injective_gateArc : Function.Injective (gateArc K hK hne y hy) :=
-  (ArcConnectedSpace.exists_injective_path _ _ (gatePoint_ne K hK hne y hy)).choose_spec
+  (InjectivelyPathConnectedSpace.exists_injective_path _ _ (gatePoint_ne K hK hne y hy)).choose_spec
 
 omit [CompactSpace X] in
 include hX in

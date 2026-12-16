@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OpenNatHewittStar.not_locallyArcConnectedSpace
+lean: TopologyByExample.OpenNatHewittStar.not_locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

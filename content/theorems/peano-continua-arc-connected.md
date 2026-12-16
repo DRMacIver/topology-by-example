@@ -2,7 +2,7 @@
 name: Peano continua are arc connected
 kind: general
 status: lean
-lean: TopologyByExample.Peano.arcConnectedSpace
+lean: TopologyByExample.Peano.injectivelyPathConnectedSpace
 references:
 - source: nadler-continuum-theory
   locator: 8.23, pp. 130–131
