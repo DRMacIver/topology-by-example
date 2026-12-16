@@ -13,6 +13,7 @@ import TopologyByExample.Cardinals.Basic
 import TopologyByExample.Cardinals.StandardCPlus
 import TopologyByExample.Cardinals.StandardNovakCharacter
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -157,6 +158,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CozeroComplements
 import TopologyByExample.Theorems.CozeroMore
@@ -230,6 +255,7 @@ import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationMore
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -1221,8 +1247,9 @@ private theorem fact3VTDT53AQF6A : PreconnectedSpace TopologyByExample.HewittSta
   propLogicOVQ5B3QYRHE2 _ _ Shared00.fact7ZFT6KEJBPIR (fun _ ↦ «conditional_rule.strongly-connected-implies-connected» (X := (TopologyByExample.HewittStarIndiscreteLoop)))
 private theorem fact7HOO3OXCTAMW : PreconnectedSpace (spPTRF5VH3AKM4) :=
   propLogicNA4FZDH3CX7X _ _ _ fact3VTDT53AQF6A Shared00.factERIGX6W3LEW7 (fun _ _ ↦ «conditional_rule.product-connected.forward» (X := (TopologyByExample.HewittStarIndiscreteLoop)) (Y := (TopologyByExample.RadialInterval)))
+private theorem factK2GUAKHNYV6G : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HewittStarIndiscreteLoop := TopologyByExample.HewittStarIndiscreteLoop.injectivelyPathConnectedSpace
 private theorem factZXD4KWRUGIGY : TopologyByExample.PathPreconnectedSpace TopologyByExample.HewittStarIndiscreteLoop :=
-  propLogic2ONNXVYZFURY _ _ Shared00.factK2GUAKHNYV6G (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.HewittStarIndiscreteLoop)))
+  propLogic2ONNXVYZFURY _ _ factK2GUAKHNYV6G (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.HewittStarIndiscreteLoop)))
 private theorem fact4AWAKAHNRACS : TopologyByExample.PathPreconnectedSpace (spPTRF5VH3AKM4) :=
   propLogicNA4FZDH3CX7X _ _ _ factZXD4KWRUGIGY Shared00.factFMS4JGAQ6VQU (fun _ _ ↦ «conditional_rule.product-path-connected.forward» (X := (TopologyByExample.HewittStarIndiscreteLoop)) (Y := (TopologyByExample.RadialInterval)))
 private theorem factYFWXKH773QJB : LocallyConnectedSpace (spPTRF5VH3AKM4) :=

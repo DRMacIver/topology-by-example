@@ -135,6 +135,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -145,7 +169,6 @@ import TopologyByExample.Theorems.DispersionPoint
 import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.DomainTheoryProperties
-import TopologyByExample.Theorems.DomainTheorySeedValues
 import TopologyByExample.Theorems.DoubleJones
 import TopologyByExample.Theorems.Dowker
 import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
@@ -2391,9 +2414,8 @@ private theorem factT77HP3ZOAUOH : LocallyConnectedSpace (spCZROB3ICU3N5) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared01.fact2ITMFWQEXL3M Shared01.factQU7JZBM73ZDA («conditional_rule.sum-locally-connected» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Y := (TopologyByExample.LeftRay)))
 private theorem factYKOMDBQWTDCQ : ¬(LocallyPathConnectedSpace (spCZROB3ICU3N5)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared01.factKFQZ6EUTJ3QQ («conditional_rule.sum-locally-path-connected» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Y := (TopologyByExample.LeftRay)))
-private theorem factWXKOGVSEW7A3 : ¬(TopologyByExample.SoberSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := TopologyByExample.DomainTheorySeedValues.freeUltrafilterTopology_not_soberSpace
 private theorem fact6CBZRFALY2NK : ¬(TotallyDisconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
-  propLogicBTI3WTX5LYSO _ _ factWXKOGVSEW7A3 (fun _ ↦ «conditional_rule.totally-disconnected-implies-sober» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
+  propLogicBTI3WTX5LYSO _ _ Shared01.factWXKOGVSEW7A3 (fun _ ↦ «conditional_rule.totally-disconnected-implies-sober» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
 private theorem fact6A5JP4AIKB3G : ¬(TotallyDisconnectedSpace (spCZROB3ICU3N5)) :=
   propLogic6LDRQV7FJAA5 _ _ _ fact6CBZRFALY2NK («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Y := (TopologyByExample.LeftRay)))
 private theorem factTGMJBD2PAOWR : ¬(TotallySeparatedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=

@@ -58,6 +58,7 @@ public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.CompactRadialSeqCompact
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactUniqueEffros
 public import TopologyByExample.Theorems.Compactness
@@ -69,6 +70,30 @@ public import TopologyByExample.Theorems.CompletelyNormalConnectedScattered
 public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.Consolidated.AffineRotations
+public import TopologyByExample.Theorems.Consolidated.CantorOrbit
+public import TopologyByExample.Theorems.Consolidated.Dimension
+public import TopologyByExample.Theorems.Consolidated.DoubleMidset
+public import TopologyByExample.Theorems.Consolidated.FreeBoolean
+public import TopologyByExample.Theorems.Consolidated.FreeGroups
+public import TopologyByExample.Theorems.Consolidated.HomogeneousED
+public import TopologyByExample.Theorems.Consolidated.OcaTrivial
+public import TopologyByExample.Theorems.Consolidated.OkunevProduct
+public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+public import TopologyByExample.Theorems.Consolidated.TbeOp0172
+public import TopologyByExample.Theorems.Consolidated.TbeOp0221
+public import TopologyByExample.Theorems.Consolidated.TbeOp0322
+public import TopologyByExample.Theorems.Consolidated.TbeOp0838
+public import TopologyByExample.Theorems.Consolidated.TbeOp0932
+public import TopologyByExample.Theorems.Consolidated.TbeOp1003
+public import TopologyByExample.Theorems.Consolidated.TbeOp3236
+public import TopologyByExample.Theorems.Consolidated.TbeOp3311
+public import TopologyByExample.Theorems.Consolidated.TbeOp4000
+public import TopologyByExample.Theorems.Consolidated.TbeOp4204
+public import TopologyByExample.Theorems.Consolidated.TreeLike
+public import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 public import TopologyByExample.Theorems.ContractibleOrder
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CuratedPruningPass1
@@ -129,7 +154,6 @@ public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OrderCountablyMetacompact
-public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrdinalPerfectNormality
 public import TopologyByExample.Theorems.PSpaces
@@ -339,7 +363,7 @@ theorem propLogic34 (P1 P2 P3 : Prop) : (P3) → (P2) → ((P3) → (P2) → (P1
 theorem propLogic35 (P1 P2 : Prop) : (¬(P1)) → (((P2) ↔ (P1))) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic36 (P1 P2 P3 : Prop) : (P2) → (P1) → ((P2) → (P1) → (P3)) → (P3) := by
+theorem propLogic36 (P1 P2 P3 : Prop) : (P1) → (P2) → ((P1) → (P2) → (P3)) → (P3) := by
   classical
   tauto
 theorem propLogic37 (P1 P2 P3 P4 : Prop) : (P4) → (P3) → (¬(P2)) → ((P1) → (P4) → (P3) → (P2)) → (¬(P1)) := by
@@ -357,16 +381,16 @@ theorem propLogic40 (P1 P2 : Prop) : (¬(P1)) → ((((P1) → (P2)) ∧ ((P2) �
 theorem propLogic41 (P1 P2 : Prop) : (P1) → (P1) → ((P1) → (P1) → (P2)) → (P2) := by
   classical
   tauto
-theorem propLogic42 (P1 P2 : Prop) : (¬(P1)) → (((P2) ↔ (P1) ∧ (P1))) → (¬(P2)) := by
+theorem propLogic42 (P1 P2 P3 : Prop) : (P2) → (P1) → ((P2) → (P1) → (P3)) → (P3) := by
   classical
   tauto
-theorem propLogic43 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((P1) → (P3) → (P2)) → (¬(P3)) := by
+theorem propLogic43 (P1 P2 : Prop) : (¬(P1)) → (((P2) ↔ (P1) ∧ (P1))) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic44 (P1 P2 P3 : Prop) : (P3) → (P1) → ((P2) → (P3) → (¬(P1))) → (¬(P2)) := by
+theorem propLogic44 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((P1) → (P3) → (P2)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic45 (P1 P2 P3 : Prop) : (P1) → (P2) → ((P1) → (P2) → (P3)) → (P3) := by
+theorem propLogic45 (P1 P2 P3 : Prop) : (P3) → (P1) → ((P2) → (P3) → (¬(P1))) → (¬(P2)) := by
   classical
   tauto
 theorem propLogic46 (P1 P2 P3 : Prop) : (P3) → (P1) → ((P3) → (P1) → (P2)) → (P2) := by
@@ -531,6 +555,12 @@ theorem «conditional_rule.compact-metrizable-implies-eberlein-compact» (X : Ty
 theorem «conditional_rule.compact-metrizable-uniquely-homogeneous-implies-discrete» (X : Type _) [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] :
     DiscreteTopology X :=
   TopologyByExample.HomeoGroups.compact_metrizable_uniquelyHomogeneous_discrete
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.compact-radial-implies-sequentially-compact» (X : Type _) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.RadialSpace X] :
+    SeqCompactSpace X :=
+  TopologyByExample.CompactRadialSeqCompact.seqCompactSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1218,12 +1248,6 @@ theorem «conditional_rule.linearly-orderable-connected-implies-locally-connecte
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-theorem «conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [CountablyCompactSpace X] :
-    SeqCompactSpace X :=
-  TopologyByExample.seqCompactSpace_of_exists_linearOrder h1
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 theorem «conditional_rule.linearly-orderable-implies-completely-normal» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     CompletelyNormalSpace X :=
   by obtain ⟨o, h⟩ := h1; exact @OrderTopology.completelyNormalSpace X o _ h
@@ -1233,6 +1257,12 @@ theorem «conditional_rule.linearly-orderable-implies-completely-normal» (X : T
 theorem «conditional_rule.linearly-orderable-implies-countably-metacompact» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.CountablyMetacompactSpace X :=
   by obtain ⟨o, h⟩ := h1; exact @TopologyByExample.OrderTopology.countablyMetacompactSpace X _ o h
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.linearly-orderable-implies-radial» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    TopologyByExample.RadialSpace X :=
+  TopologyByExample.CompactHausdorff.linearlyOrderable_radial h1
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

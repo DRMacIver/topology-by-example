@@ -66,6 +66,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CozeroComplements
 import TopologyByExample.Theorems.CozeroMore
@@ -961,7 +985,6 @@ private theorem fact6HOSVUI3LJRF : CompactSpace (sp6HQZGS5DFENN) :=
   propLogic2ONNXVYZFURY _ _ Shared01.factZBKXOEQZICEU (fun _ ↦ «conditional_rule.uniform-cone-compact» (X := (TopologyByExample.StoneCechUncountable.Space)))
 private theorem factPXFNOM7NVB4P : ¬(ExtremallyDisconnected TopologyByExample.CompactUncountableStar) :=
   propLogicPO62FX7M2V75 _ _ _ Shared01.factJ7GO4QUMDJW6 Shared01.factGBGUTNRFRY4Y (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-totally-separated» (X := (TopologyByExample.CompactUncountableStar)))
-private theorem factVGW2BT3SVZPI : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.CompactUncountableStar := TopologyByExample.CompactUncountableStar.locallyInjectivelyPathConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factAHPAGILWSDZF : ¬(∃ o : LinearOrder TopologyByExample.CompactUncountableStar, @OrderTopology TopologyByExample.CompactUncountableStar _ o.toPreorder) := by
@@ -973,7 +996,7 @@ private theorem factAHPAGILWSDZF : ¬(∃ o : LinearOrder TopologyByExample.Comp
     first
     | exact («conditional_rule.locally-arc-connected-linearly-orderable-implies-first-countable» (X := X) (h2 := h2) : FirstCountableTopology TopologyByExample.CompactUncountableStar)
     | exact («conditional_rule.locally-arc-connected-linearly-orderable-implies-first-countable» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : FirstCountableTopology TopologyByExample.CompactUncountableStar)
-  have h654 : ¬(∃ o : LinearOrder TopologyByExample.CompactUncountableStar, @OrderTopology TopologyByExample.CompactUncountableStar _ o.toPreorder) := propLogic7P4VMALEVM6E (FirstCountableTopology TopologyByExample.CompactUncountableStar) (∃ o : LinearOrder TopologyByExample.CompactUncountableStar, @OrderTopology TopologyByExample.CompactUncountableStar _ o.toPreorder) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.CompactUncountableStar) factVGW2BT3SVZPI Shared01.factSKH4VOVNCPJ6 h655
+  have h654 : ¬(∃ o : LinearOrder TopologyByExample.CompactUncountableStar, @OrderTopology TopologyByExample.CompactUncountableStar _ o.toPreorder) := propLogic7P4VMALEVM6E (FirstCountableTopology TopologyByExample.CompactUncountableStar) (∃ o : LinearOrder TopologyByExample.CompactUncountableStar, @OrderTopology TopologyByExample.CompactUncountableStar _ o.toPreorder) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.CompactUncountableStar) Shared01.factVGW2BT3SVZPI Shared01.factSKH4VOVNCPJ6 h655
   exact h654
 private theorem factTSC4N3S2LMXY : TopologyByExample.InjectivelyPathConnectedSpace Circle := TopologyByExample.injectivelyPathConnectedSpace_circle
 private theorem fact4KY3B2TUSJY7 : TopologyByExample.PathPreconnectedSpace Circle :=

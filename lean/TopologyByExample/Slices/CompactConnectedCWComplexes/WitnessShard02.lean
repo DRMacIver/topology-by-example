@@ -10,6 +10,7 @@ public import TopologyByExample.Slices.CompactConnectedCWComplexes.WitnessCore
 import TopologyByExample.Slices.CompactConnectedCWComplexes.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -59,6 +60,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -121,6 +146,7 @@ import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -318,7 +344,7 @@ private theorem factTI27GJ3C6SBJ : ¬(TopologyByExample.TorsionFreeFundamentalGr
   propLogicMRIYWJYDYRXC _ _ _ _ factI3KBWKZTCSNZ factPL7KLLYJSE4W fact7I5546SJNKGF (fun _ _ _ ↦ «conditional_rule.path-connected-finite-torsion-free-pi1-implies-simply-connected» (X := (TopologyByExample.Wild.WRP3)))
 private theorem fact5M5T3DBMTIQ7 : CompactSpace TopologyByExample.Wild.WRP3 := TopologyByExample.Wild.WRP3.compact
 private theorem factW52QMWNTIVUT : ¬(TopologyByExample.AsphericalSpace TopologyByExample.Wild.WRP3) :=
-  propLogicJCFIEVND4M73 _ _ _ _ _ factLD6A3ZBEJI3K fact5M5T3DBMTIQ7 factIR3ACFGLSIAC factTI27GJ3C6SBJ (fun _ _ _ _ ↦ «conditional_rule.cw-compact-connected-aspherical-implies-torsion-free-pi1» (X := (TopologyByExample.Wild.WRP3)))
+  propLogicSGO4Y4KIK3P4 _ _ _ _ fact5M5T3DBMTIQ7 factLD6A3ZBEJI3K factTI27GJ3C6SBJ (fun _ _ _ ↦ «conditional_rule.compact-cw-complex-aspherical-implies-torsion-free-fundamental-group» (X := (TopologyByExample.Wild.WRP3)))
 private theorem factSL5YRYQIV6PG : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Wild.WRP3 := TopologyByExample.Wild.WRP3.hspace
 private theorem factSVZ3GOF7P5T4 : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Wild.WRP3 := TopologyByExample.Wild.WRP3.euler
 private theorem factCTFPJDY3PPYV : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.Wild.WRP3) :=
@@ -357,7 +383,7 @@ private theorem factOD3JW72SYTBR : TopologyByExample.AsphericalSpace TopologyByE
 private theorem factV4UMQZGVEKJ2 : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.CWKleinBottle.Single) :=
   propLogicCX6NTT4M36EU _ _ _ _ _ _ factR4ZFZCJMLRIE factZLRE4TSFDHJQ factPANY3WRK2KMQ factOD3JW72SYTBR fact5KAHE7HCP4Y3 (fun _ _ _ _ _ ↦ «conditional_rule.cw-abelian-aspherical-implies-torsion-free-homology» (X := (TopologyByExample.CWKleinBottle.Single)))
 private theorem factSYNJZ6Z2LHUH : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.CWKleinBottle.Single :=
-  propLogicBJUN33X7FVJ5 _ _ _ _ _ factR4ZFZCJMLRIE factZLRE4TSFDHJQ factPANY3WRK2KMQ factOD3JW72SYTBR (fun _ _ _ _ ↦ «conditional_rule.cw-compact-connected-aspherical-implies-torsion-free-pi1» (X := (TopologyByExample.CWKleinBottle.Single)))
+  propLogic6OOMF226FIUI _ _ _ _ factZLRE4TSFDHJQ factR4ZFZCJMLRIE factOD3JW72SYTBR (fun _ _ _ ↦ «conditional_rule.compact-cw-complex-aspherical-implies-torsion-free-fundamental-group» (X := (TopologyByExample.CWKleinBottle.Single)))
 private theorem factBHBO5NUJ7MNP : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.CWKleinBottle.Single) :=
   propLogic4UB2S7LKD7V7 _ _ _ factSYNJZ6Z2LHUH factV4UMQZGVEKJ2 (fun _ _ ↦ «conditional_rule.finite-torsion-free-pi1-implies-abelian-fundamental-group» (X := (TopologyByExample.CWKleinBottle.Single)))
 private theorem fact2ELD66KE6NWQ : TopologyByExample.PathPreconnectedSpace TopologyByExample.CWKleinBottle.Single :=
@@ -399,7 +425,7 @@ private theorem factGBE2YX373Z6S : TopologyByExample.AsphericalSpace TopologyByE
 private theorem factVHGJNHWDV2QZ : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.CWKleinBottle.Double) :=
   propLogicCX6NTT4M36EU _ _ _ _ _ _ factFZCHEIRKU2VE fact5W624Q6LBNT2 factEOD5HC3IBC25 factGBE2YX373Z6S factA62CBT256VOP (fun _ _ _ _ _ ↦ «conditional_rule.cw-abelian-aspherical-implies-torsion-free-homology» (X := (TopologyByExample.CWKleinBottle.Double)))
 private theorem factSE2NRSB2MMBG : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.CWKleinBottle.Double :=
-  propLogicBJUN33X7FVJ5 _ _ _ _ _ factFZCHEIRKU2VE fact5W624Q6LBNT2 factEOD5HC3IBC25 factGBE2YX373Z6S (fun _ _ _ _ ↦ «conditional_rule.cw-compact-connected-aspherical-implies-torsion-free-pi1» (X := (TopologyByExample.CWKleinBottle.Double)))
+  propLogic6OOMF226FIUI _ _ _ _ fact5W624Q6LBNT2 factFZCHEIRKU2VE factGBE2YX373Z6S (fun _ _ _ ↦ «conditional_rule.compact-cw-complex-aspherical-implies-torsion-free-fundamental-group» (X := (TopologyByExample.CWKleinBottle.Double)))
 private theorem fact3ULQWDUDM23A : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.CWKleinBottle.Double) :=
   propLogic4UB2S7LKD7V7 _ _ _ factSE2NRSB2MMBG factVHGJNHWDV2QZ (fun _ _ ↦ «conditional_rule.finite-torsion-free-pi1-implies-abelian-fundamental-group» (X := (TopologyByExample.CWKleinBottle.Double)))
 private theorem factZTX4WA44LBTU : TopologyByExample.PathPreconnectedSpace TopologyByExample.CWKleinBottle.Double :=

@@ -80,11 +80,34 @@ public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.Consolidated.AffineRotations
+public import TopologyByExample.Theorems.Consolidated.CantorOrbit
+public import TopologyByExample.Theorems.Consolidated.Dimension
+public import TopologyByExample.Theorems.Consolidated.DoubleMidset
+public import TopologyByExample.Theorems.Consolidated.FreeBoolean
+public import TopologyByExample.Theorems.Consolidated.FreeGroups
+public import TopologyByExample.Theorems.Consolidated.HomogeneousED
+public import TopologyByExample.Theorems.Consolidated.OcaTrivial
+public import TopologyByExample.Theorems.Consolidated.OkunevProduct
+public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+public import TopologyByExample.Theorems.Consolidated.TbeOp0172
+public import TopologyByExample.Theorems.Consolidated.TbeOp0221
+public import TopologyByExample.Theorems.Consolidated.TbeOp0322
+public import TopologyByExample.Theorems.Consolidated.TbeOp0838
+public import TopologyByExample.Theorems.Consolidated.TbeOp0932
+public import TopologyByExample.Theorems.Consolidated.TbeOp1003
+public import TopologyByExample.Theorems.Consolidated.TbeOp3236
+public import TopologyByExample.Theorems.Consolidated.TbeOp3311
+public import TopologyByExample.Theorems.Consolidated.TbeOp4000
+public import TopologyByExample.Theorems.Consolidated.TbeOp4204
+public import TopologyByExample.Theorems.Consolidated.TreeLike
+public import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -884,87 +907,84 @@ theorem fact11 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topo
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) := TopologyByExample.MediumCluster4MainClosures.KModifiedMillerClosures.secondCountableTopology branchAxiom1
 @[nolint unusedArguments]
-theorem fact13 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : LindelofSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) :=
-  propLogic1 _ _ (fact12 branchAxiom1) (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact13 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.SubmetrizableSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) :=
+  propLogic4 _ _ _ (fact5 branchAxiom1) (fact12 branchAxiom1) (fun _ _ ↦ «conditional_rule.functionally-hausdorff-second-countable-implies-submetrizable» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact14 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.DieudonneCompleteSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic5 _ _ (fact10 branchAxiom1) (fun _ ↦ «conditional_rule.dieudonne-complete-implies-completely-regular» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact14 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic7 _ _ _ (fact13 branchAxiom1) (fact9 branchAxiom1) (fun _ _ ↦ «conditional_rule.countably-paracompact-submetrizable-implies-regular» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact15 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ParacompactSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic9 _ _ _ (fact7 branchAxiom1) (fact14 branchAxiom1) (fun _ _ ↦ «conditional_rule.paracompact-t2-implies-dieudonne-complete» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact15 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(NormalSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic11 _ _ _ (fact11 branchAxiom1) (fact14 branchAxiom1) (fun _ _ ↦ «conditional_rule.normal-countably-metacompact-implies-countably-paracompact» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact16 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic44 _ _ _ (fact13 branchAxiom1) (fact15 branchAxiom1) (fun _ _ ↦ «conditional_rule.lindelof-countably-paracompact-implies-paracompact» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact16 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic6 _ _ (fact15 branchAxiom1) (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact17 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(NormalSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic11 _ _ _ (fact11 branchAxiom1) (fact16 branchAxiom1) (fun _ _ ↦ «conditional_rule.normal-countably-metacompact-implies-countably-paracompact» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact17 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic5 _ _ (fact14 branchAxiom1) (fun _ ↦ «conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact18 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompletelyNormalSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic6 _ _ (fact17 branchAxiom1) (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
-@[nolint unusedArguments]
-theorem fact19 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic5 _ _ (fact16 branchAxiom1) (fun _ ↦ «conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
-@[nolint unusedArguments]
-theorem fact20 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : PreconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) :=
+theorem fact18 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : PreconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) :=
   propLogic0 _ _ (fact0 branchAxiom1) (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact21 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.PseudocompactSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) := TopologyByExample.MediumCluster4MainClosures.KModifiedMillerClosures.not_pseudocompactSpace branchAxiom1
+theorem fact19 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.PseudocompactSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) := TopologyByExample.MediumCluster4MainClosures.KModifiedMillerClosures.not_pseudocompactSpace branchAxiom1
 @[nolint unusedArguments]
-theorem fact22 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic5 _ _ (fact21 branchAxiom1) (fun _ ↦ «conditional_rule.strongly-connected-implies-pseudocompact» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact20 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic5 _ _ (fact19 branchAxiom1) (fun _ ↦ «conditional_rule.strongly-connected-implies-pseudocompact» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact23 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic39 _ _ _ (fact0 branchAxiom1) (fact22 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-path-connected-implies-strongly-connected» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact21 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic39 _ _ _ (fact0 branchAxiom1) (fact20 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-path-connected-implies-strongly-connected» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact24 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) := TopologyByExample.S2MillerRefinements.KModifiedMiller.not_hasDispersionPoint branchAxiom1
+theorem fact22 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) := TopologyByExample.S2MillerRefinements.KModifiedMiller.not_hasDispersionPoint branchAxiom1
 @[nolint unusedArguments]
-theorem condition25 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) := by
-  have h37 : Nonempty (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) := TopologyByExample.S2MillerRefinements.KModifiedMiller.nonempty branchAxiom1
-  exact h37
+theorem condition23 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) := by
+  have h33 : Nonempty (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) := TopologyByExample.S2MillerRefinements.KModifiedMiller.nonempty branchAxiom1
+  exact h33
 @[nolint unusedArguments]
-theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Subsingleton (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  have _h38 : Nonempty (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) := (condition25 branchAxiom1)
-  propLogic5 _ _ (fact24 branchAxiom1) (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact24 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Subsingleton (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  have _h34 : Nonempty (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) := (condition23 branchAxiom1)
+  propLogic5 _ _ (fact22 branchAxiom1) (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic44 _ _ _ (fact0 branchAxiom1) (fact26 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact25 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic44 _ _ _ (fact0 branchAxiom1) (fact24 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic39 _ _ _ (fact0 branchAxiom1) (fact22 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic39 _ _ _ (fact0 branchAxiom1) (fact20 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact29 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyPathConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic5 _ _ (fact28 branchAxiom1) (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyPathConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic5 _ _ (fact26 branchAxiom1) (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
   propLogic6 _ _ (fact9 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact31 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(DiscreteTopology (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic6 _ _ (fact30 branchAxiom1) (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact29 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(DiscreteTopology (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic6 _ _ (fact28 branchAxiom1) (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact32 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic45 _ _ _ (fact0 branchAxiom1) (fact31 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic45 _ _ _ (fact0 branchAxiom1) (fact29 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact33 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) :=
+theorem fact31 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1) :=
   propLogic4 _ _ _ (fact0 branchAxiom1) (fact7 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact34 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic45 _ _ _ (fact20 branchAxiom1) (fact26 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact32 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic45 _ _ _ (fact18 branchAxiom1) (fact24 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact35 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallySeparatedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic5 _ _ (fact34 branchAxiom1) (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact33 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallySeparatedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic5 _ _ (fact32 branchAxiom1) (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact36 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+theorem fact34 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
   propLogic5 _ _ (fact10 branchAxiom1) (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact37 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+theorem fact35 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
   propLogic44 _ _ _ (fact12 branchAxiom1) (fact1 branchAxiom1) (fun _ _ ↦ «conditional_rule.scattered-second-countable-implies-sigma-compact» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact38 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
-  propLogic6 _ _ (fact30 branchAxiom1) (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+theorem fact36 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic6 _ _ (fact28 branchAxiom1) (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
+@[nolint unusedArguments]
+theorem fact37 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ParacompactSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) :=
+  propLogic5 _ _ (fact14 branchAxiom1) (fun _ ↦ «conditional_rule.paracompact-implies-countably-paracompact» (X := (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)))
 end conditionalProof13
 open conditionalProof13 in
 theorem conditionalWitness13 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : (T0Space (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) ∧ (T1Space (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) ∧ (T2Space (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) ∧ (T25Space (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) ∧ (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) ∧ (¬(RegularSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(NormalSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (PreconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) ∧ (¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(LocallyConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (TopologyByExample.BiconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(DiscreteTopology (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1)) ∧ (¬(CompactSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) ∧ (¬(ParacompactSpace (TopologyByExample.S2MillerRefinements.KModifiedMiller.Space branchAxiom1))) :=
-  ⟨(fact4 branchAxiom1), (fact8 branchAxiom1), (fact7 branchAxiom1), (fact6 branchAxiom1), (fact5 branchAxiom1), (fact9 branchAxiom1), (fact10 branchAxiom1), (fact17 branchAxiom1), (fact18 branchAxiom1), (fact19 branchAxiom1), (fact20 branchAxiom1), (fact23 branchAxiom1), (fact27 branchAxiom1), (fact28 branchAxiom1), (fact29 branchAxiom1), (fact32 branchAxiom1), (fact0 branchAxiom1), (fact24 branchAxiom1), (fact22 branchAxiom1), (fact33 branchAxiom1), (fact34 branchAxiom1), (fact35 branchAxiom1), (fact36 branchAxiom1), (fact37 branchAxiom1), (fact31 branchAxiom1), (fact30 branchAxiom1), (fact38 branchAxiom1), (fact11 branchAxiom1), (fact2 branchAxiom1), (fact15 branchAxiom1)⟩
+  ⟨(fact4 branchAxiom1), (fact8 branchAxiom1), (fact7 branchAxiom1), (fact6 branchAxiom1), (fact5 branchAxiom1), (fact9 branchAxiom1), (fact10 branchAxiom1), (fact15 branchAxiom1), (fact16 branchAxiom1), (fact17 branchAxiom1), (fact18 branchAxiom1), (fact21 branchAxiom1), (fact25 branchAxiom1), (fact26 branchAxiom1), (fact27 branchAxiom1), (fact30 branchAxiom1), (fact0 branchAxiom1), (fact22 branchAxiom1), (fact20 branchAxiom1), (fact31 branchAxiom1), (fact32 branchAxiom1), (fact33 branchAxiom1), (fact34 branchAxiom1), (fact35 branchAxiom1), (fact29 branchAxiom1), (fact28 branchAxiom1), (fact36 branchAxiom1), (fact11 branchAxiom1), (fact2 branchAxiom1), (fact37 branchAxiom1)⟩
 
 namespace conditionalProof24
 @[nolint unusedArguments]

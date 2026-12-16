@@ -10,6 +10,7 @@ import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.ForbiddenTriples.GamesExamples
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -73,6 +74,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.CozeroComplements
@@ -147,6 +172,7 @@ import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -722,11 +748,11 @@ private theorem factD737KQZZ4YJK : TopologyByExample.HomeomorphismFixedPointProp
   propLogicV6SBFFCWOE6F _ _ _ _ factT6AZR2K6TSDG factEB5OVVUBGAE7 factKEB4KX7PXFG6 («conditional_rule.sum-ctd-hfpp-left» (X := (TopologyByExample.RealProjectivePlane)) (Y := (TopologyByExample.LexicographicIntegerOmegaOne)))
 private theorem factVY7MIFASBETO : TopologyByExample.StronglyLocallyHomogeneousSpace (spZLG26UGMCF4X) :=
   propLogicWZFWVUAVDWQS _ _ _ factLURJH3RR3YBY factLJNXOFD7IUHG («conditional_rule.sum-strongly-locally-homogeneous» (X := (TopologyByExample.RealProjectivePlane)) (Y := (TopologyByExample.LexicographicIntegerOmegaOne)))
-private theorem factUC77UG3SFKWU : ∃ s : Set TopologyByExample.LexicographicIntegerOmegaOne, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s := TopologyByExample.LexicographicIntegerOmegaOne.closedDiscreteContinuum
-private theorem factPBVSRLRL5QKR : TopologyByExample.CountablyParacompactSpace TopologyByExample.LexicographicIntegerOmegaOne :=
-  propLogicOVQ5B3QYRHE2 _ _ fact3IR6LPZRSCBK (fun _ ↦ «conditional_rule.paracompact-implies-countably-paracompact» (X := (TopologyByExample.LexicographicIntegerOmegaOne)))
+private theorem factVHMQKMFBTGRF : ¬(PerfectlyNormalSpace TopologyByExample.LexicographicIntegerOmegaOne) := TopologyByExample.LexicographicIntegerOmegaOne.not_perfectlyNormal
+private theorem factDG255FSLMMUG : ¬(LocallyConnectedSpace TopologyByExample.LexicographicIntegerOmegaOne) :=
+  propLogicT6Q6UI2ZKA6R _ _ _ fact5563CPD3UXPA factVHMQKMFBTGRF (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (TopologyByExample.LexicographicIntegerOmegaOne)))
 private theorem factGM6DPNIPENCE : ¬(TopologicalSpace.SeparableSpace TopologyByExample.LexicographicIntegerOmegaOne) :=
-  propLogicU7MOJM6DGJGB _ _ _ factUC77UG3SFKWU factPBVSRLRL5QKR (fun _ h2 ↦ «conditional_rule.jones-lemma-implies-not-countably-paracompact» (X := (TopologyByExample.LexicographicIntegerOmegaOne)) (h2 := h2))
+  propLogicHXGCY2TARWSJ _ _ _ fact3ZIGNEWQJ2LS factDG255FSLMMUG (fun _ _ ↦ «conditional_rule.p-space-separable-implies-locally-connected» (X := (TopologyByExample.LexicographicIntegerOmegaOne)))
 private theorem fact35XTAGRLGEOZ : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.LexicographicIntegerOmegaOne :=
   propLogicCMPIRBUYC3IY _ _ factGM6DPNIPENCE (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (TopologyByExample.LexicographicIntegerOmegaOne)) (h1 := h1))
 private theorem factKMLMKFBYI5JP : TopologyByExample.CountableDenseHomogeneousSpace (spZLG26UGMCF4X) :=
@@ -741,7 +767,6 @@ private theorem factSBTSMYN7HFZ4 : ¬(CompactSpace TopologyByExample.Lexicograph
   propLogicHSOW4744KAQM _ _ factDX4ZITPYDVYV (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.LexicographicIntegerOmegaOne)))
 private theorem factNWO55PPGEYJ2 : ¬(CompactSpace (spZLG26UGMCF4X)) :=
   propLogicEORSNBC7IGRK _ _ _ factSBTSMYN7HFZ4 («conditional_rule.sum-compact» (X := (TopologyByExample.RealProjectivePlane)) (Y := (TopologyByExample.LexicographicIntegerOmegaOne)))
-private theorem factVHMQKMFBTGRF : ¬(PerfectlyNormalSpace TopologyByExample.LexicographicIntegerOmegaOne) := TopologyByExample.LexicographicIntegerOmegaOne.not_perfectlyNormal
 private theorem factSBGUICFAR4HF : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.LexicographicIntegerOmegaOne) :=
   propLogicHSOW4744KAQM _ _ factVHMQKMFBTGRF (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.LexicographicIntegerOmegaOne)))
 private theorem factUUWEJR3SCSOZ : ¬(TopologicalSpace.MetrizableSpace (spZLG26UGMCF4X)) :=

@@ -102,6 +102,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DenseFilterExpansion
@@ -200,7 +224,7 @@ import TopologyByExample.Theorems.StationaryOrdinal
 import TopologyByExample.Theorems.StoneCechConstruction
 import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 import TopologyByExample.Theorems.StoneFiniteCode
-import TopologyByExample.Theorems.Submetrizable
+public import TopologyByExample.Theorems.Submetrizable
 import TopologyByExample.Theorems.SuslinCarrier
 import TopologyByExample.Theorems.TwinPoints
 import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -623,21 +647,19 @@ theorem factSYZGJNJHQAX7 : TopologyByExample.FixedPointProperty TopologyByExampl
 theorem fact2B2YZ4FBU24H : PreconnectedSpace TopologyByExample.CombSpace :=
   propLogicOVQ5B3QYRHE2 _ _ factSYZGJNJHQAX7 (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := (TopologyByExample.CombSpace)))
 theorem factDYWTJPNPX6NG : ContractibleSpace TopologyByExample.CombSpace := TopologyByExample.PolishSpaces.combSpace_contractible
-theorem fact6BNGVU6SKLRV : CountablyCompactSpace TopologyByExample.CombSpace :=
-  propLogic2ONNXVYZFURY _ _ factQYXZBQYYA5PO (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.CombSpace)))
-theorem factE7KXP2BZYADD : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.CombSpace :=
-  propLogic2ONNXVYZFURY _ _ factPLBZ6J73KGPA (fun _ ↦ «conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := (TopologyByExample.CombSpace)))
-theorem fact6NLSTDJXRVRT : SecondCountableTopology TopologyByExample.CombSpace :=
-  propLogicB6XQEAJICZUX _ _ _ fact6BNGVU6SKLRV factE7KXP2BZYADD (fun _ _ ↦ «conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (TopologyByExample.CombSpace)))
-theorem factJU6ORPKVGYHM : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CombSpace) := TopologyByExample.PolishSpaces.combSpace_not_homogeneous
-theorem factCGMJVOKGQFP5 : ¬(TopologyByExample.OpenOrbitsSpace TopologyByExample.CombSpace) :=
-  propLogicCEAWPNL42FWE _ _ _ fact2B2YZ4FBU24H factJU6ORPKVGYHM (fun _ _ ↦ «conditional_rule.open-orbits-connected-implies-homogeneous» (X := (TopologyByExample.CombSpace)))
-theorem fact7XCY5DW4GZJM : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CombSpace) :=
-  propLogicNDFIW4KYMVYV _ _ _ fact6NLSTDJXRVRT factCGMJVOKGQFP5 (fun _ _ ↦ «conditional_rule.second-countable-cdh-implies-open-orbits» (X := (TopologyByExample.CombSpace)))
 theorem factLKYMJGTJ3BH2 : SigmaCompactSpace TopologyByExample.CombSpace :=
   propLogic2ONNXVYZFURY _ _ factQYXZBQYYA5PO (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.CombSpace)))
+theorem fact6XX2WLQNNWER : TopologyByExample.SubmetrizableSpace TopologyByExample.CombSpace :=
+  propLogic2ONNXVYZFURY _ _ factPLBZ6J73KGPA (fun _ ↦ «conditional_rule.metrizable-implies-submetrizable» (X := (TopologyByExample.CombSpace)))
+theorem factRAFJHQKEUDSR : TopologicalSpace.SeparableSpace TopologyByExample.CombSpace :=
+  propLogicNA4FZDH3CX7X _ _ _ factLKYMJGTJ3BH2 fact6XX2WLQNNWER (fun _ _ ↦ «conditional_rule.sigma-compact-submetrizable-implies-separable» (X := (TopologyByExample.CombSpace)))
 theorem factGZHKK3O2KQCC : RegularSpace TopologyByExample.CombSpace :=
   propLogic2ONNXVYZFURY _ _ factPLBZ6J73KGPA (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.CombSpace)))
+theorem factAHCI5FDWO6DS : LocallyCompactSpace TopologyByExample.CombSpace :=
+  propLogicNA4FZDH3CX7X _ _ _ factGZHKK3O2KQCC factFX4TQUB37RL2 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (TopologyByExample.CombSpace)))
+theorem factDZ6VV4LZVOMY : ¬(LocallyConnectedSpace TopologyByExample.CombSpace) := TopologyByExample.CombSpace.not_locallyConnectedSpace
+theorem fact7XCY5DW4GZJM : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CombSpace) :=
+  propLogicF5OFIOSP2OK7 _ _ _ _ _ _ fact2TC6EJBQUBTF factRAFJHQKEUDSR fact2B2YZ4FBU24H factAHCI5FDWO6DS factDZ6VV4LZVOMY (fun _ _ _ _ _ ↦ «conditional_rule.connected-locally-compact-polish-cdh-implies-locally-connected» (X := (TopologyByExample.CombSpace)))
 theorem factJODATFTY4GTQ : T2Space TopologyByExample.CombSpace :=
   propLogic2ONNXVYZFURY _ _ factPLBZ6J73KGPA (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.CombSpace)))
 theorem factXJ4R3HF4XLE3 : T1Space TopologyByExample.CombSpace :=
@@ -647,9 +669,14 @@ theorem factKVJTNGSLP4CB : TopologyByExample.DimAtMostOneSpace TopologyByExample
   propLogicSLYEFKHLNEGT _ _ _ _ _ factLKYMJGTJ3BH2 factGZHKK3O2KQCC factXJ4R3HF4XLE3 factKKKO7XUVCIYP (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-regular-t1-cds-implies-dim-at-most-one» (X := (TopologyByExample.CombSpace)))
 theorem factJK32BAIFUFZJ : TopologyByExample.FiniteDimensionalSpace TopologyByExample.CombSpace :=
   propLogic2ONNXVYZFURY _ _ factKVJTNGSLP4CB (fun _ ↦ «conditional_rule.dim-at-most-one-implies-finite-dimensional» (X := (TopologyByExample.CombSpace)))
+theorem fact6BNGVU6SKLRV : CountablyCompactSpace TopologyByExample.CombSpace :=
+  propLogic2ONNXVYZFURY _ _ factQYXZBQYYA5PO (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.CombSpace)))
+theorem factE7KXP2BZYADD : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.CombSpace :=
+  propLogic2ONNXVYZFURY _ _ factPLBZ6J73KGPA (fun _ ↦ «conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := (TopologyByExample.CombSpace)))
+theorem fact6NLSTDJXRVRT : SecondCountableTopology TopologyByExample.CombSpace :=
+  propLogicB6XQEAJICZUX _ _ _ fact6BNGVU6SKLRV factE7KXP2BZYADD (fun _ _ ↦ «conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (TopologyByExample.CombSpace)))
 theorem factLKU56JW3M7VW : TopologyByExample.CountableDimensionalSpace TopologyByExample.CombSpace :=
   propLogicCZQ7DWUSXZQ7 _ _ _ _ factJK32BAIFUFZJ fact6NLSTDJXRVRT factGZHKK3O2KQCC (fun _ _ _ ↦ «conditional_rule.finite-dimensional-second-countable-regular-implies-countable-dimensional» (X := (TopologyByExample.CombSpace)))
-theorem factDZ6VV4LZVOMY : ¬(LocallyConnectedSpace TopologyByExample.CombSpace) := TopologyByExample.CombSpace.not_locallyConnectedSpace
 theorem factU4LOY3RJIWU3 : ¬(DiscreteTopology TopologyByExample.CombSpace) :=
   propLogicHSOW4744KAQM _ _ factDZ6VV4LZVOMY (fun _ ↦ «conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.CombSpace)))
 theorem factYFH4NIZ2WQP3 : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.CombSpace) := TopologyByExample.PolishSpaces.combSpace_not_embeddableInRealLine
@@ -658,17 +685,16 @@ theorem factFLDWCXMYT4O7 : ¬(Subsingleton TopologyByExample.CombSpace) :=
   propLogicBTI3WTX5LYSO _ _ fact2Z52AN6GOSPH (fun _ ↦ «conditional_rule.subsingleton-implies-rigid» (X := (TopologyByExample.CombSpace)))
 theorem factAASJN4OWOGP5 : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.CombSpace) :=
   propLogicFWRLLQ4LAOT4 _ _ _ _ fact2B2YZ4FBU24H factXJ4R3HF4XLE3 factFLDWCXMYT4O7 (fun _ _ _ ↦ «conditional_rule.connected-t1-has-isolated-point-implies-subsingleton» (X := (TopologyByExample.CombSpace)))
-theorem factAHCI5FDWO6DS : LocallyCompactSpace TopologyByExample.CombSpace :=
-  propLogicNA4FZDH3CX7X _ _ _ factGZHKK3O2KQCC factFX4TQUB37RL2 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (TopologyByExample.CombSpace)))
+theorem factJU6ORPKVGYHM : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CombSpace) := TopologyByExample.PolishSpaces.combSpace_not_homogeneous
 theorem fact2DYDEHNRKHO4 : NormalSpace TopologyByExample.CombSpace :=
   propLogicB6XQEAJICZUX _ _ _ factQYXZBQYYA5PO factJODATFTY4GTQ (fun _ _ ↦ «conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.CombSpace)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem conditionTK2L2AVUCAAR : Nonempty TopologyByExample.CombSpace := by
-  have h326 : Nonempty TopologyByExample.CombSpace := inferInstance
-  exact h326
+  have h328 : Nonempty TopologyByExample.CombSpace := inferInstance
+  exact h328
 theorem factK2UO2IWZZCW6 : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.CombSpace) :=
-  have _h327 : Nonempty TopologyByExample.CombSpace := conditionTK2L2AVUCAAR
+  have _h329 : Nonempty TopologyByExample.CombSpace := conditionTK2L2AVUCAAR
   propLogic27A7SAUGIGCQ _ _ factFX4TQUB37RL2 (fun _ ↦ «conditional_rule.nonempty-weakly-locally-compact-implies-not-nowhere-locally-compact» (X := (TopologyByExample.CombSpace)))
 theorem factZBN6AVXZRLEP : TopologyByExample.PathPreconnectedSpace TopologyByExample.CombSpace :=
   propLogic2ONNXVYZFURY _ _ fact5AM7CWMOD6SE (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.CombSpace)))
@@ -676,8 +702,6 @@ theorem fact4DEJJBYF3GYA : ¬(TopologyByExample.TotallyPathDisconnectedSpace Top
   propLogicCEAWPNL42FWE _ _ _ factZBN6AVXZRLEP factFLDWCXMYT4O7 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.CombSpace)))
 theorem factEZSX6IJH7QXB : ¬(TopologyByExample.PunctiformSpace TopologyByExample.CombSpace) :=
   propLogicHSOW4744KAQM _ _ fact4DEJJBYF3GYA (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (TopologyByExample.CombSpace)))
-theorem factRAFJHQKEUDSR : TopologicalSpace.SeparableSpace TopologyByExample.CombSpace :=
-  propLogic2ONNXVYZFURY _ _ fact6NLSTDJXRVRT (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.CombSpace)))
 theorem factZ5UWYR3SIGEA : ¬(TotallyDisconnectedSpace TopologyByExample.CombSpace) :=
   propLogic35ABAMOZBBM3 _ _ _ fact2B2YZ4FBU24H factU4LOY3RJIWU3 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.CombSpace)))
 theorem fact4UW7C6AQJIKL : ¬(TotallySeparatedSpace TopologyByExample.CombSpace) :=

@@ -505,6 +505,30 @@ public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.ConnectedCardinality
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.Consolidated.AffineRotations
+public import TopologyByExample.Theorems.Consolidated.CantorOrbit
+public import TopologyByExample.Theorems.Consolidated.Dimension
+public import TopologyByExample.Theorems.Consolidated.DoubleMidset
+public import TopologyByExample.Theorems.Consolidated.FreeBoolean
+public import TopologyByExample.Theorems.Consolidated.FreeGroups
+public import TopologyByExample.Theorems.Consolidated.HomogeneousED
+public import TopologyByExample.Theorems.Consolidated.OcaTrivial
+public import TopologyByExample.Theorems.Consolidated.OkunevProduct
+public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+public import TopologyByExample.Theorems.Consolidated.TbeOp0172
+public import TopologyByExample.Theorems.Consolidated.TbeOp0221
+public import TopologyByExample.Theorems.Consolidated.TbeOp0322
+public import TopologyByExample.Theorems.Consolidated.TbeOp0838
+public import TopologyByExample.Theorems.Consolidated.TbeOp0932
+public import TopologyByExample.Theorems.Consolidated.TbeOp1003
+public import TopologyByExample.Theorems.Consolidated.TbeOp3236
+public import TopologyByExample.Theorems.Consolidated.TbeOp3311
+public import TopologyByExample.Theorems.Consolidated.TbeOp4000
+public import TopologyByExample.Theorems.Consolidated.TbeOp4204
+public import TopologyByExample.Theorems.Consolidated.TreeLike
+public import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
@@ -675,6 +699,7 @@ public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.SeparableCompression
+public import TopologyByExample.Theorems.SeparablePSpaceLocallyConnected
 public import TopologyByExample.Theorems.SeparatedActions
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
@@ -1026,6 +1051,11 @@ private abbrev «conditional_rule.contractible-implies-simply-connected» :=
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.contractible-implies-weakly-contractible» :=
+  fun (X : Type _) [TopologicalSpace X] [ContractibleSpace X] ↦ (TopologyByExample.LocalHomotopy.weakContractible_of_contractible : TopologyByExample.LocalHomotopy.WeakContractible (X))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.countable-baire-t1-abelian-homeo-implies-finite» :=
   fun (X : Type _) [TopologicalSpace X] [Countable X] [BaireSpace X] [T1Space X] [TopologyByExample.AbelianHomeomorphismGroup X] ↦ (TopologyByExample.HomeoGroups.countable_baire_t1_abelian_finite : Finite X)
 
@@ -1278,11 +1308,6 @@ private abbrev «conditional_rule.discrete-implies-extremally-disconnected» :=
 @[nolint unusedArguments]
 private abbrev «conditional_rule.discrete-implies-linearly-orderable» :=
   fun (X : Type _) [TopologicalSpace X] [DiscreteTopology X] ↦ (TopologyByExample.discrete_linearlyOrderable : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-private abbrev «conditional_rule.discrete-implies-locally-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [DiscreteTopology X] ↦ (inferInstance : LocallyConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1728,6 +1753,11 @@ private abbrev «conditional_rule.open-extension-cardinality-less-than-c» :=
 @[nolint unusedArguments]
 private abbrev «conditional_rule.ordinal-space-implies-scattered» :=
   fun (X : Type _) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] ↦ (TopologyByExample.scattered_of_ordinal : TopologyByExample.ScatteredSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.p-space-separable-implies-locally-connected» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.PSpace X] [TopologicalSpace.SeparableSpace X] ↦ (TopologyByExample.SeparablePSpaceLocallyConnected.locallyConnectedSpace_of_pSpace_of_separable : LocallyConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -2223,6 +2253,11 @@ private abbrev «conditional_rule.uniform-cone-separable» :=
 @[nolint unusedArguments]
 private abbrev «conditional_rule.w-space-implies-frechet-urysohn» :=
   fun (X : Type _) [TopologicalSpace X] [TopologyByExample.WSpace X] ↦ (TopologyByExample.WSpace.frechet : FrechetUrysohnSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.weakly-contractible-zero-dimensional-implies-p-space» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) [ZeroDimensionalSpace X] ↦ (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T486 _ _ hn h1 inferInstance) : TopologyByExample.PSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -32497,60 +32532,60 @@ set_option linter.unusedTactic false in
 -- Derived case of rigid-compact-comb-attachment/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space = Cardinal.aleph 1) := by
   classical
-  have h4 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := TopologyByExample.Spaces.RigidCompactCombAttachment.isCompletelyMetrizableSpace
-  have h5 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := by
+  have h5 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := TopologyByExample.Spaces.RigidCompactCombAttachment.isCompletelyMetrizableSpace
+  have h6 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (TopologyByExample.DieudonneCompleteSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.RigidCompactCombAttachment.Space
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h1
-    exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space)
-  have h3 : TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := propLogic5 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) h4 h5
-  have h6 : (TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (T2Space TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := by
+    exact («conditional_rule.completely-metrizable-implies-dieudonne-complete» (X := X) : TopologyByExample.DieudonneCompleteSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space)
+  have h4 : TopologyByExample.DieudonneCompleteSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := propLogic5 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (TopologyByExample.DieudonneCompleteSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) h5 h6
+  have h7 : (TopologyByExample.DieudonneCompleteSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (CompletelyRegularSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.RigidCompactCombAttachment.Space
     intro h1
-    let : TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h1
-    exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.Spaces.RigidCompactCombAttachment.Space)
-  have h2 : T2Space TopologyByExample.Spaces.RigidCompactCombAttachment.Space := propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (T2Space TopologyByExample.Spaces.RigidCompactCombAttachment.Space) h3 h6
-  have h9 : ContractibleSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := TopologyByExample.Spaces.RigidCompactCombAttachment.contractibleSpace
-  have h10 : (ContractibleSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := by
+    let : TopologyByExample.DieudonneCompleteSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h1
+    exact («conditional_rule.dieudonne-complete-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space)
+  have h3 : CompletelyRegularSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := propLogic1 (CompletelyRegularSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (TopologyByExample.DieudonneCompleteSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) h4 h7
+  have h10 : ContractibleSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := TopologyByExample.Spaces.RigidCompactCombAttachment.contractibleSpace
+  have h11 : (ContractibleSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.Spaces.RigidCompactCombAttachment.Space)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.RigidCompactCombAttachment.Space
     intro h1
     let : ContractibleSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h1
-    exact («conditional_rule.contractible-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space)
-  have h8 : TopologyByExample.PathPreconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := propLogic5 (ContractibleSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) h9 h10
-  have h13 : ¬(LocallyConnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := TopologyByExample.Spaces.RigidCompactCombAttachment.not_locallyConnectedSpace
-  have h14 : (DiscreteTopology TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (LocallyConnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Spaces.RigidCompactCombAttachment.Space
-    intro h1
-    let : DiscreteTopology TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h1
-    exact («conditional_rule.discrete-implies-locally-connected» (X := X) : LocallyConnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space)
-  have h12 : ¬(DiscreteTopology TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := propLogic4 (DiscreteTopology TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (LocallyConnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) h13 h14
-  have h15 : (Subsingleton TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (DiscreteTopology TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := by
-    clear * -
-    let X : Type _ := TopologyByExample.Spaces.RigidCompactCombAttachment.Space
-    intro h1
-    let : Subsingleton TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h1
-    exact («conditional_rule.subsingleton-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.Spaces.RigidCompactCombAttachment.Space)
-  have h11 : ¬(Subsingleton TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := propLogic7 (DiscreteTopology TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (Subsingleton TopologyByExample.Spaces.RigidCompactCombAttachment.Space) h12 h15
-  have h16 : (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (Subsingleton TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := by
+    exact («conditional_rule.contractible-implies-weakly-contractible» (X := X) : TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.Spaces.RigidCompactCombAttachment.Space))
+  have h9 : TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := propLogic5 (ContractibleSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.Spaces.RigidCompactCombAttachment.Space)) h10 h11
+  have h13 : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := TopologyByExample.Spaces.RigidCompactCombAttachment.separableSpace
+  have h14 : ¬(LocallyConnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := TopologyByExample.Spaces.RigidCompactCombAttachment.not_locallyConnectedSpace
+  have h15 : (TopologyByExample.PSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (TopologicalSpace.SeparableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (LocallyConnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.RigidCompactCombAttachment.Space
     intro h1 h2
-    let : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h1
-    let : TopologyByExample.PathPreconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h2
-    exact («conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.Spaces.RigidCompactCombAttachment.Space)
-  have h7 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := propLogic11 (TopologyByExample.PathPreconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (Subsingleton TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) h8 h11 h16
-  have h17 : (Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space = Cardinal.aleph 1) → (T2Space TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := by
+    let : TopologyByExample.PSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h1
+    let : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h2
+    exact («conditional_rule.p-space-separable-implies-locally-connected» (X := X) : LocallyConnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space)
+  have h12 : ¬(TopologyByExample.PSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := propLogic44 (LocallyConnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (TopologyByExample.PSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (TopologicalSpace.SeparableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) h13 h14 h15
+  have h16 : (TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.Spaces.RigidCompactCombAttachment.Space)) → (ZeroDimensionalSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (TopologyByExample.PSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Spaces.RigidCompactCombAttachment.Space
+    intro h1 h2
+    let : ZeroDimensionalSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h2
+    exact («conditional_rule.weakly-contractible-zero-dimensional-implies-p-space» (X := X) (h1 := h1) : TopologyByExample.PSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space)
+  have h8 : ¬(ZeroDimensionalSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := propLogic28 (TopologyByExample.PSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.Spaces.RigidCompactCombAttachment.Space)) (ZeroDimensionalSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) h9 h12 h16
+  have h17 : (CompletelyRegularSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) → (Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space < Cardinal.continuum) → (ZeroDimensionalSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.Spaces.RigidCompactCombAttachment.Space
+    intro h1 h2
+    let : CompletelyRegularSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h1
+    exact («conditional_rule.completely-regular-less-than-continuum-implies-zero-dimensional» (X := X) (h2 := h2) : ZeroDimensionalSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space)
+  have h2 : ¬(Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space < Cardinal.continuum) := propLogic8 (Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space < Cardinal.continuum) (CompletelyRegularSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (ZeroDimensionalSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) h3 h8 h17
+  have h18 : (Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
     let X : Type _ := TopologyByExample.Spaces.RigidCompactCombAttachment.Space
-    intro h1 h2
-    let : T2Space TopologyByExample.Spaces.RigidCompactCombAttachment.Space := h2
-    exact («conditional_rule.not-ch-cardinality-aleph-one-t2-implies-totally-path-disconnected» (a1 := a1) (X := X) (h1 := h1) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space)
-  have h1 : ¬(Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space = Cardinal.aleph 1) := propLogic9 (Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space = Cardinal.aleph 1) (T2Space TopologyByExample.Spaces.RigidCompactCombAttachment.Space) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) h2 h7 h17
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space < Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.Spaces.RigidCompactCombAttachment.Space < Cardinal.continuum) h2 h18
   exact h1
 
 set_option maxHeartbeats 800000 in

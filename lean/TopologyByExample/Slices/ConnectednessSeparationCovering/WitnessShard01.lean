@@ -9,6 +9,7 @@ public import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessCo
 import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -83,6 +84,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.DenseFilterExpansion
@@ -153,6 +178,7 @@ public import TopologyByExample.Theorems.RightOrderTopologies
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationMore
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -3900,15 +3926,16 @@ private theorem factXBQ224JZUPS6 : TopologyByExample.CountablyMetacompactSpace (
   propLogic6QYYBAVIYYYO _ _ _ _ _ Shared00.factTCWSNJLJGEI4 factNPVFBYISO3NJ Shared00.fact7W3H77RFIPED factUCMCZSFGTKQR («conditional_rule.wedge-countably-metacompact» (X := (OnePoint ℚ)) (Y := (TopologyByExample.RefinedErdosInfinity)))
 private theorem factKWSUNXQNBJZM : ¬(CompactSpace (spVEG6M7AQFKKU)) :=
   propLogicP5P7ALPFNFJU _ _ _ _ _ Shared00.factTCWSNJLJGEI4 factNPVFBYISO3NJ factEK4C2HJTPG6L («conditional_rule.wedge-compact» (X := (OnePoint ℚ)) (Y := (TopologyByExample.RefinedErdosInfinity)))
+private theorem factO2LTQDXU4W5T : SecondCountableTopology TopologyByExample.RefinedErdosInfinity := inferInstance
+private theorem factUBP4P7GOC2N7 : TopologyByExample.SubmetrizableSpace TopologyByExample.RefinedErdosInfinity :=
+  propLogicVXPYTCAQVOBL _ _ _ fact5ZTJGSUS4VGV factO2LTQDXU4W5T (fun _ _ ↦ «conditional_rule.functionally-hausdorff-second-countable-implies-submetrizable» (X := (TopologyByExample.RefinedErdosInfinity)))
 private theorem factP55ZEMTLI42N : ¬(TopologyByExample.SemiregularSpace TopologyByExample.RefinedErdosInfinity) := TopologyByExample.RefinedErdosInfinity.not_semiregularSpace
 private theorem factJ5UNSXH3SS3P : ¬(RegularSpace TopologyByExample.RefinedErdosInfinity) :=
   propLogicHSOW4744KAQM _ _ factP55ZEMTLI42N (fun _ ↦ «conditional_rule.regular-implies-semiregular» (X := (TopologyByExample.RefinedErdosInfinity)))
-private theorem fact2WGF6K7HRZMY : ¬(CompletelyRegularSpace TopologyByExample.RefinedErdosInfinity) :=
-  propLogicHSOW4744KAQM _ _ factJ5UNSXH3SS3P (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.RefinedErdosInfinity)))
-private theorem factFYSCRVFBHPU2 : ¬(TopologyByExample.DieudonneCompleteSpace TopologyByExample.RefinedErdosInfinity) :=
-  propLogicBTI3WTX5LYSO _ _ fact2WGF6K7HRZMY (fun _ ↦ «conditional_rule.dieudonne-complete-implies-completely-regular» (X := (TopologyByExample.RefinedErdosInfinity)))
+private theorem factHR4M27ZILLXJ : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.RefinedErdosInfinity) :=
+  propLogicT6Q6UI2ZKA6R _ _ _ factUBP4P7GOC2N7 factJ5UNSXH3SS3P (fun _ _ ↦ «conditional_rule.countably-paracompact-submetrizable-implies-regular» (X := (TopologyByExample.RefinedErdosInfinity)))
 private theorem factLFU3GSQCT2DX : ¬(ParacompactSpace TopologyByExample.RefinedErdosInfinity) :=
-  propLogic4UB2S7LKD7V7 _ _ _ factX2AW745RG2Y5 factFYSCRVFBHPU2 (fun _ _ ↦ «conditional_rule.paracompact-t2-implies-dieudonne-complete» (X := (TopologyByExample.RefinedErdosInfinity)))
+  propLogicBTI3WTX5LYSO _ _ factHR4M27ZILLXJ (fun _ ↦ «conditional_rule.paracompact-implies-countably-paracompact» (X := (TopologyByExample.RefinedErdosInfinity)))
 private theorem factZWUNFIVJF4FT : ¬(ParacompactSpace (spVEG6M7AQFKKU)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factTCWSNJLJGEI4 factNPVFBYISO3NJ factLFU3GSQCT2DX («conditional_rule.wedge-paracompact» (X := (OnePoint ℚ)) (Y := (TopologyByExample.RefinedErdosInfinity)))
 private theorem factXBHDYYSDZPH2 : T0Space (spSU76RXLJPWWI) :=

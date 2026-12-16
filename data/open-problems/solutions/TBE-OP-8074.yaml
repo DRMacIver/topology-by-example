@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8074
+resolution: disproved
+points: 20
+date: '2026-12-16'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TheoryEngineBatch.op8074
+notes: Disproved in ZFC via the theory engine using verified implications (weakly-locally-compact-kc-implies-locally-relatively-compact,
+  sigma-locally-compact-implies-weakly-locally-compact, lindelof-locally-relatively-compact-implies-strongly-paracompact,
+  sigma-compact-implies-lindelof, sigma-locally-compact-implies-sigma-compact, strongly-paracompact-implies-paracompact).

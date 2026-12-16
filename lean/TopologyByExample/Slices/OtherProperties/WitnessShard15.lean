@@ -9,6 +9,7 @@ public import TopologyByExample.Slices.OtherProperties.WitnessCore
 import TopologyByExample.Slices.OtherProperties.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -148,6 +149,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -215,6 +240,7 @@ import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -2030,12 +2056,13 @@ private theorem factNBAZ3JR64BSK : ¬(LocallyPathConnectedSpace TopologyByExampl
   propLogicZZGHTQPGM6GV _ _ _ factOTJ2BW4SQXWP factCGJYEKBO5M7X (fun _ _ ↦ «conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.CofiniteNatChain)))
 private theorem factC7GEI4BCUZAF : ¬(LocallyPathConnectedSpace (spSDNEA7M4BR4C)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factNBAZ3JR64BSK («conditional_rule.sum-locally-path-connected» (X := (TopologyByExample.CofiniteNatChain)) (Y := (TopologyByExample.RadialPlane)))
+private theorem fact6KFZDC6XD4RK : TopologyByExample.CoherentSpace TopologyByExample.CofiniteNatChain := TopologyByExample.MainClosures.cofiniteChain_coherentSpace
 private theorem factSEQCPHEAFI45 : ¬(TotallyDisconnectedSpace TopologyByExample.CofiniteNatChain) :=
-  propLogic35ABAMOZBBM3 _ _ _ factOTJ2BW4SQXWP factGQXLDWZVONAT (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.CofiniteNatChain)))
+  propLogicZZGHTQPGM6GV _ _ _ fact6KFZDC6XD4RK fact274KBYVWQM3I (fun _ _ ↦ «conditional_rule.coherent-totally-disconnected-implies-unique-sequential-limits» (X := (TopologyByExample.CofiniteNatChain)))
 private theorem fact2774GLNFNCS2 : ¬(TotallyDisconnectedSpace (spSDNEA7M4BR4C)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factSEQCPHEAFI45 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.CofiniteNatChain)) (Y := (TopologyByExample.RadialPlane)))
 private theorem factNGXJF4JQWASV : ¬(TotallySeparatedSpace TopologyByExample.CofiniteNatChain) :=
-  propLogicBTI3WTX5LYSO _ _ factUNXGTXDI567P (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.CofiniteNatChain)))
+  propLogicBTI3WTX5LYSO _ _ factSEQCPHEAFI45 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.CofiniteNatChain)))
 private theorem factQSN3TP54WRTF : ¬(TotallySeparatedSpace (spSDNEA7M4BR4C)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factNGXJF4JQWASV («conditional_rule.sum-totally-separated» (X := (TopologyByExample.CofiniteNatChain)) (Y := (TopologyByExample.RadialPlane)))
 private theorem fact3ZJ2C5T24L6J : ¬(IndiscreteTopology TopologyByExample.CofiniteNatChain) :=

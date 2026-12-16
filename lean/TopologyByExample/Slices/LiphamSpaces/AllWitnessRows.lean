@@ -175,15 +175,37 @@ public import TopologyByExample.Cardinals.SpectrumOne
 public import TopologyByExample.Cardinals.SpectrumOneModel
 public import TopologyByExample.Cardinals.SpectrumRelative
 public import TopologyByExample.Cardinals.StandardArens
+public import TopologyByExample.Cardinals.StandardBoundingStar
 public import TopologyByExample.Cardinals.StandardBox
 public import TopologyByExample.Cardinals.StandardCPlus
 public import TopologyByExample.Cardinals.StandardCofinality
+public import TopologyByExample.Cardinals.StandardCofiniteFan
 public import TopologyByExample.Cardinals.StandardCompact
+public import TopologyByExample.Cardinals.StandardCountAppert
+public import TopologyByExample.Cardinals.StandardCountArens
+public import TopologyByExample.Cardinals.StandardCountBranch
+public import TopologyByExample.Cardinals.StandardCountColumn
+public import TopologyByExample.Cardinals.StandardCountCompactCode
+public import TopologyByExample.Cardinals.StandardCountCompactCofinal
+public import TopologyByExample.Cardinals.StandardCountCompactStages
+public import TopologyByExample.Cardinals.StandardCountDensityZero
+public import TopologyByExample.Cardinals.StandardCountDuplicate
+public import TopologyByExample.Cardinals.StandardCountNoetherian
+public import TopologyByExample.Cardinals.StandardCountRationals
+public import TopologyByExample.Cardinals.StandardCountSparse
 public import TopologyByExample.Cardinals.StandardCubeValues
 public import TopologyByExample.Cardinals.StandardDominatingOne
 public import TopologyByExample.Cardinals.StandardDominatingReal
 public import TopologyByExample.Cardinals.StandardExamples
 public import TopologyByExample.Cardinals.StandardExtraFort
+public import TopologyByExample.Cardinals.StandardFanFalse
+public import TopologyByExample.Cardinals.StandardFanModels
+public import TopologyByExample.Cardinals.StandardFanOrder
+public import TopologyByExample.Cardinals.StandardFanProducts
+public import TopologyByExample.Cardinals.StandardFanReduction
+public import TopologyByExample.Cardinals.StandardFanTightness
+public import TopologyByExample.Cardinals.StandardFanTrue
+public import TopologyByExample.Cardinals.StandardForkPower
 public import TopologyByExample.Cardinals.StandardFortCube
 public import TopologyByExample.Cardinals.StandardFortissimo
 public import TopologyByExample.Cardinals.StandardFortissimoExamples
@@ -198,19 +220,31 @@ public import TopologyByExample.Cardinals.StandardMixedProducts
 public import TopologyByExample.Cardinals.StandardMoreOrdinals
 public import TopologyByExample.Cardinals.StandardNatPower
 public import TopologyByExample.Cardinals.StandardNetwork
+public import TopologyByExample.Cardinals.StandardNovak
+public import TopologyByExample.Cardinals.StandardNovakCharacter
+public import TopologyByExample.Cardinals.StandardNovakCofinite
+public import TopologyByExample.Cardinals.StandardNovakDouble
+public import TopologyByExample.Cardinals.StandardNovakExtent
+public import TopologyByExample.Cardinals.StandardNovakModels
+public import TopologyByExample.Cardinals.StandardNovakPowers
+public import TopologyByExample.Cardinals.StandardNovakTail
 public import TopologyByExample.Cardinals.StandardOmegaArens
 public import TopologyByExample.Cardinals.StandardOmegaArensValues
 public import TopologyByExample.Cardinals.StandardOnePoint
 public import TopologyByExample.Cardinals.StandardOrdered
 public import TopologyByExample.Cardinals.StandardOrdinalExtra
+public import TopologyByExample.Cardinals.StandardOrdinalFan
 public import TopologyByExample.Cardinals.StandardOrdinals
 public import TopologyByExample.Cardinals.StandardOrigins
+public import TopologyByExample.Cardinals.StandardPixleyRoy
 public import TopologyByExample.Cardinals.StandardPlank
 public import TopologyByExample.Cardinals.StandardProducts
 public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.Cardinals.StandardRays
 public import TopologyByExample.Cardinals.StandardRigidCube
 public import TopologyByExample.Cardinals.StandardRules
+public import TopologyByExample.Cardinals.StandardScaleSizes
+public import TopologyByExample.Cardinals.StandardSecondCountable
 public import TopologyByExample.Cardinals.StandardSeparation
 public import TopologyByExample.Cardinals.StandardSequentialFan
 public import TopologyByExample.Cardinals.StandardSimpleProducts
@@ -242,6 +276,9 @@ public import TopologyByExample.Cardinals.StandardStoneValues
 public import TopologyByExample.Cardinals.StandardStoneWilansky
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Cardinals.StandardTailExamples
+public import TopologyByExample.Cardinals.StandardTightBounds
+public import TopologyByExample.Cardinals.StandardTightNovak
+public import TopologyByExample.Cardinals.StandardTreeModels
 public import TopologyByExample.Cardinals.StandardTreeProducts
 public import TopologyByExample.Cardinals.StandardUpper
 public import TopologyByExample.Cardinals.StandardWedge
@@ -283,6 +320,7 @@ public import TopologyByExample.ForbiddenTriples.SeparationSequences
 public import TopologyByExample.ForbiddenTriples.SeparationTransitive
 public import TopologyByExample.ForbiddenTriples.SeparationUniform
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CofiniteSober
@@ -342,10 +380,20 @@ public import TopologyByExample.Spaces.ArensSpace
 public import TopologyByExample.Spaces.ArensSquare
 public import TopologyByExample.Spaces.ArithmeticProgression
 public import TopologyByExample.Spaces.ArmTailBooleanGroup
+public import TopologyByExample.Spaces.ArrowPointRealLine
 public import TopologyByExample.Spaces.AsymmetricBaireMillerSet
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.AxisChain
 public import TopologyByExample.Spaces.AxisCompact
+public import TopologyByExample.Spaces.BabelCube
+public import TopologyByExample.Spaces.BabelCubeCantor
+public import TopologyByExample.Spaces.BabelCubeFull
+public import TopologyByExample.Spaces.BabelCubeHomotopy
+public import TopologyByExample.Spaces.BabelCubeHomotopyGroups
+public import TopologyByExample.Spaces.BabelCubePeano
+public import TopologyByExample.Spaces.BabelCubeProperties
+public import TopologyByExample.Spaces.BabelCubeSelfSimilar
+public import TopologyByExample.Spaces.BabelCubeUniversal
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BaloghLayers
@@ -355,6 +403,7 @@ public import TopologyByExample.Spaces.BasicSeparation
 public import TopologyByExample.Spaces.BellLadderBoundedSpace
 public import TopologyByExample.Spaces.BennettLutzerMooreSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.BernsteinMichaelLine
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
@@ -392,6 +441,7 @@ public import TopologyByExample.Spaces.BingExampleHCone
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.BlockTrees
+public import TopologyByExample.Spaces.BoundedHedgehog
 public import TopologyByExample.Spaces.BoxComposition
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.Branch
@@ -455,6 +505,7 @@ public import TopologyByExample.Spaces.CantorCocountableExtension
 public import TopologyByExample.Spaces.CantorDoubledFinitePoints
 public import TopologyByExample.Spaces.CantorPlusCofinitePoint
 public import TopologyByExample.Spaces.CantorSet
+public import TopologyByExample.Spaces.CantorSetCofiniteArcs
 public import TopologyByExample.Spaces.CantorSetPerfect
 public import TopologyByExample.Spaces.CantorWithFiniteSets
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
@@ -468,6 +519,9 @@ public import TopologyByExample.Spaces.ChenScott
 public import TopologyByExample.Spaces.ChenSelection
 public import TopologyByExample.Spaces.ChenTopology
 public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleHalfPlaneClusterSequence
+public import TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint
+public import TopologyByExample.Spaces.CircleLineHalfPlaneClusterSequence
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClopenDispersionTree
 public import TopologyByExample.Spaces.ClopenTransversalSeed
@@ -480,6 +534,7 @@ public import TopologyByExample.Spaces.ClosureComplementComplement
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementSubsets
 public import TopologyByExample.Spaces.ClubFan
+public import TopologyByExample.Spaces.ClusterSequenceBase
 public import TopologyByExample.Spaces.CoCompact
 public import TopologyByExample.Spaces.CoSober.Basic
 public import TopologyByExample.Spaces.CoSober.VanDouwen
@@ -491,6 +546,7 @@ public import TopologyByExample.Spaces.CocompactRationals
 public import TopologyByExample.Spaces.CocountableAttachment
 public import TopologyByExample.Spaces.CocountableBlockSpace
 public import TopologyByExample.Spaces.CocountableBouquet
+public import TopologyByExample.Spaces.CocountableColumnSpace
 public import TopologyByExample.Spaces.CocountableCopies
 public import TopologyByExample.Spaces.CocountableFibreProperties
 public import TopologyByExample.Spaces.CocountableFibreSpace
@@ -510,6 +566,7 @@ public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CofiniteSigns
 public import TopologyByExample.Spaces.CofiniteSuspension
+public import TopologyByExample.Spaces.CofiniteTrace
 public import TopologyByExample.Spaces.CofiniteWhiskers
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
@@ -589,6 +646,7 @@ public import TopologyByExample.Spaces.ConeDihedral.Properties
 public import TopologyByExample.Spaces.ConeDihedral.Rigid
 public import TopologyByExample.Spaces.ConeDihedral.Space
 public import TopologyByExample.Spaces.ConeLexicographicSquare
+public import TopologyByExample.Spaces.ConeSeq
 public import TopologyByExample.Spaces.ConnectedLongPlankCorkscrew
 public import TopologyByExample.Spaces.ContactAction
 public import TopologyByExample.Spaces.ContactAvoidance
@@ -600,6 +658,7 @@ public import TopologyByExample.Spaces.ContactRigidity
 public import TopologyByExample.Spaces.ContactTopology
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
+public import TopologyByExample.Spaces.ContinuumFan
 public import TopologyByExample.Spaces.ConvergentRows
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CopiesCoherence
@@ -634,6 +693,7 @@ public import TopologyByExample.Spaces.CountableCoreExample
 public import TopologyByExample.Spaces.CountableCoreExampleBranches
 public import TopologyByExample.Spaces.CountableCoreExampleTopology
 public import TopologyByExample.Spaces.CountableCoreProfile
+public import TopologyByExample.Spaces.CountableDeletion
 public import TopologyByExample.Spaces.CountableDeletionApex
 public import TopologyByExample.Spaces.CountableDeletionCantor
 public import TopologyByExample.Spaces.CountableDenseExtensionBingExampleH
@@ -649,7 +709,9 @@ public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
 public import TopologyByExample.Spaces.CountableSubsetsRealPSpace
 public import TopologyByExample.Spaces.CountableSupportGroup
 public import TopologyByExample.Spaces.CountableUltrafilterGroup
+public import TopologyByExample.Spaces.CountableWedgeMooreSpacesZ2
 public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
+public import TopologyByExample.Spaces.CountableWedgeRealProjectivePlanes
 public import TopologyByExample.Spaces.CountablyClosedCantor
 public import TopologyByExample.Spaces.CozeroStarTree
 public import TopologyByExample.Spaces.CrossFan
@@ -707,6 +769,7 @@ public import TopologyByExample.Spaces.DoubleNovak
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Spaces.DoubledBaireMillerSet
+public import TopologyByExample.Spaces.DoubledBetaNat
 public import TopologyByExample.Spaces.DoubledBridgePoint
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DoubledZeroLine
@@ -722,6 +785,7 @@ public import TopologyByExample.Spaces.DyadicL2Group
 public import TopologyByExample.Spaces.DyadicSolenoid
 public import TopologyByExample.Spaces.DyadicSolenoidArcs
 public import TopologyByExample.Spaces.Earring
+public import TopologyByExample.Spaces.EdgedPlank
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.Ellentuck
 public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
@@ -754,6 +818,7 @@ public import TopologyByExample.Spaces.EvaluationLevels
 public import TopologyByExample.Spaces.EventuallyConstantOmegaOneENat
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FanCantorDeletion
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FanTree
 public import TopologyByExample.Spaces.FedorchukSpine
@@ -810,6 +875,7 @@ public import TopologyByExample.Spaces.GapGrid
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.GenericLuzinSpace
 public import TopologyByExample.Spaces.GillmanJerisonLambda
+public import TopologyByExample.Spaces.GluedRoot
 public import TopologyByExample.Spaces.GolombSpace
 public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.GoodManifoldPart01
@@ -818,7 +884,9 @@ public import TopologyByExample.Spaces.GoodManifoldPart03
 public import TopologyByExample.Spaces.GoodManifoldPart04
 public import TopologyByExample.Spaces.GoodManifoldPart05
 public import TopologyByExample.Spaces.Gustin
+public import TopologyByExample.Spaces.HairyInterval
 public import TopologyByExample.Spaces.HalfDisc
+public import TopologyByExample.Spaces.HalfDouble
 public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.HartInfiniteLibrary
 public import TopologyByExample.Spaces.HartModifiedCocountable
@@ -861,6 +929,8 @@ public import TopologyByExample.Spaces.HewittTelophase
 public import TopologyByExample.Spaces.HighDimDispersionPartition
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.HilbertCube
+public import TopologyByExample.Spaces.HilbertSpaceCountableComplement
+public import TopologyByExample.Spaces.HistoryTree
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.HomogeneousCellularity.CardinalInvariants
 public import TopologyByExample.Spaces.HomogeneousCellularity.DeltaSystem
@@ -885,6 +955,8 @@ public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IndiscreteSums
 public import TopologyByExample.Spaces.InfiniteCage
+public import TopologyByExample.Spaces.InfiniteRealProjectiveSpace
+public import TopologyByExample.Spaces.InfiniteSimplexWeakTopology
 public import TopologyByExample.Spaces.InjectiveMAD
 public import TopologyByExample.Spaces.InjectiveMADCompact
 public import TopologyByExample.Spaces.IntegerBroom
@@ -893,13 +965,16 @@ public import TopologyByExample.Spaces.IntegerShiftRigidSpace
 public import TopologyByExample.Spaces.InterlaceCompact
 public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.IntervalFan
+public import TopologyByExample.Spaces.IntervalSuspension
 public import TopologyByExample.Spaces.IntervalTwoPoints
+public import TopologyByExample.Spaces.IntervalWithAbsorbingTails
 public import TopologyByExample.Spaces.IrrationalCoordinateArcs
 public import TopologyByExample.Spaces.IrrationalCoordinateCategory
 public import TopologyByExample.Spaces.IrrationalCoordinatePlane
 public import TopologyByExample.Spaces.IrrationalCoordinateProperties
 public import TopologyByExample.Spaces.IrrationalSlope
 public import TopologyByExample.Spaces.IrrationalWinding
+public import TopologyByExample.Spaces.IrrationalWindingLine
 public import TopologyByExample.Spaces.IrregularLattice
 public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
 public import TopologyByExample.Spaces.IsolatedEnd
@@ -923,7 +998,9 @@ public import TopologyByExample.Spaces.KannanRamp
 public import TopologyByExample.Spaces.KannanSpace
 public import TopologyByExample.Spaces.KannanUltrafilters
 public import TopologyByExample.Spaces.KatetovSubspace
+public import TopologyByExample.Spaces.KhalimskyBaireTree
 public import TopologyByExample.Spaces.KhalimskyFan
+public import TopologyByExample.Spaces.KhalimskyHedgehogOmegaOne
 public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KhalimskyOmegaOneOpen
@@ -973,6 +1050,7 @@ public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.LargeRigidTree
 public import TopologyByExample.Spaces.LayerPsi
 public import TopologyByExample.Spaces.LayeredMoore
+public import TopologyByExample.Spaces.LeafChain
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LeftRayOmegaPlusOne
 public import TopologyByExample.Spaces.LevelledHullCodedCylinder
@@ -984,6 +1062,7 @@ public import TopologyByExample.Spaces.LexicographicHomogeneous
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LexicographicPlaneGroup
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.LineTwoTops
 public import TopologyByExample.Spaces.LineWithDoubledRationals
 public import TopologyByExample.Spaces.LineWithStickyPoint
 public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
@@ -1021,6 +1100,7 @@ public import TopologyByExample.Spaces.MarkedKernel
 public import TopologyByExample.Spaces.MarkedSupports
 public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.MarkerSeparation
+public import TopologyByExample.Spaces.McCordSixPointTwoSphere
 public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MichaelLine
@@ -1093,6 +1173,7 @@ public import TopologyByExample.Spaces.OmegaAxes
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOneBlocks
 public import TopologyByExample.Spaces.OmegaOneDoubledLimits
+public import TopologyByExample.Spaces.OmegaOneEventualSuccessors
 public import TopologyByExample.Spaces.OmegaOneInitialCantor
 public import TopologyByExample.Spaces.OmegaOneOmegaTwoPGroup
 public import TopologyByExample.Spaces.OmegaOneOmegaTwoPSpace
@@ -1111,6 +1192,7 @@ public import TopologyByExample.Spaces.OmegaOneTopNoetherian
 public import TopologyByExample.Spaces.OmegaOneUpperPlusPoint
 public import TopologyByExample.Spaces.OmegaTimesOmegaOneInfinityPoint
 public import TopologyByExample.Spaces.OmegaTwoCountablyClosedBounded
+public import TopologyByExample.Spaces.OnePointCompactificationL2CocountableHedgehog
 public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.OpcHewittCondensations
 public import TopologyByExample.Spaces.OpcRationals
@@ -1142,11 +1224,13 @@ public import TopologyByExample.Spaces.OscillatoryHomeoFixed
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.PairedLuzin
 public import TopologyByExample.Spaces.ParacompactCantorChains
+public import TopologyByExample.Spaces.ParityGroup
 public import TopologyByExample.Spaces.PengWu
 public import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PeriodicSpectrum
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PlaneApex
+public import TopologyByExample.Spaces.PoincareHomologySphereMinusOpenBall
 public import TopologyByExample.Spaces.PointStar
 public import TopologyByExample.Spaces.PointedCofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.PolBaire
@@ -1184,6 +1268,8 @@ public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PsiPseudocompact
 public import TopologyByExample.Spaces.PsiSpace
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
+public import TopologyByExample.Spaces.PsiTwoLimit
+public import TopologyByExample.Spaces.PuncturedBetaNat
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedInterval
@@ -1221,6 +1307,7 @@ public import TopologyByExample.Spaces.RayExtensionComb
 public import TopologyByExample.Spaces.RayExtensionRudinArc
 public import TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Spaces.RealDirectSumCountability
+public import TopologyByExample.Spaces.RealDirectSumWedge
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RealLayeredSpace
 public import TopologyByExample.Spaces.RealLine
@@ -1235,6 +1322,7 @@ public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.RefinedErdosInfinity
 public import TopologyByExample.Spaces.RefinementOrder
+public import TopologyByExample.Spaces.RemovableRefinement
 public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.ReverseNatExtensionCantor
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
@@ -1293,17 +1381,21 @@ public import TopologyByExample.Spaces.ScottPowerSetOmegaOne
 public import TopologyByExample.Spaces.SecondRoot
 public import TopologyByExample.Spaces.SectionIdeal
 public import TopologyByExample.Spaces.SelectorTopology
+public import TopologyByExample.Spaces.SeparableRigidCW
 public import TopologyByExample.Spaces.SeqCompactCorkscrewHomeomorphisms
 public import TopologyByExample.Spaces.SeqCompactNonUrysohn
 public import TopologyByExample.Spaces.SeqCompactTychonoffCorkscrew
 public import TopologyByExample.Spaces.SeqReal
 public import TopologyByExample.Spaces.SequenceLinePreimageInBetaD
 public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Spaces.ShadowCopy
+public import TopologyByExample.Spaces.ShadowedRigid
 public import TopologyByExample.Spaces.SharpLayeredSpace
 public import TopologyByExample.Spaces.ShrinkingBouquet
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SierpinskiSum
+public import TopologyByExample.Spaces.SigmaLevel
 public import TopologyByExample.Spaces.SigmaProduct.Basic
 public import TopologyByExample.Spaces.SigmaProduct.Extent
 public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
@@ -1331,6 +1423,7 @@ public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SouslinBranchSpace
 public import TopologyByExample.Spaces.SparseGapGrid
+public import TopologyByExample.Spaces.SparseSpikes
 public import TopologyByExample.Spaces.SpecialLuzinMenger
 public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.SpecialWalkTree.Classes
@@ -1340,6 +1433,7 @@ public import TopologyByExample.Spaces.SpecialWalkTree.Tree
 public import TopologyByExample.Spaces.SpecialWalkTree.Walk
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SpikeSpace
+public import TopologyByExample.Spaces.SpineOfTwoEndedQuadrants
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SplitOriginHewittBernsteinTPD
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
@@ -1349,11 +1443,14 @@ public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.StationaryLimits
 public import TopologyByExample.Spaces.StationaryStaircase
 public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Spaces.StoneCechNaturalsCofiniteArcs
 public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Spaces.StoneanPairs
 public import TopologyByExample.Spaces.Strands
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.StrongUltrafilter
+public import TopologyByExample.Spaces.SumOfEuclideanSpaces
+public import TopologyByExample.Spaces.SumOfFiniteIndiscreteSpaces
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SuslinLine
 public import TopologyByExample.Spaces.SuslinProperties
@@ -1373,6 +1470,7 @@ public import TopologyByExample.Spaces.TangoraProperties
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThetaSpace
 public import TopologyByExample.Spaces.ThinDeletedReal
+public import TopologyByExample.Spaces.ThinGrid
 public import TopologyByExample.Spaces.ThinTopology
 public import TopologyByExample.Spaces.ThirdRoot
 public import TopologyByExample.Spaces.ThomasCorkscrew
@@ -1393,19 +1491,23 @@ public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.TraceCodeSpace
 public import TopologyByExample.Spaces.TranslationHomeoFixed
 public import TopologyByExample.Spaces.TreeIncidence
+public import TopologyByExample.Spaces.TreeOverBeta
 public import TopologyByExample.Spaces.TripledUltrafilter
 public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.TsabanDSpace.Construction
 public import TopologyByExample.Spaces.TsabanDSpace.Prelim
 public import TopologyByExample.Spaces.TwistedCantorLevels
 public import TopologyByExample.Spaces.TwoBottomChains
+public import TopologyByExample.Spaces.TwoEndedQuadrant
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.TychonoffPlank
+public import TopologyByExample.Spaces.UltraCopies
 public import TopologyByExample.Spaces.UltraHeights
+public import TopologyByExample.Spaces.UltraLine
 public import TopologyByExample.Spaces.UltraconnectedBetaNat
 public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Spaces.UltrafilterAttachment
@@ -1419,6 +1521,7 @@ public import TopologyByExample.Spaces.UltrafilterLayers
 public import TopologyByExample.Spaces.UltrafilterLevels
 public import TopologyByExample.Spaces.UltrafilterLimitFan
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
+public import TopologyByExample.Spaces.UltrafilterSpace
 public import TopologyByExample.Spaces.UncountableJohnstone
 public import TopologyByExample.Spaces.UncountablePetalBouquet
 public import TopologyByExample.Spaces.UniformCorkscrewCone
@@ -1429,6 +1532,7 @@ public import TopologyByExample.Spaces.UnitIntervalUpperENat
 public import TopologyByExample.Spaces.UniversalDendrite
 public import TopologyByExample.Spaces.UpperNatRigidSum
 public import TopologyByExample.Spaces.UpperSetFinsetReal
+public import TopologyByExample.Spaces.UpperTopologyLexDirectSum
 public import TopologyByExample.Spaces.UpperUnitIntervalHalf
 public import TopologyByExample.Spaces.UpperVietorisFinite
 public import TopologyByExample.Spaces.VanDouwenCompact
@@ -1493,8 +1597,10 @@ public import TopologyByExample.Spaces.Wallace.TransfiniteExtension
 public import TopologyByExample.Spaces.Wallace.TriangularPreprocess
 public import TopologyByExample.Spaces.Wallace.TychonoffWallace
 public import TopologyByExample.Spaces.Wallace.UniformKronecker
+public import TopologyByExample.Spaces.WalledTwoEndedQuadrant
 public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Spaces.WeakPPointDeletion
+public import TopologyByExample.Spaces.WedgeTwoAcyclicIcosahedralComplexes
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Spaces.WheelWithoutHub
@@ -1556,6 +1662,7 @@ public import TopologyByExample.Theorems.AvoidingFibreRecursion
 public import TopologyByExample.Theorems.AxisRestriction
 public import TopologyByExample.Theorems.BaireBranchFamily
 public import TopologyByExample.Theorems.BaireRealEmbedding
+public import TopologyByExample.Theorems.BaireUncountableOpen
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BaloghCatalogue
 public import TopologyByExample.Theorems.BaloghDiagonal
@@ -1573,6 +1680,7 @@ public import TopologyByExample.Theorems.BanachCategory
 public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
+public import TopologyByExample.Theorems.BernsteinUncountableClosed
 public import TopologyByExample.Theorems.BetaNatBiorthogonal
 public import TopologyByExample.Theorems.BetaNatInPower
 public import TopologyByExample.Theorems.BetaNatLEquivalence
@@ -1593,6 +1701,7 @@ public import TopologyByExample.Theorems.BiconnectedBridgeTreeRegularity
 public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
 public import TopologyByExample.Theorems.BiconnectedNonT0
 public import TopologyByExample.Theorems.BiconnectedObstructions
+public import TopologyByExample.Theorems.BiconnectedPCoherent
 public import TopologyByExample.Theorems.BiconnectedProducts
 public import TopologyByExample.Theorems.BiconnectedSmallNormal
 public import TopologyByExample.Theorems.BiconnectedStrong
@@ -1648,6 +1757,7 @@ public import TopologyByExample.Theorems.CWCellEuler
 public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Theorems.CWComplexOfClosed
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWCoverEuler
@@ -1660,6 +1770,7 @@ public import TopologyByExample.Theorems.CWCoverVanishing
 public import TopologyByExample.Theorems.CWCyclicChains
 public import TopologyByExample.Theorems.CWCyclicHomology
 public import TopologyByExample.Theorems.CWCylinders
+public import TopologyByExample.Theorems.CWDispersion
 public import TopologyByExample.Theorems.CWEulerProduct
 public import TopologyByExample.Theorems.CWGraphRank
 public import TopologyByExample.Theorems.CWHopf
@@ -1951,6 +2062,115 @@ public import TopologyByExample.Theorems.ConnectedPolygonRefinement
 public import TopologyByExample.Theorems.ConnectedUltranormal
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.Consolidated.AffineRotations
+public import TopologyByExample.Theorems.Consolidated.AsphericalCW
+public import TopologyByExample.Theorems.Consolidated.Bohr
+public import TopologyByExample.Theorems.Consolidated.BohrPart02
+public import TopologyByExample.Theorems.Consolidated.Bula
+public import TopologyByExample.Theorems.Consolidated.CWFirstHomology
+public import TopologyByExample.Theorems.Consolidated.CantorOrbit
+public import TopologyByExample.Theorems.Consolidated.CoSober
+public import TopologyByExample.Theorems.Consolidated.CompactOpen
+public import TopologyByExample.Theorems.Consolidated.CompleteErdos
+public import TopologyByExample.Theorems.Consolidated.ComplexPlane
+public import TopologyByExample.Theorems.Consolidated.CpPointwiseDimension
+public import TopologyByExample.Theorems.Consolidated.Deep
+public import TopologyByExample.Theorems.Consolidated.DeepPart02
+public import TopologyByExample.Theorems.Consolidated.Dimension
+public import TopologyByExample.Theorems.Consolidated.DimensionGap
+public import TopologyByExample.Theorems.Consolidated.DoubleMidset
+public import TopologyByExample.Theorems.Consolidated.DoubleMidsetPart02
+public import TopologyByExample.Theorems.Consolidated.DoubleMidsetPart03
+public import TopologyByExample.Theorems.Consolidated.ExternalHilbertSmith
+public import TopologyByExample.Theorems.Consolidated.FedorchukDim
+public import TopologyByExample.Theorems.Consolidated.FreeBoolean
+public import TopologyByExample.Theorems.Consolidated.FreeGroups
+public import TopologyByExample.Theorems.Consolidated.GammaSets
+public import TopologyByExample.Theorems.Consolidated.General
+public import TopologyByExample.Theorems.Consolidated.GeneralPart02
+public import TopologyByExample.Theorems.Consolidated.GeneralPart03
+public import TopologyByExample.Theorems.Consolidated.GeneralPart04
+public import TopologyByExample.Theorems.Consolidated.GeneralPart05
+public import TopologyByExample.Theorems.Consolidated.GeneralPart06
+public import TopologyByExample.Theorems.Consolidated.GeneralPart07
+public import TopologyByExample.Theorems.Consolidated.GeneralPart08
+public import TopologyByExample.Theorems.Consolidated.GeneralPart09
+public import TopologyByExample.Theorems.Consolidated.GeneralPart10
+public import TopologyByExample.Theorems.Consolidated.GeneralPart11
+public import TopologyByExample.Theorems.Consolidated.GeneralPart12
+public import TopologyByExample.Theorems.Consolidated.Glasner
+public import TopologyByExample.Theorems.Consolidated.HSpaceObstruction
+public import TopologyByExample.Theorems.Consolidated.HomogeneousED
+public import TopologyByExample.Theorems.Consolidated.KorovinOrbits
+public import TopologyByExample.Theorems.Consolidated.Lefschetz
+public import TopologyByExample.Theorems.Consolidated.LefschetzPart02
+public import TopologyByExample.Theorems.Consolidated.MaMetaLindelof
+public import TopologyByExample.Theorems.Consolidated.MooreLSpace
+public import TopologyByExample.Theorems.Consolidated.Morita
+public import TopologyByExample.Theorems.Consolidated.OcaTrivial
+public import TopologyByExample.Theorems.Consolidated.OcaTrivialPart02
+public import TopologyByExample.Theorems.Consolidated.OkunevProduct
+public import TopologyByExample.Theorems.Consolidated.PerfectNormal
+public import TopologyByExample.Theorems.Consolidated.PerfectNormalPart02
+public import TopologyByExample.Theorems.Consolidated.PseudoArcExtension
+public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+public import TopologyByExample.Theorems.Consolidated.RigidPseudoArcTree
+public import TopologyByExample.Theorems.Consolidated.Sapirovskii
+public import TopologyByExample.Theorems.Consolidated.SingularFibers
+public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuumPart02
+public import TopologyByExample.Theorems.Consolidated.Sweep29
+public import TopologyByExample.Theorems.Consolidated.Sweep30
+public import TopologyByExample.Theorems.Consolidated.Sweep30Part02
+public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
+public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
+public import TopologyByExample.Theorems.Consolidated.Sweep30Part05
+public import TopologyByExample.Theorems.Consolidated.TbeOp0019
+public import TopologyByExample.Theorems.Consolidated.TbeOp0049
+public import TopologyByExample.Theorems.Consolidated.TbeOp0049Part02
+public import TopologyByExample.Theorems.Consolidated.TbeOp0051
+public import TopologyByExample.Theorems.Consolidated.TbeOp0058
+public import TopologyByExample.Theorems.Consolidated.TbeOp0149
+public import TopologyByExample.Theorems.Consolidated.TbeOp0172
+public import TopologyByExample.Theorems.Consolidated.TbeOp0201
+public import TopologyByExample.Theorems.Consolidated.TbeOp0219
+public import TopologyByExample.Theorems.Consolidated.TbeOp0221
+public import TopologyByExample.Theorems.Consolidated.TbeOp0316
+public import TopologyByExample.Theorems.Consolidated.TbeOp0322
+public import TopologyByExample.Theorems.Consolidated.TbeOp0326
+public import TopologyByExample.Theorems.Consolidated.TbeOp0381
+public import TopologyByExample.Theorems.Consolidated.TbeOp0442
+public import TopologyByExample.Theorems.Consolidated.TbeOp0449
+public import TopologyByExample.Theorems.Consolidated.TbeOp0473
+public import TopologyByExample.Theorems.Consolidated.TbeOp0555
+public import TopologyByExample.Theorems.Consolidated.TbeOp0568
+public import TopologyByExample.Theorems.Consolidated.TbeOp0607
+public import TopologyByExample.Theorems.Consolidated.TbeOp0752
+public import TopologyByExample.Theorems.Consolidated.TbeOp0838
+public import TopologyByExample.Theorems.Consolidated.TbeOp0838Part02
+public import TopologyByExample.Theorems.Consolidated.TbeOp0879
+public import TopologyByExample.Theorems.Consolidated.TbeOp0932
+public import TopologyByExample.Theorems.Consolidated.TbeOp1003
+public import TopologyByExample.Theorems.Consolidated.TbeOp1090
+public import TopologyByExample.Theorems.Consolidated.TbeOp1608
+public import TopologyByExample.Theorems.Consolidated.TbeOp1672
+public import TopologyByExample.Theorems.Consolidated.TbeOp2150
+public import TopologyByExample.Theorems.Consolidated.TbeOp2248
+public import TopologyByExample.Theorems.Consolidated.TbeOp2656
+public import TopologyByExample.Theorems.Consolidated.TbeOp2900
+public import TopologyByExample.Theorems.Consolidated.TbeOp3236
+public import TopologyByExample.Theorems.Consolidated.TbeOp3279
+public import TopologyByExample.Theorems.Consolidated.TbeOp3279Part02
+public import TopologyByExample.Theorems.Consolidated.TbeOp3311
+public import TopologyByExample.Theorems.Consolidated.TbeOp4000
+public import TopologyByExample.Theorems.Consolidated.TbeOp4000Part02
+public import TopologyByExample.Theorems.Consolidated.TbeOp4204
+public import TopologyByExample.Theorems.Consolidated.TreeLike
+public import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+public import TopologyByExample.Theorems.Consolidated.UniformlyPathConnected
+public import TopologyByExample.Theorems.Consolidated.VanMill
+public import TopologyByExample.Theorems.Consolidated.WeakDimension
+public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ContinuousSelections
 public import TopologyByExample.Theorems.ContinuumArcs
@@ -1987,6 +2207,7 @@ public import TopologyByExample.Theorems.CountableCompactBasis
 public import TopologyByExample.Theorems.CountableComplementDense
 public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 public import TopologyByExample.Theorems.CountableComplementMetacompact
+public import TopologyByExample.Theorems.CountableDeletionTransfer
 public import TopologyByExample.Theorems.CountableDimension
 public import TopologyByExample.Theorems.CountableDimensionExtensions
 public import TopologyByExample.Theorems.CountableDimensionObstructions
@@ -2003,6 +2224,7 @@ public import TopologyByExample.Theorems.CountableMapsPairs
 public import TopologyByExample.Theorems.CountableMetrizableTotallyDisconnected
 public import TopologyByExample.Theorems.CountableObstructions
 public import TopologyByExample.Theorems.CountableOpenOrbits
+public import TopologyByExample.Theorems.CountableOrderAtTop
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
 public import TopologyByExample.Theorems.CountableScottBasis
@@ -2011,6 +2233,7 @@ public import TopologyByExample.Theorems.CountableSharpAction
 public import TopologyByExample.Theorems.CountableShrinkingRefinement
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountableSpreadGDelta
+public import TopologyByExample.Theorems.CountableSupportCoarse
 public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.CountableWellFiltered
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
@@ -2018,6 +2241,7 @@ public import TopologyByExample.Theorems.CountablyCompactGDelta
 public import TopologyByExample.Theorems.CountablyCompactPSpace
 public import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
 public import TopologyByExample.Theorems.CountablyCompactRegular
+public import TopologyByExample.Theorems.CountablyCompactSeqCompact
 public import TopologyByExample.Theorems.CountablyInfinite
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
@@ -2185,6 +2409,7 @@ public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.EventualBounds
+public import TopologyByExample.Theorems.EventuallyConstantFunctionallyHausdorff
 public import TopologyByExample.Theorems.EverywhereDoubledArcs
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
@@ -2218,6 +2443,7 @@ public import TopologyByExample.Theorems.FiniteNeighbourhoods
 public import TopologyByExample.Theorems.FiniteOrbitsRank
 public import TopologyByExample.Theorems.FinitePosetDimension
 public import TopologyByExample.Theorems.FinitePowerSelection
+public import TopologyByExample.Theorems.FiniteProducts
 public import TopologyByExample.Theorems.FiniteRankCover
 public import TopologyByExample.Theorems.FiniteSupportKernel
 public import TopologyByExample.Theorems.FiniteT0
@@ -2238,6 +2464,7 @@ public import TopologyByExample.Theorems.FixedPointProperty
 public import TopologyByExample.Theorems.FleissnerAronszajnNormal
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.FrechetCWBaire
 public import TopologyByExample.Theorems.FrechetProductMetric
 public import TopologyByExample.Theorems.FullNormalCountableParacompact
 public import TopologyByExample.Theorems.FullNormalSeparable
@@ -2245,6 +2472,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.FullParacompact
 public import TopologyByExample.Theorems.FunctionHomeoFixed
+public import TopologyByExample.Theorems.FundamentalGroupTransfer
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GameBranches
 public import TopologyByExample.Theorems.GameCells
@@ -2271,6 +2499,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.GroupPowerCharts
 public import TopologyByExample.Theorems.HSpaceProducts
 public import TopologyByExample.Theorems.HahnMazurkiewicz
+public import TopologyByExample.Theorems.HairyDendrite
 public import TopologyByExample.Theorems.HajnalFreeSet
 public import TopologyByExample.Theorems.HalfDiscArcs
 public import TopologyByExample.Theorems.HalfLineCharts
@@ -2300,6 +2529,7 @@ public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples3
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.HomogeneousMore
@@ -2309,6 +2539,9 @@ public import TopologyByExample.Theorems.HomogeneousMoreNegative
 public import TopologyByExample.Theorems.HomogeneousMoreSlope
 public import TopologyByExample.Theorems.HomogeneousNoetherian
 public import TopologyByExample.Theorems.HomologyPairs
+public import TopologyByExample.Theorems.HomotopyGroupBasePoint
+public import TopologyByExample.Theorems.HomotopyGroupInseparable
+public import TopologyByExample.Theorems.HomotopyGroupProduct
 public import TopologyByExample.Theorems.HomotopyMore
 public import TopologyByExample.Theorems.HomotopyMoreCross
 public import TopologyByExample.Theorems.HomotopyMoreLocal
@@ -2339,6 +2572,7 @@ public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
+public import TopologyByExample.Theorems.InfiniteClosedDiscrete
 public import TopologyByExample.Theorems.InfiniteComponentBoundaryOrder
 public import TopologyByExample.Theorems.InfiniteNoetherianSubset
 public import TopologyByExample.Theorems.InfiniteProductNoIsolatedPoints
@@ -2381,6 +2615,7 @@ public import TopologyByExample.Theorems.KappaDowker.Transfer
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.KatetovSequence
+public import TopologyByExample.Theorems.KatetovUltrafilter
 public import TopologyByExample.Theorems.KhalimskyOmegaOneNotMetacompact
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
 public import TopologyByExample.Theorems.LargeSubtrees
@@ -2445,6 +2680,7 @@ public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LongPowerHomotopy
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.LowerSetWellOrder
+public import TopologyByExample.Theorems.LutzerGDeltaDiagonal
 public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Theorems.MADDiagonal
 public import TopologyByExample.Theorems.MADLabelled
@@ -2733,6 +2969,7 @@ public import TopologyByExample.Theorems.OscillatoryGraphSeries
 public import TopologyByExample.Theorems.OscillatoryGraphTopology
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.PContinuumPointHomogeneity
+public import TopologyByExample.Theorems.PLimitClosure
 public import TopologyByExample.Theorems.PPointClosedConstruction
 public import TopologyByExample.Theorems.PPointClosedIntersection
 public import TopologyByExample.Theorems.PPointClosedUnion
@@ -2740,6 +2977,7 @@ public import TopologyByExample.Theorems.PPointHomogeneity
 public import TopologyByExample.Theorems.PSets
 public import TopologyByExample.Theorems.PSpaceAnticompact
 public import TopologyByExample.Theorems.PSpaceFiniteCompacta
+public import TopologyByExample.Theorems.PSpaceParacompact
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesCompactness
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -2868,6 +3106,7 @@ public import TopologyByExample.Theorems.PowerDimensions
 public import TopologyByExample.Theorems.PowerGroups
 public import TopologyByExample.Theorems.PowerLowerBound
 public import TopologyByExample.Theorems.PowerWeight
+public import TopologyByExample.Theorems.PowerWeightContinuum
 public import TopologyByExample.Theorems.PrespectralPower
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
@@ -3038,6 +3277,7 @@ public import TopologyByExample.Theorems.SeparationAndHomogeneity
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationPairs
 public import TopologyByExample.Theorems.SeparationQuotient
+public import TopologyByExample.Theorems.SeparationQuotientProduct
 public import TopologyByExample.Theorems.SeparationQuotientWeight
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
@@ -3051,6 +3291,7 @@ public import TopologyByExample.Theorems.SiblingCompact
 public import TopologyByExample.Theorems.SiblingComposition
 public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.SierpinskiProduct
+public import TopologyByExample.Theorems.SierpinskiProductDispersion
 public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Theorems.SigmaCompactMetacompact
 public import TopologyByExample.Theorems.SigmaCompactPerfectlyNormalWeight
@@ -3137,6 +3378,7 @@ public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTightness
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
+public import TopologyByExample.Theorems.StationaryPsi
 public import TopologyByExample.Theorems.StoneCechButterflyCH
 public import TopologyByExample.Theorems.StoneCechButterflyRecursion
 public import TopologyByExample.Theorems.StoneCechButterflyStep
@@ -3278,6 +3520,7 @@ public import TopologyByExample.Theorems.UniqueTranslations
 public import TopologyByExample.Theorems.UniversalDendriteNonRigid
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
+public import TopologyByExample.Theorems.UpperRayLinearOrder
 public import TopologyByExample.Theorems.UpperSetLinearOrder
 public import TopologyByExample.Theorems.VanMillEberleinGlue
 public import TopologyByExample.Theorems.VectorDowker
@@ -3397,13 +3640,6 @@ private abbrev «conditional_rule.biconnected-t2-locally-connected-implies-subsi
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.biconnected-ultraconnected-implies-omega-lindelof» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.UltraconnectedSpace X] ↦ (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T056 _ _ inferInstance hn inferInstance) : TopologyByExample.CoverGames.CountableSubcover .omega X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 private abbrev «conditional_rule.compact-hausdorff-countable-network-second-countable» :=
   fun (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.CountableNetwork X] ↦ (TopologyByExample.Cardinals.Standard.secondCountable_of_compact : SecondCountableTopology X)
 
@@ -3474,6 +3710,13 @@ private abbrev «conditional_rule.completely-metrizable-implies-metrizable» :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.completely-normal-d-space-implies-sober» :=
+  fun (X : Type _) [TopologicalSpace X] [CompletelyNormalSpace X] [TopologyByExample.DSpace X] ↦ (TopologyByExample.CompletelyNormalDSpaceSober.soberSpace_of_completelyNormal_dSpace : TopologyByExample.SoberSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.completely-normal-implies-coherent» :=
   fun (X : Type _) [TopologicalSpace X] [CompletelyNormalSpace X] ↦ (TopologyByExample.CompletelyNormalSpace.coherentSpace : TopologyByExample.CoherentSpace X)
 
@@ -3490,6 +3733,13 @@ set_option maxHeartbeats 0 in
 @[nolint unusedArguments]
 private abbrev «conditional_rule.completely-regular-implies-regular» :=
   fun (X : Type _) [TopologicalSpace X] [CompletelyRegularSpace X] ↦ (inferInstance : RegularSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.completely-regular-pseudocompact-implies-baire» :=
+  fun (X : Type _) [TopologicalSpace X] [CompletelyRegularSpace X] [TopologyByExample.PseudocompactSpace X] ↦ (TopologyByExample.PseudocompactSpace.baireSpace_of_completelyRegular : BaireSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3651,13 +3901,6 @@ set_option maxHeartbeats 0 in
 @[nolint unusedArguments]
 private abbrev «conditional_rule.first-countable-implies-countable-pi-character» :=
   fun (X : Type _) [TopologicalSpace X] [FirstCountableTopology X] ↦ (TopologyByExample.CountablePiCharacter.of_first : TopologyByExample.CountablePiCharacter X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-private abbrev «conditional_rule.functionally-hausdorff-implies-urysohn» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] ↦ (inferInstance : T25Space X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3861,13 +4104,6 @@ set_option maxHeartbeats 0 in
 @[nolint unusedArguments]
 private abbrev «conditional_rule.not-t1-biconnected-not-dispersion-implies-finite» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) ↦ (TopologyByExample.finite_of_not_t1_biconnected_not_dispersion h1 h3 : Finite X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-private abbrev «conditional_rule.omega-lindelof-implies-lindelof» :=
-  fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.CountableSubcover .omega X) ↦ (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k2_2 _ _ h1 hn) : LindelofSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -4097,6 +4333,13 @@ private abbrev «conditional_rule.t0-regular-implies-urysohn» :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.t1-implies-d-space» :=
+  fun (X : Type _) [TopologicalSpace X] [T1Space X] ↦ (TopologyByExample.dSpace_of_t1Space : TopologyByExample.DSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.t1-implies-r0» :=
   fun (X : Type _) [TopologicalSpace X] [T1Space X] ↦ (TopologyByExample.r0Space_of_t1Space : R0Space X)
 
@@ -4190,6 +4433,13 @@ set_option maxHeartbeats 0 in
 @[nolint unusedArguments]
 private abbrev «conditional_rule.ultraconnected-has-closed-point-implies-compact» :=
   fun (X : Type _) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] ↦ (TopologyByExample.compactSpace_of_ultraconnectedSpace_of_hasClosedPoint : CompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.ultraconnected-has-countable-dispersion-set-implies-sigma-compact» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasCountableDispersionSet X] ↦ (TopologyByExample.UltraconnectedSpace.sigmaCompact_of_countableDispersion : SigmaCompactSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -5320,31 +5570,32 @@ theorem fact121 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterRudinDo
   exact h132
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact122 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker := TopologyByExample.UltrafilterRudinDowker.biconnectedSpace
+theorem fact122 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterRudinDowker := TopologyByExample.MediumCluster4MainClosures.UltrafilterRudinDowkerClosures.hasCountableDispersionSet
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact123 : ¬(LindelofSpace TopologyByExample.UltrafilterRudinDowker) := TopologyByExample.MediumCluster4MainClosures.UltrafilterRudinDowkerClosures.not_lindelofSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact124 : ¬(TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker) := by
-  have h147 : (TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker) → (LindelofSpace TopologyByExample.UltrafilterRudinDowker) := by
+theorem fact124 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) := by
+  have h147 : (SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) → (LindelofSpace TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
     intro h1
-    exact («conditional_rule.omega-lindelof-implies-lindelof» (X := X) (h1 := h1) : LindelofSpace TopologyByExample.UltrafilterRudinDowker)
-  have h146 : ¬(TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker) := propLogic4 (LindelofSpace TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker) fact123 h147
+    let : SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker := h1
+    exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.UltrafilterRudinDowker)
+  have h146 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) := propLogic4 (LindelofSpace TopologyByExample.UltrafilterRudinDowker) (SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) fact123 h147
   exact h146
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact125 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) := by
-  have h148 : (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker) → (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) → (TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker) := by
+  have h148 : (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) → (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterRudinDowker) → (SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
     intro h1 h2
-    let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker := h1
-    let : TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker := h2
-    exact («conditional_rule.biconnected-ultraconnected-implies-omega-lindelof» (X := X) : TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker)
-  have h145 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) := propLogic18 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) fact122 fact124 h148
+    let : TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker := h1
+    let : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterRudinDowker := h2
+    exact («conditional_rule.ultraconnected-has-countable-dispersion-set-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker)
+  have h145 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) := propLogic3 (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterRudinDowker) (SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) fact122 fact124 h148
   exact h145
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -5421,124 +5672,113 @@ theorem fact133 : ¬(ParacompactSpace TopologyByExample.UltrafilterRudinDowker) 
   exact h158
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact134 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterRudinDowker := TopologyByExample.MediumCluster4MainClosures.UltrafilterRudinDowkerClosures.hasCountableDispersionSet
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact135 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) := by
-  have h162 : (SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) → (LindelofSpace TopologyByExample.UltrafilterRudinDowker) := by
-    clear * -
-    let X : Type _ := TopologyByExample.UltrafilterRudinDowker
-    intro h1
-    let : SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker := h1
-    exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.UltrafilterRudinDowker)
-  have h161 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) := propLogic4 (LindelofSpace TopologyByExample.UltrafilterRudinDowker) (SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) fact123 h162
-  exact h161
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact136 : ¬(CompactSpace TopologyByExample.UltrafilterRudinDowker) := by
-  have h163 : (CompactSpace TopologyByExample.UltrafilterRudinDowker) → (SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) := by
+theorem fact134 : ¬(CompactSpace TopologyByExample.UltrafilterRudinDowker) := by
+  have h161 : (CompactSpace TopologyByExample.UltrafilterRudinDowker) → (SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
     intro h1
     let : CompactSpace TopologyByExample.UltrafilterRudinDowker := h1
     exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker)
-  have h160 : ¬(CompactSpace TopologyByExample.UltrafilterRudinDowker) := propLogic0 (CompactSpace TopologyByExample.UltrafilterRudinDowker) (SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) fact135 h163
+  have h160 : ¬(CompactSpace TopologyByExample.UltrafilterRudinDowker) := propLogic0 (CompactSpace TopologyByExample.UltrafilterRudinDowker) (SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) fact124 h161
   exact h160
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact137 : LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker := by
-  have h165 : (PreirreducibleSpace TopologyByExample.UltrafilterRudinDowker) → (LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker) := by
+theorem fact135 : LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker := by
+  have h163 : (PreirreducibleSpace TopologyByExample.UltrafilterRudinDowker) → (LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
     intro h1
     let : PreirreducibleSpace TopologyByExample.UltrafilterRudinDowker := h1
     exact («conditional_rule.open-sets-meet-locally-connected» (X := X) : LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker)
-  have h164 : LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker := propLogic1 (PreirreducibleSpace TopologyByExample.UltrafilterRudinDowker) (LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker) fact106 h165
-  exact h164
+  have h162 : LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker := propLogic1 (PreirreducibleSpace TopologyByExample.UltrafilterRudinDowker) (LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker) fact106 h163
+  exact h162
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact138 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterRudinDowker) := TopologyByExample.UltrafilterRudinDowker.not_homogeneousSpace
+theorem fact136 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterRudinDowker) := TopologyByExample.UltrafilterRudinDowker.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact139 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterRudinDowker) := TopologyByExample.UltrafilterRudinDowker.not_countableDenseHomogeneousSpace
+theorem fact137 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterRudinDowker) := TopologyByExample.UltrafilterRudinDowker.not_countableDenseHomogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact140 : Nontrivial TopologyByExample.UltrafilterRudinDowker := by
-  have h167 : (¬(Subsingleton TopologyByExample.UltrafilterRudinDowker)) → (Nontrivial TopologyByExample.UltrafilterRudinDowker) := by
+theorem fact138 : Nontrivial TopologyByExample.UltrafilterRudinDowker := by
+  have h165 : (¬(Subsingleton TopologyByExample.UltrafilterRudinDowker)) → (Nontrivial TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.UltrafilterRudinDowker)
-  have h166 : Nontrivial TopologyByExample.UltrafilterRudinDowker := propLogic9 (Nontrivial TopologyByExample.UltrafilterRudinDowker) (Subsingleton TopologyByExample.UltrafilterRudinDowker) fact119 h167
-  exact h166
+  have h164 : Nontrivial TopologyByExample.UltrafilterRudinDowker := propLogic9 (Nontrivial TopologyByExample.UltrafilterRudinDowker) (Subsingleton TopologyByExample.UltrafilterRudinDowker) fact119 h165
+  exact h164
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact141 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker := by
-  have h169 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker) := by
+theorem fact139 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker := TopologyByExample.UltrafilterRudinDowker.biconnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact140 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker := by
+  have h167 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker)
-  have h168 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker) fact117 h169
-  exact h168
+  have h166 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker) fact117 h167
+  exact h166
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact142 : ¬(T2Space TopologyByExample.UltrafilterBaireExtension) := TopologyByExample.UltrafilterBaireExtension.not_t2Space
+theorem fact141 : ¬(T2Space TopologyByExample.UltrafilterBaireExtension) := TopologyByExample.UltrafilterBaireExtension.not_t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact143 : T1Space TopologyByExample.UltrafilterBaireExtension := TopologyByExample.UltrafilterBaireExtension.t1Space
+theorem fact142 : T1Space TopologyByExample.UltrafilterBaireExtension := TopologyByExample.UltrafilterBaireExtension.t1Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact144 : T0Space TopologyByExample.UltrafilterBaireExtension := by
-  have h172 : (T1Space TopologyByExample.UltrafilterBaireExtension) → (T0Space TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact143 : T0Space TopologyByExample.UltrafilterBaireExtension := by
+  have h170 : (T1Space TopologyByExample.UltrafilterBaireExtension) → (T0Space TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1
     let : T1Space TopologyByExample.UltrafilterBaireExtension := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.UltrafilterBaireExtension)
-  have h171 : T0Space TopologyByExample.UltrafilterBaireExtension := propLogic5 (T0Space TopologyByExample.UltrafilterBaireExtension) (T1Space TopologyByExample.UltrafilterBaireExtension) fact143 h172
-  exact h171
+  have h169 : T0Space TopologyByExample.UltrafilterBaireExtension := propLogic5 (T0Space TopologyByExample.UltrafilterBaireExtension) (T1Space TopologyByExample.UltrafilterBaireExtension) fact142 h170
+  exact h169
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact145 : ¬(T25Space TopologyByExample.UltrafilterBaireExtension) := by
-  have h174 : (T25Space TopologyByExample.UltrafilterBaireExtension) → (T2Space TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact144 : ¬(T25Space TopologyByExample.UltrafilterBaireExtension) := by
+  have h172 : (T25Space TopologyByExample.UltrafilterBaireExtension) → (T2Space TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1
     let : T25Space TopologyByExample.UltrafilterBaireExtension := h1
     exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space TopologyByExample.UltrafilterBaireExtension)
-  have h173 : ¬(T25Space TopologyByExample.UltrafilterBaireExtension) := propLogic4 (T2Space TopologyByExample.UltrafilterBaireExtension) (T25Space TopologyByExample.UltrafilterBaireExtension) fact142 h174
-  exact h173
+  have h171 : ¬(T25Space TopologyByExample.UltrafilterBaireExtension) := propLogic4 (T2Space TopologyByExample.UltrafilterBaireExtension) (T25Space TopologyByExample.UltrafilterBaireExtension) fact141 h172
+  exact h171
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact146 : ¬(RegularSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h175 : (T0Space TopologyByExample.UltrafilterBaireExtension) → (RegularSpace TopologyByExample.UltrafilterBaireExtension) → (T25Space TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact145 : ¬(RegularSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h173 : (T0Space TopologyByExample.UltrafilterBaireExtension) → (RegularSpace TopologyByExample.UltrafilterBaireExtension) → (T25Space TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1 h2
     let : T0Space TopologyByExample.UltrafilterBaireExtension := h1
     let : RegularSpace TopologyByExample.UltrafilterBaireExtension := h2
     exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space TopologyByExample.UltrafilterBaireExtension)
-  have h170 : ¬(RegularSpace TopologyByExample.UltrafilterBaireExtension) := propLogic2 (RegularSpace TopologyByExample.UltrafilterBaireExtension) (T0Space TopologyByExample.UltrafilterBaireExtension) (T25Space TopologyByExample.UltrafilterBaireExtension) fact144 fact145 h175
-  exact h170
+  have h168 : ¬(RegularSpace TopologyByExample.UltrafilterBaireExtension) := propLogic2 (RegularSpace TopologyByExample.UltrafilterBaireExtension) (T0Space TopologyByExample.UltrafilterBaireExtension) (T25Space TopologyByExample.UltrafilterBaireExtension) fact143 fact144 h173
+  exact h168
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact147 : LindelofSpace TopologyByExample.UltrafilterBaireExtension := TopologyByExample.UltrafilterBaireExtension.lindelofSpace
+theorem fact146 : LindelofSpace TopologyByExample.UltrafilterBaireExtension := TopologyByExample.UltrafilterBaireExtension.lindelofSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact148 : ¬(TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h178 : (TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension) → (T2Space TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact147 : ¬(TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h176 : (TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension) → (T2Space TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1
     let : TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension := h1
     exact («conditional_rule.realcompact-implies-hausdorff» (X := X) : T2Space TopologyByExample.UltrafilterBaireExtension)
-  have h177 : ¬(TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension) := propLogic0 (TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension) (T2Space TopologyByExample.UltrafilterBaireExtension) fact142 h178
-  exact h177
+  have h175 : ¬(TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension) := propLogic0 (TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension) (T2Space TopologyByExample.UltrafilterBaireExtension) fact141 h176
+  exact h175
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact149 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h179 : (CompletelyRegularSpace TopologyByExample.UltrafilterBaireExtension) → (T0Space TopologyByExample.UltrafilterBaireExtension) → (LindelofSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact148 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h177 : (CompletelyRegularSpace TopologyByExample.UltrafilterBaireExtension) → (T0Space TopologyByExample.UltrafilterBaireExtension) → (LindelofSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1 h2 h3
@@ -5546,159 +5786,159 @@ theorem fact149 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterBaireEx
     let : T0Space TopologyByExample.UltrafilterBaireExtension := h2
     let : LindelofSpace TopologyByExample.UltrafilterBaireExtension := h3
     exact («conditional_rule.completely-regular-t0-lindelof-implies-realcompact» (X := X) : TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension)
-  have h176 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterBaireExtension) := propLogic20 (CompletelyRegularSpace TopologyByExample.UltrafilterBaireExtension) (LindelofSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension) (T0Space TopologyByExample.UltrafilterBaireExtension) fact144 fact147 fact148 h179
-  exact h176
+  have h174 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterBaireExtension) := propLogic20 (CompletelyRegularSpace TopologyByExample.UltrafilterBaireExtension) (LindelofSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.RealcompactSpace TopologyByExample.UltrafilterBaireExtension) (T0Space TopologyByExample.UltrafilterBaireExtension) fact143 fact146 fact147 h177
+  exact h174
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact150 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension := TopologyByExample.UltrafilterBaireExtension.biconnectedSpace
+theorem fact149 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension := TopologyByExample.UltrafilterBaireExtension.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact151 : LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension := TopologyByExample.UltrafilterBaireExtension.locallyConnectedSpace
+theorem fact150 : LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension := TopologyByExample.UltrafilterBaireExtension.locallyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact152 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension := by
-  have h182 : (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension) → (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact151 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension := by
+  have h180 : (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension) → (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1 h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension := h1
     let : LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension)
-  have h181 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension) fact150 fact151 h182
-  exact h181
+  have h179 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension) fact149 fact150 h180
+  exact h179
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition153 : Nonempty TopologyByExample.UltrafilterBaireExtension := by
-  have h185 : Nonempty TopologyByExample.UltrafilterBaireExtension := inferInstance
-  exact h185
+theorem condition152 : Nonempty TopologyByExample.UltrafilterBaireExtension := by
+  have h183 : Nonempty TopologyByExample.UltrafilterBaireExtension := inferInstance
+  exact h183
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact154 : TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension := by
-  have h186 : Nonempty TopologyByExample.UltrafilterBaireExtension := condition153
-  have h187 : (T1Space TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension) := by
-    clear * - h186
+theorem fact153 : TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension := by
+  have h184 : Nonempty TopologyByExample.UltrafilterBaireExtension := condition152
+  have h185 : (T1Space TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension) := by
+    clear * - h184
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
-    let : Nonempty TopologyByExample.UltrafilterBaireExtension := h186
+    let : Nonempty TopologyByExample.UltrafilterBaireExtension := h184
     intro h1
     let : T1Space TopologyByExample.UltrafilterBaireExtension := h1
     exact («conditional_rule.t1-nonempty-implies-has-closed-point» (X := X) : TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension)
-  have h184 : TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension := propLogic5 (TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension) (T1Space TopologyByExample.UltrafilterBaireExtension) fact143 h187
-  exact h184
+  have h182 : TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension := propLogic5 (TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension) (T1Space TopologyByExample.UltrafilterBaireExtension) fact142 h185
+  exact h182
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact155 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterBaireExtension) := TopologyByExample.UltrafilterBaireExtension.not_sigmaCompactSpace
+theorem fact154 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterBaireExtension) := TopologyByExample.UltrafilterBaireExtension.not_sigmaCompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact156 : ¬(CompactSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h189 : (CompactSpace TopologyByExample.UltrafilterBaireExtension) → (SigmaCompactSpace TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact155 : ¬(CompactSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h187 : (CompactSpace TopologyByExample.UltrafilterBaireExtension) → (SigmaCompactSpace TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1
     let : CompactSpace TopologyByExample.UltrafilterBaireExtension := h1
     exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.UltrafilterBaireExtension)
-  have h188 : ¬(CompactSpace TopologyByExample.UltrafilterBaireExtension) := propLogic0 (CompactSpace TopologyByExample.UltrafilterBaireExtension) (SigmaCompactSpace TopologyByExample.UltrafilterBaireExtension) fact155 h189
-  exact h188
+  have h186 : ¬(CompactSpace TopologyByExample.UltrafilterBaireExtension) := propLogic0 (CompactSpace TopologyByExample.UltrafilterBaireExtension) (SigmaCompactSpace TopologyByExample.UltrafilterBaireExtension) fact154 h187
+  exact h186
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact157 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h190 : (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension) → (CompactSpace TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact156 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h188 : (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension) → (CompactSpace TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1 h2
     let : TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension := h1
     let : TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension := h2
     exact («conditional_rule.ultraconnected-has-closed-point-implies-compact» (X := X) : CompactSpace TopologyByExample.UltrafilterBaireExtension)
-  have h183 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension) := propLogic17 (CompactSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension) fact154 fact156 h190
-  exact h183
+  have h181 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension) := propLogic17 (CompactSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.HasClosedPoint TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension) fact153 fact155 h188
+  exact h181
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact158 : ¬(NormalSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h191 : (NormalSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact157 : ¬(NormalSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h189 : (NormalSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1 h2
     let : NormalSpace TopologyByExample.UltrafilterBaireExtension := h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension := h2
     exact («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension)
-  have h180 : ¬(NormalSpace TopologyByExample.UltrafilterBaireExtension) := propLogic11 (NormalSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension) fact152 fact157 h191
-  exact h180
+  have h178 : ¬(NormalSpace TopologyByExample.UltrafilterBaireExtension) := propLogic11 (NormalSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterBaireExtension) fact151 fact156 h189
+  exact h178
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact159 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h194 : (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension) → (CompactSpace TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact158 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h192 : (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension) → (CompactSpace TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1 h2
     let : TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension := h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension := h2
     exact («conditional_rule.shrinking-strongly-connected-implies-compact» (X := X) : CompactSpace TopologyByExample.UltrafilterBaireExtension)
-  have h193 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension) := propLogic22 (CompactSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension) fact152 fact156 h194
-  exact h193
+  have h191 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension) := propLogic22 (CompactSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterBaireExtension) fact151 fact155 h192
+  exact h191
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact160 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h195 : (PerfectlyNormalSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact159 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h193 : (PerfectlyNormalSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.UltrafilterBaireExtension := h1
     exact («conditional_rule.perfectly-normal-implies-shrinking» (X := X) : TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension)
-  have h192 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterBaireExtension) := propLogic0 (PerfectlyNormalSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension) fact159 h195
-  exact h192
+  have h190 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterBaireExtension) := propLogic0 (PerfectlyNormalSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterBaireExtension) fact158 h193
+  exact h190
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact161 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterBaireExtension) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.ultraBaire_piCharacter))
+theorem fact160 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterBaireExtension) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.ultraBaire_piCharacter))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact162 : ¬(FirstCountableTopology TopologyByExample.UltrafilterBaireExtension) := by
-  have h197 : (FirstCountableTopology TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact161 : ¬(FirstCountableTopology TopologyByExample.UltrafilterBaireExtension) := by
+  have h195 : (FirstCountableTopology TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1
     let : FirstCountableTopology TopologyByExample.UltrafilterBaireExtension := h1
     exact («conditional_rule.first-countable-implies-countable-pi-character» (X := X) : TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterBaireExtension)
-  have h196 : ¬(FirstCountableTopology TopologyByExample.UltrafilterBaireExtension) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterBaireExtension) (FirstCountableTopology TopologyByExample.UltrafilterBaireExtension) fact161 h197
-  exact h196
+  have h194 : ¬(FirstCountableTopology TopologyByExample.UltrafilterBaireExtension) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterBaireExtension) (FirstCountableTopology TopologyByExample.UltrafilterBaireExtension) fact160 h195
+  exact h194
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact163 : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension := TopologyByExample.UltrafilterBaireExtension.separableSpace
+theorem fact162 : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension := TopologyByExample.UltrafilterBaireExtension.separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact164 : ¬(SecondCountableTopology TopologyByExample.UltrafilterBaireExtension) := by
-  have h199 : (SecondCountableTopology TopologyByExample.UltrafilterBaireExtension) → (FirstCountableTopology TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact163 : ¬(SecondCountableTopology TopologyByExample.UltrafilterBaireExtension) := by
+  have h197 : (SecondCountableTopology TopologyByExample.UltrafilterBaireExtension) → (FirstCountableTopology TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1
     let : SecondCountableTopology TopologyByExample.UltrafilterBaireExtension := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.UltrafilterBaireExtension)
-  have h198 : ¬(SecondCountableTopology TopologyByExample.UltrafilterBaireExtension) := propLogic4 (FirstCountableTopology TopologyByExample.UltrafilterBaireExtension) (SecondCountableTopology TopologyByExample.UltrafilterBaireExtension) fact162 h199
-  exact h198
+  have h196 : ¬(SecondCountableTopology TopologyByExample.UltrafilterBaireExtension) := propLogic4 (FirstCountableTopology TopologyByExample.UltrafilterBaireExtension) (SecondCountableTopology TopologyByExample.UltrafilterBaireExtension) fact161 h197
+  exact h196
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact165 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h201 : (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension) → (T2Space TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact164 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h199 : (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension) → (T2Space TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.UltrafilterBaireExtension)
-  have h200 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension) (T2Space TopologyByExample.UltrafilterBaireExtension) fact142 h201
-  exact h200
+  have h198 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension) (T2Space TopologyByExample.UltrafilterBaireExtension) fact141 h199
+  exact h198
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact166 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h203 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterBaireExtension) → (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact165 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h201 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterBaireExtension) → (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterBaireExtension := h1
     exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension)
-  have h202 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterBaireExtension) := propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterBaireExtension) (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension) fact165 h203
-  exact h202
+  have h200 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterBaireExtension) := propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterBaireExtension) (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension) fact164 h201
+  exact h200
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact167 : PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension := by
-  have h206 : (T1Space TopologyByExample.UltrafilterBaireExtension) → (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact166 : PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension := by
+  have h204 : (T1Space TopologyByExample.UltrafilterBaireExtension) → (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1 h2 h3
@@ -5706,65 +5946,65 @@ theorem fact167 : PreirreducibleSpace TopologyByExample.UltrafilterBaireExtensio
     let : LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension := h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension := h3
     exact («conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := X) : PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension)
-  have h205 : PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension := propLogic23 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension) (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) (T1Space TopologyByExample.UltrafilterBaireExtension) fact143 fact151 fact150 h206
-  exact h205
+  have h203 : PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension := propLogic23 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension) (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) (T1Space TopologyByExample.UltrafilterBaireExtension) fact142 fact150 fact149 h204
+  exact h203
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact168 : ¬(ParacompactSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h207 : (ParacompactSpace TopologyByExample.UltrafilterBaireExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) → (CompactSpace TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact167 : ¬(ParacompactSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h205 : (ParacompactSpace TopologyByExample.UltrafilterBaireExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) → (CompactSpace TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1 h2
     let : ParacompactSpace TopologyByExample.UltrafilterBaireExtension := h1
     let : PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension := h2
     exact («conditional_rule.paracompact-hyperconnected-implies-compact» (X := X) : CompactSpace TopologyByExample.UltrafilterBaireExtension)
-  have h204 : ¬(ParacompactSpace TopologyByExample.UltrafilterBaireExtension) := propLogic17 (CompactSpace TopologyByExample.UltrafilterBaireExtension) (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) (ParacompactSpace TopologyByExample.UltrafilterBaireExtension) fact167 fact156 h207
-  exact h204
+  have h202 : ¬(ParacompactSpace TopologyByExample.UltrafilterBaireExtension) := propLogic17 (CompactSpace TopologyByExample.UltrafilterBaireExtension) (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) (ParacompactSpace TopologyByExample.UltrafilterBaireExtension) fact166 fact155 h205
+  exact h202
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact169 : ∀ x : TopologyByExample.UltrafilterBaireExtension, IsGδ ({x} : Set TopologyByExample.UltrafilterBaireExtension) := TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.ultraBaire_pseudocharacter (TopologyByExample.Cardinals.aleph0_le_pseudocharacter _))
+theorem fact168 : ∀ x : TopologyByExample.UltrafilterBaireExtension, IsGδ ({x} : Set TopologyByExample.UltrafilterBaireExtension) := TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.ultraBaire_pseudocharacter (TopologyByExample.Cardinals.aleph0_le_pseudocharacter _))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact170 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) := TopologyByExample.UltrafilterBaireExtension.not_hasDispersionPoint
+theorem fact169 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) := TopologyByExample.UltrafilterBaireExtension.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact171 : ¬(Subsingleton TopologyByExample.UltrafilterBaireExtension) := by
-  have h210 : Nonempty TopologyByExample.UltrafilterBaireExtension := condition153
-  have h211 : (Subsingleton TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) := by
-    clear * - h210
+theorem fact170 : ¬(Subsingleton TopologyByExample.UltrafilterBaireExtension) := by
+  have h208 : Nonempty TopologyByExample.UltrafilterBaireExtension := condition152
+  have h209 : (Subsingleton TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) := by
+    clear * - h208
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
-    let : Nonempty TopologyByExample.UltrafilterBaireExtension := h210
+    let : Nonempty TopologyByExample.UltrafilterBaireExtension := h208
     intro h1
     let : Subsingleton TopologyByExample.UltrafilterBaireExtension := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension)
-  have h209 : ¬(Subsingleton TopologyByExample.UltrafilterBaireExtension) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) (Subsingleton TopologyByExample.UltrafilterBaireExtension) fact170 h211
-  exact h209
+  have h207 : ¬(Subsingleton TopologyByExample.UltrafilterBaireExtension) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) (Subsingleton TopologyByExample.UltrafilterBaireExtension) fact169 h209
+  exact h207
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact172 : ¬(BaireSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h212 : (BaireSpace TopologyByExample.UltrafilterBaireExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) → (∀ x : TopologyByExample.UltrafilterBaireExtension, IsGδ ({x} : Set TopologyByExample.UltrafilterBaireExtension)) → (Subsingleton TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact171 : ¬(BaireSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h210 : (BaireSpace TopologyByExample.UltrafilterBaireExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) → (∀ x : TopologyByExample.UltrafilterBaireExtension, IsGδ ({x} : Set TopologyByExample.UltrafilterBaireExtension)) → (Subsingleton TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1 h2 h3
     let : BaireSpace TopologyByExample.UltrafilterBaireExtension := h1
     let : PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension := h2
     exact («conditional_rule.baire-hyperconnected-gdelta-points-implies-subsingleton» (X := X) (h3 := h3) : Subsingleton TopologyByExample.UltrafilterBaireExtension)
-  have h208 : ¬(BaireSpace TopologyByExample.UltrafilterBaireExtension) := propLogic24 (BaireSpace TopologyByExample.UltrafilterBaireExtension) (∀ x : TopologyByExample.UltrafilterBaireExtension, IsGδ ({x} : Set TopologyByExample.UltrafilterBaireExtension)) (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) (Subsingleton TopologyByExample.UltrafilterBaireExtension) fact167 fact169 fact171 h212
-  exact h208
+  have h206 : ¬(BaireSpace TopologyByExample.UltrafilterBaireExtension) := propLogic24 (BaireSpace TopologyByExample.UltrafilterBaireExtension) (∀ x : TopologyByExample.UltrafilterBaireExtension, IsGδ ({x} : Set TopologyByExample.UltrafilterBaireExtension)) (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) (Subsingleton TopologyByExample.UltrafilterBaireExtension) fact166 fact168 fact170 h210
+  exact h206
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact173 : Nontrivial TopologyByExample.UltrafilterBaireExtension := by
-  have h215 : (¬(Subsingleton TopologyByExample.UltrafilterBaireExtension)) → (Nontrivial TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact172 : Nontrivial TopologyByExample.UltrafilterBaireExtension := by
+  have h213 : (¬(Subsingleton TopologyByExample.UltrafilterBaireExtension)) → (Nontrivial TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.UltrafilterBaireExtension)
-  have h214 : Nontrivial TopologyByExample.UltrafilterBaireExtension := propLogic9 (Nontrivial TopologyByExample.UltrafilterBaireExtension) (Subsingleton TopologyByExample.UltrafilterBaireExtension) fact171 h215
-  exact h214
+  have h212 : Nontrivial TopologyByExample.UltrafilterBaireExtension := propLogic9 (Nontrivial TopologyByExample.UltrafilterBaireExtension) (Subsingleton TopologyByExample.UltrafilterBaireExtension) fact170 h213
+  exact h212
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact174 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterBaireExtension := by
-  have h216 : (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension) → (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) → (T1Space TopologyByExample.UltrafilterBaireExtension) → (Nontrivial TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact173 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterBaireExtension := by
+  have h214 : (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension) → (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) → (T1Space TopologyByExample.UltrafilterBaireExtension) → (Nontrivial TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1 h2 h3 h4 h5
@@ -5774,15 +6014,15 @@ theorem fact174 : TopologyByExample.HasCountableDispersionSet TopologyByExample.
     let : Nontrivial TopologyByExample.UltrafilterBaireExtension := h4
     let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension := h5
     exact («conditional_rule.separable-locally-connected-t1-nondegenerate-biconnected-implies-has-countable-dispersion-set» (X := X) : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterBaireExtension)
-  have h213 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterBaireExtension := propLogic25 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterBaireExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) (Nontrivial TopologyByExample.UltrafilterBaireExtension) (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension) (T1Space TopologyByExample.UltrafilterBaireExtension) fact163 fact151 fact143 fact173 fact150 h216
-  exact h213
+  have h211 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterBaireExtension := propLogic25 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterBaireExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) (Nontrivial TopologyByExample.UltrafilterBaireExtension) (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension) (T1Space TopologyByExample.UltrafilterBaireExtension) fact162 fact150 fact142 fact172 fact149 h214
+  exact h211
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact175 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterBaireExtension) := TopologyByExample.UltrafilterBaireExtension.not_homogeneousSpace
+theorem fact174 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterBaireExtension) := TopologyByExample.UltrafilterBaireExtension.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact176 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterBaireExtension) := by
-  have h218 : (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact175 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterBaireExtension) := by
+  have h216 : (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterBaireExtension) → (TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1 h2 h3
@@ -5790,237 +6030,237 @@ theorem fact176 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyBy
     let : PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension := h2
     let : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterBaireExtension := h3
     exact («conditional_rule.separable-hyperconnected-cdh-implies-homogeneous» (X := X) : TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterBaireExtension)
-  have h217 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterBaireExtension) := propLogic26 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterBaireExtension) (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension) fact163 fact167 fact175 h218
-  exact h217
+  have h215 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterBaireExtension) := propLogic26 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterBaireExtension) (PreirreducibleSpace TopologyByExample.UltrafilterBaireExtension) (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension) fact162 fact166 fact174 h216
+  exact h215
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact177 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension := by
-  have h220 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) := by
+theorem fact176 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension := by
+  have h218 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterBaireExtension
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension)
-  have h219 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) fact170 h220
-  exact h219
+  have h217 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) fact169 h218
+  exact h217
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact178 : ¬(T2Space TopologyByExample.UltrafilterHalfCompactExtension) := TopologyByExample.UltrafilterHalfCompactExtension.not_t2Space
+theorem fact177 : ¬(T2Space TopologyByExample.UltrafilterHalfCompactExtension) := TopologyByExample.UltrafilterHalfCompactExtension.not_t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact179 : T1Space TopologyByExample.UltrafilterHalfCompactExtension := TopologyByExample.UltrafilterHalfCompactExtension.t1Space
+theorem fact178 : T1Space TopologyByExample.UltrafilterHalfCompactExtension := TopologyByExample.UltrafilterHalfCompactExtension.t1Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact180 : T0Space TopologyByExample.UltrafilterHalfCompactExtension := by
-  have h223 : (T1Space TopologyByExample.UltrafilterHalfCompactExtension) → (T0Space TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact179 : T0Space TopologyByExample.UltrafilterHalfCompactExtension := by
+  have h221 : (T1Space TopologyByExample.UltrafilterHalfCompactExtension) → (T0Space TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : T1Space TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.UltrafilterHalfCompactExtension)
-  have h222 : T0Space TopologyByExample.UltrafilterHalfCompactExtension := propLogic5 (T0Space TopologyByExample.UltrafilterHalfCompactExtension) (T1Space TopologyByExample.UltrafilterHalfCompactExtension) fact179 h223
-  exact h222
+  have h220 : T0Space TopologyByExample.UltrafilterHalfCompactExtension := propLogic5 (T0Space TopologyByExample.UltrafilterHalfCompactExtension) (T1Space TopologyByExample.UltrafilterHalfCompactExtension) fact178 h221
+  exact h220
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact181 : ¬(T25Space TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h225 : (T25Space TopologyByExample.UltrafilterHalfCompactExtension) → (T2Space TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact180 : ¬(T25Space TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h223 : (T25Space TopologyByExample.UltrafilterHalfCompactExtension) → (T2Space TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : T25Space TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space TopologyByExample.UltrafilterHalfCompactExtension)
-  have h224 : ¬(T25Space TopologyByExample.UltrafilterHalfCompactExtension) := propLogic4 (T2Space TopologyByExample.UltrafilterHalfCompactExtension) (T25Space TopologyByExample.UltrafilterHalfCompactExtension) fact178 h225
-  exact h224
+  have h222 : ¬(T25Space TopologyByExample.UltrafilterHalfCompactExtension) := propLogic4 (T2Space TopologyByExample.UltrafilterHalfCompactExtension) (T25Space TopologyByExample.UltrafilterHalfCompactExtension) fact177 h223
+  exact h222
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact182 : ¬(RegularSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h226 : (T0Space TopologyByExample.UltrafilterHalfCompactExtension) → (RegularSpace TopologyByExample.UltrafilterHalfCompactExtension) → (T25Space TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact181 : ¬(RegularSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h224 : (T0Space TopologyByExample.UltrafilterHalfCompactExtension) → (RegularSpace TopologyByExample.UltrafilterHalfCompactExtension) → (T25Space TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1 h2
     let : T0Space TopologyByExample.UltrafilterHalfCompactExtension := h1
     let : RegularSpace TopologyByExample.UltrafilterHalfCompactExtension := h2
     exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space TopologyByExample.UltrafilterHalfCompactExtension)
-  have h221 : ¬(RegularSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic2 (RegularSpace TopologyByExample.UltrafilterHalfCompactExtension) (T0Space TopologyByExample.UltrafilterHalfCompactExtension) (T25Space TopologyByExample.UltrafilterHalfCompactExtension) fact180 fact181 h226
-  exact h221
+  have h219 : ¬(RegularSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic2 (RegularSpace TopologyByExample.UltrafilterHalfCompactExtension) (T0Space TopologyByExample.UltrafilterHalfCompactExtension) (T25Space TopologyByExample.UltrafilterHalfCompactExtension) fact179 fact180 h224
+  exact h219
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact183 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := TopologyByExample.UltrafilterHalfCompactExtension.biconnectedSpace
+theorem fact182 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := TopologyByExample.UltrafilterHalfCompactExtension.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact184 : LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := TopologyByExample.UltrafilterHalfCompactExtension.locallyConnectedSpace
+theorem fact183 : LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := TopologyByExample.UltrafilterHalfCompactExtension.locallyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact185 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := by
-  have h229 : (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact184 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := by
+  have h227 : (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1 h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := h1
     let : LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h228 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) fact183 fact184 h229
-  exact h228
+  have h226 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) fact182 fact183 h227
+  exact h226
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact186 : ¬(CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := TopologyByExample.UltrafilterHalfCompactExtension.not_compactSpace
+theorem fact185 : ¬(CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := TopologyByExample.UltrafilterHalfCompactExtension.not_compactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact187 : ¬(IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h231 : (IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension) → (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact186 : ¬(IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h229 : (IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension) → (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.indiscrete-implies-compact» (X := X) : CompactSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h230 : ¬(IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension) := propLogic4 (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) (IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension) fact186 h231
-  exact h230
+  have h228 : ¬(IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension) := propLogic4 (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) (IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension) fact185 h229
+  exact h228
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact188 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h232 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (CompletelyRegularSpace TopologyByExample.UltrafilterHalfCompactExtension) → (IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact187 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h230 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (CompletelyRegularSpace TopologyByExample.UltrafilterHalfCompactExtension) → (IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1 h2
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := h1
     let : CompletelyRegularSpace TopologyByExample.UltrafilterHalfCompactExtension := h2
     exact («conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := X) : IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension)
-  have h227 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic27 (CompletelyRegularSpace TopologyByExample.UltrafilterHalfCompactExtension) (IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) fact185 fact187 h232
-  exact h227
+  have h225 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic27 (CompletelyRegularSpace TopologyByExample.UltrafilterHalfCompactExtension) (IndiscreteTopology TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) fact184 fact186 h230
+  exact h225
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact189 : Countable TopologyByExample.UltrafilterHalfCompactExtension := inferInstance
+theorem fact188 : Countable TopologyByExample.UltrafilterHalfCompactExtension := inferInstance
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact190 : TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension := by
-  have h236 : (Countable TopologyByExample.UltrafilterHalfCompactExtension) → (T1Space TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact189 : TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension := by
+  have h234 : (Countable TopologyByExample.UltrafilterHalfCompactExtension) → (T1Space TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1 h2
     let : Countable TopologyByExample.UltrafilterHalfCompactExtension := h1
     let : T1Space TopologyByExample.UltrafilterHalfCompactExtension := h2
     exact («conditional_rule.countable-t1-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h235 : TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic28 (Countable TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) (T1Space TopologyByExample.UltrafilterHalfCompactExtension) fact189 fact179 h236
-  exact h235
+  have h233 : TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic28 (Countable TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) (T1Space TopologyByExample.UltrafilterHalfCompactExtension) fact188 fact178 h234
+  exact h233
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact191 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h237 : (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) → (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact190 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h235 : (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) → (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1 h2
     let : TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := h1
     let : TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension := h2
     exact («conditional_rule.ultraconnected-metacompact-implies-compact» (X := X) : CompactSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h234 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic17 (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) fact190 fact186 h237
-  exact h234
+  have h232 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic17 (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) fact189 fact185 h235
+  exact h232
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact192 : ¬(NormalSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h238 : (NormalSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact191 : ¬(NormalSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h236 : (NormalSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1 h2
     let : NormalSpace TopologyByExample.UltrafilterHalfCompactExtension := h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := h2
     exact («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h233 : ¬(NormalSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic11 (NormalSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) fact185 fact191 h238
-  exact h233
+  have h231 : ¬(NormalSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic11 (NormalSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) fact184 fact190 h236
+  exact h231
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact193 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h241 : (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact192 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h239 : (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1 h2
     let : TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension := h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := h2
     exact («conditional_rule.shrinking-strongly-connected-implies-compact» (X := X) : CompactSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h240 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic22 (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) fact185 fact186 h241
-  exact h240
+  have h238 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic22 (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) fact184 fact185 h239
+  exact h238
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact194 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h242 : (PerfectlyNormalSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact193 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h240 : (PerfectlyNormalSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.perfectly-normal-implies-shrinking» (X := X) : TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h239 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic0 (PerfectlyNormalSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension) fact193 h242
-  exact h239
+  have h237 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic0 (PerfectlyNormalSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.ShrinkingSpace TopologyByExample.UltrafilterHalfCompactExtension) fact192 h240
+  exact h237
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact195 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterHalfCompactExtension) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.ultraHalf_piCharacter))
+theorem fact194 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterHalfCompactExtension) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.ultraHalf_piCharacter))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact196 : ¬(FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h244 : (FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact195 : ¬(FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h242 : (FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.first-countable-implies-countable-pi-character» (X := X) : TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterHalfCompactExtension)
-  have h243 : ¬(FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterHalfCompactExtension) (FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) fact195 h244
-  exact h243
+  have h241 : ¬(FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterHalfCompactExtension) (FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) fact194 h242
+  exact h241
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact197 : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension := by
-  have h246 : (Countable TopologyByExample.UltrafilterHalfCompactExtension) → (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact196 : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension := by
+  have h244 : (Countable TopologyByExample.UltrafilterHalfCompactExtension) → (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : Countable TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h245 : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic1 (Countable TopologyByExample.UltrafilterHalfCompactExtension) (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension) fact189 h246
-  exact h245
+  have h243 : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic1 (Countable TopologyByExample.UltrafilterHalfCompactExtension) (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension) fact188 h244
+  exact h243
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact198 : ¬(SecondCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h248 : (SecondCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) → (FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact197 : ¬(SecondCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h246 : (SecondCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) → (FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : SecondCountableTopology TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension)
-  have h247 : ¬(SecondCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) := propLogic4 (FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) (SecondCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) fact196 h248
-  exact h247
+  have h245 : ¬(SecondCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) := propLogic4 (FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) (SecondCountableTopology TopologyByExample.UltrafilterHalfCompactExtension) fact195 h246
+  exact h245
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact199 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h250 : (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) → (T2Space TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact198 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h248 : (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) → (T2Space TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.UltrafilterHalfCompactExtension)
-  have h249 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) (T2Space TopologyByExample.UltrafilterHalfCompactExtension) fact178 h250
-  exact h249
+  have h247 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) (T2Space TopologyByExample.UltrafilterHalfCompactExtension) fact177 h248
+  exact h247
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact200 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h252 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact199 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h250 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h251 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) fact199 h252
-  exact h251
+  have h249 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension) fact198 h250
+  exact h249
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact201 : LindelofSpace TopologyByExample.UltrafilterHalfCompactExtension := by
-  have h254 : (Countable TopologyByExample.UltrafilterHalfCompactExtension) → (LindelofSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact200 : LindelofSpace TopologyByExample.UltrafilterHalfCompactExtension := by
+  have h252 : (Countable TopologyByExample.UltrafilterHalfCompactExtension) → (LindelofSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : Countable TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.countable-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h253 : LindelofSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic1 (Countable TopologyByExample.UltrafilterHalfCompactExtension) (LindelofSpace TopologyByExample.UltrafilterHalfCompactExtension) fact189 h254
-  exact h253
+  have h251 : LindelofSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic1 (Countable TopologyByExample.UltrafilterHalfCompactExtension) (LindelofSpace TopologyByExample.UltrafilterHalfCompactExtension) fact188 h252
+  exact h251
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact202 : PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension := by
-  have h257 : (T1Space TopologyByExample.UltrafilterHalfCompactExtension) → (LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact201 : PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension := by
+  have h255 : (T1Space TopologyByExample.UltrafilterHalfCompactExtension) → (LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1 h2 h3
@@ -6028,56 +6268,56 @@ theorem fact202 : PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactEx
     let : LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension := h3
     exact («conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := X) : PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h256 : PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic23 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) (T1Space TopologyByExample.UltrafilterHalfCompactExtension) fact179 fact184 fact183 h257
-  exact h256
+  have h254 : PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic23 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) (T1Space TopologyByExample.UltrafilterHalfCompactExtension) fact178 fact183 fact182 h255
+  exact h254
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact203 : ¬(ParacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h258 : (ParacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) → (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact202 : ¬(ParacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h256 : (ParacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) → (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1 h2
     let : ParacompactSpace TopologyByExample.UltrafilterHalfCompactExtension := h1
     let : PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension := h2
     exact («conditional_rule.paracompact-hyperconnected-implies-compact» (X := X) : CompactSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h255 : ¬(ParacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic17 (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) (ParacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) fact202 fact186 h258
-  exact h255
+  have h253 : ¬(ParacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic17 (CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) (ParacompactSpace TopologyByExample.UltrafilterHalfCompactExtension) fact201 fact185 h256
+  exact h253
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact204 : TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension := by
-  have h261 : (Countable TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact203 : TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension := by
+  have h259 : (Countable TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : Countable TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.countable-implies-countable-dimensional» (X := X) : TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h260 : TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic1 (Countable TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension) fact189 h261
-  exact h260
+  have h258 : TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic1 (Countable TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension) fact188 h259
+  exact h258
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact205 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) := TopologyByExample.UltrafilterHalfCompactExtension.not_hasDispersionPoint
+theorem fact204 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) := TopologyByExample.UltrafilterHalfCompactExtension.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition206 : Nonempty TopologyByExample.UltrafilterHalfCompactExtension := by
-  have h263 : Nonempty TopologyByExample.UltrafilterHalfCompactExtension := inferInstance
-  exact h263
+theorem condition205 : Nonempty TopologyByExample.UltrafilterHalfCompactExtension := by
+  have h261 : Nonempty TopologyByExample.UltrafilterHalfCompactExtension := inferInstance
+  exact h261
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact207 : ¬(Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h264 : Nonempty TopologyByExample.UltrafilterHalfCompactExtension := condition206
-  have h265 : (Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) := by
-    clear * - h264
+theorem fact206 : ¬(Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h262 : Nonempty TopologyByExample.UltrafilterHalfCompactExtension := condition205
+  have h263 : (Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) := by
+    clear * - h262
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
-    let : Nonempty TopologyByExample.UltrafilterHalfCompactExtension := h264
+    let : Nonempty TopologyByExample.UltrafilterHalfCompactExtension := h262
     intro h1
     let : Subsingleton TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension)
-  have h262 : ¬(Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) (Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) fact205 h265
-  exact h262
+  have h260 : ¬(Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) (Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) fact204 h263
+  exact h260
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact208 : ¬(BaireSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h266 : (BaireSpace TopologyByExample.UltrafilterHalfCompactExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension) → (T1Space TopologyByExample.UltrafilterHalfCompactExtension) → (Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact207 : ¬(BaireSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h264 : (BaireSpace TopologyByExample.UltrafilterHalfCompactExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension) → (T1Space TopologyByExample.UltrafilterHalfCompactExtension) → (Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1 h2 h3 h4
@@ -6086,37 +6326,37 @@ theorem fact208 : ¬(BaireSpace TopologyByExample.UltrafilterHalfCompactExtensio
     let : TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension := h3
     let : T1Space TopologyByExample.UltrafilterHalfCompactExtension := h4
     exact («conditional_rule.baire-hyperconnected-countable-dimensional-t1-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.UltrafilterHalfCompactExtension)
-  have h259 : ¬(BaireSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic29 (BaireSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension) (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) (Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) (T1Space TopologyByExample.UltrafilterHalfCompactExtension) fact202 fact204 fact179 fact207 h266
-  exact h259
+  have h257 : ¬(BaireSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic29 (BaireSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.CountableDimensionalSpace TopologyByExample.UltrafilterHalfCompactExtension) (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) (Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) (T1Space TopologyByExample.UltrafilterHalfCompactExtension) fact201 fact203 fact178 fact206 h264
+  exact h257
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact209 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterHalfCompactExtension := by
-  have h268 : (Countable TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact208 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterHalfCompactExtension := by
+  have h266 : (Countable TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : Countable TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.countable-implies-countable-dispersion-set» (X := X) : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterHalfCompactExtension)
-  have h267 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterHalfCompactExtension := propLogic1 (Countable TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterHalfCompactExtension) fact189 h268
-  exact h267
+  have h265 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterHalfCompactExtension := propLogic1 (Countable TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterHalfCompactExtension) fact188 h266
+  exact h265
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact210 : SigmaCompactSpace TopologyByExample.UltrafilterHalfCompactExtension := by
-  have h270 : (Countable TopologyByExample.UltrafilterHalfCompactExtension) → (SigmaCompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact209 : SigmaCompactSpace TopologyByExample.UltrafilterHalfCompactExtension := by
+  have h268 : (Countable TopologyByExample.UltrafilterHalfCompactExtension) → (SigmaCompactSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     let : Countable TopologyByExample.UltrafilterHalfCompactExtension := h1
     exact («conditional_rule.countable-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h269 : SigmaCompactSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic1 (Countable TopologyByExample.UltrafilterHalfCompactExtension) (SigmaCompactSpace TopologyByExample.UltrafilterHalfCompactExtension) fact189 h270
-  exact h269
+  have h267 : SigmaCompactSpace TopologyByExample.UltrafilterHalfCompactExtension := propLogic1 (Countable TopologyByExample.UltrafilterHalfCompactExtension) (SigmaCompactSpace TopologyByExample.UltrafilterHalfCompactExtension) fact188 h268
+  exact h267
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact211 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) := TopologyByExample.UltrafilterHalfCompactExtension.not_homogeneousSpace
+theorem fact210 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) := TopologyByExample.UltrafilterHalfCompactExtension.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact212 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
-  have h272 : (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact211 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
+  have h270 : (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) → (TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1 h2 h3
@@ -6124,294 +6364,294 @@ theorem fact212 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyBy
     let : PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension := h2
     let : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension := h3
     exact («conditional_rule.separable-hyperconnected-cdh-implies-homogeneous» (X := X) : TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension)
-  have h271 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic26 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension) fact197 fact202 fact211 h272
-  exact h271
+  have h269 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) := propLogic26 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) (PreirreducibleSpace TopologyByExample.UltrafilterHalfCompactExtension) (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension) fact196 fact201 fact210 h270
+  exact h269
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact213 : Nontrivial TopologyByExample.UltrafilterHalfCompactExtension := by
-  have h274 : (¬(Subsingleton TopologyByExample.UltrafilterHalfCompactExtension)) → (Nontrivial TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact212 : Nontrivial TopologyByExample.UltrafilterHalfCompactExtension := by
+  have h272 : (¬(Subsingleton TopologyByExample.UltrafilterHalfCompactExtension)) → (Nontrivial TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.UltrafilterHalfCompactExtension)
-  have h273 : Nontrivial TopologyByExample.UltrafilterHalfCompactExtension := propLogic9 (Nontrivial TopologyByExample.UltrafilterHalfCompactExtension) (Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) fact207 h274
-  exact h273
+  have h271 : Nontrivial TopologyByExample.UltrafilterHalfCompactExtension := propLogic9 (Nontrivial TopologyByExample.UltrafilterHalfCompactExtension) (Subsingleton TopologyByExample.UltrafilterHalfCompactExtension) fact206 h272
+  exact h271
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact214 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension := by
-  have h276 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) := by
+theorem fact213 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension := by
+  have h274 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterHalfCompactExtension
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension)
-  have h275 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) fact205 h276
-  exact h275
+  have h273 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) fact204 h274
+  exact h273
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact215 : ¬(TopologyByExample.KCSpace TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.SinglePointUnique.not_kc
+theorem fact214 : ¬(TopologyByExample.KCSpace TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.SinglePointUnique.not_kc
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact216 : ¬(T2Space TopologyByExample.CompactUltrafilterTopology) := by
-  have h278 : (T2Space TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.KCSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact215 : ¬(T2Space TopologyByExample.CompactUltrafilterTopology) := by
+  have h276 : (T2Space TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.KCSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : T2Space TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.t2-implies-kc» (X := X) : TopologyByExample.KCSpace TopologyByExample.CompactUltrafilterTopology)
-  have h277 : ¬(T2Space TopologyByExample.CompactUltrafilterTopology) := propLogic4 (TopologyByExample.KCSpace TopologyByExample.CompactUltrafilterTopology) (T2Space TopologyByExample.CompactUltrafilterTopology) fact215 h278
-  exact h277
+  have h275 : ¬(T2Space TopologyByExample.CompactUltrafilterTopology) := propLogic4 (TopologyByExample.KCSpace TopologyByExample.CompactUltrafilterTopology) (T2Space TopologyByExample.CompactUltrafilterTopology) fact214 h276
+  exact h275
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact217 : CompactSpace TopologyByExample.CompactUltrafilterTopology := TopologyByExample.CompactUltrafilterTopology.compactSpace
+theorem fact216 : CompactSpace TopologyByExample.CompactUltrafilterTopology := TopologyByExample.CompactUltrafilterTopology.compactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact218 : WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology := by
-  have h281 : (CompactSpace TopologyByExample.CompactUltrafilterTopology) → (WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact217 : WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology := by
+  have h279 : (CompactSpace TopologyByExample.CompactUltrafilterTopology) → (WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : CompactSpace TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.compact-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology)
-  have h280 : WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology := propLogic1 (CompactSpace TopologyByExample.CompactUltrafilterTopology) (WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) fact217 h281
-  exact h280
+  have h278 : WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology := propLogic1 (CompactSpace TopologyByExample.CompactUltrafilterTopology) (WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) fact216 h279
+  exact h278
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact219 : ¬(LocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.CompactUltrafilterTopology.not_locallyCompactSpace
+theorem fact218 : ¬(LocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.CompactUltrafilterTopology.not_locallyCompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact220 : ¬(RegularSpace TopologyByExample.CompactUltrafilterTopology) := by
-  have h282 : (RegularSpace TopologyByExample.CompactUltrafilterTopology) → (WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) → (LocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact219 : ¬(RegularSpace TopologyByExample.CompactUltrafilterTopology) := by
+  have h280 : (RegularSpace TopologyByExample.CompactUltrafilterTopology) → (WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) → (LocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1 h2
     let : RegularSpace TopologyByExample.CompactUltrafilterTopology := h1
     let : WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology := h2
     exact («conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := X) : LocallyCompactSpace TopologyByExample.CompactUltrafilterTopology)
-  have h279 : ¬(RegularSpace TopologyByExample.CompactUltrafilterTopology) := propLogic22 (LocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) (RegularSpace TopologyByExample.CompactUltrafilterTopology) (WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) fact218 fact219 h282
-  exact h279
+  have h277 : ¬(RegularSpace TopologyByExample.CompactUltrafilterTopology) := propLogic22 (LocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) (RegularSpace TopologyByExample.CompactUltrafilterTopology) (WeaklyLocallyCompactSpace TopologyByExample.CompactUltrafilterTopology) fact217 fact218 h280
+  exact h277
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact221 : TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology := TopologyByExample.CompactUltrafilterTopology.biconnectedSpace
+theorem fact220 : TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology := TopologyByExample.CompactUltrafilterTopology.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact222 : LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology := TopologyByExample.CompactUltrafilterTopology.locallyConnectedSpace
+theorem fact221 : LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology := TopologyByExample.CompactUltrafilterTopology.locallyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact223 : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology := by
-  have h285 : (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) → (LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact222 : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology := by
+  have h283 : (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) → (LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1 h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology := h1
     let : LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology)
-  have h284 : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) (LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) fact221 fact222 h285
-  exact h284
+  have h282 : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) (LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) fact220 fact221 h283
+  exact h282
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact224 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.NoetherianValues.ultrafilter
+theorem fact223 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.NoetherianValues.ultrafilter
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact225 : ¬(IndiscreteTopology TopologyByExample.CompactUltrafilterTopology) := by
-  have h287 : (IndiscreteTopology TopologyByExample.CompactUltrafilterTopology) → (TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact224 : ¬(IndiscreteTopology TopologyByExample.CompactUltrafilterTopology) := by
+  have h285 : (IndiscreteTopology TopologyByExample.CompactUltrafilterTopology) → (TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : IndiscreteTopology TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.indiscrete-implies-noetherian» (X := X) : TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology)
-  have h286 : ¬(IndiscreteTopology TopologyByExample.CompactUltrafilterTopology) := propLogic0 (IndiscreteTopology TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology) fact224 h287
-  exact h286
+  have h284 : ¬(IndiscreteTopology TopologyByExample.CompactUltrafilterTopology) := propLogic0 (IndiscreteTopology TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology) fact223 h285
+  exact h284
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact226 : ¬(CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology) := by
-  have h288 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) → (CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology) → (IndiscreteTopology TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact225 : ¬(CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology) := by
+  have h286 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) → (CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology) → (IndiscreteTopology TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1 h2
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology := h1
     let : CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology := h2
     exact («conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := X) : IndiscreteTopology TopologyByExample.CompactUltrafilterTopology)
-  have h283 : ¬(CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology) := propLogic27 (CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology) (IndiscreteTopology TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) fact223 fact225 h288
-  exact h283
+  have h281 : ¬(CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology) := propLogic27 (CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology) (IndiscreteTopology TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) fact222 fact224 h286
+  exact h281
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact227 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.CompactUltrafilterTopology.not_hasDispersionPoint
+theorem fact226 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.CompactUltrafilterTopology.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact228 : ¬(Finite TopologyByExample.CompactUltrafilterTopology) := by
-  have h292 : (Finite TopologyByExample.CompactUltrafilterTopology) → (TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact227 : ¬(Finite TopologyByExample.CompactUltrafilterTopology) := by
+  have h290 : (Finite TopologyByExample.CompactUltrafilterTopology) → (TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : Finite TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.finite-implies-noetherian» (X := X) : TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology)
-  have h291 : ¬(Finite TopologyByExample.CompactUltrafilterTopology) := propLogic0 (Finite TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology) fact224 h292
-  exact h291
+  have h289 : ¬(Finite TopologyByExample.CompactUltrafilterTopology) := propLogic0 (Finite TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology) fact223 h290
+  exact h289
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact229 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) := by
-  have h293 : (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) → (¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology)) → (Finite TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact228 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) := by
+  have h291 : (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) → (¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology)) → (Finite TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1 h2 h3
     let : TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology := h1
     let : TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology := h2
     exact («conditional_rule.ultraconnected-biconnected-not-dispersion-implies-finite» (X := X) (h3 := h3) : Finite TopologyByExample.CompactUltrafilterTopology)
-  have h290 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) := propLogic16 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) (Finite TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) fact221 fact227 fact228 h293
-  exact h290
+  have h288 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) := propLogic16 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) (Finite TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) fact220 fact226 fact227 h291
+  exact h288
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact230 : ¬(NormalSpace TopologyByExample.CompactUltrafilterTopology) := by
-  have h294 : (NormalSpace TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact229 : ¬(NormalSpace TopologyByExample.CompactUltrafilterTopology) := by
+  have h292 : (NormalSpace TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1 h2
     let : NormalSpace TopologyByExample.CompactUltrafilterTopology := h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology := h2
     exact («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology)
-  have h289 : ¬(NormalSpace TopologyByExample.CompactUltrafilterTopology) := propLogic11 (NormalSpace TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) fact223 fact229 h294
-  exact h289
+  have h287 : ¬(NormalSpace TopologyByExample.CompactUltrafilterTopology) := propLogic11 (NormalSpace TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) fact222 fact228 h292
+  exact h287
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact231 : CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology := by
-  have h297 : (CompactSpace TopologyByExample.CompactUltrafilterTopology) → (CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact230 : CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology := by
+  have h295 : (CompactSpace TopologyByExample.CompactUltrafilterTopology) → (CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : CompactSpace TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.compact-implies-countably-compact» (X := X) : CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology)
-  have h296 : CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology := propLogic1 (CompactSpace TopologyByExample.CompactUltrafilterTopology) (CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology) fact217 h297
-  exact h296
+  have h294 : CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology := propLogic1 (CompactSpace TopologyByExample.CompactUltrafilterTopology) (CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology) fact216 h295
+  exact h294
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact232 : ¬(FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.LiphamSpaces.compactUltrafilter_not_firstCountable
+theorem fact231 : ¬(FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.LiphamSpaces.compactUltrafilter_not_firstCountable
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact233 : ¬(PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology) := by
-  have h298 : (CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology) → (PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology) → (FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact232 : ¬(PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology) := by
+  have h296 : (CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology) → (PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology) → (FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1 h2
     let : CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology := h1
     let : PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology := h2
     exact («conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.CompactUltrafilterTopology)
-  have h295 : ¬(PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology) := propLogic18 (CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology) (FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) (PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology) fact231 fact232 h298
-  exact h295
+  have h293 : ¬(PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology) := propLogic18 (CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology) (FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) (PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology) fact230 fact231 h296
+  exact h293
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact234 : Countable TopologyByExample.CompactUltrafilterTopology := inferInstance
+theorem fact233 : Countable TopologyByExample.CompactUltrafilterTopology := inferInstance
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact235 : TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology := by
-  have h300 : (Countable TopologyByExample.CompactUltrafilterTopology) → (TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact234 : TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology := by
+  have h298 : (Countable TopologyByExample.CompactUltrafilterTopology) → (TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : Countable TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology)
-  have h299 : TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology := propLogic1 (Countable TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology) fact234 h300
-  exact h299
+  have h297 : TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology := propLogic1 (Countable TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology) fact233 h298
+  exact h297
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact236 : ¬(SecondCountableTopology TopologyByExample.CompactUltrafilterTopology) := by
-  have h302 : (SecondCountableTopology TopologyByExample.CompactUltrafilterTopology) → (FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact235 : ¬(SecondCountableTopology TopologyByExample.CompactUltrafilterTopology) := by
+  have h300 : (SecondCountableTopology TopologyByExample.CompactUltrafilterTopology) → (FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : SecondCountableTopology TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.CompactUltrafilterTopology)
-  have h301 : ¬(SecondCountableTopology TopologyByExample.CompactUltrafilterTopology) := propLogic4 (FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) (SecondCountableTopology TopologyByExample.CompactUltrafilterTopology) fact232 h302
-  exact h301
+  have h299 : ¬(SecondCountableTopology TopologyByExample.CompactUltrafilterTopology) := propLogic4 (FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) (SecondCountableTopology TopologyByExample.CompactUltrafilterTopology) fact231 h300
+  exact h299
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact237 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) := by
-  have h304 : (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) → (FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact236 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) := by
+  have h302 : (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) → (FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.metrizable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.CompactUltrafilterTopology)
-  have h303 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) := propLogic4 (FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) fact232 h304
-  exact h303
+  have h301 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) := propLogic4 (FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) fact231 h302
+  exact h301
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact238 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology) := by
-  have h306 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology) → (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact237 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology) := by
+  have h304 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology) → (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology)
-  have h305 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology) := propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) fact237 h306
-  exact h305
+  have h303 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology) := propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) fact236 h304
+  exact h303
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact239 : LindelofSpace TopologyByExample.CompactUltrafilterTopology := by
-  have h308 : (Countable TopologyByExample.CompactUltrafilterTopology) → (LindelofSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact238 : LindelofSpace TopologyByExample.CompactUltrafilterTopology := by
+  have h306 : (Countable TopologyByExample.CompactUltrafilterTopology) → (LindelofSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : Countable TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.countable-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.CompactUltrafilterTopology)
-  have h307 : LindelofSpace TopologyByExample.CompactUltrafilterTopology := propLogic1 (Countable TopologyByExample.CompactUltrafilterTopology) (LindelofSpace TopologyByExample.CompactUltrafilterTopology) fact234 h308
-  exact h307
+  have h305 : LindelofSpace TopologyByExample.CompactUltrafilterTopology := propLogic1 (Countable TopologyByExample.CompactUltrafilterTopology) (LindelofSpace TopologyByExample.CompactUltrafilterTopology) fact233 h306
+  exact h305
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact240 : ParacompactSpace TopologyByExample.CompactUltrafilterTopology := by
-  have h310 : (CompactSpace TopologyByExample.CompactUltrafilterTopology) → (ParacompactSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact239 : ParacompactSpace TopologyByExample.CompactUltrafilterTopology := by
+  have h308 : (CompactSpace TopologyByExample.CompactUltrafilterTopology) → (ParacompactSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : CompactSpace TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.compact-implies-paracompact» (X := X) : ParacompactSpace TopologyByExample.CompactUltrafilterTopology)
-  have h309 : ParacompactSpace TopologyByExample.CompactUltrafilterTopology := propLogic1 (CompactSpace TopologyByExample.CompactUltrafilterTopology) (ParacompactSpace TopologyByExample.CompactUltrafilterTopology) fact217 h310
-  exact h309
+  have h307 : ParacompactSpace TopologyByExample.CompactUltrafilterTopology := propLogic1 (CompactSpace TopologyByExample.CompactUltrafilterTopology) (ParacompactSpace TopologyByExample.CompactUltrafilterTopology) fact216 h308
+  exact h307
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact241 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactUltrafilterTopology := TopologyByExample.CompactUltrafilterTopology.totallyPathDisconnectedSpace
+theorem fact240 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactUltrafilterTopology := TopologyByExample.CompactUltrafilterTopology.totallyPathDisconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact242 : T1Space TopologyByExample.CompactUltrafilterTopology := by
-  have h313 : (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactUltrafilterTopology) → (T1Space TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact241 : T1Space TopologyByExample.CompactUltrafilterTopology := by
+  have h311 : (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactUltrafilterTopology) → (T1Space TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.totally-path-disconnected-implies-t1» (X := X) : T1Space TopologyByExample.CompactUltrafilterTopology)
-  have h312 : T1Space TopologyByExample.CompactUltrafilterTopology := propLogic5 (T1Space TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactUltrafilterTopology) fact241 h313
-  exact h312
+  have h310 : T1Space TopologyByExample.CompactUltrafilterTopology := propLogic5 (T1Space TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactUltrafilterTopology) fact240 h311
+  exact h310
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition243 : Nonempty TopologyByExample.CompactUltrafilterTopology := by
-  have h316 : Nonempty TopologyByExample.CompactUltrafilterTopology := inferInstance
-  exact h316
+theorem condition242 : Nonempty TopologyByExample.CompactUltrafilterTopology := by
+  have h314 : Nonempty TopologyByExample.CompactUltrafilterTopology := inferInstance
+  exact h314
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact244 : ¬(Subsingleton TopologyByExample.CompactUltrafilterTopology) := by
-  have h317 : Nonempty TopologyByExample.CompactUltrafilterTopology := condition243
-  have h318 : (Subsingleton TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) := by
-    clear * - h317
+theorem fact243 : ¬(Subsingleton TopologyByExample.CompactUltrafilterTopology) := by
+  have h315 : Nonempty TopologyByExample.CompactUltrafilterTopology := condition242
+  have h316 : (Subsingleton TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) := by
+    clear * - h315
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
-    let : Nonempty TopologyByExample.CompactUltrafilterTopology := h317
+    let : Nonempty TopologyByExample.CompactUltrafilterTopology := h315
     intro h1
     let : Subsingleton TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology)
-  have h315 : ¬(Subsingleton TopologyByExample.CompactUltrafilterTopology) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) (Subsingleton TopologyByExample.CompactUltrafilterTopology) fact227 h318
-  exact h315
+  have h313 : ¬(Subsingleton TopologyByExample.CompactUltrafilterTopology) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) (Subsingleton TopologyByExample.CompactUltrafilterTopology) fact226 h316
+  exact h313
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact245 : Nontrivial TopologyByExample.CompactUltrafilterTopology := by
-  have h319 : (¬(Subsingleton TopologyByExample.CompactUltrafilterTopology)) → (Nontrivial TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact244 : Nontrivial TopologyByExample.CompactUltrafilterTopology := by
+  have h317 : (¬(Subsingleton TopologyByExample.CompactUltrafilterTopology)) → (Nontrivial TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.CompactUltrafilterTopology)
-  have h314 : Nontrivial TopologyByExample.CompactUltrafilterTopology := propLogic9 (Nontrivial TopologyByExample.CompactUltrafilterTopology) (Subsingleton TopologyByExample.CompactUltrafilterTopology) fact244 h319
-  exact h314
+  have h312 : Nontrivial TopologyByExample.CompactUltrafilterTopology := propLogic9 (Nontrivial TopologyByExample.CompactUltrafilterTopology) (Subsingleton TopologyByExample.CompactUltrafilterTopology) fact243 h317
+  exact h312
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact246 : ¬(BaireSpace TopologyByExample.CompactUltrafilterTopology) := by
-  have h320 : (TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology) → (LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology) → (T1Space TopologyByExample.CompactUltrafilterTopology) → (Nontrivial TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) → (¬(BaireSpace TopologyByExample.CompactUltrafilterTopology)) := by
+theorem fact245 : ¬(BaireSpace TopologyByExample.CompactUltrafilterTopology) := by
+  have h318 : (TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology) → (LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology) → (T1Space TopologyByExample.CompactUltrafilterTopology) → (Nontrivial TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) → (¬(BaireSpace TopologyByExample.CompactUltrafilterTopology)) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1 h2 h3 h4 h5
@@ -6421,304 +6661,315 @@ theorem fact246 : ¬(BaireSpace TopologyByExample.CompactUltrafilterTopology) :=
     let : Nontrivial TopologyByExample.CompactUltrafilterTopology := h4
     let : TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology := h5
     exact («conditional_rule.separable-locally-connected-t1-nondegenerate-biconnected-implies-not-baire» (X := X) : ¬(BaireSpace TopologyByExample.CompactUltrafilterTopology))
-  have h311 : ¬(BaireSpace TopologyByExample.CompactUltrafilterTopology) := propLogic30 (BaireSpace TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) (LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology) (Nontrivial TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology) (T1Space TopologyByExample.CompactUltrafilterTopology) fact235 fact222 fact242 fact245 fact221 h320
-  exact h311
+  have h309 : ¬(BaireSpace TopologyByExample.CompactUltrafilterTopology) := propLogic30 (BaireSpace TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) (LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology) (Nontrivial TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology) (T1Space TopologyByExample.CompactUltrafilterTopology) fact234 fact221 fact241 fact244 fact220 h318
+  exact h309
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact247 : TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUltrafilterTopology := by
-  have h322 : (Countable TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact246 : TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUltrafilterTopology := by
+  have h320 : (Countable TopologyByExample.CompactUltrafilterTopology) → (TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : Countable TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.countable-implies-countable-dispersion-set» (X := X) : TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUltrafilterTopology)
-  have h321 : TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUltrafilterTopology := propLogic1 (Countable TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUltrafilterTopology) fact234 h322
-  exact h321
+  have h319 : TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUltrafilterTopology := propLogic1 (Countable TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUltrafilterTopology) fact233 h320
+  exact h319
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact248 : SigmaCompactSpace TopologyByExample.CompactUltrafilterTopology := by
-  have h324 : (CompactSpace TopologyByExample.CompactUltrafilterTopology) → (SigmaCompactSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact247 : SigmaCompactSpace TopologyByExample.CompactUltrafilterTopology := by
+  have h322 : (CompactSpace TopologyByExample.CompactUltrafilterTopology) → (SigmaCompactSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : CompactSpace TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.CompactUltrafilterTopology)
-  have h323 : SigmaCompactSpace TopologyByExample.CompactUltrafilterTopology := propLogic1 (CompactSpace TopologyByExample.CompactUltrafilterTopology) (SigmaCompactSpace TopologyByExample.CompactUltrafilterTopology) fact217 h324
-  exact h323
+  have h321 : SigmaCompactSpace TopologyByExample.CompactUltrafilterTopology := propLogic1 (CompactSpace TopologyByExample.CompactUltrafilterTopology) (SigmaCompactSpace TopologyByExample.CompactUltrafilterTopology) fact216 h322
+  exact h321
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact249 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.LiphamSpaces.compactUltrafilter_not_homogeneous
+theorem fact248 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.LiphamSpaces.compactUltrafilter_not_homogeneous
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact250 : ¬(DiscreteTopology TopologyByExample.CompactUltrafilterTopology) := by
-  have h327 : (DiscreteTopology TopologyByExample.CompactUltrafilterTopology) → (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact249 : ¬(DiscreteTopology TopologyByExample.CompactUltrafilterTopology) := by
+  have h325 : (DiscreteTopology TopologyByExample.CompactUltrafilterTopology) → (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     let : DiscreteTopology TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.discrete-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology)
-  have h326 : ¬(DiscreteTopology TopologyByExample.CompactUltrafilterTopology) := propLogic0 (DiscreteTopology TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) fact237 h327
-  exact h326
+  have h324 : ¬(DiscreteTopology TopologyByExample.CompactUltrafilterTopology) := propLogic0 (DiscreteTopology TopologyByExample.CompactUltrafilterTopology) (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) fact236 h325
+  exact h324
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact251 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUltrafilterTopology) := by
-  have h328 : (Countable TopologyByExample.CompactUltrafilterTopology) → (¬(DiscreteTopology TopologyByExample.CompactUltrafilterTopology)) → (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUltrafilterTopology)) := by
+theorem fact250 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUltrafilterTopology) := by
+  have h326 : (Countable TopologyByExample.CompactUltrafilterTopology) → (¬(DiscreteTopology TopologyByExample.CompactUltrafilterTopology)) → (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUltrafilterTopology)) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1 h2
     let : Countable TopologyByExample.CompactUltrafilterTopology := h1
     exact («conditional_rule.countable-not-discrete-not-cdh» (X := X) (h2 := h2) : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUltrafilterTopology))
-  have h325 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUltrafilterTopology) := propLogic8 (Countable TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUltrafilterTopology) (DiscreteTopology TopologyByExample.CompactUltrafilterTopology) fact234 fact250 h328
-  exact h325
+  have h323 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUltrafilterTopology) := propLogic8 (Countable TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUltrafilterTopology) (DiscreteTopology TopologyByExample.CompactUltrafilterTopology) fact233 fact249 h326
+  exact h323
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact252 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology := by
-  have h330 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) := by
+theorem fact251 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology := by
+  have h328 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUltrafilterTopology
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology)
-  have h329 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) fact227 h330
-  exact h329
+  have h327 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) fact226 h328
+  exact h327
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact253 : ¬(TopologyByExample.ClosedRetracts (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := TopologyByExample.UltrafilterTopology.not_closedRetracts
+theorem fact252 : ¬(TopologyByExample.ClosedRetracts (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := TopologyByExample.UltrafilterTopology.not_closedRetracts
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact254 : ¬(T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
-  have h332 : (T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.ClosedRetracts (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact253 : ¬(T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+  have h330 : (T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.ClosedRetracts (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1
     let : T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.t2-implies-closed-retracts» (X := X) : TopologyByExample.ClosedRetracts (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h331 : ¬(T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic4 (TopologyByExample.ClosedRetracts (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact253 h332
-  exact h331
+  have h329 : ¬(T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic4 (TopologyByExample.ClosedRetracts (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact252 h330
+  exact h329
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact255 : T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := TopologyByExample.UltrafilterTopology.t1Space_hyperfilter
+theorem fact254 : T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := TopologyByExample.UltrafilterTopology.t1Space_hyperfilter
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact256 : T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by
-  have h335 : (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact255 : T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by
+  have h333 : (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1
     let : T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h334 : T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic5 (T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact255 h335
-  exact h334
+  have h332 : T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic5 (T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact254 h333
+  exact h332
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact257 : ¬(T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
-  have h337 : (T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact256 : ¬(T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+  have h335 : (T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1
     let : T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h336 : ¬(T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic4 (T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact254 h337
-  exact h336
+  have h334 : ¬(T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic4 (T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact253 h335
+  exact h334
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact258 : ¬(RegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
-  have h338 : (T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (RegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact257 : ¬(RegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+  have h336 : (T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (RegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1 h2
     let : T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     let : RegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h2
     exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h333 : ¬(RegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic2 (RegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact256 fact257 h338
-  exact h333
+  have h331 : ¬(RegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic2 (RegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T25Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact255 fact256 h336
+  exact h331
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact259 : PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := TopologyByExample.UltrafilterTopology.preirreducibleSpace_hyperfilter
+theorem fact258 : PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := TopologyByExample.UltrafilterTopology.preirreducibleSpace_hyperfilter
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact260 : TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by
-  have h342 : (PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact259 : TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by
+  have h340 : (PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1
     let : PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.hyperconnected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h341 : TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact259 h342
-  exact h341
+  have h339 : TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact258 h340
+  exact h339
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact261 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := TopologyByExample.UltrafilterTopology.not_hasDispersionPoint Filter.hyperfilter_le_cofinite
+theorem fact260 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := TopologyByExample.UltrafilterTopology.not_hasDispersionPoint Filter.hyperfilter_le_cofinite
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition262 : Nonempty (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by
-  have h344 : Nonempty (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by nonempty_of_literal (TopologyByExample.UltrafilterTopology.not_weaklyLocallyCompactSpace_hyperfilter)
-  exact h344
+theorem condition261 : Nonempty (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by
+  have h342 : Nonempty (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by nonempty_of_literal (TopologyByExample.UltrafilterTopology.not_weaklyLocallyCompactSpace_hyperfilter)
+  exact h342
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact263 : ¬(Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
-  have h345 : Nonempty (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := condition262
-  have h346 : (Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
-    clear * - h345
+theorem fact262 : ¬(Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+  have h343 : Nonempty (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := condition261
+  have h344 : (Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+    clear * - h343
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
-    let : Nonempty (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h345
+    let : Nonempty (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h343
     intro h1
     let : Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h343 : ¬(Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic4 (TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact261 h346
-  exact h343
+  have h341 : ¬(Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic4 (TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact260 h344
+  exact h341
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact264 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
-  have h347 : (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact263 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+  have h345 : (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1 h2
     let : TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     let : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h2
     exact («conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h340 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic2 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact260 fact263 h347
-  exact h340
+  have h338 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic2 (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact259 fact262 h345
+  exact h338
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact265 : ¬(CompletelyRegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
-  have h348 : (CompletelyRegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact264 : ¬(CompletelyRegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+  have h346 : (CompletelyRegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1 h2
     let : CompletelyRegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     let : T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h2
     exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h339 : ¬(CompletelyRegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic19 (CompletelyRegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact256 fact264 h348
-  exact h339
+  have h337 : ¬(CompletelyRegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic19 (CompletelyRegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T0Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact255 fact263 h346
+  exact h337
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact266 : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := inferInstance
+theorem fact265 : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := inferInstance
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact267 : TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by
-  have h352 : (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact266 : TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by
+  have h350 : (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1 h2
     let : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     let : T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h2
     exact («conditional_rule.countable-t1-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h351 : TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic28 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact266 fact255 h352
-  exact h351
+  have h349 : TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic28 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact265 fact254 h350
+  exact h349
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact268 : ¬(WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := TopologyByExample.UltrafilterTopology.not_weaklyLocallyCompactSpace_hyperfilter
+theorem fact267 : ¬(WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := TopologyByExample.UltrafilterTopology.not_weaklyLocallyCompactSpace_hyperfilter
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact269 : ¬(CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
-  have h354 : (CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact268 : ¬(CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+  have h352 : (CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1
     let : CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.compact-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h353 : ¬(CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic0 (CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact268 h354
-  exact h353
+  have h351 : ¬(CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic0 (CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact267 h352
+  exact h351
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact270 : ¬(TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
-  have h355 : (TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact269 : ¬(TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+  have h353 : (TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1 h2
     let : TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     let : TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h2
     exact («conditional_rule.ultraconnected-metacompact-implies-compact» (X := X) : CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h350 : ¬(TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic17 (CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact267 fact269 h355
-  exact h350
+  have h348 : ¬(TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic17 (CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.MetacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact266 fact268 h353
+  exact h348
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact271 : ¬(NormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
-  have h356 : (NormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact270 : ¬(NormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+  have h354 : (NormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1 h2
     let : NormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     let : TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h2
     exact («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h349 : ¬(NormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic11 (NormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact260 fact270 h356
-  exact h349
+  have h347 : ¬(NormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic11 (NormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.UltraconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact259 fact269 h354
+  exact h347
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact272 : ¬(TopologyByExample.ShrinkingSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
-  have h359 : (TopologyByExample.ShrinkingSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact271 : TopologyByExample.DSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by
+  have h358 : (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.DSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
+    intro h1
+    let : T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
+    exact («conditional_rule.t1-implies-d-space» (X := X) : TopologyByExample.DSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
+  have h357 : TopologyByExample.DSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic5 (TopologyByExample.DSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact254 h358
+  exact h357
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact272 : ¬(TopologyByExample.SoberSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := TopologyByExample.DomainTheorySeedValues.freeUltrafilterTopology_not_soberSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact273 : ¬(CompletelyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+  have h359 : (CompletelyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.DSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.SoberSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1 h2
-    let : TopologyByExample.ShrinkingSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
-    let : TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h2
-    exact («conditional_rule.shrinking-strongly-connected-implies-compact» (X := X) : CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h358 : ¬(TopologyByExample.ShrinkingSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic22 (CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.ShrinkingSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact260 fact269 h359
-  exact h358
+    let : CompletelyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
+    let : TopologyByExample.DSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h2
+    exact («conditional_rule.completely-normal-d-space-implies-sober» (X := X) : TopologyByExample.SoberSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
+  have h356 : ¬(CompletelyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic11 (CompletelyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.DSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.SoberSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact271 fact272 h359
+  exact h356
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact273 : ¬(PerfectlyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
-  have h360 : (PerfectlyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.ShrinkingSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact274 : ¬(PerfectlyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+  have h360 : (PerfectlyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (CompletelyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1
     let : PerfectlyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
-    exact («conditional_rule.perfectly-normal-implies-shrinking» (X := X) : TopologyByExample.ShrinkingSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h357 : ¬(PerfectlyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic0 (PerfectlyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.ShrinkingSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact272 h360
-  exact h357
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
+  have h355 : ¬(PerfectlyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic4 (CompletelyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (PerfectlyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact273 h360
+  exact h355
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact274 : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.free_piCharacter))
+theorem fact275 : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.free_piCharacter))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact275 : ¬(FirstCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact276 : ¬(FirstCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
   have h362 : (FirstCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.CountablePiCharacter (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1
     let : FirstCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.first-countable-implies-countable-pi-character» (X := X) : TopologyByExample.CountablePiCharacter (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h361 : ¬(FirstCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic4 (TopologyByExample.CountablePiCharacter (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (FirstCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact274 h362
+  have h361 : ¬(FirstCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic4 (TopologyByExample.CountablePiCharacter (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (FirstCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact275 h362
   exact h361
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact276 : TopologicalSpace.SeparableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by
+theorem fact277 : TopologicalSpace.SeparableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := by
   have h364 : (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologicalSpace.SeparableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1
     let : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h363 : TopologicalSpace.SeparableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologicalSpace.SeparableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact266 h364
+  have h363 : TopologicalSpace.SeparableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologicalSpace.SeparableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact265 h364
   exact h363
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact277 : ¬(TopologyByExample.CountablePiWeight (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := TopologyByExample.SatX3.not_countablePiWeight_hyperfilter
+theorem fact278 : ¬(TopologyByExample.CountablePiWeight (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := TopologyByExample.SatX3.not_countablePiWeight_hyperfilter
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact278 : ¬(SecondCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact279 : ¬(SecondCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
   have h366 : (SecondCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (TopologyByExample.CountablePiWeight (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1
     let : SecondCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.second-countable-implies-countable-pi-weight» (X := X) : TopologyByExample.CountablePiWeight (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h365 : ¬(SecondCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic4 (TopologyByExample.CountablePiWeight (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (SecondCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact277 h366
+  have h365 : ¬(SecondCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic4 (TopologyByExample.CountablePiWeight (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (SecondCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact278 h366
   exact h365
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact279 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
+theorem fact280 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
   have h368 : (TopologicalSpace.MetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) → (T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1
     let : TopologicalSpace.MetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h367 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic0 (TopologicalSpace.MetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact254 h368
+  have h367 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic0 (TopologicalSpace.MetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact253 h368
   exact h367
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact280 : ¬(TopologyByExample.SoberSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := TopologyByExample.DomainTheorySeedValues.freeUltrafilterTopology_not_soberSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact281 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := by
@@ -6729,7 +6980,7 @@ theorem fact281 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.Ultrafi
     let : T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     let : TopologyByExample.ScatteredSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h2
     exact («conditional_rule.t1-scattered-implies-sober» (X := X) : TopologyByExample.SoberSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h370 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic27 (TopologyByExample.ScatteredSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.SoberSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact255 fact280 h371
+  have h370 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic27 (TopologyByExample.ScatteredSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.SoberSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact254 fact272 h371
   exact h370
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6741,7 +6992,7 @@ theorem fact282 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExa
     let : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     let : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h2
     exact («conditional_rule.completely-metrizable-countable-implies-scattered» (X := X) : TopologyByExample.ScatteredSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h369 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic11 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.ScatteredSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact266 fact281 h372
+  have h369 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic11 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.ScatteredSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact265 fact281 h372
   exact h369
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6752,7 +7003,7 @@ theorem fact283 : LindelofSpace (TopologyByExample.UltrafilterTopology (Filter.h
     intro h1
     let : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.countable-implies-lindelof» (X := X) : LindelofSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h373 : LindelofSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (LindelofSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact266 h374
+  have h373 : LindelofSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (LindelofSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact265 h374
   exact h373
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6764,7 +7015,7 @@ theorem fact284 : ¬(ParacompactSpace (TopologyByExample.UltrafilterTopology (Fi
     let : ParacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     let : PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h2
     exact («conditional_rule.paracompact-hyperconnected-implies-compact» (X := X) : CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h375 : ¬(ParacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic17 (CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (ParacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact259 fact269 h376
+  have h375 : ¬(ParacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic17 (CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (ParacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact258 fact268 h376
   exact h375
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6775,7 +7026,7 @@ theorem fact285 : TopologyByExample.CountableDimensionalSpace (TopologyByExample
     intro h1
     let : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.countable-implies-countable-dimensional» (X := X) : TopologyByExample.CountableDimensionalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h378 : TopologyByExample.CountableDimensionalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.CountableDimensionalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact266 h379
+  have h378 : TopologyByExample.CountableDimensionalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.CountableDimensionalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact265 h379
   exact h378
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6789,7 +7040,7 @@ theorem fact286 : ¬(BaireSpace (TopologyByExample.UltrafilterTopology (Filter.h
     let : TopologyByExample.CountableDimensionalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h3
     let : T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h4
     exact («conditional_rule.baire-hyperconnected-countable-dimensional-t1-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h377 : ¬(BaireSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic29 (BaireSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.CountableDimensionalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact259 fact285 fact255 fact263 h380
+  have h377 : ¬(BaireSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic29 (BaireSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.CountableDimensionalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact258 fact285 fact254 fact262 h380
   exact h377
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6800,7 +7051,7 @@ theorem fact287 : TopologyByExample.HasCountableDispersionSet (TopologyByExample
     intro h1
     let : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.countable-implies-countable-dispersion-set» (X := X) : TopologyByExample.HasCountableDispersionSet (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h381 : TopologyByExample.HasCountableDispersionSet (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.HasCountableDispersionSet (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact266 h382
+  have h381 : TopologyByExample.HasCountableDispersionSet (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.HasCountableDispersionSet (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact265 h382
   exact h381
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6811,7 +7062,7 @@ theorem fact288 : SigmaCompactSpace (TopologyByExample.UltrafilterTopology (Filt
     intro h1
     let : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.countable-implies-sigma-compact» (X := X) : SigmaCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h383 : SigmaCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (SigmaCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact266 h384
+  have h383 : SigmaCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (SigmaCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact265 h384
   exact h383
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6822,7 +7073,7 @@ theorem fact289 : LocallyConnectedSpace (TopologyByExample.UltrafilterTopology (
     intro h1
     let : PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.open-sets-meet-locally-connected» (X := X) : LocallyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h385 : LocallyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (LocallyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact259 h386
+  have h385 : LocallyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic1 (PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (LocallyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact258 h386
   exact h385
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6836,7 +7087,7 @@ theorem fact291 : ¬(DiscreteTopology (TopologyByExample.UltrafilterTopology (Fi
     intro h1
     let : DiscreteTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.discrete-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h388 : ¬(DiscreteTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic0 (DiscreteTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact268 h389
+  have h388 : ¬(DiscreteTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic0 (DiscreteTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact267 h389
   exact h388
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6847,7 +7098,7 @@ theorem fact292 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (TopologyB
     intro h1 h2
     let : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := h1
     exact («conditional_rule.countable-not-discrete-not-cdh» (X := X) (h2 := h2) : ¬(TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
-  have h387 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic8 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (DiscreteTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact266 fact291 h390
+  have h387 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := propLogic8 (Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (DiscreteTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact265 fact291 h390
   exact h387
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6857,7 +7108,7 @@ theorem fact293 : Nontrivial (TopologyByExample.UltrafilterTopology (Filter.hype
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h391 : Nontrivial (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic9 (Nontrivial (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact263 h392
+  have h391 : Nontrivial (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic9 (Nontrivial (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Subsingleton (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact262 h392
   exact h391
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6870,7 +7121,7 @@ theorem fact295 : ¬ TopologyByExample.HasDispersionPoint (TopologyByExample.Ult
     let X : Type _ := TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))
-  have h393 : ¬ TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic9 (¬ TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact261 h394
+  have h393 : ¬ TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := propLogic9 (¬ TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) fact260 h394
   exact h393
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -7126,39 +7377,36 @@ set_option maxHeartbeats 0 in
 theorem fact330 : TopologyByExample.StronglyConnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.stronglyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact331 : TopologyByExample.BiconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.biconnectedSpace
+theorem fact331 : TopologyByExample.HasCountableDispersionSet TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.hasCountableDispersionSet
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact332 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_hasDispersionPoint
+theorem fact332 : ¬(LindelofSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.not_lindelofSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact333 : ¬(TopologyByExample.CoherentSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.not_coherentSpace
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact334 : ¬(CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
-  have h436 : (CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (TopologyByExample.CoherentSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+theorem fact333 : ¬(SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+  have h436 : (SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (LindelofSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * -
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
     intro h1
-    let : CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
-    exact («conditional_rule.completely-normal-implies-coherent» (X := X) : TopologyByExample.CoherentSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h435 : ¬(CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (TopologyByExample.CoherentSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact333 h436
+    let : SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
+    exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
+  have h435 : ¬(SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (LindelofSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact332 h436
   exact h435
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact335 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
-  have h437 : (TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (TopologyByExample.BiconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (¬(TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) → (CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+theorem fact334 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+  have h437 : (TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (TopologyByExample.HasCountableDispersionSet TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * -
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
-    intro h1 h2 h3
+    intro h1 h2
     let : TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
-    let : TopologyByExample.BiconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h2
-    exact («conditional_rule.ultraconnected-biconnected-not-dispersion-implies-completely-normal» (X := X) (h3 := h3) : CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h434 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic16 (TopologyByExample.BiconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact331 fact332 fact334 h437
+    let : TopologyByExample.HasCountableDispersionSet TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h2
+    exact («conditional_rule.ultraconnected-has-countable-dispersion-set-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
+  have h434 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic3 (TopologyByExample.HasCountableDispersionSet TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact331 fact333 h437
   exact h434
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact336 : ¬(NormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+theorem fact335 : ¬(NormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
   have h438 : (NormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * -
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
@@ -7166,142 +7414,142 @@ theorem fact336 : ¬(NormalSpace TopologyByExample.T1NonLocallyConnectedBiconnec
     let : NormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h2
     exact («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h433 : ¬(NormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic11 (NormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologyByExample.StronglyConnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact330 fact335 h438
+  have h433 : ¬(NormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic11 (NormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologyByExample.StronglyConnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologyByExample.UltraconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact330 fact334 h438
   exact h433
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact337 : ¬(PerfectlyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
-  have h440 : (PerfectlyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+theorem fact336 : ¬(TopologyByExample.CoherentSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.not_coherentSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact337 : ¬(CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+  have h441 : (CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (TopologyByExample.CoherentSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+    clear * -
+    let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
+    intro h1
+    let : CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
+    exact («conditional_rule.completely-normal-implies-coherent» (X := X) : TopologyByExample.CoherentSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
+  have h440 : ¬(CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (TopologyByExample.CoherentSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact336 h441
+  exact h440
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact338 : ¬(PerfectlyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+  have h442 : (PerfectlyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * -
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
     exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h439 : ¬(PerfectlyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (PerfectlyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact334 h440
+  have h439 : ¬(PerfectlyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (CompletelyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (PerfectlyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact337 h442
   exact h439
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact338 : ¬(FirstCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_firstCountableTopology
+theorem fact339 : ¬(FirstCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_firstCountableTopology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact339 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_separableSpace
+theorem fact340 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact340 : ¬(SecondCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
-  have h442 : (SecondCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (FirstCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+theorem fact341 : ¬(SecondCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+  have h444 : (SecondCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (FirstCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * -
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
     intro h1
     let : SecondCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h441 : ¬(SecondCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (FirstCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (SecondCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact338 h442
-  exact h441
+  have h443 : ¬(SecondCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (FirstCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (SecondCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact339 h444
+  exact h443
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact341 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
-  have h444 : (TopologicalSpace.MetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (T2Space TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+theorem fact342 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+  have h446 : (TopologicalSpace.MetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (T2Space TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * -
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h443 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (T2Space TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact326 h444
-  exact h443
+  have h445 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (T2Space TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact326 h446
+  exact h445
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact342 : ¬(BaireSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_baireSpace
+theorem fact343 : ¬(BaireSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact343 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
-  have h446 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (BaireSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+theorem fact344 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+  have h448 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (BaireSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * -
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h445 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (BaireSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact342 h446
-  exact h445
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact344 : ¬(LindelofSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.not_lindelofSpace
+  have h447 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (BaireSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact343 h448
+  exact h447
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact345 : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_countablyMetacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact346 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
-  have h449 : (TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+  have h451 : (TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * -
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
     intro h1
     let : TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
     exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h448 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact345 h449
-  exact h448
+  have h450 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact345 h451
+  exact h450
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact347 : ¬(ParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
-  have h450 : (ParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+  have h452 : (ParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * -
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
     intro h1
     let : ParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
     exact («conditional_rule.paracompact-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h447 : ¬(ParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (ParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact346 h450
-  exact h447
+  have h449 : ¬(ParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (ParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact346 h452
+  exact h449
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact348 : TopologyByExample.HasCountableDispersionSet TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.hasCountableDispersionSet
+theorem fact348 : ¬(WeaklyLocallyCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.not_weaklyLocallyCompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact349 : ¬(WeaklyLocallyCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.not_weaklyLocallyCompactSpace
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact350 : ¬(CompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
-  have h452 : (CompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (WeaklyLocallyCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+theorem fact349 : ¬(CompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+  have h454 : (CompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (WeaklyLocallyCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * -
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
     intro h1
     let : CompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
     exact («conditional_rule.compact-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h451 : ¬(CompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic0 (CompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (WeaklyLocallyCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact349 h452
-  exact h451
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact351 : ¬(SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
-  have h454 : (SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (LindelofSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
-    intro h1
-    let : SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
-    exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h453 : ¬(SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (LindelofSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact344 h454
+  have h453 : ¬(CompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic0 (CompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (WeaklyLocallyCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact348 h454
   exact h453
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact352 : ¬(LocallyConnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_locallyConnectedSpace
+theorem fact350 : ¬(LocallyConnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_locallyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact353 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_homogeneousSpace
+theorem fact351 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact354 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := by
+theorem fact352 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := by
   have h456 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * -
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h455 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologicalSpace.SeparableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact339 h456
+  have h455 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologicalSpace.SeparableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact340 h456
   exact h455
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition355 : Nonempty TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := by
+theorem fact353 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_hasDispersionPoint
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem condition354 : Nonempty TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := by
   have h459 : Nonempty TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := inferInstance
   exact h459
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact356 : ¬(Subsingleton TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
-  have h460 : Nonempty TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := condition355
+theorem fact355 : ¬(Subsingleton TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
+  have h460 : Nonempty TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := condition354
   have h461 : (Subsingleton TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) → (TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * - h460
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
@@ -7309,21 +7557,24 @@ theorem fact356 : ¬(Subsingleton TopologyByExample.T1NonLocallyConnectedBiconne
     intro h1
     let : Subsingleton TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h458 : ¬(Subsingleton TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (Subsingleton TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact332 h461
+  have h458 : ¬(Subsingleton TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (Subsingleton TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact353 h461
   exact h458
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact357 : Nontrivial TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := by
+theorem fact356 : Nontrivial TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := by
   have h462 : (¬(Subsingleton TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) → (Nontrivial TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := by
     clear * -
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h457 : Nontrivial TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := propLogic9 (Nontrivial TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (Subsingleton TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact356 h462
+  have h457 : Nontrivial TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := propLogic9 (Nontrivial TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (Subsingleton TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact355 h462
   exact h457
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact358 : T1Space TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.t1Space
+theorem fact357 : T1Space TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.t1Space
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact358 : TopologyByExample.BiconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact359 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := by
@@ -7332,7 +7583,7 @@ theorem fact359 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.T1No
     let X : Type _ := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)
-  have h463 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact332 h464
+  have h463 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) (TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) fact353 h464
   exact h463
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -7376,36 +7627,42 @@ theorem fact364 : ¬(RegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonU
   exact h465
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact365 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
-  have h473 : (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (T25Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
+theorem fact365 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.stronglyConnectedSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact366 : TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := by
+  have h473 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
     intro h1
-    let : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h1
-    exact («conditional_rule.functionally-hausdorff-implies-urysohn» (X := X) : T25Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h472 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic0 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (T25Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact363 h473
+    let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h1
+    exact («conditional_rule.strongly-connected-implies-pseudocompact» (X := X) : TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
+  have h472 : TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := propLogic5 (TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact365 h473
   exact h472
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact366 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
-  have h474 : (CompletelyRegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (T0Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
+theorem fact367 : ¬(BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_baireSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact368 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
+  have h474 : (CompletelyRegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
     intro h1 h2
     let : CompletelyRegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h1
-    let : T0Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h2
-    exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h471 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic19 (CompletelyRegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (T0Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact362 fact365 h474
+    let : TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h2
+    exact («conditional_rule.completely-regular-pseudocompact-implies-baire» (X := X) : BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
+  have h471 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic22 (BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (CompletelyRegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact366 fact367 h474
   exact h471
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact367 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.countablyMetacompactSpace
+theorem fact369 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.countablyMetacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact368 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.CorkscrewMillerMainClosures.uctNonUrysohn_not_countablyParacompactSpace
+theorem fact370 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.CorkscrewMillerMainClosures.uctNonUrysohn_not_countablyParacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact369 : ¬(NormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
+theorem fact371 : ¬(NormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
   have h476 : (NormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
@@ -7413,87 +7670,84 @@ theorem fact369 : ¬(NormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUr
     let : NormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h1
     let : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h2
     exact («conditional_rule.normal-countably-metacompact-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h475 : ¬(NormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic3 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (NormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact367 fact368 h476
+  have h475 : ¬(NormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic3 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (NormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact369 fact370 h476
   exact h475
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact370 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
+theorem fact372 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
   have h478 : (PerfectlyNormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h1
     exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h477 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (PerfectlyNormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact368 h478
+  have h477 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (PerfectlyNormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact370 h478
   exact h477
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact371 : ¬(FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_firstCountableTopology
+theorem fact373 : ¬(FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_firstCountableTopology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact372 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_separableSpace
+theorem fact374 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact373 : ¬(SecondCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
+theorem fact375 : ¬(SecondCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
   have h480 : (SecondCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
     intro h1
     let : SecondCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h479 : ¬(SecondCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic4 (FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (SecondCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact371 h480
+  have h479 : ¬(SecondCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic4 (FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (SecondCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact373 h480
   exact h479
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact374 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
+theorem fact376 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
   have h482 : (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h1
     exact («conditional_rule.metrizable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h481 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic4 (FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact371 h482
+  have h481 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic4 (FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact373 h482
   exact h481
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact375 : ¬(BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_baireSpace
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact376 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
+theorem fact377 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
   have h484 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h483 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic4 (BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact375 h484
+  have h483 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic4 (BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact367 h484
   exact h483
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact377 : ¬(LindelofSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_lindelofSpace
+theorem fact378 : ¬(LindelofSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_lindelofSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact378 : ¬(ParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
+theorem fact379 : ¬(ParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
   have h486 : (ParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
     intro h1
     let : ParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h1
     exact («conditional_rule.paracompact-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h485 : ¬(ParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (ParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact368 h486
+  have h485 : ¬(ParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (ParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact370 h486
   exact h485
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact379 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := TopologyByExample.CorkscrewMillerMainClosures.uctNonUrysohn_hasCountableDispersionSet
+theorem fact380 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := TopologyByExample.CorkscrewMillerMainClosures.uctNonUrysohn_hasCountableDispersionSet
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact380 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.biconnectedSpace
+theorem fact381 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact381 : ¬(Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_subsingleton
+theorem fact382 : ¬(Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_subsingleton
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact382 : ¬(CompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
+theorem fact383 : ¬(CompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
   have h488 : (CompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (T2Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
@@ -7502,22 +7756,22 @@ theorem fact382 : ¬(CompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonU
     let : T2Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h3
     exact («conditional_rule.compact-t2-biconnected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h487 : ¬(CompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic31 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (CompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (T2Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact360 fact380 fact381 h488
+  have h487 : ¬(CompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic31 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (CompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (T2Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact360 fact381 fact382 h488
   exact h487
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact383 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
+theorem fact384 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
   have h490 : (SigmaCompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (LindelofSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
     intro h1
     let : SigmaCompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h1
     exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h489 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic4 (LindelofSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (SigmaCompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact377 h490
+  have h489 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic4 (LindelofSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (SigmaCompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact378 h490
   exact h489
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact384 : ¬(LocallyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
+theorem fact385 : ¬(LocallyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
   have h492 : (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (T2Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (LocallyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) → (Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
@@ -7526,78 +7780,78 @@ theorem fact384 : ¬(LocallyConnectedSpace TopologyByExample.UltrafilterCorkscre
     let : T2Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h2
     let : LocallyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := h3
     exact («conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h491 : ¬(LocallyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic6 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (LocallyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (T2Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact380 fact360 fact381 h492
+  have h491 : ¬(LocallyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := propLogic6 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (LocallyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (T2Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact381 fact360 fact382 h492
   exact h491
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact385 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_homogeneousSpace
+theorem fact386 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact386 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := by
+theorem fact387 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := by
   have h494 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h493 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact372 h494
+  have h493 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact374 h494
   exact h493
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact387 : Nontrivial TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := by
+theorem fact388 : Nontrivial TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := by
   have h496 : (¬(Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) → (Nontrivial TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h495 : Nontrivial TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := propLogic9 (Nontrivial TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact381 h496
+  have h495 : Nontrivial TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := propLogic9 (Nontrivial TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (Subsingleton TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact382 h496
   exact h495
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact388 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_hasDispersionPoint
+theorem fact389 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact389 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := by
+theorem fact390 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := by
   have h498 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)
-  have h497 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact388 h498
+  have h497 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) fact389 h498
   exact h497
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact390 : T2Space TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.t2Space
+theorem fact391 : T2Space TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact391 : RegularSpace TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.regularSpace
+theorem fact392 : RegularSpace TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.regularSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact392 : T1Space TopologyByExample.BridgeProfiles.Corkscrew := by
+theorem fact393 : T1Space TopologyByExample.BridgeProfiles.Corkscrew := by
   have h502 : (T2Space TopologyByExample.BridgeProfiles.Corkscrew) → (T1Space TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
     intro h1
     let : T2Space TopologyByExample.BridgeProfiles.Corkscrew := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.BridgeProfiles.Corkscrew)
-  have h501 : T1Space TopologyByExample.BridgeProfiles.Corkscrew := propLogic5 (T1Space TopologyByExample.BridgeProfiles.Corkscrew) (T2Space TopologyByExample.BridgeProfiles.Corkscrew) fact390 h502
+  have h501 : T1Space TopologyByExample.BridgeProfiles.Corkscrew := propLogic5 (T1Space TopologyByExample.BridgeProfiles.Corkscrew) (T2Space TopologyByExample.BridgeProfiles.Corkscrew) fact391 h502
   exact h501
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact393 : T0Space TopologyByExample.BridgeProfiles.Corkscrew := by
+theorem fact394 : T0Space TopologyByExample.BridgeProfiles.Corkscrew := by
   have h503 : (T1Space TopologyByExample.BridgeProfiles.Corkscrew) → (T0Space TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
     intro h1
     let : T1Space TopologyByExample.BridgeProfiles.Corkscrew := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.BridgeProfiles.Corkscrew)
-  have h500 : T0Space TopologyByExample.BridgeProfiles.Corkscrew := propLogic5 (T0Space TopologyByExample.BridgeProfiles.Corkscrew) (T1Space TopologyByExample.BridgeProfiles.Corkscrew) fact392 h503
+  have h500 : T0Space TopologyByExample.BridgeProfiles.Corkscrew := propLogic5 (T0Space TopologyByExample.BridgeProfiles.Corkscrew) (T1Space TopologyByExample.BridgeProfiles.Corkscrew) fact393 h503
   exact h500
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact394 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_functionallyHausdorffSpace
+theorem fact395 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_functionallyHausdorffSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact395 : ¬(CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
+theorem fact396 : ¬(CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
   have h504 : (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew) → (T0Space TopologyByExample.BridgeProfiles.Corkscrew) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
@@ -7605,17 +7859,17 @@ theorem fact395 : ¬(CompletelyRegularSpace TopologyByExample.BridgeProfiles.Cor
     let : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew := h1
     let : T0Space TopologyByExample.BridgeProfiles.Corkscrew := h2
     exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew)
-  have h499 : ¬(CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic19 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) (T0Space TopologyByExample.BridgeProfiles.Corkscrew) fact393 fact394 h504
+  have h499 : ¬(CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic19 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) (T0Space TopologyByExample.BridgeProfiles.Corkscrew) fact394 fact395 h504
   exact h499
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact396 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.countablyMetacompactSpace
+theorem fact397 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.countablyMetacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact397 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_countablyParacompactSpace
+theorem fact398 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_countablyParacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact398 : ¬(NormalSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
+theorem fact399 : ¬(NormalSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
   have h506 : (NormalSpace TopologyByExample.BridgeProfiles.Corkscrew) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
@@ -7623,67 +7877,67 @@ theorem fact398 : ¬(NormalSpace TopologyByExample.BridgeProfiles.Corkscrew) := 
     let : NormalSpace TopologyByExample.BridgeProfiles.Corkscrew := h1
     let : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew := h2
     exact («conditional_rule.normal-countably-metacompact-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew)
-  have h505 : ¬(NormalSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic3 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (NormalSpace TopologyByExample.BridgeProfiles.Corkscrew) fact396 fact397 h506
+  have h505 : ¬(NormalSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic3 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (NormalSpace TopologyByExample.BridgeProfiles.Corkscrew) fact397 fact398 h506
   exact h505
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact399 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
+theorem fact400 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
   have h508 : (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew := h1
     exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew)
-  have h507 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew) fact397 h508
+  have h507 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew) fact398 h508
   exact h507
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact400 : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_firstCountableTopology
+theorem fact401 : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_firstCountableTopology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact401 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_separableSpace
+theorem fact402 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact402 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) := by
+theorem fact403 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) := by
   have h510 : (SecondCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) → (FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
     intro h1
     let : SecondCountableTopology TopologyByExample.BridgeProfiles.Corkscrew := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew)
-  have h509 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) (SecondCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) fact400 h510
+  have h509 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) (SecondCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) fact401 h510
   exact h509
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact403 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
+theorem fact404 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
   have h512 : (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) → (FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew := h1
     exact («conditional_rule.metrizable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew)
-  have h511 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) fact400 h512
+  have h511 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) fact401 h512
   exact h511
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact404 : ¬(BaireSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_baireSpace
+theorem fact405 : ¬(BaireSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact405 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
+theorem fact406 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
   have h514 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) → (BaireSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.BridgeProfiles.Corkscrew)
-  have h513 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic4 (BaireSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) fact404 h514
+  have h513 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic4 (BaireSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew) fact405 h514
   exact h513
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact406 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_metacompactSpace
+theorem fact407 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_metacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact407 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
+theorem fact408 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
   have h516 : (LindelofSpace TopologyByExample.BridgeProfiles.Corkscrew) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) → (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
@@ -7691,25 +7945,25 @@ theorem fact407 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.Corkscrew) :
     let : LindelofSpace TopologyByExample.BridgeProfiles.Corkscrew := h1
     let : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew := h2
     exact («conditional_rule.lindelof-countably-metacompact-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew)
-  have h515 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic32 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (LindelofSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) fact396 fact406 h516
+  have h515 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic32 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (LindelofSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) fact397 fact407 h516
   exact h515
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact408 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
+theorem fact409 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
   have h518 : (ParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
     intro h1
     let : ParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew := h1
     exact («conditional_rule.paracompact-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew)
-  have h517 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (ParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) fact397 h518
+  have h517 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (ParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) fact398 h518
   exact h517
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact409 : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.dispersion
+theorem fact410 : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.dispersion
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact410 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
+theorem fact411 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
   have h521 : (SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew) → (T2Space TopologyByExample.BridgeProfiles.Corkscrew) → (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
@@ -7717,28 +7971,28 @@ theorem fact410 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscre
     let : SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew := h1
     let : T2Space TopologyByExample.BridgeProfiles.Corkscrew := h2
     exact («conditional_rule.sigma-compact-t2-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew)
-  have h520 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic22 (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (T2Space TopologyByExample.BridgeProfiles.Corkscrew) fact390 fact406 h521
+  have h520 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic22 (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (T2Space TopologyByExample.BridgeProfiles.Corkscrew) fact391 fact407 h521
   exact h520
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact411 : ¬(CompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
+theorem fact412 : ¬(CompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
   have h522 : (CompactSpace TopologyByExample.BridgeProfiles.Corkscrew) → (SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
     intro h1
     let : CompactSpace TopologyByExample.BridgeProfiles.Corkscrew := h1
     exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew)
-  have h519 : ¬(CompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic0 (CompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew) fact410 h522
+  have h519 : ¬(CompactSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic0 (CompactSpace TopologyByExample.BridgeProfiles.Corkscrew) (SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew) fact411 h522
   exact h519
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact412 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.biconnectedSpace
+theorem fact413 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew := TopologyByExample.BridgeProfiles.Corkscrew.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact413 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_stronglyConnectedSpace
+theorem fact414 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_stronglyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact414 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
+theorem fact415 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
   have h524 : (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) → (LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
@@ -7746,33 +8000,33 @@ theorem fact414 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Cork
     let : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew := h1
     let : LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)
-  have h523 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic33 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) fact412 fact413 h524
+  have h523 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) := propLogic33 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) fact413 fact414 h524
   exact h523
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact415 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_homogeneousSpace
+theorem fact416 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact416 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew := by
+theorem fact417 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew := by
   have h526 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Corkscrew)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew)
-  have h525 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Corkscrew) fact401 h526
+  have h525 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew) (TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Corkscrew) fact402 h526
   exact h525
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact417 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_hasDispersionPoint
+theorem fact418 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) := TopologyByExample.BridgeProfiles.Corkscrew.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition418 : Nonempty TopologyByExample.BridgeProfiles.Corkscrew := by
+theorem condition419 : Nonempty TopologyByExample.BridgeProfiles.Corkscrew := by
   have h529 : Nonempty TopologyByExample.BridgeProfiles.Corkscrew := inferInstance
   exact h529
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact419 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) := by
-  have h530 : Nonempty TopologyByExample.BridgeProfiles.Corkscrew := condition418
+theorem fact420 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) := by
+  have h530 : Nonempty TopologyByExample.BridgeProfiles.Corkscrew := condition419
   have h531 : (Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) → (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * - h530
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
@@ -7780,113 +8034,113 @@ theorem fact419 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) :=
     intro h1
     let : Subsingleton TopologyByExample.BridgeProfiles.Corkscrew := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew)
-  have h528 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) (Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) fact417 h531
+  have h528 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) (Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) fact418 h531
   exact h528
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact420 : Nontrivial TopologyByExample.BridgeProfiles.Corkscrew := by
+theorem fact421 : Nontrivial TopologyByExample.BridgeProfiles.Corkscrew := by
   have h532 : (¬(Subsingleton TopologyByExample.BridgeProfiles.Corkscrew)) → (Nontrivial TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.BridgeProfiles.Corkscrew)
-  have h527 : Nontrivial TopologyByExample.BridgeProfiles.Corkscrew := propLogic9 (Nontrivial TopologyByExample.BridgeProfiles.Corkscrew) (Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) fact419 h532
+  have h527 : Nontrivial TopologyByExample.BridgeProfiles.Corkscrew := propLogic9 (Nontrivial TopologyByExample.BridgeProfiles.Corkscrew) (Subsingleton TopologyByExample.BridgeProfiles.Corkscrew) fact420 h532
   exact h527
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact421 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew := by
+theorem fact422 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew := by
   have h534 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Corkscrew
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew)
-  have h533 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) fact417 h534
+  have h533 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) fact418 h534
   exact h533
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact422 : T2Space TopologyByExample.BridgeProfiles.DeletedPlank := TopologyByExample.BridgeProfiles.DeletedPlank.t2Space
+theorem fact423 : T2Space TopologyByExample.BridgeProfiles.DeletedPlank := TopologyByExample.BridgeProfiles.DeletedPlank.t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact423 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlank := TopologyByExample.BridgeProfiles.DeletedPlank.completelyRegularSpace
+theorem fact424 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlank := TopologyByExample.BridgeProfiles.DeletedPlank.completelyRegularSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact424 : RegularSpace TopologyByExample.BridgeProfiles.DeletedPlank := by
+theorem fact425 : RegularSpace TopologyByExample.BridgeProfiles.DeletedPlank := by
   have h536 : (CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlank) → (RegularSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
     intro h1
     let : CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlank := h1
     exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h535 : RegularSpace TopologyByExample.BridgeProfiles.DeletedPlank := propLogic1 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlank) (RegularSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact423 h536
+  have h535 : RegularSpace TopologyByExample.BridgeProfiles.DeletedPlank := propLogic1 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlank) (RegularSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact424 h536
   exact h535
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact425 : ¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_normalSpace
+theorem fact426 : ¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_normalSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact426 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_countablyParacompactSpace
+theorem fact427 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_countablyParacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact427 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
+theorem fact428 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
   have h538 : (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlank := h1
     exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h537 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact426 h538
+  have h537 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact427 h538
   exact h537
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact428 : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_firstCountableTopology
+theorem fact429 : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_firstCountableTopology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact429 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_separableSpace
+theorem fact430 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact430 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) := by
+theorem fact431 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) := by
   have h540 : (SecondCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) → (FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
     intro h1
     let : SecondCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h539 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) (SecondCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) fact428 h540
+  have h539 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) (SecondCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) fact429 h540
   exact h539
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact431 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
+theorem fact432 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
   have h542 : (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) → (FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank := h1
     exact («conditional_rule.metrizable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h541 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact428 h542
+  have h541 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact429 h542
   exact h541
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact432 : ¬(BaireSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_baireSpace
+theorem fact433 : ¬(BaireSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact433 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
+theorem fact434 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
   have h544 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) → (BaireSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h543 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (BaireSpace TopologyByExample.BridgeProfiles.DeletedPlank) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact432 h544
+  have h543 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (BaireSpace TopologyByExample.BridgeProfiles.DeletedPlank) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact433 h544
   exact h543
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact434 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank := TopologyByExample.BridgeProfiles.DeletedPlank.countablyMetacompactSpace
+theorem fact435 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank := TopologyByExample.BridgeProfiles.DeletedPlank.countablyMetacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact435 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_metacompactSpace
+theorem fact436 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_metacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact436 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
+theorem fact437 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
   have h546 : (LindelofSpace TopologyByExample.BridgeProfiles.DeletedPlank) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) → (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
@@ -7894,25 +8148,25 @@ theorem fact436 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.DeletedPlank
     let : LindelofSpace TopologyByExample.BridgeProfiles.DeletedPlank := h1
     let : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank := h2
     exact («conditional_rule.lindelof-countably-metacompact-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h545 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic32 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (LindelofSpace TopologyByExample.BridgeProfiles.DeletedPlank) (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact434 fact435 h546
+  have h545 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic32 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (LindelofSpace TopologyByExample.BridgeProfiles.DeletedPlank) (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact435 fact436 h546
   exact h545
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact437 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
+theorem fact438 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
   have h548 : (ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
     intro h1
     let : ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank := h1
     exact («conditional_rule.paracompact-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h547 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact426 h548
+  have h547 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact427 h548
   exact h547
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact438 : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.DeletedPlank := TopologyByExample.BiconnectedBridgeTree.countable_dispersion
+theorem fact439 : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.DeletedPlank := TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact439 : ¬(CompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
+theorem fact440 : ¬(CompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
   have h550 : (CompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) → (T2Space TopologyByExample.BridgeProfiles.DeletedPlank) → (NormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
@@ -7920,11 +8174,11 @@ theorem fact439 : ¬(CompactSpace TopologyByExample.BridgeProfiles.DeletedPlank)
     let : CompactSpace TopologyByExample.BridgeProfiles.DeletedPlank := h1
     let : T2Space TopologyByExample.BridgeProfiles.DeletedPlank := h2
     exact («conditional_rule.compact-t2-implies-normal» (X := X) : NormalSpace TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h549 : ¬(CompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic19 (CompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (NormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) (T2Space TopologyByExample.BridgeProfiles.DeletedPlank) fact422 fact425 h550
+  have h549 : ¬(CompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic19 (CompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (NormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) (T2Space TopologyByExample.BridgeProfiles.DeletedPlank) fact423 fact426 h550
   exact h549
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact440 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
+theorem fact441 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
   have h552 : (SigmaCompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) → (T2Space TopologyByExample.BridgeProfiles.DeletedPlank) → (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
@@ -7932,28 +8186,28 @@ theorem fact440 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.DeletedP
     let : SigmaCompactSpace TopologyByExample.BridgeProfiles.DeletedPlank := h1
     let : T2Space TopologyByExample.BridgeProfiles.DeletedPlank := h2
     exact («conditional_rule.sigma-compact-t2-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h551 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic22 (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (SigmaCompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (T2Space TopologyByExample.BridgeProfiles.DeletedPlank) fact422 fact435 h552
+  have h551 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic22 (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (SigmaCompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (T2Space TopologyByExample.BridgeProfiles.DeletedPlank) fact423 fact436 h552
   exact h551
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact441 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank := TopologyByExample.BridgeProfiles.DeletedPlank.biconnectedSpace
+theorem fact442 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank := TopologyByExample.BridgeProfiles.DeletedPlank.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact442 : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_pseudocompactSpace
+theorem fact443 : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_pseudocompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact443 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
+theorem fact444 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
   have h555 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) → (TopologyByExample.PseudocompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
     intro h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank := h1
     exact («conditional_rule.strongly-connected-implies-pseudocompact» (X := X) : TopologyByExample.PseudocompactSpace TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h554 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (TopologyByExample.PseudocompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact442 h555
+  have h554 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (TopologyByExample.PseudocompactSpace TopologyByExample.BridgeProfiles.DeletedPlank) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact443 h555
   exact h554
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact444 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
+theorem fact445 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
   have h556 : (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) → (LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
@@ -7961,33 +8215,33 @@ theorem fact444 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Dele
     let : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank := h1
     let : LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h553 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic33 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact441 fact443 h556
+  have h553 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic33 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) (TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact442 fact444 h556
   exact h553
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact445 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_homogeneousSpace
+theorem fact446 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact446 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank := by
+theorem fact447 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank := by
   have h558 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.DeletedPlank)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h557 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank) (TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact429 h558
+  have h557 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank) (TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.DeletedPlank) fact430 h558
   exact h557
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact447 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_hasDispersionPoint
+theorem fact448 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) := TopologyByExample.BridgeProfiles.DeletedPlank.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition448 : Nonempty TopologyByExample.BridgeProfiles.DeletedPlank := by
+theorem condition449 : Nonempty TopologyByExample.BridgeProfiles.DeletedPlank := by
   have h561 : Nonempty TopologyByExample.BridgeProfiles.DeletedPlank := inferInstance
   exact h561
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact449 : ¬(Subsingleton TopologyByExample.BridgeProfiles.DeletedPlank) := by
-  have h562 : Nonempty TopologyByExample.BridgeProfiles.DeletedPlank := condition448
+theorem fact450 : ¬(Subsingleton TopologyByExample.BridgeProfiles.DeletedPlank) := by
+  have h562 : Nonempty TopologyByExample.BridgeProfiles.DeletedPlank := condition449
   have h563 : (Subsingleton TopologyByExample.BridgeProfiles.DeletedPlank) → (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * - h562
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
@@ -7995,81 +8249,81 @@ theorem fact449 : ¬(Subsingleton TopologyByExample.BridgeProfiles.DeletedPlank)
     intro h1
     let : Subsingleton TopologyByExample.BridgeProfiles.DeletedPlank := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h560 : ¬(Subsingleton TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) (Subsingleton TopologyByExample.BridgeProfiles.DeletedPlank) fact447 h563
+  have h560 : ¬(Subsingleton TopologyByExample.BridgeProfiles.DeletedPlank) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) (Subsingleton TopologyByExample.BridgeProfiles.DeletedPlank) fact448 h563
   exact h560
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact450 : Nontrivial TopologyByExample.BridgeProfiles.DeletedPlank := by
+theorem fact451 : Nontrivial TopologyByExample.BridgeProfiles.DeletedPlank := by
   have h564 : (¬(Subsingleton TopologyByExample.BridgeProfiles.DeletedPlank)) → (Nontrivial TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h559 : Nontrivial TopologyByExample.BridgeProfiles.DeletedPlank := propLogic9 (Nontrivial TopologyByExample.BridgeProfiles.DeletedPlank) (Subsingleton TopologyByExample.BridgeProfiles.DeletedPlank) fact449 h564
+  have h559 : Nontrivial TopologyByExample.BridgeProfiles.DeletedPlank := propLogic9 (Nontrivial TopologyByExample.BridgeProfiles.DeletedPlank) (Subsingleton TopologyByExample.BridgeProfiles.DeletedPlank) fact450 h564
   exact h559
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact451 : T1Space TopologyByExample.BridgeProfiles.DeletedPlank := by
+theorem fact452 : T1Space TopologyByExample.BridgeProfiles.DeletedPlank := by
   have h566 : (T2Space TopologyByExample.BridgeProfiles.DeletedPlank) → (T1Space TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
     intro h1
     let : T2Space TopologyByExample.BridgeProfiles.DeletedPlank := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h565 : T1Space TopologyByExample.BridgeProfiles.DeletedPlank := propLogic5 (T1Space TopologyByExample.BridgeProfiles.DeletedPlank) (T2Space TopologyByExample.BridgeProfiles.DeletedPlank) fact422 h566
+  have h565 : T1Space TopologyByExample.BridgeProfiles.DeletedPlank := propLogic5 (T1Space TopologyByExample.BridgeProfiles.DeletedPlank) (T2Space TopologyByExample.BridgeProfiles.DeletedPlank) fact423 h566
   exact h565
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact452 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank := by
+theorem fact453 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank := by
   have h568 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.DeletedPlank
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank)
-  have h567 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) fact447 h568
+  have h567 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) fact448 h568
   exact h567
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact453 : T2Space TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.t2Space
+theorem fact454 : T2Space TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact454 : T1Space TopologyByExample.BridgeProfiles.OrdinalSeed := by
+theorem fact455 : T1Space TopologyByExample.BridgeProfiles.OrdinalSeed := by
   have h571 : (T2Space TopologyByExample.BridgeProfiles.OrdinalSeed) → (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
     intro h1
     let : T2Space TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h570 : T1Space TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic5 (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) (T2Space TopologyByExample.BridgeProfiles.OrdinalSeed) fact453 h571
+  have h570 : T1Space TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic5 (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) (T2Space TopologyByExample.BridgeProfiles.OrdinalSeed) fact454 h571
   exact h570
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact455 : CompletelyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.completelyNormalSpace
+theorem fact456 : CompletelyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.completelyNormalSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact456 : NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := by
+theorem fact457 : NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := by
   have h574 : (CompletelyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
     intro h1
     let : CompletelyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h573 : NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic1 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact455 h574
+  have h573 : NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic1 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact456 h574
   exact h573
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact457 : TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := by
+theorem fact458 : TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := by
   have h575 : (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
     intro h1
     let : NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     exact («conditional_rule.normal-implies-pseudonormal» (X := X) : TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h572 : TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic1 (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact456 h575
+  have h572 : TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic1 (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact457 h575
   exact h572
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact458 : RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed := by
+theorem fact459 : RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed := by
   have h576 : (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) → (TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
@@ -8077,22 +8331,22 @@ theorem fact458 : RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed := b
     let : T1Space TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     let : TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h2
     exact («conditional_rule.t1-pseudonormal-implies-regular» (X := X) : RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h569 : RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic34 (TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) fact454 fact457 h576
+  have h569 : RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic34 (TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) fact455 fact458 h576
   exact h569
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact459 : R0Space TopologyByExample.BridgeProfiles.OrdinalSeed := by
+theorem fact460 : R0Space TopologyByExample.BridgeProfiles.OrdinalSeed := by
   have h579 : (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) → (R0Space TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
     intro h1
     let : T1Space TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     exact («conditional_rule.t1-implies-r0» (X := X) : R0Space TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h578 : R0Space TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic5 (R0Space TopologyByExample.BridgeProfiles.OrdinalSeed) (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) fact454 h579
+  have h578 : R0Space TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic5 (R0Space TopologyByExample.BridgeProfiles.OrdinalSeed) (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) fact455 h579
   exact h578
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact460 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed := by
+theorem fact461 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed := by
   have h580 : (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (R0Space TopologyByExample.BridgeProfiles.OrdinalSeed) → (CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
@@ -8100,62 +8354,62 @@ theorem fact460 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Ordina
     let : NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     let : R0Space TopologyByExample.BridgeProfiles.OrdinalSeed := h2
     exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h577 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic35 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (R0Space TopologyByExample.BridgeProfiles.OrdinalSeed) fact456 fact459 h580
+  have h577 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic35 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (R0Space TopologyByExample.BridgeProfiles.OrdinalSeed) fact457 fact460 h580
   exact h577
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact461 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_perfectlyNormalSpace
+theorem fact462 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_perfectlyNormalSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact462 : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_firstCountableTopology
+theorem fact463 : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_firstCountableTopology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact463 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_separableSpace
+theorem fact464 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact464 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) := by
+theorem fact465 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) := by
   have h582 : (SecondCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) → (FirstCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
     intro h1
     let : SecondCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h581 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) (SecondCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) fact462 h582
+  have h581 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) (SecondCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) fact463 h582
   exact h581
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact465 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
+theorem fact466 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
   have h584 : (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h583 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact461 h584
+  have h583 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact462 h584
   exact h583
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact466 : ¬(BaireSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_baireSpace
+theorem fact467 : ¬(BaireSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact467 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
+theorem fact468 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
   have h586 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (BaireSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h585 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic4 (BaireSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact466 h586
+  have h585 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic4 (BaireSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact467 h586
   exact h585
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact468 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.countablyMetacompactSpace
+theorem fact469 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.countablyMetacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact469 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_metacompactSpace
+theorem fact470 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_metacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact470 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
+theorem fact471 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
   have h588 : (LindelofSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
@@ -8163,28 +8417,28 @@ theorem fact470 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.OrdinalSeed)
     let : LindelofSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     let : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h2
     exact («conditional_rule.lindelof-countably-metacompact-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h587 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic32 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (LindelofSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact468 fact469 h588
+  have h587 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic32 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (LindelofSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact469 fact470 h588
   exact h587
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact471 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_paracompactSpace
+theorem fact472 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_paracompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact472 : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BiconnectedBridgeTree.countable_dispersion
+theorem fact473 : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact473 : ¬(CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
+theorem fact474 : ¬(CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
   have h590 : (CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
     intro h1
     let : CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     exact («conditional_rule.compact-implies-paracompact» (X := X) : ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h589 : ¬(CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic0 (CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact471 h590
+  have h589 : ¬(CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic0 (CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact472 h590
   exact h589
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact474 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
+theorem fact475 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
   have h592 : (SigmaCompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (T2Space TopologyByExample.BridgeProfiles.OrdinalSeed) → (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
@@ -8192,28 +8446,28 @@ theorem fact474 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.OrdinalS
     let : SigmaCompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     let : T2Space TopologyByExample.BridgeProfiles.OrdinalSeed := h2
     exact («conditional_rule.sigma-compact-t2-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h591 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic22 (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (SigmaCompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (T2Space TopologyByExample.BridgeProfiles.OrdinalSeed) fact453 fact469 h592
+  have h591 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic22 (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (SigmaCompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (T2Space TopologyByExample.BridgeProfiles.OrdinalSeed) fact454 fact470 h592
   exact h591
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact475 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.biconnectedSpace
+theorem fact476 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact476 : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.OrdinalSeed), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.BiconnectedBridgeTree.not_ccc
+theorem fact477 : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.OrdinalSeed), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.BiconnectedBridgeTree.not_ccc
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact477 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
+theorem fact478 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
   have h595 : (PreirreducibleSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (∀ S : Set (Set TopologyByExample.BridgeProfiles.OrdinalSeed), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
     intro h1
     let : PreirreducibleSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     exact («conditional_rule.hyperconnected-implies-countable-chain-condition» (X := X) : ∀ S : Set (Set TopologyByExample.BridgeProfiles.OrdinalSeed), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
-  have h594 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic4 (∀ S : Set (Set TopologyByExample.BridgeProfiles.OrdinalSeed), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (PreirreducibleSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact476 h595
+  have h594 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic4 (∀ S : Set (Set TopologyByExample.BridgeProfiles.OrdinalSeed), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (PreirreducibleSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact477 h595
   exact h594
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact478 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
+theorem fact479 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
   have h596 : (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) → (LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) → (PreirreducibleSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
@@ -8222,33 +8476,33 @@ theorem fact478 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Ordi
     let : LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed := h3
     exact («conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := X) : PreirreducibleSpace TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h593 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (PreirreducibleSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) fact454 fact475 fact477 h596
+  have h593 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (PreirreducibleSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (T1Space TopologyByExample.BridgeProfiles.OrdinalSeed) fact455 fact476 fact478 h596
   exact h593
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact479 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_homogeneousSpace
+theorem fact480 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact480 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed := by
+theorem fact481 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed := by
   have h598 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h597 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact463 h598
+  have h597 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) fact464 h598
   exact h597
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact481 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_hasDispersionPoint
+theorem fact482 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition482 : Nonempty TopologyByExample.BridgeProfiles.OrdinalSeed := by
+theorem condition483 : Nonempty TopologyByExample.BridgeProfiles.OrdinalSeed := by
   have h601 : Nonempty TopologyByExample.BridgeProfiles.OrdinalSeed := inferInstance
   exact h601
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact483 : ¬(Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) := by
-  have h602 : Nonempty TopologyByExample.BridgeProfiles.OrdinalSeed := condition482
+theorem fact484 : ¬(Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) := by
+  have h602 : Nonempty TopologyByExample.BridgeProfiles.OrdinalSeed := condition483
   have h603 : (Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) → (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * - h602
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
@@ -8256,70 +8510,70 @@ theorem fact483 : ¬(Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) 
     intro h1
     let : Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h600 : ¬(Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) (Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) fact481 h603
+  have h600 : ¬(Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) (Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) fact482 h603
   exact h600
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact484 : Nontrivial TopologyByExample.BridgeProfiles.OrdinalSeed := by
+theorem fact485 : Nontrivial TopologyByExample.BridgeProfiles.OrdinalSeed := by
   have h604 : (¬(Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed)) → (Nontrivial TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h599 : Nontrivial TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic9 (Nontrivial TopologyByExample.BridgeProfiles.OrdinalSeed) (Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) fact483 h604
+  have h599 : Nontrivial TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic9 (Nontrivial TopologyByExample.BridgeProfiles.OrdinalSeed) (Subsingleton TopologyByExample.BridgeProfiles.OrdinalSeed) fact484 h604
   exact h599
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact485 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed := by
+theorem fact486 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed := by
   have h606 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.OrdinalSeed
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed)
-  have h605 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) fact481 h606
+  have h605 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) fact482 h606
   exact h605
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact486 : T2Space TopologyByExample.BridgeProfiles.BingH := TopologyByExample.BridgeProfiles.BingH.t2Space
+theorem fact487 : T2Space TopologyByExample.BridgeProfiles.BingH := TopologyByExample.BridgeProfiles.BingH.t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact487 : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH := TopologyByExample.BridgeProfiles.BingH.perfectlyNormalSpace
+theorem fact488 : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH := TopologyByExample.BridgeProfiles.BingH.perfectlyNormalSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact488 : CompletelyNormalSpace TopologyByExample.BridgeProfiles.BingH := by
+theorem fact489 : CompletelyNormalSpace TopologyByExample.BridgeProfiles.BingH := by
   have h611 : (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH) → (CompletelyNormalSpace TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH := h1
     exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.BridgeProfiles.BingH)
-  have h610 : CompletelyNormalSpace TopologyByExample.BridgeProfiles.BingH := propLogic5 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.BingH) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH) fact487 h611
+  have h610 : CompletelyNormalSpace TopologyByExample.BridgeProfiles.BingH := propLogic5 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.BingH) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH) fact488 h611
   exact h610
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact489 : NormalSpace TopologyByExample.BridgeProfiles.BingH := by
+theorem fact490 : NormalSpace TopologyByExample.BridgeProfiles.BingH := by
   have h612 : (CompletelyNormalSpace TopologyByExample.BridgeProfiles.BingH) → (NormalSpace TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
     intro h1
     let : CompletelyNormalSpace TopologyByExample.BridgeProfiles.BingH := h1
     exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace TopologyByExample.BridgeProfiles.BingH)
-  have h609 : NormalSpace TopologyByExample.BridgeProfiles.BingH := propLogic1 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.BingH) (NormalSpace TopologyByExample.BridgeProfiles.BingH) fact488 h612
+  have h609 : NormalSpace TopologyByExample.BridgeProfiles.BingH := propLogic1 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.BingH) (NormalSpace TopologyByExample.BridgeProfiles.BingH) fact489 h612
   exact h609
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact490 : R0Space TopologyByExample.BridgeProfiles.BingH := by
+theorem fact491 : R0Space TopologyByExample.BridgeProfiles.BingH := by
   have h614 : (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH) → (R0Space TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH := h1
     exact («conditional_rule.perfectly-normal-implies-r0» (X := X) : R0Space TopologyByExample.BridgeProfiles.BingH)
-  have h613 : R0Space TopologyByExample.BridgeProfiles.BingH := propLogic1 (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH) (R0Space TopologyByExample.BridgeProfiles.BingH) fact487 h614
+  have h613 : R0Space TopologyByExample.BridgeProfiles.BingH := propLogic1 (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH) (R0Space TopologyByExample.BridgeProfiles.BingH) fact488 h614
   exact h613
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact491 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH := by
+theorem fact492 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH := by
   have h615 : (NormalSpace TopologyByExample.BridgeProfiles.BingH) → (R0Space TopologyByExample.BridgeProfiles.BingH) → (CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
@@ -8327,59 +8581,59 @@ theorem fact491 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH 
     let : NormalSpace TopologyByExample.BridgeProfiles.BingH := h1
     let : R0Space TopologyByExample.BridgeProfiles.BingH := h2
     exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH)
-  have h608 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH := propLogic35 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH) (NormalSpace TopologyByExample.BridgeProfiles.BingH) (R0Space TopologyByExample.BridgeProfiles.BingH) fact489 fact490 h615
+  have h608 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH := propLogic35 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH) (NormalSpace TopologyByExample.BridgeProfiles.BingH) (R0Space TopologyByExample.BridgeProfiles.BingH) fact490 fact491 h615
   exact h608
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact492 : RegularSpace TopologyByExample.BridgeProfiles.BingH := by
+theorem fact493 : RegularSpace TopologyByExample.BridgeProfiles.BingH := by
   have h616 : (CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH) → (RegularSpace TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
     intro h1
     let : CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH := h1
     exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.BridgeProfiles.BingH)
-  have h607 : RegularSpace TopologyByExample.BridgeProfiles.BingH := propLogic1 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH) (RegularSpace TopologyByExample.BridgeProfiles.BingH) fact491 h616
+  have h607 : RegularSpace TopologyByExample.BridgeProfiles.BingH := propLogic1 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH) (RegularSpace TopologyByExample.BridgeProfiles.BingH) fact492 h616
   exact h607
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact493 : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_firstCountableTopology
+theorem fact494 : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_firstCountableTopology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact494 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_separableSpace
+theorem fact495 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact495 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.BingH) := by
+theorem fact496 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.BingH) := by
   have h618 : (SecondCountableTopology TopologyByExample.BridgeProfiles.BingH) → (FirstCountableTopology TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
     intro h1
     let : SecondCountableTopology TopologyByExample.BridgeProfiles.BingH := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.BridgeProfiles.BingH)
-  have h617 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.BingH) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.BingH) (SecondCountableTopology TopologyByExample.BridgeProfiles.BingH) fact493 h618
+  have h617 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.BingH) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.BingH) (SecondCountableTopology TopologyByExample.BridgeProfiles.BingH) fact494 h618
   exact h617
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact496 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_metrizableSpace
+theorem fact497 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_metrizableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact497 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.BingH) := by
+theorem fact498 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.BingH) := by
   have h620 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.BingH) → (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.BingH := h1
     exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.BingH)
-  have h619 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.BingH) := propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.BingH) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.BingH) fact496 h620
+  have h619 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.BingH) := propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.BingH) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.BingH) fact497 h620
   exact h619
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact498 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BingH := TopologyByExample.BridgeProfiles.BingH.countablyMetacompactSpace
+theorem fact499 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BingH := TopologyByExample.BridgeProfiles.BingH.countablyMetacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact499 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_metacompactSpace
+theorem fact500 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_metacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact500 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.BingH) := by
+theorem fact501 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.BingH) := by
   have h622 : (LindelofSpace TopologyByExample.BridgeProfiles.BingH) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BingH) → (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
@@ -8387,31 +8641,31 @@ theorem fact500 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.BingH) := by
     let : LindelofSpace TopologyByExample.BridgeProfiles.BingH := h1
     let : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BingH := h2
     exact («conditional_rule.lindelof-countably-metacompact-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.BingH)
-  have h621 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.BingH) := propLogic32 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BingH) (LindelofSpace TopologyByExample.BridgeProfiles.BingH) (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.BingH) fact498 fact499 h622
+  have h621 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.BingH) := propLogic32 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BingH) (LindelofSpace TopologyByExample.BridgeProfiles.BingH) (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.BingH) fact499 fact500 h622
   exact h621
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact501 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_paracompactSpace
+theorem fact502 : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_paracompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact502 : ¬(BaireSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_baireSpace
+theorem fact503 : ¬(BaireSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact503 : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.BingH := TopologyByExample.BiconnectedBridgeTree.countable_dispersion
+theorem fact504 : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.BingH := TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact504 : ¬(CompactSpace TopologyByExample.BridgeProfiles.BingH) := by
+theorem fact505 : ¬(CompactSpace TopologyByExample.BridgeProfiles.BingH) := by
   have h624 : (CompactSpace TopologyByExample.BridgeProfiles.BingH) → (ParacompactSpace TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
     intro h1
     let : CompactSpace TopologyByExample.BridgeProfiles.BingH := h1
     exact («conditional_rule.compact-implies-paracompact» (X := X) : ParacompactSpace TopologyByExample.BridgeProfiles.BingH)
-  have h623 : ¬(CompactSpace TopologyByExample.BridgeProfiles.BingH) := propLogic0 (CompactSpace TopologyByExample.BridgeProfiles.BingH) (ParacompactSpace TopologyByExample.BridgeProfiles.BingH) fact501 h624
+  have h623 : ¬(CompactSpace TopologyByExample.BridgeProfiles.BingH) := propLogic0 (CompactSpace TopologyByExample.BridgeProfiles.BingH) (ParacompactSpace TopologyByExample.BridgeProfiles.BingH) fact502 h624
   exact h623
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact505 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.BingH) := by
+theorem fact506 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.BingH) := by
   have h626 : (SigmaCompactSpace TopologyByExample.BridgeProfiles.BingH) → (T2Space TopologyByExample.BridgeProfiles.BingH) → (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
@@ -8419,39 +8673,39 @@ theorem fact505 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.BingH) :
     let : SigmaCompactSpace TopologyByExample.BridgeProfiles.BingH := h1
     let : T2Space TopologyByExample.BridgeProfiles.BingH := h2
     exact («conditional_rule.sigma-compact-t2-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.BingH)
-  have h625 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.BingH) := propLogic22 (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.BingH) (SigmaCompactSpace TopologyByExample.BridgeProfiles.BingH) (T2Space TopologyByExample.BridgeProfiles.BingH) fact486 fact499 h626
+  have h625 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.BingH) := propLogic22 (TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.BingH) (SigmaCompactSpace TopologyByExample.BridgeProfiles.BingH) (T2Space TopologyByExample.BridgeProfiles.BingH) fact487 fact500 h626
   exact h625
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact506 : T1Space TopologyByExample.BridgeProfiles.BingH := by
+theorem fact507 : T1Space TopologyByExample.BridgeProfiles.BingH := by
   have h629 : (T2Space TopologyByExample.BridgeProfiles.BingH) → (T1Space TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
     intro h1
     let : T2Space TopologyByExample.BridgeProfiles.BingH := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.BridgeProfiles.BingH)
-  have h628 : T1Space TopologyByExample.BridgeProfiles.BingH := propLogic5 (T1Space TopologyByExample.BridgeProfiles.BingH) (T2Space TopologyByExample.BridgeProfiles.BingH) fact486 h629
+  have h628 : T1Space TopologyByExample.BridgeProfiles.BingH := propLogic5 (T1Space TopologyByExample.BridgeProfiles.BingH) (T2Space TopologyByExample.BridgeProfiles.BingH) fact487 h629
   exact h628
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact507 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BingH := TopologyByExample.BridgeProfiles.BingH.biconnectedSpace
+theorem fact508 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BingH := TopologyByExample.BridgeProfiles.BingH.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact508 : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.BingH), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.BiconnectedBridgeTree.not_ccc
+theorem fact509 : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.BingH), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.BiconnectedBridgeTree.not_ccc
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact509 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.BingH) := by
+theorem fact510 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.BingH) := by
   have h631 : (PreirreducibleSpace TopologyByExample.BridgeProfiles.BingH) → (∀ S : Set (Set TopologyByExample.BridgeProfiles.BingH), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
     intro h1
     let : PreirreducibleSpace TopologyByExample.BridgeProfiles.BingH := h1
     exact («conditional_rule.hyperconnected-implies-countable-chain-condition» (X := X) : ∀ S : Set (Set TopologyByExample.BridgeProfiles.BingH), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
-  have h630 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.BingH) := propLogic4 (∀ S : Set (Set TopologyByExample.BridgeProfiles.BingH), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (PreirreducibleSpace TopologyByExample.BridgeProfiles.BingH) fact508 h631
+  have h630 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.BingH) := propLogic4 (∀ S : Set (Set TopologyByExample.BridgeProfiles.BingH), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (PreirreducibleSpace TopologyByExample.BridgeProfiles.BingH) fact509 h631
   exact h630
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact510 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.BingH) := by
+theorem fact511 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.BingH) := by
   have h632 : (T1Space TopologyByExample.BridgeProfiles.BingH) → (LocallyConnectedSpace TopologyByExample.BridgeProfiles.BingH) → (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BingH) → (PreirreducibleSpace TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
@@ -8460,33 +8714,33 @@ theorem fact510 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Bing
     let : LocallyConnectedSpace TopologyByExample.BridgeProfiles.BingH := h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BingH := h3
     exact («conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := X) : PreirreducibleSpace TopologyByExample.BridgeProfiles.BingH)
-  have h627 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.BingH) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BingH) (PreirreducibleSpace TopologyByExample.BridgeProfiles.BingH) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.BingH) (T1Space TopologyByExample.BridgeProfiles.BingH) fact506 fact507 fact509 h632
+  have h627 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.BingH) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BingH) (PreirreducibleSpace TopologyByExample.BridgeProfiles.BingH) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.BingH) (T1Space TopologyByExample.BridgeProfiles.BingH) fact507 fact508 fact510 h632
   exact h627
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact511 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_homogeneousSpace
+theorem fact512 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact512 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.BingH := by
+theorem fact513 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.BingH := by
   have h634 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.BingH)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.BingH)
-  have h633 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.BingH := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.BingH) (TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.BingH) fact494 h634
+  have h633 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.BingH := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.BingH) (TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.BingH) fact495 h634
   exact h633
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact513 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_hasDispersionPoint
+theorem fact514 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition514 : Nonempty TopologyByExample.BridgeProfiles.BingH := by
+theorem condition515 : Nonempty TopologyByExample.BridgeProfiles.BingH := by
   have h637 : Nonempty TopologyByExample.BridgeProfiles.BingH := inferInstance
   exact h637
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact515 : ¬(Subsingleton TopologyByExample.BridgeProfiles.BingH) := by
-  have h638 : Nonempty TopologyByExample.BridgeProfiles.BingH := condition514
+theorem fact516 : ¬(Subsingleton TopologyByExample.BridgeProfiles.BingH) := by
+  have h638 : Nonempty TopologyByExample.BridgeProfiles.BingH := condition515
   have h639 : (Subsingleton TopologyByExample.BridgeProfiles.BingH) → (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) := by
     clear * - h638
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
@@ -8494,90 +8748,90 @@ theorem fact515 : ¬(Subsingleton TopologyByExample.BridgeProfiles.BingH) := by
     intro h1
     let : Subsingleton TopologyByExample.BridgeProfiles.BingH := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH)
-  have h636 : ¬(Subsingleton TopologyByExample.BridgeProfiles.BingH) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) (Subsingleton TopologyByExample.BridgeProfiles.BingH) fact513 h639
+  have h636 : ¬(Subsingleton TopologyByExample.BridgeProfiles.BingH) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) (Subsingleton TopologyByExample.BridgeProfiles.BingH) fact514 h639
   exact h636
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact516 : Nontrivial TopologyByExample.BridgeProfiles.BingH := by
+theorem fact517 : Nontrivial TopologyByExample.BridgeProfiles.BingH := by
   have h640 : (¬(Subsingleton TopologyByExample.BridgeProfiles.BingH)) → (Nontrivial TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.BridgeProfiles.BingH)
-  have h635 : Nontrivial TopologyByExample.BridgeProfiles.BingH := propLogic9 (Nontrivial TopologyByExample.BridgeProfiles.BingH) (Subsingleton TopologyByExample.BridgeProfiles.BingH) fact515 h640
+  have h635 : Nontrivial TopologyByExample.BridgeProfiles.BingH := propLogic9 (Nontrivial TopologyByExample.BridgeProfiles.BingH) (Subsingleton TopologyByExample.BridgeProfiles.BingH) fact516 h640
   exact h635
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact517 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH := by
+theorem fact518 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH := by
   have h642 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.BingH
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH)
-  have h641 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) fact513 h642
+  have h641 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) fact514 h642
   exact h641
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact518 : ¬(T2Space TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_t2Space
+theorem fact519 : ¬(T2Space TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact519 : ¬(TopologyByExample.SemiregularSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.MediumCluster3MainClosures.doubledBridgePoint_not_semiregularSpace
+theorem fact520 : ¬(TopologyByExample.SemiregularSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.MediumCluster3MainClosures.doubledBridgePoint_not_semiregularSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact520 : ¬(RegularSpace TopologyByExample.DoubledBridgePoint) := by
+theorem fact521 : ¬(RegularSpace TopologyByExample.DoubledBridgePoint) := by
   have h644 : (RegularSpace TopologyByExample.DoubledBridgePoint) → (TopologyByExample.SemiregularSpace TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     let : RegularSpace TopologyByExample.DoubledBridgePoint := h1
     exact («conditional_rule.regular-implies-semiregular» (X := X) : TopologyByExample.SemiregularSpace TopologyByExample.DoubledBridgePoint)
-  have h643 : ¬(RegularSpace TopologyByExample.DoubledBridgePoint) := propLogic0 (RegularSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.SemiregularSpace TopologyByExample.DoubledBridgePoint) fact519 h644
+  have h643 : ¬(RegularSpace TopologyByExample.DoubledBridgePoint) := propLogic0 (RegularSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.SemiregularSpace TopologyByExample.DoubledBridgePoint) fact520 h644
   exact h643
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact521 : ¬(CompletelyRegularSpace TopologyByExample.DoubledBridgePoint) := by
+theorem fact522 : ¬(CompletelyRegularSpace TopologyByExample.DoubledBridgePoint) := by
   have h646 : (CompletelyRegularSpace TopologyByExample.DoubledBridgePoint) → (RegularSpace TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     let : CompletelyRegularSpace TopologyByExample.DoubledBridgePoint := h1
     exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.DoubledBridgePoint)
-  have h645 : ¬(CompletelyRegularSpace TopologyByExample.DoubledBridgePoint) := propLogic0 (CompletelyRegularSpace TopologyByExample.DoubledBridgePoint) (RegularSpace TopologyByExample.DoubledBridgePoint) fact520 h646
+  have h645 : ¬(CompletelyRegularSpace TopologyByExample.DoubledBridgePoint) := propLogic0 (CompletelyRegularSpace TopologyByExample.DoubledBridgePoint) (RegularSpace TopologyByExample.DoubledBridgePoint) fact521 h646
   exact h645
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact522 : TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint := inferInstance
+theorem fact523 : TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint := inferInstance
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact523 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_hasDispersionPoint
+theorem fact524 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact524 : ¬(CompactSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_compactSpace
+theorem fact525 : ¬(CompactSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_compactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact525 : ¬(Finite TopologyByExample.DoubledBridgePoint) := by
+theorem fact526 : ¬(Finite TopologyByExample.DoubledBridgePoint) := by
   have h651 : (Finite TopologyByExample.DoubledBridgePoint) → (CompactSpace TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     let : Finite TopologyByExample.DoubledBridgePoint := h1
     exact («conditional_rule.finite-implies-compact» (X := X) : CompactSpace TopologyByExample.DoubledBridgePoint)
-  have h650 : ¬(Finite TopologyByExample.DoubledBridgePoint) := propLogic4 (CompactSpace TopologyByExample.DoubledBridgePoint) (Finite TopologyByExample.DoubledBridgePoint) fact524 h651
+  have h650 : ¬(Finite TopologyByExample.DoubledBridgePoint) := propLogic4 (CompactSpace TopologyByExample.DoubledBridgePoint) (Finite TopologyByExample.DoubledBridgePoint) fact525 h651
   exact h650
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact526 : T1Space TopologyByExample.DoubledBridgePoint := by
+theorem fact527 : T1Space TopologyByExample.DoubledBridgePoint := by
   have h652 : (¬(T1Space TopologyByExample.DoubledBridgePoint)) → (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) → (¬(TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint)) → (Finite TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1 h2 h3
     let : TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint := h2
     exact («conditional_rule.not-t1-biconnected-not-dispersion-implies-finite» (X := X) (h1 := h1) (h3 := h3) : Finite TopologyByExample.DoubledBridgePoint)
-  have h649 : T1Space TopologyByExample.DoubledBridgePoint := propLogic12 (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) (Finite TopologyByExample.DoubledBridgePoint) (TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) (T1Space TopologyByExample.DoubledBridgePoint) fact522 fact523 fact525 h652
+  have h649 : T1Space TopologyByExample.DoubledBridgePoint := propLogic12 (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) (Finite TopologyByExample.DoubledBridgePoint) (TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) (T1Space TopologyByExample.DoubledBridgePoint) fact523 fact524 fact526 h652
   exact h649
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact527 : ¬(TopologyByExample.PseudonormalSpace TopologyByExample.DoubledBridgePoint) := by
+theorem fact528 : ¬(TopologyByExample.PseudonormalSpace TopologyByExample.DoubledBridgePoint) := by
   have h653 : (T1Space TopologyByExample.DoubledBridgePoint) → (TopologyByExample.PseudonormalSpace TopologyByExample.DoubledBridgePoint) → (RegularSpace TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
@@ -8585,109 +8839,109 @@ theorem fact527 : ¬(TopologyByExample.PseudonormalSpace TopologyByExample.Doubl
     let : T1Space TopologyByExample.DoubledBridgePoint := h1
     let : TopologyByExample.PseudonormalSpace TopologyByExample.DoubledBridgePoint := h2
     exact («conditional_rule.t1-pseudonormal-implies-regular» (X := X) : RegularSpace TopologyByExample.DoubledBridgePoint)
-  have h648 : ¬(TopologyByExample.PseudonormalSpace TopologyByExample.DoubledBridgePoint) := propLogic27 (TopologyByExample.PseudonormalSpace TopologyByExample.DoubledBridgePoint) (RegularSpace TopologyByExample.DoubledBridgePoint) (T1Space TopologyByExample.DoubledBridgePoint) fact526 fact520 h653
+  have h648 : ¬(TopologyByExample.PseudonormalSpace TopologyByExample.DoubledBridgePoint) := propLogic27 (TopologyByExample.PseudonormalSpace TopologyByExample.DoubledBridgePoint) (RegularSpace TopologyByExample.DoubledBridgePoint) (T1Space TopologyByExample.DoubledBridgePoint) fact527 fact521 h653
   exact h648
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact528 : ¬(NormalSpace TopologyByExample.DoubledBridgePoint) := by
+theorem fact529 : ¬(NormalSpace TopologyByExample.DoubledBridgePoint) := by
   have h654 : (NormalSpace TopologyByExample.DoubledBridgePoint) → (TopologyByExample.PseudonormalSpace TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     let : NormalSpace TopologyByExample.DoubledBridgePoint := h1
     exact («conditional_rule.normal-implies-pseudonormal» (X := X) : TopologyByExample.PseudonormalSpace TopologyByExample.DoubledBridgePoint)
-  have h647 : ¬(NormalSpace TopologyByExample.DoubledBridgePoint) := propLogic0 (NormalSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.PseudonormalSpace TopologyByExample.DoubledBridgePoint) fact527 h654
+  have h647 : ¬(NormalSpace TopologyByExample.DoubledBridgePoint) := propLogic0 (NormalSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.PseudonormalSpace TopologyByExample.DoubledBridgePoint) fact528 h654
   exact h647
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact529 : ¬(CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) := by
+theorem fact530 : ¬(CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) := by
   have h657 : (CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) → (NormalSpace TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     let : CompletelyNormalSpace TopologyByExample.DoubledBridgePoint := h1
     exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace TopologyByExample.DoubledBridgePoint)
-  have h656 : ¬(CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) := propLogic0 (CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) (NormalSpace TopologyByExample.DoubledBridgePoint) fact528 h657
+  have h656 : ¬(CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) := propLogic0 (CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) (NormalSpace TopologyByExample.DoubledBridgePoint) fact529 h657
   exact h656
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact530 : ¬(PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint) := by
+theorem fact531 : ¬(PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint) := by
   have h658 : (PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint) → (CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint := h1
     exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.DoubledBridgePoint)
-  have h655 : ¬(PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint) := propLogic4 (CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) (PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint) fact529 h658
+  have h655 : ¬(PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint) := propLogic4 (CompletelyNormalSpace TopologyByExample.DoubledBridgePoint) (PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint) fact530 h658
   exact h655
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact531 : ¬(FirstCountableTopology TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_firstCountableTopology
+theorem fact532 : ¬(FirstCountableTopology TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_firstCountableTopology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact532 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_separableSpace
+theorem fact533 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact533 : ¬(SecondCountableTopology TopologyByExample.DoubledBridgePoint) := by
+theorem fact534 : ¬(SecondCountableTopology TopologyByExample.DoubledBridgePoint) := by
   have h660 : (SecondCountableTopology TopologyByExample.DoubledBridgePoint) → (FirstCountableTopology TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     let : SecondCountableTopology TopologyByExample.DoubledBridgePoint := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.DoubledBridgePoint)
-  have h659 : ¬(SecondCountableTopology TopologyByExample.DoubledBridgePoint) := propLogic4 (FirstCountableTopology TopologyByExample.DoubledBridgePoint) (SecondCountableTopology TopologyByExample.DoubledBridgePoint) fact531 h660
+  have h659 : ¬(SecondCountableTopology TopologyByExample.DoubledBridgePoint) := propLogic4 (FirstCountableTopology TopologyByExample.DoubledBridgePoint) (SecondCountableTopology TopologyByExample.DoubledBridgePoint) fact532 h660
   exact h659
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact534 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint) := by
+theorem fact535 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint) := by
   have h662 : (TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint) → (T2Space TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.DoubledBridgePoint)
-  have h661 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint) (T2Space TopologyByExample.DoubledBridgePoint) fact518 h662
+  have h661 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint) (T2Space TopologyByExample.DoubledBridgePoint) fact519 h662
   exact h661
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact535 : ¬(BaireSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_baireSpace
+theorem fact536 : ¬(BaireSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact536 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint) := by
+theorem fact537 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint) := by
   have h664 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint) → (BaireSpace TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.DoubledBridgePoint)
-  have h663 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint) := propLogic4 (BaireSpace TopologyByExample.DoubledBridgePoint) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint) fact535 h664
+  have h663 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint) := propLogic4 (BaireSpace TopologyByExample.DoubledBridgePoint) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint) fact536 h664
   exact h663
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact537 : ¬(LindelofSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.MediumCluster3MainClosures.doubledBridgePoint_not_lindelofSpace
+theorem fact538 : ¬(LindelofSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.MediumCluster3MainClosures.doubledBridgePoint_not_lindelofSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact538 : ParacompactSpace TopologyByExample.DoubledBridgePoint := inferInstance
+theorem fact539 : ParacompactSpace TopologyByExample.DoubledBridgePoint := inferInstance
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact539 : TopologyByExample.HasCountableDispersionSet TopologyByExample.DoubledBridgePoint := TopologyByExample.MediumCluster3MainClosures.doubledBridgePoint_hasCountableDispersionSet
+theorem fact540 : TopologyByExample.HasCountableDispersionSet TopologyByExample.DoubledBridgePoint := TopologyByExample.MediumCluster3MainClosures.doubledBridgePoint_hasCountableDispersionSet
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact540 : ¬(SigmaCompactSpace TopologyByExample.DoubledBridgePoint) := by
+theorem fact541 : ¬(SigmaCompactSpace TopologyByExample.DoubledBridgePoint) := by
   have h666 : (SigmaCompactSpace TopologyByExample.DoubledBridgePoint) → (LindelofSpace TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     let : SigmaCompactSpace TopologyByExample.DoubledBridgePoint := h1
     exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.DoubledBridgePoint)
-  have h665 : ¬(SigmaCompactSpace TopologyByExample.DoubledBridgePoint) := propLogic4 (LindelofSpace TopologyByExample.DoubledBridgePoint) (SigmaCompactSpace TopologyByExample.DoubledBridgePoint) fact537 h666
+  have h665 : ¬(SigmaCompactSpace TopologyByExample.DoubledBridgePoint) := propLogic4 (LindelofSpace TopologyByExample.DoubledBridgePoint) (SigmaCompactSpace TopologyByExample.DoubledBridgePoint) fact538 h666
   exact h665
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact541 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_stronglyConnectedSpace
+theorem fact542 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_stronglyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact542 : ¬(LocallyConnectedSpace TopologyByExample.DoubledBridgePoint) := by
+theorem fact543 : ¬(LocallyConnectedSpace TopologyByExample.DoubledBridgePoint) := by
   have h668 : (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) → (LocallyConnectedSpace TopologyByExample.DoubledBridgePoint) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
@@ -8695,30 +8949,30 @@ theorem fact542 : ¬(LocallyConnectedSpace TopologyByExample.DoubledBridgePoint)
     let : TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint := h1
     let : LocallyConnectedSpace TopologyByExample.DoubledBridgePoint := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint)
-  have h667 : ¬(LocallyConnectedSpace TopologyByExample.DoubledBridgePoint) := propLogic33 (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) (LocallyConnectedSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint) fact522 fact541 h668
+  have h667 : ¬(LocallyConnectedSpace TopologyByExample.DoubledBridgePoint) := propLogic33 (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint) (LocallyConnectedSpace TopologyByExample.DoubledBridgePoint) (TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint) fact523 fact542 h668
   exact h667
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact543 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_homogeneousSpace
+theorem fact544 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.DoubledBridgePoint) := TopologyByExample.DoubledBridgePoint.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact544 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DoubledBridgePoint := by
+theorem fact545 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DoubledBridgePoint := by
   have h670 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.DoubledBridgePoint)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DoubledBridgePoint)
-  have h669 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DoubledBridgePoint := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DoubledBridgePoint) (TopologicalSpace.SeparableSpace TopologyByExample.DoubledBridgePoint) fact532 h670
+  have h669 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DoubledBridgePoint := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DoubledBridgePoint) (TopologicalSpace.SeparableSpace TopologyByExample.DoubledBridgePoint) fact533 h670
   exact h669
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition545 : Nonempty TopologyByExample.DoubledBridgePoint := by
+theorem condition546 : Nonempty TopologyByExample.DoubledBridgePoint := by
   have h673 : Nonempty TopologyByExample.DoubledBridgePoint := inferInstance
   exact h673
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact546 : ¬(Subsingleton TopologyByExample.DoubledBridgePoint) := by
-  have h674 : Nonempty TopologyByExample.DoubledBridgePoint := condition545
+theorem fact547 : ¬(Subsingleton TopologyByExample.DoubledBridgePoint) := by
+  have h674 : Nonempty TopologyByExample.DoubledBridgePoint := condition546
   have h675 : (Subsingleton TopologyByExample.DoubledBridgePoint) → (TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) := by
     clear * - h674
     let X : Type _ := TopologyByExample.DoubledBridgePoint
@@ -8726,59 +8980,59 @@ theorem fact546 : ¬(Subsingleton TopologyByExample.DoubledBridgePoint) := by
     intro h1
     let : Subsingleton TopologyByExample.DoubledBridgePoint := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint)
-  have h672 : ¬(Subsingleton TopologyByExample.DoubledBridgePoint) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) (Subsingleton TopologyByExample.DoubledBridgePoint) fact523 h675
+  have h672 : ¬(Subsingleton TopologyByExample.DoubledBridgePoint) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) (Subsingleton TopologyByExample.DoubledBridgePoint) fact524 h675
   exact h672
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact547 : Nontrivial TopologyByExample.DoubledBridgePoint := by
+theorem fact548 : Nontrivial TopologyByExample.DoubledBridgePoint := by
   have h676 : (¬(Subsingleton TopologyByExample.DoubledBridgePoint)) → (Nontrivial TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.DoubledBridgePoint)
-  have h671 : Nontrivial TopologyByExample.DoubledBridgePoint := propLogic9 (Nontrivial TopologyByExample.DoubledBridgePoint) (Subsingleton TopologyByExample.DoubledBridgePoint) fact546 h676
+  have h671 : Nontrivial TopologyByExample.DoubledBridgePoint := propLogic9 (Nontrivial TopologyByExample.DoubledBridgePoint) (Subsingleton TopologyByExample.DoubledBridgePoint) fact547 h676
   exact h671
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact548 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint := by
+theorem fact549 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint := by
   have h678 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) := by
     clear * -
     let X : Type _ := TopologyByExample.DoubledBridgePoint
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint)
-  have h677 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) (TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) fact523 h678
+  have h677 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) (TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) fact524 h678
   exact h677
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact549 : T2Space TopologyByExample.BridgeProfiles.Plank := TopologyByExample.BridgeProfiles.Plank.t2Space
+theorem fact550 : T2Space TopologyByExample.BridgeProfiles.Plank := TopologyByExample.BridgeProfiles.Plank.t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact550 : T1Space TopologyByExample.BridgeProfiles.Plank := by
+theorem fact551 : T1Space TopologyByExample.BridgeProfiles.Plank := by
   have h681 : (T2Space TopologyByExample.BridgeProfiles.Plank) → (T1Space TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     let : T2Space TopologyByExample.BridgeProfiles.Plank := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.BridgeProfiles.Plank)
-  have h680 : T1Space TopologyByExample.BridgeProfiles.Plank := propLogic5 (T1Space TopologyByExample.BridgeProfiles.Plank) (T2Space TopologyByExample.BridgeProfiles.Plank) fact549 h681
+  have h680 : T1Space TopologyByExample.BridgeProfiles.Plank := propLogic5 (T1Space TopologyByExample.BridgeProfiles.Plank) (T2Space TopologyByExample.BridgeProfiles.Plank) fact550 h681
   exact h680
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact551 : NormalSpace TopologyByExample.BridgeProfiles.Plank := TopologyByExample.BridgeProfiles.Plank.normalSpace
+theorem fact552 : NormalSpace TopologyByExample.BridgeProfiles.Plank := TopologyByExample.BridgeProfiles.Plank.normalSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact552 : TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.Plank := by
+theorem fact553 : TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.Plank := by
   have h683 : (NormalSpace TopologyByExample.BridgeProfiles.Plank) → (TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     let : NormalSpace TopologyByExample.BridgeProfiles.Plank := h1
     exact («conditional_rule.normal-implies-pseudonormal» (X := X) : TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.Plank)
-  have h682 : TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.Plank := propLogic1 (NormalSpace TopologyByExample.BridgeProfiles.Plank) (TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.Plank) fact551 h683
+  have h682 : TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.Plank := propLogic1 (NormalSpace TopologyByExample.BridgeProfiles.Plank) (TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.Plank) fact552 h683
   exact h682
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact553 : RegularSpace TopologyByExample.BridgeProfiles.Plank := by
+theorem fact554 : RegularSpace TopologyByExample.BridgeProfiles.Plank := by
   have h684 : (T1Space TopologyByExample.BridgeProfiles.Plank) → (TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.Plank) → (RegularSpace TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
@@ -8786,14 +9040,14 @@ theorem fact553 : RegularSpace TopologyByExample.BridgeProfiles.Plank := by
     let : T1Space TopologyByExample.BridgeProfiles.Plank := h1
     let : TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.Plank := h2
     exact («conditional_rule.t1-pseudonormal-implies-regular» (X := X) : RegularSpace TopologyByExample.BridgeProfiles.Plank)
-  have h679 : RegularSpace TopologyByExample.BridgeProfiles.Plank := propLogic34 (TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.Plank) (RegularSpace TopologyByExample.BridgeProfiles.Plank) (T1Space TopologyByExample.BridgeProfiles.Plank) fact550 fact552 h684
+  have h679 : RegularSpace TopologyByExample.BridgeProfiles.Plank := propLogic34 (TopologyByExample.PseudonormalSpace TopologyByExample.BridgeProfiles.Plank) (RegularSpace TopologyByExample.BridgeProfiles.Plank) (T1Space TopologyByExample.BridgeProfiles.Plank) fact551 fact553 h684
   exact h679
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact554 : ParacompactSpace TopologyByExample.BridgeProfiles.Plank := TopologyByExample.BridgeProfiles.Plank.paracompactSpace
+theorem fact555 : ParacompactSpace TopologyByExample.BridgeProfiles.Plank := TopologyByExample.BridgeProfiles.Plank.paracompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact555 : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Plank := by
+theorem fact556 : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Plank := by
   have h687 : (ParacompactSpace TopologyByExample.BridgeProfiles.Plank) → (T2Space TopologyByExample.BridgeProfiles.Plank) → (TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
@@ -8801,123 +9055,123 @@ theorem fact555 : TopologyByExample.DieudonneCompleteSpace TopologyByExample.Bri
     let : ParacompactSpace TopologyByExample.BridgeProfiles.Plank := h1
     let : T2Space TopologyByExample.BridgeProfiles.Plank := h2
     exact («conditional_rule.paracompact-t2-implies-dieudonne-complete» (X := X) : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Plank)
-  have h686 : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Plank := propLogic35 (TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Plank) (ParacompactSpace TopologyByExample.BridgeProfiles.Plank) (T2Space TopologyByExample.BridgeProfiles.Plank) fact554 fact549 h687
+  have h686 : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Plank := propLogic35 (TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Plank) (ParacompactSpace TopologyByExample.BridgeProfiles.Plank) (T2Space TopologyByExample.BridgeProfiles.Plank) fact555 fact550 h687
   exact h686
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact556 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Plank := by
+theorem fact557 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Plank := by
   have h688 : (TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Plank) → (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     let : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Plank := h1
     exact («conditional_rule.dieudonne-complete-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Plank)
-  have h685 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Plank := propLogic5 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Plank) (TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Plank) fact555 h688
+  have h685 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Plank := propLogic5 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Plank) (TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Plank) fact556 h688
   exact h685
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact557 : ¬(CompletelyNormalSpace TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_completelyNormalSpace
+theorem fact558 : ¬(CompletelyNormalSpace TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_completelyNormalSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact558 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Plank) := by
+theorem fact559 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Plank) := by
   have h690 : (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Plank) → (CompletelyNormalSpace TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Plank := h1
     exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.BridgeProfiles.Plank)
-  have h689 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Plank) := propLogic4 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.Plank) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Plank) fact557 h690
+  have h689 : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Plank) := propLogic4 (CompletelyNormalSpace TopologyByExample.BridgeProfiles.Plank) (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Plank) fact558 h690
   exact h689
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact559 : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_firstCountableTopology
+theorem fact560 : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_firstCountableTopology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact560 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_separableSpace
+theorem fact561 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact561 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Plank) := by
+theorem fact562 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Plank) := by
   have h692 : (SecondCountableTopology TopologyByExample.BridgeProfiles.Plank) → (FirstCountableTopology TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     let : SecondCountableTopology TopologyByExample.BridgeProfiles.Plank := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.BridgeProfiles.Plank)
-  have h691 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Plank) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.Plank) (SecondCountableTopology TopologyByExample.BridgeProfiles.Plank) fact559 h692
+  have h691 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Plank) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.Plank) (SecondCountableTopology TopologyByExample.BridgeProfiles.Plank) fact560 h692
   exact h691
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact562 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Plank) := by
+theorem fact563 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Plank) := by
   have h694 : (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Plank) → (FirstCountableTopology TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Plank := h1
     exact («conditional_rule.metrizable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.BridgeProfiles.Plank)
-  have h693 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Plank) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.Plank) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Plank) fact559 h694
+  have h693 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Plank) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.Plank) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Plank) fact560 h694
   exact h693
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact563 : ¬(BaireSpace TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_baireSpace
+theorem fact564 : ¬(BaireSpace TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact564 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Plank) := by
+theorem fact565 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Plank) := by
   have h696 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Plank) → (BaireSpace TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Plank := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.BridgeProfiles.Plank)
-  have h695 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Plank) := propLogic4 (BaireSpace TopologyByExample.BridgeProfiles.Plank) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Plank) fact563 h696
+  have h695 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Plank) := propLogic4 (BaireSpace TopologyByExample.BridgeProfiles.Plank) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Plank) fact564 h696
   exact h695
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact565 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_lindelofSpace
+theorem fact566 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_lindelofSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact566 : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Plank := TopologyByExample.BiconnectedBridgeTree.countable_dispersion
+theorem fact567 : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Plank := TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact567 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank) := by
+theorem fact568 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank) := by
   have h699 : (SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank) → (LindelofSpace TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     let : SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank := h1
     exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.BridgeProfiles.Plank)
-  have h698 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank) := propLogic4 (LindelofSpace TopologyByExample.BridgeProfiles.Plank) (SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank) fact565 h699
+  have h698 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank) := propLogic4 (LindelofSpace TopologyByExample.BridgeProfiles.Plank) (SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank) fact566 h699
   exact h698
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact568 : ¬(CompactSpace TopologyByExample.BridgeProfiles.Plank) := by
+theorem fact569 : ¬(CompactSpace TopologyByExample.BridgeProfiles.Plank) := by
   have h700 : (CompactSpace TopologyByExample.BridgeProfiles.Plank) → (SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     let : CompactSpace TopologyByExample.BridgeProfiles.Plank := h1
     exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank)
-  have h697 : ¬(CompactSpace TopologyByExample.BridgeProfiles.Plank) := propLogic0 (CompactSpace TopologyByExample.BridgeProfiles.Plank) (SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank) fact567 h700
+  have h697 : ¬(CompactSpace TopologyByExample.BridgeProfiles.Plank) := propLogic0 (CompactSpace TopologyByExample.BridgeProfiles.Plank) (SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank) fact568 h700
   exact h697
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact569 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Plank := TopologyByExample.BridgeProfiles.Plank.biconnectedSpace
+theorem fact570 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Plank := TopologyByExample.BridgeProfiles.Plank.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact570 : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.Plank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.BiconnectedBridgeTree.not_ccc
+theorem fact571 : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.Plank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.BiconnectedBridgeTree.not_ccc
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact571 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank) := by
+theorem fact572 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank) := by
   have h703 : (PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank) → (∀ S : Set (Set TopologyByExample.BridgeProfiles.Plank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     let : PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank := h1
     exact («conditional_rule.hyperconnected-implies-countable-chain-condition» (X := X) : ∀ S : Set (Set TopologyByExample.BridgeProfiles.Plank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
-  have h702 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank) := propLogic4 (∀ S : Set (Set TopologyByExample.BridgeProfiles.Plank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank) fact570 h703
+  have h702 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank) := propLogic4 (∀ S : Set (Set TopologyByExample.BridgeProfiles.Plank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank) fact571 h703
   exact h702
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact572 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Plank) := by
+theorem fact573 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Plank) := by
   have h704 : (T1Space TopologyByExample.BridgeProfiles.Plank) → (LocallyConnectedSpace TopologyByExample.BridgeProfiles.Plank) → (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Plank) → (PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
@@ -8926,33 +9180,33 @@ theorem fact572 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Plan
     let : LocallyConnectedSpace TopologyByExample.BridgeProfiles.Plank := h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Plank := h3
     exact («conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := X) : PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank)
-  have h701 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Plank) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Plank) (PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.Plank) (T1Space TopologyByExample.BridgeProfiles.Plank) fact550 fact569 fact571 h704
+  have h701 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Plank) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Plank) (PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.Plank) (T1Space TopologyByExample.BridgeProfiles.Plank) fact551 fact570 fact572 h704
   exact h701
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact573 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_homogeneousSpace
+theorem fact574 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact574 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Plank := by
+theorem fact575 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Plank := by
   have h706 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Plank)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Plank)
-  have h705 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Plank := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Plank) (TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Plank) fact560 h706
+  have h705 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Plank := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Plank) (TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Plank) fact561 h706
   exact h705
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact575 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_hasDispersionPoint
+theorem fact576 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) := TopologyByExample.BridgeProfiles.Plank.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition576 : Nonempty TopologyByExample.BridgeProfiles.Plank := by
+theorem condition577 : Nonempty TopologyByExample.BridgeProfiles.Plank := by
   have h709 : Nonempty TopologyByExample.BridgeProfiles.Plank := inferInstance
   exact h709
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact577 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Plank) := by
-  have h710 : Nonempty TopologyByExample.BridgeProfiles.Plank := condition576
+theorem fact578 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Plank) := by
+  have h710 : Nonempty TopologyByExample.BridgeProfiles.Plank := condition577
   have h711 : (Subsingleton TopologyByExample.BridgeProfiles.Plank) → (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) := by
     clear * - h710
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
@@ -8960,37 +9214,37 @@ theorem fact577 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Plank) := by
     intro h1
     let : Subsingleton TopologyByExample.BridgeProfiles.Plank := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank)
-  have h708 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Plank) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) (Subsingleton TopologyByExample.BridgeProfiles.Plank) fact575 h711
+  have h708 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Plank) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) (Subsingleton TopologyByExample.BridgeProfiles.Plank) fact576 h711
   exact h708
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact578 : Nontrivial TopologyByExample.BridgeProfiles.Plank := by
+theorem fact579 : Nontrivial TopologyByExample.BridgeProfiles.Plank := by
   have h712 : (¬(Subsingleton TopologyByExample.BridgeProfiles.Plank)) → (Nontrivial TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.BridgeProfiles.Plank)
-  have h707 : Nontrivial TopologyByExample.BridgeProfiles.Plank := propLogic9 (Nontrivial TopologyByExample.BridgeProfiles.Plank) (Subsingleton TopologyByExample.BridgeProfiles.Plank) fact577 h712
+  have h707 : Nontrivial TopologyByExample.BridgeProfiles.Plank := propLogic9 (Nontrivial TopologyByExample.BridgeProfiles.Plank) (Subsingleton TopologyByExample.BridgeProfiles.Plank) fact578 h712
   exact h707
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact579 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank := by
+theorem fact580 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank := by
   have h714 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Plank
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank)
-  have h713 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) fact575 h714
+  have h713 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) fact576 h714
   exact h713
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact580 : T2Space TopologyByExample.BridgeProfiles.Point := TopologyByExample.BridgeProfiles.Point.t2Space
+theorem fact581 : T2Space TopologyByExample.BridgeProfiles.Point := TopologyByExample.BridgeProfiles.Point.t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact581 : ParacompactSpace TopologyByExample.BridgeProfiles.Point := TopologyByExample.BridgeProfiles.Point.paracompactSpace
+theorem fact582 : ParacompactSpace TopologyByExample.BridgeProfiles.Point := TopologyByExample.BridgeProfiles.Point.paracompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact582 : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point := by
+theorem fact583 : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point := by
   have h718 : (ParacompactSpace TopologyByExample.BridgeProfiles.Point) → (T2Space TopologyByExample.BridgeProfiles.Point) → (TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
@@ -8998,33 +9252,33 @@ theorem fact582 : TopologyByExample.DieudonneCompleteSpace TopologyByExample.Bri
     let : ParacompactSpace TopologyByExample.BridgeProfiles.Point := h1
     let : T2Space TopologyByExample.BridgeProfiles.Point := h2
     exact («conditional_rule.paracompact-t2-implies-dieudonne-complete» (X := X) : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point)
-  have h717 : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point := propLogic35 (TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point) (ParacompactSpace TopologyByExample.BridgeProfiles.Point) (T2Space TopologyByExample.BridgeProfiles.Point) fact581 fact580 h718
+  have h717 : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point := propLogic35 (TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point) (ParacompactSpace TopologyByExample.BridgeProfiles.Point) (T2Space TopologyByExample.BridgeProfiles.Point) fact582 fact581 h718
   exact h717
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact583 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point := by
+theorem fact584 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point := by
   have h719 : (TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point) → (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
     intro h1
     let : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point := h1
     exact («conditional_rule.dieudonne-complete-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point)
-  have h716 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point := propLogic5 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point) (TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point) fact582 h719
+  have h716 : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point := propLogic5 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point) (TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point) fact583 h719
   exact h716
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact584 : RegularSpace TopologyByExample.BridgeProfiles.Point := by
+theorem fact585 : RegularSpace TopologyByExample.BridgeProfiles.Point := by
   have h720 : (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point) → (RegularSpace TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
     intro h1
     let : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point := h1
     exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.BridgeProfiles.Point)
-  have h715 : RegularSpace TopologyByExample.BridgeProfiles.Point := propLogic1 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point) (RegularSpace TopologyByExample.BridgeProfiles.Point) fact583 h720
+  have h715 : RegularSpace TopologyByExample.BridgeProfiles.Point := propLogic1 (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point) (RegularSpace TopologyByExample.BridgeProfiles.Point) fact584 h720
   exact h715
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact585 : NormalSpace TopologyByExample.BridgeProfiles.Point := by
+theorem fact586 : NormalSpace TopologyByExample.BridgeProfiles.Point := by
   have h722 : (ParacompactSpace TopologyByExample.BridgeProfiles.Point) → (T2Space TopologyByExample.BridgeProfiles.Point) → (NormalSpace TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
@@ -9032,104 +9286,104 @@ theorem fact585 : NormalSpace TopologyByExample.BridgeProfiles.Point := by
     let : ParacompactSpace TopologyByExample.BridgeProfiles.Point := h1
     let : T2Space TopologyByExample.BridgeProfiles.Point := h2
     exact («conditional_rule.paracompact-t2-implies-normal» (X := X) : NormalSpace TopologyByExample.BridgeProfiles.Point)
-  have h721 : NormalSpace TopologyByExample.BridgeProfiles.Point := propLogic35 (NormalSpace TopologyByExample.BridgeProfiles.Point) (ParacompactSpace TopologyByExample.BridgeProfiles.Point) (T2Space TopologyByExample.BridgeProfiles.Point) fact581 fact580 h722
+  have h721 : NormalSpace TopologyByExample.BridgeProfiles.Point := propLogic35 (NormalSpace TopologyByExample.BridgeProfiles.Point) (ParacompactSpace TopologyByExample.BridgeProfiles.Point) (T2Space TopologyByExample.BridgeProfiles.Point) fact582 fact581 h722
   exact h721
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact586 : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Point := TopologyByExample.BridgeProfiles.Point.perfectlyNormalSpace
+theorem fact587 : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Point := TopologyByExample.BridgeProfiles.Point.perfectlyNormalSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact587 : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_firstCountableTopology
+theorem fact588 : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_firstCountableTopology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact588 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_separableSpace
+theorem fact589 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact589 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Point) := by
+theorem fact590 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Point) := by
   have h724 : (SecondCountableTopology TopologyByExample.BridgeProfiles.Point) → (FirstCountableTopology TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
     intro h1
     let : SecondCountableTopology TopologyByExample.BridgeProfiles.Point := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.BridgeProfiles.Point)
-  have h723 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Point) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.Point) (SecondCountableTopology TopologyByExample.BridgeProfiles.Point) fact587 h724
+  have h723 : ¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Point) := propLogic4 (FirstCountableTopology TopologyByExample.BridgeProfiles.Point) (SecondCountableTopology TopologyByExample.BridgeProfiles.Point) fact588 h724
   exact h723
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact590 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_metrizableSpace
+theorem fact591 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_metrizableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact591 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Point) := by
+theorem fact592 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Point) := by
   have h726 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Point) → (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Point := h1
     exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Point)
-  have h725 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Point) := propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Point) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Point) fact590 h726
+  have h725 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Point) := propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Point) (TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Point) fact591 h726
   exact h725
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact592 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_lindelofSpace
+theorem fact593 : ¬(LindelofSpace TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_lindelofSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact593 : ¬(BaireSpace TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_baireSpace
+theorem fact594 : ¬(BaireSpace TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact594 : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Point := TopologyByExample.BiconnectedBridgeTree.countable_dispersion
+theorem fact595 : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Point := TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact595 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Point) := by
+theorem fact596 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Point) := by
   have h729 : (SigmaCompactSpace TopologyByExample.BridgeProfiles.Point) → (LindelofSpace TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
     intro h1
     let : SigmaCompactSpace TopologyByExample.BridgeProfiles.Point := h1
     exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.BridgeProfiles.Point)
-  have h728 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Point) := propLogic4 (LindelofSpace TopologyByExample.BridgeProfiles.Point) (SigmaCompactSpace TopologyByExample.BridgeProfiles.Point) fact592 h729
+  have h728 : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Point) := propLogic4 (LindelofSpace TopologyByExample.BridgeProfiles.Point) (SigmaCompactSpace TopologyByExample.BridgeProfiles.Point) fact593 h729
   exact h728
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact596 : ¬(CompactSpace TopologyByExample.BridgeProfiles.Point) := by
+theorem fact597 : ¬(CompactSpace TopologyByExample.BridgeProfiles.Point) := by
   have h730 : (CompactSpace TopologyByExample.BridgeProfiles.Point) → (SigmaCompactSpace TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
     intro h1
     let : CompactSpace TopologyByExample.BridgeProfiles.Point := h1
     exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.BridgeProfiles.Point)
-  have h727 : ¬(CompactSpace TopologyByExample.BridgeProfiles.Point) := propLogic0 (CompactSpace TopologyByExample.BridgeProfiles.Point) (SigmaCompactSpace TopologyByExample.BridgeProfiles.Point) fact595 h730
+  have h727 : ¬(CompactSpace TopologyByExample.BridgeProfiles.Point) := propLogic0 (CompactSpace TopologyByExample.BridgeProfiles.Point) (SigmaCompactSpace TopologyByExample.BridgeProfiles.Point) fact596 h730
   exact h727
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact597 : T1Space TopologyByExample.BridgeProfiles.Point := by
+theorem fact598 : T1Space TopologyByExample.BridgeProfiles.Point := by
   have h733 : (T2Space TopologyByExample.BridgeProfiles.Point) → (T1Space TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
     intro h1
     let : T2Space TopologyByExample.BridgeProfiles.Point := h1
     exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.BridgeProfiles.Point)
-  have h732 : T1Space TopologyByExample.BridgeProfiles.Point := propLogic5 (T1Space TopologyByExample.BridgeProfiles.Point) (T2Space TopologyByExample.BridgeProfiles.Point) fact580 h733
+  have h732 : T1Space TopologyByExample.BridgeProfiles.Point := propLogic5 (T1Space TopologyByExample.BridgeProfiles.Point) (T2Space TopologyByExample.BridgeProfiles.Point) fact581 h733
   exact h732
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact598 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Point := TopologyByExample.BridgeProfiles.Point.biconnectedSpace
+theorem fact599 : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Point := TopologyByExample.BridgeProfiles.Point.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact599 : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.Point), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.BiconnectedBridgeTree.not_ccc
+theorem fact600 : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.Point), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.BiconnectedBridgeTree.not_ccc
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact600 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.Point) := by
+theorem fact601 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.Point) := by
   have h735 : (PreirreducibleSpace TopologyByExample.BridgeProfiles.Point) → (∀ S : Set (Set TopologyByExample.BridgeProfiles.Point), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
     intro h1
     let : PreirreducibleSpace TopologyByExample.BridgeProfiles.Point := h1
     exact («conditional_rule.hyperconnected-implies-countable-chain-condition» (X := X) : ∀ S : Set (Set TopologyByExample.BridgeProfiles.Point), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
-  have h734 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.Point) := propLogic4 (∀ S : Set (Set TopologyByExample.BridgeProfiles.Point), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (PreirreducibleSpace TopologyByExample.BridgeProfiles.Point) fact599 h735
+  have h734 : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.Point) := propLogic4 (∀ S : Set (Set TopologyByExample.BridgeProfiles.Point), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (PreirreducibleSpace TopologyByExample.BridgeProfiles.Point) fact600 h735
   exact h734
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact601 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Point) := by
+theorem fact602 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Point) := by
   have h736 : (T1Space TopologyByExample.BridgeProfiles.Point) → (LocallyConnectedSpace TopologyByExample.BridgeProfiles.Point) → (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Point) → (PreirreducibleSpace TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
@@ -9138,33 +9392,33 @@ theorem fact601 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Poin
     let : LocallyConnectedSpace TopologyByExample.BridgeProfiles.Point := h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Point := h3
     exact («conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := X) : PreirreducibleSpace TopologyByExample.BridgeProfiles.Point)
-  have h731 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Point) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Point) (PreirreducibleSpace TopologyByExample.BridgeProfiles.Point) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.Point) (T1Space TopologyByExample.BridgeProfiles.Point) fact597 fact598 fact600 h736
+  have h731 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Point) := propLogic14 (TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Point) (PreirreducibleSpace TopologyByExample.BridgeProfiles.Point) (LocallyConnectedSpace TopologyByExample.BridgeProfiles.Point) (T1Space TopologyByExample.BridgeProfiles.Point) fact598 fact599 fact601 h736
   exact h731
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact602 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_homogeneousSpace
+theorem fact603 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact603 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Point := by
+theorem fact604 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Point := by
   have h738 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Point)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Point)
-  have h737 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Point := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Point) (TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Point) fact588 h738
+  have h737 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Point := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Point) (TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Point) fact589 h738
   exact h737
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact604 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_hasDispersionPoint
+theorem fact605 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) := TopologyByExample.BridgeProfiles.Point.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition605 : Nonempty TopologyByExample.BridgeProfiles.Point := by
+theorem condition606 : Nonempty TopologyByExample.BridgeProfiles.Point := by
   have h741 : Nonempty TopologyByExample.BridgeProfiles.Point := inferInstance
   exact h741
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact606 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Point) := by
-  have h742 : Nonempty TopologyByExample.BridgeProfiles.Point := condition605
+theorem fact607 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Point) := by
+  have h742 : Nonempty TopologyByExample.BridgeProfiles.Point := condition606
   have h743 : (Subsingleton TopologyByExample.BridgeProfiles.Point) → (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) := by
     clear * - h742
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
@@ -9172,59 +9426,59 @@ theorem fact606 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Point) := by
     intro h1
     let : Subsingleton TopologyByExample.BridgeProfiles.Point := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point)
-  have h740 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Point) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) (Subsingleton TopologyByExample.BridgeProfiles.Point) fact604 h743
+  have h740 : ¬(Subsingleton TopologyByExample.BridgeProfiles.Point) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) (Subsingleton TopologyByExample.BridgeProfiles.Point) fact605 h743
   exact h740
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact607 : Nontrivial TopologyByExample.BridgeProfiles.Point := by
+theorem fact608 : Nontrivial TopologyByExample.BridgeProfiles.Point := by
   have h744 : (¬(Subsingleton TopologyByExample.BridgeProfiles.Point)) → (Nontrivial TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.BridgeProfiles.Point)
-  have h739 : Nontrivial TopologyByExample.BridgeProfiles.Point := propLogic9 (Nontrivial TopologyByExample.BridgeProfiles.Point) (Subsingleton TopologyByExample.BridgeProfiles.Point) fact606 h744
+  have h739 : Nontrivial TopologyByExample.BridgeProfiles.Point := propLogic9 (Nontrivial TopologyByExample.BridgeProfiles.Point) (Subsingleton TopologyByExample.BridgeProfiles.Point) fact607 h744
   exact h739
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact608 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point := by
+theorem fact609 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point := by
   have h746 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) := by
     clear * -
     let X : Type _ := TopologyByExample.BridgeProfiles.Point
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point)
-  have h745 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) fact604 h746
+  have h745 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) (TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) fact605 h746
   exact h745
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact609 : ¬(T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_t2Space
+theorem fact610 : ¬(T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact610 : T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.t1Space
+theorem fact611 : T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.t1Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact611 : T0Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
+theorem fact612 : T0Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
   have h749 : (T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (T0Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     let : T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h748 : T0Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic5 (T0Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact610 h749
+  have h748 : T0Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic5 (T0Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact611 h749
   exact h748
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact612 : ¬(T25Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+theorem fact613 : ¬(T25Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
   have h751 : (T25Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     let : T25Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h750 : ¬(T25Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic4 (T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T25Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact609 h751
+  have h750 : ¬(T25Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic4 (T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T25Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact610 h751
   exact h750
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact613 : ¬(RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+theorem fact614 : ¬(RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
   have h752 : (T0Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (T25Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
@@ -9232,28 +9486,28 @@ theorem fact613 : ¬(RegularSpace TopologyByExample.NonHomogeneousUniformUltrafi
     let : T0Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     let : RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h747 : ¬(RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic2 (RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T0Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T25Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact611 fact612 h752
+  have h747 : ¬(RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic2 (RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T0Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T25Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact612 fact613 h752
   exact h747
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact614 : ¬(CompletelyRegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+theorem fact615 : ¬(CompletelyRegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
   have h754 : (CompletelyRegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     let : CompletelyRegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h753 : ¬(CompletelyRegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic0 (CompletelyRegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact613 h754
+  have h753 : ¬(CompletelyRegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic0 (CompletelyRegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact614 h754
   exact h753
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact615 : TopologyByExample.BiconnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.biconnectedSpace
+theorem fact616 : TopologyByExample.BiconnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact616 : LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.locallyConnectedSpace
+theorem fact617 : LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.locallyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact617 : TopologyByExample.StronglyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
+theorem fact618 : TopologyByExample.StronglyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
   have h758 : (TopologyByExample.BiconnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
@@ -9261,35 +9515,35 @@ theorem fact617 : TopologyByExample.StronglyConnectedSpace TopologyByExample.Non
     let : TopologyByExample.BiconnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     let : LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h757 : TopologyByExample.StronglyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact615 fact616 h758
+  have h757 : TopologyByExample.StronglyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact616 fact617 h758
   exact h757
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact618 : TopologyByExample.PseudocompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
+theorem fact619 : TopologyByExample.PseudocompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
   have h759 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (TopologyByExample.PseudocompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.strongly-connected-implies-pseudocompact» (X := X) : TopologyByExample.PseudocompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h756 : TopologyByExample.PseudocompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic5 (TopologyByExample.PseudocompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact617 h759
+  have h756 : TopologyByExample.PseudocompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic5 (TopologyByExample.PseudocompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact618 h759
   exact h756
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact619 : ¬(∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := mt TopologyByExample.Cardinals.extent_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.nonHomogeneousUniform_extent))
+theorem fact620 : ¬(∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := mt TopologyByExample.Cardinals.extent_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.nonHomogeneousUniform_extent))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact620 : ¬(∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
+theorem fact621 : ¬(∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
   have h761 : (∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.limit-point-compact-implies-countable-extent» (X := X) (h1 := h1) : ∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))
-  have h760 : ¬(∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) := propLogic4 (∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) (∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) fact619 h761
+  have h760 : ¬(∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) := propLogic4 (∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) (∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) fact620 h761
   exact h760
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact621 : ¬(NormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+theorem fact622 : ¬(NormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
   have h762 : (NormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (TopologyByExample.PseudocompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
@@ -9297,14 +9551,14 @@ theorem fact621 : ¬(NormalSpace TopologyByExample.NonHomogeneousUniformUltrafil
     let : NormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     let : TopologyByExample.PseudocompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.normal-pseudocompact-implies-limit-point-compact» (X := X) : ∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s))
-  have h755 : ¬(NormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic22 (∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) (NormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologyByExample.PseudocompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact618 fact620 h762
+  have h755 : ¬(NormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic22 (∀ s : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) (NormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologyByExample.PseudocompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact619 fact621 h762
   exact h755
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact622 : ¬(∀ x : TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) := fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.nonHomogeneousUniform_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+theorem fact623 : ¬(∀ x : TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) := fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.nonHomogeneousUniform_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact623 : ¬(PerfectlyNormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+theorem fact624 : ¬(PerfectlyNormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
   have h764 : (PerfectlyNormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (∀ x : TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
@@ -9312,67 +9566,67 @@ theorem fact623 : ¬(PerfectlyNormalSpace TopologyByExample.NonHomogeneousUnifor
     let : PerfectlyNormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     let : T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.perfectly-normal-t1-implies-gdelta-points» (X := X) : ∀ x : TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne))
-  have h763 : ¬(PerfectlyNormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic22 (∀ x : TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) (PerfectlyNormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact610 fact622 h764
+  have h763 : ¬(PerfectlyNormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic22 (∀ x : TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) (PerfectlyNormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact611 fact623 h764
   exact h763
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact624 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_trans Cardinal.aleph0_lt_aleph_one (lt_of_lt_of_le (Cardinal.aleph_lt_aleph.mpr (show (1 : Ordinal) < 2 by norm_num)) TopologyByExample.Cardinals.Standard.aleph_two_le_uniformCharacter)) TopologyByExample.Cardinals.Standard.nonHomogeneousUniform_piCharacter))
+theorem fact625 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_trans Cardinal.aleph0_lt_aleph_one (lt_of_lt_of_le (Cardinal.aleph_lt_aleph.mpr (show (1 : Ordinal) < 2 by norm_num)) TopologyByExample.Cardinals.Standard.aleph_two_le_uniformCharacter)) TopologyByExample.Cardinals.Standard.nonHomogeneousUniform_piCharacter))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact625 : ¬(FirstCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+theorem fact626 : ¬(FirstCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
   have h766 : (FirstCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (TopologyByExample.CountablePiCharacter TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     let : FirstCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.first-countable-implies-countable-pi-character» (X := X) : TopologyByExample.CountablePiCharacter TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h765 : ¬(FirstCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (FirstCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact624 h766
+  have h765 : ¬(FirstCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (FirstCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact625 h766
   exact h765
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact626 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_separableSpace
+theorem fact627 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact627 : ¬(SecondCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+theorem fact628 : ¬(SecondCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
   have h768 : (SecondCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (TopologicalSpace.SeparableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     let : SecondCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.second-countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h767 : ¬(SecondCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic0 (SecondCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact626 h768
+  have h767 : ¬(SecondCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic0 (SecondCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact627 h768
   exact h767
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact628 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+theorem fact629 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
   have h770 : (TopologicalSpace.MetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h769 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact609 h770
+  have h769 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact610 h770
   exact h769
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact629 : ¬(BaireSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_baireSpace
+theorem fact630 : ¬(BaireSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact630 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+theorem fact631 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
   have h772 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (BaireSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h771 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic4 (BaireSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact629 h772
+  have h771 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic4 (BaireSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact630 h772
   exact h771
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact631 : ¬(LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_lindelofSpace
+theorem fact632 : ¬(LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_lindelofSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact632 : PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
+theorem fact633 : PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
   have h776 : (T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (TopologyByExample.BiconnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
@@ -9381,80 +9635,80 @@ theorem fact632 : PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUlt
     let : LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h3
     exact («conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := X) : PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h775 : PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic23 (TopologyByExample.BiconnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact610 fact616 fact615 h776
+  have h775 : PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic23 (TopologyByExample.BiconnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact611 fact617 fact616 h776
   exact h775
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact633 : ∀ S : Set (Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+theorem fact634 : ∀ S : Set (Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
   have h777 : (PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (∀ S : Set (Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     let : PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.hyperconnected-implies-countable-chain-condition» (X := X) : ∀ S : Set (Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
-  have h774 : ∀ S : Set (Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := propLogic5 (∀ S : Set (Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact632 h777
+  have h774 : ∀ S : Set (Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := propLogic5 (∀ S : Set (Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (PreirreducibleSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact633 h777
   exact h774
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact634 : ¬(ParacompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+theorem fact635 : ¬(ParacompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
   have h778 : (ParacompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (∀ S : Set (Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1 h2
     let : ParacompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.paracompact-countable-chain-condition-implies-lindelof» (X := X) (h2 := h2) : LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h773 : ¬(ParacompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic3 (∀ S : Set (Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (ParacompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact633 fact631 h778
+  have h773 : ¬(ParacompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic3 (∀ S : Set (Set TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (ParacompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact634 fact632 h778
   exact h773
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact635 : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
+theorem fact636 : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact636 : ¬(SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+theorem fact637 : ¬(SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
   have h781 : (SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     let : SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h780 : ¬(SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic4 (LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact631 h781
+  have h780 : ¬(SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic4 (LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact632 h781
   exact h780
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact637 : ¬(CompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+theorem fact638 : ¬(CompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
   have h782 : (CompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     let : CompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h779 : ¬(CompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic0 (CompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact636 h782
+  have h779 : ¬(CompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic0 (CompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact637 h782
   exact h779
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact638 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_homogeneousSpace
+theorem fact639 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact639 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
+theorem fact640 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
   have h784 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h783 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact626 h784
+  have h783 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact627 h784
   exact h783
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact640 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_hasDispersionPoint
+theorem fact641 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition641 : Nonempty TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
+theorem condition642 : Nonempty TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
   have h787 : Nonempty TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := inferInstance
   exact h787
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact642 : ¬(Subsingleton TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
-  have h788 : Nonempty TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := condition641
+theorem fact643 : ¬(Subsingleton TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
+  have h788 : Nonempty TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := condition642
   have h789 : (Subsingleton TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) → (TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * - h788
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
@@ -9462,59 +9716,59 @@ theorem fact642 : ¬(Subsingleton TopologyByExample.NonHomogeneousUniformUltrafi
     intro h1
     let : Subsingleton TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h786 : ¬(Subsingleton TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact640 h789
+  have h786 : ¬(Subsingleton TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact641 h789
   exact h786
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact643 : Nontrivial TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
+theorem fact644 : Nontrivial TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
   have h790 : (¬(Subsingleton TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) → (Nontrivial TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h785 : Nontrivial TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic9 (Nontrivial TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact642 h790
+  have h785 : Nontrivial TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic9 (Nontrivial TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact643 h790
   exact h785
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact644 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
+theorem fact645 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := by
   have h792 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)
-  have h791 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact640 h792
+  have h791 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) fact641 h792
   exact h791
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact645 : ¬(T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_t2Space
+theorem fact646 : ¬(T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact646 : T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne := TopologyByExample.LindelofUniformUltrafilterOmegaOne.t1Space
+theorem fact647 : T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne := TopologyByExample.LindelofUniformUltrafilterOmegaOne.t1Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact647 : T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
+theorem fact648 : T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
   have h795 : (T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
     intro h1
     let : T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h794 : T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic5 (T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact646 h795
+  have h794 : T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic5 (T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact647 h795
   exact h794
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact648 : ¬(T25Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact649 : ¬(T25Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h797 : (T25Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
     intro h1
     let : T25Space TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h796 : ¬(T25Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic4 (T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T25Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact645 h797
+  have h796 : ¬(T25Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic4 (T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T25Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact646 h797
   exact h796
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact649 : ¬(RegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact650 : ¬(RegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h798 : (T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (RegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (T25Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
@@ -9522,25 +9776,25 @@ theorem fact649 : ¬(RegularSpace TopologyByExample.LindelofUniformUltrafilterOm
     let : T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     let : RegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h793 : ¬(RegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic2 (RegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T25Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact647 fact648 h798
+  have h793 : ¬(RegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic2 (RegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T25Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact648 fact649 h798
   exact h793
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact650 : LindelofSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := TopologyByExample.LindelofUniformUltrafilterOmegaOne.lindelofSpace
+theorem fact651 : LindelofSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := TopologyByExample.LindelofUniformUltrafilterOmegaOne.lindelofSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact651 : ¬(TopologyByExample.RealcompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact652 : ¬(TopologyByExample.RealcompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h801 : (TopologyByExample.RealcompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
     intro h1
     let : TopologyByExample.RealcompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.realcompact-implies-hausdorff» (X := X) : T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h800 : ¬(TopologyByExample.RealcompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic0 (TopologyByExample.RealcompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact645 h801
+  have h800 : ¬(TopologyByExample.RealcompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic0 (TopologyByExample.RealcompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact646 h801
   exact h800
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact652 : ¬(CompletelyRegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact653 : ¬(CompletelyRegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h802 : (CompletelyRegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (LindelofSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (TopologyByExample.RealcompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
@@ -9549,17 +9803,17 @@ theorem fact652 : ¬(CompletelyRegularSpace TopologyByExample.LindelofUniformUlt
     let : T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne := h2
     let : LindelofSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h3
     exact («conditional_rule.completely-regular-t0-lindelof-implies-realcompact» (X := X) : TopologyByExample.RealcompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h799 : ¬(CompletelyRegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic20 (CompletelyRegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (LindelofSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.RealcompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact647 fact650 fact651 h802
+  have h799 : ¬(CompletelyRegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic20 (CompletelyRegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (LindelofSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.RealcompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T0Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact648 fact651 fact652 h802
   exact h799
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact653 : TopologyByExample.BiconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := TopologyByExample.LindelofUniformUltrafilterOmegaOne.biconnectedSpace
+theorem fact654 : TopologyByExample.BiconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := TopologyByExample.LindelofUniformUltrafilterOmegaOne.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact654 : LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := TopologyByExample.LindelofUniformUltrafilterOmegaOne.locallyConnectedSpace
+theorem fact655 : LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := TopologyByExample.LindelofUniformUltrafilterOmegaOne.locallyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact655 : TopologyByExample.StronglyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
+theorem fact656 : TopologyByExample.StronglyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
   have h805 : (TopologyByExample.BiconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
@@ -9567,17 +9821,17 @@ theorem fact655 : TopologyByExample.StronglyConnectedSpace TopologyByExample.Lin
     let : TopologyByExample.BiconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     let : LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h804 : TopologyByExample.StronglyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact653 fact654 h805
+  have h804 : TopologyByExample.StronglyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact654 fact655 h805
   exact h804
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition656 : Nonempty TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
+theorem condition657 : Nonempty TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
   have h808 : Nonempty TopologyByExample.LindelofUniformUltrafilterOmegaOne := inferInstance
   exact h808
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact657 : TopologyByExample.HasClosedPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
-  have h809 : Nonempty TopologyByExample.LindelofUniformUltrafilterOmegaOne := condition656
+theorem fact658 : TopologyByExample.HasClosedPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
+  have h809 : Nonempty TopologyByExample.LindelofUniformUltrafilterOmegaOne := condition657
   have h810 : (T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (TopologyByExample.HasClosedPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * - h809
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
@@ -9585,25 +9839,25 @@ theorem fact657 : TopologyByExample.HasClosedPoint TopologyByExample.LindelofUni
     intro h1
     let : T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.t1-nonempty-implies-has-closed-point» (X := X) : TopologyByExample.HasClosedPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h807 : TopologyByExample.HasClosedPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic5 (TopologyByExample.HasClosedPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact646 h810
+  have h807 : TopologyByExample.HasClosedPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic5 (TopologyByExample.HasClosedPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact647 h810
   exact h807
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact658 : ¬(SigmaCompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_sigmaCompactSpace
+theorem fact659 : ¬(SigmaCompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_sigmaCompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact659 : ¬(CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact660 : ¬(CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h812 : (CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (SigmaCompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
     intro h1
     let : CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h811 : ¬(CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic0 (CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact658 h812
+  have h811 : ¬(CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic0 (CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact659 h812
   exact h811
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact660 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact661 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h813 : (TopologyByExample.UltraconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (TopologyByExample.HasClosedPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
@@ -9611,11 +9865,11 @@ theorem fact660 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.Lin
     let : TopologyByExample.UltraconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     let : TopologyByExample.HasClosedPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.ultraconnected-has-closed-point-implies-compact» (X := X) : CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h806 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic17 (CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.HasClosedPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.UltraconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact657 fact659 h813
+  have h806 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic17 (CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.HasClosedPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.UltraconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact658 fact660 h813
   exact h806
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact661 : ¬(NormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact662 : ¬(NormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h814 : (NormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (TopologyByExample.UltraconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
@@ -9623,14 +9877,14 @@ theorem fact661 : ¬(NormalSpace TopologyByExample.LindelofUniformUltrafilterOme
     let : NormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h803 : ¬(NormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic11 (NormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.UltraconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact655 fact660 h814
+  have h803 : ¬(NormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic11 (NormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.UltraconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact656 fact661 h814
   exact h803
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact662 : ¬(∀ x : TopologyByExample.LindelofUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.LindelofUniformUltrafilterOmegaOne)) := fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.lindelofUniform_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+theorem fact663 : ¬(∀ x : TopologyByExample.LindelofUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.LindelofUniformUltrafilterOmegaOne)) := fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.lindelofUniform_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact663 : ¬(PerfectlyNormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact664 : ¬(PerfectlyNormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h816 : (PerfectlyNormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (∀ x : TopologyByExample.LindelofUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.LindelofUniformUltrafilterOmegaOne)) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
@@ -9638,64 +9892,64 @@ theorem fact663 : ¬(PerfectlyNormalSpace TopologyByExample.LindelofUniformUltra
     let : PerfectlyNormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     let : T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.perfectly-normal-t1-implies-gdelta-points» (X := X) : ∀ x : TopologyByExample.LindelofUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.LindelofUniformUltrafilterOmegaOne))
-  have h815 : ¬(PerfectlyNormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic22 (∀ x : TopologyByExample.LindelofUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.LindelofUniformUltrafilterOmegaOne)) (PerfectlyNormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact646 fact662 h816
+  have h815 : ¬(PerfectlyNormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic22 (∀ x : TopologyByExample.LindelofUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.LindelofUniformUltrafilterOmegaOne)) (PerfectlyNormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact647 fact663 h816
   exact h815
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact664 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.LindelofUniformUltrafilterOmegaOne) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_trans Cardinal.aleph0_lt_aleph_one (lt_of_lt_of_le (Cardinal.aleph_lt_aleph.mpr (show (1 : Ordinal) < 2 by norm_num)) TopologyByExample.Cardinals.Standard.aleph_two_le_uniformCharacter)) TopologyByExample.Cardinals.Standard.lindelofUniform_piCharacter))
+theorem fact665 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.LindelofUniformUltrafilterOmegaOne) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_trans Cardinal.aleph0_lt_aleph_one (lt_of_lt_of_le (Cardinal.aleph_lt_aleph.mpr (show (1 : Ordinal) < 2 by norm_num)) TopologyByExample.Cardinals.Standard.aleph_two_le_uniformCharacter)) TopologyByExample.Cardinals.Standard.lindelofUniform_piCharacter))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact665 : ¬(FirstCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact666 : ¬(FirstCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h818 : (FirstCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (TopologyByExample.CountablePiCharacter TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
     intro h1
     let : FirstCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.first-countable-implies-countable-pi-character» (X := X) : TopologyByExample.CountablePiCharacter TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h817 : ¬(FirstCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.LindelofUniformUltrafilterOmegaOne) (FirstCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact664 h818
+  have h817 : ¬(FirstCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.LindelofUniformUltrafilterOmegaOne) (FirstCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact665 h818
   exact h817
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact666 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_separableSpace
+theorem fact667 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact667 : ¬(SecondCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact668 : ¬(SecondCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h820 : (SecondCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (TopologicalSpace.SeparableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
     intro h1
     let : SecondCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.second-countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h819 : ¬(SecondCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic0 (SecondCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact666 h820
+  have h819 : ¬(SecondCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic0 (SecondCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact667 h820
   exact h819
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact668 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact669 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h822 : (TopologicalSpace.MetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h821 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact645 h822
+  have h821 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact646 h822
   exact h821
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact669 : ¬(BaireSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_baireSpace
+theorem fact670 : ¬(BaireSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact670 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact671 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h824 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (BaireSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h823 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic4 (BaireSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact669 h824
+  have h823 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic4 (BaireSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact670 h824
   exact h823
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact671 : PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
+theorem fact672 : PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
   have h827 : (T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (TopologyByExample.BiconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
@@ -9704,11 +9958,11 @@ theorem fact671 : PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilt
     let : LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h3
     exact («conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := X) : PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h826 : PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic23 (TopologyByExample.BiconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact646 fact654 fact653 h827
+  have h826 : PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic23 (TopologyByExample.BiconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact647 fact655 fact654 h827
   exact h826
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact672 : ¬(ParacompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+theorem fact673 : ¬(ParacompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
   have h828 : (ParacompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
@@ -9716,31 +9970,31 @@ theorem fact672 : ¬(ParacompactSpace TopologyByExample.LindelofUniformUltrafilt
     let : ParacompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     let : PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.paracompact-hyperconnected-implies-compact» (X := X) : CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h825 : ¬(ParacompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic17 (CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (ParacompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact671 fact659 h828
+  have h825 : ¬(ParacompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic17 (CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (PreirreducibleSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (ParacompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact672 fact660 h828
   exact h825
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact673 : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
+theorem fact674 : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact674 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_homogeneousSpace
+theorem fact675 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact675 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
+theorem fact676 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
   have h830 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h829 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact666 h830
+  have h829 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact667 h830
   exact h829
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact676 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_hasDispersionPoint
+theorem fact677 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) := TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact677 : ¬(Subsingleton TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
-  have h833 : Nonempty TopologyByExample.LindelofUniformUltrafilterOmegaOne := condition656
+theorem fact678 : ¬(Subsingleton TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
+  have h833 : Nonempty TopologyByExample.LindelofUniformUltrafilterOmegaOne := condition657
   have h834 : (Subsingleton TopologyByExample.LindelofUniformUltrafilterOmegaOne) → (TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * - h833
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
@@ -9748,59 +10002,59 @@ theorem fact677 : ¬(Subsingleton TopologyByExample.LindelofUniformUltrafilterOm
     intro h1
     let : Subsingleton TopologyByExample.LindelofUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h832 : ¬(Subsingleton TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact676 h834
+  have h832 : ¬(Subsingleton TopologyByExample.LindelofUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact677 h834
   exact h832
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact678 : Nontrivial TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
+theorem fact679 : Nontrivial TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
   have h835 : (¬(Subsingleton TopologyByExample.LindelofUniformUltrafilterOmegaOne)) → (Nontrivial TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h831 : Nontrivial TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic9 (Nontrivial TopologyByExample.LindelofUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact677 h835
+  have h831 : Nontrivial TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic9 (Nontrivial TopologyByExample.LindelofUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact678 h835
   exact h831
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact679 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
+theorem fact680 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne := by
   have h837 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LindelofUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne)
-  have h836 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact676 h837
+  have h836 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) fact677 h837
   exact h836
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact680 : ¬(T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_t2Space
+theorem fact681 : ¬(T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact681 : T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.t1Space
+theorem fact682 : T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.t1Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact682 : T0Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
+theorem fact683 : T0Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
   have h840 : (T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (T0Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
     intro h1
     let : T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h839 : T0Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic5 (T0Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact681 h840
+  have h839 : T0Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic5 (T0Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact682 h840
   exact h839
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact683 : ¬(T25Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+theorem fact684 : ¬(T25Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
   have h842 : (T25Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
     intro h1
     let : T25Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h841 : ¬(T25Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic4 (T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T25Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact680 h842
+  have h841 : ¬(T25Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic4 (T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T25Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact681 h842
   exact h841
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact684 : ¬(RegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+theorem fact685 : ¬(RegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
   have h843 : (T0Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (RegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (T25Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
@@ -9808,17 +10062,17 @@ theorem fact684 : ¬(RegularSpace TopologyByExample.SigmaCompactUniformUltrafilt
     let : T0Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     let : RegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h838 : ¬(RegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic2 (RegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T0Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T25Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact682 fact683 h843
+  have h838 : ¬(RegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic2 (RegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T0Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T25Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact683 fact684 h843
   exact h838
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact685 : TopologyByExample.BiconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.biconnectedSpace
+theorem fact686 : TopologyByExample.BiconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact686 : LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.locallyConnectedSpace
+theorem fact687 : LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.locallyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact687 : TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
+theorem fact688 : TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
   have h846 : (TopologyByExample.BiconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
@@ -9826,25 +10080,25 @@ theorem fact687 : TopologyByExample.StronglyConnectedSpace TopologyByExample.Sig
     let : TopologyByExample.BiconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     let : LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h845 : TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact685 fact686 h846
+  have h845 : TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact686 fact687 h846
   exact h845
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact688 : ¬(CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_compactSpace
+theorem fact689 : ¬(CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_compactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact689 : ¬(IndiscreteTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+theorem fact690 : ¬(IndiscreteTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
   have h848 : (IndiscreteTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
     intro h1
     let : IndiscreteTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.indiscrete-implies-compact» (X := X) : CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h847 : ¬(IndiscreteTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic4 (CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (IndiscreteTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact688 h848
+  have h847 : ¬(IndiscreteTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic4 (CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (IndiscreteTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact689 h848
   exact h847
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact690 : ¬(CompletelyRegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+theorem fact691 : ¬(CompletelyRegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
   have h849 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (CompletelyRegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (IndiscreteTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
@@ -9852,17 +10106,17 @@ theorem fact690 : ¬(CompletelyRegularSpace TopologyByExample.SigmaCompactUnifor
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     let : CompletelyRegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := X) : IndiscreteTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h844 : ¬(CompletelyRegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic27 (CompletelyRegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (IndiscreteTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact687 fact689 h849
+  have h844 : ¬(CompletelyRegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic27 (CompletelyRegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (IndiscreteTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact688 fact690 h849
   exact h844
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition691 : Nonempty TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
+theorem condition692 : Nonempty TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
   have h853 : Nonempty TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := inferInstance
   exact h853
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact692 : TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
-  have h854 : Nonempty TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := condition691
+theorem fact693 : TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
+  have h854 : Nonempty TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := condition692
   have h855 : (T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * - h854
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
@@ -9870,11 +10124,11 @@ theorem fact692 : TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompac
     intro h1
     let : T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.t1-nonempty-implies-has-closed-point» (X := X) : TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h852 : TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic5 (TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact681 h855
+  have h852 : TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic5 (TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact682 h855
   exact h852
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact693 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+theorem fact694 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
   have h856 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
@@ -9882,11 +10136,11 @@ theorem fact693 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.Sig
     let : TopologyByExample.UltraconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     let : TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.ultraconnected-has-closed-point-implies-compact» (X := X) : CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h851 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic17 (CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.UltraconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact692 fact688 h856
+  have h851 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic17 (CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.HasClosedPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.UltraconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact693 fact689 h856
   exact h851
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact694 : ¬(NormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+theorem fact695 : ¬(NormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
   have h857 : (NormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (TopologyByExample.UltraconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
@@ -9894,14 +10148,14 @@ theorem fact694 : ¬(NormalSpace TopologyByExample.SigmaCompactUniformUltrafilte
     let : NormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h850 : ¬(NormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic11 (NormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.UltraconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact687 fact693 h857
+  have h850 : ¬(NormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic11 (NormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.UltraconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact688 fact694 h857
   exact h850
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact695 : ¬(∀ x : TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) := fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.sigmaUniform_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+theorem fact696 : ¬(∀ x : TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) := fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.sigmaUniform_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact696 : ¬(PerfectlyNormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+theorem fact697 : ¬(PerfectlyNormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
   have h859 : (PerfectlyNormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (∀ x : TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
@@ -9909,78 +10163,78 @@ theorem fact696 : ¬(PerfectlyNormalSpace TopologyByExample.SigmaCompactUniformU
     let : PerfectlyNormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     let : T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.perfectly-normal-t1-implies-gdelta-points» (X := X) : ∀ x : TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne))
-  have h858 : ¬(PerfectlyNormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic22 (∀ x : TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) (PerfectlyNormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact681 fact695 h859
+  have h858 : ¬(PerfectlyNormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic22 (∀ x : TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) (PerfectlyNormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact682 fact696 h859
   exact h858
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact697 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_trans Cardinal.aleph0_lt_aleph_one (lt_of_lt_of_le (Cardinal.aleph_lt_aleph.mpr (show (1 : Ordinal) < 2 by norm_num)) TopologyByExample.Cardinals.Standard.aleph_two_le_uniformCharacter)) TopologyByExample.Cardinals.Standard.sigmaUniform_piCharacter))
+theorem fact698 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_trans Cardinal.aleph0_lt_aleph_one (lt_of_lt_of_le (Cardinal.aleph_lt_aleph.mpr (show (1 : Ordinal) < 2 by norm_num)) TopologyByExample.Cardinals.Standard.aleph_two_le_uniformCharacter)) TopologyByExample.Cardinals.Standard.sigmaUniform_piCharacter))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact698 : ¬(FirstCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+theorem fact699 : ¬(FirstCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
   have h861 : (FirstCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (TopologyByExample.CountablePiCharacter TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
     intro h1
     let : FirstCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.first-countable-implies-countable-pi-character» (X := X) : TopologyByExample.CountablePiCharacter TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h860 : ¬(FirstCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (FirstCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact697 h861
+  have h860 : ¬(FirstCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (FirstCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact698 h861
   exact h860
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact699 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_separableSpace
+theorem fact700 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact700 : ¬(SecondCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+theorem fact701 : ¬(SecondCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
   have h863 : (SecondCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
     intro h1
     let : SecondCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.second-countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h862 : ¬(SecondCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic0 (SecondCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact699 h863
+  have h862 : ¬(SecondCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic0 (SecondCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact700 h863
   exact h862
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact701 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+theorem fact702 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
   have h865 : (TopologicalSpace.MetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h864 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact680 h865
+  have h864 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact681 h865
   exact h864
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact702 : ¬(BaireSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_baireSpace
+theorem fact703 : ¬(BaireSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact703 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+theorem fact704 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
   have h867 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (BaireSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h866 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic4 (BaireSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact702 h867
+  have h866 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic4 (BaireSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact703 h867
   exact h866
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact704 : SigmaCompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.sigmaCompactSpace
+theorem fact705 : SigmaCompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.sigmaCompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact705 : LindelofSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
+theorem fact706 : LindelofSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
   have h869 : (SigmaCompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (LindelofSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
     intro h1
     let : SigmaCompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h868 : LindelofSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic5 (LindelofSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact704 h869
+  have h868 : LindelofSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic5 (LindelofSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact705 h869
   exact h868
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact706 : PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
+theorem fact707 : PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
   have h872 : (T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (TopologyByExample.BiconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
@@ -9989,11 +10243,11 @@ theorem fact706 : PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltra
     let : LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h3
     exact («conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := X) : PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h871 : PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic23 (TopologyByExample.BiconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact681 fact686 fact685 h872
+  have h871 : PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic23 (TopologyByExample.BiconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact682 fact687 fact686 h872
   exact h871
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact707 : ¬(ParacompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+theorem fact708 : ¬(ParacompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
   have h873 : (ParacompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
@@ -10001,31 +10255,31 @@ theorem fact707 : ¬(ParacompactSpace TopologyByExample.SigmaCompactUniformUltra
     let : ParacompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     let : PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.paracompact-hyperconnected-implies-compact» (X := X) : CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h870 : ¬(ParacompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic17 (CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (ParacompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact706 fact688 h873
+  have h870 : ¬(ParacompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic17 (CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (PreirreducibleSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (ParacompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact707 fact689 h873
   exact h870
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact708 : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
+theorem fact709 : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact709 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_homogeneousSpace
+theorem fact710 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact710 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
+theorem fact711 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
   have h875 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h874 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact699 h875
+  have h874 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact700 h875
   exact h874
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact711 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_hasDispersionPoint
+theorem fact712 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact712 : ¬(Subsingleton TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
-  have h878 : Nonempty TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := condition691
+theorem fact713 : ¬(Subsingleton TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
+  have h878 : Nonempty TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := condition692
   have h879 : (Subsingleton TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) → (TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * - h878
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
@@ -10033,59 +10287,59 @@ theorem fact712 : ¬(Subsingleton TopologyByExample.SigmaCompactUniformUltrafilt
     intro h1
     let : Subsingleton TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h877 : ¬(Subsingleton TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact711 h879
+  have h877 : ¬(Subsingleton TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact712 h879
   exact h877
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact713 : Nontrivial TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
+theorem fact714 : Nontrivial TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
   have h880 : (¬(Subsingleton TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) → (Nontrivial TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h876 : Nontrivial TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic9 (Nontrivial TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact712 h880
+  have h876 : Nontrivial TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic9 (Nontrivial TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact713 h880
   exact h876
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact714 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
+theorem fact715 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := by
   have h882 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)
-  have h881 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact711 h882
+  have h881 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) fact712 h882
   exact h881
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact715 : ¬(T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne) := TopologyByExample.CompactUniformUltrafilterOmegaOne.not_t2Space
+theorem fact716 : ¬(T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne) := TopologyByExample.CompactUniformUltrafilterOmegaOne.not_t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact716 : T1Space TopologyByExample.CompactUniformUltrafilterOmegaOne := TopologyByExample.CompactUniformUltrafilterOmegaOne.t1Space
+theorem fact717 : T1Space TopologyByExample.CompactUniformUltrafilterOmegaOne := TopologyByExample.CompactUniformUltrafilterOmegaOne.t1Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact717 : T0Space TopologyByExample.CompactUniformUltrafilterOmegaOne := by
+theorem fact718 : T0Space TopologyByExample.CompactUniformUltrafilterOmegaOne := by
   have h885 : (T1Space TopologyByExample.CompactUniformUltrafilterOmegaOne) → (T0Space TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     let : T1Space TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h884 : T0Space TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic5 (T0Space TopologyByExample.CompactUniformUltrafilterOmegaOne) (T1Space TopologyByExample.CompactUniformUltrafilterOmegaOne) fact716 h885
+  have h884 : T0Space TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic5 (T0Space TopologyByExample.CompactUniformUltrafilterOmegaOne) (T1Space TopologyByExample.CompactUniformUltrafilterOmegaOne) fact717 h885
   exact h884
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact718 : ¬(T25Space TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
+theorem fact719 : ¬(T25Space TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
   have h887 : (T25Space TopologyByExample.CompactUniformUltrafilterOmegaOne) → (T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     let : T25Space TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h886 : ¬(T25Space TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic4 (T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne) (T25Space TopologyByExample.CompactUniformUltrafilterOmegaOne) fact715 h887
+  have h886 : ¬(T25Space TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic4 (T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne) (T25Space TopologyByExample.CompactUniformUltrafilterOmegaOne) fact716 h887
   exact h886
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact719 : ¬(RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
+theorem fact720 : ¬(RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
   have h888 : (T0Space TopologyByExample.CompactUniformUltrafilterOmegaOne) → (RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (T25Space TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
@@ -10093,28 +10347,28 @@ theorem fact719 : ¬(RegularSpace TopologyByExample.CompactUniformUltrafilterOme
     let : T0Space TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     let : RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h883 : ¬(RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic2 (RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (T0Space TopologyByExample.CompactUniformUltrafilterOmegaOne) (T25Space TopologyByExample.CompactUniformUltrafilterOmegaOne) fact717 fact718 h888
+  have h883 : ¬(RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic2 (RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (T0Space TopologyByExample.CompactUniformUltrafilterOmegaOne) (T25Space TopologyByExample.CompactUniformUltrafilterOmegaOne) fact718 fact719 h888
   exact h883
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact720 : ¬(CompletelyRegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
+theorem fact721 : ¬(CompletelyRegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
   have h890 : (CompletelyRegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     let : CompletelyRegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h889 : ¬(CompletelyRegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic0 (CompletelyRegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact719 h890
+  have h889 : ¬(CompletelyRegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic0 (CompletelyRegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact720 h890
   exact h889
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact721 : TopologyByExample.BiconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := TopologyByExample.CompactUniformUltrafilterOmegaOne.biconnectedSpace
+theorem fact722 : TopologyByExample.BiconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := TopologyByExample.CompactUniformUltrafilterOmegaOne.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact722 : LocallyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := TopologyByExample.CompactUniformUltrafilterOmegaOne.locallyConnectedSpace
+theorem fact723 : LocallyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := TopologyByExample.CompactUniformUltrafilterOmegaOne.locallyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact723 : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := by
+theorem fact724 : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := by
   have h893 : (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (LocallyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
@@ -10122,28 +10376,28 @@ theorem fact723 : TopologyByExample.StronglyConnectedSpace TopologyByExample.Com
     let : TopologyByExample.BiconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     let : LocallyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h892 : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact721 fact722 h893
+  have h892 : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact722 fact723 h893
   exact h892
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact724 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) := TopologyByExample.CompactUniformUltrafilterOmegaOne.not_hasDispersionPoint
+theorem fact725 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) := TopologyByExample.CompactUniformUltrafilterOmegaOne.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact725 : ¬(BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := TopologyByExample.CompactUniformUltrafilterOmegaOne.not_baireSpace
+theorem fact726 : ¬(BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := TopologyByExample.CompactUniformUltrafilterOmegaOne.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact726 : ¬(Finite TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
+theorem fact727 : ¬(Finite TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
   have h896 : (Finite TopologyByExample.CompactUniformUltrafilterOmegaOne) → (BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     let : Finite TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.finite-implies-baire» (X := X) : BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h895 : ¬(Finite TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic4 (BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (Finite TopologyByExample.CompactUniformUltrafilterOmegaOne) fact725 h896
+  have h895 : ¬(Finite TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic4 (BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (Finite TopologyByExample.CompactUniformUltrafilterOmegaOne) fact726 h896
   exact h895
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact727 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
+theorem fact728 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
   have h897 : (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne)) → (Finite TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
@@ -10151,11 +10405,11 @@ theorem fact727 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.Com
     let : TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     let : TopologyByExample.BiconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.ultraconnected-biconnected-not-dispersion-implies-finite» (X := X) (h3 := h3) : Finite TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h894 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic16 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (Finite TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact721 fact724 fact726 h897
+  have h894 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic16 (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (Finite TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact722 fact725 fact727 h897
   exact h894
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact728 : ¬(NormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
+theorem fact729 : ¬(NormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
   have h898 : (NormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
@@ -10163,14 +10417,14 @@ theorem fact728 : ¬(NormalSpace TopologyByExample.CompactUniformUltrafilterOmeg
     let : NormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h891 : ¬(NormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic11 (NormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact723 fact727 h898
+  have h891 : ¬(NormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic11 (NormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact724 fact728 h898
   exact h891
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact729 : ¬(∀ x : TopologyByExample.CompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.CompactUniformUltrafilterOmegaOne)) := fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.compactUniform_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+theorem fact730 : ¬(∀ x : TopologyByExample.CompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.CompactUniformUltrafilterOmegaOne)) := fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.compactUniform_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact730 : ¬(PerfectlyNormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
+theorem fact731 : ¬(PerfectlyNormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
   have h900 : (PerfectlyNormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (T1Space TopologyByExample.CompactUniformUltrafilterOmegaOne) → (∀ x : TopologyByExample.CompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.CompactUniformUltrafilterOmegaOne)) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
@@ -10178,119 +10432,119 @@ theorem fact730 : ¬(PerfectlyNormalSpace TopologyByExample.CompactUniformUltraf
     let : PerfectlyNormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     let : T1Space TopologyByExample.CompactUniformUltrafilterOmegaOne := h2
     exact («conditional_rule.perfectly-normal-t1-implies-gdelta-points» (X := X) : ∀ x : TopologyByExample.CompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.CompactUniformUltrafilterOmegaOne))
-  have h899 : ¬(PerfectlyNormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic22 (∀ x : TopologyByExample.CompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.CompactUniformUltrafilterOmegaOne)) (PerfectlyNormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (T1Space TopologyByExample.CompactUniformUltrafilterOmegaOne) fact716 fact729 h900
+  have h899 : ¬(PerfectlyNormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic22 (∀ x : TopologyByExample.CompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.CompactUniformUltrafilterOmegaOne)) (PerfectlyNormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (T1Space TopologyByExample.CompactUniformUltrafilterOmegaOne) fact717 fact730 h900
   exact h899
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact731 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.CompactUniformUltrafilterOmegaOne) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_trans Cardinal.aleph0_lt_aleph_one (lt_of_lt_of_le (Cardinal.aleph_lt_aleph.mpr (show (1 : Ordinal) < 2 by norm_num)) TopologyByExample.Cardinals.Standard.aleph_two_le_uniformCharacter)) TopologyByExample.Cardinals.Standard.compactUniform_piCharacter))
+theorem fact732 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.CompactUniformUltrafilterOmegaOne) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_trans Cardinal.aleph0_lt_aleph_one (lt_of_lt_of_le (Cardinal.aleph_lt_aleph.mpr (show (1 : Ordinal) < 2 by norm_num)) TopologyByExample.Cardinals.Standard.aleph_two_le_uniformCharacter)) TopologyByExample.Cardinals.Standard.compactUniform_piCharacter))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact732 : ¬(FirstCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
+theorem fact733 : ¬(FirstCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
   have h902 : (FirstCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) → (TopologyByExample.CountablePiCharacter TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     let : FirstCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.first-countable-implies-countable-pi-character» (X := X) : TopologyByExample.CountablePiCharacter TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h901 : ¬(FirstCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.CompactUniformUltrafilterOmegaOne) (FirstCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) fact731 h902
+  have h901 : ¬(FirstCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.CompactUniformUltrafilterOmegaOne) (FirstCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) fact732 h902
   exact h901
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact733 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := TopologyByExample.CompactUniformUltrafilterOmegaOne.not_separableSpace
+theorem fact734 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := TopologyByExample.CompactUniformUltrafilterOmegaOne.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact734 : ¬(SecondCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
+theorem fact735 : ¬(SecondCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
   have h904 : (SecondCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) → (TopologicalSpace.SeparableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     let : SecondCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.second-countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h903 : ¬(SecondCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic0 (SecondCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact733 h904
+  have h903 : ¬(SecondCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic0 (SecondCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact734 h904
   exact h903
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact735 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
+theorem fact736 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
   have h906 : (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h905 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne) fact715 h906
+  have h905 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne) fact716 h906
   exact h905
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact736 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
+theorem fact737 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
   have h908 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h907 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic4 (BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact725 h908
+  have h907 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic4 (BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact726 h908
   exact h907
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact737 : CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := TopologyByExample.CompactUniformUltrafilterOmegaOne.compactSpace
+theorem fact738 : CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := TopologyByExample.CompactUniformUltrafilterOmegaOne.compactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact738 : SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := by
+theorem fact739 : SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := by
   have h911 : (CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     let : CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h910 : SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic1 (CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact737 h911
+  have h910 : SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic1 (CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact738 h911
   exact h910
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact739 : LindelofSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := by
+theorem fact740 : LindelofSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := by
   have h912 : (SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (LindelofSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     let : SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h909 : LindelofSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic5 (LindelofSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact738 h912
+  have h909 : LindelofSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic5 (LindelofSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact739 h912
   exact h909
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact740 : ParacompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := by
+theorem fact741 : ParacompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := by
   have h914 : (CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) → (ParacompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     let : CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.compact-implies-paracompact» (X := X) : ParacompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h913 : ParacompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic1 (CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (ParacompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact737 h914
+  have h913 : ParacompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic1 (CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (ParacompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact738 h914
   exact h913
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact741 : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUniformUltrafilterOmegaOne) := TopologyByExample.CompactUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
+theorem fact742 : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUniformUltrafilterOmegaOne) := TopologyByExample.CompactUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact742 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := TopologyByExample.CompactUniformUltrafilterOmegaOne.not_homogeneousSpace
+theorem fact743 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := TopologyByExample.CompactUniformUltrafilterOmegaOne.not_homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact743 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := by
+theorem fact744 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := by
   have h916 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h915 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact733 h916
+  have h915 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) fact734 h916
   exact h915
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition744 : Nonempty TopologyByExample.CompactUniformUltrafilterOmegaOne := by
+theorem condition745 : Nonempty TopologyByExample.CompactUniformUltrafilterOmegaOne := by
   have h919 : Nonempty TopologyByExample.CompactUniformUltrafilterOmegaOne := inferInstance
   exact h919
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact745 : ¬(Subsingleton TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
-  have h920 : Nonempty TopologyByExample.CompactUniformUltrafilterOmegaOne := condition744
+theorem fact746 : ¬(Subsingleton TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
+  have h920 : Nonempty TopologyByExample.CompactUniformUltrafilterOmegaOne := condition745
   have h921 : (Subsingleton TopologyByExample.CompactUniformUltrafilterOmegaOne) → (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * - h920
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
@@ -10298,59 +10552,59 @@ theorem fact745 : ¬(Subsingleton TopologyByExample.CompactUniformUltrafilterOme
     intro h1
     let : Subsingleton TopologyByExample.CompactUniformUltrafilterOmegaOne := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h918 : ¬(Subsingleton TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.CompactUniformUltrafilterOmegaOne) fact724 h921
+  have h918 : ¬(Subsingleton TopologyByExample.CompactUniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.CompactUniformUltrafilterOmegaOne) fact725 h921
   exact h918
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact746 : Nontrivial TopologyByExample.CompactUniformUltrafilterOmegaOne := by
+theorem fact747 : Nontrivial TopologyByExample.CompactUniformUltrafilterOmegaOne := by
   have h922 : (¬(Subsingleton TopologyByExample.CompactUniformUltrafilterOmegaOne)) → (Nontrivial TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h917 : Nontrivial TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic9 (Nontrivial TopologyByExample.CompactUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.CompactUniformUltrafilterOmegaOne) fact745 h922
+  have h917 : Nontrivial TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic9 (Nontrivial TopologyByExample.CompactUniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.CompactUniformUltrafilterOmegaOne) fact746 h922
   exact h917
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact747 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne := by
+theorem fact748 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne := by
   have h924 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.CompactUniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne)
-  have h923 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) fact724 h924
+  have h923 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) fact725 h924
   exact h923
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact748 : ¬(T2Space TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_t2Space
+theorem fact749 : ¬(T2Space TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact749 : T1Space TopologyByExample.UniformUltrafilterOmegaOne := TopologyByExample.UniformUltrafilterOmegaOne.t1Space
+theorem fact750 : T1Space TopologyByExample.UniformUltrafilterOmegaOne := TopologyByExample.UniformUltrafilterOmegaOne.t1Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact750 : T0Space TopologyByExample.UniformUltrafilterOmegaOne := by
+theorem fact751 : T0Space TopologyByExample.UniformUltrafilterOmegaOne := by
   have h927 : (T1Space TopologyByExample.UniformUltrafilterOmegaOne) → (T0Space TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     let : T1Space TopologyByExample.UniformUltrafilterOmegaOne := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.UniformUltrafilterOmegaOne)
-  have h926 : T0Space TopologyByExample.UniformUltrafilterOmegaOne := propLogic5 (T0Space TopologyByExample.UniformUltrafilterOmegaOne) (T1Space TopologyByExample.UniformUltrafilterOmegaOne) fact749 h927
+  have h926 : T0Space TopologyByExample.UniformUltrafilterOmegaOne := propLogic5 (T0Space TopologyByExample.UniformUltrafilterOmegaOne) (T1Space TopologyByExample.UniformUltrafilterOmegaOne) fact750 h927
   exact h926
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact751 : ¬(T25Space TopologyByExample.UniformUltrafilterOmegaOne) := by
+theorem fact752 : ¬(T25Space TopologyByExample.UniformUltrafilterOmegaOne) := by
   have h929 : (T25Space TopologyByExample.UniformUltrafilterOmegaOne) → (T2Space TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     let : T25Space TopologyByExample.UniformUltrafilterOmegaOne := h1
     exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space TopologyByExample.UniformUltrafilterOmegaOne)
-  have h928 : ¬(T25Space TopologyByExample.UniformUltrafilterOmegaOne) := propLogic4 (T2Space TopologyByExample.UniformUltrafilterOmegaOne) (T25Space TopologyByExample.UniformUltrafilterOmegaOne) fact748 h929
+  have h928 : ¬(T25Space TopologyByExample.UniformUltrafilterOmegaOne) := propLogic4 (T2Space TopologyByExample.UniformUltrafilterOmegaOne) (T25Space TopologyByExample.UniformUltrafilterOmegaOne) fact749 h929
   exact h928
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact752 : ¬(RegularSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
+theorem fact753 : ¬(RegularSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
   have h930 : (T0Space TopologyByExample.UniformUltrafilterOmegaOne) → (RegularSpace TopologyByExample.UniformUltrafilterOmegaOne) → (T25Space TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
@@ -10358,31 +10612,31 @@ theorem fact752 : ¬(RegularSpace TopologyByExample.UniformUltrafilterOmegaOne) 
     let : T0Space TopologyByExample.UniformUltrafilterOmegaOne := h1
     let : RegularSpace TopologyByExample.UniformUltrafilterOmegaOne := h2
     exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space TopologyByExample.UniformUltrafilterOmegaOne)
-  have h925 : ¬(RegularSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic2 (RegularSpace TopologyByExample.UniformUltrafilterOmegaOne) (T0Space TopologyByExample.UniformUltrafilterOmegaOne) (T25Space TopologyByExample.UniformUltrafilterOmegaOne) fact750 fact751 h930
+  have h925 : ¬(RegularSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic2 (RegularSpace TopologyByExample.UniformUltrafilterOmegaOne) (T0Space TopologyByExample.UniformUltrafilterOmegaOne) (T25Space TopologyByExample.UniformUltrafilterOmegaOne) fact751 fact752 h930
   exact h925
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact753 : TopologyByExample.DoorSpace TopologyByExample.UniformUltrafilterOmegaOne := TopologyByExample.UniformUltrafilterOmegaOne.door
+theorem fact754 : TopologyByExample.DoorSpace TopologyByExample.UniformUltrafilterOmegaOne := TopologyByExample.UniformUltrafilterOmegaOne.door
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact754 : TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne := by
+theorem fact755 : TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne := by
   have h933 : (TopologyByExample.DoorSpace TopologyByExample.UniformUltrafilterOmegaOne) → (TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     let : TopologyByExample.DoorSpace TopologyByExample.UniformUltrafilterOmegaOne := h1
     exact («conditional_rule.door-implies-strongly-zero-dimensional» (X := X) : TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne)
-  have h932 : TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne := propLogic1 (TopologyByExample.DoorSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) fact753 h933
+  have h932 : TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne := propLogic1 (TopologyByExample.DoorSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) fact754 h933
   exact h932
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact755 : LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := TopologyByExample.UniformUltrafilterOmegaOne.locallyConnectedSpace
+theorem fact756 : LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := TopologyByExample.UniformUltrafilterOmegaOne.locallyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact756 : ¬(ParacompactSpace TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_paracompactSpace
+theorem fact757 : ¬(ParacompactSpace TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_paracompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact757 : ¬(ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
+theorem fact758 : ¬(ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
   have h935 : (LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) → (ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) → (ParacompactSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
@@ -10390,11 +10644,11 @@ theorem fact757 : ¬(ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOm
     let : LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := h1
     let : ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne := h2
     exact («conditional_rule.locally-connected-zero-dimensional-implies-paracompact» (X := X) : ParacompactSpace TopologyByExample.UniformUltrafilterOmegaOne)
-  have h934 : ¬(ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic18 (LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) (ParacompactSpace TopologyByExample.UniformUltrafilterOmegaOne) (ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) fact755 fact756 h935
+  have h934 : ¬(ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic18 (LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) (ParacompactSpace TopologyByExample.UniformUltrafilterOmegaOne) (ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) fact756 fact757 h935
   exact h934
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact758 : ¬(CompletelyRegularSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
+theorem fact759 : ¬(CompletelyRegularSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
   have h936 : (CompletelyRegularSpace TopologyByExample.UniformUltrafilterOmegaOne) → (TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) → (ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
@@ -10402,14 +10656,14 @@ theorem fact758 : ¬(CompletelyRegularSpace TopologyByExample.UniformUltrafilter
     let : CompletelyRegularSpace TopologyByExample.UniformUltrafilterOmegaOne := h1
     let : TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne := h2
     exact («conditional_rule.completely-regular-strongly-zero-dimensional-implies-zero-dimensional» (X := X) : ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne)
-  have h931 : ¬(CompletelyRegularSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic11 (CompletelyRegularSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) (ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) fact754 fact757 h936
+  have h931 : ¬(CompletelyRegularSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic11 (CompletelyRegularSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) (ZeroDimensionalSpace TopologyByExample.UniformUltrafilterOmegaOne) fact755 fact758 h936
   exact h931
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact759 : TopologyByExample.BiconnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := TopologyByExample.UniformUltrafilterOmegaOne.biconnectedSpace
+theorem fact760 : TopologyByExample.BiconnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := TopologyByExample.UniformUltrafilterOmegaOne.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact760 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := by
+theorem fact761 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := by
   have h940 : (TopologyByExample.BiconnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) → (LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
@@ -10417,35 +10671,35 @@ theorem fact760 : TopologyByExample.StronglyConnectedSpace TopologyByExample.Uni
     let : TopologyByExample.BiconnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := h1
     let : LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne)
-  have h939 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) fact759 fact755 h940
+  have h939 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) (LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) fact760 fact756 h940
   exact h939
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact761 : TopologyByExample.PseudocompactSpace TopologyByExample.UniformUltrafilterOmegaOne := by
+theorem fact762 : TopologyByExample.PseudocompactSpace TopologyByExample.UniformUltrafilterOmegaOne := by
   have h941 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) → (TopologyByExample.PseudocompactSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := h1
     exact («conditional_rule.strongly-connected-implies-pseudocompact» (X := X) : TopologyByExample.PseudocompactSpace TopologyByExample.UniformUltrafilterOmegaOne)
-  have h938 : TopologyByExample.PseudocompactSpace TopologyByExample.UniformUltrafilterOmegaOne := propLogic5 (TopologyByExample.PseudocompactSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) fact760 h941
+  have h938 : TopologyByExample.PseudocompactSpace TopologyByExample.UniformUltrafilterOmegaOne := propLogic5 (TopologyByExample.PseudocompactSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) fact761 h941
   exact h938
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact762 : ¬(∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := mt TopologyByExample.Cardinals.extent_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.uniform_extent))
+theorem fact763 : ¬(∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := mt TopologyByExample.Cardinals.extent_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.uniform_extent))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact763 : ¬(∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
+theorem fact764 : ¬(∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
   have h943 : (∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.limit-point-compact-implies-countable-extent» (X := X) (h1 := h1) : ∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))
-  have h942 : ¬(∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) := propLogic4 (∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) (∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) fact762 h943
+  have h942 : ¬(∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) := propLogic4 (∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) (∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) fact763 h943
   exact h942
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact764 : ¬(NormalSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
+theorem fact765 : ¬(NormalSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
   have h944 : (NormalSpace TopologyByExample.UniformUltrafilterOmegaOne) → (TopologyByExample.PseudocompactSpace TopologyByExample.UniformUltrafilterOmegaOne) → (∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
@@ -10453,25 +10707,25 @@ theorem fact764 : ¬(NormalSpace TopologyByExample.UniformUltrafilterOmegaOne) :
     let : NormalSpace TopologyByExample.UniformUltrafilterOmegaOne := h1
     let : TopologyByExample.PseudocompactSpace TopologyByExample.UniformUltrafilterOmegaOne := h2
     exact («conditional_rule.normal-pseudocompact-implies-limit-point-compact» (X := X) : ∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s))
-  have h937 : ¬(NormalSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic22 (∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) (NormalSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.PseudocompactSpace TopologyByExample.UniformUltrafilterOmegaOne) fact761 fact763 h944
+  have h937 : ¬(NormalSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic22 (∀ s : Set TopologyByExample.UniformUltrafilterOmegaOne, s.Infinite → ∃ x, AccPt x (𝓟 s)) (NormalSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.PseudocompactSpace TopologyByExample.UniformUltrafilterOmegaOne) fact762 fact764 h944
   exact h937
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact765 : ¬(SigmaCompactSpace TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_sigmaCompactSpace
+theorem fact766 : ¬(SigmaCompactSpace TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_sigmaCompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact766 : ¬(CompactSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
+theorem fact767 : ¬(CompactSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
   have h948 : (CompactSpace TopologyByExample.UniformUltrafilterOmegaOne) → (SigmaCompactSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     let : CompactSpace TopologyByExample.UniformUltrafilterOmegaOne := h1
     exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.UniformUltrafilterOmegaOne)
-  have h947 : ¬(CompactSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic0 (CompactSpace TopologyByExample.UniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.UniformUltrafilterOmegaOne) fact765 h948
+  have h947 : ¬(CompactSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic0 (CompactSpace TopologyByExample.UniformUltrafilterOmegaOne) (SigmaCompactSpace TopologyByExample.UniformUltrafilterOmegaOne) fact766 h948
   exact h947
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact767 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
+theorem fact768 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
   have h949 : (TopologyByExample.ShrinkingSpace TopologyByExample.UniformUltrafilterOmegaOne) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) → (CompactSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
@@ -10479,92 +10733,92 @@ theorem fact767 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UniformU
     let : TopologyByExample.ShrinkingSpace TopologyByExample.UniformUltrafilterOmegaOne := h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne := h2
     exact («conditional_rule.shrinking-strongly-connected-implies-compact» (X := X) : CompactSpace TopologyByExample.UniformUltrafilterOmegaOne)
-  have h946 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic22 (CompactSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.ShrinkingSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) fact760 fact766 h949
+  have h946 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic22 (CompactSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.ShrinkingSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) fact761 fact767 h949
   exact h946
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact768 : ¬(PerfectlyNormalSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
+theorem fact769 : ¬(PerfectlyNormalSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
   have h950 : (PerfectlyNormalSpace TopologyByExample.UniformUltrafilterOmegaOne) → (TopologyByExample.ShrinkingSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.UniformUltrafilterOmegaOne := h1
     exact («conditional_rule.perfectly-normal-implies-shrinking» (X := X) : TopologyByExample.ShrinkingSpace TopologyByExample.UniformUltrafilterOmegaOne)
-  have h945 : ¬(PerfectlyNormalSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic0 (PerfectlyNormalSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.ShrinkingSpace TopologyByExample.UniformUltrafilterOmegaOne) fact767 h950
+  have h945 : ¬(PerfectlyNormalSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic0 (PerfectlyNormalSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.ShrinkingSpace TopologyByExample.UniformUltrafilterOmegaOne) fact768 h950
   exact h945
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact769 : ¬(FirstCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_firstCountableTopology
+theorem fact770 : ¬(FirstCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_firstCountableTopology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact770 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_separableSpace
+theorem fact771 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact771 : ¬(SecondCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) := by
+theorem fact772 : ¬(SecondCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) := by
   have h952 : (SecondCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) → (FirstCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     let : SecondCountableTopology TopologyByExample.UniformUltrafilterOmegaOne := h1
     exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.UniformUltrafilterOmegaOne)
-  have h951 : ¬(SecondCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) := propLogic4 (FirstCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) (SecondCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) fact769 h952
+  have h951 : ¬(SecondCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) := propLogic4 (FirstCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) (SecondCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) fact770 h952
   exact h951
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact772 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
+theorem fact773 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
   have h954 : (TopologicalSpace.MetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) → (T2Space TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.UniformUltrafilterOmegaOne)
-  have h953 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) (T2Space TopologyByExample.UniformUltrafilterOmegaOne) fact748 h954
+  have h953 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) (T2Space TopologyByExample.UniformUltrafilterOmegaOne) fact749 h954
   exact h953
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact773 : ¬(BaireSpace TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_baireSpace
+theorem fact774 : ¬(BaireSpace TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_baireSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact774 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
+theorem fact775 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
   have h956 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) → (BaireSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne := h1
     exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace TopologyByExample.UniformUltrafilterOmegaOne)
-  have h955 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic4 (BaireSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) fact773 h956
+  have h955 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) := propLogic4 (BaireSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne) fact774 h956
   exact h955
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact775 : ¬(LindelofSpace TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_lindelofSpace
+theorem fact776 : ¬(LindelofSpace TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_lindelofSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact776 : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_hasCountableDispersionSet
+theorem fact777 : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_hasCountableDispersionSet
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact777 : TopologyByExample.HomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne := TopologyByExample.UniformUltrafilterOmegaOne.homogeneousSpace
+theorem fact778 : TopologyByExample.HomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne := TopologyByExample.UniformUltrafilterOmegaOne.homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact778 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne := by
+theorem fact779 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne := by
   have h958 : (¬(TopologicalSpace.SeparableSpace TopologyByExample.UniformUltrafilterOmegaOne)) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne)
-  have h957 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.UniformUltrafilterOmegaOne) fact770 h958
+  have h957 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne := propLogic9 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne) (TopologicalSpace.SeparableSpace TopologyByExample.UniformUltrafilterOmegaOne) fact771 h958
   exact h957
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact779 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_hasDispersionPoint
+theorem fact780 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne) := TopologyByExample.UniformUltrafilterOmegaOne.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition780 : Nonempty TopologyByExample.UniformUltrafilterOmegaOne := by
+theorem condition781 : Nonempty TopologyByExample.UniformUltrafilterOmegaOne := by
   have h961 : Nonempty TopologyByExample.UniformUltrafilterOmegaOne := (TopologyByExample.UniformUltrafilterOmegaOne.connectedSpace).toNonempty
   exact h961
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact781 : ¬(Subsingleton TopologyByExample.UniformUltrafilterOmegaOne) := by
-  have h962 : Nonempty TopologyByExample.UniformUltrafilterOmegaOne := condition780
+theorem fact782 : ¬(Subsingleton TopologyByExample.UniformUltrafilterOmegaOne) := by
+  have h962 : Nonempty TopologyByExample.UniformUltrafilterOmegaOne := condition781
   have h963 : (Subsingleton TopologyByExample.UniformUltrafilterOmegaOne) → (TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * - h962
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
@@ -10572,59 +10826,59 @@ theorem fact781 : ¬(Subsingleton TopologyByExample.UniformUltrafilterOmegaOne) 
     intro h1
     let : Subsingleton TopologyByExample.UniformUltrafilterOmegaOne := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne)
-  have h960 : ¬(Subsingleton TopologyByExample.UniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.UniformUltrafilterOmegaOne) fact779 h963
+  have h960 : ¬(Subsingleton TopologyByExample.UniformUltrafilterOmegaOne) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.UniformUltrafilterOmegaOne) fact780 h963
   exact h960
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact782 : Nontrivial TopologyByExample.UniformUltrafilterOmegaOne := by
+theorem fact783 : Nontrivial TopologyByExample.UniformUltrafilterOmegaOne := by
   have h964 : (¬(Subsingleton TopologyByExample.UniformUltrafilterOmegaOne)) → (Nontrivial TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.UniformUltrafilterOmegaOne)
-  have h959 : Nontrivial TopologyByExample.UniformUltrafilterOmegaOne := propLogic9 (Nontrivial TopologyByExample.UniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.UniformUltrafilterOmegaOne) fact781 h964
+  have h959 : Nontrivial TopologyByExample.UniformUltrafilterOmegaOne := propLogic9 (Nontrivial TopologyByExample.UniformUltrafilterOmegaOne) (Subsingleton TopologyByExample.UniformUltrafilterOmegaOne) fact782 h964
   exact h959
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact783 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne := by
+theorem fact784 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne := by
   have h966 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformUltrafilterOmegaOne
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne)
-  have h965 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne) fact779 h966
+  have h965 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne) (TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne) fact780 h966
   exact h965
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact784 : ¬(T2Space TopologyByExample.UltrafilterDiscreteExtension) := TopologyByExample.UltrafilterDiscreteExtension.not_t2Space
+theorem fact785 : ¬(T2Space TopologyByExample.UltrafilterDiscreteExtension) := TopologyByExample.UltrafilterDiscreteExtension.not_t2Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact785 : T1Space TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.t1Space
+theorem fact786 : T1Space TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.t1Space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact786 : T0Space TopologyByExample.UltrafilterDiscreteExtension := by
+theorem fact787 : T0Space TopologyByExample.UltrafilterDiscreteExtension := by
   have h969 : (T1Space TopologyByExample.UltrafilterDiscreteExtension) → (T0Space TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : T1Space TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.UltrafilterDiscreteExtension)
-  have h968 : T0Space TopologyByExample.UltrafilterDiscreteExtension := propLogic5 (T0Space TopologyByExample.UltrafilterDiscreteExtension) (T1Space TopologyByExample.UltrafilterDiscreteExtension) fact785 h969
+  have h968 : T0Space TopologyByExample.UltrafilterDiscreteExtension := propLogic5 (T0Space TopologyByExample.UltrafilterDiscreteExtension) (T1Space TopologyByExample.UltrafilterDiscreteExtension) fact786 h969
   exact h968
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact787 : ¬(T25Space TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact788 : ¬(T25Space TopologyByExample.UltrafilterDiscreteExtension) := by
   have h971 : (T25Space TopologyByExample.UltrafilterDiscreteExtension) → (T2Space TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : T25Space TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space TopologyByExample.UltrafilterDiscreteExtension)
-  have h970 : ¬(T25Space TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (T2Space TopologyByExample.UltrafilterDiscreteExtension) (T25Space TopologyByExample.UltrafilterDiscreteExtension) fact784 h971
+  have h970 : ¬(T25Space TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (T2Space TopologyByExample.UltrafilterDiscreteExtension) (T25Space TopologyByExample.UltrafilterDiscreteExtension) fact785 h971
   exact h970
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact788 : ¬(RegularSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact789 : ¬(RegularSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h972 : (T0Space TopologyByExample.UltrafilterDiscreteExtension) → (RegularSpace TopologyByExample.UltrafilterDiscreteExtension) → (T25Space TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
@@ -10632,28 +10886,28 @@ theorem fact788 : ¬(RegularSpace TopologyByExample.UltrafilterDiscreteExtension
     let : T0Space TopologyByExample.UltrafilterDiscreteExtension := h1
     let : RegularSpace TopologyByExample.UltrafilterDiscreteExtension := h2
     exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space TopologyByExample.UltrafilterDiscreteExtension)
-  have h967 : ¬(RegularSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic2 (RegularSpace TopologyByExample.UltrafilterDiscreteExtension) (T0Space TopologyByExample.UltrafilterDiscreteExtension) (T25Space TopologyByExample.UltrafilterDiscreteExtension) fact786 fact787 h972
+  have h967 : ¬(RegularSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic2 (RegularSpace TopologyByExample.UltrafilterDiscreteExtension) (T0Space TopologyByExample.UltrafilterDiscreteExtension) (T25Space TopologyByExample.UltrafilterDiscreteExtension) fact787 fact788 h972
   exact h967
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact789 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact790 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h974 : (CompletelyRegularSpace TopologyByExample.UltrafilterDiscreteExtension) → (RegularSpace TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : CompletelyRegularSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.completely-regular-implies-regular» (X := X) : RegularSpace TopologyByExample.UltrafilterDiscreteExtension)
-  have h973 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic0 (CompletelyRegularSpace TopologyByExample.UltrafilterDiscreteExtension) (RegularSpace TopologyByExample.UltrafilterDiscreteExtension) fact788 h974
+  have h973 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic0 (CompletelyRegularSpace TopologyByExample.UltrafilterDiscreteExtension) (RegularSpace TopologyByExample.UltrafilterDiscreteExtension) fact789 h974
   exact h973
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact790 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.biconnectedSpace
+theorem fact791 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact791 : LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.locallyConnectedSpace
+theorem fact792 : LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.locallyConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact792 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension := by
+theorem fact793 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension := by
   have h978 : (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterDiscreteExtension) → (LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
@@ -10661,35 +10915,35 @@ theorem fact792 : TopologyByExample.StronglyConnectedSpace TopologyByExample.Ult
     let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     let : LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension := h2
     exact («conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension)
-  have h977 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterDiscreteExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) fact790 fact791 h978
+  have h977 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension := propLogic21 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterDiscreteExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) fact791 fact792 h978
   exact h977
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact793 : TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterDiscreteExtension := by
+theorem fact794 : TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterDiscreteExtension := by
   have h979 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) → (TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.strongly-connected-implies-pseudocompact» (X := X) : TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterDiscreteExtension)
-  have h976 : TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterDiscreteExtension := propLogic5 (TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) fact792 h979
+  have h976 : TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterDiscreteExtension := propLogic5 (TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) fact793 h979
   exact h976
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact794 : ¬(∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := mt TopologyByExample.Cardinals.extent_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.ultraDiscrete_extent))
+theorem fact795 : ¬(∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := mt TopologyByExample.Cardinals.extent_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.ultraDiscrete_extent))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact795 : ¬(∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
+theorem fact796 : ¬(∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
   have h981 : (∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, s.Infinite → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     exact («conditional_rule.limit-point-compact-implies-countable-extent» (X := X) (h1 := h1) : ∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))
-  have h980 : ¬(∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, s.Infinite → ∃ x, AccPt x (𝓟 s)) := propLogic4 (∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) (∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, s.Infinite → ∃ x, AccPt x (𝓟 s)) fact794 h981
+  have h980 : ¬(∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, s.Infinite → ∃ x, AccPt x (𝓟 s)) := propLogic4 (∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) (∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, s.Infinite → ∃ x, AccPt x (𝓟 s)) fact795 h981
   exact h980
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact796 : ¬(NormalSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact797 : ¬(NormalSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h982 : (NormalSpace TopologyByExample.UltrafilterDiscreteExtension) → (TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterDiscreteExtension) → (∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
@@ -10697,11 +10951,11 @@ theorem fact796 : ¬(NormalSpace TopologyByExample.UltrafilterDiscreteExtension)
     let : NormalSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     let : TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterDiscreteExtension := h2
     exact («conditional_rule.normal-pseudocompact-implies-limit-point-compact» (X := X) : ∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, s.Infinite → ∃ x, AccPt x (𝓟 s))
-  have h975 : ¬(NormalSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic22 (∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, s.Infinite → ∃ x, AccPt x (𝓟 s)) (NormalSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterDiscreteExtension) fact793 fact795 h982
+  have h975 : ¬(NormalSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic22 (∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, s.Infinite → ∃ x, AccPt x (𝓟 s)) (NormalSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterDiscreteExtension) fact794 fact796 h982
   exact h975
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact797 : PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension := by
+theorem fact798 : PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension := by
   have h986 : (T1Space TopologyByExample.UltrafilterDiscreteExtension) → (LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) → (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterDiscreteExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
@@ -10710,33 +10964,33 @@ theorem fact797 : PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExten
     let : LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension := h2
     let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterDiscreteExtension := h3
     exact («conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := X) : PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension)
-  have h985 : PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension := propLogic23 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterDiscreteExtension) (PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) (T1Space TopologyByExample.UltrafilterDiscreteExtension) fact785 fact791 fact790 h986
+  have h985 : PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension := propLogic23 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterDiscreteExtension) (PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension) (LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) (T1Space TopologyByExample.UltrafilterDiscreteExtension) fact786 fact792 fact791 h986
   exact h985
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact798 : ¬(TopologyByExample.CountableSpread TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact799 : ¬(TopologyByExample.CountableSpread TopologyByExample.UltrafilterDiscreteExtension) := by
   have h989 : (TopologyByExample.CountableSpread TopologyByExample.UltrafilterDiscreteExtension) → (∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : TopologyByExample.CountableSpread TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.countable-spread-implies-countable-extent» (X := X) : ∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))
-  have h988 : ¬(TopologyByExample.CountableSpread TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) (TopologyByExample.CountableSpread TopologyByExample.UltrafilterDiscreteExtension) fact794 h989
+  have h988 : ¬(TopologyByExample.CountableSpread TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (∀ s : Set TopologyByExample.UltrafilterDiscreteExtension, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) (TopologyByExample.CountableSpread TopologyByExample.UltrafilterDiscreteExtension) fact795 h989
   exact h988
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact799 : ¬(TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact800 : ¬(TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h990 : (TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) → (TopologyByExample.CountableSpread TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.hereditarily-connected-implies-countable-spread» (X := X) : TopologyByExample.CountableSpread TopologyByExample.UltrafilterDiscreteExtension)
-  have h987 : ¬(TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (TopologyByExample.CountableSpread TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) fact798 h990
+  have h987 : ¬(TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (TopologyByExample.CountableSpread TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) fact799 h990
   exact h987
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact800 : ¬(CompletelyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact801 : ¬(CompletelyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h991 : (PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension) → (CompletelyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) → (TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
@@ -10744,75 +10998,75 @@ theorem fact800 : ¬(CompletelyNormalSpace TopologyByExample.UltrafilterDiscrete
     let : PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     let : CompletelyNormalSpace TopologyByExample.UltrafilterDiscreteExtension := h2
     exact («conditional_rule.hyperconnected-completely-normal-implies-hereditarily-connected» (X := X) : TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension)
-  have h984 : ¬(CompletelyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic27 (CompletelyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) (PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension) fact797 fact799 h991
+  have h984 : ¬(CompletelyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic27 (CompletelyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) (PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension) fact798 fact800 h991
   exact h984
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact801 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact802 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h992 : (PerfectlyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) → (CompletelyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.UltrafilterDiscreteExtension)
-  have h983 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (CompletelyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) (PerfectlyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) fact800 h992
+  have h983 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (CompletelyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) (PerfectlyNormalSpace TopologyByExample.UltrafilterDiscreteExtension) fact801 h992
   exact h983
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact802 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterDiscreteExtension) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.ultraDiscrete_piCharacter))
+theorem fact803 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterDiscreteExtension) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.ultraDiscrete_piCharacter))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact803 : ¬(FirstCountableTopology TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact804 : ¬(FirstCountableTopology TopologyByExample.UltrafilterDiscreteExtension) := by
   have h994 : (FirstCountableTopology TopologyByExample.UltrafilterDiscreteExtension) → (TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : FirstCountableTopology TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.first-countable-implies-countable-pi-character» (X := X) : TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterDiscreteExtension)
-  have h993 : ¬(FirstCountableTopology TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterDiscreteExtension) (FirstCountableTopology TopologyByExample.UltrafilterDiscreteExtension) fact802 h994
+  have h993 : ¬(FirstCountableTopology TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (TopologyByExample.CountablePiCharacter TopologyByExample.UltrafilterDiscreteExtension) (FirstCountableTopology TopologyByExample.UltrafilterDiscreteExtension) fact803 h994
   exact h993
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact804 : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.separableSpace
+theorem fact805 : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact805 : ¬(LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) := TopologyByExample.UltrafilterDiscreteExtension.not_lindelofSpace
+theorem fact806 : ¬(LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) := TopologyByExample.UltrafilterDiscreteExtension.not_lindelofSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact806 : ¬(SecondCountableTopology TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact807 : ¬(SecondCountableTopology TopologyByExample.UltrafilterDiscreteExtension) := by
   have h996 : (SecondCountableTopology TopologyByExample.UltrafilterDiscreteExtension) → (LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : SecondCountableTopology TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.second-countable-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.UltrafilterDiscreteExtension)
-  have h995 : ¬(SecondCountableTopology TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) (SecondCountableTopology TopologyByExample.UltrafilterDiscreteExtension) fact805 h996
+  have h995 : ¬(SecondCountableTopology TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) (SecondCountableTopology TopologyByExample.UltrafilterDiscreteExtension) fact806 h996
   exact h995
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact807 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact808 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h998 : (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) → (T2Space TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.UltrafilterDiscreteExtension)
-  have h997 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) (T2Space TopologyByExample.UltrafilterDiscreteExtension) fact784 h998
+  have h997 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic0 (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) (T2Space TopologyByExample.UltrafilterDiscreteExtension) fact785 h998
   exact h997
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact808 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact809 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h1000 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) → (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension)
-  have h999 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) fact807 h1000
+  have h999 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic0 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension) fact808 h1000
   exact h999
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact809 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact810 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h1003 : (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterDiscreteExtension) → (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterDiscreteExtension) → (LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
@@ -10820,34 +11074,34 @@ theorem fact809 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.Ultraf
     let : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     let : TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterDiscreteExtension := h2
     exact («conditional_rule.separable-metacompact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.UltrafilterDiscreteExtension)
-  have h1002 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic13 (LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterDiscreteExtension) fact804 fact805 h1003
+  have h1002 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic13 (LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterDiscreteExtension) (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterDiscreteExtension) fact805 fact806 h1003
   exact h1002
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact810 : ¬(ParacompactSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact811 : ¬(ParacompactSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h1004 : (ParacompactSpace TopologyByExample.UltrafilterDiscreteExtension) → (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : ParacompactSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.paracompact-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterDiscreteExtension)
-  have h1001 : ¬(ParacompactSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterDiscreteExtension) (ParacompactSpace TopologyByExample.UltrafilterDiscreteExtension) fact809 h1004
+  have h1001 : ¬(ParacompactSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterDiscreteExtension) (ParacompactSpace TopologyByExample.UltrafilterDiscreteExtension) fact810 h1004
   exact h1001
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact811 : ∀ x : TopologyByExample.UltrafilterDiscreteExtension, IsGδ ({x} : Set TopologyByExample.UltrafilterDiscreteExtension) := TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.ultraDiscrete_pseudocharacter (TopologyByExample.Cardinals.aleph0_le_pseudocharacter _))
+theorem fact812 : ∀ x : TopologyByExample.UltrafilterDiscreteExtension, IsGδ ({x} : Set TopologyByExample.UltrafilterDiscreteExtension) := TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.ultraDiscrete_pseudocharacter (TopologyByExample.Cardinals.aleph0_le_pseudocharacter _))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact812 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension) := TopologyByExample.UltrafilterDiscreteExtension.not_hasDispersionPoint
+theorem fact813 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension) := TopologyByExample.UltrafilterDiscreteExtension.not_hasDispersionPoint
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition813 : Nonempty TopologyByExample.UltrafilterDiscreteExtension := by
+theorem condition814 : Nonempty TopologyByExample.UltrafilterDiscreteExtension := by
   have h1007 : Nonempty TopologyByExample.UltrafilterDiscreteExtension := inferInstance
   exact h1007
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact814 : ¬(Subsingleton TopologyByExample.UltrafilterDiscreteExtension) := by
-  have h1008 : Nonempty TopologyByExample.UltrafilterDiscreteExtension := condition813
+theorem fact815 : ¬(Subsingleton TopologyByExample.UltrafilterDiscreteExtension) := by
+  have h1008 : Nonempty TopologyByExample.UltrafilterDiscreteExtension := condition814
   have h1009 : (Subsingleton TopologyByExample.UltrafilterDiscreteExtension) → (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * - h1008
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
@@ -10855,11 +11109,11 @@ theorem fact814 : ¬(Subsingleton TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : Subsingleton TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension)
-  have h1006 : ¬(Subsingleton TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension) (Subsingleton TopologyByExample.UltrafilterDiscreteExtension) fact812 h1009
+  have h1006 : ¬(Subsingleton TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension) (Subsingleton TopologyByExample.UltrafilterDiscreteExtension) fact813 h1009
   exact h1006
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact815 : ¬(BaireSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact816 : ¬(BaireSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h1010 : (BaireSpace TopologyByExample.UltrafilterDiscreteExtension) → (PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension) → (∀ x : TopologyByExample.UltrafilterDiscreteExtension, IsGδ ({x} : Set TopologyByExample.UltrafilterDiscreteExtension)) → (Subsingleton TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
@@ -10867,58 +11121,58 @@ theorem fact815 : ¬(BaireSpace TopologyByExample.UltrafilterDiscreteExtension) 
     let : BaireSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     let : PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension := h2
     exact («conditional_rule.baire-hyperconnected-gdelta-points-implies-subsingleton» (X := X) (h3 := h3) : Subsingleton TopologyByExample.UltrafilterDiscreteExtension)
-  have h1005 : ¬(BaireSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic24 (BaireSpace TopologyByExample.UltrafilterDiscreteExtension) (∀ x : TopologyByExample.UltrafilterDiscreteExtension, IsGδ ({x} : Set TopologyByExample.UltrafilterDiscreteExtension)) (PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension) (Subsingleton TopologyByExample.UltrafilterDiscreteExtension) fact797 fact811 fact814 h1010
+  have h1005 : ¬(BaireSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic24 (BaireSpace TopologyByExample.UltrafilterDiscreteExtension) (∀ x : TopologyByExample.UltrafilterDiscreteExtension, IsGδ ({x} : Set TopologyByExample.UltrafilterDiscreteExtension)) (PreirreducibleSpace TopologyByExample.UltrafilterDiscreteExtension) (Subsingleton TopologyByExample.UltrafilterDiscreteExtension) fact798 fact812 fact815 h1010
   exact h1005
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact816 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.hasCountableDispersionSet
+theorem fact817 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.hasCountableDispersionSet
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact817 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact818 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h1013 : (SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension) → (LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.UltrafilterDiscreteExtension)
-  have h1012 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) (SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension) fact805 h1013
+  have h1012 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic4 (LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) (SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension) fact806 h1013
   exact h1012
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact818 : ¬(CompactSpace TopologyByExample.UltrafilterDiscreteExtension) := by
+theorem fact819 : ¬(CompactSpace TopologyByExample.UltrafilterDiscreteExtension) := by
   have h1014 : (CompactSpace TopologyByExample.UltrafilterDiscreteExtension) → (SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     let : CompactSpace TopologyByExample.UltrafilterDiscreteExtension := h1
     exact («conditional_rule.compact-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension)
-  have h1011 : ¬(CompactSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic0 (CompactSpace TopologyByExample.UltrafilterDiscreteExtension) (SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension) fact817 h1014
+  have h1011 : ¬(CompactSpace TopologyByExample.UltrafilterDiscreteExtension) := propLogic0 (CompactSpace TopologyByExample.UltrafilterDiscreteExtension) (SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension) fact818 h1014
   exact h1011
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact819 : TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.homogeneousSpace
+theorem fact820 : TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.homogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact820 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.countableDenseHomogeneousSpace
+theorem fact821 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterDiscreteExtension := TopologyByExample.UltrafilterDiscreteExtension.countableDenseHomogeneousSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact821 : Nontrivial TopologyByExample.UltrafilterDiscreteExtension := by
+theorem fact822 : Nontrivial TopologyByExample.UltrafilterDiscreteExtension := by
   have h1016 : (¬(Subsingleton TopologyByExample.UltrafilterDiscreteExtension)) → (Nontrivial TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.UltrafilterDiscreteExtension)
-  have h1015 : Nontrivial TopologyByExample.UltrafilterDiscreteExtension := propLogic9 (Nontrivial TopologyByExample.UltrafilterDiscreteExtension) (Subsingleton TopologyByExample.UltrafilterDiscreteExtension) fact814 h1016
+  have h1015 : Nontrivial TopologyByExample.UltrafilterDiscreteExtension := propLogic9 (Nontrivial TopologyByExample.UltrafilterDiscreteExtension) (Subsingleton TopologyByExample.UltrafilterDiscreteExtension) fact815 h1016
   exact h1015
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact822 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension := by
+theorem fact823 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension := by
   have h1018 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterDiscreteExtension
     intro h1
     exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension)
-  have h1017 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension) fact812 h1018
+  have h1017 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension := propLogic9 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension) fact813 h1018
   exact h1017
 -- 0000001000100101000: ultrafilter-doubled-rationals
 set_option maxHeartbeats 0 in
@@ -10959,63 +11213,63 @@ theorem existsRow2 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ 
 -- 0000001000000100100: ultrafilter-rudin-dowker
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness3 : (¬(T2Space TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(RegularSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterRudinDowker)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterRudinDowker) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(LindelofSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(ParacompactSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(BaireSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterRudinDowker) ∧ (¬(CompactSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterRudinDowker)) := ⟨fact109, fact113, fact121, fact126, fact129, fact110, fact130, fact111, fact131, fact132, fact123, fact133, fact107, fact134, fact136, fact135, fact137, fact138, fact139⟩
+theorem witness3 : (¬(T2Space TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(RegularSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterRudinDowker)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterRudinDowker) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(LindelofSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(ParacompactSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(BaireSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterRudinDowker) ∧ (¬(CompactSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterRudinDowker)) := ⟨fact109, fact113, fact121, fact126, fact129, fact110, fact130, fact111, fact131, fact132, fact123, fact133, fact107, fact122, fact134, fact124, fact135, fact136, fact137⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises3 : studyRow (TopologyByExample.UltrafilterRudinDowker) = (fun i ↦ (73792 : Nat).testBit i.val) :=
-  mk_realises 73792 (dec_false fact109) (dec_false fact113) (dec_false fact121) (dec_false fact126) (dec_false fact129) (dec_false fact110) (dec_true fact130) (dec_false fact111) (dec_false fact131) (dec_false fact132) (dec_false fact123) (dec_false fact133) (dec_false fact107) (dec_true fact134) (dec_false fact136) (dec_false fact135) (dec_true fact137) (dec_false fact138) (dec_false fact139)
+  mk_realises 73792 (dec_false fact109) (dec_false fact113) (dec_false fact121) (dec_false fact126) (dec_false fact129) (dec_false fact110) (dec_true fact130) (dec_false fact111) (dec_false fact131) (dec_false fact132) (dec_false fact123) (dec_false fact133) (dec_false fact107) (dec_true fact122) (dec_false fact134) (dec_false fact124) (dec_true fact135) (dec_false fact136) (dec_false fact137)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow3 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (73792 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.UltrafilterRudinDowker), inferInstance, ⟨fact140, fact114, fact122, fact141⟩, realises3⟩
+  ⟨(TopologyByExample.UltrafilterRudinDowker), inferInstance, ⟨fact138, fact114, fact139, fact140⟩, realises3⟩
 -- 0000001000100100100: ultrafilter-baire-extension
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness4 : (¬(T2Space TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(RegularSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterBaireExtension)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (LindelofSpace TopologyByExample.UltrafilterBaireExtension) ∧ (¬(ParacompactSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(BaireSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterBaireExtension) ∧ (¬(CompactSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(SigmaCompactSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterBaireExtension)) := ⟨fact142, fact146, fact149, fact158, fact160, fact162, fact163, fact164, fact165, fact166, fact147, fact168, fact172, fact174, fact156, fact155, fact151, fact175, fact176⟩
+theorem witness4 : (¬(T2Space TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(RegularSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterBaireExtension)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (LindelofSpace TopologyByExample.UltrafilterBaireExtension) ∧ (¬(ParacompactSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(BaireSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterBaireExtension) ∧ (¬(CompactSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(SigmaCompactSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterBaireExtension)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterBaireExtension)) := ⟨fact141, fact145, fact148, fact157, fact159, fact161, fact162, fact163, fact164, fact165, fact146, fact167, fact171, fact173, fact155, fact154, fact150, fact174, fact175⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises4 : studyRow (TopologyByExample.UltrafilterBaireExtension) = (fun i ↦ (74816 : Nat).testBit i.val) :=
-  mk_realises 74816 (dec_false fact142) (dec_false fact146) (dec_false fact149) (dec_false fact158) (dec_false fact160) (dec_false fact162) (dec_true fact163) (dec_false fact164) (dec_false fact165) (dec_false fact166) (dec_true fact147) (dec_false fact168) (dec_false fact172) (dec_true fact174) (dec_false fact156) (dec_false fact155) (dec_true fact151) (dec_false fact175) (dec_false fact176)
+  mk_realises 74816 (dec_false fact141) (dec_false fact145) (dec_false fact148) (dec_false fact157) (dec_false fact159) (dec_false fact161) (dec_true fact162) (dec_false fact163) (dec_false fact164) (dec_false fact165) (dec_true fact146) (dec_false fact167) (dec_false fact171) (dec_true fact173) (dec_false fact155) (dec_false fact154) (dec_true fact150) (dec_false fact174) (dec_false fact175)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow4 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (74816 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.UltrafilterBaireExtension), inferInstance, ⟨fact173, fact143, fact150, fact177⟩, realises4⟩
+  ⟨(TopologyByExample.UltrafilterBaireExtension), inferInstance, ⟨fact172, fact142, fact149, fact176⟩, realises4⟩
 -- 0000001000100101100: ultrafilter-half-compact-extension
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness5 : (¬(T2Space TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(RegularSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (LindelofSpace TopologyByExample.UltrafilterHalfCompactExtension) ∧ (¬(ParacompactSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(BaireSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterHalfCompactExtension) ∧ (¬(CompactSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (SigmaCompactSpace TopologyByExample.UltrafilterHalfCompactExtension) ∧ (LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension)) := ⟨fact178, fact182, fact188, fact192, fact194, fact196, fact197, fact198, fact199, fact200, fact201, fact203, fact208, fact209, fact186, fact210, fact184, fact211, fact212⟩
+theorem witness5 : (¬(T2Space TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(RegularSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterHalfCompactExtension) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (LindelofSpace TopologyByExample.UltrafilterHalfCompactExtension) ∧ (¬(ParacompactSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(BaireSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterHalfCompactExtension) ∧ (¬(CompactSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (SigmaCompactSpace TopologyByExample.UltrafilterHalfCompactExtension) ∧ (LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension)) := ⟨fact177, fact181, fact187, fact191, fact193, fact195, fact196, fact197, fact198, fact199, fact200, fact202, fact207, fact208, fact185, fact209, fact183, fact210, fact211⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises5 : studyRow (TopologyByExample.UltrafilterHalfCompactExtension) = (fun i ↦ (107584 : Nat).testBit i.val) :=
-  mk_realises 107584 (dec_false fact178) (dec_false fact182) (dec_false fact188) (dec_false fact192) (dec_false fact194) (dec_false fact196) (dec_true fact197) (dec_false fact198) (dec_false fact199) (dec_false fact200) (dec_true fact201) (dec_false fact203) (dec_false fact208) (dec_true fact209) (dec_false fact186) (dec_true fact210) (dec_true fact184) (dec_false fact211) (dec_false fact212)
+  mk_realises 107584 (dec_false fact177) (dec_false fact181) (dec_false fact187) (dec_false fact191) (dec_false fact193) (dec_false fact195) (dec_true fact196) (dec_false fact197) (dec_false fact198) (dec_false fact199) (dec_true fact200) (dec_false fact202) (dec_false fact207) (dec_true fact208) (dec_false fact185) (dec_true fact209) (dec_true fact183) (dec_false fact210) (dec_false fact211)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow5 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (107584 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.UltrafilterHalfCompactExtension), inferInstance, ⟨fact213, fact179, fact183, fact214⟩, realises5⟩
+  ⟨(TopologyByExample.UltrafilterHalfCompactExtension), inferInstance, ⟨fact212, fact178, fact182, fact213⟩, realises5⟩
 -- 0000001000110111100: compact-ultrafilter-topology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness6 : (¬(T2Space TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(RegularSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(NormalSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(FirstCountableTopology TopologyByExample.CompactUltrafilterTopology)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(SecondCountableTopology TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (LindelofSpace TopologyByExample.CompactUltrafilterTopology) ∧ (ParacompactSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(BaireSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUltrafilterTopology) ∧ (CompactSpace TopologyByExample.CompactUltrafilterTopology) ∧ (SigmaCompactSpace TopologyByExample.CompactUltrafilterTopology) ∧ (LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUltrafilterTopology)) := ⟨fact216, fact220, fact226, fact230, fact233, fact232, fact235, fact236, fact237, fact238, fact239, fact240, fact246, fact247, fact217, fact248, fact222, fact249, fact251⟩
+theorem witness6 : (¬(T2Space TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(RegularSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(NormalSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(FirstCountableTopology TopologyByExample.CompactUltrafilterTopology)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(SecondCountableTopology TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (LindelofSpace TopologyByExample.CompactUltrafilterTopology) ∧ (ParacompactSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(BaireSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUltrafilterTopology) ∧ (CompactSpace TopologyByExample.CompactUltrafilterTopology) ∧ (SigmaCompactSpace TopologyByExample.CompactUltrafilterTopology) ∧ (LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUltrafilterTopology)) := ⟨fact215, fact219, fact225, fact229, fact232, fact231, fact234, fact235, fact236, fact237, fact238, fact239, fact245, fact246, fact216, fact247, fact221, fact248, fact250⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises6 : studyRow (TopologyByExample.CompactUltrafilterTopology) = (fun i ↦ (126016 : Nat).testBit i.val) :=
-  mk_realises 126016 (dec_false fact216) (dec_false fact220) (dec_false fact226) (dec_false fact230) (dec_false fact233) (dec_false fact232) (dec_true fact235) (dec_false fact236) (dec_false fact237) (dec_false fact238) (dec_true fact239) (dec_true fact240) (dec_false fact246) (dec_true fact247) (dec_true fact217) (dec_true fact248) (dec_true fact222) (dec_false fact249) (dec_false fact251)
+  mk_realises 126016 (dec_false fact215) (dec_false fact219) (dec_false fact225) (dec_false fact229) (dec_false fact232) (dec_false fact231) (dec_true fact234) (dec_false fact235) (dec_false fact236) (dec_false fact237) (dec_true fact238) (dec_true fact239) (dec_false fact245) (dec_true fact246) (dec_true fact216) (dec_true fact247) (dec_true fact221) (dec_false fact248) (dec_false fact250)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow6 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (126016 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.CompactUltrafilterTopology), inferInstance, ⟨fact245, fact242, fact221, fact252⟩, realises6⟩
+  ⟨(TopologyByExample.CompactUltrafilterTopology), inferInstance, ⟨fact244, fact241, fact220, fact251⟩, realises6⟩
 -- 0000001000100101110: free-ultrafilter-topology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness7 : (¬(T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(RegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(NormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(FirstCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (TopologicalSpace.SeparableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) ∧ (¬(SecondCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (LindelofSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) ∧ (¬(ParacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(BaireSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (TopologyByExample.HasCountableDispersionSet (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) ∧ (¬(CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (SigmaCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) ∧ (LocallyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) ∧ (TopologyByExample.HomogeneousSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) := ⟨fact254, fact258, fact265, fact271, fact273, fact275, fact276, fact278, fact279, fact282, fact283, fact284, fact286, fact287, fact269, fact288, fact289, fact290, fact292⟩
+theorem witness7 : (¬(T2Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(RegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(NormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(FirstCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (TopologicalSpace.SeparableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) ∧ (¬(SecondCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (LindelofSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) ∧ (¬(ParacompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (¬(BaireSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (TopologyByExample.HasCountableDispersionSet (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) ∧ (¬(CompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) ∧ (SigmaCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) ∧ (LocallyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) ∧ (TopologyByExample.HomogeneousSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) := ⟨fact253, fact257, fact264, fact270, fact274, fact276, fact277, fact279, fact280, fact282, fact283, fact284, fact286, fact287, fact268, fact288, fact289, fact290, fact292⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises7 : studyRow (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) = (fun i ↦ (238656 : Nat).testBit i.val) :=
-  mk_realises 238656 (dec_false fact254) (dec_false fact258) (dec_false fact265) (dec_false fact271) (dec_false fact273) (dec_false fact275) (dec_true fact276) (dec_false fact278) (dec_false fact279) (dec_false fact282) (dec_true fact283) (dec_false fact284) (dec_false fact286) (dec_true fact287) (dec_false fact269) (dec_true fact288) (dec_true fact289) (dec_true fact290) (dec_false fact292)
+  mk_realises 238656 (dec_false fact253) (dec_false fact257) (dec_false fact264) (dec_false fact270) (dec_false fact274) (dec_false fact276) (dec_true fact277) (dec_false fact279) (dec_false fact280) (dec_false fact282) (dec_true fact283) (dec_false fact284) (dec_false fact286) (dec_true fact287) (dec_false fact268) (dec_true fact288) (dec_true fact289) (dec_true fact290) (dec_false fact292)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow7 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (238656 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)), inferInstance, ⟨fact293, fact255, fact294, fact295⟩, realises7⟩
+  ⟨(TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)), inferInstance, ⟨fact293, fact254, fact294, fact295⟩, realises7⟩
 -- 0000000000000000001: uniform-ultrafilter-doubled-cantor
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -11031,183 +11285,183 @@ theorem existsRow8 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ 
 -- 0000000000000100001: ultrafilter-doubled-rudin-rationals
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness9 : (¬(T2Space TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(RegularSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(CompletelyRegularSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(NormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(FirstCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(SecondCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(LindelofSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(ParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(BaireSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) ∧ (¬(CompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(LocallyConnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := ⟨fact326, fact328, fact329, fact336, fact337, fact338, fact339, fact340, fact341, fact343, fact344, fact347, fact342, fact348, fact350, fact351, fact352, fact353, fact354⟩
+theorem witness9 : (¬(T2Space TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(RegularSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(CompletelyRegularSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(NormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(FirstCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(SecondCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(LindelofSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(ParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(BaireSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) ∧ (¬(CompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(SigmaCompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(LocallyConnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := ⟨fact326, fact328, fact329, fact335, fact338, fact339, fact340, fact341, fact342, fact344, fact332, fact347, fact343, fact331, fact349, fact333, fact350, fact351, fact352⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises9 : studyRow (TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) = (fun i ↦ (270336 : Nat).testBit i.val) :=
-  mk_realises 270336 (dec_false fact326) (dec_false fact328) (dec_false fact329) (dec_false fact336) (dec_false fact337) (dec_false fact338) (dec_false fact339) (dec_false fact340) (dec_false fact341) (dec_false fact343) (dec_false fact344) (dec_false fact347) (dec_false fact342) (dec_true fact348) (dec_false fact350) (dec_false fact351) (dec_false fact352) (dec_false fact353) (dec_true fact354)
+  mk_realises 270336 (dec_false fact326) (dec_false fact328) (dec_false fact329) (dec_false fact335) (dec_false fact338) (dec_false fact339) (dec_false fact340) (dec_false fact341) (dec_false fact342) (dec_false fact344) (dec_false fact332) (dec_false fact347) (dec_false fact343) (dec_true fact331) (dec_false fact349) (dec_false fact333) (dec_false fact350) (dec_false fact351) (dec_true fact352)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow9 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (270336 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals), inferInstance, ⟨fact357, fact358, fact331, fact359⟩, realises9⟩
+  ⟨(TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals), inferInstance, ⟨fact356, fact357, fact358, fact359⟩, realises9⟩
 -- 1000000000000100001: ultrafilter-corkscrew-tree-non-urysohn
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness10 : (T2Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) ∧ (¬(RegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(LindelofSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(ParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) ∧ (¬(CompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(SigmaCompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(LocallyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := ⟨fact360, fact364, fact366, fact369, fact370, fact371, fact372, fact373, fact374, fact376, fact377, fact378, fact375, fact379, fact382, fact383, fact384, fact385, fact386⟩
+theorem witness10 : (T2Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) ∧ (¬(RegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(LindelofSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(ParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) ∧ (¬(CompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(SigmaCompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(LocallyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) := ⟨fact360, fact364, fact368, fact371, fact372, fact373, fact374, fact375, fact376, fact377, fact378, fact379, fact367, fact380, fact383, fact384, fact385, fact386, fact387⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises10 : studyRow (TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) = (fun i ↦ (270337 : Nat).testBit i.val) :=
-  mk_realises 270337 (dec_true fact360) (dec_false fact364) (dec_false fact366) (dec_false fact369) (dec_false fact370) (dec_false fact371) (dec_false fact372) (dec_false fact373) (dec_false fact374) (dec_false fact376) (dec_false fact377) (dec_false fact378) (dec_false fact375) (dec_true fact379) (dec_false fact382) (dec_false fact383) (dec_false fact384) (dec_false fact385) (dec_true fact386)
+  mk_realises 270337 (dec_true fact360) (dec_false fact364) (dec_false fact368) (dec_false fact371) (dec_false fact372) (dec_false fact373) (dec_false fact374) (dec_false fact375) (dec_false fact376) (dec_false fact377) (dec_false fact378) (dec_false fact379) (dec_false fact367) (dec_true fact380) (dec_false fact383) (dec_false fact384) (dec_false fact385) (dec_false fact386) (dec_true fact387)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow10 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (270337 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn), inferInstance, ⟨fact387, fact361, fact380, fact389⟩, realises10⟩
+  ⟨(TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn), inferInstance, ⟨fact388, fact361, fact381, fact390⟩, realises10⟩
 -- 1100000000000100001: bridge-tree-corkscrew
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness11 : (T2Space TopologyByExample.BridgeProfiles.Corkscrew) ∧ (RegularSpace TopologyByExample.BridgeProfiles.Corkscrew) ∧ (¬(CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(NormalSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(LindelofSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(ParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(BaireSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Corkscrew) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew) := ⟨fact390, fact391, fact395, fact398, fact399, fact400, fact401, fact402, fact403, fact405, fact407, fact408, fact404, fact409, fact411, fact410, fact414, fact415, fact416⟩
+theorem witness11 : (T2Space TopologyByExample.BridgeProfiles.Corkscrew) ∧ (RegularSpace TopologyByExample.BridgeProfiles.Corkscrew) ∧ (¬(CompletelyRegularSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(NormalSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(LindelofSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(ParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(BaireSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Corkscrew) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew) := ⟨fact391, fact392, fact396, fact399, fact400, fact401, fact402, fact403, fact404, fact406, fact408, fact409, fact405, fact410, fact412, fact411, fact415, fact416, fact417⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises11 : studyRow (TopologyByExample.BridgeProfiles.Corkscrew) = (fun i ↦ (270339 : Nat).testBit i.val) :=
-  mk_realises 270339 (dec_true fact390) (dec_true fact391) (dec_false fact395) (dec_false fact398) (dec_false fact399) (dec_false fact400) (dec_false fact401) (dec_false fact402) (dec_false fact403) (dec_false fact405) (dec_false fact407) (dec_false fact408) (dec_false fact404) (dec_true fact409) (dec_false fact411) (dec_false fact410) (dec_false fact414) (dec_false fact415) (dec_true fact416)
+  mk_realises 270339 (dec_true fact391) (dec_true fact392) (dec_false fact396) (dec_false fact399) (dec_false fact400) (dec_false fact401) (dec_false fact402) (dec_false fact403) (dec_false fact404) (dec_false fact406) (dec_false fact408) (dec_false fact409) (dec_false fact405) (dec_true fact410) (dec_false fact412) (dec_false fact411) (dec_false fact415) (dec_false fact416) (dec_true fact417)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow11 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (270339 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.BridgeProfiles.Corkscrew), inferInstance, ⟨fact420, fact392, fact412, fact421⟩, realises11⟩
+  ⟨(TopologyByExample.BridgeProfiles.Corkscrew), inferInstance, ⟨fact421, fact393, fact413, fact422⟩, realises11⟩
 -- 1110000000000100001: bridge-tree-deleted-plank
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness12 : (T2Space TopologyByExample.BridgeProfiles.DeletedPlank) ∧ (RegularSpace TopologyByExample.BridgeProfiles.DeletedPlank) ∧ (CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlank) ∧ (¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(SecondCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(LindelofSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(BaireSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.DeletedPlank) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank) := ⟨fact422, fact424, fact423, fact425, fact427, fact428, fact429, fact430, fact431, fact433, fact436, fact437, fact432, fact438, fact439, fact440, fact444, fact445, fact446⟩
+theorem witness12 : (T2Space TopologyByExample.BridgeProfiles.DeletedPlank) ∧ (RegularSpace TopologyByExample.BridgeProfiles.DeletedPlank) ∧ (CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlank) ∧ (¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(SecondCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(LindelofSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(ParacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(BaireSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.DeletedPlank) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank) := ⟨fact423, fact425, fact424, fact426, fact428, fact429, fact430, fact431, fact432, fact434, fact437, fact438, fact433, fact439, fact440, fact441, fact445, fact446, fact447⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises12 : studyRow (TopologyByExample.BridgeProfiles.DeletedPlank) = (fun i ↦ (270343 : Nat).testBit i.val) :=
-  mk_realises 270343 (dec_true fact422) (dec_true fact424) (dec_true fact423) (dec_false fact425) (dec_false fact427) (dec_false fact428) (dec_false fact429) (dec_false fact430) (dec_false fact431) (dec_false fact433) (dec_false fact436) (dec_false fact437) (dec_false fact432) (dec_true fact438) (dec_false fact439) (dec_false fact440) (dec_false fact444) (dec_false fact445) (dec_true fact446)
+  mk_realises 270343 (dec_true fact423) (dec_true fact425) (dec_true fact424) (dec_false fact426) (dec_false fact428) (dec_false fact429) (dec_false fact430) (dec_false fact431) (dec_false fact432) (dec_false fact434) (dec_false fact437) (dec_false fact438) (dec_false fact433) (dec_true fact439) (dec_false fact440) (dec_false fact441) (dec_false fact445) (dec_false fact446) (dec_true fact447)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow12 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (270343 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.BridgeProfiles.DeletedPlank), inferInstance, ⟨fact450, fact451, fact441, fact452⟩, realises12⟩
+  ⟨(TopologyByExample.BridgeProfiles.DeletedPlank), inferInstance, ⟨fact451, fact452, fact442, fact453⟩, realises12⟩
 -- 1111000000000100001: bridge-tree-ordinal
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness13 : (T2Space TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(FirstCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(SecondCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(LindelofSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(BaireSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := ⟨fact453, fact458, fact460, fact456, fact461, fact462, fact463, fact464, fact465, fact467, fact470, fact471, fact466, fact472, fact473, fact474, fact478, fact479, fact480⟩
+theorem witness13 : (T2Space TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (RegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (CompletelyRegularSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (NormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(FirstCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(SecondCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(LindelofSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(BaireSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.OrdinalSeed) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := ⟨fact454, fact459, fact461, fact457, fact462, fact463, fact464, fact465, fact466, fact468, fact471, fact472, fact467, fact473, fact474, fact475, fact479, fact480, fact481⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises13 : studyRow (TopologyByExample.BridgeProfiles.OrdinalSeed) = (fun i ↦ (270351 : Nat).testBit i.val) :=
-  mk_realises 270351 (dec_true fact453) (dec_true fact458) (dec_true fact460) (dec_true fact456) (dec_false fact461) (dec_false fact462) (dec_false fact463) (dec_false fact464) (dec_false fact465) (dec_false fact467) (dec_false fact470) (dec_false fact471) (dec_false fact466) (dec_true fact472) (dec_false fact473) (dec_false fact474) (dec_false fact478) (dec_false fact479) (dec_true fact480)
+  mk_realises 270351 (dec_true fact454) (dec_true fact459) (dec_true fact461) (dec_true fact457) (dec_false fact462) (dec_false fact463) (dec_false fact464) (dec_false fact465) (dec_false fact466) (dec_false fact468) (dec_false fact471) (dec_false fact472) (dec_false fact467) (dec_true fact473) (dec_false fact474) (dec_false fact475) (dec_false fact479) (dec_false fact480) (dec_true fact481)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow13 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (270351 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.BridgeProfiles.OrdinalSeed), inferInstance, ⟨fact484, fact454, fact475, fact485⟩, realises13⟩
+  ⟨(TopologyByExample.BridgeProfiles.OrdinalSeed), inferInstance, ⟨fact485, fact455, fact476, fact486⟩, realises13⟩
 -- 1111100000000100001: bridge-tree-bing-h
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness14 : (T2Space TopologyByExample.BridgeProfiles.BingH) ∧ (RegularSpace TopologyByExample.BridgeProfiles.BingH) ∧ (CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH) ∧ (NormalSpace TopologyByExample.BridgeProfiles.BingH) ∧ (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH) ∧ (¬(FirstCountableTopology TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(SecondCountableTopology TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(LindelofSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(ParacompactSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(BaireSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.BingH) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.BingH) := ⟨fact486, fact492, fact491, fact489, fact487, fact493, fact494, fact495, fact496, fact497, fact500, fact501, fact502, fact503, fact504, fact505, fact510, fact511, fact512⟩
+theorem witness14 : (T2Space TopologyByExample.BridgeProfiles.BingH) ∧ (RegularSpace TopologyByExample.BridgeProfiles.BingH) ∧ (CompletelyRegularSpace TopologyByExample.BridgeProfiles.BingH) ∧ (NormalSpace TopologyByExample.BridgeProfiles.BingH) ∧ (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH) ∧ (¬(FirstCountableTopology TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(SecondCountableTopology TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(LindelofSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(ParacompactSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(BaireSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.BingH) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.BingH)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.BingH) := ⟨fact487, fact493, fact492, fact490, fact488, fact494, fact495, fact496, fact497, fact498, fact501, fact502, fact503, fact504, fact505, fact506, fact511, fact512, fact513⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises14 : studyRow (TopologyByExample.BridgeProfiles.BingH) = (fun i ↦ (270367 : Nat).testBit i.val) :=
-  mk_realises 270367 (dec_true fact486) (dec_true fact492) (dec_true fact491) (dec_true fact489) (dec_true fact487) (dec_false fact493) (dec_false fact494) (dec_false fact495) (dec_false fact496) (dec_false fact497) (dec_false fact500) (dec_false fact501) (dec_false fact502) (dec_true fact503) (dec_false fact504) (dec_false fact505) (dec_false fact510) (dec_false fact511) (dec_true fact512)
+  mk_realises 270367 (dec_true fact487) (dec_true fact493) (dec_true fact492) (dec_true fact490) (dec_true fact488) (dec_false fact494) (dec_false fact495) (dec_false fact496) (dec_false fact497) (dec_false fact498) (dec_false fact501) (dec_false fact502) (dec_false fact503) (dec_true fact504) (dec_false fact505) (dec_false fact506) (dec_false fact511) (dec_false fact512) (dec_true fact513)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow14 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (270367 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.BridgeProfiles.BingH), inferInstance, ⟨fact516, fact506, fact507, fact517⟩, realises14⟩
+  ⟨(TopologyByExample.BridgeProfiles.BingH), inferInstance, ⟨fact517, fact507, fact508, fact518⟩, realises14⟩
 -- 0000000000010100001: doubled-bridge-point
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness15 : (¬(T2Space TopologyByExample.DoubledBridgePoint)) ∧ (¬(RegularSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(CompletelyRegularSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(NormalSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(FirstCountableTopology TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(SecondCountableTopology TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(LindelofSpace TopologyByExample.DoubledBridgePoint)) ∧ (ParacompactSpace TopologyByExample.DoubledBridgePoint) ∧ (¬(BaireSpace TopologyByExample.DoubledBridgePoint)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.DoubledBridgePoint) ∧ (¬(CompactSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(SigmaCompactSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(LocallyConnectedSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.DoubledBridgePoint)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DoubledBridgePoint) := ⟨fact518, fact520, fact521, fact528, fact530, fact531, fact532, fact533, fact534, fact536, fact537, fact538, fact535, fact539, fact524, fact540, fact542, fact543, fact544⟩
+theorem witness15 : (¬(T2Space TopologyByExample.DoubledBridgePoint)) ∧ (¬(RegularSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(CompletelyRegularSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(NormalSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(FirstCountableTopology TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(SecondCountableTopology TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(LindelofSpace TopologyByExample.DoubledBridgePoint)) ∧ (ParacompactSpace TopologyByExample.DoubledBridgePoint) ∧ (¬(BaireSpace TopologyByExample.DoubledBridgePoint)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.DoubledBridgePoint) ∧ (¬(CompactSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(SigmaCompactSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(LocallyConnectedSpace TopologyByExample.DoubledBridgePoint)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.DoubledBridgePoint)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DoubledBridgePoint) := ⟨fact519, fact521, fact522, fact529, fact531, fact532, fact533, fact534, fact535, fact537, fact538, fact539, fact536, fact540, fact525, fact541, fact543, fact544, fact545⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises15 : studyRow (TopologyByExample.DoubledBridgePoint) = (fun i ↦ (272384 : Nat).testBit i.val) :=
-  mk_realises 272384 (dec_false fact518) (dec_false fact520) (dec_false fact521) (dec_false fact528) (dec_false fact530) (dec_false fact531) (dec_false fact532) (dec_false fact533) (dec_false fact534) (dec_false fact536) (dec_false fact537) (dec_true fact538) (dec_false fact535) (dec_true fact539) (dec_false fact524) (dec_false fact540) (dec_false fact542) (dec_false fact543) (dec_true fact544)
+  mk_realises 272384 (dec_false fact519) (dec_false fact521) (dec_false fact522) (dec_false fact529) (dec_false fact531) (dec_false fact532) (dec_false fact533) (dec_false fact534) (dec_false fact535) (dec_false fact537) (dec_false fact538) (dec_true fact539) (dec_false fact536) (dec_true fact540) (dec_false fact525) (dec_false fact541) (dec_false fact543) (dec_false fact544) (dec_true fact545)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow15 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (272384 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.DoubledBridgePoint), inferInstance, ⟨fact547, fact526, fact522, fact548⟩, realises15⟩
+  ⟨(TopologyByExample.DoubledBridgePoint), inferInstance, ⟨fact548, fact527, fact523, fact549⟩, realises15⟩
 -- 1111000000010100001: bridge-tree-plank
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness16 : (T2Space TopologyByExample.BridgeProfiles.Plank) ∧ (RegularSpace TopologyByExample.BridgeProfiles.Plank) ∧ (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Plank) ∧ (NormalSpace TopologyByExample.BridgeProfiles.Plank) ∧ (¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(LindelofSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (ParacompactSpace TopologyByExample.BridgeProfiles.Plank) ∧ (¬(BaireSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Plank) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Plank) := ⟨fact549, fact553, fact556, fact551, fact558, fact559, fact560, fact561, fact562, fact564, fact565, fact554, fact563, fact566, fact568, fact567, fact572, fact573, fact574⟩
+theorem witness16 : (T2Space TopologyByExample.BridgeProfiles.Plank) ∧ (RegularSpace TopologyByExample.BridgeProfiles.Plank) ∧ (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Plank) ∧ (NormalSpace TopologyByExample.BridgeProfiles.Plank) ∧ (¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(LindelofSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (ParacompactSpace TopologyByExample.BridgeProfiles.Plank) ∧ (¬(BaireSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Plank) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Plank)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Plank) := ⟨fact550, fact554, fact557, fact552, fact559, fact560, fact561, fact562, fact563, fact565, fact566, fact555, fact564, fact567, fact569, fact568, fact573, fact574, fact575⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises16 : studyRow (TopologyByExample.BridgeProfiles.Plank) = (fun i ↦ (272399 : Nat).testBit i.val) :=
-  mk_realises 272399 (dec_true fact549) (dec_true fact553) (dec_true fact556) (dec_true fact551) (dec_false fact558) (dec_false fact559) (dec_false fact560) (dec_false fact561) (dec_false fact562) (dec_false fact564) (dec_false fact565) (dec_true fact554) (dec_false fact563) (dec_true fact566) (dec_false fact568) (dec_false fact567) (dec_false fact572) (dec_false fact573) (dec_true fact574)
+  mk_realises 272399 (dec_true fact550) (dec_true fact554) (dec_true fact557) (dec_true fact552) (dec_false fact559) (dec_false fact560) (dec_false fact561) (dec_false fact562) (dec_false fact563) (dec_false fact565) (dec_false fact566) (dec_true fact555) (dec_false fact564) (dec_true fact567) (dec_false fact569) (dec_false fact568) (dec_false fact573) (dec_false fact574) (dec_true fact575)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow16 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (272399 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.BridgeProfiles.Plank), inferInstance, ⟨fact578, fact550, fact569, fact579⟩, realises16⟩
+  ⟨(TopologyByExample.BridgeProfiles.Plank), inferInstance, ⟨fact579, fact551, fact570, fact580⟩, realises16⟩
 -- 1111100000010100001: bridge-tree-point
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness17 : (T2Space TopologyByExample.BridgeProfiles.Point) ∧ (RegularSpace TopologyByExample.BridgeProfiles.Point) ∧ (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point) ∧ (NormalSpace TopologyByExample.BridgeProfiles.Point) ∧ (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Point) ∧ (¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Point)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Point)) ∧ (¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Point)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Point)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Point)) ∧ (¬(LindelofSpace TopologyByExample.BridgeProfiles.Point)) ∧ (ParacompactSpace TopologyByExample.BridgeProfiles.Point) ∧ (¬(BaireSpace TopologyByExample.BridgeProfiles.Point)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Point) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.Point)) ∧ (¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Point)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Point)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Point)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Point) := ⟨fact580, fact584, fact583, fact585, fact586, fact587, fact588, fact589, fact590, fact591, fact592, fact581, fact593, fact594, fact596, fact595, fact601, fact602, fact603⟩
+theorem witness17 : (T2Space TopologyByExample.BridgeProfiles.Point) ∧ (RegularSpace TopologyByExample.BridgeProfiles.Point) ∧ (CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point) ∧ (NormalSpace TopologyByExample.BridgeProfiles.Point) ∧ (PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Point) ∧ (¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Point)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Point)) ∧ (¬(SecondCountableTopology TopologyByExample.BridgeProfiles.Point)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Point)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.Point)) ∧ (¬(LindelofSpace TopologyByExample.BridgeProfiles.Point)) ∧ (ParacompactSpace TopologyByExample.BridgeProfiles.Point) ∧ (¬(BaireSpace TopologyByExample.BridgeProfiles.Point)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Point) ∧ (¬(CompactSpace TopologyByExample.BridgeProfiles.Point)) ∧ (¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Point)) ∧ (¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Point)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Point)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.BridgeProfiles.Point) := ⟨fact581, fact585, fact584, fact586, fact587, fact588, fact589, fact590, fact591, fact592, fact593, fact582, fact594, fact595, fact597, fact596, fact602, fact603, fact604⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises17 : studyRow (TopologyByExample.BridgeProfiles.Point) = (fun i ↦ (272415 : Nat).testBit i.val) :=
-  mk_realises 272415 (dec_true fact580) (dec_true fact584) (dec_true fact583) (dec_true fact585) (dec_true fact586) (dec_false fact587) (dec_false fact588) (dec_false fact589) (dec_false fact590) (dec_false fact591) (dec_false fact592) (dec_true fact581) (dec_false fact593) (dec_true fact594) (dec_false fact596) (dec_false fact595) (dec_false fact601) (dec_false fact602) (dec_true fact603)
+  mk_realises 272415 (dec_true fact581) (dec_true fact585) (dec_true fact584) (dec_true fact586) (dec_true fact587) (dec_false fact588) (dec_false fact589) (dec_false fact590) (dec_false fact591) (dec_false fact592) (dec_false fact593) (dec_true fact582) (dec_false fact594) (dec_true fact595) (dec_false fact597) (dec_false fact596) (dec_false fact602) (dec_false fact603) (dec_true fact604)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow17 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (272415 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.BridgeProfiles.Point), inferInstance, ⟨fact607, fact597, fact598, fact608⟩, realises17⟩
+  ⟨(TopologyByExample.BridgeProfiles.Point), inferInstance, ⟨fact608, fact598, fact599, fact609⟩, realises17⟩
 -- 0000000000000000101: non-homogeneous-uniform-ultrafilter-omega1
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness18 : (¬(T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(NormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(FirstCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(SecondCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(ParacompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(BaireSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(CompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := ⟨fact609, fact613, fact614, fact621, fact623, fact625, fact626, fact627, fact628, fact630, fact631, fact634, fact629, fact635, fact637, fact636, fact616, fact638, fact639⟩
+theorem witness18 : (¬(T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(NormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(FirstCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(SecondCountableTopology TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(ParacompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(BaireSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(CompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (¬(SigmaCompactSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) := ⟨fact610, fact614, fact615, fact622, fact624, fact626, fact627, fact628, fact629, fact631, fact632, fact635, fact630, fact636, fact638, fact637, fact617, fact639, fact640⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises18 : studyRow (TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) = (fun i ↦ (327680 : Nat).testBit i.val) :=
-  mk_realises 327680 (dec_false fact609) (dec_false fact613) (dec_false fact614) (dec_false fact621) (dec_false fact623) (dec_false fact625) (dec_false fact626) (dec_false fact627) (dec_false fact628) (dec_false fact630) (dec_false fact631) (dec_false fact634) (dec_false fact629) (dec_false fact635) (dec_false fact637) (dec_false fact636) (dec_true fact616) (dec_false fact638) (dec_true fact639)
+  mk_realises 327680 (dec_false fact610) (dec_false fact614) (dec_false fact615) (dec_false fact622) (dec_false fact624) (dec_false fact626) (dec_false fact627) (dec_false fact628) (dec_false fact629) (dec_false fact631) (dec_false fact632) (dec_false fact635) (dec_false fact630) (dec_false fact636) (dec_false fact638) (dec_false fact637) (dec_true fact617) (dec_false fact639) (dec_true fact640)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow18 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (327680 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), inferInstance, ⟨fact643, fact610, fact615, fact644⟩, realises18⟩
+  ⟨(TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne), inferInstance, ⟨fact644, fact611, fact616, fact645⟩, realises18⟩
 -- 0000000000100000101: lindelof-uniform-ultrafilter-omega1
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness19 : (¬(T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(NormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(FirstCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(SecondCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (LindelofSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) ∧ (¬(ParacompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(BaireSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(SigmaCompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := ⟨fact645, fact649, fact652, fact661, fact663, fact665, fact666, fact667, fact668, fact670, fact650, fact672, fact669, fact673, fact659, fact658, fact654, fact674, fact675⟩
+theorem witness19 : (¬(T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(NormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(FirstCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(SecondCountableTopology TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (LindelofSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) ∧ (¬(ParacompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(BaireSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(CompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (¬(SigmaCompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) := ⟨fact646, fact650, fact653, fact662, fact664, fact666, fact667, fact668, fact669, fact671, fact651, fact673, fact670, fact674, fact660, fact659, fact655, fact675, fact676⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises19 : studyRow (TopologyByExample.LindelofUniformUltrafilterOmegaOne) = (fun i ↦ (328704 : Nat).testBit i.val) :=
-  mk_realises 328704 (dec_false fact645) (dec_false fact649) (dec_false fact652) (dec_false fact661) (dec_false fact663) (dec_false fact665) (dec_false fact666) (dec_false fact667) (dec_false fact668) (dec_false fact670) (dec_true fact650) (dec_false fact672) (dec_false fact669) (dec_false fact673) (dec_false fact659) (dec_false fact658) (dec_true fact654) (dec_false fact674) (dec_true fact675)
+  mk_realises 328704 (dec_false fact646) (dec_false fact650) (dec_false fact653) (dec_false fact662) (dec_false fact664) (dec_false fact666) (dec_false fact667) (dec_false fact668) (dec_false fact669) (dec_false fact671) (dec_true fact651) (dec_false fact673) (dec_false fact670) (dec_false fact674) (dec_false fact660) (dec_false fact659) (dec_true fact655) (dec_false fact675) (dec_true fact676)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow19 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (328704 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.LindelofUniformUltrafilterOmegaOne), inferInstance, ⟨fact678, fact646, fact653, fact679⟩, realises19⟩
+  ⟨(TopologyByExample.LindelofUniformUltrafilterOmegaOne), inferInstance, ⟨fact679, fact647, fact654, fact680⟩, realises19⟩
 -- 0000000000100001101: sigma-compact-uniform-ultrafilter-omega1
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness20 : (¬(T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(NormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(FirstCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(SecondCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (LindelofSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) ∧ (¬(ParacompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(BaireSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (SigmaCompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) ∧ (LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := ⟨fact680, fact684, fact690, fact694, fact696, fact698, fact699, fact700, fact701, fact703, fact705, fact707, fact702, fact708, fact688, fact704, fact686, fact709, fact710⟩
+theorem witness20 : (¬(T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(NormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(FirstCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(SecondCountableTopology TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (LindelofSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) ∧ (¬(ParacompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(BaireSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (¬(CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (SigmaCompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) ∧ (LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) := ⟨fact681, fact685, fact691, fact695, fact697, fact699, fact700, fact701, fact702, fact704, fact706, fact708, fact703, fact709, fact689, fact705, fact687, fact710, fact711⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises20 : studyRow (TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) = (fun i ↦ (361472 : Nat).testBit i.val) :=
-  mk_realises 361472 (dec_false fact680) (dec_false fact684) (dec_false fact690) (dec_false fact694) (dec_false fact696) (dec_false fact698) (dec_false fact699) (dec_false fact700) (dec_false fact701) (dec_false fact703) (dec_true fact705) (dec_false fact707) (dec_false fact702) (dec_false fact708) (dec_false fact688) (dec_true fact704) (dec_true fact686) (dec_false fact709) (dec_true fact710)
+  mk_realises 361472 (dec_false fact681) (dec_false fact685) (dec_false fact691) (dec_false fact695) (dec_false fact697) (dec_false fact699) (dec_false fact700) (dec_false fact701) (dec_false fact702) (dec_false fact704) (dec_true fact706) (dec_false fact708) (dec_false fact703) (dec_false fact709) (dec_false fact689) (dec_true fact705) (dec_true fact687) (dec_false fact710) (dec_true fact711)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow20 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (361472 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne), inferInstance, ⟨fact713, fact681, fact685, fact714⟩, realises20⟩
+  ⟨(TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne), inferInstance, ⟨fact714, fact682, fact686, fact715⟩, realises20⟩
 -- 0000000000110011101: compact-uniform-ultrafilter-omega1
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness21 : (¬(T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(NormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(FirstCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(SecondCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (LindelofSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) ∧ (ParacompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) ∧ (¬(BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) ∧ (SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) ∧ (LocallyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := ⟨fact715, fact719, fact720, fact728, fact730, fact732, fact733, fact734, fact735, fact736, fact739, fact740, fact725, fact741, fact737, fact738, fact722, fact742, fact743⟩
+theorem witness21 : (¬(T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(NormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(FirstCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(SecondCountableTopology TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (LindelofSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) ∧ (ParacompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) ∧ (¬(BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) ∧ (SigmaCompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) ∧ (LocallyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) := ⟨fact716, fact720, fact721, fact729, fact731, fact733, fact734, fact735, fact736, fact737, fact740, fact741, fact726, fact742, fact738, fact739, fact723, fact743, fact744⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises21 : studyRow (TopologyByExample.CompactUniformUltrafilterOmegaOne) = (fun i ↦ (379904 : Nat).testBit i.val) :=
-  mk_realises 379904 (dec_false fact715) (dec_false fact719) (dec_false fact720) (dec_false fact728) (dec_false fact730) (dec_false fact732) (dec_false fact733) (dec_false fact734) (dec_false fact735) (dec_false fact736) (dec_true fact739) (dec_true fact740) (dec_false fact725) (dec_false fact741) (dec_true fact737) (dec_true fact738) (dec_true fact722) (dec_false fact742) (dec_true fact743)
+  mk_realises 379904 (dec_false fact716) (dec_false fact720) (dec_false fact721) (dec_false fact729) (dec_false fact731) (dec_false fact733) (dec_false fact734) (dec_false fact735) (dec_false fact736) (dec_false fact737) (dec_true fact740) (dec_true fact741) (dec_false fact726) (dec_false fact742) (dec_true fact738) (dec_true fact739) (dec_true fact723) (dec_false fact743) (dec_true fact744)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow21 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (379904 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.CompactUniformUltrafilterOmegaOne), inferInstance, ⟨fact746, fact716, fact721, fact747⟩, realises21⟩
+  ⟨(TopologyByExample.CompactUniformUltrafilterOmegaOne), inferInstance, ⟨fact747, fact717, fact722, fact748⟩, realises21⟩
 -- 0000000000000000111: uniform-ultrafilter-omega1
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness22 : (¬(T2Space TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(NormalSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(FirstCountableTopology TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(SecondCountableTopology TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(LindelofSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(ParacompactSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(BaireSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(CompactSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(SigmaCompactSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) ∧ (TopologyByExample.HomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne) := ⟨fact748, fact752, fact758, fact764, fact768, fact769, fact770, fact771, fact772, fact774, fact775, fact756, fact773, fact776, fact766, fact765, fact755, fact777, fact778⟩
+theorem witness22 : (¬(T2Space TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(NormalSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(FirstCountableTopology TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(SecondCountableTopology TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(LindelofSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(ParacompactSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(BaireSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(CompactSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (¬(SigmaCompactSpace TopologyByExample.UniformUltrafilterOmegaOne)) ∧ (LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne) ∧ (TopologyByExample.HomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne) := ⟨fact749, fact753, fact759, fact765, fact769, fact770, fact771, fact772, fact773, fact775, fact776, fact757, fact774, fact777, fact767, fact766, fact756, fact778, fact779⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises22 : studyRow (TopologyByExample.UniformUltrafilterOmegaOne) = (fun i ↦ (458752 : Nat).testBit i.val) :=
-  mk_realises 458752 (dec_false fact748) (dec_false fact752) (dec_false fact758) (dec_false fact764) (dec_false fact768) (dec_false fact769) (dec_false fact770) (dec_false fact771) (dec_false fact772) (dec_false fact774) (dec_false fact775) (dec_false fact756) (dec_false fact773) (dec_false fact776) (dec_false fact766) (dec_false fact765) (dec_true fact755) (dec_true fact777) (dec_true fact778)
+  mk_realises 458752 (dec_false fact749) (dec_false fact753) (dec_false fact759) (dec_false fact765) (dec_false fact769) (dec_false fact770) (dec_false fact771) (dec_false fact772) (dec_false fact773) (dec_false fact775) (dec_false fact776) (dec_false fact757) (dec_false fact774) (dec_false fact777) (dec_false fact767) (dec_false fact766) (dec_true fact756) (dec_true fact778) (dec_true fact779)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow22 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (458752 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.UniformUltrafilterOmegaOne), inferInstance, ⟨fact782, fact749, fact759, fact783⟩, realises22⟩
+  ⟨(TopologyByExample.UniformUltrafilterOmegaOne), inferInstance, ⟨fact783, fact750, fact760, fact784⟩, realises22⟩
 -- 0000001000000100111: ultrafilter-discrete-extension
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness23 : (¬(T2Space TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(RegularSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterDiscreteExtension)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterDiscreteExtension) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(LindelofSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(ParacompactSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(BaireSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterDiscreteExtension) ∧ (¬(CompactSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) ∧ (TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterDiscreteExtension) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterDiscreteExtension) := ⟨fact784, fact788, fact789, fact796, fact801, fact803, fact804, fact806, fact807, fact808, fact805, fact810, fact815, fact816, fact818, fact817, fact791, fact819, fact820⟩
+theorem witness23 : (¬(T2Space TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(RegularSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterDiscreteExtension)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterDiscreteExtension) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(LindelofSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(ParacompactSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(BaireSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterDiscreteExtension) ∧ (¬(CompactSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (¬(SigmaCompactSpace TopologyByExample.UltrafilterDiscreteExtension)) ∧ (LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension) ∧ (TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterDiscreteExtension) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterDiscreteExtension) := ⟨fact785, fact789, fact790, fact797, fact802, fact804, fact805, fact807, fact808, fact809, fact806, fact811, fact816, fact817, fact819, fact818, fact792, fact820, fact821⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises23 : studyRow (TopologyByExample.UltrafilterDiscreteExtension) = (fun i ↦ (467008 : Nat).testBit i.val) :=
-  mk_realises 467008 (dec_false fact784) (dec_false fact788) (dec_false fact789) (dec_false fact796) (dec_false fact801) (dec_false fact803) (dec_true fact804) (dec_false fact806) (dec_false fact807) (dec_false fact808) (dec_false fact805) (dec_false fact810) (dec_false fact815) (dec_true fact816) (dec_false fact818) (dec_false fact817) (dec_true fact791) (dec_true fact819) (dec_true fact820)
+  mk_realises 467008 (dec_false fact785) (dec_false fact789) (dec_false fact790) (dec_false fact797) (dec_false fact802) (dec_false fact804) (dec_true fact805) (dec_false fact807) (dec_false fact808) (dec_false fact809) (dec_false fact806) (dec_false fact811) (dec_false fact816) (dec_true fact817) (dec_false fact819) (dec_false fact818) (dec_true fact792) (dec_true fact820) (dec_true fact821)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow23 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (467008 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.UltrafilterDiscreteExtension), inferInstance, ⟨fact821, fact785, fact790, fact822⟩, realises23⟩
+  ⟨(TopologyByExample.UltrafilterDiscreteExtension), inferInstance, ⟨fact822, fact786, fact791, fact823⟩, realises23⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The study assignments realised by topological spaces with carriers in `Type`. -/

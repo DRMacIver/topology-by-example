@@ -9,6 +9,7 @@ public import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessCo
 import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -102,6 +103,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -182,6 +207,7 @@ public import TopologyByExample.Theorems.RightOrderTopologies
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationMore
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -3652,14 +3678,12 @@ private theorem fact7GZ2PMVYEVFK : ¬(LocallyPathConnectedSpace TopologyByExampl
   propLogic7P4VMALEVM6E _ _ _ fact7UQ434SDAU7T factI4VLB2F3THIE (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)))
 private theorem fact34BTNMGAWWHD : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
   propLogic35ABAMOZBBM3 _ _ _ factICJCRSF6EHJ4 factI4VLB2F3THIE (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)))
-private theorem factELBZO2P3GH7I : ∃ s : Set TopologyByExample.BridgeProfiles.OrdinalSeed, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s := TopologyByExample.BiconnectedBridgeTree.closed_discrete
-private theorem factX2EFEHGG7Z6N : TopologyByExample.HasClosedPoint TopologyByExample.BridgeProfiles.OrdinalSeed :=
-  propLogic2ONNXVYZFURY _ _ factELBZO2P3GH7I (fun h1 ↦ «conditional_rule.closed-discrete-continuum-implies-has-closed-point» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)) (h1 := h1))
-private theorem factVFXHYHU724NC : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_paracompactSpace
-private theorem factH2PKZ7FQNHXN : ¬(CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
-  propLogicHSOW4744KAQM _ _ factVFXHYHU724NC (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)))
+private theorem factZKPLXFRKMZ3P : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BiconnectedBridgeTree.countable_dispersion
+private theorem factQL6BI5Z6FC42 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_metacompactSpace
+private theorem factODXJ7IKILXVZ : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogic4UB2S7LKD7V7 _ _ _ factK7EBBPI7BYNN factQL6BI5Z6FC42 (fun _ _ ↦ «conditional_rule.sigma-compact-t2-implies-metacompact» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)))
 private theorem factXN4TKATBTLJM : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
-  propLogic4Y7JZ2XRXGXJ _ _ _ factX2EFEHGG7Z6N factH2PKZ7FQNHXN (fun _ _ ↦ «conditional_rule.ultraconnected-has-closed-point-implies-compact» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)))
+  propLogicCEAWPNL42FWE _ _ _ factZKPLXFRKMZ3P factODXJ7IKILXVZ (fun _ _ ↦ «conditional_rule.ultraconnected-has-countable-dispersion-set-implies-sigma-compact» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)))
 private theorem factBLANDNW5OXAN : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
   propLogicZZGHTQPGM6GV _ _ _ factZ4BR6L6YFTXJ factXN4TKATBTLJM (fun _ _ ↦ «conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)))
 private theorem factXTYE6Z32234O : ¬(TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
@@ -3678,6 +3702,9 @@ private theorem factSPINFQLMKTRV : ¬(TopologicalSpace.MetrizableSpace TopologyB
 private theorem fact4CCCFOGE2JRB : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
   propLogicBTI3WTX5LYSO _ _ factZ4A6SADTVZ7Z (fun _ ↦ «conditional_rule.completely-metrizable-implies-baire» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)))
 private theorem factPWYMMDZ7LRE3 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed := TopologyByExample.BridgeProfiles.OrdinalSeed.countablyMetacompactSpace
+private theorem factVFXHYHU724NC : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) := TopologyByExample.BridgeProfiles.OrdinalSeed.not_paracompactSpace
+private theorem factH2PKZ7FQNHXN : ¬(CompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+  propLogicHSOW4744KAQM _ _ factVFXHYHU724NC (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.BridgeProfiles.OrdinalSeed)))
 private theorem factMWMUA26XXDX4 : T0Space (spNMFLP7CNVG5X) :=
   propLogicO7CHVQ2DCDCU _ _ _ _ _ factWOU4F3IHMDXU Shared00.fact3FFF6R3EK4TD fact7SWO6FNNQH37 Shared00.factGJTPLLVAPDIE («conditional_rule.wedge-t0» (X := (TopologyByExample.KnasterBingHBouquet)) (Y := (TopologyByExample.KnasterOmegaOnePlusOneBouquet)))
 private theorem factNJEYJVL23GRO : T1Space (spNMFLP7CNVG5X) :=

@@ -12,6 +12,7 @@ import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Cardinals.Basic
 import TopologyByExample.Cardinals.StandardStoneValues
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -66,9 +67,32 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DenseFilterExpansion
-import TopologyByExample.Theorems.Develop
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DiscreteCompactExtension
@@ -118,7 +142,6 @@ import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.PointGames
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
 import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
@@ -132,8 +155,8 @@ import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SeparationMore
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -236,8 +259,10 @@ private theorem fact3W2VAAK4NOUO : ¬(CountablyCompactSpace TopologyByExample.Re
   propLogic7P4VMALEVM6E _ _ _ factSDB35JNUEFO5 factR3FK7274H42B (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.RealScottSpace)))
 private theorem factXWUWHL2TOIPV : ¬(CountablyCompactSpace (spF2AKMQHJS5NC)) :=
   propLogic6LDRQV7FJAA5 _ _ _ fact3W2VAAK4NOUO («conditional_rule.sum-countably-compact» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.NovakSpace.Carrier)))
+private theorem fact7BJIZZXQLF2D : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.RealScottSpace :=
+  propLogicX473YDSLEZCU _ _ _ factVQLN3WOZWOC3 factUBWKI7VX7GXV (fun _ h2 ↦ «conditional_rule.t0-not-has-nontrivial-convergent-sequence-implies-d-space» (X := (TopologyByExample.RealScottSpace)) (h2 := h2))
 private theorem factD3VVVRIZ4CO2 : ¬(TopologyByExample.AnticompactSpace TopologyByExample.RealScottSpace) :=
-  propLogicHSOW4744KAQM _ _ factBULZRL4HBHGQ (fun _ ↦ «conditional_rule.anticompact-implies-well-filtered» (X := (TopologyByExample.RealScottSpace)))
+  propLogic2LID34P6SCUI _ _ fact7BJIZZXQLF2D (fun _ ↦ «conditional_rule.anticompact-implies-no-injective-convergent-sequence» (X := (TopologyByExample.RealScottSpace)))
 private theorem factPSUZYZSEB2JM : ¬(TopologyByExample.AnticompactSpace (spF2AKMQHJS5NC)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factD3VVVRIZ4CO2 («conditional_rule.sum-anticompact» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.NovakSpace.Carrier)))
 private theorem factH554VRJSRGND : ¬(LocallyCompactSpace (spF2AKMQHJS5NC)) :=
@@ -251,18 +276,13 @@ private theorem factP7QKRHG7CF44 : ¬(FrechetUrysohnSpace (spF2AKMQHJS5NC)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factDBAOQKYJF2O5 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.NovakSpace.Carrier)))
 private theorem factDU2MUVSDRRDL : ¬(FirstCountableTopology (spF2AKMQHJS5NC)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factQ2VH4N27JPK3 («conditional_rule.sum-first-countable» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.NovakSpace.Carrier)))
-private theorem factANA7XX4EQCCC : TopologyByExample.CSpace TopologyByExample.RealScottSpace := inferInstance
-private theorem fact73L2UQ6SMMM2 : TopologyByExample.LocalHomotopy.OpenPathComponents (TopologyByExample.RealScottSpace) :=
-  propLogic2ONNXVYZFURY _ _ factANA7XX4EQCCC (fun _ ↦ «conditional_rule.c-space-implies-open-path-components» (X := (TopologyByExample.RealScottSpace)))
-private theorem factY4MTVZYVEHBI : ¬(BaireSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_baireSpace
-private theorem fact7JNJWHKVORAY : ¬(TopologyByExample.StronglyChoquetSpace TopologyByExample.RealScottSpace) :=
-  propLogicBTI3WTX5LYSO _ _ factY4MTVZYVEHBI (fun _ ↦ «conditional_rule.strongly-choquet-implies-baire» (X := (TopologyByExample.RealScottSpace)))
 private theorem factOPKHIBIXO2PG : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.RealScottSpace) :=
-  propLogicZZGHTQPGM6GV _ _ _ fact73L2UQ6SMMM2 fact7JNJWHKVORAY (fun h1 _ ↦ «conditional_rule.open-path-components-sequentially-discrete-implies-strongly-choquet» (X := (TopologyByExample.RealScottSpace)) (h1 := h1))
+  propLogicMWKKQGY7A2YT _ _ fact7BJIZZXQLF2D (fun _ ↦ «conditional_rule.sequentially-discrete-implies-not-has-nontrivial-convergent-sequence» (X := (TopologyByExample.RealScottSpace)))
 private theorem factKXYO2D2L745T : ¬(TopologyByExample.SequentiallyDiscreteSpace (spF2AKMQHJS5NC)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factOPKHIBIXO2PG («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.NovakSpace.Carrier)))
 private theorem factMGXOADKJDGUO : ¬(TopologyByExample.CountablyTightSpace (spF2AKMQHJS5NC)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factER6MPWL3VQ5M («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.NovakSpace.Carrier)))
+private theorem factANA7XX4EQCCC : TopologyByExample.CSpace TopologyByExample.RealScottSpace := inferInstance
 private theorem fact52HZQU5EYRVH : LocallyCompactSpace TopologyByExample.RealScottSpace :=
   propLogic2ONNXVYZFURY _ _ factANA7XX4EQCCC (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.RealScottSpace)))
 private theorem factDJGU3J7EZBV3 : FirstCountableTopology TopologyByExample.RealScottSpace :=
@@ -376,14 +396,8 @@ private theorem fact7EGZANVEPX5F : ¬(FrechetUrysohnSpace (spWAJSRZKAAW3J)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factDBAOQKYJF2O5 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (sp7HT7MNS3RYUX)))
 private theorem factQXPBR7ZHWBI5 : ¬(FirstCountableTopology (spWAJSRZKAAW3J)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factQ2VH4N27JPK3 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (sp7HT7MNS3RYUX)))
-private theorem fact5JTRYC4ARK5O : TopologyByExample.Develop.Developable (sp7HT7MNS3RYUX) :=
-  (by
-    let I := Bool
-    exact (TopologyByExample.Develop.lines))
-private theorem factOZXAWRDACNKL : TopologyByExample.GDeltaSpace (sp7HT7MNS3RYUX) :=
-  propLogic2ONNXVYZFURY _ _ fact5JTRYC4ARK5O (fun _ ↦ «conditional_rule.developable-implies-gdelta-space» (X := (sp7HT7MNS3RYUX)))
 private theorem factO373RRIK74RY : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp7HT7MNS3RYUX)) :=
-  propLogic4Y7JZ2XRXGXJ _ _ _ factOZXAWRDACNKL factJG7B3VTNDXPA (fun _ _ ↦ «conditional_rule.sequentially-discrete-gdelta-space-implies-anticompact» (X := (sp7HT7MNS3RYUX)))
+  propLogicHSOW4744KAQM _ _ Shared00.factC2G3VPR4RUIB (fun _ ↦ «conditional_rule.sequentially-discrete-implies-unique-sequential-limits» (X := (sp7HT7MNS3RYUX)))
 private theorem fact4A3QNAGIPAJZ : ¬(TopologyByExample.SequentiallyDiscreteSpace (spWAJSRZKAAW3J)) :=
   propLogicEORSNBC7IGRK _ _ _ factO373RRIK74RY («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (sp7HT7MNS3RYUX)))
 private theorem factJSBSTRCT4KGV : ¬(TopologyByExample.CountablyTightSpace (spWAJSRZKAAW3J)) :=

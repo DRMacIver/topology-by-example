@@ -13,6 +13,7 @@ import TopologyByExample.Cardinals.Bases
 import TopologyByExample.Cardinals.StandardExamples
 import TopologyByExample.Cardinals.StandardMoreOrdinals
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -45,9 +46,11 @@ public import TopologyByExample.Spaces.MisraPart01
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
+public import TopologyByExample.Spaces.NoetherianTests
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.Presentation.Cells
 public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
@@ -70,6 +73,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.DenseFilterExpansion
@@ -139,6 +166,7 @@ import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.SampleTrivialResolutions
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -222,8 +250,10 @@ private theorem factXKU7SYGW6R74 : ¬(TopologyByExample.CountablyParacompactSpac
   propLogicBTI3WTX5LYSO _ _ factEDGU4EPC3PRB (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.HofmannLawsonSpace)))
 private theorem factXBUZWPNXEV3P : ¬(CountablyCompactSpace TopologyByExample.HofmannLawsonSpace) :=
   propLogicHSOW4744KAQM _ _ factXKU7SYGW6R74 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.HofmannLawsonSpace)))
+private theorem factP3PKLNNERG7Z : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.HofmannLawsonSpace :=
+  propLogicX473YDSLEZCU _ _ _ factB46OXM2HIPSI factIIAFAB7TBNI2 (fun _ h2 ↦ «conditional_rule.t0-not-has-nontrivial-convergent-sequence-implies-d-space» (X := (TopologyByExample.HofmannLawsonSpace)) (h2 := h2))
 private theorem factSZ7OLN3XBHTJ : ¬(TopologyByExample.AnticompactSpace TopologyByExample.HofmannLawsonSpace) :=
-  propLogicHSOW4744KAQM _ _ factYF25JFTHSMDT (fun _ ↦ «conditional_rule.anticompact-implies-well-filtered» (X := (TopologyByExample.HofmannLawsonSpace)))
+  propLogic2LID34P6SCUI _ _ factP3PKLNNERG7Z (fun _ ↦ «conditional_rule.anticompact-implies-no-injective-convergent-sequence» (X := (TopologyByExample.HofmannLawsonSpace)))
 private theorem factO2FHKD4AA63Y : ¬(LocallyCompactSpace TopologyByExample.HofmannLawsonSpace) := TopologyByExample.HofmannLawsonSpace.not_locallyCompactSpace
 private theorem factSEK7DCHYZQN3 : TopologyByExample.CoherentSpace TopologyByExample.HofmannLawsonSpace := TopologyByExample.HofmannLawsonSpace.instCoherentSpace
 private theorem factA2AVGJ2EFSNW : SecondCountableTopology TopologyByExample.HofmannLawsonSpace := TopologyByExample.HofmannLawsonSpace.instSecondCountableTopology
@@ -233,10 +263,8 @@ private theorem fact4V4QCFHHWY6H : FrechetUrysohnSpace TopologyByExample.Hofmann
   propLogic2ONNXVYZFURY _ _ fact6BN2BQ6FRNNX (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.HofmannLawsonSpace)))
 private theorem factHVTWN3R3ZYLC : SequentialSpace TopologyByExample.HofmannLawsonSpace :=
   propLogic2ONNXVYZFURY _ _ fact4V4QCFHHWY6H (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.HofmannLawsonSpace)))
-private theorem factPEWMU273IEDX : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.HofmannLawsonSpace) :=
-  propLogicBTI3WTX5LYSO _ _ factQ5S6R6RD32EF (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (TopologyByExample.HofmannLawsonSpace)))
 private theorem factOCGCXVPAHXOQ : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.HofmannLawsonSpace) :=
-  propLogicHSOW4744KAQM _ _ factPEWMU273IEDX (fun _ ↦ «conditional_rule.sequentially-discrete-implies-totally-path-disconnected» (X := (TopologyByExample.HofmannLawsonSpace)))
+  propLogicMWKKQGY7A2YT _ _ factP3PKLNNERG7Z (fun _ ↦ «conditional_rule.sequentially-discrete-implies-not-has-nontrivial-convergent-sequence» (X := (TopologyByExample.HofmannLawsonSpace)))
 private theorem factV7E5BA2BDJEQ : TopologyByExample.HereditarilySeparableSpace TopologyByExample.HofmannLawsonSpace :=
   propLogicOVQ5B3QYRHE2 _ _ factA2AVGJ2EFSNW (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-separable» (X := (TopologyByExample.HofmannLawsonSpace)))
 private theorem factEUV5GCLF22MW : TopologyByExample.CountablyTightSpace TopologyByExample.HofmannLawsonSpace :=

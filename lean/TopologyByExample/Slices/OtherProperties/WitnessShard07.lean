@@ -151,6 +151,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -592,16 +616,15 @@ private theorem factX4YEDIQ2RSHQ : ¬(T25Space (spCZ5DOUD6E7CW)) :=
 private theorem factIF6VDDDOIV7Q : RegularSpace TopologyByExample.HewittCondensedCorkscrew.Space := TopologyByExample.HewittCondensedCorkscrew.regularSpace
 private theorem factJMOOCWCXX5LM : RegularSpace (spCZ5DOUD6E7CW) :=
   propLogicX7EGJFB2ERZ6 _ _ _ factMXZXK4QIX5FN factIF6VDDDOIV7Q («conditional_rule.indiscrete-loop-blowup-regular» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
-private theorem fact6PSSTUA544HE : T0Space TopologyByExample.HewittCondensedCorkscrew.Space :=
-  propLogicOVQ5B3QYRHE2 _ _ factO4R7U2BK5TNF (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factY7PVIGVA27L3 : TopologyByExample.StronglyConnectedSpace TopologyByExample.HewittCondensedCorkscrew.Space := TopologyByExample.HewittCondensedCorkscrew.stronglyConnectedSpace
-private theorem factMSSLTJK3H7UY : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.HewittCondensedCorkscrew.Space) := TopologyByExample.HewittCondensedCorkscrew.not_biconnectedSpace
-private theorem factYMWMCV33NBDC : ¬(Subsingleton TopologyByExample.HewittCondensedCorkscrew.Space) :=
-  propLogicBTI3WTX5LYSO _ _ factMSSLTJK3H7UY (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
-private theorem factFH4LLLYQE2HH : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
-  propLogicNXLAYIACK4BU _ _ _ factY7PVIGVA27L3 factYMWMCV33NBDC (fun _ _ ↦ «conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
+private theorem factNBGXFXZR2BI2 : TopologyByExample.PseudocompactSpace TopologyByExample.HewittCondensedCorkscrew.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factY7PVIGVA27L3 (fun _ ↦ «conditional_rule.strongly-connected-implies-pseudocompact» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
+private theorem fact6H7W3RUNQ6ZK : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.HewittCondensedCorkscrew.Space)) := fun h => h TopologyByExample.HewittCondensedCorkscrew.isMeagre_univ
+private theorem factKFSX6ZBE5CJ2 : ¬(BaireSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
+  have _h116 : Nonempty TopologyByExample.HewittCondensedCorkscrew.Space := conditionBFWLP3OG3GAX
+  propLogicHSOW4744KAQM _ _ fact6H7W3RUNQ6ZK (fun _ ↦ «conditional_rule.baire-nonempty-implies-second-category» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factS4V6SK5OLF3X : ¬(CompletelyRegularSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ fact6PSSTUA544HE factFH4LLLYQE2HH (fun _ _ ↦ «conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
+  propLogic4UB2S7LKD7V7 _ _ _ factNBGXFXZR2BI2 factKFSX6ZBE5CJ2 (fun _ _ ↦ «conditional_rule.completely-regular-pseudocompact-implies-baire» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem fact64CH6Y64DYVQ : ¬(CompletelyRegularSpace (spCZ5DOUD6E7CW)) :=
   propLogicYLCJD2M3SVOD _ _ _ factMXZXK4QIX5FN factS4V6SK5OLF3X («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factJOR5XCR23CEN : TopologyByExample.CountablyMetacompactSpace TopologyByExample.HewittCondensedCorkscrew.Space := TopologyByExample.HewittCondensedCorkscrew.countablyMetacompactSpace
@@ -622,6 +645,9 @@ private theorem fact6NEDVHHDZ2YE : PreconnectedSpace TopologyByExample.HewittCon
   propLogicOVQ5B3QYRHE2 _ _ factY7PVIGVA27L3 (fun _ ↦ «conditional_rule.strongly-connected-implies-connected» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factB2HKMF235F3K : PreconnectedSpace (spCZ5DOUD6E7CW) :=
   propLogicZF4HGXHHD7OD _ _ _ factMXZXK4QIX5FN fact6NEDVHHDZ2YE («conditional_rule.indiscrete-loop-blowup-connected» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
+private theorem factMSSLTJK3H7UY : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.HewittCondensedCorkscrew.Space) := TopologyByExample.HewittCondensedCorkscrew.not_biconnectedSpace
+private theorem factYMWMCV33NBDC : ¬(Subsingleton TopologyByExample.HewittCondensedCorkscrew.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factMSSLTJK3H7UY (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factQD737JHD77KT : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
   propLogicNDFIW4KYMVYV _ _ _ factFOPK72TJK34D factYMWMCV33NBDC (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factPFU5QHUIYHMM : ¬(TopologyByExample.PathPreconnectedSpace (spCZ5DOUD6E7CW)) :=
@@ -676,14 +702,12 @@ private theorem factWWLX43GI4223 : ¬(SeqCompactSpace TopologyByExample.HewittCo
   propLogicBTI3WTX5LYSO _ _ factVAWUDQQOI6AI (fun _ ↦ «conditional_rule.sequentially-compact-implies-countably-compact» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factZKXYHMEBRUIY : ¬(SeqCompactSpace (spCZ5DOUD6E7CW)) :=
   propLogicJWLSDYAZJ74T _ _ _ factMXZXK4QIX5FN factWWLX43GI4223 («conditional_rule.indiscrete-loop-blowup-sequentially-compact» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
-private theorem fact6H7W3RUNQ6ZK : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.HewittCondensedCorkscrew.Space)) := fun h => h TopologyByExample.HewittCondensedCorkscrew.isMeagre_univ
-private theorem factKFSX6ZBE5CJ2 : ¬(BaireSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
-  have _h190 : Nonempty TopologyByExample.HewittCondensedCorkscrew.Space := conditionBFWLP3OG3GAX
-  propLogicHSOW4744KAQM _ _ fact6H7W3RUNQ6ZK (fun _ ↦ «conditional_rule.baire-nonempty-implies-second-category» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factQYGQ5DFVZKNR : ¬(WeaklyLocallyCompactSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
   propLogicHXGCY2TARWSJ _ _ _ factIF6VDDDOIV7Q factKFSX6ZBE5CJ2 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-baire» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factKR35WXGWUCYF : ¬(WeaklyLocallyCompactSpace (spCZ5DOUD6E7CW)) :=
   propLogicJWLSDYAZJ74T _ _ _ factMXZXK4QIX5FN factQYGQ5DFVZKNR («conditional_rule.indiscrete-loop-blowup-weakly-locally-compact» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
+private theorem fact6PSSTUA544HE : T0Space TopologyByExample.HewittCondensedCorkscrew.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factO4R7U2BK5TNF (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factLQWSHFDNHYZD : R1Space TopologyByExample.HewittCondensedCorkscrew.Space :=
   propLogicOVQ5B3QYRHE2 _ _ factIF6VDDDOIV7Q (fun _ ↦ «conditional_rule.regular-implies-r1» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factWAQJ2OON62O5 : T2Space TopologyByExample.HewittCondensedCorkscrew.Space :=
@@ -696,7 +720,7 @@ private theorem factME42X7H5G6RT : ¬(TotallyDisconnectedSpace TopologyByExample
 private theorem factHW7YSOJMEWNK : ¬(TotallySeparatedSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
   propLogicBTI3WTX5LYSO _ _ factME42X7H5G6RT (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factJT2I6LHB37TB : ¬(ZeroDimensionalSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
-  propLogicCEAWPNL42FWE _ _ _ fact6PSSTUA544HE factHW7YSOJMEWNK (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
+  propLogicBTI3WTX5LYSO _ _ factS4V6SK5OLF3X (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factENAGWHZTDUIT : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
   propLogicBTI3WTX5LYSO _ _ fact5AOTCR7YJILG (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.HewittCondensedCorkscrew.Space)))
 private theorem factUNDIGYLRBPHZ : TopologyByExample.HasClosedPoint (spUJI5EHWFQAA2) :=

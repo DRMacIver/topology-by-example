@@ -94,6 +94,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -5209,7 +5233,7 @@ private theorem factFGBIWCQOZS2X : LocallyCompactSpace (spUEY5XPCCGMUK) :=
 private theorem factCHCGFSWAZFBD : ¬(PrespectralSpace (spUEY5XPCCGMUK)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factSLX4QMOM7IXQ («conditional_rule.sum-compact-open-basis» (X := (spV7PI63F25GBI)) (Y := (TopologyByExample.AlexandroffDuplicate (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem factZNFVF6LXG4K2 : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
-  propLogicHXGCY2TARWSJ _ _ _ Shared01.fact4ZIEZ3H6JUI7 Shared01.fact2LXZIYXQG2PC (fun _ _ ↦ «conditional_rule.noetherian-unique-sequential-limits-implies-finite» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogicZZGHTQPGM6GV _ _ _ Shared01.factRXOD67JD4P3Z Shared01.fact6HVRTB756JN2 (fun _ _ ↦ «conditional_rule.countable-unique-sequential-limits-implies-well-filtered» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem factBTL7DG4MLLOA : ¬(TopologyByExample.CoherentSpace (TopologyByExample.AlexandroffDuplicate (TopologyByExample.AlmostDisjointNoetherianNat))) :=
   propLogic7A6SSYA6ZX2L _ _ _ Shared01.factD2SZUWAMPT2U factZNFVF6LXG4K2 («conditional_rule.alexandroff-duplicate-coherent-implies-unique-sequential-limits» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem factJOFEGTJNZR3G : ¬(TopologyByExample.CoherentSpace (spUEY5XPCCGMUK)) :=

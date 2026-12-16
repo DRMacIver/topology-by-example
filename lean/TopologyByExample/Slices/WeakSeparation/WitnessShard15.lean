@@ -12,6 +12,7 @@ import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Cardinals.Bases
 import TopologyByExample.Cardinals.StandardStoneHyper
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -53,6 +54,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -108,6 +133,7 @@ import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
 import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
 import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
@@ -117,6 +143,7 @@ import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -535,20 +562,24 @@ private theorem factOUEST6CZUD25 : TopologyByExample.HasCofiniteTopology Bool :=
   propLogicVXPYTCAQVOBL _ _ _ Shared01.fact7MBE5QM3AHDX Shared01.fact5IWEQYX7BZJ7 (fun _ _ ↦ «conditional_rule.discrete-finite-implies-has-cofinite-topology» (X := (Bool)))
 private theorem factIVLTXHFEXM4G : T1Space Bool :=
   propLogic2ONNXVYZFURY _ _ factOUEST6CZUD25 (fun _ ↦ «conditional_rule.has-cofinite-topology-implies-t1» (X := (Bool)))
+private theorem factDUGMDW3KW3FB : TopologyByExample.AnticompactSpace Bool :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared01.fact5IWEQYX7BZJ7 (fun _ ↦ «conditional_rule.finite-implies-anticompact» (X := (Bool)))
+private theorem factKICY2AEOL2ST : TopologyByExample.CoherentSpace Bool :=
+  propLogic2ONNXVYZFURY _ _ factDUGMDW3KW3FB (fun _ ↦ «conditional_rule.anticompact-implies-coherent» (X := (Bool)))
+private theorem fact5HGB5JK5XPOU : TopologyByExample.CountableDenseHomogeneousSpace Bool :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared01.fact7MBE5QM3AHDX (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (Bool)))
+private theorem factZ3ROQCLJ63DT : TotallyDisconnectedSpace Bool :=
+  propLogicDPJCKFJ5PK3S _ _ _ _ Shared01.factDQORMFDCDOSA Shared01.factUALHLJXZ5F6V fact5HGB5JK5XPOU (fun _ _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-cdh-implies-td» (X := (Bool)))
+private theorem factAKIVYKL2WKRC : TopologyByExample.UniqueSequentialLimitsSpace Bool :=
+  propLogicVXPYTCAQVOBL _ _ _ factKICY2AEOL2ST factZ3ROQCLJ63DT (fun _ _ ↦ «conditional_rule.coherent-totally-disconnected-implies-unique-sequential-limits» (X := (Bool)))
 private theorem factGV3FNNNYAAQM : TopologicalSpace.MetrizableSpace Bool :=
   propLogic2ONNXVYZFURY _ _ Shared01.fact7MBE5QM3AHDX (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (Bool)))
 private theorem factLKYBW25C66W2 : T2Space Bool :=
   propLogic2ONNXVYZFURY _ _ factGV3FNNNYAAQM (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Bool)))
 private theorem factO3KBIPE6VF4B : TopologyByExample.KCSpace Bool :=
   propLogicOVQ5B3QYRHE2 _ _ factLKYBW25C66W2 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (Bool)))
-private theorem factAKIVYKL2WKRC : TopologyByExample.UniqueSequentialLimitsSpace Bool :=
-  propLogic2ONNXVYZFURY _ _ factO3KBIPE6VF4B (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (Bool)))
 private theorem factUBZGWSIFJYQS : TopologyByExample.KCSquare Bool :=
   propLogicOVQ5B3QYRHE2 _ _ factLKYBW25C66W2 (fun _ ↦ «conditional_rule.t2-implies-kc-square» (X := (Bool)))
-private theorem factDUGMDW3KW3FB : TopologyByExample.AnticompactSpace Bool :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared01.fact5IWEQYX7BZJ7 (fun _ ↦ «conditional_rule.finite-implies-anticompact» (X := (Bool)))
-private theorem factKICY2AEOL2ST : TopologyByExample.CoherentSpace Bool :=
-  propLogic2ONNXVYZFURY _ _ factDUGMDW3KW3FB (fun _ ↦ «conditional_rule.anticompact-implies-coherent» (X := (Bool)))
 private theorem fact56TOTORODCPZ : TopologyByExample.SequentiallyDiscreteSpace Bool :=
   propLogicB6XQEAJICZUX _ _ _ factDUGMDW3KW3FB factIVLTXHFEXM4G (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-sequentially-discrete» (X := (Bool)))
 -- 000000001100000: sum(odd-even, long-circle)

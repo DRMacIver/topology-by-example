@@ -114,6 +114,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -132,7 +156,6 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
 import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
-import TopologyByExample.Theorems.FamilyMainClosures
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -2076,7 +2099,6 @@ private theorem fact4F3GNMO4AMOM : ¬(CompactSpace (spM7XPQLE257N6)) :=
   propLogic65OWCPMFE6TS _ _ Shared01.factEFD7HBDGCOAY («conditional_rule.closed-extension-compact» (X := (TopologyByExample.OpenNatCantorIndiscrete)))
 private theorem factME4LCRKT2KEE : ¬(ParacompactSpace (spM7XPQLE257N6)) :=
   propLogic5ZRIUPBRTMDM _ _ Shared01.factEFD7HBDGCOAY («conditional_rule.closed-extension-paracompact» (X := (TopologyByExample.OpenNatCantorIndiscrete)))
-private theorem factTT3HL3AXYZEF : TopologyByExample.AnticompactSpace (Topology.WithUpper ℕᵒᵈ) := TopologyByExample.FamilyMainClosures.rightOrderReverseNaturals_anticompactSpace
 private theorem factRQFGPQYVMOHX : TopologyByExample.HasDispersionPoint (WithTopology Bool ⊤) := TopologyByExample.DispersionExamples.indiscrete_pair_dispersion
 private theorem fact46PGOCFSARTJ : TopologyByExample.BiconnectedSpace (WithTopology Bool ⊤) :=
   propLogicOVQ5B3QYRHE2 _ _ factRQFGPQYVMOHX (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (WithTopology Bool ⊤)))
@@ -2085,7 +2107,7 @@ private theorem factJ3AP5W254AIC : Finite (WithTopology Bool ⊤) :=
 private theorem fact7MX7D74N5OMT : TopologyByExample.AnticompactSpace (WithTopology Bool ⊤) :=
   propLogicOVQ5B3QYRHE2 _ _ factJ3AP5W254AIC (fun _ ↦ «conditional_rule.finite-implies-anticompact» (X := (WithTopology Bool ⊤)))
 private theorem fact73UXRYPYLBKI : TopologyByExample.AnticompactSpace (sp3DJ7WPUEZHKM) :=
-  propLogicB6XQEAJICZUX _ _ _ factTT3HL3AXYZEF fact7MX7D74N5OMT (fun _ _ ↦ «conditional_rule.product-anticompact.forward» (X := (Topology.WithUpper ℕᵒᵈ)) (Y := (WithTopology Bool ⊤)))
+  propLogicB6XQEAJICZUX _ _ _ Shared01.factTT3HL3AXYZEF fact7MX7D74N5OMT (fun _ _ ↦ «conditional_rule.product-anticompact.forward» (X := (Topology.WithUpper ℕᵒᵈ)) (Y := (WithTopology Bool ⊤)))
 private theorem factZHCICVJDGG4F : ¬(TopologyByExample.InjectivelyPathConnectedSpace (sp3DJ7WPUEZHKM)) :=
   propLogicZZGHTQPGM6GV _ _ _ fact73UXRYPYLBKI Shared01.fact3T3EV23WPVP7 (fun _ _ ↦ «conditional_rule.anticompact-arc-connected-implies-discrete» (X := (sp3DJ7WPUEZHKM)))
 private theorem factOLROLU6JODIT : ¬(TopologyByExample.HasDispersionPoint (sp3DJ7WPUEZHKM)) :=

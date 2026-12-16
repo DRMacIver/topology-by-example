@@ -9,6 +9,7 @@ public import TopologyByExample.Slices.CompactHausdorff.WitnessCore
 import TopologyByExample.Slices.CompactHausdorff.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -72,6 +73,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -138,6 +163,7 @@ import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -1013,11 +1039,19 @@ private theorem factTX7XYAIERHG3 : ¬(TopologyByExample.ScatteredSpace (spYOAX7W
 private theorem factA6LIJD2ECISV : ¬(ZeroDimensionalSpace (spYOAX7WA57SZZ)) :=
   have _h742 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
   propLogicR6E4PL2BOPDS _ («conditional_rule.uniform-cone-not-zero-dimensional» (X := (TopologyByExample.FortTwoToC.Space)))
-private theorem factN4B4ODYN4YA3 : ¬(TopologyByExample.FSpace (spYOAX7WA57SZZ)) :=
-  have _h746 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
-  propLogicR6E4PL2BOPDS _ («conditional_rule.uniform-cone-not-f-space» (X := (TopologyByExample.FortTwoToC.Space)))
+private theorem factNG7YYXC4SZFN : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.FortTwoToC.Space) :=
+  propLogic4UB2S7LKD7V7 _ _ _ Shared01.factJNCWB67SN4MT Shared01.factY44TPLLBPOZS (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (TopologyByExample.FortTwoToC.Space)))
+private theorem factT6F2HBYZKRMP : ¬(LocallyPathConnectedSpace TopologyByExample.FortTwoToC.Space) :=
+  propLogic7P4VMALEVM6E _ _ _ Shared01.factCYRCHJDVSCFT factNG7YYXC4SZFN (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (TopologyByExample.FortTwoToC.Space)))
+private theorem factFYQWJJ6FSABE : ¬(LocallyConnectedSpace TopologyByExample.FortTwoToC.Space) :=
+  propLogicT6Q6UI2ZKA6R _ _ _ Shared01.factVNEYAVCNQRSQ factT6F2HBYZKRMP (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-locally-path-connected» (X := (TopologyByExample.FortTwoToC.Space)))
+private theorem factGOPGRVK44ZSB : ¬(LocallyConnectedSpace (spYOAX7WA57SZZ)) :=
+  propLogicAHLBXSEGHYIE _ _ factFYQWJJ6FSABE («conditional_rule.uniform-cone-locally-connected-reflection» (X := (TopologyByExample.FortTwoToC.Space)))
 private theorem factMIOC4K4F7OLI : ¬(ExtremallyDisconnected (spYOAX7WA57SZZ)) :=
-  propLogicHSOW4744KAQM _ _ factN4B4ODYN4YA3 (fun _ ↦ «conditional_rule.extremally-disconnected-implies-f-space» (X := (spYOAX7WA57SZZ)))
+  propLogicT6Q6UI2ZKA6R _ _ _ factILDKMERICQUS factGOPGRVK44ZSB (fun _ _ ↦ «conditional_rule.extremally-disconnected-sequentially-compact-implies-locally-connected» (X := (spYOAX7WA57SZZ)))
+private theorem factN4B4ODYN4YA3 : ¬(TopologyByExample.FSpace (spYOAX7WA57SZZ)) :=
+  have _h755 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  propLogicR6E4PL2BOPDS _ («conditional_rule.uniform-cone-not-f-space» (X := (TopologyByExample.FortTwoToC.Space)))
 private theorem factNPQIYBKPNN4D : ¬(∃ o : LinearOrder (spYOAX7WA57SZZ), @OrderTopology (spYOAX7WA57SZZ) _ o.toPreorder) :=
   propLogicAHLBXSEGHYIE _ _ Shared01.factFQKAQDVCYZC7 («conditional_rule.uniform-cone-not-linearly-orderable» (X := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact2ILCHKU3CCMR : ¬(TopologyByExample.DyadicSpace (spYOAX7WA57SZZ)) :=
@@ -1029,7 +1063,7 @@ private theorem fact36SBFV3KL3NB : TopologyByExample.PathPreconnectedSpace (spYO
 private theorem fact3FLU2GTNEMZZ : PreconnectedSpace (spYOAX7WA57SZZ) :=
   propLogicOVQ5B3QYRHE2 _ _ fact36SBFV3KL3NB (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (spYOAX7WA57SZZ)))
 private theorem factWNLZWMF4ERJY : CompactSpace (spYOAX7WA57SZZ) :=
-  have _h760 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  have _h768 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
   propLogic2ONNXVYZFURY _ _ Shared01.fact4WJLSJXGPYTC (fun _ ↦ «conditional_rule.uniform-cone-compact» (X := (TopologyByExample.FortTwoToC.Space)))
 private theorem factCQR7XACGEEDB : Subsingleton Unit := inferInstance
 private theorem factBRSZJF6TDI6R : Finite Unit :=
@@ -1100,14 +1134,14 @@ private theorem factIGEERP7P46NC : ∃ o : LinearOrder Unit, @OrderTopology Unit
   | infer_instance
   | exact ⟨inferInstance, inferInstance⟩
   |
-    have h819 : (TopologyByExample.OrdinalTopologySpace Unit) → (∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder) := by
+    have h827 : (TopologyByExample.OrdinalTopologySpace Unit) → (∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder) := by
       clear * -
       let X : Type _ := Unit
       intro h1
       let : TopologyByExample.OrdinalTopologySpace Unit := h1
       exact («conditional_rule.ordinal-space-implies-linearly-orderable» (X := X) : ∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder)
-    have h818 : ∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder := propLogicOVQ5B3QYRHE2 (∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder) (TopologyByExample.OrdinalTopologySpace Unit) fact5PDAVUEDPEWE h819
-    exact h818
+    have h826 : ∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder := propLogicOVQ5B3QYRHE2 (∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder) (TopologyByExample.OrdinalTopologySpace Unit) fact5PDAVUEDPEWE h827
+    exact h826
 private theorem factTCXZVFRP73S4 : TopologyByExample.DyadicSpace Unit :=
   propLogicB6XQEAJICZUX _ _ _ factUWJ5QALIGAHT factFMB24NQOEDL6 (fun _ _ ↦ «conditional_rule.compact-metrizable-implies-dyadic» (X := (Unit)))
 private theorem factUR5JEIAGUTT6 : TopologyByExample.EberleinCompactSpace Unit :=

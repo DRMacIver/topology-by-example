@@ -307,16 +307,24 @@ def can_reconstruct(content, problem_id, wanted):
     return set(wanted) <= propagate(canonical_rules(content), seed).keys()
 
 
+_SOLUTION_MODULE_CACHE: dict[str, set[str]] | None = None
+
+
 def solution_module(declaration):
     """Resolve nested namespaces without assuming the solution filename is its ID."""
+    global _SOLUTION_MODULE_CACHE
     parts = declaration.split('.')
     for end in range(len(parts) - 1, 3, -1):
         path = REPO_ROOT / 'lean' / Path(*parts[:end]).with_suffix('.lean')
         if path.is_file():
             return '.'.join(parts[:end])
-    from .lean_index import DEFAULT_CACHE, LeanIndex
-    matches = {d.module for d in LeanIndex.build(cache_path=DEFAULT_CACHE).declarations
-               if d.name == declaration}
+    if _SOLUTION_MODULE_CACHE is None:
+        from .lean_index import DEFAULT_CACHE, LeanIndex
+        cache: dict[str, set[str]] = {}
+        for d in LeanIndex.build(cache_path=DEFAULT_CACHE).declarations:
+            cache.setdefault(d.name, set()).add(d.module)
+        _SOLUTION_MODULE_CACHE = cache
+    matches = _SOLUTION_MODULE_CACHE.get(declaration, set())
     if len(matches) != 1:
         raise ValueError(f'Cannot resolve solution module for {declaration}')
     return next(iter(matches))

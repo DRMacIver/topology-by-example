@@ -138,6 +138,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CountableSpread
 import TopologyByExample.Theorems.DenseFilterExpansion
@@ -203,7 +227,6 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
-import TopologyByExample.Theorems.Refinements
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationMore
@@ -3034,12 +3057,13 @@ private theorem factIWEFX6HLAVJG : ¬(PerfectlyNormalSpace (spN64TWMY7AWDQ)) :=
   propLogicJWLSDYAZJ74T _ _ _ factUIY5AF2RROYZ Shared00.factSXSE5KAKQKGQ («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (TopologyByExample.CountableComplementExtension)))
 private theorem factL5ALDHPI26LV : PreconnectedSpace (spN64TWMY7AWDQ) :=
   propLogicZF4HGXHHD7OD _ _ _ factUIY5AF2RROYZ factFCX2UWHH3KZA («conditional_rule.indiscrete-loop-blowup-connected» (X := (TopologyByExample.CountableComplementExtension)))
-private theorem factPZPCO343EKHL : ¬(TopologyByExample.SubmetacompactSpace TopologyByExample.CountableComplementExtension) :=
-  propLogicBTI3WTX5LYSO _ _ Shared00.fact66EQ5YWQ65EZ (fun _ ↦ «conditional_rule.submetacompact-implies-countably-metacompact» (X := (TopologyByExample.CountableComplementExtension)))
-private theorem fact6Z4U4H33VUHO : ¬(TopologyByExample.LocalHomotopy.OpenPathComponents (TopologyByExample.CountableComplementExtension)) :=
-  propLogicPO62FX7M2V75 _ _ _ Shared00.factSHXQ4TVWZECM factPZPCO343EKHL (fun h1 _ ↦ «conditional_rule.open-path-components-sequentially-discrete-implies-submetacompact» (X := (TopologyByExample.CountableComplementExtension)) (h1 := h1))
+private theorem factACAQJOMGELN7 : TopologyByExample.AnticompactSpace TopologyByExample.CountableComplementExtension := TopologyByExample.CountableComplementExtension.anticompactSpace
+private theorem factFYTTLBZCUV3G : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CountableComplementExtension) :=
+  propLogic5WFBFOOQH3TN _ _ factACAQJOMGELN7 (fun _ ↦ «conditional_rule.anticompact-implies-no-injective-convergent-sequence» (X := (TopologyByExample.CountableComplementExtension)))
+private theorem factJ7NEY6OHXQ4U : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CountableComplementExtension) :=
+  propLogicBTI3WTX5LYSO _ _ Shared00.factPHUX26EEZTLI (fun _ ↦ «conditional_rule.strongly-connected-implies-pseudocompact» (X := (TopologyByExample.CountableComplementExtension)))
 private theorem factQ765PG66ICXU : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.CountableComplementExtension) :=
-  propLogicBTI3WTX5LYSO _ _ fact6Z4U4H33VUHO (fun _ ↦ «conditional_rule.path-connected-implies-open-path-components» (X := (TopologyByExample.CountableComplementExtension)))
+  propLogicYFONIEFLNX4A _ _ _ factFYTTLBZCUV3G factJ7NEY6OHXQ4U (fun _ h2 ↦ «conditional_rule.path-connected-not-has-nontrivial-convergent-sequence-implies-strongly-connected» (X := (TopologyByExample.CountableComplementExtension)) (h2 := h2))
 private theorem factOAP7JF725H47 : ¬(TopologyByExample.PathPreconnectedSpace (spN64TWMY7AWDQ)) :=
   propLogicJWLSDYAZJ74T _ _ _ factUIY5AF2RROYZ factQ765PG66ICXU («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (TopologyByExample.CountableComplementExtension)))
 private theorem factHIKJFV7CB55W : ¬(LocallyConnectedSpace (spN64TWMY7AWDQ)) :=
@@ -9383,11 +9407,10 @@ private theorem factVBQJDLLDUJVU : ¬(RegularSpace TopologyByExample.OpcHewittCo
 private theorem factBMKYHNWFBJ7A : ¬(RegularSpace (spLFHPEEH77ED6)) :=
   propLogicMCLWPFQYMM7N _ _ _ _ _ Shared00.fact7SFEQLWHQO7A factWWDLFA5DBCMI factVBQJDLLDUJVU («conditional_rule.wedge-regular» (X := (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem factRVAORQMKX3UB : TopologyByExample.StronglyConnectedSpace TopologyByExample.HewittCondensedComb := TopologyByExample.HewittCondensedComb.stronglyConnectedSpace
-private theorem fact3B2G6BIH72CX : ¬(Subsingleton TopologyByExample.HewittCondensedComb) := TopologyByExample.HewittCondensedComb.not_subsingleton
-private theorem factEYJUE3D34EXJ : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.HewittCondensedComb) :=
-  propLogicNXLAYIACK4BU _ _ _ factRVAORQMKX3UB fact3B2G6BIH72CX (fun _ _ ↦ «conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := (TopologyByExample.HewittCondensedComb)))
+private theorem factCNQYZWIRCIQ3 : TopologyByExample.PseudocompactSpace TopologyByExample.HewittCondensedComb :=
+  propLogicOVQ5B3QYRHE2 _ _ factRVAORQMKX3UB (fun _ ↦ «conditional_rule.strongly-connected-implies-pseudocompact» (X := (TopologyByExample.HewittCondensedComb)))
 private theorem factGD5UQDPXPAH3 : ¬(CompletelyRegularSpace TopologyByExample.HewittCondensedComb) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ factKCNAKLG4M2ZL factEYJUE3D34EXJ (fun _ _ ↦ «conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.HewittCondensedComb)))
+  propLogic4UB2S7LKD7V7 _ _ _ factCNQYZWIRCIQ3 factCGVGONWPTOYR (fun _ _ ↦ «conditional_rule.completely-regular-pseudocompact-implies-baire» (X := (TopologyByExample.HewittCondensedComb)))
 private theorem fact2WEKR3B3JTW2 : ¬(CompletelyRegularSpace TopologyByExample.OpcHewittCondensedComb) :=
   propLogicAHLBXSEGHYIE _ _ factGD5UQDPXPAH3 («conditional_rule.one-point-compactification-completely-regular» (X := (TopologyByExample.HewittCondensedComb)))
 private theorem factXWNP45CHALJN : ¬(CompletelyRegularSpace (spLFHPEEH77ED6)) :=
