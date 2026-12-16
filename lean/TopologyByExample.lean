@@ -1106,6 +1106,7 @@ public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.ManyLines
 public import TopologyByExample.Spaces.MarkedBalogh
+public import TopologyByExample.Spaces.MarkedFanWedge
 public import TopologyByExample.Spaces.MarkedKernel
 public import TopologyByExample.Spaces.MarkedSupports
 public import TopologyByExample.Spaces.MarkedWordSpace
@@ -1151,6 +1152,7 @@ public import TopologyByExample.Spaces.NestedInterval
 public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.NetworkAttachment
+public import TopologyByExample.Spaces.NetworkPorcupine
 public import TopologyByExample.Spaces.NetworkWedge
 public import TopologyByExample.Spaces.NiemytzkiOver
 public import TopologyByExample.Spaces.NiemytzkiPlane
@@ -1579,6 +1581,7 @@ public import TopologyByExample.Theorems.BoxProduct.Basic
 public import TopologyByExample.Theorems.BoxProduct.OmegaPlusOne
 public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles
+public import TopologyByExample.Theorems.BridgePort
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
 public import TopologyByExample.Theorems.BroomOrbits

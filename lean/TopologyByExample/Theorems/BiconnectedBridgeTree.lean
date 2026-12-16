@@ -61,7 +61,7 @@ theorem parent_mem_ancestors_of_child {p w : BiconnectedBridgeTree B}
 
 /-- A subspace containing the children of each of its vertices and an ultrafilter-large
 set of apexes is preconnected. -/
-private theorem preconnected_descendants {S : Set (BiconnectedBridgeTree B)}
+theorem preconnected_descendants {S : Set (BiconnectedBridgeTree B)}
     (hchild : ∀ {w : BiconnectedBridgeTree B}, w ∈ S → ∀ p, child w p ∈ S)
     (hD : {n : ℕ | apex n ∈ S} ∈ freeU) : PreconnectedSpace S := by
   classical
