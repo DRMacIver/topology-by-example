@@ -1,18 +1,17 @@
 ---
-name: 'Spaces with closed countable sets are anticompact'
+name: 'Closedness of countable sets implies anticompactness'
 kind: implication
 hypotheses: [countable-sets-closed]
 conclusion: anticompact
 status: lean
-lean: TopologyByExample.anticompact_of_countableSetsClosed
+lean: TopologyByExample.CountableSetsClosed.anticompact
+cross_ids:
+  pi-base: [T000222]
 ---
 ## Statement
 
-Spaces with closed countable sets are anticompact.
+If every countable subset of a space is closed, the space is [anticompact](../properties/anticompact.md).
 
 ## Proof
 
-Suppose some compact subspace contains a countably infinite set $D$.
-Every subset of $D$ is countable and hence closed in the ambient space.
-Thus $D$ is closed and discrete, contradicting compactness of the
-subspace. $\blacksquare$
+An infinite compact set would contain a countably infinite subset. This subset is closed and hence compact, but all its subsets are closed, so it is discrete. Its singleton cover has no finite subcover. $\blacksquare$

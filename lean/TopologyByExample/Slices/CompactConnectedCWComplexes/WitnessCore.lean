@@ -134,12 +134,12 @@ import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
 import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderExtra
-import TopologyByExample.Theorems.OrderPairs
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.PairLoops
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PathClasses
+import TopologyByExample.Theorems.PiOrdered
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
 import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
@@ -969,7 +969,7 @@ set_option maxHeartbeats 0 in
 @[nolint unusedArguments]
 theorem «conditional_rule.embeddable-in-real-line-implies-go-space» (X : Type _) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     TopologyByExample.GeneralizedOrderedSpace X :=
-  TopologyByExample.go_of_real_embedding
+  TopologyByExample.GeneralizedOrderedSpace.of_real_embedding
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in

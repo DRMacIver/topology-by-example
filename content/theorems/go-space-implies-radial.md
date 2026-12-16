@@ -1,10 +1,12 @@
 ---
-name: 'Every GO-space is radial'
+name: 'GO-spaces are radial'
 kind: implication
 hypotheses: [go-space]
 conclusion: radial
 status: lean
-lean: TopologyByExample.radial_go
+lean: TopologyByExample.GeneralizedOrderedSpace.radial
+cross_ids:
+  pi-base: [T000216]
 ---
 ## Statement
 
@@ -12,11 +14,14 @@ Every GO-space is radial.
 
 ## Proof
 
-Suppose $x$ belongs to the closure of $A$. If $x\in A$ use the constant sequence. Otherwise $x$
-lies in the closure of the part of $A$ to its left or to its right. Reverse the order if
-necessary to take the first case.
+Let $x\in\overline A\setminus A$. Then $x$ is in the closure of
+the part of $A$ below $x$ or the part above it. Reverse the order if
+necessary so that the first holds.
 
-Choose a cofinal well-ordered subset of $A\cap(-\infty,x)$, for example by successively choosing
-a strict upper bound in this set as long as one exists. The process must stop since all choices
-are distinct. Each convex neighbourhood of $x$ contains a point of $A$ below $x$, so it contains
-every term from some stage onward. These neighbourhoods form a base. $\blacksquare$
+Choose a well-ordered cofinal subset of the part below $x$. For example,
+enumerate that part in an auxiliary well-order and keep each point
+strictly greater than every earlier point. For each $a$ the first
+point at least $a$ in the enumeration is kept. Each convex neighbourhood
+of $x$ contains a point of $A$ below $x$ and hence a tail of the
+chosen subset. This gives the required transfinite sequence.
+$\blacksquare$

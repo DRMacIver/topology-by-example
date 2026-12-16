@@ -1,19 +1,20 @@
 ---
-name: 'Locally Euclidean spaces have half-space charts'
+name: 'Euclidean charts give half-space charts'
 kind: implication
 hypotheses: [locally-euclidean]
 conclusion: locally-euclidean-half-space
 status: lean
-lean: TopologyByExample.LocalModels.half_variable_of_variable
+lean: TopologyByExample.LocalModels.Variable.withBoundary
+cross_ids:
+  pi-base: [T000774]
 ---
 ## Statement
 
-A [locally Euclidean](../properties/locally-euclidean.md) space is
-[locally a Euclidean half-space](../properties/locally-euclidean-half-space.md).
+Every locally Euclidean space is locally a Euclidean half-space.
 
 ## Proof
 
-At each point, [convert the chart](locally-n-euclidean-implies-locally-n-euclidean-half-space.md)
-to a half-space chart of the same dimension by exponentiating the last
-coordinate in positive dimensions and keeping zero-dimensional charts
-unchanged. $\blacksquare$
+In each chart of positive dimension, exponentiate the last coordinate.
+This identifies the chart image with an open subset of the interior of the
+corresponding half-space. In dimension zero both models are singletons.
+$\blacksquare$

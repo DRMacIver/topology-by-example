@@ -1,16 +1,20 @@
 ---
-name: 'Separable spaces with closed countable sets are countable'
+name: A separable space in which countable sets are closed is countable
 kind: implication
 hypotheses: [separable, countable-sets-closed]
 conclusion: countable
 status: lean
-lean: TopologyByExample.countable_of_separable_countableSetsClosed
+lean: TopologyByExample.CountableSetsClosed.countable
+cross_ids:
+  pi-base: [T000417]
 ---
 ## Statement
 
-Separable spaces with closed countable sets are countable.
+Every [separable](../properties/separable.md) space in which
+[countable sets are closed](../properties/countable-sets-closed.md)
+is [countable](../properties/countable.md).
 
 ## Proof
 
-A countable dense subset is closed by hypothesis. It must therefore be
-the whole space. $\blacksquare$
+A countable dense subset is closed, so it equals its closure, the whole space.
+$\blacksquare$

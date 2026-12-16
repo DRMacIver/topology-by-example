@@ -1,24 +1,22 @@
 ---
-name: 'Locally compact locally Hausdorff spaces are strongly Choquet'
+name: 'A compact neighbourhood strategy in locally Hausdorff spaces'
 kind: implication
 hypotheses: [locally-compact, locally-hausdorff]
 conclusion: strongly-choquet
 status: lean
-lean: TopologyByExample.StronglyChoquetSpace.of_locallyHausdorff
+lean: TopologyByExample.StronglyChoquetSpace.local_hausdorff
 ---
 ## Statement
 
-Every [locally compact](../properties/locally-compact.md),
-[locally Hausdorff](../properties/locally-hausdorff.md) space is
-[strongly Choquet](../properties/strongly-choquet.md).
+Every locally compact locally Hausdorff space is strongly Choquet.
 
 ## Proof
 
-At each round take a compact neighbourhood of the marked point
-inside both the first player’s move and a Hausdorff neighbourhood
-of that point. Reply with its interior.
-
-The compact neighbourhoods are nested. All are contained in the first
-Hausdorff neighbourhood, so each is closed there. They therefore have a
-common point by compactness of the first, and this point belongs to all
-the first player’s moves. $\blacksquare$
+Respond to each marked neighbourhood with a compact neighbourhood
+of the marked point contained both in the given neighbourhood and
+in some Hausdorff neighbourhood of the point. The responses form
+a decreasing sequence of nonempty compact subsets of the first
+response. Since this first response is Hausdorff, these compact sets
+are relatively closed and have a common point. That point belongs to
+every neighbourhood played.
+$\blacksquare$

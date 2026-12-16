@@ -1,18 +1,18 @@
 ---
-name: Real-line charts give half-line charts
+name: 'Real charts give half-line charts'
 kind: implication
 hypotheses: [locally-one-euclidean]
 conclusion: locally-half-line
 status: lean
-lean: TopologyByExample.halfLineCharts_of_line
+lean: TopologyByExample.LocalModels.charts_ray
+cross_ids:
+  pi-base: [T000887]
 ---
 ## Statement
 
-Every [locally 1-Euclidean](../properties/locally-one-euclidean.md)
-space is [locally a Euclidean half-line](../properties/locally-half-line.md).
+Every locally $1$-Euclidean space is locally modelled on $[0,\infty)$.
 
 ## Proof
 
-The exponential is a homeomorphism of $\mathbb R$ onto $(0,\infty)$,
-which is open in $[0,\infty)$. Composing each real-line chart with the
-exponential therefore gives a chart into the half-line. $\blacksquare$
+Composing each chart with the exponential gives a chart into the open subspace $(0,\infty)$ of the half-line.
+$\blacksquare$

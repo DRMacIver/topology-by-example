@@ -1,19 +1,19 @@
 ---
-name: 'Pseudometrizable spaces are developable'
+name: 'Every pseudometrizable space is developable'
 kind: implication
 hypotheses: [pseudometrizable]
 conclusion: developable
 status: lean
-lean: TopologyByExample.Develop.of_pseudometrizable
+lean: TopologyByExample.Develop.pseudometric
+cross_ids:
+  pi-base: [T000712]
 ---
 ## Statement
 
-Every [pseudometrizable](../properties/pseudometrizable.md) space
-is [developable](../properties/developable.md).
+Every pseudometrizable space is developable.
 
 ## Proof
 
-For a compatible pseudometric take at stage $n$ the cover by all
-open balls of radius $1/(n+1)$. By the triangle inequality the star
-of $x$ lies in the ball of radius $2/(n+1)$ about $x$. These stars
-therefore form a neighbourhood base at $x$. $\blacksquare$
+At level $n$ take all open balls of radius $1/(n+1)$ in a compatible
+pseudometric. The triangle inequality puts the star of each $x$ inside
+the ball of radius $2/(n+1)$ about $x$. These radii tend to zero. $\blacksquare$

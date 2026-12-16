@@ -1,25 +1,24 @@
 ---
-name: Semilocally contractible spaces are semilocally simply connected
+name: 'Contracting a neighbourhood kills its loops'
 kind: implication
 hypotheses: [semilocally-contractible]
 conclusion: semilocally-simply-connected
 status: lean
-lean: TopologyByExample.LocalHomotopy.semiSimple_of_semiContractible
+lean: TopologyByExample.LocalHomotopy.semi_simple
+cross_ids:
+  pi-base: [T000874]
 ---
 ## Statement
 
-Every [semilocally contractible](../properties/semilocally-contractible.md)
-space is [semilocally simply connected](../properties/semilocally-simply-connected.md).
+Every semilocally contractible space is semilocally simply connected.
 
 ## Proof
 
-At $x\in X$ take a neighbourhood $U$ and a homotopy $H$ from the inclusion
-of $U$ in $X$ to a constant map with value $y$. Let $a$ be the path
-$t\mapsto H(t,x)$ from $x$ to $y$. Given a loop $p$ in $U$ based at $x$,
-consider the square $(s,t)\mapsto H(t,p(s))$.
-
-The two routes along the edges of the square from $(0,0)$ to $(1,1)$ are
-homotopic fixing their endpoints by straight-line interpolation. Their
-images are $p$ followed by $a$, and $a$ followed by the constant path at $y$.
-Appending the reverse of $a$ to both paths and contracting the retraced
-segment shows that $p$ contracts in $X$ with basepoint fixed. $\blacksquare$
+Choose a neighbourhood of $x$ whose inclusion is homotopic to
+a constant map. Let $q$ be the path traced by $x$ during this
+homotopy. For a loop $p$ in the neighbourhood based at $x$, the
+homotopy sweeps out a square showing that following $p$ by $q$
+is homotopic relative to the endpoints to $q$ alone. Appending
+the reverse of $q$ and cancelling the backtracking shows that
+$p$ contracts in the whole space with its base point fixed.
+$\blacksquare$

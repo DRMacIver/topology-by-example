@@ -21,7 +21,6 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.AppertSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
@@ -32,7 +31,6 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CoherentFan
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedSpine
-public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
@@ -45,8 +43,6 @@ public import TopologyByExample.Spaces.NovakSpace
 public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.Plane
-public import TopologyByExample.Spaces.Presentation.Cells
-public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Theorems.AlexandrovSpaces
@@ -64,35 +60,12 @@ import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
+import TopologyByExample.Theorems.CompactTests
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.Consolidated.AffineRotations
-import TopologyByExample.Theorems.Consolidated.CantorOrbit
-import TopologyByExample.Theorems.Consolidated.Dimension
-import TopologyByExample.Theorems.Consolidated.DoubleMidset
-import TopologyByExample.Theorems.Consolidated.FreeBoolean
-import TopologyByExample.Theorems.Consolidated.FreeGroups
-import TopologyByExample.Theorems.Consolidated.HomogeneousED
-import TopologyByExample.Theorems.Consolidated.OcaTrivial
-import TopologyByExample.Theorems.Consolidated.OkunevProduct
-import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
-import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
-import TopologyByExample.Theorems.Consolidated.TbeOp0172
-import TopologyByExample.Theorems.Consolidated.TbeOp0221
-import TopologyByExample.Theorems.Consolidated.TbeOp0322
-import TopologyByExample.Theorems.Consolidated.TbeOp0838
-import TopologyByExample.Theorems.Consolidated.TbeOp0932
-import TopologyByExample.Theorems.Consolidated.TbeOp1003
-import TopologyByExample.Theorems.Consolidated.TbeOp3236
-import TopologyByExample.Theorems.Consolidated.TbeOp3311
-import TopologyByExample.Theorems.Consolidated.TbeOp4000
-import TopologyByExample.Theorems.Consolidated.TbeOp4204
-import TopologyByExample.Theorems.Consolidated.TreeLike
-import TopologyByExample.Theorems.Consolidated.TreeLikePart02
-import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.DenseFilterExpansion
@@ -158,7 +131,6 @@ import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
-import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -282,13 +254,17 @@ private theorem factJ5OBWX7UXVBU : ¬(TopologyByExample.KCSpace TopologyByExampl
   propLogicHSOW4744KAQM _ _ factBIGEAK4QRXVN (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.LeftRay)))
 private theorem fact5GAR4EZJFTEI : ¬(TopologyByExample.KCSpace (sp4RXA4TCX2DP4)) :=
   propLogicEORSNBC7IGRK _ _ _ factJ5OBWX7UXVBU («conditional_rule.sum-kc-space» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
-private theorem factOP4QDHFSLERG : WeaklyLocallyCompactSpace TopologyByExample.LeftRay := TopologyByExample.LeftRay.instWeaklyLocallyCompactSpace
-private theorem factIECNEGSEAZFF : ¬(T2Space TopologyByExample.LeftRay) :=
-  propLogicBTI3WTX5LYSO _ _ factGJ5MD4BI2QBN (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.LeftRay)))
+private theorem factAEV54GOWCKX6 : FirstCountableTopology TopologyByExample.LeftRay := TopologyByExample.LeftRay.instFirstCountableTopology
+private theorem factK7GAQVN32UXF : FrechetUrysohnSpace TopologyByExample.LeftRay :=
+  propLogic2ONNXVYZFURY _ _ factAEV54GOWCKX6 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.LeftRay)))
+private theorem factI73VGRBNKIWV : ¬(TopologyByExample.CompactTests.KThree TopologyByExample.LeftRay) :=
+  propLogicHSOW4744KAQM _ _ factGJ5MD4BI2QBN (fun _ ↦ «conditional_rule.k3-space-implies-t1» (X := (TopologyByExample.LeftRay)))
 private theorem factSJ5USQ2PO6LZ : ¬(TopologyByExample.KCSquare TopologyByExample.LeftRay) :=
-  propLogicNDFIW4KYMVYV _ _ _ factOP4QDHFSLERG factIECNEGSEAZFF (fun _ _ ↦ «conditional_rule.weakly-locally-compact-kc-square-implies-t2» (X := (TopologyByExample.LeftRay)))
+  propLogic35ABAMOZBBM3 _ _ _ factK7GAQVN32UXF factI73VGRBNKIWV (fun _ _ ↦ «conditional_rule.frechet-urysohn-kc-square-implies-k3-space» (X := (TopologyByExample.LeftRay)))
 private theorem factOJFY4X4C2CQI : ¬(TopologyByExample.KCSquare (sp4RXA4TCX2DP4)) :=
   propLogicEORSNBC7IGRK _ _ _ factSJ5USQ2PO6LZ («conditional_rule.sum-kc-square» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
+private theorem factIECNEGSEAZFF : ¬(T2Space TopologyByExample.LeftRay) :=
+  propLogicBTI3WTX5LYSO _ _ factGJ5MD4BI2QBN (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.LeftRay)))
 private theorem factTZYODDSKYA4I : ¬(T2Space (sp4RXA4TCX2DP4)) :=
   propLogicEORSNBC7IGRK _ _ _ factIECNEGSEAZFF («conditional_rule.sum-t2» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact64MQWRSFSWGQ : ¬(LindelofSpace TopologyByExample.LeftRay) := TopologyByExample.LeftRay.not_lindelofSpace
@@ -315,9 +291,6 @@ private theorem factJDPVFRKDNQHF : ¬(LocallyCompactSpace (sp4RXA4TCX2DP4)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factQZVQ47GSFBXK («conditional_rule.sum-locally-compact» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
 private theorem factWBSJ746DXXGA : ¬(TopologyByExample.CoherentSpace (sp4RXA4TCX2DP4)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factXAM3DCKAGOBR («conditional_rule.sum-coherent» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
-private theorem factAEV54GOWCKX6 : FirstCountableTopology TopologyByExample.LeftRay := TopologyByExample.LeftRay.instFirstCountableTopology
-private theorem factK7GAQVN32UXF : FrechetUrysohnSpace TopologyByExample.LeftRay :=
-  propLogic2ONNXVYZFURY _ _ factAEV54GOWCKX6 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.LeftRay)))
 private theorem factFSJZ63YF757Q : SequentialSpace TopologyByExample.LeftRay :=
   propLogic2ONNXVYZFURY _ _ factK7GAQVN32UXF (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.LeftRay)))
 private theorem factEYSYIIM3EDD6 : SequentialSpace (sp4RXA4TCX2DP4) :=

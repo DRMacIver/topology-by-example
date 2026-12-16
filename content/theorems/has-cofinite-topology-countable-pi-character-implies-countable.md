@@ -1,22 +1,21 @@
 ---
-name: A space with the cofinite topology and countable π-character is countable
+name: 'Local π-bases in cofinite spaces'
 kind: implication
 hypotheses: [has-cofinite-topology, countable-pi-character]
 conclusion: countable
 status: lean
-lean: TopologyByExample.HasCofiniteTopology.countable_of_piCharacter
+lean: TopologyByExample.HasCofiniteTopology.countable_of_pi
+cross_ids:
+  pi-base: [T000910]
 ---
 ## Statement
 
-A space with the [cofinite topology](../properties/has-cofinite-topology.md)
-and [countable $\pi$-character](../properties/countable-pi-character.md)
-is [countable](../properties/countable.md).
+Every cofinite space of countable $\pi$-character is countable.
 
 ## Proof
 
-The empty space is countable. Otherwise fix $x\in X$ and a countable
-local $\pi$-base $\mathcal B$ at $x$. Each member of $\mathcal B$ is
-nonempty and open, so its complement is finite. For each $y\ne x$, the
-open neighbourhood $X\setminus\{y\}$ of $x$ contains some $B\in\mathcal B$.
-Thus the countable family of finite sets $X\setminus B$ covers
-$X\setminus\{x\}$, proving the claim. $\blacksquare$
+Suppose the space is nonempty and take a countable local $\pi$-base
+at $x$. For every $y\ne x$ some member lies in the open complement
+of $y$. Thus the finite complements of the base members together cover
+all points other than $x$.
+$\blacksquare$

@@ -3005,3 +3005,25 @@
   publisher: Springer
   notes: Lecture Notes in Mathematics 2032
   doi: 10.1007/978-3-642-22003-6
+
+- id: mathse-5012078
+  kind: reference
+  authors: [David Gao]
+  title: "High-level overview and detailed proof that monotonically normal spaces are countably paracompact"
+  edition: null
+  year: 2024
+  publisher: Mathematics Stack Exchange
+  isbn: null
+  url: https://math.stackexchange.com/questions/5012078/high-level-overview-and-detailed-proof-that-monotonically-normal-spaces-are-coun
+  notes: Answer posted on 16 December 2024. The proof here uses sequences indexed by lower bounds on ranks.
+
+- id: mack-directed-covers
+  kind: reference
+  authors: [John Mack]
+  title: Directed covers and paracompact spaces
+  edition: null
+  year: 1967
+  publisher: Canadian Journal of Mathematics 19
+  isbn: null
+  doi: 10.4153/CJM-1967-059-0
+  url: https://doi.org/10.4153/CJM-1967-059-0

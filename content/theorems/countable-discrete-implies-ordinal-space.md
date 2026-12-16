@@ -4,17 +4,15 @@ kind: implication
 hypotheses: [countable, discrete]
 conclusion: ordinal-space
 status: lean
-lean: TopologyByExample.OrdinalTopologySpace.of_countable_discrete
+lean: TopologyByExample.OrdinalTopologySpace.of_discrete
+cross_ids:
+  pi-base: [T000493]
 ---
 ## Statement
 
-Countable discrete spaces are ordinal spaces.
+Every countable [discrete](../properties/discrete.md) space is an [ordinal space](../properties/ordinal-space.md).
 
 ## Proof
 
-Embed the underlying set in $\mathbb N$ and use the induced well order.
-The initial segment through any point $x$ is open in the order topology,
-since it is either the whole space or the open ray below the next point.
-Deleting the finitely many predecessors of $x$ leaves an open singleton.
-Thus the order topology is discrete. The same construction applies to
-the empty set. $\blacksquare$
+Order a finite space as a finite ordinal and a countably infinite one
+as the natural numbers. In either case the order topology is discrete. $\blacksquare$

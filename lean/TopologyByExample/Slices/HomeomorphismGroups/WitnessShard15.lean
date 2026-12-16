@@ -12,6 +12,7 @@ import TopologyByExample.Cardinals.Basic
 import TopologyByExample.Cardinals.StandardNatPower
 import TopologyByExample.Cardinals.StandardProducts
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint

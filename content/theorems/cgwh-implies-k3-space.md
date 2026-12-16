@@ -1,21 +1,27 @@
 ---
-name: 'Every CGWH space is a $k_3$-space'
+name: 'CGWH spaces are $k_3$-spaces'
 kind: implication
 hypotheses: [cgwh]
 conclusion: k3-space
 status: lean
-lean: TopologyByExample.CompactTests.three_of_cgwh
+lean: TopologyByExample.CompactTests.cgwh_three
+cross_ids:
+  pi-base: [T000069]
 ---
 ## Statement
 
-Every CGWH space is a $k_3$-space.
+Every [CGWH](../properties/cgwh.md) space is a [$k_3$-space](../properties/k3-space.md).
 
 ## Proof
 
-Let $A$ be a subset of a [CGWH space](../properties/cgwh.md) $X$ having
-closed trace on every compact Hausdorff subspace. Given a continuous
-map $f:K\to X$ from a compact Hausdorff space, its image is compact and
-[Hausdorff](weak-hausdorff-compact-hausdorff-image.md). The trace of $A$
-on this image is closed, so pulling it back along $K\to f(K)$ shows
-that $f^{-1}(A)$ is closed. [Compact generation](../properties/k2-space.md)
-now gives closedness of $A$ in $X$. $\blacksquare$
+Let $f:K\to X$ be continuous with $K$ compact Hausdorff. Weak Hausdorffness
+makes $f$ a closed map, since each closed subset of $K$ is compact Hausdorff.
+In particular singletons in the image are closed. Two distinct points of
+$f(K)$ have disjoint closed fibres, which have disjoint open neighbourhoods
+$U,V$ in $K$ by normality. The complements in $f(K)$ of $f(K\setminus U)$
+and $f(K\setminus V)$ are disjoint open neighbourhoods of the two points.
+Thus $f(K)$ is compact Hausdorff.
+
+If $A$ has closed trace on each compact Hausdorff subspace, then
+$A\cap f(K)$ is closed in $f(K)$, so $f^{-1}(A)$ is closed in $K$.
+Compact generation now gives closedness of $A$. $\blacksquare$

@@ -1,18 +1,18 @@
 ---
-name: 'An ultraconnected space with a closed point has a focal point'
+name: A closed point of an ultraconnected space is focal
 kind: implication
 hypotheses: [ultraconnected, has-closed-point]
 conclusion: has-focal-point
 status: lean
-lean: TopologyByExample.focalPoint_of_closedPoint_ultraconnected
+lean: TopologyByExample.HasFocalPoint.of_ultraconnected_closed
+cross_ids:
+  pi-base: [T000632]
 ---
 ## Statement
 
-An [ultraconnected](../properties/ultraconnected.md) space with a
-[closed point](../properties/has-closed-point.md) has a
-[focal point](../properties/has-focal-point.md).
+Every ultraconnected space with a closed point has a focal point.
 
 ## Proof
 
-Let $p$ be closed. The closure of every singleton meets
-$\overline{\{p\}}=\{p\}$, so every point specialises to $p$. $\blacksquare$
+If $p$ is closed, its singleton must meet the closure of each
+singleton $\{x\}$. Thus $p$ belongs to every such closure and is focal. $\blacksquare$

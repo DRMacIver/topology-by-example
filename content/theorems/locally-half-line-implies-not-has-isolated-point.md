@@ -1,16 +1,19 @@
 ---
-name: 'Spaces locally modelled on the half-line have no isolated points'
+name: 'Half-line charts exclude isolated points'
 kind: implication
 hypotheses: [locally-half-line]
 conclusion: ~has-isolated-point
 status: lean
-lean: TopologyByExample.LocalModels.half_no_isolated
+lean: TopologyByExample.LocalModels.charts_no_isolated
+cross_ids:
+  pi-base: [T000762]
 ---
 ## Statement
 
-Spaces locally modelled on the half-line have no isolated points.
+A space locally modelled on $[0,\infty)$ has no isolated points.
 
 ## Proof
 
-An open singleton would map under a chart to an open singleton in $[0,\infty)$. Every
-neighbourhood of a point in the half-line contains larger points. $\blacksquare$
+The image of an open singleton under a chart would be open in the half-line.
+It would also be closed, contradicting connectedness of the half-line.
+$\blacksquare$

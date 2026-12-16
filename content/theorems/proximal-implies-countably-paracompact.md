@@ -1,12 +1,12 @@
 ---
-name: Proximal spaces are countably paracompact
+name: 'Countable paracompactness from the proximal game'
 kind: implication
 hypotheses: [proximal]
 conclusion: countably-paracompact
 status: lean
 lean: TopologyByExample.ProximalSpace.countablyParacompact
-references:
-  - {source: qagt-v32n2-p79-nyikos, locator: "Introduction, p. 79, reporting Bell's theorem"}
+cross_ids:
+  pi-base: [T000708]
 ---
 ## Statement
 
@@ -14,11 +14,8 @@ Every proximal space is countably paracompact.
 
 ## Proof
 
-Let $X$ be proximal. The unit interval $I$ is
-[proximal by metrizability](pseudometrizable-implies-proximal.md),
-so [$X\times I$ is proximal](product-proximal.md).
-Both $X$ and $X\times I$ are therefore
-[collectionwise normal](proximal-implies-collectionwise-normal.md),
-hence [normal](collectionwise-normal-implies-normal.md).
-[Dowker's characterization](dowker-product-characterization.md)
-gives countable paracompactness of $X$. $\blacksquare$
+The unit interval is [proximal](pseudometrizable-implies-proximal.md).
+Thus the [product](product-proximal.md) of the space with the unit
+interval is proximal, hence [collectionwise normal](proximal-implies-collectionwise-normal.md)
+and therefore normal. Dowker’s criterion gives countable paracompactness.
+$\blacksquare$

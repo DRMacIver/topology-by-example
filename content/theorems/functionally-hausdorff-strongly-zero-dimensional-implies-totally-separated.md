@@ -1,19 +1,21 @@
 ---
-name: 'Clopen separation of points in a strongly zero-dimensional space'
+name: 'Clopen separation of distinct points'
 kind: implication
 hypotheses: [functionally-hausdorff, strongly-zero-dimensional]
 conclusion: totally-separated
 status: lean
-lean: TopologyByExample.StronglyZeroDimensionalSpace.totallySeparated
+lean: TopologyByExample.totallySeparated_of_functional_strong
+cross_ids:
+  pi-base: [T000768]
 ---
 ## Statement
 
-A [functionally Hausdorff](../properties/functionally-hausdorff.md)
-[strongly zero-dimensional](../properties/strongly-zero-dimensional.md)
-space is [totally separated](../properties/totally-separated.md).
+Every functionally Hausdorff strongly zero-dimensional space is totally separated.
 
 ## Proof
 
-For distinct points $x,y$ choose a continuous real-valued function
-$f$ with $f(x)\ne f(y)$. The zero sets of $f-f(x)$ and $f-f(y)$ are
-disjoint, so a clopen set separates them and thus separates $x$ from $y$. $\blacksquare$
+For distinct points $x,y$ choose a continuous real function $f$ with
+$f(x)\ne f(y)$. The fibres through these points are the disjoint zero
+sets of $f-f(x)$ and $f-f(y)$. A clopen separator of these sets
+separates the two points.
+$\blacksquare$

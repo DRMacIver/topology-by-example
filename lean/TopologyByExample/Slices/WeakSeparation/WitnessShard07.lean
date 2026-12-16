@@ -10,6 +10,7 @@ public import TopologyByExample.Slices.WeakSeparation.WitnessCore
 import TopologyByExample.Slices.WeakSeparation.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -463,8 +464,10 @@ private theorem factDPBPOG3CCEUS : ¬(TopologyByExample.CountablyTightSpace (spX
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factU3GB6ULNG6PR («conditional_rule.sum-countable-tightness» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (TopologyByExample.CoherentFan)))
 private theorem fact5KMA4BIM7YKV : T1Space (spSWWOT3Z5OSGM) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factD64NVSAAUUNU Shared00.factGKKB7IZNHC63 («conditional_rule.sum-t1» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (TopologyByExample.RankExtension)))
+private theorem factDFBC6VVNNVOY : TopologyByExample.KCSpace TopologyByExample.OpenLongRay :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared00.factHRVL7DIBQ5TE (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.OpenLongRay)))
 private theorem factY6J4IOC6DBAT : TopologyByExample.UniqueSequentialLimitsSpace (OnePoint TopologyByExample.OpenLongRay) :=
-  propLogicDA662PRTXB2T _ _ Shared00.factDFBC6VVNNVOY («conditional_rule.one-point-compactification-kc-implies-unique-sequential-limits» (X := (TopologyByExample.OpenLongRay)))
+  propLogicDA662PRTXB2T _ _ factDFBC6VVNNVOY («conditional_rule.one-point-compactification-kc-implies-unique-sequential-limits» (X := (TopologyByExample.OpenLongRay)))
 private theorem factOSG5KN7PEERX : TopologyByExample.UniqueSequentialLimitsSpace (spSWWOT3Z5OSGM) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factY6J4IOC6DBAT Shared00.factY4AH5QMH26XT («conditional_rule.sum-unique-sequential-limits» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (TopologyByExample.RankExtension)))
 private theorem factMNJLUF4RGTEJ : ¬(TopologyByExample.KCSpace (spSWWOT3Z5OSGM)) :=

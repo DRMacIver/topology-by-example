@@ -4,18 +4,20 @@ kind: implication
 hypotheses: [markov-k-menger]
 conclusion: markov-menger
 status: lean
-lean: TopologyByExample.CoverGames.Wins.point_finite
+lean: TopologyByExample.CoverGames.markovMenger_of_markovK
+cross_ids:
+  pi-base: [T000727]
 ---
 ## Statement
 
-Every [Markov $k$-Menger](../properties/markov-k-menger.md) space is [Markov Menger](../properties/markov-menger.md).
+Every [Markov $k$-Menger](../properties/markov-k-menger.md) space is
+[Markov Menger](../properties/markov-menger.md).
 
 ## Proof
 
-Replace each open cover by the family of all finite unions of its
-members. Unless this family contains the whole space, it is a $k$-cover.
-Use the given selection rule and replace each chosen union by a fixed
-finite family forming it. When a finite subcover exists, select one
-directly. To keep the original rule defined, feed it an arbitrary fixed
-$k$-cover at such innings, if one exists. If none exists every
-open cover already has a finite subcover. The response uses only the inning and the current cover. $\blacksquare$
+Whenever the current open cover admits a finite subcover, play one and
+win immediately. Otherwise its finite unions form a $k$-cover by compactness.
+Feed that cover to the Markov $k$-Menger strategy at the current inning,
+and play the finitely many constituents of its chosen unions. If no turn
+wins immediately, the unions selected form a $k$-cover, hence cover all
+singletons. Fixing the auxiliary choices in advance gives a Markov strategy. $\blacksquare$

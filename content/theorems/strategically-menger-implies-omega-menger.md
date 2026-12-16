@@ -1,51 +1,52 @@
 ---
-name: Strategically Menger spaces are $\omega$-Menger
+name: Strategically Menger spaces are ω-Menger
 kind: implication
 hypotheses: [strategically-menger]
 conclusion: omega-menger
 status: lean
-lean: TopologyByExample.CoverGames.Wins.omegaSelection
-references:
-  - {source: caruvana-clontz-holshouser-2024-selection, locator: "Theorem 4.5(1), p. 528"}
+lean: TopologyByExample.CoverGames.omegaMenger_of_strategic
+cross_ids:
+  pi-base: [T000353]
 ---
 ## Statement
 
-Every [strategically Menger](../properties/strategically-menger.md)
-space is [$\omega$-Menger](../properties/omega-menger.md).
+Every [strategically Menger](../properties/strategically-menger.md) space is
+[$\omega$-Menger](../properties/omega-menger.md).
 
 ## Proof
 
-Fix a winning strategy for the ordinary Menger game. We may assume the
-space is nonempty, since the empty space admits no $\omega$-cover.
-During the proof we allow the whole space as a member of an $\omega$-cover.
+In fact we can make the finite selections from successive $\omega$-covers
+without seeing future covers. If there are no $\omega$-covers there is
+nothing to prove, so suppose one exists. In particular the space is nonempty.
 
-We prove by induction on $n$ that from each cover of a sequence of
-$\omega$-covers we can select finitely many members so that every set of
-at most $n$ points lies in a single selected member. For $n=0$ take one
-member of each cover.
+For each $n$ we construct a procedure for covering all $n$-tuples, meaning
+that some selected member must contain all entries of each tuple. A procedure
+starts with one task. When given an $\omega$-cover, a task makes a finite
+selection and requests countably many further tasks, possibly with
+repetitions. We require success whenever every requested task eventually
+receives a cover. For $n=0$ simply choose any member and repeat.
 
-For the induction step partition the sequence into infinite blocks, one
-for each finite string of natural numbers. The empty string starts with
-an empty game history. At any string with its assigned history, replace
-each cover $\mathcal U$ in its block by the following family. For each
-ordinary subcover $\mathcal A\subseteq\mathcal U$, take the intersection
-of the strategy's response to $\mathcal A$ after that history, interpreting
-the empty intersection as the whole space. These intersections are open.
-They form an $\omega$-cover, since for any finite $E$ the members of
-$\mathcal U$ containing $E$ cover the space.
+Suppose the procedure for $n$ is available. For each of its tasks $P$ we
+run a fresh copy of the winning Menger strategy. At each move of this copy,
+given an $\omega$-cover $\mathcal U$, consider for every $x$ the subfamily
+of members containing $x$. This is an $\omega$-cover, so we can simulate
+$P$ on it. Intersect its finitely many choices to obtain an open
+neighbourhood $J_x$ of $x$, taking the empty intersection to be the whole
+space. Offer the cover by the $J_x$ to the Menger strategy. For each
+selected neighbourhood take one representing $x$, play all the choices of
+its simulation, and request fresh copies for all the successor tasks of
+that simulation. Also request the next move of the current copy.
 
-Apply the induction hypothesis to the replacement covers of this block.
-For each selected intersection choose a subcover giving it and retain
-all members of the corresponding response in the original cover.
-This retains only finitely many members per cover. The possible next
-moves so chosen are countable and nonempty. List them, repeating if
-necessary, and assign the extended histories to the successor strings.
+Fix a point $y$. Each copy eventually selects a neighbourhood containing
+$y$. Retain that simulation and follow all its successors, making the same
+choice in each fresh copy. Starting with the initial task for $n$, this
+gives a complete execution of the procedure for $n$ using only sets
+containing $y$. Thus every $n$-tuple is covered together with $y$, proving
+the induction step.
 
-Given a set $E$ of at most $n$ points and one further point $x$, follow
-a branch always choosing a move whose entire response consists of sets
-containing $E$. The winning strategy eventually selects a member containing
-$x$, and this retained member contains $E\cup\{x\}$. This proves the step.
-
-Finally partition the original sequence into infinite subsequences, one
-for each $n$, and apply the result for $n$ on the corresponding subsequence.
-The selections together form an $\omega$-cover. $\blacksquare$
+Run the procedures for all $n$ on disjoint infinite subsequences of turns.
+Within each subsequence use turn zero for the initial task and turn
+$1+\langle i,j\rangle$ for request $j$ of turn $i$, using a bijective
+pairing of natural numbers with $\langle i,j\rangle\ge i$. This serves
+every request after it is made. Every finite set is covered in a single
+chosen member by the procedure for its size. $\blacksquare$

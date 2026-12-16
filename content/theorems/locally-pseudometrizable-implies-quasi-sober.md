@@ -1,21 +1,23 @@
 ---
-name: Locally pseudometrizable spaces are quasi-sober
+name: 'Quasi-sobriety from local pseudometrizability'
 kind: implication
 hypotheses: [locally-pseudometrizable]
 conclusion: quasi-sober
 status: lean
-lean: TopologyByExample.LocallyPseudoMetrizableSpace.quasiSober
+lean: TopologyByExample.quasiSober_of_local_pseudo
+cross_ids:
+  pi-base: [T000521]
 ---
 ## Statement
 
-Every [locally pseudometrizable](../properties/locally-pseudometrizable.md) space is
-[quasi-sober](../properties/quasi-sober.md).
+Every locally pseudometrizable space is quasi-sober.
 
 ## Proof
 
-Let $F$ be a nonempty irreducible closed set and $U$ an open pseudometrizable
-subspace meeting $F$. The set $F\cap U$ is irreducible and closed in $U$.
-All its points have pseudodistance zero from each other, since otherwise
-two disjoint open balls would meet $F$. Thus any $x\in F\cap U$ has closure
-$F\cap U$ in $U$. Every open set meeting $F$ also meets $F\cap U$ by
-irreducibility, so the closure of $\{x\}$ in the full space is $F$. $\blacksquare$
+Let $F$ be a nonempty irreducible closed set and take an open
+pseudometrizable subspace $U$ meeting it. The trace $F\cap U$ is
+irreducible, so its points are at pairwise distance zero. Since the
+trace is closed in $U$, it is the closure there of any one of its
+points. It is also dense in $F$ by irreducibility. Thus any point
+of the trace is generic for $F$.
+$\blacksquare$

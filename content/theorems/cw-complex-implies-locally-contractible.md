@@ -1,71 +1,44 @@
 ---
-name: CW-complexes are locally contractible
+name: 'Contractible neighbourhoods in CW complexes'
 kind: implication
 hypotheses: [cw-complex]
 conclusion: locally-contractible
 status: lean
-lean: TopologyByExample.CWOpenContraction.locallyContractible
+lean: TopologyByExample.CWComplexes.Local.localContractible
+cross_ids:
+  pi-base: [T000884]
 ---
 ## Statement
 
-Every [CW-complex](../properties/cw-complex.md) has a basis of open
-[contractible](../properties/contractible.md) sets.
+Every CW complex has a neighbourhood base of contractible open sets at each point.
 
 ## Proof
 
-Let $x\in U$ with $U$ open, and let $d$ be the dimension of the open
-cell containing $x$. We construct an open set $V$ with $x\in V\subseteq U$
-and assign each $y\in V$ a path $p_y$ in $V$ from $y$ to $x$.
-Put $\delta_n=2^{-n}$. A point in an open $n$-cell will remain fixed
-until time $\delta_{n+1}$.
+Let $c$ lie in an open cell of dimension $n$ and let $U$ be an open
+neighbourhood of $c$. In the interior of its characteristic disk choose a
+small open ball about the point representing $c$ with image in $U$.
+Its image is open in the $n$-skeleton and contracts linearly in cell
+coordinates to $c$. Arrange that this contraction is stationary for an
+initial interval $[0,a]$ with $a>0$.
 
-Through dimension $d$ take only a small open ball about the representative
-of $x$ inside its cell, with image contained in $U$. Contract this ball
-linearly to the representative of $x$ during
-$[\delta_{d+1},\delta_d]$, keeping the paths constant thereafter.
+Suppose we have such a neighbourhood and contraction on a skeleton.
+In each disk attached at the next stage take all nonzero vectors whose
+radial projection to the sphere attaches in the chosen neighbourhood and
+whose entire outward radial segment maps into $U$. This is relatively
+open in the disk by continuity of radial projection and compactness of
+the parameter interval. It meets the sphere in precisely the inverse
+image of the previous neighbourhood.
 
-For $n>d$ let $\phi$ be the characteristic map of an $n$-cell. In
-its closed unit ball take all nonzero $v$ such that, writing
-$w=v/\lVert v\rVert$,
+Choose $0<b<a$. Wait until $b$, push radially to the sphere during
+$[b,a]$, then follow the old contraction. Every point on the outward
+segment satisfies the same two conditions, so this stays in the enlarged
+neighbourhood. On the sphere the radial motion is stationary, giving
+agreement with the old contraction at every time. The new contraction
+is stationary on $[0,b]$, allowing the construction to continue.
 
-* $\phi(w)$ belongs to the part of $V$ already chosen, and
-* $\phi(rw)\in U$ whenever $\lVert v\rVert\le r\le 1$.
-
-Add the images of these vectors to $V$. During
-$[\delta_{n+1},\delta_n]$, let $s$ increase linearly from $0$ to $1$
-and move $\phi(v)$ along
-$$
-\phi\big(\max(\lVert v\rVert,s)w\big).
-$$
-From time $\delta_n$ onwards follow $p_{\phi(w)}$ at its original
-times. This path is still at $\phi(w)$ at time $\delta_n$, since
-the boundary maps to lower dimensions. The two formulas therefore
-agree at the join. On the sphere itself they give the entire previously
-assigned path. The path stays in $V$ because every point farther out on
-an accepted radial segment satisfies both conditions as well.
-
-To check openness and continuity together, equip the path space
-$C([0,1],X)$ with the compact-open topology. For each open set $W$
-in this path space, we show that
-$$
-V_W=\{y\in V:p_y\in W\}
-$$
-is relatively open in each skeleton. Taking the entire path space
-for $W$ gives relative openness of $V$ itself.
-
-Proceed by induction on the skeleton. The assertion through dimension
-$d$ follows from the open ball and its linear contraction. In each
-new closed ball the first condition above is open away from zero by
-induction. The second is also open there, since it requires
-$\phi(\max(\lVert v\rVert,s)w)\in U$ for every $s$ in the compact
-interval $[0,1]$. On this open part the paths vary continuously with
-$v$ by the two formulas, continuity of the previously assigned paths
-and pasting at $\delta_n$. Hence the inverse image of $V_W$ in the
-closed ball is open. Its complement is compact, so the image of that
-complement is closed in $X$. This image is the complement of $V_W$
-inside the closed cell, since the boundary assignments agree.
-
-The weak topology now gives the induction step, and applying it to
-all closed cells gives openness of $V_W$ in $X$. Thus $V$ is open
-and $y\mapsto p_y$ is continuous on $V$. Continuity of evaluation
-on paths gives the required contraction. $\blacksquare$
+The union is open by the weak topology. The resulting map to the path
+space with the compact-open topology is continuous, since its pullback
+to the selected open part of each characteristic disk is continuous and
+the disk maps together give a quotient map, also after restriction to an
+open subset. Evaluation gives the desired contraction.
+$\blacksquare$

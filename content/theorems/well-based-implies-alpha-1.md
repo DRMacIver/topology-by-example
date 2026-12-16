@@ -1,33 +1,29 @@
 ---
-name: 'Well-based spaces have property $\alpha_1$'
+name: Well-based spaces have property $\alpha_1$
 kind: implication
 hypotheses: [well-based]
 conclusion: alpha-1
 status: lean
-lean: TopologyByExample.alpha_one_of_wellBased
+lean: TopologyByExample.RadialMore.WellBased.alphaOne
+cross_ids:
+  pi-base: [T000895]
 ---
 ## Statement
 
-Well-based spaces have property $\alpha_1$.
+Every [well-based](../properties/well-based.md) space has
+[property $\alpha_1$](../properties/alpha-1.md).
 
 ## Proof
 
-Let $S_n$ be countably infinite sets converging to $x$, and put
-$S=\bigcup_n S_n$.
+At the common limit $x$ of the countably infinite sets $S_n$, take a
+decreasing neighbourhood base indexed by a well-order. If the index
+order has a countable cofinal subset, the
+[first countable diagonal argument](first-countable-implies-alpha-1.md)
+applies at $x$.
 
-*Countable local basis.* Choose a decreasing neighbourhood basis
-$(U_n)$ at $x$, repeating terms if necessary. Take $A=\bigcup_n (S_n\cap U_n)$.
-This omits only finitely many points of each $S_n$, and outside any
-$U_k$ it has only finitely many points from each of the finitely many
-terms with $n<k$.
-
-*No countable local basis.* Any countable intersection of neighbourhoods of $x$ is a
-neighbourhood. Indeed, choose a member of the decreasing well-ordered
-basis in each neighbourhood. Their indices cannot be cofinal, since
-that would give a countable basis. A common upper bound gives a basic
-neighbourhood inside the intersection.
-
-For each $y\in S$ omitted by some neighbourhood of $x$, choose one
-omitting it. Their intersection $V$ is a neighbourhood and $V\cap S$
-lies in every neighbourhood of $x$. Thus $A=V\cap S$ converges to $x$
-and contains all but finitely many points of each $S_n$. $\blacksquare$
+Otherwise every countable family of neighbourhoods of $x$ has a
+neighbourhood as its intersection. Indeed, choose a basic neighbourhood
+inside each member. The indices are bounded, so the basic neighbourhood
+at an upper bound lies inside the intersection. Thus the
+[least neighbourhood argument](p-space-implies-alpha-1.md) works at $x$
+in the countable subspace $\{x\}\cup\bigcup_n S_n$. $\blacksquare$

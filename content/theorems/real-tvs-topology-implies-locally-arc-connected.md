@@ -1,28 +1,27 @@
 ---
-name: Real topological vector spaces are locally arc connected
+name: 'Local arcs in real vector spaces'
 kind: implication
 hypotheses: [real-tvs-topology]
 conclusion: locally-arc-connected
 status: lean
-lean: TopologyByExample.locallyArcConnected_of_vector
+lean: TopologyByExample.RealVectorTopologySpace.local_arc
+cross_ids:
+  pi-base: [T000926]
 ---
 ## Statement
 
-Every [real topological vector space](../properties/real-tvs-topology.md)
-is [locally arc connected](../properties/locally-arc-connected.md).
+Every real topological vector space is locally arc connected.
 
 ## Proof
 
-The [open balanced neighbourhoods](real-tvs-topology-implies-locally-contractible.md)
-of zero and their translates form a basis. Let $x,y$ be distinct points
-of such a neighbourhood $V$ of zero. Choose a basis of their linear span.
-Taking linear combinations of the basis vectors gives a continuous
-linear injection $f\colon\mathbb R^n\to X$ with image this span.
+Translates of open balanced neighbourhoods of zero form a basis of
+star-shaped open sets. Fix two distinct points of one such set, and
+take the linear span of the two points and a centre of the set.
 
-The set $f^{-1}(V)$ is star convex about zero. Its two points above
-$x$ and $y$ can be joined by straight segments through zero, omitting
-any segment of length zero. If the segments overlap beyond zero, the
-two points lie on the same ray, so the straight segment between them
-suffices. In either case the
-resulting injective path maps under $f$ to an injective path in $V$.
-Translation gives the same conclusion at every point. $\blacksquare$
+Choose a basis of this span. The resulting linear parametrisation from
+a Euclidean space is continuous and injective. The inverse image of
+the open set is star-shaped about the preimage of the centre, so it
+is path connected. In this Hausdorff subspace we can erase loops to
+join the two preimages by an injective path. Its image under the
+parametrisation gives the required arc.
+$\blacksquare$

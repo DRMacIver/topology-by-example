@@ -1,11 +1,12 @@
 ---
-name: Every $k$-Lindelöf space is $\omega$-Lindelöf
+name: $k$-Lindelöf spaces are $\omega$-Lindelöf
 kind: implication
 hypotheses: [k-lindelof]
 conclusion: omega-lindelof
 status: lean
-lean: TopologyByExample.CoverGames.omega_of_kLindelof
-lean_proof: "@TopologyByExample.CoverGames.omega_of_kLindelof X _ h1"
+lean: TopologyByExample.CoverGames.omegaLindelof_of_k
+cross_ids:
+  pi-base: [T000364]
 ---
 ## Statement
 
@@ -14,16 +15,22 @@ Every [$k$-Lindelöf](../properties/k-lindelof.md) space is
 
 ## Proof
 
-Fix an $\omega$-cover $\mathcal U$ and a positive integer $n$. For each
-compact $K$, the sets $U^n$ with $U\in\mathcal U$ cover $K^n$, so finitely
-many suffice. Their union contains $W^n$ for some open neighbourhood $W$
-of $K$. Indeed, for compact $A,B$ an open neighbourhood of $A\times B$
-contains a product of neighbourhoods. First use finitely many rectangles
-along each $\{a\}\times B$, then finitely many of the resulting rectangles
-over $A$. Iterate this argument and intersect the $n$ neighbourhoods.
+Fix an $\omega$-cover $\mathcal U$. Say that a family covers the
+$n$-tuples in $W$ if for each such tuple one member contains all its
+entries. We claim that for every compact $K$ some finite subfamily covers
+the $n$-tuples in an open neighbourhood of $K$.
 
-If any such $W$ is the whole space, the corresponding finite choice handles
-all sets of at most $n$ points. Otherwise these $W$ form a $k$-cover.
-Take a countable $k$-subcover and keep the corresponding finite choices
-from $\mathcal U$. Their union handles every nonempty set of at most $n$
-points. Combine the choices for all $n$. $\blacksquare$
+For $n=0$ take any member. Suppose the claim holds for $n$ and every
+$\omega$-cover. For each $x\in K$, the members containing $x$ still form
+an $\omega$-cover. Choose finitely many of them covering the $n$-tuples
+in a neighbourhood $W_x$ of $K$. Their intersection $J_x$ contains $x$.
+Take finitely many $J_x$ covering $K$ and intersect their union with
+the corresponding $W_x$. In this neighbourhood, the first entry of any
+$(n+1)$-tuple belongs to one of these $J_x$. The remaining entries lie in
+$W_x$, so one of the members chosen for $x$ contains the entire tuple.
+
+For each $n$, these neighbourhoods form a $k$-cover unless one is the
+whole space. Select countably many still containing every compact set
+in some member, or just the whole space when available. Collecting the
+associated finite families over these choices and all $n$ gives a countable
+$\omega$-subcover, since every finite set is compact. $\blacksquare$

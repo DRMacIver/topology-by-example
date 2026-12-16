@@ -1,27 +1,31 @@
 ---
-name: Compact testing sequences yield hemicompactness
+name: 'Every $k_{\omega,1}$-space is hemicompact'
 kind: implication
 hypotheses: [k-omega-1-space]
 conclusion: hemicompact
 status: lean
-lean: TopologyByExample.CompactTests.hemicompact_of_kOmega
-lean_proof: "@TopologyByExample.CompactTests.hemicompact_of_kOmega X _ h1"
+lean: TopologyByExample.CompactTests.omega_hemi_of_arbitrary
+cross_ids:
+  pi-base: [T000321]
 ---
 ## Statement
 
-Every [$k_{\omega,1}$-space](../properties/k-omega-1-space.md)
-is [hemicompact](../properties/hemicompact.md).
+Every [$k_{\omega,1}$-space](../properties/k-omega-1-space.md) is [hemicompact](../properties/hemicompact.md).
 
 ## Proof
 
-Let $K_n$ be an increasing compact cover that tests closedness. The
-saturation $S_n$ of $K_n$ is compact, since any open set containing $K_n$
-contains $S_n$. Suppose some compact set $A$ is contained in none of the
-$S_n$. Choose $x_n\in A\setminus S_n$. Then $\overline{\{x_n\}}$ misses
-$K_n$, since some open set containing $K_n$ omits $x_n$.
+Take an increasing compact cover $(K_n)$ detecting closedness. Let $S_n$
+be the intersection of all open sets containing $K_n$. Each $S_n$ is
+compact, since finitely many members of any open cover suffice to
+cover $K_n$ and their union then contains $S_n$.
 
-For each $n$ put $C_n=\bigcup_{i\ge n}\overline{\{x_i\}}$.
-On $K_m$ only the terms with $i<m$ can contribute, so every trace is
-closed. Thus each $C_n$ is closed. The complements are increasing and
-cover the space, since $K_n$ misses $C_n$. None contains $A$, contradicting
-compactness. $\blacksquare$
+If a compact set $A$ lies in none of the $S_n$, choose
+$x_n\in A\setminus S_n$. An open set contains $K_n$ and misses $x_n$,
+so $\overline{\{x_n\}}$ misses $K_n$. For each $m$ put
+$$
+F_m=\bigcup_{n\ge m}\overline{\{x_n\}}.
+$$
+Only terms with $n<i$ can meet $K_i$, so each $F_m$ has closed trace on
+every $K_i$ and hence is closed. The complements of the $F_m$ form an
+increasing open cover, since $F_i$ misses $K_i$. No member covers $A$,
+as $x_m\in A\cap F_m$. This contradicts compactness. $\blacksquare$

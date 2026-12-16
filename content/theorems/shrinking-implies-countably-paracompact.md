@@ -4,23 +4,20 @@ kind: implication
 hypotheses: [shrinking]
 conclusion: countably-paracompact
 status: lean
-lean: TopologyByExample.countablyParacompact_of_shrinking
+lean: TopologyByExample.countably_paracompact_of_shrinking
+cross_ids:
+  pi-base: [T000543]
 ---
 ## Statement
 
-Every [shrinking](../properties/shrinking.md) space is
-[countably paracompact](../properties/countably-paracompact.md).
+Every shrinking space is countably paracompact.
 
 ## Proof
 
-Let $(U_n)$ be a countable open cover and put $G_n=\bigcup_{i\le n}U_i$.
-Shrink the cover $(G_n)$ to an open cover $(W_n)$ with
-$\overline{W_n}\subseteq G_n$. Put
-$$
-V_n=G_n\setminus\bigcup_{i<n}\overline{W_i}.
-$$
-These open sets cover, since each point $x$ belongs to $V_n$ for the least
-$n$ with $x\in G_n$. They are locally finite, since $W_i$ misses
-every $V_n$ with $n>i$. Splitting $V_n$ into the finitely many open sets
-$V_n\cap U_i$ for $i\le n$ gives a locally finite refinement of the
-original cover. $\blacksquare$
+Given a countable open cover $(U_n)$, choose an open cover $(W_n)$
+with $\overline{W_n}\subseteq U_n$ for each $n$. Remove from $U_n$
+the closures of all $W_k$ with $k<n$. The remaining sets are open
+and still cover the space, since each point lies in a first $U_n$.
+The refinement is locally finite because $W_k$ misses every remaining
+set with index greater than $k$.
+$\blacksquare$

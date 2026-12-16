@@ -68,22 +68,17 @@ theorem false_of_injective_of_mk_lt_continuum (h : #X < 𝔠) {g : unitInterval 
   rw [Cardinal.mk_unitInterval, Cardinal.lift_continuum, Cardinal.lift_uzero] at hle
   exact hle.not_gt h
 
-/-- If the coincidence relation of a map from the unit interval is closed, and the map is
-nonconstant, then the target receives an injective map from the unit interval. -/
-theorem exists_injective_of_isClosed_coincidence {γ : unitInterval → X} (hγ : Continuous γ)
-    (hR : IsClosed {p : unitInterval × unitInterval | γ p.1 = γ p.2}) (hne : γ 0 ≠ γ 1) :
-    ∃ g : unitInterval → X, Function.Injective g := by
+omit [TopologicalSpace X] in
+/-- Identifying the fibres of a map from the interval gives a Hausdorff quotient whenever
+its coincidence relation is closed. -/
+theorem t2Space_of_isClosed_coincidence {γ : unitInterval → X}
+    (hR : IsClosed {p : unitInterval × unitInterval | γ p.1 = γ p.2}) :
+    T2Space (Quotient (Setoid.ker γ)) := by
   let s : Setoid unitInterval := Setoid.ker γ
   let Q := Quotient s
   let π : unitInterval → Q := Quotient.mk s
-  let f : Q → X := Quotient.lift γ fun _ _ h ↦ h
   have hπ_cont : Continuous π := continuous_quotient_mk'
   have hπ_surj : Function.Surjective π := Quotient.mk_surjective
-  have hf_cont : Continuous f := Continuous.quotient_lift hγ _
-  have hf_inj : Function.Injective f := by
-    intro a b hab
-    refine Quotient.inductionOn₂ a b (fun t₁ t₂ h ↦ ?_) hab
-    exact Quotient.sound h
   have hπ_closed : IsClosedMap π := by
     intro C hC
     rw [← isQuotientMap_quotient_mk'.isClosed_preimage]
@@ -132,6 +127,25 @@ theorem exists_injective_of_isClosed_coincidence {γ : unitInterval → X} (hγ 
       have htV : t ∈ V := by_contra fun htVc ↦ hqV' ⟨t, htVc, rfl⟩
       exact Set.disjoint_left.mp hUV htU htV
     exact ⟨U', V', hU'o, hV'o, haU', hbV', hU'V'⟩
+  exact this
+
+/-- If the coincidence relation of a map from the unit interval is closed, and the map is
+nonconstant, then the target receives an injective map from the unit interval. -/
+theorem exists_injective_of_isClosed_coincidence {γ : unitInterval → X} (hγ : Continuous γ)
+    (hR : IsClosed {p : unitInterval × unitInterval | γ p.1 = γ p.2}) (hne : γ 0 ≠ γ 1) :
+    ∃ g : unitInterval → X, Function.Injective g := by
+  let s : Setoid unitInterval := Setoid.ker γ
+  let Q := Quotient s
+  let π : unitInterval → Q := Quotient.mk s
+  let f : Q → X := Quotient.lift γ fun _ _ h ↦ h
+  have hπ_cont : Continuous π := continuous_quotient_mk'
+  have hπ_surj : Function.Surjective π := Quotient.mk_surjective
+  have hf_cont : Continuous f := Continuous.quotient_lift hγ _
+  have hf_inj : Function.Injective f := by
+    intro a b hab
+    refine Quotient.inductionOn₂ a b (fun t₁ t₂ h ↦ ?_) hab
+    exact Quotient.sound h
+  have : T2Space Q := t2Space_of_isClosed_coincidence hR
   have hQ_conn : PreconnectedSpace Q := by
     have : IsPreconnected (range π) := by
       rw [← image_univ]

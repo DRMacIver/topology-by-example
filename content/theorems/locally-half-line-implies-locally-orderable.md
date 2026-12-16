@@ -4,15 +4,18 @@ kind: implication
 hypotheses: [locally-half-line]
 conclusion: locally-orderable
 status: lean
-lean: TopologyByExample.LocalModels.half_order
+lean: TopologyByExample.LocallyOrderableSpace.halfLine
+cross_ids:
+  pi-base: [T000760]
 ---
 ## Statement
 
-Spaces locally modelled on the half-line are locally orderable.
+Every space locally modelled on the Euclidean half-line is locally orderable.
 
 ## Proof
 
-Take the path component of the image point within the chart image. This is open in the
-half-line since the half-line is locally path connected. It is an interval, so its
-subspace topology agrees with the order topology. Pull its order back to the
-corresponding neighbourhood in the space. $\blacksquare$
+Shrink the chart around the image of the point to an open interval
+or, at zero, a set $[0,b)$ with $b>0$. Its subspace topology is the
+order topology, so the chart transports a compatible order to a
+neighbourhood of the original point.
+$\blacksquare$

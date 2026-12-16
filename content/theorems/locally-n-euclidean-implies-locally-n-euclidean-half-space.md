@@ -4,16 +4,17 @@ kind: implication
 hypotheses: [locally-n-euclidean]
 conclusion: locally-n-euclidean-half-space
 status: lean
-lean: TopologyByExample.LocalModels.half_fixed_of_fixed
+lean: TopologyByExample.LocalModels.Fixed.withBoundary
+cross_ids:
+  pi-base: [T000775]
 ---
 ## Statement
 
-Every [locally $n$-Euclidean](../properties/locally-n-euclidean.md) space
-is [locally an $n$-dimensional Euclidean half-space](../properties/locally-n-euclidean-half-space.md).
+Every locally $n$-Euclidean space is locally an $n$-dimensional Euclidean half-space.
 
 ## Proof
 
-For $n>0$ the map $(x,t)\mapsto(x,e^t)$ identifies
-$\mathbb R^{n-1}\times\mathbb R$ with the interior of $H^n$.
-Compose each chart with this open embedding. For $n=0$ the two models
-are the same one-point space. $\blacksquare$
+For $n>0$ the map $(u,t)\mapsto(u,e^t)$ identifies $\mathbb R^n$ with the
+interior of $\mathbb R^{n-1}\times[0,\infty)$. Compose each chart with
+this map. For $n=0$ the models coincide.
+$\blacksquare$

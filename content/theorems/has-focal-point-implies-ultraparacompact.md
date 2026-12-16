@@ -1,16 +1,18 @@
 ---
-name: 'A space with a focal point is ultraparacompact'
+name: Spaces with a focal point are ultraparacompact
 kind: implication
 hypotheses: [has-focal-point]
 conclusion: ultraparacompact
 status: lean
-lean: TopologyByExample.NetworkPairs.ultra_focal
+lean: TopologyByExample.HasFocalPoint.ultraparacompact
+cross_ids:
+  pi-base: [T000599]
 ---
 ## Statement
 
-A space with a focal point is ultraparacompact.
+Every space with a focal point is ultraparacompact.
 
 ## Proof
 
-In any open cover a member containing the [focal point](../properties/has-focal-point.md)
-must be the whole space. This one member is a disjoint open refinement. $\blacksquare$
+Every open cover of $X$ has a member containing the focal point, which
+must be $X$ itself. The one-set cover $\{X\}$ is a disjoint open refinement. $\blacksquare$

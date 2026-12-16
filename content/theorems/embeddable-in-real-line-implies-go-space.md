@@ -1,10 +1,12 @@
 ---
-name: 'Every space embeddable in the real line is a GO-space'
+name: 'Subspaces of the real line are GO-spaces'
 kind: implication
 hypotheses: [embeddable-in-real-line]
 conclusion: go-space
 status: lean
-lean: TopologyByExample.go_of_real_embedding
+lean: TopologyByExample.GeneralizedOrderedSpace.of_real_embedding
+cross_ids:
+  pi-base: [T000120]
 ---
 ## Statement
 
@@ -12,5 +14,6 @@ Every space embeddable in the real line is a GO-space.
 
 ## Proof
 
-Pull back the usual order along the embedding. Intersections of intervals with the image give
-convex neighbourhood bases in this order. The subspace is $T_1$. $\blacksquare$
+Use the order inherited from the real line. The space is Hausdorff,
+and traces of open intervals form a base of convex sets.
+$\blacksquare$

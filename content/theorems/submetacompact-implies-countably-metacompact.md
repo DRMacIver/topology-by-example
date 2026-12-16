@@ -1,32 +1,32 @@
 ---
-name: Submetacompact spaces are countably metacompact
+name: 'Submetacompact spaces are countably metacompact'
 kind: implication
 hypotheses: [submetacompact]
 conclusion: countably-metacompact
 status: lean
-lean: TopologyByExample.countablyMetacompact_of_submeta
+lean: TopologyByExample.Refinements.countablyMetacompact_of_submeta
+cross_ids:
+  pi-base: [T000016]
 ---
 ## Statement
 
-Every [submetacompact](../properties/submetacompact.md) space is
-[countably metacompact](../properties/countably-metacompact.md).
+Every submetacompact space is countably metacompact.
 
 ## Proof
 
-Given a countable open cover $(U_n)$, put $G_n=\bigcup_{k\le n}U_k$.
-Take open covers $\mathcal V_i$ refining $(G_n)$ such that for each
-point $x$ some $\mathcal V_i$ has only finitely many members containing $x$.
+For a decreasing sequence of closed sets $F_n$ with empty intersection,
+take a sequence of open refinements $\mathcal V_k$ of the cover by their
+complements, with finite order at each point at some stage. Put
+$$
+G_n=\bigcap_{k\le n}\bigcup\{V\in\mathcal V_k:V\cap F_n\ne\varnothing\}.
+$$
+These open sets contain $F_n$. For a fixed point $x$ choose $k$ for
+which only finitely many members of $\mathcal V_k$ contain $x$. Each
+misses some $F_i$ and hence all later ones. Thus $x\notin G_n$ for
+all sufficiently large $n$.
 
-For $i\le n$, let $A_{n,i}$ consist of the points $x$ for which every
-member of $\mathcal V_i$ containing $x$ lies in $G_n$. Its complement
-is a union of members of $\mathcal V_i$, so $A_{n,i}$ is closed.
-Since $\mathcal V_i$ covers, $A_{n,i}\subseteq G_n$. Thus the finite
-union $C_n=\bigcup_{i\le n}A_{n,i}$ is closed and lies in $G_n$.
-
-The sets $C_n$ cover. Indeed, for any $x$ choose $i$ as above and
-take $n\ge i$ large enough that $G_n$ contains all the finitely many
-members of $\mathcal V_i$ containing $x$. Then $x\in C_n$.
-
-Now $U_n\setminus\bigcup_{k<n}C_k$ is open. These sets cover because
-each point remains in the first $U_n$ containing it, and they are
-point-finite because each point lies in some $C_k$. $\blacksquare$
+For a countable open cover $(U_n)$ take $F_n$ to be the complement of
+$\bigcup_{i\le n}U_i$. Keep $U_0$ and replace $U_{n+1}$ by its
+intersection with $G_0\cap\cdots\cap G_n$. Every point stays in the
+first member containing it, and belongs to only finitely many of the
+resulting sets. $\blacksquare$

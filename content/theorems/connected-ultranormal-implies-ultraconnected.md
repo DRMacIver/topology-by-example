@@ -1,19 +1,20 @@
 ---
-name: Connected ultranormal spaces are ultraconnected
+name: 'Ultraconnectedness from ultranormality'
 kind: implication
 hypotheses: [connected, ultranormal]
 conclusion: ultraconnected
 status: lean
-lean: TopologyByExample.ultraconnected_of_connected_ultranormal
+lean: TopologyByExample.ultraconnected_of_ultranormal
+cross_ids:
+  pi-base: [T000769]
 ---
 ## Statement
 
-Every [connected](../properties/connected.md)
-[ultranormal](../properties/ultranormal.md) space is
-[ultraconnected](../properties/ultraconnected.md).
+Every connected ultranormal space is ultraconnected.
 
 ## Proof
 
-If two points had disjoint closures, ultranormality would give a clopen
-set containing the first closure and missing the second. This set and
-its complement would disconnect the space. $\blacksquare$
+If the closures of two points were disjoint, ultranormality would
+separate them by a clopen set. This set and its complement would
+disconnect the space.
+$\blacksquare$

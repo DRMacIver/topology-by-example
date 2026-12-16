@@ -604,24 +604,26 @@ private theorem factREPRRYSDMFCF : ¬(∀ S : Set (Set (spAROKZZLLXSTA)), (∀ s
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factPNXELAO5WYXN («conditional_rule.sum-countable-chain-condition» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
 private theorem factJUN6EEL5VIOM : ¬(FirstCountableTopology (spAROKZZLLXSTA)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factIFPJB2Z3LQLX («conditional_rule.sum-first-countable» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
+private theorem factM3CORGA2OYCR : FrechetUrysohnSpace TopologyByExample.BucketHandle.Space :=
+  propLogic2ONNXVYZFURY _ _ Shared00.fact2PTWVBL4V5AZ (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.BucketHandle.Space)))
 private theorem factG3JC5SOMWSN6 : FrechetUrysohnSpace (spAROKZZLLXSTA) :=
-  propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factM3CORGA2OYCR Shared00.factHSIALLMPTG4P («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
+  propLogicEZ2KJRZJYXM4 _ _ _ factM3CORGA2OYCR Shared00.factHSIALLMPTG4P («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
+private theorem factEE6CP5DRI5OQ : SequentialSpace TopologyByExample.BucketHandle.Space :=
+  propLogic2ONNXVYZFURY _ _ factM3CORGA2OYCR (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.BucketHandle.Space)))
 private theorem factDVSU424ZPIOM : SequentialSpace (spAROKZZLLXSTA) :=
-  propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factEE6CP5DRI5OQ Shared00.fact3AT6M5Q4NR7G («conditional_rule.sum-sequential» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
+  propLogicEZ2KJRZJYXM4 _ _ _ factEE6CP5DRI5OQ Shared00.fact3AT6M5Q4NR7G («conditional_rule.sum-sequential» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
 private theorem factUAQCJMO6Q4Z2 : TopologyByExample.CountablyTightSpace (spAROKZZLLXSTA) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.fact55WWCSHVCDMI Shared00.fact5WT5PUKGMA66 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
 private theorem factW3KQUFVS6Z42 : TopologyByExample.RadialSpace TopologyByExample.BucketHandle.Space :=
-  propLogic2ONNXVYZFURY _ _ Shared00.factM3CORGA2OYCR (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (TopologyByExample.BucketHandle.Space)))
+  propLogic2ONNXVYZFURY _ _ factM3CORGA2OYCR (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (TopologyByExample.BucketHandle.Space)))
 private theorem factYULETKGPSYKH : TopologyByExample.RadialSpace (spAROKZZLLXSTA) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factW3KQUFVS6Z42 Shared00.factYTY6OKMB6ZAX («conditional_rule.sum-radial» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
 private theorem factKOJ37AAEAW2C : SeqCompactSpace (spAROKZZLLXSTA) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.fact4RZFVR5V2TGZ Shared00.fact5IGXPOMJMYQC («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
 private theorem factRHSSD4WQAVBJ : TopologyByExample.HasNontrivialConvergentSequence (spAROKZZLLXSTA) :=
   propLogicVQRFM6QVM4GF _ _ _ Shared00.factVMIITXTTAOJG («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
-private theorem fact3ICJ3FUBIV2F : HereditarilyLindelofSpace TopologyByExample.BucketHandle.Space :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared00.factLVPXP7RK2KSF (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-lindelof» (X := (TopologyByExample.BucketHandle.Space)))
 private theorem factJPUT75VVKPVG : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.BucketHandle.Space) :=
-  propLogic2LID34P6SCUI _ _ fact3ICJ3FUBIV2F (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-hereditarily-lindelof» (X := (TopologyByExample.BucketHandle.Space)))
+  propLogic2LID34P6SCUI _ _ Shared00.fact3ICJ3FUBIV2F (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-hereditarily-lindelof» (X := (TopologyByExample.BucketHandle.Space)))
 private theorem factBJNEWU4RI4JH : ¬(TopologyByExample.ContainsBetaNat (spAROKZZLLXSTA)) :=
   propLogicJZ4QQWTL2QRT _ _ _ factJPUT75VVKPVG Shared00.factWQB4N7NTSDOJ («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
 private theorem factTRNVJFSSOVLN : ¬(PerfectlyNormalSpace (spAROKZZLLXSTA)) :=
@@ -630,10 +632,8 @@ private theorem factNNBJP5FX7L5G : TopologyByExample.HereditarilyParacompactSpac
   propLogicOVQ5B3QYRHE2 _ _ Shared00.factNRUA6YPAACKN (fun _ ↦ «conditional_rule.metrizable-implies-hereditarily-paracompact» (X := (TopologyByExample.BucketHandle.Space)))
 private theorem factJRSIKYYVVYV6 : TopologyByExample.HereditarilyParacompactSpace (spAROKZZLLXSTA) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factNNBJP5FX7L5G Shared00.factEOFKXCTBDSBC («conditional_rule.sum-hereditarily-paracompact» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
-private theorem fact4XU3Z7UQH4SE : PerfectlyNormalSpace TopologyByExample.BucketHandle.Space :=
-  propLogic2ONNXVYZFURY _ _ Shared00.factNRUA6YPAACKN (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.BucketHandle.Space)))
 private theorem fact26FNLXSD4TP5 : CompletelyNormalSpace TopologyByExample.BucketHandle.Space :=
-  propLogicOVQ5B3QYRHE2 _ _ fact4XU3Z7UQH4SE (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.BucketHandle.Space)))
+  propLogicOVQ5B3QYRHE2 _ _ Shared00.fact4XU3Z7UQH4SE (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.BucketHandle.Space)))
 private theorem fact2KRJZTJRNCXS : CompletelyNormalSpace (spAROKZZLLXSTA) :=
   propLogicEZ2KJRZJYXM4 _ _ _ fact26FNLXSD4TP5 Shared00.fact3XEHBRR3G7V6 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
 private theorem factSVMDP3MMDQEN : ¬(TopologyByExample.HereditarilySeparableSpace (spAROKZZLLXSTA)) :=

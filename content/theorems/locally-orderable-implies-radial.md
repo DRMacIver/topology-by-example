@@ -1,10 +1,12 @@
 ---
-name: 'Every locally orderable space is radial'
+name: 'Locally orderable spaces are radial'
 kind: implication
 hypotheses: [locally-orderable]
 conclusion: radial
 status: lean
-lean: TopologyByExample.radial_local_order
+lean: TopologyByExample.LocallyOrderableSpace.radial
+cross_ids:
+  pi-base: [T000839]
 ---
 ## Statement
 
@@ -12,7 +14,8 @@ Every locally orderable space is radial.
 
 ## Proof
 
-Let $x\in\overline A$ and choose an orderable neighbourhood $U$ of $x$. In $U$, the point $x$
-lies in the closure of $A\cap U$. Since [orderable spaces are
-radial](linearly-orderable-implies-radial.md), a well-ordered subset of $A\cap U$ converges to
-$x$ in $U$. It still converges in the original space. $\blacksquare$
+Given $x\in\overline A$, choose an orderable neighbourhood $U$ of
+$x$. Then $x$ lies in the closure of $A\cap U$ in $U$. Generalized
+ordered spaces are radial, so a transfinite sequence in $A\cap U$
+converges to $x$ in $U$ and therefore also in the whole space.
+$\blacksquare$

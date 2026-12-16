@@ -1,19 +1,19 @@
 ---
-name: A space with a focal point is Markov Rothberger
+name: Spaces with a focal point are Markov Rothberger
 kind: implication
 hypotheses: [has-focal-point]
 conclusion: markov-rothberger
 status: lean
 lean: TopologyByExample.HasFocalPoint.markovRothberger
+cross_ids:
+  pi-base: [T000613]
 ---
 ## Statement
 
-A space with a [focal point](../properties/has-focal-point.md) is
-[Markov Rothberger](../properties/markov-rothberger.md).
+Every space with a focal point is Markov Rothberger.
 
 ## Proof
 
-Fix a focal point $p$. From each open cover choose a member containing $p$.
-This member must be the whole space, so the second player wins by making
-this choice at each turn. The choice depends only on the current cover.
-$\blacksquare$
+On each turn choose the whole space. This choice is always available
+since the cover must contain a neighbourhood of the focal point, and
+the only such neighbourhood is the whole space. $\blacksquare$

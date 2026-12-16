@@ -1,21 +1,21 @@
 ---
-name: R₁ spaces are quasi-sober
+name: Every $R_1$ space is quasi-sober
 kind: implication
 hypotheses: [r1]
 conclusion: quasi-sober
 status: lean
-lean: TopologyByExample.quasiSober_of_r1
+lean: instance
+cross_ids:
+  pi-base: [T000519]
 ---
 ## Statement
 
-Every [R₁](../properties/r1.md) space is
-[quasi-sober](../properties/quasi-sober.md).
+Every $R_1$ space is quasi-sober.
 
 ## Proof
 
-Let $F$ be a nonempty irreducible closed set and fix $x\in F$.
-If some $y\in F$ lay outside $\overline{\{x\}}$, then $x$ and $y$
-would be topologically distinguishable. By R₁ they would have disjoint
-open neighbourhoods. Their intersections with $F$ would be disjoint
-nonempty relatively open sets, contradicting irreducibility.
-Thus $F=\overline{\{x\}}$. $\blacksquare$
+Let $F$ be an irreducible closed set and choose $x\in F$.
+If any point of $F$ were topologically distinguishable from $x$,
+the two points would have disjoint open neighbourhoods, contradicting
+irreducibility. Thus every point of $F$ belongs to the closure of
+$\{x\}$, and this closure equals $F$ since $F$ is closed. $\blacksquare$

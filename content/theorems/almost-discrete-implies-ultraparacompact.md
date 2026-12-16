@@ -5,14 +5,15 @@ hypotheses: [almost-discrete]
 conclusion: ultraparacompact
 status: lean
 lean: TopologyByExample.AlmostDiscreteSpace.ultraparacompact
+cross_ids:
+  pi-base: [T000574]
 ---
 ## Statement
 
-Every [almost discrete](../properties/almost-discrete.md) space is
-[ultraparacompact](../properties/ultraparacompact.md).
+Every almost discrete space is ultraparacompact.
 
 ## Proof
 
-Given an open cover, choose a member $U$ containing the unique
-nonisolated point. The set $U$ and the singletons outside it form a
-pairwise disjoint open refinement. $\blacksquare$
+Choose a member of the given open cover containing the unique
+nonisolated point. Keep this member and add the singletons of all points
+outside it. These open sets form a disjoint refinement covering the space. $\blacksquare$

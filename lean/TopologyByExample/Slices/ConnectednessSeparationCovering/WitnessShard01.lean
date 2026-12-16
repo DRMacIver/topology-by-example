@@ -6388,10 +6388,10 @@ private theorem factZYYOAN5GICGC : TopologyByExample.StronglyConnectedSpace (spX
   propLogic2ONNXVYZFURY _ _ fact4JPZPMX3WBBR (fun _ ↦ «conditional_rule.hyperconnected-implies-strongly-connected» (X := (spXFFQLXJT6MPQ)))
 private theorem factARFQSM6UC5CB : PreconnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-connected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem factSFPZNXOCNJ3I : ¬(Finite (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
-  propLogic65OWCPMFE6TS _ _ Shared00.fact5RFXSJLH3T7A («conditional_rule.open-extension-finite» (X := (ℕ × WithTopology Bool ⊤)))
+private theorem factOAN5DFMWSBJA : 4 ≤ Cardinal.mk (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)) :=
+  propLogicNDR4TUXYEWYD _ _ _ _ Shared00.factUFTESSHSHJDK («conditional_rule.open-extension-small-cardinalities» (X := (ℕ × WithTopology Bool ⊤)))
 private theorem factJCUOGTJNQMDJ : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
-  propLogicNBUBIG26CRZ5 _ _ _ factWYU4FG3JSN2V factSFPZNXOCNJ3I (fun _ h2 ↦ «conditional_rule.biconnected-not-t0-implies-finite» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) (h2 := h2))
+  propLogicYBXLQPAK6EFF _ _ _ factOAN5DFMWSBJA factWYU4FG3JSN2V (fun _ h2 ↦ «conditional_rule.biconnected-at-least-four-points-implies-t0» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) (h2 := h2))
 private theorem factA6DXP6VZFGFG : ¬(TopologyByExample.BiconnectedSpace (spXFFQLXJT6MPQ)) :=
   propLogicTEVUGE4BC52B _ _ _ factARFQSM6UC5CB factJCUOGTJNQMDJ («conditional_rule.closed-extension-biconnected-reflection» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
 private theorem factBTORRTOGEFDC : ¬(Subsingleton (spXFFQLXJT6MPQ)) :=

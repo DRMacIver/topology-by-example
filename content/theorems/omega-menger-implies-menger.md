@@ -1,21 +1,23 @@
 ---
-name: $\omega$-Menger spaces are Menger
+name: Every $\omega$-Menger space is Menger
 kind: implication
 hypotheses: [omega-menger]
 conclusion: menger
 status: lean
-lean: TopologyByExample.CoverGames.Wins.point_finite
+lean: TopologyByExample.CoverGames.menger_of_omega
+cross_ids:
+  pi-base: [T000362]
 ---
 ## Statement
 
-Every [$\omega$-Menger](../properties/omega-menger.md) space is [Menger](../properties/menger.md).
+Every [$\omega$-Menger](../properties/omega-menger.md) space is
+[Menger](../properties/menger.md).
 
 ## Proof
 
-Replace each open cover by the family of all finite unions of its
-members. Unless this family contains the whole space, it is an $\omega$-cover.
-Use the given selection rule and replace each chosen union by a fixed
-finite family forming it. When a finite subcover exists, select one
-directly. To keep the original rule defined, feed it an arbitrary fixed
-$\omega$-cover at such innings, if one exists. If none exists every
-open cover already has a finite subcover. $\blacksquare$
+Given a sequence of open covers, if one has a finite subcover, take it
+and make empty choices elsewhere. Otherwise the finite unions from each
+cover form an $\omega$-cover, since they cover every finite subset and
+none is the whole space. Select finitely many unions per turn to form an
+$\omega$-cover. Replacing each union by its finitely many constituents
+gives the desired selections. $\blacksquare$

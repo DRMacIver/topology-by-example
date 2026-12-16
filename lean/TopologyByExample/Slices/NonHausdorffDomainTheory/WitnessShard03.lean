@@ -21,7 +21,6 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
@@ -49,7 +48,6 @@ import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DuncanSpace
-public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.MisraPart01
@@ -60,8 +58,6 @@ public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
-public import TopologyByExample.Spaces.Presentation.Cells
-public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.Torus
@@ -87,30 +83,6 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.Consolidated.AffineRotations
-import TopologyByExample.Theorems.Consolidated.CantorOrbit
-import TopologyByExample.Theorems.Consolidated.Dimension
-import TopologyByExample.Theorems.Consolidated.DoubleMidset
-import TopologyByExample.Theorems.Consolidated.FreeBoolean
-import TopologyByExample.Theorems.Consolidated.FreeGroups
-import TopologyByExample.Theorems.Consolidated.HomogeneousED
-import TopologyByExample.Theorems.Consolidated.OcaTrivial
-import TopologyByExample.Theorems.Consolidated.OkunevProduct
-import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
-import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
-import TopologyByExample.Theorems.Consolidated.TbeOp0172
-import TopologyByExample.Theorems.Consolidated.TbeOp0221
-import TopologyByExample.Theorems.Consolidated.TbeOp0322
-import TopologyByExample.Theorems.Consolidated.TbeOp0838
-import TopologyByExample.Theorems.Consolidated.TbeOp0932
-import TopologyByExample.Theorems.Consolidated.TbeOp1003
-import TopologyByExample.Theorems.Consolidated.TbeOp3236
-import TopologyByExample.Theorems.Consolidated.TbeOp3311
-import TopologyByExample.Theorems.Consolidated.TbeOp4000
-import TopologyByExample.Theorems.Consolidated.TbeOp4204
-import TopologyByExample.Theorems.Consolidated.TreeLike
-import TopologyByExample.Theorems.Consolidated.TreeLikePart02
-import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.DenseFilterExpansion
@@ -139,7 +111,6 @@ import TopologyByExample.Theorems.HewittRealcompactification
 import TopologyByExample.Theorems.IndependentLinkedMatrix
 import TopologyByExample.Theorems.Indiscrete
 import TopologyByExample.Theorems.IntervalGaps
-import TopologyByExample.Theorems.IsolatedMore
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
@@ -177,7 +148,6 @@ public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 import TopologyByExample.Theorems.RightOrderTopologies
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
-import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -2546,7 +2516,7 @@ private theorem factE7CYHPQAT64W : TopologyByExample.PathPreconnectedSpace (spLC
 private theorem factJBNTOO23QWZZ : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp2H35MJVSVVSD)) :=
   have _h2127 : Nonempty ((TopologyByExample.KhalimskyLine) ⊕ ((TopologyByExample.AlmostDisjointNoetherianNat) × (TopologyByExample.NatTopScottSpace))) := conditionSPSFCOWKHEXU
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := ((TopologyByExample.KhalimskyLine) ⊕ ((TopologyByExample.AlmostDisjointNoetherianNat) × (TopologyByExample.NatTopScottSpace)))))
-private theorem fact2PEEUCI7EULU : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spLCX6L7CNWNTQ)) :=
+private theorem fact2PEEUCI7EULU : ¬(TopologyByExample.ArcConnectedSpace (spLCX6L7CNWNTQ)) :=
   propLogicFMFBO3QBI4TO _ _ factJBNTOO23QWZZ («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp2H35MJVSVVSD)))
 private theorem factM5SYYVBTVT2A : ¬(T2Space (spLCX6L7CNWNTQ)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factE7CYHPQAT64W fact2PEEUCI7EULU (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spLCX6L7CNWNTQ)))
@@ -2632,7 +2602,7 @@ private theorem conditionXINIHEMP6V5F : Nonempty (((TopologyByExample.HalfDisc) 
 private theorem factA25VFGL2ZLZ3 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (((TopologyByExample.HalfDisc) × (TopologyByExample.CantorTwoOriginsSpace)) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))) :=
   have _h2198 : Nonempty (((TopologyByExample.HalfDisc) × (TopologyByExample.CantorTwoOriginsSpace)) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))) := conditionXINIHEMP6V5F
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (((TopologyByExample.HalfDisc) × (TopologyByExample.CantorTwoOriginsSpace)) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace)))))
-private theorem factAJQITPRBZB6T : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spXQUUWBZBKMKN)) :=
+private theorem factAJQITPRBZB6T : ¬(TopologyByExample.ArcConnectedSpace (spXQUUWBZBKMKN)) :=
   propLogicFMFBO3QBI4TO _ _ factA25VFGL2ZLZ3 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (TopologyByExample.OpenExtension (((TopologyByExample.HalfDisc) × (TopologyByExample.CantorTwoOriginsSpace)) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))))
 private theorem factRGOGRKMDMTLN : ¬(T2Space (spXQUUWBZBKMKN)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factAKHW77VLTQW5 factAJQITPRBZB6T (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spXQUUWBZBKMKN)))
@@ -2881,7 +2851,7 @@ private theorem fact4EICSMQPPKPG : TopologyByExample.PathPreconnectedSpace (spT3
 private theorem factNRDNJ2HQJDWF : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spEOCW642KXJFF)) :=
   have _h2447 : Nonempty (spHIWDSRPHTXXZ) := condition6DWNIT5B6FVJ
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (spHIWDSRPHTXXZ)))
-private theorem fact2W3EAO6YZZWY : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spT3RG5LXKW3CV)) :=
+private theorem fact2W3EAO6YZZWY : ¬(TopologyByExample.ArcConnectedSpace (spT3RG5LXKW3CV)) :=
   propLogicFMFBO3QBI4TO _ _ factNRDNJ2HQJDWF («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (spEOCW642KXJFF)))
 private theorem fact7ZHJXECEX53L : ¬(T2Space (spT3RG5LXKW3CV)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ fact4EICSMQPPKPG fact2W3EAO6YZZWY (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spT3RG5LXKW3CV)))
@@ -3821,7 +3791,7 @@ private theorem conditionOXTD57J4ZFNY : Nonempty (sp4AM27T4LVYNW) := by
 private theorem factKECAAVUCPYSP : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (sp4AM27T4LVYNW))) :=
   have _h3344 : Nonempty (sp4AM27T4LVYNW) := conditionOXTD57J4ZFNY
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (sp4AM27T4LVYNW)))
-private theorem factFWHO5ZMJYH2Z : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spVDCEMTG7TYWY)) :=
+private theorem factFWHO5ZMJYH2Z : ¬(TopologyByExample.ArcConnectedSpace (spVDCEMTG7TYWY)) :=
   propLogicFMFBO3QBI4TO _ _ factKECAAVUCPYSP («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (TopologyByExample.OpenExtension (sp4AM27T4LVYNW))))
 private theorem factTLJKUZMCNM2Z : ¬(T2Space (spVDCEMTG7TYWY)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factL2WK4GDKJ7ND factFWHO5ZMJYH2Z (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spVDCEMTG7TYWY)))
@@ -4630,9 +4600,8 @@ private theorem factPCDW2KFWFVKT : ¬ IsMeagre (Set.univ : Set (Topology.WithUpp
     let h_has_top := h4145
     let h_countable_bounded := h4146
     exact (TopologyByExample.RightOrderTopologies.not_isMeagre_univ h_countable_bounded))
-private theorem factRHTVDKGUJ6D3 : ¬(TopologyByExample.HasIsolatedPoint (Topology.WithUpper (Icc (0 : ℚ) 1))) := TopologyByExample.IsolatedMore.rat
 private theorem factSTHM4VNLMP3B : ¬(T1Space (Topology.WithUpper (Icc (0 : ℚ) 1))) :=
-  propLogic5KWLIOTEXS7A _ _ _ _ Shared00.factVL3BFY4FXS5J factPCDW2KFWFVKT factRHTVDKGUJ6D3 (fun _ _ h3 ↦ «conditional_rule.countable-t1-second-category-implies-isolated-point» (X := (Topology.WithUpper (Icc (0 : ℚ) 1))) (h3 := h3))
+  propLogic5KWLIOTEXS7A _ _ _ _ Shared00.factVL3BFY4FXS5J factPCDW2KFWFVKT Shared00.factRHTVDKGUJ6D3 (fun _ _ h3 ↦ «conditional_rule.countable-t1-second-category-implies-isolated-point» (X := (Topology.WithUpper (Icc (0 : ℚ) 1))) (h3 := h3))
 private theorem factMWJTSWQSSZJO : ¬(T1Space (spTSGK3GBOVVSH)) :=
   propLogicFV2LFWBCLOWO _ _ _ factSTHM4VNLMP3B («conditional_rule.sum-t1» (X := ((TopologyByExample.NatTopScottSpace) ⊕ ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.KhalimskyLine) × (TopologyByExample.NonCoherentAlexandrovSpace))))) (Y := (Topology.WithUpper (Icc (0 : ℚ) 1))))
 private theorem factD4747XNE2U6B : ¬(TopologyByExample.KCSpace (Topology.WithUpper (Icc (0 : ℚ) 1))) :=

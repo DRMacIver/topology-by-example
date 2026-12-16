@@ -96,6 +96,30 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.Consolidated.AffineRotations
+import TopologyByExample.Theorems.Consolidated.CantorOrbit
+import TopologyByExample.Theorems.Consolidated.Dimension
+import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import TopologyByExample.Theorems.Consolidated.FreeGroups
+import TopologyByExample.Theorems.Consolidated.HomogeneousED
+import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import TopologyByExample.Theorems.Consolidated.OkunevProduct
+import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
+import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
+import TopologyByExample.Theorems.Consolidated.TbeOp0172
+import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.Consolidated.TbeOp0322
+import TopologyByExample.Theorems.Consolidated.TbeOp0838
+import TopologyByExample.Theorems.Consolidated.TbeOp0932
+import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Theorems.Consolidated.TbeOp3236
+import TopologyByExample.Theorems.Consolidated.TbeOp3311
+import TopologyByExample.Theorems.Consolidated.TbeOp4000
+import TopologyByExample.Theorems.Consolidated.TbeOp4204
+import TopologyByExample.Theorems.Consolidated.TreeLike
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
+import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CountableEndomorphisms
 import TopologyByExample.Theorems.DenseFilterExpansion
@@ -3774,14 +3798,14 @@ private theorem factCLF4CW6IACPC : LocallyConnectedSpace (sp3OCJT5VBDLFC) :=
 private theorem factJAAGLMMCLZ2J : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (sp3OCJT5VBDLFC)) :=
   have _h3308 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.LongLine)) := condition2DMP6S2FKFCR
   propLogicR6E4PL2BOPDS _ («conditional_rule.closed-extension-not-locally-arc-connected» (X := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.LongLine))))
-private theorem factR2QIL2CK5I5H : ¬(Finite TopologyByExample.LongLine) :=
-  propLogicBTI3WTX5LYSO _ _ Shared01.factTSFMCE7MAMAQ (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.LongLine)))
-private theorem fact7WHGTOODLHPZ : ¬(Finite ((WithTopology Bool ⊤) ⊕ (TopologyByExample.LongLine))) :=
-  propLogicEORSNBC7IGRK _ _ _ factR2QIL2CK5I5H («conditional_rule.sum-finite» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.LongLine)))
-private theorem factJUHNW5V5E64U : ¬(Finite (sp3OCJT5VBDLFC)) :=
-  propLogicNKU4AAMQSKQG _ _ fact7WHGTOODLHPZ («conditional_rule.closed-extension-finite» (X := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.LongLine))))
+private theorem factNEPOCYM4VFPR : 4 ≤ Cardinal.mk ((WithTopology Bool ⊤) ⊕ (TopologyByExample.LongLine)) :=
+  propLogic5COPUBAIJRCJ _ _ _ Shared01.factGWYDRVQFV4XW Shared01.fact5I5CON27AN2M («conditional_rule.sum-nontrivial-at-least-four-points» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.LongLine)))
+private theorem factHA4ORSDHH3GU : 3 ≤ Cardinal.mk ((WithTopology Bool ⊤) ⊕ (TopologyByExample.LongLine)) :=
+  propLogic2ONNXVYZFURY _ _ factNEPOCYM4VFPR (fun h1 ↦ «conditional_rule.at-least-four-points-implies-at-least-three-points» (X := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.LongLine))) (h1 := h1))
+private theorem factGSUZG5RDTWWC : 4 ≤ Cardinal.mk (sp3OCJT5VBDLFC) :=
+  propLogicKU7THMPXHO3W _ _ _ _ factHA4ORSDHH3GU («conditional_rule.closed-extension-small-cardinalities» (X := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.LongLine))))
 private theorem factJC6HZQR6MZPO : ¬(TopologyByExample.BiconnectedSpace (sp3OCJT5VBDLFC)) :=
-  propLogicNBUBIG26CRZ5 _ _ _ factDLVEOVXEHLDR factJUHNW5V5E64U (fun _ h2 ↦ «conditional_rule.biconnected-not-t0-implies-finite» (X := (sp3OCJT5VBDLFC)) (h2 := h2))
+  propLogicYBXLQPAK6EFF _ _ _ factGSUZG5RDTWWC factDLVEOVXEHLDR (fun _ h2 ↦ «conditional_rule.biconnected-at-least-four-points-implies-t0» (X := (sp3OCJT5VBDLFC)) (h2 := h2))
 private theorem factHYOJ6ZX7BVH3 : ¬(TotallyDisconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.LongLine))) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared01.factTITVBCTAMPG2 («conditional_rule.sum-totally-disconnected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.LongLine)))
 private theorem factWALBWONH3JEK : ¬(TopologyByExample.HasDispersionPoint (sp3OCJT5VBDLFC)) :=
