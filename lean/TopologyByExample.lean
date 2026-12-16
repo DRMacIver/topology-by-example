@@ -556,6 +556,7 @@ public import TopologyByExample.Spaces.BennettLutzerMooreSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.BernsteinSineNetwork
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
@@ -965,6 +966,7 @@ public import TopologyByExample.Spaces.HomogeneousCellularity.Extensions
 public import TopologyByExample.Spaces.HomogeneousCellularity.Homogeneity
 public import TopologyByExample.Spaces.HomogeneousCellularity.Properties
 public import TopologyByExample.Spaces.HomogeneousCellularity.RowSpace
+public import TopologyByExample.Spaces.HorizontalSineNetwork
 public import TopologyByExample.Spaces.HyperKannan
 public import TopologyByExample.Spaces.HyperbolicRegion
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
@@ -1290,6 +1292,7 @@ public import TopologyByExample.Spaces.SigmaProduct.Properties
 public import TopologyByExample.Spaces.SigmaProductCantorCube
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SimplifiedArensSquare
+public import TopologyByExample.Spaces.SineContinuumNetwork
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.SingularToronto
@@ -1470,6 +1473,9 @@ public import TopologyByExample.Theorems.BanachCK.MilutinDigits
 public import TopologyByExample.Theorems.BanachCK.MilutinStages
 public import TopologyByExample.Theorems.BanachCK.OnePointProduct
 public import TopologyByExample.Theorems.BanachCategory
+public import TopologyByExample.Theorems.BernsteinGraph
+public import TopologyByExample.Theorems.BernsteinGraphCategory
+public import TopologyByExample.Theorems.BernsteinGraphPaths
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
 public import TopologyByExample.Theorems.BetaNatBiorthogonal
@@ -2496,9 +2502,12 @@ public import TopologyByExample.Theorems.PathDispersionUltraconnected
 public import TopologyByExample.Theorems.PathLoopErasure
 public import TopologyByExample.Theorems.PathParameter
 public import TopologyByExample.Theorems.PathToArc
+public import TopologyByExample.Theorems.PathlessClosedCover
 public import TopologyByExample.Theorems.PathlessConeTransfers
 public import TopologyByExample.Theorems.PathlessDegreeZero
 public import TopologyByExample.Theorems.PathlessHomology
+public import TopologyByExample.Theorems.PathlessNetwork
+public import TopologyByExample.Theorems.PathlessPlacement
 public import TopologyByExample.Theorems.PerfectCardinality
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectMetacompact

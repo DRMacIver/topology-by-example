@@ -43,7 +43,7 @@ space, use a metric for the discrete topology on its underlying set. -/
       infer_instance)
 
 /-- The set of labels, equipped with the chosen label metric. -/
-def Labels (X : Type u) [TopologicalSpace X] := X
+def Labels (X : Type u) := X
 
 variable {X : Type u} [TopologicalSpace X]
 
@@ -69,7 +69,7 @@ instance [hc : IsCompletelyMetrizableSpace X] : CompleteSpace (Labels X) := by
   exact complete_completelyMetrizableMetric X
 
 /-- All the points at infinity in the product. -/
-def fibre (X : Type u) [TopologicalSpace X] : Set (CompleteErdosInfinity × Labels X) :=
+def fibre (X : Type u) : Set (CompleteErdosInfinity × Labels X) :=
   Prod.fst ⁻¹' {point}
 
 /-- The fan with one branch per label, all meeting at a single tip. -/
@@ -82,6 +82,7 @@ theorem fibre_closed : IsClosed (fibre X) := isClosed_singleton.preimage continu
 
 variable [Nonempty X]
 
+omit [TopologicalSpace X] in
 /-- Every label supplies one point in the fibre. -/
 theorem fibre_nonempty : (fibre X).Nonempty := ⟨(point, Classical.arbitrary _), rfl⟩
 

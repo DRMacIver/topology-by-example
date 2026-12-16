@@ -13,7 +13,7 @@ The [uniform-height cone](../operators/uniform-cone.md) over a [metrizable](../p
 
 ## Proof
 
-The cone over the empty space is a singleton. Otherwise, choose a compatible metric on $X$ and give $X\times[0,1]$ the maximum product metric $d$. Collapse the bottom face to one point. The distance between the images of $u=(x,s)$ and $w=(y,t)$ is
+The cone over the empty space is a singleton. Otherwise, choose a compatible metric on $X$ and give $X\times[0,1]$ the maximum product metric $d$. Identify the points of the bottom face as a single point and equip the resulting set with the following metric. The distance between the images of $u=(x,s)$ and $w=(y,t)$ is
 $$
 \min\{d(u,w),s+t\}.
 $$
