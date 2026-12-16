@@ -49,14 +49,45 @@ profiles. For **all 359,077 surviving triples** the three index sets
 had nonempty intersection. Thus no triple gap remains even when we
 start from the formula independently of the original query list.
 
+## Named applications
+
+At `caa5e8974` six recipes from the ledger have their own pages.
+They account for 77 of the original witness choices. Two more examples
+apply the [ultrafilter attachment](../../../../content/operators/ultrafilter-attachment.md)
+to totally disconnected spaces with opposite answers to countable
+metacompactness. The attachment preserves both answers.
+
+| Named space | Original choices of this recipe | Triples it witnesses |
+|---|---:|---:|
+| [Closed extension of the discrete double power set of the reals](../../../../content/spaces/closed-extension-discrete-supercontinuum/index.md) | 30 | 62 |
+| [Gap grid times the large $\ell^1$ space](../../../../content/spaces/gap-grid-times-l1/index.md) | 28 | 44 |
+| [Diagonal sequence line times Chen’s dcpo](../../../../content/spaces/diagonal-sequence-line-times-chen/index.md) | 14 | 14 |
+| [One-point compactification of the discrete double power set](../../../../content/spaces/compactification-discrete-supercontinuum/index.md) | 2 | 3 |
+| [Alexandroff duplicate of Novák’s space](../../../../content/spaces/duplicate-novak-space/index.md) | 2 | 2 |
+| [Wedge of two cocountable lines](../../../../content/spaces/cocountable-wedge/index.md) | 1 | 1 |
+| [Uniform attachment to the discrete double power set](../../../../content/spaces/uniform-attachment-discrete-supercontinuum/index.md) | 0 | 19 |
+| [Uniform attachment to the diagonal sequence line](../../../../content/spaces/uniform-attachment-diagonal-sequence-line/index.md) | 0 | 2 |
+
+The last column counts all matching triples after closing each named
+space under the unconditional catalogue rules. The sets overlap.
+Their union contains 112 triples, of which 89 previously had no named
+witness. The replay now picks 153 named witnesses and 139 composite
+witnesses, counting one choice per triple. Every original choice still
+works. The 297 statuses agree in the original ledger and both new runs.
+
 ## Replay
 
-From the repository root run
+From the repository root run the following to compare decisions.
+The original revision `c45be8287` also reproduces the ledger byte for
+byte. Later revisions can select a new name for the same construction
+or a different example witnessing the same triple.
 
 ```sh
 uv run tools/main_triples.py --require-complete --out work/triples/replay.csv
-diff -u notes/sat-sampling/main-68/coverage/coverage.csv work/triples/replay.csv
 uv run tools/main_triples.py --full-search --require-complete --out work/triples/extended.csv
+cut -d, -f1,2 notes/sat-sampling/main-68/coverage/coverage.csv > work/triples/decisions.csv
+cut -d, -f1,2 work/triples/replay.csv | diff -u work/triples/decisions.csv -
+cut -d, -f1,2 work/triples/extended.csv | diff -u work/triples/decisions.csv -
 ```
 
 The first command uses only canonical catalogue evidence, the
