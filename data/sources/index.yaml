@@ -3048,3 +3048,13 @@
   isbn: null
   doi: 10.4064/fm318-10-2016
   url: https://www.impan.pl/shop/en/publication/transaction/download/product/91800
+
+- id: banakh-et-al-suslinian-number
+  kind: reference
+  authors: [T. Banakh, V. V. Fedorchuk, J. Nikiel, M. Tuncali]
+  title: The Suslinian number and other cardinal invariants of continua
+  edition: null
+  year: 2009
+  publisher: arXiv
+  isbn: null
+  url: https://arxiv.org/abs/0903.0813

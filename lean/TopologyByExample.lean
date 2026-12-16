@@ -557,6 +557,7 @@ public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinFort
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.BernsteinSequence
 public import TopologyByExample.Spaces.BernsteinSineNetwork
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters
@@ -2051,6 +2052,7 @@ public import TopologyByExample.Theorems.DispersionHomeoFixed
 public import TopologyByExample.Theorems.DispersionDensity
 public import TopologyByExample.Theorems.DispersionHomotopy
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
+public import TopologyByExample.Theorems.DispersionNetwork
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DispersionT0
@@ -2232,6 +2234,7 @@ public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
 public import TopologyByExample.Theorems.KnasterQuotient
+public import TopologyByExample.Theorems.KnasterQuotientExtras
 public import TopologyByExample.Theorems.Lawrence.Closed
 public import TopologyByExample.Theorems.Lawrence.Code
 public import TopologyByExample.Theorems.Lawrence.Coding
