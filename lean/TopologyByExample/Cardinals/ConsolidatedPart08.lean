@@ -13,10 +13,10 @@ public import TopologyByExample.Cardinals.ConsolidatedPart04
 public import TopologyByExample.Cardinals.ConsolidatedPart06
 public import TopologyByExample.Cardinals.ConsolidatedPart07
 import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Spaces.FiniteNonabelian
+public import TopologyByExample.Spaces.General.Bundle31
 public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.Networks
-public import TopologyByExample.Theorems.PiBases
+public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.PiBase.Bundle01
 
 /-!
 # `TopologyByExample.Cardinals.ConsolidatedPart08`

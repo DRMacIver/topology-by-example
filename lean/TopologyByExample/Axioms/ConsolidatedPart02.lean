@@ -22,10 +22,10 @@ public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.ConsolidatedPart06
 public import TopologyByExample.Forcing.ConsolidatedPart02
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
-public import TopologyByExample.Theorems.DiamondLadders
-public import TopologyByExample.Theorems.EventualBounds
-public import TopologyByExample.Theorems.SplittingNumber
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Theorems.SetTheoretic.Bundle04
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.General.Bundle04
 
 /-!
 # `TopologyByExample.Axioms.ConsolidatedPart02`
@@ -2281,7 +2281,7 @@ private instance instNonemptyCodeCond (A B : Set (Set ℕ)) : Nonempty (CodeCond
   ⟨⟨∅, ∅, fun _ hz ↦ by simp at hz⟩⟩
 
 private lemma code_exists (hMA : MartinsAxiomSigmaCentredFull) {A B : Set (Set ℕ)}
-    (hA : IsAlmostDisjointFamily A) (hcard : #A < 𝔠) :
+    (hA : CardinalCharacteristics.IsAlmostDisjointFamily A) (hcard : #A < 𝔠) :
     ∃ c : Set ℕ, ∀ x ∈ A, (c ∩ x).Infinite ↔ x ∈ B := by
   classical
   have hσ : IsSigmaCentred (CodeCond A B) := by
@@ -2351,7 +2351,7 @@ theorem two_pow_eq_continuum_of_maSigmaCentred (hMA : MartinsAxiomSigmaCentredFu
   classical
   obtain ⟨A, hMAD, hAcard⟩ := exists_mad_family_card_continuum
   obtain ⟨A', hA'sub, hA'card⟩ := Cardinal.le_mk_iff_exists_subset.1 (hAcard ▸ hlt.le)
-  have hA' : IsAlmostDisjointFamily A' :=
+  have hA' : CardinalCharacteristics.IsAlmostDisjointFamily A' :=
     ⟨fun x hx ↦ hMAD.2.1.1 x (hA'sub hx),
      fun x hx y hy hxy ↦ hMAD.2.1.2 x (hA'sub hx) y (hA'sub hy) hxy⟩
   have hcode : ∀ B' : Set ↥A', ∃ c : Set ℕ, ∀ x ∈ A', (c ∩ x).Infinite ↔ x ∈ Subtype.val '' B' :=

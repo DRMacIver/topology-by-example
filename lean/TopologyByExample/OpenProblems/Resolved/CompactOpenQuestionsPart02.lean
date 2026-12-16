@@ -8,9 +8,9 @@ module
 public import Mathlib.Topology.Algebra.Module.Cardinality
 public import Mathlib.Topology.MetricSpace.Thickening
 public import TopologyByExample.OpenProblems.Resolved.CompactOpenQuestions
-public import TopologyByExample.Spaces.NestedAngles
-public import TopologyByExample.Spaces.WheelDetachedSpokes
-public import TopologyByExample.Spaces.WheelWithoutHub
+public import TopologyByExample.Spaces.General.Bundle02
+public import TopologyByExample.Spaces.General.Bundle03
+public import TopologyByExample.Spaces.General.Bundle05
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CompactOpenQuestionsPart02`

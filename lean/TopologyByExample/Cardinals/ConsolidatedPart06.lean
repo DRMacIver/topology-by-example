@@ -21,17 +21,16 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.ConsolidatedPart02
 public import TopologyByExample.Forcing.Examples.BucketDGCH
 public import TopologyByExample.Forcing.Examples.HigherSouslinGCH
-public import TopologyByExample.Spaces.AppertSpace
-public import TopologyByExample.Spaces.ArensSpace
-public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
-public import TopologyByExample.Spaces.NaturalsContinuumPower
+public import TopologyByExample.Spaces.RealAndMetric.Bundle05
+public import TopologyByExample.Spaces.RealAndMetric.Bundle13
+public import TopologyByExample.Spaces.General.Bundle20
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.SparseGapGrid
-import all TopologyByExample.Spaces.SparseGapGrid
-public import TopologyByExample.Spaces.VaughanSpace
+public import TopologyByExample.Spaces.General.Bundle29
+import all TopologyByExample.Spaces.General.Bundle29
+public import TopologyByExample.Spaces.SetTheoretic.Bundle03
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.EventualBounds
+public import TopologyByExample.Theorems.General.Bundle02
 
 /-!
 # `TopologyByExample.Cardinals.ConsolidatedPart06`

@@ -18,8 +18,8 @@ public import TopologyByExample.OpenProblems.SelectionAndReals
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.OrdinalCardinalities
-import TopologyByExample.Theorems.SpecialLuzinProduct
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+import TopologyByExample.Theorems.Polish.Bundle10
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SelectionAndReals`

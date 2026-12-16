@@ -13,9 +13,9 @@ public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Theorems.CompletelyMetrizableUnion
-public import TopologyByExample.Theorems.DiamondLadders
+import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
+public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle04
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CpTheoryAndFunctionSpaces`
@@ -2461,7 +2461,7 @@ public section
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp2719
 
 open Set Topology Function
-open scoped OnePoint
+open scoped _root_.OnePoint
 
 noncomputable section
 
@@ -2690,7 +2690,7 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp2722
 
 open Set Filter Topology TopologyByExample TopologyByExample.SequentialFan
 open TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
-open scoped OnePoint Uniformity
+open scoped _root_.OnePoint Uniformity
 
 /-- The family of splitting topologies on `C(Y, ℝ)`, as in the problem statement. -/
 def splitSet (Y : Type) [TopologicalSpace Y] : Set (TopologicalSpace C(Y, ℝ)) :=

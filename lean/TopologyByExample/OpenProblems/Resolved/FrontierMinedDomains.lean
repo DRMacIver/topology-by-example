@@ -8,22 +8,21 @@ module
 public import TopologyByExample.OpenProblems.FrontierMined.Domains
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.Operators.ConsolidatedPart02
-public import TopologyByExample.Spaces.ChenDcpo
-public import TopologyByExample.Spaces.CountableCoreExample
+public import TopologyByExample.Spaces.DomainTheory.Bundle06
+public import TopologyByExample.Spaces.General.Bundle06
 import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.ManyChainsTop.Basic
 import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.OpenProblemFrontierSpaces
-public import TopologyByExample.Spaces.T1CoreCompactCopies
+import TopologyByExample.Spaces.General.Bundle26
+public import TopologyByExample.Spaces.General.Bundle20
 public import TopologyByExample.Theorems.Consolidated.CoSober
 public import TopologyByExample.Theorems.Consolidated.GeneralPart03
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.CountableScottBasis
+public import TopologyByExample.Theorems.DomainTheory.Bundle01
 public import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+import TopologyByExample.Theorems.DomainTheory.Bundle03
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.NoetherianCountability
-public import TopologyByExample.Theorems.WellFilteredKC
+public import TopologyByExample.Theorems.DomainTheory.Bundle02
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedDomains`

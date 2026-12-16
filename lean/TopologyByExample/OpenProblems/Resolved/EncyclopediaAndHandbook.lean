@@ -32,15 +32,15 @@ public import Mathlib.Topology.Perfect
 public import TopologyByExample.Axioms.ConsolidatedPart04
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactTightPiWeight
+public import TopologyByExample.Theorems.Compactness.Bundle01
 public import TopologyByExample.Theorems.Consolidated.DoubleMidsetPart03
 public import TopologyByExample.Theorems.Consolidated.General
 public import TopologyByExample.Theorems.Consolidated.GeneralPart02
 public import TopologyByExample.Theorems.Consolidated.GeneralPart03
 public import TopologyByExample.Theorems.Consolidated.TbeOp0568
 public import TopologyByExample.Theorems.Consolidated.TbeOp2150
-public import TopologyByExample.Theorems.FirstCountableNormalCwhSingular
-public import TopologyByExample.Theorems.SigmaDiscreteBase
+public import TopologyByExample.Theorems.Separation.Bundle05
+public import TopologyByExample.Theorems.Compactness.Bundle04
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.EncyclopediaAndHandbook`

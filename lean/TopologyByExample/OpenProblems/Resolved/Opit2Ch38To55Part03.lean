@@ -27,7 +27,7 @@ public import TopologyByExample.OpenProblems.Opit2Ch38To55
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part02
-public import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
+public import TopologyByExample.Theorems.CompactAbelian.Bundle01
 public import TopologyByExample.Theorems.Consolidated.GeneralPart07
 public import TopologyByExample.Theorems.Consolidated.GeneralPart10
 public import TopologyByExample.Theorems.Consolidated.GeneralPart11

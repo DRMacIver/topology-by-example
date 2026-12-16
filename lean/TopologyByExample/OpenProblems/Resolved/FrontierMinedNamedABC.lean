@@ -12,22 +12,21 @@ public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Spaces.AppertSpace
-public import TopologyByExample.Spaces.ArensSquare
-public import TopologyByExample.Spaces.AttachedDispersionFan
-public import TopologyByExample.Spaces.BaloghSpaces
-public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
-public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
-public import TopologyByExample.Spaces.BingPart02
-public import TopologyByExample.Spaces.CollapsedBernstein
-public import TopologyByExample.Spaces.CombSpace
-public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
-import TopologyByExample.Spaces.HilbertCube
-public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
-public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
-public import TopologyByExample.Theorems.ClopenTranslationSwap
-public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.CompactOpenPermutations
+public import TopologyByExample.Spaces.RealAndMetric.Bundle05
+public import TopologyByExample.Spaces.RealAndMetric.Bundle01
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle06
+public import TopologyByExample.Spaces.SetTheoretic.Bundle05
+public import TopologyByExample.Spaces.Polish.Bundle16
+public import TopologyByExample.Spaces.Polish.Bundle15
+public import TopologyByExample.Spaces.General.Bundle22
+public import TopologyByExample.Spaces.Polish.Bundle06
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Spaces.General.Bundle13
+import TopologyByExample.Spaces.General.Bundle02
+public import TopologyByExample.Theorems.Connectedness.Bundle12
+public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle02
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
 public import TopologyByExample.Theorems.Consolidated.CompleteErdos
 public import TopologyByExample.Theorems.Consolidated.General
 public import TopologyByExample.Theorems.Consolidated.GeneralPart02
@@ -37,8 +36,7 @@ public import TopologyByExample.Theorems.Consolidated.Sweep30
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.ScatteredSobriety
-public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
+public import TopologyByExample.Theorems.Polish.Bundle15
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedABC`

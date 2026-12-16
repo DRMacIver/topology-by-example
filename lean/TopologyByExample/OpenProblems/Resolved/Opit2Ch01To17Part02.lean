@@ -12,7 +12,7 @@ import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
 import TopologyByExample.OpenProblems.Resolved.Helpers.JonesTContinuous
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch01To17
-import TopologyByExample.Spaces.NonUrysohn
+import TopologyByExample.Spaces.General.Bundle08
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch01To17Part02`

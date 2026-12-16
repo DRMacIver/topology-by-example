@@ -32,18 +32,17 @@ import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.Separation.Bundle02
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.RealUltrafilters
-public import TopologyByExample.Theorems.ScottProductCore
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle02
+public import TopologyByExample.Theorems.DomainTheory.Bundle02
 import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
-import TopologyByExample.Theorems.SeqCompactProduct
-public import TopologyByExample.Theorems.SigmaBasisProduct
+public import TopologyByExample.Theorems.Compactness.Bundle03
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.Submetrizable
 

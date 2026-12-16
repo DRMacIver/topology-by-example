@@ -11,8 +11,8 @@ public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart01
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
-public import TopologyByExample.Theorems.CWCompactTheorems
-public import TopologyByExample.Theorems.CWComplexOperators
+public import TopologyByExample.Theorems.CWComplexes.Bundle01
+public import TopologyByExample.Theorems.CWComplexes.Bundle02
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 
 /-!

@@ -13,19 +13,19 @@ import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
-import TopologyByExample.Spaces.RealLayeredSpace
-public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
-import all TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
-public import TopologyByExample.Spaces.UltrafilterCantorCube
-public import TopologyByExample.Theorems.ClosedRayTopologies
-public import TopologyByExample.Theorems.Composants
+import TopologyByExample.Spaces.RealAndMetric.Bundle02
+import TopologyByExample.Spaces.RealAndMetric.Bundle03
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle02
+import all TopologyByExample.Spaces.GroupsAndActions.Bundle02
+public import TopologyByExample.Spaces.Polish.Bundle07
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+public import TopologyByExample.Theorems.General.Bundle13
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.IndecomposableHomogeneity
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle04
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic2
-public import TopologyByExample.Theorems.PolishSpacesKeller
+public import TopologyByExample.Theorems.Polish.Bundle04
+public import TopologyByExample.Theorems.Polish.Bundle14
 public import TopologyByExample.Theorems.PolishSpacesPseudoArc
 
 /-!

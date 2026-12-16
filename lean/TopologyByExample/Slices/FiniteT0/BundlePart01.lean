@@ -41,11 +41,11 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexOperators
+public import TopologyByExample.Theorems.CWComplexes.Bundle02
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.FinitePosetDimension
-public import TopologyByExample.Theorems.FiniteT0
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle04
+public import TopologyByExample.Theorems.General.Bundle13
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
@@ -477,7 +477,12 @@ private theorem concreteAugmentation_comp_boundary (R : Type) [CommRing R] :
   intro s
   apply LinearMap.ext
   intro r
-  simp [concreteBoundary_single, Fin.sum_univ_two]
+  have hmul : ∀ (a : Simplex X 0) (c : R),
+      Finsupp.single a (1 : R) * Finsupp.single a c = Finsupp.single a c := fun a c ↦ by
+    classical
+    ext b
+    by_cases h : a = b <;> simp [h]
+  simp [concreteBoundary_single, Fin.sum_univ_two, hmul]
 
 private theorem cone_face_last (hX : SimplexBoundaryExtension X) (x : X) (s : Simplex X 0) :
     face (cone hX x 0 s) (1 : Fin 2) = ContinuousMap.const _ x :=

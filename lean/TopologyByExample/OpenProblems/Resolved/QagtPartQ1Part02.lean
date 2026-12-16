@@ -16,7 +16,7 @@ public import TopologyByExample.OpenProblems.QagtPartQ1
 public import TopologyByExample.OpenProblems.Resolved.Helpers.FedorchukDim
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ1
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
 public import TopologyByExample.Theorems.Consolidated.FedorchukDim
 import TopologyByExample.Theorems.Consolidated.GeneralPart07
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim

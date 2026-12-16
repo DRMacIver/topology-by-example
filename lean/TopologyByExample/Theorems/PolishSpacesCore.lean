@@ -9,8 +9,8 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.CountableDenseLinearOrder
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
-public import TopologyByExample.Theorems.CompleteLocallyConnected
+public import TopologyByExample.Theorems.Polish.Bundle03
+public import TopologyByExample.Theorems.Connectedness.Bundle02
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.Disconnectedness

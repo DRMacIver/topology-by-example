@@ -5,12 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Sapirovskii.Basic
-public import TopologyByExample.Theorems.Sapirovskii.Converse
-public import TopologyByExample.Theorems.Sapirovskii.Dyadic
-public import TopologyByExample.Theorems.Sapirovskii.Mapping
-public import TopologyByExample.Theorems.Sapirovskii.PiCharacterTightness
-public import TopologyByExample.Theorems.Sapirovskii.Splitting
+public import TopologyByExample.Theorems.Sapirovskii.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sapirovskii`

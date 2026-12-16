@@ -16,7 +16,7 @@ public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
 import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Consolidated.GeneralPart06
 public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Theorems.SetTheoretic.Bundle03
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings1Part02`

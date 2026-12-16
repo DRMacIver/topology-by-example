@@ -9,17 +9,17 @@ public import Mathlib.Topology.AlexandrovDiscrete
 public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Slices.S3
 public import TopologyByExample.Spaces.BaireSpace
-public import TopologyByExample.Spaces.DiscreteReals
-public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Spaces.FranklinRajagopalanPower
+public import TopologyByExample.Spaces.RealAndMetric.Bundle04
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle05
 public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Spaces.LexicographicSquare
-public import TopologyByExample.Spaces.OmegaOnePower
-public import TopologyByExample.Spaces.RationalSequenceCompactification
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.RealAndMetric.Bundle06
 public import TopologyByExample.Spaces.Rationals
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.DomainTheory.Bundle01
 public import TopologyByExample.Spaces.StoneCechNaturals
-import TopologyByExample.Theorems.SeqCompactProduct
+import TopologyByExample.Theorems.Compactness.Bundle03
 
 /-!
 # The third study (countability and compactness), unconditionally

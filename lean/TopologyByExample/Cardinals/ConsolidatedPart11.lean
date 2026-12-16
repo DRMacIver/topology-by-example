@@ -13,51 +13,44 @@ public import TopologyByExample.Cardinals.ConsolidatedPart08
 public import TopologyByExample.Cardinals.ConsolidatedPart10
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Operators.ConsolidatedPart03
-public import TopologyByExample.Spaces.BaireMetricC
+public import TopologyByExample.Spaces.Polish.Bundle01
 public import TopologyByExample.Spaces.CantorSet
-public import TopologyByExample.Spaces.CocountableReals
-public import TopologyByExample.Spaces.CofiniteReal
-public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
-public import TopologyByExample.Spaces.ColumnLimitGrid
-import all TopologyByExample.Spaces.ColumnLimitGrid
-public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
-public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Spaces.RealAndMetric.Bundle05
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Spaces.General.Bundle06
+import all TopologyByExample.Spaces.General.Bundle06
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
-public import TopologyByExample.Spaces.CompactUltrafilterSpaces
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.ContinuumCubeProducts
-public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
-public import TopologyByExample.Spaces.DeletedFortCube
-public import TopologyByExample.Spaces.DiscreteReals
-public import TopologyByExample.Spaces.DiscreteSourceCardinalities
-public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
-public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
-public import TopologyByExample.Spaces.ForkPower
-public import TopologyByExample.Spaces.FortissimoSierpinski
-public import TopologyByExample.Spaces.FreeUltrafilterTopology
-public import TopologyByExample.Spaces.LeftRay
-public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
-public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
-public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.RealsContinuumPower
-public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
-public import TopologyByExample.Spaces.RigidContinuumCube
-public import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Spaces.SigmaProductCantorCube
-public import TopologyByExample.Spaces.SimpleProducts
-public import TopologyByExample.Spaces.UltrafilterCofinite
-public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle06
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.General.Bundle19
+public import TopologyByExample.Spaces.General.Bundle26
+public import TopologyByExample.Spaces.RealAndMetric.Bundle10
+public import TopologyByExample.Spaces.RealAndMetric.Bundle04
+public import TopologyByExample.Spaces.DomainTheory.Bundle03
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
+public import TopologyByExample.Spaces.DomainTheory.Bundle02
+public import TopologyByExample.Spaces.SetTheoretic.Bundle05
+public import TopologyByExample.Spaces.General.Bundle23
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle06
+public import TopologyByExample.Spaces.General.Bundle29
+public import TopologyByExample.Spaces.RealAndMetric.Bundle09
+public import TopologyByExample.Spaces.RealAndMetric.Bundle11
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle06
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
+public import TopologyByExample.Spaces.Polish.Bundle05
+public import TopologyByExample.Spaces.General.Bundle15
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle08
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle03
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.EventualBounds
-public import TopologyByExample.Theorems.ExcludedPointTopologies
-public import TopologyByExample.Theorems.FortSpaces
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.General.Bundle10
+public import TopologyByExample.Theorems.SetTheoretic.Bundle07
 public import TopologyByExample.Theorems.MediumCluster2MainClosures
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.SizeTwoGapResolutions
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Theorems.General.Bundle13
 public import TopologyByExample.Theorems.SmallClasses
 
 /-!
@@ -2327,9 +2320,9 @@ private theorem arens_open : IsOpenMap arensToOnePoint := by
   · intro hx
     have ht : ArensSpace.top ∈ U := arens_inj.mem_set_image.mp hx
     have hf := eventually_cofinite.mp ((ArensSpace.isOpen_iff.mp hu).2 ht)
-    have hk := (compactCone grid corner (fun _ h ↦ h.1) (grid ⁻¹' Vᶜ)).union
-      (hf.image col).isCompact
-    have heq : insert corner (grid '' (grid ⁻¹' Vᶜ)) ∪
+    have hk := (compactCone ColumnLimitGrid.grid corner (fun _ h ↦ h.1)
+      (ColumnLimitGrid.grid ⁻¹' Vᶜ)).union (hf.image col).isCompact
+    have heq : insert corner (ColumnLimitGrid.grid '' (ColumnLimitGrid.grid ⁻¹' Vᶜ)) ∪
         col '' {m | ArensSpace.lim m ∉ U} = Vᶜ := by
       ext y
       cases y <;> simp [hn, he]

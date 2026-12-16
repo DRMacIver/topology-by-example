@@ -21,7 +21,7 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
 public import TopologyByExample.OpenProblems.Resolved.Helpers.KnasterHyperspace
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.Helpers.WijsmanBaire
-public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.Polish.Bundle02
 public import TopologyByExample.Theorems.Consolidated.DimensionGap
 public import TopologyByExample.Theorems.Consolidated.GeneralPart10
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim

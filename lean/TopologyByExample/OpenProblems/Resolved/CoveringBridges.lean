@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.CoveringBridges
-public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
-public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CoveringBridges`

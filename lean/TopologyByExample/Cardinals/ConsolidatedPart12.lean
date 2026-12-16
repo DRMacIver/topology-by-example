@@ -13,31 +13,27 @@ public import TopologyByExample.Cardinals.ConsolidatedPart10
 public import TopologyByExample.Cardinals.ConsolidatedPart11
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Operators.ConsolidatedPart04
-public import TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters
-public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
-public import TopologyByExample.Spaces.CompactUltrafilterSpaces
-public import TopologyByExample.Spaces.DeletedDieudonnePlank
-public import TopologyByExample.Spaces.DieudonnePlankCardinality
-public import TopologyByExample.Spaces.DoubleUltrafilter
-public import TopologyByExample.Spaces.KhalimskyOmegaOneOpen
-public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
-import all TopologyByExample.Spaces.NovakCofiniteExtension
-public import TopologyByExample.Spaces.NovakSquare
-public import TopologyByExample.Spaces.OpenLongRayUpper
-public import TopologyByExample.Spaces.OpenNatTychonoffPlank
-public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
-public import TopologyByExample.Spaces.RigidTreeExamples
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle02
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle06
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle06
+public import TopologyByExample.Spaces.DomainTheory.Bundle04
+public import TopologyByExample.Spaces.SetTheoretic.Bundle05
+import all TopologyByExample.Spaces.CofiniteAndFilter.Bundle05
+public import TopologyByExample.Spaces.SetTheoretic.Bundle04
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle07
 import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Spaces.StoneCechRemainder
-public import TopologyByExample.Spaces.StrongUltrafilter
-public import TopologyByExample.Spaces.TightNovak
-public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
-public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
-public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
-public import TopologyByExample.Theorems.EventualBounds
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle03
+public import TopologyByExample.Spaces.Polish.Bundle11
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
+public import TopologyByExample.Theorems.General.Bundle02
 import TopologyByExample.Theorems.MediumCluster9MainClosures
-public import TopologyByExample.Theorems.RightOrderOmegaOneTail
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle04
 
 /-!
 # `TopologyByExample.Cardinals.ConsolidatedPart12`
@@ -2154,11 +2150,11 @@ theorem extent_power : 𝔠 ≤ extent (ℕ → RealCofiniteFan) := by
 
 theorem pseudocharacter_power : 𝔠 ≤ pseudocharacter (ℕ → RealCofiniteFan) := by
   let _ := LargeFans.cofinite.t2
-  exact cofinite_pseudocharacter.ge.trans (pseudocharacter_le_injection
+  exact LargeFans.cofinite_pseudocharacter.ge.trans (pseudocharacter_le_injection
     isEmbedding_const_nat.continuous isEmbedding_const_nat.injective)
 
 theorem piCharacter_power : piCharacter (ℕ → RealCofiniteFan) ≤ ℵ₀ :=
-  piCharacter_countable_product (fun _ ↦ cofinite_piCharacter)
+  piCharacter_countable_product (fun _ ↦ LargeFans.cofinite_piCharacter)
 
 assert_standard_axioms piCharacter_power
 assert_standard_axioms character_eq
@@ -3081,7 +3077,7 @@ theorem weight_khalimsky : weight KhalimskyOmegaOne ≤ ℵ₁ := by
     exact ⟨_, Or.inl (mem_image_of_mem _ h), mem_image_of_mem _ hy, image_subset_iff.mpr hs⟩
 
 theorem piCharacter_khalimsky : ℵ₁ ≤ piCharacter KhalimskyOmegaOne := by
-  have hd : DenseRange ofOrd := by
+  have hd : DenseRange KhalimskyOmegaOne.ofOrd := by
     rintro ⟨x⟩
     cases x with
     | coe a => exact subset_closure (mem_range_self a)

@@ -53,9 +53,9 @@ public import Mathlib.Topology.Piecewise
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UniformSpace.Real
-public import TopologyByExample.Spaces.BingPart02
-public import TopologyByExample.Spaces.DeletedOrdinalSquare
-public import TopologyByExample.Spaces.LexicographicHilbertCube
+public import TopologyByExample.Spaces.General.Bundle22
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Consolidated.GeneralPart02
@@ -64,8 +64,8 @@ public import TopologyByExample.Theorems.Consolidated.GeneralPart04
 public import TopologyByExample.Theorems.Consolidated.Sapirovskii
 import TopologyByExample.Theorems.Consolidated.Sweep30
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.NovakRecursion
-public import TopologyByExample.Theorems.OKUltrafilters
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.SetTheoretic.Bundle06
 public import TopologyByExample.Theorems.Separation
 
 /-!

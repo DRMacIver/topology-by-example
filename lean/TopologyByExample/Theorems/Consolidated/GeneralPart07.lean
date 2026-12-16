@@ -61,15 +61,15 @@ public import Mathlib.Topology.Sets.VietorisTopology
 public import Mathlib.Topology.UniformSpace.Pi
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.VaughanLocalCountability
-public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+public import TopologyByExample.Spaces.SetTheoretic.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
 public import TopologyByExample.Theorems.Consolidated.General
 public import TopologyByExample.Theorems.Consolidated.GeneralPart02
 public import TopologyByExample.Theorems.Consolidated.MooreLSpace
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SuccessorCardinalStages
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.GeneralPart07`

@@ -22,26 +22,25 @@ public import TopologyByExample.Cardinals.ConsolidatedPart06
 public import TopologyByExample.Cardinals.Inequalities
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Operators.ConsolidatedPart02
-public import TopologyByExample.Spaces.CofiniteNat
-public import TopologyByExample.Spaces.FinitePresentation22851dff
-public import TopologyByExample.Spaces.IndiscretePair
-public import TopologyByExample.Spaces.LineWithDoubledRationals
-public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
-public import TopologyByExample.Spaces.NovakCofiniteExtension
-import all TopologyByExample.Spaces.NovakCofiniteExtension
-public import TopologyByExample.Spaces.NovakSpace
-public import TopologyByExample.Spaces.OpcArensFort
-public import TopologyByExample.Spaces.OpcRationalsSquare
-public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
-public import TopologyByExample.Spaces.OrdinalFan
-public import TopologyByExample.Spaces.RationalKTopology
-public import TopologyByExample.Spaces.RigidTreeLayer
-public import TopologyByExample.Spaces.ScaleDcpo
-import all TopologyByExample.Spaces.ScaleDcpo
-public import TopologyByExample.Spaces.StoneCechRemainder
-public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.EventualBounds
-public import TopologyByExample.Theorems.SampleTrivialResolutions
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.CWComplexes.Bundle06
+public import TopologyByExample.Spaces.General.Bundle05
+public import TopologyByExample.Spaces.RealAndMetric.Bundle13
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle05
+import all TopologyByExample.Spaces.CofiniteAndFilter.Bundle05
+public import TopologyByExample.Spaces.SetTheoretic.Bundle04
+public import TopologyByExample.Spaces.RealAndMetric.Bundle05
+public import TopologyByExample.Spaces.RealAndMetric.Bundle09
+public import TopologyByExample.Spaces.General.Bundle20
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
+public import TopologyByExample.Spaces.RealAndMetric.Bundle11
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle05
+public import TopologyByExample.Spaces.DomainTheory.Bundle05
+import all TopologyByExample.Spaces.DomainTheory.Bundle05
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle11
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.General.Bundle21
 
 /-!
 # `TopologyByExample.Cardinals.ConsolidatedPart07`

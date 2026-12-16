@@ -12,10 +12,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 import Mathlib.Topology.Instances.Matrix
-public import TopologyByExample.Theorems.CompactAbelian.CommonEigen
-import TopologyByExample.Theorems.CompactAbelian.L2ConvolutionCompact
-import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
-public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientOnto
+public import TopologyByExample.Theorems.CompactAbelian.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0316`

@@ -77,36 +77,32 @@ public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.CountableDeletionApex
-public import TopologyByExample.Spaces.CountableUltrafilterGroup
-import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.General.Bundle24
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle01
+import TopologyByExample.Spaces.RealAndMetric.Bundle04
 public import TopologyByExample.Spaces.LongLine
-public import TopologyByExample.Spaces.LongOrderBounds
-import TopologyByExample.Spaces.LongSpaceCardinalities
-public import TopologyByExample.Spaces.MisraPart03
-public import TopologyByExample.Spaces.Sierpinski
-public import TopologyByExample.Spaces.SolomonVariantDouble
-import TopologyByExample.Spaces.TwoLimitLattice
-public import TopologyByExample.Theorems.AlexandrovSpaces
-import TopologyByExample.Theorems.AntiSequential
-import TopologyByExample.Theorems.AnticompactCoherent
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.General.Bundle19
+public import TopologyByExample.Spaces.DomainTheory.Bundle01
+public import TopologyByExample.Spaces.General.Bundle18
+import TopologyByExample.Spaces.General.Bundle15
+public import TopologyByExample.Theorems.DomainTheory.Bundle01
+public import TopologyByExample.Theorems.General.Bundle07
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.ArcTransfers
-public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.Separation.Bundle01
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.CauchySequenceCompletion
-import TopologyByExample.Theorems.ChartCardinality
-public import TopologyByExample.Theorems.ClosedSetMetricCollapse
-public import TopologyByExample.Theorems.CocountableTopology
-public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.CoherentOpenUnion
-public import TopologyByExample.Theorems.CollectionwiseNormal
-import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
+public import TopologyByExample.Theorems.General.Bundle01
+import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle02
+public import TopologyByExample.Theorems.General.Bundle10
+import TopologyByExample.Theorems.CompactHausdorff.Bundle08
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-import TopologyByExample.Theorems.CompactParacompactProfiles
-public import TopologyByExample.Theorems.CompactPathlessCone
+import TopologyByExample.Theorems.Compactness.Bundle06
+public import TopologyByExample.Theorems.Connectedness.Bundle04
 import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -117,109 +113,70 @@ public import TopologyByExample.Theorems.Consolidated.GeneralPart05
 import TopologyByExample.Theorems.Consolidated.Sweep29
 public import TopologyByExample.Theorems.Consolidated.Sweep30
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.CountableSpread
-import TopologyByExample.Theorems.CuratedPruningPass2
-public import TopologyByExample.Theorems.DenseFilterExpansion
-public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.SetTheoretic.Bundle11
+import TopologyByExample.Theorems.General.Bundle21
+public import TopologyByExample.Theorems.SetTheoretic.Bundle09
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DiscreteCompactExtension
-public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle04
 public import TopologyByExample.Theorems.DispersionPoint
 import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheory.Bundle03
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.DoubleJones
-public import TopologyByExample.Theorems.Dowker
-public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
-public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
-public import TopologyByExample.Theorems.Effros
-public import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.ExcludedPointTopologies
-public import TopologyByExample.Theorems.FilterAttachment
-public import TopologyByExample.Theorems.FixedMore
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.FortissimoSpaces
-import TopologyByExample.Theorems.FullNormalCountableParacompact
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.DowkerAlephTwo.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle04
+public import TopologyByExample.Theorems.General.Bundle14
+public import TopologyByExample.Theorems.SetTheoretic.Bundle07
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HewittBaseCondensation
-public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.General.Bundle18
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.HomeomorphismGroupOperators
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
-public import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.KappaDowker.Basic
-public import TopologyByExample.Theorems.KappaDowker.Cardinals
-public import TopologyByExample.Theorems.KappaDowker.Normal
-import TopologyByExample.Theorems.Katetov
-public import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.LinkedFilterRecursion
-public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.KappaDowker.Bundle01
+public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.SetTheoretic.Bundle06
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Morita.Balogh.Basic
-public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
-public import TopologyByExample.Theorems.Morita.Balogh.Setup
-public import TopologyByExample.Theorems.Morita.BingH
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
-public import TopologyByExample.Theorems.Morita.MichaelType
-public import TopologyByExample.Theorems.OmegaBounded
-public import TopologyByExample.Theorems.OnePointWithTop
-public import TopologyByExample.Theorems.OpenNatExtension
-import TopologyByExample.Theorems.OpenProblemTheorems
+public import TopologyByExample.Theorems.Morita.Bundle02
+public import TopologyByExample.Theorems.Morita.Bundle01
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+import TopologyByExample.Theorems.General.Bundle12
 public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.PolishBiconnectedDispersion
-public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
-public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
-public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
+import TopologyByExample.Theorems.Connectedness.Bundle07
+public import TopologyByExample.Theorems.Polish.Bundle03
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Bundle03
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Bundle01
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesDimDecomp
-public import TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.Polish.Bundle06
+public import TopologyByExample.Theorems.Polish.Bundle05
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PolishSpacesPseudoArc
-public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.PrueferPart01
-public import TopologyByExample.Theorems.RayExtensions
-public import TopologyByExample.Theorems.Realcompact
-public import TopologyByExample.Theorems.RearrangementNumber.Riemann
-import TopologyByExample.Theorems.RightOrderSourceRepresentatives
-import TopologyByExample.Theorems.ScatteredObstructions
+public import TopologyByExample.Theorems.General.Bundle03
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+public import TopologyByExample.Theorems.RearrangementNumber.Bundle01
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SeqCompactProduct
-public import TopologyByExample.Theorems.SequentialInverseLimit
-public import TopologyByExample.Theorems.SigmaDiscreteBase
+public import TopologyByExample.Theorems.Compactness.Bundle03
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.General.Bundle04
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.StationaryGraphTail
-public import TopologyByExample.Theorems.StationaryGraphTopology
-public import TopologyByExample.Theorems.StationaryOrdinal
-public import TopologyByExample.Theorems.StoneCechConstruction
-public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
-public import TopologyByExample.Theorems.StoneFiniteCode
-import TopologyByExample.Theorems.StrongTwoHomogeneity
+public import TopologyByExample.Theorems.General.Bundle09
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
 public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.SuslinCarrier
-public import TopologyByExample.Theorems.TightnessNetworkBounds
-import TopologyByExample.Theorems.TriageBatch3Theorems
-public import TopologyByExample.Theorems.TwinPoints
-public import TopologyByExample.Theorems.UltraconnectedMetacompact
-public import TopologyByExample.Theorems.UniformCone
-import TopologyByExample.Theorems.WeakConvergence
-public import TopologyByExample.Theorems.WeaklyLindelof
-public import TopologyByExample.Theorems.WithTopology
+public import TopologyByExample.Theorems.Polish.Bundle08
+public import TopologyByExample.Theorems.General.Bundle20
+import TopologyByExample.Theorems.General.Bundle13
+public import TopologyByExample.Theorems.Compactness.Bundle08
 public import TopologyByExample.Theorems.ZeroSetCompactness
-public import TopologyByExample.Theorems.ZeroSets
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.MultiCataloguePart12`

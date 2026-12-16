@@ -18,7 +18,7 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part2
 import all TopologyByExample.OpenProblems.Resolved.RecentProgress3Part2
-public import TopologyByExample.Theorems.BaireBranchFamily
+public import TopologyByExample.Theorems.Polish.Bundle01
 public import TopologyByExample.Theorems.Consolidated.GeneralPart08
 public import TopologyByExample.Theorems.Consolidated.TbeOp0752
 

@@ -63,25 +63,23 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UniformSpace.Completion
 public import TopologyByExample.Operators.ConsolidatedPart02
-public import TopologyByExample.Spaces.AppertSpace
-public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.RealAndMetric.Bundle05
+public import TopologyByExample.Spaces.CWComplexes.Bundle02
 public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.Spaces.DowVanMillEDDowker.PSpaceLift
-public import TopologyByExample.Spaces.DowVanMillEDDowker.RegularOpenStone
-public import TopologyByExample.Spaces.FortissimoSierpinski
+public import TopologyByExample.Spaces.DowVanMillEDDowker.Bundle01
+public import TopologyByExample.Spaces.DomainTheory.Bundle02
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.MetricFan
-public import TopologyByExample.Spaces.MisraPart01
-public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Spaces.MooreLSpace.Oscillation
-public import TopologyByExample.Spaces.OmegaOnePlusOne
-import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Spaces.General.Bundle12
+public import TopologyByExample.Spaces.MooreLSpace.Bundle01
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+import TopologyByExample.Theorems.CompactAbelian.Bundle01
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.LinkedFilterRecursion
-public import TopologyByExample.Theorems.Realcompact
-public import TopologyByExample.Theorems.SelectionCovers
+public import TopologyByExample.Theorems.SetTheoretic.Bundle06
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle03
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.GeneralPart02`

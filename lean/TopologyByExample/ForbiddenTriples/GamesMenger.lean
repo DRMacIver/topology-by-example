@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.GeneralTopologyDefinitions
+public import TopologyByExample.Theorems.General.Bundle02
 import Mathlib.Data.Set.FiniteExhaustion
 
 /-!

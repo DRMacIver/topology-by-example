@@ -12,14 +12,14 @@ public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.Separation.Basic
 public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
-public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
-public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle11
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle03
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.DiamondLadders
+public import TopologyByExample.Theorems.SetTheoretic.Bundle04
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Separation
 

@@ -25,10 +25,9 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242Part02
 public import TopologyByExample.OpenProblems.TopologicalGroups
-public import TopologyByExample.Spaces.SigmaProduct.PerfectGroup
-public import TopologyByExample.Theorems.CardinalityBounds
-import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
-public import TopologyByExample.Theorems.CompactAbelian.WeightBridge
+public import TopologyByExample.Spaces.SigmaProduct.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.CompactAbelian.Bundle01
 public import TopologyByExample.Theorems.Consolidated.General
 import TopologyByExample.Theorems.Consolidated.GeneralPart02
 public import TopologyByExample.Theorems.Consolidated.GeneralPart03
@@ -39,11 +38,11 @@ public import TopologyByExample.Theorems.Consolidated.GeneralPart11
 public import TopologyByExample.Theorems.Consolidated.TbeOp0051
 public import TopologyByExample.Theorems.Consolidated.TbeOp0326
 public import TopologyByExample.Theorems.Consolidated.TbeOp3311
-public import TopologyByExample.Theorems.DeLaVega
-public import TopologyByExample.Theorems.EngelkingIntegration
+public import TopologyByExample.Theorems.General.Bundle12
+public import TopologyByExample.Theorems.General.Bundle07
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic1
-import TopologyByExample.Theorems.PseudocompactProduct
+public import TopologyByExample.Theorems.Polish.Bundle08
+import TopologyByExample.Theorems.Compactness.Bundle03
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TopologicalGroups`

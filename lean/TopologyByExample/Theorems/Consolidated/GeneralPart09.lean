@@ -51,11 +51,10 @@ public import TopologyByExample.Theorems.Consolidated.GeneralPart03
 public import TopologyByExample.Theorems.Consolidated.GeneralPart04
 public import TopologyByExample.Theorems.Consolidated.GeneralPart05
 public import TopologyByExample.Theorems.Consolidated.GeneralPart06
-public import TopologyByExample.Theorems.EventualBounds
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.OrderJumps
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.SetTheoretic.Bundle07
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.ProdLex
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.GeneralPart09`

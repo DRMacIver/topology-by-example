@@ -12,9 +12,9 @@ public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Forcing.Examples.RandomAndLargeMA
 public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactCharacter
-public import TopologyByExample.Theorems.EventualBounds
-public import TopologyByExample.Theorems.SplittingNumber
+public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.General.Bundle04
 
 /-!
 # `TopologyByExample.Axioms.ConsolidatedPart03`

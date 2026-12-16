@@ -15,16 +15,15 @@ public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.ConsolidatedPart03
 import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Spaces.Circle
-import TopologyByExample.Theorems.ArcPathTools
-public import TopologyByExample.Theorems.CardinalityTransfers
-public import TopologyByExample.Theorems.ClosedDiscreteContinuum
+public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle05
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.DomainProducts
-public import TopologyByExample.Theorems.HasClosedPoint
+public import TopologyByExample.Theorems.DomainTheory.Bundle03
+public import TopologyByExample.Theorems.General.Bundle13
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SpecializationContractions
-public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.DomainTheory.Bundle04
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
 
 /-!
 # `TopologyByExample.Operators.ConsolidatedPart04`

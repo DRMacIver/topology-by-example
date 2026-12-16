@@ -17,8 +17,7 @@ import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.OrderEndpoints
-import TopologyByExample.Theorems.OrderTopology
+import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
 import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationVariants

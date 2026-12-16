@@ -23,58 +23,50 @@ public import TopologyByExample.Operators.Product
 public import TopologyByExample.Slices.FiniteT0.BundlePart03
 public import TopologyByExample.Slices.FiniteT0.BundlePart04
 public import TopologyByExample.Slices.FiniteT0.BundlePart05
-public import TopologyByExample.Spaces.BernsteinMichaelLine
-public import TopologyByExample.Spaces.BetaNatClusterClosure
+public import TopologyByExample.Spaces.Polish.Bundle01
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.CWStar
-public import TopologyByExample.Spaces.CountableExceptionHedgehog
-public import TopologyByExample.Spaces.FiniteModificationPower
-public import TopologyByExample.Spaces.HewittCondensedBernsteinNiemytzki
-public import TopologyByExample.Spaces.IsolatedRationalsLine
-public import TopologyByExample.Spaces.KleinBottle
-public import TopologyByExample.Spaces.LexicographicPlaneGroup
-public import TopologyByExample.Spaces.MadNoetherian
+public import TopologyByExample.Spaces.CWComplexes.Bundle03
+public import TopologyByExample.Spaces.SetTheoretic.Bundle01
+public import TopologyByExample.Spaces.General.Bundle23
+public import TopologyByExample.Spaces.Polish.Bundle13
+public import TopologyByExample.Spaces.RealAndMetric.Bundle02
+public import TopologyByExample.Spaces.CWComplexes.Bundle05
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle01
+public import TopologyByExample.Spaces.DomainTheory.Bundle01
 public import TopologyByExample.Spaces.MichaelLine
-import TopologyByExample.Spaces.QuasicomponentPairs
-public import TopologyByExample.Spaces.RationalComb
-public import TopologyByExample.Spaces.RealDirectSum
-public import TopologyByExample.Spaces.RealDirectSumWedge
-public import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Spaces.ShrinkingBouquet
-public import TopologyByExample.Spaces.SierpinskiSum
+import TopologyByExample.Spaces.General.Bundle25
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
+public import TopologyByExample.Spaces.RealAndMetric.Bundle12
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle04
+public import TopologyByExample.Spaces.General.Bundle08
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Spaces.TraceCodeSpace
-public import TopologyByExample.Spaces.TwoBottomChains
-public import TopologyByExample.Spaces.UltrafilterSpace
-public import TopologyByExample.Spaces.UnitIntervalUpperENat
-public import TopologyByExample.Spaces.UpperUnitIntervalHalf
-public import TopologyByExample.Theorems.ArcJoining
-public import TopologyByExample.Theorems.BanachCategory
+public import TopologyByExample.Spaces.General.Bundle09
+public import TopologyByExample.Spaces.General.Bundle03
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle01
+public import TopologyByExample.Spaces.RealAndMetric.Bundle06
+public import TopologyByExample.Spaces.RealAndMetric.Bundle03
+public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
 public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexOperators
-public import TopologyByExample.Theorems.CWDispersion
-public import TopologyByExample.Theorems.CoherentTotallyDisconnected
+public import TopologyByExample.Theorems.CWComplexes.Bundle02
+public import TopologyByExample.Theorems.Connectedness.Bundle04
 import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.CompletelyMetrizableScatteredCard
+public import TopologyByExample.Theorems.Separation.Bundle02
 import TopologyByExample.Theorems.Consolidated.KorovinOrbits
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.CountablyCompactSeqCompact
+public import TopologyByExample.Theorems.Compactness.Bundle01
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.ExtremallyDisconnectedChainCondition
-public import TopologyByExample.Theorems.ExtremallyDisconnectedLocallyConnected
+public import TopologyByExample.Theorems.General.Bundle02
 import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomogeneousNoetherian
-public import TopologyByExample.Theorems.HyperconnectedDispersion
-public import TopologyByExample.Theorems.NoetherianLocallyPathConnected
-public import TopologyByExample.Theorems.NoetherianWellFiltered
-public import TopologyByExample.Theorems.OrderTopologyTotallySeparated
-public import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.PowerWeight
-public import TopologyByExample.Theorems.RadialSequentiallyDiscrete
-public import TopologyByExample.Theorems.SierpinskiProduct
+public import TopologyByExample.Theorems.DomainTheory.Bundle02
+public import TopologyByExample.Theorems.Connectedness.Bundle02
+public import TopologyByExample.Theorems.Connectedness.Bundle07
+public import TopologyByExample.Theorems.General.Bundle03
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.SubmetrizableCccCard
+public import TopologyByExample.Theorems.General.Bundle24
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 
 /-!

@@ -14,7 +14,7 @@ public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Cardinal.Regular
 public import Mathlib.Topology.UnitInterval
-import TopologyByExample.Theorems.Morita.LemmaG
+import TopologyByExample.Theorems.Morita.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0838`

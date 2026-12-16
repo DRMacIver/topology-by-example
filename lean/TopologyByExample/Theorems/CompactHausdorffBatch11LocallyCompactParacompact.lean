@@ -9,12 +9,12 @@ public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.TodorcevicStrongS
-public import TopologyByExample.Theorems.CompactHausdorffBatch7Yakovlev
-public import TopologyByExample.Theorems.CompactHausdorffBatch9Exclusions
+public import TopologyByExample.Spaces.General.Bundle21
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle01
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle09
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffHereditarilyParacompactTheorems
-public import TopologyByExample.Theorems.DiamondLadders
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle02
+public import TopologyByExample.Theorems.SetTheoretic.Bundle04
 
 /-!
 # Locally compact paracompactness reductions and partial Gruenhage–Koszmider results
@@ -1397,28 +1397,6 @@ private lemma cof_IΩ_ne_aleph0 : Order.cof IΩ ≠ ℵ₀ := by
 private lemma mk_IΩ : #IΩ = Cardinal.aleph.{0} 1 := by
   simpa only [Nat.cast_zero, zero_add] using RudinDowker.cardinal_index 0
 
-/-- **Fodor's pressing-down lemma** on `OrdinalCombinatorics.OmegaOne`: every regressive function
-on a stationary set is constant on a stationary subset. -/
-theorem fodor_omegaOne {S : Set OrdinalCombinatorics.OmegaOne} (hS : IsStationary S)
-    {f : OrdinalCombinatorics.OmegaOne → OrdinalCombinatorics.OmegaOne}
-    (hreg : ∀ α ∈ S, f α < α) :
-    ∃ β : OrdinalCombinatorics.OmegaOne, IsStationary {α ∈ S | f α = β} := by
-  classical
-  by_contra hno
-  push Not at hno
-  have hclub : ∀ β : IΩ, ∃ C : Set IΩ, IsClub C ∧ Disjoint C {α ∈ S | f α = β} := by
-    intro β
-    have hns : ¬∀ C : Set IΩ, IsClub C → ({α ∈ S | f α = β} ∩ C).Nonempty := hno β
-    push Not at hns
-    obtain ⟨C, hC, hemp⟩ := hns
-    exact ⟨C, hC, disjoint_iff_inter_eq_empty.2 (by rw [inter_comm]; exact hemp)⟩
-  choose C hC hCdisj using hclub
-  let D : Set IΩ := {α : IΩ | ∀ β < α, α ∈ C β}
-  have hD : IsClub D := IsClub.diag cof_IΩ_ne_aleph0 hC
-  obtain ⟨α, hαS, hαD⟩ := hS hD
-  have hmem : α ∈ C (f α) := hαD (f α) (hreg α hαS)
-  exact disjoint_left.1 (hCdisj (f α)) hmem ⟨hαS, rfl⟩
-
 /-- Every stationary subset of `OrdinalCombinatorics.OmegaOne` is uncountable. -/
 theorem not_countable_of_isStationary {S : Set OrdinalCombinatorics.OmegaOne}
     (hS : IsStationary S) : ¬S.Countable := by
@@ -1749,7 +1727,7 @@ theorem normal_metalindelof_typeI_paracompact_of_alephOneCWH
       exact ⟨β, hβlt, y, hyG, hyVβ⟩
     choose βhit hβlt hβne using hhit
     let reg₂ : IΩ → IΩ := fun l ↦ if h : l ∈ S' then βhit ⟨l, h⟩ else ⊥
-    obtain ⟨β₀, hβ₀stat⟩ := fodor_omegaOne hS'stat (f := reg₂) fun l hl ↦ by
+    obtain ⟨β₀, hβ₀stat⟩ := fodor_omegaOne hS'stat (g := reg₂) fun l hl ↦ by
       simp only [reg₂, hl, ↓reduceDIte]; exact hβlt ⟨l, hl⟩
     let S'' : Set IΩ := {l ∈ S' | reg₂ l = β₀}
     obtain ⟨K, hKc, hKcov⟩ := hVσ β₀
@@ -2098,7 +2076,7 @@ private lemma exists_finite_outDegree_orientation_omegaOne
     choose αB hαlt hβin using hreg_ex
     let reg : OrdinalCombinatorics.OmegaOne → OrdinalCombinatorics.OmegaOne :=
       fun δ ↦ if h : δ ∈ B' then αB ⟨δ, h⟩ else ⊥
-    obtain ⟨α₀, hα₀stat⟩ := fodor_omegaOne hB'stat (f := reg) fun δ hδ ↦ by
+    obtain ⟨α₀, hα₀stat⟩ := fodor_omegaOne hB'stat (g := reg) fun δ hδ ↦ by
       simp only [reg, hδ, ↓reduceDIte]; exact hαlt ⟨δ, hδ⟩
     let B'' : Set OrdinalCombinatorics.OmegaOne := {δ ∈ B' | reg δ = α₀}
     have hsub : β '' B'' ⊆ (f α₀ : Set OrdinalCombinatorics.OmegaOne) := by

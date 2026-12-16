@@ -9,37 +9,33 @@ public import Mathlib.Topology.Algebra.Group.Subgroup
 public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 import TopologyByExample.Operators.ConsolidatedPart04
-public import TopologyByExample.Spaces.ClopenTransversalSeed
-public import TopologyByExample.Spaces.CombSpace
-public import TopologyByExample.Spaces.CompleteErdosInfinity
-public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
-import TopologyByExample.Spaces.CompleteQBranchingTree.FixedPoint
-import TopologyByExample.Spaces.CompleteQBranchingTree.Noncompact
-public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Spaces.RSWPol
+public import TopologyByExample.Spaces.General.Bundle22
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Spaces.Polish.Bundle03
+import TopologyByExample.Spaces.CompleteQBranchingTree.Bundle01
+public import TopologyByExample.Spaces.Polish.Bundle07
+public import TopologyByExample.Spaces.General.Bundle14
 public import TopologyByExample.Spaces.RigidAttachments
-public import TopologyByExample.Spaces.RigidCompactCombAttachment
-public import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
-public import TopologyByExample.Spaces.SineCurves
-public import TopologyByExample.Theorems.ClosedSetMetricCollapse
-import TopologyByExample.Theorems.CompactParacompactTransfers
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle06
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle04
+public import TopologyByExample.Spaces.Polish.Bundle08
+public import TopologyByExample.Spaces.Polish.Bundle02
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+import TopologyByExample.Theorems.Compactness.Bundle06
 public import TopologyByExample.Theorems.Consolidated.Deep
 public import TopologyByExample.Theorems.Consolidated.Sweep29
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.General.Bundle23
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic1
-public import TopologyByExample.Theorems.PolishSpacesClassic2
-public import TopologyByExample.Theorems.PolishSpacesDimDecomp
-public import TopologyByExample.Theorems.PolishSpacesExamples
-public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PolishSpacesSphereRP2
-public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
-public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.Polish.Bundle08
+public import TopologyByExample.Theorems.Polish.Bundle04
+public import TopologyByExample.Theorems.Polish.Bundle06
+public import TopologyByExample.Theorems.Polish.Bundle05
+public import TopologyByExample.Theorems.Polish.Bundle15
+public import TopologyByExample.Theorems.Connectedness.Bundle03
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedPolishPart02`

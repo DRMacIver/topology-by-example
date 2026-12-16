@@ -13,7 +13,7 @@ public import TopologyByExample.OpenProblems.QagtPartQ3
 public import TopologyByExample.OpenProblems.RecentProgress2
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.DiamondLadders
+public import TopologyByExample.Theorems.SetTheoretic.Bundle04
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoryMultiPart04`

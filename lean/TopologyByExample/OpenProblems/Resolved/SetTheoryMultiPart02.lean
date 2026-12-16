@@ -20,7 +20,7 @@ public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoryMultiPart02`
@@ -2993,8 +2993,14 @@ private def measAlgSdiff : MeasAlg → MeasAlg → MeasAlg :=
 private def measAlgHimp : MeasAlg → MeasAlg → MeasAlg :=
   fun x y => measAlgSup y (measAlgCompl x)
 
-private instance : BooleanAlgebra MeasAlg where
+private instance (priority := high) instLEMeasAlg : LE MeasAlg := ⟨measAlgLe⟩
+private instance (priority := high) instLTMeasAlg : LT MeasAlg :=
+  ⟨fun a b => measAlgLe a b ∧ ¬ measAlgLe b a⟩
+
+private instance (priority := high) instBooleanAlgebraMeasAlg : BooleanAlgebra MeasAlg where
   le := measAlgLe
+  lt := fun a b => measAlgLe a b ∧ ¬ measAlgLe b a
+  lt_iff_le_not_ge := fun _ _ => Iff.rfl
   le_refl := fun x => Quotient.inductionOn x fun A => by simp [measAlgLe]
   le_trans := fun x y z => Quotient.inductionOn₃ x y z fun A B C hAB hBC => by
     classical
@@ -3065,6 +3071,12 @@ private instance : BooleanAlgebra MeasAlg where
     change unitMeas ((A.val ∩ A.valᶜ) \ ∅) = 0; simp
   top_le_sup_compl := fun x => Quotient.inductionOn x fun A => by
     change unitMeas (univ \ (A.val ∪ A.valᶜ)) = 0; simp
+
+private instance (priority := high) instPreorderMeasAlg : Preorder MeasAlg :=
+  instBooleanAlgebraMeasAlg.toPreorder
+
+private instance (priority := high) instPartialOrderMeasAlg : PartialOrder MeasAlg :=
+  instBooleanAlgebraMeasAlg.toPartialOrder
 
 /-- Every subset `S ⊆ MeasAlg` has a least upper bound `b ∈ MeasAlg` (completeness). -/
 private theorem measAlg_exists_sSup (S : Set MeasAlg) :
@@ -3467,7 +3479,7 @@ private theorem measStone_not_separable : ¬ SeparableSpace MeasStoneSpace := by
       rintro ⟨hnot, hxI⟩; exact hnot (hsub hxI)
     rw [hempty, measure_empty]
   have hpick_k : ∀ n : ℕ, ∃ k : ℕ, k < 2 ^ (n + 2) ∧
-      (e n).val.val ⟦⟨J n k, hJm n k⟩⟧ = true := by
+      (e n).val.val (⟦⟨J n k, hJm n k⟩⟧) = true := by
     intro n
     have htop := measStone_mono (e n).val (hcov n) (e n).val.property.2.1
     have hsup_true : ∀ (F : Finset ℕ) (f : ℕ → MeasAlg),

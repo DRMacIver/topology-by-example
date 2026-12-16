@@ -6,12 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Spaces.NestedAngles
-public import TopologyByExample.Spaces.NestedRectangles
-public import TopologyByExample.Spaces.OpcHewittCondensations
-public import TopologyByExample.Spaces.OscillatoryGraph
-public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.General.Bundle02
+public import TopologyByExample.Spaces.SetTheoretic.Bundle09
+public import TopologyByExample.Spaces.General.Bundle24
+public import TopologyByExample.Spaces.Polish.Bundle07
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 

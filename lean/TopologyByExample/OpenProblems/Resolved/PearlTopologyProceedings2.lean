@@ -15,9 +15,9 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
 public import TopologyByExample.OpenProblems.Resolved.Helpers.IllanesContinuum
 public import TopologyByExample.OpenProblems.Resolved.Helpers.JonesTContinuous
 public import TopologyByExample.OpenProblems.Resolved.Helpers.OcaTrivial
-import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
-public import TopologyByExample.Spaces.DowVanMillEDDowker
-public import TopologyByExample.Spaces.SouslinBranchSpace
+import TopologyByExample.Spaces.CompactHausdorff.Bundle06
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle03
+public import TopologyByExample.Spaces.General.Bundle15
 public import TopologyByExample.Theorems.Consolidated.GeneralPart02
 public import TopologyByExample.Theorems.Consolidated.GeneralPart05
 public import TopologyByExample.Theorems.Consolidated.GeneralPart07
@@ -26,7 +26,7 @@ public import TopologyByExample.Theorems.Consolidated.GeneralPart10
 public import TopologyByExample.Theorems.Consolidated.Sapirovskii
 public import TopologyByExample.Theorems.Consolidated.TreeLike
 public import TopologyByExample.Theorems.Consolidated.UniformlyPathConnected
-public import TopologyByExample.Theorems.SzentmiklossyFirstCountableLSpace
+public import TopologyByExample.Theorems.SetTheoretic.Bundle05
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings2`
@@ -2724,6 +2724,8 @@ abbrev Q : Type := D × (ℕ → Bool)
 compactum of uncountable cellularity. -/
 abbrev X : Type := RegularOpenStone Q
 
+local notation "RegOpen" => TopologyByExample.OpenProblems.Solutions.TbeOp0265.RegOpen
+
 /-- The coordinate functions of `Q`: `inl n` reads the `n`-th term of the discrete coordinate and
 `inr k` the `k`-th term of the Cantor coordinate. -/
 def P : ℕ ⊕ ℕ → Q → Bool
@@ -2756,7 +2758,7 @@ theorem map_A_iff (f : X) (j : ℕ ⊕ ℕ) (b : Bool) :
   cases b with
   | true => exact Iff.rfl
   | false =>
-    have : f.val (A j false) = f.val (A j true).compl := by
+    have : f.val (A j false) = f.val (RegOpen.compl (A j true)) := by
       refine RegularOpenStone.map_eq_of_val_eq f ?_
       change fib j false = interior (fib j true)ᶜ
       rw [(isClopen_fib j true).isClosed.isOpen_compl.interior_eq]
@@ -2787,8 +2789,9 @@ theorem basic_cell_eq (q₀ : Q) (J : Set (ℕ ⊕ ℕ)) (h : IsClopen (cell q�
   · intro f hf
     obtain ⟨U, hfU, hU⟩ := RegularOpenStone.exists_basic_subset isOpen_interior hf
     refine RegularOpenStone.map_mono f (fun q hq j hj ↦ ?_) hfU
-    obtain ⟨g, hg⟩ := RegularOpenStone.exists_of_nonempty (U := U.inf (A j (P j q)))
-      ⟨q, hq, rfl⟩
+    obtain ⟨g, hg⟩ :=
+      RegularOpenStone.exists_of_nonempty (U := RegOpen.inf U (A j (P j q)))
+        ⟨q, hq, rfl⟩
     simp only [RegularOpenStone.map_inf, Bool.and_eq_true] at hg
     have h1 : g.val (A j true) = P j q₀ := mem_iInter₂.1 (interior_subset (hU hg.1)) j hj
     have h2 : g.val (A j true) = P j q := (map_A_iff g j _).1 hg.2

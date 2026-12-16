@@ -20,8 +20,8 @@ public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Consolidated.General
 public import TopologyByExample.Theorems.Consolidated.TbeOp0442
 public import TopologyByExample.Theorems.Consolidated.TbeOp0838Part02
-public import TopologyByExample.Theorems.PseudocompactCovers
-public import TopologyByExample.Theorems.WeakPPoints
+public import TopologyByExample.Theorems.Compactness.Bundle03
+public import TopologyByExample.Theorems.General.Bundle12
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblemsPart02`

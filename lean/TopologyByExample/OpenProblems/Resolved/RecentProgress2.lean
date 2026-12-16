@@ -25,7 +25,7 @@ public import TopologyByExample.OpenProblems.RecentProgress2
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
 public import TopologyByExample.OpenProblems.Resolved.Helpers.KorovinOrbits
-public import TopologyByExample.Spaces.BennettLutzerMooreSpace
+public import TopologyByExample.Spaces.RealAndMetric.Bundle01
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Consolidated.GeneralPart06
 public import TopologyByExample.Theorems.Consolidated.GeneralPart08
@@ -34,7 +34,7 @@ public import TopologyByExample.Theorems.Consolidated.GeneralPart11
 public import TopologyByExample.Theorems.Consolidated.KorovinOrbits
 import TopologyByExample.Theorems.Consolidated.TbeOp1672
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.SigmaDiscreteBase
+public import TopologyByExample.Theorems.Compactness.Bundle04
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.RecentProgress2`

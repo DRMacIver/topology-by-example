@@ -9,16 +9,16 @@ public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.MetricSpace.PiNat
 public import TopologyByExample.Axioms.ConsolidatedPart02
-public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
-public import TopologyByExample.Spaces.CompactHausdorffBatch8QSetCompacta
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle10
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle11
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.TodorcevicStrongS
+public import TopologyByExample.Spaces.General.Bundle21
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
+public import TopologyByExample.Theorems.Connectedness.Bundle03
 
 /-!
 # Nyikos–Soukup–Veličković `T₅*` `γℕ` compactum and `OCA` refutation

@@ -14,8 +14,8 @@ public import TopologyByExample.Cardinals.ConsolidatedPart10
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.ConsolidatedPart09
 public import TopologyByExample.Forcing.ConsolidatedPart10
-public import TopologyByExample.Spaces.CohenModifiedPlank
-public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
+public import TopologyByExample.Spaces.CWComplexes.Bundle08
 
 /-!
 # `TopologyByExample.Cardinals.ConsolidatedPart13`

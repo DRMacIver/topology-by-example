@@ -69,7 +69,7 @@ public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.Polish.Bundle02
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.GeneralPart06`

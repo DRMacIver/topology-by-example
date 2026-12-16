@@ -10,17 +10,12 @@ public import TopologyByExample.Cardinals.ConsolidatedPart09
 public import TopologyByExample.Forcing.LargeCardinals.Supercompact
 public import TopologyByExample.Forcing.ConsolidatedPart10
 public import TopologyByExample.Cardinals.Basic
-public import TopologyByExample.Spaces.StoneCechRemainder
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
 public import TopologyByExample.Cardinals.ConsolidatedPart11
 public import TopologyByExample.Operators.ConsolidatedPart03
 public import TopologyByExample.Cardinals.ConsolidatedPart12
 public import TopologyByExample.Cardinals.ConsolidatedPart07
-public import TopologyByExample.Spaces.NovakAccumulation
-public import TopologyByExample.Spaces.NovakCompleteNormal
-public import TopologyByExample.Spaces.NovakPair
-public import TopologyByExample.Spaces.NovakProperties
-public import TopologyByExample.Spaces.NovakSpace
-public import TopologyByExample.Spaces.TightNovak
+public import TopologyByExample.Spaces.SetTheoretic.Bundle04
 
 /-!
 # Newly admitted frontier questions

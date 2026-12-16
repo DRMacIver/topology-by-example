@@ -40,10 +40,9 @@ public import TopologyByExample.Theorems.Consolidated.GeneralPart06
 public import TopologyByExample.Theorems.Consolidated.GeneralPart07
 public import TopologyByExample.Theorems.Consolidated.TbeOp4000
 public import TopologyByExample.Theorems.Consolidated.TreeLike
-public import TopologyByExample.Theorems.DoubleJones
-public import TopologyByExample.Theorems.MillerGlobalSeparator
-public import TopologyByExample.Theorems.NovakRecursion
-public import TopologyByExample.Theorems.OmegaBounded
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.SetTheoretic.Bundle09
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.GeneralPart10`

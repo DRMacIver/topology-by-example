@@ -17,7 +17,7 @@ public import TopologyByExample.Cardinals.ConsolidatedPart01
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.SorgenfreyLine
-import TopologyByExample.Theorems.BernsteinRecursion
+import TopologyByExample.Theorems.Polish.Bundle01
 
 /-!
 # `TopologyByExample.Cardinals.ConsolidatedPart02`

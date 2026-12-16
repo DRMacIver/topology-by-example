@@ -12,21 +12,21 @@ import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 import TopologyByExample.Operators.ConsolidatedPart02
-import TopologyByExample.Spaces.CofiniteNat
+import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.StoneCechNaturals
 import TopologyByExample.Theorems.CompactHausdorffProperties
-import TopologyByExample.Theorems.FixedPointProperty
+import TopologyByExample.Theorems.AlgebraicTopology.Bundle01
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.MetricRealcompactness
-import TopologyByExample.Theorems.PSpaceAnticompact
+import TopologyByExample.Theorems.MetricAndDimension.Bundle06
+import TopologyByExample.Theorems.General.Bundle08
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.PseudoProperties
-import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.Compactness.Bundle04
+import TopologyByExample.Theorems.MetricAndDimension.Bundle01
 import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.StoneCechClosedCopies
+import TopologyByExample.Theorems.CompactHausdorff.Bundle02
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.NonModuleProfilesPart02`

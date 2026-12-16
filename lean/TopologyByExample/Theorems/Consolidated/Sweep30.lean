@@ -15,25 +15,24 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.Polish.Bundle06
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.DomainTheorySpaces
-public import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Theorems.ClopenTranslationSwap
-public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.CompleteArcSpace
-public import TopologyByExample.Theorems.CompleteBernsteinSpace
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle04
+public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle02
+public import TopologyByExample.Theorems.Connectedness.Bundle07
+public import TopologyByExample.Theorems.Polish.Bundle02
 public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
-public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.DomainTheory.Bundle03
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle05
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.KnasterDowkerBouquet
-public import TopologyByExample.Theorems.PolishSpacesSphereRP2
-public import TopologyByExample.Theorems.RightOrderOmegaOneTail
-public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Theorems.Polish.Bundle15
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle04
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30`

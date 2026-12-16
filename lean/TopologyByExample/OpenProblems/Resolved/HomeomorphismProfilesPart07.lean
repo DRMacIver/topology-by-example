@@ -8,20 +8,18 @@ module
 import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import TopologyByExample.OpenProblems.Resolved.HomeomorphismProfiles
-import TopologyByExample.Spaces.CountableSpectrum
-import TopologyByExample.Spaces.VanMill.Construction
-import TopologyByExample.Spaces.VanMill.Profile
-import TopologyByExample.Theorems.CdhOrbits
-import TopologyByExample.Theorems.CompactAbelianFinite
-import TopologyByExample.Theorems.CompactComponentSums
+import TopologyByExample.Spaces.General.Bundle04
+import TopologyByExample.Spaces.VanMill.Bundle01
+import TopologyByExample.Theorems.Polish.Bundle16
+import TopologyByExample.Theorems.Compactness.Bundle04
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroupExamples
-import TopologyByExample.Theorems.HomeomorphismGroupOperators
-import TopologyByExample.Theorems.IsolatedComponent
+import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
+import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
+import TopologyByExample.Theorems.General.Bundle21
 import TopologyByExample.Theorems.SeparationVariants
-import TopologyByExample.Theorems.SharpOrbits
-import TopologyByExample.Theorems.TriageBatch9Theorems
+import TopologyByExample.Theorems.HomeomorphismGroups.Bundle04
+import TopologyByExample.Theorems.General.Bundle20
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart07`

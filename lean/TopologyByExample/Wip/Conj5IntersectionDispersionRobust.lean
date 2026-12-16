@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.Polish.Bundle03
 
 /-!
 # Connected subspaces robust under localized countable deletion

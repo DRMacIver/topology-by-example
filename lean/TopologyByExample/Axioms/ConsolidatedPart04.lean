@@ -16,7 +16,7 @@ public import TopologyByExample.Forcing.Examples.OCAModel
 public import TopologyByExample.Forcing.Examples.SuslinNSVModel
 public import TopologyByExample.Forcing.Internal.HTheta
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
-public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle12
 public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
 
 /-!

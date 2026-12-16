@@ -849,11 +849,12 @@ theorem holonomy_route_eq_one (hL : IsCocycle L) (hT : ∀ v (hv : v ≠ x₀), 
     have he := hT v hv
     unfold RootedTree.edge at he
     unfold RootedTree.base
+    have hid : 𝟙 ((holonomy hL).obj { as := x₀ }) = (1 : G) := rfl
     split_ifs with h
     · simp only [h, ↓reduceDIte] at he
-      simp [eps_of_lt _ h, he]
+      simp [eps_of_lt _ h, he, hid]
     · simp only [h, ↓reduceDIte] at he
-      simp [eps_of_lt _ ((T.comparable v hv).resolve_left h), he]
+      simp [eps_of_lt _ ((T.comparable v hv).resolve_left h), he, hid]
 
 /-- For a cocycle that is trivial on the edges of a rooted spanning tree, the holonomy of the
 loop of an edge is its label. -/
@@ -866,7 +867,7 @@ theorem loopHom_holonomy_edgeLoop (hL : IsCocycle L)
   rw [Functor.map_comp, Functor.map_comp, Functor.map_inv, SingleObj.comp_as_mul,
     SingleObj.comp_as_mul, SingleObj.inv_as_inv, holonomy_route_eq_one T hL hT,
     holonomy_route_eq_one T hL hT, holonomy_map_chartArrow, eps_self, eps_of_lt _ h]
-  simp
+  simp only [inv_one, one_mul, mul_one]
 
 end Tree
 

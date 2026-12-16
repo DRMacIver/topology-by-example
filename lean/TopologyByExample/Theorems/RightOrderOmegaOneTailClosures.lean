@@ -16,31 +16,28 @@ public import Mathlib.Topology.Sets.OpenCover
 public import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.Polish.Bundle06
 public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Spaces.CombSpace
-public import TopologyByExample.Spaces.HalfDisc
-public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
-public import TopologyByExample.Spaces.IndiscretePair
-public import TopologyByExample.Spaces.KhalimskyOmegaOne
-public import TopologyByExample.Spaces.KirchSpace
-public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.NovakNotNormal
-public import TopologyByExample.Spaces.NovakTightness
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Spaces.General.Bundle02
+public import TopologyByExample.Spaces.SetTheoretic.Bundle08
+public import TopologyByExample.Spaces.General.Bundle05
+public import TopologyByExample.Spaces.DomainTheory.Bundle03
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.SetTheoretic.Bundle04
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.OpenNatHewittStar
-public import TopologyByExample.Spaces.PosetTwoZeros
-public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
-public import TopologyByExample.Spaces.SierpinskiCircle
-public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
+public import TopologyByExample.Spaces.General.Bundle08
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+public import TopologyByExample.Spaces.DomainTheory.Bundle02
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CoordinateCardinalities
+public import TopologyByExample.Theorems.SetTheoretic.Bundle08
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.DomainTheorySeedValues
+public import TopologyByExample.Theorems.DomainTheory.Bundle05
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.RightOrderOmegaOneTail
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle04
 
 /-!
 # Generic property transfers and closures for `RightOrderOmegaOneTail` spaces

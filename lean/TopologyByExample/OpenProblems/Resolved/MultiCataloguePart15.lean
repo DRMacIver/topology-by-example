@@ -67,10 +67,10 @@ public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 public import TopologyByExample.OpenProblems.TopologicalGroups
 public import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Spaces.CantorSet
-import TopologyByExample.Spaces.CofiniteNat
-public import TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos
-public import TopologyByExample.Spaces.NiemytzkiOver
-public import TopologyByExample.Theorems.ArcLikeOntoRepresentation
+import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle10
+public import TopologyByExample.Spaces.RealAndMetric.Bundle02
+public import TopologyByExample.Theorems.Connectedness.Bundle04
 public import TopologyByExample.Theorems.Consolidated.Dimension
 public import TopologyByExample.Theorems.Consolidated.General
 public import TopologyByExample.Theorems.Consolidated.GeneralPart02
@@ -80,22 +80,21 @@ public import TopologyByExample.Theorems.Consolidated.GeneralPart09
 public import TopologyByExample.Theorems.Consolidated.PseudoArcExtension
 public import TopologyByExample.Theorems.Consolidated.Sweep29
 public import TopologyByExample.Theorems.Consolidated.TbeOp0201
-import TopologyByExample.Theorems.HomeomorphismGroupBoost
-import TopologyByExample.Theorems.HomeomorphismGroupExamples
-import TopologyByExample.Theorems.HomeomorphismGroupOperators
-import TopologyByExample.Theorems.LongOrderArcs
+import TopologyByExample.Theorems.HomeomorphismGroups.Bundle05
+import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
+import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
+import TopologyByExample.Theorems.Connectedness.Bundle05
 import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.Polish.Bundle08
 public import TopologyByExample.Theorems.PolishSpacesCore
-import TopologyByExample.Theorems.PolishSpacesDimDecomp
-public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
-import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.RegularOpenAlgebra
-import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
-import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
-import TopologyByExample.Theorems.TriageBatch7Theorems
+import TopologyByExample.Theorems.Polish.Bundle06
+public import TopologyByExample.Theorems.Polish.Bundle17
+import TopologyByExample.Theorems.Polish.Bundle05
+public import TopologyByExample.Theorems.Separation.Bundle01
+import TopologyByExample.Theorems.SpaceProperties.Bundle01
+import TopologyByExample.Theorems.General.Bundle09
 import all TopologyByExample.Theorems.PolishSpacesPseudoArc
 
 /-!

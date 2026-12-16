@@ -12,41 +12,37 @@ public import Mathlib.Topology.Instances.Rat
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.ConsolidatedPart04
-public import TopologyByExample.Spaces.BranchTree
-public import TopologyByExample.Spaces.CWStar
-public import TopologyByExample.Spaces.CantorBranchRefinement
-public import TopologyByExample.Spaces.CountableClosureRefinedLine
-public import TopologyByExample.Spaces.FanCantorDeletion
-import TopologyByExample.Spaces.KnasterKuratowskiFan
-public import TopologyByExample.Spaces.LexOmegaOneRatLowerSets
-public import TopologyByExample.Spaces.MadFamilyKCSpace
-public import TopologyByExample.Spaces.MadFamilySpace
-public import TopologyByExample.Spaces.MadIdeal
-import TopologyByExample.Spaces.OmegaOneOmegaTwoPSpace
-public import TopologyByExample.Spaces.PositiveDispersionCantor
-public import TopologyByExample.Spaces.PuncturedBetaNat
-public import TopologyByExample.Spaces.RankExtensionOrdinalTrace
-public import TopologyByExample.Spaces.RigidTreeProperties
-public import TopologyByExample.Spaces.SeqReal
-public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
-public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
-public import TopologyByExample.Spaces.ThetaSpace
-public import TopologyByExample.Spaces.TwistedCantorLevels
-public import TopologyByExample.Spaces.UltraLine
-public import TopologyByExample.Spaces.UpperVietorisFinite
-import TopologyByExample.Theorems.BelowMeasurable
-public import TopologyByExample.Theorems.BernsteinRecursion
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Spaces.CWComplexes.Bundle03
+public import TopologyByExample.Spaces.Polish.Bundle01
+public import TopologyByExample.Spaces.RealAndMetric.Bundle05
+public import TopologyByExample.Spaces.Polish.Bundle04
+public import TopologyByExample.Spaces.Polish.Bundle02
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle14
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle09
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
+public import TopologyByExample.Spaces.Polish.Bundle06
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle03
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle08
+public import TopologyByExample.Spaces.RealAndMetric.Bundle03
+public import TopologyByExample.Spaces.SigmaProduct.Bundle01
+public import TopologyByExample.Spaces.General.Bundle09
+public import TopologyByExample.Spaces.RealAndMetric.Bundle06
+public import TopologyByExample.Spaces.General.Bundle11
+import TopologyByExample.Theorems.General.Bundle18
+public import TopologyByExample.Theorems.Polish.Bundle01
 public import TopologyByExample.Theorems.BiconnectedObstructions
 import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.ExtensionDispersion
-public import TopologyByExample.Theorems.ExtensionTransfers
-import TopologyByExample.Theorems.ParacompactRealcompactness
-public import TopologyByExample.Theorems.PathToArc
+public import TopologyByExample.Theorems.Connectedness.Bundle04
+public import TopologyByExample.Theorems.General.Bundle26
+import TopologyByExample.Theorems.Compactness.Bundle07
+public import TopologyByExample.Theorems.Connectedness.Bundle07
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SierpinskiProductDispersion
-public import TopologyByExample.Theorems.UncountableRealPowerGDelta
-public import TopologyByExample.Theorems.UniformConeSequentialLimits
+public import TopologyByExample.Theorems.Connectedness.Bundle05
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle03
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle07
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard05`

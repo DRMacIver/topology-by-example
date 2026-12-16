@@ -19,12 +19,12 @@ public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.OmegaOnePlusOne
-public import TopologyByExample.Spaces.SpecialWalkTree.Special
-public import TopologyByExample.Theorems.EventualBounds
-import TopologyByExample.Theorems.FortissimoSpaces
-public import TopologyByExample.Theorems.SquareSequence.FanTightness
-import TopologyByExample.Theorems.WeakPPoints
+import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.SpecialWalkTree.Bundle01
+public import TopologyByExample.Theorems.General.Bundle02
+import TopologyByExample.Theorems.SetTheoretic.Bundle02
+public import TopologyByExample.Theorems.SquareSequence.Bundle01
+import TopologyByExample.Theorems.General.Bundle12
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PorterWoodsMonkSetTheory`

@@ -46,49 +46,45 @@ public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
 public import TopologyByExample.OpenProblems.TopologicalGroups
 import TopologyByExample.Operators.Product
 import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.DiagonalSequenceLine
-public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.RealAndMetric.Bundle07
+public import TopologyByExample.Spaces.RealAndMetric.Bundle04
 import TopologyByExample.Spaces.DomainTheorySpaces
-public import TopologyByExample.Spaces.OscillatoryGraph
-public import TopologyByExample.Spaces.RigidCWComponent
-import TopologyByExample.Spaces.TopologistsSineCurveChain
-import TopologyByExample.Theorems.AntiSequential
-import TopologyByExample.Theorems.AnticompactCoherent
+public import TopologyByExample.Spaces.General.Bundle24
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle07
+import TopologyByExample.Spaces.Polish.Bundle08
+import TopologyByExample.Theorems.General.Bundle07
 import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.ChartCardinality
-import TopologyByExample.Theorems.ClosedRetracts
+import TopologyByExample.Theorems.SetTheoretic.Bundle01
+import TopologyByExample.Theorems.General.Bundle18
 public import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Consolidated.GeneralPart07
 public import TopologyByExample.Theorems.Consolidated.Sweep29
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.CountableSpread
-import TopologyByExample.Theorems.CuratedPruningPass1
+import TopologyByExample.Theorems.SetTheoretic.Bundle11
+import TopologyByExample.Theorems.General.Bundle21
 import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
-import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.DomainTheory.Bundle03
+public import TopologyByExample.Theorems.General.Bundle10
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.OpenProblemTheorems
-public import TopologyByExample.Theorems.OrderIntervals
+public import TopologyByExample.Theorems.General.Bundle12
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCore
-import TopologyByExample.Theorems.PolishSpacesExclusionsV3
-public import TopologyByExample.Theorems.PolishSpacesKeller
-public import TopologyByExample.Theorems.PolishSpacesOperators
-import TopologyByExample.Theorems.PolishSpacesOperators2
+import TopologyByExample.Theorems.Polish.Bundle17
+public import TopologyByExample.Theorems.Polish.Bundle14
+public import TopologyByExample.Theorems.Polish.Bundle05
 import TopologyByExample.Theorems.PolishSpacesSmallStrata
 import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SeparationMore
-import TopologyByExample.Theorems.SizeTwoGapResolutions
+import TopologyByExample.Theorems.Separation.Bundle04
+import TopologyByExample.Theorems.General.Bundle13
 import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.TriageBatch4Theorems
-public import TopologyByExample.Theorems.TriageBatch5Theorems
-public import TopologyByExample.Theorems.TriageBatch9Theorems
+public import TopologyByExample.Theorems.General.Bundle11
+public import TopologyByExample.Theorems.General.Bundle20
 import TopologyByExample.Theorems.UniqueSequentialLimits
-import TopologyByExample.Theorems.WeakConvergence
+import TopologyByExample.Theorems.General.Bundle09
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.MultiCataloguePart14`

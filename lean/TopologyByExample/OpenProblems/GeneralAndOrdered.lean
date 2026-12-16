@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.Metacompactness
@@ -78,18 +78,20 @@ abbrev HasSigmaMinimalBase (X : Type u) [TopologicalSpace X] : Prop :=
 assigning to every open cover a countable open refinement compatibly with refinement. -/
 abbrev IsMonotonicallyLindelof (X : Type u) [TopologicalSpace X] : Prop :=
   ∃ r : Set (Set X) → Set (Set X),
-    (∀ 𝒰, (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
+    (∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
       (r 𝒰).Countable ∧ (∀ V ∈ r 𝒰, IsOpen V ∧ ∃ U ∈ 𝒰, V ⊆ U) ∧ ⋃₀ (r 𝒰) = univ) ∧
-    (∀ 𝒰 𝒱, (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ → (∀ V ∈ 𝒱, IsOpen V) → ⋃₀ 𝒱 = univ →
+    (∀ 𝒰 𝒱 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
+      (∀ V ∈ 𝒱, IsOpen V) → ⋃₀ 𝒱 = univ →
       (∀ U ∈ 𝒰, ∃ V ∈ 𝒱, U ⊆ V) → ∀ W ∈ r 𝒰, ∃ W' ∈ r 𝒱, W ⊆ W')
 
 /-- A space `X` is *monotonically compact* if there is an operator assigning to every open cover
 a finite open refinement compatibly with refinement of covers. -/
 abbrev IsMonotonicallyCompact (X : Type u) [TopologicalSpace X] : Prop :=
   ∃ r : Set (Set X) → Set (Set X),
-    (∀ 𝒰, (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
+    (∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
       (r 𝒰).Finite ∧ (∀ V ∈ r 𝒰, IsOpen V ∧ ∃ U ∈ 𝒰, V ⊆ U) ∧ ⋃₀ (r 𝒰) = univ) ∧
-    (∀ 𝒰 𝒱, (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ → (∀ V ∈ 𝒱, IsOpen V) → ⋃₀ 𝒱 = univ →
+    (∀ 𝒰 𝒱 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
+      (∀ V ∈ 𝒱, IsOpen V) → ⋃₀ 𝒱 = univ →
       (∀ U ∈ 𝒰, ∃ V ∈ 𝒱, U ⊆ V) → ∀ W ∈ r 𝒰, ∃ W' ∈ r 𝒱, W ⊆ W')
 
 /-- A space `X` is *`1½`-starcompact* if for every open cover `𝒰` there is a finite subfamily

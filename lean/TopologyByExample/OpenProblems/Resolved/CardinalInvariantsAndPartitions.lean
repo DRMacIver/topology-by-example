@@ -12,11 +12,9 @@ public import TopologyByExample.Spaces.MooreLSpace.Space
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.Consolidated.GeneralPart12
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.NumberOfOpenSets.CountablePower
-public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
-public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
-public import TopologyByExample.Theorems.ParacompactScattered
-public import TopologyByExample.Theorems.ScatteredMetricGDelta
+public import TopologyByExample.Theorems.NumberOfOpenSets.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle03
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CardinalInvariantsAndPartitions`

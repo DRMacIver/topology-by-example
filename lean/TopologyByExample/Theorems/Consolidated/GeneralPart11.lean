@@ -24,8 +24,8 @@ public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Topology.Separation.Regular
 import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Theorems.BernsteinRecursion
-public import TopologyByExample.Theorems.CardinalityBounds
+public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 public import TopologyByExample.Theorems.Consolidated.GeneralPart03
 public import TopologyByExample.Theorems.Consolidated.GeneralPart07
 public import TopologyByExample.Theorems.Consolidated.GeneralPart08
@@ -35,8 +35,8 @@ public import TopologyByExample.Theorems.Consolidated.HomogeneousED
 public import TopologyByExample.Theorems.Consolidated.RigidPseudoArcTree
 public import TopologyByExample.Theorems.Consolidated.TbeOp4000
 public import TopologyByExample.Theorems.Consolidated.TreeLike
-public import TopologyByExample.Theorems.OnePointWithTop
-public import TopologyByExample.Theorems.WeakPPoints
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.General.Bundle12
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.GeneralPart11`

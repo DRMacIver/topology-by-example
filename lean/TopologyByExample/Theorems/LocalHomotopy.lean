@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 import Mathlib.Topology.Subpath
-
 public import Mathlib.Topology.Homotopy.LocallyContractible
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.GenericPoints
+public import TopologyByExample.Theorems.General.Bundle14
+
 
 /-!
 # Local homotopy conditions

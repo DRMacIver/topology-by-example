@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DoubleJonesProperties
+public import TopologyByExample.Theorems.General.Bundle07
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Order.SuccPred.Int
 

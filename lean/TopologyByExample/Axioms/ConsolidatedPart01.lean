@@ -20,8 +20,8 @@ public import TopologyByExample.Forcing.ConsolidatedPart08
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Theorems.CorsonCcc.Poset
-public import TopologyByExample.Theorems.SquareSequence.Walk
-public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.SquareSequence.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 
 /-!
 # `TopologyByExample.Axioms.ConsolidatedPart01`

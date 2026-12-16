@@ -15,12 +15,12 @@ import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Subpath
 public import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
-public import TopologyByExample.Spaces.CombSpace
-public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
-public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Spaces.Polish.Bundle07
+public import TopologyByExample.Spaces.Polish.Bundle02
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.ArcJoining
-public import TopologyByExample.Theorems.ArcLikeCharacterization
+public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.Connectedness.Bundle04
 public import TopologyByExample.Theorems.Consolidated.GeneralPart03
 public import TopologyByExample.Theorems.Consolidated.GeneralPart06
 public import TopologyByExample.Theorems.Consolidated.GeneralPart10
@@ -28,8 +28,8 @@ public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuumPart02
 public import TopologyByExample.Theorems.Consolidated.TbeOp4000
 public import TopologyByExample.Theorems.Consolidated.TbeOp4000Part02
 public import TopologyByExample.Theorems.Consolidated.TbeOp4204
-import TopologyByExample.Theorems.MillerLocalSubcontinua
-public import TopologyByExample.Theorems.SierpinskiContinuum
+import TopologyByExample.Theorems.Connectedness.Bundle06
+public import TopologyByExample.Theorems.Connectedness.Bundle03
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HoustonAndNadlerContinua`

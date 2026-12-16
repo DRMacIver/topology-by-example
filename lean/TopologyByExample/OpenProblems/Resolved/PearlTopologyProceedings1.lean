@@ -18,12 +18,12 @@ import Mathlib.Topology.Sets.VietorisTopology
 public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.MarkedWordSpace
+public import TopologyByExample.Spaces.General.Bundle06
+public import TopologyByExample.Spaces.General.Bundle24
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.GameNeutral
-public import TopologyByExample.Theorems.Sapirovskii.Converse
-public import TopologyByExample.Theorems.StonePower
+import TopologyByExample.Theorems.Compactness.Bundle02
+public import TopologyByExample.Theorems.Sapirovskii.Bundle01
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings1`

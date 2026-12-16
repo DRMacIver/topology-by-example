@@ -5,47 +5,9 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.BImpliesC
-public import TopologyByExample.Theorems.Morita.Balogh.Assembly
-public import TopologyByExample.Theorems.Morita.Balogh.Basic
-public import TopologyByExample.Theorems.Morita.Balogh.Cardinals
-public import TopologyByExample.Theorems.Morita.Balogh.Choice
-public import TopologyByExample.Theorems.Morita.Balogh.ChoiceDefs
-public import TopologyByExample.Theorems.Morita.Balogh.Ctrl
-public import TopologyByExample.Theorems.Morita.Balogh.KappaClosure
-public import TopologyByExample.Theorems.Morita.Balogh.Lemma32
-public import TopologyByExample.Theorems.Morita.Balogh.MainLemma
-public import TopologyByExample.Theorems.Morita.Balogh.Models
-public import TopologyByExample.Theorems.Morita.Balogh.MoritaPAbstract
-public import TopologyByExample.Theorems.Morita.Balogh.NbhdBase
-public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
-public import TopologyByExample.Theorems.Morita.Balogh.Orderly
-public import TopologyByExample.Theorems.Morita.Balogh.Prop31
-public import TopologyByExample.Theorems.Morita.Balogh.Setup
-public import TopologyByExample.Theorems.Morita.BingH
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Assembly
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Lemma3
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1Base
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1BaseDefs
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1Facts
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1FactsClaim
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1FactsFour
-public import TopologyByExample.Theorems.Morita.Compact
-public import TopologyByExample.Theorems.Morita.ConjecturesBC
-public import TopologyByExample.Theorems.Morita.Defs
-public import TopologyByExample.Theorems.Morita.Hurewicz
-public import TopologyByExample.Theorems.Morita.HurewiczBasic
-public import TopologyByExample.Theorems.Morita.HurewiczScheme
-public import TopologyByExample.Theorems.Morita.LemmaG
-public import TopologyByExample.Theorems.Morita.MichaelType
-public import TopologyByExample.Theorems.Morita.MoritaP
-public import TopologyByExample.Theorems.Morita.Pairs
-public import TopologyByExample.Theorems.Morita.Paracompact
-public import TopologyByExample.Theorems.Morita.PerfectlyNormal
-public import TopologyByExample.Theorems.Morita.PerfectlyNormalProd
-public import TopologyByExample.Theorems.Morita.Reduction
+public import TopologyByExample.Theorems.Morita.Bundle03
+public import TopologyByExample.Theorems.Morita.Bundle02
+public import TopologyByExample.Theorems.Morita.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Morita`

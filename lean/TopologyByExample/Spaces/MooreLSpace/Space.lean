@@ -6,8 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Topology.Instances.AddCircle.Real
-public import TopologyByExample.Spaces.MooreLSpace.HereditarilyLindelof
-public import TopologyByExample.Spaces.MooreLSpace.Interface
+public import TopologyByExample.Spaces.MooreLSpace.Bundle01
 import TopologyByExample.Axioms.ConsolidatedPart02
 
 /-!

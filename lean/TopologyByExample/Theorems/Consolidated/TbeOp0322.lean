@@ -34,7 +34,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.Separation.Regular
 import Mathlib.Topology.UrysohnsLemma
-import TopologyByExample.Theorems.CompactAbelian.L2ConvolutionBasic
+import TopologyByExample.Theorems.CompactAbelian.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0322`

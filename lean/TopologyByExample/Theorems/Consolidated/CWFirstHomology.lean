@@ -19,11 +19,11 @@ public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.ArcCircleGluing
-public import TopologyByExample.Theorems.CWCompactTheorems
-import TopologyByExample.Theorems.CWComplexOperators
-import TopologyByExample.Theorems.CompactParacompactTransfers
-public import TopologyByExample.Theorems.PathToArc
+public import TopologyByExample.Theorems.AlgebraicTopology.Bundle01
+public import TopologyByExample.Theorems.CWComplexes.Bundle01
+import TopologyByExample.Theorems.CWComplexes.Bundle02
+import TopologyByExample.Theorems.Compactness.Bundle06
+public import TopologyByExample.Theorems.Connectedness.Bundle07
 import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesProperties
 

@@ -24,14 +24,14 @@ import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.Metrizable.CompletelyMetrizable
 import TopologyByExample.Cardinals.ConsolidatedPart01
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
-import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+import TopologyByExample.Spaces.CompactHausdorff.Bundle04
 import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
-public import TopologyByExample.Spaces.SorgenfreyPlane
-public import TopologyByExample.Spaces.TailTopologyGroup
-import TopologyByExample.Theorems.DenseCompleteGDelta
-import TopologyByExample.Theorems.OmegaBounded
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle03
+public import TopologyByExample.Spaces.RealAndMetric.Bundle06
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle02
+import TopologyByExample.Theorems.General.Bundle01
+import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups1`
@@ -2392,8 +2392,12 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp0654
 
 open Set Function Topology Cardinal ArhangelskiiTkachenkoGroups1
 
+local instance (priority := high) : Mul Bool := ⟨Bool.xor⟩
+local instance (priority := high) : One Bool := ⟨false⟩
+local instance (priority := high) : Inv Bool := ⟨id⟩
+
 /-- The Boolean group on two points. -/
-local instance : Group Bool where
+local instance (priority := high) : Group Bool where
   mul := Bool.xor
   one := false
   inv := id
@@ -2401,6 +2405,8 @@ local instance : Group Bool where
   one_mul := Bool.false_xor
   mul_one := Bool.xor_false
   inv_mul_cancel := Bool.xor_self
+  npow := @npowRec Bool ⟨false⟩ ⟨Bool.xor⟩
+  zpow := @zpowRec Bool ⟨false⟩ ⟨Bool.xor⟩ ⟨id⟩ (@npowRec Bool ⟨false⟩ ⟨Bool.xor⟩)
 
 /-- The index set of size `2 ^ 𝔠`. -/
 private abbrev Index := ℝ → Bool
@@ -2435,7 +2441,7 @@ private def group : Subgroup (Input → Bool) where
     rintro f g ⟨S, hS⟩ ⟨T, hT⟩
     let R : Input := ⟨S.val ∪ T.val, S.property.union T.property⟩
     refine ⟨R, fun A B he ↦ ?_⟩
-    exact congrArg₂ (· * ·) (hS.mono (T := R) subset_union_left A B he)
+    exact congrArg₂ Bool.xor (hS.mono (T := R) subset_union_left A B he)
       (hT.mono (T := R) subset_union_right A B he)
   inv_mem' := by
     rintro f ⟨S, hS⟩

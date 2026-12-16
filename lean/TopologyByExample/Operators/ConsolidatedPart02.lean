@@ -26,9 +26,8 @@ import Mathlib.Topology.WithTopology
 public import TopologyByExample.Operators.ConsolidatedPart01
 import TopologyByExample.Operators.Product
 import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.CofiniteNat
-public import TopologyByExample.Spaces.LeftRay
-public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.Compactness

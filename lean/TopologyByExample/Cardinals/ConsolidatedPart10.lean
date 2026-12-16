@@ -21,39 +21,32 @@ import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.ConsolidatedPart10
 public import TopologyByExample.Operators.ConsolidatedPart05
 import all TopologyByExample.Operators.ConsolidatedPart05
-public import TopologyByExample.Spaces.AlexandroffPlank
-public import TopologyByExample.Spaces.BoxRealPower
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
+public import TopologyByExample.Spaces.RealAndMetric.Bundle10
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-import all TopologyByExample.Spaces.CountableCoreExampleTopology
-public import TopologyByExample.Spaces.CountableCoreProfile
-import all TopologyByExample.Spaces.CountableCoreProfile
-public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
-public import TopologyByExample.Spaces.DeletedOrdinalProperties
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.General.Bundle06
+import all TopologyByExample.Spaces.General.Bundle06
+public import TopologyByExample.Spaces.General.Bundle26
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
+public import TopologyByExample.Spaces.DomainTheory.Bundle03
 public import TopologyByExample.Spaces.DomainTheorySpaces
 import all TopologyByExample.Spaces.DomainTheorySpaces
-public import TopologyByExample.Spaces.DuplicateBranchSpace
-public import TopologyByExample.Spaces.FortissimoCardinalities
-public import TopologyByExample.Spaces.FortissimoTwoToC
-public import TopologyByExample.Spaces.KatetovSubspace
-public import TopologyByExample.Spaces.LexicographicHilbertCube
-public import TopologyByExample.Spaces.LexicographicPlaneGroup
-public import TopologyByExample.Spaces.LexicographicSquare
-public import TopologyByExample.Spaces.LongLexicographicProduct
-public import TopologyByExample.Spaces.LongRationalRay
-public import TopologyByExample.Spaces.LongSpaceCardinalities
-public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
-public import TopologyByExample.Spaces.NoetherianMAD
-import all TopologyByExample.Spaces.NoetherianMAD
-public import TopologyByExample.Spaces.OrdinalFan
-public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
-public import TopologyByExample.Spaces.TychonoffPlank
+public import TopologyByExample.Spaces.General.Bundle28
+public import TopologyByExample.Spaces.RealAndMetric.Bundle05
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle01
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle06
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle10
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.RealAndMetric.Bundle02
+public import TopologyByExample.Spaces.DomainTheory.Bundle02
+import all TopologyByExample.Spaces.DomainTheory.Bundle02
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
 import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
-public import TopologyByExample.Theorems.CocountableTopology
-public import TopologyByExample.Theorems.EventualBounds
-public import TopologyByExample.Theorems.FortissimoSpaces
-public import TopologyByExample.Theorems.LinesWithOrigins
+public import TopologyByExample.Theorems.SetTheoretic.Bundle02
+public import TopologyByExample.Theorems.General.Bundle02
 
 /-!
 # `TopologyByExample.Cardinals.ConsolidatedPart10`
@@ -4164,7 +4157,7 @@ open WithOrigins
 /-- The extent counts the origins, with the usual countable minimum. -/
 theorem origins_extent_and_weight (I : Type) :
     extent (LineWithOrigins I) = max ℵ₀ #I ∧ weight (LineWithOrigins I) = max ℵ₀ #I := by
-  let f : I → LineWithOrigins I := origin
+  let f : I → LineWithOrigins I := WithOrigins.origin
   have hc {D : Set (LineWithOrigins I)} (h : D ⊆ range f) : IsClosed D := by
     rw [← image_preimage_eq_of_subset h]
     exact isClosed_origin_image _

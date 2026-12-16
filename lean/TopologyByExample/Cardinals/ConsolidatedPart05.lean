@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Cardinals.ConsolidatedPart03
 public import TopologyByExample.Cardinals.ConsolidatedPart04
-import TopologyByExample.Theorems.OrderTopology
-public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
 
 /-!
 # `TopologyByExample.Cardinals.ConsolidatedPart05`

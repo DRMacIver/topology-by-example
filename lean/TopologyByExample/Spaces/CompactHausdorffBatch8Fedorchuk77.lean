@@ -9,14 +9,14 @@ public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Module
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.SplittingNumber
+public import TopologyByExample.Theorems.General.Bundle04
 
 /-!
 # Fedorchuk (1977) compacta under `𝔰 = ℵ₁ ∧ 2^{ℵ₁} = 𝔠`

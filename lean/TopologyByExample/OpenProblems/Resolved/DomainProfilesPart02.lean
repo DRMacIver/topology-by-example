@@ -6,13 +6,13 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.DomainProfiles
-import TopologyByExample.Spaces.ChenDcpo
-import TopologyByExample.Spaces.DiscreteReals
+import TopologyByExample.Spaces.DomainTheory.Bundle06
+import TopologyByExample.Spaces.RealAndMetric.Bundle04
 import TopologyByExample.Spaces.DomainTheorySpaces
 import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
-import TopologyByExample.Theorems.EngelkingIntegration
-import TopologyByExample.Theorems.ScottProductCore
+import TopologyByExample.Theorems.DomainTheory.Bundle03
+import TopologyByExample.Theorems.General.Bundle07
+import TopologyByExample.Theorems.DomainTheory.Bundle02
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.DomainProfilesPart02`

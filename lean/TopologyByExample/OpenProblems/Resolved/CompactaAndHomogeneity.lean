@@ -7,7 +7,7 @@ module
 
 import Mathlib.SetTheory.Cardinal.Arithmetic
 public import TopologyByExample.OpenProblems.CompactaAndHomogeneity
-public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
+public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CompactaAndHomogeneity`

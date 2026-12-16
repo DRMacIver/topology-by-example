@@ -7,19 +7,18 @@ module
 
 public import TopologyByExample.StudyCertificates.CompactLaws
 import TopologyByExample.Theorems.Consolidated.General
-import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
+import TopologyByExample.Spaces.CompactHausdorff.Bundle11
 import TopologyByExample.OpenProblems.Resolved.FrontierMinedCompactHausdorff
-import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
-import TopologyByExample.Theorems.CompactHausdorffExamples
-import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+import TopologyByExample.Spaces.CompactHausdorff.Bundle07
+import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+import TopologyByExample.Theorems.CompactHausdorff.Bundle06
 import TopologyByExample.Operators.ConsolidatedPart04
-import TopologyByExample.Theorems.LindelofCharacterBound
+import TopologyByExample.Theorems.Compactness.Bundle02
 import all TopologyByExample.OpenProblems.Resolved.MultiCataloguePart11
-import TopologyByExample.Spaces.DoubleArrow
-import TopologyByExample.Theorems.CompactHausdorffTransfers
+import TopologyByExample.Spaces.CompactHausdorff.Bundle01
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.General.Bundle08
 import TopologyByExample.Operators.Sum
 import TopologyByExample.Theorems.Consolidated.Sweep29
 

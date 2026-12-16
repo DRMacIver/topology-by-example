@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.ConsolidatedPart07
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.ConsolidatedPart04
 public import TopologyByExample.Forcing.ConsolidatedPart06
-public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0555`

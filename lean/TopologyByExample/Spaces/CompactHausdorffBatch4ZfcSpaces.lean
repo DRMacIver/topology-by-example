@@ -19,22 +19,20 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.WithTop
 import Mathlib.Topology.Separation.Regular
 import TopologyByExample.Spaces.CantorSet
-public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
-import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle06
+import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
 public import TopologyByExample.Spaces.LongRay
 import TopologyByExample.Theorems.CompactHausdorffClasses
-import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
+import TopologyByExample.Theorems.CompactHausdorff.Bundle02
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
-import TopologyByExample.Theorems.CompactHausdorffTransfers
+import TopologyByExample.Theorems.CompactHausdorff.Bundle03
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.OnePointWithTop
-import TopologyByExample.Theorems.OrderTopology
-public import TopologyByExample.Theorems.ProdLex
+import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
 
 /-!
 # Batch 4 ZFC compact Hausdorff spaces
@@ -1900,8 +1898,14 @@ theorem repMin_injective : Injective repMin := fun q₁ q₂ h ↦ by
   rw [← (repMin_mem_and_repMax_mem q₁).1, ← (repMin_mem_and_repMax_mem q₂).1, h]
 
 /-- Linear order on `Space` pulled back along `repMin`. -/
-instance instLinearOrder : LinearOrder Space :=
+instance (priority := high) instLinearOrder : LinearOrder Space :=
   LinearOrder.lift' repMin repMin_injective
+
+instance (priority := high) instLESpace : LE Space := instLinearOrder.toLE
+instance (priority := high) instLTSpace : LT Space := instLinearOrder.toLT
+instance (priority := high) instPreorderSpace : Preorder Space := instLinearOrder.toPreorder
+instance (priority := high) instPartialOrderSpace : PartialOrder Space :=
+  instLinearOrder.toPartialOrder
 
 /-- `proj` is monotone. -/
 theorem monotone_proj : Monotone proj := fun f g hfg ↦ by

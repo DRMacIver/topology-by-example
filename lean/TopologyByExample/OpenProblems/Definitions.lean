@@ -5,22 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BetaNatRemainder
-public import TopologyByExample.Theorems.SoberAndWellFiltered
-public import TopologyByExample.Theorems.SeparationAndHomogeneity
-public import TopologyByExample.Theorems.CardinalInvariantDefinitions
-public import TopologyByExample.Theorems.SmallDiagonal
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle01
+public import TopologyByExample.Theorems.DomainTheory.Bundle02
+public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.General.Bundle04
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.CpDefinitions
-public import TopologyByExample.Theorems.GeneralTopologyDefinitions
+public import TopologyByExample.Theorems.General.Bundle10
+public import TopologyByExample.Theorems.General.Bundle02
 public import Mathlib.Analysis.SpecialFunctions.Bernstein
 public import Mathlib.MeasureTheory.Covering.Besicovitch
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.CategoryTheory.Category.Init
 public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Theorems.SelectionCovers
+public import TopologyByExample.Theorems.Compactness.Bundle03
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.ContinuousMap.Algebra
 

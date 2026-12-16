@@ -14,16 +14,16 @@ public import TopologyByExample.Axioms.ConsolidatedPart03
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
-public import TopologyByExample.Spaces.ConcentricCircles
-public import TopologyByExample.Spaces.CountableScottLattice.Closed
-public import TopologyByExample.Spaces.UncountableJohnstone
+public import TopologyByExample.Spaces.General.Bundle01
+public import TopologyByExample.Spaces.CountableScottLattice.Bundle01
+public import TopologyByExample.Spaces.DomainTheory.Bundle02
 public import TopologyByExample.Theorems.Consolidated.CoSober
 import TopologyByExample.Theorems.Consolidated.GeneralPart03
 public import TopologyByExample.Theorems.Consolidated.GeneralPart04
 public import TopologyByExample.Theorems.Consolidated.GeneralPart05
 import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.MrowkaBoundingNonEmbedding
-import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.General.Bundle10
+import TopologyByExample.Theorems.General.Bundle02
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SpmAndArxivSurveys`

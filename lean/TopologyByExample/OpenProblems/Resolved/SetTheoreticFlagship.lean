@@ -12,21 +12,21 @@ public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0381
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
-public import TopologyByExample.Spaces.BaloghSpaces
-public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
-public import TopologyByExample.Spaces.CompactSuslinInterval
+public import TopologyByExample.Spaces.SetTheoretic.Bundle05
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
 public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Theorems.Consolidated.GeneralPart04
 import TopologyByExample.Theorems.Consolidated.GeneralPart09
 public import TopologyByExample.Theorems.Consolidated.Morita
 public import TopologyByExample.Theorems.Consolidated.TbeOp0555
-public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
-public import TopologyByExample.Theorems.DowkerAlephTwo.Space
-import TopologyByExample.Theorems.EventualBounds
-public import TopologyByExample.Theorems.KappaDowker
+public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.DowkerAlephTwo.Bundle01
+import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.Separation.Bundle01
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.SmallDiagonalReflection
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Theorems.General.Bundle24
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoreticFlagship`

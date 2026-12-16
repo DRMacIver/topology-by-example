@@ -20,12 +20,12 @@ public import TopologyByExample.Cardinals.Inequalities
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.ConsolidatedPart02
-public import TopologyByExample.Spaces.FinitePresentation22851dff
-public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
-public import TopologyByExample.Spaces.Pseudocircle
-public import TopologyByExample.Theorems.CardinalInvariantDefinitions
-public import TopologyByExample.Theorems.Sapirovskii.Basic
-public import TopologyByExample.Theorems.SmallCardinalities
+public import TopologyByExample.Spaces.CWComplexes.Bundle06
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle04
+public import TopologyByExample.Spaces.General.Bundle17
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.Sapirovskii.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle07
 
 /-!
 # `TopologyByExample.Cardinals.ConsolidatedPart01`
@@ -4130,7 +4130,8 @@ theorem density_eq {κ : Cardinal.{u}} (hκ : (ℵ₀ : Cardinal.{u}) ≤ κ) :
     intro i _
     have hopen : IsOpen ({f : SigmaZero κ | f.val i = true}) :=
       (IsOpen.preimage (continuous_apply i : Continuous fun f : CantorCube κ ↦ f i)
-        (isOpen_discrete ({true} : Set Bool))).preimage continuous_subtypeVal
+        (isOpen_discrete ({true} : Set Bool))).preimage
+          (continuous_subtypeVal : Continuous (Subtype.val : SigmaZero κ → CantorCube κ))
     classical
     let f₀ : SigmaZero κ := ⟨fun j ↦ decide (j = i), by
       have : {j : κ.out | decide (j = i) = true} = {i} := by ext j; simp

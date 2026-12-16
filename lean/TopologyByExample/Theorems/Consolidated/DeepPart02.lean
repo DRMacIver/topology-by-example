@@ -29,17 +29,15 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Operators.ConsolidatedPart01
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.ContinuumCubeProducts
-public import TopologyByExample.Spaces.DeletedOrdinalFunctions
-public import TopologyByExample.Spaces.DeletedOrdinalProperties
-public import TopologyByExample.Spaces.DeletedOrdinalSquare
+public import TopologyByExample.Spaces.General.Bundle06
+public import TopologyByExample.Spaces.General.Bundle19
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
 public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
-public import TopologyByExample.Spaces.PseudoArc
+public import TopologyByExample.Spaces.Polish.Bundle07
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.DoubleJonesProperties
-public import TopologyByExample.Theorems.SeqCompactProduct
+public import TopologyByExample.Theorems.General.Bundle07
+public import TopologyByExample.Theorems.Compactness.Bundle03
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.DeepPart02`
