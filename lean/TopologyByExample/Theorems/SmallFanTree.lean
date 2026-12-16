@@ -92,11 +92,11 @@ omit [FanTests.System A] [Infinite A] in
 private theorem bound : #A ≤ 𝔠 := (Scale.lower (A := A)).trans Scale.upper
 
 omit [FanTests.System A] [Infinite A] in
-private theorem below : BelowMeasurable A :=
+theorem below : BelowMeasurable A :=
   BelowMeasurable.two_continuum (bound.trans (cantor _).le)
 
 omit [Infinite A] [Scale A] in
-private theorem tendsto_evalAt : Tendsto evalAt (U₀ : Filter A) (𝓝 origin) := by
+theorem tendsto_evalAt : Tendsto evalAt (U₀ : Filter A) (𝓝 origin) := by
   apply tendsto_pi_nhds.mpr
   intro D
   apply tendsto_nhds_of_eventually_eq
@@ -107,7 +107,7 @@ private theorem tendsto_evalAt : Tendsto evalAt (U₀ : Filter A) (𝓝 origin) 
     have hi' : i ∉ D := hi
     simp [evalAt, origin, hi', Ultrafilter.compl_mem_iff_notMem.mp h]
 
-/-- Retain only (treeFrame A) supported by the small cube. -/
+/-- Retain only tests supported by the small cube. -/
 def keep (t : (TestOf A)) : Prop :=
   t.x ∈ SmallBridgeCube.core U₀ ∧ (∀ n, (t.u n).val ∈ SmallBridgeCube.core U₀) ∧
     (t.token = ∅ ∨ ∃ s, t.token = encode s)

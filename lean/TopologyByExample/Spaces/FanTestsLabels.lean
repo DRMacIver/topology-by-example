@@ -29,7 +29,7 @@ namespace TopologyByExample.FanTests.Tree
 variable {J : Type} [System J]
 
 omit [System J] in
-private theorem detect {x y : (Set J → Bool)} (hx : Defect x) (hxy : x ≠ y) :
+theorem detect {x y : (Set J → Bool)} (hx : Defect x) (hxy : x ≠ y) :
     ∃ f : (Set J → Bool) → Bool, Continuous f ∧ f x = true ∧ f y = false ∧
       ∀ z, ¬Defect z → f z = false := by
   obtain ⟨A, ha⟩ := hx

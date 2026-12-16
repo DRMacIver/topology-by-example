@@ -1,5 +1,7 @@
 # Fully normal spaces on the 68 main properties
 
+See the [December checkpoint](checkpoint.md) for the latest counts, query engine results and work in progress.
+
 The [restricted search](../quadruples/resolutions/search.cnf) gives 11,972
 fully normal assignments. The [metric batch](../metric/README.md) ruled out
 1,256 of these, including nonmetrizable cases of the dispersion theorem.

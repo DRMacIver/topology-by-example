@@ -27,25 +27,30 @@ open TopologyByExample.UniformUltrafilterOmegaOne
 
 namespace TopologyByExample.FanBridgeTree
 
+variable {ι : Type} [FanTests.System ι]
+
+local notation "Model" => MetricTree ι
+local notation "Trial" => TrialOf ι
+
 instance : Nontrivial FanBridgeTree := by
   obtain ⟨i, -⟩ := ultra.nonempty_of_mem univ_mem
   exact ⟨apex i, child (apex i) ⟨shift i centre, shift_bad _ _⟩, by simp⟩
 
 /-- An attached fan including its attachment point. -/
-def fan (w : FanBridgeTree) (s : Test) (j : Option ℕ) (z : Z) : FanBridgeTree := by
+def fan (w : Model) (s : Trial) (j : Option ℕ) (z : Z) : Model := by
   classical
   exact if h : z = q then target w s j else port w s j ⟨z, h⟩
 
 /-- The upper mark of each fan is its target vertex. -/
-@[simp] theorem fan_q (w : FanBridgeTree) (s : Test) (j : Option ℕ) :
+@[simp] theorem fan_q (w : Model) (s : Trial) (j : Option ℕ) :
     fan w s j q = target w s j := dite_eq_left rfl
 
 /-- The foot lies in the corresponding block. -/
-@[simp] theorem fan_p (w : FanBridgeTree) (s : Test) (j : Option ℕ) :
+@[simp] theorem fan_p (w : Model) (s : Trial) (j : Option ℕ) :
     fan w s j p = port w s j foot := dite_eq_right p_ne_q
 
 /-- Each full fan maps continuously into the tree. -/
-theorem continuous_fan (w : FanBridgeTree) (s : Test) (j : Option ℕ) :
+theorem continuous_fan (w : Model) (s : Trial) (j : Option ℕ) :
     Continuous (fan w s j) := by
   apply continuous_def.mpr
   intro U hU
@@ -75,7 +80,7 @@ theorem continuous_fan (w : FanBridgeTree) (s : Test) (j : Option ℕ) :
   exact ht
 
 /-- The feet over the finite indices converge to the foot over the limit. -/
-theorem tendsto_foot (w : FanBridgeTree) (s : Test) :
+theorem tendsto_foot (w : Model) (s : Trial) :
     Tendsto (fun n : ℕ ↦ port w s (some n) foot) atTop (𝓝 (port w s none foot)) := by
   apply _root_.tendsto_nhds.mpr
   intro U ho hx
@@ -84,7 +89,7 @@ theorem tendsto_foot (w : FanBridgeTree) (s : Test) :
   exact hr'.mono fun _ hn ↦ hsub (hn foot (mem_ball_self hr))
 
 /-- The tested targets inherit convergence for binary labels. -/
-private theorem tendsto_label {S : Set FanBridgeTree} (w : FanBridgeTree) (s : Test)
+theorem tendsto_label {S : Set Model} (w : Model) (s : Trial)
     (hport : ∀ j t, port w s j t ∈ S) (ht : ∀ j, target w s j ∈ S)
     {f : S → Bool} (hf : Continuous f) :
     Tendsto (fun n : ℕ ↦ f ⟨target w s (some n), ht _⟩) atTop
@@ -108,13 +113,18 @@ private theorem tendsto_label {S : Set FanBridgeTree} (w : FanBridgeTree) (s : T
   simp only [he]
   exact hf.seqContinuous ht'
 
-private theorem at_centre (w : FanBridgeTree) : point w centre = w := by
-  simp [point, not_bad_centre, mark_ne_centre]
+theorem at_origin (w : Model) : point w FanTests.origin = w := by
+  simp [point, FanTests.origin_good, FanTests.evalAt_ne]
 
-private theorem at_mark (w : FanBridgeTree) (i : I) : point w (mark i) = apex i := by
-  have h : ∃ j, mark j = mark i := ⟨i, rfl⟩
-  simp only [point, dite_eq_right (not_bad_mark i), dite_eq_left h]
-  exact congrArg apex (mark_injective h.choose_spec)
+theorem at_evalAt (w : Model) (i : ι) : point w (FanTests.evalAt i) = apex i := by
+  have h : ∃ j, FanTests.evalAt j = FanTests.evalAt i := ⟨i, rfl⟩
+  simp only [point, dite_eq_right (FanTests.evalAt_good i), dite_eq_left h]
+  exact congrArg apex (FanTests.evalAt_inj h.choose_spec)
+
+private theorem at_centre (w : FanBridgeTree) : point w centre = w := at_origin w
+
+private theorem at_mark (w : FanBridgeTree) (i : I) : point w (mark i) = apex i :=
+  at_evalAt w i
 
 /-- A set closed under children and ports that contains almost all apexes is connected. -/
 theorem connected_descendants {S : Set FanBridgeTree}
@@ -128,7 +138,7 @@ theorem connected_descendants {S : Set FanBridgeTree}
     have hT : {x | Bad x} ⊆ T := by
       intro x hx
       refine ⟨Or.inr (Or.inr hx), ?_⟩
-      rw [point, dite_eq_left (show Bad x from hx)]
+      rw [point, dite_eq_left (show FanTests.Defect x from hx)]
       exact hs _ w.property _
     let r (x : T) : S := ⟨point w.val x.val, x.property.2⟩
     let f := V.boolIndicator ∘ r
@@ -172,7 +182,7 @@ instance : ConnectedSpace FanBridgeTree where
   toNonempty := inferInstance
 
 /-- The apex at the root of the branch containing a vertex. -/
-def root : FanBridgeTree → I
+def root : Model → ι
   | apex i => i
   | child w _ => root w
   | port w _ _ _ => root w
@@ -187,7 +197,7 @@ theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet FanBridgeTre
   have hs : IsPreconnected S :=
     connected_descendants (fun _ h _ ↦ h) (fun _ h _ _ _ ↦ h) hJ
   have hsub : S ⊆ Dᶜ := fun _ hx h ↦ hx (mem_image_of_mem _ h)
-  have hinj : Function.Injective apex := fun _ _ he ↦ by cases he; rfl
+  have hinj : Function.Injective (apex (ι := I)) := fun _ _ he ↦ by cases he; rfl
   exact notMem_ultra_of_countable (Set.Subsingleton.countable
     (show J.Subsingleton from fun _ hi _ hj ↦ hinj (hd S hsub hs hi hj))) hJ
 

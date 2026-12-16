@@ -2397,6 +2397,8 @@ public import TopologyByExample.Theorems.MediumCluster7MainClosures
 public import TopologyByExample.Theorems.MediumCluster8MainClosures
 public import TopologyByExample.Theorems.MediumCluster9MainClosures
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MetricBouquet
+public import TopologyByExample.Theorems.MetricBridge
 public import TopologyByExample.Theorems.MetricCrookedChains
 public import TopologyByExample.Theorems.MetricIsolatedActions
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact

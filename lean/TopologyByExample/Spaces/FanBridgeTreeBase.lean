@@ -27,21 +27,26 @@ open TopologyByExample.BiconnectedBridge
 
 namespace TopologyByExample.FanBridgeTree
 
-private inductive Reach (r : ℝ) (U : Set FanBridgeTree) : FanBridgeTree → Prop
+variable {ι : Type} [FanTests.System ι]
+
+local notation "Model" => MetricTree ι
+local notation "Trial" => TrialOf ι
+
+private inductive Reach (r : ℝ) (U : Set Model) : Model → Prop
   | start {x} (h : x ∈ U) : Reach r U x
   | step {w s j t} (h : Reach r U (target w s j)) (ht : dist t.val q < r) :
       Reach r U (port w s j t)
 
-private def expand (r : ℝ) (U : Set FanBridgeTree) := {x | Reach r U x}
+private def expand (r : ℝ) (U : Set Model) := {x | Reach r U x}
 
-private theorem expand_subset {U V : Set FanBridgeTree} {r t : ℝ} (h : U ⊆ V) (hr : r ≤ t)
+private theorem expand_subset {U V : Set Model} {r t : ℝ} (h : U ⊆ V) (hr : r ≤ t)
     (hv : Thick t V) : expand r U ⊆ V := by
   intro x hx
   induction hx with
   | start ha => exact h ha
   | step _ ht ih => exact hv _ _ _ ih _ (ht.trans_le hr)
 
-private theorem open_expand {U : Set FanBridgeTree} {r : ℝ} (hr : 0 < r)
+private theorem open_expand {U : Set Model} {r : ℝ} (hr : 0 < r)
     (hr' : r < dist p q) (hu : BlockOpen U) : IsOpen (expand r U) := by
   apply Good.isOpen
   refine ⟨⟨?_, ?_⟩, r, hr, fun _ _ _ h _ ht ↦ Reach.step h ht⟩
@@ -63,11 +68,11 @@ private theorem open_expand {U : Set FanBridgeTree} {r : ℝ} (hr : 0 < r)
       exact ⟨e, he, ht.mono fun _ hn t h ↦ Reach.start (hn t h)⟩
     | step _ ht => exact (hr'.asymm ht).elim
 
-private def block (w : FanBridgeTree) (s : Test) (B : Option ℕ → Set Tip) :
-    Set FanBridgeTree :=
+private def block (w : Model) (s : Trial) (B : Option ℕ → Set Tip) :
+    Set Model :=
   {x | ∃ j t, t ∈ B j ∧ x = port w s j t}
 
-private theorem block_open {w : FanBridgeTree} {s : Test} {B : Option ℕ → Set Tip}
+private theorem block_open {w : Model} {s : Trial} {B : Option ℕ → Set Tip}
     (ho : ∀ j, IsOpen (B j))
     (ht : foot ∈ B none → ∃ e > 0, ∀ᶠ n in atTop, ball foot e ⊆ B (some n)) :
     BlockOpen (block w s B) := by
@@ -96,7 +101,7 @@ private theorem block_open {w : FanBridgeTree} {s : Test} {B : Option ℕ → Se
     obtain ⟨e, he, hn⟩ := ht hm
     exact ⟨e, he, hn.mono fun n hn z hz ↦ ⟨some n, z, hn hz, rfl⟩⟩
 
-private def seed (B : Option ℕ → Set Tip) (x : FanBridgeTree) : Set FanBridgeTree :=
+private def seed (B : Option ℕ → Set Tip) (x : Model) : Set Model :=
   match x with
   | port w s _ _ => block w s B
   | _ => {x}
@@ -104,12 +109,12 @@ private def seed (B : Option ℕ → Set Tip) (x : FanBridgeTree) : Set FanBridg
 private theorem seed_open {B : Option ℕ → Set Tip}
     (ho : ∀ j, IsOpen (B j))
     (ht : foot ∈ B none → ∃ e > 0, ∀ᶠ n in atTop, ball foot e ⊆ B (some n))
-    (x : FanBridgeTree) : BlockOpen (seed B x) := by
+    (x : Model) : BlockOpen (seed B x) := by
   cases x with
   | port w s j t => exact block_open ho ht
   | apex | child => simp [seed, BlockOpen, preimage]
 
-private theorem seed_eq_of_mem {x y : FanBridgeTree} {B : Option ℕ → Set Tip}
+private theorem seed_eq_of_mem {x y : Model} {B : Option ℕ → Set Tip}
     (h : y ∈ seed B x) : seed B x = seed B y := by
   cases x with
   | port w s j t =>
@@ -119,7 +124,7 @@ private theorem seed_eq_of_mem {x y : FanBridgeTree} {B : Option ℕ → Set Tip
 
 private theorem seed_far {B : Option ℕ → Set Tip} {r : ℝ}
     (h : ∀ j (t : Tip), t ∈ B j → r < dist t.val q)
-    {x w : FanBridgeTree} {s : Test} {j : Option ℕ} {t : Tip}
+    {x w : Model} {s : Trial} {j : Option ℕ} {t : Tip}
     (hm : port w s j t ∈ seed B x) : r < dist t.val q := by
   cases x with
   | port w s j t =>
@@ -130,7 +135,7 @@ private theorem seed_far {B : Option ℕ → Set Tip} {r : ℝ}
 
 private theorem backtrack {B : Option ℕ → Set Tip} {r : ℝ}
     (h : ∀ j (t : Tip), t ∈ B j → r < dist t.val q)
-    {x w : FanBridgeTree} {s : Test} {j : Option ℕ} {t : Tip}
+    {x w : Model} {s : Trial} {j : Option ℕ} {t : Tip}
     (ht : dist t.val q < r) (hm : Reach r (seed B x) (port w s j t)) :
     Reach r (seed B x) (target w s j) := by
   cases hm with
@@ -139,18 +144,18 @@ private theorem backtrack {B : Option ℕ → Set Tip} {r : ℝ}
 
 private theorem contact {B : Option ℕ → Set Tip} {r : ℝ}
     (h : ∀ j (t : Tip), t ∈ B j → r < dist t.val q)
-    {x y : FanBridgeTree} {V : Set FanBridgeTree} (hy : Reach r V y)
+    {x y : Model} {V : Set Model} (hy : Reach r V y)
     (hx : Reach r (seed B x) y) : (expand r (seed B x) ∩ V).Nonempty := by
   induction hy with
   | start hv => exact ⟨_, hx, hv⟩
   | step _ ht ih => exact ih (backtrack h ht hx)
 
-private def layer (r : ℝ) (B : Option ℕ → Set Tip) : Set (Set FanBridgeTree) :=
+private def layer (r : ℝ) (B : Option ℕ → Set Tip) : Set (Set Model) :=
   range (fun x ↦ expand r (seed B x))
 
 private theorem unique_at {B : Option ℕ → Set Tip} {r : ℝ}
     (h : ∀ j (t : Tip), t ∈ B j → r < dist t.val q)
-    (z : FanBridgeTree) : {A : layer r B | z ∈ A.val}.Subsingleton := by
+    (z : Model) : {A : layer (ι := ι) r B | z ∈ A.val}.Subsingleton := by
   rintro ⟨_, i, rfl⟩ hi ⟨_, j, rfl⟩ hj
   obtain ⟨y, hy, hy'⟩ := contact h (show Reach r (seed B j) z from hj)
     (show Reach r (seed B i) z from hi)
@@ -166,17 +171,17 @@ private def far (r : ℝ) : Set Tip := {t | r < dist t.val q}
 private theorem open_far (r : ℝ) : IsOpen (far r) :=
   isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const)
 
-private def window (r : ℝ) (x : FanBridgeTree) : Set FanBridgeTree :=
+private def window (r : ℝ) (x : Model) : Set Model :=
   match x with
   | port w s j _ => block w s fun k ↦ {z | k = j ∨ z ∈ far r}
   | _ => {x}
 
-private theorem window_self (r : ℝ) (x : FanBridgeTree) : x ∈ window r x := by
+private theorem window_self (r : ℝ) (x : Model) : x ∈ window r x := by
   cases x with
   | port w s j t => exact ⟨j, t, Or.inl rfl, rfl⟩
   | apex | child => rfl
 
-private theorem window_open {r : ℝ} (hr : r < dist p q) (x : FanBridgeTree) :
+private theorem window_open {r : ℝ} (hr : r < dist p q) (x : Model) :
     BlockOpen (window r x) := by
   cases x with
   | apex | child => simp [window, BlockOpen, preimage]
@@ -190,7 +195,7 @@ private theorem window_open {r : ℝ} (hr : r < dist p q) (x : FanBridgeTree) :
       obtain ⟨e, he, hsub⟩ := Metric.isOpen_iff.mp (open_far r) foot hr
       exact ⟨e, he, Eventually.of_forall fun _ _ ht ↦ Or.inr (hsub ht)⟩
 
-private def origin : FanBridgeTree → FanBridgeTree
+private def origin : Model → Model
   | port w s j _ => target w s j
   | x => x
 
@@ -199,8 +204,8 @@ attachment point of its row. For the limit foot, the window extends across the o
 rows far enough from their attachment points to exclude further expansions. -/
 private theorem window_contact {B : Option ℕ → Set Tip} {r : ℝ}
     (h : ∀ j (t : Tip), t ∈ B j → r < dist t.val q)
-    {x z : FanBridgeTree} (hz : z ∈ expand r (window r x))
-    {A : layer r B} (ha : z ∈ A.val) :
+    {x z : Model} (hz : z ∈ expand r (window r x))
+    {A : layer (ι := ι) r B} (ha : z ∈ A.val) :
     A.val = expand r (seed B x) ∨ origin x ∈ A.val := by
   obtain ⟨_, i, rfl⟩ := A
   obtain ⟨y, hy, hy'⟩ := contact h hz (show Reach r (seed B i) z from ha)
@@ -220,11 +225,11 @@ private theorem window_contact {B : Option ℕ → Set Tip} {r : ℝ}
 private theorem layer_locallyFinite {B : Option ℕ → Set Tip} {r : ℝ}
     (hr : 0 < r) (hr' : r < dist p q)
     (h : ∀ j (t : Tip), t ∈ B j → r < dist t.val q) :
-    LocallyFinite (fun A : layer r B ↦ A.val) := by
+    LocallyFinite (fun A : layer (ι := ι) r B ↦ A.val) := by
   intro x
   refine ⟨expand r (window r x), (open_expand hr hr' (window_open hr' x)).mem_nhds
     (Reach.start (window_self r x)), ?_⟩
-  let F := {A : layer r B | A.val = expand r (seed B x)}
+  let F := {A : layer (ι := ι) r B | A.val = expand r (seed B x)}
   have hf : F.Subsingleton := fun _ hi _ hj ↦ Subtype.ext (hi.trans hj.symm)
   apply (hf.finite.union (unique_at h (origin x)).finite).subset
   rintro A ⟨z, hz, hz'⟩
@@ -243,7 +248,7 @@ private def strip (a : Shape) (V : Set Tip) (r : ℝ) (j : Option ℕ) : Set Tip
   (V ∩ far r) ∩ zone a j
 
 private theorem strip_open {V : Set Tip} (hv : IsOpen V)
-    (r : ℝ) (a : Shape) (x : FanBridgeTree) : BlockOpen (seed (strip a V r) x) := by
+    (r : ℝ) (a : Shape) (x : Model) : BlockOpen (seed (strip a V r) x) := by
   apply seed_open
   · intro j
     apply (hv.inter (open_far _)).inter
@@ -260,7 +265,7 @@ private theorem strip_open {V : Set Tip} (hv : IsOpen V)
       exact fun t ht ↦ ⟨hs ht, by simp [zone, hn]⟩
 
 private theorem choose_strip {b : ℕ → Set Tip} (hb : IsTopologicalBasis (range b))
-    {U : Set FanBridgeTree} (hu : BlockOpen U) {w : FanBridgeTree} {s : Test}
+    {U : Set Model} (hu : BlockOpen U) {w : Model} {s : Trial}
     {j : Option ℕ} {t : Tip} (hx : port w s j t ∈ U) {r : ℝ} (hr : r < dist t.val q) :
     ∃ (a : Shape) (m : ℕ), t ∈ strip a (b m) r j ∧ block w s (strip a (b m) r) ⊆ U := by
   by_cases exceptional : j = none ∧ t = foot
@@ -308,7 +313,7 @@ private def startSet (b : ℕ → Set Tip) (k : Params) :=
   strip k.2.1 (b k.2.2) (radius k.1)
 
 private theorem exists_seed {b : ℕ → Set Tip} (hb : IsTopologicalBasis (range b))
-    {U : Set FanBridgeTree} (hu : Good U) {x : FanBridgeTree} (hx : x ∈ U) :
+    {U : Set Model} (hu : Good U) {x : Model} (hx : x ∈ U) :
     ∃ k : Params, x ∈ expand (radius k.1) (seed (startSet b k) x) ∧
       expand (radius k.1) (seed (startSet b k) x) ⊆ U := by
   obtain ⟨e, he, hth⟩ := hu.2
@@ -325,10 +330,10 @@ private theorem exists_seed {b : ℕ → Set Tip} (hb : IsTopologicalBasis (rang
 
 /-- The uniformly expanded copies of a countable list of block shapes give a
 σ-locally finite base. -/
-theorem sigmaLocallyFiniteBase : SigmaLocallyFiniteBase FanBridgeTree := by
+theorem sigmaBase : SigmaLocallyFiniteBase Model := by
   obtain ⟨b, hb⟩ := exists_seq_basis Tip
   obtain ⟨f, hf⟩ := exists_surjective_nat Params
-  let L (n : ℕ) := layer (radius (f n).1) (startSet b (f n))
+  let L (n : ℕ) := layer (ι := ι) (radius (f n).1) (startSet b (f n))
   refine ⟨⟨L, isTopologicalBasis_of_isOpen_of_nhds ?_ ?_, ?_⟩⟩
   · intro A ha
     obtain ⟨n, x, rfl⟩ := mem_iUnion.mp ha
@@ -343,12 +348,12 @@ theorem sigmaLocallyFiniteBase : SigmaLocallyFiniteBase FanBridgeTree := by
     exact layer_locallyFinite (radius_pos _) (radius_lt _) fun _ _ hm ↦ hm.1.2
 
 
-private inductive ClosedReach (r : ℝ) (U : Set FanBridgeTree) : FanBridgeTree → Prop
+private inductive ClosedReach (r : ℝ) (U : Set Model) : Model → Prop
   | start {x} (h : x ∈ U) : ClosedReach r U x
   | step {w s j t} (h : ClosedReach r U (target w s j)) (ht : dist t.val q ≤ r) :
       ClosedReach r U (port w s j t)
 
-private theorem closed_expand {U : Set FanBridgeTree} {r : ℝ} (hr : 0 < r)
+private theorem closed_expand {U : Set Model} {r : ℝ} (hr : 0 < r)
     (hr' : r < dist p q) (hu : BlockOpen Uᶜ)
     (hfar : ∀ w s j t, port w s j t ∈ U → r < dist t.val q) :
     IsClosed {x | ClosedReach r U x} := by
@@ -386,11 +391,11 @@ private theorem closed_expand {U : Set FanBridgeTree} {r : ℝ} (hr : 0 < r)
     | start a => exact ht.asymm (hfar _ _ _ _ a)
     | step a _ => exact h a
 
-private theorem closed_block {w : FanBridgeTree} {s : Test} {B : Option ℕ → Set Tip}
+private theorem closed_block {w : Model} {s : Trial} {B : Option ℕ → Set Tip}
     (ho : ∀ j, IsClosed (B j))
     (ht : foot ∉ B none → ∀ᶠ n in atTop, B (some n) = ∅) :
     BlockOpen (block w s B)ᶜ := by
-  have eq (u : FanBridgeTree) (a : Test) (j : Option ℕ) (z : Tip) :
+  have eq (u : Model) (a : Trial) (j : Option ℕ) (z : Tip) :
       port u a j z ∈ block w s B ↔ u = w ∧ a = s ∧ z ∈ B j := by
     constructor
     · rintro ⟨k,t,h,e⟩
@@ -414,12 +419,12 @@ private theorem closed_block {w : FanBridgeTree} {s : Test} {B : Option ℕ → 
     · exact Eventually.of_forall fun _ _ _ hh ↦
         e ⟨((eq _ _ _ _).mp hh).1, ((eq _ _ _ _).mp hh).2.1⟩
 
-private def Fits (x : FanBridgeTree) (U : Set FanBridgeTree) : Prop :=
-  ∃ V W : Set FanBridgeTree, x ∈ V ∧ BlockOpen V ∧ BlockOpen Wᶜ ∧ V ⊆ W ∧ W ⊆ U ∧
+private def Fits (x : Model) (U : Set Model) : Prop :=
+  ∃ V W : Set Model, x ∈ V ∧ BlockOpen V ∧ BlockOpen Wᶜ ∧ V ⊆ W ∧ W ⊆ U ∧
     ∃ d > 0, ∀ w s j t, port w s j t ∈ W → d < dist t.val q
 
-private theorem fits_rows {w : FanBridgeTree} {s : Test} {j : Option ℕ} {t : Tip}
-    {U : Set FanBridgeTree} (J : Set (Option ℕ)) (hj : j ∈ J)
+private theorem fits_rows {w : Model} {s : Trial} {j : Option ℕ} {t : Tip}
+    {U : Set Model} (J : Set (Option ℕ)) (hj : j ∈ J)
     (ht : none ∈ J → t = foot → ∀ᶠ n in atTop, some n ∈ J)
     (hf : (none ∉ J ∨ t ≠ foot) → ∀ᶠ n in atTop, some n ∉ J)
     {V : Set Tip} (hv : IsOpen V) (hm : t ∈ V)
@@ -467,7 +472,7 @@ private theorem fits_rows {w : FanBridgeTree} {s : Test} {j : Option ℕ} {t : T
     simp only [S,mem_ite_empty_right] at hz
     exact (hs hz.2).2.1
 
-private theorem small_closed {x : FanBridgeTree} {U : Set FanBridgeTree} (hx : x ∈ U)
+private theorem small_closed {x : Model} {U : Set Model} (hx : x ∈ U)
     (hu : Good U) : Fits x U := by
   cases x with
   | apex i | child w z =>
@@ -493,7 +498,7 @@ private theorem small_closed {x : FanBridgeTree} {U : Set FanBridgeTree} (hx : x
         filter_upwards [eventually_gt_atTop n] with m hm
         simp [hm.ne']
 
-instance : RegularSpace FanBridgeTree := by
+instance : RegularSpace Model := by
   apply RegularSpace.of_exists_mem_nhds_isClosed_subset
   intro x S hs
   obtain ⟨O,hO,ho,hx⟩ := mem_nhds_iff.mp hs
@@ -519,7 +524,7 @@ instance : RegularSpace FanBridgeTree := by
     | start a => exact hwu a
     | step _ ht ih => exact hth _ _ _ ih _ (ht.trans_lt hbr)
 
-instance : T1Space FanBridgeTree where
+instance : T1Space Model where
   t1 x := by
     apply isOpen_compl_iff.mp
     apply Good.isOpen
@@ -552,5 +557,8 @@ instance : T1Space FanBridgeTree where
       · intro u a k _ z hz hh
         cases mem_singleton_iff.mp hh
         exact lt_irrefl _ hz
+
+/-- The original tree on the uniform index set. -/
+theorem sigmaLocallyFiniteBase : SigmaLocallyFiniteBase FanBridgeTree := sigmaBase
 
 end TopologyByExample.FanBridgeTree
