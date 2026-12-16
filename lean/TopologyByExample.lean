@@ -400,6 +400,7 @@ public import TopologyByExample.Forcing.Semantics
 public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Forcing.Syntax
 public import TopologyByExample.Forcing.Theorem
+public import TopologyByExample.Operators.BernsteinBouquet
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement

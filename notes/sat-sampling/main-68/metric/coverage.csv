@@ -33,11 +33,11 @@ row,witness,exclusion
 31,,locally-connected-dispersion-no-isolated-implies-separable
 32,"wedge(erdos-fan(product(discrete-supercontinuum, rationals)), bernstein-connected-set)",
 33,,
-34,,
+34,bernstein-bouquet(discrete-supercontinuum),
 35,,locally-connected-dispersion-no-isolated-implies-separable
 36,"wedge(double-power-set-erdos-star, van-mill-boolean-group)",
 37,"wedge(wedge(double-power-set-erdos-star, oscillatory-punctiform-graph), knaster-kuratowski-fan)",
-38,,
+38,"wedge(bernstein-bouquet(discrete-supercontinuum), van-mill-boolean-group)",
 39,,locally-connected-dispersion-no-isolated-implies-separable
 40,"sum(rsw-space, l1-supercontinuum)",
 41,"product(discrete-supercontinuum, erdos-star)",
@@ -96,11 +96,11 @@ row,witness,exclusion
 94,,locally-connected-dispersion-no-isolated-implies-separable
 95,"wedge(erdos-fan(product(rationals, discrete-power-set-reals)), bernstein-connected-set)",
 96,,
-97,,
+97,bernstein-bouquet(discrete-power-set-reals),
 98,,locally-connected-dispersion-no-isolated-implies-separable
 99,"wedge(power-set-erdos-star, van-mill-boolean-group)",
 100,"wedge(wedge(power-set-erdos-star, oscillatory-punctiform-graph), knaster-kuratowski-fan)",
-101,,
+101,"wedge(bernstein-bouquet(discrete-power-set-reals), van-mill-boolean-group)",
 102,,locally-connected-dispersion-no-isolated-implies-separable
 103,"sum(plane, power-set-erdos-star)",
 104,"sum(power-set-erdos-star, pseudo-arc)",
@@ -186,9 +186,9 @@ row,witness,exclusion
 184,"wedge(radial-metric, wheel-detached-spokes)",
 185,"wedge(erdos-fan(rationals-times-discrete-reals), bernstein-connected-set)",
 186,"wedge(erdos-fan(kulesza-space), van-mill-boolean-group)",
-187,,
+187,bernstein-bouquet(discrete-reals),
 188,"wedge(radial-metric, van-mill-boolean-group)",
-189,,
+189,"wedge(bernstein-bouquet(discrete-reals), van-mill-boolean-group)",
 190,"wedge(erdos-fan(rationals-times-discrete-reals), wheel-detached-spokes)",
 191,,locally-connected-dispersion-no-isolated-implies-separable
 192,"wedge(erdos-fan(kulesza-space), wheel-detached-spokes)",
