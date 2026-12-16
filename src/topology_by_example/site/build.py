@@ -4766,12 +4766,16 @@ class Site:
         return Markup(" ").join(out)
 
     def problem_open_combinations(self, pid: str) -> list[tuple[str, int]]:
-        """The listed studies whose combinations are open because of the problem, with how many."""
+        """Count matching combinations displayed in each study's open section."""
         out = []
         for sid in self.study_order(self.c.slices):
-            k = len({v.row for g in self.studies[sid].open if g.problem == pid for v in g.rows})
-            if k:
-                out.append((sid, k))
+            rows = {v.row for g in self.studies[sid].open if g.problem == pid for v in g.rows}
+            if rows and self.c.slices[sid].sparse:
+                # Sparse studies display one-sided results in separate sections.
+                # The open section may even be absent.
+                rows.intersection_update(v.row for v in self.sparse_unresolved_rows(sid))
+            if rows:
+                out.append((sid, len(rows)))
         return out
 
     # ----- the "decide a combination" control
