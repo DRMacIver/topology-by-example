@@ -27,8 +27,8 @@ open TopologyByExample.BiconnectedBridge
 
 namespace TopologyByExample.BiconnectedBridgeTree
 
-variable {B : Type} [TopologicalSpace B]
-private abbrev T (B : Type) := BiconnectedBridgeTree B
+variable {B : Type*} [TopologicalSpace B]
+private abbrev T (B : Type*) := BiconnectedBridgeTree B
 
 private def endValues (a : ℕ → ℝ) (r : ℝ) (z : Space) : ℝ := by
   classical

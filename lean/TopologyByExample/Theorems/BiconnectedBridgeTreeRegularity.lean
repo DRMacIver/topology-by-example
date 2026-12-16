@@ -24,7 +24,7 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.BiconnectedBridgeTree
 
-variable {B : Type} [TopologicalSpace B] [T1Space B]
+variable {B : Type*} [TopologicalSpace B] [T1Space B]
 
 omit [T1Space B] in
 private theorem seed_neighbourhoods [RegularSpace B] (x : BiconnectedBridgeTree B)

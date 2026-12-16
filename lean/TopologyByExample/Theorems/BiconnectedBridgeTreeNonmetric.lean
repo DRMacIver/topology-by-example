@@ -23,7 +23,7 @@ open Set Topology TopologicalSpace TopologyByExample.BiconnectedBridge
 
 namespace TopologyByExample.BiconnectedBridgeTree
 
-variable {B : Type}
+variable {B : Type*}
 
 /-- A bridge attached to a seed point has pairwise distinct images of its points. -/
 theorem injective_copy_base (b : B) : Function.Injective (copy (base b)) := by

@@ -172,7 +172,7 @@ end Michael
 
 namespace BiconnectedBridgeTree
 
-variable {B : Type} [TopologicalSpace B]
+variable {B : Type*} [TopologicalSpace B]
 
 /-- Closedness of the depth-at-most-`k` truncation of the bridge tree. -/
 private theorem isClosed_depth_le (k : ℕ) :

@@ -24,8 +24,8 @@ open TopologyByExample.BiconnectedBridge
 
 namespace TopologyByExample.BiconnectedBridgeTree
 
-variable {B : Type} [TopologicalSpace B]
-private abbrev Tree (B : Type) := BiconnectedBridgeTree B
+variable {B : Type*} [TopologicalSpace B]
+private abbrev Tree (B : Type*) := BiconnectedBridgeTree B
 
 private theorem treeContinuousOn {D : Set (Tree B)} (hD : IsOpen D) {f : Tree B → ℝ}
     (hs : ContinuousOn (f ∘ base) (base ⁻¹' D))

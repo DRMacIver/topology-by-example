@@ -25,7 +25,7 @@ open TopologyByExample.BiconnectedBridge TopologyByExample.UltrafilterCorkscrew
 
 namespace TopologyByExample.BiconnectedBridgeTree
 
-variable {B : Type} [TopologicalSpace B]
+variable {B : Type*} [TopologicalSpace B]
 
 /-- The finite ancestor chain of a node `p` in `BiconnectedBridgeTree B`. -/
 def ancestors : BiconnectedBridgeTree B → Set (BiconnectedBridgeTree B)

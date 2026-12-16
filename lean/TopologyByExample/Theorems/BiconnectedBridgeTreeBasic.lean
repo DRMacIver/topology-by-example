@@ -25,6 +25,8 @@ open TopologyByExample.BiconnectedBridge
 
 namespace TopologyByExample
 
+universe u
+
 /-- Ordinary points of the bridge become children of their attachment vertex. -/
 abbrev BiconnectedBridge.Ord :=
   {x : BiconnectedBridge.Space // x ≠ neg ∧ ∀ n, x ≠ topPt n}
@@ -32,7 +34,7 @@ abbrev BiconnectedBridge.Ord :=
 /-- The ultrafilter bridge tree over a base space `B`: a countable set of apexes `.apex n`,
 a stage-`0` copy of `B`, and recursively fresh ordinary bridge children `.child w p`
 attached to every existing node `w`. -/
-inductive BiconnectedBridgeTree (B : Type) : Type where
+inductive BiconnectedBridgeTree (B : Type u) : Type u where
   /-- The `n`-th global apex point shared by the upper boundaries of all bridge copies. -/
   | apex (n : ℕ)
   /-- A stage-`0` base point. -/
@@ -44,7 +46,7 @@ namespace BiconnectedBridgeTree
 
 section Basic
 
-variable {B : Type}
+variable {B : Type*}
 
 /-- Tree depth of a node: `0` on apexes and base points, `w.depth + 1` on children of `w`. -/
 def depth : BiconnectedBridgeTree B → ℕ
