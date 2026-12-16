@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Baire.Lemmas
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces

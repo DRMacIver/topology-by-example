@@ -13,7 +13,7 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.Sets.OpenCover
-public import TopologyByExample.Operators.PointBlowUp
+public import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BernsteinConnectedSet

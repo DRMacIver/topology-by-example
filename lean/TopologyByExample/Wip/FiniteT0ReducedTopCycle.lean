@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0ReducedTrace
-public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 
 /-!
 # Fixed points from the support of a top cycle

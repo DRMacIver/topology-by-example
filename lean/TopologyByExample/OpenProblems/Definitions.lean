@@ -18,11 +18,8 @@ public import Mathlib.Analysis.SpecialFunctions.Bernstein
 public import Mathlib.MeasureTheory.Covering.Besicovitch
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.CategoryTheory.Category.Init
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Axioms.BinarySouslinTree
-public import TopologyByExample.Axioms.ClubGuessingStar
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Theorems.SelectionCovers
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.ContinuousMap.Algebra

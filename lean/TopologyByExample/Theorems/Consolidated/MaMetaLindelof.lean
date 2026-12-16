@@ -14,7 +14,7 @@ public import Mathlib.SetTheory.Ordinal.Rank
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Separation.Hausdorff
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.MaMetaLindelof`

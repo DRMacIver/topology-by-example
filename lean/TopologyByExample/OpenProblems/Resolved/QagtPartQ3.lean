@@ -21,7 +21,7 @@ public import Mathlib.Topology.LocallyFinite
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
 import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.OpenProblems.QagtPartQ3
 public import TopologyByExample.Spaces.DoubleArrow

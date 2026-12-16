@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.PointwiseFunctionSpace
-public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.ConsolidatedPart03
 public import TopologyByExample.Theorems.DomainTheoryLandmarks
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 

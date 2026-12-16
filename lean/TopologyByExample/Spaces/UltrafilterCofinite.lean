@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.CofinitePoint
-public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.ConsolidatedPart05
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Spaces.SingleUltrafilter
 
 /-!

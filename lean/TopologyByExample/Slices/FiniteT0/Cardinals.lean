@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.FiniteLindelof
-public import TopologyByExample.Slices.FiniteT0.Decide
+public import TopologyByExample.Cardinals.ConsolidatedPart01
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
 
 /-!
 # Computing unfloored cardinal functions from a finite poset

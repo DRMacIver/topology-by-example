@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
 public import TopologyByExample.Spaces.OmegaOnePlusOne
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Submetrizable

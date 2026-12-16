@@ -10,8 +10,8 @@ import all TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CozeroComplements

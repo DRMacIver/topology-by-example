@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Order.CompleteLattice.PiLex
 import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.Topology.Piecewise
-public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.OpenProblems.Opit2Ch01To17
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
 import TopologyByExample.Spaces.ConcentricCircles

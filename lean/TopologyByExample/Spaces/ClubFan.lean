@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Axioms.ClubGuessingStar
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.Metacompactness

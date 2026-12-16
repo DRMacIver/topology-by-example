@@ -12,7 +12,7 @@ import TopologyByExample.OpenProblems.Resolved.FrontierMinedCompactHausdorff
 import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 import TopologyByExample.Theorems.CompactHausdorffExamples
 import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-import TopologyByExample.Operators.WedgeBlowUpCovering
+import TopologyByExample.Operators.ConsolidatedPart04
 import TopologyByExample.Theorems.LindelofCharacterBound
 import all TopologyByExample.OpenProblems.Resolved.MultiCataloguePart11
 import TopologyByExample.Spaces.DoubleArrow

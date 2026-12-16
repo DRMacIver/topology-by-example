@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.RudinPart03

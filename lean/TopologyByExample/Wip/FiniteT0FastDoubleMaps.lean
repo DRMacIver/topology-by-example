@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart05
-public import TopologyByExample.Slices.FiniteT0.MapSearchCode
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 
 

@@ -8,11 +8,10 @@ module
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Axioms.Independence.OCA
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Cardinals.GchConsistency
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.ConsolidatedPart04
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Cardinals.ConsolidatedPart06
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions

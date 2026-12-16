@@ -15,11 +15,8 @@ import Mathlib.Topology.Baire.BaireMeasurable
 import Mathlib.Topology.Compactification.StoneCech
 import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Axioms.Independence.SquareOmegaOne
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.OmegaOnePlusOne

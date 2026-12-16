@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.ArcConnectedExamples
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Theorems.CountableDispersionSet
 
 /-!

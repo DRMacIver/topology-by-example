@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Operators.ConsolidatedPart03
 
 /-!
 # Marking one point of a uniquely homogeneous space

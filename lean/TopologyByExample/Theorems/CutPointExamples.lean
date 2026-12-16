@@ -11,7 +11,7 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Theorems.CWComplexOperators
-import TopologyByExample.Operators.CoherentRetract
+import TopologyByExample.Operators.ConsolidatedPart03
 import TopologyByExample.Theorems.DomainProducts
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.Door

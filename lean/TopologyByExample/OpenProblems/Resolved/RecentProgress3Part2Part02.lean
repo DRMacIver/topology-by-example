@@ -11,7 +11,7 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Ordinal.Basic
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import Mathlib.Topology.MetricSpace.PiNat
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GammaSets
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03

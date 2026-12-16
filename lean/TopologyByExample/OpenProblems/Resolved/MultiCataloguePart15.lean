@@ -13,8 +13,8 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.ShrinkingLemma
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.SigmaCentred
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart04
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.ContinuaAndDimension
 public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
@@ -65,7 +65,7 @@ public import TopologyByExample.OpenProblems.Resolved.TkachukCpVol4
 public import TopologyByExample.OpenProblems.Resolved.TopologicalGroups
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 public import TopologyByExample.OpenProblems.TopologicalGroups
-public import TopologyByExample.Operators.WedgeBlowUpCovering
+public import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Spaces.CantorSet
 import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos

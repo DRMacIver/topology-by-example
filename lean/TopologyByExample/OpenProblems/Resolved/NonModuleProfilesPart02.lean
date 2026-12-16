@@ -11,7 +11,7 @@ import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-import TopologyByExample.Operators.OpenExtension
+import TopologyByExample.Operators.ConsolidatedPart02
 import TopologyByExample.Spaces.CofiniteNat
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.StoneCechNaturals

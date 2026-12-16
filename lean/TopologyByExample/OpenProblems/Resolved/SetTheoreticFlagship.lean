@@ -6,10 +6,8 @@ Authors: Evgenii Pavlov, Lucas Wiman, Deklan Webster, David R. MacIver
 module
 
 public import Mathlib.SetTheory.Cardinal.Regular
-public import TopologyByExample.Axioms.Independence.BinarySouslinTree
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.Diamond
-import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0381

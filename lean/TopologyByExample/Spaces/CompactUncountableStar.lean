@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.WithTopology
-public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.OnePointCompletelyNormal

@@ -12,10 +12,9 @@ import Mathlib.SetTheory.Cardinal.Aleph
 import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.SetTheory.Ordinal.Principal
 import Mathlib.Topology.Connected.Basic
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.DiamondStat
-public import TopologyByExample.Axioms.Independence.DiamondStatGch
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart04
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.OpenProblems.Opit1SetTheoretic
 public import TopologyByExample.OpenProblems.Resolved.Helpers.MaMetaLindelof
 public import TopologyByExample.Spaces.ConcentricCircles

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 import TopologyByExample.Theorems.CompactLimits
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.ConsolidatedPart01
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Bases
 

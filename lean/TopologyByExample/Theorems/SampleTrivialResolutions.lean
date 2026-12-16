@@ -8,8 +8,8 @@ module
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.NoetherianSpace
 public import Mathlib.Topology.Spectral.Prespectral
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryProperties

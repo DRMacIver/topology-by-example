@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.BabelCubeSelfSimilar
 public import TopologyByExample.Theorems.SeparationQuotientProduct
-public import TopologyByExample.Operators.CorePowerTransfers
+public import TopologyByExample.Operators.ConsolidatedPart03
 public import TopologyByExample.Theorems.FiniteProducts
 
 /-!

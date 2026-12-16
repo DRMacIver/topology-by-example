@@ -11,8 +11,8 @@ public import TopologyByExample.Theorems.HomotopyGroupProduct
 public import TopologyByExample.Theorems.HomotopyGroupInseparable
 public import TopologyByExample.Theorems.HomotopyGroupBasePoint
 public import TopologyByExample.Theorems.FundamentalGroupTransfer
-public import TopologyByExample.Slices.FiniteT0.FundamentalGroup
-public import TopologyByExample.Slices.FiniteT0.HomotopyGroups
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 
 /-!
 # Homotopy groups of the connected Babel cube

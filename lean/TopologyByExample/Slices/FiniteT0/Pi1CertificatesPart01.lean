@@ -9,7 +9,7 @@ public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Tactic.Group
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.Code
+public import TopologyByExample.Slices.FiniteT0.BundlePart01
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
 public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups

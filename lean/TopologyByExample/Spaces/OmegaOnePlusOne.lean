@@ -9,7 +9,7 @@ public import Mathlib.SetTheory.Ordinal.Topology
 public import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.OnePointWithTop

@@ -38,7 +38,7 @@ public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
 public import TopologyByExample.OpenProblems.Opit1SetTheoretic
 public import TopologyByExample.OpenProblems.Opit2Ch18To37
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
-import TopologyByExample.Operators.SmythPowerdomain.Basic
+import TopologyByExample.Operators.ConsolidatedPart02
 import TopologyByExample.Spaces.CompactHausdorffBatch7NyikosBella
 import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 import TopologyByExample.Spaces.DoubleUltrafilter

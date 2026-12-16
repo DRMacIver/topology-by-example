@@ -9,9 +9,8 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GammaSets
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
 public import TopologyByExample.OpenProblems.Resolved.SelectionAndRealsPart02

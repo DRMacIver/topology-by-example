@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Sequences
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.RationalSequenceCompactification

@@ -7,7 +7,7 @@ module
 
 import Mathlib.Topology.TietzeExtension
 import Mathlib.Topology.UrysohnsLemma
-import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Operators.ConsolidatedPart01
 import TopologyByExample.Spaces.LambdaCompactHulls
 public import TopologyByExample.Spaces.StoneCechNaturals
 import TopologyByExample.Spaces.StoneCechRemainder

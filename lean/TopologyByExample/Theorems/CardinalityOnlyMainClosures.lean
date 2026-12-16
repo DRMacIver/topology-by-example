@@ -10,8 +10,8 @@ import Mathlib.SetTheory.Cardinal.Continuum
 import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ChCorson

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart01
 
 /-!
 # Tower-generated ultrafilters

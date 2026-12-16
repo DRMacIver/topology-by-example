@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.ConsolidatedPart05
 
 /-!
 # Finite orbit counts from isolated points and lifted actions

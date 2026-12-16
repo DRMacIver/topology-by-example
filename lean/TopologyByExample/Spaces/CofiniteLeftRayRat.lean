@@ -7,8 +7,7 @@ module
 
 public import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Topology.Semicontinuity.Basic
-public import TopologyByExample.Operators.CofinitePoint
-public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.ConsolidatedPart05
 public import TopologyByExample.Theorems.DomainTheoryCore
 
 /-!

@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.DoubleEndpointUS
-public import TopologyByExample.Operators.GapTransfers
+public import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.UniqueSequentialLimits

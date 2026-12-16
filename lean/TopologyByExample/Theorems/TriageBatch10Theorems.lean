@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.NoetherianSpace
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.GridProperties

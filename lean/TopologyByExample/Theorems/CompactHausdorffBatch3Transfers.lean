@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.SetTheory.Cardinal.Finite
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Operators.WedgeBlowUpCovering
+public import TopologyByExample.Operators.ConsolidatedPart03
+public import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Paracompactness

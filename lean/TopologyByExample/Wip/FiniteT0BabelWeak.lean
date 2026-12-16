@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.McCordLift
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 
 /-!
 # Weak equivalences and products of finite spaces

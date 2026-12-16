@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Code
-public import TopologyByExample.Slices.FiniteT0.Maps
+public import TopologyByExample.Slices.FiniteT0.BundlePart01
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

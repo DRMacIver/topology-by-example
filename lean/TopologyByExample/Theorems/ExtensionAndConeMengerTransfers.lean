@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.ConsolidatedPart05
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.ClosedRetracts

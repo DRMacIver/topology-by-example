@@ -62,7 +62,7 @@ import Mathlib.Topology.Piecewise
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UniformSpace.Completion
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Spaces.AppertSpace
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWWedgeLandmarks

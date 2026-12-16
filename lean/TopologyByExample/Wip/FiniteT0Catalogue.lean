@@ -42,7 +42,7 @@ public import TopologyByExample.Wip.FiniteT0FastLowDim1
 public import TopologyByExample.Wip.FiniteT0FastLowDim2
 public import TopologyByExample.Wip.FiniteT0FastLowDim3
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart07
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
 public import TopologyByExample.Wip.FiniteT0FastKlein
 public import TopologyByExample.Wip.FiniteT0FastMarkedWedge
 public import TopologyByExample.Wip.FiniteT0FastMarkedPair

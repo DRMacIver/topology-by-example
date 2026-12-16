@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Finset.Sort
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Theorems.CompactHausdorffCore

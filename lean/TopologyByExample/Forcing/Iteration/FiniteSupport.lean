@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CohenCardinals
+public import TopologyByExample.Forcing.ConsolidatedPart07
 
 /-!
 # Finite-Support CCC Iteration of Length `ω₂`

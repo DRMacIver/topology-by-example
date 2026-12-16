@@ -10,7 +10,7 @@ public import Mathlib.Logic.Equiv.Nat
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.WithTopology
-public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
 
 /-!
 # The odd–even topology and the deleted integer topology

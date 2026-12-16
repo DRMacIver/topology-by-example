@@ -6,24 +6,21 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Cardinals.CoreCoverage
+public import TopologyByExample.Cardinals.ConsolidatedPart09
 public import TopologyByExample.Forcing.LargeCardinals.Supercompact
-public import TopologyByExample.Forcing.Examples.LargePowerSingularCountablePower
+public import TopologyByExample.Forcing.ConsolidatedPart10
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Spaces.StoneCechRemainder
-public import TopologyByExample.Cardinals.StandardStoneCofinality
-public import TopologyByExample.Operators.CorePowerTransfers
-public import TopologyByExample.Cardinals.StandardFanReduction
-public import TopologyByExample.Cardinals.StandardTreeModels
-public import TopologyByExample.Cardinals.StandardFanModels
-public import TopologyByExample.Cardinals.StandardNovakModels
+public import TopologyByExample.Cardinals.ConsolidatedPart11
+public import TopologyByExample.Operators.ConsolidatedPart03
+public import TopologyByExample.Cardinals.ConsolidatedPart12
+public import TopologyByExample.Cardinals.ConsolidatedPart07
 public import TopologyByExample.Spaces.NovakAccumulation
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NovakSpace
 public import TopologyByExample.Spaces.TightNovak
-public import TopologyByExample.Cardinals.StandardTightBounds
 
 /-!
 # Newly admitted frontier questions

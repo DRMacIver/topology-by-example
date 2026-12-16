@@ -13,8 +13,8 @@ public import Mathlib.Topology.WithTopology
 public import Mathlib.Data.Set.Card
 public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.Sierpinski
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.ConsolidatedPart01
 
 /-!
 # Examples of biconnectedness and dispersion points

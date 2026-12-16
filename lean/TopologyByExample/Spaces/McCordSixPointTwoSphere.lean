@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import TopologyByExample.Slices.FiniteT0.Aspherical.Acyclicity
-public import TopologyByExample.Slices.FiniteT0.VanKampen
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.FiniteT0

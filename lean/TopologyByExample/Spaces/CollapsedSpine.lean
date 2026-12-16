@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.OnePointCompactlyGenerated
 public import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Spaces.WeakPPointDeletion
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 import Mathlib.Topology.Piecewise
 
 /-!

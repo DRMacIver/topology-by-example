@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Fintype.Sum
-public import TopologyByExample.Slices.FiniteT0.Maps
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
 
 /-!
 # Finite examples for homeomorphism actions

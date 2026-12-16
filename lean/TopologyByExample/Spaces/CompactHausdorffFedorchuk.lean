@@ -9,7 +9,7 @@ public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.Separation.Basic
-public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 public import TopologyByExample.Theorems.CompactHausdorffCore

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import TopologyByExample.Operators.CoreProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart03
 
 /-!
 # The continuum sequential fan has weight greater than the continuum

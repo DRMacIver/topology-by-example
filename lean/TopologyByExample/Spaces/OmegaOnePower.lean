@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 import Mathlib.Topology.Order.WithTop
-import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.OmegaBounded

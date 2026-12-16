@@ -10,7 +10,7 @@ public import Mathlib.Topology.ClusterPt
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.WithTopology
-public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Theorems.RightOrderTopologies
 
 /-!

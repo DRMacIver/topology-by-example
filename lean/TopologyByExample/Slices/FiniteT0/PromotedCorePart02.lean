@@ -13,9 +13,9 @@ public import Mathlib.GroupTheory.Commutator.Basic
 public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.SetTheory.Cardinal.Finite
 import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.DimensionGroup
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
-public import TopologyByExample.Slices.FiniteT0.VanKampenLocalSystem
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.MapSearchCode
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 public import TopologyByExample.Wip.FiniteT0FullAsphericalCertExamples
 public import TopologyByExample.Wip.FiniteT0FullPi1CertKleinQuotient
-public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 

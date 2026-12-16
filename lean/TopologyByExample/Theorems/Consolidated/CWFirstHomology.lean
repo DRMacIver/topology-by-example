@@ -17,7 +17,7 @@ public import Mathlib.Topology.Subpath
 public import Mathlib.Topology.TietzeExtension
 public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Operators.WedgeAt
-public import TopologyByExample.Slices.FiniteT0.Homology
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.ArcCircleGluing
 public import TopologyByExample.Theorems.CWCompactTheorems

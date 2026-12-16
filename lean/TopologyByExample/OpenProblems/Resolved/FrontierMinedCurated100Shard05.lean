@@ -10,8 +10,8 @@ public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.SetTheory.Cardinal.Rat
 public import Mathlib.Topology.Instances.Rat
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
-import TopologyByExample.Operators.CocountableRefinement
-public import TopologyByExample.Operators.GapTransfers
+import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Spaces.BranchTree
 public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.CantorBranchRefinement

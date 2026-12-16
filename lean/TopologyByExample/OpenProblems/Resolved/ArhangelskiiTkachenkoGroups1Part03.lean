@@ -15,8 +15,8 @@ public import Mathlib.Topology.Compactness.CountablyCompact
 import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.Metrizable.Uniformity
 import Mathlib.Topology.Ultrafilter
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart03
+import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups1Part02

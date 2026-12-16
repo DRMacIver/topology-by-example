@@ -12,7 +12,7 @@ public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.WeakConvergence
 public import Mathlib.Topology.ExtremallyDisconnected
-import TopologyByExample.Operators.SmythPowerdomain.Basic
+import TopologyByExample.Operators.ConsolidatedPart02
 
 /-!
 # Local and global obstructions in the rigid envelope

@@ -8,8 +8,7 @@ module
 public import Mathlib.Topology.ClopenBox
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Semicontinuity.Basic
-public import TopologyByExample.Operators.CofinitePoint
-public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.ConsolidatedPart05
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.GridProperties

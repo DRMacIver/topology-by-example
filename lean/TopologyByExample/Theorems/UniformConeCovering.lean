@@ -10,7 +10,7 @@ public import TopologyByExample.Theorems.UniformConeMetacompact
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactCountablyCompact
 public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
 
 /-!
 # Countability and compactness transfers for the uniform-height cone and products

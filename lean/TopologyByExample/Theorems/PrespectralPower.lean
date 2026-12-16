@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Spectral.Prespectral
 public import Mathlib.Topology.Compactness.LocallyCompact
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.ConsolidatedPart01
 
 /-!
 # Compact open bases for powers

@@ -8,7 +8,7 @@ module
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.MetricSpace.PiNat
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QSetCompacta
 public import TopologyByExample.Spaces.OmegaOne

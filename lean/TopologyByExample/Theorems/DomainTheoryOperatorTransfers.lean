@@ -11,11 +11,9 @@ public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.NoetherianSpace
 public import Mathlib.Topology.Spectral.Prespectral
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.DomainTheoryCore

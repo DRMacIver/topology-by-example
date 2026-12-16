@@ -10,8 +10,7 @@ import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Topology.Covering.AddCircle
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Separation.Connected
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.Diamond
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Axioms.Independence.PFA
 public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
@@ -33,7 +32,7 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.OpenProblems.Resolved.MultiCatalogue
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
-public import TopologyByExample.Operators.HedgehogCone
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 import TopologyByExample.Spaces.CuratedPruningPass2Spaces

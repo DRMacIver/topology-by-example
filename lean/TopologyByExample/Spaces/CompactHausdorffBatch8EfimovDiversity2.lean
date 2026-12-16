@@ -10,7 +10,7 @@ public import Mathlib.Data.Nat.Nth
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Separation.Basic
-public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial

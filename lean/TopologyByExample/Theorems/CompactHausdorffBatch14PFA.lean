@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import TopologyByExample.Axioms.ClubGuessingStar
-public import TopologyByExample.Axioms.ProperForcingAxiom
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.ConsolidatedPart03
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.DiamondLadders
 

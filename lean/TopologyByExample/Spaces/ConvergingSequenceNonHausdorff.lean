@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Spaces.OpcSequentialFan
 
 /-!

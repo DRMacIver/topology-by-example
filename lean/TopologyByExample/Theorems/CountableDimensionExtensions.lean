@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.ConsolidatedPart05
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCore
 

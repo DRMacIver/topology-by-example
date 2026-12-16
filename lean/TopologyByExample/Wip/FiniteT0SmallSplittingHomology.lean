@@ -5,9 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Aspherical.ComponentHomology
-public import TopologyByExample.Slices.FiniteT0.BouquetClassifyingMap
-public import TopologyByExample.Slices.FiniteT0.DimensionGroup
+public import TopologyByExample.Slices.FiniteT0.BundlePart01
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Wip.FiniteT0SmallSplittingSharp
 public import TopologyByExample.Theorems.AlgebraicTopology.Hurewicz
 import TopologyByExample.Crosswalk.AssertDecl

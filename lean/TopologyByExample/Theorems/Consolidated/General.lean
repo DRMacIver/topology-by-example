@@ -68,7 +68,7 @@ public import Mathlib.Topology.PartitionOfUnity
 import Mathlib.Topology.Separation.AlexandrovDiscrete
 public import Mathlib.Topology.UniformSpace.Uniformizable
 public import Mathlib.Topology.UnitInterval
-import TopologyByExample.Cardinals.SpacesCore
+import TopologyByExample.Cardinals.ConsolidatedPart01
 import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.ColumnRefinement
 public import TopologyByExample.Spaces.CompleteQBranchingTree.Basic

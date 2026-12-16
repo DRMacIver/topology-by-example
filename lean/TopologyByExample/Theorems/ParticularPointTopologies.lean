@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Theorems.CountableExtent
 
 /-!

@@ -11,7 +11,7 @@ public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.BaireMetricC
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import Mathlib.Topology.Algebra.Module.Cardinality
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.BingMetrization

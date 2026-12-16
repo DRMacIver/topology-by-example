@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.DuplicateTransfers
-import all TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.ConsolidatedPart05
+import all TopologyByExample.Operators.ConsolidatedPart05
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.CountableExtentEmbeddings

@@ -5,21 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.BinarySouslinTree
-public import TopologyByExample.Axioms.ClubGuessingStar
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.PointBlowUp
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Operators.ConsolidatedPart03
 public import TopologyByExample.Operators.WedgeAt
-public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Prelude
 public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic

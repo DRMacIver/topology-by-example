@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.WeakSphere
 public import TopologyByExample.Theorems.PathlessDegreeZero
-import all TopologyByExample.Slices.FiniteT0.Aspherical.Cone
+import all TopologyByExample.Slices.FiniteT0.BundlePart01
 
 /-!
 # Coning singular simplices in their path components

@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import Mathlib.Analysis.Real.Cardinality
 
 /-!

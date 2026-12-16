@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.PointBlowUp
+public import TopologyByExample.Operators.ConsolidatedPart04
 import TopologyByExample.Operators.Product
-import TopologyByExample.Operators.ProductTransfers
+import TopologyByExample.Operators.ConsolidatedPart02
 import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 import TopologyByExample.Spaces.Circle

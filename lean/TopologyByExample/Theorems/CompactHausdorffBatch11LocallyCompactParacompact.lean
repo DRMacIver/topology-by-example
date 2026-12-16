@@ -7,7 +7,7 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Theorems.CompactHausdorffBatch7Yakovlev

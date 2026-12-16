@@ -12,7 +12,7 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.SecondLimitOrdinal
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.NestedIntervalContinuum

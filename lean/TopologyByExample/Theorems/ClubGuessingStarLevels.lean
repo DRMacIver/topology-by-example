@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.ClubGuessingStar
+public import TopologyByExample.Axioms.ConsolidatedPart02
 
 /-!
 # Countably many stationary levels

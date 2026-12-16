@@ -18,7 +18,7 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.FiniteProducts
 public import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
 
 /-!
 # More properties of the Babel cubes

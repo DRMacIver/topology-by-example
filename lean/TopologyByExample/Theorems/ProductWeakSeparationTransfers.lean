@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.Develop

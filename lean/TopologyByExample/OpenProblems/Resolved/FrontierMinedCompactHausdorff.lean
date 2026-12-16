@@ -8,17 +8,15 @@ module
 import Mathlib.Topology.NatEmbedding
 import Mathlib.Topology.TietzeExtension
 import Mathlib.Topology.UniformSpace.HeineCantor
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-public import TopologyByExample.Axioms.Independence.Diamond
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Axioms.Independence.NSVTower
-public import TopologyByExample.Axioms.SetTheoryFoundation
-import TopologyByExample.Cardinals.SpacesAdvanced
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart03
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.ConsolidatedPart04
+import TopologyByExample.Cardinals.ConsolidatedPart02
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
 import TopologyByExample.Operators.Sum
-import TopologyByExample.Operators.WedgeBlowUpCovering
+import TopologyByExample.Operators.ConsolidatedPart04
 import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb

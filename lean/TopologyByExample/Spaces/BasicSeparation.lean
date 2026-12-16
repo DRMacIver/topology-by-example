@@ -8,11 +8,11 @@ module
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.DeletedFortCube
 public import Mathlib.Topology.WithTopology
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.ConsolidatedPart01
 
 /-!
 # Separation properties of frontier examples

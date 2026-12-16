@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.PointBlowUp
+public import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Theorems.OpenNatExtension
 

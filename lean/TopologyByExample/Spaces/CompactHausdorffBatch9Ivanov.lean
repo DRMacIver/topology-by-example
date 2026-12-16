@@ -11,7 +11,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.Separation.Basic
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems

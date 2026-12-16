@@ -66,7 +66,7 @@ public import Mathlib.Topology.PartitionOfUnity
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.SineCurves

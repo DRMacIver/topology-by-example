@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.AlexandrovDiscrete
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Slices.S3
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.DiscreteReals

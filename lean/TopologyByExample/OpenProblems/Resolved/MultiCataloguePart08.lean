@@ -6,7 +6,7 @@ Authors: Deklan Webster, David R. MacIver
 module
 
 import Mathlib.Topology.Baire.LocallyCompactRegular
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+public import TopologyByExample.Axioms.ConsolidatedPart03
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02

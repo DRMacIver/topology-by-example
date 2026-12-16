@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.StonePower
 public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ChartCardinality
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.TietzeExtension
 public import Mathlib.Topology.Separation.NotNormal

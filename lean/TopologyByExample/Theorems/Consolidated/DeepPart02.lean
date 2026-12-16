@@ -28,7 +28,7 @@ public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.DeletedOrdinalFunctions

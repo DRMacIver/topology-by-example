@@ -13,7 +13,7 @@ import Mathlib.Topology.ContinuousMap.T0Sierpinski
 import Mathlib.Topology.Covering.Quotient
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Ultrafilter
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+public import TopologyByExample.Axioms.ConsolidatedPart03
 import TopologyByExample.ForbiddenTriples.LocalChains
 import TopologyByExample.ForbiddenTriples.Separation
 import TopologyByExample.ForbiddenTriples.SeparationRadial

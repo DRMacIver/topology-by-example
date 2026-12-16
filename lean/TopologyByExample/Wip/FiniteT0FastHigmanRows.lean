@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 public import TopologyByExample.Wip.FiniteT0FastHigmanSphere
-public import TopologyByExample.Slices.FiniteT0.UpperBoundHomotopy
-public import TopologyByExample.Slices.FiniteT0.DimensionRules
-public import TopologyByExample.Slices.FiniteT0.VanKampenCover
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 
 /-!
 # Disconnected witnesses from a homology sphere

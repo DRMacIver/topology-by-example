@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import Mathlib.Topology.Order.SuccPred
 
 /-!

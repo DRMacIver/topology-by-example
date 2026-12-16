@@ -14,7 +14,7 @@ public import Mathlib.SetTheory.Cardinal.Finsupp
 public import Mathlib.SetTheory.Cardinal.Ordinal
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Order.OrderClosed
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DomainTheoryFrontierTheorems

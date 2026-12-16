@@ -11,9 +11,9 @@ public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Compactification.StoneCech
 import Mathlib.Topology.Ultrafilter
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Axioms.Independence.BinarySouslinTree
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.SigmaCentred
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart04
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.CompactaAndHomogeneity

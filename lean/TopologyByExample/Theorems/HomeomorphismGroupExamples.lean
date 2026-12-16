@@ -9,7 +9,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Topology.Instances.AddCircle.Real
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.CocountableTopology

@@ -9,10 +9,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.SetTheory.Cardinal.Ordinal
 public import Mathlib.Topology.Compactification.StoneCech
-public import TopologyByExample.Axioms.Independence.BinarySouslinTree
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Cardinals.GchConsistency
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Cardinals.ConsolidatedPart06
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions

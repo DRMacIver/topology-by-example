@@ -11,7 +11,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Separation.Basic
-public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF

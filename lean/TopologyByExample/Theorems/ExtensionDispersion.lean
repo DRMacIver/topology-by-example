@@ -8,8 +8,8 @@ module
 import Mathlib.Topology.Connected.TotallyDisconnected
 import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.ConsolidatedPart01
 
 /-!
 # Dispersion points in open and closed extensions

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Spaces.T1CoreCompactCopies
 import all TopologyByExample.Spaces.T1CoreCompactCopies
 import all TopologyByExample.Spaces.DomainTheoryFrontierSpaces
-public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.ConsolidatedPart02
 
 /-!
 # Failure of coherence for countably many copies of the Hofmann–Lawson space

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.CofiniteRefinement
+public import TopologyByExample.Operators.ConsolidatedPart05
 public import TopologyByExample.Spaces.RealLayeredSpace
 
 /-!

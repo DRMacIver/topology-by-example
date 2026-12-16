@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Theorems.UniformCone
 public import Mathlib.Topology.UnitInterval
 

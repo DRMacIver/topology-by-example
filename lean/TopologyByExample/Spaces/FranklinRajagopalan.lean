@@ -13,7 +13,7 @@ public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.Hausdorff
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart01
 import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.ConnectednessExtremes

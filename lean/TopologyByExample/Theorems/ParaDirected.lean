@@ -9,7 +9,7 @@ public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
-public import TopologyByExample.Operators.SmythPowerdomain
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 

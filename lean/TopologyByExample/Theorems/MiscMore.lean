@@ -10,7 +10,7 @@ import all TopologyByExample.Theorems.CoverGames
 public import Mathlib.Topology.Algebra.Group.Defs
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 
 /-!

@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart02
-public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart01
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 import TopologyByExample.Wip.FiniteT0ReducedWeakPoint
-import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
 import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 import TopologyByExample.Crosswalk.AssertDecl

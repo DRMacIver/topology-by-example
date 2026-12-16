@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 public import TopologyByExample.Wip.FiniteT0ReductionPending7208ded4
 public import TopologyByExample.Theorems.AlgebraicTopology.Hurewicz
-public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 
 /-!
 # The fundamental group of finite-space candidate 7208ded4

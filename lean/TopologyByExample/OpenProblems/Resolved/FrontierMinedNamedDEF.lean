@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.NamedDEF
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.DoubleArrow

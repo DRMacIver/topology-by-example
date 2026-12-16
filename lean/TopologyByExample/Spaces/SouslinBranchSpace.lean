@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.BinarySouslinTree
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import Mathlib.Order.Zorn
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Separation.Regular

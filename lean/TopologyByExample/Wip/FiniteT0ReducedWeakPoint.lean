@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart04
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 
 /-!
 # A weak point with dismantlable complement

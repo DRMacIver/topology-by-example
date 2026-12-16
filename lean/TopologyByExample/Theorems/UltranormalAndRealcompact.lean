@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.CoreExtensionTransfers
+public import TopologyByExample.Operators.ConsolidatedPart03
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties

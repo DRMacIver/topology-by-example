@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DistanceRamsey
-public import TopologyByExample.Vendor.TallIdeal.Main
+public import TopologyByExample.Vendor.TallIdealPart01
 
 /-!
 # Avoiding selective points of the Stone–Čech remainder

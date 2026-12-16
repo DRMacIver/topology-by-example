@@ -9,8 +9,8 @@ public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.ConsolidatedPart01
 
 /-!
 # H-space structures from extreme points in the specialization order

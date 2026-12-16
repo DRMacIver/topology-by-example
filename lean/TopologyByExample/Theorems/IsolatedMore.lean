@@ -11,7 +11,7 @@ public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.GridProperties
 

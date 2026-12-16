@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.PoincareHomologySphereMinusOpenBall
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart07
-public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart02
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
 
 /-!
 # Wedge of two acyclic binary icosahedral 2-complexes

@@ -9,7 +9,7 @@ public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Axioms.ClubGuessingStar
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Theorems.ClubGuessingStarLevels
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing

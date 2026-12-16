@@ -18,7 +18,7 @@ public import Mathlib.Topology.Sets.VietorisTopology
 import Mathlib.Topology.ShrinkingLemma
 public import TopologyByExample.OpenProblems.Opit2Ch57To70
 import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3216
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.Kulesza.Metrizable

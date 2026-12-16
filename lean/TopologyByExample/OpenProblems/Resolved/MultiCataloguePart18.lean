@@ -10,7 +10,7 @@ public import Mathlib.SetTheory.Cardinal.Free
 public import Mathlib.Topology.Algebra.GroupCompletion
 public import Mathlib.Topology.UniformSpace.Completion
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Forcing.Internal.SouslinTree
+public import TopologyByExample.Forcing.ConsolidatedPart04
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin

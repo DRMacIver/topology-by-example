@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
 
 /-!
 # Biconnectedness and open extensions

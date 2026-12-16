@@ -5,12 +5,11 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.PointBlowUp
+public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Operators.ConsolidatedPart03
 public import TopologyByExample.Operators.WedgeAt
-public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.ConnectednessExtremes

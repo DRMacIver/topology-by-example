@@ -20,9 +20,9 @@ import Mathlib.Topology.NoetherianSpace
 import Mathlib.Topology.Sober
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Slices.FiniteT0.HomologyBridge
-public import TopologyByExample.Slices.FiniteT0.MapSearchCode
-public import TopologyByExample.Slices.FiniteT0.WitnessCode
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
 public import TopologyByExample.Spaces.BernsteinMichaelLine
 public import TopologyByExample.Spaces.BetaNatClusterClosure
 public import TopologyByExample.Spaces.CWManifoldLandmarks

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Operators.ConsolidatedPart03
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.RigidAttachments

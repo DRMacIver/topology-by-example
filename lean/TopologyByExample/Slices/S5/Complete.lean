@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Slices.S5
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.CofiniteNat

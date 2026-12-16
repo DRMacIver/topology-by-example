@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Aspherical.Acyclicity
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
 public import TopologyByExample.Theorems.GoodManifoldPairs
 public import TopologyByExample.Theorems.HomologyPairs
 public import TopologyByExample.Theorems.HomotopyMoreLong

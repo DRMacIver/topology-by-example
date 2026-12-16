@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.McCord
-public import TopologyByExample.Slices.FiniteT0.DimensionGroup
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Crosswalk.AssertDecl

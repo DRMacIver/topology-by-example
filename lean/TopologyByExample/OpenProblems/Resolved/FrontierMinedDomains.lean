@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Domains
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.Operators.SmythPowerdomain
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Spaces.ChenDcpo
 public import TopologyByExample.Spaces.CountableCoreExample
 import TopologyByExample.Spaces.DomainTheorySpaces

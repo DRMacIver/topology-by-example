@@ -22,7 +22,7 @@ public import Mathlib.Topology.Instances.Int
 public import Mathlib.Topology.Instances.ZMod
 import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.Metrizable.CompletelyMetrizable
-import TopologyByExample.Cardinals.SpacesCore
+import TopologyByExample.Cardinals.ConsolidatedPart01
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces

@@ -10,8 +10,8 @@ public import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.MonotoneContinuity
-public import TopologyByExample.Axioms.BinarySouslinTree
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.OmegaOne

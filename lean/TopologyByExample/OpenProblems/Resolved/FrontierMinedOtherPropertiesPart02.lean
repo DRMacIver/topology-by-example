@@ -5,12 +5,11 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Universe
+public import TopologyByExample.Forcing.ConsolidatedPart02
 public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Spaces.ArensSquare

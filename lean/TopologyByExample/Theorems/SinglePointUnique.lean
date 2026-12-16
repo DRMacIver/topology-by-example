@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.ConsolidatedPart05
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.RealsCocountablePoint

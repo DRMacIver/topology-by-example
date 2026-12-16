@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Spaces.FreeUltrafilterTopology

@@ -17,7 +17,7 @@ public import Mathlib.Topology.Order
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib.Topology.Ultrafilter
-public import TopologyByExample.Axioms.OCAReduction
+public import TopologyByExample.Axioms.ConsolidatedPart04
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff

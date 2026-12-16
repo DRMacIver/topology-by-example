@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties

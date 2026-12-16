@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.ConsolidatedPart05
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableChainCondition

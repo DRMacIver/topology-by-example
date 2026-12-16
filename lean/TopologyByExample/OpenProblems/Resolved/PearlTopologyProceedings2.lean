@@ -7,7 +7,7 @@ module
 
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Topology.Order.SuccPred
-public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02

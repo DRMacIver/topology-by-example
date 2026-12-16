@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.WithTopology
-public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
 
 /-!
 # The nested interval topology

@@ -21,8 +21,8 @@ import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Topology.UniformSpace.OfCompactT2
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.OpenProblems.Opit2Ch38To55
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55

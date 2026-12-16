@@ -14,8 +14,8 @@ public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Spaces.OverlappingInterval
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.ConsolidatedPart01
 
 /-!
 # Generic and focal points

@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart04
-public import TopologyByExample.Slices.FiniteT0.Maps
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
 public import Mathlib.Data.Fintype.Sum
-import TopologyByExample.Slices.FiniteT0.Stong
-import TopologyByExample.Slices.FiniteT0.HomologyBridge
-import TopologyByExample.Slices.FiniteT0.ConstructionsSum
+import TopologyByExample.Slices.FiniteT0.BundlePart04
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CohenCardinals
-public import TopologyByExample.Forcing.Internal.Combinatorics
+public import TopologyByExample.Forcing.ConsolidatedPart07
+public import TopologyByExample.Forcing.ConsolidatedPart03
 
 /-!
 # Internal `H(θ)^M`, Regular Cardinals, and Countable Elementary Submodels

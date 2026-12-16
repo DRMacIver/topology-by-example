@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
-public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 
 /-!
 # Nonacyclic components with finite fundamental group

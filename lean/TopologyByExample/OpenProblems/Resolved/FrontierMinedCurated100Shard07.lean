@@ -7,20 +7,13 @@ module
 
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Instances.ZMod
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.SmythPowerdomain.Basic
-public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Slices.FiniteT0.MapSearchExamples
-public import TopologyByExample.Slices.FiniteT0.Stong
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 public import TopologyByExample.Spaces.ApexCube
 public import TopologyByExample.Spaces.ArmTailBooleanGroup
 public import TopologyByExample.Spaces.BetaNatCloud
@@ -200,7 +193,7 @@ public import TopologyByExample.Theorems.UniformConeFixedPoint
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
-public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart01
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard07`

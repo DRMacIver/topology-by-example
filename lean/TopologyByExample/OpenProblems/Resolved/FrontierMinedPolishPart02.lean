@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Algebra.Group.Subgroup
 public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-import TopologyByExample.Operators.WedgeBlowUpCovering
+import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompleteErdosInfinity

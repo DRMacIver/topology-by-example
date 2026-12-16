@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.Compactness.Lindelof
 

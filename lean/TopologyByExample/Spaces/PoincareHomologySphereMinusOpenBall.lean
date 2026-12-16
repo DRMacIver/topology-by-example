@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
-public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
-public import TopologyByExample.Slices.FiniteT0.McCord
-public import TopologyByExample.Slices.FiniteT0.McCordLift
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 
 /-!
 # Acyclic 2-complex with binary icosahedral fundamental group

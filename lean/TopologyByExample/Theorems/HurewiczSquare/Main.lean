@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Theorems.ContinuousSelections
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import Mathlib.Topology.Instances.CantorSet
 public import TopologyByExample.Theorems.HurewiczSquare.Covers
 public import TopologyByExample.Theorems.HurewiczSquare.Targets

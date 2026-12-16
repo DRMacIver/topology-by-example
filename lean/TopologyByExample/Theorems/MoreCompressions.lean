@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.RationalSequence

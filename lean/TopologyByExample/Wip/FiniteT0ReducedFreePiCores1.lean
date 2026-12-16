@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart02
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
 
 /-!
 # Free fundamental groups and nonzero higher homology

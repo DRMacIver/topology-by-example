@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Disconnectedness

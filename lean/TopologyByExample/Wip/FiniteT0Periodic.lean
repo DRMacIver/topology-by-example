@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart04
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 public import TopologyByExample.Wip.FiniteT0FullAsphericalCertCovering
 import TopologyByExample.Crosswalk.AssertDecl
 

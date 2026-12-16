@@ -9,9 +9,8 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Covering.AddCircle
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.InductiveDimension.Functions
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart03
 public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.ErdosDimension

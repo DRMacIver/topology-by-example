@@ -14,7 +14,7 @@ import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.HomotopyMoreCross
 public import TopologyByExample.Spaces.Pseudocircle
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import TopologyByExample.Slices.FiniteT0.DimensionGroup
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
 
 /-!
 # The Babel cube

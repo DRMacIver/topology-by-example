@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.BinarySouslinTree
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Theorems.OrderedCCC
 
 /-!

@@ -13,9 +13,9 @@ import Mathlib.Topology.Algebra.Order.Floor
 import Mathlib.Topology.Baire.Lemmas
 import Mathlib.Topology.GDelta.MetrizableSpace
 import Mathlib.Topology.MetricSpace.Perfect
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Cardinals.CountableExtent
-public import TopologyByExample.Cardinals.StandardStoneDiscrete
+public import TopologyByExample.Cardinals.ConsolidatedPart11
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
@@ -36,15 +36,9 @@ public import TopologyByExample.OpenProblems.QagtPartQ1
 public import TopologyByExample.OpenProblems.RecentProgress2
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.SmythPowerdomain.Basic
-public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.CWSuspendedPlane
 import TopologyByExample.Spaces.DoubleUltrafilter

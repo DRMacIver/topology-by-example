@@ -7,7 +7,7 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactSuslinInterval

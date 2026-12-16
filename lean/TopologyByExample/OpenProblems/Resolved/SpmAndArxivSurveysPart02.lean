@@ -12,7 +12,7 @@ public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
 public import TopologyByExample.OpenProblems.Resolved.SpmAndArxivSurveys
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Theorems.Consolidated.CoSober
 public import TopologyByExample.Theorems.Consolidated.GeneralPart04
 public import TopologyByExample.Theorems.Consolidated.GeneralPart10

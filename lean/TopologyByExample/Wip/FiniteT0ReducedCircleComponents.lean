@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0ReducedPointComponents
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
-public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 
 /-!

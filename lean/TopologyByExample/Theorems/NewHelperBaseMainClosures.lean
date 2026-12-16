@@ -12,9 +12,8 @@ public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.MetricSpace.Cauchy
-public import TopologyByExample.Operators.CoreOnePointTransfers
-public import TopologyByExample.Operators.CorePowerTransfers
-public import TopologyByExample.Operators.CoreProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.ConsolidatedPart03
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.NovakCofiniteExtension

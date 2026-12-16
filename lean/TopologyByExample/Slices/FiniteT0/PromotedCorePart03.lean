@@ -13,11 +13,9 @@ public import Mathlib.Order.Cover
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.Aspherical.Acyclicity
-public import TopologyByExample.Slices.FiniteT0.Beat
-public import TopologyByExample.Slices.FiniteT0.Exclusion
-public import TopologyByExample.Slices.FiniteT0.McCord
-public import TopologyByExample.Slices.FiniteT0.McCordLift
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 public import TopologyByExample.Theorems.CWCompact1D

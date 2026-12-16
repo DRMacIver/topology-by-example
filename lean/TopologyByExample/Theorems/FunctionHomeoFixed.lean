@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!

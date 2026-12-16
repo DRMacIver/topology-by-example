@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Compactness.CountablyCompact
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
+public import TopologyByExample.Axioms.ConsolidatedPart03
 public import TopologyByExample.Spaces.OmegaOne
 
 /-!

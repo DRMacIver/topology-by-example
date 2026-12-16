@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Axioms.SetTheoryFoundation
+import TopologyByExample.Axioms.ConsolidatedPart02
 
 /-!
 # Sequential compactness without separation assumptions

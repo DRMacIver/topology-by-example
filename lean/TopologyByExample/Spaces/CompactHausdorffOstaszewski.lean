@@ -8,8 +8,8 @@ module
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Axioms.Diamond
-import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Axioms.ConsolidatedPart01
+import TopologyByExample.Operators.ConsolidatedPart01
 import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems

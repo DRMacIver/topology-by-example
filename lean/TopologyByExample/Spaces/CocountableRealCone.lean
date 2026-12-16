@@ -10,7 +10,7 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.PolishSpacesOperators
 public import TopologyByExample.Theorems.UniformConeTransfers
-import TopologyByExample.Operators.CoreProductTransfers
+import TopologyByExample.Operators.ConsolidatedPart03
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.HyperconnectedSobriety
 import TopologyByExample.Theorems.Indiscrete

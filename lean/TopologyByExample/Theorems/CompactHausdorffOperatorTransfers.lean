@@ -7,12 +7,12 @@ module
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Topology.Order.Basic
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Operators.ConsolidatedPart03
 public import TopologyByExample.Operators.WedgeAt
-public import TopologyByExample.Operators.WedgeBlowUpCovering
+public import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactParacompactTransfers

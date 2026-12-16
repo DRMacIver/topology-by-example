@@ -10,8 +10,8 @@ import all TopologyByExample.Spaces.CofiniteSigns
 public import TopologyByExample.Theorems.StronglyConnectedHomology
 public import TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.BinaryHomology
-public import TopologyByExample.Operators.CofinitePoint
-public import TopologyByExample.Operators.GapTransfers
+public import TopologyByExample.Operators.ConsolidatedPart05
+public import TopologyByExample.Operators.ConsolidatedPart04
 
 /-!
 # Euler characteristic and the openness of components

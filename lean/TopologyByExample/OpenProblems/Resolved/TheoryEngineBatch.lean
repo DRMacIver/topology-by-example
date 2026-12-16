@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Cardinals.Basic
-public import TopologyByExample.Cardinals.Qualitative
-public import TopologyByExample.Cardinals.StandardQualitative
+public import TopologyByExample.Cardinals.ConsolidatedPart09
+public import TopologyByExample.Cardinals.ConsolidatedPart11
 public import TopologyByExample.ForbiddenTriples.Cardinals
 public import TopologyByExample.ForbiddenTriples.Games
 public import TopologyByExample.ForbiddenTriples.GamesCompact
@@ -86,20 +86,12 @@ public import TopologyByExample.OpenProblems.Resolved.MultiCataloguePart20
 public import TopologyByExample.OpenProblems.Resolved.ProfilesMulti
 public import TopologyByExample.OpenProblems.Resolved.ProfilesMultiPart02
 public import TopologyByExample.OpenProblems.Resolved.ProfilesMultiPart03
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.CocountableRefinement
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.HedgehogCone
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.SmythPowerdomain.Basic
-public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Slices.FiniteT0.Components
-public import TopologyByExample.Slices.FiniteT0.HomologyBridge
+public import TopologyByExample.Slices.FiniteT0.BundlePart01
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
 public import TopologyByExample.Spaces.BaseLevels
 public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.CocountableBouquet

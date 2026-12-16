@@ -24,10 +24,10 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
-public import TopologyByExample.Slices.FiniteT0.Beat
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
-public import TopologyByExample.Slices.FiniteT0.VanKampen
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
 
 /-!
 # `TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups`

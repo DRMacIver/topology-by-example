@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.Inequalities
-public import TopologyByExample.Cardinals.Operators
+public import TopologyByExample.Cardinals.ConsolidatedPart01
 public import TopologyByExample.Theorems.Sapirovskii.Basic
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Spaces.CountableBouquetOfCircles

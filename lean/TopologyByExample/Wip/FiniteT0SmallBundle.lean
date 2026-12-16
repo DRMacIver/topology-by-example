@@ -9,7 +9,7 @@ public import TopologyByExample.Wip.FiniteT0SmallHolonomy
 public import TopologyByExample.Wip.FiniteT0Periodic
 import TopologyByExample.Wip.FiniteT0ReducedWeakPoint
 import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
-public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart02
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionTorus
 import TopologyByExample.Crosswalk.AssertDecl
 

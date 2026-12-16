@@ -8,7 +8,7 @@ module
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QSetCompacta
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffProperties
@@ -21,7 +21,7 @@ import Mathlib.Topology.Instances.Rat
 import Mathlib.Topology.MetricSpace.Perfect
 import Mathlib.Topology.Separation.GDelta
 import Mathlib.Topology.UrysohnsLemma
-import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Operators.ConsolidatedPart01
 import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems

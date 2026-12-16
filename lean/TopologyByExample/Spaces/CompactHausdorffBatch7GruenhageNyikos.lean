@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.Topology.Order.Compact
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers

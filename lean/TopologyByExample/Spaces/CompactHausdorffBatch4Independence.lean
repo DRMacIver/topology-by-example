@@ -14,9 +14,8 @@ public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Axioms.BinarySouslinTree
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.OmegaOne

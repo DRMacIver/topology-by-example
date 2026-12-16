@@ -9,7 +9,7 @@ public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.Metrizable.Basic
-import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Operators.ConsolidatedPart01
 import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.FranklinRajagopalan
 import TopologyByExample.Theorems.Category

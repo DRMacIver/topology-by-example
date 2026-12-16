@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Metrizable.Urysohn
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Theorems.OpenNatExtension

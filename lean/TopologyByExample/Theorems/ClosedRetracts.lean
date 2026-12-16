@@ -12,7 +12,7 @@ public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OpcRationals
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import Mathlib.Topology.Compactness.CountablyCompact
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
@@ -31,7 +31,6 @@ public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Theorems.CompactCountablyCompact
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
-
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import Mathlib.Topology.Compactification.StoneCech
 public import TopologyByExample.Spaces.RealsCocountablePoint
@@ -39,6 +38,7 @@ public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
+
 
 /-!
 # Closed retracts and countably compact subsets

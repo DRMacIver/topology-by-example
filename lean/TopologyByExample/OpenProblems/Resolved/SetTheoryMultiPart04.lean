@@ -6,8 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import Mathlib.Topology.Algebra.Group.Basic
-public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Axioms.ConsolidatedPart02
 public import TopologyByExample.OpenProblems.Opit2Ch18To37
 public import TopologyByExample.OpenProblems.QagtPartQ3
 public import TopologyByExample.OpenProblems.RecentProgress2

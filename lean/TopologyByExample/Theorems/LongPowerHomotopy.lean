@@ -12,7 +12,7 @@ import all TopologyByExample.Theorems.LocalHomotopy
 import Mathlib.Topology.Homotopy.Product
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Operators.GapTransfers
+public import TopologyByExample.Operators.ConsolidatedPart04
 
 /-!
 # Countable powers and homotopy of ordered spaces

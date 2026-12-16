@@ -12,7 +12,7 @@ import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
-public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.ConsolidatedPart02
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
@@ -22,7 +22,7 @@ import TopologyByExample.Theorems.CompactHausdorffTransfers
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
 import TopologyByExample.Operators.Sum
-import TopologyByExample.Operators.WedgeBlowUpCovering
+import TopologyByExample.Operators.ConsolidatedPart04
 import TopologyByExample.Spaces.CompactSuslinInterval
 import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 

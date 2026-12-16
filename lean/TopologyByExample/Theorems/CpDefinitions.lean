@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Algebra.Ring.Real
-public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Operators.ConsolidatedPart02
 
 /-!
 # `C_p`-spaces as subtypes and `l`-equivalence

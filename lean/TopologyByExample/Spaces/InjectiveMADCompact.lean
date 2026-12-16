@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.InjectiveMAD
 public import TopologyByExample.Theorems.OnePointTightness
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 
 /-!
 # A countably tight nonsequential compact KC space

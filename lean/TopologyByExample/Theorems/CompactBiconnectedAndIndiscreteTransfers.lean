@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Order.Zorn
 public import Mathlib.Topology.InductiveDimension.Classes
-public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Theorems.ArcIndiscreteProduct
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.PointAttachment

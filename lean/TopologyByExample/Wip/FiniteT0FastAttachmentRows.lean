@@ -9,8 +9,8 @@ public import TopologyByExample.Wip.FiniteT0ConcreteCylinder
 public import TopologyByExample.Wip.FiniteT0FastKleinAttachment
 public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart02
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
-import TopologyByExample.Slices.FiniteT0.DimensionRules
-import TopologyByExample.Slices.FiniteT0.VanKampenCover
+import TopologyByExample.Slices.FiniteT0.BundlePart04
+import TopologyByExample.Slices.FiniteT0.BundlePart05
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

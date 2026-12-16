@@ -5,13 +5,12 @@ Authors: Lucas Wiman, David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+public import TopologyByExample.Axioms.ConsolidatedPart03
 public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedOtherPropertiesPart02
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Spaces.AlexandroffSquare

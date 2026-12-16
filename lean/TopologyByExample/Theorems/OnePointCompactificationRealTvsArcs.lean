@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 
 /-!
 # Local connectedness by embedded arcs of one-point compactifications of real TVSs

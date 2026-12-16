@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.CofinitePoint
-public import TopologyByExample.Operators.CofiniteRefinement
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ConsolidatedPart05
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Theorems.CoverGames

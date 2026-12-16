@@ -14,10 +14,9 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.PerfectlyNormal
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Spaces.CofiniteNat

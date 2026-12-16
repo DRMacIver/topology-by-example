@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.MapSearchCode
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 public import TopologyByExample.Wip.FiniteT0SeifertProfile
 public import TopologyByExample.Wip.FiniteT0SmallOrders.Split82
 public import TopologyByExample.Wip.FiniteT0SmallFibres

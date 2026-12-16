@@ -9,7 +9,7 @@ import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.UnitInterval
 import TopologyByExample.Theorems.Category

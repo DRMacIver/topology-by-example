@@ -10,7 +10,7 @@ public import Mathlib.Topology.Algebra.Semigroup
 public import Mathlib.Topology.Baire.CompleteMetrizable
 import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Order.ScottTopology
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+public import TopologyByExample.Axioms.ConsolidatedPart03
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys

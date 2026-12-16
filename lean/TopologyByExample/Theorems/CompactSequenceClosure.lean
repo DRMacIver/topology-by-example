@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 public import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
-public import TopologyByExample.Axioms.Independence.Diamond
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.Axioms.Independence.PFA
 public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
 public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems

@@ -29,7 +29,7 @@ public import Mathlib.Topology.Instances.Shrink
 public import Mathlib.Topology.Instances.ZMod
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Perfect
-public import TopologyByExample.Axioms.Independence.DiamondStatGch
+public import TopologyByExample.Axioms.ConsolidatedPart04
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactTightPiWeight
