@@ -12,6 +12,7 @@ import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Cardinals.Basic
 import TopologyByExample.Cardinals.StandardStoneValues
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -369,10 +370,8 @@ private theorem fact7EGZANVEPX5F : ¬(FrechetUrysohnSpace (spWAJSRZKAAW3J)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factDBAOQKYJF2O5 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (sp7HT7MNS3RYUX)))
 private theorem factQXPBR7ZHWBI5 : ¬(FirstCountableTopology (spWAJSRZKAAW3J)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factQ2VH4N27JPK3 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (sp7HT7MNS3RYUX)))
-private theorem factOX4X3WL5LWFZ : HereditarilyLindelofSpace (sp7HT7MNS3RYUX) :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared00.factEAAIRKGEIYQN (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-lindelof» (X := (sp7HT7MNS3RYUX)))
 private theorem factO373RRIK74RY : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp7HT7MNS3RYUX)) :=
-  propLogic4Y7JZ2XRXGXJ _ _ _ factOX4X3WL5LWFZ factJG7B3VTNDXPA (fun _ _ ↦ «conditional_rule.sequentially-discrete-hereditarily-lindelof-implies-anticompact» (X := (sp7HT7MNS3RYUX)))
+  propLogicHSOW4744KAQM _ _ Shared00.factC2G3VPR4RUIB (fun _ ↦ «conditional_rule.sequentially-discrete-implies-unique-sequential-limits» (X := (sp7HT7MNS3RYUX)))
 private theorem fact4A3QNAGIPAJZ : ¬(TopologyByExample.SequentiallyDiscreteSpace (spWAJSRZKAAW3J)) :=
   propLogicEORSNBC7IGRK _ _ _ factO373RRIK74RY («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (sp7HT7MNS3RYUX)))
 private theorem factJSBSTRCT4KGV : ¬(TopologyByExample.CountablyTightSpace (spWAJSRZKAAW3J)) :=
@@ -404,7 +403,7 @@ private theorem factVUTYBJBPS52V : LocallyCompactSpace TopologyByExample.OpenLon
   first
   | infer_instance
   |
-    have h194 : (PreconnectedSpace TopologyByExample.OpenLongRay) → (∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder) → (LocallyCompactSpace TopologyByExample.OpenLongRay) := by
+    have h192 : (PreconnectedSpace TopologyByExample.OpenLongRay) → (∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder) → (LocallyCompactSpace TopologyByExample.OpenLongRay) := by
       clear * -
       let X : Type _ := TopologyByExample.OpenLongRay
       intro h1 h2
@@ -412,8 +411,8 @@ private theorem factVUTYBJBPS52V : LocallyCompactSpace TopologyByExample.OpenLon
       first
       | exact («conditional_rule.connected-linearly-orderable-implies-locally-compact» (X := X) (h2 := h2) : LocallyCompactSpace TopologyByExample.OpenLongRay)
       | exact («conditional_rule.connected-linearly-orderable-implies-locally-compact» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : LocallyCompactSpace TopologyByExample.OpenLongRay)
-    have h191 : LocallyCompactSpace TopologyByExample.OpenLongRay := propLogicVXPYTCAQVOBL (PreconnectedSpace TopologyByExample.OpenLongRay) (∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder) (LocallyCompactSpace TopologyByExample.OpenLongRay) factXDMCQXA3HQ2V Shared00.factDIAN5KLJY6EM h194
-    exact h191
+    have h189 : LocallyCompactSpace TopologyByExample.OpenLongRay := propLogicVXPYTCAQVOBL (PreconnectedSpace TopologyByExample.OpenLongRay) (∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder) (LocallyCompactSpace TopologyByExample.OpenLongRay) factXDMCQXA3HQ2V Shared00.factDIAN5KLJY6EM h192
+    exact h189
 private theorem factK4F2RDOU36IF : TopologyByExample.CoreCompactSpace TopologyByExample.OpenLongRay :=
   propLogicOVQ5B3QYRHE2 _ _ factVUTYBJBPS52V (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.OpenLongRay)))
 private theorem factL2UOZD3NXTJB : TopologyByExample.CoreCompactSpace (OnePoint TopologyByExample.OpenLongRay) :=
