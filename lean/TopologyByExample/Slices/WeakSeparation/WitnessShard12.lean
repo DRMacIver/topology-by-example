@@ -10,7 +10,9 @@ public import TopologyByExample.Slices.WeakSeparation.WitnessCore
 import TopologyByExample.Slices.WeakSeparation.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -43,6 +45,7 @@ public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -54,13 +57,13 @@ import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
+import TopologyByExample.Theorems.CompactTests
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
-import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -90,6 +93,7 @@ public import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -517,14 +521,10 @@ private theorem factUAJWVUDUZ6QF : LindelofSpace ℚ :=
   propLogic2ONNXVYZFURY _ _ Shared01.factPTULVT4EMLJ2 (fun _ ↦ «conditional_rule.countable-implies-lindelof» (X := (ℚ)))
 private theorem factH75TR5EQ2MNL : ¬(CountablyCompactSpace ℚ) :=
   propLogic7P4VMALEVM6E _ _ _ factUAJWVUDUZ6QF factTHHTKWQCMWS4 (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (ℚ)))
-private theorem fact3WH3PC27NUMC : TopologyByExample.CoverGames.Wins .omega .one .sequence ℚ :=
-  propLogic2ONNXVYZFURY _ _ Shared01.factPTULVT4EMLJ2 (fun _ ↦ «conditional_rule.countable-implies-omega-rothberger» (X := (ℚ)))
-private theorem factFY2CCAXOA3G6 : TopologyByExample.CoverGames.Wins .omega .fin .sequence ℚ :=
-  propLogicOVQ5B3QYRHE2 _ _ fact3WH3PC27NUMC (fun h1 ↦ «conditional_rule.omega-rothberger-implies-omega-menger» (X := (ℚ)) (h1 := h1))
-private theorem factI3AORFO4I5VD : ¬(TopologyByExample.CoverGames.Wins .compact .fin .sequence ℚ) :=
-  propLogic2VY7WH4Z3PC5 _ _ _ _ Shared01.factHV5EBVTKVIGZ Shared01.factT6D7IK4PPD22 Shared01.factRVAMTTVJRMPG (fun _ _ h3 ↦ «conditional_rule.first-countable-regular-k-menger-implies-weakly-locally-compact» (X := (ℚ)) (h3 := h3))
+private theorem factLN4ZV5UVSHVV : ¬(TopologyByExample.CompactTests.Hemicompact ℚ) :=
+  propLogicZZGHTQPGM6GV _ _ _ Shared01.factHV5EBVTKVIGZ Shared01.factRVAMTTVJRMPG (fun _ _ ↦ «conditional_rule.first-countable-hemicompact-implies-weakly-locally-compact» (X := (ℚ)))
 private theorem factE3OQKXVHASUG : ¬(TopologyByExample.AnticompactSpace ℚ) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ factFY2CCAXOA3G6 factI3AORFO4I5VD (fun _ h2 ↦ «conditional_rule.anticompact-omega-menger-implies-k-menger» (X := (ℚ)) (h2 := h2))
+  propLogicPO62FX7M2V75 _ _ _ Shared01.factPTULVT4EMLJ2 factLN4ZV5UVSHVV (fun _ _ ↦ «conditional_rule.anticompact-countable-implies-hemicompact» (X := (ℚ)))
 private theorem fact2YZ2OCMPAORA : ¬(DiscreteTopology ℚ) :=
   propLogicHSOW4744KAQM _ _ Shared01.factRVAMTTVJRMPG (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (ℚ)))
 private theorem factJ5Z4NJCIWV2K : ¬(TopologyByExample.SequentiallyDiscreteSpace ℚ) :=

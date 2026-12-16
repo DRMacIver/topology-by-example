@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.OtherProperties.WitnessCore
 import TopologyByExample.Slices.OtherProperties.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -102,6 +104,7 @@ public import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -124,8 +127,6 @@ import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.CozeroComplements
 import TopologyByExample.Theorems.CozeroMore
-import TopologyByExample.Theorems.CutMore
-import TopologyByExample.Theorems.CutPoints
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -155,6 +156,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
@@ -5797,11 +5799,10 @@ private theorem factP7IU3NEJSV5C : ¬(CompletelyNormalSpace ((TopologyByExample.
   propLogicFMFBO3QBI4TO _ _ factQLVTVSLWAVLF («conditional_rule.product-completely-normal-second-factor» (X := (TopologyByExample.ArensFort)) (Y := (TopologyByExample.KhalimskyLine)))
 private theorem fact3YKZBLTK5KS7 : ¬(CompletelyNormalSpace (sp7QIWELEWDOAD)) :=
   propLogicAHLBXSEGHYIE _ _ factP7IU3NEJSV5C («conditional_rule.uniform-cone-completely-normal-reflection» (X := ((TopologyByExample.ArensFort) × (TopologyByExample.KhalimskyLine))))
-private theorem factP4XDYZSELLDR : TopologyByExample.CutPointSpace TopologyByExample.KhalimskyLine := TopologyByExample.CutMore.khalimsky
-private theorem factEODICYLMRRRN : TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.KhalimskyLine :=
-  propLogicOVQ5B3QYRHE2 _ _ factD57HUANJLV3P (fun _ ↦ «conditional_rule.strongly-connected-implies-basically-disconnected» (X := (TopologyByExample.KhalimskyLine)))
+private theorem factRRC6IZJBKLHA : ¬(R0Space TopologyByExample.KhalimskyLine) :=
+  propLogic6IQU76AG64N5 _ _ _ _ factSFIBTMHDCKLN factKJOOR2BY73NI fact577FKEMCP746 (fun _ _ _ ↦ «conditional_rule.r0-has-isolated-point-connected-implies-subsingleton» (X := (TopologyByExample.KhalimskyLine)))
 private theorem factJDNCFC5DBVNG : ¬(PerfectlyNormalSpace TopologyByExample.KhalimskyLine) :=
-  propLogicKPHPOYNN3IM2 _ _ _ factP4XDYZSELLDR factEODICYLMRRRN (fun _ _ ↦ «conditional_rule.cut-point-space-perfectly-normal-implies-not-basically-disconnected» (X := (TopologyByExample.KhalimskyLine)))
+  propLogicHSOW4744KAQM _ _ factRRC6IZJBKLHA (fun _ ↦ «conditional_rule.perfectly-normal-implies-r0» (X := (TopologyByExample.KhalimskyLine)))
 private theorem factMJRPC5D6YV7L : ¬(PerfectlyNormalSpace ((TopologyByExample.ArensFort) × (TopologyByExample.KhalimskyLine))) :=
   have _h5120 : Nonempty TopologyByExample.ArensFort := conditionU3UWYXJ4HO3N
   propLogicFMFBO3QBI4TO _ _ factJDNCFC5DBVNG («conditional_rule.product-perfectly-normal-second-factor» (X := (TopologyByExample.ArensFort)) (Y := (TopologyByExample.KhalimskyLine)))

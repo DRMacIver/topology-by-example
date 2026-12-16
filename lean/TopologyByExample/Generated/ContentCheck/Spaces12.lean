@@ -1847,7 +1847,7 @@ noncomputable example : TopologicalSpace TopologyByExample.LexicographicSquare :
 example : Cardinal.mk TopologyByExample.LexicographicSquare = Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.lexicographicSquare
 -- lexicographic-square: complete-linearly-orderable = true
-example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare :=
+example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare inferInstance o.toLinearOrder.toPartialOrder.toPreorder :=
     TopologyByExample.LexicographicSquare.exists_completeLinearOrder_orderTopology
 -- lexicographic-square: connected = true
 example : PreconnectedSpace TopologyByExample.LexicographicSquare :=

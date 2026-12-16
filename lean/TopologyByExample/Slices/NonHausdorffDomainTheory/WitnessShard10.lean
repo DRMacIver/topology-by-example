@@ -12,6 +12,7 @@ import TopologyByExample.Cardinals.Basic
 import TopologyByExample.Cardinals.StandardStoneCofinite
 import TopologyByExample.Cardinals.StandardStoneHyper
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
