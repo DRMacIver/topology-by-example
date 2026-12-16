@@ -400,6 +400,8 @@ public import TopologyByExample.Forcing.Semantics
 public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Forcing.Syntax
 public import TopologyByExample.Forcing.Theorem
+public import TopologyByExample.Operators.ApexWedge
+public import TopologyByExample.Operators.ApexWedgeCover
 public import TopologyByExample.Operators.BernsteinBouquet
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
@@ -885,6 +887,7 @@ public import TopologyByExample.Spaces.FanTestsCover
 public import TopologyByExample.Spaces.FanTestsLabels
 public import TopologyByExample.Spaces.FanTestsSize
 public import TopologyByExample.Spaces.FanTree
+public import TopologyByExample.Spaces.FanUniformWedge
 public import TopologyByExample.Spaces.FanWedge
 public import TopologyByExample.Spaces.FedorchukSpine
 public import TopologyByExample.Spaces.FewMapsLimits

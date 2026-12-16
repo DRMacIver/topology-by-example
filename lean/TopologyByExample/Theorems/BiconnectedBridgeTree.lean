@@ -193,6 +193,33 @@ private theorem readNode_continuousOn {T : Type} [TopologicalSpace T] {D : Set �
       rw [copy_ord]
       simp only [f, readNode, (ordinary_mem_row u i).mp hz, ite_eq_right hi]
 
+/-- After deleting a large set of apexes, the surviving apexes form a retract.
+The map is also specified at the deleted points for gluing along the original family. -/
+theorem apexLabel {D : Set ℕ} (hD : D ∈ freeU) (h0 : 0 ∉ D)
+    {X : Type*} [TopologicalSpace X] (a : ℕ → X) :
+    ∃ f : BiconnectedBridgeTree B → X, (∀ i, f (apex i) = a i) ∧
+      ContinuousOn f (apex '' D)ᶜ ∧ MapsTo f (apex '' D)ᶜ (a '' Dᶜ) := by
+  classical
+  let r := readNode D id (fun _ : B ↦ 0) (fun _ n _ ↦ n)
+  have hr : ContinuousOn r (apex '' D)ᶜ :=
+    readNode_continuousOn hD _ _ continuous_const _ (fun _ _ ↦ continuous_const) (fun _ _ ↦ rfl)
+  let g (n : ℕ) := if n ∈ D then a 0 else a n
+  let f (x : BiconnectedBridgeTree B) := if x ∈ apex '' D then a (r x) else g (r x)
+  refine ⟨f, fun i ↦ ?_, ?_, ?_⟩
+  · have e : r (apex i) = i := rfl
+    by_cases hi : i ∈ D
+    · simp only [f, ite_eq_left (mem_image_of_mem apex hi), e]
+    · simp [f, e, g, hi]
+  · apply ((continuous_of_discreteTopology (f := g)).comp_continuousOn hr).congr
+    intro x hx
+    exact ite_eq_right hx
+  · intro x hx
+    simp only [f, ite_eq_right (show x ∉ apex '' D from hx), g]
+    split
+    · exact ⟨0, h0, rfl⟩
+    · rename_i h
+      exact ⟨_, h, rfl⟩
+
 /-- A chosen row of a chosen copy distinguishes each of its ordinary children from all
 other vertices of at most the same depth, by a map into the totally disconnected fan. -/
 private theorem child_contradiction {D : Set ℕ} (hD : D ∈ freeU)

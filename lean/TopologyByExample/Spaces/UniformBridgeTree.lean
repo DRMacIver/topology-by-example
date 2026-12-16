@@ -183,14 +183,15 @@ def depth : UniformBridgeTree → ℕ
   | child w _ _ => depth w + 1
 
 /-- Children inherit the parent's value on the rows missing their apex. -/
-private def read (D : Set I) (a : I → Z) (g : UniformBridgeTree → I → Z → Z) :
-    UniformBridgeTree → Z := by
+private def read {T : Type} (D : Set I) (a : I → T) (g : UniformBridgeTree → I → Z → T) :
+    UniformBridgeTree → T := by
   classical
   exact fun x ↦ x.rec a (fun w i z r ↦ if i ∈ D then r else g w i z.val)
 
 /-- Reading continuous labels on surviving rows is continuous off the removed apexes. -/
-private theorem read_continuousOn {D : Set I} (hD : D ∈ ultra) (a : I → Z)
-    (g : UniformBridgeTree → I → Z → Z) (hg : ∀ w i, Continuous (g w i))
+private theorem read_continuousOn {T : Type} [TopologicalSpace T] {D : Set I} (hD : D ∈ ultra)
+    (a : I → T)
+    (g : UniformBridgeTree → I → Z → T) (hg : ∀ w i, Continuous (g w i))
     (hq : ∀ w i, g w i q = a i) : ContinuousOn (read D a g) (apex '' D)ᶜ := by
   classical
   apply (continuousOn_open_iff (isClosed_apex D).isOpen_compl).mpr
@@ -228,6 +229,44 @@ private theorem read_continuousOn {D : Set I} (hD : D ∈ ultra) (a : I → Z)
     change row w i p ∈ (apex '' D)ᶜ ∩ read D a g ⁻¹' V
     rw [row_ne _ _ p_ne_q]
     exact ⟨by simp, by simpa only [mem_preimage, read, ite_eq_left hi] using hw.2⟩
+
+/-- Label each point by a surviving apex, retaining the original labels at all apexes. -/
+theorem apexLabel {D : Set I} (hD : D ∈ ultra) {i₀ : I} (h0 : i₀ ∉ D)
+    {X : Type} [TopologicalSpace X] (a : I → X) :
+    ∃ f : UniformBridgeTree → X, (∀ i, f (apex i) = a i) ∧
+      ContinuousOn f (apex '' D)ᶜ ∧ MapsTo f (apex '' D)ᶜ (a '' Dᶜ) := by
+  classical
+  let g (i : I) := if i ∈ D then a i₀ else a i
+  let r := read D g (fun _ i _ ↦ g i)
+  have hr : ContinuousOn r (apex '' D)ᶜ :=
+    read_continuousOn hD _ _ (fun _ _ ↦ continuous_const) (fun _ _ ↦ rfl)
+  let f (x : UniformBridgeTree) := if h : x ∈ apex '' D then a h.choose else r x
+  refine ⟨f, fun i ↦ ?_, ?_, ?_⟩
+  · dsimp only [f]
+    split
+    · rename_i h
+      exact congrArg a (apex_injective h.choose_spec.2)
+    · rename_i h
+      exact ite_eq_right (fun hi ↦ h ⟨i, hi, rfl⟩)
+  · apply hr.congr
+    intro x hx
+    exact dite_eq_right hx
+  · intro x hx
+    simp only [f, dite_eq_right (show x ∉ apex '' D from hx)]
+    have hg (i : I) : g i ∈ a '' Dᶜ := by
+      unfold g
+      split
+      · exact ⟨i₀, h0, rfl⟩
+      · rename_i h
+        exact ⟨i, h, rfl⟩
+    clear hx
+    induction x with
+    | apex i => exact hg i
+    | child w i z ih =>
+      change (if i ∈ D then r w else g i) ∈ a '' Dᶜ
+      split
+      · exact ih
+      · exact hg i
 
 /-- If large sets of apexes have been removed, the remaining space is totally disconnected. -/
 theorem isTotallyDisconnected_compl_apex {D : Set I} (hD : D ∈ ultra) :
