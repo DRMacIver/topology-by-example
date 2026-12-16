@@ -1,0 +1,19 @@
+problem_id: TBE-OP-6014
+resolution: disproved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UniformCorkscrewConeCompactOpen.op6014
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/884
+notes: 'No: composition is not continuous. A homeomorphism g of the base X lifts to the homeomorphism
+  of the uniform cone fixing the apex and sending (x, t) to (g x, t). For an R1 base this lift is a group
+  homomorphism and a topology inducing map for the compact-open topologies, since above any positive height
+  a compact set of the cone is a compact set of X × (0, 1] and every lift preserves the uniform strips
+  around the apex; so a compact-open topological homeomorphism group on the cone would give one on X.
+  For the Tychonoff corkscrew, the upper end has no compact neighbourhood and is the limit of isolated
+  points, which are dense, so composition fails there by the library''s isolated-limit criterion (as for
+  the sequentially compact variant, TBE-OP-6009). The proof uses no hypothesis beyond ZFC. Not checked
+  by a human. Not claimed as new.'
+points: 20
