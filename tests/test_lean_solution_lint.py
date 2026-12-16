@@ -23,7 +23,7 @@ def project(tmp_path, monkeypatch):
         file.parent.mkdir(parents=True, exist_ok=True)
         file.touch()
     monkeypatch.setattr(lint, "BATCH_SIZE", 3)
-    return ["TopologyByExample.OpenProblems.Solutions." + name
+    return ["TopologyByExample.OpenProblems.Resolved." + name
             for name in ["A", "Nested.B", "Nested.C", "Nested.D", "Z"]]
 
 

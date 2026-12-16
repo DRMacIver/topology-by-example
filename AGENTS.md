@@ -136,9 +136,9 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   side and equivalences are rejected. Owner-issued bonuses live in `data/open-problems/bonuses/`.
   Run `uv run tools/check_awards.py` after building. Its `--orphans` report lists unawarded problems that a
   solution theorem seems to settle, for the owner to credit. Put the Lean
-  proof under `lean/TopologyByExample/OpenProblems/Solutions/` — do **not** edit `lean/TopologyByExample.lean`
+  proof in a new module under `lean/TopologyByExample/OpenProblems/Resolved/` — do **not** edit `lean/TopologyByExample.lean`
   or `lean/TopologyByExample/OpenProblems/Solutions.lean`, as `lean/lakefile.toml` builds all modules under
-  `OpenProblems/Solutions/` automatically via `globs`, keeping concurrent PRs conflict-free. The main
+  `OpenProblems/` automatically via `globs`, keeping concurrent PRs conflict-free. The main
   library must never import `OpenProblems`. Move reusable mathematics into its subject module and let the solution apply it to the
   catalogue statement. Credit the human
   operator (`David R. MacIver` / `github: DRMacIver` for owner-directed sessions, or the external contributor's

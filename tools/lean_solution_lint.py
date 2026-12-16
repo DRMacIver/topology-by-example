@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-SOURCES = Path("TopologyByExample/OpenProblems/Solutions")
+SOURCES = Path("TopologyByExample/OpenProblems/Resolved")
 LIB = Path(".lake/build/lib/lean")
 BATCH_SIZE = 256
 
