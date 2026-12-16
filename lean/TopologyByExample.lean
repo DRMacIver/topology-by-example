@@ -2120,6 +2120,7 @@ public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
+public import TopologyByExample.Theorems.ExtremallyDisconnectedTightness
 public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FanCardinality

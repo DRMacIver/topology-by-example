@@ -1229,7 +1229,7 @@ row,witness,exclusion
 1227,"sum(arens-space, sum(discrete-supercontinuum, fort-two-to-c))",
 1228,"sum(discrete-supercontinuum, arens-space)",
 1229,,TBE-OP-5151
-1230,,
+1230,"sum(discrete-supercontinuum, wedge(dense-graph(single-ultrafilter), sine-continuum-network))",
 1231,,TBE-OP-5151
 1232,,
 1233,,TBE-OP-5151
@@ -3566,7 +3566,7 @@ row,witness,exclusion
 3564,"sum(arens-space, sum(fort-two-to-c, discrete-reals))",
 3565,"sum(discrete-power-set-reals, arens-space)",
 3566,,TBE-OP-5151
-3567,,
+3567,"sum(discrete-power-set-reals, wedge(dense-graph(single-ultrafilter), sine-continuum-network))",
 3568,,TBE-OP-5151
 3569,,
 3570,,TBE-OP-5151
@@ -6151,7 +6151,7 @@ row,witness,exclusion
 6149,"sum(real-cofinite-fan, arens-space)",
 6150,"sum(discrete-reals, arens-space)",
 6151,,TBE-OP-5151
-6152,,
+6152,"sum(discrete-reals, wedge(dense-graph(single-ultrafilter), sine-continuum-network))",
 6153,,TBE-OP-5151
 6154,,
 6155,,TBE-OP-5151
@@ -6656,9 +6656,9 @@ row,witness,exclusion
 6654,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6655,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6656,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-6657,,
+6657,"sum(bernstein-sine-network, wedge(dense-graph(single-ultrafilter), sine-continuum-network))",
 6658,,
-6659,,
+6659,"sum(circle, wedge(dense-graph(single-ultrafilter), sine-continuum-network))",
 6660,,
 6661,,
 6662,,
@@ -7296,7 +7296,7 @@ row,witness,exclusion
 7294,,
 7295,,
 7296,,
-7297,,
+7297,"wedge(comb-space, wedge(dense-graph(single-ultrafilter), sine-continuum-network))",
 7298,,
 7299,,
 7300,"wedge(arcless-dense-comb, thin-bridge-tree)",
@@ -7308,11 +7308,11 @@ row,witness,exclusion
 7306,,
 7307,,
 7308,,
-7309,,
+7309,"wedge(bernstein-sine-network, wedge(dense-graph(single-ultrafilter), sine-continuum-network))",
 7310,,
 7311,,
 7312,,
-7313,,
+7313,"wedge(dense-graph(single-ultrafilter), sine-continuum-network)",
 7314,,
 7315,,
 7316,,
@@ -9692,23 +9692,23 @@ row,witness,exclusion
 9690,,
 9691,,
 9692,,
-9693,,
+9693,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9694,,
 9695,,
 9696,,
-9697,,
+9697,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9698,"sum(rudin-realcompactification, discrete-supercontinuum)",
 9699,"sum(product(comb-fort-three, arens-fort-space), sum(rigid-tree-layer, discrete-reals))",
 9700,"sum(large-rigid-tree-2-to-2-to-c, cofinal-flips)",
-9701,,
+9701,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9702,"sum(sum(fortissimo-two-to-c, rigid-tree-layer), product(comb-fort-three, arens-fort-space))",
 9703,"sum(rigid-tree-layer, product(comb-fort-three, arens-fort-space))",
 9704,,
-9705,,
+9705,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9706,"sum(sum(product(comb-fort-three, arens-fort-space), fortissimo-uncountable), discrete-reals)",
 9707,"sum(product(comb-fort-three, arens-fort-space), discrete-reals)",
 9708,"sum(discrete-supercontinuum, cofinal-flips)",
-9709,,
+9709,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9710,"sum(product(comb-fort-three, arens-fort-space), fortissimo-uncountable)",
 9711,"product(comb-fort-three, arens-fort-space)",
 9712,,regular-lindelof-scattered-extremally-disconnected-implies-separable
@@ -9716,11 +9716,11 @@ row,witness,exclusion
 9714,,
 9715,,
 9716,,
-9717,,
+9717,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9718,,
 9719,,
 9720,,
-9721,,
+9721,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9722,"sum(lex-finitely-supported-integer-functions, large-rigid-tree-2-to-2-to-c)",
 9723,"sum(large-rigid-tree-2-to-2-to-c, product(rigid-tree-layer, appert-space))",
 9724,"sum(large-rigid-tree-2-to-2-to-c, fortissimo-two-to-c)",
@@ -9767,23 +9767,23 @@ row,witness,exclusion
 9765,,
 9766,,
 9767,,
-9768,,
+9768,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9769,,
 9770,,
 9771,,
-9772,,
+9772,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9773,"sum(large-rigid-tree-2-to-c, product(comb-fort-one, arens-fort-space))",
 9774,"sum(product(comb-fort-two, arens-fort-space), sum(rigid-tree-layer, discrete-reals))",
 9775,"sum(large-rigid-tree-2-to-c, cofinal-flips)",
-9776,,
+9776,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9777,"sum(sum(fortissimo-two-to-c, rigid-tree-layer), product(comb-fort-one, arens-fort-space))",
 9778,"sum(rigid-tree-layer, product(comb-fort-two, arens-fort-space))",
 9779,,
-9780,,
+9780,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9781,"sum(sum(product(comb-fort-two, arens-fort-space), fortissimo-uncountable), discrete-reals)",
 9782,"sum(product(comb-fort-two, arens-fort-space), discrete-reals)",
 9783,"sum(discrete-power-set-reals, cofinal-flips)",
-9784,,
+9784,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9785,"sum(product(comb-fort-two, arens-fort-space), fortissimo-uncountable)",
 9786,"product(comb-fort-two, arens-fort-space)",
 9787,,regular-lindelof-scattered-extremally-disconnected-implies-separable
@@ -9791,19 +9791,19 @@ row,witness,exclusion
 9789,,
 9790,,
 9791,,
-9792,,
+9792,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9793,,
 9794,,
 9795,,
-9796,,
+9796,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9797,,
 9798,,
 9799,,
-9800,,
+9800,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9801,,
 9802,,
 9803,,
-9804,,
+9804,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9805,,
 9806,"sum(large-rigid-tree-2-to-c, product(rigid-tree-layer, appert-space))",
 9807,"sum(large-rigid-tree-2-to-c, fortissimo-two-to-c)",
@@ -9852,23 +9852,23 @@ row,witness,exclusion
 9850,,
 9851,,
 9852,,
-9853,,
+9853,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9854,,
 9855,,
 9856,,
-9857,,
+9857,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9858,"sum(large-rigid-tree-continuum, product(comb-fort-one, arens-fort-space))",
 9859,"sum(product(comb-fort-one, arens-fort-space), sum(rigid-tree-layer, discrete-reals))",
 9860,"sum(large-rigid-tree-continuum, cofinal-flips)",
-9861,,
+9861,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9862,"sum(rigid-tree-layer, sum(product(comb-fort-one, arens-fort-space), fortissimo-uncountable))",
 9863,"sum(rigid-tree-layer, product(comb-fort-one, arens-fort-space))",
 9864,,
-9865,,
+9865,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9866,"sum(sum(product(comb-fort-one, arens-fort-space), fortissimo-uncountable), discrete-reals)",
 9867,"sum(product(comb-fort-one, arens-fort-space), discrete-reals)",
 9868,"sum(discrete-reals, cofinal-flips)",
-9869,,
+9869,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9870,"sum(product(comb-fort-one, arens-fort-space), fortissimo-uncountable)",
 9871,"product(comb-fort-one, arens-fort-space)",
 9872,,regular-lindelof-scattered-extremally-disconnected-implies-separable
@@ -9876,23 +9876,23 @@ row,witness,exclusion
 9874,,
 9875,,
 9876,,
-9877,,
+9877,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9878,,
 9879,,
 9880,,
-9881,,
+9881,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9882,,
 9883,,
 9884,,
-9885,,
+9885,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9886,"sum(rigid-tree-layer, sum(graph-ultrafilters, ultrafilter-sequence))",
 9887,"sum(rigid-tree-layer, ultrafilter-sequence)",
 9888,"sum(rigid-tree-layer, cofinal-flips)",
-9889,,
+9889,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9890,"sum(graph-ultrafilters, ultrafilter-sequence)",
 9891,ultrafilter-sequence,
 9892,cofinal-flips,
-9893,,
+9893,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9894,,
 9895,"sum(large-rigid-tree-continuum, product(rigid-tree-layer, appert-space))",
 9896,"sum(large-rigid-tree-continuum, fortissimo-uncountable)",
