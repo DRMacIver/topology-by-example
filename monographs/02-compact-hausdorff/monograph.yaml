@@ -4,7 +4,7 @@ status: series
 volume: 2
 title: Compact Hausdorff Spaces
 subtitle: A Classification of Twenty-Eight Properties of Compacta
-version: "0.17.6"
+version: "0.18.0"
 date: "2026-12-16"
 slice: compact-hausdorff
 summary: >-
