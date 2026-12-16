@@ -866,6 +866,7 @@ public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.EvaluationGlue
 public import TopologyByExample.Spaces.EvaluationLevels
 public import TopologyByExample.Spaces.EverywhereDoubledLine
+public import TopologyByExample.Spaces.ExceptionWedge
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanBridgeTree
 public import TopologyByExample.Spaces.FanBridgeTreeBase
