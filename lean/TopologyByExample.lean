@@ -926,6 +926,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Spaces.FranklinSquares
 public import TopologyByExample.Spaces.FranklinTriangles
 public import TopologyByExample.Spaces.FranklinTrianglesLocal
 public import TopologyByExample.Spaces.FranklinTrianglesMap
@@ -1113,6 +1114,11 @@ public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.ManyLines
 public import TopologyByExample.Spaces.MarkedBalogh
+public import TopologyByExample.Spaces.MarkedBranches
+public import TopologyByExample.Spaces.MarkedBranchesChain
+public import TopologyByExample.Spaces.MarkedBranchesLocal
+public import TopologyByExample.Spaces.MarkedBranchesProfile
+public import TopologyByExample.Spaces.MarkedExamples
 public import TopologyByExample.Spaces.MarkedFanWedge
 public import TopologyByExample.Spaces.MarkedKernel
 public import TopologyByExample.Spaces.MarkedSupports
