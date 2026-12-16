@@ -1403,6 +1403,7 @@ public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UltrafilterCubeExtension
 public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
+public import TopologyByExample.Spaces.UltrafilterGraph
 public import TopologyByExample.Spaces.UltrafilterLevels
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.UltrafilterSequence
@@ -2040,6 +2041,7 @@ public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DenseGeneralPosition
 public import TopologyByExample.Theorems.DenseGraph
 public import TopologyByExample.Theorems.DenseGraphLindelof
+public import TopologyByExample.Theorems.DenseGraphPaths
 public import TopologyByExample.Theorems.DenseIntervalHomeomorphisms
 public import TopologyByExample.Theorems.DenseOpenRefinement
 public import TopologyByExample.Theorems.DensePointMetacompact
@@ -2737,6 +2739,7 @@ public import TopologyByExample.Theorems.Sapirovskii.Splitting
 public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.ScatteredAnticompact
 public import TopologyByExample.Theorems.ScatteredED
+public import TopologyByExample.Theorems.ScatteredEDCardinal
 public import TopologyByExample.Theorems.ScatteredEDReduction
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.ScatteredMetricGDelta

@@ -1237,7 +1237,7 @@ row,witness,exclusion
 1235,,TBE-OP-5151
 1236,,
 1237,,TBE-OP-5151
-1238,,
+1238,"sum(discrete-supercontinuum, ultrafilter-graph)",
 1239,,TBE-OP-5151
 1240,"sum(discrete-supercontinuum, weak-comb)",
 1241,"sum(sum(rational-grid-with-diagonal, rigid-tree-layer), rational-bouquet-cofinite-large)",
@@ -1454,7 +1454,7 @@ row,witness,exclusion
 1452,,first-countable-scattered-paracompact-t2-implies-metrizable
 1453,,first-countable-scattered-paracompact-t2-implies-metrizable
 1454,,TBE-OP-5151
-1455,,
+1455,"sum(discrete-supercontinuum, wedge(dense-graph(double-arrow), dense-segment-fan))",
 1456,,TBE-OP-5151
 1457,,
 1458,"sum(discrete-supercontinuum, concentric-circles)",
@@ -1467,7 +1467,7 @@ row,witness,exclusion
 1465,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 1466,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 1467,,TBE-OP-5151
-1468,,
+1468,"sum(discrete-supercontinuum, dense-graph(double-arrow))",
 1469,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 1470,,lindelof-ccc-complete-normality
 1471,,lindelof-ccc-complete-normality
@@ -1882,7 +1882,7 @@ row,witness,exclusion
 1880,,
 1881,,
 1882,"wedge(circle, knaster-bouquet(sum(discrete-supercontinuum, michael-line)))",
-1883,,
+1883,"wedge(double-power-set-erdos-star, dense-graph(double-arrow))",
 1884,,
 1885,,
 1886,"wedge(arcless-dense-comb, knaster-bouquet(sum(discrete-supercontinuum, michael-line)))",
@@ -3196,11 +3196,11 @@ row,witness,exclusion
 3194,,
 3195,,
 3196,,
-3197,,
+3197,,locally-connected-pathless-dispersion-nowhere-locally-compact
 3198,,
 3199,,
 3200,,
-3201,,
+3201,,locally-connected-pathless-dispersion-nowhere-locally-compact
 3202,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3203,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
 3204,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -3574,7 +3574,7 @@ row,witness,exclusion
 3572,,TBE-OP-5151
 3573,,
 3574,,TBE-OP-5151
-3575,,
+3575,"sum(discrete-power-set-reals, ultrafilter-graph)",
 3576,,TBE-OP-5151
 3577,"sum(discrete-power-set-reals, weak-comb)",
 3578,"sum(sum(rational-grid-with-diagonal, rigid-tree-layer), rational-bouquet-cofinite-power)",
@@ -3791,7 +3791,7 @@ row,witness,exclusion
 3789,,first-countable-scattered-paracompact-t2-implies-metrizable
 3790,,first-countable-scattered-paracompact-t2-implies-metrizable
 3791,,TBE-OP-5151
-3792,,
+3792,"sum(discrete-power-set-reals, wedge(dense-graph(double-arrow), dense-segment-fan))",
 3793,,TBE-OP-5151
 3794,,
 3795,"sum(concentric-circles, discrete-power-set-reals)",
@@ -3804,7 +3804,7 @@ row,witness,exclusion
 3802,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 3803,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 3804,,TBE-OP-5151
-3805,,
+3805,"sum(discrete-power-set-reals, dense-graph(double-arrow))",
 3806,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 3807,,lindelof-ccc-complete-normality
 3808,,lindelof-ccc-complete-normality
@@ -4219,7 +4219,7 @@ row,witness,exclusion
 4217,,
 4218,,
 4219,"wedge(wedge(circle, power-set-erdos-star), knaster-bouquet(michael-line))",
-4220,,
+4220,"wedge(power-set-erdos-star, dense-graph(double-arrow))",
 4221,,
 4222,,
 4223,"wedge(arcless-dense-comb, knaster-bouquet(sum(discrete-power-set-reals, michael-line)))",
@@ -5650,7 +5650,7 @@ row,witness,exclusion
 5648,,
 5649,,
 5650,,
-5651,,
+5651,,locally-connected-pathless-dispersion-nowhere-locally-compact
 5652,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5653,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
 5654,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -5774,9 +5774,9 @@ row,witness,exclusion
 5772,,
 5773,,
 5774,,
-5775,,
+5775,,locally-connected-pathless-dispersion-nowhere-locally-compact
 5776,,
-5777,,
+5777,,locally-connected-pathless-dispersion-nowhere-locally-compact
 5778,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5779,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
 5780,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -5846,7 +5846,7 @@ row,witness,exclusion
 5844,,
 5845,,
 5846,,
-5847,,
+5847,,locally-connected-pathless-dispersion-nowhere-locally-compact
 5848,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5849,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
 5850,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -5912,7 +5912,7 @@ row,witness,exclusion
 5910,,
 5911,,
 5912,,
-5913,,
+5913,,locally-connected-pathless-dispersion-nowhere-locally-compact
 5914,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5915,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
 5916,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -6159,7 +6159,7 @@ row,witness,exclusion
 6157,,TBE-OP-5151
 6158,,
 6159,,TBE-OP-5151
-6160,,
+6160,"sum(discrete-reals, ultrafilter-graph)",
 6161,,TBE-OP-5151
 6162,"sum(discrete-reals, weak-comb)",
 6163,"sum(sum(rational-grid-with-diagonal, rigid-tree-layer), rational-bouquet-cofinite-continuum)",
@@ -6370,7 +6370,7 @@ row,witness,exclusion
 6368,"sum(double-arrow, erdos-fan(discrete-reals))",
 6369,,first-countable-scattered-paracompact-t2-implies-metrizable
 6370,,TBE-OP-5151
-6371,,
+6371,"sum(discrete-reals, wedge(dense-graph(double-arrow), dense-segment-fan))",
 6372,,TBE-OP-5151
 6373,,
 6374,"sum(concentric-circles, discrete-reals)",
@@ -6382,7 +6382,7 @@ row,witness,exclusion
 6380,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 6381,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 6382,,TBE-OP-5151
-6383,,
+6383,"sum(discrete-reals, dense-graph(double-arrow))",
 6384,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 6385,,
 6386,,
@@ -6674,9 +6674,9 @@ row,witness,exclusion
 6672,,
 6673,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6674,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-6675,,
+6675,"sum(complete-q-branching-tree, ultrafilter-graph)",
 6676,"sum(complete-q-branching-tree, weak-comb)",
-6677,,
+6677,"sum(circle, ultrafilter-graph)",
 6678,"sum(circle, weak-comb)",
 6679,,lindelof-ccc-complete-normality
 6680,,lindelof-ccc-complete-normality
@@ -6896,8 +6896,8 @@ row,witness,exclusion
 6894,,
 6895,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6896,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-6897,,
-6898,,
+6897,"sum(bernstein-sine-network, dense-graph(double-arrow))",
+6898,"sum(dense-segment-fan, dense-graph(double-arrow))",
 6899,,
 6900,,
 6901,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
@@ -6912,8 +6912,8 @@ row,witness,exclusion
 6910,,
 6911,,
 6912,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-6913,,
-6914,,
+6913,"sum(complete-q-branching-tree, dense-graph(double-arrow))",
+6914,"sum(circle, dense-graph(double-arrow))",
 6915,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6916,"wedge(real-direct-sum, bridge-tree-omega-one-plus-one)",
 6917,"wedge(bridge-tree-omega-one-plus-one, bernstein-connected-set)",
@@ -7142,7 +7142,7 @@ row,witness,exclusion
 7140,,
 7141,,
 7142,"wedge(circle, knaster-bouquet(michael-line))",
-7143,,
+7143,"wedge(erdos-fan(discrete-reals), dense-graph(double-arrow))",
 7144,,
 7145,,
 7146,"wedge(arcless-dense-comb, knaster-bouquet(michael-line))",
@@ -7320,9 +7320,9 @@ row,witness,exclusion
 7318,,
 7319,,
 7320,,
-7321,,
+7321,,locally-connected-pathless-dispersion-nowhere-locally-compact
 7322,,
-7323,,
+7323,,locally-connected-pathless-dispersion-nowhere-locally-compact
 7324,,lindelof-ccc-complete-normality
 7325,,lindelof-ccc-complete-normality
 7326,,lindelof-ccc-complete-normality
@@ -7390,7 +7390,7 @@ row,witness,exclusion
 7388,,
 7389,,
 7390,,
-7391,,
+7391,,locally-connected-pathless-dispersion-nowhere-locally-compact
 7392,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7393,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7394,,TBE-OP-2949
@@ -7449,21 +7449,21 @@ row,witness,exclusion
 7447,,TBE-OP-2949
 7448,,TBE-OP-2949
 7449,,
-7450,,
+7450,"wedge(erdos-star, dense-graph(double-arrow))",
 7451,,
-7452,,
+7452,"wedge(infinite-cage, dense-graph(double-arrow))",
 7453,,
 7454,,
 7455,,
 7456,,
 7457,,
-7458,,
+7458,"wedge(wedge(dense-graph(double-arrow), sine-continuum-network), dense-graph(baire-space))",
 7459,,
-7460,,
+7460,"wedge(dense-graph(double-arrow), sine-continuum-network)",
 7461,,
 7462,,
 7463,,
-7464,,
+7464,,locally-connected-pathless-dispersion-nowhere-locally-compact
 7465,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7466,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7467,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
@@ -9544,26 +9544,26 @@ row,witness,exclusion
 9542,"wedge(plane, real-direct-sum)",
 9543,,
 9544,,
-9545,,
-9546,,
+9545,"wedge(wedge(complete-q-branching-tree, comb-space), ultrafilter-graph)",
+9546,"wedge(wedge(dense-segment-fan, complete-q-branching-tree), ultrafilter-graph)",
 9547,,
 9548,,
 9549,"wedge(wedge(complete-q-branching-tree, comb-space), weak-comb)",
 9550,"wedge(wedge(dense-segment-fan, complete-q-branching-tree), weak-comb)",
 9551,,
 9552,,
-9553,,
-9554,,
+9553,"wedge(comb-space, ultrafilter-graph)",
+9554,"wedge(dense-segment-fan, ultrafilter-graph)",
 9555,,
 9556,,
 9557,"wedge(comb-space, weak-comb)",
 9558,"wedge(dense-segment-fan, weak-comb)",
 9559,,
-9560,,
+9560,"wedge(complete-q-branching-tree, ultrafilter-graph)",
 9561,,
 9562,"wedge(complete-q-branching-tree, weak-comb)",
 9563,,
-9564,,
+9564,ultrafilter-graph,
 9565,,
 9566,weak-comb,
 9567,,lindelof-ccc-complete-normality
@@ -9640,17 +9640,17 @@ row,witness,exclusion
 9638,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 9639,,
 9640,,
-9641,,
-9642,,
+9641,"wedge(wedge(complete-q-branching-tree, comb-space), dense-graph(double-arrow))",
+9642,"wedge(wedge(dense-graph(double-arrow), dense-segment-fan), dense-graph(baire-space))",
 9643,,
 9644,,
-9645,,
-9646,,
+9645,"wedge(comb-space, dense-graph(double-arrow))",
+9646,"wedge(dense-graph(double-arrow), dense-segment-fan)",
 9647,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
 9648,,
-9649,,
+9649,"wedge(dense-graph(double-arrow), dense-graph(baire-space))",
 9650,,
-9651,,
+9651,dense-graph(double-arrow),
 9652,"wedge(alexandroff-square, long-circle)",
 9653,,
 9654,,
@@ -9730,20 +9730,20 @@ row,witness,exclusion
 9728,,
 9729,"sum(sum(fortissimo-two-to-c, rigid-tree-layer), comb-fort-three)",
 9730,"sum(comb-fort-three, fortissimo-uncountable)",
-9731,,
-9732,,
-9733,,
+9731,,extremally-disconnected-complete-normality
+9732,,extremally-disconnected-complete-normality
+9733,,extremally-disconnected-complete-normality
 9734,"sum(large-rigid-tree-2-to-2-to-c, discrete-reals)",
 9735,"sum(discrete-supercontinuum, rigid-tree-root-layer)",
-9736,,
-9737,,
+9736,,extremally-disconnected-complete-normality
+9737,,extremally-disconnected-complete-normality
 9738,,regular-lindelof-scattered-extremally-disconnected-implies-separable
 9739,,
-9740,,
+9740,,extremally-disconnected-complete-normality
 9741,,
 9742,,
 9743,"sum(rigid-tree-layer, sum(comb-fort-three, discrete-reals))",
-9744,,
+9744,,extremally-disconnected-complete-normality
 9745,"sum(discrete-supercontinuum, product(rigid-tree-layer, appert-space))",
 9746,"sum(discrete-supercontinuum, rigid-tree-layer)",
 9747,"sum(comb-fort-three, discrete-reals)",
@@ -9812,20 +9812,20 @@ row,witness,exclusion
 9810,"sum(sum(appert-space, discrete-power-set-reals), rigid-tree-root-layer)",
 9811,,
 9812,"sum(fortissimo-two-to-c, rigid-tree-layer)",
-9813,,
-9814,,
-9815,,
+9813,,extremally-disconnected-complete-normality
+9814,,extremally-disconnected-complete-normality
+9815,,extremally-disconnected-complete-normality
 9816,"sum(large-rigid-tree-2-to-c, discrete-reals)",
 9817,"sum(discrete-power-set-reals, rigid-tree-root-layer)",
-9818,,
-9819,,
+9818,,extremally-disconnected-complete-normality
+9819,,extremally-disconnected-complete-normality
 9820,,regular-lindelof-scattered-extremally-disconnected-implies-separable
 9821,,
-9822,,
+9822,,extremally-disconnected-complete-normality
 9823,,
 9824,,
 9825,"sum(rigid-tree-layer, sum(comb-fort-two, discrete-reals))",
-9826,,
+9826,,extremally-disconnected-complete-normality
 9827,"sum(discrete-power-set-reals, product(rigid-tree-layer, appert-space))",
 9828,"sum(discrete-power-set-reals, rigid-tree-layer)",
 9829,"sum(comb-fort-two, discrete-reals)",
@@ -9901,13 +9901,13 @@ row,witness,exclusion
 9899,"sum(appert-space, rigid-tree-root-layer)",
 9900,,
 9901,"sum(fortissimo-uncountable, rigid-tree-layer)",
-9902,,
-9903,,
-9904,,
+9902,,extremally-disconnected-complete-normality
+9903,,extremally-disconnected-complete-normality
+9904,,extremally-disconnected-complete-normality
 9905,"sum(large-rigid-tree-continuum, discrete-reals)",
 9906,rigid-tree-root-layer,
-9907,,
-9908,,
+9907,,extremally-disconnected-complete-normality
+9908,,extremally-disconnected-complete-normality
 9909,,regular-lindelof-scattered-extremally-disconnected-implies-separable
 9910,,
 9911,"sum(rigid-tree-layer, sum(comb-fort-one, discrete-reals))",
@@ -9917,9 +9917,9 @@ row,witness,exclusion
 9915,,
 9916,"sum(rigid-tree-layer, comb-fort-one)",
 9917,comb-fort-one,
-9918,,
+9918,,extremally-disconnected-complete-normality
 9919,,
-9920,,
+9920,,extremally-disconnected-complete-normality
 9921,"sum(rigid-tree-layer, discrete-reals)",
 9922,,TBE-OP-5151
 9923,"sum(single-ultrafilter, discrete-reals)",

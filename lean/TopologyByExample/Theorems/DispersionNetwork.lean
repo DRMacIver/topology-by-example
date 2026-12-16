@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.LocalPathlessCompactness
+
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 public import TopologyByExample.Theorems.LocalProperties
 public import Mathlib.Topology.Connected.LocallyConnected
@@ -200,12 +202,9 @@ end TopologyByExample.DispersionNetwork
 
 namespace TopologyByExample.DispersionNetwork
 
-/-- In a locally connected space, the components of compact neighbourhoods are
-themselves compact neighbourhoods. -/
-theorem localMetric {Y : Type*} [TopologicalSpace Y] [T2Space Y] [LocallyConnectedSpace Y]
-    [WeaklyLocallyCompactSpace Y] [HasCountableDispersionSet Y] : LocallyMetrizableSpace Y := by
-  refine ⟨fun y ↦ ?_⟩
-  obtain ⟨K,hk,hy⟩ := exists_compact_mem_nhds y
+private theorem componentMetric {Y : Type*} [TopologicalSpace Y] [T2Space Y]
+    [HasCountableDispersionSet Y] {K : Set Y} (hk : IsCompact K) {y : Y} (hy : K ∈ 𝓝 y) :
+    MetrizableSpace (connectedComponentIn K y) := by
   let C := connectedComponentIn K y
   have hC : IsClosed C := by
     rw [show C = _ from connectedComponentIn_eq_image (mem_of_mem_nhds hy)]
@@ -220,6 +219,46 @@ theorem localMetric {Y : Type*} [TopologicalSpace Y] [T2Space Y] [LocallyConnect
     exact isTotallyDisconnected_of_image continuous_subtypeVal.continuousOn
       Subtype.val_injective (fun s hs ↦ hd s (hs.trans (image_preimage_subset Subtype.val Dᶜ)))
   have : SecondCountableTopology C := second
-  exact ⟨C,connectedComponentIn_mem_nhds hy,inferInstance⟩
+  exact inferInstanceAs (MetrizableSpace C)
+
+/-- In a locally connected space, the components of compact neighbourhoods are
+themselves compact neighbourhoods. -/
+theorem localMetric {Y : Type*} [TopologicalSpace Y] [T2Space Y] [LocallyConnectedSpace Y]
+    [WeaklyLocallyCompactSpace Y] [HasCountableDispersionSet Y] : LocallyMetrizableSpace Y := by
+  refine ⟨fun y ↦ ?_⟩
+  obtain ⟨K,hk,hy⟩ := exists_compact_mem_nhds y
+  exact ⟨_, connectedComponentIn_mem_nhds hy, componentMetric hk hy⟩
+
+/-- With a countable dispersion set and no isolated points, local connectedness and
+total path disconnectedness rule out compact neighbourhoods. -/
+theorem nowhere {Y : Type*} [TopologicalSpace Y] [T2Space Y] [LocallyConnectedSpace Y]
+    [HasCountableDispersionSet Y] [TotallyPathDisconnectedSpace Y] (hi : ¬ HasIsolatedPoint Y) :
+    NowhereLocallyCompactSpace Y := by
+  refine ⟨fun K hk ↦ eq_empty_iff_forall_notMem.mpr fun x hx ↦ ?_⟩
+  have hy := mem_interior_iff_mem_nhds.mp hx
+  let C := connectedComponentIn K x
+  have hm : x ∈ interior C := mem_interior_iff_mem_nhds.mpr (connectedComponentIn_mem_nhds hy)
+  have hC : IsClosed C := by
+    rw [show C = _ from connectedComponentIn_eq_image (mem_of_mem_nhds hy)]
+    exact hk.isClosed.isClosedEmbedding_subtypeVal.isClosedMap _ isClosed_connectedComponent
+  have : CompactSpace C := isCompact_iff_compactSpace.mp
+    (hk.of_isClosed_subset hC (connectedComponentIn_subset _ _))
+  have : MetrizableSpace C := componentMetric hk hy
+  have : SecondCountableTopology C := inferInstance
+  have : SecondCountableTopology (interior C) :=
+    (IsEmbedding.inclusion (interior_subset (s := C))).secondCountableTopology
+  have he : IsOpenEmbedding (Set.inclusion (interior_subset (s := C))) :=
+    .inclusion _ (isOpen_interior.preimage continuous_subtypeVal)
+  have : LocallyCompactSpace (interior C) := he.locallyCompactSpace
+  have : IsCompletelyMetrizableSpace (interior C) :=
+    isCompletelyMetrizableSpace_of_metrizableSpace_of_weaklyLocallyCompactSpace
+  have : LocallyConnectedSpace (interior C) := isOpen_interior.locallyConnectedSpace
+  have : TotallyPathDisconnectedSpace (interior C) :=
+    TotallyPathDisconnectedSpace.of_injective Subtype.val_injective continuous_subtypeVal
+  have : DiscreteTopology (interior C) :=
+    PolishSpaces.locallyConnected_completelyMetrizable_totallyPathDisconnected_discrete
+  refine hi ⟨x, ?_⟩
+  simpa using isOpen_interior.isOpenEmbedding_subtypeVal.isOpenMap
+    _ (isOpen_discrete ({⟨x, hm⟩} : Set (interior C)))
 
 end TopologyByExample.DispersionNetwork

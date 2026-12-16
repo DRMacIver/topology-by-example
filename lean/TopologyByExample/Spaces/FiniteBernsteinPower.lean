@@ -41,6 +41,7 @@ local notation "B" => BernsteinPlane.carrier
 def bernsteinEquivReal : B ≃ ℝ :=
   (Cardinal.eq.mp (BernsteinPlane.cardinal_carrier.trans mk_real.symm)).some
 
+/-- Transport addition to designate the support basepoint as zero. -/
 local instance : AddGroup B := bernsteinEquivReal.addGroup
 local instance : Nontrivial B := by
   rw [← one_lt_iff_nontrivial, BernsteinPlane.cardinal_carrier]

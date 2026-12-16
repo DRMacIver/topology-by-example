@@ -3058,3 +3058,23 @@
   publisher: arXiv
   isbn: null
   url: https://arxiv.org/abs/0903.0813
+
+- id: swardson-1984-closed-sets
+  kind: reference
+  authors: [Mary Anne Swardson]
+  title: The character of certain closed sets
+  year: 1984
+  journal: Canadian Journal of Mathematics
+  volume: 36
+  pages: 38–57
+  url: https://doi.org/10.4153/CJM-1984-004-1
+
+- id: wage-1976-extremally-disconnected
+  kind: reference
+  authors: [Michael L. Wage]
+  title: Extremally disconnected S-spaces
+  year: 1976
+  journal: Topology Proceedings
+  volume: 1
+  pages: 181–185
+  url: https://topology.nipissingu.ca/tp/reprints/v01/tp01019s.pdf
