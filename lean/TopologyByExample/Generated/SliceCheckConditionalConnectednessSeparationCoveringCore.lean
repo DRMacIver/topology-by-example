@@ -182,6 +182,7 @@ public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PiBases
+public import TopologyByExample.Theorems.PiCech
 public import TopologyByExample.Theorems.PiCharts
 public import TopologyByExample.Theorems.PiDoors
 public import TopologyByExample.Theorems.PointGames
@@ -240,7 +241,6 @@ public import TopologyByExample.Theorems.StationaryOrdinal
 public import TopologyByExample.Theorems.StoneCechConstruction
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
-public import TopologyByExample.Theorems.StronglyConnectedCovering
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SuslinCarrier
@@ -1627,6 +1627,12 @@ theorem «conditional_rule.extremally-disconnected-t2-implies-totally-separated�
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.f-space-perfectly-normal-implies-extremally-disconnected» (X : Type _) [TopologicalSpace X] [TopologyByExample.FSpace X] [PerfectlyNormalSpace X] :
+    ExtremallyDisconnected X :=
+  TopologyByExample.extremal_of_perfect_f
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.finite-implies-compact» (X : Type _) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
   Finite.compactSpace
@@ -2362,12 +2368,6 @@ theorem «conditional_rule.normal-hausdorff-sigma-compact-totally-disconnected-i
 theorem «conditional_rule.normal-implies-pseudonormal» (X : Type _) [TopologicalSpace X] [NormalSpace X] :
     TopologyByExample.PseudonormalSpace X :=
   TopologyByExample.PseudonormalSpace.of_normal
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-theorem «conditional_rule.normal-paracompact-implies-shrinking» (X : Type _) [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X] :
-    TopologyByExample.ShrinkingSpace X :=
-  TopologyByExample.shrinking_of_normal_paracompact
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -3366,12 +3366,6 @@ theorem «conditional_rule.shrinking-implies-normal» (X : Type _) [TopologicalS
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-theorem «conditional_rule.shrinking-strongly-connected-implies-compact» (X : Type _) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] [TopologyByExample.StronglyConnectedSpace X] :
-    CompactSpace X :=
-  TopologyByExample.SatM.compactSpace_of_shrinking_stronglyConnected
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 theorem «conditional_rule.sigma-compact-implies-lindelof» (X : Type _) [TopologicalSpace X] [SigmaCompactSpace X] :
     LindelofSpace X :=
   inferInstance
@@ -3417,6 +3411,12 @@ theorem «conditional_rule.strongly-connected-implies-basically-disconnected» (
 theorem «conditional_rule.strongly-connected-implies-connected» (X : Type _) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
     PreconnectedSpace X :=
   inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.strongly-connected-implies-f-space» (X : Type _) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
+    TopologyByExample.FSpace X :=
+  TopologyByExample.stronglyConnected_fSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

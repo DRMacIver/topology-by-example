@@ -52,6 +52,7 @@ import TopologyByExample.Theorems.CdhComponents
 import TopologyByExample.Theorems.CdhLocalConnectedness
 import TopologyByExample.Theorems.CdhOrbits
 import TopologyByExample.Theorems.ChartCardinality
+import TopologyByExample.Theorems.ClopenLocalHomogeneity
 import TopologyByExample.Theorems.ClosedCoverTransfers
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
 import TopologyByExample.Theorems.CocountableTopology
@@ -166,6 +167,7 @@ import TopologyByExample.Theorems.OpenNatExtension
 import TopologyByExample.Theorems.OpenProblemTheorems
 import TopologyByExample.Theorems.OrderConnectedIntervals
 import TopologyByExample.Theorems.OrderCountablyMetacompact
+public import TopologyByExample.Theorems.OrderExtra
 import TopologyByExample.Theorems.OrderTopology
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
@@ -176,9 +178,17 @@ import TopologyByExample.Theorems.PathToArc
 import TopologyByExample.Theorems.PathlessDegreeZero
 import TopologyByExample.Theorems.PerfectlyNormalCompact
 import TopologyByExample.Theorems.PiCharts
+import TopologyByExample.Theorems.PiClopens
 import TopologyByExample.Theorems.PiDevelopments
 import TopologyByExample.Theorems.PiDoors
 import TopologyByExample.Theorems.PiFocal
+import TopologyByExample.Theorems.PiLocalOrder
+import TopologyByExample.Theorems.PiMoreOrdered
+import TopologyByExample.Theorems.PiOrder4
+import TopologyByExample.Theorems.PiOrderTree
+import TopologyByExample.Theorems.PiOrdered
+import TopologyByExample.Theorems.PiToronto
+import TopologyByExample.Theorems.PiUltra
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
 import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
@@ -802,6 +812,11 @@ theorem propLogic7WTFSRG6QWBW (P1 P2 P3 : Prop) : (¬(P1)) → (((P3) ↔ (P2) �
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogicSQNBBXEAJAHZ (P1 P2 P3 : Prop) : (¬(P1)) → (P2) → ((P3) → (¬(P1)) → (¬(P2))) → (¬(P3)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem propLogicRHGOBAVQJMDQ (P1 P2 P3 : Prop) : (¬(P1)) → (¬(P3)) → ((((P1) → (P2)) ∧ ((P3) → (P2)) ∧ ((P2) → (P1) ∨ (P3)))) → (¬(P2)) := by
   classical
   tauto
@@ -937,11 +952,6 @@ theorem propLogicQWYIEXF7PNPU (P1 P2 P3 : Prop) : (¬(P3)) → (P2) → ((((P3) 
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogicGTTHNNUEFQ6E (P1 P2 P3 : Prop) : (¬(P3)) → (P2) → ((P1) → (¬(P3)) → (¬(P2))) → (¬(P1)) := by
-  classical
-  tauto
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem propLogicX347ZR7NHDXU (P1 P2 P3 : Prop) : (¬(P3)) → (¬(P1)) → ((((P2) → (P3) ∨ (P1)))) → (¬(P2)) := by
   classical
   tauto
@@ -973,6 +983,11 @@ theorem propLogicW6TVNTFGHH6I (P1 P2 P3 P4 : Prop) : (P1) → (P2) → (¬(P4)) 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem propLogicDPJCKFJ5PK3S (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (P2) → ((P1) → (P3) → (P2) → (P4)) → (P4) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogicTEYAXXKZ7HJ4 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (¬(P2)) → ((P1) → (P3) → (P4) → (P2)) → (¬(P4)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
@@ -1068,6 +1083,11 @@ theorem propLogicBXRAZSADRPGD (P1 P2 P3 P4 : Prop) : (P3) → (P1) → (¬(P4)) 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem propLogicAWLGMXG4S3EI (P1 P2 P3 P4 : Prop) : (P3) → (P1) → (¬(P4)) → ((P3) → (P1) → (P2) → (P4)) → (¬(P2)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic2SQ2YRDKP7F7 (P1 P2 P3 P4 : Prop) : (P3) → (P2) → (¬(P4)) → ((P1) → (P3) → (P2) → (P4)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
@@ -1187,11 +1207,6 @@ theorem propLogicC2LOA36D7C3U (P1 P2 P3 P4 P5 : Prop) : (P1) → (P3) → (¬(P5
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogicKOVK2WMUSBS6 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P4) → (P3) → (¬(P2)) → ((P1) → (P4) → (P3) → (P5) → (P2)) → (¬(P5)) := by
-  classical
-  tauto
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem propLogicTPFIV3GQH5MF (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → (P3) → (¬(P2)) → ((P1) → (P5) → (P4) → (P3) → (P2)) → (¬(P4)) := by
   classical
   tauto
@@ -1283,11 +1298,6 @@ theorem propLogic46MFS6NT5XIC (P1 P2 P3 P4 P5 : Prop) : (P2) → (¬(P5)) → ((
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem propLogic2MUNLGQSMBXY (P1 P2 P3 P4 P5 : Prop) : (P2) → (¬(P5)) → ((((P2) → (P3) → (P5)) ∧ ((P1) → (P3) → (P4)))) → (¬(P3)) := by
-  classical
-  tauto
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogicVIP3RVWS66YZ (P1 P2 P3 P4 P5 : Prop) : (P3) → (P2) → (P4) → (¬(P5)) → ((P3) → (P2) → (P4) → (P1) → (P5)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
@@ -2176,7 +2186,7 @@ theorem «conditional_rule.compact-t2-implies-normal» (X : Type _) [Topological
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologicalSpace.MetrizableSpace X] [ZeroDimensionalSpace X] :
+theorem «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X : Type _) [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X] [ZeroDimensionalSpace X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
   TopologyByExample.CompactHausdorff.compact_t2_metrizable_zeroDimensional_linearlyOrderable
 
@@ -2392,6 +2402,14 @@ theorem «conditional_rule.connected-totally-disconnected-implies-subsingleton»
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.connected-ultranormal-implies-ultraconnected» (X : Type _) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.UltranormalSpace X] :
+    TopologyByExample.UltraconnectedSpace X :=
+  TopologyByExample.ultraconnected_of_ultranormal
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X : Type _) [TopologicalSpace X] [PreconnectedSpace X] [ZeroDimensionalSpace X] :
     IndiscreteTopology X :=
   TopologyByExample.indiscreteTopology_of_preconnectedSpace
@@ -2459,6 +2477,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.countable-chain-condition-discrete-implies-countable» (X : Type _) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [DiscreteTopology X] :
     Countable X :=
   TopologyByExample.countable_of_ccc_of_discreteTopology h1
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.countable-completely-regular-implies-zero-dimensional» (X : Type _) [TopologicalSpace X] [Countable X] [CompletelyRegularSpace X] :
+    ZeroDimensionalSpace X :=
+  inferInstance
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2928,14 +2954,6 @@ theorem «conditional_rule.cw-complex-implies-locally-connected» (X : Type _) [
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.cw-complex-implies-paracompact» (X : Type _) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
-    ParacompactSpace X :=
-  TopologyByExample.CWComplexes.cw_paracompact
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.cw-complex-implies-perfectly-normal» (X : Type _) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     PerfectlyNormalSpace X :=
   TopologyByExample.CWComplexes.cw_perfectlyNormal
@@ -3200,6 +3218,14 @@ theorem «conditional_rule.embeddable-in-real-line-implies-dim-at-most-one» (X 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.embeddable-in-real-line-implies-go-space» (X : Type _) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+    TopologyByExample.GeneralizedOrderedSpace X :=
+  TopologyByExample.GeneralizedOrderedSpace.of_real_embedding
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.embeddable-in-real-line-implies-has-countable-dispersion-set» (X : Type _) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     TopologyByExample.HasCountableDispersionSet X :=
   TopologyByExample.PolishSpaces.embeddableInRealLine_hasCountableDispersionSet
@@ -3368,6 +3394,22 @@ theorem «conditional_rule.fixed-point-property-omega-rothberger-implies-strongl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.go-space-second-countable-implies-embeddable-in-real-line» (X : Type _) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [SecondCountableTopology X] :
+    TopologyByExample.EmbeddableInRealLine X :=
+  TopologyByExample.GeneralizedOrderedSpace.embedsReal
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.go-space-totally-disconnected-implies-ultranormal» (X : Type _) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [TotallyDisconnectedSpace X] :
+    TopologyByExample.UltranormalSpace X :=
+  TopologyByExample.GeneralizedOrderedSpace.ultranormal
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.has-cofinite-topology-implies-t1» (X : Type _) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
     T1Space X :=
   TopologyByExample.HasCofiniteTopology.t1
@@ -3528,14 +3570,6 @@ theorem «conditional_rule.indiscrete-implies-ultraconnected» (X : Type _) [Top
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.indiscrete-nonempty-implies-admits-topological-group-structure» (X : Type _) [TopologicalSpace X] [IndiscreteTopology X] [Nonempty X] :
-    TopologyByExample.AdmitsTopologicalGroupStructure X :=
-  TopologyByExample.indiscrete_nonempty_admitsTopologicalGroupStructure
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.indiscrete-t0-implies-subsingleton» (X : Type _) [TopologicalSpace X] [IndiscreteTopology X] [T0Space X] :
     Subsingleton X :=
   subsingleton_iff_indiscreteTopology.2 inferInstance
@@ -3595,6 +3629,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.linearly-orderable-implies-countably-paracompact» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.CountablyParacompactSpace X :=
   by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.OrderTopology.countablyParacompactSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.linearly-orderable-implies-go-space» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    TopologyByExample.GeneralizedOrderedSpace X :=
+  TopologyByExample.generalizedOrdered_of_orderable h1
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3747,6 +3789,30 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.locally-one-euclidean-second-countable-implies-sigma-compact» (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) [SecondCountableTopology X] :
     SigmaCompactSpace X :=
   Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T478 _ _ h1 inferInstance hn)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.locally-orderable-locally-connected-implies-locally-compact» (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [LocallyConnectedSpace X] :
+    LocallyCompactSpace X :=
+  TopologyByExample.LocallyOrderableSpace.localCompact
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.locally-orderable-regular-connected-implies-locally-connected» (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [RegularSpace X] [PreconnectedSpace X] :
+    LocallyConnectedSpace X :=
+  TopologyByExample.LocallyOrderableSpace.connectedLocal
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.locally-orderable-totally-disconnected-regular-implies-zero-dimensional» (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [TotallyDisconnectedSpace X] [RegularSpace X] :
+    ZeroDimensionalSpace X :=
+  TopologyByExample.LocallyOrderableSpace.zeroDimensional
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -4144,6 +4210,14 @@ theorem «conditional_rule.open-path-components-totally-separated-implies-counta
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.open-path-components-totally-separated-implies-toronto» (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenPathComponents (X)) [TotallySeparatedSpace X] :
+    TopologyByExample.TorontoSpace X :=
+  Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T377 _ _ h1 hn inferInstance)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.paracompact-scattered-dispersion-point-implies-compact» (X : Type _) [TopologicalSpace X] [ParacompactSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.HasDispersionPoint X] :
     CompactSpace X :=
   TopologyByExample.compactSpace_of_paracompactSpace_of_scatteredSpace_of_hasDispersionPoint
@@ -4155,6 +4229,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.paracompact-t2-implies-normal» (X : Type _) [TopologicalSpace X] [ParacompactSpace X] [T2Space X] :
     NormalSpace X :=
   TopologyByExample.normalSpace_of_paracompactSpace_of_t2Space
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.paracompact-t2-scattered-implies-ultranormal» (X : Type _) [TopologicalSpace X] [ParacompactSpace X] [T2Space X] [TopologyByExample.ScatteredSpace X] :
+    TopologyByExample.UltranormalSpace X :=
+  TopologyByExample.ultra_of_scattered
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -5206,6 +5288,14 @@ theorem «conditional_rule.strongly-connected-ultraparacompact-implies-weakly-lo
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.strongly-locally-homogeneous-totally-separated-implies-zero-dimensional» (X : Type _) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TotallySeparatedSpace X] :
+    ZeroDimensionalSpace X :=
+  TopologyByExample.HomeoGroups.slh_totallySeparated_zeroDimensional
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.subsingleton-implies-abelian-homeomorphism-group» (X : Type _) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.AbelianHomeomorphismGroup X :=
   TopologyByExample.HomeoGroups.subsingleton_abelianHomeomorphismGroup
@@ -5726,6 +5816,14 @@ theorem «conditional_rule.t2-totally-disconnected-weakly-locally-compact-implie
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.toronto-not-finite-implies-not-has-cut-point» (X : Type _) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ¬(Finite X)) :
+    ¬(TopologyByExample.HasCutPoint X) :=
+  TopologyByExample.TorontoSpace.no_cut_point h2
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X : Type _) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.HasCountableDispersionSet X :=
   inferInstance
@@ -5745,6 +5843,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X : Type _) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
   inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.totally-disconnected-weakly-contractible-implies-go-space» (X : Type _) [TopologicalSpace X] [TotallyDisconnectedSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.GeneralizedOrderedSpace X :=
+  Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T432 _ _ hn inferInstance h2)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -5849,6 +5955,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.ultraparacompact-implies-ultranormal» (X : Type _) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.UltranormalSpace X :=
   Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f7_1 _ _ inferInstance hn)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.ultraparacompact-metrizable-implies-linearly-orderable» (X : Type _) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] [TopologicalSpace.MetrizableSpace X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+  TopologyByExample.OrderedPartition.orderable
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in

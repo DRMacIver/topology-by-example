@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessCo
 import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -76,6 +78,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
 import TopologyByExample.Theorems.BingSupport
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.BridgeClassical
 import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
@@ -130,6 +133,7 @@ import TopologyByExample.Theorems.IsolatedMore
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
@@ -5787,7 +5791,7 @@ private theorem factSGZT52FE7BVT : ¬(TotallySeparatedSpace (Topology.WithUpper 
 private theorem factAVWSHMZMV3VO : ¬(TotallySeparatedSpace (spKLGMUXZLUPT3)) :=
   propLogic7PWUW42FGD5U _ _ factSGZT52FE7BVT («conditional_rule.sum-totally-separated» (X := (Topology.WithUpper ℕ)) (Y := (Topology.WithUpper ℕ)))
 private theorem factWT3BP2G5Z6QZ : TopologyByExample.LocalHomotopy.LocalContractible ((Topology.WithUpper ℕ)) :=
-  propLogic2ONNXVYZFURY _ _ factPR4KETLXP3PA (fun _ ↦ «conditional_rule.hereditarily-connected-implies-locally-contractible» (X := (Topology.WithUpper ℕ)))
+  propLogic2ONNXVYZFURY _ _ factGB6BF22JA3CJ (fun _ ↦ «conditional_rule.alexandrov-implies-locally-contractible» (X := (Topology.WithUpper ℕ)))
 private theorem factQQQMZJFWFIQ3 : LocallyContractibleSpace ((Topology.WithUpper ℕ)) :=
   propLogicOVQ5B3QYRHE2 _ _ factWT3BP2G5Z6QZ (fun h1 ↦ «conditional_rule.locally-contractible-implies-lc» (X := (Topology.WithUpper ℕ)) (h1 := h1))
 private theorem factKQFOY7EX6DHI : ¬(ZeroDimensionalSpace (Topology.WithUpper ℕ)) :=

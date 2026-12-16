@@ -148,6 +148,8 @@ import TopologyByExample.Theorems.Morita.Balogh.Setup
 import TopologyByExample.Theorems.Morita.BingH
 import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
+import TopologyByExample.Theorems.NetworkValues
+import TopologyByExample.Theorems.Networks
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
@@ -1813,8 +1815,11 @@ private theorem factDUXVGVXUFCTH : TopologyByExample.CoherentSpace (spY6PFFVBLGL
   propLogicOIS37JTDJG7Z _ _ _ _ _ _ _ _ _ _ factUP4V4GCCRDL3 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.SequentialFan)))
 private theorem factYO3YDYFIN6LO : TopologyByExample.CoherentSpace (spFIYAJ3KSDRAY) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.fact6VLD7ODSNID2 factDUXVGVXUFCTH («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (spY6PFFVBLGL5M)))
+private theorem factKHCMFBLJGCLW : TopologyByExample.CountableKNetwork TopologyByExample.SequentialFan := TopologyByExample.SequentialFan.countableKNetwork
+private theorem fact3ROARTFCPHAG : ¬(SecondCountableTopology TopologyByExample.SequentialFan) :=
+  propLogicBTI3WTX5LYSO _ _ factJCWRB6YLN6OK (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem factGEV4VXQIKSJF : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.SequentialFan) :=
-  propLogicBTI3WTX5LYSO _ _ fact4M2YIPXRA3U2 (fun _ ↦ «conditional_rule.noetherian-implies-locally-connected» (X := (TopologyByExample.SequentialFan)))
+  propLogicYBXLQPAK6EFF _ _ _ factKHCMFBLJGCLW fact3ROARTFCPHAG (fun _ _ ↦ «conditional_rule.noetherian-countable-k-network-implies-second-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem factBBCHXJNGM47A : ¬(TopologicalSpace.NoetherianSpace (spY6PFFVBLGL5M)) :=
   propLogicFMFBO3QBI4TO _ _ factGEV4VXQIKSJF («conditional_rule.one-point-compactification-noetherian-reflects» (X := (TopologyByExample.SequentialFan)))
 private theorem fact6GTK7DYVFRJ3 : ¬(TopologicalSpace.NoetherianSpace (spFIYAJ3KSDRAY)) :=
@@ -1825,8 +1830,6 @@ private theorem fact3MNMQRSADFDC : ¬(ZeroDimensionalSpace (spY6PFFVBLGL5M)) :=
   propLogicBTI3WTX5LYSO _ _ factSE3CC4AWYRBS (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (spY6PFFVBLGL5M)))
 private theorem factOJ5MU2AML3KK : ¬(ZeroDimensionalSpace (spFIYAJ3KSDRAY)) :=
   propLogicEORSNBC7IGRK _ _ _ fact3MNMQRSADFDC («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (spY6PFFVBLGL5M)))
-private theorem fact3ROARTFCPHAG : ¬(SecondCountableTopology TopologyByExample.SequentialFan) :=
-  propLogicBTI3WTX5LYSO _ _ factJCWRB6YLN6OK (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem fact5BMVRGC5PHBP : ¬(Finite TopologyByExample.SequentialFan) :=
   propLogicHSOW4744KAQM _ _ fact3ROARTFCPHAG (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem factSRPR7M5JSMEW : ¬(Finite (spY6PFFVBLGL5M)) :=

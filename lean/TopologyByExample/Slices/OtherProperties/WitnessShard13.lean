@@ -127,6 +127,8 @@ import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.CozeroComplements
 import TopologyByExample.Theorems.CozeroMore
+import TopologyByExample.Theorems.CutMore
+import TopologyByExample.Theorems.CutPoints
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -4990,13 +4992,12 @@ private theorem fact3MBYVXZXJJMM : ¬(TopologicalSpace.MetrizableSpace (spFVDBEW
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factU5FMA6S4SLWL («conditional_rule.product-metrizable» (X := (OnePoint TopologyByExample.LongRay)) (Y := (TopologyByExample.KhalimskyLine)))
 private theorem factFQKMOMNWKFV6 : ¬(TopologicalSpace.MetrizableSpace (spORH6Q7ZLLH42)) :=
   propLogicAHLBXSEGHYIE _ _ fact3MBYVXZXJJMM («conditional_rule.uniform-cone-metrizable-reflection» (X := (spFVDBEWYMZVDH)))
-private theorem factUBCFL7WOURWH : ¬(CountablyCompactSpace TopologyByExample.KhalimskyLine) :=
-  propLogicHSOW4744KAQM _ _ factBRRYKELSMD5S (fun _ ↦ «conditional_rule.countably-compact-implies-limit-point-compact» (X := (TopologyByExample.KhalimskyLine)))
+private theorem factP4XDYZSELLDR : TopologyByExample.CutPointSpace TopologyByExample.KhalimskyLine := TopologyByExample.CutMore.khalimsky
 private theorem factBEOHN7S5F7KV : ¬(CompactSpace TopologyByExample.KhalimskyLine) :=
-  propLogicHSOW4744KAQM _ _ factUBCFL7WOURWH (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.KhalimskyLine)))
+  propLogic27A7SAUGIGCQ _ _ factP4XDYZSELLDR (fun _ ↦ «conditional_rule.cut-point-space-implies-not-compact» (X := (TopologyByExample.KhalimskyLine)))
 private theorem factDVFMHXL4TSOS : ¬(CompactSpace (spFVDBEWYMZVDH)) :=
-  have _h4328 : Nonempty (OnePoint TopologyByExample.LongRay) := conditionZOPIUTNM3S56
-  have _h4329 : Nonempty TopologyByExample.KhalimskyLine := conditionXA5GKXVACOOT
+  have _h4326 : Nonempty (OnePoint TopologyByExample.LongRay) := conditionZOPIUTNM3S56
+  have _h4327 : Nonempty TopologyByExample.KhalimskyLine := conditionXA5GKXVACOOT
   propLogicFV2LFWBCLOWO _ _ _ factBEOHN7S5F7KV («conditional_rule.product-compact» (X := (OnePoint TopologyByExample.LongRay)) (Y := (TopologyByExample.KhalimskyLine)))
 private theorem factXLWEVJZ7ZCVJ : ¬(CompactSpace (spORH6Q7ZLLH42)) :=
   propLogicAHLBXSEGHYIE _ _ factDVFMHXL4TSOS («conditional_rule.uniform-cone-compact-reflection» (X := (spFVDBEWYMZVDH)))
@@ -5006,6 +5007,8 @@ private theorem factSHBNHLKAGDEZ : SigmaCompactSpace (spFVDBEWYMZVDH) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared01.fact5HXH6QNRARNB factJ76AM2YNXOGC (fun _ _ ↦ «conditional_rule.product-sigma-compact.forward» (X := (OnePoint TopologyByExample.LongRay)) (Y := (TopologyByExample.KhalimskyLine)))
 private theorem fact5CCTLYBRG62Z : SigmaCompactSpace (spORH6Q7ZLLH42) :=
   propLogic4PMWLDHUWOJX _ _ factSHBNHLKAGDEZ («conditional_rule.uniform-cone-sigma-compact» (X := (spFVDBEWYMZVDH)))
+private theorem factUBCFL7WOURWH : ¬(CountablyCompactSpace TopologyByExample.KhalimskyLine) :=
+  propLogicHSOW4744KAQM _ _ factBRRYKELSMD5S (fun _ ↦ «conditional_rule.countably-compact-implies-limit-point-compact» (X := (TopologyByExample.KhalimskyLine)))
 private theorem factO7VVSXGEZM32 : ¬(CountablyCompactSpace (spFVDBEWYMZVDH)) :=
   have _h4340 : Nonempty (OnePoint TopologyByExample.LongRay) := conditionZOPIUTNM3S56
   propLogicFMFBO3QBI4TO _ _ factUBCFL7WOURWH («conditional_rule.product-countably-compact-second-factor» (X := (OnePoint TopologyByExample.LongRay)) (Y := (TopologyByExample.KhalimskyLine)))

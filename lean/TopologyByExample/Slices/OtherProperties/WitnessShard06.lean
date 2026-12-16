@@ -651,21 +651,21 @@ private theorem factBLUIVAO4OE3G : ¬(TopologicalSpace.MetrizableSpace (spZU4JJY
   have _h180 : Nonempty TopologyByExample.AlexandroffSquare := conditionUWRW5NWSTCKU
   have _h181 : Nonempty TopologyByExample.PointedRationalExtension := conditionZ3J5Y6G2QSIP
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factIVQHR6TJ2TEY («conditional_rule.product-metrizable» (X := (TopologyByExample.AlexandroffSquare)) (Y := (TopologyByExample.PointedRationalExtension)))
-private theorem fact4UUDXIEVSSHM : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.PointedRationalExtension) := TopologyByExample.PointedRationalExtension.not_pseudocompactSpace
-private theorem factLPZDXZZ7WAYB : ¬(CountablyCompactSpace TopologyByExample.PointedRationalExtension) :=
-  propLogicHSOW4744KAQM _ _ fact4UUDXIEVSSHM (fun _ ↦ «conditional_rule.countably-compact-implies-pseudocompact» (X := (TopologyByExample.PointedRationalExtension)))
 private theorem factJXVBWOETYQM4 : ¬(CompactSpace TopologyByExample.PointedRationalExtension) :=
-  propLogicHSOW4744KAQM _ _ factLPZDXZZ7WAYB (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.PointedRationalExtension)))
+  propLogic27A7SAUGIGCQ _ _ factPWPWHPE5Y7YZ (fun _ ↦ «conditional_rule.cut-point-space-implies-not-compact» (X := (TopologyByExample.PointedRationalExtension)))
 private theorem factKX2HIS45FCFN : ¬(CompactSpace (spZU4JJYDL22D6)) :=
-  have _h188 : Nonempty TopologyByExample.AlexandroffSquare := conditionUWRW5NWSTCKU
-  have _h189 : Nonempty TopologyByExample.PointedRationalExtension := conditionZ3J5Y6G2QSIP
+  have _h186 : Nonempty TopologyByExample.AlexandroffSquare := conditionUWRW5NWSTCKU
+  have _h187 : Nonempty TopologyByExample.PointedRationalExtension := conditionZ3J5Y6G2QSIP
   propLogicFV2LFWBCLOWO _ _ _ factJXVBWOETYQM4 («conditional_rule.product-compact» (X := (TopologyByExample.AlexandroffSquare)) (Y := (TopologyByExample.PointedRationalExtension)))
 private theorem factEJLVESWQM7AA : ¬(SigmaCompactSpace TopologyByExample.PointedRationalExtension) :=
   propLogicBTI3WTX5LYSO _ _ factCFTTHWZQRLUS (fun _ ↦ «conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.PointedRationalExtension)))
 private theorem factHNDVKH5DI72N : ¬(SigmaCompactSpace (spZU4JJYDL22D6)) :=
-  have _h194 : Nonempty TopologyByExample.AlexandroffSquare := conditionUWRW5NWSTCKU
-  have _h195 : Nonempty TopologyByExample.PointedRationalExtension := conditionZ3J5Y6G2QSIP
+  have _h192 : Nonempty TopologyByExample.AlexandroffSquare := conditionUWRW5NWSTCKU
+  have _h193 : Nonempty TopologyByExample.PointedRationalExtension := conditionZ3J5Y6G2QSIP
   propLogicFV2LFWBCLOWO _ _ _ factEJLVESWQM7AA («conditional_rule.product-sigma-compact» (X := (TopologyByExample.AlexandroffSquare)) (Y := (TopologyByExample.PointedRationalExtension)))
+private theorem fact4UUDXIEVSSHM : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.PointedRationalExtension) := TopologyByExample.PointedRationalExtension.not_pseudocompactSpace
+private theorem factLPZDXZZ7WAYB : ¬(CountablyCompactSpace TopologyByExample.PointedRationalExtension) :=
+  propLogicHSOW4744KAQM _ _ fact4UUDXIEVSSHM (fun _ ↦ «conditional_rule.countably-compact-implies-pseudocompact» (X := (TopologyByExample.PointedRationalExtension)))
 private theorem factFAZCHHVE6W4M : ¬(CountablyCompactSpace (spZU4JJYDL22D6)) :=
   have _h198 : Nonempty TopologyByExample.AlexandroffSquare := conditionUWRW5NWSTCKU
   propLogicFMFBO3QBI4TO _ _ factLPZDXZZ7WAYB («conditional_rule.product-countably-compact-second-factor» (X := (TopologyByExample.AlexandroffSquare)) (Y := (TopologyByExample.PointedRationalExtension)))

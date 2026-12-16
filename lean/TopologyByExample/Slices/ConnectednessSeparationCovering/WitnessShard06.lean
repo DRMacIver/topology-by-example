@@ -1953,10 +1953,10 @@ private theorem factA5GICQRNY63B : LocallyConnectedSpace (spTTY2XSL4VKYJ) :=
 private theorem factDBX3DN3AQCQQ : ¬(TopologyByExample.LocallyArcConnectedSpace (spTTY2XSL4VKYJ)) :=
   have _h1508 : Nonempty (ℕ × WithTopology Bool ⊤) := condition6EWWNG6OQIBC
   propLogicR6E4PL2BOPDS _ («conditional_rule.closed-extension-not-locally-arc-connected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem factCS5HK5EAPXSL : ¬(Finite (spTTY2XSL4VKYJ)) :=
-  propLogic65OWCPMFE6TS _ _ Shared00.fact5RFXSJLH3T7A («conditional_rule.closed-extension-finite» (X := (ℕ × WithTopology Bool ⊤)))
+private theorem factF7DFBPEVBGM7 : 4 ≤ Cardinal.mk (spTTY2XSL4VKYJ) :=
+  propLogicNDR4TUXYEWYD _ _ _ _ Shared00.factUFTESSHSHJDK («conditional_rule.closed-extension-small-cardinalities» (X := (ℕ × WithTopology Bool ⊤)))
 private theorem factUEYJWQWNO5ZM : ¬(TopologyByExample.BiconnectedSpace (spTTY2XSL4VKYJ)) :=
-  propLogicNBUBIG26CRZ5 _ _ _ factHFNLHN7KE375 factCS5HK5EAPXSL (fun _ h2 ↦ «conditional_rule.biconnected-not-t0-implies-finite» (X := (spTTY2XSL4VKYJ)) (h2 := h2))
+  propLogicYBXLQPAK6EFF _ _ _ factF7DFBPEVBGM7 factHFNLHN7KE375 (fun _ h2 ↦ «conditional_rule.biconnected-at-least-four-points-implies-t0» (X := (spTTY2XSL4VKYJ)) (h2 := h2))
 private theorem factFH7Q6GYXB34D : ¬(TopologyByExample.HasDispersionPoint (spTTY2XSL4VKYJ)) :=
   propLogicG455BV54XJ3S _ _ Shared00.factUC7CEFIXIR7T («conditional_rule.closed-extension-dispersion-point» (X := (ℕ × WithTopology Bool ⊤)))
 private theorem fact3Q5TS7KVZRYD : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spTTY2XSL4VKYJ)) :=
