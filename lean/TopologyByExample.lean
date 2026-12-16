@@ -1356,6 +1356,7 @@ public import TopologyByExample.Spaces.SequentialBridgeTree
 public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SharpLayeredSpace
+public import TopologyByExample.Spaces.SheetWedge
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SigmaProduct.Basic
