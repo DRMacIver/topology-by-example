@@ -128,23 +128,32 @@ local notation "I" => UniformUltrafilterOmegaOne
 
 /-- A closed discrete family of ports meeting each nontrivial connected set
 on a large set of indices. -/
-structure Frame (Y : Type) [TopologicalSpace Y] where
+structure IndexedFrame {J : Type} (U : Ultrafilter J) (Y : Type) [TopologicalSpace Y] where
   /-- The common ports. -/
-  a : I → Y
+  a : J → Y
+  /-- No single port is essential. -/
+  free : ∀ j, {j} ∉ U
   /-- Different indices mark different points. -/
   inj : Injective a
   /-- Every subset of ports is closed. -/
   closed : ∀ s ⊆ range a, IsClosed s
   /-- Each nontrivial connected subset contains a large set of ports. -/
-  large : ∀ {C : Set Y}, IsPreconnected C → ¬C.Subsingleton → {i | a i ∈ C} ∈ ultra
+  large : ∀ {C : Set Y}, IsPreconnected C → ¬C.Subsingleton → {i | a i ∈ C} ∈ U
+
+/-- The frame with uncountably many ports. -/
+abbrev Frame (Y : Type) [TopologicalSpace Y] := IndexedFrame ultra Y
 
 /-- Fix one index to replace. -/
-def idx : I := (ultra.nonempty_of_mem Filter.univ_mem).choose
+def index {J : Type} (U : Ultrafilter J) : J := (U.nonempty_of_mem Filter.univ_mem).choose
 
-variable {Y : Type} [TopologicalSpace Y] (F : Frame Y) (B : Type*)
+/-- Distinguished port of the uniform frame. -/
+abbrev idx : I := index ultra
+
+variable {J : Type} {U : Ultrafilter J}
+variable {Y : Type} [TopologicalSpace Y] (F : IndexedFrame U Y) (B : Type*)
 
 /-- The port to be replaced. -/
-def port : range F.a := ⟨F.a idx,mem_range_self _⟩
+def port : range F.a := ⟨F.a (index U),mem_range_self _⟩
 
 /-- Replace one port by the label space. -/
 abbrev Over := PortBouquet.Space B (port F)
@@ -187,17 +196,40 @@ theorem para [T2Space Y] [CompletelyNormalSpace Y] [ParacompactSpace Y]
 
 theorem bic [Nonempty B] [TotallyDisconnectedSpace B] [PreconnectedSpace Y] :
     BiconnectedSpace (Over F B) := by
-  have hn := UniformBridgeTree.large_ne idx
-  have ne (i : I) (h : i ≠ idx) : F.a i ≠ (port F).val := fun e ↦ h (F.inj e)
-  obtain ⟨j,hj⟩ := ultra.nonempty_of_mem hn
+  have hn : {i | i ≠ index U} ∈ U := Ultrafilter.compl_mem_iff_notMem.mpr (F.free _)
+  have ne (i : J) (h : i ≠ index U) : F.a i ≠ (port F).val := fun e ↦ h (F.inj e)
+  obtain ⟨j,hj⟩ := U.nonempty_of_mem hn
   let q : Other (port F) := ⟨⟨_,mem_range_self j⟩,fun e ↦ ne j hj (congrArg Subtype.val e)⟩
   apply PortBouquet.biconnected B (port F) F.closed q
   intro A D hA hD ha hd
-  obtain ⟨i,hi,h₁,h₂⟩ := ultra.nonempty_of_mem
-    (ultra.inter_mem hn (ultra.inter_mem (F.large hA ha) (F.large hD hd)))
+  obtain ⟨i,hi,h₁,h₂⟩ := U.nonempty_of_mem
+    (U.inter_mem hn (U.inter_mem (F.large hA ha) (F.large hD hd)))
   exact ⟨F.a i,⟨h₁,h₂⟩,mem_range_self _,ne i hi⟩
 
-theorem not_lindelof [Nonempty B] : ¬LindelofSpace (Over F B) := by
+/-- Deleting all the remaining shared ports disperses the bouquet. -/
+theorem countableDispersion [Countable J] [TotallyDisconnectedSpace B] :
+    HasCountableDispersionSet (Over F B) := by
+  let p := port F
+  let : Countable (range F.a) := (countable_range F.a).to_subtype
+  have hinj : Injective (fun z : Other p ↦ z.point) := by
+    rintro ⟨x,_⟩ ⟨y,_⟩ (h : x = y)
+    subst y
+    rfl
+  let : Countable (Other p) := hinj.countable
+  refine ⟨range (shared B p),countable_range _,?_⟩
+  intro C hs hc
+  have hsub : (project B p '' C).Subsingleton := by
+    by_contra hn
+    have h := F.large (hc.image _ (continuous_project B p).continuousOn) hn
+    have he : {i | i ≠ index U} ∈ U := Ultrafilter.compl_mem_iff_notMem.mpr (F.free _)
+    obtain ⟨i,hi,x,hx,hp⟩ := U.nonempty_of_mem (U.inter_mem he h)
+    let z : Other p := ⟨⟨_,mem_range_self i⟩,fun e ↦ hi (F.inj (congrArg Subtype.val e))⟩
+    exact hs hx ⟨z,(eq_shared_of_project_eq B p z hp).symm⟩
+  intro x hx y hy
+  exact isTotallyDisconnected_fiber B p F.closed (project B p x) C
+    (fun _ hz ↦ hsub (mem_image_of_mem _ hz) (mem_image_of_mem _ hx)) hc hx hy
+
+theorem not_lindelof (F : Frame Y) [Nonempty B] : ¬LindelofSpace (Over F B) := by
   intro h
   have : LindelofSpace Y := LindelofSpace.of_continuous_surjective
     (continuous_project B (port F)) (fun y ↦ ⟨_,project_copy B (port F) (Classical.arbitrary B) y⟩)
@@ -208,6 +240,7 @@ theorem not_lindelof [Nonempty B] : ¬LindelofSpace (Over F B) := by
 
 /-- The ports of the uniform tree are its apexes. -/
 def uniform : Frame UniformBridgeTree where
+  free i := notMem_ultra_of_countable (countable_singleton i)
   a := UniformBridgeTree.apex
   inj := UniformBridgeTree.apex_injective
   closed _ := UniformBridgeTree.closed_subset_apex

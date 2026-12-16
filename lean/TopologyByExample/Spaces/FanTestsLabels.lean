@@ -26,13 +26,34 @@ open TopologyByExample.BiconnectedBridge
 
 namespace TopologyByExample.FanTests.Tree
 
-private theorem arm_mem (D : Set I) (w : Tree) (t : Test) (n : ℕ) (z : Z) :
+variable {J : Type} [System J]
+
+omit [System J] in
+private theorem detect {x y : (Set J → Bool)} (hx : Defect x) (hxy : x ≠ y) :
+    ∃ f : (Set J → Bool) → Bool, Continuous f ∧ f x = true ∧ f y = false ∧
+      ∀ z, ¬Defect z → f z = false := by
+  obtain ⟨A, ha⟩ := hx
+  obtain ⟨B, hb⟩ := Function.ne_iff.mp hxy
+  let C := {z : (Set J → Bool) | z A = z Aᶜ} ∩ {z | z B = x B}
+  have hc : IsClopen C := by
+    have h₁ : IsClopen {z : (Set J → Bool) | z A = z Aᶜ} :=
+      (isClopen_discrete {t : Bool × Bool | t.1 = t.2}).preimage
+        (f := fun z : (Set J → Bool) ↦ (z A, z Aᶜ))
+          ((continuous_apply A).prodMk (continuous_apply Aᶜ))
+    exact h₁.inter ((isClopen_discrete ({x B} : Set Bool)).preimage (continuous_apply B))
+  exact ⟨C.boolIndicator, (continuous_boolIndicator_iff_isClopen _).mpr hc,
+    (C.mem_iff_boolIndicator _).mp ⟨ha, rfl⟩,
+    (C.notMem_iff_boolIndicator _).mp fun h ↦ hb h.2.symm,
+    fun _ hz ↦ (C.notMem_iff_boolIndicator _).mp fun h ↦ hz ⟨A, h.1⟩⟩
+
+
+private theorem arm_mem (D : Set J) (w : TreeOf J) (t : TestOf J) (n : ℕ) (z : Z) :
     arm w t n z ∈ (apex '' D)ᶜ := by
   rintro ⟨i, -, he⟩
   unfold arm at he
   split at he <;> cases he
 
-private theorem closed_apex (D : Set I) : IsClosed (apex '' D) := by
+private theorem closed_apex (D : Set J) : IsClosed (apex '' D) := by
   apply isOpen_compl_iff.mp
   refine isOpen_iff.mpr ⟨fun w t n ↦ ?_, fun w t _ ↦
     Eventually.of_forall fun n ↦ arm_mem D w t n p⟩
@@ -41,10 +62,10 @@ private theorem closed_apex (D : Set I) : IsClosed (apex '' D) := by
 
 /-- A continuous rule on each cube suffices if all but finitely many feet of each
 test inherit the value at the corresponding child. -/
-private theorem continuousOn_rules {Y : Type} [TopologicalSpace Y] {D : Set I}
-    (f : Tree → Y) (g : Tree → Cube → Y)
-    (hg : ∀ w, Continuous (g w)) (hc : ∀ w, g w centre = f w)
-    (hm : ∀ w, ∀ i ∉ D, g w (mark i) = f (apex i))
+private theorem continuousOn_rules {Y : Type} [TopologicalSpace Y] {D : Set J}
+    (f : (TreeOf J) → Y) (g : (TreeOf J) → (Set J → Bool) → Y)
+    (hg : ∀ w, Continuous (g w)) (hc : ∀ w, g w origin = f w)
+    (hm : ∀ w, ∀ i ∉ D, g w (evalAt i) = f (apex i))
     (hb : ∀ w z, g w z.val = f (child w z))
     (ha : ∀ w t n, Continuous (f ∘ arm w t n))
     (he : ∀ w t, ∀ᶠ n in atTop, f (feet w t n) = f (child w (t.u n))) :
@@ -62,9 +83,9 @@ private theorem continuousOn_rules {Y : Type} [TopologicalSpace Y] {D : Set I}
     generalize hx : t.x = x
     have hu := hx ▸ t.hx
     rcases hu with rfl | ⟨i, rfl⟩ | h
-    · rw [point_centre, hc]
-    · rw [point_mark]
-      exact hm _ _ fun hi ↦ hw.1 (by rw [hx, point_mark]; exact mem_image_of_mem _ hi)
+    · rw [point_origin, hc]
+    · rw [point_evalAt]
+      exact hm _ _ fun hi ↦ hw.1 (by rw [hx, point_evalAt]; exact mem_image_of_mem _ hi)
     · rw [point_bad _ h]
       exact hb w ⟨x, h⟩
   have hmem : g w t.x ∈ V := hlim.symm ▸ hw.2
@@ -76,14 +97,14 @@ private theorem continuousOn_rules {Y : Type} [TopologicalSpace Y] {D : Set I}
   exact hn
 
 /-- Use a binary label inherited at the root of each arm. -/
-private def read (a : I → Bool) (g : Tree → Bool → Cube → Bool) :
-    Tree → Bool :=
+private def read (a : J → Bool) (g : (TreeOf J) → Bool → (Set J → Bool) → Bool) :
+    (TreeOf J) → Bool :=
   fun x ↦ x.rec a (fun w z b ↦ g w b z.val) (fun w t n _ b ↦ g w b (t.u n).val)
 
-private theorem continuousOn_read {D : Set I} {a : I → Bool}
-    {g : Tree → Bool → Cube → Bool}
-    (hg : ∀ w b, Continuous (g w b)) (hc : ∀ w b, g w b centre = b)
-    (hm : ∀ w b, ∀ i ∉ D, g w b (mark i) = a i) :
+private theorem continuousOn_read {D : Set J} {a : J → Bool}
+    {g : (TreeOf J) → Bool → (Set J → Bool) → Bool}
+    (hg : ∀ w b, Continuous (g w b)) (hc : ∀ w b, g w b origin = b)
+    (hm : ∀ w b, ∀ i ∉ D, g w b (evalAt i) = a i) :
     ContinuousOn (read a g) (apex '' D)ᶜ := by
   refine continuousOn_rules _ (fun w ↦ g w (read a g w)) (fun _ ↦ hg _ _) (fun _ ↦ hc _ _)
     (fun _ ↦ hm _ _) (fun _ _ ↦ rfl) ?_ ?_
@@ -97,22 +118,22 @@ private theorem continuousOn_read {D : Set I} {a : I → Bool}
   · intro w t
     exact Eventually.of_forall fun n ↦ by rw [feet_eq]; rfl
 
-private def depth : Tree → ℕ
+private def depth : (TreeOf J) → ℕ
   | apex _ => 0
   | child w _ => depth w + 1
   | inner w _ _ _ => depth w + 2
 
 /-- Distinguish a point of a chosen arm from every other vertex of at most
 the same depth, by reading only that arm in the parameter space. -/
-private theorem label_inner {D : Set I} (hd : D ∈ ultra)
-    (v : Tree) (s : Test) (m : ℕ) (x : {z : Z // z ≠ q}) (y : Tree)
+private theorem label_inner {D : Set J} (hd : D ∈ (system J))
+    (v : (TreeOf J)) (s : (TestOf J)) (m : ℕ) (x : {z : Z // z ≠ q}) (y : (TreeOf J))
     (hne : inner v s m x ≠ y) (hle : depth y ≤ depth (inner v s m x)) :
-    ∃ f : Tree → Z, ContinuousOn f (apex '' D)ᶜ ∧ f (inner v s m x) ≠ f y := by
+    ∃ f : (TreeOf J) → Z, ContinuousOn f (apex '' D)ᶜ ∧ f (inner v s m x) ≠ f y := by
   classical
-  let g (b : Z) (z : Cube) := if z D then b else q
-  let f (a : Tree) : Z := a.rec (fun _ ↦ q) (fun _ z b ↦ g b z.val)
+  let g (b : Z) (z : (Set J → Bool)) := if z D then b else q
+  let f (a : (TreeOf J)) : Z := a.rec (fun _ ↦ q) (fun _ z b ↦ g b z.val)
     (fun w t n z b ↦ if w = v ∧ t = s ∧ n = m then z.val else g b (t.u n).val)
-  have small (w : Tree) (hw : depth w ≤ depth v + 1) : f w = q := by
+  have small (w : TreeOf J) (hw : depth w ≤ depth v + 1) : f w = q := by
     induction w with
     | apex _ => rfl
     | child w z ih =>
@@ -124,7 +145,7 @@ private theorem label_inner {D : Set I} (hd : D ∈ ultra)
       have hne' : w ≠ v := fun h ↦ by subst w; omega
       change (if w = v ∧ t = s ∧ n = m then z.val else g (f w) (t.u n).val) = q
       simp [hne', g, ih (by omega)]
-  have arm_eq (w : Tree) (t : Test) (n : ℕ) (h : ¬(w = v ∧ t = s ∧ n = m)) :
+  have arm_eq (w : TreeOf J) (t : TestOf J) (n : ℕ) (h : ¬(w = v ∧ t = s ∧ n = m)) :
       f ∘ arm w t n = fun _ ↦ f (child w (t.u n)) := by
     funext z
     simp only [Function.comp_apply, arm]
@@ -139,8 +160,8 @@ private theorem label_inner {D : Set I} (hd : D ∈ ultra)
     · intro w
       simp [g, hd]
     · intro w i hi
-      change g (f w) (mark i) = q
-      simp [g, mark, hi]
+      change g (f w) (evalAt i) = q
+      simp [g, evalAt, hi]
     · intro w t n
       by_cases h : w = v ∧ t = s ∧ n = m
       · obtain ⟨rfl, rfl, rfl⟩ := h
@@ -179,17 +200,17 @@ private theorem label_inner {D : Set I} (hd : D ∈ ultra)
       exact fun e ↦ hne (congrArg (inner _ _ _) (Subtype.ext e))
     · simpa [g, small w (by omega)] using x.property
 
-private theorem label_child {D : Set I} (hd : D ∈ ultra)
-    (v : Tree) (x : {x : Cube // Bad x}) (y : Tree)
+private theorem label_child {D : Set J} (hd : D ∈ (system J))
+    (v : (TreeOf J)) (x : {x : (Set J → Bool) // Defect x}) (y : (TreeOf J))
     (hne : child v x ≠ y) (hle : depth y ≤ depth (child v x)) :
-    ∃ f : Tree → Bool, ContinuousOn f (apex '' D)ᶜ ∧
+    ∃ f : (TreeOf J) → Bool, ContinuousOn f (apex '' D)ᶜ ∧
       f (child v x) = true ∧ f y = false := by
   classical
   let z := match y with
-    | child w t => if w = v then t.val else centre
-    | _ => centre
+    | child w t => if w = v then t.val else origin
+    | _ => origin
   have hx : x.val ≠ z := by
-    have hxc : x.val ≠ centre := fun e ↦ not_bad_centre (e ▸ x.property)
+    have hxc : x.val ≠ origin := fun e ↦ origin_good (e ▸ x.property)
     cases y with
     | apex _ | inner _ _ _ _ => exact hxc
     | child w t =>
@@ -198,9 +219,9 @@ private theorem label_child {D : Set I} (hd : D ∈ ultra)
         simp only [z, ite_eq_left rfl]
         exact fun e ↦ hne (congrArg (child v) (Subtype.ext e))
       simpa [z, hw] using hxc
-  obtain ⟨d, hdcont, hdx, hdz, hd0⟩ := SequentialBridgeTree.detect x.property hx
-  let a := fun _ : I ↦ false
-  let g (w : Tree) (b : Bool) (t : Cube) :=
+  obtain ⟨d, hdcont, hdx, hdz, hd0⟩ := detect x.property hx
+  let a := fun _ : J ↦ false
+  let g (w : TreeOf J) (b : Bool) (t : (Set J → Bool)) :=
     if b = false then (if w = v then d t else false) else t D
   let f := read a g
   have hcont : ContinuousOn f (apex '' D)ᶜ := by
@@ -210,14 +231,14 @@ private theorem label_child {D : Set I} (hd : D ∈ ultra)
       · by_cases h : w = v
         · simpa [g, h] using hdcont
         simpa [g, h] using
-          (continuous_const : Continuous fun _ : Cube ↦ false)
+          (continuous_const : Continuous fun _ : (Set J → Bool) ↦ false)
       simpa only [g, Bool.true_eq_false, ite_false] using
-        (continuous_apply D : Continuous fun t : Cube ↦ t D)
+        (continuous_apply D : Continuous fun t : (Set J → Bool) ↦ t D)
     · intro w b
-      cases b <;> simp [g, hd0 _ not_bad_centre, hd]
+      cases b <;> simp [g, hd0 _ origin_good, hd]
     · intro w b i hi
-      cases b <;> simp [g, a, hd0 _ (not_bad_mark i), mark, hi]
-  have small (w : Tree) (hw : depth w ≤ depth v) : f w = false := by
+      cases b <;> simp [g, a, hd0 _ (evalAt_good i), evalAt, hi]
+  have small (w : TreeOf J) (hw : depth w ≤ depth v) : f w = false := by
     induction w with
     | apex _ => rfl
     | child w t ih =>
@@ -249,31 +270,32 @@ private theorem label_child {D : Set I} (hd : D ∈ ultra)
       simp [g, hne', small w (by omega)]
 
 /-- A coordinate realising the prescribed values on all surviving marks. -/
-private def coord (D : Set I) (a : I → Bool) (b : Bool) : Set I :=
+private def coord (D : Set J) (a : J → Bool) (b : Bool) : Set J :=
   {i | (i ∈ D ∧ b = true) ∨ (i ∉ D ∧ a i = true)}
 
-private theorem centre_coord {D : Set I} (hd : D ∈ ultra) (a : I → Bool) (b : Bool) :
-    centre (coord D a b) = b := by
+private theorem centre_coord {D : Set J} (hd : D ∈ (system J)) (a : J → Bool) (b : Bool) :
+    origin (coord D a b) = b := by
   cases b
   · apply Bool.eq_false_iff.mpr
     intro h
-    rw [centre_eq_true] at h
-    obtain ⟨i, hi, h'⟩ := ultra.nonempty_of_mem (ultra.inter_mem hd h)
+    rw [origin_true] at h
+    obtain ⟨i, hi, h'⟩ := (system J).nonempty_of_mem ((system J).inter_mem hd h)
     simp [coord, hi] at h'
-  · exact (centre_eq_true _).mpr (mem_of_superset hd fun _ h ↦ Or.inl ⟨h, rfl⟩)
+  · exact (origin_true _).mpr (mem_of_superset hd fun _ h ↦ Or.inl ⟨h, rfl⟩)
 
-private theorem mark_coord {D : Set I} (a : I → Bool) (b : Bool) {i : I} (hi : i ∉ D) :
-    mark i (coord D a b) = a i := by
-  simp [mark, coord, hi]
+omit [System J] in
+private theorem mark_coord {D : Set J} (a : J → Bool) (b : Bool) {i : J} (hi : i ∉ D) :
+    evalAt i (coord D a b) = a i := by
+  simp [evalAt, coord, hi]
 
 /-- After deleting any large set of apexes the remaining tree is totally disconnected. -/
-theorem isTotallyDisconnected_compl_apex {D : Set I} (hd : D ∈ ultra) :
+theorem isTotallyDisconnected_compl_apex {D : Set J} (hd : D ∈ (system J)) :
     IsTotallyDisconnected (apex '' D)ᶜ := by
   classical
   intro C hs hc
   have labels {Y : Type} [TopologicalSpace Y] [TotallyDisconnectedSpace Y]
-      (x y : Tree) (hx : x ∈ C) (hy : y ∈ C)
-      (f : Tree → Y) (hf : ContinuousOn f (apex '' D)ᶜ) : f x = f y :=
+      (x y : (TreeOf J)) (hx : x ∈ C) (hy : y ∈ C)
+      (f : (TreeOf J) → Y) (hf : ContinuousOn f (apex '' D)ᶜ) : f x = f y :=
     (hc.image _ (hf.mono hs)).subsingleton (mem_image_of_mem _ hx) (mem_image_of_mem _ hy)
   intro x hx y hy
   wlog hle : depth y ≤ depth x generalizing x y
@@ -290,8 +312,8 @@ theorem isTotallyDisconnected_compl_apex {D : Set I} (hd : D ∈ ultra) :
     cases y with
     | child _ _ | inner _ _ _ _ => simp [depth] at hle
     | apex j =>
-      let a (k : I) : Bool := decide (k = i)
-      let g (_ : Tree) (b : Bool) (t : Cube) := t (coord D a b)
+      let a (k : J) : Bool := decide (k = i)
+      let g (_ : (TreeOf J)) (b : Bool) (t : (Set J → Bool)) := t (coord D a b)
       have hf : ContinuousOn (read a g) (apex '' D)ᶜ :=
         continuousOn_read (fun _ b ↦ continuous_apply (coord D a b))
           (fun _ b ↦ centre_coord hd a b) (fun _ b _ hi ↦ mark_coord _ b hi)
@@ -300,21 +322,21 @@ theorem isTotallyDisconnected_compl_apex {D : Set I} (hd : D ∈ ultra) :
       simp [a, hji] at he
 
 /-- Every nontrivial connected set contains almost all apexes. -/
-theorem large_apex {C : Set Tree} (hc : IsPreconnected C)
-    (hn : ¬C.Subsingleton) : {i | apex i ∈ C} ∈ ultra := by
+theorem large_apex {C : Set (TreeOf J)} (hc : IsPreconnected C)
+    (hn : ¬C.Subsingleton) : {i | apex i ∈ C} ∈ (system J) := by
   by_contra h
-  have hD := (ultra.mem_or_compl_mem {i | apex i ∈ C}).resolve_left h
+  have hD := ((system J).mem_or_compl_mem {i | apex i ∈ C}).resolve_left h
   apply hn
   apply isTotallyDisconnected_compl_apex hD C _ hc
   rintro _ ha ⟨i, hi, rfl⟩
   exact hi ha
 
 /-- Two disjoint connected parts cannot both contain a large set of apexes. -/
-theorem biconnected (hp : PreconnectedSpace Tree) : BiconnectedSpace Tree where
+theorem biconnected (hp : PreconnectedSpace (TreeOf J)) : BiconnectedSpace (TreeOf J) where
   toPreconnectedSpace := hp
   partition_subsingleton S T hS hT hd _ := by
     by_contra! h
-    obtain ⟨i, hi, hi'⟩ := ultra.nonempty_of_mem (ultra.inter_mem
+    obtain ⟨i, hi, hi'⟩ := (system J).nonempty_of_mem ((system J).inter_mem
       (large_apex hS h.1.not_subsingleton) (large_apex hT h.2.not_subsingleton))
     exact disjoint_left.mp hd hi hi'
 

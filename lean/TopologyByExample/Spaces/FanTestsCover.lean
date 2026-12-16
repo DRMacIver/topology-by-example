@@ -27,12 +27,14 @@ open TopologyByExample.BiconnectedBridge
 
 namespace TopologyByExample.FanTests.Tree
 
-private theorem arm_inj (w : Tree) (t : Test) (n : ℕ) : Function.Injective (arm w t n) := by
+variable {J : Type} [System J]
+
+private theorem arm_inj (w : TreeOf J) (t : TestOf J) (n : ℕ) : Function.Injective (arm w t n) := by
   intro x y h
   unfold arm at h
   split at h <;> split at h <;> simp_all
 
-instance : T1Space Tree where
+instance : T1Space (TreeOf J) where
   t1 x := by
     apply isOpen_compl_iff.mp
     constructor
@@ -45,14 +47,14 @@ instance : T1Space Tree where
         simpa [feet_eq] using h
       rw [← Nat.cofinite_eq_atTop]
       exact mem_cofinite.mpr (by
-        change {n | feet w t n ∈ ({x} : Set Tree)ᶜ}ᶜ.Finite
+        change {n | feet w t n ∈ ({x} : Set (TreeOf J))ᶜ}ᶜ.Finite
         exact ((Set.finite_singleton x).preimage hi.injOn).subset fun _ h ↦ not_not.mp h)
 
-private theorem closed_gdelta {F : Set Tree} (hF : IsClosed F) : IsGδ F := by
+private theorem closed_gdelta {F : Set (TreeOf J)} (hF : IsClosed F) : IsGδ F := by
   classical
   choose V ho hv using fun w t n ↦
     (hF.preimage (continuous_arm w t n)).isGδ.eq_iInter_nat
-  let U (k : ℕ) : Set Tree := {x | match x with
+  let U (k : ℕ) : Set (TreeOf J) := {x | match x with
     | apex i => apex i ∈ F
     | child w z => child w z ∈ F
     | inner w t n z => k < n ∨ z.val ∈ V w t n (k - n)}
@@ -193,32 +195,33 @@ private theorem patch (U : ι → Set Z) (ho : ∀ i, IsOpen (U i))
       exact mem_iInter₂.mp hy D hn hd
     exact hz (mem_iUnion₂.mpr ⟨D, hd', hi⟩)
 
-private def assign (seed : Tree → Label ι) (a : Tree → Test → ℕ → Label ι → Z → Label ι) :
-    Tree → Label ι
+private def assign (seed : (TreeOf J) → Label ι)
+    (a : TreeOf J → TestOf J → ℕ → Label ι → Z → Label ι) :
+    (TreeOf J) → Label ι
   | apex i => seed (apex i)
   | child w z => seed (child w z)
   | inner w t n z => a w t n (by
       classical
-      exact if hx : Bad t.x then seed (child w ⟨t.x, hx⟩)
-        else if h : ∃ i, mark i = t.x then seed (apex h.choose) else assign seed a w) z.val
+      exact if hx : Defect t.x then seed (child w ⟨t.x, hx⟩)
+        else if h : ∃ i, evalAt i = t.x then seed (apex h.choose) else assign seed a w) z.val
 
-private theorem assign_inner (seed : Tree → Label ι)
-    (a : Tree → Test → ℕ → Label ι → Z → Label ι)
-    (w : Tree) (t : Test) (n : ℕ) (z : {x : Z // x ≠ q}) :
+private theorem assign_inner (seed : (TreeOf J) → Label ι)
+    (a : TreeOf J → TestOf J → ℕ → Label ι → Z → Label ι)
+    (w : TreeOf J) (t : TestOf J) (n : ℕ) (z : {x : Z // x ≠ q}) :
     assign seed a (inner w t n z) = a w t n (assign seed a (point w t.x)) z.val := by
   rw [assign]
   unfold point
   split <;> simp [assign]
   split <;> simp [assign]
 
-private theorem labels (U : ι → Set Tree) (ho : ∀ i, IsOpen (U i)) (hc : ⋃ i, U i = univ) :
-    ∃ f : Tree → Label ι, (∀ x i, i ∈ (f x).hi → x ∈ U i) ∧
+private theorem labels (U : ι → Set (TreeOf J)) (ho : ∀ i, IsOpen (U i)) (hc : ⋃ i, U i = univ) :
+    ∃ f : (TreeOf J) → Label ι, (∀ x i, i ∈ (f x).hi → x ∈ U i) ∧
       (∀ i, IsOpen {x | i ∈ (f x).lo.val}) ∧ (∀ K, IsOpen {x | (f x).hi ⊆ K}) := by
   classical
   choose s hs using iUnion_eq_univ_iff.mp hc
-  let B (x : Tree) : Bag ι := ⟨{s x}, finite_singleton _, singleton_nonempty _⟩
+  let B (x : (TreeOf J)) : Bag ι := ⟨{s x}, finite_singleton _, singleton_nonempty _⟩
   have hb (x) : ∀ i ∈ (B x).val, x ∈ U i := by simpa [B] using hs x
-  let P (x : Tree) (c : Label ι) : Bag ι :=
+  let P (x : (TreeOf J)) (c : Label ι) : Bag ι :=
     if ∀ i ∈ c.lo.val, x ∈ U i then c.lo else B x
   have hp (x c) : ∀ i ∈ (P x c).val, x ∈ U i := by
     unfold P
@@ -238,14 +241,14 @@ private theorem labels (U : ι → Set Tree) (ho : ∀ i, IsOpen (U i)) (hc : �
       rfl
     · rw [show arm w t n z = inner w t n ⟨z, e⟩ from arm_inner w t n ⟨z, e⟩]
       exact assign_inner _ _ _ _ _ _
-  have good (x : Tree) : ∀ i ∈ (f x).hi, x ∈ U i := by
+  have good (x : (TreeOf J)) : ∀ i ∈ (f x).hi, x ∈ U i := by
     cases x with
     | apex i => exact hb _
     | child w z => exact hb _
     | inner w t n z =>
       rw [← arm_inner w t n z, fa]
       exact au _ _ _ _ _
-  have ev (w : Tree) (t : Test) :
+  have ev (w : TreeOf J) (t : TestOf J) :
       ∀ᶠ n in atTop, f (feet w t n) = flat (f (point w t.x)).lo := by
     let c := f (point w t.x)
     have h : ∀ᶠ n in atTop, ∀ i ∈ c.lo.val, feet w t n ∈ U i :=
@@ -270,7 +273,7 @@ private theorem labels (U : ι → Set Tree) (ho : ∀ i, IsOpen (U i)) (hc : �
     rw [hn]
     exact (f (point w t.x)).sub.trans h
 
-instance : ParacompactSpace Tree where
+instance : ParacompactSpace (TreeOf J) where
   locallyFinite_refinement ι U ho hc := by
     obtain ⟨f, good, lo, hi⟩ := labels U ho hc
     refine ⟨ι, fun i ↦ {x | i ∈ (f x).lo.val}, lo,
@@ -282,10 +285,10 @@ instance : ParacompactSpace Tree where
     rintro i ⟨y, hy, h⟩
     exact h ((f y).sub hy)
 
-instance : PerfectlyNormalSpace Tree where
+instance : PerfectlyNormalSpace (TreeOf J) where
   closed_gdelta _ h := closed_gdelta h
   normal S T hS hT hd := by
-    let U : Bool → Set Tree := fun b ↦ if b then Tᶜ else Sᶜ
+    let U : Bool → Set (TreeOf J) := fun b ↦ if b then Tᶜ else Sᶜ
     have ho (b) : IsOpen (U b) := by
       cases b
       · exact hS.isOpen_compl

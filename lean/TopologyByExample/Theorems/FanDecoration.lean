@@ -100,10 +100,11 @@ theorem foot : p ∉ marks := by
   rw [h] at ht
   exact (by norm_num : ¬ (1 / 4 : ℝ) < 0) ht
 
+variable {J : Type} {U : Ultrafilter J}
 variable {Y : Type} [TopologicalSpace Y]
 
 /-- A row must avoid the ports away from the marks. -/
-structure Row (F : Frame Y) where
+structure Row (F : IndexedFrame U Y) where
   /-- The original fan. -/
   f : Z → Y
   /-- The map of the fan into the tree is continuous. -/
@@ -115,7 +116,7 @@ structure Row (F : Frame Y) where
   /-- The images of the marks form a closed discrete set. -/
   closed : ∀ s ⊆ marks, IsClosed (f '' s)
 
-variable {F : Frame Y} (R : Row F)
+variable {F : IndexedFrame U Y} (R : Row F)
 
 /-- Attach a second copy of the row along the marks. -/
 abbrev Space := ApexWedge (R.f ∘ (Subtype.val : ↥marks → Z)) Subtype.val
@@ -190,7 +191,8 @@ theorem continuous_fold : Continuous (fold R) := by
     exact hs.preimage R.cont⟩
 
 /-- The same ports witness the large intersection property after attachment. -/
-def frame [T1Space Y] : Frame (Space R) where
+def frame [T1Space Y] : IndexedFrame U (Space R) where
+  free := F.free
   a := left ∘ F.a
   inj := (leftClosed R).injective.comp F.inj
   closed s hs := by

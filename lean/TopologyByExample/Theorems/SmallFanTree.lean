@@ -104,6 +104,7 @@ instance : ParacompactSpace Small := emb.paracompactSpace
 
 /-- The same family of shared ports. -/
 def frame : Frame Small where
+  free := FanTests.System.free
   a i := ⟨apex i,trivial⟩
   inj _ _ h := injective_apex (congrArg Subtype.val h)
   closed s hs := by
@@ -250,23 +251,23 @@ theorem step_limit (w : Small) : Tendsto (step w) atTop (𝓝 w) := by
   simpa only [show shifts.x = centre from rfl,point_centre] using! tendsto_feet w.val shifts
 
 theorem meagre : IsMeagre (univ : Set Small) := by
-  refine (isMeagre_iUnion (f := fun k ↦ {w : Small | w.val.height ≤ k}) fun k ↦ ?_).mono
-    (fun w _ ↦ mem_iUnion.mpr ⟨w.val.height, le_refl w.val.height⟩)
+  refine (isMeagre_iUnion (f := fun k ↦ {w : Small | (height w.val) ≤ k}) fun k ↦ ?_).mono
+    (fun w _ ↦ mem_iUnion.mpr ⟨(height w.val), le_refl (height w.val)⟩)
   apply IsNowhereDense.isMeagre
-  have hc : IsClosed {w : Small | w.val.height ≤ k} :=
-    (closed_height k).preimage continuous_subtypeVal
+  have hc : IsClosed {w : Small | (height w.val) ≤ k} :=
+    (closed_height (J := I) k).preimage continuous_subtypeVal
   rw [hc.isNowhereDense_iff]
-  let V := interior {w : Small | w.val.height ≤ k}
+  let V := interior {w : Small | (height w.val) ≤ k}
   apply eq_empty_of_forall_notMem
   intro w hw
-  have hl (m : ℕ) : ∃ z ∈ V, m ≤ z.val.height := by
+  have hl (m : ℕ) : ∃ z ∈ V, m ≤ (height z.val) := by
     induction m with
     | zero => exact ⟨w,hw,Nat.zero_le _⟩
     | succ m ih =>
       obtain ⟨x,hx,hh⟩ := ih
       obtain ⟨n,hn⟩ := ((step_limit x).eventually (isOpen_interior.eventually_mem hx)).exists
       refine ⟨step x n,hn,?_⟩
-      change m + 1 ≤ (feet x.val shifts n).height
+      change m + 1 ≤ height (feet x.val shifts n)
       rw [feet_eq]
       exact Nat.succ_le_succ hh
   obtain ⟨z,hz,he⟩ := hl (k+1)
@@ -398,8 +399,8 @@ theorem size : #Small = 2 ^ 𝔠 := by
     have hf : Injective f := by
       intro s r e
       have h := congrArg Subtype.val e
-      simp only [f,feet_eq,Tree.inner.injEq] at h
-      exact singleton_injective (singleton_injective (congrArg Test.token h.2.1))
+      simp only [f,feet_eq,TreeOf.inner.injEq] at h
+      exact singleton_injective (singleton_injective (congrArg TestOf.token h.2.1))
     simpa only [mk_set,mk_real] using mk_le_of_injective hf
 
 instance : Nonempty Small := ⟨frame.a idx⟩

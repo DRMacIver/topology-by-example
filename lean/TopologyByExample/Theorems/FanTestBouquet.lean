@@ -29,7 +29,8 @@ open Set Topology Filter Function TopologicalSpace Cardinal
 namespace TopologyByExample.LiphamBouquet
 open PortBouquet FanDecoration
 
-variable {Y : Type} [TopologicalSpace Y] (F : Frame Y) (B : Type*) [TopologicalSpace B]
+variable {J : Type} {U : Ultrafilter J}
+variable {Y : Type} [TopologicalSpace Y] (F : IndexedFrame U Y) (B : Type*) [TopologicalSpace B]
 
 theorem sequential [SequentialSpace Y] : SequentialSpace B ↔ SequentialSpace (Over F B) := by
   constructor
@@ -66,11 +67,15 @@ instance decoratedSequential [SequentialSpace Y] (R : Row F) :
 open FanTests FanTests.Tree SequentialBridge BiconnectedBridge
 
 /-- The apexes in the tree of convergence tests. -/
-def tests : Frame FanTests.Tree where
+def treeFrame (J : Type) [FanTests.System J] : IndexedFrame (system J) (TreeOf J) where
+  free := FanTests.System.free
   a := apex
   inj := injective_apex
   closed s hs := image_preimage_eq_of_subset hs ▸ isClosed_apex (apex ⁻¹' s)
   large := large_apex
+
+/-- The original uniform frame. -/
+abbrev tests := treeFrame I
 
 /-- A sequence of shifts converging to the centre. -/
 def shifts : Test where
@@ -80,8 +85,9 @@ def shifts : Test where
   ht := tendsto_shift (i := fun n ↦ (idx.1,n)) (fun _ _ h ↦ congrArg Prod.snd h) centre
 
 /-- The first fan of this test carries the additional marks. -/
-def testRow : Row tests where
-  f := arm (apex idx) shifts 0
+def firstRow {J : Type} [FanTests.System J] (i₀ : J) (t₀ : TestOf J) :
+    Row (treeFrame J) where
+  f := arm (apex i₀) t₀ 0
   cont := continuous_arm _ _ _
   inj := by
     intro x y h
@@ -98,9 +104,9 @@ def testRow : Row tests where
     · intro w t n
       rw [preimage_compl]
       apply isOpen_compl_iff.mpr
-      by_cases h : apex idx = w ∧ shifts = t ∧ 0 = n
+      by_cases h : apex i₀ = w ∧ t₀ = t ∧ 0 = n
       · obtain ⟨rfl,rfl,rfl⟩ := h
-        have hinj : Injective (arm (apex idx) shifts 0) := by
+        have hinj : Injective (arm (apex i₀) t₀ 0) := by
           intro x y e
           unfold arm at e
           split at e <;> split at e <;> simp_all
@@ -114,7 +120,7 @@ def testRow : Row tests where
       by_cases he : y = q
       · rw [he,arm_q] at hy; cases hy
       rw [arm_inner _ _ _ ⟨y,he⟩] at hy
-      obtain ⟨h₁,h₂,h₃,_⟩ := inner.inj hy
+      obtain ⟨h₁,h₂,h₃,_⟩ := TreeOf.inner.inj hy
       exact h ⟨h₁,h₂,h₃⟩
     intro w t _
     filter_upwards [eventually_gt_atTop 0] with n hn
@@ -123,7 +129,10 @@ def testRow : Row tests where
     by_cases he : z = q
     · rw [he,arm_q] at e; cases e
     rw [arm_inner _ _ _ ⟨z,he⟩] at e
-    exact hn.ne (inner.inj e).2.2.1
+    exact hn.ne (TreeOf.inner.inj e).2.2.1
+
+/-- Mark the first shifted fan in the uniform tree. -/
+abbrev testRow := firstRow idx shifts
 
 /-- Test bouquets without the added fan. -/
 abbrev Plain := Over tests B

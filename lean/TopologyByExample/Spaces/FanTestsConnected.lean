@@ -30,8 +30,11 @@ namespace TopologyByExample.FanTests
 
 namespace Tree
 
+section
+variable {J : Type} [System J]
+
 /-- The tree is sequential as its topology is tested on metric spaces and sequences. -/
-instance : SequentialSpace Tree where
+instance : SequentialSpace (TreeOf J) where
   isClosed_of_seq F h := by
     apply isOpen_compl_iff.mp
     apply isOpen_iff.mpr
@@ -46,7 +49,10 @@ instance : SequentialSpace Tree where
     exact hw (h hφ ((tendsto_feet w t).comp hm.tendsto_atTop))
 
 /-- Distinct roots. -/
-theorem injective_apex : Function.Injective apex := fun _ _ he ↦ by cases he; rfl
+theorem injective_apex : Function.Injective (apex (J := J)) :=
+  fun _ _ he ↦ by cases he; rfl
+
+end
 
 /-- A subtree containing the children of all its vertices and almost all apexes
 is connected, using the extension theorem for binary functions. -/
@@ -114,11 +120,16 @@ theorem descendants
     (ultra.inter_mem (visit hv x hx) (visit hv.compl y hy))
   exact hi' hi
 
+section
+variable {J : Type} [System J]
+
 /-- The root of a branch. -/
-def root : Tree → I
+def root : (TreeOf J) → J
   | apex i => i
   | child w _ => root w
   | inner w _ _ _ => root w
+
+end
 
 /-- Deleting countably many roots and their descendants leaves a nondegenerate
 connected subspace. -/
@@ -153,7 +164,10 @@ private theorem foot_limit (w : Tree) (i : I) :
   simpa only [show (test i).x = centre from rfl, point_centre] using
     tendsto_feet w (test i)
 
-theorem closed_short (g : Tree → ℕ) :
+section
+variable {J : Type} [System J]
+
+theorem closed_short (g : (TreeOf J) → ℕ) :
     IsClosed {x | ∃ w t n, n ≤ g w ∧ x = feet w t n} := by
   apply isOpen_compl_iff.mp
   apply isOpen_iff.mpr
@@ -174,6 +188,8 @@ theorem closed_short (g : Tree → ℕ) :
   filter_upwards [eventually_gt_atTop (g w)] with n hn
   simp [feet_eq, hn.not_ge]
 
+
+end
 /-- Two levels of converging feet give a point of closure which is not a sequence limit. -/
 theorem not_frechet (h₂ : T2Space Tree) : ¬FrechetUrysohnSpace Tree := by
   intro hf
