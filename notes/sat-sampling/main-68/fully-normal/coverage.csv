@@ -80,7 +80,7 @@ row,witness,exclusion
 78,"sum(sum(cantor-cube-two-to-c, circle), discrete-reals)",
 79,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-reals), cantor-cube-two-to-c)",
 80,"sum(cantor-cube-two-to-c, discrete-reals)",
-81,,
+81,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 82,"sum(discrete-supercontinuum, stone-cech-remainder)",
 83,"sum(discrete-supercontinuum, sum(franklin-compact, omega-one-plus-one))",
 84,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
@@ -112,8 +112,8 @@ row,witness,exclusion
 110,,
 111,"sum(lex-finitely-supported-integer-functions, product(sum(stone-cech-remainder, stone-cech-uncountable), rigid-tree-layer))",
 112,"sum(stone-cech-uncountable, fortissimo-two-to-c)",
-113,,
-114,,
+113,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
+114,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 115,"product(sum(stone-cech-remainder, stone-cech-uncountable), rigid-tree-layer)",
 116,"sum(appert-space, stone-cech-uncountable)",
 117,"sum(compactification-discrete-supercontinuum, dieudonne-plank)",
@@ -127,7 +127,7 @@ row,witness,exclusion
 125,"sum(stone-cech-uncountable, real-line)",
 126,"sum(stone-cech-uncountable, punctured-arcless-comb)",
 127,"sum(countable-limit-ordinal, stone-cech-uncountable)",
-128,,
+128,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 129,"sum(sum(stone-cech-remainder, stone-cech-uncountable), discrete-naturals)",
 130,"sum(product(closed-ordinal-c-plus, discrete-naturals-times-opc-discrete-naturals), compactification-discrete-supercontinuum)",
 131,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -457,7 +457,7 @@ row,witness,exclusion
 455,,
 456,,
 457,"sum(cantor-cube-two-to-c, plane)",
-458,,
+458,"sum(sum(plane, tychonoff-cube-two-to-c), pathless-circle-limit-cube)",
 459,"sum(cantor-cube-two-to-c, punctured-pseudo-arc-square)",
 460,,
 461,,
@@ -491,8 +491,8 @@ row,witness,exclusion
 489,,
 490,"sum(product(sum(beta-nat-identified-pair, measure-algebra-two-to-c), rigid-tree-layer), cofinal-flips-rigid-branches)",
 491,"sum(measure-algebra-two-to-c, ultrafilter-sequence)",
-492,,
-493,,
+492,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
+493,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 494,"product(sum(beta-nat-identified-pair, measure-algebra-two-to-c), rigid-tree-layer)",
 495,"sum(appert-space, measure-algebra-two-to-c)",
 496,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -504,7 +504,7 @@ row,witness,exclusion
 502,"sum(cantor-cube-two-to-c, real-line)",
 503,"sum(cantor-cube-two-to-c, punctured-arcless-comb)",
 504,"sum(cantor-cube-two-to-c, discrete-naturals)",
-505,,
+505,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 506,"sum(sum(beta-nat-identified-pair, measure-algebra-two-to-c), discrete-naturals)",
 507,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 508,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -782,7 +782,7 @@ row,witness,exclusion
 780,,
 781,"wedge(wedge(bridge-tree-point, rational-grid), knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-large)))",
 782,"wedge(wedge(wedge(circle, double-power-set-erdos-star), bridge-tree-point), knaster-bouquet(double-arrow-square))",
-783,,
+783,"wedge(wedge(erdos-fan(product(rationals, discrete-supercontinuum)), knaster-quotient(product(alexandroff-duplicate-cantor, rationals))), grid-comb)",
 784,"wedge(circle, knaster-bouquet(sum(discrete-supercontinuum, franklin-compact)))",
 785,"wedge(bridge-tree-point, knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-large)))",
 786,"wedge(bridge-tree-point, knaster-bouquet(sum(discrete-supercontinuum, product(cantor-set, michael-line))))",
@@ -856,7 +856,7 @@ row,witness,exclusion
 854,"wedge(product(lexicographic-hilbert-cube, bernstein-connected-set), bernstein-bouquet(discrete-supercontinuum))",
 855,"wedge(double-power-set-erdos-star, product(lexicographic-hilbert-cube, bernstein-connected-set))",
 856,"wedge(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), bernstein-bouquet(discrete-supercontinuum))",
-857,,
+857,"wedge(erdos-fan(product(rationals, discrete-supercontinuum)), rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 858,"wedge(wedge(circle, double-power-set-erdos-star), knaster-bouquet(double-arrow-square))",
 859,,
 860,"wedge(wedge(double-power-set-erdos-star, oscillatory-punctiform-graph), knaster-bouquet(double-arrow-square))",
@@ -885,7 +885,7 @@ row,witness,exclusion
 883,,
 884,,
 885,"wedge(tychonoff-cube-two-to-c, punctured-arcless-comb)",
-886,,
+886,"wedge(wedge(plane, tychonoff-cube-two-to-c), pathless-circle-limit-cube)",
 887,,
 888,,
 889,,
@@ -1309,7 +1309,7 @@ row,witness,exclusion
 1307,"sum(sum(pseudo-arc, discrete-supercontinuum), fort-two-to-c)",
 1308,,
 1309,"sum(product(radial-metric, finite-support-sequences), exception-wedge-sequences-cofinite-large)",
-1310,,
+1310,"sum(product(l1-supercontinuum, finite-support-sequences), grid-bouquet)",
 1311,"sum(l1-supercontinuum, compact-uncountable-star)",
 1312,"sum(l1-supercontinuum, countable-star)",
 1313,"sum(discrete-supercontinuum, compact-uncountable-star)",
@@ -1407,7 +1407,7 @@ row,witness,exclusion
 1405,,
 1406,,
 1407,"sum(product(l1-supercontinuum, rationals), product(double-arrow, rationals))",
-1408,,
+1408,"sum(bernstein-bouquet(discrete-supercontinuum), rational-cross(dense-graph(double-arrow)))",
 1409,"sum(l1-supercontinuum, michael-line)",
 1410,"sum(l1-supercontinuum, lexicographic-square)",
 1411,"sum(double-arrow, l1-supercontinuum)",
@@ -1427,7 +1427,7 @@ row,witness,exclusion
 1425,"sum(discrete-supercontinuum, lexicographic-square)",
 1426,"sum(discrete-supercontinuum, lexicographic-hilbert-cube)",
 1427,,
-1428,,
+1428,"sum(product(l1-supercontinuum, finite-support-sequences), rational-cross(dense-graph(double-arrow)))",
 1429,"sum(l1-supercontinuum, connected-eberlein-comb)",
 1430,"sum(l1-supercontinuum, butterfly-space)",
 1431,"sum(discrete-supercontinuum, connected-eberlein-comb)",
@@ -1782,7 +1782,7 @@ row,witness,exclusion
 1780,"wedge(wedge(circle, bridge-tree-point), knaster-bouquet(sum(discrete-supercontinuum, michael-line)))",
 1781,"wedge(wedge(circle, double-power-set-erdos-star), bridge-tree-point)",
 1782,,
-1783,,
+1783,"wedge(erdos-fan(product(rationals, discrete-supercontinuum)), grid-comb)",
 1784,"wedge(knaster-bouquet(sum(discrete-supercontinuum, michael-line)), weak-comb)",
 1785,"wedge(double-power-set-erdos-star, weak-comb)",
 1786,"wedge(arcless-dense-comb, biconnected-bridge-tree(sum(discrete-supercontinuum, alexandroff-duplicate-cantor)))",
@@ -1866,7 +1866,7 @@ row,witness,exclusion
 1864,,
 1865,,
 1866,"wedge(bernstein-bouquet(discrete-supercontinuum), product(uniform-cone(double-arrow), rational-grid))",
-1867,,
+1867,"wedge(bernstein-bouquet(discrete-supercontinuum), rational-cross(dense-graph(double-arrow)))",
 1868,"wedge(double-power-set-erdos-star, lexicographic-square)",
 1869,"wedge(l1-supercontinuum, lexicographic-square)",
 1870,"wedge(double-power-set-erdos-star, butterfly-space)",
@@ -1880,7 +1880,7 @@ row,witness,exclusion
 1878,"wedge(split-interval-pseudo-arc, bernstein-bouquet(discrete-supercontinuum))",
 1879,,
 1880,,
-1881,,
+1881,"wedge(erdos-fan(product(rationals, discrete-supercontinuum)), rational-cross(dense-graph(double-arrow)))",
 1882,"wedge(circle, knaster-bouquet(sum(discrete-supercontinuum, michael-line)))",
 1883,"wedge(double-power-set-erdos-star, dense-graph(double-arrow))",
 1884,,
@@ -2007,7 +2007,7 @@ row,witness,exclusion
 2005,,
 2006,"sum(circle, stone-cech-uncountable)",
 2007,"sum(arcless-hereditarily-decomposable-continuum, stone-cech-uncountable)",
-2008,,
+2008,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2009,"sum(circle, sum(product(cantor-set, omega-one-plus-one), compactification-discrete-supercontinuum))",
 2010,"sum(arcless-hereditarily-decomposable-continuum, sum(product(cantor-set, omega-one-plus-one), compactification-discrete-supercontinuum))",
 2011,"sum(product(cantor-set, omega-one-plus-one), compactification-discrete-supercontinuum)",
@@ -2045,12 +2045,12 @@ row,witness,exclusion
 2043,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2044,"sum(cantor-cube-two-to-c, pseudo-arc)",
 2045,,
-2046,,
+2046,"sum(tychonoff-cube-two-to-c, pathless-circle-limit-cube)",
 2047,,
 2048,,
 2049,"sum(torus, tychonoff-cube-two-to-c)",
 2050,"sum(cantor-cube-two-to-c, arcless-hereditarily-decomposable-continuum)",
-2051,,
+2051,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2052,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2053,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2054,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -2081,7 +2081,7 @@ row,witness,exclusion
 2079,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 2080,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 2081,"wedge(tychonoff-cube-two-to-c, pseudo-arc)",
-2082,,
+2082,"wedge(tychonoff-cube-two-to-c, pathless-circle-limit-cube)",
 2083,,
 2084,,
 2085,,
@@ -2201,7 +2201,7 @@ row,witness,exclusion
 2199,,
 2200,"sum(sum(discrete-reals, stone-cech-naturals), circle)",
 2201,"sum(sum(discrete-reals, stone-cech-naturals), punctured-arcless-comb)",
-2202,,
+2202,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2203,"sum(product(fort-two-to-c, omega-one-plus-one), discrete-reals)",
 2204,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 2205,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
@@ -2232,8 +2232,8 @@ row,witness,exclusion
 2230,,
 2231,"sum(product(stone-cech-remainder, rigid-tree-layer), cofinal-flips-rigid-branches)",
 2232,"sum(stone-cech-naturals, fortissimo-two-to-c)",
-2233,,
-2234,,
+2233,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
+2234,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2235,"product(stone-cech-remainder, rigid-tree-layer)",
 2236,"sum(stone-cech-remainder, appert-space)",
 2237,"sum(fort-two-to-c, dieudonne-plank)",
@@ -2247,7 +2247,7 @@ row,witness,exclusion
 2245,"sum(stone-cech-remainder, real-line)",
 2246,"sum(stone-cech-remainder, punctured-arcless-comb)",
 2247,"sum(countable-limit-ordinal, stone-cech-remainder)",
-2248,,
+2248,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2249,"sum(stone-cech-remainder, discrete-naturals)",
 2250,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2251,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -2600,7 +2600,7 @@ row,witness,exclusion
 2598,"sum(punctured-pseudo-arc-square, stone-cech-naturals)",
 2599,,
 2600,,
-2601,,
+2601,"sum(continuum-cube, wedge(plane, pathless-circle-limit-cube))",
 2602,,
 2603,,
 2604,,
@@ -2636,8 +2636,8 @@ row,witness,exclusion
 2634,,
 2635,"sum(product(sum(measure-algebra-stone-space, beta-nat-identified-pair), rigid-tree-layer), cofinal-flips-rigid-branches)",
 2636,"sum(product(beta-nat-identified-pair, rigid-tree-layer), cofinal-flips-rigid-branches)",
-2637,,
-2638,,
+2637,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
+2638,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2639,"product(sum(measure-algebra-stone-space, beta-nat-identified-pair), rigid-tree-layer)",
 2640,"product(beta-nat-identified-pair, rigid-tree-layer)",
 2641,"sum(fourteen-set-complement, measure-algebra-stone-space)",
@@ -2652,7 +2652,7 @@ row,witness,exclusion
 2650,,
 2651,,
 2652,"sum(measure-algebra-stone-space, ultrafilter-sequence)",
-2653,,
+2653,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2654,"sum(appert-space, measure-algebra-stone-space)",
 2655,"sum(fourteen-set-complement, stone-cech-naturals)",
 2656,"sum(erdos-star, stone-cech-naturals)",
@@ -2665,14 +2665,14 @@ row,witness,exclusion
 2663,,
 2664,,
 2665,"sum(stone-cech-naturals, ultrafilter-sequence)",
-2666,,
+2666,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2667,"sum(appert-space, stone-cech-naturals)",
-2668,,
-2669,,
+2668,"sum(horizontal-sine-network, rational-cross(wedge(dense-graph(stone-cech-naturals), sine-continuum-network)))",
+2669,"sum(rational-cross(wedge(dense-graph(stone-cech-naturals), sine-continuum-network)), grid-comb)",
 2670,,
 2671,,
 2672,,
-2673,,
+2673,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2674,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2675,"sum(bernstein-sine-network, wedge(dense-graph(stone-cech-naturals), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 2676,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -2684,15 +2684,15 @@ row,witness,exclusion
 2682,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2683,,
 2684,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-2685,,
+2685,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2686,"sum(measure-algebra-stone-space, real-line)",
 2687,"sum(stone-cech-naturals, real-line)",
 2688,"sum(measure-algebra-stone-space, punctured-arcless-comb)",
 2689,"sum(punctured-arcless-comb, stone-cech-naturals)",
 2690,"sum(countable-limit-ordinal, measure-algebra-stone-space)",
 2691,"sum(cantor-cube-continuum, discrete-naturals)",
-2692,,
-2693,,
+2692,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
+2693,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2694,"sum(sum(measure-algebra-stone-space, beta-nat-identified-pair), discrete-naturals)",
 2695,"sum(beta-nat-identified-pair, discrete-naturals)",
 2696,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -3031,7 +3031,7 @@ row,witness,exclusion
 3029,,
 3030,"wedge(wedge(bridge-tree-point, rational-grid), knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-power)))",
 3031,"wedge(wedge(wedge(circle, power-set-erdos-star), bridge-tree-point), knaster-bouquet(double-arrow-square))",
-3032,,
+3032,"wedge(wedge(erdos-fan(product(rationals, discrete-power-set-reals)), knaster-quotient(product(alexandroff-duplicate-cantor, rationals))), grid-comb)",
 3033,"wedge(circle, knaster-bouquet(sum(fort-two-to-c, franklin-compact)))",
 3034,"wedge(bridge-tree-point, knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-power)))",
 3035,"wedge(bridge-tree-point, knaster-bouquet(sum(product(cantor-set, michael-line), discrete-power-set-reals)))",
@@ -3105,7 +3105,7 @@ row,witness,exclusion
 3103,"wedge(product(lexicographic-hilbert-cube, bernstein-connected-set), bernstein-bouquet(discrete-power-set-reals))",
 3104,"wedge(product(lexicographic-hilbert-cube, bernstein-connected-set), power-set-erdos-star)",
 3105,"wedge(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), bernstein-bouquet(discrete-power-set-reals))",
-3106,,
+3106,"wedge(erdos-fan(product(rationals, discrete-power-set-reals)), rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 3107,"wedge(wedge(circle, power-set-erdos-star), knaster-bouquet(double-arrow-square))",
 3108,,
 3109,"wedge(wedge(power-set-erdos-star, oscillatory-punctiform-graph), knaster-bouquet(double-arrow-square))",
@@ -3160,7 +3160,7 @@ row,witness,exclusion
 3158,,
 3159,,
 3160,,
-3161,,
+3161,"wedge(wedge(continuum-cube, real-line), pathless-circle-limit-cube)",
 3162,,
 3163,,
 3164,,
@@ -3171,7 +3171,7 @@ row,witness,exclusion
 3169,"wedge(circle, knaster-quotient(stone-cech-naturals))",
 3170,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3171,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-3172,,
+3172,"wedge(arcless-dense-comb, rational-cross(wedge(dense-graph(stone-cech-naturals), sine-continuum-network)))",
 3173,"wedge(comb-space, wedge(dense-graph(stone-cech-naturals), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 3174,"wedge(arcless-dense-comb, knaster-quotient(product(measure-algebra-stone-space, rationals)))",
 3175,"wedge(arcless-dense-comb, knaster-quotient(measure-algebra-stone-space))",
@@ -3187,8 +3187,8 @@ row,witness,exclusion
 3185,,
 3186,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3187,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-3188,,
-3189,,
+3188,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
+3189,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 3190,"rational-cross(wedge(wedge(dense-graph(stone-cech-naturals), sine-continuum-network), dense-graph(baire-space)))",
 3191,"wedge(bernstein-sine-network, wedge(dense-graph(stone-cech-naturals), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 3192,"rational-cross(wedge(dense-graph(stone-cech-naturals), sine-continuum-network))",
@@ -3199,7 +3199,7 @@ row,witness,exclusion
 3197,,locally-connected-pathless-dispersion-nowhere-locally-compact
 3198,,
 3199,,
-3200,,
+3200,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 3201,,locally-connected-pathless-dispersion-nowhere-locally-compact
 3202,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3203,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
@@ -3646,7 +3646,7 @@ row,witness,exclusion
 3644,"sum(sum(pseudo-arc, discrete-power-set-reals), fort-two-to-c)",
 3645,,
 3646,"sum(product(radial-metric, finite-support-sequences), exception-wedge-sequences-cofinite-power)",
-3647,,
+3647,"sum(product(discrete-power-set-reals, finite-support-sequences), grid-bouquet)",
 3648,"sum(radial-metric, compact-supercontinuum-star)",
 3649,"sum(discrete-power-set-reals, radial-interval)",
 3650,"sum(compact-supercontinuum-star, discrete-reals)",
@@ -3744,7 +3744,7 @@ row,witness,exclusion
 3742,,
 3743,,
 3744,"sum(product(rationals, power-set-erdos-star), product(double-arrow, rational-grid))",
-3745,,
+3745,"sum(bernstein-bouquet(discrete-power-set-reals), rational-cross(dense-graph(double-arrow)))",
 3746,"sum(power-set-erdos-star, lexicographic-square)",
 3747,"sum(uniform-cone(discrete-power-set-reals), lexicographic-square)",
 3748,"sum(power-set-erdos-star, butterfly-space)",
@@ -3764,7 +3764,7 @@ row,witness,exclusion
 3762,"sum(discrete-power-set-reals, lexicographic-square)",
 3763,"sum(lexicographic-hilbert-cube, discrete-power-set-reals)",
 3764,,
-3765,,
+3765,"sum(product(discrete-power-set-reals, finite-support-sequences), rational-cross(dense-graph(double-arrow)))",
 3766,"sum(uniform-cone(discrete-power-set-reals), connected-eberlein-comb)",
 3767,"sum(discrete-power-set-reals, butterfly-space)",
 3768,"sum(discrete-power-set-reals, connected-eberlein-comb)",
@@ -4119,7 +4119,7 @@ row,witness,exclusion
 4117,"wedge(wedge(wedge(circle, power-set-erdos-star), bridge-tree-point), knaster-bouquet(michael-line))",
 4118,"wedge(wedge(circle, power-set-erdos-star), bridge-tree-point)",
 4119,,
-4120,,
+4120,"wedge(erdos-fan(product(rationals, discrete-power-set-reals)), grid-comb)",
 4121,"wedge(knaster-bouquet(sum(discrete-power-set-reals, michael-line)), weak-comb)",
 4122,"wedge(power-set-erdos-star, weak-comb)",
 4123,"wedge(arcless-dense-comb, biconnected-bridge-tree(sum(discrete-power-set-reals, alexandroff-duplicate-cantor)))",
@@ -4203,7 +4203,7 @@ row,witness,exclusion
 4201,,
 4202,,
 4203,"wedge(bernstein-bouquet(discrete-power-set-reals), product(uniform-cone(double-arrow), rational-grid))",
-4204,,
+4204,"wedge(bernstein-bouquet(discrete-power-set-reals), rational-cross(dense-graph(double-arrow)))",
 4205,"wedge(power-set-erdos-star, lexicographic-square)",
 4206,"wedge(uniform-cone(discrete-power-set-reals), lexicographic-square)",
 4207,"wedge(power-set-erdos-star, butterfly-space)",
@@ -4217,7 +4217,7 @@ row,witness,exclusion
 4215,"wedge(split-interval-pseudo-arc, wedge(power-set-erdos-star, pseudo-arc))",
 4216,,
 4217,,
-4218,,
+4218,"wedge(erdos-fan(product(rationals, discrete-power-set-reals)), rational-cross(dense-graph(double-arrow)))",
 4219,"wedge(wedge(circle, power-set-erdos-star), knaster-bouquet(michael-line))",
 4220,"wedge(power-set-erdos-star, dense-graph(double-arrow))",
 4221,,
@@ -4342,7 +4342,7 @@ row,witness,exclusion
 4340,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 4341,"sum(stone-cech-remainder, arcless-hereditarily-decomposable-continuum)",
 4342,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-4343,,
+4343,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 4344,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 4345,"sum(product(cantor-set, closed-ordinal-c-plus), circle)",
 4346,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -4375,17 +4375,17 @@ row,witness,exclusion
 4373,"sum(pseudo-arc, stone-cech-naturals)",
 4374,,
 4375,,
-4376,,
+4376,"sum(continuum-cube, pathless-circle-limit-cube)",
 4377,,
 4378,,
 4379,,
 4380,,
 4381,,
 4382,"sum(circle, measure-algebra-stone-space)",
-4383,,
+4383,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 4384,"sum(circle, stone-cech-naturals)",
 4385,"sum(arcless-hereditarily-decomposable-continuum, stone-cech-naturals)",
-4386,,
+4386,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 4387,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 4388,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 4389,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -4422,7 +4422,7 @@ row,witness,exclusion
 4420,,
 4421,,
 4422,,
-4423,,
+4423,"wedge(continuum-cube, pathless-circle-limit-cube)",
 4424,,
 4425,,
 4426,,
@@ -4498,8 +4498,8 @@ row,witness,exclusion
 4496,,
 4497,"sum(exception-wedge-sequences-cocountable-continuum, finite-support-real-continuum)",
 4498,"sum(helly-space, exception-wedge-sequences-cocountable-continuum)",
-4499,,
-4500,,
+4499,"sum(wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)), exception-wedge-sequences-cofinite-continuum)",
+4500,"sum(connected-eberlein-comb, wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)))",
 4501,,
 4502,"sum(bridge-tree-plank, rational-grid)",
 4503,"sum(bridge-tree-plank, rationals)",
@@ -4871,11 +4871,11 @@ row,witness,exclusion
 4869,"sum(product(cantor-set, compact-franklin-rajagopalan), real-power)",
 4870,"sum(real-power, wedge(dense-graph(compact-franklin-rajagopalan), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 4871,"product(product(cantor-set, compact-franklin-rajagopalan), finite-support-real-continuum)",
-4872,,
+4872,"sum(rational-cross(wedge(dense-graph(compact-franklin-rajagopalan), wedge(dense-graph(double-arrow-square), sine-continuum-network))), finite-support-real-continuum)",
 4873,"sum(product(cantor-set, compact-franklin-rajagopalan), finite-support-real-continuum)",
 4874,"sum(finite-support-real-continuum, wedge(dense-graph(compact-franklin-rajagopalan), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 4875,"product(product(bucket-handle, compact-franklin-rajagopalan), rationals)",
-4876,,
+4876,"sum(real-direct-sum, rational-cross(wedge(dense-graph(compact-franklin-rajagopalan), wedge(dense-graph(double-arrow-square), sine-continuum-network))))",
 4877,"sum(product(bucket-handle, compact-franklin-rajagopalan), rationals)",
 4878,"sum(plane, wedge(dense-graph(compact-franklin-rajagopalan), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 4879,"sum(bernstein-connected-set, product(product(cantor-set, compact-franklin-rajagopalan), sigma-product-cantor-cube-reals))",
@@ -4902,14 +4902,14 @@ row,witness,exclusion
 4900,,
 4901,"sum(product(cantor-set, compact-franklin-rajagopalan), punctured-pseudo-arc-square)",
 4902,,
-4903,,
-4904,,
-4905,,
-4906,,
-4907,,
-4908,,
-4909,,
-4910,,
+4903,"sum(wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)), sum(rational-grid-with-diagonal, finite-support-real-continuum))",
+4904,"sum(wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)), sum(real-power, finite-support-real-continuum))",
+4905,"sum(rational-grid-with-diagonal, wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)))",
+4906,"sum(real-power, wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)))",
+4907,"sum(wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)), finite-support-real-continuum)",
+4908,"sum(wedge(wedge(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square)), unit-interval), product(rational-grid, unit-interval)), finite-support-real-continuum)",
+4909,"sum(wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)), grid-comb)",
+4910,"sum(plane, wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)))",
 4911,,
 4912,,
 4913,"sum(rational-grid-with-diagonal, product(product(cantor-set, compact-franklin-rajagopalan), sigma-product-cantor-cube-reals))",
@@ -4946,8 +4946,8 @@ row,witness,exclusion
 4944,"sum(product(cantor-set, compact-franklin-rajagopalan), rationals)",
 4945,"sum(sum(compact-franklin-rajagopalan, franklin-compact), bernstein-sequence)",
 4946,"sum(sum(compact-franklin-rajagopalan, franklin-compact), metric-fan)",
-4947,,
-4948,,
+4947,"sum(horizontal-sine-network, rational-cross(wedge(dense-graph(compact-franklin-rajagopalan), wedge(dense-graph(double-arrow-square), sine-continuum-network))))",
+4948,"sum(rational-cross(wedge(dense-graph(compact-franklin-rajagopalan), wedge(dense-graph(double-arrow-square), sine-continuum-network))), grid-comb)",
 4949,,
 4950,,
 4951,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -5133,10 +5133,10 @@ row,witness,exclusion
 5131,"sum(appert-space, bernstein-sequence)",
 5132,"sum(arens-space, bernstein-sequence)",
 5133,"sum(franklin-compact, metric-fan)",
-5134,,
-5135,,
-5136,,
-5137,,
+5134,"sum(horizontal-sine-network, rational-cross(wedge(dense-graph(single-ultrafilter), wedge(dense-graph(double-arrow-square), sine-continuum-network))))",
+5135,"sum(horizontal-sine-network, wedge(grid-comb, wedge(rational-cross(dense-graph(double-arrow-square)), sine-continuum-network)))",
+5136,"sum(rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)), rational-cross(ultrafilter-graph))",
+5137,"sum(rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)), grid-comb)",
 5138,,
 5139,,
 5140,,
@@ -5195,7 +5195,7 @@ row,witness,exclusion
 5193,"sum(cantor-set, finite-support-real-continuum)",
 5194,"sum(sum(plane, dense-segment-fan), finite-support-real-continuum)",
 5195,"sum(product(helly-space, rationals), rational-fan)",
-5196,,
+5196,"sum(product(helly-space, dense-segment-fan), grid-bouquet)",
 5197,"sum(sequential-fan, helly-space)",
 5198,"sum(helly-mod-double-arrow, dense-segment-fan)",
 5199,"sum(bernstein-connected-set, sigma-product-cantor-cube-reals)",
@@ -5210,30 +5210,30 @@ row,witness,exclusion
 5208,,
 5209,"sum(pseudo-arc, sigma-product-cantor-cube-reals)",
 5210,,
-5211,,
+5211,"sum(rational-fan, product(pathless-circle-limit-cube, rationals))",
 5212,,
 5213,"sum(rational-sequence-compactification, sine-continuum-network-square)",
 5214,,
 5215,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5216,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5217,"sum(nested-rectangles, helly-mod-double-arrow)",
-5218,,
+5218,"sum(sum(plane, helly-mod-double-arrow), pathless-circle-limit-cube)",
 5219,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5220,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5221,"sum(rational-sequence-compactification, punctured-pseudo-arc-square)",
 5222,,
 5223,"sum(rational-grid-with-diagonal, finite-support-real-continuum)",
 5224,"sum(real-power, finite-support-real-continuum)",
-5225,,
+5225,"sum(product(helly-space, rational-grid-with-diagonal), grid-bouquet)",
 5226,"sum(real-power, helly-mod-double-arrow)",
 5227,"sum(rational-grid, finite-support-real-continuum)",
 5228,"sum(plane, finite-support-real-continuum)",
-5229,,
+5229,"sum(product(helly-space, rational-grid), grid-bouquet)",
 5230,"sum(countable-star, helly-space)",
 5231,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5232,"sum(plane, helly-mod-double-arrow)",
 5233,"sum(rational-grid-with-diagonal, sigma-product-cantor-cube-reals)",
-5234,,
+5234,"sum(rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)), knaster-quotient(rationals))",
 5235,"sum(horizontal-sine-network, sigma-product-cantor-cube-reals)",
 5236,,
 5237,"sum(product(rationals, erdos-norm-extension), sigma-product-cantor-cube-reals)",
@@ -5243,7 +5243,7 @@ row,witness,exclusion
 5241,"sum(rationals-power, sigma-product-cantor-cube-reals)",
 5242,,
 5243,"sum(rational-grid, sigma-product-cantor-cube-reals)",
-5244,,
+5244,"sum(rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)), rational-fan)",
 5245,"sum(arcless-dense-comb, sigma-product-cantor-cube-reals)",
 5246,,
 5247,sigma-product-cantor-cube-reals,
@@ -5263,8 +5263,8 @@ row,witness,exclusion
 5261,"sum(rational-sequence-compactification, rationals)",
 5262,bernstein-sequence,
 5263,"sum(rational-sequence-compactification, metric-fan)",
-5264,,
-5265,,
+5264,"sum(horizontal-sine-network, wedge(grid-bouquet, wedge(rational-cross(dense-graph(double-arrow-square)), sine-continuum-network)))",
+5265,"sum(rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)), grid-bouquet)",
 5266,,
 5267,,
 5268,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -5307,8 +5307,8 @@ row,witness,exclusion
 5305,"sum(sine-continuum-network, bernstein-graph-double-arrow)",
 5306,,
 5307,,
-5308,,
-5309,,
+5308,"product(pathless-circle-limit-cube, rationals)",
+5309,"sum(sine-continuum-network, product(pathless-circle-limit-cube, sine-continuum-network))",
 5310,,
 5311,,
 5312,,
@@ -5322,14 +5322,14 @@ row,witness,exclusion
 5320,"sum(helly-space, rationals)",
 5321,"sum(dense-segment-fan, helly-space)",
 5322,"sum(rationals, product(pseudo-arc, double-arrow-square))",
-5323,,
+5323,"sum(sine-continuum-network, pathless-circle-limit-cube)",
 5324,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5325,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5326,"sum(discrete-naturals, product(pseudo-arc, double-arrow-square))",
 5327,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-5328,,
+5328,"sum(plane, pathless-circle-limit-cube)",
 5329,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-5330,,
+5330,"sum(discrete-naturals, pathless-circle-limit-cube)",
 5331,,
 5332,"product(helly-space, sum(rational-grid-with-diagonal, rational-grid-with-diagonal))",
 5333,,
@@ -5339,7 +5339,7 @@ row,witness,exclusion
 5337,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5338,,
 5339,,
-5340,,
+5340,"sum(erdos-space, rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 5341,"sum(fourteen-set-complement, product(cantor-set, double-arrow-square))",
 5342,,
 5343,,
@@ -5359,7 +5359,7 @@ row,witness,exclusion
 5357,"sum(baire-space, product(cantor-set, double-arrow-square))",
 5358,,
 5359,,
-5360,,
+5360,"sum(rationals, rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 5361,"sum(infinite-cage, product(cantor-set, double-arrow-square))",
 5362,,
 5363,,
@@ -5369,8 +5369,8 @@ row,witness,exclusion
 5367,,
 5368,,
 5369,"sum(rationals, product(cantor-set, double-arrow-square))",
-5370,,
-5371,,
+5370,"sum(horizontal-sine-network, rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
+5371,"sum(rational-grid, rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 5372,,
 5373,,
 5374,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -5490,7 +5490,7 @@ row,witness,exclusion
 5488,,
 5489,"wedge(wedge(bridge-tree-point, rational-grid), knaster-quotient(product(franklin-compact, rigid-tree-layer)))",
 5490,"wedge(wedge(circle, bridge-tree-point), knaster-bouquet(double-arrow-square))",
-5491,,
+5491,"wedge(wedge(erdos-fan(rationals-times-discrete-reals), knaster-quotient(product(alexandroff-duplicate-cantor, rationals))), grid-comb)",
 5492,"wedge(circle, knaster-bouquet(franklin-compact))",
 5493,"wedge(bridge-tree-point, knaster-quotient(product(franklin-compact, rigid-tree-layer)))",
 5494,"wedge(bridge-tree-point, knaster-bouquet(double-arrow-square))",
@@ -5498,7 +5498,7 @@ row,witness,exclusion
 5496,"wedge(arcless-dense-comb, knaster-bouquet(franklin-compact))",
 5497,"wedge(rational-grid, knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-continuum)))",
 5498,"wedge(circle, knaster-quotient(sum(rigid-tree-layer, rational-bouquet-cofinite-continuum)))",
-5499,,
+5499,"wedge(knaster-quotient(product(alexandroff-duplicate-cantor, rationals)), grid-comb)",
 5500,"wedge(circle, knaster-quotient(sum(fort-uncountable, franklin-compact)))",
 5501,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5502,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -5573,7 +5573,7 @@ row,witness,exclusion
 5571,"wedge(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), sine-continuum-network)",
 5572,"wedge(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), punctured-arcless-comb)",
 5573,,
-5574,,
+5574,"wedge(erdos-fan(rationals-times-discrete-reals), rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 5575,"wedge(circle, knaster-bouquet(double-arrow-square))",
 5576,,
 5577,"wedge(arcless-dense-comb, knaster-bouquet(double-arrow-square))",
@@ -5596,7 +5596,7 @@ row,witness,exclusion
 5594,"wedge(erdos-star, product(helly-space, uniform-cone(compact-franklin-rajagopalan)))",
 5595,"wedge(real-power, wedge(dense-graph(compact-franklin-rajagopalan), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 5596,"product(wedge(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), pseudo-arc), finite-support-real-continuum)",
-5597,,
+5597,"wedge(rational-cross(wedge(dense-graph(compact-franklin-rajagopalan), wedge(dense-graph(double-arrow-square), sine-continuum-network))), finite-support-real-continuum)",
 5598,"wedge(wedge(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), pseudo-arc), finite-support-real-continuum)",
 5599,"wedge(finite-support-real-continuum, wedge(dense-graph(compact-franklin-rajagopalan), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 5600,"product(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), arcless-dense-comb)",
@@ -5633,7 +5633,7 @@ row,witness,exclusion
 5631,"wedge(circle, knaster-quotient(product(cantor-set, compact-franklin-rajagopalan)))",
 5632,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5633,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-5634,,
+5634,"wedge(arcless-dense-comb, rational-cross(wedge(dense-graph(compact-franklin-rajagopalan), wedge(dense-graph(double-arrow-square), sine-continuum-network))))",
 5635,"wedge(comb-space, wedge(dense-graph(compact-franklin-rajagopalan), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 5636,"wedge(arcless-dense-comb, knaster-quotient(product(product(cantor-set, compact-franklin-rajagopalan), sigma-product-cantor-cube-reals)))",
 5637,"wedge(arcless-dense-comb, knaster-quotient(sum(slalom-compactum, product(cantor-set, compact-franklin-rajagopalan))))",
@@ -5735,15 +5735,15 @@ row,witness,exclusion
 5733,"wedge(circle, knaster-quotient(product(franklin-compact, rigid-tree-layer)))",
 5734,,
 5735,,
-5736,,
+5736,"wedge(erdos-fan(rationals), wedge(grid-comb, wedge(rational-cross(dense-graph(double-arrow-square)), sine-continuum-network)))",
 5737,"wedge(circle, knaster-quotient(franklin-compact))",
 5738,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5739,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-5740,,
+5740,"wedge(arcless-dense-comb, rational-cross(wedge(dense-graph(single-ultrafilter), wedge(dense-graph(double-arrow-square), sine-continuum-network))))",
 5741,"wedge(comb-space, wedge(dense-graph(single-ultrafilter), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 5742,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5743,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-5744,,
+5744,"wedge(arcless-dense-comb, wedge(grid-comb, wedge(rational-cross(dense-graph(double-arrow-square)), sine-continuum-network)))",
 5745,"wedge(wedge(comb-space, wedge(dense-graph(double-arrow-square), sine-continuum-network)), weak-comb)",
 5746,"wedge(arcless-dense-comb, knaster-quotient(sum(rigid-tree-layer, sigma-product-cantor-cube-reals)))",
 5747,"wedge(deleted-arcless-comb, knaster-quotient(sum(rigid-tree-layer, sigma-product-cantor-cube-reals)))",
@@ -5795,7 +5795,7 @@ row,witness,exclusion
 5793,"wedge(sine-continuum-network, finite-support-real-continuum)",
 5794,"wedge(pseudo-arc, finite-support-real-continuum)",
 5795,"wedge(wedge(sine-continuum-network, helly-space), finite-support-real-continuum)",
-5796,,
+5796,"wedge(product(helly-space, arcless-dense-comb), grid-bouquet)",
 5797,"wedge(wedge(wedge(grid-bouquet, rational-cross(dense-graph(double-arrow-square))), product(rational-grid, unit-interval)), sine-continuum-network)",
 5798,"wedge(infinite-cage, helly-mod-double-arrow)",
 5799,"wedge(sine-continuum-network, helly-mod-double-arrow)",
@@ -5818,18 +5818,18 @@ row,witness,exclusion
 5816,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5817,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5818,"wedge(punctured-arcless-comb, helly-mod-double-arrow)",
-5819,,
+5819,"wedge(wedge(plane, helly-mod-double-arrow), pathless-circle-limit-cube)",
 5820,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5821,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5822,,
 5823,,
 5824,,
 5825,,
-5826,,
+5826,"wedge(rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)), knaster-quotient(rationals))",
 5827,"wedge(circle, knaster-quotient(rational-sequence-compactification))",
 5828,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5829,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-5830,,
+5830,"wedge(arcless-dense-comb, wedge(grid-bouquet, wedge(rational-cross(dense-graph(double-arrow-square)), sine-continuum-network)))",
 5831,"wedge(comb-space, wedge(countable-star, wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 5832,,
 5833,,
@@ -5860,20 +5860,20 @@ row,witness,exclusion
 5858,,
 5859,"wedge(arcless-dense-comb, bernstein-graph-double-arrow)",
 5860,,
-5861,,
+5861,"wedge(arcless-dense-comb, product(pathless-circle-limit-cube, sine-continuum-network))",
 5862,,
 5863,,
 5864,,
 5865,,
 5866,"wedge(erdos-star, bernstein-graph-double-arrow)",
-5867,,
+5867,"wedge(arcless-dense-comb, pathless-circle-limit-cube)",
 5868,,
 5869,,
 5870,,
 5871,,
 5872,bernstein-graph-double-arrow,
 5873,"product(helly-space, sine-continuum-network)",
-5874,,
+5874,"product(pathless-circle-limit-cube, sine-continuum-network)",
 5875,,
 5876,"wedge(bernstein-sine-network, helly-space)",
 5877,,
@@ -5881,21 +5881,21 @@ row,witness,exclusion
 5879,,
 5880,"wedge(bernstein-sine-network, bernstein-graph-double-arrow)",
 5881,,
-5882,,
+5882,"wedge(sine-continuum-network, pathless-circle-limit-cube)",
 5883,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5884,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-5885,,
+5885,"wedge(punctured-arcless-comb, pathless-circle-limit-cube)",
 5886,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-5887,,
+5887,"wedge(plane, pathless-circle-limit-cube)",
 5888,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5889,,
 5890,,
 5891,,
-5892,,
+5892,"wedge(erdos-fan(rationals), rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 5893,"wedge(erdos-star, wedge(dense-graph(double-arrow-square), sine-continuum-network))",
 5894,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5895,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-5896,,
+5896,"wedge(arcless-dense-comb, rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 5897,"wedge(comb-space, wedge(dense-graph(double-arrow-square), sine-continuum-network))",
 5898,,
 5899,,
@@ -6229,7 +6229,7 @@ row,witness,exclusion
 6227,"sum(sum(fort-uncountable, pseudo-arc), discrete-reals)",
 6228,,
 6229,"sum(product(radial-metric, finite-support-sequences), exception-wedge-sequences-cofinite-continuum)",
-6230,,
+6230,"sum(product(radial-metric, finite-support-sequences), grid-bouquet)",
 6231,"sum(radial-metric, compact-uncountable-star)",
 6232,"sum(plane, radial-interval)",
 6233,"sum(uniform-cone(erdos-space), rational-bouquet-cofinite-continuum)",
@@ -6321,7 +6321,7 @@ row,witness,exclusion
 6319,"sum(pseudo-arc, michael-line)",
 6320,"sum(bernstein-bouquet(discrete-reals), lexicographic-hilbert-cube)",
 6321,"sum(rationals-times-discrete-reals, product(double-arrow, rational-grid))",
-6322,,
+6322,"sum(bernstein-bouquet(discrete-reals), rational-cross(dense-graph(double-arrow)))",
 6323,"sum(rationals-times-discrete-reals, product(double-arrow, arcless-dense-comb))",
 6324,,
 6325,"sum(double-arrow, bernstein-bouquet(discrete-reals))",
@@ -6331,7 +6331,7 @@ row,witness,exclusion
 6329,"sum(lexicographic-square, discrete-reals)",
 6330,,
 6331,"sum(radial-metric, connected-eberlein-comb)",
-6332,,
+6332,"sum(product(radial-metric, finite-support-sequences), rational-cross(dense-graph(double-arrow)))",
 6333,"sum(connected-eberlein-comb, discrete-reals)",
 6334,,
 6335,,
@@ -6644,10 +6644,10 @@ row,witness,exclusion
 6642,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6643,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6644,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-6645,,
-6646,,
-6647,,
-6648,,
+6645,"sum(horizontal-sine-network, rational-cross(ultrafilter-graph))",
+6646,"sum(horizontal-sine-network, grid-comb)",
+6647,"sum(dense-segment-fan, rational-cross(ultrafilter-graph))",
+6648,"sum(dense-segment-fan, grid-comb)",
 6649,,
 6650,,
 6651,,
@@ -6668,10 +6668,10 @@ row,witness,exclusion
 6666,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6667,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6668,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-6669,,
-6670,,
-6671,,
-6672,,
+6669,"sum(rational-grid-with-diagonal, rational-cross(ultrafilter-graph))",
+6670,"sum(rational-grid-with-diagonal, grid-comb)",
+6671,"sum(rational-cross(ultrafilter-graph), grid-comb)",
+6672,"sum(grid-comb, grid-comb)",
 6673,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6674,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6675,"sum(complete-q-branching-tree, ultrafilter-graph)",
@@ -6709,7 +6709,7 @@ row,witness,exclusion
 6707,,
 6708,,
 6709,"sum(collapsed-bernstein-set, rational-grid)",
-6710,,
+6710,"sum(sine-continuum-network-square, grid-bouquet)",
 6711,,
 6712,,
 6713,,
@@ -6725,8 +6725,8 @@ row,witness,exclusion
 6723,,lindelof-ccc-complete-normality
 6724,,lindelof-ccc-complete-normality
 6725,,
-6726,,
-6727,,
+6726,"sum(finite-support-sequences, wedge(grid-bouquet, rational-grid-with-diagonal))",
+6727,"sum(finite-support-sequences, grid-bouquet)",
 6728,,
 6729,"sum(plane, countable-star)",
 6730,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
@@ -6775,8 +6775,8 @@ row,witness,exclusion
 6773,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6774,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6775,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-6776,,
-6777,,
+6776,"sum(horizontal-sine-network, grid-bouquet)",
+6777,"sum(dense-segment-fan, grid-bouquet)",
 6778,,
 6779,,
 6780,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -6792,8 +6792,8 @@ row,witness,exclusion
 6790,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6791,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6792,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-6793,,
-6794,,
+6793,"sum(rational-grid-with-diagonal, grid-bouquet)",
+6794,"sum(grid-bouquet, grid-bouquet)",
 6795,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6796,"sum(countable-star, complete-q-branching-tree)",
 6797,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -6826,8 +6826,8 @@ row,witness,exclusion
 6824,,TBE-OP-2949
 6825,,TBE-OP-2949
 6826,,TBE-OP-2949
-6827,,
-6828,,
+6827,"sum(bernstein-connected-set, rational-cross(dense-graph(double-arrow)))",
+6828,"sum(sine-continuum-network-square, rational-cross(dense-graph(double-arrow)))",
 6829,,
 6830,,
 6831,,TBE-OP-2949
@@ -6845,8 +6845,8 @@ row,witness,exclusion
 6843,,TBE-OP-2949
 6844,,TBE-OP-2949
 6845,,TBE-OP-2949
-6846,,
-6847,,
+6846,"sum(product(finite-support-sequences, complete-q-branching-tree), rational-cross(dense-graph(double-arrow)))",
+6847,"sum(finite-support-sequences, rational-cross(dense-graph(double-arrow)))",
 6848,,TBE-OP-2949
 6849,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 6850,,TBE-OP-2949
@@ -6890,8 +6890,8 @@ row,witness,exclusion
 6888,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6889,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6890,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-6891,,
-6892,,
+6891,"sum(horizontal-sine-network, rational-cross(dense-graph(double-arrow)))",
+6892,"sum(dense-segment-fan, rational-cross(dense-graph(double-arrow)))",
 6893,,
 6894,,
 6895,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
@@ -6909,8 +6909,8 @@ row,witness,exclusion
 6907,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6908,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6909,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-6910,,
-6911,,
+6910,"sum(rational-grid-with-diagonal, rational-cross(dense-graph(double-arrow)))",
+6911,"sum(rational-grid, rational-cross(dense-graph(double-arrow)))",
 6912,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6913,"sum(complete-q-branching-tree, dense-graph(double-arrow))",
 6914,"sum(circle, dense-graph(double-arrow))",
@@ -7031,7 +7031,7 @@ row,witness,exclusion
 7029,"wedge(wedge(circle, bridge-tree-point), knaster-bouquet(michael-line))",
 7030,"wedge(circle, bridge-tree-point)",
 7031,,
-7032,,
+7032,"wedge(erdos-fan(rationals-times-discrete-reals), grid-comb)",
 7033,"wedge(knaster-bouquet(michael-line), weak-comb)",
 7034,"wedge(erdos-fan(discrete-reals), weak-comb)",
 7035,"wedge(arcless-dense-comb, biconnected-bridge-tree(alexandroff-duplicate-cantor))",
@@ -7118,7 +7118,7 @@ row,witness,exclusion
 7116,,
 7117,"wedge(split-interval-pseudo-arc, bernstein-bouquet(discrete-reals))",
 7118,,
-7119,,
+7119,"wedge(bernstein-bouquet(discrete-reals), rational-cross(dense-graph(double-arrow)))",
 7120,"wedge(radial-metric, lexicographic-square)",
 7121,"wedge(bernstein-bouquet(discrete-reals), butterfly-space)",
 7122,,
@@ -7140,7 +7140,7 @@ row,witness,exclusion
 7138,"wedge(lexicographic-hilbert-cube, punctured-arcless-comb)",
 7139,,
 7140,,
-7141,,
+7141,"wedge(erdos-fan(rationals-times-discrete-reals), rational-cross(dense-graph(double-arrow)))",
 7142,"wedge(circle, knaster-bouquet(michael-line))",
 7143,"wedge(erdos-fan(discrete-reals), dense-graph(double-arrow))",
 7144,,
@@ -7293,11 +7293,11 @@ row,witness,exclusion
 7291,,
 7292,"wedge(rational-grid, thin-bridge-tree)",
 7293,"wedge(circle, thin-bridge-tree)",
-7294,,
+7294,"wedge(erdos-fan(rationals), grid-comb)",
 7295,"wedge(erdos-star, weak-comb)",
-7296,,
+7296,"wedge(arcless-dense-comb, rational-cross(ultrafilter-graph))",
 7297,"wedge(comb-space, wedge(dense-graph(single-ultrafilter), sine-continuum-network))",
-7298,,
+7298,"wedge(arcless-dense-comb, grid-comb)",
 7299,"wedge(infinite-cage, weak-comb)",
 7300,"wedge(arcless-dense-comb, thin-bridge-tree)",
 7301,"wedge(erdos-star, thin-bridge-tree)",
@@ -7334,7 +7334,7 @@ row,witness,exclusion
 7332,,
 7333,,
 7334,"wedge(collapsed-bernstein-set, wheel-detached-spokes)",
-7335,,
+7335,"wedge(product(plane, wheel-detached-spokes), grid-bouquet)",
 7336,"wedge(collapsed-bernstein-set, arcless-dense-comb)",
 7337,,
 7338,,
@@ -7375,7 +7375,7 @@ row,witness,exclusion
 7373,,
 7374,,
 7375,"wedge(rational-grid, knaster-quotient(rationals))",
-7376,,
+7376,"wedge(arcless-dense-comb, grid-bouquet)",
 7377,"wedge(arcless-dense-comb, knaster-quotient(rationals))",
 7378,,
 7379,,
@@ -7448,9 +7448,9 @@ row,witness,exclusion
 7446,,TBE-OP-2949
 7447,,TBE-OP-2949
 7448,,TBE-OP-2949
-7449,,
+7449,"wedge(erdos-fan(rationals), rational-cross(dense-graph(double-arrow)))",
 7450,"wedge(erdos-star, dense-graph(double-arrow))",
-7451,,
+7451,"wedge(arcless-dense-comb, rational-cross(dense-graph(double-arrow)))",
 7452,"wedge(infinite-cage, dense-graph(double-arrow))",
 7453,,
 7454,,
@@ -7543,7 +7543,7 @@ row,witness,exclusion
 7541,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7542,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7543,"sum(cantor-set, helly-mod-double-arrow)",
-7544,,
+7544,"sum(helly-mod-double-arrow, pathless-circle-limit-cube)",
 7545,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7546,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7547,"sum(rational-sequence-compactification, pseudo-arc)",
@@ -7564,9 +7564,9 @@ row,witness,exclusion
 7562,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7563,"product(pseudo-arc, double-arrow-square)",
 7564,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-7565,,
+7565,"sum(torus, pathless-circle-limit-cube)",
 7566,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-7567,,
+7567,"sum(discrete-three, pathless-circle-limit-cube)",
 7568,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7569,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7570,"sum(circle, product(cantor-set, double-arrow-square))",
@@ -7619,7 +7619,7 @@ row,witness,exclusion
 7617,"wedge(uniform-cone(franklin-compact), pseudo-arc)",
 7618,"wedge(pseudo-arc, helly-mod-double-arrow)",
 7619,,
-7620,,
+7620,"wedge(helly-mod-double-arrow, pathless-circle-limit-cube)",
 7621,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7622,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7623,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
@@ -7642,11 +7642,11 @@ row,witness,exclusion
 7640,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
 7641,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7642,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-7643,,
+7643,"wedge(pseudo-arc, pathless-circle-limit-cube)",
 7644,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-7645,,
+7645,"product(pathless-circle-limit-cube, unit-interval)",
 7646,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-7647,,
+7647,pathless-circle-limit-cube,
 7648,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7649,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
 7650,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -8668,14 +8668,14 @@ row,witness,exclusion
 8666,"wedge(real-direct-sum, product(compact-double-power-star, one-point-space))",
 8667,"wedge(uniform-cone(rationals-times-discrete-reals), exception-wedge-sequences-cofinite-large)",
 8668,"wedge(product(uniform-cone(bernstein-connected-set), radial-metric), exception-wedge-sequences-cofinite-large)",
-8669,,
-8670,,
+8669,"wedge(product(uniform-cone(rationals), l1-supercontinuum), grid-bouquet)",
+8670,"wedge(product(uniform-cone(bernstein-connected-set), l1-supercontinuum), grid-bouquet)",
 8671,"wedge(wedge(comb-space, l1-supercontinuum), compact-uncountable-star)",
 8672,"wedge(wedge(uniform-cone(van-mill-boolean-group), l1-supercontinuum), compact-uncountable-star)",
 8673,"wedge(wedge(comb-space, l1-supercontinuum), countable-star)",
 8674,"wedge(wedge(uniform-cone(van-mill-boolean-group), l1-supercontinuum), countable-star)",
 8675,"wedge(product(radial-metric, finite-support-sequences), exception-wedge-sequences-cofinite-large)",
-8676,,
+8676,"wedge(product(l1-supercontinuum, finite-support-sequences), grid-bouquet)",
 8677,"wedge(l1-supercontinuum, compact-uncountable-star)",
 8678,"wedge(l1-supercontinuum, countable-star)",
 8679,"wedge(uniform-cone(erdos-space), exception-wedge-sequences-cofinite-large)",
@@ -8696,13 +8696,13 @@ row,witness,exclusion
 8694,,
 8695,,
 8696,"wedge(product(l1-supercontinuum, finite-support-sequences), product(uniform-cone(double-arrow), rational-grid))",
-8697,,
+8697,"wedge(product(uniform-cone(bernstein-connected-set), l1-supercontinuum), rational-cross(dense-graph(double-arrow)))",
 8698,"wedge(wedge(comb-space, l1-supercontinuum), connected-eberlein-comb)",
 8699,"wedge(wedge(uniform-cone(van-mill-boolean-group), l1-supercontinuum), connected-eberlein-comb)",
 8700,"wedge(uniform-cone(double-arrow), l1-supercontinuum)",
 8701,"wedge(wedge(uniform-cone(van-mill-boolean-group), l1-supercontinuum), butterfly-space)",
 8702,,
-8703,,
+8703,"wedge(product(l1-supercontinuum, finite-support-sequences), rational-cross(dense-graph(double-arrow)))",
 8704,"wedge(l1-supercontinuum, connected-eberlein-comb)",
 8705,"wedge(l1-supercontinuum, butterfly-space)",
 8706,,lindelof-ccc-complete-normality
@@ -9020,14 +9020,14 @@ row,witness,exclusion
 9018,"wedge(real-direct-sum, compact-supercontinuum-star)",
 9019,"wedge(uniform-cone(rationals-times-discrete-reals), exception-wedge-sequences-cofinite-power)",
 9020,"wedge(product(uniform-cone(bernstein-connected-set), radial-metric), exception-wedge-sequences-cofinite-power)",
-9021,,
-9022,,
+9021,"wedge(uniform-cone(product(rationals, power-set-erdos-star)), grid-bouquet)",
+9022,"wedge(uniform-cone(product(bernstein-connected-set, discrete-power-set-reals)), grid-bouquet)",
 9023,"wedge(uniform-cone(power-set-erdos-star), compact-uncountable-star)",
 9024,"wedge(wedge(uniform-cone(van-mill-boolean-group), radial-metric), compact-supercontinuum-star)",
 9025,"wedge(uniform-cone(power-set-erdos-star), countable-star)",
 9026,"wedge(uniform-cone(product(bernstein-connected-set, discrete-power-set-reals)), countable-star)",
 9027,"wedge(product(radial-metric, finite-support-sequences), exception-wedge-sequences-cofinite-power)",
-9028,,
+9028,"wedge(product(uniform-cone(discrete-power-set-reals), finite-support-sequences), grid-bouquet)",
 9029,"wedge(radial-metric, compact-supercontinuum-star)",
 9030,"wedge(uniform-cone(discrete-power-set-reals), countable-star)",
 9031,"wedge(uniform-cone(erdos-space), exception-wedge-sequences-cofinite-power)",
@@ -9048,13 +9048,13 @@ row,witness,exclusion
 9046,,
 9047,,
 9048,"wedge(uniform-cone(product(rationals, power-set-erdos-star)), product(uniform-cone(double-arrow), rational-grid))",
-9049,,
+9049,"wedge(uniform-cone(product(bernstein-connected-set, discrete-power-set-reals)), rational-cross(dense-graph(double-arrow)))",
 9050,"wedge(uniform-cone(power-set-erdos-star), connected-eberlein-comb)",
 9051,"wedge(uniform-cone(product(bernstein-connected-set, discrete-power-set-reals)), connected-eberlein-comb)",
 9052,"wedge(uniform-cone(power-set-erdos-star), butterfly-space)",
 9053,"wedge(uniform-cone(product(bernstein-connected-set, discrete-power-set-reals)), butterfly-space)",
 9054,,
-9055,,
+9055,"wedge(product(uniform-cone(discrete-power-set-reals), finite-support-sequences), rational-cross(dense-graph(double-arrow)))",
 9056,"wedge(uniform-cone(discrete-power-set-reals), connected-eberlein-comb)",
 9057,"wedge(uniform-cone(discrete-power-set-reals), butterfly-space)",
 9058,,lindelof-ccc-complete-normality
@@ -9137,8 +9137,8 @@ row,witness,exclusion
 9135,"wedge(product(long-circle, real-line), comb-space)",
 9136,"wedge(exception-wedge-sequences-cocountable-continuum, finite-support-real-continuum)",
 9137,"wedge(helly-space, exception-wedge-sequences-cocountable-continuum)",
-9138,,
-9139,,
+9138,"wedge(wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)), exception-wedge-sequences-cofinite-continuum)",
+9139,"wedge(connected-eberlein-comb, wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)))",
 9140,,
 9141,"wedge(uniform-cone(product(bernstein-connected-set, helly-space)), wedge(uniform-cone(rationals-times-discrete-reals), weak-hilbert-space))",
 9142,"wedge(product(radial-metric, finite-support-sequences), wedge(uniform-cone(product(bernstein-connected-set, helly-space)), weak-hilbert-space))",
@@ -9213,17 +9213,17 @@ row,witness,exclusion
 9211,"wedge(product(butterfly-space, helly-space), connected-eberlein-comb)",
 9212,"wedge(product(closed-half-plane, helly-space), connected-eberlein-comb)",
 9213,"wedge(product(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), rational-grid-with-diagonal), finite-support-real-continuum)",
-9214,,
+9214,"wedge(wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)), wedge(uniform-cone(bernstein-connected-set), finite-support-real-continuum))",
 9215,"wedge(wedge(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), real-power), finite-support-real-continuum)",
-9216,,
+9216,"wedge(wedge(wedge(rational-cross(uniform-cone(dense-graph(compact-franklin-rajagopalan))), product(rational-grid, unit-interval)), dense-segment-fan), wedge(real-power, finite-support-real-continuum))",
 9217,"product(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), rational-grid-with-diagonal)",
 9218,"wedge(wedge(wedge(rational-cross(uniform-cone(dense-graph(compact-franklin-rajagopalan))), product(rational-grid, unit-interval)), dense-segment-fan), rational-grid-with-diagonal)",
 9219,"wedge(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), real-power)",
 9220,"wedge(wedge(wedge(wedge(uniform-cone(dense-graph(compact-franklin-rajagopalan)), unit-interval), product(rational-grid, unit-interval)), dense-segment-fan), rational-grid-with-diagonal)",
 9221,"product(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), finite-support-real-continuum)",
-9222,,
+9222,"wedge(wedge(wedge(rational-cross(uniform-cone(dense-graph(compact-franklin-rajagopalan))), product(rational-grid, unit-interval)), dense-segment-fan), finite-support-real-continuum)",
 9223,"wedge(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), finite-support-real-continuum)",
-9224,,
+9224,"wedge(wedge(wedge(wedge(uniform-cone(dense-graph(compact-franklin-rajagopalan)), unit-interval), product(rational-grid, unit-interval)), dense-segment-fan), finite-support-real-continuum)",
 9225,"product(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), rational-grid)",
 9226,"wedge(wedge(rational-cross(uniform-cone(dense-graph(compact-franklin-rajagopalan))), product(rational-grid, unit-interval)), dense-segment-fan)",
 9227,"wedge(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), rational-grid)",
@@ -9232,12 +9232,12 @@ row,witness,exclusion
 9230,,
 9231,"wedge(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), plane)",
 9232,,
-9233,,
-9234,,
+9233,"wedge(wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)), wedge(rational-grid-with-diagonal, finite-support-real-continuum))",
+9234,"wedge(wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)), wedge(real-power, finite-support-real-continuum))",
 9235,"wedge(wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)), rational-grid-with-diagonal)",
 9236,"wedge(wedge(wedge(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square)), unit-interval), product(rational-grid, unit-interval)), rational-grid-with-diagonal)",
-9237,,
-9238,,
+9237,"wedge(wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval)), finite-support-real-continuum)",
+9238,"wedge(wedge(wedge(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square)), unit-interval), product(rational-grid, unit-interval)), finite-support-real-continuum)",
 9239,"wedge(rational-cross(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square))), product(rational-grid, unit-interval))",
 9240,"wedge(wedge(evaluation-span(sum(compact-franklin-rajagopalan, double-arrow-square)), unit-interval), product(rational-grid, unit-interval))",
 9241,,
@@ -9300,7 +9300,7 @@ row,witness,exclusion
 9298,"wedge(uniform-cone(bernstein-connected-set), finite-support-real-continuum)",
 9299,"wedge(uniform-cone(baire-space), finite-support-real-continuum)",
 9300,"wedge(wedge(dense-segment-fan, complete-q-branching-tree), finite-support-real-continuum)",
-9301,,
+9301,"wedge(product(helly-space, uniform-cone(rationals)), wedge(grid-bouquet, rational-grid-with-diagonal))",
 9302,"wedge(wedge(wedge(wedge(grid-bouquet, rational-cross(dense-graph(double-arrow-square))), product(rational-grid, unit-interval)), dense-segment-fan), rational-grid-with-diagonal)",
 9303,"wedge(uniform-cone(baire-space), helly-mod-double-arrow)",
 9304,"wedge(uniform-cone(bernstein-connected-set), helly-mod-double-arrow)",
@@ -9308,7 +9308,7 @@ row,witness,exclusion
 9306,"wedge(dense-segment-fan, finite-support-real-continuum)",
 9307,"wedge(comb-space, finite-support-real-continuum)",
 9308,"wedge(wedge(dense-segment-fan, plane), finite-support-real-continuum)",
-9309,,
+9309,"wedge(product(helly-space, uniform-cone(rationals)), grid-bouquet)",
 9310,"wedge(wedge(wedge(grid-bouquet, rational-cross(dense-graph(double-arrow-square))), product(rational-grid, unit-interval)), dense-segment-fan)",
 9311,"wedge(uniform-cone(rationals), helly-mod-double-arrow)",
 9312,"wedge(helly-mod-double-arrow, dense-segment-fan)",
@@ -9423,15 +9423,15 @@ row,witness,exclusion
 9421,"wedge(real-direct-sum, connected-eberlein-comb)",
 9422,"wedge(uniform-cone(rationals-times-discrete-reals), exception-wedge-sequences-cofinite-continuum)",
 9423,"wedge(product(uniform-cone(bernstein-connected-set), radial-metric), exception-wedge-sequences-cofinite-continuum)",
-9424,,
-9425,,
+9424,"wedge(uniform-cone(rationals-times-discrete-reals), grid-bouquet)",
+9425,"wedge(product(uniform-cone(bernstein-connected-set), radial-metric), grid-bouquet)",
 9426,"wedge(uniform-cone(rationals-times-discrete-reals), compact-uncountable-star)",
 9427,"wedge(wedge(uniform-cone(van-mill-boolean-group), radial-metric), compact-uncountable-star)",
 9428,"wedge(comb-space, radial-interval)",
 9429,"wedge(radial-interval, dense-segment-fan)",
 9430,"wedge(product(radial-metric, finite-support-sequences), exception-wedge-sequences-cofinite-continuum)",
 9431,"wedge(radial-metric, compact-uncountable-star)",
-9432,,
+9432,"wedge(product(radial-metric, finite-support-sequences), grid-bouquet)",
 9433,"wedge(uniform-cone(erdos-space), exception-wedge-sequences-cofinite-continuum)",
 9434,"wedge(uniform-cone(bernstein-connected-set), exception-wedge-sequences-cofinite-continuum)",
 9435,"wedge(uniform-cone(baire-space), compact-uncountable-star)",
@@ -9447,14 +9447,14 @@ row,witness,exclusion
 9445,,
 9446,,
 9447,"wedge(uniform-cone(rationals-times-discrete-reals), product(uniform-cone(double-arrow), rational-grid))",
-9448,,
+9448,"wedge(product(uniform-cone(bernstein-connected-set), radial-metric), rational-cross(dense-graph(double-arrow)))",
 9449,"wedge(uniform-cone(rationals-times-discrete-reals), connected-eberlein-comb)",
 9450,"wedge(wedge(uniform-cone(van-mill-boolean-group), radial-metric), connected-eberlein-comb)",
 9451,"wedge(uniform-cone(double-arrow), radial-metric)",
 9452,"wedge(wedge(butterfly-space, radial-metric), dense-segment-fan)",
 9453,,
 9454,"wedge(radial-metric, connected-eberlein-comb)",
-9455,,
+9455,"wedge(product(radial-metric, finite-support-sequences), rational-cross(dense-graph(double-arrow)))",
 9456,,
 9457,,
 9458,"wedge(uniform-cone(baire-space), connected-eberlein-comb)",
@@ -9542,19 +9542,19 @@ row,witness,exclusion
 9540,"wedge(real-power, real-direct-sum)",
 9541,"wedge(torus, weak-hilbert-space)",
 9542,"wedge(plane, real-direct-sum)",
-9543,,
+9543,"wedge(wedge(uniform-cone(rationals), rational-grid-with-diagonal), rational-cross(ultrafilter-graph))",
 9544,"rational-cross(wedge(wedge(ultrafilter-graph, dense-segment-fan), dense-graph(baire-space)))",
 9545,"wedge(wedge(complete-q-branching-tree, comb-space), ultrafilter-graph)",
 9546,"wedge(wedge(dense-segment-fan, complete-q-branching-tree), ultrafilter-graph)",
-9547,,
+9547,"wedge(uniform-cone(rationals), wedge(grid-comb, rational-grid-with-diagonal))",
 9548,"wedge(wedge(grid-comb, dense-segment-fan), rational-grid-with-diagonal)",
 9549,"wedge(wedge(complete-q-branching-tree, comb-space), weak-comb)",
 9550,"wedge(wedge(dense-segment-fan, complete-q-branching-tree), weak-comb)",
-9551,,
+9551,"wedge(uniform-cone(rationals), rational-cross(ultrafilter-graph))",
 9552,"rational-cross(wedge(ultrafilter-graph, dense-segment-fan))",
 9553,"wedge(comb-space, ultrafilter-graph)",
 9554,"wedge(dense-segment-fan, ultrafilter-graph)",
-9555,,
+9555,"wedge(uniform-cone(rationals), grid-comb)",
 9556,"wedge(grid-comb, dense-segment-fan)",
 9557,"wedge(comb-space, weak-comb)",
 9558,"wedge(dense-segment-fan, weak-comb)",
@@ -9578,11 +9578,11 @@ row,witness,exclusion
 9576,,
 9577,,
 9578,,
-9579,,
+9579,"wedge(uniform-cone(erdos-space), grid-bouquet)",
 9580,"wedge(wedge(wedge(grid-bouquet, product(rational-grid, unit-interval)), dense-segment-fan), rational-grid-with-diagonal)",
 9581,"wedge(uniform-cone(baire-space), countable-star)",
 9582,"wedge(uniform-cone(bernstein-connected-set), countable-star)",
-9583,,
+9583,"wedge(product(comb-space, finite-support-sequences), grid-bouquet)",
 9584,"wedge(wedge(grid-bouquet, product(rational-grid, unit-interval)), dense-segment-fan)",
 9585,"wedge(rigid-compact-comb-attachment, countable-star)",
 9586,"wedge(wedge(dense-segment-fan, plane), countable-star)",
@@ -9598,11 +9598,11 @@ row,witness,exclusion
 9596,,
 9597,"wedge(plane, countable-star)",
 9598,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-9599,,
+9599,"wedge(uniform-cone(rationals), wedge(grid-bouquet, rational-grid-with-diagonal))",
 9600,"wedge(wedge(grid-bouquet, dense-segment-fan), rational-grid-with-diagonal)",
 9601,"wedge(wedge(complete-q-branching-tree, comb-space), countable-star)",
 9602,"wedge(wedge(dense-segment-fan, complete-q-branching-tree), countable-star)",
-9603,,
+9603,"wedge(uniform-cone(rationals), grid-bouquet)",
 9604,"wedge(grid-bouquet, dense-segment-fan)",
 9605,"wedge(comb-space, countable-star)",
 9606,"wedge(countable-star, dense-segment-fan)",
@@ -9638,11 +9638,11 @@ row,witness,exclusion
 9636,"wedge(rational-cross(dense-graph(double-arrow)), product(rational-grid, unit-interval))",
 9637,,TBE-OP-2949
 9638,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-9639,,
+9639,"wedge(wedge(uniform-cone(rationals), rational-grid-with-diagonal), rational-cross(dense-graph(double-arrow)))",
 9640,"rational-cross(wedge(wedge(dense-graph(double-arrow), dense-segment-fan), dense-graph(baire-space)))",
 9641,"wedge(wedge(complete-q-branching-tree, comb-space), dense-graph(double-arrow))",
 9642,"wedge(wedge(dense-graph(double-arrow), dense-segment-fan), dense-graph(baire-space))",
-9643,,
+9643,"wedge(uniform-cone(rationals), rational-cross(dense-graph(double-arrow)))",
 9644,"rational-cross(wedge(dense-graph(double-arrow), dense-segment-fan))",
 9645,"wedge(comb-space, dense-graph(double-arrow))",
 9646,"wedge(dense-graph(double-arrow), dense-segment-fan)",

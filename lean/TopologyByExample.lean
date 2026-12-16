@@ -1202,6 +1202,13 @@ public import TopologyByExample.Spaces.OscillatoryHomeoFixed
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.PairedLuzin
 public import TopologyByExample.Spaces.ParacompactCantorChains
+public import TopologyByExample.Spaces.PathlessChoice
+public import TopologyByExample.Spaces.PathlessConstruction
+public import TopologyByExample.Spaces.PathlessCube
+public import TopologyByExample.Spaces.PathlessJoint
+public import TopologyByExample.Spaces.PathlessLimit
+public import TopologyByExample.Spaces.PathlessSplit
+public import TopologyByExample.Spaces.PathlessStage
 public import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PeriodicSpectrum
 public import TopologyByExample.Spaces.Plane
@@ -2800,6 +2807,7 @@ public import TopologyByExample.Theorems.SigmaCompactHereditarySeparable
 public import TopologyByExample.Theorems.SigmaCompactMetacompact
 public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
 public import TopologyByExample.Theorems.SigmaDiscreteBase
+public import TopologyByExample.Theorems.SigmaDispersion
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteNormal
 public import TopologyByExample.Theorems.SigmaProductNormality
