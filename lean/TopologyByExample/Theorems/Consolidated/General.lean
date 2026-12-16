@@ -68,55 +68,40 @@ public import Mathlib.Topology.PartitionOfUnity
 import Mathlib.Topology.Separation.AlexandrovDiscrete
 public import Mathlib.Topology.UniformSpace.Uniformizable
 public import Mathlib.Topology.UnitInterval
-import TopologyByExample.Cardinals.SpacesCore
+import TopologyByExample.Cardinals.ConsolidatedPart01
 import TopologyByExample.Spaces.CantorSet
-public import TopologyByExample.Spaces.ColumnRefinement
-public import TopologyByExample.Spaces.CompleteQBranchingTree.Basic
-public import TopologyByExample.Spaces.CompleteQBranchingTree.FixedPoint
-public import TopologyByExample.Spaces.CompleteQBranchingTree.Noncompact
-import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.CountableCofinalityOrdinals
-public import TopologyByExample.Spaces.DowVanMillEDDowker.CantorCube
-public import TopologyByExample.Spaces.DowVanMillEDDowker.Main
-public import TopologyByExample.Spaces.FilippovDisk
-public import TopologyByExample.Spaces.Kulesza.Defs
-public import TopologyByExample.Spaces.Kulesza.Metrizable
-public import TopologyByExample.Spaces.Kulesza.NotClopenSeparated
-public import TopologyByExample.Spaces.Kulesza.Orderable
+public import TopologyByExample.Spaces.General.Bundle26
+public import TopologyByExample.Spaces.CompleteQBranchingTree.Bundle01
+import TopologyByExample.Spaces.General.Bundle06
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Spaces.DowVanMillEDDowker.Bundle01
+public import TopologyByExample.Spaces.General.Bundle21
+public import TopologyByExample.Spaces.Kulesza.Bundle01
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.OmegaOneInitialCantor
-public import TopologyByExample.Spaces.SeqCompactNonUrysohn
-public import TopologyByExample.Spaces.SeqCompactTychonoffCorkscrew
-public import TopologyByExample.Spaces.SigmaProductCantorCube
-public import TopologyByExample.Spaces.VanMillPolBaire.BaireStationary
-public import TopologyByExample.Spaces.VanMillPolBaire.Basic
-public import TopologyByExample.Spaces.VanMillPolBaire.Product
-import TopologyByExample.Theorems.AntiSequential
-import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Spaces.Polish.Bundle17
+public import TopologyByExample.Spaces.General.Bundle17
+public import TopologyByExample.Spaces.General.Bundle22
+public import TopologyByExample.Spaces.Polish.Bundle05
+public import TopologyByExample.Spaces.VanMillPolBaire.Bundle01
+import TopologyByExample.Theorems.General.Bundle07
+import TopologyByExample.Theorems.Connectedness.Bundle01
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactTightPiWeight
+public import TopologyByExample.Theorems.Compactness.Bundle01
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.DeLaVega.ClosingOff
-public import TopologyByExample.Theorems.DeLaVega.GdeltaDensity
-public import TopologyByExample.Theorems.DeLaVega.Pseudobase
-public import TopologyByExample.Theorems.DeLaVega.Traces
-public import TopologyByExample.Theorems.DowkerAlephTwo.Combinatorics
-public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
-public import TopologyByExample.Theorems.DowkerAlephTwo.Space
-public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.DeLaVega.Bundle01
+public import TopologyByExample.Theorems.DowkerAlephTwo.Bundle01
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-import TopologyByExample.Theorems.MetricSigmaBasis
-public import TopologyByExample.Theorems.MonotoneMapsAndLimits
+import TopologyByExample.Theorems.Compactness.Bundle02
+public import TopologyByExample.Theorems.General.Bundle12
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.ScottBoolBridge
-public import TopologyByExample.Theorems.ScottBridge
+public import TopologyByExample.Theorems.DomainTheory.Bundle02
 public import TopologyByExample.Theorems.Submetrizable
-import TopologyByExample.Theorems.SubmetrizableRadial
-import all TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
+import TopologyByExample.Theorems.General.Bundle04
+import all TopologyByExample.Theorems.CompactHausdorff.Bundle06
 import all TopologyByExample.Theorems.Consolidated.TbeOp0322
 
 /-!

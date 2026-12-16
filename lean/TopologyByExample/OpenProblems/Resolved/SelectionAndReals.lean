@@ -9,18 +9,17 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GammaSets
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
 public import TopologyByExample.OpenProblems.Resolved.SelectionAndRealsPart02
 public import TopologyByExample.OpenProblems.SelectionAndReals
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.OrdinalCardinalities
 import all TopologyByExample.Theorems.CoverGames
-import TopologyByExample.Theorems.SpecialLuzinProduct
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+import TopologyByExample.Theorems.Polish.Bundle10
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SelectionAndReals`

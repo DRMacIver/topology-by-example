@@ -6,7 +6,7 @@ construction:
   args: [interlaced-intervals-plus-baire, one-point-space]
 lean:
   type: "(TopologyByExample.PolishInterlace.Space ⊕ (ℕ → ℕ)) ⊕ Unit"
-  module: TopologyByExample.Spaces.PolishInterlaceExamples
+  module: TopologyByExample.Spaces.Polish.Bundle02
 forms:
   subject: the sum of the interlaced intervals, Baire space and a singleton
 ---

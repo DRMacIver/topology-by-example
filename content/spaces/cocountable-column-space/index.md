@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.CocountableColumnSpace"
-  module: TopologyByExample.Spaces.CocountableColumnSpace
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle07
 ---
 ## Definition
 

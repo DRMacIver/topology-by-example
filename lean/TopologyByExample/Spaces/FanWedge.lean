@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ExceptionWedge
-public import TopologyByExample.Spaces.KnasterKuratowskiFan
-public import TopologyByExample.Theorems.CardinalityBounds
+public import TopologyByExample.Spaces.Polish.Bundle02
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 public import TopologyByExample.Theorems.DispersionPoint
 
 /-!

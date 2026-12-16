@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.RealExtensions
+public import TopologyByExample.Spaces.RealAndMetric.Bundle03
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.PathToArc
+public import TopologyByExample.Theorems.Connectedness.Bundle07
 
 /-!
 # A binary tree with countable deletions at its leaves

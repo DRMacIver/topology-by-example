@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.HereditarySeparability
-public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
-public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.General.Bundle22
+public import TopologyByExample.Theorems.Polish.Bundle18
+public import TopologyByExample.Theorems.Polish.Bundle03
+public import TopologyByExample.Theorems.General.Bundle26
 
 /-!
 # A separable Lindelöf biconnected space without a dispersion point

@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.KnasterOmegaOneBouquet
-  module: TopologyByExample.Spaces.KnasterOmegaOneBouquet
+  module: TopologyByExample.Spaces.Polish.Bundle04
 forms:
   subject: the Knaster–Kuratowski bouquet over the first uncountable ordinal
 references:

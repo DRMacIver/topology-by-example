@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Aspherical.TorusCover
-public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionCover
-public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionVanishing
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 
 /-!
 # The free abelian subgroup obstruction to asphericity

@@ -10,7 +10,7 @@ conditions:
     lean: TopologyByExample.ConnectedEberleinComb.nontrivial
 lean:
   type: TopologyByExample.ConnectedEberleinComb.Space
-  module: TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle02
 references:
   - source: encyclopedia-general-topology
     locator: Eberlein compacta

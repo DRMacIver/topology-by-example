@@ -5,7 +5,7 @@ construction:
   args: [discrete-supercontinuum]
 lean:
   type: OnePoint TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum
-  module: TopologyByExample.Theorems.SizeTwoGapResolutions
+  module: TopologyByExample.Theorems.General.Bundle13
 forms:
   subject: the one-point compactification of the discrete double power set of the reals
 ---

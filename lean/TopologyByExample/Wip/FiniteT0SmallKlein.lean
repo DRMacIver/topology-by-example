@@ -7,11 +7,10 @@ module
 
 public import TopologyByExample.Wip.FiniteT0SmallFibres
 public import TopologyByExample.Wip.FiniteT0FastKlein
-public import TopologyByExample.Wip.FiniteT0FastPerm
-public import TopologyByExample.Wip.FiniteT0FastPairs
-public import TopologyByExample.Wip.FiniteT0FastPieces
-
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 import TopologyByExample.Crosswalk.AssertDecl
+
 
 /-!
 # A rigid fixed-point model of the Klein bottle

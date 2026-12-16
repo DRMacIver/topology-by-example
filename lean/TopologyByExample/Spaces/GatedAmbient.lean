@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.GatedLimit
-import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
-import TopologyByExample.Theorems.OrdinalCardinalities
+import TopologyByExample.Theorems.CompactAbelian.Bundle01
+import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
 
 /-!
 # Coordinates of the ambient cube

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MarkedBranches
-public import TopologyByExample.Theorems.LindelofCharacterBound
+public import TopologyByExample.Theorems.Compactness.Bundle02
 public import Mathlib.Topology.Baire.BaireMeasurable
 
 /-!

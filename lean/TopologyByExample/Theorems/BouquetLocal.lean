@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.BouquetSequences
-import TopologyByExample.Theorems.ExtensionTransfers
-import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
+import TopologyByExample.Theorems.General.Bundle26
+import TopologyByExample.Theorems.CompactHausdorff.Bundle08
 
 /-!
 # Local tests for sequences in Knaster–Kuratowski bouquets

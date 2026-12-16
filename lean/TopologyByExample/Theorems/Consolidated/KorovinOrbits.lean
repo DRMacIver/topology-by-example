@@ -13,11 +13,11 @@ public import Mathlib.SetTheory.Cardinal.Finsupp
 public import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.Topology.Compactness.CountablyCompact
 public import Mathlib.Topology.Constructions
-public import TopologyByExample.Spaces.NovakAccumulation
+public import TopologyByExample.Spaces.SetTheoretic.Bundle04
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Consolidated.FreeBoolean
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.NovakRecursion
+public import TopologyByExample.Theorems.General.Bundle02
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.KorovinOrbits`

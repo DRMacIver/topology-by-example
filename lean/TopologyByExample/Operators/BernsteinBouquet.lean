@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.MetricSpace.UniformConvergence
-public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.Polish.Bundle06
 
 /-!
 # Uniform bouquets of metric spaces

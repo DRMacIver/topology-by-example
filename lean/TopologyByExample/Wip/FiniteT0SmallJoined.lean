@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0SmallAspherical
 public import TopologyByExample.Wip.FiniteT0SmallOrders.Joined154
-import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionFinite
+import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionTorus
 import TopologyByExample.Crosswalk.AssertDecl
 

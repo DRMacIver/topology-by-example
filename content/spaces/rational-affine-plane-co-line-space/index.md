@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨⟨(0,0)⟩⟩"}
 lean:
   type: TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space
-  module: TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle02
 forms:
   subject: the rational affine plane co-line space
 ---

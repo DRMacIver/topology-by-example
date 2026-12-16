@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Topology.Homotopy.LocallyContractible
-public import TopologyByExample.Theorems.CWCompactTheorems
+public import TopologyByExample.Theorems.CWComplexes.Bundle01
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 
@@ -553,7 +553,12 @@ private theorem fill_zero (f : C(X, Y)) (y : Y) (γ : ∀ x, Path y (f x))
       have ht : t = .single 0 := Subsingleton.elim t _
       rw [ht]
       simp [p, stdFaceMap, pathToSimplex, constSimplex, StdSimplex.map_single]
-    simp [T, bd, concreteBoundary_single, Fin.sum_univ_two, h₁, h₀, sub_eq_add_neg]
+    have hmul : ∀ (a : Simplex Y 0) (c : ℚ),
+        Finsupp.single a (1 : ℚ) * Finsupp.single a c = Finsupp.single a c := fun a c ↦ by
+      classical
+      ext b
+      by_cases h : a = b <;> simp [h]
+    simp [T, bd, concreteBoundary_single, Fin.sum_univ_two, h₁, h₀, sub_eq_add_neg, hmul]
   refine ⟨T c, ?_⟩
   simpa [hc] using LinearMap.congr_fun he c
 
@@ -993,7 +998,13 @@ theorem aug_bd (c : Ch X 1) : aug X (bd X 0 c) = 0 := by
   induction c using Finsupp.induction_linear with
   | zero => simp
   | add x y hx hy => simp [map_add, hx, hy]
-  | single s q => simp [bd, Fin.sum_univ_two]
+  | single s q =>
+    have hmul : ∀ (a : Simplex X 0) (c : ℚ),
+        Finsupp.single a (1 : ℚ) * Finsupp.single a c = Finsupp.single a c := fun a c ↦ by
+      classical
+      ext b
+      by_cases h : a = b <;> simp [h]
+    simp [bd, Fin.sum_univ_two, hmul]
 
 theorem bd_bd (c : Ch X (n + 2)) : bd X n (bd X (n + 1) c) = 0 :=
   LinearMap.congr_fun (concreteBoundary_comp_concreteBoundary ℚ X n) c

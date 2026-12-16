@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.EulerCode
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Wip.FiniteT0FullHigmanAsphericalTop
 public import TopologyByExample.Wip.FiniteT0ReductionAsphericalHomology
 

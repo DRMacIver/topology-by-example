@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BernsteinUncountableClosed
-public import TopologyByExample.Theorems.CardinalityBounds
-public import TopologyByExample.Spaces.VanMill.Baire
+public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Spaces.VanMill.Bundle01
 public import Mathlib.Topology.Compactness.SigmaCompact
 
 /-!

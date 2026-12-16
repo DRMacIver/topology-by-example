@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.KnasterBingHBouquet
-  module: TopologyByExample.Spaces.BingPart02
+  module: TopologyByExample.Spaces.General.Bundle22
 forms:
   subject: the Knaster–Kuratowski bouquet over Bing’s Example H
 references:

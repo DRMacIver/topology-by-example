@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
 public import TopologyByExample.Theorems.DenseGraphPaths
 public import TopologyByExample.Theorems.DenseGraphLindelof
 

@@ -10,7 +10,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.WeakPPointDeletion
-  module: TopologyByExample.Spaces.WeakPPointDeletion
+  module: TopologyByExample.Spaces.General.Bundle20
 references:
 - source: nyikos-2007
   locator: p. 2 of the author’s manuscript, example following Problem 2

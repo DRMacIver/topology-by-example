@@ -13,7 +13,7 @@ example: the power set of the reals $\mathcal P(\mathbb R)$
 example_name: the indiscrete power set of the reals
 construction: base
 lean:
-  module: TopologyByExample.Theorems.CofinitePairs
+  module: TopologyByExample.Theorems.SetTheoretic.Bundle08
 forms:
   subject: the indiscrete power set of the reals
 ---

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.NovakCofiniteExtension.Space
-  module: TopologyByExample.Spaces.NovakCofiniteExtension
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle05
 forms:
   subject: the cofinite extension of Novák's space
 ---

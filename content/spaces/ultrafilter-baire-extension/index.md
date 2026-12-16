@@ -12,7 +12,7 @@ conditions:
     lean_proof: "TopologyByExample.UltrafilterBaireExtension.nontrivial"
 lean:
   type: TopologyByExample.UltrafilterBaireExtension
-  module: TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
 forms:
   subject: the ultrafilter extension by Baire space
 ---

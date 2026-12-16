@@ -10,14 +10,14 @@ import all TopologyByExample.StudyCertificates.SmallTightProfiles
 import all TopologyByExample.StudyCertificates.CompactExtraProfiles
 import all TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
-import TopologyByExample.Spaces.ConcentricCircles
-import TopologyByExample.Theorems.CompactHausdorffTransfers
-import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
-import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Spaces.General.Bundle01
+import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+import TopologyByExample.Spaces.CompactHausdorff.Bundle12
+import TopologyByExample.Theorems.General.Bundle08
 import TopologyByExample.Theorems.Consolidated.Sweep29
 import all TopologyByExample.OpenProblems.Resolved.MultiCataloguePart11
-import TopologyByExample.Spaces.DoubleArrow
-import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+import TopologyByExample.Theorems.CompactHausdorff.Bundle06
 
 /-!
 # Small zero-dimensional Efimov spaces

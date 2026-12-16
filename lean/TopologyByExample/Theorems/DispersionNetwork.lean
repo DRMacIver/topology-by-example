@@ -7,12 +7,12 @@ module
 
 public import TopologyByExample.Theorems.LocalPathlessCompactness
 
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.Polish.Bundle03
 public import TopologyByExample.Theorems.LocalProperties
 public import Mathlib.Topology.Connected.LocallyConnected
-public import TopologyByExample.Theorems.CompactLimits
+public import TopologyByExample.Theorems.Compactness.Bundle01
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Cardinals.StandardQualitative
+public import TopologyByExample.Cardinals.ConsolidatedPart11
 
 /-!
 # Countable dispersion sets and compact neighbourhoods

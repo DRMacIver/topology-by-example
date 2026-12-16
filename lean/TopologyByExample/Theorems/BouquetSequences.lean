@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.KnasterDowkerBouquet
+public import TopologyByExample.Theorems.Separation.Bundle01
 
 /-!
 # Sequences in Knaster–Kuratowski bouquets

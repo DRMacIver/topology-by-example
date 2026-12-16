@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Katetov
+public import TopologyByExample.Theorems.General.Bundle08
 public import Mathlib.Topology.Compactness.Lindelof
 
 /-!

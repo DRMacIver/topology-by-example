@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.ReverseNatExtensionBernstein.nontrivial
 lean:
   type: TopologyByExample.ReverseNatExtensionBernstein
-  module: TopologyByExample.Spaces.ReverseNatExtensionBernstein
+  module: TopologyByExample.Spaces.Polish.Bundle05
 forms:
   subject: the reverse-natural extension of Bernstein's connected set
 ---

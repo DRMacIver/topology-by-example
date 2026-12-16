@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.KnasterDowkerBouquet
+public import TopologyByExample.Theorems.Separation.Bundle01
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-import TopologyByExample.Theorems.BiconnectedBridgeParacompact
+import TopologyByExample.Theorems.Polish.Bundle07
 
 /-!
 # Paracompactness of Knaster–Kuratowski bouquets

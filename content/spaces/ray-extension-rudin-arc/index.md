@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.RayExtensionRudinArc.nontrivial
 lean:
   type: TopologyByExample.RayExtensionRudinArc
-  module: TopologyByExample.Spaces.RayExtensionRudinArc
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle10
 forms:
   subject: the right-order real extension of the complete arc space over Rudin's Dowker space
 ---

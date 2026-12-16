@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by have := TopologyByExample.CountableRank.infinite; infer_instance"}
 lean:
   type: TopologyByExample.CountableRank.Space
-  module: TopologyByExample.Spaces.CountableRank
+  module: TopologyByExample.Spaces.General.Bundle26
 forms:
   subject: the countable ordinal interval of infinite rank
 ---

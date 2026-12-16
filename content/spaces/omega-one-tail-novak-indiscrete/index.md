@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.OmegaOneTailNovakIndiscrete.nontrivial
 lean:
   type: TopologyByExample.OmegaOneTailNovakIndiscrete
-  module: TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
 forms:
   subject: 'the $\omega_1$ tail extension of the Novák space times an indiscrete pair plus a point'
 ---

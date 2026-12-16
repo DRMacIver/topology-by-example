@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Spaces.PseudoArc
+public import TopologyByExample.Spaces.Polish.Bundle07
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.Disconnectedness
 

@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: PrimeSpectrum ℤ
-  module: TopologyByExample.Spaces.PrimeIdealTopology
+  module: TopologyByExample.Spaces.General.Bundle08
 references:
   - {source: steen-seebach-2e, locator: "Example 56, p. 79", note: "the prime ideals of $\\mathbb{Z}$, with the sets of prime ideals not containing a given positive integer as a base"}
 forms:

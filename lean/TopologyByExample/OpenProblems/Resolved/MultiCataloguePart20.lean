@@ -22,14 +22,14 @@ public import TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37Part02
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part05
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1Part03
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.CWStar
-public import TopologyByExample.Theorems.CWComplexOperators
+public import TopologyByExample.Spaces.CWComplexes.Bundle03
+public import TopologyByExample.Theorems.CWComplexes.Bundle02
 public import TopologyByExample.Theorems.Consolidated.GeneralPart12
 public import TopologyByExample.Theorems.Consolidated.TbeOp0049
 public import TopologyByExample.Theorems.Consolidated.TbeOp0049Part02
 public import TopologyByExample.Theorems.Consolidated.TreeLikePart02
 public import TopologyByExample.Theorems.IndecomposableInverseLimits
-public import TopologyByExample.Theorems.SeparatedRealSubsets
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
 import all TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
 
 /-!
@@ -2673,7 +2673,7 @@ noncomputable section
 open Set Function Topology TopologicalSpace TopologyByExample.TreeLike
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp4041
 
-open Wedge
+open _root_.TopologyByExample.OpenProblems.Solutions.TbeOp4041.Wedge
 
 private def swap : Fin 3 ≃ Fin 3 := Equiv.swap 1 2
 

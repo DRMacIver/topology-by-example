@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle09
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.NowhereSeparable
-import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
+import TopologyByExample.Theorems.General.Bundle02
+import all TopologyByExample.Theorems.CompactHausdorff.Bundle07
 
 /-!
 # Local compactness and separability under Martin's axiom

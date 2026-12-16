@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.Rationals
-public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
 
 /-!
 # The rational fan

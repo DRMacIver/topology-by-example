@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Analysis.Real.Cardinality

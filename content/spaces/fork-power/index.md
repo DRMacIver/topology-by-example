@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.ForkPower"
-  module: TopologyByExample.Spaces.ForkPower
+  module: TopologyByExample.Spaces.General.Bundle19
 forms:
   subject: "the finite-support power of the fork"
 ---

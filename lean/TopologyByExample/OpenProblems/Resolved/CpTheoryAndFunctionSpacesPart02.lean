@@ -21,7 +21,7 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.CpPointwiseDimensi
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
-import TopologyByExample.Spaces.DoubleArrow
+import TopologyByExample.Spaces.CompactHausdorff.Bundle01
 public import TopologyByExample.Theorems.Consolidated.CpPointwiseDimension
 public import TopologyByExample.Theorems.Consolidated.Dimension
 public import TopologyByExample.Theorems.Consolidated.General

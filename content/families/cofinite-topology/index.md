@@ -18,7 +18,7 @@ conditions:
 lean:
   binders: "(X : Type u)"
   space: CofiniteTopology X
-  module: TopologyByExample.Theorems.CofiniteTopology
+  module: TopologyByExample.Theorems.SetTheoretic.Bundle02
 references:
   - {source: steen-seebach-2e, locator: "Examples 18-19", note: "as the finite complement topology on a countable and on an uncountable set"}
 forms:

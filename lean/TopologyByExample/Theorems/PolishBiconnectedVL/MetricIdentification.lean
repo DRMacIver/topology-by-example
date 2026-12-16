@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PolishBiconnectedVL.TestFamily
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Bundle03
 
 /-!
 # The metric identification `Y → X` (Section 6)

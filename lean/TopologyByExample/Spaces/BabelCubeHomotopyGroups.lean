@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.BabelCubeHomotopy
-public import TopologyByExample.Spaces.BabelCubeSelfSimilar
-public import TopologyByExample.Theorems.HomotopyGroupProduct
-public import TopologyByExample.Theorems.HomotopyGroupInseparable
-public import TopologyByExample.Theorems.HomotopyGroupBasePoint
-public import TopologyByExample.Theorems.FundamentalGroupTransfer
-public import TopologyByExample.Slices.FiniteT0.FundamentalGroup
-public import TopologyByExample.Slices.FiniteT0.HomotopyGroups
+public import TopologyByExample.Spaces.SetTheoretic.Bundle11
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle01
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 
 /-!
 # Homotopy groups of the connected Babel cube
@@ -294,7 +290,7 @@ theorem infinite_setOf_fundamentalGroup_mulEquiv (x : ConnectedBabelCube) (X : T
     simp only [Nat.card_prod, card_chain] at hmn
     have := Nat.eq_of_mul_eq_mul_left (Nat.card_pos (α := X)) hmn
     omega
-  have hp : {i | p i}.Infinite := infinite_of_card (Y := fun n ↦ X × Chain n) hinj
+  have hp : {i | p i}.Infinite := BabelCube.infinite_of_card (Y := fun n ↦ X × Chain n) hinj
     fun n i ⟨e⟩ ↦ ⟨connectedSpace_of_homeomorph e,
       ⟨(fundamentalGroupMulEquivOfHomeomorph e.symm _).trans
         (nonempty_fundamentalGroup_prod_mulEquiv _ x₀).some⟩⟩

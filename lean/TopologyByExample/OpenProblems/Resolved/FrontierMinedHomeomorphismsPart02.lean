@@ -8,13 +8,13 @@ module
 import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
-public import TopologyByExample.Spaces.RealsContinuumPower
+public import TopologyByExample.Spaces.RealAndMetric.Bundle11
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Theorems.Consolidated.Deep
 public import TopologyByExample.Theorems.Consolidated.General
 public import TopologyByExample.Theorems.Consolidated.GeneralPart02
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle05
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 

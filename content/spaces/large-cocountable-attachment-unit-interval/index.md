@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CocountableAttachment.Large
-  module: TopologyByExample.Spaces.CocountableAttachment
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle08
 forms:
   subject: the unit interval with a large cocountable attachment
 ---

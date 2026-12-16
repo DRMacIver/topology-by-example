@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.SmallPrecaliber
+public import TopologyByExample.Axioms.ConsolidatedPart01
 
 /-!
 # Corson compact spaces with the countable chain condition: independence certificates

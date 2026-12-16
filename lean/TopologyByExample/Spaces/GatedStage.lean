@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.MonotoneMapsAndLimits
+public import TopologyByExample.Theorems.General.Bundle12
 public import Mathlib.Topology.UnitInterval
 public import Mathlib.Analysis.Real.Cardinality
 

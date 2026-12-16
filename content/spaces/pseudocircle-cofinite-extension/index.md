@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Pseudocircle × TopologyByExample.CofinitePoint (TopologyByExample.OpenExtension (CofiniteTopology ℕ))
-  module: TopologyByExample.Spaces.EulerComponents
+  module: TopologyByExample.Spaces.General.Bundle32
 forms:
   subject: the product of the pseudocircle with the extension of the cofinite naturals
 ---

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.PolishGraph
+public import TopologyByExample.Theorems.Polish.Bundle01
 public import Mathlib.Topology.Baire.CompleteMetrizable
 
 /-!

@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Realcompact
-public import TopologyByExample.Theorems.UniformConeTightnessReflection
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
 public import TopologyByExample.Theorems.GridProperties
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Analysis.Real.Cardinality

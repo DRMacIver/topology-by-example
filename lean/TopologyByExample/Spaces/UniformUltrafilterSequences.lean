@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
+public import TopologyByExample.Spaces.SetTheoretic.Bundle05
 
 /-!
 # Sequences in the compactified uniform ultrafilter space

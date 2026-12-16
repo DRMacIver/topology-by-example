@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SineInsertionConstruction.Space
-  module: TopologyByExample.Spaces.ArclessDecomposableProperties
+  module: TopologyByExample.Spaces.General.Bundle24
 references:
   - {source: nadler-continuum-theory, locator: "2.27, pp. 28–30 (sine-insertion method)"}
 forms:

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle05
 public import TopologyByExample.Theorems.SequentialProduct
 public import Mathlib.Analysis.Convex.PathConnected
 

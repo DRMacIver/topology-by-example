@@ -13,7 +13,7 @@ conditions:
   lean_proof: TopologyByExample.RigidBetaNat.instNontrivial
 lean:
   type: TopologyByExample.RigidBetaNat
-  module: TopologyByExample.Spaces.CuratedPruningPass3Spaces
+  module: TopologyByExample.Spaces.General.Bundle26
 forms:
   subject: the rigid extension of $\beta\mathbb{N}$
 ---

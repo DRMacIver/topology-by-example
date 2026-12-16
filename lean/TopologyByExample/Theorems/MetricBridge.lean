@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.FanBridgeTreeLabels
 public import TopologyByExample.Theorems.SmallFanTree
-public import TopologyByExample.Theorems.NagataSmirnov
+public import TopologyByExample.Theorems.General.Bundle08
 
 /-!
 # Metric bridges on the small cube

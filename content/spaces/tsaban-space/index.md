@@ -9,7 +9,7 @@ conditions:
     lean_proof: TopologyByExample.TsabanSpace.nonempty required_pos_ch
 lean:
   type: TopologyByExample.TsabanSpace
-  module: TopologyByExample.Spaces.TsabanDSpace
+  module: TopologyByExample.Spaces.General.Bundle12
 references:
   - {source: tsaban-2026-d-space, locator: "Theorem 1.1, Sections 2–3", note: "the construction"}
 forms:

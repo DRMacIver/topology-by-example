@@ -7,7 +7,7 @@ conditions:
 - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup
-  module: TopologyByExample.Spaces.FragaRodriguesWallace
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle01
 forms:
   subject: the Fraga–Rodrigues Wallace semigroup
 references:

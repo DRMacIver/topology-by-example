@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Tangora
-  module: TopologyByExample.Spaces.TangoraProperties
+  module: TopologyByExample.Spaces.General.Bundle12
 forms:
   subject: Tangora's connected space
 references:

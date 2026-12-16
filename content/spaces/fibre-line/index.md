@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FibreLine.Space
-  module: TopologyByExample.Spaces.FibreLine
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle07
 forms:
   subject: the line with uncountable fibres
 ---

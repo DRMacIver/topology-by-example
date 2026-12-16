@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.ThreeSphereStick"
-  module: TopologyByExample.Spaces.CWCompactLandmarks
+  module: TopologyByExample.Spaces.CWComplexes.Bundle02
 forms:
   subject: the three-sphere with an attached interval
 ---

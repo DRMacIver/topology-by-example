@@ -13,7 +13,7 @@ conditions:
     lean_proof: TopologyByExample.NyikosBellaChRadial.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.NyikosBellaChRadial.Space required_pos_ch
-  module: TopologyByExample.Spaces.CompactHausdorffBatch7NyikosBella
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle11
 references:
   - source: encyclopedia-general-topology
     locator: Radial and pseudoradial spaces

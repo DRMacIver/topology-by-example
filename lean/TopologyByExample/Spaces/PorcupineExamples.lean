@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.NetworkPorcupine
-public import TopologyByExample.Spaces.FiniteSupportSequences
+public import TopologyByExample.Spaces.General.Bundle07
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Theorems.Compactness
 

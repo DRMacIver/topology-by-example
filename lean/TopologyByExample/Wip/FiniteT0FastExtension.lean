@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FastWedgeRow
-public import TopologyByExample.Wip.FiniteT0FastEmbed
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 
 /-!
 # Rigid extensions of finite spaces

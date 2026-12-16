@@ -6,7 +6,7 @@ construction:
   args: [circle, real-projective-three-space]
 lean:
   type: "Circle × TopologyByExample.RealProjectiveThreeSpace"
-  module: TopologyByExample.Spaces.CWCompactLandmarks
+  module: TopologyByExample.Spaces.CWComplexes.Bundle02
 forms:
   subject: 'the product $S^1 \times \mathbb{R}P^3$'
 ---

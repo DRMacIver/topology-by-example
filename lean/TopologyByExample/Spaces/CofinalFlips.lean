@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
+public import TopologyByExample.Theorems.General.Bundle02
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Sapirovskii.Converse
-public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
+public import TopologyByExample.Theorems.Sapirovskii.Bundle01
+public import TopologyByExample.Theorems.CompactAbelian.Bundle01
 public import TopologyByExample.Theorems.Separation
 public import Mathlib.Topology.Compactness.Lindelof
 

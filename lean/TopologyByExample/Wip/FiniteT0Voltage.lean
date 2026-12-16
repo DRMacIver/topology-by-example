@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Wip.FiniteT0FullAsphericalCertCovering
-public import TopologyByExample.Wip.FiniteT0FullEdgePath
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 
 /-!
 # Coverings from group-valued edge labels

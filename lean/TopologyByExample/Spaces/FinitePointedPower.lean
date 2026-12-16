@@ -6,7 +6,7 @@ Authors: David R. MacIver, Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.FiniteRealCategory
-public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.SetTheory.Cardinal.Finsupp
 

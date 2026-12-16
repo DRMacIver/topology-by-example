@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AxiomConsistency
-public import TopologyByExample.Forcing.Examples.Collapse
+public import TopologyByExample.Forcing.ConsolidatedPart06
 
 /-!
 # Cardinal Characteristics (`𝔰`, `𝔭`), Martin's Axiom (`MA(σ-centred)`, `MA(ℵ₁)`),

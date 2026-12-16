@@ -5,7 +5,7 @@ construction:
   args: [one-point-space]
 lean:
   type: "TopologyByExample.OpenExtension Unit"
-  module: TopologyByExample.Operators.OpenExtension
+  module: TopologyByExample.Operators.ConsolidatedPart02
 forms:
   subject: the open extension of the one-point space
 ---

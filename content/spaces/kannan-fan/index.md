@@ -11,7 +11,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.KannanFan.Space
-  module: TopologyByExample.Theorems.KannanFan
+  module: TopologyByExample.Theorems.AlgebraicTopology.Bundle02
 forms:
   subject: the Kannan–Rajagopalan–Hart space with an extra fan limit
 ---

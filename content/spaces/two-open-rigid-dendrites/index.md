@@ -9,7 +9,7 @@ construction:
   - open-rigid-dendrite
 lean:
   type: TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite
-  module: TopologyByExample.Spaces.HomeomorphismGroupSpaces
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle04
 forms:
   subject: the sum of two open rigid dendrites
 ---

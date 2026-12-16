@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.PathlessStage
-public import TopologyByExample.Theorems.CompleteLocallyConnected
-public import TopologyByExample.Theorems.KatetovSequence
-public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
+public import TopologyByExample.Theorems.Connectedness.Bundle02
+public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle09
 
 /-!
 # Cubes of pathless continua

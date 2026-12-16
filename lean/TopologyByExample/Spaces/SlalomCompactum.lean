@@ -11,7 +11,7 @@ public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.Data.Set.Card
 public import Mathlib.Topology.InductiveDimension.Functions
-public import TopologyByExample.Theorems.ClopenTranslationSwap
+public import TopologyByExample.Theorems.Connectedness.Bundle01
 
 /-!
 # A slalom compactum

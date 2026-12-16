@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.FrontierMined.Questions
 public import TopologyByExample.Spaces.FanBridgeTreeBase
 public import TopologyByExample.Spaces.FanBridgeTreeLabels
-public import TopologyByExample.Theorems.NagataSmirnov
+public import TopologyByExample.Theorems.General.Bundle08
 
 /-!
 # A metrizable biconnected space without a dispersion point

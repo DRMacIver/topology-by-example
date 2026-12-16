@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ChenDcpo
-  module: TopologyByExample.Spaces.ChenDcpo
+  module: TopologyByExample.Spaces.DomainTheory.Bundle06
 forms:
   subject: Chen's core-compact dcpo
 references:

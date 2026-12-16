@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.MapSearchOrder
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 
 /-!
 # The constraint system for fixed-point-free maps

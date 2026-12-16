@@ -6,18 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.AsphericalAbelian
-public import TopologyByExample.Slices.FiniteT0.AsphericalFree
-public import TopologyByExample.Slices.FiniteT0.Exclusion
-public import TopologyByExample.Slices.FiniteT0.Components
-public import TopologyByExample.Slices.FiniteT0.DimensionRules
-public import TopologyByExample.Slices.FiniteT0.HomologyBridge
-public import TopologyByExample.Slices.FiniteT0.Homology
-public import TopologyByExample.Slices.FiniteT0.Symmetry
-public import TopologyByExample.Slices.FiniteT0.UpperBoundClauses
-public import TopologyByExample.Slices.FiniteT0.VanKampenCover
-public import TopologyByExample.Slices.FiniteT0.Aspherical.BouquetHomology
-public import TopologyByExample.Slices.FiniteT0.Aspherical.TorusComparison
+public import TopologyByExample.Slices.FiniteT0.BundlePart01
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
+public import TopologyByExample.Slices.FiniteT0.BundlePart06
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
 
 /-!
 # Finite T₀ exclusion audit

@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.RearrangementNumber.Bounding
+public import TopologyByExample.Theorems.RearrangementNumber.Bundle01
 public import Mathlib.Topology.Compactness.Lindelof
 
 /-!

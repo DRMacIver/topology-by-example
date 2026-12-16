@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CubeCovering
-public import TopologyByExample.Spaces.BasicSeparation
+public import TopologyByExample.Spaces.General.Bundle26
 
 /-!
 # Finite subsets in the Cantor cube

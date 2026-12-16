@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.AlexandroffSquare"
-  module: TopologyByExample.Spaces.AlexandroffSquare
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle01
 ---
 ## Definition
 

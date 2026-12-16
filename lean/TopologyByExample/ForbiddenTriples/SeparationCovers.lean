@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.Compactness.Bundle07
 
 /-!
 # Star-finite refinements of open covers

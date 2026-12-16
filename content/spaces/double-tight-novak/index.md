@@ -3,7 +3,7 @@ name: 'Countably tight Novák space with a point doubled'
 construction: base
 lean:
   type: TopologyByExample.DoubleTightNovak.Space
-  module: TopologyByExample.Spaces.TightNovak
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle04
 forms:
   subject: 'the doubled countably tight Novák space'
 ---

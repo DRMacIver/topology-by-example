@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: TopologyByExample.ManyLines.nontrivial}
 lean:
   type: TopologyByExample.ManyLines.Space
-  module: TopologyByExample.Spaces.ManyLines
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle13
 forms:
   subject: the large sum of lines with finitely many origins
 ---

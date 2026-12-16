@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Order.OrderIsoNat
 public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.Polish.Bundle04
 
 /-!
 # Zero-dimensional Polish space characterizations and CDH

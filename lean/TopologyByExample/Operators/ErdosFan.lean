@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CompleteErdosInfinity
-public import TopologyByExample.Theorems.ClosedSetMetricCollapse
+public import TopologyByExample.Spaces.Polish.Bundle03
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
 import Mathlib.Topology.Baire.BaireMeasurable
 
 /-!

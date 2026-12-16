@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Theorems.FanDecoration
 public import TopologyByExample.Spaces.FanTestTree
-public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
-public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
-public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.Polish.Bundle18
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle07
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+public import TopologyByExample.Theorems.General.Bundle26
 
 /-!
 # Fan test bouquets

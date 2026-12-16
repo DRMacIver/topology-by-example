@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ArcConnectedness
-import TopologyByExample.Theorems.ArcPathTools
+import TopologyByExample.Theorems.Connectedness.Bundle01
 import TopologyByExample.Theorems.BiconnectedObstructions
-import TopologyByExample.Theorems.CompletelyMetrizableUnion
-import TopologyByExample.Theorems.CountablyMetacompactProducts
+import TopologyByExample.Theorems.Separation.Bundle01
+import TopologyByExample.Theorems.Compactness.Bundle01
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.GridProperties
@@ -17,7 +17,7 @@ import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationVariants
-import TopologyByExample.Theorems.UniformConeMetacompact
+import TopologyByExample.Theorems.Compactness.Bundle03
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 

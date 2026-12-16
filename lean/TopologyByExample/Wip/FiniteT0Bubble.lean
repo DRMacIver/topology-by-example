@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0Acyclic84
-
+public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart03
 import TopologyByExample.Crosswalk.AssertDecl
+
 
 /-!
 # Twisted face equations on the 84-point order

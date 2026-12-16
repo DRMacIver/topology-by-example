@@ -16,7 +16,7 @@ import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.Topology.Homeomorph.TransferInstance
 public import Mathlib.Topology.Homotopy.HSpaces
 import Mathlib.Topology.MetricSpace.PiNat
-public import TopologyByExample.Theorems.CWCompactTheorems
+public import TopologyByExample.Theorems.CWComplexes.Bundle01
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 
@@ -577,7 +577,12 @@ theorem proj_gen_of_ne {m n : ℕ} (h : m ≠ n) (f : C(Delta m, X)) :
 
 @[simp] theorem parity_gen {n : ℕ} (f : C(Delta n, X)) :
     parity (gen f : Total K X) = (-1 : K) ^ n • gen f := by
-  simp [parity, gen]
+  have hmul : ∀ (a : Simplex X) (c : K),
+      Finsupp.single a (1 : K) * Finsupp.single a c = Finsupp.single a c := fun a c ↦ by
+    classical
+    ext b
+    by_cases h : a = b <;> simp [h]
+  simp [parity, gen, hmul]
 
 @[simp] theorem push_gen {n : ℕ} (f : C(Delta n, X)) (g : C(X, Y)) :
     push g (gen f : Total K X) = gen (g.comp f) := by

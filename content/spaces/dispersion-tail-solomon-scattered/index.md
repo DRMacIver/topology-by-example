@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DispersionTailSolomonScattered
-  module: TopologyByExample.Spaces.DispersionTailSolomonScattered
+  module: TopologyByExample.Spaces.General.Bundle21
 forms:
   subject: the dispersion tail over Solomon’s scattered space
 ---

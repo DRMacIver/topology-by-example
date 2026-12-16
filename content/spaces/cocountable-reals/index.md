@@ -14,7 +14,7 @@ cross_ids:
   pi-base: S000017
 construction: base
 lean:
-  module: TopologyByExample.Spaces.CocountableReals
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle05
 references:
   - {source: steen-seebach-2e, locator: "Example 20, p. 50", note: "as the countable complement topology on an uncountable set"}
 forms:

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.LargeRigidTree
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle03
 public import TopologyByExample.Theorems.SmallClasses
 
 /-!

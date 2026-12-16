@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Aspherical.Acyclicity
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
 
 /-!
 # Retracts and asphericity

@@ -10,7 +10,7 @@ public import TopologyByExample.Spaces.MarkedBranchesChain
 public import TopologyByExample.Spaces.MarkedBranchesLocal
 public import TopologyByExample.Spaces.PathlessConstruction
 public import TopologyByExample.Spaces.UnitInterval
-public import TopologyByExample.Theorems.ClopenTranslationSwap
+public import TopologyByExample.Theorems.Connectedness.Bundle01
 public import Mathlib.Topology.InductiveDimension.Functions
 
 /-!

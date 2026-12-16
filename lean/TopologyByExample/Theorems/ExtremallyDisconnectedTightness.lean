@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableSpread
+public import TopologyByExample.Theorems.SetTheoretic.Bundle11
 public import TopologyByExample.Theorems.Consolidated.HomogeneousED
 public import Mathlib.Topology.Compactness.Lindelof
 

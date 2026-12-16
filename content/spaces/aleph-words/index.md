@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.AlephWords.Words
-  module: TopologyByExample.Spaces.AlephWords
+  module: TopologyByExample.Spaces.General.Bundle29
 forms:
   subject: the space of words in the incidence chain
 ---

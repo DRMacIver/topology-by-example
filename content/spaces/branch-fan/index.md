@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BranchFan.Space
-  module: TopologyByExample.Spaces.BranchFan
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
 forms:
   subject: the countably branching fan
 ---

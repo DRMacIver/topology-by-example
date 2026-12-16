@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.ScottArensBernsteinSpace.nontrivial
 lean:
   type: TopologyByExample.ScottArensBernsteinSpace
-  module: TopologyByExample.Spaces.ScottArensBernsteinSpace
+  module: TopologyByExample.Spaces.Polish.Bundle07
 forms:
   subject: the complete Bernstein space over Scott’s modified Arens square
 ---

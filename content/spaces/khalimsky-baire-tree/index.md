@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.KhalimskyBaireTree
-  module: TopologyByExample.Spaces.KhalimskyBaireTree
+  module: TopologyByExample.Spaces.Polish.Bundle17
 forms:
   subject: 'the Khalimsky Baire tree $T_B$'
 ---

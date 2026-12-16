@@ -5,7 +5,7 @@ construction:
   args: [novak-space]
 lean:
   type: TopologyByExample.AlexandroffDuplicate TopologyByExample.NovakSpace.Carrier
-  module: TopologyByExample.Operators.DuplicateTransfers
+  module: TopologyByExample.Operators.ConsolidatedPart05
 forms:
   subject: the Alexandroff duplicate of Novák’s space
 ---

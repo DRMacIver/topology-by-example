@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SatW2PsiTwoLimit.Space
-  module: TopologyByExample.Spaces.PsiTwoLimit
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle07
 forms:
   subject: 'the two-limit $\Psi$-type space'
 ---

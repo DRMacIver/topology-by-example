@@ -8,14 +8,13 @@ module
 import Mathlib.Topology.Order
 import Mathlib.Topology.Order.LowerUpperTopology
 public import TopologyByExample.Slices.S6
-public import TopologyByExample.Spaces.CofiniteReal
-public import TopologyByExample.Spaces.CombSpace
-public import TopologyByExample.Spaces.ConeLexicographicSquare
-public import TopologyByExample.Spaces.LexicographicSquare
-public import TopologyByExample.Spaces.Mysior
-public import TopologyByExample.Spaces.NonUrysohn
-public import TopologyByExample.Spaces.Sierpinski
-public import TopologyByExample.Spaces.TwoLimitSequence
+public import TopologyByExample.Spaces.RealAndMetric.Bundle05
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Spaces.General.Bundle08
+public import TopologyByExample.Spaces.DomainTheory.Bundle01
+public import TopologyByExample.Spaces.General.Bundle09
 
 /-!
 # The connectedness study, unconditionally

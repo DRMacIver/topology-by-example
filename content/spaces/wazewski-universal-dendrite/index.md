@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.UniversalDendriteConstruction.Space
-  module: TopologyByExample.Spaces.UniversalDendrite
+  module: TopologyByExample.Spaces.General.Bundle30
 references:
   - {source: nadler-continuum-theory, locator: "10.37, pp. 181–185; characterization on p. 185"}
 forms:

@@ -3,7 +3,7 @@ name: Rigid Dowker space with labelled trees
 construction: base
 lean:
   type: TopologyByExample.RigidDowker.Space
-  module: TopologyByExample.Spaces.RigidDowker
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle08
 forms:
   subject: the rigid Dowker space with labelled trees
 ---

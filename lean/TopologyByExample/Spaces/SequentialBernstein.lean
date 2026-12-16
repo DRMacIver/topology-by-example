@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CollapsedBernsteinProducts
-public import TopologyByExample.Theorems.KatetovSequence
-public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
+public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.Connectedness.Bundle10
 import all TopologyByExample.Spaces.CollapsedBernsteinProducts
 
 /-!

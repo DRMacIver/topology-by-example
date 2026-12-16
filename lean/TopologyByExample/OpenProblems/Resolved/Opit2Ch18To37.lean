@@ -14,8 +14,8 @@ import Mathlib.Topology.Sets.VietorisTopology
 public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.OpenProblems.Opit2Ch18To37
 public import TopologyByExample.OpenProblems.Resolved.Helpers.IllanesContinuum
-public import TopologyByExample.Spaces.BucketHandle
-public import TopologyByExample.Theorems.ArcLikeApproximation
+public import TopologyByExample.Spaces.Polish.Bundle08
+public import TopologyByExample.Theorems.Connectedness.Bundle01
 public import TopologyByExample.Theorems.Consolidated.General
 public import TopologyByExample.Theorems.Consolidated.TbeOp2900
 import all TopologyByExample.Theorems.PolishSpacesPseudoArc

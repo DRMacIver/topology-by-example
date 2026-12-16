@@ -14,7 +14,7 @@ conditions:
     lean_proof: TopologyByExample.T1NonLocallyConnectedBiconnected.MillerNyikosTwoLimitBlowUp.nontrivial required_pos_diamond
 lean:
   type: TopologyByExample.T1NonLocallyConnectedBiconnected.MillerNyikosTwoLimitBlowUp required_pos_diamond
-  module: TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
+  module: TopologyByExample.Spaces.Polish.Bundle14
 forms:
   subject: the Miller cone blow-up over Nyikos’s diamond Dowker space and the convergent sequence with two limits
 references:

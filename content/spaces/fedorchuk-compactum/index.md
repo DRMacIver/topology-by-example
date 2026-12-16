@@ -12,7 +12,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.Fedorchuk.Space required_pos_diamond
-  module: TopologyByExample.Spaces.CompactHausdorffFedorchuk
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle03
 references:
   - source: handbook-set-theoretic-topology
     locator: Chapter 7 (Roitman) and Chapter 19

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RigidBouquetPlane.Space
-  module: TopologyByExample.Spaces.RigidBouquetPlane
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle08
 forms:
   subject: the rigid extension of the figure-eight and projective plane
 ---

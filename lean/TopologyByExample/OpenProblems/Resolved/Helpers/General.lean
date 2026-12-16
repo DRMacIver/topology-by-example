@@ -21,26 +21,26 @@ public import Mathlib.Topology.ShrinkingLemma
 public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.Spaces.ArensSpace
+public import TopologyByExample.Spaces.RealAndMetric.Bundle05
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
-public import TopologyByExample.Spaces.CountableMetricHedgehog
-public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
-public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Spaces.OscillatoryGraph
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle12
+public import TopologyByExample.Spaces.RealAndMetric.Bundle01
+public import TopologyByExample.Spaces.DomainTheory.Bundle03
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+public import TopologyByExample.Spaces.General.Bundle24
 public import TopologyByExample.Spaces.Rationals
-public import TopologyByExample.Spaces.RigidCompactCombAttachment
-public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle06
+public import TopologyByExample.Spaces.Polish.Bundle08
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexOperators
+public import TopologyByExample.Theorems.CWComplexes.Bundle02
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.HomeomorphismGroupOperators
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.Polish.Bundle05
 public import TopologyByExample.Theorems.Submetrizable
 
 /-!

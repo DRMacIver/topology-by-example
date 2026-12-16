@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FiniteRealPower
-public import TopologyByExample.Theorems.KatetovSequence
+public import TopologyByExample.Theorems.General.Bundle08
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Data.Set.Card
 

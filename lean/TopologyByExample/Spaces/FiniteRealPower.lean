@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.SigmaProduct.Properties
+public import TopologyByExample.Spaces.SigmaProduct.Bundle01
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Algebra.Notation.Support
 import all TopologyByExample.Theorems.Consolidated.General

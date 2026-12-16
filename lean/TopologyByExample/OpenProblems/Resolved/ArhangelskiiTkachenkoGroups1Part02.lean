@@ -12,7 +12,7 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
 import Mathlib.SetTheory.Cardinal.Subfield
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.Metrizable.Uniformity
-public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
@@ -3845,7 +3845,8 @@ instance : Countable S := by
 /-- `S` is a paratopological group in the subspace topology. -/
 theorem isParatopologicalGroup_S : IsParatopologicalGroup S :=
   ((isParatopologicalGroup.comp
-    (continuous_subtypeVal.prodMap continuous_subtypeVal)).subtype_mk _ :)
+    ((continuous_subtypeVal : Continuous (Subtype.val : S → RavskyGroup)).prodMap
+      (continuous_subtypeVal : Continuous (Subtype.val : S → RavskyGroup)))).subtype_mk _ :)
 
 instance : SigmaCompactSpace S :=
   SigmaCompactSpace.of_countable (range fun x : S => ({x} : Set S)) (countable_range _)

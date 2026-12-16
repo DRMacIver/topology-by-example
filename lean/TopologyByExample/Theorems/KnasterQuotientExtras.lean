@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.KnasterQuotient
-public import TopologyByExample.Theorems.KatetovSequence
+public import TopologyByExample.Theorems.General.Bundle08
 public import TopologyByExample.Theorems.Consolidated.Dimension
 
 /-!

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FiniteSupportScott.Space
-  module: TopologyByExample.Spaces.FiniteSupportScott
+  module: TopologyByExample.Spaces.DomainTheory.Bundle03
 forms:
   subject: the space of finite supports with maximal points
 ---

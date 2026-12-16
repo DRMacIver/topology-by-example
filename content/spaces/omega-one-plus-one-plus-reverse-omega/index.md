@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OmegaOnePlusOnePlusReverseOmega"
-  module: TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
 forms:
   subject: 'the ordered space $\omega_1 + 1 + \omega^*$'
 ---

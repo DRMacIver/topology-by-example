@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DeletedTychonoffCorkscrew.Space
-  module: TopologyByExample.Spaces.DeletedTychonoffCorkscrew
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle06
 forms:
   subject: the deleted Tychonoff corkscrew
 references:

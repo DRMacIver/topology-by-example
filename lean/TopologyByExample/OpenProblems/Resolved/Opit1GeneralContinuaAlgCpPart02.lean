@@ -21,13 +21,13 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3216
 public import TopologyByExample.OpenProblems.Resolved.Opit1GeneralContinuaAlgCp
 import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.Wallace.FullTopologyMain
+public import TopologyByExample.Spaces.Wallace.Bundle02
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Consolidated.CantorOrbit
 public import TopologyByExample.Theorems.Consolidated.DoubleMidset
 public import TopologyByExample.Theorems.Consolidated.General
 public import TopologyByExample.Theorems.Consolidated.TbeOp0051
-public import TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.Polish.Bundle05
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit1GeneralContinuaAlgCpPart02`

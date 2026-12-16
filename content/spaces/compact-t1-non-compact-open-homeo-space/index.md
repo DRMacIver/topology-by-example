@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨.apex⟩"}
 lean:
   type: TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace.Point
-  module: TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle01
 forms:
   subject: the compact $T_1$ non-compact-open homeomorphism space
 ---

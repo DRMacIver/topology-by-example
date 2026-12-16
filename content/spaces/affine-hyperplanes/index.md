@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.AffineHyperplanes.Space
-  module: TopologyByExample.Spaces.AffineHyperplanes
+  module: TopologyByExample.Spaces.General.Bundle16
 forms:
   subject: the topology of complements of finite-coordinate affine hyperplanes
 ---

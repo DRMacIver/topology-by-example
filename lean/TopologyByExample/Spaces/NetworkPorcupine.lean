@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Spaces.SineContinuumNetwork
 public import TopologyByExample.Theorems.LocalPathlessCompactness
-public import TopologyByExample.Theorems.CompactInterior
-public import TopologyByExample.Theorems.CountableMetrizableTotallyDisconnected
+public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.Connectedness.Bundle01
 
 /-!
 # A porcupine of sine continuum networks

@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.IrrationalSlope"
-  module: TopologyByExample.Spaces.IrrationalSlope
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle04
 forms:
   subject: the irrational slope topology
 ---

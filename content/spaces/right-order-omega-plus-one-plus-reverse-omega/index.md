@@ -25,7 +25,7 @@ cross_ids:
   pi-base: S000167
 construction: base
 lean:
-  module: TopologyByExample.Theorems.RightOrderSourceRepresentatives
+  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
 forms:
   subject: the right order topology on order $\omega+1+\omega^*$
 ---

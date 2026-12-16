@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SpaceProperties.ArclessDispersion
+public import TopologyByExample.Theorems.SpaceProperties.Bundle01
 public import TopologyByExample.Theorems.PathlessPlacement
 
 /-!

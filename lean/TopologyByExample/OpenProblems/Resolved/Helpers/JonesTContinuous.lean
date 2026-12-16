@@ -6,8 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Resolved.Helpers.WijsmanBaire
-public import TopologyByExample.Theorems.Composants
-public import TopologyByExample.Theorems.SierpinskiContinuum
+public import TopologyByExample.Theorems.General.Bundle13
+public import TopologyByExample.Theorems.Connectedness.Bundle03
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.JonesTContinuous`

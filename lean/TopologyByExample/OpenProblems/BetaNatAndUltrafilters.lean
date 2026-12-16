@@ -537,7 +537,7 @@ Problem 3, p. 180; hart-van-mill-2025, §3, p. 7; Type A (ZFC)]. For every MAD f
 does `I⁺(𝒜)` admit an almost disjoint refinement? -/
 def EveryMadFamilyIplusAdRefinement : Prop :=
   ∀ 𝒜 : Set (Set ℕ), IsMADFamily 𝒜 →
-    ∃ ℬ : Set (Set ℕ), IsAlmostDisjointFamily ℬ ∧
+    ∃ ℬ : Set (Set ℕ), CardinalCharacteristics.IsAlmostDisjointFamily ℬ ∧
       ∀ X : Set ℕ,
         (∀ F : Finset (Set ℕ), (↑F : Set (Set ℕ)) ⊆ 𝒜 → (X \ ⋃ a ∈ F, a).Infinite) →
         ∃ b ∈ ℬ, b ⊆ X
@@ -547,7 +547,7 @@ Problem 4, p. 181; Type C (Conditional)]. Assuming `RPC(ω)` holds for every MAD
 nowhere MAD family be extended to a completely separable MAD family? -/
 def RpcImpliesNowhereMadExtendsCompletelySeparable : Prop :=
   EveryMadFamilyIplusAdRefinement →
-    ∀ ℬ : Set (Set ℕ), IsAlmostDisjointFamily ℬ →
+    ∀ ℬ : Set (Set ℕ), CardinalCharacteristics.IsAlmostDisjointFamily ℬ →
       (∀ X : Set ℕ,
         (∀ F : Finset (Set ℕ), (↑F : Set (Set ℕ)) ⊆ ℬ → (X \ ⋃ a ∈ F, a).Infinite) →
         ∃ Y ⊆ X, Y.Infinite ∧ ∀ b ∈ ℬ, AlmostDisjoint Y b) →

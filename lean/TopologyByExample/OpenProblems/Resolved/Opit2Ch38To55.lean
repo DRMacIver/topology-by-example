@@ -34,9 +34,9 @@ import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import TopologyByExample.OpenProblems.Opit2Ch38To55
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.Wallace.FullTopologyMain
-public import TopologyByExample.Spaces.Wallace.NoOmegaBounded
-public import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
+public import TopologyByExample.Spaces.Wallace.Bundle02
+public import TopologyByExample.Spaces.Wallace.Bundle01
+public import TopologyByExample.Theorems.CompactAbelian.Bundle01
 import TopologyByExample.Theorems.Consolidated.Bohr
 public import TopologyByExample.Theorems.Consolidated.General
 

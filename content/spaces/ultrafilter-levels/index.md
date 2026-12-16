@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.UltrafilterLevels.Space
-  module: TopologyByExample.Spaces.UltrafilterLevels
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle09
 forms:
   subject: the tower of free ultrafilters
 ---

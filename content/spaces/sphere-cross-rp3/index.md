@@ -5,7 +5,7 @@ construction:
   args: [sphere, real-projective-three-space]
 lean:
   type: "TopologyByExample.EuclSphere 2 × TopologyByExample.RealProjectiveThreeSpace"
-  module: TopologyByExample.Spaces.CWSphereManifolds
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the product of the two-sphere and the real projective three-space
 ---

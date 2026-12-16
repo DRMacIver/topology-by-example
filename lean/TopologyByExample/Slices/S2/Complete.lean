@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Slices.S2
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
 public import TopologyByExample.Spaces.SorgenfreyLine
 
 /-!

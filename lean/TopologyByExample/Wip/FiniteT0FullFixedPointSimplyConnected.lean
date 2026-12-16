@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Exclusion
-public import TopologyByExample.Slices.FiniteT0.UpperBoundMaps
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
+public import TopologyByExample.Slices.FiniteT0.BundlePart06
 public import TopologyByExample.Wip.FiniteT0FullFixedPointCoboundary
 public import TopologyByExample.Wip.FiniteT0FullFixedPointForest
 public import TopologyByExample.Wip.FiniteT0FullFixedPointPotential

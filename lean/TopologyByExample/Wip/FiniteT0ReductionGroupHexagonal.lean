@@ -8,7 +8,7 @@ module
 public import Mathlib.GroupTheory.SemidirectProduct
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Data.ZMod.Basic
-public import TopologyByExample.Wip.FiniteT0FullGroupCertTorsionFree
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 import Mathlib.Tactic.Group
 
 /-!

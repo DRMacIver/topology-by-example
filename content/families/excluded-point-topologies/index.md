@@ -22,7 +22,7 @@ conditions:
 lean:
   binders: "(X : Type u) [TopologicalSpace X] [DiscreteTopology X]"
   space: TopologyByExample.OpenExtension X
-  module: TopologyByExample.Theorems.ExcludedPointTopologies
+  module: TopologyByExample.Theorems.General.Bundle10
 references:
   - {source: steen-seebach-2e, locator: "Examples 13-15, pp. 47-48", note: "the finite, countable and uncountable excluded point topologies"}
   - {source: steen-seebach-2e, locator: "Example 16, item 8, p. 48", note: "the excluded point topology as the open extension of a discrete space"}

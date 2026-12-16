@@ -11,7 +11,7 @@ conditions:
     lean_proof: TopologyByExample.FiniteRSW.cut_nontrivial
 lean:
   type: TopologyByExample.FiniteRSW.Cut 2
-  module: TopologyByExample.Spaces.FiniteRSWProfile
+  module: TopologyByExample.Spaces.General.Bundle31
 forms:
   subject: the two-coordinate section of the Rubin–Schori–Walsh space
 ---

@@ -4,7 +4,7 @@ aliases: []
 construction: base
 lean:
   type: TopologyByExample.Spaces.OrderedTree.X
-  module: TopologyByExample.Spaces.RigidTreeProperties
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle08
 forms:
   subject: the rigid ordered tree
 ---

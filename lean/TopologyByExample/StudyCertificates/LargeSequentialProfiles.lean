@@ -7,23 +7,23 @@ module
 
 import all TopologyByExample.OpenProblems.Resolved.FrontierMinedCompactHausdorff
 public import TopologyByExample.StudyCertificates.CompactLaws
-public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
-import TopologyByExample.Theorems.UniformConeCompact
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle01
+import TopologyByExample.Theorems.Compactness.Bundle05
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
-public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle03
 import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
-public import TopologyByExample.Axioms.SetTheoryFoundation
-import TopologyByExample.Theorems.SeqCompactProduct
-import TopologyByExample.Theorems.OpenProblemTheorems
-public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
-import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Axioms.ConsolidatedPart02
+import TopologyByExample.Theorems.Compactness.Bundle03
+import TopologyByExample.Theorems.General.Bundle12
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
+import TopologyByExample.Theorems.CompactHausdorff.Bundle07
+import TopologyByExample.Theorems.CompactHausdorff.Bundle06
+import TopologyByExample.Theorems.CompactHausdorff.Bundle03
 import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
+import TopologyByExample.Theorems.CompactHausdorff.Bundle09
 import TopologyByExample.Operators.Sum
-import TopologyByExample.Operators.WedgeBlowUpCovering
-import TopologyByExample.Spaces.CompactSuslinInterval
+import TopologyByExample.Operators.ConsolidatedPart04
+import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
 import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 
 /-!

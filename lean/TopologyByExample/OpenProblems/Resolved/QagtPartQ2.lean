@@ -16,10 +16,10 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.MetricSpace.PiNat
 import Mathlib.Topology.UniformSpace.DiscreteUniformity
 public import TopologyByExample.OpenProblems.QagtPartQ2
-public import TopologyByExample.Spaces.KirchSpace
+public import TopologyByExample.Spaces.General.Bundle05
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Theorems.ClosuresMeet
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
+public import TopologyByExample.Theorems.General.Bundle01
 public import TopologyByExample.Theorems.PolishSpacesCore
 
 /-!

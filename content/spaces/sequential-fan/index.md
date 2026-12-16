@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.SequentialFan"
-  module: TopologyByExample.Spaces.SequentialFan
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
 forms:
   subject: the sequential fan
 references:

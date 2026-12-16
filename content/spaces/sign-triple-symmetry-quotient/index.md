@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.SignSymmetries.nontrivial}
 lean:
   type: TopologyByExample.SignSymmetries.Space
-  module: TopologyByExample.Spaces.FiniteNonabelian
+  module: TopologyByExample.Spaces.General.Bundle31
 forms:
   subject: the dihedral quotient of three sign spaces
 ---

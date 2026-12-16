@@ -5,7 +5,7 @@ construction:
   args: [circle-cross-real-projective-plane, unit-interval]
 lean:
   type: "(Circle × TopologyByExample.RealProjectivePlane) × unitInterval"
-  module: TopologyByExample.Spaces.CWCylinderExamples
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the cylinder on the product of the circle and the real projective plane
 ---

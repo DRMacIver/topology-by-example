@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.TailedFigureEight
-  module: TopologyByExample.Spaces.CWThetaProductsCircle
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the figure-eight with a tail
 ---

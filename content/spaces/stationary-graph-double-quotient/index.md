@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.StationaryGraph.SpaceNotTS
-  module: TopologyByExample.Spaces.StationaryGraphQuotients
+  module: TopologyByExample.Spaces.General.Bundle12
 forms:
   subject: the stationary graph double-fibre quotient
 ---

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.CountableClosedMetacompactCover
+public import TopologyByExample.Theorems.Compactness.Bundle01
 
 /-!
 # A strongly connected envelope built from an infinite fence

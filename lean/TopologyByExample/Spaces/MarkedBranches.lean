@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
+public import TopologyByExample.Theorems.CompactAbelian.Bundle01
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Data.Set.Card

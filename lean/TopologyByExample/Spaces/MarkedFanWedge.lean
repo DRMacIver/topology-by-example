@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FanWedge
-public import TopologyByExample.Spaces.ThetaSpace
-public import TopologyByExample.Theorems.OnePointTightness
+public import TopologyByExample.Spaces.General.Bundle09
+public import TopologyByExample.Theorems.General.Bundle10
 public import TopologyByExample.Theorems.CountableChainCondition
 
 /-!

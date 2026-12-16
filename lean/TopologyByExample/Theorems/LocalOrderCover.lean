@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CWTorsionCover
-public import TopologyByExample.Theorems.CWTorsionIntermediate
-public import TopologyByExample.Theorems.LocalOrderHomology
+public import TopologyByExample.Theorems.CWComplexes.Bundle03
+public import TopologyByExample.Theorems.AlgebraicTopology.Bundle05
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-import all TopologyByExample.Theorems.PairLoops
+import all TopologyByExample.Theorems.AlgebraicTopology.Bundle03
 
 /-!
 # Fundamental groups of locally orderable spaces

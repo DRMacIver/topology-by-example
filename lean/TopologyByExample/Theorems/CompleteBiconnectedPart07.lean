@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompleteBiconnectedPart03
-public import TopologyByExample.Theorems.CompleteBiconnectedPart02
-public import TopologyByExample.Theorems.CompleteBiconnectedPart04
-public import TopologyByExample.Theorems.CompleteBiconnectedPart05
-public import TopologyByExample.Theorems.CompleteBiconnectedPart06
+public import TopologyByExample.Theorems.Polish.Bundle11
+public import TopologyByExample.Theorems.Polish.Bundle12
 
 /-!
 # Complete metric biconnected space theorems (part 7)

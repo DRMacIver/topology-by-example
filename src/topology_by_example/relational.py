@@ -117,7 +117,7 @@ _STONE = 'TopologyByExample.Spaces.StoneCechNaturals'
 _CH = 'TopologyByExample.CompactHausdorff.'
 _BETA = 'TopologyByExample.StoneCechNaturals.'
 
-_MAP = 'TopologyByExample.Theorems.MapConsequences'
+_MAP = 'TopologyByExample.Theorems.General.Bundle19'
 _M = 'TopologyByExample.MapConsequences.'
 
 MAPS = (

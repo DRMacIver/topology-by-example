@@ -5,8 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.CoSober.Basic
-public import TopologyByExample.Spaces.CoSober.VanDouwen
+public import TopologyByExample.Spaces.CoSober.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.CoSober`

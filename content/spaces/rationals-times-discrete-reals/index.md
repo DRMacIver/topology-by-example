@@ -8,7 +8,7 @@ construction:
   args: [rationals, discrete-reals]
 lean:
   type: ℚ × WithDiscreteTopology ℝ
-  module: TopologyByExample.Spaces.SimpleProducts
+  module: TopologyByExample.Spaces.General.Bundle15
 forms:
   subject: the product of the rationals and the discrete reals
 ---

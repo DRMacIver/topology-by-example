@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
-public import TopologyByExample.Theorems.NonRealcompactMeasurable
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle07
 
 /-!
 # Four frontier problems equivalent to the existence of a measurable cardinal

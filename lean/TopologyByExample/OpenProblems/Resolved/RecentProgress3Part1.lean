@@ -25,19 +25,18 @@ public import Mathlib.Topology.ShrinkingLemma
 public import TopologyByExample.OpenProblems.RecentProgress3Part1
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
-public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle09
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.SigmaProduct.Basic
-import TopologyByExample.Theorems.CompactHausdorffExamples
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+public import TopologyByExample.Spaces.SigmaProduct.Bundle01
+import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
 import TopologyByExample.Theorems.Consolidated.GeneralPart03
 public import TopologyByExample.Theorems.Consolidated.TbeOp0149
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.StoneCechRemainderCopies
+import TopologyByExample.Theorems.CompactHausdorff.Bundle04
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.GroupTheory.SemidirectProduct
-import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
 import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
 import TopologyByExample.Theorems.Consolidated.General
 import TopologyByExample.Theorems.Consolidated.GeneralPart02

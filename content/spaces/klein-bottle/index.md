@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.CWKleinBottle.nontrivial}
 lean:
   type: TopologyByExample.CWKleinBottle
-  module: TopologyByExample.Spaces.CWKlein
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the Klein bottle
 ---

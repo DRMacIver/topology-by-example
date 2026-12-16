@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Theorems.BernsteinMeagreReservoir
+import TopologyByExample.Theorems.Polish.Bundle01
 public import TopologyByExample.Theorems.BernsteinGraphPaths
 public import TopologyByExample.Spaces.SineContinuumNetwork
 

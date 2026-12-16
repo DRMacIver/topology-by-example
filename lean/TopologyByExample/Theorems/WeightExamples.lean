@@ -5,17 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.BoxRealPower
-public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
-public import TopologyByExample.Spaces.CountableComplementExtension
-public import TopologyByExample.Spaces.HartModifiedProperties
-public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
-public import TopologyByExample.Theorems.DeLaVega.Traces
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
+public import TopologyByExample.Spaces.RealAndMetric.Bundle10
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Spaces.General.Bundle06
+public import TopologyByExample.Spaces.General.Bundle16
+public import TopologyByExample.Spaces.RealAndMetric.Bundle05
+public import TopologyByExample.Spaces.RealAndMetric.Bundle09
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+public import TopologyByExample.Theorems.DeLaVega.Bundle01
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
 
 /-!
 # Small bases for spaces defined by countable deletions and boxes

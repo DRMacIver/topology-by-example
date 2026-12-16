@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.DeletedSequenceOfIntervals"
-  module: TopologyByExample.Spaces.DeletedSequenceOfIntervals
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle01
 forms:
   subject: the deleted sequence of intervals topology
 ---

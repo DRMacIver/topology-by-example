@@ -25,7 +25,7 @@ public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.General.Bundle01
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Consolidated.GeneralPart02
@@ -34,7 +34,7 @@ public import TopologyByExample.Theorems.Consolidated.GeneralPart06
 public import TopologyByExample.Theorems.Consolidated.GeneralPart07
 public import TopologyByExample.Theorems.Consolidated.GeneralPart08
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.WeakPPoints
+public import TopologyByExample.Theorems.General.Bundle12
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03`

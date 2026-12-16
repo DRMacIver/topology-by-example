@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RadialPlane"
-  module: TopologyByExample.Spaces.RadialPlane
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle04
 ---
 ## Definition
 

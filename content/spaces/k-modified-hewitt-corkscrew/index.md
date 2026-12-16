@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.KModifiedHewittCorkscrew.Space
-  module: TopologyByExample.Spaces.KModifiedHewittCorkscrew
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle09
 forms:
   subject: the K-modified Hewitt condensed Bernstein–Niemytzki corkscrew
 ---

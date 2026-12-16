@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.StoneCechNaturals.large_nontrivial}
 lean:
   type: Ultrafilter (Set ℝ)
-  module: TopologyByExample.Spaces.StoneanPairs
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle13
 forms:
   subject: the Stone–Čech compactification of discrete $2^{\mathfrak c}$
 ---

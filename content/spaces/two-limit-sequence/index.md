@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.TwoLimitSequence.nat 0⟩"}
 lean:
   type: TopologyByExample.TwoLimitSequence
-  module: TopologyByExample.Spaces.TwoLimitSequence
+  module: TopologyByExample.Spaces.General.Bundle09
 references:
   - {source: pi-base, locator: S000037, note: 'the same doubling of the endpoint, applied to $\omega_1 + 1$'}
 forms:

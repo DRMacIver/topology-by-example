@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.BetaHalfLineIdentifiedPair.nontrivial
 lean:
   type: TopologyByExample.BetaHalfLineIdentifiedPair.Space
-  module: TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle07
 forms:
   subject: the quotient of $\beta[0, \infty) \setminus [0, \infty)$ identifying two points
 ---

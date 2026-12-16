@@ -7,23 +7,21 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.CWComplexes
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.Spaces.CWCompactLandmarks
-public import TopologyByExample.Spaces.CWSuspendedPlane
-public import TopologyByExample.Spaces.CWThetaProductsTubes
-public import TopologyByExample.Spaces.CWWild
-public import TopologyByExample.Spaces.KleinBottle
-public import TopologyByExample.Spaces.Presentation.Results
-public import TopologyByExample.Theorems.CWComplexOperators
-public import TopologyByExample.Theorems.CWHopf
-public import TopologyByExample.Theorems.CWLefschetz
-public import TopologyByExample.Theorems.CWTorsion
-public import TopologyByExample.Theorems.CWWhiteheadContractible
+public import TopologyByExample.Spaces.CWComplexes.Bundle02
+public import TopologyByExample.Spaces.CWComplexes.Bundle07
+public import TopologyByExample.Spaces.CWComplexes.Bundle03
+public import TopologyByExample.Spaces.CWComplexes.Bundle05
+public import TopologyByExample.Spaces.Presentation.Bundle01
+public import TopologyByExample.Theorems.CWComplexes.Bundle02
+public import TopologyByExample.Theorems.CWComplexes.Bundle04
+public import TopologyByExample.Theorems.CWComplexes.Bundle05
+public import TopologyByExample.Theorems.CWComplexes.Bundle03
 public import TopologyByExample.Theorems.Consolidated.AsphericalCW
 public import TopologyByExample.Theorems.Consolidated.CWFirstHomology
 public import TopologyByExample.Theorems.Consolidated.ComplexPlane
 public import TopologyByExample.Theorems.Consolidated.LefschetzPart02
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
-public import TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.Polish.Bundle05
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCWComplexes`

@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.DeletedRadius"
-  module: TopologyByExample.Spaces.DeletedRadius
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle01
 ---
 ## Definition
 

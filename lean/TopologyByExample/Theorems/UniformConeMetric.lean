@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.UniformConeCategory
-public import TopologyByExample.Theorems.UniformConeMetacompact
-public import TopologyByExample.Theorems.CompletelyMetrizableUnion
-public import TopologyByExample.Theorems.ClosedSetMetricCollapse
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle03
+public import TopologyByExample.Theorems.Separation.Bundle01
 public import TopologyByExample.Theorems.CountableDispersionSet
-import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
-import TopologyByExample.Theorems.CountableMetrizableTotallyDisconnected
+import TopologyByExample.Theorems.Connectedness.Bundle10
+import TopologyByExample.Theorems.Connectedness.Bundle01
 
 /-!
 # Metric and category properties of the uniform-height cone

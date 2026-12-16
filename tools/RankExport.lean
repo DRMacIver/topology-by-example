@@ -3,8 +3,8 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-import TopologyByExample.Cardinals.LargePowerSingularObstructions
-import TopologyByExample.Cardinals.SpectrumLists
+import TopologyByExample.Cardinals.ConsolidatedPart10
+import TopologyByExample.Cardinals.ConsolidatedPart13
 
 /-!
 # Export the Classic Six candidate and witness lists

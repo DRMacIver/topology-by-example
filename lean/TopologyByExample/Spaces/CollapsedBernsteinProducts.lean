@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CollapsedBernstein
-public import TopologyByExample.Theorems.ExtensionTransfers
-public import TopologyByExample.Theorems.IsolatedPointHomeoGroups
-public import TopologyByExample.Theorems.NetworkValues
+public import TopologyByExample.Spaces.Polish.Bundle06
+public import TopologyByExample.Theorems.General.Bundle26
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
+public import TopologyByExample.Theorems.General.Bundle08
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.Separation
 

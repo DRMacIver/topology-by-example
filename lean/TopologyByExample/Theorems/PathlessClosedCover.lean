@@ -9,7 +9,7 @@ public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Algebra.Module.Cardinality
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import TopologyByExample.Theorems.HausdorffPathImage
+public import TopologyByExample.Theorems.Connectedness.Bundle02
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.Disconnectedness
 

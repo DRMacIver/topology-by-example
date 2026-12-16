@@ -14,7 +14,7 @@ conditions:
   lean_proof: TopologyByExample.MillerPowerCorkscrewBlowUp.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch
-  module: TopologyByExample.Spaces.MillerPowerBlowUps
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle07
 forms:
   subject: the Miller cone blow-up over the continuum power of the naturals and the Sorgenfrey corkscrew
 references:

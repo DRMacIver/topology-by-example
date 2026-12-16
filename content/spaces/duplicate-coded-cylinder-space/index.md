@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.AlexandroffDuplicate.nontrivial}
 lean:
   type: TopologyByExample.AlexandroffDuplicate TopologyByExample.CodedCylinderSpace.Point
-  module: TopologyByExample.Spaces.CodedCylinderSpace
+  module: TopologyByExample.Spaces.General.Bundle28
 forms:
   subject: the Alexandroff duplicate of the coded cylinder space
 ---

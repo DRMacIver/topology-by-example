@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.SierpinskiContinuum
+public import TopologyByExample.Theorems.Connectedness.Bundle03
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Topology.Algebra.Module.LocallyConvex

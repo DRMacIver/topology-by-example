@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Wip.FiniteT0BabelWeak
-public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Wip.FiniteT0BabelWeak
+public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Crosswalk.AssertDecl
 

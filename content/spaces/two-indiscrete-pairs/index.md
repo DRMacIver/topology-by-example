@@ -8,7 +8,7 @@ construction:
   args: [indiscrete-pair, indiscrete-pair]
 lean:
   type: "WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤"
-  module: TopologyByExample.Spaces.IndiscreteSums
+  module: TopologyByExample.Spaces.General.Bundle07
 forms:
   subject: the sum of two two-point indiscrete spaces
 ---

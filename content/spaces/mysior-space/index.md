@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.Mysior.infty⟩"}
 lean:
   type: TopologyByExample.Mysior
-  module: TopologyByExample.Spaces.Mysior
+  module: TopologyByExample.Spaces.General.Bundle08
 references:
   - {source: mysior-1981, locator: "p. 652, second paragraph", note: "construction of the space"}
 forms:

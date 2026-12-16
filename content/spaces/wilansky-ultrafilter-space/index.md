@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨Sum.inl 0⟩"}
 lean:
   type: TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space
-  module: TopologyByExample.Spaces.WilanskyUltrafilterSpace
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle03
 forms:
   subject: the Wilansky ultrafilter space
 ---

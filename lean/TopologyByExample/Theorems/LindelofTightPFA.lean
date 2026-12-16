@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
-import all TopologyByExample.Theorems.CompactHausdorffBatch14PFA
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle01
+import all TopologyByExample.Theorems.CompactHausdorff.Bundle01
 public import TopologyByExample.Theorems.CompactHausdorffCore
 
 /-!

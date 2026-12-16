@@ -10,7 +10,7 @@ conditions:
     lean: TopologyByExample.MeasureAlgebraTwoToC.nontrivial
 lean:
   type: TopologyByExample.MeasureAlgebraTwoToC.Space
-  module: TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle02
 references:
   - source: encyclopedia-general-topology
     locator: Extremally disconnected spaces

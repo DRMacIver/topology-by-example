@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.KnasterDeletedPlankBouquet
-  module: TopologyByExample.Spaces.KnasterDeletedPlankBouquet
+  module: TopologyByExample.Spaces.Polish.Bundle13
 forms:
   subject: the Knaster–Kuratowski bouquet over the deleted Tychonoff plank
 references:

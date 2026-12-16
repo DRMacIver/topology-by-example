@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DenseGraph
-public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.General.Bundle26
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.LocalPathlessCompactness
-public import TopologyByExample.Theorems.CompactInterior
-public import TopologyByExample.Theorems.CardinalityBounds
+public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.SineContinuumNetwork
 

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Spaces.PathlessStage
 public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Theorems.BernsteinRecursion
-public import TopologyByExample.Theorems.SelectionSequences
+public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle03
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.UrysohnsLemma
 

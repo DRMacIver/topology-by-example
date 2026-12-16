@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.LongLexicographicPaths
-public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
 
 /-!
 # The closed long lexicographic ray

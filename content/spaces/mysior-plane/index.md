@@ -10,7 +10,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.MysiorPlane
-  module: TopologyByExample.Spaces.MysiorPlane
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle05
 forms:
   subject: the Mysior plane
 ---

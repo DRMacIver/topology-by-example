@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniformBridgeTreeCover
-public import TopologyByExample.Theorems.FanCardinality
+public import TopologyByExample.Theorems.Connectedness.Bundle01
 
 /-!
 # Cardinality and category of the uniform bridge tree

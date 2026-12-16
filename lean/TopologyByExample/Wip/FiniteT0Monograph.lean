@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.OpenLattice
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 public import TopologyByExample.Wip.FiniteT0BabelLocal
 public import TopologyByExample.Wip.FiniteT0BabelTail
 public import TopologyByExample.Wip.FiniteT0Cancellation

@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertTorsion
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 public import TopologyByExample.Wip.FiniteT0FullPi1CertProjectivePlane
 public import TopologyByExample.Wip.FiniteT0Voltage
 

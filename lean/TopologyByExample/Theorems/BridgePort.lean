@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BiconnectedBridge
+public import TopologyByExample.Theorems.Polish.Bundle07
 
 /-!
 # The rim of a punctured Knaster–Kuratowski fan

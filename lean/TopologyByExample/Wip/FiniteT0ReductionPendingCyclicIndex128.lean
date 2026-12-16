@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0ReductionCyclicCosetTable
-public import TopologyByExample.Wip.FiniteT0ReductionGroupCover
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 public import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

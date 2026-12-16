@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PiSmirnov
+public import TopologyByExample.Theorems.PiBase.Bundle02
 public import TopologyByExample.Theorems.Disconnectedness
 
 /-!

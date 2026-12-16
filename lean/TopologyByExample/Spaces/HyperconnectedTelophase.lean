@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.MultipleOriginArcs
+public import TopologyByExample.Theorems.Connectedness.Bundle02
 
 /-!
 # A hyperconnected extension of the telophase space
@@ -21,7 +21,8 @@ David R. MacIver, who reviews it and is responsible for it.
 
 @[expose] public section
 
-open Set Topology
+open Set
+open Topology hiding upper
 open scoped unitInterval
 
 namespace TopologyByExample.HyperconnectedTelophase

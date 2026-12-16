@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.PointAttachment
 public import TopologyByExample.Spaces.SineContinuumNetwork
-public import TopologyByExample.Theorems.KatetovSequence
+public import TopologyByExample.Theorems.General.Bundle08
 
 /-!
 # Countable attachments of sine continuum networks

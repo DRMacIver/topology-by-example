@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.RationalBouquet
-public import TopologyByExample.Spaces.BernsteinConnectedSet
-public import TopologyByExample.Spaces.FiniteSupportSequences
+public import TopologyByExample.Spaces.Polish.Bundle06
+public import TopologyByExample.Spaces.General.Bundle07
 public import Mathlib.Topology.Baire.BaireMeasurable
 
 /-!

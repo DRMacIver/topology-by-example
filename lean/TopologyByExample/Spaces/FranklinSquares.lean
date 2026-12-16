@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
-public import TopologyByExample.Spaces.LexicographicHilbertCube
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle05
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
 public import TopologyByExample.Theorems.SequentialProduct
-public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.General.Bundle26
 
 /-!
 # Lexicographic squares over Franklin's compactum

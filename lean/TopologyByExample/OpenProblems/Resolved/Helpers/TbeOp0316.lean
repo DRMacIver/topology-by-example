@@ -18,7 +18,6 @@ import all TopologyByExample.OpenProblems.Resolved.Helpers.General
 import all TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
 import Mathlib.Topology.UniformSpace.OfCompactT2
 import Mathlib.Topology.UniformSpace.Pi
-import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0316`

@@ -6,14 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.BouquetSequences
-public import TopologyByExample.Theorems.CollapseDispersion
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.FanCardinality
+public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
 public import TopologyByExample.Theorems.SequentialProduct
 public import TopologyByExample.Theorems.LocallyCompactCategory
 public import TopologyByExample.Operators.SeparableProduct
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Theorems.General.Bundle26
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 
 /-!

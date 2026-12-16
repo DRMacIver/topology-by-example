@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.CantorCubeOmegaOne.nontrivial
 lean:
   type: TopologyByExample.CantorCubeOmegaOne.Space
-  module: TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle04
 forms:
   subject: the Cantor cube of weight $\aleph_1$
 ---

@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
-public import TopologyByExample.Theorems.TotallySeparatedInversion
+public import TopologyByExample.Spaces.General.Bundle20
+public import TopologyByExample.Theorems.Connectedness.Bundle05
 
 /-!
 # Compact-open inversion on the CDH scale space

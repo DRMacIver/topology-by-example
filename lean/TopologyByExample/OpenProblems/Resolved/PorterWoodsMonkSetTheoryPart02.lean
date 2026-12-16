@@ -18,7 +18,7 @@ import Mathlib.Topology.MetricSpace.Closeds
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 import TopologyByExample.OpenProblems.Resolved.Helpers.FreeBoolean
 public import TopologyByExample.OpenProblems.Resolved.PorterWoodsMonkSetTheory
-import TopologyByExample.Spaces.CombSpace
+import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
 import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 import TopologyByExample.Theorems.Consolidated.GeneralPart05
 public import TopologyByExample.Theorems.Consolidated.GeneralPart10

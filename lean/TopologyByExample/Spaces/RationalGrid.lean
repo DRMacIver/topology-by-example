@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
+public import TopologyByExample.Theorems.Polish.Bundle17
 public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.SpecificLimits.Basic

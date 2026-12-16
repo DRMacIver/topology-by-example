@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RudinDowker.Space ⊕ TopologyByExample.BingExampleG.Space
-  module: TopologyByExample.Theorems.CollectionwisePairs
+  module: TopologyByExample.Theorems.Separation.Bundle04
 forms:
   subject: the sum of Rudin’s Dowker space and Bing’s Example G
 ---

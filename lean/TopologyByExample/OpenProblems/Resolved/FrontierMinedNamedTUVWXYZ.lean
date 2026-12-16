@@ -8,21 +8,21 @@ module
 public import Mathlib.Analysis.Real.Pi.Irrational
 public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CWComplexes.Bundle02
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-import TopologyByExample.Spaces.TopologistsSineCurveChain
-public import TopologyByExample.Spaces.VanDouwenCompact
+import TopologyByExample.Spaces.Polish.Bundle08
+public import TopologyByExample.Spaces.General.Bundle09
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.Consolidated.GeneralPart02
 public import TopologyByExample.Theorems.Consolidated.Sweep29
 public import TopologyByExample.Theorems.DomainTheoryCore
 import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.PolishSpacesCompactDim
+import TopologyByExample.Theorems.Polish.Bundle04
 import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.ScatteredSobriety
-public import TopologyByExample.Theorems.StrongTwoHomogeneity
-public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
-public import TopologyByExample.Theorems.UniversalDendriteNonRigid
+public import TopologyByExample.Theorems.SetTheoretic.Bundle02
+public import TopologyByExample.Theorems.General.Bundle04
+public import TopologyByExample.Theorems.Polish.Bundle15
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle08
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedTUVWXYZ`

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
+public import TopologyByExample.Theorems.Connectedness.Bundle03
 
 /-!
 # Dispersion sets in connected σ-compact spaces

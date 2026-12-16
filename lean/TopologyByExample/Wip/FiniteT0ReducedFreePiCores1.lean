@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0ReducedFreeObstruction
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
 
 /-!
 # Free fundamental groups and nonzero higher homology

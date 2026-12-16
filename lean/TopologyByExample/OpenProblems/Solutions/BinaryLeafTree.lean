@@ -11,7 +11,7 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 import TopologyByExample.Spaces.BinaryLeafTree
 import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.SubmetrizableRadial
+import TopologyByExample.Theorems.General.Bundle04
 
 /-!
 # A locally arc connected space of uncountable tightness with a countable dispersion set

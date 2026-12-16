@@ -19,17 +19,17 @@ import Mathlib.Topology.Order.LeftRightNhds
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3216
 public import TopologyByExample.OpenProblems.TkachukCpVol4
-public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Theorems.BetaNatLEquivalence
-public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle01
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Consolidated.TbeOp0449
-public import TopologyByExample.Theorems.CpLinear
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle04
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.OnePointWithTop
-public import TopologyByExample.Theorems.ProductRealBaire
-public import TopologyByExample.Theorems.StoneCechClosedCopies
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle02
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TkachukCpVol4`

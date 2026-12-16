@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.NestedRectangles"
-  module: TopologyByExample.Spaces.NestedRectangles
+  module: TopologyByExample.Spaces.General.Bundle02
 ---
 ## Definition
 

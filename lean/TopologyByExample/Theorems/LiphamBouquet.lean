@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PortBouquet
+public import TopologyByExample.Theorems.General.Bundle19
 public import TopologyByExample.Theorems.PortAdjunctionCover
 public import TopologyByExample.Theorems.UniformBridgeProfile
 public import TopologyByExample.Theorems.MediumCluster10MainClosures

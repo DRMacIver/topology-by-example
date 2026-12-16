@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: OnePoint ℕ
-  module: TopologyByExample.Theorems.OpenProblemSpaceProperties
+  module: TopologyByExample.Theorems.General.Bundle23
 forms:
   subject: the one-point compactification of the discrete natural numbers
 ---

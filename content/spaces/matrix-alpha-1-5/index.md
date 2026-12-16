@@ -10,7 +10,7 @@ witness_proofs: {half: rfl}
 example: 'the matrix with the ultrafilter test twice'
 example_name: 'the $\alpha_{1.5}$ matrix space failing $\alpha_{1}$'
 lean:
-  module: TopologyByExample.Spaces.AlphaSeparations
+  module: TopologyByExample.Spaces.General.Bundle24
 forms:
   subject: 'the $\alpha_{1.5}$ matrix space failing $\alpha_{1}$'
 ---

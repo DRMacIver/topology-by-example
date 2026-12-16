@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BernsteinPlane.carrier
-  module: TopologyByExample.Spaces.BernsteinConnectedSet
+  module: TopologyByExample.Spaces.Polish.Bundle06
 forms:
   subject: Bernstein's connected set
 ---

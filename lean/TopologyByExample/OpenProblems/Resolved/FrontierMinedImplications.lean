@@ -8,46 +8,38 @@ module
 import Mathlib.Order.Zorn
 public import TopologyByExample.OpenProblems.FrontierMined.Implications
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Rigid
-import TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
-import TopologyByExample.Spaces.CountableMetricHedgehog
-public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
-import TopologyByExample.Spaces.DeletedFortCube
-import TopologyByExample.Spaces.DeletedTychonoffPlank
-import TopologyByExample.Spaces.DyadicL2Group
+public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Bundle01
+import TopologyByExample.Spaces.GroupsAndActions.Bundle01
+import TopologyByExample.Spaces.RealAndMetric.Bundle01
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+import TopologyByExample.Spaces.RealAndMetric.Bundle10
+import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
+import TopologyByExample.Spaces.CompactHausdorff.Bundle03
 import TopologyByExample.Spaces.HighDimDispersionPolishSpace
-public import TopologyByExample.Spaces.IrrationalSlope
-public import TopologyByExample.Spaces.LexOmegaOneIntTop
+public import TopologyByExample.Spaces.RealAndMetric.Bundle04
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
 import TopologyByExample.Spaces.LongRay
-import TopologyByExample.Spaces.Mysior
-import TopologyByExample.Spaces.NovakCofiniteExtension
+import TopologyByExample.Spaces.General.Bundle08
+import TopologyByExample.Spaces.CofiniteAndFilter.Bundle05
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.PseudoArc
-import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
-import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
-import TopologyByExample.Spaces.SharpLayeredSpace
-import TopologyByExample.Spaces.SorgenfreyPlane
-import TopologyByExample.Spaces.TopologistsSineCurveChain
-import TopologyByExample.Spaces.WilanskyUltrafilterSpace
-public import TopologyByExample.Theorems.AlexandrovSpaces
-public import TopologyByExample.Theorems.CdhSigmaCompactLocallyCompact
-import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
+import TopologyByExample.Spaces.Polish.Bundle07
+import TopologyByExample.Spaces.RealAndMetric.Bundle02
+import TopologyByExample.Spaces.Polish.Bundle08
+import TopologyByExample.Spaces.General.Bundle03
+import TopologyByExample.Spaces.RealAndMetric.Bundle06
+import TopologyByExample.Spaces.CofiniteAndFilter.Bundle03
+public import TopologyByExample.Theorems.DomainTheory.Bundle01
+public import TopologyByExample.Theorems.Polish.Bundle04
+import TopologyByExample.Theorems.CompactHausdorff.Bundle05
 public import TopologyByExample.Theorems.Consolidated.General
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.EngelkingIntegration
+public import TopologyByExample.Theorems.General.Bundle07
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroupExamples
-import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.SpaceProperties.ArclessDispersion
-public import TopologyByExample.Theorems.SpaceProperties.CofinitePowerCoherent
+import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
+import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.SpaceProperties.Bundle01
 public import TopologyByExample.Theorems.SpaceProperties.DeletedPlankRadial
-public import TopologyByExample.Theorems.SpaceProperties.LineTwoOriginsPowerArc
-public import TopologyByExample.Theorems.SpaceProperties.MysiorCantorBendixson
-public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
-public import TopologyByExample.Theorems.SpaceProperties.OpcSumNatHomeo
-public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
-public import TopologyByExample.Theorems.SpaceProperties.PseudoArcPowerDim
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedImplications`

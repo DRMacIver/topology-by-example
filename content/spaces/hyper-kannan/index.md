@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HyperKannan.Space
-  module: TopologyByExample.Spaces.HyperKannan
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle02
 forms:
   subject: the hyperconnected Kannan–Rajagopalan–Hart space
 ---

@@ -72,10 +72,10 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.TychonoffPlank
-public import TopologyByExample.Theorems.BoundingScale
-public import TopologyByExample.Theorems.ClosedImageNormality
-public import TopologyByExample.Theorems.LuzinSets
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
+public import TopologyByExample.Theorems.General.Bundle15
+public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Theorems.Polish.Bundle09
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.GeneralPart04`
@@ -4290,7 +4290,7 @@ theorem eventually_eq_of_tendsto {s : ℕ → Mat} {x : Mat}
 theorem not_isOpen_singleton_zero : ¬ @IsOpen Mat (t₁ ⊓ t₂) {0} := by
   intro hopen
   have hmem := @IsOpen.mem_nhds Mat (t₁ ⊓ t₂) _ _ hopen rfl
-  rw [nhds_inf, ((nhds_t₁_basis 0).inf (nhds_t₂_basis 0)).mem_iff] at hmem
+  rw [@_root_.nhds_inf Mat t₁ t₂, ((nhds_t₁_basis 0).inf (nhds_t₂_basis 0)).mem_iff] at hmem
   obtain ⟨⟨m, n⟩, -, hsub⟩ := hmem
   have hδ : (fun i j ↦ if i = n ∧ j = m n then (1 : ZMod 2) else 0) ∈ rowFinite :=
     ⟨n + 1, fun i hi ↦ funext fun j ↦ ite_eq_right fun h ↦ by omega⟩
@@ -4312,7 +4312,7 @@ theorem not_sequentialSpace_inf : ¬ @SequentialSpace Mat (t₁ ⊓ t₂) := by
   rw [← @isClosed_compl_iff]
   refine @SequentialSpace.isClosed_of_seq Mat (t₁ ⊓ t₂) hseq _ ?_
   intro s p hs hlim
-  rw [nhds_inf, tendsto_inf] at hlim
+  rw [@_root_.nhds_inf Mat t₁ t₂, tendsto_inf] at hlim
   obtain ⟨k, hk⟩ := (eventually_eq_of_tendsto hlim.1 hlim.2).exists
   exact hk ▸ hs k
 

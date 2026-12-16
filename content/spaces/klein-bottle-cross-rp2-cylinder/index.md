@@ -5,7 +5,7 @@ construction:
   args: [klein-bottle-cross-rp2, unit-interval]
 lean:
   type: "(TopologyByExample.CWKleinBottle × TopologyByExample.RealProjectivePlane) × unitInterval"
-  module: TopologyByExample.Spaces.CWKleinProducts
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the cylinder on the product of the Klein bottle and the real projective plane
 ---

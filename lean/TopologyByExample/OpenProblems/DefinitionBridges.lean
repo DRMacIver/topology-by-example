@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.SelectionPrinciples
+public import TopologyByExample.Theorems.Separation.Bundle04
+public import TopologyByExample.Theorems.Compactness.Bundle03
 
 /-!
 # Bridges from the catalogue definitions to the library

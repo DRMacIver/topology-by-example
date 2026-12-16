@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DenseGraph
-public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
-public import TopologyByExample.Theorems.ExtensionTransfers
-public import TopologyByExample.Theorems.KatetovSequence
-public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Theorems.Connectedness.Bundle10
+public import TopologyByExample.Theorems.General.Bundle26
+public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Spaces.Polish.Bundle06
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 
 /-!

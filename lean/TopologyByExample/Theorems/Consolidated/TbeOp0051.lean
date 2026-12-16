@@ -11,8 +11,8 @@ public import Mathlib.Topology.Algebra.Group.Pointwise
 public import Mathlib.Topology.Compactness.CountablyCompact
 public import Mathlib.Topology.Instances.AddCircle.Defs
 public import Mathlib.Topology.Ultrafilter
-public import TopologyByExample.Spaces.Wallace.FullTopologyMain
-public import TopologyByExample.Spaces.Wallace.TriangularPreprocess
+public import TopologyByExample.Spaces.Wallace.Bundle02
+public import TopologyByExample.Spaces.Wallace.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0051`

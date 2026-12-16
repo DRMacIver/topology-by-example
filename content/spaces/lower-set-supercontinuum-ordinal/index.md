@@ -7,7 +7,7 @@ conditions:
     lean: TopologyByExample.LowerOrdinal.nonempty
 lean:
   type: TopologyByExample.LowerOrdinal.Space
-  module: TopologyByExample.Spaces.LowerOrdinal
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle13
 forms:
   subject: the lower-set topology on the successor of the continuum
 ---

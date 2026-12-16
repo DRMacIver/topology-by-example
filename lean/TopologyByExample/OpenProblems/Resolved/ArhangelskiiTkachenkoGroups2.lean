@@ -25,10 +25,9 @@ public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
 import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.SigmaProduct.Basic
-public import TopologyByExample.Spaces.SigmaProduct.Extent
+public import TopologyByExample.Spaces.SigmaProduct.Bundle01
 public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
+public import TopologyByExample.Theorems.CompactAbelian.Bundle01
 public import TopologyByExample.Theorems.Consolidated.FreeGroups
 public import TopologyByExample.Theorems.Consolidated.General
 public import TopologyByExample.Theorems.Consolidated.GeneralPart05

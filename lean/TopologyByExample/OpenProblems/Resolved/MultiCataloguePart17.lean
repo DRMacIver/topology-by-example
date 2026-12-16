@@ -40,8 +40,8 @@ public import TopologyByExample.OpenProblems.Resolved.SpmAndArxivSurveysPart02
 import TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblemsPart02
 public import TopologyByExample.OpenProblems.Resolved.TopologicalGroups
 public import TopologyByExample.OpenProblems.TopologicalGroups
-import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
-public import TopologyByExample.Theorems.CompactLimits
+import TopologyByExample.Theorems.CompactAbelian.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle01
 public import TopologyByExample.Theorems.Consolidated.CantorOrbit
 import TopologyByExample.Theorems.Consolidated.GeneralPart03
 public import TopologyByExample.Theorems.Consolidated.GeneralPart04
@@ -53,7 +53,7 @@ public import TopologyByExample.Theorems.Consolidated.TbeOp0473
 public import TopologyByExample.Theorems.Consolidated.TbeOp0932
 public import TopologyByExample.Theorems.Consolidated.TreeLike
 public import TopologyByExample.Theorems.Consolidated.TreeLikePart02
-import TopologyByExample.Theorems.Networks
+import TopologyByExample.Theorems.General.Bundle08
 public import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Separation
 
@@ -2931,7 +2931,7 @@ private theorem common_stage (ha : A ∈ M) (haX : A ⊆ powersetIn M (aleph1In 
       obtain ⟨i, hwi, hdiff⟩ := differs_at ((mem_powersetIn hw).mp (haX hx)).2 hps
         (mt ZFSet.mem_singleton.mpr hne)
       exact ⟨i, hwi, x, hx, hnx, hdiff⟩)
-  obtain ⟨hgM, hgf⟩ := (mem_funsIn omega_mem hw).mp hg
+  obtain ⟨hgM, hgf⟩ := (TransitiveModel.mem_funsIn omega_mem hw).mp hg
   have hs : ran g ⊆ aleph1In M := by
     intro i hi
     obtain ⟨n, hn⟩ := mem_ran.mp hi

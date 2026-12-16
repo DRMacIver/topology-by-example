@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0CompactCommon
-import TopologyByExample.Wip.FiniteT0FastLiteral
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
+import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 
 /-!
 # Finite space witnesses by composition

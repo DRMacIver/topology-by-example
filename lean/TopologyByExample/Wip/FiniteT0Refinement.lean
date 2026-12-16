@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Maps
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
 
 /-!
 # Strict refinement of direct products of connected orders

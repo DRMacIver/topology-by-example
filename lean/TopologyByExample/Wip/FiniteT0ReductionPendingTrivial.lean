@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Wip.FiniteT0FullGroupCertBasic
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 
 /-!
 # Trivial groups in historical finite-space candidates

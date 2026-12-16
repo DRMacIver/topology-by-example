@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
+public import TopologyByExample.Theorems.Polish.Bundle03
 public import Mathlib.Topology.MetricSpace.Polish
 
 /-!

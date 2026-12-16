@@ -17,7 +17,7 @@ public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part02
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part03
 public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Theorems.CocountableTopology
+public import TopologyByExample.Theorems.SetTheoretic.Bundle02
 public import TopologyByExample.Theorems.Consolidated.GeneralPart04
 public import TopologyByExample.Theorems.Consolidated.GeneralPart05
 public import TopologyByExample.Theorems.Consolidated.GeneralPart09

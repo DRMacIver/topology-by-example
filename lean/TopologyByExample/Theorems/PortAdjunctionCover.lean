@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PortAdjunctionSeparation
-public import TopologyByExample.Theorems.DiscreteOpenRefinements
+public import TopologyByExample.Theorems.Separation.Bundle02
+public import TopologyByExample.Theorems.Compactness.Bundle01
 public import Mathlib.Topology.Separation.PerfectlyNormal
 
 /-!

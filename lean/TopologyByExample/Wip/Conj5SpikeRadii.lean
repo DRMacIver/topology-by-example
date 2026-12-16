@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.PolishGraph
+public import TopologyByExample.Theorems.Polish.Bundle01
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Tactic.FinCases

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.IntegerGroup.Space"
-  module: TopologyByExample.Spaces.IntegerGroup
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle03
 forms:
   subject: "the lexicographic group of finitely supported integer functions on the countable ordinals"
 ---

@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SpaceProperties.ArclessDispersion
+public import TopologyByExample.Theorems.SpaceProperties.Bundle01
 public import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.Separation.Connected
-import TopologyByExample.Theorems.BernsteinMeagreReservoir
-import TopologyByExample.Spaces.ArclessDecomposableProperties
+import TopologyByExample.Theorems.Polish.Bundle01
+import TopologyByExample.Spaces.General.Bundle24
 
 /-!
 # Three combs made from an arcless continuum

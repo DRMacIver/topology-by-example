@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.LocallyCompactMA
-public import TopologyByExample.Theorems.CompactHausdorffBatch9Exclusions
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle09
 
 /-!
 # Countable tightness in locally compact hereditarily normal spaces

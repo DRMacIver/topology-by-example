@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FastFixedRows
-public import TopologyByExample.Wip.FiniteT0FastPairs
+public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart02
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

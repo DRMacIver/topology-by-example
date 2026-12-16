@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FanTests
-public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 
 /-!
 # Connected subtrees in the tree of fan tests

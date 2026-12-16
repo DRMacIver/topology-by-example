@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LongLexicographicProduct
-  module: TopologyByExample.Spaces.LongLexicographicProduct
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle06
 forms:
   subject: the long lexicographic product
 ---

@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RationalKTopology"
-  module: TopologyByExample.Spaces.RationalKTopology
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle11
 forms:
   subject: the rational K-topology on the real line
 ---

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.completeQBranchingTree_not_sigmaCompact)"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree
-  module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
+  module: TopologyByExample.Spaces.General.Bundle26
 forms:
   subject: 'the complete $\mathbb{Q}$-branching metric tree'
 ---

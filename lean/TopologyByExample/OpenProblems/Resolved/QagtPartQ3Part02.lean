@@ -14,9 +14,8 @@ import Mathlib.Topology.Ultrafilter
 public import TopologyByExample.OpenProblems.QagtPartQ3
 public import TopologyByExample.OpenProblems.Resolved.Helpers.General
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3
-public import TopologyByExample.Spaces.DiscreteReals
-import TopologyByExample.Spaces.DoubleUltrafilter
-public import TopologyByExample.Spaces.IrrationalSlope
+public import TopologyByExample.Spaces.RealAndMetric.Bundle04
+import TopologyByExample.Spaces.CofiniteAndFilter.Bundle06
 public import TopologyByExample.Theorems.Consolidated.GeneralPart03
 public import TopologyByExample.Theorems.Consolidated.Sapirovskii
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim

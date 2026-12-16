@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LexicographicPlane.X
-  module: TopologyByExample.Spaces.LexicographicPlaneGroup
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle01
 forms:
   subject: the lexicographic plane
 ---

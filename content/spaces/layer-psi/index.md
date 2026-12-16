@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LayerPsi.Space
-  module: TopologyByExample.Spaces.LayerPsi
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle06
 forms:
   subject: the Ψ-space of coloured layers
 ---

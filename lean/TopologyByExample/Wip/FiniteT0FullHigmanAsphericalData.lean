@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Code
-public import TopologyByExample.Wip.FiniteT0FullGroupCertRep
+public import TopologyByExample.Slices.FiniteT0.BundlePart01
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
 
 /-!
 # Data for the asphericity of the Higman model

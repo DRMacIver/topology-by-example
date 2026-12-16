@@ -13,9 +13,9 @@ public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Defs
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Theorems.Composants
-public import TopologyByExample.Theorems.NestedSubcontinua
-public import TopologyByExample.Theorems.PlaneChains
+public import TopologyByExample.Theorems.General.Bundle13
+public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import all TopologyByExample.Theorems.PolishSpacesPseudoArc
 

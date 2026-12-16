@@ -5,7 +5,6 @@ Authors: Lucas Wiman, Evgenii Pavlov
 -/
 module
 
-public import Mathlib
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Algebra.Module.BigOperators
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -16,6 +15,7 @@ public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Basic.Countable.Basic
 public import Mathlib.Combinatorics.Compactness
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Finset.Card
@@ -56,6 +56,7 @@ public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.MetricSpace.Sequences
 public import Mathlib.Topology.Metrizable.Basic
@@ -65,10 +66,10 @@ public import Mathlib.Topology.PartitionOfUnity
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.Polish.Bundle02
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.GeneralPart06`

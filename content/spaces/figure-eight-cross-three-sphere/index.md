@@ -5,7 +5,7 @@ construction:
   args: [figure-eight, three-sphere]
 lean:
   type: "TopologyByExample.FigureEight × TopologyByExample.ThreeSphere"
-  module: TopologyByExample.Spaces.CWGraphProducts
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the product of the figure-eight and the three-sphere
 ---

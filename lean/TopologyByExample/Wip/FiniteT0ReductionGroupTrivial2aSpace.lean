@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullPi1CertBridge
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 public import TopologyByExample.Wip.FiniteT0ReductionGroupTrivial2a
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertValues
-public import TopologyByExample.Wip.HurewiczAcyclicProof
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
+public import TopologyByExample.Theorems.AlgebraicTopology.Hurewicz
 
 /-!
 # The fundamental group of the finite-space sample 2a661c50

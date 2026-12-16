@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.Point
-  module: TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle06
 forms:
   subject: the Hausdorff space with infinitely many open orbits and non-compact-open homeomorphism group
 ---

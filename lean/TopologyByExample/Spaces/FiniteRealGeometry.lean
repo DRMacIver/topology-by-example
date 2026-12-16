@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FiniteRealPower
-public import TopologyByExample.Spaces.FiniteSupportSequences
+public import TopologyByExample.Spaces.General.Bundle07
 public import Mathlib.SetTheory.Cardinal.Finsupp
 public import Mathlib.SetTheory.Cardinal.Continuum
 

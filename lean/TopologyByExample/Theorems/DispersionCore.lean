@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DispersionDensity
-public import TopologyByExample.Theorems.HereditarySeparability
-public import TopologyByExample.Theorems.LocalParovicenko
+public import TopologyByExample.Theorems.General.Bundle22
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
 
 /-!
 # The separable part of a locally connected space with a countable dispersion set

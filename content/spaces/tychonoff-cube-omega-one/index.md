@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.TychonoffCubeOmegaOne.nontrivial
 lean:
   type: TopologyByExample.TychonoffCubeOmegaOne.Space
-  module: TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle04
 forms:
   subject: the Tychonoff cube of weight $\aleph_1$
 ---

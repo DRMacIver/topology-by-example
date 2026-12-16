@@ -43,22 +43,22 @@ public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1Part03
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
 public import TopologyByExample.OpenProblems.TkachukCpVol4
 public import TopologyByExample.OpenProblems.TopologicalGroups
-public import TopologyByExample.Theorems.BetaNatPermutations
-public import TopologyByExample.Theorems.BlockPermutations
-public import TopologyByExample.Theorems.CompactSequentiality
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle02
+public import TopologyByExample.Theorems.General.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle09
 public import TopologyByExample.Theorems.Consolidated.HSpaceObstruction
 public import TopologyByExample.Theorems.Consolidated.PerfectNormal
 public import TopologyByExample.Theorems.Consolidated.PerfectNormalPart02
 public import TopologyByExample.Theorems.Consolidated.SingularFibers
 public import TopologyByExample.Theorems.Consolidated.TbeOp0201
 import TopologyByExample.Theorems.Consolidated.TbeOp0473
-public import TopologyByExample.Theorems.CorsonPerfectlyNormal
-import TopologyByExample.Theorems.CountablyCompactGDelta
-import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
-import TopologyByExample.Theorems.HereditarySeparability
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
+import TopologyByExample.Theorems.Compactness.Bundle01
+import TopologyByExample.Theorems.Separation.Bundle06
+import TopologyByExample.Theorems.General.Bundle22
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.TowerUltrafilterPoints
+public import TopologyByExample.Theorems.Polish.Bundle05
+public import TopologyByExample.Theorems.SetTheoretic.Bundle06
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.MultiCataloguePart19`
@@ -674,7 +674,7 @@ private theorem recursive_tests (hk : κ ∈ M) (ho : κ.IsOrdinal) (hx : X ∈ 
         rintro ⟨q, _, y, _, hxy, h⟩
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_injective hxy
         exact h)
-  obtain ⟨hr, hfun⟩ := (mem_funsIn hk (powersetIn_mem ht)).mp hR
+  obtain ⟨hr, hfun⟩ := (TransitiveModel.mem_funsIn hk (powersetIn_mem ht)).mp hR
   refine ⟨R, hr, fun i hi p hp x hx' ↦ ?_⟩
   rw [← hstep i hi p hp x hx']
   exact ⟨fun ⟨D, _, hD, h⟩ ↦ (apply_eq_of_mem (isFunction_of_isFunc hfun) hD).symm ▸ h,

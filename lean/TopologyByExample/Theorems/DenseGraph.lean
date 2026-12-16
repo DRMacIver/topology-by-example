@@ -9,9 +9,9 @@ public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Baire.BaireMeasurable
 public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.OnePointTightness
+public import TopologyByExample.Theorems.General.Bundle10
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
 
 /-!
 # A graph on a dense subset

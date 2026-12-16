@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.PointStar (TopologyByExample.Presentation.Five.Space)
-  module: TopologyByExample.Spaces.FivePresentation
+  module: TopologyByExample.Spaces.CWComplexes.Bundle08
 forms:
   subject: the star of pointed acyclic presentation complexes
 ---

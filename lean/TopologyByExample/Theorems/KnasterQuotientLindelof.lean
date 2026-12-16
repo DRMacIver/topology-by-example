@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.KnasterQuotientExtras
-public import TopologyByExample.Theorems.UniformConeHereditarilyLindelofAndArcs
-public import TopologyByExample.Theorems.ClosedDiscreteSubset
+public import TopologyByExample.Theorems.Connectedness.Bundle07
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 
 /-!
 # Quotient fans over Lindelöf spaces

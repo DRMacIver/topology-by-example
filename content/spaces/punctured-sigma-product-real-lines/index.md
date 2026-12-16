@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.MarkedSupports.Space
-  module: TopologyByExample.Spaces.MarkedSupports
+  module: TopologyByExample.Spaces.General.Bundle29
 forms:
   subject: the punctured Σ-product of continuum many real lines
 ---

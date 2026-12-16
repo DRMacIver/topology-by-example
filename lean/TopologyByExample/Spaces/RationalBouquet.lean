@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.Rationals
-public import TopologyByExample.Theorems.OnePointCompletelyNormal
+public import TopologyByExample.Theorems.Separation.Bundle01
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import Mathlib.Order.Filter.Cocardinal
 public import Mathlib.Topology.Separation.GDelta

@@ -15,7 +15,7 @@ cross_ids:
   pi-base: S000155
 construction: base
 lean:
-  module: TopologyByExample.Spaces.FortissimoCardinalities
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle05
 forms:
   subject: 'the fortissimo space of cardinality $\aleph_1$'
 references:

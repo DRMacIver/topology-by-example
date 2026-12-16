@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import TopologyByExample.Spaces.ArensSpace
+public import TopologyByExample.Spaces.RealAndMetric.Bundle05
 public import TopologyByExample.Spaces.Rationals
 
 /-!

@@ -11,7 +11,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.CHScattered.Double required_pos_ch
-  module: TopologyByExample.Spaces.CHScatteredQuotients
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
 forms:
   subject: the scattered plane with two lines collapsed
 references:

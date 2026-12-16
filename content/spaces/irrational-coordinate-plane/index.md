@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.IrrationalCoordinatePlane
-  module: TopologyByExample.Spaces.IrrationalCoordinateProperties
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle05
 references:
   - {source: steen-seebach-2e, locator: 'Example 33, item 2, pp. 62–63'}
 forms:
