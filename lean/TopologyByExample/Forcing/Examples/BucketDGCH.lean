@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.HigherSouslinGCH
-public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart1
 import TopologyByExample.Forcing.LargeCardinals.Supercompact
 
 /-!
