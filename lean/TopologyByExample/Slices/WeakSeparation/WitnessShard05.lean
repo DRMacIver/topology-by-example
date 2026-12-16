@@ -99,6 +99,8 @@ import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
+import TopologyByExample.Theorems.LocalMoreCircle
+import TopologyByExample.Theorems.LocalOrder
 import TopologyByExample.Theorems.LowerSetTopology
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -392,33 +394,10 @@ private theorem factDOTAI4R3UXN3 : ¬(CountablyCompactSpace (spKSRXBDYG42NH)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factPDIS6EVC2TD4 («conditional_rule.sum-countably-compact» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (sp7HT7MNS3RYUX)))
 private theorem fact7BMZQYWMOZVM : ¬(TopologyByExample.AnticompactSpace (spKSRXBDYG42NH)) :=
   propLogicFV2LFWBCLOWO _ _ _ factJG7B3VTNDXPA («conditional_rule.sum-anticompact» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (sp7HT7MNS3RYUX)))
-private theorem fact7CV2SSZQKW5S : TopologyByExample.SoberSpace (OnePoint TopologyByExample.OpenLongRay) :=
-  propLogic6EVPMKMUMNJM _ _ _ _ _ _ _ _ _ _ Shared00.factHRVL7DIBQ5TE («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.OpenLongRay)))
-private theorem factRUQ65EJIT5I4 : TopologyByExample.PathPreconnectedSpace TopologyByExample.OpenLongRay := TopologyByExample.OpenLongRay.instPathPreconnectedSpace
-private theorem factXDMCQXA3HQ2V : PreconnectedSpace TopologyByExample.OpenLongRay :=
-  propLogicOVQ5B3QYRHE2 _ _ factRUQ65EJIT5I4 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.OpenLongRay)))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem factVUTYBJBPS52V : LocallyCompactSpace TopologyByExample.OpenLongRay := by
-  first
-  | infer_instance
-  |
-    have h192 : (PreconnectedSpace TopologyByExample.OpenLongRay) → (∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder) → (LocallyCompactSpace TopologyByExample.OpenLongRay) := by
-      clear * -
-      let X : Type _ := TopologyByExample.OpenLongRay
-      intro h1 h2
-      let : PreconnectedSpace TopologyByExample.OpenLongRay := h1
-      first
-      | exact («conditional_rule.connected-linearly-orderable-implies-locally-compact» (X := X) (h2 := h2) : LocallyCompactSpace TopologyByExample.OpenLongRay)
-      | exact («conditional_rule.connected-linearly-orderable-implies-locally-compact» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : LocallyCompactSpace TopologyByExample.OpenLongRay)
-    have h189 : LocallyCompactSpace TopologyByExample.OpenLongRay := propLogicVXPYTCAQVOBL (PreconnectedSpace TopologyByExample.OpenLongRay) (∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder) (LocallyCompactSpace TopologyByExample.OpenLongRay) factXDMCQXA3HQ2V Shared00.factDIAN5KLJY6EM h192
-    exact h189
-private theorem factK4F2RDOU36IF : TopologyByExample.CoreCompactSpace TopologyByExample.OpenLongRay :=
-  propLogicOVQ5B3QYRHE2 _ _ factVUTYBJBPS52V (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.OpenLongRay)))
-private theorem factL2UOZD3NXTJB : TopologyByExample.CoreCompactSpace (OnePoint TopologyByExample.OpenLongRay) :=
-  propLogic7WQE6H76QIW7 _ _ _ _ Shared00.factDFBC6VVNNVOY factK4F2RDOU36IF («conditional_rule.one-point-compactification-core-compact» (X := (TopologyByExample.OpenLongRay)))
+private theorem factW5VLB5KHKBY6 : TopologyByExample.LocallyOrderableSpace (OnePoint TopologyByExample.OpenLongRay) := TopologyByExample.LocalMore.circle
+private theorem factUIGN5N52DQY5 : LocallyConnectedSpace (OnePoint TopologyByExample.OpenLongRay) := TopologyByExample.LongCircle.locallyConnectedSpace
 private theorem factHLU6RL7CL7DB : LocallyCompactSpace (OnePoint TopologyByExample.OpenLongRay) :=
-  propLogicILAKSUV5ZV37 _ _ _ fact7CV2SSZQKW5S factL2UOZD3NXTJB (fun _ _ ↦ «conditional_rule.sober-core-compact-implies-locally-compact» (X := (OnePoint TopologyByExample.OpenLongRay)))
+  propLogicZ5QG5UVBVFQI _ _ _ factW5VLB5KHKBY6 factUIGN5N52DQY5 (fun _ _ ↦ «conditional_rule.locally-orderable-locally-connected-implies-locally-compact» (X := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem fact5O3L2SRUSC6J : LocallyCompactSpace (spKSRXBDYG42NH) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factHLU6RL7CL7DB Shared00.factLLXOBXNNHAVC («conditional_rule.sum-locally-compact» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (sp7HT7MNS3RYUX)))
 private theorem factIRJNHVM3POFG : ¬(TopologyByExample.CoherentSpace (spKSRXBDYG42NH)) :=

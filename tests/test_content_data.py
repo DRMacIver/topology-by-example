@@ -201,7 +201,11 @@ def test_pibase_theory(content, refs):
     rules = replays(content, refs.pibase)
     by_id = {r.uid: r for r in rules}
     assert by_id.keys() == refs.pibase.theorems.keys()
-    assert sum(bool(r.support) for r in rules) >= 805
+    assert sum(bool(r.support) for r in rules) >= 897
+    facts, conflicts = deduce([by_id["T000771"]], {"ultrametrizable": True})
+    assert not conflicts and facts["ultraparacompact"].theorem == "T000771"
+    facts, conflicts = deduce(rules, {"ultraparacompact": True, "metrizable": True})
+    assert not conflicts and facts["ultrametrizable"].value
     # A consequence of the chart and path rules, without a separate canonical theorem.
     facts, conflicts = deduce([by_id["T000082"]], {"locally-euclidean-half-space": True})
     assert not conflicts

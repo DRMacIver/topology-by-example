@@ -1902,14 +1902,14 @@ theorem factE2P7EWTN2AXP : ¬(LocallyCompactSpace (ℕ → ℝ)) :=
   propLogicKMP7PUMGC7WI _ _ _ factORBRTPO755C3 («conditional_rule.countable-power-locally-compact» (X := (ℝ)))
 theorem factYSDKNFYBCRD7 : LocallyConnectedSpace (ℕ → ℝ) :=
   propLogic6RLDBZNO3LSF _ _ _ fact7DCE5OJAYXNO factGL3NJRTX2I7V («conditional_rule.countable-power-locally-connected» (X := (ℝ)))
+theorem factRGZTB2F5SQNZ : ¬(TopologyByExample.LocallyOrderableSpace (ℕ → ℝ)) :=
+  propLogic4Y7JZ2XRXGXJ _ _ _ factYSDKNFYBCRD7 factE2P7EWTN2AXP (fun _ _ ↦ «conditional_rule.locally-orderable-locally-connected-implies-locally-compact» (X := (ℕ → ℝ)))
 theorem factUQT4WQHMHBF4 : ¬(TopologyByExample.PunctiformSpace (ℕ → ℝ)) :=
   propLogicFMFBO3QBI4TO _ _ fact6YMX73T23BJ4 («conditional_rule.countable-power-punctiform-reflection» (X := (ℝ)))
 theorem factTQM6XSQ22FTV : ¬(TopologyByExample.RigidSpace (ℕ → ℝ)) :=
   propLogicBTI3WTX5LYSO _ _ factDGWNV475I6W2 (fun _ ↦ «conditional_rule.rigid-implies-compact-open-homeo-group» (X := (ℕ → ℝ)))
 theorem fact4IGG6PHLSY5T : ¬(TopologyByExample.ScatteredSpace (ℕ → ℝ)) :=
   propLogicQVVFWS6YJUX6 _ _ factYKIZMQEO6HX5 («conditional_rule.countable-power-scattered» (X := (ℝ)))
-theorem factCMVT2SXJMZCH : SecondCountableTopology (ℕ → ℝ) :=
-  propLogicKYWSBY647C7G _ _ factLYEEXVTCGFNW («conditional_rule.countable-power-second-countable» (X := (ℝ)))
 theorem factGUYY32KZSILW : TopologicalSpace.SeparableSpace (ℕ → ℝ) :=
   propLogicKYWSBY647C7G _ _ factYCIQSXHZHR55 («conditional_rule.countable-power-separable» (X := (ℝ)))
 theorem factJRHNZX4R3UDF : ¬(SigmaCompactSpace (ℕ → ℝ)) :=
@@ -2147,12 +2147,12 @@ theorem factFP2CON7YBXSU : ¬(LocallyCompactSpace ((ℕ → Bool) ⊕ (ℕ → �
   propLogicFV2LFWBCLOWO _ _ _ factE2P7EWTN2AXP («conditional_rule.sum-locally-compact» (X := (ℕ → Bool)) (Y := (ℕ → ℝ)))
 theorem factOSZW6TFN5KQZ : ¬(LocallyConnectedSpace ((ℕ → Bool) ⊕ (ℕ → ℝ))) :=
   propLogic6X4LPGK4BAIJ _ _ _ factZ66TQWN3CUB6 («conditional_rule.sum-locally-connected» (X := (ℕ → Bool)) (Y := (ℕ → ℝ)))
+theorem fact2Y2IIN3FE3V5 : ¬(TopologyByExample.LocallyOrderableSpace ((ℕ → Bool) ⊕ (ℕ → ℝ))) :=
+  propLogicJTINVRQPEKBV _ _ _ factRGZTB2F5SQNZ («conditional_rule.sum-locally-orderable-reflects» (X := (ℕ → Bool)) (Y := (ℕ → ℝ)))
 theorem factABDBJUIRQVO2 : ¬(TopologyByExample.PunctiformSpace ((ℕ → Bool) ⊕ (ℕ → ℝ))) :=
   propLogicFV2LFWBCLOWO _ _ _ factUQT4WQHMHBF4 («conditional_rule.sum-punctiform» (X := (ℕ → Bool)) (Y := (ℕ → ℝ)))
 theorem factXCBXXDJGSWB4 : ¬(TopologyByExample.ScatteredSpace ((ℕ → Bool) ⊕ (ℕ → ℝ))) :=
   propLogic6X4LPGK4BAIJ _ _ _ factNNXT7O6VL4F6 («conditional_rule.sum-scattered» (X := (ℕ → Bool)) (Y := (ℕ → ℝ)))
-theorem fact5GQFL5B5NXE2 : SecondCountableTopology ((ℕ → Bool) ⊕ (ℕ → ℝ)) :=
-  propLogicEZ2KJRZJYXM4 _ _ _ factBT7MKTLRPNFQ factCMVT2SXJMZCH («conditional_rule.sum-second-countable» (X := (ℕ → Bool)) (Y := (ℕ → ℝ)))
 theorem fact5IX6QSUR74IT : TopologicalSpace.SeparableSpace ((ℕ → Bool) ⊕ (ℕ → ℝ)) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factK6ZP6FDQYJS2 factGUYY32KZSILW («conditional_rule.sum-separable» (X := (ℕ → Bool)) (Y := (ℕ → ℝ)))
 theorem fact2CFJD2WDSXDD : ¬(SigmaCompactSpace ((ℕ → Bool) ⊕ (ℕ → ℝ))) :=

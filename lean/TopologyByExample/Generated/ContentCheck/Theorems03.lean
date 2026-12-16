@@ -289,17 +289,29 @@ public import TopologyByExample.Theorems.PiClopens
 public import TopologyByExample.Theorems.PiClosedPoints
 public import TopologyByExample.Theorems.PiCollectionMore
 public import TopologyByExample.Theorems.PiCompact
+public import TopologyByExample.Theorems.PiCompactHL
 public import TopologyByExample.Theorems.PiCountable
 public import TopologyByExample.Theorems.PiCut
 public import TopologyByExample.Theorems.PiDoors
 public import TopologyByExample.Theorems.PiFocal
 public import TopologyByExample.Theorems.PiGeneric
+public import TopologyByExample.Theorems.PiGroups
+public import TopologyByExample.Theorems.PiHomotopy
 public import TopologyByExample.Theorems.PiKSpaces
 public import TopologyByExample.Theorems.PiLarge
+public import TopologyByExample.Theorems.PiLimits
+public import TopologyByExample.Theorems.PiLocal
+public import TopologyByExample.Theorems.PiLocalOrder
+public import TopologyByExample.Theorems.PiMenger
+public import TopologyByExample.Theorems.PiMoreOrdered
 public import TopologyByExample.Theorems.PiOmega
+public import TopologyByExample.Theorems.PiOrdered
+public import TopologyByExample.Theorems.PiOrdinals
 public import TopologyByExample.Theorems.PiPartition
 public import TopologyByExample.Theorems.PiPaths
 public import TopologyByExample.Theorems.PiRefinements
+public import TopologyByExample.Theorems.PiStar
+public import TopologyByExample.Theorems.PiUltra
 public import TopologyByExample.Theorems.PiWellBased
 public import TopologyByExample.Theorems.PlaneRectangle
 public import TopologyByExample.Theorems.PlankDiscreteEdges
@@ -565,6 +577,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.UniqueSequentialLimitsSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.UniqueSequentialLimitsSpace X) :=
     TopologyByExample.AlexandroffDuplicate.uniqueSequentialLimitsSpace_iff
+-- alexandrov-implies-locally-contractible: Smallest open neighbourhoods are contractible
+example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
+    TopologyByExample.LocalHomotopy.LocalContractible (X) :=
+    TopologyByExample.LocalHomotopy.local_of_alexandrov
 -- alexandrov-t0-implies-t-d: Alexandrov T₀ spaces are $T_D$
 example (X : Type u) [TopologicalSpace X] [T0Space X] [AlexandrovDiscrete X] :
     TopologyByExample.TDSpace X :=
@@ -1114,6 +1130,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseNorma
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] :
     TopologyByExample.StronglyTwoHomogeneousSpace X :=
     TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_of_compact
+-- compact-hereditarily-lindelof-implies-sequentially-compact: Sequential compactness of compact hereditarily Lindelöf spaces
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [HereditarilyLindelofSpace X] :
+    SeqCompactSpace X :=
+    TopologyByExample.SequenceLimits.compactHL
 -- compact-implies-paracompact: Compact spaces are paracompact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
     ParacompactSpace X :=
@@ -1415,6 +1435,10 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_den
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [CompletelyNormalSpace X] [TopologyByExample.CountableDimensionalSpace X] :
     TopologyByExample.WeaklyInfiniteDimensionalSpace X :=
     TopologyByExample.PolishSpaces.countableDimensional_secondCountable_completelyNormal_weaklyInfiniteDimensional
+-- countable-discrete-implies-ordinal-space: Countable discrete spaces are ordinal spaces
+example (X : Type u) [TopologicalSpace X] [Countable X] [DiscreteTopology X] :
+    TopologyByExample.OrdinalTopologySpace X :=
+    TopologyByExample.OrdinalTopologySpace.of_discrete
 -- countable-endomorphisms-not-finite-implies-t0: A space that has countably many continuous self-maps and is not finite is T₀
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] (h2 : ¬(Finite X)) :
     T0Space X :=
@@ -1949,6 +1973,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] [TopologyByExample.UltraparacompactSpace X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T497 _ _ inferInstance hn inferInstance)
+-- embeddable-in-real-line-implies-go-space: Subspaces of the real line are GO-spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+    TopologyByExample.GeneralizedOrderedSpace X :=
+    TopologyByExample.GeneralizedOrderedSpace.of_real_embedding
 -- embeddable-in-real-line-implies-metrizable: Subspaces of the real line are metrizable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     TopologicalSpace.MetrizableSpace X :=
@@ -2157,6 +2185,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] (h2 : TopologyByExample.CompactTests.KOmega false X) :
     TopologyByExample.CountableSpread X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T122 _ _ hn inferInstance h2)
+-- go-space-compact-implies-linearly-orderable: Compact GO-spaces are linearly orderable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [CompactSpace X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+    TopologyByExample.GeneralizedOrderedSpace.orderable_of_compact
 -- go-space-implies-monotonically-normal: Generalized ordered spaces are monotonically normal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
     TopologyByExample.MonotonicallyNormalSpace X :=
@@ -2165,6 +2197,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedS
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] (h2 : TopologyByExample.CompactTests.KOmega false X) :
     ParacompactSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T126 _ _ inferInstance h2 hn)
+-- go-space-separable-implies-hereditarily-separable: Separable generalized ordered spaces are hereditarily separable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [TopologicalSpace.SeparableSpace X] :
+    TopologyByExample.HereditarilySeparableSpace X :=
+    TopologyByExample.GeneralizedOrderedSpace.hereditarilySeparable
 -- good-ordinal-compact-bases: Compact clopen bases for Good’s ordinal space
 noncomputable example := @TopologyByExample.GoodDowker.ordinal_compact_bases
 assert_standard_axioms TopologyByExample.GoodDowker.ordinal_compact_bases
@@ -2645,6 +2681,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensi
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] :
     TopologyByExample.CountablyTightSpace X :=
     TopologyByExample.LocallyCountableSpace.countablyTightSpace
+-- locally-countable-pseudoradial-implies-sequential: Well-ordered nets in countable neighbourhoods
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [TopologyByExample.RadialMore.Pseudo X] :
+    SequentialSpace X :=
+    TopologyByExample.SequenceLimits.sequential
 -- locally-embedded-arc-connected-implies-locally-arc-connected: Spaces locally connected by embedded arcs are locally arc connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] :
     TopologyByExample.LocallyArcConnectedSpace X :=
@@ -2693,6 +2733,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] [T0Space X] :
     TopologyByExample.ScatteredSpace X :=
     TopologyByExample.LocallyFiniteSpace.scattered
+-- locally-half-line-implies-locally-orderable: Spaces locally modelled on the half-line are locally orderable
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) :
+    TopologyByExample.LocallyOrderableSpace X :=
+    TopologyByExample.LocallyOrderableSpace.halfLine h1
 -- locally-half-line-t2-implies-functionally-hausdorff: A space that is locally a Euclidean half-line and Hausdorff is functionally Hausdorff
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) [T2Space X] :
     TopologyByExample.FunctionallyHausdorffSpace X :=
@@ -2819,6 +2863,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] (
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .history X) :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T677 _ _ inferInstance h2 hn)
+-- metrizable-ultraparacompact-implies-ultrametrizable: Disjoint small covers give an ultrametric
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologyByExample.UltraparacompactSpace X] :
+    TopologyByExample.UltrametrizableSpace X :=
+    TopologyByExample.ultrametrizable_of_ultraparacompact
 -- metrizable-weakly-locally-compact-implies-completely-metrizable: Weakly locally compact metrizable spaces are completely metrizable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [WeaklyLocallyCompactSpace X] :
     TopologicalSpace.IsCompletelyMetrizableSpace X :=
@@ -3256,6 +3304,18 @@ example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
 -- open-subsets-peano-continua-locally-arc-connected: Open subsets of Peano continua are locally arc connected
 noncomputable example := @TopologyByExample.Peano.locallyArcConnectedSpace_open
 assert_standard_axioms TopologyByExample.Peano.locallyArcConnectedSpace_open
+-- ordinal-space-fully-t4-implies-sigma-compact: Fully $T_4$ ordinal spaces are σ-compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.FullyT4Space X] :
+    SigmaCompactSpace X :=
+    TopologyByExample.OrdinalTopologySpace.sigmaCompact
+-- ordinal-space-hereditarily-realcompact-implies-countable: Hereditarily realcompact ordinal spaces are countable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.HereditarilyRealcompactSpace X] :
+    Countable X :=
+    TopologyByExample.OrdinalTopologySpace.countable_realcompact
+-- ordinal-space-sequentially-discrete-implies-discrete: Sequentially discrete ordinal spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.OrdinalTopologySpace.discrete
 -- p-space-implies-alpha-1: P-spaces have property $\alpha_1$
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] :
     TopologyByExample.Alpha.Space .one X :=
@@ -3295,6 +3355,10 @@ example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] :
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.HasDispersionPoint X] :
     CompactSpace X :=
     TopologyByExample.compactSpace_of_paracompactSpace_of_scatteredSpace_of_hasDispersionPoint
+-- partition-topology-homogeneous-not-empty-space-property-implies-admits-topological-group-structure: A compatible group on a homogeneous partition space
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySpace X] [TopologyByExample.HomogeneousSpace X] (h3 : ¬(IsEmpty X)) :
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+    TopologyByExample.group_of_partition h3
 -- path-connected-finite-torsion-free-pi1-implies-simply-connected: Nonempty path-connected spaces with finite torsion-free fundamental group are simply connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.FiniteFundamentalGroupSpace X] [TopologyByExample.TorsionFreeFundamentalGroupSpace X] [Nonempty X] :
     SimplyConnectedSpace X :=
@@ -3872,6 +3936,10 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
     TopologyByExample.StronglyParacompactSpace X :=
     TopologyByExample.SatV1.stronglyParacompactSpace_of_regular_lindelof
+-- regular-markov-k-menger-implies-hemicompact: Regular Markov $k$-Menger spaces are hemicompact
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] (h2 : TopologyByExample.CoverGames.Wins .compact .fin .current X) :
+    TopologyByExample.CompactTests.Hemicompact X :=
+    TopologyByExample.CoverGames.hemi_of_regular_markovK h2
 -- regular-path-connected-locally-arc-connected-implies-arc-connected: Regular path connected locally arc connected spaces are arc connected
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     TopologyByExample.ArcConnectedSpace X :=
@@ -3946,6 +4014,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScottTopologySpace 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScottTopologySpace X] :
     TopologyByExample.LocalHomotopy.OpenComponents (X) :=
     TopologyByExample.SatF.openComponents_of_scott
+-- second-countable-countable-r0-implies-developable: A development from a countable list of basic neighbourhoods
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [Countable X] [R0Space X] :
+    TopologyByExample.Develop.Developable X :=
+    TopologyByExample.developable_of_countable
 -- second-countable-homogeneous-totally-separated-torsion-implies-countable: Second-countable homogeneous totally separated spaces with a torsion homeomorphism group are countable
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.HomogeneousSpace X] [TotallySeparatedSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
     Countable X :=
@@ -4476,6 +4548,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Symmetrizab
 example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.totallyPathDisconnectedSpace_of_t1Space_of_hasDispersionPoint
+-- t1-first-countable-k-menger-implies-hemicompact: First-countable $T_1$ $k$-Menger spaces are hemicompact
+example (X : Type u) [TopologicalSpace X] [T1Space X] [FirstCountableTopology X] (h3 : TopologyByExample.CoverGames.Wins .compact .fin .sequence X) :
+    TopologyByExample.CompactTests.Hemicompact X :=
+    TopologyByExample.CoverGames.hemi_of_first_kMenger h3
 -- t1-implies-r0: T₁ spaces are R₀
 example (X : Type u) [TopologicalSpace X] [T1Space X] :
     R0Space X :=
@@ -4757,6 +4833,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] :
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
     ¬(IsEmpty X) :=
     (fun hn ↦ @TopologyByExample.ForbiddenTriples.a12_2 _ _ h1 hn)
+-- weakly-contractible-implies-unique-path-class: The first two spheres and path classes
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    IsEmpty X ∨ SimplyConnectedSpace X :=
+    TopologyByExample.LocalHomotopy.unique_paths h1
 -- weakly-contractible-zero-dimensional-implies-homogeneous: A space that is weakly contractible and zero-dimensional is homogeneous
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) [ZeroDimensionalSpace X] :
     TopologyByExample.HomogeneousSpace X :=
@@ -4777,6 +4857,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeaklyLindelofSpace
 example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_weaklyLocallyCompact_nowhere
+-- weakly-locally-compact-para-lindelof-connected-implies-lindelof: Connected para-Lindelöf spaces with compact neighbourhoods
+example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [TopologyByExample.ParaLindelofSpace X] [PreconnectedSpace X] :
+    LindelofSpace X :=
+    TopologyByExample.CompactHausdorff.lindelof_of_para_connected
 -- weakly-locally-compact-product-cofinitely-compact: A weakly locally compact product of nonempty spaces has only finitely many non-compact factors
 noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
 assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi

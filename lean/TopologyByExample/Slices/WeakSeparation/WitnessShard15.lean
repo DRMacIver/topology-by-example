@@ -12,6 +12,7 @@ import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Cardinals.Bases
 import TopologyByExample.Cardinals.StandardStoneHyper
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -99,6 +100,7 @@ import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
 import TopologyByExample.Theorems.OrderCountablyMetacompact
+import TopologyByExample.Theorems.OrderExtra
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -510,19 +512,25 @@ private theorem factR4ALYU5ZCTNT : TopologyByExample.SequentiallyDiscreteSpace T
   propLogicB6XQEAJICZUX _ _ _ factIEFWY3URGBT3 factGCEMSM67NJ3Q (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-sequentially-discrete» (X := (TopologyByExample.LexicographicIntegerOmegaOne)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem factHFFSEQ5BJSAW : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) := by
-  have h304 : (∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder) → (TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) → (FirstCountableTopology TopologyByExample.LexicographicIntegerOmegaOne) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LexicographicIntegerOmegaOne
-    intro h1 h2
-    let : TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne := h2
-    first
-    | exact («conditional_rule.linearly-orderable-countable-tightness-implies-first-countable» (X := X) (h1 := h1) : FirstCountableTopology TopologyByExample.LexicographicIntegerOmegaOne)
-    | exact («conditional_rule.linearly-orderable-countable-tightness-implies-first-countable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : FirstCountableTopology TopologyByExample.LexicographicIntegerOmegaOne)
-  have h303 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) := propLogicNDFIW4KYMVYV (TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) (FirstCountableTopology TopologyByExample.LexicographicIntegerOmegaOne) (∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder) factFEDJ3AUGZU7A fact6WZSMD3ZKTPV h304
-  exact h303
+private theorem factEWALXOWHFFJQ : TopologyByExample.GeneralizedOrderedSpace TopologyByExample.LexicographicIntegerOmegaOne := by
+  first
+  | infer_instance
+  |
+    have h305 : (∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder) → (TopologyByExample.GeneralizedOrderedSpace TopologyByExample.LexicographicIntegerOmegaOne) := by
+      clear * -
+      let X : Type _ := TopologyByExample.LexicographicIntegerOmegaOne
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-go-space» (X := X) (h1 := h1) : TopologyByExample.GeneralizedOrderedSpace TopologyByExample.LexicographicIntegerOmegaOne)
+      | exact («conditional_rule.linearly-orderable-implies-go-space» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.GeneralizedOrderedSpace TopologyByExample.LexicographicIntegerOmegaOne)
+    have h304 : TopologyByExample.GeneralizedOrderedSpace TopologyByExample.LexicographicIntegerOmegaOne := propLogicOVQ5B3QYRHE2 (TopologyByExample.GeneralizedOrderedSpace TopologyByExample.LexicographicIntegerOmegaOne) (∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder) factFEDJ3AUGZU7A h305
+    exact h304
+private theorem factHFFSEQ5BJSAW : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) :=
+  propLogicNDFIW4KYMVYV _ _ _ factEWALXOWHFFJQ fact6WZSMD3ZKTPV (fun _ _ ↦ «conditional_rule.go-space-countable-tightness-implies-first-countable» (X := (TopologyByExample.LexicographicIntegerOmegaOne)))
+private theorem factDFBC6VVNNVOY : TopologyByExample.KCSpace TopologyByExample.OpenLongRay :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared01.factHRVL7DIBQ5TE (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.OpenLongRay)))
 private theorem factY6J4IOC6DBAT : TopologyByExample.UniqueSequentialLimitsSpace (spD2RF22KCW3X2) :=
-  propLogicDA662PRTXB2T _ _ Shared01.factDFBC6VVNNVOY («conditional_rule.one-point-compactification-kc-implies-unique-sequential-limits» (X := (TopologyByExample.OpenLongRay)))
+  propLogicDA662PRTXB2T _ _ factDFBC6VVNNVOY («conditional_rule.one-point-compactification-kc-implies-unique-sequential-limits» (X := (TopologyByExample.OpenLongRay)))
 private theorem factDKR2ACZWJNJ2 : FirstCountableTopology TopologyByExample.OpenLongRay := TopologyByExample.OpenLongRay.instFirstCountableTopology
 private theorem factMYOXJE346TKI : TopologyByExample.KCSpace (spD2RF22KCW3X2) :=
   propLogic5Y3DNIZ7PJOH _ _ _ _ _ _ _ _ _ _ Shared01.factHRVL7DIBQ5TE factDKR2ACZWJNJ2 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.OpenLongRay)))

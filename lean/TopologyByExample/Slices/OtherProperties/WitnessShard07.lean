@@ -196,6 +196,7 @@ import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
 import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 import TopologyByExample.Theorems.OrderCountablyMetacompact
+import TopologyByExample.Theorems.OrderExtra
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -10618,8 +10619,9 @@ private theorem factQB5N6AIY2BPH : SeqCompactSpace (spJWUEJP2N5NNH) :=
   propLogicNA4FZDH3CX7X _ _ _ factMGP5QLGHJWZ5 Shared00.factFMHGCWFU3HG5 (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (OnePoint TopologyByExample.OmegaOne)) (Y := (ℕ → Bool)))
 private theorem factZSCVADLGKL76 : SeqCompactSpace (spYTCGBOKG7V3O) :=
   propLogicWCOUL6QGTS24 _ _ _ _ _ Shared00.factT2L26K2ARC3S factT25HL7YQXGP3 Shared00.factOGD6UDJUCRGE factQB5N6AIY2BPH («conditional_rule.wedge-sequentially-compact» (X := (spZ3SDOVQSSCC5)) (Y := (spJWUEJP2N5NNH)))
+private theorem factUVLD76PJAD2D : TopologyByExample.OrdinalTopologySpace (OnePoint TopologyByExample.OmegaOne) := TopologyByExample.OmegaOnePlusOne.ordinalTopology
 private theorem factMGV6PLQZH3YK : WeaklyLocallyCompactSpace (OnePoint TopologyByExample.OmegaOne) :=
-  propLogic2ONNXVYZFURY _ _ factAIZ67CZPNW6O (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (OnePoint TopologyByExample.OmegaOne)))
+  propLogic2ONNXVYZFURY _ _ factUVLD76PJAD2D (fun _ ↦ «conditional_rule.ordinal-space-implies-weakly-locally-compact» (X := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factMZPXHDY6T6IC : WeaklyLocallyCompactSpace (spJWUEJP2N5NNH) :=
   propLogicNA4FZDH3CX7X _ _ _ factMGV6PLQZH3YK Shared00.factTEEPTHUZSUJT (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (OnePoint TopologyByExample.OmegaOne)) (Y := (ℕ → Bool)))
 private theorem fact2N2RYZNTBNRC : WeaklyLocallyCompactSpace (spYTCGBOKG7V3O) :=
