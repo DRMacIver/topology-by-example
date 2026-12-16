@@ -1215,7 +1215,9 @@ public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
+public import TopologyByExample.Spaces.RationalAttachment
 public import TopologyByExample.Spaces.RationalErdosDimension
+public import TopologyByExample.Spaces.RationalFan
 public import TopologyByExample.Spaces.RationalGrid
 public import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
 public import TopologyByExample.Spaces.RationalKTopology

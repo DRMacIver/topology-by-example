@@ -1,0 +1,38 @@
+# Fully normal spaces on the 68 main properties
+
+The [restricted search](../quadruples/resolutions/search.cnf) gives 11,972
+fully normal assignments. The [metric batch](../metric/README.md) ruled out
+1,256 of these, including nonmetrizable cases of the dispersion theorem.
+Of the remaining assignments, 773 already had [witnesses](prior.txt).
+The [9,943 targets](rows.csv) are numbered from zero in file order.
+The [ledger](coverage.csv) uses the same numbering. Blank entries are
+unresolved. Run `uv run python notes/sat-sampling/main-68/fully-normal/replay.py`
+to enumerate the original search, check the partition and verify the
+witnesses against the unconditional catalogue.
+
+## The seven countable cases
+
+All seven are witnessed in ZFC. The first four are sequential spaces.
+For the two of second category, take the sum of the rationals with
+Arens space (4462) or the sequential fan (4463). The isolated points
+give second category, and the rational summand prevents scatteredness.
+
+The meagre cases need a different way of bringing in the rationals.
+In [4460](../../../../content/spaces/rational-attachment/index.md) attach
+a rational line at every point of Arens space. The copy of Arens space
+still prevents the Fréchet–Urysohn property. In
+[4461](../../../../content/spaces/rational-fan/index.md) replace the isolated
+points of the sequential fan by rational lines. A sequence converging to
+the vertex lifts to a convergent sequence for every choice of points on
+the corresponding lines. This preserves the Fréchet–Urysohn property.
+Both spaces are countable, T₁ and without isolated points, hence meagre.
+
+For the last three start from the
+[rigid tree layer](../../../../content/spaces/rigid-tree-layer/index.md).
+Its product with Appert space gives 9847. The sum with Appert space
+gives 9848 and the sum with a three-point discrete space gives 9849.
+The product has no isolated points, while both sums have isolated points.
+Only the last is extremally disconnected.
+
+This note was written by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver, who reviews it and is responsible for it.
