@@ -2242,6 +2242,7 @@ public import TopologyByExample.Theorems.LocalOrderMonotone
 public import TopologyByExample.Theorems.LocalParovicenko
 public import TopologyByExample.Theorems.LocalPathlessCompactness
 public import TopologyByExample.Theorems.LocalReturn
+public import TopologyByExample.Theorems.LocallyCompactCategory
 public import TopologyByExample.Theorems.LocallyCompactCompression
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LocallyConnectedOrder
@@ -2735,10 +2736,12 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialBridgeCylinder
 public import TopologyByExample.Theorems.SequentialCube
 public import TopologyByExample.Theorems.SequentialInverseLimit
+public import TopologyByExample.Theorems.SequentialProduct
 public import TopologyByExample.Theorems.SharpOrbits
 public import TopologyByExample.Theorems.ShrinkingPatch
 public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.SigmaBasisProduct
+public import TopologyByExample.Theorems.SigmaCompactDispersion
 public import TopologyByExample.Theorems.SigmaCompactMetacompact
 public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
 public import TopologyByExample.Theorems.SigmaDiscreteBase
