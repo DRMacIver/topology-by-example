@@ -1,0 +1,19 @@
+problem_id: TBE-OP-5968
+resolution: disproved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BernsteinNiemytzkiCorkscrewCompactOpen.op5968
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/842
+notes: 'No: composition fails at the identity for the deleted Bernstein-Niemytzki corkscrew (lower ideal end removed). The result is proved for any Hausdorff space
+  X with a closed embedding e of the Niemytzki plane whose image of the open upper half-plane is open;
+  here e is the level-0 chart, since the gluing happens on the x-axis. A plane homeomorphism fixing
+  every point below a positive height extends by the identity to a homeomorphism of X. Compact sets of
+  X pull back to compact sets of the plane, so the Niemytzki argument runs at e(0, 0): with L the image
+  of the segment {(10y, y) : 0 <= y <= 1/100} and U the open set of points whose preimage lies in {(0,
+  0)} together with the tangent disc of radius 1, two square pushes, each passing every compact-open
+  test near the identity, compose to move a point of L out of U. The proof uses no hypothesis beyond
+  ZFC. Not checked by a human. Not claimed as new.'
+points: 20

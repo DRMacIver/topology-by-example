@@ -147,9 +147,9 @@ jobs:
           fi
           git fetch --no-tags --depth=1 origin "$base"
           changed=$(git diff --no-renames --name-only "$base" HEAD)
-          # The finite T₀ benchmark step below reads this list.
+          # The long-line check below reads this list.
           printf '%s\n' "$changed" > "$RUNNER_TEMP/changed-inputs"
-          build_paths='^(lean/|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/open-problems-survey/catalogue\.json$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|lean_build_profile|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$)'
+          build_paths='^(lean/|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/open-problems-survey/catalogue\.json$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$)'
           not_build='^lean/(Textbooks/|.*\.md$)'
           library_paths='^(content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/lean_env_export\.lean$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
           not_library='^src/topology_by_example/site/'
@@ -347,15 +347,7 @@ jobs:
         id: build
         if: steps.scope.outputs.build == 'true'
         working-directory: lean
-        run: |
-          if [ "$CLEAN" = true ]; then
-            # No project artifacts or Lake build-cache downloads in this measurement.
-            # Mathlib remains prebuilt, as required above. Use only this runner's CPUs.
-            python3 ../tools/lean_build_profile.py --cold --threads "$(nproc)" \
-              --output ../work/lean-build-profile
-          else
-            lake build --wfail --fail-fast
-          fi
+        run: lake build --wfail --fail-fast
 
       - name: Check original claims, solution awards and rank data against the compiled library
         if: steps.scope.outputs.build == 'true'
@@ -366,57 +358,6 @@ jobs:
           (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
           git diff --exit-code -- '*.lean'
           test -z "$(git ls-files --others --exclude-standard -- '*.lean')"
-
-      # The 32-coordinate classification is a separate Lake target while being
-      # developed. Recheck its full import closure on changes to that work, with
-      # only unrelated dependencies from the library build above cached.
-      - name: Check finite T₀ benchmark scope
-        id: table-scope
-        if: steps.scope.outputs.build == 'true'
-        shell: python
-        env:
-          EVENT: ${{ github.event_name }}
-        run: |
-          import os
-          import sys
-          from pathlib import Path
-          sys.path.insert(0, "tools")
-          from lean_build_profile import table_changed
-          event = os.environ["EVENT"]
-          run = event in {"schedule", "workflow_dispatch"}
-          if event == "pull_request":
-              path = Path(os.environ["RUNNER_TEMP"]) / "changed-inputs"
-              run = not path.exists() or table_changed(Path("lean"), path.read_text().splitlines())
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              print("run=" + str(run).lower(), file=output)
-
-      - name: Cold build of the finite T₀ classification
-        id: table-build
-        if: steps.table-scope.outputs.run == 'true'
-        run: |
-          python3 tools/lean_build_profile.py --cold-table --threads "$(nproc)" \
-            --output work/finite-table-profile || {
-              tail -100 work/finite-table-profile/build.log
-              exit 1
-            }
-
-      - name: Finite T₀ build measurements
-        if: ${{ !cancelled() && steps.table-build.outcome != 'skipped' }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: finite-table-profile
-          path: |
-            work/finite-table-profile/build.log
-            work/finite-table-profile/result.json
-          if-no-files-found: warn
-
-      - name: Cold build measurements
-        if: ${{ !cancelled() && env.CLEAN == 'true' && steps.build.outcome != 'skipped' }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: lean-cold-build-profile
-          path: work/lean-build-profile/
-          if-no-files-found: warn
 
       # Only main publishes. A PR-scoped ~1 GiB copy cannot serve other PRs
       # and a handful of them can evict the shared build. Skip cleanup too
@@ -441,8 +382,8 @@ jobs:
 
       # The environment linters (docBlame, simpNF, ...), which `lake build` does not run.
       # On PRs and pushes to main also lint every added or modified non-Wip module under
-      # `lean/TopologyByExample/` (catching OpenProblems/Solutions, Forcing, Axioms, etc.
-      # immediately); on scheduled/manual clean runs we lint every OpenProblems/Solutions module as
+      # `lean/TopologyByExample/` (catching OpenProblems/Resolved, Forcing, Axioms, etc.
+      # immediately); on scheduled/manual clean runs we lint every OpenProblems/Resolved module as
       # well. Large diffs use the same bounded batches as clean runs.
       - name: lake lint
         if: steps.scope.outputs.build == 'true'

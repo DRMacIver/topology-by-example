@@ -1,13 +1,13 @@
 # Hilbert–Smith for p-adic actions
 
-The [catalogue proofs](../TopologyByExample/OpenProblems/Solutions/HilbertSmith/Results.lean)
+The [catalogue proofs](../TopologyByExample/OpenProblems/Resolved/ExternalHilbertSmith.lean)
 apply p-adic exclusion to the effective and free actions of TBE-OP-0028 and TBE-OP-0114.
 
 The input theorem excludes a continuous faithful action of the additive group of p-adic
 integers on a connected Hausdorff second-countable manifold without boundary. The group
-in the catalogue is presented by compatible residues. [Residues.lean](../TopologyByExample/OpenProblems/Solutions/HilbertSmith/Residues.lean)
+in the catalogue is presented by compatible residues. [The residue presentation](../TopologyByExample/OpenProblems/Resolved/EncyclopediaAndHandbook.lean)
 identifies these presentations by a homeomorphism preserving the group law.
-[Actions.lean](../TopologyByExample/OpenProblems/Solutions/HilbertSmith/Actions.lean)
+[The action transport](../TopologyByExample/OpenProblems/Resolved/ExternalHilbertSmith.lean)
 builds the charts from the given open neighbourhoods and transports the action.
 Freeness implies effectiveness because the connected manifold is nonempty.
 
@@ -25,7 +25,7 @@ Freeness implies effectiveness because the connected manifold is nonempty.
   [MIT license](HSFormal/Brouwer/LICENSE) for harfe's work.
 
 The 214 HSFormal and 56 Tau Ceti modules are the transitive source dependencies of
-[Exclusion.lean](../TopologyByExample/OpenProblems/Solutions/HilbertSmith/Exclusion.lean).
+[the exclusion assembly](../TopologyByExample/Theorems/Consolidated/ExternalHilbertSmith.lean).
 That file assembles the lower L-theory model, Newman's theorem and the pinch signature
 calculation directly in the universe of the catalogue. This avoids importing the separate
 reduction from locally compact groups to p-adic actions.

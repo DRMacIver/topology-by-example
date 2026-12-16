@@ -2075,15 +2075,14 @@ def mine_monograph_rows(
     ]
 
     cert_dir = content.root / "certificates"
-    if studies:
-        target_studies = list(studies)
-    else:
-        found_studies = {p.parent.name for p in cert_dir.glob("*/manifest.json")}
-        found_studies.update(
-            sid for sid, sl in content.slices.items()
-            if sl.sparse is not None and sl.sparse.manifest is not None
+    target_studies = (
+        list(studies)
+        if studies
+        else sorted(
+            {p.parent.name for p in cert_dir.glob("*/manifest.json")}
+            | {sid for sid, sl in content.slices.items() if sl.sparse is not None}
         )
-        target_studies = sorted(found_studies)
+    )
 
     used_lean_names: set[str] = set(existing.existing_short_names)
     used_lean_names.update(fn.rsplit(".", 1)[-1] for fn in existing.existing_full_names)
@@ -2099,19 +2098,25 @@ def mine_monograph_rows(
 
     try:
         for sid in target_studies:
-            sl = content.slices.get(sid)
-            if sl is not None and sl.sparse is not None and sl.sparse.manifest is not None:
-                data = sl.sparse.manifest
-            else:
-                manifest = cert_dir / sid / "manifest.json"
-                if not manifest.is_file():
-                    continue
+            manifest = cert_dir / sid / "manifest.json"
+            if manifest.is_file():
                 data = json.loads(manifest.read_text(encoding="utf-8"))
-            props: list[str] = list(data["properties"])
-            ambient: list[str] = list(data.get("ambient") or ())
-            cands: list[str] = list(data["candidate_patterns"])
-            raw_wits = data["witnesses"]
-            wits: list[str] = [w["pattern"] if isinstance(w, dict) else w for w in raw_wits]
+                props: list[str] = list(data["properties"])
+                ambient: list[str] = list(data.get("ambient") or ())
+                cands: list[str] = list(data["candidate_patterns"])
+                raw_wits = data["witnesses"]
+                wits: list[str] = [w["pattern"] if isinstance(w, dict) else w for w in raw_wits]
+            else:
+                from .sparse_studies import enumerate_candidates, load_witnesses_config
+
+                sl = content.slices.get(sid)
+                if sl is None or sl.sparse is None or not sl.sparse.witnesses_path.is_file():
+                    continue
+                props = list(sl.properties)
+                ambient = list(sl.ambient)
+                cands = list(enumerate_candidates(content, props, ambient=ambient))
+                config = load_witnesses_config(sl.sparse.witnesses_path, props)
+                wits = [w["pattern"] for w in config["witnesses"]]
             wit_set = set(wits)
             open_rows = [c for c in cands if c not in wit_set]
 
