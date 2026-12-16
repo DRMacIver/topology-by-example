@@ -199,7 +199,9 @@ def record(answers, theory, profiles, assumption='', *, check_exclusions=True):
     for q, answer in answers.items():
         if assumption and ('' in answer.examples or '' in answer.refutations):
             continue
-        hits = support[q[0]] & support[q[-1]]
+        hits = support[q[0]]
+        for lit in q[1:]:
+            hits &= support[lit]
         if hits:
             # Each row has already been checked for consistency with the whole theory.
             answer.examples[assumption] = keys[(hits & -hits).bit_length() - 1]
@@ -209,7 +211,7 @@ def record(answers, theory, profiles, assumption='', *, check_exclusions=True):
         answers[q].refutations[assumption] = rules
 
 
-def _signed_solutions(entries, directory):
+def _signed_solutions(entries, *directories):
     """Recover the polarity of older literature awards only from explicit signatures.
 
     Some awards predate signed records. Accept a unique exact reference to the
@@ -223,7 +225,7 @@ def _signed_solutions(entries, directory):
         return {}
     declarations = defaultdict(list)
     pattern = re.compile(r'\b(?:theorem|lemma|def)\s+(\w+)\s*:\s*(¬\s*)?([\w.]+)\s*:=')
-    for path in sorted(directory.rglob('*.lean')):
+    for path in sorted(path for root in directories for path in root.rglob('*.lean')):
         if 'LinkCheck' in path.parts:
             continue
         for name, neg, target in pattern.findall(path.read_text()):
@@ -241,8 +243,9 @@ def catalogue_evidence(content, variables, profiles, rules):
 
     rows, cells, _ = generated_targets(content, json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems'])
     entries = load_open_problems_catalogue().by_id
+    root = REPO_ROOT / 'lean/TopologyByExample/OpenProblems'
     legacy = _signed_solutions({k: entries[k] for k in rows.keys() | cells.keys()},
-                               REPO_ROOT / 'lean/TopologyByExample/OpenProblems/Solutions')
+                               root / 'Solutions', root / 'Resolved')
     possible, excluded = {}, {}
     for key in sorted(rows.keys() | cells.keys()):
         entry = entries[key]
@@ -449,7 +452,8 @@ def _measurable_examples(content):
     return examples
 
 
-def coverage(content, *, extra=(), progress=lambda _: None):
+def coverage(content, *, extra=(), queries=None, progress=lambda _: None):
+    """Audit specific nonempty signed conjunctions, defaulting to all singles and pairs."""
     from . import REPO_ROOT
     from .content import axiom_closure, consistency_covered
 
@@ -461,7 +465,7 @@ def coverage(content, *, extra=(), progress=lambda _: None):
     possible, excluded = catalogue_evidence(content, variables, profiles, rules)
     expressions = recipes(content)
     expressions[()].update(extra)
-    answers = {q: Answer() for q in assignments(content.properties)}
+    answers = {q: Answer() for q in (assignments(content.properties) if queries is None else queries)}
     with closing(_joint_theory(content, variables, rules, guards)) as theory:
         progress(f'{len(profiles)} spaces and existence results, {len(theory.rules)} clauses')
         profiles.update(constructions(content, theory, profiles, expressions.pop(())))

@@ -10,7 +10,7 @@ import pytest
 
 from topology_by_example.content import load_content
 from topology_by_example.pair_coverage import (
-    Answer, Theory, _consistency, _extra_facts, _measurable_examples, assignments, canonical_rules,
+    Answer, Theory, _consistency, _extra_facts, _measurable_examples, _signed_solutions, assignments, canonical_rules,
     constructions, link_open_questions, record, write_csv,
 )
 
@@ -74,6 +74,27 @@ def test_assumptions_and_consistency_are_kept_separate():
         assert answers[A, B].status == 'conditional exclusion'
         assert answers[B, NC].status == 'missing'
         assert answers[A,].status == 'both conditional'
+
+
+def test_triples_require_every_literal_on_the_same_space():
+    with closing(Theory(VARS, [])) as theory:
+        answers = {(A, NB, C): Answer()}
+        record(answers, theory, {'ac': {A, C}, 'ab': {A, NB}, 'bc': {NB, C}})
+        assert answers[A, NB, C].status == 'missing'
+        record(answers, theory, {'abc': {A, NB, C}})
+        assert answers[A, NB, C].examples == {'': 'abc'}
+
+
+def test_legacy_signs_include_consolidated_proofs_and_skip_ambiguity(tmp_path):
+    old, new = tmp_path / 'Resolved', tmp_path / 'Solutions'
+    old.mkdir()
+    award = SimpleNamespace(lean_declaration='Example.answer', side='resolved')
+    entries = {'id': SimpleNamespace(short_lean_name='Claim', awards=[award])}
+    (old / 'Batch.lean').write_text('public theorem answer : ¬ Problems.Claim := by')
+    assert _signed_solutions(entries, new, old) == {'id': 'disproved'}
+    new.mkdir()
+    (new / 'Elsewhere.lean').write_text('theorem answer : Claim := by')
+    assert _signed_solutions(entries, new, old) == {}
 
 
 def test_nested_recipe_uses_theory_and_checks_arity_and_existence():
