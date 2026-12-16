@@ -1,0 +1,25 @@
+---
+name: Convergence properties of uniform metric bridge bouquets
+kind: transfer
+operator: uniform-metric-bridge-bouquet
+conditions: [arg1.nonempty]
+clauses:
+  - [~arg1.discrete, result.frechet-urysohn]
+  - [~arg1.discrete, arg1.finite, ~result.first-countable]
+status: lean
+lean: TopologyByExample.MetricBridge.plainFrechet
+lean_proof: "⟨fun _ ↦ TopologyByExample.MetricBridge.plainFrechet X, fun _ hfc ↦ by_contra fun hinf ↦ letI : Infinite X := not_finite_iff_infinite.mp hinf; TopologyByExample.MetricBridge.plainNotFirst X hfc⟩"
+---
+## Statement
+
+For a nonempty discrete space $X$, the [uniform metric bridge bouquet](../operators/uniform-metric-bridge-bouquet.md)
+is Fréchet–Urysohn; if $X$ is also infinite, it fails to be first countable.
+
+## Proof
+
+The model is Fréchet–Urysohn (being metrizable, or a finite closed union of two
+metrizable spaces in the decorated case). When $X$ is discrete, the union of the
+closures on individual copies is closed because all identifications lie among the
+closed discrete ports, so the bouquet is Fréchet–Urysohn. At a shared port approached
+by nonports, a countable neighbourhood basis would allow picking one nonport from
+distinct copies for each basic neighbourhood, forming a closed set missing the port. $\blacksquare$
