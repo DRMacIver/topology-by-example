@@ -46,7 +46,7 @@ when newer pushes arrive. Superseded runs on the same PR still cancel.
 
 On a pull request the Lean job builds and lints only when the diff from the merge commit's first
 parent touches `lean/` (except `lean/Textbooks/` and Markdown), the build and lint scripts
-(`tools/prune_lean_cache.py`, `tools/lean_solution_lint.py`, `tools/lean_build_profile.py`) or
+(`tools/prune_lean_cache.py`, `tools/lean_solution_lint.py`) or
 `checks.yml`, or the catalogue, crosswalk and solution inputs or their fixed verifiers.
 After the build the job checks these inputs against the compiled declarations.
 When only the Counterexamples test's inputs change (`content/`,
@@ -145,9 +145,7 @@ with the same sources and pinned dependencies. All transitive imports under
 theory and upper bound. Lake checks that the other
 imports are already built before timing starts. The tool rejects a successful run
 if the rebuilt modules differ from the expected set. Setup and lint are excluded.
-Checks runs this measurement on pull requests changing the target or these
-dependencies, on manual runs and on the weekly clean run. The `finite-table-profile`
-artifact contains the log and timing report. The target remains outside the
+This is a local measurement: CI does not run it. The target remains outside the
 published library while under development.
 
 `--profile TopologyByExample.Theorems.Example` instead recompiles one already-built
@@ -155,8 +153,8 @@ module into the measurement directory using Lake's module setup and compiler
 options, with declaration/tactic profiling enabled. Its imports are prebuilt;
 this is a focused profile, not a cold whole-project build. The GitHub runner size
 is unchanged; local thread selection does not change CI resource allocation.
-Scheduled and manually requested cold CI runs use the same measurement tool and
-upload its log and JSON results as the `lean-cold-build-profile` artifact.
+Scheduled and manually requested clean CI runs are plain `lake build --wfail` runs
+without the restored build cache; they record no timing artifact.
 
 Batch compilation uses `-DElab.async=false` through Lake's `moreLeanArgs`:
 Lake runs independent modules in parallel, while each module elaborates its
@@ -202,7 +200,7 @@ that imports the space and proves the new results. This lets Lake reuse compiled
 statements and solutions that only depend on the definition.
 
 The library never imports a problem statement or a submitted solution. Initially
-put the entire proof in `OpenProblems/Solutions/`. When the library needs a
+put the entire proof in a new module under `OpenProblems/Resolved/`. When the library needs a
 result from it, move the reusable construction or theorem into `Spaces/` or
 `Theorems/` and state it there in mathematical terms. The solution imports
 that module and applies the result to the catalogue statement. Keep the

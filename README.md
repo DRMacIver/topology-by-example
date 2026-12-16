@@ -162,7 +162,7 @@ site](https://topologybyexample.com/problems/)):
   uv run tools/pick_problem.py --bias accessible --type zfc --format prompt
   ```
   Each resolved problem lives in its own file under `data/open-problems/solutions/<ID>.yaml` and
-  `lean/TopologyByExample/OpenProblems/Solutions/`, so concurrent PRs never conflict.
+  a new module under `lean/TopologyByExample/OpenProblems/Resolved/`, so concurrent PRs never conflict.
 
 ### 4. Formalised Textbook Foundations (`lean/Textbooks/`)
 
@@ -203,7 +203,7 @@ lean/
   TopologyByExample/       canonical Lean 4 library on pinned Mathlib: Spaces/, Theorems/,
                            Operators/, Axioms/, Slices/, Forcing/, Cardinals/, OpenProblems/,
                            Generated/, Crosswalk/, and Wip/ (see lean/README.md)
-  HilbertSmith/, Vaught/,  isolated imported Lean proof subpackages used by OpenProblems/Solutions/
+  HilbertSmith/, Vaught/,  isolated imported Lean proof subpackages used by OpenProblems/Resolved/
   OAI/                     (p-adic Hilbert–Smith, infinitary Vaught counterexample, fixed points)
   Textbooks/               isolated Tier-2 Lake package: Engelking/ and Halbeisen/
 notes/                     maintained roadmap (ROADMAP.md), monograph roadmap, open-problems

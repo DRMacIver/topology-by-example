@@ -95,7 +95,7 @@ note: >-                           # mandatory: why the bonus exists
 ## How to add an award
 
 1. Formalize a complete Lean 4 proof in a new file under
-   `lean/TopologyByExample/OpenProblems/Solutions/` (without modifying the target statement),
+   `lean/TopologyByExample/OpenProblems/Resolved/` (without modifying the target statement),
    with zero `sorry` and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
    For consistency or independence results, build on the CTM forcing library under
    `lean/TopologyByExample/Forcing/` (its `ConsistentWithZFC` and `IndependentOfZFC` bundles in
@@ -103,7 +103,7 @@ note: >-                           # mandatory: why the bonus exists
    - Use **your own name** in `Copyright` and `Authors:`, and an honest AI disclosure in the
      module docstring naming the AI system and the human who directed it (see `AGENTS.md`).
    - Do **not** edit `lean/TopologyByExample.lean` or `lean/TopologyByExample/OpenProblems/Solutions.lean`:
-     `lean/lakefile.toml` discovers and builds all modules under `OpenProblems/Solutions/` automatically.
+     `lean/lakefile.toml` discovers and builds all modules under `OpenProblems/` automatically.
 2. Verify locally:
    ```sh
    cd lean

@@ -96,8 +96,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   (174 ZFC witnesses, 677 gap witnesses under $\aleph_\omega \le \mathfrak{c}$, and 677 strict
   ZFC-independence pairs).
 - **`OpenProblems/` (669 files, ~183k lines):** Formalised Lean 4 statements for 4,830 open
-  problems in pure topology across 10 domains, plus `OpenProblems/Solutions/` holding 208+
-  kernel-verified resolutions (discovered automatically via `lakefile.toml` globs).
+  problems in pure topology across 10 domains, plus `OpenProblems/Resolved/` holding the
+  kernel-verified resolutions (reusable results live in `Theorems/Consolidated/`) (discovered automatically via `lakefile.toml` globs).
 - **Catalogue verification** uses [fixed readers of the compiled library](../docs/verification.md).
 - **`lean/Textbooks/` (separate Lake package, `docs/textbook-imports.md`):** Consolidated
   zero-`sorry` formalisations of Engelking's *General Topology* (Chapters 1–8, 87 files, 8,636
