@@ -38,6 +38,14 @@
       "recipe": "uniform-ultrafilter-doubled-cantor"
     },
     {
+      "pattern": "1111000000010000001",
+      "recipe": "fan-test-bouquet(sum(single-ultrafilter, alexandroff-duplicate-cantor))"
+    },
+    {
+      "pattern": "1111100000010000001",
+      "recipe": "fan-test-bouquet(single-ultrafilter)"
+    },
+    {
       "pattern": "0000000000000100001",
       "recipe": "ultrafilter-doubled-rudin-rationals"
     },

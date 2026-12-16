@@ -641,18 +641,20 @@ private theorem countablyTightSpace_bridge : CountablyTightSpace BiconnectedBrid
         (hCcl n ⟨hy, rfl⟩)
   exact ⟨C', hC'sub, hC'c, closure_minimal hAcl isClosed_closure hx⟩
 
-private theorem tightPreimage [TopologicalSpace B] (A : Set (BiconnectedBridgeTree B))
+/-- The countable closure of a set has closed inverse image under every continuous
+map from a space of countable tightness. -/
+theorem tightPreimage {T : Type*} [TopologicalSpace T] (A : Set T)
     {Y : Type*} [TopologicalSpace Y] [CountablyTightSpace Y]
-    (f : Y → BiconnectedBridgeTree B) (hf : Continuous f) :
+    (f : Y → T) (hf : Continuous f) :
     IsClosed (f ⁻¹' {y | ∃ C ⊆ A, C.Countable ∧ y ∈ closure C}) := by
-  let A' : Set (BiconnectedBridgeTree B) := {y | ∃ C ⊆ A, C.Countable ∧ y ∈ closure C}
+  let A' : Set T := {y | ∃ C ⊆ A, C.Countable ∧ y ∈ closure C}
   rw [← closure_subset_iff_isClosed]
   intro y hy
   obtain ⟨D, hD, hDc, hyD⟩ := CountablyTightSpace.out (f ⁻¹' A') y hy
   have hD' : ∀ d : D, ∃ C ⊆ A, C.Countable ∧ f d.val ∈ closure C := fun d ↦ hD d.property
   choose C hCA hCc hCmem using hD'
   have : Countable D := hDc.to_subtype
-  let U : Set (BiconnectedBridgeTree B) := ⋃ d : D, C d
+  let U : Set T := ⋃ d : D, C d
   have hUA : U ⊆ A := iUnion_subset hCA
   have hUc : U.Countable := countable_iUnion hCc
   have hDU : D ⊆ f ⁻¹' closure U := fun d hd ↦
