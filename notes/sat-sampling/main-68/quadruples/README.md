@@ -7,6 +7,10 @@ The total is 62,065 out of 10,276,395 allowed quadruples. A gap means
 that no single unconditional profile in this search establishes all
 the requested signs. Several gaps can have the same explanation.
 
+[Follow-up with four ZFC examples](resolutions/README.md) records the
+solutions of the three triples and the most frequent quadruple. The
+counts below describe the search before those examples were added.
+
 ## Comparing the searches
 
 | Search | Allowed rows | Complete witnesses | Pair gaps | Triple gaps | Minimal quadruple gaps |
