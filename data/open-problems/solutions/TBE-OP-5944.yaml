@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus 5.5
 lean_declaration: TopologyByExample.OpenProblems.Solutions.BernsteinNiemytzkiCorkscrewCompactOpen.op5944
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/842
 notes: 'No: composition fails at the identity for the Bernstein-Niemytzki corkscrew. The result is proved for any Hausdorff space
   X with a closed embedding e of the Niemytzki plane whose image of the open upper half-plane is open;
   here e is the level-0 chart, since the gluing happens on the x-axis. A plane homeomorphism fixing
