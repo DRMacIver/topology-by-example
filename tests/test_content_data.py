@@ -163,3 +163,52 @@ def test_references_render(content):
     for refs in rendered.values():
         for r in refs:
             assert r.title, f"{r.source} has no bibliography entry"
+
+
+def test_pibase_theory(content, refs):
+    from topology_by_example.pibase_theory import Replay, check_support, deduce, replays
+
+    rules = replays(content, refs.pibase)
+    by_id = {r.uid: r for r in rules}
+    assert by_id.keys() == refs.pibase.theorems.keys()
+    assert not [rule.uid for rule in rules if not rule.support]
+    assert content.properties["empty-space-property"].lean == "IsEmpty X"
+    assert content.conditions["nonempty"].lean == "Nonempty X"
+    for rule in rules:
+        assert check_support(content, rule), rule.uid
+        facts, conflicts = deduce([rule], dict(rule.hypotheses))
+        prop, sign = rule.conclusion
+        assert not conflicts and facts[prop].value == sign, rule.uid
+        assert facts[prop].theorem == rule.uid
+    facts, conflicts = deduce(
+        [by_id["T000685"]], {"topological-manifold": True, "compact": True, "subsingleton": False}
+    )
+    assert not conflicts and not facts["contractible"].value
+    assert facts["contractible"].theorem == "T000685"
+    facts, conflicts = deduce([by_id["T000771"]], {"ultrametrizable": True})
+    assert not conflicts and facts["ultraparacompact"].theorem == "T000771"
+    facts, conflicts = deduce(rules, {"ultraparacompact": True, "metrizable": True})
+    assert not conflicts and facts["ultrametrizable"].value
+    # A consequence of the chart and path rules, without a separate canonical theorem.
+    facts, conflicts = deduce([by_id["T000082"]], {"locally-euclidean-half-space": True})
+    assert not conflicts
+    assert facts["locally-embedded-arc-connected"].theorem == "T000082"
+    facts, conflicts = deduce(rules, {"locally-euclidean-half-space": True, "homogeneous": True})
+    assert not conflicts and facts["locally-n-euclidean"].value
+    assert by_id["T000134"].conclusion == ("second-category", True)
+    assert by_id["T000315"].conclusion == ("second-category", False)
+    assert by_id["T000630"].hypotheses == (("t1", True), ("empty-space-property", False))
+    facts, conflicts = deduce(rules, {"locally-countable": True})
+    assert not conflicts
+    assert facts["countable-tightness"].value
+    assert facts["countable-tightness"].theorem == "T000186"
+    facts, conflicts = deduce([by_id["T000630"]], {"t1": True})
+    assert not conflicts and "has-closed-point" not in facts
+    facts, conflicts = deduce([by_id["T000630"]], {"t1": True, "has-closed-point": False})
+    assert not conflicts and facts["empty-space-property"].value
+    # A new, unsupported source claim must never become a usable rule.
+    unproved = Replay("synthetic", (("compact", True),), ("finite", True), ())
+    with pytest.raises(ValueError, match="no proof"):
+        unproved.clause("X")
+    facts, conflicts = deduce([unproved], {"compact": True})
+    assert not conflicts and "finite" not in facts

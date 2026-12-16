@@ -57,6 +57,11 @@ violated clause or ordered list of operands. Lean checks the property at each
 coordinate and the types of the correctness, completeness and count theorems.
 This includes the assumptions and exceptional rows of conditional results.
 
+For [π-Base implications](agents/tools.md#replaying-π-base-theorems), SAT
+selects supporting catalogue rules. A separate Python check verifies that
+those rules suffice for each implication in its original direction. The
+source statements serve only as queries.
+
 For [sparse studies](agents/sparse-studies.md), SAT projects the catalogue
 theory onto the study properties. Python independently evaluates every selected
 construction using the proved inputs. Each claimed bit must follow, including

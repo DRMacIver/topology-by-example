@@ -317,9 +317,9 @@ theorem t1 [Symmetrizable X] : T1Space X := by
   obtain ⟨n, hn⟩ := not_forall.mp (mt (hd x y) hx)
   exact ⟨n, subset_compl_singleton_iff.mpr hn⟩
 
-/-- Small metric balls give a development. -/
-theorem metric [MetrizableSpace X] : Developable X := by
-  let := metrizableSpaceMetric X
+/-- Small pseudometric balls give a development. -/
+theorem pseudometric [PseudoMetrizableSpace X] : Developable X := by
+  let := pseudoMetrizableSpacePseudoMetric X
   refine ⟨fun n x ↦ Metric.ball x (1 / (n + 1 : ℝ)), fun n x ↦
     ⟨Metric.isOpen_ball, Metric.mem_ball_self (by positivity)⟩, ?_⟩
   intro x U hu
@@ -329,6 +329,9 @@ theorem metric [MetrizableSpace X] : Developable X := by
   rw [Metric.mem_ball, dist_comm] at hy
   rw [Metric.mem_ball] at hz ⊢
   exact (dist_triangle _ y _).trans_lt (by linarith)
+
+/-- Every metrizable space is developable. -/
+theorem metric [MetrizableSpace X] : Developable X := pseudometric
 
 private theorem indexed {ι : Type*} [Countable ι] [Nonempty ι] (V : ι → X → Set X)
     (ho : ∀ i x, IsOpen (V i x) ∧ x ∈ V i x)

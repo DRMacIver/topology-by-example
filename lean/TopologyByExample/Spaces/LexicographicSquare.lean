@@ -128,7 +128,8 @@ instance instFirstCountableTopology : FirstCountableTopology LexicographicSquare
 
 /-- The lexicographic square is the order topology of a complete linear order. -/
 theorem exists_completeLinearOrder_orderTopology :
-    ∃ o : CompleteLinearOrder LexicographicSquare, letI := o; OrderTopology LexicographicSquare :=
+    ∃ o : CompleteLinearOrder LexicographicSquare,
+      @OrderTopology LexicographicSquare _ o.toLinearOrder.toPartialOrder.toPreorder :=
   ⟨ProdLex.instCompleteLinearOrder, instOrderTopology⟩
 
 /-- The lexicographic square does not satisfy the countable chain condition: the vertical open

@@ -64,7 +64,8 @@ private theorem subset_left_or_right_of_separatedPair {s a b : Set X} (hs : IsPr
     (fun h _ hx ↦ (hcov hx).resolve_right (fun hs' ↦ hb hs' (h hx)))
     (fun h _ hx ↦ (hcov hx).resolve_left (fun hs' ↦ ha hs' (h hx)))
 
-private theorem isPreconnected_insert_of_separatedPair [PreconnectedSpace X] {p : X} {a b : Set X}
+/-- Adjoining the deleted point to either side of a separation gives a preconnected set. -/
+theorem isPreconnected_insert_of_separatedPair [PreconnectedSpace X] {p : X} {a b : Set X}
     (hc : a ∪ b = {p}ᶜ) (hd : SeparatedPair a b) : IsPreconnected (insert p b) := by
   by_contra hn
   obtain ⟨c, d, hcn, hdn, hcd, hsep⟩ := exists_separatedPair hn

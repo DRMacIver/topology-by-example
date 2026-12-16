@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10823
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: 2026-12-15
+points: 10
+resolution: proved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch51.tbe_op_10823
+notes: >-
+  CWStar ℕ × CWStar (Fin 1) is a Baire CW-complex (via Whitehead product theorem and dense open locally compact 2-cells) that is not Fréchet-Urysohn at (center, center).
