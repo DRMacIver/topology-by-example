@@ -4284,8 +4284,11 @@ private theorem factPRD4GWY3SMGU : ¬(LocallyConnectedSpace TopologyByExample.Ra
   propLogic4UB2S7LKD7V7 _ _ _ factIYNXFYDIMY42 factU452SS4OO6JP (fun _ _ ↦ «conditional_rule.locally-connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.RationalExtensionPlane)))
 private theorem factHJEACIVBQQK6 : ¬(LocallyConnectedSpace (spLPI3MRZYZTE3)) :=
   propLogicEORSNBC7IGRK _ _ _ factPRD4GWY3SMGU («conditional_rule.sum-locally-connected» (X := (ℚ)) (Y := (TopologyByExample.RationalExtensionPlane)))
+private theorem factGOAY7WI7XMKP : TopologyByExample.LocallyCountableSpace TopologyByExample.RationalExtensionPlane := TopologyByExample.RationalExtensionPlane.locallyCountable
+private theorem factIEZLGBRAT3LF : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.RationalExtensionPlane :=
+  propLogicVXPYTCAQVOBL _ _ _ factGOAY7WI7XMKP factNEP62OUR5LDV (fun _ _ ↦ «conditional_rule.locally-countable-t1-implies-totally-path-disconnected» (X := (TopologyByExample.RationalExtensionPlane)))
 private theorem factY4GTHMXQYKZ4 : ¬(LocallyPathConnectedSpace TopologyByExample.RationalExtensionPlane) :=
-  propLogicBTI3WTX5LYSO _ _ factPRD4GWY3SMGU (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.RationalExtensionPlane)))
+  propLogic7P4VMALEVM6E _ _ _ factIEZLGBRAT3LF factU452SS4OO6JP (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (TopologyByExample.RationalExtensionPlane)))
 private theorem fact2WSF7B26NHGJ : ¬(LocallyPathConnectedSpace (spLPI3MRZYZTE3)) :=
   propLogicEORSNBC7IGRK _ _ _ factY4GTHMXQYKZ4 («conditional_rule.sum-locally-path-connected» (X := (ℚ)) (Y := (TopologyByExample.RationalExtensionPlane)))
 private theorem factZXCQKUQBGCBH : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RationalExtensionPlane) :=
@@ -4297,11 +4300,9 @@ private theorem factKAO5LOOPRN55 : ¬(TopologyByExample.BiconnectedSpace (spLPI3
 private theorem factNH6X5LAZLS4A : ¬(TopologyByExample.HasDispersionPoint (spLPI3MRZYZTE3)) :=
   propLogicBTI3WTX5LYSO _ _ factKAO5LOOPRN55 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (spLPI3MRZYZTE3)))
 private theorem factIH6JTZAVUKVE : ¬(TopologyByExample.StronglyConnectedSpace (spLPI3MRZYZTE3)) :=
-  have _h3754 : Nonempty ℚ := conditionAP6WOTVCTF3J
-  have _h3755 : Nonempty TopologyByExample.RationalExtensionPlane := conditionBB7SDQLBL2N7
+  have _h3756 : Nonempty ℚ := conditionAP6WOTVCTF3J
+  have _h3757 : Nonempty TopologyByExample.RationalExtensionPlane := conditionBB7SDQLBL2N7
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := (ℚ)) (Y := (TopologyByExample.RationalExtensionPlane)))
-private theorem factIEZLGBRAT3LF : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.RationalExtensionPlane :=
-  propLogic2ONNXVYZFURY _ _ factIYNXFYDIMY42 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.RationalExtensionPlane)))
 private theorem factXO2DMFKE2ASP : TopologyByExample.TotallyPathDisconnectedSpace (spLPI3MRZYZTE3) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared01.factLABVRFW3XL5J factIEZLGBRAT3LF («conditional_rule.sum-totally-path-disconnected» (X := (ℚ)) (Y := (TopologyByExample.RationalExtensionPlane)))
 private theorem factOSIPHQ2L74GJ : TotallyDisconnectedSpace (spLPI3MRZYZTE3) :=

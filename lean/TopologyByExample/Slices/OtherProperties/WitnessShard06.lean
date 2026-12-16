@@ -5517,7 +5517,7 @@ private theorem factK56LCVIPWMQD : TopologyByExample.LocallyFiniteSpace (WithDis
 private theorem factUDWPFAIRGVAG : TopologyByExample.LocallyCountableSpace (WithDiscreteTopology ℝ) :=
   propLogicOVQ5B3QYRHE2 _ _ factK56LCVIPWMQD (fun _ ↦ «conditional_rule.locally-finite-implies-locally-countable» (X := (WithDiscreteTopology ℝ)))
 private theorem factPOORGE5NNMDT : TopologyByExample.TotallyPathDisconnectedSpace (WithDiscreteTopology ℝ) :=
-  propLogicIRMZMUXRMMDI _ _ _ Shared00.factYZ7D7U77WUOJ factUDWPFAIRGVAG (fun _ _ ↦ «conditional_rule.t2-locally-countable-implies-totally-path-disconnected» (X := (WithDiscreteTopology ℝ)))
+  propLogicVXPYTCAQVOBL _ _ _ factUDWPFAIRGVAG Shared00.factKREAG4TBOH5B (fun _ _ ↦ «conditional_rule.locally-countable-t1-implies-totally-path-disconnected» (X := (WithDiscreteTopology ℝ)))
 private theorem factNTCV4ZRVIJ23 : TopologyByExample.TotallyPathDisconnectedSpace (ℕ → WithDiscreteTopology ℝ) :=
   propLogic4PMWLDHUWOJX _ _ factPOORGE5NNMDT («conditional_rule.countable-power-totally-path-disconnected» (X := (WithDiscreteTopology ℝ)))
 private theorem fact7OTB62WX2YCC : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (ℕ → WithDiscreteTopology ℝ))) :=
