@@ -30,7 +30,7 @@ namespace TopologyByExample
 variable {X : Type*} [TopologicalSpace X]
 
 /-- A minimal open set meeting an irreducible closed set picks out its generic points. -/
-theorem ArtinianSpace.quasiSober [ArtinianSpace X] : QuasiSober X := by
+theorem ArtinianSpace.quasiSober_pairs [ArtinianSpace X] : QuasiSober X := by
   refine ⟨fun {F} hf hc ↦ ?_⟩
   let S := {U : Opens X | (F ∩ (U : Set X)).Nonempty}
   have hne : S.Nonempty := by

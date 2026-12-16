@@ -1122,8 +1122,6 @@ end _Consolidated_002
 -- Source: LargeSequentialProfiles.lean
 section _Consolidated_003
 
-public section
-
 open Set Topology TopologicalSpace Cardinal
 open scoped TopologyByExample
 
@@ -1138,7 +1136,7 @@ private theorem small {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space 
   exact OpenProblemTheorems.gryzlov_compact_firstCountable_t1_card_le_continuum
 
 /-- Opposing implications for TBE-OP-4844, triple 7 in the compact monograph. -/
-theorem split :
+public theorem split :
     (Diamond → ChFrontier43NotCardLeCAndSeqCompactAndHsep) ∧
     (SetTheory.MartinsAxiomKappa (aleph 1) → ¬ ChFrontier43NotCardLeCAndSeqCompactAndHsep) := by
   constructor
@@ -1487,8 +1485,6 @@ end _Consolidated_004
 -- Source: SmallTightProfiles.lean
 section _Consolidated_005
 
-public section
-
 open Set Topology TopologicalSpace
 open scoped TopologyByExample
 
@@ -1497,7 +1493,7 @@ namespace TopologyByExample.OpenProblems.Solutions.SmallTightProfiles
 open CompactHausdorff
 
 /-- The topological input from the small T-algebra models. -/
-@[expose] def Seed : Prop :=
+@[expose] public def Seed : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X), CompactSpace X ∧ T2Space X ∧
     CardinalityAtMostContinuum X ∧ CountablyTightSpace X ∧ ¬ SeqCompactSpace X ∧
     ZeroDimensionalSpace X ∧ SeparableSpace X
@@ -1506,7 +1502,7 @@ open Cardinal FrontierMined
 
 /-- The input from a binary T-algebra of height ω₁. The branch coding, not
 the size of the Boolean algebra, is what bounds the cardinality. -/
-@[expose] def BranchModel (hs : Bool) : Prop :=
+@[expose] public def BranchModel (hs : Bool) : Prop :=
   2 ^ (ℵ₁ : Cardinal.{0}) = 𝔠 ∧
   ∃ (X : Type) (_ : TopologicalSpace X), CompactSpace X ∧ T2Space X ∧ Infinite X ∧
     Nonempty (X ↪ (OmegaOne → Bool)) ∧ ZeroDimensionalSpace X ∧ SeparableSpace X ∧
@@ -1514,7 +1510,7 @@ the size of the Boolean algebra, is what bounds the cardinality. -/
     (hs = true → HereditarilySeparableSpace X)
 
 /-- Cardinal reduction and the positive sides for TBE-OP-4522 and TBE-OP-4836. -/
-theorem branch_reduction {hs : Bool} (h : BranchModel hs) :
+public theorem branch_reduction {hs : Bool} (h : BranchModel hs) :
     Seed ∧ ChFrontier02CardLeCAndCountTightAndNotSeqCompact ∧
       (hs = true → ChFrontier35CardLeCAndNotSeqCompactAndHsep) := by
   obtain ⟨hp, X, t, hc, ht, hi, ⟨e⟩, hz, hs, hct, hn, hh⟩ := h
@@ -1527,7 +1523,7 @@ theorem branch_reduction {hs : Bool} (h : BranchModel hs) :
     fun he ↦ ⟨X, t, hc, ht, hcard, hns, hh he⟩⟩
 
 /-- The opposite side for both questions, in particular under CH. -/
-theorem exclude (h : 2 ^ (ℵ₁ : Cardinal.{0}) ≠ 𝔠) :
+public theorem exclude (h : 2 ^ (ℵ₁ : Cardinal.{0}) ≠ 𝔠) :
     ¬ ChFrontier02CardLeCAndCountTightAndNotSeqCompact ∧
       ¬ ChFrontier35CardLeCAndNotSeqCompactAndHsep := by
   constructor

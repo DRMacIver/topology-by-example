@@ -301,7 +301,7 @@ theorem collectionwiseNormal [ProximalSpace X] : CollectionwiseNormalSpace X := 
       exact hij (hs _ hl i j (hit i hi) (hit j hj))
 
 /-- Apply collectionwise normality to the product with the unit interval. -/
-theorem countablyParacompact [h : ProximalSpace X] : CountablyParacompactSpace X := by
+theorem countablyParacompact_covers [h : ProximalSpace X] : CountablyParacompactSpace X := by
   have := h.prod (of_pseudometrizable (X := unitInterval))
   have := collectionwiseNormal (X := X × unitInterval)
   exact countablyParacompactSpace_of_normalSpace_prod_unitInterval

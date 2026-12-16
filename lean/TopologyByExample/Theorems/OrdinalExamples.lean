@@ -117,7 +117,7 @@ theorem compactOpenBasis [h : OrdinalTopologySpace X] : PrespectralSpace X := by
       by rwa [minimum_singleton hp, singleton_subset_iff]⟩
 
 /-- Predecessors index a decreasing well-ordered neighbourhood basis. -/
-theorem wellBased [h : OrdinalTopologySpace X] : RadialMore.WellBased X := by
+theorem wellBased_of_ordinal [h : OrdinalTopologySpace X] : RadialMore.WellBased X := by
   obtain ⟨o, hw, ht⟩ := h.out
   let : SuccOrder X := SuccOrder.ofLinearWellFoundedLT X
   refine ⟨fun x ↦ ?_⟩
@@ -539,7 +539,7 @@ private theorem cover_all (ho : IsOpen U) (hG : ∀ n, IsOpen (G n)) (he : Uᶜ 
 end Cozero
 
 /-- The exterior of a cozero set admits a relatively dense cozero subset. -/
-theorem cozeroComplemented [h : OrdinalTopologySpace X] : CozeroComplementedSpace X := by
+theorem cozeroComplemented_of_ordinal [h : OrdinalTopologySpace X] : CozeroComplementedSpace X := by
   obtain ⟨o, hw, ht⟩ := h.out
   constructor
   intro U hu

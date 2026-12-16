@@ -40,7 +40,7 @@ private structure Nbhd (x : X) where
   property : IsOpen val ∧ x ∈ val
 
 /-- A well-ordering of the neighbourhoods yields a well-ordered decreasing basis. -/
-theorem wellBased : RadialMore.WellBased X := by
+theorem wellBased_chain : RadialMore.WellBased X := by
   classical
   constructor
   intro x

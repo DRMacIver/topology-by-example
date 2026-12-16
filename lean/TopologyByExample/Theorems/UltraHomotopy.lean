@@ -36,7 +36,7 @@ namespace TopologyByExample
 variable {X : Type*} [TopologicalSpace X]
 
 /-- The blocks of a partition topology give disjoint refinements. -/
-theorem PartitionTopologySpace.ultraparacompact [h : PartitionTopologySpace X] :
+theorem PartitionTopologySpace.ultraparacompact_homotopy [h : PartitionTopologySpace X] :
     UltraparacompactSpace X := by
   have hop (x : X) : IsOpen (closure {x}) :=
     isClosed_compl_iff.mp (h.closed _ isClosed_closure.isOpen_compl)

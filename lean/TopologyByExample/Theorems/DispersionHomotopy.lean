@@ -38,7 +38,8 @@ namespace TopologyByExample
 open Cardinal
 
 /-- A dispersion point is a cut point as soon as there are two other points. -/
-theorem HasDispersionPoint.hasCutPoint {X : Type*} [TopologicalSpace X] [HasDispersionPoint X]
+theorem HasDispersionPoint.hasCutPoint_homotopy {X : Type*} [TopologicalSpace X]
+    [HasDispersionPoint X]
     (h : 3 ≤ #X) : HasCutPoint X := by
   obtain ⟨p, hp⟩ := HasDispersionPoint.exists_point (X := X)
   refine ⟨⟨p, fun hc ↦ ?_⟩⟩

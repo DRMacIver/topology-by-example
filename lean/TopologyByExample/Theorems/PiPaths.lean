@@ -49,7 +49,7 @@ private theorem erase (p : Path x y) (hxy : x ≠ y)
 
 /-- Unique limits suffice to erase loops in paths. -/
 theorem arc_of_us [PathPreconnectedSpace X] [UniqueSequentialLimitsSpace X] :
-    ArcConnectedSpace X := by
+    InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨p⟩ := PathPreconnectedSpace.joined x y
   exact erase p hxy (SatH.isClosed_coincidence_of_uniqueSequentialLimits p.continuous)
@@ -64,7 +64,7 @@ private theorem erase_weak [WeakHausdorffSpace X] (p : Path x y) (hxy : x ≠ y)
 
 /-- In a weak Hausdorff space an injective path embeds its domain. -/
 theorem embedded_of_weak [PathPreconnectedSpace X] [WeakHausdorffSpace X] :
-    EmbeddedArcs.Connected X := by
+    ArcConnectedSpace X := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨p⟩ := PathPreconnectedSpace.joined x y
   obtain ⟨r, hr⟩ := erase_weak p hxy
@@ -81,7 +81,7 @@ theorem no_paths_rothberger (h : CoverGames.Wins .point .one .sequence X)
 
 /-- Take path components inside Hausdorff neighbourhoods. -/
 theorem local_embedded [LocallyPathConnectedSpace X] [LocallyHausdorffSpace X] :
-    EmbeddedArcs.Local X := by
+    LocallyArcConnectedSpace X := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   obtain ⟨s, hs, ht⟩ := LocallyHausdorffSpace.out x
   obtain ⟨W, hw, hwo, hxw⟩ := mem_nhds_iff.mp hs
@@ -90,7 +90,7 @@ theorem local_embedded [LocallyPathConnectedSpace X] [LocallyHausdorffSpace X] :
   have : PathConnectedSpace V := isPathConnected_iff_pathConnectedSpace.mp hV
   have hvs : V ⊆ s := pathComponentIn_subset.trans (inter_subset_right.trans hw)
   have : T2Space V := (IsEmbedding.inclusion hvs).t2Space
-  have : ArcConnectedSpace V := arcConnectedSpace_of_t2_pathPreconnected
+  have : InjectivelyPathConnectedSpace V := injectivelyPathConnectedSpace_of_t2_pathPreconnected
   exact ⟨V, (hU.inter hwo).pathComponentIn x, mem_pathComponentIn_self ⟨hx, hxw⟩,
     pathComponentIn_subset.trans inter_subset_left, EmbeddedArcs.of_arc⟩
 

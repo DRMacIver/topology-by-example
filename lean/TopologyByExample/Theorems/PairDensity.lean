@@ -213,7 +213,7 @@ theorem HasCofiniteTopology.strategicallyRothberger [HasCofiniteTopology X] :
   exact (CoverGames.wins_iff e).mpr CoverGames.cofinite_space
 
 /-- Selecting an open set containing a focal point suffices on every turn. -/
-theorem HasFocalPoint.markovRothberger [h : HasFocalPoint X] :
+theorem HasFocalPoint.markovRothberger_pair [h : HasFocalPoint X] :
     CoverGames.Wins .point .one .current X := by
   obtain ⟨p, hp⟩ := h.out
   apply CoverGames.markov_of_sequence (fun _ ↦ p)

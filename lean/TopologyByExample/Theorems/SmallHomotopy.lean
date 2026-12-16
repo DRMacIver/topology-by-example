@@ -31,7 +31,7 @@ namespace TopologyByExample
 variable {X : Type*} [TopologicalSpace X]
 
 /-- Symmetry of membership in stars makes specialisation symmetric. -/
-theorem Develop.r0 [h : Develop.Developable X] : R0Space X := by
+theorem Develop.r0_homotopy [h : Develop.Developable X] : R0Space X := by
   obtain ⟨V, ho, hd⟩ := h.out
   refine ⟨⟨fun x y h ↦ specializes_iff_forall_open.mpr ?_⟩⟩
   intro U hU hx

@@ -69,7 +69,7 @@ namespace AlmostDiscreteSpace
 variable [AlmostDiscreteSpace X]
 
 /-- Take one member around the nonisolated point and individual singletons elsewhere. -/
-theorem ultraparacompact : UltraparacompactSpace X := by
+theorem ultraparacompact_pairs : UltraparacompactSpace X := by
   obtain ⟨p, -, hi⟩ := exists_not_isOpen_singleton (X := X)
   constructor
   intro U ho hc
@@ -116,7 +116,7 @@ theorem countableDispersion : HasCountableDispersionSet X := by
   exact ⟨{p}, countable_singleton _, totallyDisconnectedSpace_subtype_iff.mp inferInstance⟩
 
 /-- At the nonisolated point use the given open set, elsewhere a singleton. -/
-theorem monotonicallyNormal [T1Space X] : MonotonicallyNormalSpace X := by
+theorem monotonicallyNormal_pairs [T1Space X] : MonotonicallyNormalSpace X := by
   classical
   obtain ⟨p, -, hi⟩ := exists_not_isOpen_singleton (X := X)
   refine { operator := ⟨fun x U ↦ if x = p then U else {x}, ?_, ?_⟩ }

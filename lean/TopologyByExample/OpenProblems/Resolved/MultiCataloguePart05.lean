@@ -2942,7 +2942,7 @@ open FrontierMined
 theorem op10488 : Curated100Frontier10488 :=
   (by
     have := OmegaOneSuccScottSpace.hereditarilyConnected
-    have := HereditarilyConnectedSpace.wellBased (X := OmegaOneSuccScottSpace)
+    have := HereditarilyConnectedSpace.wellBased_chain (X := OmegaOneSuccScottSpace)
     exact ⟨OmegaOneSuccScottSpace, inferInstance, inferInstance, RadialMore.radial,
       fun _ ↦ omegaOneSuccScottSpace_not_countablyTightSpace
         CompactHausdorff.sequential_countablyTight⟩)
@@ -2951,7 +2951,7 @@ theorem op10488 : Curated100Frontier10488 :=
 theorem op11105 : ¬Curated100Frontier11105 := by
   rintro ⟨X, _, _, _, hn⟩
   have := hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace (X := X)
-  have := HereditarilyConnectedSpace.wellBased (X := X)
+  have := HereditarilyConnectedSpace.wellBased_chain (X := X)
   exact hn RadialMore.radial
 
 end TopologyByExample.OpenProblems.Solutions.RadialChains

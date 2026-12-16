@@ -101,7 +101,10 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
                 for seg in m.group(1).split("."):
                     stack.append(("ns", seg))
                 continue
-            m = re.match(r"^section(?:\s+([A-Za-z0-9_.]+))?\s*$", s)
+            m = re.match(
+                r"^(?:(?:@\[[^\]]*\]\s+)*(?:public\s+|noncomputable\s+)*)section(?:\s+([A-Za-z0-9_.]+))?\s*$",
+                s,
+            )
             if m:
                 stack.append(("sec", m.group(1)))
                 continue
