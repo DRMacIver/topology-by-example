@@ -681,6 +681,7 @@ public import TopologyByExample.Spaces.CollapsedSpine
 public import TopologyByExample.Spaces.ColumnLimitGrid
 public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CombCylinderFixedPoint
+public import TopologyByExample.Spaces.CombFort
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactBooleanHomeoSpace
 public import TopologyByExample.Spaces.CompactCantorBiconnected
@@ -879,6 +880,7 @@ public import TopologyByExample.Spaces.FedorchukSpine
 public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.FibreLine
 public import TopologyByExample.Spaces.FilippovDisk
+public import TopologyByExample.Spaces.FiniteBernsteinPower
 public import TopologyByExample.Spaces.FiniteBooleanPower
 public import TopologyByExample.Spaces.FiniteNonabelian
 public import TopologyByExample.Spaces.FiniteOrbitExamples
@@ -1963,6 +1965,7 @@ public import TopologyByExample.Theorems.CountableMapsPairs
 public import TopologyByExample.Theorems.CountableMetrizableTotallyDisconnected
 public import TopologyByExample.Theorems.CountableOpenOrbits
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
+public import TopologyByExample.Theorems.CountableProduct
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
 public import TopologyByExample.Theorems.CountableScottSobriety
 public import TopologyByExample.Theorems.CountableSharpAction
