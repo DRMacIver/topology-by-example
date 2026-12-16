@@ -136,7 +136,7 @@ row,witness,exclusion
 134,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 135,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 136,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-137,,
+137,"sum(large-rigid-tree-2-to-2-to-c, stone-cech-rigid-branches)",
 138,"sum(large-rigid-tree-2-to-c, stone-cech-uncountable)",
 139,"sum(stone-cech-uncountable, discrete-reals)",
 140,,
@@ -489,7 +489,7 @@ row,witness,exclusion
 487,,
 488,,
 489,,
-490,,
+490,"sum(product(sum(beta-nat-identified-pair, measure-algebra-two-to-c), rigid-tree-layer), cofinal-flips-rigid-branches)",
 491,"sum(measure-algebra-two-to-c, ultrafilter-sequence)",
 492,,
 493,,
@@ -2159,7 +2159,7 @@ row,witness,exclusion
 2157,"product(connected-lexicographic-cube-kappa, sum(sine-continuum-network, sine-continuum-network))",
 2158,"sum(beta-half-line-identified-pair, rationals)",
 2159,"sum(connected-lexicographic-cube-kappa, wedge(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), sine-continuum-network))",
-2160,,
+2160,"sum(product(beta-half-line-identified-pair, rigid-tree-layer), cofinal-flips-rigid-branches)",
 2161,,
 2162,"sum(beta-half-line-identified-pair, fortissimo-two-to-c)",
 2163,,
@@ -2230,7 +2230,7 @@ row,witness,exclusion
 2228,,
 2229,,
 2230,,
-2231,,
+2231,"sum(product(stone-cech-remainder, rigid-tree-layer), cofinal-flips-rigid-branches)",
 2232,"sum(stone-cech-naturals, fortissimo-two-to-c)",
 2233,,
 2234,,
@@ -2255,7 +2255,7 @@ row,witness,exclusion
 2253,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2254,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2255,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-2256,,
+2256,"sum(large-rigid-tree-2-to-c, stone-cech-rigid-branches)",
 2257,"sum(large-rigid-tree-2-to-c, stone-cech-naturals)",
 2258,,
 2259,,
@@ -2634,8 +2634,8 @@ row,witness,exclusion
 2632,,
 2633,,
 2634,,
-2635,,
-2636,,
+2635,"sum(product(sum(measure-algebra-stone-space, beta-nat-identified-pair), rigid-tree-layer), cofinal-flips-rigid-branches)",
+2636,"sum(product(beta-nat-identified-pair, rigid-tree-layer), cofinal-flips-rigid-branches)",
 2637,,
 2638,,
 2639,"product(sum(measure-algebra-stone-space, beta-nat-identified-pair), rigid-tree-layer)",
@@ -2711,11 +2711,11 @@ row,witness,exclusion
 2709,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 2710,,
 2711,"sum(measure-algebra-stone-space, cofinal-flips)",
-2712,,
+2712,"sum(cofinal-flips-rigid-branches, stone-cech-rigid-branches)",
 2713,"sum(stone-cech-naturals, cofinal-flips)",
 2714,,
 2715,"sum(measure-algebra-stone-space, rigid-tree-layer)",
-2716,,
+2716,stone-cech-rigid-branches,
 2717,"sum(stone-cech-naturals, rigid-tree-layer)",
 2718,"sum(measure-algebra-stone-space, discrete-naturals)",
 2719,"sum(stone-cech-naturals, discrete-naturals)",
@@ -9689,9 +9689,9 @@ row,witness,exclusion
 9687,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 9688,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 9689,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
-9690,,
+9690,"sum(sum(lex-finitely-supported-integer-functions, large-rigid-tree-2-to-2-to-c), cofinal-flips-rigid-branches)",
 9691,,
-9692,,
+9692,"sum(large-rigid-tree-2-to-2-to-c, cofinal-flips-rigid-branches)",
 9693,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9694,,
 9695,,
@@ -9764,9 +9764,9 @@ row,witness,exclusion
 9762,,TBE-OP-1681
 9763,,lindelof-ccc-complete-normality
 9764,,TBE-OP-1681
-9765,,
+9765,"sum(sum(large-rigid-tree-2-to-c, product(rigid-tree-layer, appert-space)), cofinal-flips-rigid-branches)",
 9766,,
-9767,,
+9767,"sum(large-rigid-tree-2-to-c, cofinal-flips-rigid-branches)",
 9768,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9769,,
 9770,,
@@ -9849,9 +9849,9 @@ row,witness,exclusion
 9847,"product(rigid-tree-layer, appert-space)",
 9848,"sum(appert-space, rigid-tree-layer)",
 9849,"sum(discrete-three, rigid-tree-layer)",
-9850,,
+9850,"sum(sum(large-rigid-tree-continuum, product(rigid-tree-layer, appert-space)), cofinal-flips-rigid-branches)",
 9851,,
-9852,,
+9852,"sum(large-rigid-tree-continuum, cofinal-flips-rigid-branches)",
 9853,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9854,,
 9855,,
@@ -9881,9 +9881,9 @@ row,witness,exclusion
 9879,,
 9880,,
 9881,,normal-regular-extremally-disconnected-countably-tight-completely-normal
-9882,,
+9882,"sum(product(rigid-tree-layer, appert-space), cofinal-flips-rigid-branches)",
 9883,,
-9884,,
+9884,cofinal-flips-rigid-branches,
 9885,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9886,"sum(rigid-tree-layer, sum(graph-ultrafilters, ultrafilter-sequence))",
 9887,"sum(rigid-tree-layer, ultrafilter-sequence)",
