@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% from "_query_guide.html" import try_example with context %}
+{% block title %}Language reference · Query language handbook{% endblock %}
+{% block main %}
+<h1>2. Language reference</h1>
+<div class="prose">
+<p>This chapter documents the full surface syntax accepted by the query engine. Comments start with <code>#</code> and run to the end of the line. Identifiers are case-insensitive for keywords and aliases (with one exception: <code>ind</code> is small inductive dimension while <code>Ind</code> is large inductive dimension).</p>
+
+<h2>Top-level query structure</h2>
+<pre class="op-pre"><code>[ assuming &lt;constraint&gt;, ... : ] &lt;formula&gt;</code></pre>
+<p>The optional <code>assuming</code> prefix specifies assumptions on the ambient set-theoretic model — either named axioms (<code>ch</code>, <code>~ch</code>, <code>pfa</code>, <code>diamond</code>, <code>ma</code>, …) or cardinal constraints (<code>c = aleph_2</code>, <code>c &gt; aleph_1</code>, <code>t = c</code>, <code>b &lt; d</code>). Parenthesised form <code>assuming(ch, pfa): ...</code> is also accepted.</p>
+
+<h2>Sorts and quantifiers</h2>
+<p>Variables are bound with <code>exists(...)</code> / <code>forall(...)</code> (or Unicode <code>∃</code> / <code>∀</code>). Unannotated binders default to sort <code>space</code>. Both prefix sort annotations (<code>card k</code>) and colon sort annotations (<code>k : card</code>), as well as colon-style quantifiers (<code>forall x, y: ...</code>), are accepted.</p>
+
+<table class="qg-table">
+  <thead><tr><th>Sort</th><th>Binder syntax</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>space</code></td><td><code>x</code>, <code>space x</code>, <code>x : space</code></td><td>Topological space (default sort)</td></tr>
+    <tr><td><code>card</code></td><td><code>card k</code>, <code>cardinal k</code>, <code>k : card</code></td><td>Infinite or finite cardinal</td></tr>
+    <tr><td><code>ord</code></td><td><code>ord a</code>, <code>ordinal a</code>, <code>a : ord</code></td><td>Ordinal (used as index/parameter)</td></tr>
+    <tr><td><code>nat</code></td><td><code>nat n</code>, <code>n : nat</code></td><td>Natural number (for dimensions and sequential order)</td></tr>
+    <tr><td><code>family</code></td><td><code>family f</code>, <code>f : family</code></td><td>Indexed family of topological spaces (used with <code>x in f</code> and <code>prod(f)</code>)</td></tr>
+  </tbody>
+</table>
+
+<p>Bounded family quantifiers range over members of a bound <code>family</code> variable:</p>
+<pre class="op-pre"><code>forall(f : family, forall(x in f, compact(x) &amp; t2(x)) -> compact(prod(f)) &amp; t2(prod(f)))</code></pre>
+
+<h2>Logical connectives and precedence</h2>
+<p>From tightest to loosest binding:</p>
+<table class="qg-table">
+  <thead><tr><th>Precedence</th><th>ASCII</th><th>Word / Unicode</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>1 (tightest)</td><td><code>~A</code></td><td><code>not A</code>, <code>¬A</code></td><td>Negation</td></tr>
+    <tr><td>2</td><td><code>A &amp; B</code></td><td><code>A and B</code>, <code>A ∧ B</code></td><td>Conjunction</td></tr>
+    <tr><td>3</td><td><code>A | B</code></td><td><code>A or B</code>, <code>A ∨ B</code></td><td>Disjunction</td></tr>
+    <tr><td>4 (loosest, right-assoc.)</td><td><code>A -&gt; B</code>, <code>A &lt;-&gt; B</code></td><td><code>→</code>, <code>↔</code></td><td>Implication, biconditional</td></tr>
+  </tbody>
+</table>
+<p>Boolean constants <code>true</code> and <code>false</code> are also valid formulas, and any known set-theoretic axiom identifier (such as <code>ch</code>, <code>diamond</code>, <code>pfa</code>) can appear as a 0-ary proposition inside a formula.</p>
+
+<h2>Atomic predicates on spaces</h2>
+<table class="qg-table">
+  <thead><tr><th>Form</th><th>Examples</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Property call</td><td><code>compact(x)</code>, <code>first-countable(x)</code>, <code>~t2(x)</code></td><td>All catalogue property IDs and aliases (<code>hausdorff</code>, <code>T2</code>, <code>second-countable</code>, …).</td></tr>
+    <tr><td>Infix property</td><td><code>x is compact</code>, <code>x is not metrizable</code></td><td>Equivalent to <code>compact(x)</code> and <code>~metrizable(x)</code>.</td></tr>
+    <tr><td>Condition</td><td><code>nonempty(x)</code></td><td>Structural condition on a space.</td></tr>
+    <tr><td>Family membership</td><td><code>x in discrete</code>, <code>in_family(x, ordinal)</code></td><td>Optional condition tags: <code>x in discrete(infinite)</code>.</td></tr>
+  </tbody>
+</table>
+
+<h2>Relations between spaces</h2>
+<table class="qg-table">
+  <thead><tr><th>Relation</th><th>Call form</th><th>Infix form</th></tr></thead>
+  <tbody>
+    <tr><td>Embedding</td><td><code>embeds(x, y)</code>, <code>embeds(closed, x, y)</code>, <code>closed_embeds(x, y)</code></td><td><code>x embeds in y</code>, <code>x embeds closed in y</code>, <code>x ↪ y</code></td></tr>
+    <tr><td>Subspace (reverse)</td><td><code>contains(y, x)</code>, <code>contains(dense, y, x)</code>, <code>dense_contains(y, x)</code></td><td><code>y contains x</code>, <code>y contains dense x</code></td></tr>
+    <tr><td>Continuous surjection</td><td><code>surjects(x, y)</code>, <code>surjects(open, x, y)</code>, <code>proper_surjects(x, y)</code>, <code>quotient(x, y)</code></td><td><code>x surjects onto y</code>, <code>x surjects proper onto y</code>, <code>x ↠ y</code></td></tr>
+    <tr><td>Continuous image (reverse)</td><td><code>continuous_image(y, x)</code>, <code>image_of(y, x)</code></td><td><code>y is image of x</code>, <code>y is open image of x</code>, <code>y is quotient of x</code></td></tr>
+    <tr><td>Homeomorphism</td><td><code>homeo(x, y)</code>, <code>homeomorphic(x, y)</code></td><td><code>x ~= y</code>, <code>x ≅ y</code>, <code>x homeomorphic to y</code></td></tr>
+  </tbody>
+</table>
+
+<p><strong>Embedding qualifiers:</strong> <code>closed</code>, <code>open</code>, <code>dense</code>, <code>clopen</code> (can be combined, e.g. <code>embeds(dense open, x, y)</code>).</p>
+<p><strong>Map qualifiers:</strong> <code>continuous</code> (default), <code>open</code>, <code>closed</code>, <code>quotient</code>, <code>perfect</code>, <code>proper</code>, <code>monotone</code>, <code>cell-like</code>, <code>light</code>, <code>finite-to-one</code>. Known implications between qualifiers (such as <code>proper ⇒ perfect ⇒ closed</code> and <code>open ⇒ quotient</code>) are closed automatically.</p>
+
+<h2>Space expressions</h2>
+<table class="qg-table">
+  <thead><tr><th>Form</th><th>Examples</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Named spaces</td><td><code>R</code>, <code>Q</code>, <code>N</code>, <code>Z</code>, <code>I</code>, <code>S1</code>, <code>omega_1</code>, <code>beta-nat</code>, <code>cantor-set</code>, <code>sorgenfrey-line</code></td><td>Any space ID from the <a href="{{ root }}spaces/index.html">spaces catalogue</a> plus standard short aliases (Unicode <code>ℝ</code>, <code>ℚ</code>, <code>ℕ</code>, <code>ℤ</code> also work).</td></tr>
+    <tr><td>Binary constructions</td><td><code>x * y</code> (<code>x × y</code>), <code>x + y</code> (<code>x ⊔ y</code>)</td><td>Product and disjoint topological sum.</td></tr>
+    <tr><td>Powers</td><td><code>x^aleph_0</code>, <code>discrete(2)^aleph_1</code></td><td>Product power; <code>x^aleph_0</code> connects to the countable-power operator.</td></tr>
+    <tr><td>Named operators</td><td><code>alexandroff-duplicate(x)</code>, <code>one-point-compactification(x)</code>, <code>uniform-cone(x)</code>, <code>closed-extension(x)</code>, <code>open-extension(x)</code>, <code>cp(x)</code>, <code>ck(x)</code>, <code>vietoris(x)</code>, <code>subcontinua(x)</code></td><td>Any operator in the <a href="{{ root }}constructions/index.html">constructions catalogue</a> plus hyperspace/function-space shorthands.</td></tr>
+    <tr><td>Indexed product</td><td><code>prod(f)</code>, <code>pi(f)</code></td><td>Product of a bound <code>family</code> variable <code>f</code>.</td></tr>
+    <tr><td>Parametrized families</td><td><code>discrete(aleph_1)</code>, <code>indiscrete(c)</code>, <code>cofinite(aleph_0)</code>, <code>ordinal(omega_1)</code></td><td>Parametrized family instantiated at a cardinal expression.</td></tr>
+  </tbody>
+</table>
+
+<h2>Cardinal expressions</h2>
+<p>Compare cardinal expressions with <code>=</code>, <code>!=</code> (<code>≠</code>), <code>&lt;</code>, <code>&lt;=</code> (<code>≤</code>), <code>&gt;</code>, <code>&gt;=</code> (<code>≥</code>). Arithmetic includes <code>2^k</code>, <code>k+</code> (cardinal successor <code>k⁺</code>), <code>k * m</code>, <code>max(a, b)</code>, and <code>min(a, b)</code>.</p>
+
+<table class="qg-table">
+  <thead><tr><th>Category</th><th>Accepted spellings</th></tr></thead>
+  <tbody>
+    <tr><td>Cardinality</td><td><code>|x|</code>, <code>size(x)</code>, <code>card(x)</code> (infinite floor <code>max(ℵ₀, |x|)</code>)</td></tr>
+    <tr><td>Standard cardinal invariants</td><td><code>w(x)</code> / <code>weight(x)</code>, <code>d(x)</code> / <code>density(x)</code>, <code>c(x)</code> / <code>cellularity(x)</code>, <code>L(x)</code> / <code>lindelof(x)</code>, <code>chi(x)</code> / <code>character(x)</code>, <code>nw(x)</code> / <code>network-weight(x)</code>, <code>piw(x)</code> / <code>pi-weight(x)</code>, <code>pichi(x)</code> / <code>pi-character(x)</code>, <code>psi(x)</code> / <code>pseudocharacter(x)</code>, <code>t(x)</code> / <code>tightness(x)</code>, <code>s(x)</code> / <code>spread(x)</code>, <code>e(x)</code> / <code>extent(x)</code>, <code>hd(x)</code>, <code>hL(x)</code></td></tr>
+    <tr><td>Standard constants</td><td><code>0</code>, <code>1</code>, <code>2</code>, …, <code>aleph_0</code> (<code>ℵ₀</code>), <code>aleph_1</code> (<code>ℵ₁</code>), <code>aleph_2</code> (<code>ℵ₂</code>), <code>aleph_omega</code> (<code>ℵ_ω</code>), <code>c</code> (<code>𝔠</code> = <code>2^aleph_0</code>), <code>2^aleph_1</code>, <code>2^c</code></td></tr>
+    <tr><td>Cardinal characteristics of the continuum</td><td><code>b</code> (<code>𝔟</code>, bounding), <code>d</code> (<code>𝔡</code>, dominating), <code>s</code> (<code>𝔰</code>, splitting), <code>t</code> (<code>𝔱</code>, tower), <code>p</code> (<code>𝔭</code>, pseudo-intersection)</td></tr>
+  </tbody>
+</table>
+
+<h2>Natural-number and dimension invariants</h2>
+<p>Compare <code>dim(x)</code> (covering dimension), <code>ind(x)</code> (small inductive dimension), <code>Ind(x)</code> (large inductive dimension), and <code>so(x)</code> (sequential order) against non-negative integers, <code>nat</code> variables, <code>inf</code> (<code>infty</code>), sums <code>a + b</code>, and <code>max</code>/<code>min</code>:</p>
+
+{{ try_example(
+  "forall(x, compact(x) & metrizable(x) & finite-dimensional(x) -> exists(n : nat, dim(x) <= n))",
+  "Finite-dimensionality bridges directly to covering dimension."
+) }}
+
+<nav class="qg-pager" aria-label="Handbook navigation">
+  <a href="{{ root }}query-guide/tutorial.html">← 1. Tutorial</a>
+  <a href="{{ root }}query-guide/axioms-and-models.html">Next: 3. Axioms, models &amp; answers →</a>
+</nav>
+</div>
+{% endblock %}

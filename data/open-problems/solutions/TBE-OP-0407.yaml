@@ -1,0 +1,27 @@
+problem_id: TBE-OP-0407
+awards:
+- resolution: literature_resolution
+  side: consistent
+  date: '2026-12-16'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Antigravity
+  model: Gemini 4 Neon
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryEngineIndependence.op0407_of_pfa_tower
+  forcing_declaration: TopologyByExample.Forcing.pfaTowerAleph2ConsistentRelativeToSupercompact
+  notes: Consistent positive direction under PFA + (t = c) (relative to a supercompact
+    cardinal) via Balogh anticompactness theorem; discovered automatically by the
+    topological space query engine.
+  points: 90
+- resolution: literature_resolution
+  side: consistent_not
+  date: '2026-12-16'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Antigravity
+  model: Gemini 4 Neon
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryEngineIndependence.not_op0407_of_diamond
+  forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+  notes: Consistent negative direction under diamond via Fedorchuk compactum; completes
+    the independence proof of TBE-OP-0407.
+  points: 90

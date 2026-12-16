@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% from "_query_guide.html" import try_example with context %}
+{% block title %}Worked examples · Query language handbook{% endblock %}
+{% block main %}
+<h1>4. Worked examples &amp; research recipes</h1>
+<div class="prose">
+<p>A collection of ready-to-run queries illustrating different parts of topology and how to phrase questions idiomatically in the query language.</p>
+
+<h2>Separation, compactness, and metrizability</h2>
+
+{{ try_example(
+  "forall(x, compact(x) & t2(x) -> normal(x))",
+  "Classic ZFC theorem: every compact Hausdorff space is normal (YES)."
+) }}
+
+{{ try_example(
+  "exists(x, regular(x) & lindelof(x) & ~paracompact(x))",
+  "Impossible in ZFC: every regular Lindelöf space is paracompact (NO)."
+) }}
+
+{{ try_example(
+  "exists(x, compact(x) & t2(x) & ~first-countable(x))",
+  "Finds a compact Hausdorff space that is not first-countable (YES)."
+) }}
+
+{{ try_example(
+  "exists(x, connected(x) & ~connected(x + x))",
+  "Disjoint sum breaks connectedness (YES)."
+) }}
+
+<h2>Subspaces, embeddings, and continuous images</h2>
+
+{{ try_example(
+  "exists(x, y, ~connected(x) & compact(y) & embeds(x, y))",
+  "Two-space witness with an embedding (YES)."
+) }}
+
+{{ try_example(
+  "forall(x, y, compact(y) & embeds(closed, x, y) -> compact(x))",
+  "Closed hereditary preservation of compactness (YES)."
+) }}
+
+{{ try_example(
+  "forall(x, compact(x) & metrizable(x) & ~empty-space-property(x) -> surjects(cantor-set, x))",
+  "Alexandroff–Hausdorff surjection from the Cantor set (YES)."
+) }}
+
+{{ try_example(
+  "forall(x, y, surjects(proper, x, y) -> surjects(closed, x, y))",
+  "Qualifier entailment: proper surjections are closed (YES)."
+) }}
+
+<h2>Alternating quantifiers (∃∀ and ∀∃)</h2>
+
+{{ try_example(
+  "exists(x, ~countable(x) & forall(y, metrizable(y) -> ~embeds(x, y)))",
+  "Uncountable space embedding into no metrizable space (YES)."
+) }}
+
+{{ try_example(
+  "forall(x, exists(y, embeds(closed, x, y) & |y| > |x|))",
+  "Every space embeds as a closed subspace of a strictly larger space (YES)."
+) }}
+
+<h2>Cardinal invariants and dimension theory</h2>
+
+{{ try_example(
+  "exists(x, compact(x) & t2(x) & separable(x) & ~metrizable(x) & w(x) = aleph_1)",
+  "Compact Hausdorff separable non-metrizable space of weight ℵ₁ (YES)."
+) }}
+
+{{ try_example(
+  "exists(x, y, connected(x) & compact(x) & weight(x) < weight(y))",
+  "Compact connected space of strictly smaller weight than another space (YES)."
+) }}
+
+{{ try_example(
+  "forall(x, compact(x) & metrizable(x) & finite-dimensional(x) -> exists(n : nat, dim(x) <= n))",
+  "Bridges finite-dimensionality to an explicit covering-dimension bound (YES)."
+) }}
+
+<h2>Arbitrary products and families</h2>
+
+{{ try_example(
+  "forall(f : family, forall(x in f, compact(x)) -> compact(prod(f)))",
+  "Tychonoff’s theorem for arbitrary indexed products (YES)."
+) }}
+
+{{ try_example(
+  "exists(f : family, forall(x in f, locally-compact(x)) & ~locally-compact(prod(f)))",
+  "An arbitrary product of locally compact spaces need not be locally compact (YES)."
+) }}
+
+<h2>Independence, model constraints, and open problems</h2>
+
+{{ try_example(
+  "|omega_1| < |I|",
+  "ZFC-independent cardinal comparison: NO under CH, YES under ¬CH (INDEPENDENT)."
+) }}
+
+{{ try_example(
+  "assuming c = aleph_2: |omega_1| < |I|",
+  "Settled to YES once 𝔠 = ℵ₂ is assumed."
+) }}
+
+{{ try_example(
+  "assuming b < d: b < c",
+  "Model-level cardinal-characteristic reasoning (YES)."
+) }}
+
+{{ try_example(
+  "diamond -> ch",
+  "Inline axiom implication (YES)."
+) }}
+
+{{ try_example(
+  "exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))",
+  "Efimov space question: UNKNOWN — PARTIAL ANSWER (CONSISTENT YES) with open-problem impact."
+) }}
+
+<nav class="qg-pager" aria-label="Handbook navigation">
+  <a href="{{ root }}query-guide/axioms-and-models.html">← 3. Axioms, models &amp; answers</a>
+  <a href="{{ root }}find.html">Open Find &amp; query →</a>
+</nav>
+</div>
+{% endblock %}

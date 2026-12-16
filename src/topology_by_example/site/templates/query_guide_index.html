@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "_query_guide.html" import try_example with context %}
+{% block title %}Query language handbook{% endblock %}
+{% block main %}
+<h1>Query language handbook</h1>
+<div class="prose">
+<p>The <a href="{{ root }}find.html">Find &amp; query</a> engine answers first-order questions about topological spaces, cardinal invariants, covering dimensions, constructions, qualified embeddings and continuous surjections, and set-theoretic axioms. Every answer — whether an example space, a refutation, or a pair of models witnessing independence — is built from the Lean-verified library.</p>
+
+<p>This handbook is organised into four chapters. Every query shown here has a <strong>Run in Query Engine</strong> button that opens it pre-filled and executes it live in your browser.</p>
+
+<ul class="qg-cards">
+  <li class="qg-card">
+    <a href="{{ root }}query-guide/tutorial.html">1. Tutorial</a>
+    <p>A step-by-step introduction: existence queries, universal theorems, two-space relations, constructions, cardinal invariants, and alternating quantifiers.</p>
+  </li>
+  <li class="qg-card">
+    <a href="{{ root }}query-guide/syntax.html">2. Language reference</a>
+    <p>Complete grammar and reference tables for sorts, quantifiers, connectives, properties, named spaces, operators, families, relations, cardinals, and dimensions.</p>
+  </li>
+  <li class="qg-card">
+    <a href="{{ root }}query-guide/axioms-and-models.html">3. Axioms, models &amp; answers</a>
+    <p>How ambient set-theoretic models work, what <code>YES</code> / <code>NO</code> / <code>INDEPENDENT</code> / <code>UNKNOWN</code> mean, partial consistency answers, and open-problem impact.</p>
+  </li>
+  <li class="qg-card">
+    <a href="{{ root }}query-guide/examples.html">4. Worked examples</a>
+    <p>A curated gallery of topological questions across separation, embeddings, continuous images, cardinal arithmetic, dimension theory, products, and open problems.</p>
+  </li>
+</ul>
+
+<h2>A five-second taste</h2>
+<p>Every variable is explicitly quantified and every topological property is written as a predicate applied to a space:</p>
+
+{{ try_example(
+  "exists(x, compact(x) & t2(x) & separable(x) & ~metrizable(x) & w(x) = aleph_1)",
+  "Finds a concrete compact Hausdorff separable non-metrizable space of weight ℵ₁ and emits both English and Lean 4 proofs."
+) }}
+
+{{ try_example(
+  "forall(x, compact(x) & t2(x) -> normal(x))",
+  "Proves the universal theorem directly from verified implications."
+) }}
+
+{{ try_example(
+  "|omega_1| < |I|",
+  "Detects ZFC independence automatically: false under CH, true under ¬CH."
+) }}
+
+<h2>Core design rules</h2>
+<ul>
+  <li><strong>Explicit variables everywhere.</strong> Write <code>exists(x, connected(x) &amp; compact(x))</code> rather than bare <code>connected &amp; compact</code>. This keeps multi-space and alternating-quantifier queries unambiguous.</li>
+  <li><strong>Every answer is sound.</strong> A <code>YES</code> or <code>NO</code> answer is backed by a verified proof chain; when the current verified library does not settle a question, the engine reports <code>UNKNOWN</code> honestly rather than guessing.</li>
+  <li><strong>Ambient set-theoretic model.</strong> By default, queries are evaluated in ZFC. If a query is unknown in ZFC and axiom-extension checking is enabled, the engine automatically searches certified consistent extensions of ZFC and reports independence or one-sided consistency when found.</li>
+</ul>
+
+<nav class="qg-pager" aria-label="Handbook navigation">
+  <a href="{{ root }}find.html">← Open Find &amp; query</a>
+  <a href="{{ root }}query-guide/tutorial.html">Next: 1. Tutorial →</a>
+</nav>
+</div>
+{% endblock %}

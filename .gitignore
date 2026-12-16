@@ -16,12 +16,20 @@ dist/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.hegel/
 .coverage
 htmlcov/
 
 # Lean / Lake build output and fetched dependencies (incl. the Mathlib cache)
 lean/.lake/
 lean/Textbooks/.lake/
+
+# Rust / Cargo / PyO3 / WASM build output
+rust/target/
+src/topology_by_example/_query*.so
+src/topology_by_example/_query*.pyd
+src/topology_by_example/site/static/wasm/
+
 
 # OS / editor
 .DS_Store

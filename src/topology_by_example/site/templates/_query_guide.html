@@ -1,0 +1,9 @@
+{% macro try_example(query, note="") -%}
+<div class="qg-example">
+  <pre><code>{{ query }}</code></pre>
+  <div class="qg-example-foot">
+    {% if note %}<p class="qg-example-note">{{ note }}</p>{% else %}<span></span>{% endif %}
+    <a class="op-btn op-btn-sm" href="{{ root }}find.html?q={{ query | urlencode }}">Run in Find &amp; query →</a>
+  </div>
+</div>
+{%- endmacro %}
