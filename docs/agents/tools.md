@@ -548,6 +548,12 @@ Read [the knowledge-tooling guide](../knowledge-tooling.md) and [the textbook-im
 
 ## Replaying π-Base theorems
 
+All 948 implications in the pinned snapshot have Lean proofs. The integration
+test checks each implication in isolation, using its signed premises as input
+and requiring its own source ID as the reason for the conclusion. When
+refreshing the snapshot, use the missing-proof report to identify any new
+obligations before integrating the update.
+
 `uv run python -m topology_by_example.pibase_theory` lists every theorem of
 the pinned snapshot in the canonical property vocabulary. Each entry includes
 its signed hypotheses and conclusion and the canonical theorem IDs supporting

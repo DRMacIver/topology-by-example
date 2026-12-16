@@ -362,6 +362,7 @@ public import TopologyByExample.Theorems.PiLimits
 public import TopologyByExample.Theorems.PiLocalCharts
 public import TopologyByExample.Theorems.PiLocalOrder
 public import TopologyByExample.Theorems.PiMenger
+public import TopologyByExample.Theorems.PiMonotoneComplete
 public import TopologyByExample.Theorems.PiMoreOrdered
 public import TopologyByExample.Theorems.PiOrder4
 public import TopologyByExample.Theorems.PiOrdered
@@ -2894,6 +2895,10 @@ assert_standard_axioms TopologyByExample.SequentialInverseLimit.dendriteSpace
 -- monotone-inverse-limit-locally-connected: Local connectedness of monotone inverse limits
 noncomputable example := @TopologyByExample.SequentialInverseLimit.locallyConnectedSpace_of_monotone
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.locallyConnectedSpace_of_monotone
+-- monotonically-normal-dieudonne-complete-implies-paracompact: Dieudonné complete monotonically normal spaces are paracompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] [TopologyByExample.DieudonneCompleteSpace X] :
+    ParacompactSpace X :=
+    TopologyByExample.MonotoneCover.paracompact
 -- nested-dendrite-retractions: First-point retractions onto nested targets commute
 noncomputable example := @TopologyByExample.DendriteTheory.gateMap_comp_of_subset
 assert_standard_axioms TopologyByExample.DendriteTheory.gateMap_comp_of_subset

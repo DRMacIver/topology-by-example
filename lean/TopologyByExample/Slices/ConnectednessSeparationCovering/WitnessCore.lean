@@ -253,6 +253,7 @@ import TopologyByExample.Theorems.PiDoors
 import TopologyByExample.Theorems.PiFocal
 import TopologyByExample.Theorems.PiHomotopy
 import TopologyByExample.Theorems.PiMonotone
+import TopologyByExample.Theorems.PiMonotoneShrink
 import TopologyByExample.Theorems.PiOrderTree
 import TopologyByExample.Theorems.PiOrdered
 import TopologyByExample.Theorems.PiPaths
@@ -5500,6 +5501,14 @@ theorem «conditional_rule.metrizable-implies-hereditarily-paracompact» (X : Ty
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.metrizable-implies-monotonically-normal» (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
+    TopologyByExample.MonotonicallyNormalSpace X :=
+  TopologyByExample.monotoneNormal_of_metrizable
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.metrizable-implies-paracompact» (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     ParacompactSpace X :=
   TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace
@@ -5575,6 +5584,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.monotonically-normal-implies-countably-paracompact» (X : Type _) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
     TopologyByExample.CountablyParacompactSpace X :=
   TopologyByExample.MonotoneCover.countablyParacompact
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.monotonically-normal-implies-shrinking» (X : Type _) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
+    TopologyByExample.ShrinkingSpace X :=
+  TopologyByExample.MonotoneCover.shrinking
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in

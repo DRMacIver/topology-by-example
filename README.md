@@ -21,6 +21,11 @@ properties filled in by deduction; many of our spaces and properties were chosen
 values are the predictions our proofs confirm or correct, and each of our pages that corresponds
 to a π-Base entry links to it. π-Base does not endorse this project.
 
+All 948 theorems in the [pinned π-Base snapshot](data/sources/pi-base/snapshot.yaml)
+have [Lean proofs](lean/TopologyByExample/Generated/ContentCheck/PiBase.lean).
+You can [run deductions using just these theorems](docs/agents/tools.md#replaying-π-base-theorems)
+and trace each inference to its π-Base ID.
+
 **Read it at the [published site][site].**
 
 Contributions are welcome — including Lean 4 proofs for any of the 4,900+ remaining open problems
@@ -278,6 +283,7 @@ uv run tools/lean_index.py build && uv run tools/lean_index.py search --conclude
 uv run python -m topology_by_example.content decide --slice compact-hausdorff --row ...
 uv run python -m topology_by_example.content grid                    # every space × property cell
 uv run python -m topology_by_example.compare_pibase                  # book vs pi-Base comparison
+uv run python -m topology_by_example.pibase_theory --deduce monotonically-normal dieudonne-complete
 ```
 
 ## Contributing

@@ -309,6 +309,7 @@ public import TopologyByExample.Theorems.PiLocal
 public import TopologyByExample.Theorems.PiLocalOrder
 public import TopologyByExample.Theorems.PiMenger
 public import TopologyByExample.Theorems.PiMonotone
+public import TopologyByExample.Theorems.PiMonotoneShrink
 public import TopologyByExample.Theorems.PiMoreOrdered
 public import TopologyByExample.Theorems.PiNagami
 public import TopologyByExample.Theorems.PiNetworkMetric
@@ -2924,6 +2925,10 @@ assert_standard_axioms TopologyByExample.SequentialInverseLimit.hasConnectedFibe
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
     TopologyByExample.CountablyParacompactSpace X :=
     TopologyByExample.MonotoneCover.countablyParacompact
+-- monotonically-normal-implies-shrinking: Monotonically normal spaces have the shrinking property
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
+    TopologyByExample.ShrinkingSpace X :=
+    TopologyByExample.MonotoneCover.shrinking
 -- monotonically-normal-implies-t1: Monotonically normal spaces are T₁
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
     T1Space X :=
