@@ -10,6 +10,12 @@ unresolved. Run `uv run python notes/sat-sampling/main-68/fully-normal/replay.py
 to enumerate the original search, check the partition and verify the
 witnesses against the unconditional catalogue.
 
+Exclusions are tested separately. For each cited theorem the replay checks
+its axiom context against the consistency records, removes the other cited
+exclusion rules, and tests the assignment for unsatisfiability. In
+particular, an exclusion under Martin’s axiom at $\aleph_1$ does not also
+assume $2^{\aleph_1}>\mathfrak c$.
+
 ## The seven countable cases
 
 All seven are witnessed in ZFC. The first four are sequential spaces.

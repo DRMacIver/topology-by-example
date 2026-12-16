@@ -1,6 +1,7 @@
-"""Check each complete fully normal assignment using unconditional catalogue evidence."""
+"""Check each complete fully normal assignment from catalogue evidence."""
 
 import csv
+from collections import Counter, defaultdict
 from contextlib import closing
 from pathlib import Path
 
@@ -9,7 +10,7 @@ from pysat.solvers import Solver
 
 from topology_by_example import pair_coverage as p
 from topology_by_example.construction_queries import parse_recipe
-from topology_by_example.content import load_content
+from topology_by_example.content import axiom_closure, consistency_covered, load_content
 
 HERE = Path(__file__).resolve().parent
 
@@ -60,7 +61,8 @@ def main():
                              p.established_conditions(c, key).items() if status == "lean")
 
     variables, rules = p.canonical_rules(c)
-    witnessed = excluded = 0
+    witnessed = 0
+    exclusions = defaultdict(list)
     pending = []
     with closing(p.Theory(variables, rules)) as theory:
         facts = p.constructions(c, theory, profiles, expressions)
@@ -83,8 +85,7 @@ def main():
                 witnessed += 1
             elif exclusion:
                 assert exclusion in c.theorems
-                assert not theory.solver.solve(assumptions=theory.encode(target)), i
-                excluded += 1
+                exclusions[exclusion].append((i, target))
             else:
                 pending.append(i)
         assert len(targets) == 9943 and not targets.intersection(previous)
@@ -94,6 +95,20 @@ def main():
         assert len(removed) == 1256, len(removed)
         for target in removed:
             assert not theory.solver.solve(assumptions=theory.encode(target)), target
+    # Check each cited rule in isolation from the other ledger exclusions.
+    counts = Counter()
+    for label, group in exclusions.items():
+        axioms = tuple(c.theorems[label].axioms)
+        assert not axioms or consistency_covered(c, axioms), label
+        _, active = p.canonical_rules(c, axiom_closure(c, axioms))
+        active = [(k, clause) for k, clause in active if k == label or k not in exclusions]
+        assert any(k == label for k, _ in active), label
+        with closing(p.Theory(variables, active)) as context:
+            for i, target in group:
+                assert not context.solver.solve(assumptions=context.encode(target)), (i, label)
+        counts[axioms] += len(group)
+    excluded = sum(counts.values())
+    print("Exclusions by assumption", dict(counts))
     print(f"{witnessed} witnessed, {excluded} excluded, {len(pending)} remaining")
     print("Countable rows left", [i for i in pending if rows[i]["countable"] == "1"])
 

@@ -2244,6 +2244,7 @@ public import TopologyByExample.Theorems.LocalPathlessCompactness
 public import TopologyByExample.Theorems.LocalReturn
 public import TopologyByExample.Theorems.LocallyCompactCategory
 public import TopologyByExample.Theorems.LocallyCompactCompression
+public import TopologyByExample.Theorems.LocallyCompactMA
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LocallyConnectedOrder
 public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
@@ -2742,6 +2743,7 @@ public import TopologyByExample.Theorems.ShrinkingPatch
 public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Theorems.SigmaCompactDispersion
+public import TopologyByExample.Theorems.SigmaCompactHereditarySeparable
 public import TopologyByExample.Theorems.SigmaCompactMetacompact
 public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
 public import TopologyByExample.Theorems.SigmaDiscreteBase
