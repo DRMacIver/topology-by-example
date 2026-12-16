@@ -554,6 +554,7 @@ public import TopologyByExample.Spaces.BasicSeparation
 public import TopologyByExample.Spaces.BellLadderBoundedSpace
 public import TopologyByExample.Spaces.BennettLutzerMooreSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.BernsteinFort
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BernsteinSineNetwork
@@ -1259,6 +1260,7 @@ public import TopologyByExample.Spaces.RigidDowker
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.RigidTreeProperties
 public import TopologyByExample.Spaces.RigidWellOrderForest
+public import TopologyByExample.Spaces.RootLayer
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.RudinPart01
@@ -2228,6 +2230,7 @@ public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
+public import TopologyByExample.Theorems.KnasterQuotient
 public import TopologyByExample.Theorems.Lawrence.Closed
 public import TopologyByExample.Theorems.Lawrence.Code
 public import TopologyByExample.Theorems.Lawrence.Coding
@@ -2712,6 +2715,7 @@ public import TopologyByExample.Theorems.Sapirovskii.PiCharacterTightness
 public import TopologyByExample.Theorems.Sapirovskii.Splitting
 public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.ScatteredAnticompact
+public import TopologyByExample.Theorems.ScatteredED
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredMetrization
