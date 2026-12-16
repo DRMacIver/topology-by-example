@@ -1303,6 +1303,8 @@ public import TopologyByExample.Spaces.SineContinuumNetwork
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.SingularToronto
+public import TopologyByExample.Spaces.SlalomChain
+public import TopologyByExample.Spaces.SlalomCompactum
 public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SolomonCovering
 public import TopologyByExample.Spaces.SolomonFamilies
