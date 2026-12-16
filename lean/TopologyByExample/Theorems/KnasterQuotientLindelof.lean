@@ -96,4 +96,34 @@ theorem compact_of_first [LindelofSpace X] [T1Space X] [FirstCountableTopology (
   obtain ⟨d, rfl⟩ := hj n
   exact hn' (hz d) ⟨_, ⟨(d,z d), rfl, rfl⟩, rfl⟩
 
+/-- A countable basis at the apex lifts to a countable neighbourhood basis of the
+entire collapsed fibre when the label space is compact. -/
+theorem first_compact [CompactSpace X] [FirstCountableTopology X] :
+    FirstCountableTopology (Space X) := by
+  let q := Collapse.mk (fibre X)
+  have hc : IsClosedMap q := Collapse.isClosedMap_mk (isClosed_singleton.preimage continuous_snd)
+  constructor
+  intro y
+  obtain ⟨a,rfl⟩ := Collapse.surjective_mk y
+  change IsCountablyGenerated (𝓝 (q a))
+  rw [← map_comap_of_surjective (show Function.Surjective q from Collapse.surjective_mk)
+    (𝓝 (q a)), hc.comap_nhds_eq Collapse.continuous_mk]
+  by_cases ha : a ∈ fibre X
+  · have he : q ⁻¹' {q a} = (Prod.snd : X × K → K) ⁻¹' {apexPt} := by
+      ext z
+      exact ⟨fun h ↦ Collapse.mem_of_mk_eq_mk_of_mem h ha,
+        fun h ↦ Collapse.mk_eq_mk_of_mem h ha⟩
+    rw [he, ← isClosedMap_snd_of_compactSpace.comap_nhds_eq continuous_snd]
+    infer_instance
+  · have he : q ⁻¹' {q a} = {a} := by
+      ext z
+      exact ⟨fun h ↦ (Collapse.eq_of_mk_eq_mk_of_notMem (Eq.symm h) ha).symm,
+        fun h ↦ congrArg q h⟩
+    rw [he, nhdsSet_singleton]
+    infer_instance
+
+/-- A second countable quotient fan has second countable labels. -/
+theorem second_labels [SecondCountableTopology (Space X)] : SecondCountableTopology X :=
+  section_closed.isInducing.secondCountableTopology
+
 end TopologyByExample.KnasterQuotient

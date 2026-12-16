@@ -5578,11 +5578,11 @@ row,witness,exclusion
 5576,"wedge(erdos-fan(rationals-times-discrete-reals), pathless-graph(double-arrow-square))",
 5577,"wedge(arcless-dense-comb, knaster-bouquet(double-arrow-square))",
 5578,,
-5579,,
+5579,"wedge(knaster-quotient(alexandroff-duplicate-cantor), circle)",
 5580,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5581,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5582,,
-5583,,
+5583,"wedge(knaster-quotient(alexandroff-duplicate-cantor), arcless-dense-comb)",
 5584,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5585,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5586,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -7919,7 +7919,7 @@ row,witness,exclusion
 7917,,
 7918,"knaster-bouquet(sum(discrete-supercontinuum, michael-line))",
 7919,,
-7920,,
+7920,"wedge(knaster-quotient(double-arrow), double-power-set-erdos-star)",
 7921,,lindelof-ccc-complete-normality
 7922,,lindelof-ccc-complete-normality
 7923,,lindelof-ccc-complete-normality
@@ -8141,7 +8141,7 @@ row,witness,exclusion
 8139,,
 8140,"knaster-bouquet(sum(discrete-power-set-reals, michael-line))",
 8141,,
-8142,,
+8142,"wedge(knaster-quotient(double-arrow), power-set-erdos-star)",
 8143,,lindelof-ccc-complete-normality
 8144,,lindelof-ccc-complete-normality
 8145,,lindelof-ccc-complete-normality
@@ -8223,7 +8223,7 @@ row,witness,exclusion
 8221,,
 8222,knaster-bouquet(double-arrow-square),
 8223,,
-8224,,
+8224,knaster-quotient(alexandroff-duplicate-cantor),
 8225,,
 8226,,
 8227,,
@@ -8283,7 +8283,7 @@ row,witness,exclusion
 8281,,
 8282,,
 8283,,
-8284,,
+8284,knaster-quotient(double-arrow-square),
 8285,,
 8286,uniform-bridge-tree,
 8287,,
@@ -8366,7 +8366,7 @@ row,witness,exclusion
 8364,,
 8365,knaster-bouquet(michael-line),
 8366,,
-8367,,
+8367,"wedge(knaster-quotient(double-arrow), erdos-fan(discrete-reals))",
 8368,,
 8369,,
 8370,,
@@ -8447,7 +8447,7 @@ row,witness,exclusion
 8445,,
 8446,,
 8447,,
-8448,,
+8448,knaster-quotient(double-arrow),
 8449,"wedge(product(l1-supercontinuum, finite-support-sequences), uniform-cone(finite-support-ordinal-power))",
 8450,"wedge(uniform-cone(product(bernstein-connected-set, continuum-cube)), product(l1-supercontinuum, finite-support-sequences))",
 8451,"wedge(uniform-cone(stone-cech-uncountable), radial-metric)",
