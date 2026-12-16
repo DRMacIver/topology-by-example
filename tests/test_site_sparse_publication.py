@@ -58,6 +58,8 @@ def test_incomplete_sparse_publication_and_conditional_browser(tmp_path, monkeyp
     assert 'Examples under additional assumptions' in page
     assert 'conditional-toy-001' in page
     assert 'o-toy-001' not in page
+    # The problem matches both 000 and 001, but only 000 is in the open section.
+    assert site.problem_open_combinations('toy-problem') == [('toy', 1)]
     assert 'open problem in the literature' in (built.out / 'about.html').read_text()
     if node() is not None:
         queries = {'toy': ['110', '001', '000', '011', '100']}
@@ -99,6 +101,7 @@ def test_one_sided_conditional_refutation_is_a_known_result(tmp_path, monkeypatc
     assert 'Independent of ZFC' not in answer['html']
     assert [v.row for v in site.sparse_conditionally_refuted_rows('toy')] == ['000']
     assert '000' not in {v.row for v in site.sparse_unresolved_rows('toy')}
+    assert site.problem_open_combinations('toy-problem') == []
 
 
 def test_independent_pattern_keeps_every_recipe_and_proof_key(tmp_path, monkeypatch):

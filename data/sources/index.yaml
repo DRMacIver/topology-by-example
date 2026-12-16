@@ -3027,3 +3027,13 @@
   isbn: null
   doi: 10.4153/CJM-1967-059-0
   url: https://doi.org/10.4153/CJM-1967-059-0
+
+- id: choodnovsky-1978
+  kind: reference
+  authors: [D. V. Choodnovsky]
+  title: Sequentially continuous mappings of product spaces
+  edition: null
+  year: 1978
+  publisher: "Séminaire Maurey-Schwartz, exposé 4, École Polytechnique"
+  isbn: null
+  url: https://www.numdam.org/item/SAF_1977-1978____A3_0/

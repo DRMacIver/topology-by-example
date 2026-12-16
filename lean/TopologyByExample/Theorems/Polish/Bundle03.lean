@@ -645,7 +645,7 @@ omit [TopologicalSpace X] in
 /-- Given disjoint countable seed sets `A₀, B₀` and a family of at most continuum many
 sets each of size at least continuum, we can extend `A₀, B₀` to disjoint sets `A, B`
 both meeting every set in the family. -/
-private theorem exists_disjoint_transversals_of_continuum_family
+theorem exists_disjoint_transversals_of_continuum_family
     {A₀ B₀ : Set X} (hdisj₀ : Disjoint A₀ B₀) (hA₀ : A₀.Countable) (hB₀ : B₀.Countable)
     {𝒢 : Set (Set X)} (h𝒢card : #𝒢 ≤ continuum.{u})
     (h𝒢size : ∀ S ∈ 𝒢, continuum.{u} ≤ #S) :

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4832
+resolution: proved
+date: "2026-12-16"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4832.proved
+points: 20
+notes: >-
+  Adjoin a specialization chain of length continuum to the discrete naturals.
+  Every countable open cover has a member covering the entire chain and all but
+  finitely many isolated points. Almost disjointness prevents every subsequence
+  of the naturals from converging. The example uses complete normality without T₁,
+  as in the catalogue statement.
