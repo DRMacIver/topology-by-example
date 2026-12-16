@@ -935,6 +935,7 @@ public import TopologyByExample.Spaces.GoodManifoldPart03
 public import TopologyByExample.Spaces.GoodManifoldPart04
 public import TopologyByExample.Spaces.GoodManifoldPart05
 public import TopologyByExample.Spaces.GraphUltrafilters
+public import TopologyByExample.Spaces.GridAttachment
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.HalfOpenInterval
