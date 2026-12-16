@@ -229,7 +229,8 @@ theorem countableDispersion [Countable J] [TotallyDisconnectedSpace B] :
   exact isTotallyDisconnected_fiber B p F.closed (project B p x) C
     (fun _ hz ↦ hsub (mem_image_of_mem _ hz) (mem_image_of_mem _ hx)) hc hx hy
 
-theorem not_lindelof (F : Frame Y) [Nonempty B] : ¬LindelofSpace (Over F B) := by
+theorem not_lindelof (F : Frame Y) (B : Type*) [TopologicalSpace B] [Nonempty B] :
+    ¬LindelofSpace (Over F B) := by
   intro h
   have : LindelofSpace Y := LindelofSpace.of_continuous_surjective
     (continuous_project B (port F)) (fun y ↦ ⟨_,project_copy B (port F) (Classical.arbitrary B) y⟩)
