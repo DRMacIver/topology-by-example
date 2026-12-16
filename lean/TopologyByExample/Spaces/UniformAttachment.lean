@@ -51,11 +51,11 @@ theorem _root_.Topology.IsClosedEmbedding.coherentSpace {X Y : Type*}
 
 /-- Adjoin the carrier of an ultrafilter to a space along a marked subset. -/
 @[nolint unusedArguments]
-def UltrafilterAttachment {A D : Type} (_F : Ultrafilter A) (_K : Set D) := A ⊕ D
+def UltrafilterAttachment {A : Type*} {D : Type*} (_F : Ultrafilter A) (_K : Set D) := A ⊕ D
 
 namespace UltrafilterAttachment
 
-variable {A D : Type} {F : Ultrafilter A} {K : Set D}
+variable {A : Type*} {D : Type*} {F : Ultrafilter A} {K : Set D}
 
 /-- The ultrafilter part. -/
 def core (a : A) : UltrafilterAttachment F K := Sum.inl a

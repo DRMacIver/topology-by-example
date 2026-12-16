@@ -432,6 +432,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Scott
 public import TopologyByExample.Operators.SmythPowerdomain.Sober
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.UniqueSequentialLimitsPower
+public import TopologyByExample.Operators.UniformAttachment
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Operators.WedgeBlowUpCovering
