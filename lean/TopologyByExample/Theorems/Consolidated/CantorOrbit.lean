@@ -5,7 +5,70 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib
+import Mathlib.Data.Finset.Max
+import Mathlib.Order.Fin.Basic
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Normed.Group.Constructions
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.Algebra.Group.Basic
+import Mathlib.Topology.Algebra.Monoid
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Algebra.Group.DivInvMonoid
+public import Mathlib.Algebra.Group.Monoid
+public import Mathlib.Algebra.Group.Nat.Defs
+public import Mathlib.Algebra.Group.Semigroup
+public import Mathlib.Algebra.GroupWithZero.Defs
+public import Mathlib.Algebra.GroupWithZero.Nat
+public import Mathlib.Algebra.Notation.Pi.Defs
+public import Mathlib.Algebra.Order.Group.Unbundled.Abs
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.SetLike.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Dedup
+public import Mathlib.Data.Finset.Defs
+public import Mathlib.Data.Finset.Empty
+public import Mathlib.Data.Finset.Erase
+public import Mathlib.Data.Finset.Filter
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Fintype.Defs
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Sets
+public import Mathlib.Data.Int.Cast.Defs
+public import Mathlib.Data.Nat.Cast.Defs
+public import Mathlib.Data.Nat.Init
+public import Mathlib.Data.Nat.Prime.Defs
+public import Mathlib.Data.Set.Defs
+public import Mathlib.Data.ZMod.Defs
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Defs.Basic
+public import Mathlib.Topology.Defs.Filter
+public import Mathlib.Topology.Defs.Induced
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Pi
+public import Mathlib.Topology.UniformSpace.Defs
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.CantorOrbit`
@@ -672,7 +735,16 @@ theorem good_step {I : Degree n} {j : Fin n} (hj : 0 < I j) {x : Block n}
 theorem dist_flip (j : Fin n) (x y : Block n) : dist (flip j x) (flip j y) = dist x y := by
   have hcoord (i : Fin n) : dist (flip j x i) (flip j y i) = dist (x i) (y i) := by
     by_cases hi : i = j
-    · simp [flip, hi, Subtype.dist_eq, antipode]
+    · simp only [flip, hi, ↓reduceIte, Subtype.dist_eq, antipode]
+      have hneg (k : Fin (2 ^ i.val + 1)) : dist (-(x i).val k) (-(y i).val k) =
+          dist ((x i).val k) ((y i).val k) := by
+        rw [Real.dist_eq, Real.dist_eq, neg_sub_neg, abs_sub_comm]
+      exact le_antisymm ((dist_pi_le_iff dist_nonneg).mpr fun k ↦ by
+          simpa only [Pi.neg_apply, hneg] using
+            (dist_pi_le_iff dist_nonneg).mp (le_refl (dist (x i).val (y i).val)) k)
+        ((dist_pi_le_iff dist_nonneg).mpr fun k ↦ by
+          simpa only [Pi.neg_apply, ← hneg] using
+            (dist_pi_le_iff dist_nonneg).mp (le_refl (dist (-(x i).val) (-(y i).val))) k)
     · simp [flip, hi]
   exact le_antisymm ((dist_pi_le_iff dist_nonneg).mpr fun i ↦
     (hcoord i).trans_le ((dist_pi_le_iff dist_nonneg).mp le_rfl i))

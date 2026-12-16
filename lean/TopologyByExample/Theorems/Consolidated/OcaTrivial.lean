@@ -5,7 +5,92 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib
+import Mathlib.Basic.Countable.Defs
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Order.Basic
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Data.Finset.Sort
+import Mathlib.Data.Set.Finite.List
+import Mathlib.Topology.Baire.CompleteMetrizable
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Topology.Metrizable.CompletelyMetrizable
+import Mathlib.Topology.Metrizable.Uniformity
+import Mathlib.Topology.Metrizable.Urysohn
+import Mathlib.Topology.MetricSpace.PiNat
+import Mathlib.Topology.Continuous
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Algebra.Group.Even
+public import Mathlib.Algebra.Group.Monoid
+public import Mathlib.Algebra.Group.Nat.Defs
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Ring.Nat
+public import Mathlib.Basic.Finite.Defs
+public import Mathlib.Basic.FunLike.Basic
+public import Mathlib.Basic.FunLike.Equiv
+public import Mathlib.Basic.Logic.Basic
+public import Mathlib.Basic.SProd
+public import Mathlib.Basic.SetLike.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Dedup
+public import Mathlib.Data.Finset.Defs
+public import Mathlib.Data.Finset.Empty
+public import Mathlib.Data.Finset.Insert
+public import Mathlib.Data.Finset.Lattice.Basic
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Finset.Range
+public import Mathlib.Data.Finset.SDiff
+public import Mathlib.Data.Nat.Basic
+public import Mathlib.Data.Nat.Cast.Defs
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Data.Nat.Init
+public import Mathlib.Data.Set.BooleanAlgebra
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.Set.CoeSort
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Data.Set.Defs
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Logic.Encodable.Basic
+public import Mathlib.Logic.Equiv.Defs
+public import Mathlib.Logic.Equiv.List
+public import Mathlib.Logic.Function.Defs
+public import Mathlib.Logic.Pairwise
+public import Mathlib.Order.CompleteBooleanAlgebra
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Order.Defs.Lattice
+public import Mathlib.Order.Defs.LinearOrder
+public import Mathlib.Order.Defs.PartialOrder
+public import Mathlib.Order.Disjoint
+public import Mathlib.Order.Filter.Defs
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Order.Lattice
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Order.Monotone.Defs
+public import Mathlib.Order.Nat
+public import Mathlib.Order.Notation
+public import Mathlib.Order.SetNotation
+public import Mathlib.Order.SymmDiff
+public import Mathlib.Topology.Baire.BaireMeasurable
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Defs.Basic
+public import Mathlib.Topology.Defs.Filter
+public import Mathlib.Topology.Defs.Induced
+public import Mathlib.Topology.GDelta.Basic
+public import Mathlib.Topology.Homeomorph.Defs
+public import Mathlib.Topology.Metrizable.Basic
+public import Mathlib.Topology.Order
+public import Mathlib.Topology.Separation.Hausdorff
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.OcaTrivial`
