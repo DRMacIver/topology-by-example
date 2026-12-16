@@ -122,11 +122,18 @@ jobs:
       cache_key: ${{ steps.keys.outputs.key }}
       cache_base: ${{ steps.keys.outputs.base }}
       silos_matrix: ${{ steps.plan.outputs.silos_matrix || '[]' }}
+      w0_matrix: ${{ steps.plan.outputs.w0_matrix || '[]' }}
       w1_matrix: ${{ steps.plan.outputs.w1_matrix || '[]' }}
       w2_matrix: ${{ steps.plan.outputs.w2_matrix || '[]' }}
-      w2_silo_matrix: ${{ steps.plan.outputs.w2_silo_matrix || '[]' }}
+      w0_lint_matrix: ${{ steps.plan.outputs.w0_lint_matrix || '[]' }}
+      w1_lint_matrix: ${{ steps.plan.outputs.w1_lint_matrix || '[]' }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            lean
+            tools
+            .github/actions
 
       - name: Check whether Lean inputs changed
         id: scope
@@ -221,7 +228,7 @@ jobs:
         run: |
           python3 tools/lean_ci_shards.py plan \
             --out /tmp/lean-shard-plan.json \
-            --w1-core 11 --w1-cw 2 --w1-ch 2 --w2 14 --w2-silo 3 \
+            --w0 18 --w1 17 --w2 18 --w0-lint 1 --w1-lint 1 \
             --github-output "$GITHUB_OUTPUT"
 
       - name: Upload shard plan
@@ -245,6 +252,11 @@ jobs:
         shard: ${{ fromJSON(needs.lean-plan.outputs.silos_matrix) }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            lean
+            tools
+            .github/actions
       - uses: ./.github/actions/restore-lean-deps
       - uses: actions/download-artifact@v4
         with:
@@ -270,10 +282,92 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-  lean-w1:
+  lean-w0:
     name: Lean ${{ matrix.shard }}
     needs: [lean-plan]
-    if: needs.lean-plan.outputs.cold == 'true' && needs.lean-plan.outputs.w1_matrix != '[]'
+    if: needs.lean-plan.outputs.cold == 'true' && needs.lean-plan.outputs.w0_matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.lean-plan.outputs.w0_matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            lean
+            tools
+            .github/actions
+      - uses: ./.github/actions/restore-lean-deps
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-shard-plan
+          path: /tmp
+      - name: Build ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "${{ matrix.shard }}")
+          (cd lean && lake build --wfail --fail-fast $targets)
+          python3 tools/lean_ci_shards.py pack \
+            --plan /tmp/lean-shard-plan.json \
+            --shard "${{ matrix.shard }}" \
+            --out "/tmp/out/${{ matrix.shard }}.tar.zst"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-out-w0-${{ matrix.shard }}
+          path: /tmp/out/${{ matrix.shard }}.tar.zst
+          compression-level: 0
+          retention-days: 1
+
+  lean-w0-lint:
+    name: Lean ${{ matrix.shard }}
+    needs: [lean-plan, lean-w0]
+    if: >-
+      needs.lean-plan.outputs.cold == 'true'
+      && needs.lean-plan.outputs.w0_lint_matrix != '[]'
+      && needs.lean-w0.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.lean-plan.outputs.w0_lint_matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            lean
+            tools
+            .github/actions
+      - uses: ./.github/actions/restore-lean-deps
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-shard-plan
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w0-*
+          path: /tmp/lean-shards
+          merge-multiple: true
+      - name: Lint ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          mkdir -p lean/.lake/build
+          find /tmp/lean-shards -name '*.tar.zst' -print0 \
+            | xargs -0 -n 1 -P 4 sh -c 'zstd -dc "$1" | tar -C lean/.lake/build -xf -' _
+          python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard "${{ matrix.shard }}" > /tmp/lint-mods.txt
+          if [ -s /tmp/lint-mods.txt ]; then
+            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/lint-mods.txt)
+          fi
+
+  lean-w1:
+    name: Lean ${{ matrix.shard }}
+    needs: [lean-plan, lean-w0]
+    if: >-
+      needs.lean-plan.outputs.cold == 'true'
+      && needs.lean-plan.outputs.w1_matrix != '[]'
+      && needs.lean-w0.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -282,20 +376,29 @@ jobs:
         shard: ${{ fromJSON(needs.lean-plan.outputs.w1_matrix) }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            lean
+            tools
+            .github/actions
       - uses: ./.github/actions/restore-lean-deps
       - uses: actions/download-artifact@v4
         with:
           name: lean-shard-plan
           path: /tmp
-      - name: Build and lint ${{ matrix.shard }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w0-*
+          path: /tmp/lean-shards
+          merge-multiple: true
+      - name: Unpack Wave 0 outputs and build ${{ matrix.shard }}
         run: |
           set -euo pipefail
+          mkdir -p lean/.lake/build
+          find /tmp/lean-shards -name '*.tar.zst' -print0 \
+            | xargs -0 -n 1 -P 4 sh -c 'zstd -dc "$1" | tar -C lean/.lake/build -xf -' _
           targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "${{ matrix.shard }}")
           (cd lean && lake build --wfail --fail-fast $targets)
-          python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard "${{ matrix.shard }}" > /tmp/lint-mods.txt
-          if [ -s /tmp/lint-mods.txt ]; then
-            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/lint-mods.txt)
-          fi
           python3 tools/lean_ci_shards.py pack \
             --plan /tmp/lean-shard-plan.json \
             --shard "${{ matrix.shard }}" \
@@ -307,12 +410,60 @@ jobs:
           compression-level: 0
           retention-days: 1
 
+  lean-w1-lint:
+    name: Lean ${{ matrix.shard }}
+    needs: [lean-plan, lean-w0, lean-w1]
+    if: >-
+      needs.lean-plan.outputs.cold == 'true'
+      && needs.lean-plan.outputs.w1_lint_matrix != '[]'
+      && needs.lean-w0.result == 'success'
+      && needs.lean-w1.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.lean-plan.outputs.w1_lint_matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            lean
+            tools
+            .github/actions
+      - uses: ./.github/actions/restore-lean-deps
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-shard-plan
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w0-*
+          path: /tmp/lean-shards
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w1-*
+          path: /tmp/lean-shards
+          merge-multiple: true
+      - name: Lint ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          mkdir -p lean/.lake/build
+          find /tmp/lean-shards -name '*.tar.zst' -print0 \
+            | xargs -0 -n 1 -P 4 sh -c 'zstd -dc "$1" | tar -C lean/.lake/build -xf -' _
+          python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard "${{ matrix.shard }}" > /tmp/lint-mods.txt
+          if [ -s /tmp/lint-mods.txt ]; then
+            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/lint-mods.txt)
+          fi
+
   lean-w2:
     name: Lean ${{ matrix.shard }}
-    needs: [lean-plan, lean-w1]
+    needs: [lean-plan, lean-w0, lean-w1]
     if: >-
       needs.lean-plan.outputs.cold == 'true'
       && needs.lean-plan.outputs.w2_matrix != '[]'
+      && needs.lean-w0.result == 'success'
       && needs.lean-w1.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -322,6 +473,11 @@ jobs:
         shard: ${{ fromJSON(needs.lean-plan.outputs.w2_matrix) }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            lean
+            tools
+            .github/actions
       - uses: ./.github/actions/restore-lean-deps
       - uses: actions/download-artifact@v4
         with:
@@ -329,16 +485,20 @@ jobs:
           path: /tmp
       - uses: actions/download-artifact@v4
         with:
+          pattern: lean-out-w0-*
+          path: /tmp/lean-shards
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
           pattern: lean-out-w1-*
           path: /tmp/lean-shards
           merge-multiple: true
-      - name: Unpack Wave 1 outputs, build and lint ${{ matrix.shard }}
+      - name: Unpack Wave 0+1 outputs, build and lint ${{ matrix.shard }}
         run: |
           set -euo pipefail
           mkdir -p lean/.lake/build
-          for f in /tmp/lean-shards/*.tar.zst; do
-            zstd -T0 -dc "$f" | tar -C lean/.lake/build -xf -
-          done
+          find /tmp/lean-shards -name '*.tar.zst' -print0 \
+            | xargs -0 -n 1 -P 4 sh -c 'zstd -dc "$1" | tar -C lean/.lake/build -xf -' _
           targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "${{ matrix.shard }}")
           (cd lean && lake build --wfail --fail-fast $targets)
           python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard "${{ matrix.shard }}" > /tmp/lint-mods.txt
@@ -356,65 +516,10 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-  lean-w2-silo:
-    name: Lean ${{ matrix.shard }}
-    needs: [lean-plan, lean-silos, lean-w1]
-    if: >-
-      needs.lean-plan.outputs.cold == 'true'
-      && needs.lean-plan.outputs.w2_silo_matrix != '[]'
-      && needs.lean-w1.result == 'success'
-      && needs.lean-silos.result == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: ${{ fromJSON(needs.lean-plan.outputs.w2_silo_matrix) }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/restore-lean-deps
-      - uses: actions/download-artifact@v4
-        with:
-          name: lean-shard-plan
-          path: /tmp
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: lean-out-w1-*
-          path: /tmp/lean-shards
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: lean-out-silos-*
-          path: /tmp/lean-shards
-          merge-multiple: true
-      - name: Unpack Wave 1 + Silo outputs, build and lint ${{ matrix.shard }}
-        run: |
-          set -euo pipefail
-          mkdir -p lean/.lake/build
-          for f in /tmp/lean-shards/*.tar.zst; do
-            zstd -T0 -dc "$f" | tar -C lean/.lake/build -xf -
-          done
-          targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "${{ matrix.shard }}")
-          (cd lean && lake build --wfail --fail-fast $targets)
-          python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard "${{ matrix.shard }}" > /tmp/lint-mods.txt
-          if [ -s /tmp/lint-mods.txt ]; then
-            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/lint-mods.txt)
-          fi
-          python3 tools/lean_ci_shards.py pack \
-            --plan /tmp/lean-shard-plan.json \
-            --shard "${{ matrix.shard }}" \
-            --out "/tmp/out/${{ matrix.shard }}.tar.zst"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: lean-out-w2silo-${{ matrix.shard }}
-          path: /tmp/out/${{ matrix.shard }}.tar.zst
-          compression-level: 0
-          retention-days: 1
-
   lean:
     # Retain the existing required check name for branch protection.
     name: Lean (lake build --wfail, lake lint)
-    needs: [lean-plan, lean-silos, lean-w1, lean-w2, lean-w2-silo]
+    needs: [lean-plan, lean-silos, lean-w0, lean-w1, lean-w2, lean-w0-lint, lean-w1-lint]
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -439,9 +544,15 @@ jobs:
             exit 1
           fi
           if [ "$COLD" = "true" ]; then
-            for res in "${{ needs.lean-silos.result }}" "${{ needs.lean-w1.result }}" "${{ needs.lean-w2.result }}" "${{ needs.lean-w2-silo.result }}"; do
+            for res in \
+              "${{ needs.lean-silos.result }}" \
+              "${{ needs.lean-w0.result }}" \
+              "${{ needs.lean-w1.result }}" \
+              "${{ needs.lean-w2.result }}" \
+              "${{ needs.lean-w0-lint.result }}" \
+              "${{ needs.lean-w1-lint.result }}"; do
               if [ "$res" != "success" ] && [ "$res" != "skipped" ]; then
-                echo "::error::One or more cold Lean build shards did not succeed ($res)"
+                echo "::error::One or more cold Lean build/lint shards did not succeed ($res)"
                 exit 1
               fi
             done
@@ -458,13 +569,15 @@ jobs:
             uv.lock
 
       - name: Restore Lean toolchain and Mathlib dependencies (SquashFS)
+        id: restore-deps
         if: env.LIBRARY == 'true'
         uses: ./.github/actions/restore-lean-deps
 
       # Confirm every Mathlib dependency is prebuilt before our build starts (never build Mathlib
-      # from source).
+      # from source). Skipped on a SquashFS cache hit because the immutable image was verified
+      # with `lake build --no-build Mathlib` before packing.
       - name: Verify Mathlib prebuilt cache
-        if: env.LIBRARY == 'true'
+        if: env.LIBRARY == 'true' && steps.restore-deps.outputs.cache-hit != 'true'
         working-directory: lean
         run: |
           if ! lake build --no-build Mathlib; then
@@ -553,9 +666,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p lean/.lake/build
-          for f in /tmp/lean-shards/*.tar.zst; do
-            zstd -T0 -dc "$f" | tar -C lean/.lake/build -xf -
-          done
+          find /tmp/lean-shards -name '*.tar.zst' -print0 \
+            | xargs -0 -n 1 -P 4 sh -c 'zstd -dc "$1" | tar -C lean/.lake/build -xf -' _
 
       # Fast stand-in for Mathlib's longLine linter (lines containing http are exempt).
       - name: Long lines in changed Lean files
@@ -594,42 +706,65 @@ jobs:
         if: env.LIBRARY == 'true'
         run: uv sync --locked
 
-      # Run all post-build verification checks in parallel across the runner's 4 CPUs.
+      # Run post-build checks with 2-way concurrency to avoid 16 GiB RAM thrashing across
+      # multiple full-environment Lean processes.
       - name: Check claims, awards, rank data, and Counterexamples declarations
         if: env.LIBRARY == 'true'
         run: |
           set -euo pipefail
-          pids=()
-          names=()
 
-          run_bg() {
-            local label="$1"
-            shift
-            ( "$@" ) > "/tmp/check-${label}.log" 2>&1 &
-            pids+=($!)
-            names+=("$label")
-          }
+          (
+            set -euo pipefail
+            if [ "$BUILD" = "true" ]; then
+              echo "=== Running catalogue ==="
+              .venv/bin/python -m topology_by_example.catalogue
+            fi
+            echo "=== Running counterexamples ==="
+            .venv/bin/pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
+          ) > /tmp/check-worker-a.log 2>&1 &
+          pid_a=$!
 
-          run_bg counterexamples .venv/bin/pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
-
+          pid_b=
           if [ "$BUILD" = "true" ]; then
-            run_bg compiled-claims .venv/bin/pytest -n 0 tests/test_compiled_claims.py
-            run_bg catalogue .venv/bin/python -m topology_by_example.catalogue
-            run_bg awards .venv/bin/python tools/check_awards.py
-            run_bg rank-export bash -c '(cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -'
+            (
+              set -euo pipefail
+              echo "=== Running awards ==="
+              .venv/bin/python tools/check_awards.py
+              echo "=== Running compiled-claims ==="
+              .venv/bin/pytest -n 0 tests/test_compiled_claims.py
+              echo "=== Running rank-export ==="
+              (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
+              if [ "$COLD" = "true" ]; then
+                echo "=== Running merge lint ==="
+                python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge > /tmp/merge-lint.txt
+                if [ -s /tmp/merge-lint.txt ]; then
+                  (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
+                fi
+              fi
+            ) > /tmp/check-worker-b.log 2>&1 &
+            pid_b=$!
           fi
 
           failed=0
-          for i in "${!pids[@]}"; do
-            if ! wait "${pids[$i]}"; then
-              echo "::error::Check '${names[$i]}' failed:"
-              cat "/tmp/check-${names[$i]}.log"
+          if ! wait "$pid_a"; then
+            echo "::error::Post-build check worker A failed:"
+            cat /tmp/check-worker-a.log
+            failed=1
+          else
+            echo "=== Post-build check worker A passed ==="
+            tail -n 30 /tmp/check-worker-a.log
+          fi
+
+          if [ -n "$pid_b" ]; then
+            if ! wait "$pid_b"; then
+              echo "::error::Post-build check worker B failed:"
+              cat /tmp/check-worker-b.log
               failed=1
             else
-              echo "=== Check '${names[$i]}' passed ==="
-              tail -n 20 "/tmp/check-${names[$i]}.log"
+              echo "=== Post-build check worker B passed ==="
+              tail -n 30 /tmp/check-worker-b.log
             fi
-          done
+          fi
           if [ "$failed" -ne 0 ]; then exit 1; fi
 
           if [ "$BUILD" = "true" ]; then
@@ -654,25 +789,15 @@ jobs:
           path: lean/.lake/build
           key: ${{ env.CACHE_KEY }}
 
-      # Environment linters (docBlame, simpNF, ...):
-      # - On cold sharded runs, every non-Merge TopologyByExample module was already linted by its
-      #   owner shard, so Merge only lints its ~21 root modules (~4s).
-      # - On warm runs, lint Core + every added or modified non-Wip TopologyByExample module.
+      # Environment linters (docBlame, simpNF, ...) on warm runs (cold runs linted every module
+      # across silos, w0-lint, w1-lint, w2, and Merge worker B).
       - name: lake lint
-        if: env.BUILD == 'true'
+        if: env.BUILD == 'true' && env.COLD != 'true'
         working-directory: lean
         env:
           DIFF_BASE: ${{ env.BASE }}
         run: |
           set -euo pipefail
-          if [ "$COLD" = "true" ]; then
-            python3 ../tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge > /tmp/merge-lint.txt
-            if [ -s /tmp/merge-lint.txt ]; then
-              lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt
-            fi
-            exit 0
-          fi
-
           lake lint -- --no-build TopologyByExample.Core
 
           extra_mods=()

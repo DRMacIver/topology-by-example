@@ -25,7 +25,7 @@ runs:
       id: key
       shell: bash
       run: |
-        echo "key=lean-sqfs-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}" >> "$GITHUB_OUTPUT"
+        echo "key=lean-sqfs-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}" >> "$GITHUB_OUTPUT"
 
     - name: Restore SquashFS dependencies image
       id: sqfs
@@ -97,7 +97,7 @@ runs:
         mv "$HOME/.elan" /tmp/sqfs-stage/elan
         mv lean/.lake/packages /tmp/sqfs-stage/packages
         mksquashfs /tmp/sqfs-stage /tmp/lean-deps-cache/lean-deps.sqfs \
-          -comp zstd -Xcompression-level 3 -processors "$(nproc)" -noappend -quiet
+          -b 512K -comp zstd -Xcompression-level 9 -processors "$(nproc)" -noappend -quiet
         mv /tmp/sqfs-stage/elan "$HOME/.elan"
         mv /tmp/sqfs-stage/packages lean/.lake/packages
         rmdir /tmp/sqfs-stage

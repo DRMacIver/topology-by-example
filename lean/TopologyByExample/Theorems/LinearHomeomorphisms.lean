@@ -5,6 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
+public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import TopologyByExample.Spaces.RealDirectSum
 
 /-!

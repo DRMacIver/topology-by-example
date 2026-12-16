@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.KanHomotopy
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic

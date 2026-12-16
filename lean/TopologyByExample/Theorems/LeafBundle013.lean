@@ -14,6 +14,7 @@ public import Mathlib.Topology.Order.AtTopBotIxx
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+import all TopologyByExample.Spaces.CWManifoldBase
 import all TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff

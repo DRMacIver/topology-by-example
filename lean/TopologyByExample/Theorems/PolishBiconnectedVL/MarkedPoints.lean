@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import Mathlib.NumberTheory.Real.Irrational
 public import TopologyByExample.Theorems.SparseTwin004
 

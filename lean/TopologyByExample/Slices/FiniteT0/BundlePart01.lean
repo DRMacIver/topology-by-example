@@ -39,9 +39,9 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.Piecewise
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.CWCompact1D
-public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Spaces.CWCircleBase
+public import TopologyByExample.Spaces.CWWedgeBase
+public import TopologyByExample.Theorems.CWComplexExclusionsBase
 public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.DispersionPoint

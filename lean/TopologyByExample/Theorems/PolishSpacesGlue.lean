@@ -6,11 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.DisjointCubes
+public import TopologyByExample.Spaces.HyperbolicRegionProperties
+public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesClassic2
-public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
 public import TopologyByExample.Theorems.PolishSpacesOperators
 public import TopologyByExample.Theorems.PolishSpacesOrderDim

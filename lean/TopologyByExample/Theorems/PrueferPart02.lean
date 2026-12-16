@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.PrueferPart01
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity

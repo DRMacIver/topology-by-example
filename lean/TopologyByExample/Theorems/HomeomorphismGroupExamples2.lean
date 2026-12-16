@@ -37,53 +37,7 @@ open scoped LinearAlgebra.Projectivization
 
 namespace TopologyByExample.HomeoGroups
 
-/-! ### 1. One-point compactification lift and Circle (`S¹`) -/
-
-/-- Lift an autohomeomorphism of `X` to `OnePoint X` fixing `∞`. -/
-def onePointHomeoLift {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X) :
-    OnePoint X ≃ₜ OnePoint X :=
-  let e : OnePoint X ≃ OnePoint X := Equiv.optionCongr f.toEquiv
-  { toEquiv := e
-    continuous_toFun := by
-      rw [continuous_def]
-      intro s hs
-      by_cases hinf : (OnePoint.infty : OnePoint X) ∈ s
-      · have hmem : (OnePoint.infty : OnePoint X) ∈ e ⁻¹' s := hinf
-        change IsOpen (e ⁻¹' s)
-        rw [OnePoint.isOpen_iff_of_mem hmem]
-        rw [OnePoint.isOpen_iff_of_mem hinf] at hs
-        have hcompl : ((OnePoint.some : X → OnePoint X) ⁻¹' (e ⁻¹' s))ᶜ =
-            f ⁻¹' ((OnePoint.some : X → OnePoint X) ⁻¹' s)ᶜ := by ext x; rfl
-        rw [hcompl]
-        exact ⟨hs.1.preimage f.continuous, f.isCompact_preimage.2 hs.2⟩
-      · have hnot : (OnePoint.infty : OnePoint X) ∉ e ⁻¹' s := hinf
-        change IsOpen (e ⁻¹' s)
-        rw [OnePoint.isOpen_iff_of_notMem hnot]
-        rw [OnePoint.isOpen_iff_of_notMem hinf] at hs
-        have hpre : (OnePoint.some : X → OnePoint X) ⁻¹' (e ⁻¹' s) =
-            f ⁻¹' ((OnePoint.some : X → OnePoint X) ⁻¹' s) := by ext x; rfl
-        rw [hpre]
-        exact hs.preimage f.continuous
-    continuous_invFun := by
-      rw [continuous_def]
-      intro s hs
-      by_cases hinf : (OnePoint.infty : OnePoint X) ∈ s
-      · have hmem : (OnePoint.infty : OnePoint X) ∈ e.symm ⁻¹' s := hinf
-        change IsOpen (e.symm ⁻¹' s)
-        rw [OnePoint.isOpen_iff_of_mem hmem]
-        rw [OnePoint.isOpen_iff_of_mem hinf] at hs
-        have hcompl : ((OnePoint.some : X → OnePoint X) ⁻¹' (e.symm ⁻¹' s))ᶜ =
-            f.symm ⁻¹' ((OnePoint.some : X → OnePoint X) ⁻¹' s)ᶜ := by ext x; rfl
-        rw [hcompl]
-        exact ⟨hs.1.preimage f.symm.continuous, f.symm.isCompact_preimage.2 hs.2⟩
-      · have hnot : (OnePoint.infty : OnePoint X) ∉ e.symm ⁻¹' s := hinf
-        change IsOpen (e.symm ⁻¹' s)
-        rw [OnePoint.isOpen_iff_of_notMem hnot]
-        rw [OnePoint.isOpen_iff_of_notMem hinf] at hs
-        have hpre : (OnePoint.some : X → OnePoint X) ⁻¹' (e.symm ⁻¹' s) =
-            f.symm ⁻¹' ((OnePoint.some : X → OnePoint X) ⁻¹' s) := by ext x; rfl
-        rw [hpre]
-        exact hs.preimage f.symm.continuous }
+/-! ### 1. Circle (`S¹`) -/
 
 /-- `Circle` is strongly 2-homogeneous (via rotations and `OnePoint ℝ ≃ₜ Circle`). -/
 theorem circle_stronglyTwoHomogeneous : StronglyTwoHomogeneousSpace Circle := by

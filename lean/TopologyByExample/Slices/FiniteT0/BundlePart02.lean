@@ -25,8 +25,8 @@ public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public meta import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Slices.FiniteT0.BundlePart01
-public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Spaces.CWWedgeBase
+public import TopologyByExample.Theorems.CWComplexExclusionsBase
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.FinitePosetDimension
 public import TopologyByExample.Theorems.FiniteT0

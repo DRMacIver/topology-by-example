@@ -33,8 +33,8 @@ public import TopologyByExample.Theorems.Consolidated.CompleteErdos
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.PseudoArcExtension
 public import TopologyByExample.Theorems.Consolidated.Sweep29
+public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh

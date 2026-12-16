@@ -8,8 +8,12 @@ module
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Spaces.SparseTwin006
+public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+public import TopologyByExample.Spaces.PseudoArc
+public import TopologyByExample.Spaces.SparseTwin013
+public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.CWManifoldLandmarks

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 
@@ -1873,5 +1874,182 @@ theorem openExtension_compactOpenHomeoGroup_of_discrete [DiscreteTopology X] :
     exact hsub y x
 
 end OpenExtension
+
+section OnePointAndArens
+
+/-- Lift an autohomeomorphism of `X` to `OnePoint X` fixing `∞`. -/
+def onePointHomeoLift {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X) :
+    OnePoint X ≃ₜ OnePoint X :=
+  let e : OnePoint X ≃ OnePoint X := Equiv.optionCongr f.toEquiv
+  { toEquiv := e
+    continuous_toFun := by
+      rw [continuous_def]
+      intro s hs
+      by_cases hinf : (OnePoint.infty : OnePoint X) ∈ s
+      · have hmem : (OnePoint.infty : OnePoint X) ∈ e ⁻¹' s := hinf
+        change IsOpen (e ⁻¹' s)
+        rw [OnePoint.isOpen_iff_of_mem hmem]
+        rw [OnePoint.isOpen_iff_of_mem hinf] at hs
+        have hcompl : ((OnePoint.some : X → OnePoint X) ⁻¹' (e ⁻¹' s))ᶜ =
+            f ⁻¹' ((OnePoint.some : X → OnePoint X) ⁻¹' s)ᶜ := by ext x; rfl
+        rw [hcompl]
+        exact ⟨hs.1.preimage f.continuous, f.isCompact_preimage.2 hs.2⟩
+      · have hnot : (OnePoint.infty : OnePoint X) ∉ e ⁻¹' s := hinf
+        change IsOpen (e ⁻¹' s)
+        rw [OnePoint.isOpen_iff_of_notMem hnot]
+        rw [OnePoint.isOpen_iff_of_notMem hinf] at hs
+        have hpre : (OnePoint.some : X → OnePoint X) ⁻¹' (e ⁻¹' s) =
+            f ⁻¹' ((OnePoint.some : X → OnePoint X) ⁻¹' s) := by ext x; rfl
+        rw [hpre]
+        exact hs.preimage f.continuous
+    continuous_invFun := by
+      rw [continuous_def]
+      intro s hs
+      by_cases hinf : (OnePoint.infty : OnePoint X) ∈ s
+      · have hmem : (OnePoint.infty : OnePoint X) ∈ e.symm ⁻¹' s := hinf
+        change IsOpen (e.symm ⁻¹' s)
+        rw [OnePoint.isOpen_iff_of_mem hmem]
+        rw [OnePoint.isOpen_iff_of_mem hinf] at hs
+        have hcompl : ((OnePoint.some : X → OnePoint X) ⁻¹' (e.symm ⁻¹' s))ᶜ =
+            f.symm ⁻¹' ((OnePoint.some : X → OnePoint X) ⁻¹' s)ᶜ := by ext x; rfl
+        rw [hcompl]
+        exact ⟨hs.1.preimage f.symm.continuous, f.symm.isCompact_preimage.2 hs.2⟩
+      · have hnot : (OnePoint.infty : OnePoint X) ∉ e.symm ⁻¹' s := hinf
+        change IsOpen (e.symm ⁻¹' s)
+        rw [OnePoint.isOpen_iff_of_notMem hnot]
+        rw [OnePoint.isOpen_iff_of_notMem hinf] at hs
+        have hpre : (OnePoint.some : X → OnePoint X) ⁻¹' (e.symm ⁻¹' s) =
+            f.symm ⁻¹' ((OnePoint.some : X → OnePoint X) ⁻¹' s) := by ext x; rfl
+        rw [hpre]
+        exact hs.preimage f.symm.continuous }
+
+/-- Arens's theorem (1946): for every locally compact, locally connected Hausdorff space `X`,
+the compact-open topology makes `Homeo(X)` a topological group. -/
+theorem locallyCompact_locallyConnected_t2_compactOpenHomeoGroup {X : Type u}
+    [TopologicalSpace X] [LocallyCompactSpace X] [LocallyConnectedSpace X] [T2Space X] :
+    CompactOpenHomeoGroup X := by
+  let _ : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X
+  have hcomp : Continuous (fun p : (X ≃ₜ X) × (X ≃ₜ X) ↦ p.1.trans p.2) := by
+    rw [continuous_induced_rng]
+    change Continuous (fun p : (X ≃ₜ X) × (X ≃ₜ X) ↦ (p.1.trans p.2).toContinuousMap)
+    have hfun : (fun p : (X ≃ₜ X) × (X ≃ₜ X) ↦ (p.1.trans p.2).toContinuousMap) =
+        fun p ↦ p.2.toContinuousMap.comp p.1.toContinuousMap := by
+      ext ⟨f, g⟩ x; rfl
+    rw [hfun]
+    have hcomp_c : Continuous (fun p : C(X, X) × C(X, X) ↦ p.2.comp p.1) :=
+      ContinuousMap.continuous_comp'
+    have hcoe : Continuous (Homeomorph.toContinuousMap : (X ≃ₜ X) → C(X, X)) :=
+      continuous_induced_dom
+    exact hcomp_c.comp ((hcoe.comp continuous_fst).prodMk (hcoe.comp continuous_snd))
+  have hinv_refl : ∀ (K U : Set X), IsCompact K → IsOpen U → K ⊆ U →
+      ∃ W : Set (X ≃ₜ X), IsOpen W ∧ Homeomorph.refl X ∈ W ∧
+        ∀ h ∈ W, MapsTo h.symm K U := by
+    intro K U hKc hUo hKU
+    have hVex : ∀ x : K, ∃ N : Set X, IsCompact N ∧ x.val ∈ interior N ∧ N ⊆ U := fun x ↦
+      exists_compact_subset hUo (hKU x.property)
+    choose N hNc hNint hNU using hVex
+    have hKcov : K ⊆ ⋃ x : K, interior (N x) := fun x hx ↦
+      mem_iUnion.2 ⟨⟨x, hx⟩, hNint ⟨x, hx⟩⟩
+    obtain ⟨t, ht⟩ := hKc.elim_finite_subcover (fun x : K ↦ interior (N x))
+      (fun _ ↦ isOpen_interior) hKcov
+    let V : Set X := ⋃ x ∈ t, interior (N x)
+    have hVo : IsOpen V := isOpen_biUnion fun _ _ ↦ isOpen_interior
+    have hKV : K ⊆ V := ht
+    have hVcl_sub : closure V ⊆ ⋃ x ∈ t, N x :=
+      closure_minimal (iUnion₂_mono fun _ _ ↦ interior_subset)
+        (t.finite_toSet.isClosed_biUnion fun a _ ↦ (hNc a).isClosed)
+    have hVcl_c : IsCompact (closure V) :=
+      (t.isCompact_biUnion fun a _ ↦ hNc a).of_isClosed_subset isClosed_closure hVcl_sub
+    have hVcl_U : closure V ⊆ U := hVcl_sub.trans (iUnion₂_subset fun a _ ↦ hNU a)
+    let B : Set X := frontier V
+    have hBc : IsCompact B :=
+      hVcl_c.of_isClosed_subset isClosed_frontier frontier_subset_closure
+    have hCex : ∀ x : K, ∃ C : Set X, x.val ∈ C ∧ IsOpen C ∧ IsConnected C ∧
+        IsCompact (closure C) ∧ closure C ⊆ V := fun x ↦ by
+      obtain ⟨L, hLc, hLint, hLV⟩ := exists_compact_subset hVo (hKV x.property)
+      let C : Set X := connectedComponentIn (interior L) x.val
+      have hCo : IsOpen C := isOpen_interior.connectedComponentIn
+      have hxC : x.val ∈ C := mem_connectedComponentIn hLint
+      have hCc : IsConnected C := ⟨⟨x.val, hxC⟩, isPreconnected_connectedComponentIn⟩
+      have hCL : C ⊆ L := (connectedComponentIn_subset (interior L) x.val).trans interior_subset
+      have hCcl_L : closure C ⊆ L := closure_minimal hCL hLc.isClosed
+      exact ⟨C, hxC, hCo, hCc, hLc.of_isClosed_subset isClosed_closure hCcl_L,
+        hCcl_L.trans hLV⟩
+    choose C hxC hCo hCc hCcl_c hCcl_V using hCex
+    obtain ⟨s, hs⟩ := hKc.elim_finite_subcover C hCo
+      (fun x hx ↦ mem_iUnion.2 ⟨⟨x, hx⟩, hxC ⟨x, hx⟩⟩)
+    let K' : Set X := ⋃ a ∈ s, closure (C a)
+    have hK'c : IsCompact K' := s.isCompact_biUnion fun a _ ↦ hCcl_c a
+    have hK'V : K' ⊆ V := iUnion₂_subset fun a _ ↦ hCcl_V a
+    let W₀ : Set (X ≃ₜ X) :=
+      Homeomorph.toContinuousMap ⁻¹' {f : C(X, X) | MapsTo f B K'ᶜ}
+    let W₁ : Set (X ≃ₜ X) :=
+      ⋂ a ∈ s, Homeomorph.toContinuousMap ⁻¹' {f : C(X, X) | MapsTo f {a.val} (C a)}
+    refine ⟨W₀ ∩ W₁, ?_, ?_, ?_⟩
+    · refine IsOpen.inter ?_ ?_
+      · exact (ContinuousMap.isOpen_setOfPred_mapsTo hBc hK'c.isClosed.isOpen_compl).preimage
+          continuous_induced_dom
+      · exact s.finite_toSet.isOpen_biInter fun a _ ↦
+          (ContinuousMap.isOpen_setOfPred_mapsTo isCompact_singleton (hCo a)).preimage
+            continuous_induced_dom
+    · refine ⟨?_, ?_⟩
+      · intro b hb hmem
+        exact hb.2 (hVo.interior_eq.symm ▸ hK'V hmem)
+      · simp only [W₁, mem_iInter, mem_preimage, mem_ofPred_eq, MapsTo, mem_singleton_iff,
+          Homeomorph.coe_toContinuousMap, Homeomorph.refl_apply]
+        intro a _ y hy
+        exact hy ▸ hxC a
+    · intro h ⟨hW₀, hW₁⟩ y hyK
+      obtain ⟨a, has, hyC⟩ := mem_iUnion₂.1 (hs hyK)
+      have hha : h a.val ∈ C a := (mem_iInter₂.1 hW₁ a has) rfl
+      have hSconn : IsPreconnected (h.symm '' C a) :=
+        (hCc a).isPreconnected.image h.symm h.symm.continuous.continuousOn
+      have hS_no_fr : Disjoint (h.symm '' C a) (frontier V) := by
+        rw [disjoint_left]
+        rintro z ⟨w, hwC, rfl⟩ hzB
+        have hmemK' : w ∈ K' := mem_iUnion₂.2 ⟨a, has, subset_closure hwC⟩
+        have hnot := hW₀ hzB
+        change h (h.symm w) ∉ K' at hnot
+        rw [h.apply_symm_apply] at hnot
+        exact hnot hmemK'
+      have hS_sub : h.symm '' C a ⊆ V ∪ (closure V)ᶜ := by
+        intro z hz
+        by_cases hzcl : z ∈ closure V
+        · left
+          by_contra hzV
+          exact disjoint_left.1 hS_no_fr hz ⟨hzcl, by rwa [hVo.interior_eq]⟩
+        · exact Or.inr hzcl
+      have hS_meet : ((h.symm '' C a) ∩ V).Nonempty :=
+        ⟨a.val, ⟨h a.val, hha, h.symm_apply_apply a.val⟩, hKV a.property⟩
+      have hS_in_V : h.symm '' C a ⊆ V := by
+        intro z hz
+        rcases hS_sub hz with hzV | hzout
+        · exact hzV
+        · exfalso
+          have hsep := hSconn V (closure V)ᶜ hVo isClosed_closure.isOpen_compl hS_sub hS_meet
+            ⟨z, hz, hzout⟩
+          obtain ⟨w, _, hwV, hwout⟩ := hsep
+          exact hwout (subset_closure hwV)
+      exact hVcl_U (subset_closure (hS_in_V ⟨y, hyC, rfl⟩))
+  have hsymm : Continuous (fun h : X ≃ₜ X ↦ h.symm) := by
+    rw [continuous_induced_rng, ContinuousMap.compactOpen_eq, continuous_generateFrom_iff]
+    rintro _ ⟨K, hKc, U, hUo, rfl⟩
+    rw [isOpen_iff_mem_nhds]
+    intro h₀ hh₀
+    have hsub' : h₀.symm '' K ⊆ U := image_subset_iff.2 hh₀
+    obtain ⟨W, hWo, hreflW, hWmap⟩ :=
+      hinv_refl (h₀.symm '' K) U (hKc.image h₀.symm.continuous) hUo hsub'
+    have hpre_o : IsOpen ((fun h : X ≃ₜ X ↦ h.trans h₀.symm) ⁻¹' W) :=
+      hWo.preimage (hcomp.comp (continuous_id.prodMk continuous_const))
+    refine Filter.mem_of_superset (hpre_o.mem_nhds ?_) ?_
+    · change h₀.trans h₀.symm ∈ W
+      simpa [Homeomorph.self_trans_symm] using hreflW
+    · intro h hh x hxK
+      have h1 := hWmap (h.trans h₀.symm) hh ⟨x, hxK, rfl⟩
+      change (h.trans h₀.symm).symm (h₀.symm x) ∈ U at h1
+      simpa [Homeomorph.symm_trans_apply] using h1
+  exact { continuous_comp := hcomp, continuous_symm := hsymm }
+
+end OnePointAndArens
 
 end TopologyByExample.HomeoGroups

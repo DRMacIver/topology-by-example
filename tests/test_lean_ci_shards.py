@@ -1,4 +1,4 @@
-"""Tests for the dynamic Lean CI DAG sharder (tools/lean_ci_shards.py)."""
+"""Tests for the dynamic 3-wave Lean CI DAG sharder (tools/lean_ci_shards.py)."""
 
 from __future__ import annotations
 
@@ -26,13 +26,22 @@ def test_live_plan_is_complete_disjoint_and_topologically_valid():
 
     assert plan["total_modules"] > 2000
     assert plan["waves"]["silos"]
+    assert plan["waves"]["w0"]
     assert plan["waves"]["w1"]
     assert plan["waves"]["w2"]
+    assert plan["waves"]["w0_lint"]
+    assert plan["waves"]["w1_lint"]
     assert plan["merge"]["modules"]
 
-    # Every shard must own at least one module and stay within runner limits.
-    assert len(plan["waves"]["silos"]) + len(plan["waves"]["w1"]) <= 19
-    assert len(plan["waves"]["w2"]) + len(plan["waves"]["w2_silo"]) <= 19
+    # Every wave stays strictly within the 20-runner GitHub Actions concurrency limit.
+    assert len(plan["waves"]["silos"]) + len(plan["waves"]["w0"]) <= 20
+    assert (
+        len(plan["waves"]["silos"])
+        + len(plan["waves"]["w0_lint"])
+        + len(plan["waves"]["w1"])
+        <= 20
+    )
+    assert len(plan["waves"]["w1_lint"]) + len(plan["waves"]["w2"]) <= 19
 
     # Total uploaded + merge modules must equal total_modules with zero overlap.
     owned: set[str] = set()
@@ -86,18 +95,17 @@ globs = ["HSFormal.+"]
         encoding="utf-8",
     )
 
-    plan = shards.compute_plan(lean_dir, w1_core_shards=2, w2_shards=2, w2_silo_shards=1)
+    plan = shards.compute_plan(lean_dir, w0_shards=2, w1_shards=2, w2_shards=2)
     assert plan["total_modules"] == 6
     assert "TopologyByExample" in plan["merge"]["modules"]
     assert "HSFormal.A" in plan["shards"]["silo-hs"]["upload_modules"]
-    assert "TopologyByExample.Forcing.Base" in plan["shards"]["silo-forcing"]["upload_modules"]
-    # S2 depends on silos, so it must land in w2_silo rather than w1 or w2.
-    w2_silo_mods = {
-        m
-        for sid in plan["waves"]["w2_silo"]
-        for m in plan["shards"][sid]["upload_modules"]
+    # S2 depends on silo-hs, so it lands cleanly in merge (zero w2-silo wave needed).
+    assert "TopologyByExample.Spaces.S2" in plan["merge"]["modules"]
+    # Forcing flows through the main waves rather than a dedicated silo.
+    w0_mods = {
+        m for sid in plan["waves"]["w0"] for m in plan["shards"][sid]["upload_modules"]
     }
-    assert "TopologyByExample.Spaces.S2" in w2_silo_mods
+    assert "TopologyByExample.Forcing.Base" in w0_mods
 
 
 def test_module_build_files_skips_setup_json(tmp_path: Path):

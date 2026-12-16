@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Homotopy.HSpaces
-public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Theorems.CWComplexExclusionsBase
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin031`

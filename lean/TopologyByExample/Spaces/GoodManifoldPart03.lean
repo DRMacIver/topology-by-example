@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Spaces.GoodManifoldPart01
 public import TopologyByExample.Spaces.GoodManifoldPart02
 public import TopologyByExample.Spaces.SparseTwin052

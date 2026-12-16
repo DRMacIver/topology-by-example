@@ -28,6 +28,8 @@ public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties

@@ -13,7 +13,7 @@ public import TopologyByExample.Spaces.OpcHewittCondensations
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
+public import TopologyByExample.Theorems.HewittBaseCondensation
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.LinearHomeomorphisms
 public import TopologyByExample.Theorems.PolishSpacesCompactDim

@@ -306,3 +306,102 @@ end Basic
 end BiconnectedBridgeTree
 
 end TopologyByExample
+
+namespace TopologyByExample.OpenProblems.Solutions.Sweep30BConstructions
+
+open TopologyByExample
+
+private theorem finite_of_forall_isClosed_aux {X : Type*} [TopologicalSpace X]
+    [CountablyCompactSpace X] {s : Set X} (h : ∀ t ⊆ s, IsClosed t) : s.Finite := by
+  by_contra hinf
+  obtain ⟨a, -, ha⟩ := CountablyCompactSpace.isCountablyCompact_univ.exists_accPt_of_infinite
+    (subset_univ s) hinf
+  have hc : IsClosed (s \ {a}) := h _ sdiff_subset
+  obtain ⟨y, ⟨hy, hys⟩, hya⟩ := accPt_iff_nhds.1 ha _ (hc.isOpen_compl.mem_nhds fun h' ↦ h'.2 rfl)
+  exact hy ⟨hys, hya⟩
+
+private theorem not_separableSpace_of_pairwiseDisjoint_open_aux {X ι : Type*} [TopologicalSpace X]
+    (hι : ¬Countable ι) (U : ι → Set X) (hopen : ∀ i, IsOpen (U i))
+    (hne : ∀ i, (U i).Nonempty) (hdisj : ∀ i j, i ≠ j → Disjoint (U i) (U j)) :
+    ¬SeparableSpace X := by
+  intro _
+  obtain ⟨D, hDcount, hDdense⟩ := exists_countable_dense X
+  have hmem : ∀ i, ∃ x ∈ D, x ∈ U i := fun i ↦ by
+    obtain ⟨x, hxU, hxD⟩ := hDdense.inter_open_nonempty (U i) (hopen i) (hne i)
+    exact ⟨x, hxD, hxU⟩
+  choose f hfD hfU using hmem
+  have hinj : Function.Injective f := by
+    intro i j hij
+    by_contra hneij
+    exact disjoint_left.1 (hdisj i j hneij) (hfU i) (hij ▸ hfU j)
+  have hcount : Countable ι := by
+    have : Countable D := hDcount.to_subtype
+    exact Function.Injective.countable (f := fun i ↦ (⟨f i, hfD i⟩ : D)) fun i j h ↦
+      hinj (congrArg Subtype.val h)
+  exact hι hcount
+
+/-- `BiconnectedBridgeTree B` is never countably compact: every subset of the global apexes is
+closed. -/
+theorem biconnectedBridgeTree_not_countablyCompactSpace {B : Type} [TopologicalSpace B] :
+    ¬CountablyCompactSpace (BiconnectedBridgeTree B) := by
+  intro _
+  have hfin : (range (BiconnectedBridgeTree.apex (B := B))).Finite := by
+    refine finite_of_forall_isClosed_aux fun T hT ↦ ?_
+    have hTeq : T = BiconnectedBridgeTree.apex '' (BiconnectedBridgeTree.apex ⁻¹' T) :=
+      (image_preimage_eq_iff.2 hT).symm
+    rw [hTeq]
+    exact BiconnectedBridgeTree.isClosed_apex_image _
+  exact Set.infinite_range_of_injective BiconnectedBridgeTree.apex_injective hfin
+
+/-- The root base point (if any) of a node in `BiconnectedBridgeTree B`. -/
+private def bridgeRoot {B : Type} : BiconnectedBridgeTree B → Option B
+  | .apex _ => none
+  | .base b => some b
+  | .child w _ => bridgeRoot w
+
+/-- A concrete ordinary point of `BiconnectedBridge.Space`. -/
+private def witnessBridgeOrd : BiconnectedBridge.Ord :=
+  ⟨BiconnectedBridge.slice 0 BiconnectedBridge.p,
+    fun h ↦ BiconnectedBridge.neg_notMem_row 0
+      (h ▸ (BiconnectedBridge.range_slice 0 ▸ mem_range_self BiconnectedBridge.p)),
+    fun _ h ↦ BiconnectedBridge.p_ne_q (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.1) h)⟩
+
+/-- `BiconnectedBridgeTree B` is not separable whenever `B` is uncountable: the strict descendant
+subtrees of distinct base points form pairwise disjoint nonempty open sets. -/
+theorem biconnectedBridgeTree_not_separableSpace_of_uncountable {B : Type} [TopologicalSpace B]
+    (hB : ¬Countable B) : ¬SeparableSpace (BiconnectedBridgeTree B) := by
+  let U (b : B) : Set (BiconnectedBridgeTree B) :=
+    { x | bridgeRoot x = some b ∧ x ≠ .base b }
+  refine not_separableSpace_of_pairwiseDisjoint_open_aux hB U (fun b ↦ ?_) (fun b ↦ ?_) ?_
+  · rw [BiconnectedBridgeTree.isOpen_iff]
+    refine ⟨?_, fun w ↦ ?_⟩
+    · have hpre : BiconnectedBridgeTree.base ⁻¹' U b = ∅ := by
+        ext c
+        simp [U, bridgeRoot]
+      rw [hpre]
+      exact isOpen_empty
+    · by_cases hw : bridgeRoot w = some b
+      · rw [← isClosed_compl_iff]
+        refine BiconnectedBridge.isClosed_of_subset_ports fun x hx ↦ ?_
+        rw [mem_compl_iff, BiconnectedBridgeTree.mem_copy_preimage] at hx
+        rcases BiconnectedBridgeTree.bridge_cases x with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
+        · exact Or.inl rfl
+        · exact Or.inr (mem_range_self n)
+        · exfalso
+          exact hx (Or.inr (Or.inr ⟨p, rfl, hw, fun h ↦ by cases h⟩))
+      · have hpre : BiconnectedBridgeTree.copy w ⁻¹' U b = ∅ := by
+          ext x
+          rw [BiconnectedBridgeTree.mem_copy_preimage, mem_empty_iff_false, iff_false]
+          rintro (⟨_, hwU⟩ | ⟨n, _, hnU⟩ | ⟨p, _, hpU⟩)
+          · exact hw hwU.1
+          · cases hnU.1
+          · exact hw hpU.1
+        rw [hpre]
+        exact isOpen_empty
+  · exact ⟨.child (.base b) witnessBridgeOrd, rfl, fun h ↦ by cases h⟩
+  · intro b₁ b₂ hne
+    rw [disjoint_left]
+    rintro x ⟨h1, _⟩ ⟨h2, _⟩
+    exact hne (Option.some.inj (h1.symm.trans h2))
+
+end TopologyByExample.OpenProblems.Solutions.Sweep30BConstructions

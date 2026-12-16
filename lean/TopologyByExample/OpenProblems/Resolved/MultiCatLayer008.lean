@@ -23,6 +23,7 @@ import TopologyByExample.Spaces.NonseparableRigidCW
 import all TopologyByExample.Spaces.RigidCW
 import TopologyByExample.Spaces.RigidCWComponent
 import TopologyByExample.Spaces.StarMetrization
+import all TopologyByExample.Theorems.CWComplexExclusionsBase
 import TopologyByExample.Theorems.ArcConnectedness
 import all TopologyByExample.Theorems.CWComplexExclusions
 import TopologyByExample.Theorems.CWNormal

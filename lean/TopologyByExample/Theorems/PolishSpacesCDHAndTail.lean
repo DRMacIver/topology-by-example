@@ -18,7 +18,6 @@ public import TopologyByExample.Spaces.SparseTwin014
 public import TopologyByExample.Spaces.SparseTwin038
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesGlue
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!

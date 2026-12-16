@@ -5,6 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.CWCircleBase
+public import TopologyByExample.Theorems.PrueferPart01
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
+public import TopologyByExample.Theorems.KanHomotopy
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.Independence.CH
@@ -955,6 +959,7 @@ public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexOfClosed
 public import TopologyByExample.Theorems.SparseTwin029
 public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Theorems.CWNoncompactNotFPP
 public import TopologyByExample.Theorems.CWDispersion
 public import TopologyByExample.Theorems.CWLefschetz
 public import TopologyByExample.Theorems.CWMonotoneNormal

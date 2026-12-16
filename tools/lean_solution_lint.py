@@ -71,7 +71,11 @@ def main(argv: list[str] | None = None) -> None:
         if not all(part.isidentifier() for part in module.split(".")):
             raise ValueError(f"Invalid module name {module}")
     for offset in range(0, len(modules), BATCH_SIZE):
-        lint_batch(modules[offset:offset + BATCH_SIZE], only=only)
+        batch = modules[offset:offset + BATCH_SIZE]
+        if only:
+            lint_batch(batch, only=True)
+        else:
+            lint_batch(batch)
 
 
 if __name__ == "__main__":

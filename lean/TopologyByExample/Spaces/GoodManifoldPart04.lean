@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.PrueferPart01
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Order.IsLUB
 public import TopologyByExample.Spaces.GoodManifoldPart01
