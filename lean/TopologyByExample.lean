@@ -1524,6 +1524,8 @@ public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.BoundingScale
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
+public import TopologyByExample.Theorems.BouquetLocal
+public import TopologyByExample.Theorems.BouquetSequences
 public import TopologyByExample.Theorems.BouquetTransfers
 public import TopologyByExample.Theorems.BoxCozero
 public import TopologyByExample.Theorems.BoxProduct.Basic
