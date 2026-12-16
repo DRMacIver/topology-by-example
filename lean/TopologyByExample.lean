@@ -881,7 +881,10 @@ public import TopologyByExample.Spaces.FinitePresentation22851dff
 public import TopologyByExample.Spaces.FiniteRSW
 public import TopologyByExample.Spaces.FiniteRSWProfile
 public import TopologyByExample.Spaces.FiniteRSWSum
+public import TopologyByExample.Spaces.FiniteRealCategory
+public import TopologyByExample.Spaces.FiniteRealGeometry
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
+public import TopologyByExample.Spaces.FiniteRealPower
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.FiniteSupportScott
 public import TopologyByExample.Spaces.FiniteSupportSequences
@@ -2701,6 +2704,7 @@ public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.ScatteredAnticompact
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
+public import TopologyByExample.Theorems.ScatteredMetrization
 public import TopologyByExample.Theorems.ScatteredObstructions
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScatteredZeroDimensional
