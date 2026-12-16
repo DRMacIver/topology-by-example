@@ -1329,11 +1329,11 @@ public theorem T000066 (X : Type u) [TopologicalSpace X] :
     (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (TopologyByExample.GeneralizedOrderedSpace X) := @rule122 X _
 
 /-- pi-Base T000067. -/
-public theorem T000067 (X : Type u) [TopologicalSpace X] :
+public theorem T000067 (X : Type u) :
     (Countable X) → (Cardinal.mk X < Cardinal.continuum) := @rule61 X
 
 /-- pi-Base T000068. -/
-public theorem T000068 (X : Type u) [TopologicalSpace X] :
+public theorem T000068 (X : Type u) :
     (Cardinal.mk X < Cardinal.continuum) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule58 X
 
 -- hyperconnected-implies-strongly-connected
@@ -2024,7 +2024,7 @@ private theorem rule188 (X : Type u) (h1 : Cardinal.mk X = Cardinal.continuum) :
     TopologyByExample.cardinalityContinuum_not_less h1
 
 /-- pi-Base T000138. -/
-public theorem T000138 (X : Type u) [TopologicalSpace X] :
+public theorem T000138 (X : Type u) :
     (Cardinal.mk X = Cardinal.continuum) → (¬(Cardinal.mk X < Cardinal.continuum)) := @rule188 X
 
 -- cardinality-c-implies-cardinality-at-most-c
@@ -2033,7 +2033,7 @@ private theorem rule189 (X : Type u) (h1 : Cardinal.mk X = Cardinal.continuum) :
     TopologyByExample.CompactHausdorff.cardinalityContinuum_le h1
 
 /-- pi-Base T000139. -/
-public theorem T000139 (X : Type u) [TopologicalSpace X] :
+public theorem T000139 (X : Type u) :
     (Cardinal.mk X = Cardinal.continuum) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule189 X
 
 -- menger-implies-lindelof
@@ -2523,7 +2523,7 @@ public theorem T000186 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.LocallyCountableSpace X) → (TopologyByExample.CountablyTightSpace X) := @rule238 X _
 
 /-- pi-Base T000187. -/
-public theorem T000187 (X : Type u) [TopologicalSpace X] :
+public theorem T000187 (X : Type u) :
     (Finite X) → (Countable X) := @rule68 X
 
 -- sequentially-discrete-sequentially-compact-implies-finite
@@ -2554,7 +2554,7 @@ private theorem rule241 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph 1) :
     TopologyByExample.CardinalityAlephOne.atMostContinuum h1
 
 /-- pi-Base T000190. -/
-public theorem T000190 (X : Type u) [TopologicalSpace X] :
+public theorem T000190 (X : Type u) :
     (Cardinal.mk X = Cardinal.aleph 1) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule241 X
 
 -- cardinality-aleph-one-implies-uncountable
@@ -2563,7 +2563,7 @@ private theorem rule242 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph 1) :
     TopologyByExample.CardinalityAlephOne.not_countable h1
 
 /-- pi-Base T000191. -/
-public theorem T000191 (X : Type u) [TopologicalSpace X] :
+public theorem T000191 (X : Type u) :
     (Cardinal.mk X = Cardinal.aleph 1) → (¬(Countable X)) := @rule242 X
 
 -- t2-implies-locally-hausdorff
@@ -3195,7 +3195,7 @@ private theorem rule304 (X : Type u) [Subsingleton X] :
     inferInstance
 
 /-- pi-Base T000250. -/
-public theorem T000250 (X : Type u) [TopologicalSpace X] :
+public theorem T000250 (X : Type u) :
     (¬(Finite X)) → (¬(Subsingleton X)) := by
   intro h0 h1
   exact h0 (@rule304 X h1)
@@ -3577,7 +3577,7 @@ public theorem T000293 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.LocallyFiniteSpace X) → (TopologyByExample.AnticompactSpace X) := @rule342 X _
 
 /-- pi-Base T000295. -/
-public theorem T000295 (X : Type u) [TopologicalSpace X] :
+public theorem T000295 (X : Type u) :
     (¬(Subsingleton X)) → (¬(IsEmpty X)) := by
   intro h0 h1
   exact h0 (@rule64 X h1)
@@ -4383,7 +4383,7 @@ private theorem rule421 (X : Type u) (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.contin
     TopologyByExample.BelowMeasurable.two_continuum h1
 
 /-- pi-Base T000383. -/
-public theorem T000383 (X : Type u) [TopologicalSpace X] :
+public theorem T000383 (X : Type u) :
     (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) → (TopologyByExample.BelowMeasurable X) := @rule421 X
 
 -- completely-regular-t0-lindelof-implies-realcompact
@@ -4488,7 +4488,7 @@ private theorem rule431 (X : Type u) (h1 : Cardinal.mk X ≤ Cardinal.continuum)
     TopologyByExample.ltPowerContinuum_of_le_continuum h1
 
 /-- pi-Base T000390. -/
-public theorem T000390 (X : Type u) [TopologicalSpace X] :
+public theorem T000390 (X : Type u) :
     (Cardinal.mk X ≤ Cardinal.continuum) → (Cardinal.mk X < 2 ^ Cardinal.continuum) := @rule431 X
 
 -- cardinality-at-most-c-not-less-implies-cardinality-c
@@ -4497,7 +4497,7 @@ private theorem rule432 (X : Type u) (h1 : Cardinal.mk X ≤ Cardinal.continuum)
     TopologyByExample.CompactHausdorff.cardinalityContinuum_of_le_of_not_lt h1 h2
 
 /-- pi-Base T000391. -/
-public theorem T000391 (X : Type u) [TopologicalSpace X] :
+public theorem T000391 (X : Type u) :
     (Cardinal.mk X ≤ Cardinal.continuum) → (¬(Cardinal.mk X < Cardinal.continuum)) → (Cardinal.mk X = Cardinal.continuum) := @rule432 X
 
 -- extremally-disconnected-semiregular-implies-zero-dimensional
@@ -4779,15 +4779,15 @@ public theorem T000427 (X : Type u) [TopologicalSpace X] :
   exact h7 (@rule134 X _ h5 h1)
 
 /-- pi-Base T000428. -/
-public theorem T000428 (X : Type u) [TopologicalSpace X] :
+public theorem T000428 (X : Type u) :
     (3 ≤ Cardinal.mk X) → (¬(Subsingleton X)) := @rule57 X
 
 /-- pi-Base T000430. -/
-public theorem T000430 (X : Type u) [TopologicalSpace X] :
+public theorem T000430 (X : Type u) :
     (4 ≤ Cardinal.mk X) → (3 ≤ Cardinal.mk X) := @rule56 X
 
 /-- pi-Base T000431. -/
-public theorem T000431 (X : Type u) [TopologicalSpace X] :
+public theorem T000431 (X : Type u) :
     (¬(Finite X)) → (4 ≤ Cardinal.mk X) := @rule71 X
 
 -- k1-space-hemicompact-implies-k-omega-1-space
@@ -4989,7 +4989,7 @@ private theorem rule478 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph0) :
     TopologyByExample.countable_of_cardinalityAleph0 h1
 
 /-- pi-Base T000454. -/
-public theorem T000454 (X : Type u) [TopologicalSpace X] :
+public theorem T000454 (X : Type u) :
     (Cardinal.mk X = Cardinal.aleph0) → (Countable X) := @rule478 X
 
 -- countably-infinite-implies-infinite
@@ -4998,7 +4998,7 @@ private theorem rule479 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph0) :
     TopologyByExample.not_finite_of_cardinalityAleph0 h1
 
 /-- pi-Base T000455. -/
-public theorem T000455 (X : Type u) [TopologicalSpace X] :
+public theorem T000455 (X : Type u) :
     (Cardinal.mk X = Cardinal.aleph0) → (¬(Finite X)) := @rule479 X
 
 -- countable-infinite-implies-countably-infinite
@@ -5007,7 +5007,7 @@ private theorem rule480 (X : Type u) [Countable X] (h2 : ¬(Finite X)) :
     TopologyByExample.cardinalityAleph0_of_countable_not_finite h2
 
 /-- pi-Base T000456. -/
-public theorem T000456 (X : Type u) [TopologicalSpace X] :
+public theorem T000456 (X : Type u) :
     (Countable X) → (¬(Finite X)) → (Cardinal.mk X = Cardinal.aleph0) := @rule480 X
 
 -- corson-compact-implies-compact
@@ -8631,7 +8631,7 @@ private theorem rule830 (X : Type u) (h1 : Cardinal.mk X < 2 ^ Cardinal.continuu
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.c1_4 _ h1 hn)
 
 /-- pi-Base T000945. -/
-public theorem T000945 (X : Type u) [TopologicalSpace X] :
+public theorem T000945 (X : Type u) :
     (Cardinal.mk X < 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) := @rule830 X
 
 -- cardinality-2-to-c-implies-cardinality-at-most-2-to-c
@@ -8640,7 +8640,7 @@ private theorem rule831 (X : Type u) (h1 : Cardinal.mk X = 2 ^ Cardinal.continuu
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.c1_2 _ h1 hn)
 
 /-- pi-Base T000946. -/
-public theorem T000946 (X : Type u) [TopologicalSpace X] :
+public theorem T000946 (X : Type u) :
     (Cardinal.mk X = 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) := @rule831 X
 
 -- cardinality-2-to-c-implies-not-cardinality-less-than-2-to-c
@@ -8649,7 +8649,7 @@ private theorem rule832 (X : Type u) (h1 : Cardinal.mk X = 2 ^ Cardinal.continuu
     (fun hn ↦ @TopologyByExample.ForbiddenTriples.c1_3 _ h1 hn)
 
 /-- pi-Base T000947. -/
-public theorem T000947 (X : Type u) [TopologicalSpace X] :
+public theorem T000947 (X : Type u) :
     (Cardinal.mk X = 2 ^ Cardinal.continuum) → (¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) := @rule832 X
 
 -- cardinality-at-most-2-to-c-not-less-implies-cardinality-2-to-c
@@ -8658,7 +8658,7 @@ private theorem rule833 (X : Type u) (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.contin
     TopologyByExample.Cardinals.power_eq_of_le_not_lt h1 h2
 
 /-- pi-Base T000948. -/
-public theorem T000948 (X : Type u) [TopologicalSpace X] :
+public theorem T000948 (X : Type u) :
     (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) → (¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) → (Cardinal.mk X = 2 ^ Cardinal.continuum) := @rule833 X
 
 end TopologyByExample.Generated.ContentCheck.PiBase

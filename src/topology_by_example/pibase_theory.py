@@ -174,16 +174,18 @@ def render_replays(c: Content, pb: PiBase) -> list[str]:
                     proofs[tid] = f"@{name} X _"
                 lines.extend(["", f"-- {tid}", first.replace("example ", f"private theorem {name} "), *rest])
         target = " → ".join(f"({_lit(c, p, v, 'X')})" for p, v in (*query.hypotheses, query.conclusion))
+        topology = " [TopologicalSpace X]"
+        if ({p for p, _ in (*query.hypotheses, query.conclusion)} <= size_properties
+                and all(c.theorems[tid].properties() <= size_properties for tid in query.support)):
+            topology = ""
+        lines.extend(["", f"/-- pi-Base {query.uid}. -/",
+                      f"public theorem {query.uid} (X : Type u){topology} :"])
         direct = c.theorems[query.support[0]]
         if (len(query.support) == 1 and not direct.conditions and direct.hypotheses == query.hypotheses
                 and direct.conclusion == query.conclusion):
-            lines.extend(["", f"/-- pi-Base {query.uid}. -/",
-                          f"public theorem {query.uid} (X : Type u) [TopologicalSpace X] :",
-                          f"    {target} := {proofs[direct.id]}"])
+            lines.append(f"    {target} := {proofs[direct.id]}")
             continue
-        lines.extend(["", f"/-- pi-Base {query.uid}. -/",
-                      f"public theorem {query.uid} (X : Type u) [TopologicalSpace X] :",
-                      f"    {target} := by"])
+        lines.append(f"    {target} := by")
         lines.extend(_refutation(c, query, proofs))
     return lines
 
