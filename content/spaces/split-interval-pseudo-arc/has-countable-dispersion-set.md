@@ -1,5 +1,12 @@
 ---
-value: unknown
-problem: compact-hausdorff-efimov-and-fedorchuk-questions
+value: false
+status: lean
+lean: TopologyByExample.SplitIntervalPseudoArc.not_hasCountableDispersionSet
 ---
-Whether this space satisfies [Has a countable dispersion set](../../properties/has-countable-dispersion-set.md) is recorded as an [open question](../../problems/compact-hausdorff-efimov-and-fedorchuk-questions.md).
+The copies of the pseudo-arc with their common vertex deleted are pairwise
+disjoint, and the split interval is uncountable. Thus any countable set
+misses at least one of these punctured copies. That copy cannot be totally
+disconnected, since otherwise the deleted point would be a dispersion point
+of the pseudo-arc. This would imply
+[biconnectedness](../../theorems/dispersion-point-implies-biconnected.md),
+which the [pseudo-arc lacks](../pseudo-arc/biconnected.md). $\blacksquare$

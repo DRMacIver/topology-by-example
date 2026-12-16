@@ -3,7 +3,7 @@ name: "Local connectedness, dispersion, and complete normality questions on Efim
 origin: here
 literature_search: "We have not found published answers for all of these local connectedness, countable dispersion set, sequential compactness, and complete normality questions on these specific compact Hausdorff constructions, and we have not searched exhaustively."
 status: open
-properties: [cardinality-at-most-2-to-c, completely-normal, has-countable-dispersion-set, locally-arc-connected, locally-connected, locally-path-connected, separable, totally-path-disconnected]
+properties: [cardinality-at-most-2-to-c, completely-normal, has-countable-dispersion-set, locally-arc-connected, locally-connected, locally-path-connected, totally-path-disconnected]
 cells:
   - {space: beta-half-line-remainder, property: has-countable-dispersion-set}
   - {space: beta-half-line-remainder, property: locally-connected}
@@ -53,8 +53,6 @@ cells:
   - {space: ivanov-conn-square, property: locally-connected}
   - {space: measure-fedorchuk-cone, property: has-countable-dispersion-set}
   - {space: measure-fedorchuk-cone, property: locally-connected}
-  - {space: split-interval-pseudo-arc, property: has-countable-dispersion-set}
-  - {space: split-interval-pseudo-arc, property: separable}
   - {space: suslin-parovicenko-interval, property: has-countable-dispersion-set}
   - {space: suslin-parovicenko-interval, property: locally-arc-connected}
   - {space: suslin-parovicenko-interval, property: locally-connected}
