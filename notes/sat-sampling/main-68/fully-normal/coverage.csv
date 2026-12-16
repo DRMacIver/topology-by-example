@@ -6474,10 +6474,10 @@ row,witness,exclusion
 6472,,lindelof-ccc-complete-normality
 6473,,lindelof-ccc-complete-normality
 6474,,lindelof-ccc-complete-normality
-6475,,
-6476,,
-6477,,
-6478,,
+6475,"sum(moore-rational-fan, weak-hilbert-space)",
+6476,"sum(moore-rational-fan, real-direct-sum)",
+6477,"sum(moore-rational-fan, collapsed-bernstein-square)",
+6478,"sum(moore-rational-fan, sequential-bernstein-square)",
 6479,"sum(weak-hilbert-space, erdos-space)",
 6480,"sum(real-direct-sum, erdos-space)",
 6481,"sum(weak-hilbert-space, rationals)",
@@ -6589,10 +6589,10 @@ row,witness,exclusion
 6587,,lindelof-ccc-complete-normality
 6588,,lindelof-ccc-complete-normality
 6589,,lindelof-ccc-complete-normality
-6590,,
-6591,,
-6592,,
-6593,,
+6590,"sum(moore-rational-fan, rational-cross(ultrafilter-graph))",
+6591,"sum(moore-rational-fan, grid-comb)",
+6592,"sum(moore-rational-fan, rigid-tree-layer)",
+6593,"sum(moore-rational-fan, network-comb)",
 6594,,
 6595,,
 6596,,
@@ -6686,9 +6686,9 @@ row,witness,exclusion
 6684,,lindelof-ccc-complete-normality
 6685,,lindelof-ccc-complete-normality
 6686,,lindelof-ccc-complete-normality
-6687,,
+6687,"sum(moore-rational-fan, finite-support-sequences)",
 6688,"sum(sum(collapsed-erdos-dispersion-space, moore-zfc-l-space), plane)",
-6689,,
+6689,"sum(moore-rational-fan, bernstein-connected-set)",
 6690,"sum(sum(collapsed-erdos-dispersion-space, moore-zfc-l-space), pseudo-arc)",
 6691,"sum(collapsed-bernstein-set, wheel-detached-spokes)",
 6692,"sum(real-power, sequential-fan)",
@@ -6746,8 +6746,8 @@ row,witness,exclusion
 6744,,lindelof-ccc-complete-normality
 6745,,lindelof-ccc-complete-normality
 6746,,lindelof-ccc-complete-normality
-6747,,
-6748,,
+6747,"sum(moore-rational-fan, grid-bouquet)",
+6748,"sum(moore-rational-fan, rationals)",
 6749,,
 6750,,
 6751,,
@@ -7219,21 +7219,21 @@ row,witness,exclusion
 7217,,lindelof-ccc-complete-normality
 7218,,lindelof-ccc-complete-normality
 7219,,lindelof-ccc-complete-normality
-7220,,
+7220,"wedge(moore-rational-fan, weak-hilbert-space)",
 7221,,
-7222,,
+7222,"wedge(moore-rational-fan, wedge(torus, weak-hilbert-space))",
 7223,,
-7224,,
+7224,"wedge(moore-rational-fan, real-direct-sum)",
 7225,,
-7226,,
+7226,"wedge(moore-rational-fan, wedge(plane, real-direct-sum))",
 7227,,
-7228,,
+7228,"wedge(moore-rational-fan, collapsed-bernstein-square)",
 7229,,
-7230,,
+7230,"wedge(moore-rational-fan, wedge(erdos-star, collapsed-bernstein-square))",
 7231,,
-7232,,
+7232,"wedge(moore-rational-fan, sequential-bernstein-square)",
 7233,,
-7234,,
+7234,"wedge(moore-rational-fan, wedge(pseudo-arc, network-comb))",
 7235,,
 7236,"wedge(weak-hilbert-space, erdos-fan(rationals))",
 7237,"wedge(weak-hilbert-space, bernstein-connected-set)",
@@ -7283,14 +7283,14 @@ row,witness,exclusion
 7281,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7282,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7283,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-7284,,
-7285,,
-7286,,
-7287,,
-7288,,
-7289,,
-7290,,
-7291,,
+7284,"wedge(moore-rational-fan, rational-cross(ultrafilter-graph))",
+7285,"wedge(moore-rational-fan, ultrafilter-graph)",
+7286,"wedge(moore-rational-fan, grid-comb)",
+7287,"wedge(moore-rational-fan, weak-comb)",
+7288,"wedge(moore-rational-fan, thin-bridge-tree)",
+7289,"wedge(moore-rational-fan, thin-rim-tree)",
+7290,"wedge(moore-rational-fan, network-comb)",
+7291,"wedge(moore-rational-fan, wedge(erdos-star, network-comb))",
 7292,"wedge(rational-grid, thin-bridge-tree)",
 7293,"wedge(circle, thin-bridge-tree)",
 7294,"wedge(erdos-fan(rationals), grid-comb)",
@@ -7331,14 +7331,14 @@ row,witness,exclusion
 7329,,lindelof-ccc-complete-normality
 7330,,lindelof-ccc-complete-normality
 7331,,lindelof-ccc-complete-normality
-7332,,
-7333,,
+7332,"wedge(moore-rational-fan, finite-support-sequences)",
+7333,"wedge(moore-rational-fan, bernstein-connected-set)",
 7334,"wedge(collapsed-bernstein-set, wheel-detached-spokes)",
 7335,"wedge(product(plane, wheel-detached-spokes), grid-bouquet)",
 7336,"wedge(collapsed-bernstein-set, arcless-dense-comb)",
 7337,"wedge(arcless-dense-comb, wedge(network-bouquet, sine-continuum-network-square))",
-7338,,
-7339,,
+7338,"wedge(moore-rational-fan, plane)",
+7339,"wedge(moore-rational-fan, pseudo-arc)",
 7340,"wedge(comb-space, collapsed-bernstein-set)",
 7341,"wedge(countable-star, pseudo-arc)",
 7342,"wedge(pseudo-arc, network-bouquet)",
@@ -7372,14 +7372,14 @@ row,witness,exclusion
 7370,,lindelof-ccc-complete-normality
 7371,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7372,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-7373,,
-7374,,
+7373,"wedge(moore-rational-fan, grid-bouquet)",
+7374,"wedge(moore-rational-fan, network-bouquet)",
 7375,"wedge(rational-grid, knaster-quotient(rationals))",
 7376,"wedge(arcless-dense-comb, grid-bouquet)",
 7377,"wedge(arcless-dense-comb, knaster-quotient(rationals))",
 7378,"wedge(arcless-dense-comb, network-bouquet)",
-7379,,
-7380,,
+7379,"wedge(moore-rational-fan, circle)",
+7380,"wedge(moore-rational-fan, deleted-arcless-comb)",
 7381,"wedge(erdos-star, countable-star)",
 7382,"wedge(collapsed-erdos-dispersion-space, arcless-dense-comb)",
 7383,"wedge(deleted-arcless-comb, network-bouquet)",
@@ -8398,9 +8398,9 @@ row,witness,exclusion
 8396,,lindelof-ccc-complete-normality
 8397,,lindelof-ccc-complete-normality
 8398,,
-8399,,
+8399,"wedge(moore-rational-fan, knaster-quotient(rigid-tree-layer))",
 8400,,
-8401,,
+8401,"wedge(moore-rational-fan, wedge(erdos-star, knaster-quotient(rigid-tree-layer)))",
 8402,thin-bridge-tree,
 8403,knaster-quotient(rigid-tree-layer),
 8404,thin-rim-tree,
@@ -8427,9 +8427,9 @@ row,witness,exclusion
 8425,,
 8426,,lindelof-ccc-complete-normality
 8427,,lindelof-ccc-complete-normality
-8428,,
+8428,moore-rational-fan,
 8429,knaster-quotient(rationals),
-8430,,
+8430,"wedge(moore-rational-fan, erdos-star)",
 8431,,TBE-OP-2949
 8432,,TBE-OP-2949
 8433,,TBE-OP-2949

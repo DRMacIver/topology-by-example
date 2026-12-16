@@ -1157,6 +1157,7 @@ public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
 public import TopologyByExample.Spaces.MooreLSpace.Oscillation
 public import TopologyByExample.Spaces.MooreLSpace.Space
 public import TopologyByExample.Spaces.MooreLSpace.Walks
+public import TopologyByExample.Spaces.MooreRationalFan
 public import TopologyByExample.Spaces.MooreWords
 public import TopologyByExample.Spaces.MultiFan
 public import TopologyByExample.Spaces.Mysior
