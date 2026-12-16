@@ -269,13 +269,9 @@ instance [LocallyConnectedSpace X] [LocallyConnectedSpace Y] [PreconnectedSpace 
     exact (isPreconnected_range (ca i)).subset_connectedComponentIn
       ⟨o, rfl⟩ (range_subset_iff.mpr (hi he)) (mem_range_self y)
 
-instance [T1Space X] [TotallyPathDisconnectedSpace X] [TotallyPathDisconnectedSpace Y] :
-    TotallyPathDisconnectedSpace (Space X o) := by
+private theorem retract_arm [T1Space X] (x : X) :
+    ∃ f : Space X o → Y, Continuous f ∧ ∀ y, f (arm x y) = y := by
   classical
-  constructor
-  rintro ⟨x, y⟩ ⟨i, z⟩ h
-  have e : x = i := TotallyPathDisconnectedSpace.eq_of_joined _ _ (h.map cb)
-  subst i
   let f : Space X o → Y := fun p ↦ if p.base = x then p.pos else o
   have hf : Continuous f := by
     apply continuous_def.mpr
@@ -293,8 +289,52 @@ instance [T1Space X] [TotallyPathDisconnectedSpace X] [TotallyPathDisconnectedSp
         exact Eventually.of_forall fun j hj w ↦ by simp [f, arm, hj, ho]
       filter_upwards [isOpen_compl_singleton.mem_nhds he] with j hj _ w
       simp [f, arm, show j ≠ x from hj, ho]
+  exact ⟨f, hf, fun y ↦ by simp [f, arm]⟩
+
+instance [LocallyPathConnectedSpace X] [LocallyPathConnectedSpace Y] [PathConnectedSpace Y] :
+    LocallyPathConnectedSpace (Space X o) := by
+  refine locallyPathConnectedSpace_iff_isOpen_pathComponentIn.mpr fun p U hu ↦
+    op.mpr ⟨fun i ↦ isOpen_iff_mem_nhds.mpr fun y hy ↦ ?_, fun x h ↦ ?_⟩
+  · have hU : y ∈ arm i ⁻¹' U := pathComponentIn_subset (F := U) (x := p) (a := arm i y) hy
+    refine mem_of_superset (pathComponentIn_mem_nhds (((op.mp hu).1 i).mem_nhds hU)) ?_
+    intro z hz
+    exact (show JoinedIn U p (arm i y) from hy).trans
+      (((show JoinedIn (arm i ⁻¹' U) y z from hz).map (ca i).continuousOn).mono
+        (image_preimage_subset _ _))
+  · have hU : x ∈ spine ⁻¹' U := pathComponentIn_subset (F := U) (x := p) (a := spine x) h
+    filter_upwards [(op.mp hu).2 x hU,
+      pathComponentIn_mem_nhds ((hu.preimage cs).mem_nhds hU)] with i hi hi' he y
+    have hxi : JoinedIn U (spine x) (spine i) :=
+      ((show JoinedIn (spine ⁻¹' U) x i from hi').map cs.continuousOn).mono
+        (image_preimage_subset _ _)
+    have hiy : JoinedIn U (spine i) (arm i y) :=
+      ((joinedIn_univ.mpr (PathConnectedSpace.joined o y)).map (ca i).continuousOn).mono
+        (image_subset_iff.mpr fun z _ ↦ hi he z)
+    exact (show JoinedIn U p (spine x) from h).trans (hxi.trans hiy)
+
+instance [T1Space X] [TotallyDisconnectedSpace X] [TotallyDisconnectedSpace Y] :
+    TotallyDisconnectedSpace (Space X o) := by
+  constructor
+  intro A _ hA
+  have hs := (hA.image _ cb.continuousOn).subsingleton
+  rintro ⟨x,y⟩ hy ⟨i,z⟩ hz
+  have he : x = i := hs (mem_image_of_mem _ hy) (mem_image_of_mem _ hz)
+  subst i
+  obtain ⟨f,hf,h⟩ := retract_arm (o := o) x
+  have he := (hA.image _ hf.continuousOn).subsingleton (mem_image_of_mem _ hy)
+    (mem_image_of_mem _ hz)
+  exact congrArg (arm x) ((h y).symm.trans (he.trans (h z)))
+
+instance [T1Space X] [TotallyPathDisconnectedSpace X] [TotallyPathDisconnectedSpace Y] :
+    TotallyPathDisconnectedSpace (Space X o) := by
+  classical
+  constructor
+  rintro ⟨x, y⟩ ⟨i, z⟩ h
+  have e : x = i := TotallyPathDisconnectedSpace.eq_of_joined _ _ (h.map cb)
+  subst i
+  obtain ⟨f,hf,hf'⟩ := retract_arm (o := o) x
   have e' := TotallyPathDisconnectedSpace.eq_of_joined _ _ (h.map hf)
-  simpa [f] using e'
+  exact congrArg (arm x) ((hf' y).symm.trans (e'.trans (hf' z)))
 
 /-- Compact boxes containing the spine over their base are compact. -/
 theorem compact_box {K : Set X} {L : Set Y} (hk : IsCompact K) (hl : IsCompact L)

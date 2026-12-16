@@ -1258,6 +1258,7 @@ public import TopologyByExample.Spaces.PointAttachment
 public import TopologyByExample.Spaces.PointStar
 public import TopologyByExample.Spaces.PolishBiconnectedVL
 public import TopologyByExample.Spaces.PolynomialShears
+public import TopologyByExample.Spaces.PorcupineExamples
 public import TopologyByExample.Spaces.PosetTwoZeros
 public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PowerCardinalities
