@@ -675,6 +675,7 @@ public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CoherentFan
 public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.CollapsedBernsteinProducts
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CollapsedErdosInfinityHomeomorphisms
 public import TopologyByExample.Spaces.CollapsedSpine
@@ -926,6 +927,7 @@ public import TopologyByExample.Spaces.GoodManifoldPart02
 public import TopologyByExample.Spaces.GoodManifoldPart03
 public import TopologyByExample.Spaces.GoodManifoldPart04
 public import TopologyByExample.Spaces.GoodManifoldPart05
+public import TopologyByExample.Spaces.GraphUltrafilters
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.HalfOpenInterval
@@ -2934,6 +2936,7 @@ public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
 public import TopologyByExample.Theorems.UltrametricPairs
 public import TopologyByExample.Theorems.UltranormalAndRealcompact
 public import TopologyByExample.Theorems.UncountableIncidenceRealisation
+public import TopologyByExample.Theorems.UniformBridgeProfile
 public import TopologyByExample.Theorems.UniformCompositionHomeoGroups
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCategory

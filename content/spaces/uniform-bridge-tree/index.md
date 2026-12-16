@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.UniformBridgeTree
-  module: TopologyByExample.Spaces.UniformBridgeTreeCover
+  module: TopologyByExample.Theorems.UniformBridgeProfile
 forms:
   subject: the uniform ultrafilter bridge tree
 ---
