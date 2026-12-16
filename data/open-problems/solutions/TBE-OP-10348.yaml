@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10348
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10348.curated100Frontier10348
+notes: >-
+  The power of Hewitt's regular condensed comb indexed by the sets of reals is regular Hausdorff,
+  hence Urysohn; a power of a strongly connected space is strongly connected; and a power of a
+  nontrivial T₁ space indexed by the sets of reals has weight above 𝔠, since a basic neighbourhood
+  of a constant point lies in only finitely many of the cylinders {z | z i ≠ b}. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's argument, with the power indexed by
+  the sets of reals instead of 𝔠⁺. An earlier formalization attempt skipped the problem; this retry
+  succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

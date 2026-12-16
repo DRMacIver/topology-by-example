@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9828
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9828.curated100Frontier9828
+notes: >-
+  The reals with the initial topology of the identity and of all spikes, functions vanishing at a
+  point p, continuous elsewhere, with nonzero set of outer measure o(r) near p: evaluation is a
+  closed embedding into a power of ℝ, so the space is realcompact; compact sets are finite; and a
+  clopen partition would contradict Darboux's theorem for the derivative of an outer measure, so the
+  space is connected. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution with sparse spikes; Claude Opus 5.5 repaired it
+  with spikes with thin nonzero sets and formalized it. An earlier formalization attempt skipped the
+  problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

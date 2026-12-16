@@ -23,21 +23,22 @@ open scoped unitInterval
 namespace TopologyByExample.HalfDisc
 
 /-- Each open half-disc is arc connected. -/
-theorem arcConnectedSpace_disc (x : ℝ) {r : ℝ} (hr : 0 < r) : ArcConnectedSpace (disc x r) := by
+theorem injectivelyPathConnectedSpace_disc (x : ℝ) {r : ℝ}
+    (hr : 0 < r) : InjectivelyPathConnectedSpace (disc x r) := by
   have he : disc x r = ofPlane '' planeDisc x r := by
     ext p
     exact ⟨fun hp ↦ ⟨p.toPlane, hp, ofPlane_toPlane p⟩,
       by rintro ⟨q, hq, rfl⟩; exact (ofPlane_mem_disc_iff hq.2.le).mpr hq⟩
   rw [he]
-  apply arcConnectedSpace_image_of_continuousOn
+  apply injectivelyPathConnectedSpace_image_of_continuousOn
     (continuousOn_ofPlane (V := planeDisc x r) (fun q hq ↦ hq.2))
   · intro z hz w hw h
     simpa only [toPlane_ofPlane hz.2.le, toPlane_ofPlane hw.2.le] using congrArg toPlane h
-  · exact arcConnectedSpace_of_starConvex (starConvex_planeDisc x hr)
+  · exact injectivelyPathConnectedSpace_of_starConvex (starConvex_planeDisc x hr)
 
 /-- The open half-disc with its centre adjoined is arc connected. -/
-theorem arcConnectedSpace_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < r) :
-    ArcConnectedSpace (insert (axisPt x) (disc x r) : Set HalfDisc) := by
+theorem injectivelyPathConnectedSpace_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < r) :
+    InjectivelyPathConnectedSpace (insert (axisPt x) (disc x r) : Set HalfDisc) := by
   let S : Set HalfDisc := insert (axisPt x) (disc x r)
   have hc : ofPlane (x, r / 2) ∈ disc x r := ofPlane_mem_disc (half_pos hr) (by linarith)
   let c : S := ⟨_, mem_insert_of_mem _ hc⟩
@@ -65,23 +66,26 @@ theorem arcConnectedSpace_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < r) :
         toPlane_ofPlane (mul_nonneg (half_pos hr).le t.property.1)] at he
       exact mul_left_cancel₀ (half_pos hr).ne' he
     · have harc : ArcJoined (⟨y.val, hy⟩ : disc x r) ⟨_, hc⟩ :=
-        (arcConnectedSpace_disc x hr).exists_injective_path _ _
+        (injectivelyPathConnectedSpace_disc x hr).exists_injective_path _ _
       exact harc.map (f := Set.inclusion (subset_insert (axisPt x) (disc x r)))
         (by fun_prop) (Set.inclusion_injective _)
   exact ⟨fun y z ↦ (hub y).trans (hub z).symm⟩
 
 /-- The half-disc topology is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace HalfDisc := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace HalfDisc := by
   refine ⟨fun p U hU hp ↦ ?_⟩
   by_cases h : p.toPlane.2 = 0
   · obtain ⟨x, rfl⟩ : ∃ x, p = axisPt x := ⟨_, eq_axisPt h⟩
     obtain ⟨r, hr, hrs⟩ := (hasBasis_nhds_axisPt x).mem_iff.mp (hU.mem_nhds hp)
-    exact ⟨_, isOpen_insert_disc x hr, mem_insert _ _, hrs, arcConnectedSpace_insert_disc x hr⟩
-  · let : LocallyArcConnectedSpace (ℝ × ℝ) := locallyArcConnectedSpace_of_normedSpace
-    let : LocallyArcConnectedSpace {q : ℝ × ℝ // 0 < q.2} :=
-      locallyArcConnectedSpace_open (isOpen_lt continuous_const continuous_snd)
+    exact ⟨_, isOpen_insert_disc x hr, mem_insert _ _, hrs,
+        injectivelyPathConnectedSpace_insert_disc x hr⟩
+  · let : LocallyInjectivelyPathConnectedSpace (ℝ × ℝ)
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
+    let : LocallyInjectivelyPathConnectedSpace {q : ℝ × ℝ // 0 < q.2} :=
+      locallyInjectivelyPathConnectedSpace_open (isOpen_lt continuous_const continuous_snd)
     let q : {q : ℝ × ℝ // 0 < q.2} := ⟨p.toPlane, p.snd_nonneg.lt_of_ne (Ne.symm h)⟩
     have he : ofUpper q = p := ofPlane_toPlane p
-    exact he ▸ LocallyArcConnectedSpace.exists_open_image isOpenEmbedding_ofUpper q hU (he ▸ hp)
+    exact he ▸ LocallyInjectivelyPathConnectedSpace.exists_open_image isOpenEmbedding_ofUpper q hU
+        (he ▸ hp)
 
 end TopologyByExample.HalfDisc

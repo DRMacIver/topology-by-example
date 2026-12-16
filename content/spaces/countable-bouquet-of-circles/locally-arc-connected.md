@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.CountableBouquet.locallyArcConnectedSpace
+lean: TopologyByExample.CountableBouquet.locallyInjectivelyPathConnectedSpace
 ---
 Every real number has an open interval around it containing at most one integer, so the quotient map
 $\mathbb{R} \to X$ is locally injective (as it identifies only the integers). Since $X$ is

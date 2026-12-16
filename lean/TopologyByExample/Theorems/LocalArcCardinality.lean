@@ -20,27 +20,27 @@ open Set Topology
 namespace TopologyByExample
 
 /-- An arc-connected set in a space smaller than continuum has at most one point. -/
-theorem subsingleton_of_arcConnectedSpace_of_cardinalityLessThanContinuum
-    {X : Type*} [TopologicalSpace X] [ArcConnectedSpace X]
+theorem subsingleton_of_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum
+    {X : Type*} [TopologicalSpace X] [InjectivelyPathConnectedSpace X]
     (h : CardinalityLessThanContinuum X) : Subsingleton X := by
   refine ⟨fun x y => ?_⟩
   by_contra hxy
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y hxy
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hxy
   have hc := Cardinal.lift_mk_le_lift_mk_of_injective hp
   rw [Cardinal.mk_unitInterval, Cardinal.lift_continuum, Cardinal.lift_uzero] at hc
   exact (not_le_of_gt h) hc
 
 /-- A locally arc-connected space smaller than continuum is discrete. -/
-theorem discreteTopology_of_locallyArcConnectedSpace_of_cardinalityLessThanContinuum
-    {X : Type*} [TopologicalSpace X] [LocallyArcConnectedSpace X]
+theorem discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_cardinalityLessThanContinuum
+    {X : Type*} [TopologicalSpace X] [LocallyInjectivelyPathConnectedSpace X]
     (h : CardinalityLessThanContinuum X) : DiscreteTopology X := by
   apply discreteTopology_iff_isOpen_singleton.mpr
   intro x
   obtain ⟨V, hVo, hxV, _, hV⟩ :=
-    LocallyArcConnectedSpace.exists_open x univ isOpen_univ (mem_univ x)
+    LocallyInjectivelyPathConnectedSpace.exists_open x univ isOpen_univ (mem_univ x)
   let := hV
   have hs : CardinalityLessThanContinuum V := (Cardinal.mk_set_le V).trans_lt h
-  let := subsingleton_of_arcConnectedSpace_of_cardinalityLessThanContinuum hs
+  let := subsingleton_of_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum hs
   have he : V = {x} := by
     ext y
     constructor

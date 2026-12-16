@@ -418,7 +418,8 @@ theorem toB_mem_star {U : Set (TP F)} {i : ι} {t : J} (ht : b i t ∈ star U) (
     simp only [aff_apply]
     nlinarith [t.property.1, s.property.2]
 
-instance arcConnectedSpace_star (U : Set (TP F)) : ArcConnectedSpace (star U) := by
+instance injectivelyPathConnectedSpace_star (U : Set (TP F)) : InjectivelyPathConnectedSpace
+    (star U) := by
   refine ⟨fun p q hpq ↦ ?_⟩
   obtain ⟨p, hp⟩ := p
   obtain ⟨q, hq⟩ := q
@@ -493,9 +494,9 @@ instance arcConnectedSpace_star (U : Set (TP F)) : ArcConnectedSpace (star U) :=
         nlinarith [t.property.2, (σ r).property.2, (σ r).property.1, t.property.1]
       · exact (hij h₁).elim
 
-instance : LocallyArcConnectedSpace (TP F) := by
+instance : LocallyInjectivelyPathConnectedSpace (TP F) := by
   have atX : ∀ U : Set (TP F), IsOpen U → x ∈ U →
-      ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := fun U hU hx ↦
+      ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V := fun U hU hx ↦
     ⟨star U, isOpen_star hU hx, Or.inl rfl, star_subset hx, inferInstance⟩
   refine ⟨fun p U hU hp ↦ ?_⟩
   cases p with
@@ -511,7 +512,7 @@ instance : LocallyArcConnectedSpace (TP F) := by
         exact ⟨fun ⟨r, hr, hrq⟩ ↦ by rw [← hrq]; simpa [flipHomeomorph, flip_flip] using hr,
           fun h ↦ ⟨flip q, h, flip_flip q⟩⟩
       rw [← he]
-      exact arcConnectedSpace_of_homeomorph (flipHomeomorph.image V) hVa
+      exact injectivelyPathConnectedSpace_of_homeomorph (flipHomeomorph.image V) hVa
   | b i t =>
     obtain ⟨W, hW, hWsl⟩ := isOpen_induced_iff.1 (hU.1 i)
     have htW : (t : ℝ) ∈ W := by

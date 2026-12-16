@@ -222,14 +222,16 @@ private theorem copy_injective_of_clean {i : Circle ⊕ ℝ}
     | pos => exact (hclean k₁ w₁ (congrArg Condensed.toRaw hEq).symm).elim
     | point k₂ w₂ => have := congrArg Condensed.toRaw hEq; cases this; rfl
 
-private theorem arcConnectedSpace_base : ArcConnectedSpace BaseSpace := by
+private theorem injectivelyPathConnectedSpace_base : InjectivelyPathConnectedSpace BaseSpace := by
   refine ⟨fun x y hxy ↦ ?_⟩
   have hneg_pos : (DoubleJones.Space.neg : BernsteinNiemytzkiCorkscrew.Space) ≠ .pos :=
     fun h ↦ by cases h
   obtain ⟨pUp, hpUp⟩ :=
-    BernsteinNiemytzkiCorkscrew.arcConnectedSpace.exists_injective_path .neg .pos hneg_pos
+    BernsteinNiemytzkiCorkscrew.injectivelyPathConnectedSpace.exists_injective_path .neg .pos
+        hneg_pos
   obtain ⟨pDown, hpDown⟩ :=
-    BernsteinNiemytzkiCorkscrew.arcConnectedSpace.exists_injective_path .pos .neg hneg_pos.symm
+    BernsteinNiemytzkiCorkscrew.injectivelyPathConnectedSpace.exists_injective_path .pos .neg
+        hneg_pos.symm
   have hbase_to_cork (u : Circle) (j : Circle ⊕ ℝ) (k : ℤ) (w : Niemytzki) :
       ∃ p : Path (base starAttach u) ⟨.cork j k w⟩, Function.Injective p := by
     let z : BaseSpace := ⟨.cork j k w⟩
@@ -245,7 +247,8 @@ private theorem arcConnectedSpace_base : ArcConnectedSpace BaseSpace := by
     by_cases hu : u = (-1 : Circle)
     · subst hu
       exact ⟨q₂, hq₂⟩
-    · obtain ⟨c, hc⟩ := arcConnectedSpace_circle.exists_injective_path u (-1 : Circle) hu
+    · obtain ⟨c, hc⟩ := injectivelyPathConnectedSpace_circle.exists_injective_path u
+        (-1 : Circle) hu
       let q₁ : Path (base starAttach u) anchorPt := c.map continuous_base
       have hq₁ : Function.Injective q₁ := base_injective.comp hc
       have hmeet : ∀ s t : unitInterval, q₁ s = q₂ t → s = 1 ∧ t = 0 := by
@@ -276,7 +279,7 @@ private theorem arcConnectedSpace_base : ArcConnectedSpace BaseSpace := by
     cases ry with
     | base v =>
       have huv : u ≠ v := fun h ↦ hxy (congrArg (base starAttach) h)
-      obtain ⟨c, hc⟩ := arcConnectedSpace_circle.exists_injective_path u v huv
+      obtain ⟨c, hc⟩ := injectivelyPathConnectedSpace_circle.exists_injective_path u v huv
       exact ⟨c.map continuous_base, base_injective.comp hc⟩
     | cork j k w => exact hbase_to_cork u j k w
   | cork j₁ k₁ w₁ =>
@@ -492,7 +495,7 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace HewittStarIndiscre
 
 /-- `HewittStarIndiscreteLoop` is arc connected: `of blownPt` and `twin` are joined by an injective
 loop around `Circle`, and all other pairs lift injective paths in `BaseSpace`. -/
-theorem arcConnectedSpace : ArcConnectedSpace HewittStarIndiscreteLoop := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittStarIndiscreteLoop := by
   have hloop : ∃ p : Path (of blownPt) twin, Function.Injective p := by
     let loopFun : unitInterval → HewittStarIndiscreteLoop :=
       fun t ↦ if t = 1 then twin else of (base starAttach (Circle.exp (2 * Real.pi * (t : ℝ))))
@@ -562,12 +565,12 @@ theorem arcConnectedSpace : ArcConnectedSpace HewittStarIndiscreteLoop := by
     cases y with
     | of v =>
       have huv : u ≠ v := fun h ↦ hxy (congrArg of h)
-      obtain ⟨p, hp⟩ := arcConnectedSpace_base.exists_injective_path u v huv
+      obtain ⟨p, hp⟩ := injectivelyPathConnectedSpace_base.exists_injective_path u v huv
       exact ⟨p.map continuous_of, of_injective.comp hp⟩
     | twin =>
       by_cases hu : u = blownPt
       · subst hu; exact hloop
-      · obtain ⟨p, hp⟩ := arcConnectedSpace_base.exists_injective_path u blownPt hu
+      · obtain ⟨p, hp⟩ := injectivelyPathConnectedSpace_base.exists_injective_path u blownPt hu
         let qFun : unitInterval → HewittStarIndiscreteLoop :=
           fun t ↦ if t = 1 then twin else of (p t)
         have hproj_q : proj ∘ qFun = p := by
@@ -601,7 +604,8 @@ theorem arcConnectedSpace : ArcConnectedSpace HewittStarIndiscreteLoop := by
       · subst hv
         obtain ⟨p, hp⟩ := hloop
         exact ⟨p.symm, fun s t h ↦ by simpa using congrArg unitInterval.symm (hp h)⟩
-      · obtain ⟨p, hp⟩ := arcConnectedSpace_base.exists_injective_path blownPt v (Ne.symm hv)
+      · obtain ⟨p, hp⟩ := injectivelyPathConnectedSpace_base.exists_injective_path blownPt v
+          (Ne.symm hv)
         let qFun : unitInterval → HewittStarIndiscreteLoop :=
           fun t ↦ if t = 0 then twin else of (p t)
         have hproj_q : proj ∘ qFun = p := by
@@ -950,7 +954,8 @@ private theorem exists_cut_point_of_cross {γH : unitInterval → BaseSpace}
   exact hdisj.le_bot ⟨ht1, ht2⟩
 
 /-- `HewittStarIndiscreteLoop` is not locally arc connected at `of blownPt`. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace HewittStarIndiscreteLoop := by
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    HewittStarIndiscreteLoop := by
   intro hLAC
   let W₀ : Set BaseSpace := starTailGrow rightSemi
   have hW₀_open : IsOpen W₀ := isOpen_starTailGrow isOpen_rightSemi

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0700
+resolution: consistent
+side: consistent
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesBiconnectedCH.op0700"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 180
+notes: >-
+  Under CH, CompleteMetricBiconnected.Space is a nontrivial completely metrizable (hence
+  metrizable) biconnected space without a dispersion point. Half-award for consistent existence.

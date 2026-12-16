@@ -745,8 +745,8 @@ private noncomputable def crossArc (c1 c2 : ℝ → ℝ ⊕ ℝ)
     norm_num
 
 /-- The open extension of `ℝ ⊕ ℝ` (the punctured open interval) is arc connected. -/
-theorem arcConnectedSpace_openExtension_realSum :
-    ArcConnectedSpace (OpenExtension (ℝ ⊕ ℝ)) := by
+theorem injectivelyPathConnectedSpace_openExtension_realSum :
+    InjectivelyPathConnectedSpace (OpenExtension (ℝ ⊕ ℝ)) := by
   classical
   have hreal_arc : ∀ x y : ℝ, x ≠ y → ∃ p : Path x y, Function.Injective p := by
     intro x y hxy

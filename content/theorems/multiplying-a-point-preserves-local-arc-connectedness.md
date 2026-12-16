@@ -3,7 +3,7 @@ name: Multiplying a point preserves local arc connectedness
 kind: general
 concerns: {properties: [locally-arc-connected, t1]}
 status: lean
-lean: TopologyByExample.WithOrigins.locallyArcConnectedSpace
+lean: TopologyByExample.WithOrigins.locallyInjectivelyPathConnectedSpace
 ---
 ## Statement
 

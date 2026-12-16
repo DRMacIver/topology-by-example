@@ -27,7 +27,7 @@ from topology_by_example.content import evaluate, established_conditions, expr_s
 from topology_by_example.frontier import Theory
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.recipe_validation import validate_recipe
-from topology_by_example.sparse_studies import SOURCE_NAMES, bundle_source_names, input_digest, json_digest
+from topology_by_example.sparse_studies import input_digest, json_digest
 
 FORMAT = "topology-by-example.study-opportunities.v1"
 CONSISTENCY_SCOPE = (
@@ -387,7 +387,7 @@ def _conditional_coverage(directory, run_dir, run, inventory, content, lean_dir)
         props = inventory['properties']
         patterns = [r['pattern'] for r in inventory['rows']]
         zfc = {r['pattern'] for r in inventory['rows'] if r['verified_witnesses']}
-        if run['status'] != 'lean-verified':
+        if run['status'] != 'checked':
             raise ValueError('conditional priority requires a checked ZFC study baseline')
         if (saved is None or saved.get('status') != 'complete'
                 or saved.get('context') != {'study': inventory['study'], 'properties': props}
@@ -419,7 +419,7 @@ def _conditional_coverage(directory, run_dir, run, inventory, content, lean_dir)
         return {'run_dir': str(directory), 'run_sha256': study_update._sha(directory / 'run.json'),
             'input_files': sorted(current['files']),
             'checked_patterns': sorted(checked - zfc), 'contexts': contexts,
-            'scope': 'Only current exact compiled witness evidence with cited relative consistency; no refutations or independence inferred.'}
+            'scope': 'Only current replayed witness evidence with cited relative consistency; no refutations or independence inferred.'}
 
 
 @contextmanager
@@ -439,7 +439,7 @@ def _validated_run(run_dir, *, content=None, lean_dir=LEAN_DIR):
     """Validate exact current saved inputs and all recorded artifacts, without compiling."""
     run = study_update._load_run(run_dir)
     if (run is None or run.get("phase") != "complete"
-            or run.get("status") not in {"generated-unchecked", "lean-verified", "discovered-unexported"}):
+            or run.get("status") not in {"replayed", "checked"}):
         raise ValueError("study run must be a completed update")
     context, inputs = run["context"], run["inputs"]
     properties = context["properties"]
@@ -455,8 +455,6 @@ def _validated_run(run_dir, *, content=None, lean_dir=LEAN_DIR):
     if inputs != current or run.get("input_sha256") != json_digest(current):
         raise ValueError("study run inputs are stale; run study_update before reporting")
     required = {"candidates": "candidates.json", "inventory": "inventory.json", "recipes": "recipes.json", "search": "search.json"}
-    if run["status"] != "discovered-unexported":
-        required.update({"bundle_manifest": "bundle/manifest.json", **{n: "bundle/" + n for n in SOURCE_NAMES}})
     artifacts = run.get("artifacts", {})
     if any(artifacts.get(k, {}).get("path") != name for k, name in required.items()):
         raise ValueError("study run lacks required artifacts")
@@ -484,29 +482,10 @@ def _validated_run(run_dir, *, content=None, lean_dir=LEAN_DIR):
             or counts.get("discovered_patterns") != len(witnessed)
             or inventory.get("verified_patterns") != len(witnessed)):
         raise ValueError("saved run counts disagree with its inventory")
-    if "bundle_manifest" in required:
-        manifest = study_update._read(run_dir / "bundle/manifest.json")
-        bundle_names = bundle_source_names(manifest)
-        if (manifest.get("input_sha256") != run.get("canonical_input_sha256")
-                or manifest.get("properties") != properties or manifest.get("module_prefix") != context["module_prefix"]
-                or manifest.get("candidate_patterns") != patterns
-                or {w["pattern"] for w in manifest.get("witnesses", [])} != witnessed
-                or run.get("generation", {}).get("manifest_sha256") != json_digest(manifest)
-                or any(manifest.get("source_sha256", {}).get(n) != artifacts.get(n, {}).get("sha256") for n in bundle_names)):
-            raise ValueError("certificate bundle disagrees with the current inventory")
-        if run["status"] == "lean-verified":
-            if (artifacts.get("verification", {}).get("path") != "bundle/verification.json"
-                    or counts.get("checked_patterns") != len(witnessed)):
-                raise ValueError("checked run lacks matching verification evidence")
-            evidence = study_update._read(run_dir / "bundle/verification.json")
-            from study_certificate_bundle import validate_evidence
-            from study_interface_check import render as render_interface
-            current_content = content if content is not None else load_content(content_dir)
-            interface = render_interface(current_content, manifest)
-            sources = {name: (run_dir / "bundle" / name).read_text(encoding="utf-8") for name in bundle_names}
-            checked = validate_evidence(sources, manifest, run_dir / "bundle", interface, lean_dir=lean_dir)
-            if checked != evidence or run.get("verification") != evidence:
-                raise ValueError("checked bundle artifacts or verification identity are stale or tampered")
+    if run["status"] == "checked":
+        current_content = content if content is not None else load_content(content_dir)
+        if study_update.verify_inventory(current_content, inventory) != counts.get("checked_patterns"):
+            raise ValueError("saved checked count disagrees with recipe replay")
     return run, inventory, recipes
 
 

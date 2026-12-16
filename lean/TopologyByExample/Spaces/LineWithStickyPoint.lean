@@ -24,7 +24,7 @@ real `x` and `(0, True)`, the extra point.
   pseudocompact (`TopologyByExample.LineWithStickyPoint.not_pseudocompactSpace`).
 * The extra point is open, so an injective path ending there would make `{1}` open in `[0, 1]`;
   hence there is no injective path from `(0, False)` to `(0, True)`
-  (`TopologyByExample.LineWithStickyPoint.not_arcConnectedSpace`).
+  (`TopologyByExample.LineWithStickyPoint.not_injectivelyPathConnectedSpace`).
 
 The example is elementary and is not claimed as new.
 
@@ -103,7 +103,7 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace LineWithStickyPoint := by
   change M + 1 ≤ M at this
   linarith
 
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace LineWithStickyPoint := by
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace LineWithStickyPoint := by
   intro h
   have hne : zero ≠ extra := fun h ↦ by
     simpa [zero] using (eq_extra_iff zero).1 h

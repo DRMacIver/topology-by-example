@@ -1112,26 +1112,13 @@ def run_admit(
     def sat_implies(assump_lits: list[tuple[str, bool]], target_lit: tuple[str, bool]) -> bool:
         return ref.refute(assump_lits + [(target_lit[0], not target_lit[1])]) is not None
 
-    small_existing = [eq[0] for eq in idx.existing_queries if not eq[1] and len(eq[0]) <= 5]
-
-    def is_covered(lits: list[tuple[str, bool]]) -> bool:
-        if idx.query_already_covered(lits):
-            return True
-        q1 = tuple(sorted(set(lits)))
-        for q2 in small_existing:
-            if all(ref.refute((*q1, (p, not v))) is not None for p, v in q2) and all(
-                ref.refute((*q2, (p, not v))) is not None for p, v in q1
-            ):
-                return True
-        return False
-
     seen_norm: set[tuple[tuple[tuple[str, bool], ...], tuple[str, ...]]] = set()
     admitted_items: list[dict] = []
     skipped_existing = skipped_post_norm_dup = normalized_nt = normalized_ne = 0
 
     for cand in raw_cands:
         lits = [(n[1:], False) if n.startswith("~") else (n, True) for n in cand["rep_names"]]
-        if is_covered(lits):
+        if idx.query_already_covered(lits, ref) is not None:
             skipped_existing += 1
             continue
         norm_lits, conds = normalize_nontrivial(lits, sat_implies)
@@ -1150,6 +1137,7 @@ def run_admit(
             "conds": sorted(conds),
         })
 
+    ref.close()
     stats = {
         "raw": len(raw_cands),
         "skipped_existing": skipped_existing,
@@ -1189,6 +1177,11 @@ def run_admit(
     shard_size = math.ceil(len(admitted_items) / max(1, shards))
     new_cat_entries: list[dict] = []
     shard_modules: list[str] = []
+    # Shards are ordinary source once admitted. Always allocate fresh names.
+    shard_pattern = re.compile(re.escape(shard_prefix) + r"(\d+)")
+    existing_numbers = (int(m[1]) for p in SHARD_DIR.glob("*.lean") if (m := shard_pattern.fullmatch(p.stem)))
+    next_shard = 1 + max(existing_numbers, default=0)
+    new_sources: dict[Path, str] = {}
     next_id_num = max_id_num + 1
     next_rank = max_rank + 1
 
@@ -1196,7 +1189,7 @@ def run_admit(
         chunk = admitted_items[s_idx * shard_size : (s_idx + 1) * shard_size]
         if not chunk:
             continue
-        shard_num = s_idx + 1
+        shard_num = next_shard + s_idx
         mod_short = f"{shard_prefix}{shard_num:02d}"
         mod_full = f"{FRONTIER_NAMESPACE}.{mod_short}"
         shard_modules.append(mod_full)
@@ -1334,13 +1327,16 @@ def run_admit(
             next_rank += 1
 
         prefix += "end TopologyByExample.OpenProblems.FrontierMined\n"
-        shard_path.write_text(prefix, encoding="utf-8")
-        print(f"Wrote {shard_rel} ({len(chunk)} defs)", flush=True)
+        new_sources[shard_path] = prefix
 
     root_text = OPEN_PROBLEMS_ROOT.read_text(encoding="utf-8")
     anchor = "public import TopologyByExample.OpenProblems.FrontierMined.Admissions"
     if anchor not in root_text:
         raise RuntimeError(f"Could not find {anchor!r} in {OPEN_PROBLEMS_ROOT}")
+    for path, source in new_sources.items():
+        with path.open("x", encoding="utf-8") as stream:
+            stream.write(source)
+        print(f"Wrote {path.relative_to(REPO_ROOT)}", flush=True)
     new_root_imports = [f"public import {m}" for m in shard_modules if f"public import {m}" not in root_text]
     if new_root_imports:
         root_text = root_text.replace(anchor, anchor + "\n" + "\n".join(new_root_imports), 1)

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 import sys
 
@@ -92,11 +91,6 @@ ROWS: dict[int, Order] = {
 }
 
 
-def header(imports: list[str], title: str, description: str) -> str:
-    return regular.header(imports, title, description).replace("gen_finite_t0_regular.py",
-                                                               "gen_finite_t0_top_cycle.py")
-
-
 def supporting_masks(c: Order) -> list[int]:
     """Choose a nonzero coefficient witnessing each vertex of the top cycle."""
     cert = higher.hom.FastCertificate(c, 500).cert
@@ -104,99 +98,3 @@ def supporting_masks(c: Order) -> list[int]:
     assert cert.level(free) == cert.top == 3
     return [next(sum(1 << x for x in simplex) for simplex, coeff in cert.z[free].items()
                  if v in simplex and coeff) for v in range(len(c))]
-
-
-def support_proof(i: int, c: Order) -> str:
-    name = f"core{i:02d}"
-    p = projected.cert.Poset(c)
-    tokens, _ = projected.cert.hfpp_certificate(p)
-    problem = projected.problem_text(p, strict=True, accepted=[], name=name + "Aut")
-    return projected.wrap(f"""{problem}
-theorem {name}_matches : {name}Aut.Matches {name} = true := by decide +kernel
-
-/-- One triangle through each vertex with nonzero coefficient. -/
-def {name}Masks : List ℕ := {projected.nat_list(supporting_masks(c))}
-
-theorem {name}_fpp : OrderFixedPointProperty {name}.Space := by
-  apply HomologyCert.fixedPointProperty_of_topSupport (k := 2)
-    (HomologyCert.FCert.sound HomologyCert.SupportPi{i}.ok) (ms := {name}Masks)
-  · decide +kernel
-  · exact MapSearch.Code.orderAutomorphismFixedPointProperty_of_run {name}_matches
-      (tokens := {projected.nat_list(tokens)}) (by decide +kernel) rfl rfl
-""")
-
-
-def generate_part(index: int, cores: list[Order], labels: dict[int, int]) -> str:
-    c = cores[index]
-    name = f"core{index:02d}"
-    em = regular.gc.Emitter()
-    imports = [regular.PREFIX + "Groups", "ReducedTopCycle"]
-    if index == 2:
-        imports.append(PREFIX + "1")
-    em.add(header(imports, f"Top cycle and fixed points, part {index + 1}",
-                  """The top cycle of a fifty-point summand uses every vertex.
-A map missing a vertex therefore kills reduced rational homology."""))
-    torsion.emit_components(em, [(index, c)], "SupportPi", regular.target)
-    namespace = f"TopologyByExample.FinitePoset.{PREFIX}{index}"
-    body = [em.render(), f"""namespace {namespace}
-
-open MapSearch Pi1Cert.Examples
-
-/-- Core of the fixed-point argument. -/
-abbrev {name} := supportPi{index}Code
-"""]
-    if index < 2:
-        body.append(support_proof(index, c))
-    else:
-        # Removing vertex 10 separates the two small pieces from the large one.
-        from finite_t0_reduce import bits, connected_components, upper_sets
-
-        adj = tuple(x | y for x, y in zip(c, upper_sets(c), strict=True))
-        cut = 1 << 10
-        parts = connected_components(adj, ((1 << len(c)) - 1) ^ cut)
-        x, y, z = sorted(parts, key=int.bit_count)
-        a, b = list(bits(x | y | cut)), list(bits(z | cut))
-        assert projected.restrict(c, b) == cores[1]
-        body.append(regular.wedge_proof(name, c, 10, a, b, known=PREFIX + "1.core01"))
-    words = [w for w, i in labels.items() if i == index]
-    return higher.finite.row_body(body, namespace, [(f"supportPi{index}", c)], ROWS, words,
-                                  try_squares=True, fixed=(projected.CoreClass(index, c),),
-                                  reuse_free_aut=True, reverse_domains=True)
-
-
-def aggregate() -> str:
-    parts = [regular.PREFIX, *(f"{PREFIX}{i}" for i in range(PARTS))]
-    result = header(parts, "Top cycles and fixed points",
-                    "Check the cumulative list of words for repetitions.")
-    total = (higher.mixed.count() + len(higher.weak.ROWS) + len(higher.ROWS)
-             + len(fixed.ROWS) + len(torsion.ROWS) + len(regular.ROWS) + len(ROWS))
-    return higher.mixed.combine(result, PREFIX, parts[1:] + [regular.PREFIX], total)
-
-
-def generate() -> dict[Path, str]:
-    cores, labels = torsion.partition(ROWS)
-    base = "FiniteT0" + PREFIX
-    files = {higher.finite.DIRECTORY / f"{base}{i}.lean": generate_part(i, cores, labels)
-             for i in range(PARTS)}
-    files[higher.finite.DIRECTORY / f"{base}.lean"] = aggregate()
-    return files
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--study", type=Path)
-    args = parser.parse_args()
-    if args.study:
-        higher.finite.check_snapshot(args.study, ROWS)
-    for path, text in generate().items():
-        if args.check:
-            if not path.exists() or path.read_text() != text:
-                raise SystemExit(f"stale generated file {path}")
-        elif not path.exists() or path.read_text() != text:
-            path.write_text(text)
-    print(f"{len(ROWS)} full words using {len(torsion.partition(ROWS)[0])} additional cores")
-
-
-if __name__ == "__main__":
-    main()

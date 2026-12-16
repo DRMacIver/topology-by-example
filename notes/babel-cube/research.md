@@ -1,0 +1,196 @@
+# The Babel cube: research note
+
+The Babel cube $\mathcal{B}$ is the product of one copy of every nonempty finite topological space.
+The connected Babel cube $\mathcal{C}$ is the product of one copy of every nonempty connected finite
+space. The owner proposed the space in a short write-up, worked out with Astra, on 2026-12-15.
+This note records what was checked, what is now on the site, the literature search, and what
+remains.
+
+## Check of the write-up
+
+Every argument in the write-up was checked in this session and found correct:
+
+- Proposition 1: $\mathcal{B} \cong \mathcal{B}^{\mathbb{N}}$, and $\mathcal{B} \times P \cong \mathcal{B}$
+  for every countable product $P$ of nonempty finite spaces (likewise for $\mathcal{C}$ with
+  connected factors).
+- Theorem 2: the component quotient is the Cantor set, and $\mathcal{B} \cong 2^{\mathbb{N}} \times \mathcal{C}$.
+- Proposition 3: there is a continuous surjection $[0,1] \to \mathcal{C}$, and every continuous map from
+  $\mathcal{C}$ to a T₁ space is constant.
+- The embedding of every second-countable space of cardinality at most $\mathfrak c$ in $\mathcal{C}$,
+  using Sierpiński and indiscrete coordinates.
+- Theorem 4: $\pi_1(\mathcal{C}, x) \cong \prod_{G} G^{\mathbb{N}}$ over the finitely presented groups.
+  Every neighbourhood of every point carries a direct factor isomorphic to the whole of
+  $\pi_n(\mathcal{C}, x)$, while no nontrivial element is in the image from every neighbourhood.
+
+The one step that needs a word more is Proposition 1's "keeping all the choices disjoint". Powers
+$X_i^m$ and $X_j^k$ can be homeomorphic, for example discrete spaces of sizes 2 and 4. The proof
+already handles this: at each step only finitely many coordinates are used, and the powers of
+$X_i$ have distinct cardinalities.
+
+## On the site, verified in Lean
+
+### First round
+
+The module is `lean/TopologyByExample/Spaces/BabelCube.lean`, with the spaces
+`content/spaces/babel-cube` and `content/spaces/connected-babel-cube`. The engine is the retract lemma:
+
+- every nonempty finite space is a retract of $\mathcal{B}$;
+- every nonempty connected finite space is a retract of $\mathcal{C}$.
+
+Normality, T₀, preconnectedness and simple connectedness all pass from a product to such a
+retract.
+
+Values asserted directly:
+
+- $\mathcal{B}$: compact; second countable; locally compact; cardinality $\mathfrak c$. Not T₀ (the
+  indiscrete pair); not connected (the discrete pair); not normal (the pseudocircle); not locally
+  connected (infinitely many disconnected factors, by `Pi.locallyConnectedSpace_iff`).
+- $\mathcal{C}$: compact; second countable; locally compact; cardinality $\mathfrak c$; path connected;
+  locally path connected; strongly connected. Not T₀; not normal; not hyperconnected; not simply
+  connected; not semilocally simply connected. The last uses the factors
+  pseudocircle × indiscrete($n$), which are pairwise non-homeomorphic, and a base point chosen in
+  each non-simply-connected factor.
+- Result: every continuous map from $\mathcal{C}$ to a T₁ space is constant. The general lemma is
+  `BabelCube.pi_eq_of_t1Space`, for products of finite preconnected spaces.
+
+### Second round (2026-12-15)
+
+Six companion modules under `lean/TopologyByExample/Spaces/`, each written by a worker from an
+informal proof and re-checked by the coordinator (`lake env lean`, then `lake build --wfail` and
+`lake lint` on the modules):
+
+- `BabelCubeSelfSimilar.lean`: the normal form $\prod_{(X,n) \in \mathcal F \times \mathbb N} X$; every
+  countable product of nonempty finite spaces in which each class occurs infinitely often is
+  homeomorphic to it; the tail $\prod_{X \notin E} X$ for finite $E$ is too (distinct-prime trick
+  with indiscrete factors). Consequences for both cubes: $\mathcal B^{\mathbb N} \cong \mathcal B$,
+  absorption of countable products of (connected) finite spaces, a base of open copies at every
+  point, and (for $\mathcal B$) every nonempty compact open set is a copy.
+- `BabelCubeCantor.lean`: $\mathcal C \times F \cong \mathcal C \times \pi_0 F$ for finite $F$;
+  $\mathcal B \cong 2^{\mathbb N} \times \mathcal C$ via Brouwer's theorem (already in
+  `Theorems/PolishSpacesZeroDimChar.lean`); the components are copies of $\mathcal C$ and the
+  component space is Cantor.
+- `BabelCubePeano.lean`: a continuous surjection $[0,1] \to \mathcal C$, through the Hilbert cube and
+  the library's Hahn–Mazurkiewicz theorem.
+- `BabelCubeUniversal.lean`: every second-countable space of size at most $\mathfrak c$ embeds in
+  $\mathcal C$ (Sierpiński coordinates from a countable base, indiscrete coordinates for
+  injectivity, absorbed by $\mathcal C$). The converse is easy but is not formalised.
+- `BabelCubeHomotopy.lean`: $\pi_1$ of any product is the product of the $\pi_1$; for products of
+  finite (Alexandrov) spaces the images of the local fundamental groups intersect trivially; each
+  contains the subgroup trivial on a finite set $E$ of coordinates, which is the direct factor
+  $\prod_{X \notin E} \pi_1(X)$.
+- `BabelCubeProperties.lean`: both cubes coherent (ultrafilter argument), Baire and of second
+  category (any product of finite spaces), not semiregular (pseudocircle at $a_0$), not extremally
+  disconnected (open projection to the pseudocircle), no countable dispersion set (indiscrete pair
+  and cardinality); $\mathcal C$ arc connected and locally arc connected (an injection of $[0,1]$ into
+  the indiscrete coordinates, which have cardinality $\mathfrak c$).
+
+All 68 main properties are now settled for both spaces.
+
+### Third round (2026-12-15)
+
+**Homotopy groups.** General library modules:
+- `Theorems/HomotopyGroupProduct.lean`: $\pi_n$ of a product is the product.
+- `Theorems/HomotopyGroupBasePoint.lean`: change of base point along a path.
+- `Theorems/HomotopyGroupInseparable.lean`: Kolmogorov quotients and indiscrete factors do not
+  change homotopy groups.
+- `Slices/FiniteT0/PosetFundamentalGroupoid.lean`: the fundamental groupoid of a preorder with the
+  upper-set topology is its free groupoid.
+- `Slices/FiniteT0/PosetGroupPresented.lean` and `Slices/FiniteT0/PresentationModel.lean`: the
+  vertex groups of finite preorders are exactly the finitely presented groups. A presentation is
+  modelled by a bouquet of pseudocircles, one $4L$-point cycle for each relator of length $L$, and
+  a cone point.
+- `Slices/FiniteT0/FundamentalGroup.lean`: the fundamental groups of finite spaces are exactly the
+  finitely presented groups.
+- `Slices/FiniteT0/HomotopyGroups.lean`: through McCord's theorem, the homotopy groups of finite
+  spaces are those of finite order complexes.
+
+For $\mathcal C$ (`Spaces/BabelCubeHomotopyGroups.lean`), $\pi_1(\mathcal C) \cong
+\prod_{(j,n) \in J \times \mathbb N} G_j$ over representatives $G_j$ of the finitely presented
+groups. For $n \geq 1$, $\pi_n(\mathcal C)$ is the product of the $\pi_n$ of the factors. These
+are the $\pi_n$ of connected finite order complexes, and each such group occurs for infinitely many
+factors, at any base points.
+
+**The T₀ rework** (the owner's decision; plan in `t0-rework.md`). $\mathcal B$ and $\mathcal C$
+are now the products of the finite T₀ spaces, and of the connected ones. The products of all finite
+spaces are $\mathcal B \times I$ and $\mathcal C \times I$, with $I$ the indiscrete continuum
+(`Theorems/SeparationQuotientProduct.lean`). Chains replace the indiscrete padding in the prime
+trick.
+
+New values:
+- Both cubes are T₀, sober and spectral, and not T₁ or T_D.
+- Neither is scattered, homogeneous, countable dense homogeneous, a door space or rigid, and
+  neither has the fixed-point property. A point is T_D exactly when all but finitely many of its
+  coordinates are closed points.
+- $\mathcal C$ is not biconnected.
+- Neither cube has a countable dispersion set; the proof uses a Sierpiński pair.
+
+Arcs and embeddings:
+- Injective paths come from two families of gadget factors: fans with a closed bottom and open tips,
+  and their duals.
+- Distinct points of $\mathcal C$ are joined by an embedded arc exactly when neither lies in the
+  closure of the other. So $\mathcal C$ is not connected by embedded arcs, even locally.
+- The subspaces of either cube are exactly the second-countable T₀ spaces.
+- $\mathcal B$ and $\mathcal C$ each embed in the other but are not homeomorphic.
+
+The informal proofs are in the session notebooks M1 and C1; C1 is the independent check.
+
+## Questions
+
+- **A Brouwer-type characterisation (conjecture).** For nonempty connected finite T₀ spaces
+  $X_0, X_1, \dots$, is $\prod_n X_n \cong \mathcal C$ if and only if every nonempty connected finite
+  T₀ space is a retract of $\prod_n X_n$? The same question can be asked for $\mathcal B$. Here is
+  what is known:
+  - The "only if" direction holds.
+  - The "if" direction holds when every class occurs infinitely often among the factors (the
+    normal form).
+  - The analogue for finite discrete factors and the Cantor set is Brouwer's theorem.
+
+  A further question: is $\mathcal C$ characterised among the second-countable connected spectral
+  spaces by such retract conditions on its compact open subsets? Neither question has been searched
+  for in the literature.
+- Whether $\pi_n(\mathcal C)$ contains every $\pi_n(S^k)$ as a direct factor: it would need a
+  homeomorphism from the realisation of a finite model of $S^k$ onto the sphere, which the library
+  does not have.
+
+## Literature search
+
+The search covered "product of all finite topological spaces", Sierpiński and Alexandroff cubes,
+inverse limits of finite spaces, spectral spaces and finite approximation. It found no treatment
+of this space or name for it. Most of the evidence is search-engine extracts, not full texts. The
+ingredients are standard:
+
+- **McCord**, Duke Math. J. 33 (1966) 465–474, doi:10.1215/S0012-7094-66-03352-7. Finite spaces have
+  the weak homotopy types of finite simplicial complexes. Cited on both pages.
+- **Barmak**, *Algebraic Topology of Finite Topological Spaces and Applications*, LNM 2032 (2011),
+  doi:10.1007/978-3-642-22003-6. General reference. Cited on both pages.
+- **The universality property is classical.** Alexandroff: every T₀ space of weight at most
+  $\mathfrak m$ embeds in the Alexandroff cube $S^{\mathfrak m}$, where $S$ is the Sierpiński space.
+  This is in Engelking, *General Topology*. The number 2.3.26 has not been checked against the
+  owner's copy, so the pages do not cite it yet.
+- **Scott**, "Continuous lattices" (1972) and "Data types as lattices" (SIAM J. Comput. 5, 1976).
+  Every countably based T₀ space embeds in $P\omega = S^{\mathbb N}$, which is the content space
+  `power-nat-scott`. The retracts of $P\omega$ are the countably based continuous lattices, and the
+  injective T₀ spaces are the continuous lattices. Any second-countable T₀ space containing a copy
+  of $P\omega$ is universal in this sense, including $\mathcal B$ and $\mathcal C$. They differ from
+  $P\omega$ in other ways:
+  - $P\omega$ is contractible and hyperconnected;
+  - its finite retracts are the finite lattices, so the pseudocircle is not among them;
+  - it is injective, which $\mathcal C$ cannot be, since it is not contractible.
+
+  What may be new is the combination of universality with absorption and with every connected
+  finite T₀ space being a retract. This has not been searched for, and the pages make no such
+  claim.
+- **Hochster**, Trans. AMS 142 (1969), and the Stacks Project, tag 0A2U. Spectral spaces are the
+  inverse limits of finite T₀ spaces. Both cubes are spectral (see the third round).
+- Finite approximation of compacta by inverse limits of finite T₀ spaces is context only:
+  Kopperman and Wilson, Topology Proc. 22 (1997); Clader's senior thesis; Chocano, Morón and Ruiz del
+  Portal, arXiv:1802.04331.
+- Wild fundamental groups give contrast: the Hawaiian earring, the harmonic archipelago and
+  Griffiths' space. No source was found for the phenomenon of a whole group in every
+  neighbourhood.
+- π-Base (snapshot of 2026-11-28) has no Sierpiński power and no product of finite spaces.
+
+Per the project rules, the pages make no claim that the space is new.
+
+This note was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.

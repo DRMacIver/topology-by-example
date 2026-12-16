@@ -1,6 +1,5 @@
 """Attach pairs of marked orders at the two minima of a finite sphere."""
 
-import argparse
 
 import gen_finite_t0_compact as compact
 import gen_finite_t0_finite_pi as finite
@@ -8,7 +7,6 @@ import gen_finite_t0_witnesses as projected
 from gen_finite_t0_paired_seeds import BLOCKS, opposite
 from finite_poset_constructions import add_maximal_points
 
-OUTPUT = finite.DIRECTORY / "FiniteT0PairedOrders.lean"
 
 # First word, central sphere, group summand, optional Moore summands.
 FAMILIES = [
@@ -92,101 +90,3 @@ def rows(index):
         orders[w] = order
         orders[w | 1024] = separate(order)
     return orders
-
-
-def gluing(sphere, group, moore):
-    body = []
-    left = f"centre{sphere}"
-    for i, (order, joint, labels) in enumerate(steps(sphere, group, moore)):
-        n = len(order)
-        a = len(labels)
-        e = list(range(a - 1, n))
-        g = [n - 1 - j for j in reversed(labels)]
-        finite_group = i == 0 and group == 32
-        tf = group == 45
-        th = a != 15
-        flags = " ".join(str(b).lower() for b in (finite_group, tf, th))
-        body.append(projected.wrap(f"""/-- Dual order after attachment {i + 1}. -/
-def stage{i} : Code := ⟨{list(opposite(order))}, by decide +kernel⟩
-
-theorem stage{i}_agrees : (values {flags}).Agrees stage{i}.Space :=
-  attachCode {left} piece{a} ⟨{n - joint - 1}, by decide +kernel⟩
-    (m := {sum(1 << j for j in e)}) (n := {sum(1 << j for j in g)})
-    (e := {e})
-    (g := {g})
-    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel)
-"""))
-        left = f"(centreOfValues stage{i}_agrees)"
-    rev = list(reversed(range(n)))
-    body.append(projected.wrap(f"""/-- The paired order with its original orientation. -/
-def pairedCode : Code := ⟨{list(order)}, by decide +kernel⟩
-
-/-- Homotopy coordinates transported back across order reversal. -/
-def pairedData : ComponentHomotopyData pairedCode :=
-  ⟨values {flags}, reverseValues stage{i}_agrees
-    (e := {rev})
-    (g := {rev})
-    (by decide +kernel)⟩
-
-assert_standard_axioms pairedData
-"""))
-    return order, body
-
-
-def completions(words):
-    """Add the semiregular models after the two direct proofs."""
-    blocks = {}
-    for i, w in enumerate(words):
-        target = w | 1024
-        beat = (f"fun _ ↦ SparseSemi.noBeat (c := w{i:03}) (by decide +kernel)"
-                if w & 128 else "fun h ↦ Bool.false_ne_true h |>.elim")
-        blocks[target] = f"""/-- Add the separating leaves to the model of word {w}. -/
-def row{target} : Certified {target} :=
-  SparseSemi.complete (.ofCode row{w})
-    ({beat})
-    (by decide +kernel)
-
-assert_standard_axioms row{target}
-"""
-    return blocks
-
-
-def generate(index):
-    _, s, g, m = FAMILIES[index]
-    imports = ["PairedSeeds", "FastPerm", "FastPairs", "FastPieces", "SparseSemi"]
-    header = finite.graphs.header(imports, f"Two exchanged {g}-point orders on a {s}-point sphere",
-                                  """Use duality to check the gluings as open wedges.
-The map and automorphism certificates use the original orientation.""")
-    header = header.replace("gen_finite_t0_graphs.py", "gen_finite_t0_paired_orders.py")
-    header = header.replace("/-!", "import TopologyByExample.Crosswalk.AssertDecl\n\n/-!")
-    namespace = f"TopologyByExample.FinitePoset.PairedOrders{index}"
-    order, stages = gluing(s, g, m)
-    body = [header, f"""namespace {namespace}
-
-open PairedBlocks MapSearch
-""", *stages]
-    orders = rows(index)
-    direct = sorted(w for w in orders if not w & 1024)
-    text = finite.row_body(body, namespace, [("paired", order)], orders, direct,
-                           derived=completions(direct),
-                           try_squares=True, reuse_free_aut=True, sat_maps=True,
-                           reverse_domains=True, compact_maps=True)
-    return compact.reuse_upper_sets(compact.column_checks(text), packed=True)
-
-
-def path(index):
-    return OUTPUT.with_name(f"FiniteT0PairedOrders{index}.lean")
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--part", type=int, choices=range(len(FAMILIES)))
-    args = parser.parse_args()
-    for index in range(len(FAMILIES)) if args.part is None else [args.part]:
-        if args.check:
-            if path(index).read_text() != generate(index):
-                raise SystemExit(f"Stale file {path(index)}")
-        else:
-            path(index).write_text(generate(index))

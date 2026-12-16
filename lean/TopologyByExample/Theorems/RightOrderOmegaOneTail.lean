@@ -453,13 +453,13 @@ theorem locallyPathConnectedSpace_iff :
 /-! ### Arc connectedness and local arc connectedness -/
 
 /-- An injective path from `inl x` to `inr α` whose points all lie in `range inl ∪ {inr α}`. -/
-private theorem exists_injective_path_inl_inr [ArcConnectedSpace X] [Nontrivial X]
+private theorem exists_injective_path_inl_inr [InjectivelyPathConnectedSpace X] [Nontrivial X]
     (x : X) (α : OmegaOne) :
     ∃ p : Path (inl x) (inr α), Function.Injective p ∧
       ∀ t : unitInterval, (∃ y, p t = inl y) ∨ p t = inr α := by
   classical
   obtain ⟨x', hxx'⟩ := exists_ne x
-  obtain ⟨q, hq⟩ := ArcConnectedSpace.exists_injective_path x x' hxx'.symm
+  obtain ⟨q, hq⟩ := InjectivelyPathConnectedSpace.exists_injective_path x x' hxx'.symm
   let g : unitInterval → RightOrderOmegaOneTail X := fun t ↦
     if t = 1 then inr α else inl (q t)
   have hg_cont : Continuous g := by
@@ -512,13 +512,13 @@ private theorem exists_injective_path_inl_inr [ArcConnectedSpace X] [Nontrivial 
   · exact Or.inl ⟨q t, rfl⟩
 
 /-- An injective path from `inr α₁` to `inr α₂` (`α₁ ≠ α₂`) whose interior lies in `range inl`. -/
-private theorem exists_injective_path_inr_inr [ArcConnectedSpace X] [Nontrivial X]
+private theorem exists_injective_path_inr_inr [InjectivelyPathConnectedSpace X] [Nontrivial X]
     {α₁ α₂ : OmegaOne} (hne : α₁ ≠ α₂) :
     ∃ p : Path (inr α₁ : RightOrderOmegaOneTail X) (inr α₂), Function.Injective p ∧
       ∀ t : unitInterval, (∃ y, p t = inl y) ∨ p t = inr α₁ ∨ p t = inr α₂ := by
   classical
   obtain ⟨x₁, x₂, hxne⟩ := exists_pair_ne X
-  obtain ⟨q, hq⟩ := ArcConnectedSpace.exists_injective_path x₁ x₂ hxne
+  obtain ⟨q, hq⟩ := InjectivelyPathConnectedSpace.exists_injective_path x₁ x₂ hxne
   let g : unitInterval → RightOrderOmegaOneTail X := fun t ↦
     if t = 0 then inr α₁ else if t = 1 then inr α₂ else inl (q t)
   have hg_cont : Continuous g := by
@@ -585,8 +585,9 @@ private theorem exists_injective_path_inr_inr [ArcConnectedSpace X] [Nontrivial 
   · exact Or.inl ⟨q t, rfl⟩
 
 /-- Every basic open set `upTo α` is arc connected when `X` is arc connected and nontrivial. -/
-theorem arcConnectedSpace_upTo [ArcConnectedSpace X] [Nontrivial X] (α : OmegaOne) :
-    ArcConnectedSpace (upTo (X := X) α) := by
+theorem injectivelyPathConnectedSpace_upTo [InjectivelyPathConnectedSpace X] [Nontrivial X]
+    (α : OmegaOne) :
+    InjectivelyPathConnectedSpace (upTo (X := X) α) := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
   have lift : ∀ {u v : upTo (X := X) α} (p : Path u.val v.val), Function.Injective p →
       (∀ t, p t ∈ upTo α) → ∃ q : Path u v, Function.Injective q := fun p hp hmem ↦
@@ -597,7 +598,7 @@ theorem arcConnectedSpace_upTo [ArcConnectedSpace X] [Nontrivial X] (α : OmegaO
      fun _ _ h ↦ hp (congrArg Subtype.val h)⟩
   rcases z₁ with ⟨x₁ | β₁, h₁⟩ <;> rcases z₂ with ⟨x₂ | β₂, h₂⟩
   · have hx : x₁ ≠ x₂ := fun h ↦ hne (Subtype.ext (congrArg inl h))
-    obtain ⟨q, hq⟩ := ArcConnectedSpace.exists_injective_path x₁ x₂ hx
+    obtain ⟨q, hq⟩ := InjectivelyPathConnectedSpace.exists_injective_path x₁ x₂ hx
     exact lift (q.map continuous_inl) (inl_injective.comp hq) fun _ ↦ trivial
   · obtain ⟨p, hp, hmem⟩ := exists_injective_path_inl_inr x₁ β₂
     refine lift (u := ⟨inl x₁, h₁⟩) (v := ⟨inr β₂, h₂⟩) p hp fun t ↦ ?_
@@ -621,12 +622,12 @@ theorem arcConnectedSpace_upTo [ArcConnectedSpace X] [Nontrivial X] (α : OmegaO
     · rw [hy]; exact h₂
 
 /-- `RightOrderOmegaOneTail X` is arc connected whenever `X` is arc connected and nontrivial. -/
-instance arcConnectedSpace [ArcConnectedSpace X] [Nontrivial X] :
-    ArcConnectedSpace (RightOrderOmegaOneTail X) := by
+instance injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace X] [Nontrivial X] :
+    InjectivelyPathConnectedSpace (RightOrderOmegaOneTail X) := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
   rcases z₁ with x₁ | α₁ <;> rcases z₂ with x₂ | α₂
   · have hx : x₁ ≠ x₂ := fun h ↦ hne (congrArg inl h)
-    obtain ⟨q, hq⟩ := ArcConnectedSpace.exists_injective_path x₁ x₂ hx
+    obtain ⟨q, hq⟩ := InjectivelyPathConnectedSpace.exists_injective_path x₁ x₂ hx
     exact ⟨q.map continuous_inl, inl_injective.comp hq⟩
   · obtain ⟨p, hp, _⟩ := exists_injective_path_inl_inr x₁ α₂
     exact ⟨p, hp⟩
@@ -638,12 +639,13 @@ instance arcConnectedSpace [ArcConnectedSpace X] [Nontrivial X] :
 
 /-- `RightOrderOmegaOneTail X` is locally arc connected whenever `X` is locally arc connected,
 arc connected, and nontrivial. -/
-instance locallyArcConnectedSpace [LocallyArcConnectedSpace X] [ArcConnectedSpace X]
-    [Nontrivial X] : LocallyArcConnectedSpace (RightOrderOmegaOneTail X) := by
+instance locallyInjectivelyPathConnectedSpace [LocallyInjectivelyPathConnectedSpace X]
+    [InjectivelyPathConnectedSpace X]
+    [Nontrivial X] : LocallyInjectivelyPathConnectedSpace (RightOrderOmegaOneTail X) := by
   refine ⟨fun z U hU hz ↦ ?_⟩
   rcases z with x | α
   · obtain ⟨V, hV, hxV, hVU, hVarc⟩ :=
-      LocallyArcConnectedSpace.exists_open x (inl ⁻¹' U) hU.1 hz
+      LocallyInjectivelyPathConnectedSpace.exists_open x (inl ⁻¹' U) hU.1 hz
     refine ⟨inl '' V, isOpenEmbedding_inl.isOpenMap V hV, ⟨x, hxV, rfl⟩,
       image_subset_iff.2 hVU, ?_⟩
     refine ⟨fun a b hab ↦ ?_⟩
@@ -658,14 +660,16 @@ instance locallyArcConnectedSpace [LocallyArcConnectedSpace X] [ArcConnectedSpac
               source' := Subtype.ext (by simpa [q.source] using hxa)
               target' := Subtype.ext (by simpa [q.target] using hxb) },
       fun _ _ h ↦ hq (Subtype.ext (inl_injective (congrArg Subtype.val h)))⟩
-  · refine ⟨upTo α, isOpen_upTo α, (le_rfl : α ≤ α), fun w hw ↦ ?_, arcConnectedSpace_upTo α⟩
+  · refine ⟨upTo α, isOpen_upTo α, (le_rfl : α ≤ α), fun w hw ↦ ?_,
+      injectivelyPathConnectedSpace_upTo α⟩
     rcases w with x | β
     · exact hU.2.2 ⟨α, hz⟩ x
     · exact hU.2.1 α β hw hz
 
 /-- Local arc connectedness reflects to the open subspace `X`. -/
-theorem not_locallyArcConnectedSpace_of_not (h : ¬LocallyArcConnectedSpace X) :
-    ¬LocallyArcConnectedSpace (RightOrderOmegaOneTail X) := fun hLA ↦ by
+theorem not_locallyInjectivelyPathConnectedSpace_of_not
+    (h : ¬LocallyInjectivelyPathConnectedSpace X) :
+    ¬LocallyInjectivelyPathConnectedSpace (RightOrderOmegaOneTail X) := fun hLA ↦ by
   refine h ⟨fun x U hUo hxU ↦ ?_⟩
   obtain ⟨W, hWo, hxW, hWU, hWarc⟩ :=
     hLA.exists_open (inl x) (inl '' U) (isOpenEmbedding_inl.isOpenMap U hUo) ⟨x, hxU, rfl⟩
@@ -687,15 +691,16 @@ theorem not_locallyArcConnectedSpace_of_not (h : ¬LocallyArcConnectedSpace X) :
           convert continuous_subtypeVal using 1
           ext z
           exact (hWU z.property).choose_spec.2 }
-    exact (Homeomorph.arcConnectedSpace_iff e).2 hWarc
+    exact (Homeomorph.injectivelyPathConnectedSpace_iff e).2 hWarc
 
 /-- Any injective path in `RightOrderOmegaOneTail X` starting at `inl x` yields an injective
 continuous map `unitInterval → X` starting at `x`. -/
-private theorem exists_injective_continuous_unitInterval_of_arcConnectedSpace
-    [ArcConnectedSpace (RightOrderOmegaOneTail X)] (x : X) :
+private theorem exists_injective_continuous_unitInterval_of_injectivelyPathConnectedSpace
+    [InjectivelyPathConnectedSpace (RightOrderOmegaOneTail X)] (x : X) :
     ∃ f : unitInterval → X, Continuous f ∧ Function.Injective f ∧ f 0 = x := by
   classical
-  obtain ⟨γ, hγ⟩ := ArcConnectedSpace.exists_injective_path (inl x) (inr pt0) (inl_ne_inr x pt0)
+  obtain ⟨γ, hγ⟩ := InjectivelyPathConnectedSpace.exists_injective_path (inl x) (inr pt0)
+      (inl_ne_inr x pt0)
   have hopen : IsOpen (γ ⁻¹' range inl) :=
     isOpenEmbedding_inl.isOpen_range.preimage γ.continuous
   have h0 : (0 : unitInterval) ∈ γ ⁻¹' range inl := ⟨x, γ.source.symm⟩
@@ -733,11 +738,11 @@ private theorem exists_injective_continuous_unitInterval_of_arcConnectedSpace
   exact ⟨f, hf_cont, hf_inj, hf0⟩
 
 /-- If `X` has an isolated point, `RightOrderOmegaOneTail X` is not arc connected. -/
-theorem not_arcConnectedSpace_of_hasIsolatedPoint (h : HasIsolatedPoint X) :
-    ¬ArcConnectedSpace (RightOrderOmegaOneTail X) := fun _ ↦ by
+theorem not_injectivelyPathConnectedSpace_of_hasIsolatedPoint (h : HasIsolatedPoint X) :
+    ¬InjectivelyPathConnectedSpace (RightOrderOmegaOneTail X) := fun _ ↦ by
   obtain ⟨x, hx⟩ := h
   obtain ⟨f, hfc, hfinj, hf0⟩ :=
-    exists_injective_continuous_unitInterval_of_arcConnectedSpace (X := X) x
+    exists_injective_continuous_unitInterval_of_injectivelyPathConnectedSpace (X := X) x
   have hpre : f ⁻¹' {x} = {0} := by
     ext t
     simp only [mem_preimage, mem_singleton_iff]
@@ -750,12 +755,12 @@ theorem not_arcConnectedSpace_of_hasIsolatedPoint (h : HasIsolatedPoint X) :
 
 /-- If `X` is nonempty of cardinality strictly below continuum, `RightOrderOmegaOneTail X` is not
 arc connected. -/
-theorem not_arcConnectedSpace_of_cardinalityLessThanContinuum [Nonempty X]
+theorem not_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum [Nonempty X]
     (h : CardinalityLessThanContinuum X) :
-    ¬ArcConnectedSpace (RightOrderOmegaOneTail X) := fun _ ↦ by
+    ¬InjectivelyPathConnectedSpace (RightOrderOmegaOneTail X) := fun _ ↦ by
   obtain ⟨x⟩ := ‹Nonempty X›
   obtain ⟨f, -, hfinj, -⟩ :=
-    exists_injective_continuous_unitInterval_of_arcConnectedSpace (X := X) x
+    exists_injective_continuous_unitInterval_of_injectivelyPathConnectedSpace (X := X) x
   let g : ULift unitInterval → X := fun t ↦ f t.down
   have hginj : Function.Injective g := fun t₁ t₂ heq ↦ ULift.ext (hfinj heq)
   have hcard : Cardinal.mk (ULift unitInterval) ≤ Cardinal.mk X :=
@@ -767,12 +772,12 @@ theorem not_arcConnectedSpace_of_cardinalityLessThanContinuum [Nonempty X]
 
 /-- If `X` is nonempty and totally path disconnected, `RightOrderOmegaOneTail X` is not arc
 connected. -/
-theorem not_arcConnectedSpace_of_totallyPathDisconnectedSpace [Nonempty X]
+theorem not_injectivelyPathConnectedSpace_of_totallyPathDisconnectedSpace [Nonempty X]
     [TotallyPathDisconnectedSpace X] :
-    ¬ArcConnectedSpace (RightOrderOmegaOneTail X) := fun _ ↦ by
+    ¬InjectivelyPathConnectedSpace (RightOrderOmegaOneTail X) := fun _ ↦ by
   obtain ⟨x⟩ := ‹Nonempty X›
   obtain ⟨f, hfc, hfinj, -⟩ :=
-    exists_injective_continuous_unitInterval_of_arcConnectedSpace (X := X) x
+    exists_injective_continuous_unitInterval_of_injectivelyPathConnectedSpace (X := X) x
   have heq : f 0 = f 1 := TotallyPathDisconnectedSpace.eq_of_joined _ _
     ⟨{ toFun := f, continuous_toFun := hfc, source' := rfl, target' := rfl }⟩
   exact zero_ne_one (hfinj heq)

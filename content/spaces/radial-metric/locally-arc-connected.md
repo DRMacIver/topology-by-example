@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.RadialMetric.locallyArcConnectedSpace
+lean: TopologyByExample.RadialMetric.locallyInjectivelyPathConnectedSpace
 ---
 We show that every point $c \in X$ has a neighbourhood base of arc-connected
 open balls. For $c \ne 0$, consider the open ball $B(c, r)$ with

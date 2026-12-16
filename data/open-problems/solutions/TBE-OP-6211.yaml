@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6211
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoUncountableCog.op6211
+notes: >-
+  Constructed via the ω₁ 4-color contact-topology engine with countable 4-block subgroup A ≤ ω₁ →₀ ℤ
+  and sequential-cocountable refinement seqTop. The sequence a n → 1 makes K = {1} ∪ range a compact
+  and forces the compact-open topology on Homeo(X) = ω₁ →₀ ℤ to be discrete (hence COG), while
+  non-regularity gives noncompact/non-metrizable and non-separability gives vacuous CDH.
+points: 120

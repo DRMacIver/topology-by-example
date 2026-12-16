@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9939
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9939.curated100Frontier9939
+notes: >-
+  The product of the deleted Tychonoff plank with the Cantor space, with an added point p and a
+  topology joining consecutive finite rows over the same point, is connected, p is a dispersion
+  point, and it is locally relatively compact; a slice is a closed copy of the deleted plank, which
+  is not countably paracompact. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3
+  Astra wrote an unreviewed natural-language resolution with a deleted plank with Cantor layers;
+  Claude Opus 5.5 repaired Astra's idea with its own topology above and formalized it. An earlier
+  formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

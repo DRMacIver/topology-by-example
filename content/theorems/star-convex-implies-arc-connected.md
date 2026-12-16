@@ -3,7 +3,7 @@ name: Star-convex sets are arc connected
 kind: general
 concerns: {properties: [arc-connected, t2]}
 status: lean
-lean: TopologyByExample.arcConnectedSpace_of_starConvex
+lean: TopologyByExample.injectivelyPathConnectedSpace_of_starConvex
 ---
 ## Statement
 

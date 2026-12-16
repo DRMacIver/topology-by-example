@@ -31,7 +31,7 @@ namespace TopologyByExample.DendriteTheory
 open PlaneGeometry
 
 variable {X : Type*} [MetricSpace X] [CompactSpace X] [LocallyPathConnectedSpace X]
-variable [ArcConnectedSpace X] (hX : NoSimpleClosedCurve X) (a : X) (d : ℕ → X)
+variable [InjectivelyPathConnectedSpace X] (hX : NoSimpleClosedCurve X) (a : X) (d : ℕ → X)
 
 /-- A finite-prefix embedding contained in a finite union of genuine plane lines. -/
 structure PlanePrefixEmbedding (n : ℕ) where
@@ -48,7 +48,7 @@ structure PlanePrefixEmbedding (n : ℕ) where
 def PlanePrefixEmbedding.approximation {n : ℕ} (E : PlanePrefixEmbedding a d n) :
     C(X, ℝ × ℝ) := E.map.comp (prefixCoordinate hX a d n)
 
-omit [CompactSpace X] [LocallyPathConnectedSpace X] [ArcConnectedSpace X] in
+omit [CompactSpace X] [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X] in
 /-- The initial singleton embeds at the origin in a genuine line. -/
 theorem exists_initial_planePrefix : Nonempty (PlanePrefixEmbedding a d 0) := by
   classical

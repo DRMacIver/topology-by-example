@@ -199,11 +199,13 @@ theorem exists_arc_gen_gen (b c : Bool) (hbc : b ≠ c) :
 /-- An arc between two distinct real points. -/
 theorem exists_arc_real_real (r s : ℝ) (hrs : r ≠ s) :
     ∃ p : Path (real r) (real s), Function.Injective p := by
-  obtain ⟨p, hp⟩ := (arcConnectedSpace_of_real_vector_space (E := ℝ)).exists_injective_path r s hrs
+  obtain ⟨p, hp⟩ := (injectivelyPathConnectedSpace_of_real_vector_space (E
+      := ℝ)).exists_injective_path r s hrs
   exact ⟨p.map continuous_real, real_injective.comp hp⟩
 
 /-- Any two distinct points are joined by an arc. -/
-instance arcConnectedSpace : ArcConnectedSpace RealWithTwoGenericPoints := by
+instance injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace RealWithTwoGenericPoints
+    := by
   refine ⟨fun x y hxy ↦ ?_⟩
   rcases x with b | r <;> rcases y with c | s
   · exact exists_arc_gen_gen b c fun h ↦ hxy (congrArg Sum.inl h)
@@ -220,18 +222,22 @@ theorem eq_univ_of_isOpen_of_gen_mem {U : Set RealWithTwoGenericPoints} (hU : Is
   rw [OpenExtension.eq_univ_of_isOpen_of_point_mem ht this, preimage_univ]
 
 /-- The space is locally arc connected. -/
-instance locallyArcConnectedSpace : LocallyArcConnectedSpace RealWithTwoGenericPoints := by
+instance locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    RealWithTwoGenericPoints := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   rcases x with b | r
   · refine ⟨univ, isOpen_univ, mem_univ _, (eq_univ_of_isOpen_of_gen_mem hU hx).ge, ?_⟩
-    exact (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ RealWithTwoGenericPoints)).2
+    exact (Homeomorph.injectivelyPathConnectedSpace_iff
+        (Homeomorph.Set.univ RealWithTwoGenericPoints)).2
       inferInstance
-  · let : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
-    obtain ⟨W, ho, hw, hs, hArc⟩ := LocallyArcConnectedSpace.exists_open r (real ⁻¹' U)
+  · let : LocallyInjectivelyPathConnectedSpace ℝ
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
+    obtain ⟨W, ho, hw, hs, hArc⟩ := LocallyInjectivelyPathConnectedSpace.exists_open r (real ⁻¹' U)
       (hU.preimage continuous_real) hx
     exact ⟨real '' W, isOpenEmbedding_real.isOpenMap W ho, mem_image_of_mem real hw,
       image_subset_iff.mpr hs,
-      (Homeomorph.arcConnectedSpace_iff (isOpenEmbedding_real.isEmbedding.homeomorphImage W)).mp
+      (Homeomorph.injectivelyPathConnectedSpace_iff
+          (isOpenEmbedding_real.isEmbedding.homeomorphImage W)).mp
         hArc⟩
 
 /-- The two new points are topologically indistinguishable, so the space is not T₀. -/

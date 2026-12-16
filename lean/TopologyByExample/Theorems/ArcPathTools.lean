@@ -30,7 +30,7 @@ theorem circle_chart_at_infinity (c : Circle) :
   simp
 
 /-- Any two distinct circle points lie in a common injective real-line chart. -/
-instance arcConnectedSpace_circle : ArcConnectedSpace Circle := by
+instance injectivelyPathConnectedSpace_circle : InjectivelyPathConnectedSpace Circle := by
   let : Infinite Circle := Circle.infinite
   refine ⟨fun u v huv ↦ ?_⟩
   obtain ⟨c, hc⟩ := (Set.toFinite ({u, v} : Set Circle)).exists_notMem
@@ -83,11 +83,13 @@ theorem injective_path_trans {X : Type*} [TopologicalSpace X] {x y z : X}
 
 /-- Arc-connected fibers attached to an arc-connected section give arc connectedness,
 provided the fiber arcs stay in their fibers. -/
-theorem arcConnectedSpace_of_section {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [ArcConnectedSpace Y] (d : X → Y) (e : Y → X) (he : Continuous e)
+theorem injectivelyPathConnectedSpace_of_section {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y]
+    [InjectivelyPathConnectedSpace Y] (d : X → Y) (e : Y → X) (he : Continuous e)
     (hde : ∀ u, d (e u) = u)
     (hrad : ∀ x y, d x = d y → x ≠ y →
-      ∃ p : Path x y, Function.Injective p ∧ ∀ t, d (p t) = d x) : ArcConnectedSpace X := by
+      ∃ p : Path x y, Function.Injective p ∧ ∀ t, d (p t) = d x) : InjectivelyPathConnectedSpace X
+          := by
   have hinj : Function.Injective e := by
     intro u v h
     simpa only [hde] using congrArg d h
@@ -95,7 +97,7 @@ theorem arcConnectedSpace_of_section {X Y : Type*} [TopologicalSpace X] [Topolog
   by_cases hdir : d x = d y
   · obtain ⟨p, hp, _⟩ := hrad x y hdir hxy
     exact ⟨p, hp⟩
-  obtain ⟨c, hc⟩ := ArcConnectedSpace.exists_injective_path (d x) (d y) hdir
+  obtain ⟨c, hc⟩ := InjectivelyPathConnectedSpace.exists_injective_path (d x) (d y) hdir
   let q : Path (e (d x)) (e (d y)) := c.map he
   have hq : Function.Injective q := hinj.comp hc
   have hqb : ∀ t, e (d (q t)) = q t := by
@@ -135,22 +137,23 @@ theorem arcConnectedSpace_of_section {X Y : Type*} [TopologicalSpace X] [Topolog
   exact ⟨k.trans p, injective_path_trans k p hk hp hmeet⟩
 
 /-- A continuous bijection transports injective paths. -/
-theorem arcConnectedSpace_of_continuous_bijective {X Y : Type*}
-    [TopologicalSpace X] [TopologicalSpace Y] [ArcConnectedSpace X]
+theorem injectivelyPathConnectedSpace_of_continuous_bijective {X Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] [InjectivelyPathConnectedSpace X]
     {f : X → Y} (hf : Continuous f) (hinj : Function.Injective f) (hsurj : Function.Surjective f) :
-    ArcConnectedSpace Y := by
+    InjectivelyPathConnectedSpace Y := by
   refine ⟨fun y z hyz ↦ ?_⟩
   obtain ⟨x, rfl⟩ := hsurj y
   obtain ⟨w, rfl⟩ := hsurj z
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x w (fun h ↦ hyz (congrArg f h))
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x w (fun h ↦ hyz
+      (congrArg f h))
   exact ⟨p.map hf, hinj.comp hp⟩
 
 /-- An injective continuous map preserves arc connectedness on its image. -/
-theorem arcConnectedSpace_image {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+theorem injectivelyPathConnectedSpace_image {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → Y} (hf : Continuous f) (hinj : Function.Injective f)
-    (s : Set X) [ArcConnectedSpace s] : ArcConnectedSpace (f '' s) := by
+    (s : Set X) [InjectivelyPathConnectedSpace s] : InjectivelyPathConnectedSpace (f '' s) := by
   let g : s → f '' s := fun x ↦ ⟨f x, mem_image_of_mem f x.property⟩
-  apply arcConnectedSpace_of_continuous_bijective (f := g)
+  apply injectivelyPathConnectedSpace_of_continuous_bijective (f := g)
     ((hf.comp continuous_subtypeVal).subtype_mk _)
   · intro x y h
     exact Subtype.ext (hinj (congrArg Subtype.val h))
@@ -158,9 +161,11 @@ theorem arcConnectedSpace_image {X Y : Type*} [TopologicalSpace X] [TopologicalS
     exact ⟨⟨x, hx⟩, rfl⟩
 
 /-- Real-line charts give an open arc-connected neighborhood basis on the circle. -/
-instance locallyArcConnectedSpace_circle : LocallyArcConnectedSpace Circle := by
+instance locallyInjectivelyPathConnectedSpace_circle : LocallyInjectivelyPathConnectedSpace Circle
+    := by
   let : Infinite Circle := Circle.infinite
-  let : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
+  let : LocallyInjectivelyPathConnectedSpace ℝ
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
   refine ⟨fun x U hU hx ↦ ?_⟩
   obtain ⟨c, hc⟩ := (Set.finite_singleton x).exists_notMem
   have hxc : x ≠ c := fun h ↦ hc (h ▸ mem_singleton x)
@@ -172,28 +177,28 @@ instance locallyArcConnectedSpace_circle : LocallyArcConnectedSpace Circle := by
   have hf : Continuous f := h.continuous.comp OnePoint.continuous_coe
   have hfi : Function.Injective f := h.injective.comp OnePoint.coe_injective
   have hfo : IsOpenMap f := h.isOpenMap.comp OnePoint.isOpenEmbedding_coe.isOpenMap
-  obtain ⟨W, hWo, hrW, hWU, hWa⟩ := LocallyArcConnectedSpace.exists_open r (f ⁻¹' U)
+  obtain ⟨W, hWo, hrW, hWU, hWa⟩ := LocallyInjectivelyPathConnectedSpace.exists_open r (f ⁻¹' U)
     (hU.preimage hf) (by change f r ∈ U; rw [hfr]; exact hx)
-  let : ArcConnectedSpace W := hWa
+  let : InjectivelyPathConnectedSpace W := hWa
   exact ⟨f '' W, hfo W hWo, ⟨r, hrW, hfr⟩, image_subset_iff.mpr hWU,
-    arcConnectedSpace_image hf hfi W⟩
+    injectivelyPathConnectedSpace_image hf hfi W⟩
 
 /-- Local arc connectedness passes to open subspaces. -/
-theorem locallyArcConnectedSpace_open {X : Type*} [TopologicalSpace X]
-    [LocallyArcConnectedSpace X] {s : Set X} (hs : IsOpen s) :
-    LocallyArcConnectedSpace s := by
+theorem locallyInjectivelyPathConnectedSpace_open {X : Type*} [TopologicalSpace X]
+    [LocallyInjectivelyPathConnectedSpace X] {s : Set X} (hs : IsOpen s) :
+    LocallyInjectivelyPathConnectedSpace s := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   have ho : IsOpen (Subtype.val '' U : Set X) := hs.isOpenEmbedding_subtypeVal.isOpenMap U hU
-  obtain ⟨V, hVo, hxV, hVU, hVa⟩ := LocallyArcConnectedSpace.exists_open (x : X)
+  obtain ⟨V, hVo, hxV, hVU, hVa⟩ := LocallyInjectivelyPathConnectedSpace.exists_open (x : X)
     (Subtype.val '' U) ho ⟨x, hx, rfl⟩
   have hVs : V ⊆ s := hVU.trans (by rintro _ ⟨y, _, rfl⟩; exact y.property)
   let f : V → (Subtype.val ⁻¹' V : Set s) := fun y ↦ ⟨⟨y, hVs y.property⟩, y.property⟩
-  let : ArcConnectedSpace V := hVa
+  let : InjectivelyPathConnectedSpace V := hVa
   refine ⟨Subtype.val ⁻¹' V, hVo.preimage continuous_subtypeVal, hxV, ?_, ?_⟩
   · intro y hy
     obtain ⟨z, hz, he⟩ := hVU hy
     exact (Subtype.ext he : z = y) ▸ hz
-  · apply arcConnectedSpace_of_continuous_bijective (f := f)
+  · apply injectivelyPathConnectedSpace_of_continuous_bijective (f := f)
       ((continuous_subtypeVal.subtype_mk _).subtype_mk _)
     · intro y z h
       exact Subtype.ext (congrArg (fun w ↦ (w.val : X)) h)

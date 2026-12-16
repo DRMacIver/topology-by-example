@@ -639,7 +639,7 @@ theorem finite_boundary_basis (c : Space) {U : Set Space} (hU : IsOpen U) (hc : 
     ∃ V : Set Space, IsOpen V ∧ c ∈ V ∧ V ⊆ U ∧ (frontier V).Finite := by
   let := metrizableSpaceMetric Space
   let : LocallyPathConnectedSpace Space := LocallyConnectedPaths.locallyPathConnectedSpace
-  let : ArcConnectedSpace Space := Peano.arcConnectedSpace
+  let : InjectivelyPathConnectedSpace Space := Peano.injectivelyPathConnectedSpace
   exact exists_finite_boundary_neighborhood dendriteSpace.2.2.2.2 c hU hc
 
 /-- Every branch point has unbounded finite neighborhood-boundary order. -/
@@ -672,9 +672,9 @@ theorem universal {X : Type*} [TopologicalSpace X] (hX : DendriteSpace X) :
   let := metrizableSpaceMetric X
   let := metrizableSpaceMetric Space
   let : LocallyPathConnectedSpace X := LocallyConnectedPaths.locallyPathConnectedSpace
-  let : ArcConnectedSpace X := Peano.arcConnectedSpace
+  let : InjectivelyPathConnectedSpace X := Peano.injectivelyPathConnectedSpace
   let : LocallyPathConnectedSpace Space := LocallyConnectedPaths.locallyPathConnectedSpace
-  let : ArcConnectedSpace Space := Peano.arcConnectedSpace
+  let : InjectivelyPathConnectedSpace Space := Peano.injectivelyPathConnectedSpace
   let a : X := Classical.choice inferInstance
   have hP : MeetsSubcontinua retainedPorts := by
     intro C hCc hC hCn
@@ -708,10 +708,12 @@ theorem secondCountableTopology : SecondCountableTopology Space := by
   infer_instance
 
 /-- Distinct points of the constructed dendrite are joined by an arc. -/
-theorem arcConnectedSpace : ArcConnectedSpace Space := Peano.arcConnectedSpace
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space
+    := Peano.injectivelyPathConnectedSpace
 
 /-- The constructed dendrite is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Space := Peano.locallyArcConnectedSpace
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space
+    := Peano.locallyInjectivelyPathConnectedSpace
 
 /-- The constructed dendrite is infinite, since it contains the actual initial interval. -/
 theorem infinite : Infinite Space := by

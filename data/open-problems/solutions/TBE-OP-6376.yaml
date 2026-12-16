@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6376
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 120
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeo2Dinf.tbe_op_6376
+notes: >-
+  Constructed a connected Hausdorff countable space X = ℤ × ℤ whose full homeomorphism
+  group is ℤ × D_∞ (via a 4-color 2-way contact graph realization on the rigid grid
+  graph with horizontal step-1 edges and vertical step-1/2 edges, killing horizontal
+  reflection) refined by a non-principal ThinTopology so that the compact-open topology
+  fails to make Homeo(X) a topological group. This realizes a countable non-abelian
+  non-torsion homeomorphism group without the fixed-point property on a connected
+  Hausdorff homogeneous space that is neither bihomogeneous nor uniquely homogeneous.

@@ -218,7 +218,9 @@ def _lean_condition_expr(cid: str, var: str = "X") -> str:
         return f"Infinite {var}"
     if cid == "finite":
         return f"Finite {var}"
-    return f"Nonempty {var}"
+    if cid == "nontrivial":
+        return f"Nontrivial {var}"
+    raise ValueError(f"Unknown condition {cid!r} in a draft statement")
 
 
 def synthesize_existence_prop(
@@ -1673,7 +1675,7 @@ def _format_lean_def_block(item: Mapping[str, Any]) -> str:
     lean_prop = str(item["lean_prop"]).strip()
     doc_text = f"{title} [{source_id}, {locator}; {logical_type}]. {prose}"
     # Avoid accidental Lean comment terminators in docstrings
-    doc_text = doc_text.replace("-/", "- /")
+    doc_text = doc_text.replace("-/", "- /").replace("/-", "/ -")
     wrapped = textwrap.wrap(
         f"/-- {doc_text} -/",
         width=98,
@@ -1714,7 +1716,7 @@ def admit_triaged_batch(
     lean_dir: Path = LEAN_DIR,
     dry_run: bool = False,
 ) -> dict[str, Any]:
-    """Validate and admit ``decision == 'admit'`` items into ``FrontierMined/Admissions.lean`` and ``catalogue.json``."""
+    """Append reviewed declarations once. Existing definitions are owned by their authors."""
     if isinstance(decisions_payload, dict):
         raw_items = decisions_payload.get("decisions") or decisions_payload.get("candidates") or []
     elif isinstance(decisions_payload, list):
@@ -1791,7 +1793,9 @@ def admit_triaged_batch(
 
     # Append def blocks right before `end TopologyByExample.OpenProblems.FrontierMined`
     end_idx = updated_lean.rindex(end_marker)
-    prefix = updated_lean[:end_idx].rstrip() + "\n\n"
+    prefix = updated_lean[:end_idx]
+    if not prefix.endswith("\n\n"):
+        prefix += "\n"
     suffix = updated_lean[end_idx:]
 
     admitted_summary: list[dict[str, Any]] = []
@@ -2074,7 +2078,10 @@ def mine_monograph_rows(
     target_studies = (
         list(studies)
         if studies
-        else sorted(p.parent.name for p in cert_dir.glob("*/manifest.json"))
+        else sorted(
+            {p.parent.name for p in cert_dir.glob("*/manifest.json")}
+            | {sid for sid, sl in content.slices.items() if sl.sparse is not None}
+        )
     )
 
     used_lean_names: set[str] = set(existing.existing_short_names)
@@ -2092,14 +2099,24 @@ def mine_monograph_rows(
     try:
         for sid in target_studies:
             manifest = cert_dir / sid / "manifest.json"
-            if not manifest.is_file():
-                continue
-            data = json.loads(manifest.read_text(encoding="utf-8"))
-            props: list[str] = list(data["properties"])
-            ambient: list[str] = list(data.get("ambient") or ())
-            cands: list[str] = list(data["candidate_patterns"])
-            raw_wits = data["witnesses"]
-            wits: list[str] = [w["pattern"] if isinstance(w, dict) else w for w in raw_wits]
+            if manifest.is_file():
+                data = json.loads(manifest.read_text(encoding="utf-8"))
+                props: list[str] = list(data["properties"])
+                ambient: list[str] = list(data.get("ambient") or ())
+                cands: list[str] = list(data["candidate_patterns"])
+                raw_wits = data["witnesses"]
+                wits: list[str] = [w["pattern"] if isinstance(w, dict) else w for w in raw_wits]
+            else:
+                from .sparse_studies import enumerate_candidates, load_witnesses_config
+
+                sl = content.slices.get(sid)
+                if sl is None or sl.sparse is None or not sl.sparse.witnesses_path.is_file():
+                    continue
+                props = list(sl.properties)
+                ambient = list(sl.ambient)
+                cands = list(enumerate_candidates(content, props, ambient=ambient))
+                config = load_witnesses_config(sl.sparse.witnesses_path, props)
+                wits = [w["pattern"] for w in config["witnesses"]]
             wit_set = set(wits)
             open_rows = [c for c in cands if c not in wit_set]
 

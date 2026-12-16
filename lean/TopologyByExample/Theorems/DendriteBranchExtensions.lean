@@ -89,7 +89,7 @@ end DendriteTheory
 namespace DendriteTheory
 
 variable {X : Type*} [MetricSpace X] [LocallyPathConnectedSpace X]
-variable [ArcConnectedSpace X] (hX : NoSimpleClosedCurve X)
+variable [InjectivelyPathConnectedSpace X] (hX : NoSimpleClosedCurve X)
 
 include hX in
 /-- An unused branch contains an arbitrarily short new arc ending at a prescribed port set. -/
@@ -106,7 +106,7 @@ theorem exists_short_arc_avoiding {P K : Set X} (hP : MeetsSubcontinua P) (c : X
     (LocallyConnectedSpace.open_connected_basis c).mem_iff.mp (ball_mem_nhds c hε)
   obtain ⟨y, hyU, hyC⟩ := mem_closure_iff.mp (puncture_mem_closure_component c x) U hUo hcU
   have hyc : y ≠ c := connectedComponentIn_subset ({c}ᶜ : Set X) x.val hyC
-  obtain ⟨f, hf⟩ := ArcConnectedSpace.exists_injective_path c y hyc.symm
+  obtain ⟨f, hf⟩ := InjectivelyPathConnectedSpace.exists_injective_path c y hyc.symm
   have hfr : range f = arcHull c y := range_eq_arcHull hX f hf
   have hfU : range f ⊆ U := hfr ▸ arcHull_subset hUc.isPreconnected hcU hyU
   have hfC : f '' Ioi (0 : I) ⊆ C := by
@@ -124,7 +124,7 @@ theorem exists_short_arc_avoiding {P K : Set X} (hP : MeetsSubcontinua P) (c : X
     intro he
     have ht : t = 0 := hf (he.trans f.source.symm)
     exact (ne_of_gt ht0) ht
-  obtain ⟨g, hg⟩ := ArcConnectedSpace.exists_injective_path c (f t) hqc.symm
+  obtain ⟨g, hg⟩ := InjectivelyPathConnectedSpace.exists_injective_path c (f t) hqc.symm
   have hgr : range g = arcHull c (f t) := range_eq_arcHull hX g hg
   have hgsub : range g ⊆ range f := hgr ▸ arcHull_subset
     (isPreconnected_range f.continuous) f.source_mem_range (mem_range_self t)

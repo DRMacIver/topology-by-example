@@ -23,10 +23,11 @@ namespace TopologyByExample
 
 /-- An arc-connected subset stays arc connected when a point is adjoined that can be
 joined to it by an arc in the enlarged subspace. -/
-theorem arcConnectedSpace_insert_of_arcJoined {X : Type*} [TopologicalSpace X] [T2Space X]
-    {D : Set X} (hD : ArcConnectedSpace D) {x z : X} (hz : z ∈ D)
+theorem injectivelyPathConnectedSpace_insert_of_arcJoined {X : Type*} [TopologicalSpace X]
+    [T2Space X]
+    {D : Set X} (hD : InjectivelyPathConnectedSpace D) {x z : X} (hz : z ∈ D)
     (h : ArcJoined (⟨x, mem_insert x D⟩ : (insert x D : Set X)) ⟨z, mem_insert_of_mem _ hz⟩) :
-    ArcConnectedSpace (insert x D : Set X) := by
+    InjectivelyPathConnectedSpace (insert x D : Set X) := by
   let c : (insert x D : Set X) := ⟨z, mem_insert_of_mem _ hz⟩
   have hub (y : (insert x D : Set X)) : ArcJoined y c := by
     rcases y.property with hy | hy
@@ -39,7 +40,8 @@ theorem arcConnectedSpace_insert_of_arcJoined {X : Type*} [TopologicalSpace X] [
 namespace Niemytzki
 
 /-- Each open tangent disc is arc connected. -/
-theorem arcConnectedSpace_disc (x : ℝ) {r : ℝ} (hr : 0 < r) : ArcConnectedSpace (disc x r) := by
+theorem injectivelyPathConnectedSpace_disc (x : ℝ) {r : ℝ}
+    (hr : 0 < r) : InjectivelyPathConnectedSpace (disc x r) := by
   have he : disc x r = ofPlane '' planeDisc x r := by
     ext p
     refine ⟨fun hp ↦ ⟨p.toPlane, hp, ofPlane_toPlane p⟩, ?_⟩
@@ -47,17 +49,18 @@ theorem arcConnectedSpace_disc (x : ℝ) {r : ℝ} (hr : 0 < r) : ArcConnectedSp
     exact (ofPlane_mem_disc_iff (pos_of_mem_planeDisc hq hr.le).le).mpr hq
   rw [he]
   have hp (q) (hq : q ∈ planeDisc x r) := pos_of_mem_planeDisc hq hr.le
-  apply arcConnectedSpace_image_of_continuousOn (continuousOn_ofPlane hp)
+  apply injectivelyPathConnectedSpace_image_of_continuousOn (continuousOn_ofPlane hp)
   · intro z hz w hw h
     simpa only [toPlane_ofPlane (hp _ hz).le, toPlane_ofPlane (hp _ hw).le] using congrArg toPlane h
-  · exact arcConnectedSpace_of_starConvex (starConvex_planeDisc x r)
+  · exact injectivelyPathConnectedSpace_of_starConvex (starConvex_planeDisc x r)
 
 /-- Adding the point of tangency to a disc preserves its arc connectedness. -/
-theorem arcConnectedSpace_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < r) :
-    ArcConnectedSpace (insert (axisPt x) (disc x r) : Set Niemytzki) := by
+theorem injectivelyPathConnectedSpace_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < r) :
+    InjectivelyPathConnectedSpace (insert (axisPt x) (disc x r) : Set Niemytzki) := by
   let S : Set Niemytzki := insert (axisPt x) (disc x r)
   have hc : ofPlane (x, r) ∈ disc x r := ofPlane_mem_disc hr (by linarith)
-  apply arcConnectedSpace_insert_of_arcJoined (arcConnectedSpace_disc x hr) hc
+  apply injectivelyPathConnectedSpace_insert_of_arcJoined
+      (injectivelyPathConnectedSpace_disc x hr) hc
   let f (t : unitInterval) := ofPlane (x, r * t)
   have hm (t : unitInterval) : f t ∈ S := by
     rcases t.property.1.eq_or_lt with ht | ht
@@ -80,18 +83,21 @@ theorem arcConnectedSpace_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < r) :
   exact mul_left_cancel₀ hr.ne' he
 
 /-- The Niemytzki plane is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Niemytzki := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Niemytzki := by
   refine ⟨fun p U hU hp ↦ ?_⟩
   by_cases h : p.toPlane.2 = 0
   · obtain ⟨x, rfl⟩ : ∃ x, p = axisPt x := ⟨_, eq_axisPt h⟩
     obtain ⟨r, hr, hrs⟩ := (hasBasis_nhds_axisPt x).mem_iff.mp (hU.mem_nhds hp)
-    exact ⟨_, isOpen_insert_disc x hr, mem_insert _ _, hrs, arcConnectedSpace_insert_disc x hr⟩
-  · let : LocallyArcConnectedSpace (ℝ × ℝ) := locallyArcConnectedSpace_of_normedSpace
-    let : LocallyArcConnectedSpace {q : ℝ × ℝ // 0 < q.2} :=
-      locallyArcConnectedSpace_open (isOpen_lt continuous_const continuous_snd)
+    exact ⟨_, isOpen_insert_disc x hr, mem_insert _ _, hrs,
+        injectivelyPathConnectedSpace_insert_disc x hr⟩
+  · let : LocallyInjectivelyPathConnectedSpace (ℝ × ℝ)
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
+    let : LocallyInjectivelyPathConnectedSpace {q : ℝ × ℝ // 0 < q.2} :=
+      locallyInjectivelyPathConnectedSpace_open (isOpen_lt continuous_const continuous_snd)
     let q : {q : ℝ × ℝ // 0 < q.2} := ⟨p.toPlane, p.snd_nonneg.lt_of_ne (Ne.symm h)⟩
     have he : ofUpper q = p := ofPlane_toPlane p
-    exact he ▸ LocallyArcConnectedSpace.exists_open_image isOpenEmbedding_ofUpper q hU (he ▸ hp)
+    exact he ▸ LocallyInjectivelyPathConnectedSpace.exists_open_image isOpenEmbedding_ofUpper q hU
+        (he ▸ hp)
 
 end Niemytzki
 
@@ -110,9 +116,10 @@ theorem isOpen_carrier : IsOpen carrier := by
       fun z hz ↦ mem_carrier_of_pos (z.snd_nonneg.lt_of_ne (Ne.symm hz))
 
 /-- The rational tangent disc space is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace RationalTangentDisc := by
-  let := Niemytzki.locallyArcConnectedSpace
-  exact locallyArcConnectedSpace_open isOpen_carrier
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    RationalTangentDisc := by
+  let := Niemytzki.locallyInjectivelyPathConnectedSpace
+  exact locallyInjectivelyPathConnectedSpace_open isOpen_carrier
 
 end RationalTangentDisc
 

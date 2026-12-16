@@ -1012,7 +1012,7 @@ instance : Nontrivial (Space h) := by
 /-- Six direct facts determine the manifold's connectedness, separation and covering profile. -/
 theorem study_facts :
     T2Space (Space h) ∧ NormalSpace (Space h) ∧ ¬CompletelyNormalSpace (Space h) ∧
-    ArcConnectedSpace (Space h) ∧ LocallyArcConnectedSpace (Space h) ∧
+    InjectivelyPathConnectedSpace (Space h) ∧ LocallyInjectivelyPathConnectedSpace (Space h) ∧
     ¬CountablyMetacompactSpace (Space h) :=
   (space_control h).study_facts
 

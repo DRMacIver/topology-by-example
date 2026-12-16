@@ -31,13 +31,14 @@ private noncomputable def changeLabel (i j : Y) : Path i j where
   target' := by simp
 
 /-- The product of a nontrivial arc-connected space with an indiscrete space is arc connected. -/
-theorem arcConnectedSpace_prod_indiscrete [ArcConnectedSpace X] [Nontrivial X] :
-    ArcConnectedSpace (X × Y) := by
+theorem injectivelyPathConnectedSpace_prod_indiscrete [InjectivelyPathConnectedSpace X]
+    [Nontrivial X] :
+    InjectivelyPathConnectedSpace (X × Y) := by
   refine ⟨fun ⟨x, i⟩ ⟨y, j⟩ hxy ↦ ?_⟩
   by_cases he : x = y
   · subst y
     obtain ⟨w, hw⟩ := exists_ne x
-    obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x w hw.symm
+    obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x w hw.symm
     let a := p.prod (Path.refl i)
     let b := p.symm.prod (changeLabel i j)
     have ha : Function.Injective a := fun _ _ hh ↦ hp (congrArg Prod.fst hh)
@@ -51,29 +52,31 @@ theorem arcConnectedSpace_prod_indiscrete [ArcConnectedSpace X] [Nontrivial X] :
     · have hl := congrArg Prod.snd h
       change i = (if t = 0 then i else j) at hl
       exact (hxy (Prod.ext rfl (by simpa [ht] using hl))).elim
-  · obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y he
+  · obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y he
     exact ⟨p.prod (changeLabel i j), fun _ _ hh ↦ hp (congrArg Prod.fst hh)⟩
 
 /-- If every nonempty open set in a locally arc-connected space has at least two points,
 its product with any indiscrete space is locally arc connected. -/
-theorem locallyArcConnectedSpace_prod_indiscrete [LocallyArcConnectedSpace X]
+theorem locallyInjectivelyPathConnectedSpace_prod_indiscrete
+    [LocallyInjectivelyPathConnectedSpace X]
     (hn : ∀ U : Set X, IsOpen U → U.Nonempty → U.Nontrivial) :
-    LocallyArcConnectedSpace (X × Y) := by
+    LocallyInjectivelyPathConnectedSpace (X × Y) := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   obtain ⟨A, B, hAo, hBo, hxA, hxB, hAB⟩ := isOpen_prod_iff.mp hU x.1 x.2 hx
-  obtain ⟨C, hCo, hxC, hCA, hC⟩ := LocallyArcConnectedSpace.exists_open x.1 A hAo hxA
+  obtain ⟨C, hCo, hxC, hCA, hC⟩ := LocallyInjectivelyPathConnectedSpace.exists_open x.1 A hAo hxA
   have := hC
   have := (hn C hCo ⟨x.1, hxC⟩).coe_sort
   refine ⟨C ×ˢ B, hCo.prod hBo, ⟨hxC, hxB⟩, (prod_mono hCA subset_rfl).trans hAB, ?_⟩
-  exact (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.prod C B)).mpr
-    arcConnectedSpace_prod_indiscrete
+  exact (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.prod C B)).mpr
+    injectivelyPathConnectedSpace_prod_indiscrete
 
 /-- Every nonempty open subset of a nontrivial arc-connected space has two distinct points. -/
-theorem nontrivial_open_of_arcConnectedSpace [ArcConnectedSpace X] [Nontrivial X]
+theorem nontrivial_open_of_injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace X]
+    [Nontrivial X]
     {U : Set X} (hU : IsOpen U) (hne : U.Nonempty) : U.Nontrivial := by
   obtain ⟨x, hx⟩ := hne
   obtain ⟨y, hy⟩ := exists_ne x
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y hy.symm
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hy.symm
   by_contra h
   have hs : U.Subsingleton := by
     intro a ha b hb
@@ -94,37 +97,41 @@ theorem nontrivial_open_of_arcConnectedSpace [ArcConnectedSpace X] [Nontrivial X
 
 /-- A nontrivial arc-connected locally arc-connected space remains locally arc connected
 when multiplied by an indiscrete space. -/
-theorem locallyArcConnectedSpace_arcConnected_prod_indiscrete
-    [ArcConnectedSpace X] [LocallyArcConnectedSpace X] [Nontrivial X] :
-    LocallyArcConnectedSpace (X × Y) :=
-  locallyArcConnectedSpace_prod_indiscrete fun _ hU hne ↦
-    nontrivial_open_of_arcConnectedSpace hU hne
+theorem locallyInjectivelyPathConnectedSpace_injectivelyPathConnected_prod_indiscrete
+    [InjectivelyPathConnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] [Nontrivial X] :
+    LocallyInjectivelyPathConnectedSpace (X × Y) :=
+  locallyInjectivelyPathConnectedSpace_prod_indiscrete fun _ hU hne ↦
+    nontrivial_open_of_injectivelyPathConnectedSpace hU hne
 
 /-- The real line times an indiscrete space is locally arc connected. -/
-theorem locallyArcConnectedSpace_real_prod_indiscrete : LocallyArcConnectedSpace (ℝ × Y) := by
-  let : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
-  apply locallyArcConnectedSpace_prod_indiscrete
+theorem locallyInjectivelyPathConnectedSpace_real_prod_indiscrete :
+    LocallyInjectivelyPathConnectedSpace (ℝ × Y) := by
+  let : LocallyInjectivelyPathConnectedSpace ℝ
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
+  apply locallyInjectivelyPathConnectedSpace_prod_indiscrete
   intro U hU hne
   obtain ⟨a, b, hab, hsub⟩ := hU.exists_Ioo_subset hne
   exact (Ioo_infinite hab).nontrivial.mono hsub
 
 /-- The real line times an indiscrete space is arc connected. -/
-theorem arcConnectedSpace_real_prod_indiscrete : ArcConnectedSpace (ℝ × Y) := by
-  let : ArcConnectedSpace ℝ := arcConnectedSpace_of_real_vector_space
-  exact arcConnectedSpace_prod_indiscrete
+theorem injectivelyPathConnectedSpace_real_prod_indiscrete : InjectivelyPathConnectedSpace (ℝ × Y)
+    := by
+  let : InjectivelyPathConnectedSpace ℝ := injectivelyPathConnectedSpace_of_real_vector_space
+  exact injectivelyPathConnectedSpace_prod_indiscrete
 
 /-- An indiscrete space times a nontrivial arc-connected space is arc connected. -/
-theorem arcConnectedSpace_indiscrete_prod [ArcConnectedSpace X] [Nontrivial X] :
-    ArcConnectedSpace (Y × X) :=
-  (Homeomorph.arcConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
-    arcConnectedSpace_prod_indiscrete
+theorem injectivelyPathConnectedSpace_indiscrete_prod [InjectivelyPathConnectedSpace X]
+    [Nontrivial X] :
+    InjectivelyPathConnectedSpace (Y × X) :=
+  (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
+    injectivelyPathConnectedSpace_prod_indiscrete
 
 /-- An indiscrete space times a nontrivial arc-connected locally arc-connected space
 is locally arc connected. -/
-theorem locallyArcConnectedSpace_indiscrete_prod_arcConnected
-    [ArcConnectedSpace X] [LocallyArcConnectedSpace X] [Nontrivial X] :
-    LocallyArcConnectedSpace (Y × X) :=
-  (Homeomorph.locallyArcConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
-    locallyArcConnectedSpace_arcConnected_prod_indiscrete
+theorem locallyInjectivelyPathConnectedSpace_indiscrete_prod_injectivelyPathConnected
+    [InjectivelyPathConnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] [Nontrivial X] :
+    LocallyInjectivelyPathConnectedSpace (Y × X) :=
+  (Homeomorph.locallyInjectivelyPathConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
+    locallyInjectivelyPathConnectedSpace_injectivelyPathConnected_prod_indiscrete
 
 end TopologyByExample

@@ -1101,83 +1101,14 @@ def test_malformed_cached_records_with_valid_checksums_are_rejected_safely(toy, 
         assert search.advance(stop_when_found=False) == "exhausted"
 
 
-def test_cli_passes_exact_signed_assignments_for_only_witnesses_to_lean_export(
-        toy, tmp_path, monkeypatch):
+def test_cli_has_no_lean_export(toy, tmp_path, monkeypatch):
     from topology_by_example import construct
-
-    add_axiom(toy)
-    add_secondary(toy)
-    calls = []
-    source = "-- synthetic exporter output\n"
-    manifest = {"status": "generated-unchecked", "witnesses": [{"query_index": 0}, {"query_index": 2}]}
-    def render(content, witnesses, *, assume=()):
-        calls.append((content, witnesses, tuple(assume)))
-        return source, manifest
-    monkeypatch.setattr(construct, "load_content", lambda _: toy)
-    monkeypatch.setattr(construct, "render_witnesses", render)
-    output, lean, mapping = (tmp_path / name for name in ("report.json", "proof.lean", "manifest.json"))
-    construct.main(["--query", "~gamma", "--query", "alpha,~alpha", "--query", "alpha,~beta",
-                    "--query", "hidden", "--operators", "", "--assume", "choice",
-                    "--output", str(output), "--lean-output", str(lean), "--lean-manifest", str(mapping)])
-    assert len(calls) == 1
-    content, witnesses, assumptions = calls[0]
-    assert content is toy and assumptions == ("choice",)
-    assert witnesses == [
-        {"query_index": 0, "recipe": "s110", "assignment": (("gamma", False),)},
-        {"query_index": 2, "recipe": "s001", "assignment": (("alpha", True), ("beta", False))},
-    ]
-    assert lean.read_text() == source and json.loads(mapping.read_text()) == manifest
-    report = json.loads(output.read_text())
-    assert [item["status"] for item in report["results"]] == [
-        "witness", "refuted", "witness", "construction_exhausted"]
-    assert report["lean_proof"] == {
-        "status": "generated-unchecked", "source": str(lean),
-        "source_sha256": hashlib.sha256(source.encode()).hexdigest(), "manifest": manifest}
-
-
-@pytest.mark.parametrize("left,right", [
-    ("--lean-output", "--output"), ("--lean-output", "--cache"),
-    ("--lean-output", "--lean-manifest"), ("--lean-output", "--queries"),
-    ("--lean-output", "--study-inventory"), ("--lean-output", "--recipes-file"),
-    ("--lean-manifest", "--cache"), ("--lean-manifest", "--output"),
-])
-def test_cli_rejects_colliding_proof_report_cache_and_input_paths(
-        toy, tmp_path, monkeypatch, left, right):
-    from topology_by_example import construct
-
-    monkeypatch.setattr(construct, "load_content", lambda _: toy)
-    common = tmp_path / "preserve.txt"
-    common.write_text("must remain unchanged")
-    args = ["--query", "alpha", left, str(common), right, str(common)]
-    if left != "--lean-output" and right != "--lean-output":
-        args += ["--lean-output", str(tmp_path / "distinct.lean")]
-    with pytest.raises(SystemExit) as exc:
-        construct.main(args)
-    assert exc.value.code == 2
-    assert common.read_text() == "must remain unchanged"
-
-
-def test_cli_rejects_proof_output_colliding_with_cache_lock(toy, tmp_path, monkeypatch):
-    from topology_by_example import construct
-
-    monkeypatch.setattr(construct, "load_content", lambda _: toy)
-    cache = tmp_path / "cache.json"
-    proof = tmp_path / "cache.json.lock"
-    proof.write_text("existing proof")
-    with pytest.raises(SystemExit) as exc:
-        construct.main(["--query", "alpha", "--cache", str(cache), "--lean-output", str(proof)])
-    assert exc.value.code == 2
-    assert proof.read_text() == "existing proof" and not cache.exists()
-
-
-def test_cli_lean_manifest_requires_proof_output(toy, tmp_path, monkeypatch):
-    from topology_by_example import construct
-
-    monkeypatch.setattr(construct, "load_content", lambda _: toy)
-    manifest = tmp_path / "manifest.json"
-    with pytest.raises(SystemExit) as exc:
-        construct.main(["--query", "alpha", "--lean-manifest", str(manifest)])
-    assert exc.value.code == 2 and not manifest.exists()
+    monkeypatch.setattr(construct, "load_content", lambda: toy)
+    for flag in ("--lean-output", "--lean-manifest"):
+        with pytest.raises(SystemExit) as err:
+            construct.main(["--query", "alpha", flag, str(tmp_path / "output")])
+        assert err.value.code == 2
+    assert not list(tmp_path.iterdir())
 
 
 def test_legacy_cache_requires_refresh_and_restarts_closure_verification(toy, tmp_path):

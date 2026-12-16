@@ -37,6 +37,7 @@ concurrency:
 
 jobs:
   python:
+    # Retain the existing required check name for branch protection.
     name: Python (tests, content, generated Lean up to date)
     # The scheduled run exists for the clean Lean build only.
     if: github.event_name != 'schedule'
@@ -67,9 +68,9 @@ jobs:
           git -C work/pi-base/data fetch -q --depth 1 https://github.com/pi-base/data "$commit"
           git -C work/pi-base/data checkout -q FETCH_HEAD
 
-      # Includes canonical content/prose/grid/studies, exact freshness of all generated Lean,
+      # Includes canonical content/prose/grid/studies, witness replay and SAT enumeration,
       # and strict published + draft site builds. Do not repeat those same checks as standalone
-      # CLI commands. Skips only the Mathlib Counterexamples check, which needs lean/.lake below.
+      # CLI commands. Tests requiring Mathlib or compiled modules run in the Lean job.
       - name: Tests
         run: uv run pytest
         # pytest-xdist already keeps every CPU of the runner busy, and inside an xdist worker a
@@ -78,6 +79,11 @@ jobs:
         # time with four workers; without it the runner ran out of memory and cancelled the step.
         env:
           TBX_SITE_JOBS: "1"
+
+      - name: Check that tests leave Lean sources unchanged
+        run: |
+          git diff --exit-code -- '*.lean'
+          test -z "$(git ls-files --others --exclude-standard -- '*.lean')"
 
       # Open-problem awards are pinned when a problem is solved: no existing award may change,
       # and a new solution pins the rating of the base catalogue (data/open-problems/solutions/).
@@ -108,15 +114,10 @@ jobs:
       # workflow level, and a skipped step still leaves the check green. On a pull request:
       #   build   — the Lean build or lint can change: lean/ (except the separate Textbooks
       #             package and Markdown), the scripts the build and lint steps run, this file.
-      #             Generated Lean is committed and the Python job checks it is up to date, so a
-      #             content/ or crosswalk change that alters it shows up under lean/. The one
-      #             exception is the open-problem award link check, generated in this job (below)
-      #             and never committed: its inputs (the solution records, the bonus ledger, the
-      #             open-problem catalogue, the record parser and the generator) count as build
-      #             inputs.
+      #             The catalogue tests read records directly after the library build, so
+      #             changes to records or their readers also select this path.
       #   library — the steps that need Mathlib's sources (the Counterexamples test) also read
-      #             content/, data/, the open-problem catalogue and the Python package. If only
-      #             these changed, just that test runs, with no Lean compilation and no lint.
+      #             additional data and Python files. If only these change, just that test runs.
       # Otherwise nothing Lean runs. Pushes to main, clean and manual runs always do everything.
       # `base` is the commit whose main build to restore: a pull request's merge commit's first
       # parent (the payload's base.sha can lag behind it), or a push's previous main tip.
@@ -142,10 +143,10 @@ jobs:
             exit 0
           fi
           git fetch --no-tags --depth=1 origin "$base"
-          changed=$(git diff --name-only "$base" HEAD)
+          changed=$(git diff --no-renames --name-only "$base" HEAD)
           # The finite T₀ benchmark step below reads this list.
           printf '%s\n' "$changed" > "$RUNNER_TEMP/changed-inputs"
-          build_paths='^(lean/|data/open-problems/(solutions|bonuses)/|notes/open-problems-survey/catalogue\.json$|src/topology_by_example/(open_problems|yaml_load)\.py$|tools/(prune_lean_cache|lean_solution_lint|lean_build_profile|gen_finite_t0_compact|gen_finite_t0_catalogue|gen_open_problem_solution_check)\.py$|\.github/workflows/checks\.yml$)'
+          build_paths='^(lean/|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/open-problems-survey/catalogue\.json$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|lean_build_profile|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$)'
           not_build='^lean/(Textbooks/|.*\.md$)'
           library_paths='^(content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/lean_env_export\.lean$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
           not_library='^src/topology_by_example/site/'
@@ -162,15 +163,8 @@ jobs:
             echo "No Lean or Counterexamples-test inputs changed in this pull request; skipping the Lean job's steps."
           fi
 
-      # The open-problem award link check (lean/TopologyByExample/OpenProblems/Solutions/LinkCheck/,
-      # gitignored) is generated from the solution records before anything prunes or builds, so
-      # that `lake build` elaborates it with the rest of the library and the cache keeps its outputs.
       - if: steps.scope.outputs.build == 'true'
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-      - name: Generate the open-problem award link check
-        if: steps.scope.outputs.build == 'true'
-        run: uv run tools/gen_open_problem_solution_check.py
-
       # The toolchain and the dependencies with their prebuilt oleans (Mathlib's from its cache),
       # keyed on the toolchain and the manifest. Saved, on a miss, as soon as they are verified.
       - name: Restore the toolchain and dependencies
@@ -359,6 +353,16 @@ jobs:
             lake build --wfail --fail-fast
           fi
 
+      - name: Check original claims, solution awards and rank data against the compiled library
+        if: steps.scope.outputs.build == 'true'
+        run: |
+          uv run pytest -n 0 tests/test_compiled_claims.py
+          uv run python -m topology_by_example.catalogue
+          uv run tools/check_awards.py
+          (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
+          git diff --exit-code -- '*.lean'
+          test -z "$(git ls-files --others --exclude-standard -- '*.lean')"
+
       # The 32-coordinate classification is a separate Lake target while being
       # developed. Recheck its full import closure on changes to that work, with
       # only unrelated dependencies from the library build above cached.
@@ -432,9 +436,7 @@ jobs:
           key: ${{ steps.keys.outputs.key }}
 
       # The environment linters (docBlame, simpNF, ...), which `lake build` does not run.
-      # `TopologyByExample.Core` covers every hand-written core module (~15x less CPU than walking
-      # generated witness shards, whose public docstrings are tested by pytest). On PRs and pushes
-      # to main we also lint every added or modified non-generated, non-Wip module under
+      # On PRs and pushes to main also lint every added or modified non-Wip module under
       # `lean/TopologyByExample/` (catching OpenProblems/Solutions, Forcing, Axioms, etc.
       # immediately); on scheduled/manual clean runs we lint every OpenProblems/Solutions module as
       # well. Large diffs use the same bounded batches as clean runs.
@@ -445,7 +447,7 @@ jobs:
           DIFF_BASE: ${{ steps.scope.outputs.base }}
         run: |
           if [ "$CLEAN" = true ]; then
-            lake lint -- --no-build TopologyByExample TopologyByExample.OpenProblems
+            lake lint -- --no-build TopologyByExample TopologyByExample.OpenProblems TopologyByExample.StudyCertificates
             lake env python3 ../tools/lean_solution_lint.py
             exit 0
           fi
@@ -467,7 +469,7 @@ jobs:
             done < <(
               git -C .. diff --name-only --diff-filter=ACMR "$diff_base" HEAD -- 'lean/TopologyByExample/' \
                 | grep -E '^lean/TopologyByExample/.*\.lean$' \
-                | grep -Ev '^lean/TopologyByExample/(Generated|Wip)/|^lean/TopologyByExample/Core\.lean$' \
+                | grep -Ev '^lean/TopologyByExample/Wip/|^lean/TopologyByExample/Core\.lean$' \
                 | sort -u || true
             )
           fi

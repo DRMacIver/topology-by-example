@@ -4,7 +4,6 @@ import argparse
 from collections import Counter
 import datetime
 from itertools import combinations
-import json
 from pathlib import Path
 import sys
 
@@ -29,8 +28,8 @@ LEVELS = {
 
 def build_all():
     meta = safe_load_yaml((HERE / "monograph.yaml").read_text())
-    cert = ROOT / "content" / "certificates" / meta["slice"] / "manifest.json"
-    data = json.loads(cert.read_text())
+    content = load_content()
+    data = content.slices[meta["slice"]].sparse.manifest
     if data["properties"] != [
         "t1", "unique-sequential-limits", "kc-space", "kc-square", "t2",
         "compact", "countably-compact", "anticompact", "locally-compact", "coherent",
@@ -39,7 +38,6 @@ def build_all():
         raise ValueError("Update the profile key and projection labels for the changed property order")
     rows = sorted(data["candidate_patterns"])
     recipes = {w["pattern"]: w["recipe"] for w in data["witnesses"]}
-    content = load_content()
     study = content.slices[meta["slice"]]
     diamond = {}
     for record in study.sparse.conditional_recipes:

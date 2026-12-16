@@ -180,18 +180,18 @@ theorem locallyRelativelyCompactSpace : LocallyRelativelyCompactSpace Space :=
   inferInstance
 
 /-- The summands are open in a locally connected compact metric space. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   let := RigidSquare.compactSpace
   let := RigidSquare.metrizableSpace
   let := RigidSquare.locallyConnectedSpace
-  let : ∀ t, LocallyArcConnectedSpace (Fiber t) :=
-    fun _ ↦ Peano.locallyArcConnectedSpace_open isOpen_compl_singleton
+  let : ∀ t, LocallyInjectivelyPathConnectedSpace (Fiber t) :=
+    fun _ ↦ Peano.locallyInjectivelyPathConnectedSpace_open isOpen_compl_singleton
   let := metrizableSpace
-  exact locallyArcConnectedSpace_of_t2_locallyPathConnected
+  exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-- The sum is locally connected. -/
 theorem locallyConnectedSpace : LocallyConnectedSpace Space :=
-  let := locallyArcConnectedSpace
+  let := locallyInjectivelyPathConnectedSpace
   inferInstance
 
 private theorem uncountable_interval : Uncountable I := by

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import argparse
 from fractions import Fraction
 from math import lcm
 from pathlib import Path
@@ -113,49 +112,6 @@ def lift(p: gc.Pres, r: gc.PermRep) -> tuple[list[list[int]], gc.Word]:
     word = gc.inv_word(paths[r.act(2 * s, i)]) + (2 * s,) + paths[i]
     assert r.trace(word, 0) == 0
     return weights, word
-
-
-def header(imports: list[str], title: str, description: str) -> str:
-    return reuse.header(imports, title, description).replace("gen_finite_t0_reuse.py",
-                                                             "gen_finite_t0_covers.py")
-
-
-def groups() -> str:
-    em = gc.Emitter()
-    em.add(header(["ReductionGroupCover"], "Two groups with torsion and infinite order",
-                  """Each permutation action lifts to an action with integer translations.
-A closed path of nonzero weight gives an element of infinite order. A defining
-relator and a moved point detect a nontrivial element of finite order."""))
-    em.add("namespace TopologyByExample.GroupCert.Examples\n")
-    for tg in targets():
-        name = tg.lean
-        p = tg.pres
-        r = action(p)
-        weights, word = lift(p, r)
-        em.add(f"/-- An edge-path presentation. -/\ndef {name} : Pres := {gc.lean_pres(p)}\n")
-        rep = name + "Rep"
-        gc.emit_perm_rep(em, rep, name, r, "Action on the cosets of a subgroup of order three.")
-        gc.emit_nonabelian(em, name, rep, r, (0,), (2,))
-        ws = gc.lean_list([gc.lean_list(list(map(str, row)), "      ") for row in weights])
-        k, rel = next((k, rel) for k, rel in enumerate(p.rels) if len(set(rel)) == 1)
-        v = rel[:1]
-        j = next(i for i in range(r.deg) if r.trace(v, i) != i)
-        em.add(f"""/-- The translation weights of the lifted action. -/
-def {name}Cover : CoverWeight := ⟨{rep}, {ws}⟩
-
-theorem {name}_infinite : Infinite {name}.Group :=
-  CoverWeight.infinite_of_checkInfinite (C := {name}Cover) (i := 0)
-    (w := {gc.lean_word(word)}) (by decide +kernel)
-
-theorem {name}_not_torsionFree : ¬ TorsionFree {name}.Group :=
-  PermRep.not_torsionFree {rep}_check
-    (D := {gc.lean_derivation(gc.Derivation(p))}) (by decide +kernel)
-    (w := {gc.lean_word(v)}) (e := {len(rel)}) (by decide)
-    (fs := {gc.lean_factors([((), k, False)])}) (by decide +kernel)
-    (i := {j}) (by decide) (by decide +kernel)
-""")
-    em.add("end TopologyByExample.GroupCert.Examples\n")
-    return em.render()
 
 
 ROWS: dict[int, Order] = {
@@ -1185,63 +1141,3 @@ def target(c: Order) -> pi.Target:
         if pi.find_matching(sim, tg.pres) is not None:
             return tg
     raise ValueError(pi.raw_relators(sim))
-
-
-def generate_part(i: int, cores: list[Order], labels: dict[int, int],
-                  known: list[tuple[str, Order]]) -> str:
-    c = cores[i]
-    em = gc.Emitter()
-    imports = [support.PREFIX, "ReducedReverseDomains", "ReducedForcedProducts", PREFIX + "Groups"]
-    em.add(header(imports, f"Finite actions with integer translations, part {i + 1}",
-                  "A fundamental group with torsion precludes asphericity."))
-    reuse.torsion.emit_components(em, [(i, c)], "LiftPi", target)
-    namespace = f"TopologyByExample.FinitePoset.{PREFIX}{i}"
-    body = [em.render(), f"""namespace {namespace}
-
-open MapSearch Pi1Cert.Examples ReducedWeakCores
-"""]
-    named = known + [(f"liftPi{i}", c)]
-    words = [w for w, j in labels.items() if j == i]
-    return higher.finite.row_body(body, namespace, named, ROWS, words,
-                                  try_squares=True, reuse_free_aut=True, sat_maps=True,
-                                  reverse_domains=True, compact_maps=True)
-
-
-def aggregate() -> str:
-    parts = [f"{PREFIX}{i}" for i in range(PARTS)]
-    result = header([reuse.PREFIX, *parts], "Finite actions with integer translations",
-                    "Check the cumulative list of words for repetitions.")
-    return higher.mixed.combine(result, PREFIX, parts + [reuse.PREFIX],
-                                reuse.count() + len(ROWS))
-
-
-def generate() -> dict[Path, str]:
-    known = reuse.previous()
-    cores, labels = reuse.torsion.partition(ROWS)
-    assert len(cores) == PARTS
-    base = "FiniteT0" + PREFIX
-    files = {higher.finite.DIRECTORY / f"{base}{i}.lean": generate_part(i, cores, labels, known)
-             for i in range(PARTS)}
-    files[higher.finite.DIRECTORY / f"{base}Groups.lean"] = groups()
-    files[higher.finite.DIRECTORY / f"{base}.lean"] = aggregate()
-    return files
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--study", type=Path)
-    args = parser.parse_args()
-    if args.study:
-        higher.finite.check_snapshot(args.study, ROWS)
-    for path, text in generate().items():
-        if args.check:
-            if not path.exists() or path.read_text() != text:
-                raise SystemExit(f"stale generated file {path}")
-        elif not path.exists() or path.read_text() != text:
-            path.write_text(text)
-    print(f"{len(ROWS)} full words using {PARTS} additional cores")
-
-
-if __name__ == "__main__":
-    main()

@@ -523,38 +523,38 @@ private theorem «construction_induced.subsingleton-characterisation.dieudonne-c
   · exact (TopologyByExample.Homeomorph.dieudonneComplete_iff h.some).2 s2
 
 private theorem «construction_induced.subsingleton-characterisation.embedded-arc-connected.True» {X : Type _} [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.EmbeddedArcs.Connected X := by
-  have s1 : TopologyByExample.EmbeddedArcs.Connected Empty := by
+    TopologyByExample.ArcConnectedSpace X := by
+  have s1 : TopologyByExample.ArcConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.InjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Empty := (i_1 v_subsingleton)
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
     have i_2 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
     have v_t2 : T2Space Empty := (i_2 v_cw_complex)
-    have i_3 : (TopologyByExample.ArcConnectedSpace Empty) → (T2Space Empty) → TopologyByExample.EmbeddedArcs.Connected Empty := by
+    have i_3 : (TopologyByExample.InjectivelyPathConnectedSpace Empty) → (T2Space Empty) → TopologyByExample.ArcConnectedSpace Empty := by
       intro h1 h2
-      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.EmbeddedArcs.Connected Empty)
-    have v_embedded_arc_connected : TopologyByExample.EmbeddedArcs.Connected Empty := (i_3 v_arc_connected v_t2)
+      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.ArcConnectedSpace Empty)
+    have v_embedded_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_3 v_arc_connected v_t2)
     exact v_embedded_arc_connected
-  have s2 : TopologyByExample.EmbeddedArcs.Connected Unit := by
+  have s2 : TopologyByExample.ArcConnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → TopologyByExample.ArcConnectedSpace Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.InjectivelyPathConnectedSpace Unit := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Unit)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Unit := (i_1 v_subsingleton)
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Unit)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Unit := (i_1 v_subsingleton)
     have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
     have i_2 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
     have v_t2 : T2Space Unit := (i_2 v_cw_complex)
-    have i_3 : (TopologyByExample.ArcConnectedSpace Unit) → (T2Space Unit) → TopologyByExample.EmbeddedArcs.Connected Unit := by
+    have i_3 : (TopologyByExample.InjectivelyPathConnectedSpace Unit) → (T2Space Unit) → TopologyByExample.ArcConnectedSpace Unit := by
       intro h1 h2
-      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.EmbeddedArcs.Connected Unit)
-    have v_embedded_arc_connected : TopologyByExample.EmbeddedArcs.Connected Unit := (i_3 v_arc_connected v_t2)
+      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.ArcConnectedSpace Unit)
+    have v_embedded_arc_connected : TopologyByExample.ArcConnectedSpace Unit := (i_3 v_arc_connected v_t2)
     exact v_embedded_arc_connected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.EmbeddedArcs.connected_iff h.some).2 s1
@@ -1525,7 +1525,7 @@ private abbrev «conditional_rule.anticompact-t1-implies-sequentially-discrete»
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.arc-connected-t2-implies-embedded-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [T2Space X] ↦ (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.EmbeddedArcs.Connected X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] [T2Space X] ↦ (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.ArcConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1640,7 +1640,7 @@ private abbrev «conditional_rule.construction_induced.subsingleton-characterisa
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.construction_induced.subsingleton-characterisation.embedded-arc-connected.True» :=
-  fun (X : Type _) [TopologicalSpace X] [Subsingleton X] ↦ («construction_induced.subsingleton-characterisation.embedded-arc-connected.True» : TopologyByExample.EmbeddedArcs.Connected X)
+  fun (X : Type _) [TopologicalSpace X] [Subsingleton X] ↦ («construction_induced.subsingleton-characterisation.embedded-arc-connected.True» : TopologyByExample.ArcConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1990,7 +1990,7 @@ private abbrev «conditional_rule.has-cofinite-topology-implies-homogeneous» :=
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.hausdorff-path-connected-implies-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [T2Space X] [TopologyByExample.PathPreconnectedSpace X] ↦ (TopologyByExample.arcConnectedSpace_of_t2_pathPreconnected : TopologyByExample.ArcConnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [T2Space X] [TopologyByExample.PathPreconnectedSpace X] ↦ (TopologyByExample.injectivelyPathConnectedSpace_of_t2_pathPreconnected : TopologyByExample.InjectivelyPathConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -2873,14 +2873,14 @@ private theorem fact21 : TopologyByExample.HasFocalPoint Unit := by
   have h35 : TopologyByExample.HasFocalPoint Unit := propLogic1 (CompactSpace Unit) (TopologyByExample.HasFocalPoint Unit) (TopologyByExample.UltraconnectedSpace Unit) fact8 fact20 h39
   exact h35
 
-private theorem fact22 : TopologyByExample.EmbeddedArcs.Connected Unit := by
-  have h41 : (Subsingleton Unit) → (TopologyByExample.EmbeddedArcs.Connected Unit) := by
+private theorem fact22 : TopologyByExample.ArcConnectedSpace Unit := by
+  have h41 : (Subsingleton Unit) → (TopologyByExample.ArcConnectedSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : Subsingleton Unit := h1
-    exact («conditional_rule.construction_induced.subsingleton-characterisation.embedded-arc-connected.True» (X := X) : TopologyByExample.EmbeddedArcs.Connected Unit)
-  have h40 : TopologyByExample.EmbeddedArcs.Connected Unit := propLogic0 (TopologyByExample.EmbeddedArcs.Connected Unit) (Subsingleton Unit) fact2 h41
+    exact («conditional_rule.construction_induced.subsingleton-characterisation.embedded-arc-connected.True» (X := X) : TopologyByExample.ArcConnectedSpace Unit)
+  have h40 : TopologyByExample.ArcConnectedSpace Unit := propLogic0 (TopologyByExample.ArcConnectedSpace Unit) (Subsingleton Unit) fact2 h41
   exact h40
 
 private theorem fact23 : TopologyByExample.HasIsolatedPoint Unit := by
@@ -4890,26 +4890,26 @@ private theorem fact258 : T2Space TopologyByExample.UncountableBouquet := by
 
 private theorem fact259 : TopologyByExample.PathPreconnectedSpace TopologyByExample.UncountableBouquet := inferInstance
 
-private theorem fact260 : TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet := by
-  have h423 : (T2Space TopologyByExample.UncountableBouquet) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.UncountableBouquet) → (TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet) := by
+private theorem fact260 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.UncountableBouquet := by
+  have h423 : (T2Space TopologyByExample.UncountableBouquet) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.UncountableBouquet) → (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.UncountableBouquet) := by
     clear * -
     let X : Type _ := TopologyByExample.UncountableBouquet
     intro h1 h2
     let : T2Space TopologyByExample.UncountableBouquet := h1
     let : TopologyByExample.PathPreconnectedSpace TopologyByExample.UncountableBouquet := h2
-    exact («conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet)
-  have h420 : TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet := propLogic13 (TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet) (TopologyByExample.PathPreconnectedSpace TopologyByExample.UncountableBouquet) (T2Space TopologyByExample.UncountableBouquet) fact258 fact259 h423
+    exact («conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := X) : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.UncountableBouquet)
+  have h420 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.UncountableBouquet := propLogic13 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.UncountableBouquet) (TopologyByExample.PathPreconnectedSpace TopologyByExample.UncountableBouquet) (T2Space TopologyByExample.UncountableBouquet) fact258 fact259 h423
   exact h420
 
-private theorem fact261 : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.UncountableBouquet := by
-  have h424 : (TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet) → (T2Space TopologyByExample.UncountableBouquet) → (TopologyByExample.EmbeddedArcs.Connected TopologyByExample.UncountableBouquet) := by
+private theorem fact261 : TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet := by
+  have h424 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.UncountableBouquet) → (T2Space TopologyByExample.UncountableBouquet) → (TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet) := by
     clear * -
     let X : Type _ := TopologyByExample.UncountableBouquet
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.UncountableBouquet := h1
     let : T2Space TopologyByExample.UncountableBouquet := h2
-    exact («conditional_rule.arc-connected-t2-implies-embedded-arc-connected» (X := X) : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.UncountableBouquet)
-  have h419 : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.UncountableBouquet := propLogic1 (TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet) (TopologyByExample.EmbeddedArcs.Connected TopologyByExample.UncountableBouquet) (T2Space TopologyByExample.UncountableBouquet) fact260 fact258 h424
+    exact («conditional_rule.arc-connected-t2-implies-embedded-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet)
+  have h419 : TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet := propLogic1 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.UncountableBouquet) (TopologyByExample.ArcConnectedSpace TopologyByExample.UncountableBouquet) (T2Space TopologyByExample.UncountableBouquet) fact260 fact258 h424
   exact h419
 
 private theorem fact262 : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.UncountableBouquet) := TopologyByExample.UncountableBouquet.not_finitelyGeneratedHomologySpace
@@ -5548,7 +5548,7 @@ theorem face0431 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.D
 assert_standard_axioms face0431
 
 /-- `one-point-space` realizes `embedded-arc-connected has-isolated-point`. -/
-theorem face0476 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.HasIsolatedPoint X) := by
+theorem face0476 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.HasIsolatedPoint X) := by
   exact ⟨(Unit), inferInstance, fact22, fact23⟩
 assert_standard_axioms face0476
 
@@ -6258,7 +6258,7 @@ theorem face1298 : ∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExampl
 assert_standard_axioms face1298
 
 /-- `uncountable-bouquet` realizes `embedded-arc-connected ~finitely-generated-homology`. -/
-theorem face0479 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(TopologyByExample.FinitelyGeneratedHomologySpace X)) := by
+theorem face0479 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(TopologyByExample.FinitelyGeneratedHomologySpace X)) := by
   exact ⟨(TopologyByExample.UncountableBouquet), inferInstance, fact261, fact262⟩
 assert_standard_axioms face0479
 

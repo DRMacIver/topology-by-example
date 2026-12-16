@@ -25,9 +25,9 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-- Take the other factor in the indiscrete product theorem to be a singleton. -/
 theorem locallyArcConnectedSpace_of_large_indiscrete [IndiscreteTopology X] (h : ¬ #X < 𝔠) :
-    LocallyArcConnectedSpace X :=
-  (Homeomorph.locallyArcConnectedSpace_iff (Homeomorph.prodUnique X Unit)).mp
-    (locallyArcConnectedSpace_indiscrete_prod_of_not_small h)
+    LocallyInjectivelyPathConnectedSpace X :=
+  (Homeomorph.locallyInjectivelyPathConnectedSpace_iff (Homeomorph.prodUnique X Unit)).mp
+    (locallyInjectivelyPathConnectedSpace_indiscrete_prod_of_not_small h)
 
 /-- The whole space witnesses the required size. -/
 theorem closedDiscreteContinuum_of_large_discrete [DiscreteTopology X] (h : ¬ #X < 𝔠) :

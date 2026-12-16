@@ -130,17 +130,18 @@ theorem separableSpace : SeparableSpace Space := by
     (WeakSpace.continuous_toWeakSpace (𝕜 := ℝ) (E := H))
 
 /-- Straight segments give arcs between distinct points. -/
-theorem arcConnectedSpace : ArcConnectedSpace Space := arcConnectedSpace_of_real_vector_space
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space
+    := injectivelyPathConnectedSpace_of_real_vector_space
 
 /-- Open convex neighbourhoods form a basis and are arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   let _ : LocallyConvexSpace ℝ Space :=
     inferInstanceAs (LocallyConvexSpace ℝ (WeakBilin (topDualPairing ℝ H).flip))
   refine ⟨fun x U hU hx ↦ ?_⟩
   obtain ⟨s, ⟨hs, hc⟩, hsub⟩ := (LocallyConvexSpace.convex_basis (𝕜 := ℝ) x).mem_iff.mp
     (hU.mem_nhds hx)
   exact ⟨interior s, isOpen_interior, mem_interior_iff_mem_nhds.mpr hs,
-    interior_subset.trans hsub, arcConnectedSpace_of_convex hc.interior⟩
+    interior_subset.trans hsub, injectivelyPathConnectedSpace_of_convex hc.interior⟩
 
 /-- The map recording all coordinates of a square-summable sequence. -/
 noncomputable def coordinates (x : Space) : ℕ → ℝ := (toWeakSpace ℝ H).symm x
@@ -328,7 +329,7 @@ theorem not_linearlyOrderable : ¬ ∃ o : LinearOrder Space, letI := o; OrderTo
   let _ := o
   let _ := ho
   let _ := separableSpace
-  let _ := arcConnectedSpace
+  let _ := injectivelyPathConnectedSpace
   let _ : DenselyOrdered Space := denselyOrdered_of_preconnectedSpace
   let _ := SecondCountableTopology.of_separableSpace_orderTopology Space
   exact not_sequentialSpace inferInstance

@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.CofiniteRealChain.locallyArcConnectedSpace
+lean: TopologyByExample.CofiniteRealChain.locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

@@ -4,7 +4,7 @@ from dataclasses import replace
 
 from topology_by_example.content import Content, Property, Theorem
 from topology_by_example.pibase import Atom, PiBase, PiTheorem
-from topology_by_example.pibase_theory import deduce, replays
+from topology_by_example.pibase_theory import check_support, deduce, replays
 
 
 def test_source_link_does_not_certify_a_rule(tmp_path):
@@ -22,10 +22,12 @@ def test_source_link_does_not_certify_a_rule(tmp_path):
         content.theorems["rule"] = unsupported
         rules = replays(content, pb)
         assert not rules[0].support
+        assert not check_support(content, replace(rules[0], support=("rule",)))
         assert "b" not in deduce(rules, {"a": True})[0]
     content.theorems["rule"] = replace(implication, cross_ids={})
     rules = replays(content, pb)
     assert rules[0].support == ("rule",)
+    assert check_support(content, rules[0])
     facts, conflicts = deduce(rules, {"b": False})
     assert not conflicts
     assert not facts["a"].value

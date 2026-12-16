@@ -66,8 +66,9 @@ private local instance instMetricSpaceSpace : MetricSpace Space := metrizableSpa
 private local instance instLocallyPathConnectedSpaceSpace : LocallyPathConnectedSpace Space :=
   LocallyConnectedPaths.locallyPathConnectedSpace
 
-private local instance instArcConnectedSpaceSpace : ArcConnectedSpace Space :=
-  Peano.arcConnectedSpace
+private local instance instInjectivelyPathConnectedSpaceSpace : InjectivelyPathConnectedSpace Space
+    :=
+  Peano.injectivelyPathConnectedSpace
 
 private theorem retainedPorts_dense : Dense retainedPorts := by
   rw [dense_iff_inter_open]
@@ -85,7 +86,7 @@ private theorem retainedPorts_dense : Dense retainedPorts := by
     have hy : y ∈ ({x} : Set Space) := huniv ▸ mem_univ y
     exact hyx hy
   obtain ⟨z, hzV, hzx⟩ := hVex
-  obtain ⟨f, hf⟩ := ArcConnectedSpace.exists_injective_path x z hzx.symm
+  obtain ⟨f, hf⟩ := InjectivelyPathConnectedSpace.exists_injective_path x z hzx.symm
   have hfr : range f ⊆ V := by
     rw [range_eq_arcHull noCircle f hf]
     exact arcHull_subset hVc.isPreconnected hxV hzV

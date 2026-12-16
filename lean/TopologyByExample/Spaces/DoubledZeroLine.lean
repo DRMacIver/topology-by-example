@@ -132,7 +132,7 @@ theorem exists_segment {A : Set ℝ} (hA : Convex ℝ A) {a b : ℝ} (ha : a ∈
     have h' := re_injective (congrArg Subtype.val h)
     exact Subtype.ext (mul_right_cancel₀ (sub_ne_zero.2 (Ne.symm hab)) (by linarith))
 
-instance : ArcConnectedSpace GP := by
+instance : InjectivelyPathConnectedSpace GP := by
   have hre : ∀ a, ∀ y, re a ≠ y → ∃ p : Path (re a) y, Function.Injective p := by
     intro a y hy
     cases y with
@@ -151,12 +151,12 @@ instance : ArcConnectedSpace GP := by
       obtain ⟨p, hp⟩ := hre b dup (by simp)
       exact ⟨p.symm, hp.comp (fun s t h ↦ by simpa using h)⟩
 
-instance : LocallyArcConnectedSpace GP := by
+instance : LocallyInjectivelyPathConnectedSpace GP := by
   refine ⟨fun x U hU hxU ↦ ?_⟩
   by_cases hUu : U = univ
   · subst hUu
     exact ⟨univ, isOpen_univ, mem_univ x, subset_rfl,
-      arcConnectedSpace_of_homeomorph (Homeomorph.Set.univ GP).symm inferInstance⟩
+      injectivelyPathConnectedSpace_of_homeomorph (Homeomorph.Set.univ GP).symm inferInstance⟩
   cases x with
   | dup => exact (hUu (hU.1 (Or.inr hxU))).elim
   | re r =>

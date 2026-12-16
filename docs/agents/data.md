@@ -73,14 +73,10 @@ The crosswalk directory names name the book; both crosswalks are of the second e
 (`snapshot.yaml`). For each book property id it records the relation, the declarations, a
 Lean `expression`, `variants` and `warnings`. It also records the implications Mathlib proves
 (`implications.yaml`, plus `missing`) and the examples Mathlib constructs (`spaces.yaml`).
-**The YAML is the source of truth and `lake build` is its check.**
-`uv run tools/gen_mathlib_crosswalk_check.py` validates the YAML (via
-`topology_by_example.mathlib_crosswalk`) and generates
-`lean/TopologyByExample/Crosswalk/MathlibCheck.lean`. That file asserts each declaration's kind
-and module, elaborates each expression and proves each implication and fact. Edit the YAML,
-regenerate, then run `lake build` until it passes. Never edit the generated file.
-`tests/test_mathlib_crosswalk_data.py` fails if the generated file is stale, and checks the
-Counterexamples-library declarations textually. pytest never runs `lake`. See the crosswalk's
+Edit the YAML. After the library build, run
+`uv run python -m topology_by_example.catalogue crosswalk` to check declaration kinds
+and modules, expressions, implications and facts against the compiled library.
+`tests/test_mathlib_crosswalk_data.py` also checks the Counterexamples declarations.
 README.
 `python -m topology_by_example.compare_pibase` compares the book's merged claims
 with pi-Base values (asserted or deduced, with derivations). It counts

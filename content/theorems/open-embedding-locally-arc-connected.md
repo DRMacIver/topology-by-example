@@ -2,7 +2,7 @@
 name: Local arc connectedness is inherited along open embeddings
 kind: general
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbedding
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_of_isOpenEmbedding
 concerns:
   properties: [locally-arc-connected]
 ---

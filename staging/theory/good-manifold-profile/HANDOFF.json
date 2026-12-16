@@ -617,7 +617,7 @@
     "TopologyByExample.GoodManifold.SurfaceControl.study_facts",
     "TopologyByExample.GoodManifold.SurfaceControl.study_profile"
   ],
-  "six_fact_expression": "T2Space D.Space ∧ NormalSpace D.Space ∧ ¬CompletelyNormalSpace D.Space ∧ ArcConnectedSpace D.Space ∧ LocallyArcConnectedSpace D.Space ∧ ¬CountablyMetacompactSpace D.Space",
+  "six_fact_expression": "T2Space D.Space ∧ NormalSpace D.Space ∧ ¬CompletelyNormalSpace D.Space ∧ InjectivelyPathConnectedSpace D.Space ∧ LocallyInjectivelyPathConnectedSpace D.Space ∧ ¬CountablyMetacompactSpace D.Space",
   "explicit_hypothesis": "H : SurfaceControl D P, with D : StageData and P : OriginProfile G S",
   "study_gains_claimed": 0,
   "canonical_edits": [],

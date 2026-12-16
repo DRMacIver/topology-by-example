@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.InterlockingInterval.arcConnectedSpace
+lean: TopologyByExample.InterlockingInterval.injectivelyPathConnectedSpace
 ---
 Let $x, y \in X$ be distinct points. Because $X$ is [Alexandrov](alexandrov.md), $x$ and $y$ have smallest open neighbourhoods $U_x$ and $U_y$. Each of $U_x$ and $U_y$ [contains an initial interval](results/open-sets-contain-initial-intervals.md), so there is $m \ge 1$ such that $(0, \tfrac1m) \subseteq U_x \cap U_y$.
 

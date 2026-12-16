@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OpcHewittTelophase.locallyArcConnectedSpace
+lean: TopologyByExample.OpcHewittTelophase.locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

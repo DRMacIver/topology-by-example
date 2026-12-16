@@ -23,8 +23,8 @@ namespace TopologyByExample.HawaiianEarring
 
 open Earring
 
-private theorem arcConnectedSpace_left {δ : ℝ} (hδ : 0 < δ) :
-    ArcConnectedSpace {p : HawaiianEarring | p.val.1 < δ} := by
+private theorem injectivelyPathConnectedSpace_left {δ : ℝ} (hδ : 0 < δ) :
+    InjectivelyPathConnectedSpace {p : HawaiianEarring | p.val.1 < δ} := by
   let B := {p : HawaiianEarring | p.val.1 < δ}
   let o : B := ⟨origin, hδ⟩
   suffices h : ∀ y : B, ArcJoined o y from ⟨fun a b ↦ (h a).symm.trans (h b)⟩
@@ -42,7 +42,8 @@ private theorem arcConnectedSpace_left {δ : ℝ} (hδ : 0 < δ) :
   let a : Icc 0 y.val.val.1 := ⟨0, le_rfl, hx.1⟩
   let b : Icc 0 y.val.val.1 := ⟨_, hx.1, le_rfl⟩
   have hab : ArcJoined a b :=
-    (arcConnectedSpace_of_convex (convex_Icc (0 : ℝ) y.val.val.1)).exists_injective_path a b
+    (injectivelyPathConnectedSpace_of_convex (convex_Icc
+        (0 : ℝ) y.val.val.1)).exists_injective_path a b
   have h := hab.map hf hi
   have ho : f a = o := Subtype.ext (Subtype.ext (arc_zero _ _))
   have hy : f b = y := Subtype.ext (Subtype.ext he.symm)
@@ -103,8 +104,10 @@ private theorem isOpenEmbedding_circleChart (n : ℕ) : IsOpenEmbedding (circleC
   exact ⟨_, hz.2.2, Subtype.ext (eq_lineMap hm hz.1).symm⟩
 
 /-- The Hawaiian earring is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace HawaiianEarring := by
-  let : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace HawaiianEarring
+    := by
+  let : LocallyInjectivelyPathConnectedSpace ℝ
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
   refine ⟨fun p U hU hp ↦ ?_⟩
   by_cases h : p.val = (0, 0)
   · obtain ⟨V, hV, hVU⟩ := (mem_nhds_subtype _ _ _).mp (hU.mem_nhds hp)
@@ -113,7 +116,7 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace HawaiianEarring := b
     let δ := min ε (ε ^ 2 / 2)
     have hδ : 0 < δ := lt_min hε (by positivity)
     refine ⟨_, isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const,
-      by simpa [h] using hδ, ?_, arcConnectedSpace_left hδ⟩
+      by simpa [h] using hδ, ?_, injectivelyPathConnectedSpace_left hδ⟩
     intro y hy
     have hscale : 2 * δ ≤ ε ^ 2 := by
       have := min_le_right ε (ε ^ 2 / 2)
@@ -122,7 +125,8 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace HawaiianEarring := b
     exact hVU (hball (dist_zero_lt y.property hε (min_le_left _ _) hscale hy))
   · obtain ⟨n, hn⟩ := mem_iUnion.mp p.property
     have he : p = circleChart n (inversion p).2 := Subtype.ext (eq_lineMap hn h)
-    exact he ▸ LocallyArcConnectedSpace.exists_open_image (isOpenEmbedding_circleChart n)
+    exact he ▸ LocallyInjectivelyPathConnectedSpace.exists_open_image
+        (isOpenEmbedding_circleChart n)
       (inversion p).2 hU (he ▸ hp)
 
 end TopologyByExample.HawaiianEarring

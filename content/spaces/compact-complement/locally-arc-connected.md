@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.CompactComplement.locallyArcConnectedSpace
+lean: TopologyByExample.CompactComplement.locallyInjectivelyPathConnectedSpace
 ---
 The sets $V = \mathbb{R} \setminus ([-n, p] \cup [q, n])$, for $p, q \in \mathbb{Q}$ and $n \in \mathbb{N}$, form an [open base](second-countable.md) of the compact complement topology. We show that every such basic open set $V$ is [arc connected](../../properties/arc-connected.md); since these sets form an open base, the space is locally arc connected. Let $x, y \in V$ be distinct, and assume without loss of generality that $x < y$ (reversing time $t \mapsto 1 - t$ joins $y$ to $x$).
 

@@ -27,7 +27,7 @@ open Set Topology unitInterval
 namespace TopologyByExample.DendriteTheory
 
 variable {X : Type*} [MetricSpace X] [CompactSpace X] [LocallyPathConnectedSpace X]
-variable [ArcConnectedSpace X] (hX : NoSimpleClosedCurve X) (a : X) (d : ℕ → X)
+variable [InjectivelyPathConnectedSpace X] (hX : NoSimpleClosedCurve X) (a : X) (d : ℕ → X)
 variable (n : ℕ) (hn : d n ∉ prefixCarrier a d n)
 
 /-- The new source arc, with its actual injective parametrization. -/

@@ -264,7 +264,7 @@ private theorem radialPath_mem_spike {r : WithTopology ℝ ⊥} {u : Set.Ico (0 
     rw [dite_eq_right hlt]
 
 /-- `CompactUncountableStar` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace CompactUncountableStar := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CompactUncountableStar := by
   refine ⟨fun x y hxy ↦ ?_⟩
   induction x using OnePoint.rec with
   | infty =>
@@ -328,9 +328,9 @@ theorem arcConnectedSpace : ArcConnectedSpace CompactUncountableStar := by
             exact hr (by simpa using congrArg Prod.fst hpair)
 
 /-- Every open neighbourhood of `∞` contains an open arc-connected neighbourhood of `∞`. -/
-private theorem exists_arcConnected_nbhd_infty {U : Set CompactUncountableStar}
+private theorem exists_injectivelyPathConnected_nbhd_infty {U : Set CompactUncountableStar}
     (hUo : IsOpen U) (hzU : ∞ ∈ U) :
-    ∃ V, IsOpen V ∧ ∞ ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+    ∃ V, IsOpen V ∧ ∞ ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V := by
   classical
   let K : Set UncountableHalfOpenIntervals :=
     (((↑) : UncountableHalfOpenIntervals → CompactUncountableStar) ⁻¹' U)ᶜ
@@ -471,9 +471,10 @@ private theorem exists_arcConnected_nbhd_infty {U : Set CompactUncountableStar}
             exact hrad_mem q.1 q.2 hxbV _
 
 /-- Every open neighbourhood of a finite point contains an open arc-connected neighbourhood. -/
-private theorem exists_arcConnected_nbhd_coe {p : UncountableHalfOpenIntervals}
+private theorem exists_injectivelyPathConnected_nbhd_coe {p : UncountableHalfOpenIntervals}
     {U : Set CompactUncountableStar} (hUo : IsOpen U) (hzU : (↑p : CompactUncountableStar) ∈ U) :
-    ∃ V, IsOpen V ∧ (↑p : CompactUncountableStar) ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+    ∃ V, IsOpen V ∧ (↑p : CompactUncountableStar) ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V
+        := by
   rcases p with ⟨r, u⟩
   have hpre : IsOpen (((↑) : UncountableHalfOpenIntervals → CompactUncountableStar) ⁻¹' U) :=
     hUo.preimage OnePoint.continuous_coe
@@ -548,11 +549,12 @@ private theorem exists_arcConnected_nbhd_coe {p : UncountableHalfOpenIntervals}
   · exact (hvne (by linarith)).elim
 
 /-- `CompactUncountableStar` is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace CompactUncountableStar := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    CompactUncountableStar := by
   refine ⟨fun z U hUo hzU ↦ ?_⟩
   induction z using OnePoint.rec with
-  | infty => exact exists_arcConnected_nbhd_infty hUo hzU
-  | coe p => exact exists_arcConnected_nbhd_coe hUo hzU
+  | infty => exact exists_injectivelyPathConnected_nbhd_infty hUo hzU
+  | coe p => exact exists_injectivelyPathConnected_nbhd_coe hUo hzU
 
 /-- `CompactUncountableStar` has a closed point (every point is closed since it is T₂). -/
 theorem hasClosedPoint : HasClosedPoint CompactUncountableStar :=

@@ -5,8 +5,8 @@ operator: indiscrete-tail-blowup
 clauses:
   - [~arg1.has-closed-point, ~result.locally-arc-connected]
 status: lean
-lean: TopologyByExample.IndiscreteTailBlowUp.not_locallyArcConnectedSpace
-lean_proof: "fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteTailBlowUp.not_locallyArcConnectedSpace h"
+lean: TopologyByExample.IndiscreteTailBlowUp.not_locallyInjectivelyPathConnectedSpace
+lean_proof: "fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteTailBlowUp.not_locallyInjectivelyPathConnectedSpace h"
 ---
 ## Statement
 

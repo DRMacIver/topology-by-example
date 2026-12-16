@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9615
+resolution: disproved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HomogeneousFixedPoint.op9615
+points: 10
+notes: >-
+  The fixed-point property gives a closed singleton. Homogeneity carries it to every point.
+  This excludes the requested non-T₁ example.

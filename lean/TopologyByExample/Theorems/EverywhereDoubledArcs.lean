@@ -73,7 +73,8 @@ theorem not_injective_between_origins (p : Path (pt 0 false) (pt 0 true)) :
   exact right_notMem_uIoo (he ▸ hm)
 
 /-- The everywhere doubled line is not arc connected. -/
-theorem not_arcConnectedSpace : ¬ ArcConnectedSpace EverywhereDoubledLine := by
+theorem not_injectivelyPathConnectedSpace : ¬ InjectivelyPathConnectedSpace EverywhereDoubledLine
+    := by
   intro h
   obtain ⟨p, hi⟩ := h.exists_injective_path (pt 0 false) (pt 0 true)
     (fun h ↦ Bool.false_ne_true (pt_injective.mp h).2)

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10925
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NovakDuplicateFrontier.op10925
+points: 10
+notes: >-
+  The isolated layer of the Alexandroff duplicate of Novák’s space forces
+  its density, and hence its weight, above the continuum. The duplicate
+  remains countably compact and anticompact.

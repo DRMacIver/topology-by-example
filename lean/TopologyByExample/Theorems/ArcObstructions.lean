@@ -15,9 +15,9 @@ public import Mathlib.Topology.Separation.Regular
 
 This file proves two ZFC obstructions to the failure of arc connectedness:
 
-* `TopologyByExample.arcConnectedSpace_of_regular_pathPreconnected_locallyArcConnected`:
+* `TopologyByExample.injectivelyPathConnectedSpace_of_regular_pathPreconnected_locally`:
   a regular, path-connected, locally arc-connected space is arc connected.
-* `TopologyByExample.arcConnectedSpace_of_ultraconnected_locallyArcConnected`:
+* `TopologyByExample.injectivelyPathConnectedSpace_of_ultraconnected_locally`:
   an ultraconnected, locally arc-connected space is arc connected.
 
 This file was written by Gemini (Google's AI model) working under the direction of
@@ -33,14 +33,14 @@ namespace TopologyByExample
 variable {X : Type*} [TopologicalSpace X]
 
 /-- A regular, path-connected, locally arc-connected space is arc connected. -/
-theorem arcConnectedSpace_of_regular_pathPreconnected_locallyArcConnected
-    [RegularSpace X] [PathPreconnectedSpace X] [LocallyArcConnectedSpace X] :
-    ArcConnectedSpace X := by
+theorem injectivelyPathConnectedSpace_of_regular_pathPreconnected_locally
+    [RegularSpace X] [PathPreconnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] :
+    InjectivelyPathConnectedSpace X := by
   classical
   refine ⟨fun x y hxy ↦ ?_⟩
   by_cases hmk : SeparationQuotient.mk x = SeparationQuotient.mk y
   · obtain ⟨V, hV, hxV, -, hArc⟩ :=
-      LocallyArcConnectedSpace.exists_open x univ isOpen_univ trivial
+      LocallyInjectivelyPathConnectedSpace.exists_open x univ isOpen_univ trivial
     have hinsep : Inseparable x y := SeparationQuotient.mk_eq_mk.mp hmk
     have hyV : y ∈ V := (hinsep.mem_open_iff hV).mp hxV
     obtain ⟨p, hp⟩ := hArc.exists_injective_path ⟨x, hxV⟩ ⟨y, hyV⟩
@@ -53,9 +53,9 @@ theorem arcConnectedSpace_of_regular_pathPreconnected_locallyArcConnected
       obtain ⟨p⟩ := PathPreconnectedSpace.joined xa xb
       exact ⟨p.map SeparationQuotient.continuous_mk⟩
     have : T2Space (SeparationQuotient X) := inferInstance
-    have : ArcConnectedSpace (SeparationQuotient X) :=
-      arcConnectedSpace_of_t2_pathPreconnected
-    obtain ⟨q, hq⟩ := ArcConnectedSpace.exists_injective_path
+    have : InjectivelyPathConnectedSpace (SeparationQuotient X) :=
+      injectivelyPathConnectedSpace_of_t2_pathPreconnected
+    obtain ⟨q, hq⟩ := InjectivelyPathConnectedSpace.exists_injective_path
       (SeparationQuotient.mk x) (SeparationQuotient.mk y) hmk
     let lift : unitInterval → X := fun t ↦
       if t = 0 then x
@@ -82,13 +82,13 @@ theorem arcConnectedSpace_of_regular_pathPreconnected_locallyArcConnected
     · simp [lift]
 
 /-- An ultraconnected, locally arc-connected space is arc connected. -/
-theorem arcConnectedSpace_of_ultraconnected_locallyArcConnected
-    [UltraconnectedSpace X] [LocallyArcConnectedSpace X] :
-    ArcConnectedSpace X := by
+theorem injectivelyPathConnectedSpace_of_ultraconnected_locally
+    [UltraconnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] :
+    InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨z, hzx, hzy⟩ := UltraconnectedSpace.closure_inter_closure_nonempty x y
   obtain ⟨V, hV, hzV, -, hArc⟩ :=
-    LocallyArcConnectedSpace.exists_open z univ isOpen_univ trivial
+    LocallyInjectivelyPathConnectedSpace.exists_open z univ isOpen_univ trivial
   have hxV : x ∈ V := by
     have h := mem_closure_iff.mp hzx V hV hzV
     obtain ⟨w, hwV, hwx⟩ := h

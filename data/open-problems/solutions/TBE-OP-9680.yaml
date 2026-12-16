@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9680
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9680.curated100Frontier9680
+notes: >-
+  In the countable power of the cone over the Cantor set, the sequences with infinitely many apex
+  and infinitely many other coordinates. Coordinate permutations and homeomorphisms of the cone
+  fixing the apex make the space homogeneous; moving coordinate n through the apex during the n-th
+  dyadic time interval contracts it; and a Cantor digit of a coordinate off the apex cannot change
+  along a path, so it is not locally path connected. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's idea, simplified. An earlier formalization attempt skipped the
+  problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

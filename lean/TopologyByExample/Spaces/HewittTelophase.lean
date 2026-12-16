@@ -919,7 +919,8 @@ private theorem t2Space_compl_origin (b : Bool) :
 
 /-- `HewittTelophase` is locally arc connected: the complements of the two origins are open
 Hausdorff locally path connected (hence locally arc connected) subspaces covering the space. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace HewittTelophase := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace HewittTelophase
+    := by
   refine ⟨fun x U hU hxU ↦ ?_⟩
   have hcover : x ≠ base starAttach (.origin true) ∨ x ≠ base starAttach (.origin false) := by
     by_cases h : x = base starAttach (.origin true)
@@ -930,15 +931,16 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace HewittTelophase := b
       cases this
     · exact Or.inl h
   have hopen_lac (b : Bool) (hxb : x ≠ base starAttach (.origin (!b))) :
-      ∃ V : Set HewittTelophase, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+      ∃ V : Set HewittTelophase, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V := by
     let S : Set HewittTelophase := {z | z ≠ base starAttach (.origin (!b))}
     have hS_open : IsOpen S := isOpen_compl_singleton
     let _ : T2Space S := t2Space_compl_origin b
     let _ : LocallyPathConnectedSpace S :=
       hS_open.isOpenEmbedding_subtypeVal.locallyPathConnectedSpace
-    let _ : LocallyArcConnectedSpace S := locallyArcConnectedSpace_of_t2_locallyPathConnected
+    let _ : LocallyInjectivelyPathConnectedSpace S
+        := locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
     obtain ⟨V', hV'_open, hxV', hV'U, hV'_arc⟩ :=
-      LocallyArcConnectedSpace.exists_open (⟨x, hxb⟩ : S) (Subtype.val ⁻¹' U)
+      LocallyInjectivelyPathConnectedSpace.exists_open (⟨x, hxb⟩ : S) (Subtype.val ⁻¹' U)
         (hU.preimage continuous_subtypeVal) hxU
     have hval_open : IsOpenEmbedding (Subtype.val : S → HewittTelophase) :=
       hS_open.isOpenEmbedding_subtypeVal
@@ -1197,7 +1199,7 @@ private theorem exists_hit_pos_of_origin_to_gt (b : Bool)
 
 /-- `HewittTelophase` is not arc connected: no injective path joins `base (origin false)` to
 `base (origin true)`. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace HewittTelophase := by
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace HewittTelophase := by
   intro hArc
   have hne : base starAttach (.origin false) ≠ base starAttach (.origin true) := fun h ↦ by
     have := base_injective h

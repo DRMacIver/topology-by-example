@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.UniformConeCorkscrew.arcConnectedSpace
+lean: TopologyByExample.UniformConeCorkscrew.injectivelyPathConnectedSpace
 ---
 For each $x \in X$, define $\gamma_x : I \to C(X)$ by $\gamma_x(0) = v$ and $\gamma_x(t) = (x, t)$ for $t \in (0, 1]$. We verify that $\gamma_x$ is continuous: at $0$, every open neighbourhood of $v$ contains $X \times (0, \varepsilon)$ for some $\varepsilon > 0$ and hence contains $\gamma_x([0, \varepsilon))$; on $(0, 1]$, $\gamma_x$ is continuous into the open product subspace $X \times (0, 1]$.
 

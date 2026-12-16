@@ -37,13 +37,8 @@ properties:
 - weakly-infinite-dimensional
 order: 10
 sparse:
-  certificate: certificates/polish-spaces/manifest.json
+  witnesses: certificates/polish-spaces/witnesses.json
   allow_unresolved: true
-lean:
-  module: TopologyByExample.Slices.PolishSpaces.StudyClassification
-  correctness: TopologyByExample.Slices.PolishSpaces.Classification.classify_correct
-  coverage: TopologyByExample.Slices.PolishSpaces.Classification.topology_cover
-  bounds: TopologyByExample.Slices.PolishSpaces.Classification.bounds
 ---
 This work-in-progress collection investigates thirty-one properties of
 [completely metrizable](../properties/completely-metrizable.md)

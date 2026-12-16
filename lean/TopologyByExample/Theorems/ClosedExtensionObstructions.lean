@@ -26,10 +26,12 @@ open Set Topology
 
 namespace TopologyByExample
 
-private theorem not_arcConnectedSpace_of_isOpen_singleton {X : Type*} [TopologicalSpace X]
-    [Nontrivial X] (p : X) (hp : IsOpen ({p} : Set X)) : ¬ArcConnectedSpace X := by
+private theorem not_injectivelyPathConnectedSpace_of_isOpen_singleton {X : Type*}
+    [TopologicalSpace X]
+    [Nontrivial X] (p : X) (hp : IsOpen ({p} : Set X)) : ¬InjectivelyPathConnectedSpace X := by
   intro h
-  obtain ⟨a, ha, b, hb, hab⟩ := nontrivial_open_of_arcConnectedSpace hp (singleton_nonempty p)
+  obtain ⟨a, ha, b, hb, hab⟩ := nontrivial_open_of_injectivelyPathConnectedSpace hp
+      (singleton_nonempty p)
   exact hab (ha.trans hb.symm)
 
 namespace ClosedExtension
@@ -37,14 +39,15 @@ namespace ClosedExtension
 variable {X : Type*} [TopologicalSpace X]
 
 /-- The closed extension of a nonempty space is not arc connected. -/
-theorem not_arcConnectedSpace [Nonempty X] : ¬ArcConnectedSpace (ClosedExtension X) := by
+theorem not_injectivelyPathConnectedSpace [Nonempty X] : ¬InjectivelyPathConnectedSpace
+    (ClosedExtension X) := by
   obtain ⟨x⟩ := ‹Nonempty X›
   let : Nontrivial (ClosedExtension X) := ⟨⟨point, some x, point_ne_some x⟩⟩
-  exact not_arcConnectedSpace_of_isOpen_singleton point isOpen_singleton_point
+  exact not_injectivelyPathConnectedSpace_of_isOpen_singleton point isOpen_singleton_point
 
 /-- The closed extension of a nonempty space is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace [Nonempty X] :
-    ¬LocallyArcConnectedSpace (ClosedExtension X) := by
+theorem not_locallyInjectivelyPathConnectedSpace [Nonempty X] :
+    ¬LocallyInjectivelyPathConnectedSpace (ClosedExtension X) := by
   intro h
   obtain ⟨x⟩ := ‹Nonempty X›
   obtain ⟨V, hV, hxV, -, hA⟩ :=
@@ -57,27 +60,29 @@ theorem not_locallyArcConnectedSpace [Nonempty X] :
     convert (isOpen_singleton_point (X := X)).preimage continuous_subtypeVal using 1
     ext z
     simp [p, Subtype.ext_iff]
-  exact not_arcConnectedSpace_of_isOpen_singleton p hp hA
+  exact not_injectivelyPathConnectedSpace_of_isOpen_singleton p hp hA
 
 /-- Failure of total path disconnectedness supplies the nonempty base needed to
 exclude arcs in a closed extension. -/
-theorem not_arcConnectedSpace_of_not_totallyPathDisconnected
-    (hX : ¬TotallyPathDisconnectedSpace X) : ¬ArcConnectedSpace (ClosedExtension X) := by
+theorem not_injectivelyPathConnectedSpace_of_not_totallyPathDisconnected
+    (hX : ¬TotallyPathDisconnectedSpace X) : ¬InjectivelyPathConnectedSpace (ClosedExtension X)
+        := by
   rcases isEmpty_or_nonempty X with h | h
   · let := h
     exact (hX inferInstance).elim
   · let := h
-    exact not_arcConnectedSpace
+    exact not_injectivelyPathConnectedSpace
 
 /-- Failure of total path disconnectedness supplies the nonempty base needed to
 exclude local arc connectedness in a closed extension. -/
-theorem not_locallyArcConnectedSpace_of_not_totallyPathDisconnected
-    (hX : ¬TotallyPathDisconnectedSpace X) : ¬LocallyArcConnectedSpace (ClosedExtension X) := by
+theorem not_locallyInjectivelyPathConnectedSpace_of_not_totallyPathDisconnected
+    (hX : ¬TotallyPathDisconnectedSpace X) : ¬LocallyInjectivelyPathConnectedSpace
+        (ClosedExtension X) := by
   rcases isEmpty_or_nonempty X with h | h
   · let := h
     exact (hX inferInstance).elim
   · let := h
-    exact not_locallyArcConnectedSpace
+    exact not_locallyInjectivelyPathConnectedSpace
 
 /-- A preconnected space whose closed extension is biconnected is biconnected. -/
 theorem biconnectedSpace_of_closedExtension [PreconnectedSpace X]

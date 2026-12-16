@@ -28,24 +28,3 @@ def test_only_unclaimed_zfc_literature_goals_with_supported_shape(tmp_path):
     assert scope["cp", "matched"] == 1
     assert {(i["id"], w.label, s) for i, w, s in queries} == {
         ("live", w, ("forall", 1)) for w in ("sakai", "ordinal-compactification")}
-
-
-def test_proof_markers_require_the_whole_goal():
-    item = dict(id="TBE-OP-0000", lean_name="Questions.Q")
-    witness = next(w for w in miner.WITNESSES if w.label == "sakai")
-    neg = miner.probe(item, witness, ("forall", 1))
-    assert "example (h : Questions.Q)" in neg
-    assert neg.index("have _refuted : False") < neg.index("REFUTED") < neg.index("SPECIALIZED")
-    pos = miner.probe(item, witness, ("exists", 1))
-    assert pos.index("have _proof : Questions.Q") < pos.index("refine ⟨") < pos.index("PROVED")
-    assert "SPECIALIZED" not in pos
-
-
-def test_existential_extraction_keeps_normality_conditional():
-    witness = next(w for w in miner.WITNESSES if w.label == "countable-support-extension")
-    item = dict(id="TBE-OP-4957", lean_name="Questions.NormalGroup")
-    attempt = miner.probe(item, witness, ("exists", 2))
-    assert "CountableSupportExtension.op4956" in attempt
-    assert "have _conditional : NormalSpace G → Questions.NormalGroup" in attempt
-    assert attempt.index('"PROVED ') < attempt.index("intro extra") < attempt.index('"CONDITIONAL ')
-    assert "NormalSpace G →" not in miner.certificate(item, witness, ("exists", 2))

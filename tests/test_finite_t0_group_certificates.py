@@ -114,10 +114,6 @@ def test_matrix_and_integer_representations():
     assert all(gc.word_weight([0, 1], r) == 0 for r in klein.rels)
 
 
-def test_examples_file_is_up_to_date():
-    assert gc.main(["--check"]) == 0
-
-
 @pytest.mark.parametrize(("p", "order"), [
     (pres(1, ["aa"], "a"), 2),
     (S3, 6),

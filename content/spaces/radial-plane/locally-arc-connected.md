@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.RadialPlane.locallyArcConnectedSpace
+lean: TopologyByExample.RadialPlane.locallyInjectivelyPathConnectedSpace
 ---
 For each $p \in \mathbb{R}^2$ and nonzero $v \in \mathbb{R}^2$, the affine line
 map $t \mapsto p + tv$ from the locally arc connected Euclidean line

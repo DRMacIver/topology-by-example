@@ -94,7 +94,7 @@ instance : PathConnectedSpace (UniformCone X) where
   joined x y := (joined_apex x).symm.trans (joined_apex y)
 
 /-- A uniform-height cone over a Hausdorff space is arc connected. -/
-theorem arcConnectedSpace [T2Space X] : ArcConnectedSpace (UniformCone X) :=
-  arcConnectedSpace_of_t2_pathPreconnected
+theorem injectivelyPathConnectedSpace [T2Space X] : InjectivelyPathConnectedSpace (UniformCone X) :=
+  injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
 end TopologyByExample.UniformCone

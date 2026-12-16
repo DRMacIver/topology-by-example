@@ -989,7 +989,7 @@ private theorem exists_closedArc_spine {s t : I} (hst : s ≠ t) :
   exact ⟨seg u, rfl⟩
 
 /-- The spine of two-ended quadrants is connected by embedded arcs. -/
-theorem embeddedArcConnected : EmbeddedArcs.Connected SpineOfQuadrants := by
+theorem embeddedArcConnected : ArcConnectedSpace SpineOfQuadrants := by
   refine ⟨fun x y hxy ↦ ?_⟩
   cases x with
   | spine s =>
@@ -1056,7 +1056,7 @@ theorem embeddedArcConnected : EmbeddedArcs.Connected SpineOfQuadrants := by
       by_cases hkj : k = j
       · subst hkj
         have hqr : q.val ≠ r.val := fun h ↦ hxy (congrArg (branch k) (Subtype.ext h))
-        obtain ⟨γQ, hγQ⟩ := TwoEndedQuadrant.embeddedArcConnected.arc q.val r.val hqr
+        obtain ⟨γQ, hγQ⟩ := TwoEndedQuadrant.embeddedArcConnected.exists_arc q.val r.val hqr
         let γ : Path (branch k q) (branch k r) :=
           (γQ.map (isClosedEmbedding_embedQ k).continuous).cast
             (embedQ_of_ne k q.property).symm (embedQ_of_ne k r.property).symm

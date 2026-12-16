@@ -75,11 +75,3 @@ def test_linear_extension_relabels():
     relabelled = fc.linear_extension(order)
     assert all(relabelled[j] < 1 << (j + 1) for j in range(3))
     assert sorted(d.bit_count() for d in relabelled) == [1, 1, 2]
-
-
-def test_lean_theorems_shapes():
-    src = fc.lean_theorems(PSEUDOCIRCLE, "fpp", "pc")
-    assert "theorem pc_not_fpp : ¬OrderFixedPointProperty pcCode.Space" in src
-    src = fc.lean_theorems(CHAIN3, "aut", "ch")
-    assert "theorem ch_rigid : OrderRigid chCode.Space" in src
-    assert all(len(line) <= 100 for line in fc.wrap_lean(src).split("\n"))

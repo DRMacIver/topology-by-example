@@ -197,19 +197,21 @@ theorem BiconnectedSpace.not_injective_path [BiconnectedSpace X] {x y : X} (p : 
       (right_mem_Icc.mpr hb1.le))
 
 /-- An arc-connected biconnected space has at most one point. -/
-theorem BiconnectedSpace.subsingleton_of_arcConnectedSpace [BiconnectedSpace X]
-    [ArcConnectedSpace X] : Subsingleton X := by
+theorem BiconnectedSpace.subsingleton_of_injectivelyPathConnectedSpace [BiconnectedSpace X]
+    [InjectivelyPathConnectedSpace X] : Subsingleton X := by
   refine ⟨fun x y ↦ ?_⟩
   by_contra h
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y h
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y h
   exact not_injective_path p hp
 
 /-- A locally arc-connected biconnected space is discrete. -/
-theorem BiconnectedSpace.discreteTopology_of_locallyArcConnectedSpace [BiconnectedSpace X]
-    [LocallyArcConnectedSpace X] : DiscreteTopology X := by
+theorem BiconnectedSpace.discreteTopology_of_locallyInjectivelyPathConnectedSpace
+    [BiconnectedSpace X]
+    [LocallyInjectivelyPathConnectedSpace X] : DiscreteTopology X := by
   apply discreteTopology_iff_isOpen_singleton.mpr
   intro x
-  obtain ⟨V, ho, hx, _, hArc⟩ := LocallyArcConnectedSpace.exists_open x univ isOpen_univ trivial
+  obtain ⟨V, ho, hx, _, hArc⟩
+      := LocallyInjectivelyPathConnectedSpace.exists_open x univ isOpen_univ trivial
   have hs : V ⊆ {x} := by
     intro y hy
     by_contra hn

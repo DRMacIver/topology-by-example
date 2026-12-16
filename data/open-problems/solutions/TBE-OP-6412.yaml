@@ -1,0 +1,19 @@
+problem_id: TBE-OP-6412
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 120
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeo2TorsionBihom.tbe_op_6412
+notes: >-
+  Constructed a connected Hausdorff countable space X = (ℕ →₀ ZMod 3)² whose full
+  homeomorphism group is (ℕ →₀ ZMod 3) × ((ℕ →₀ ZMod 3) ⋊ {±1}) via a 4-color 2-way
+  contact graph realization on a rigid product Cayley graph (with strictly increasing
+  coordinate triangle counts and a killing witness eliminating first-factor negation
+  and coordinate swaps), refined by a non-principal ThinTopology so that the
+  compact-open topology fails to make Homeo(X) a topological group. Every homeomorphism
+  has order dividing 6, realizing a countable non-abelian torsion homeomorphism group
+  without HFPP on a connected Hausdorff homogeneous space that is neither bihomogeneous
+  nor uniquely homogeneous.

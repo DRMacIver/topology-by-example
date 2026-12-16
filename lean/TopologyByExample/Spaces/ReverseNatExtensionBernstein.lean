@@ -45,10 +45,11 @@ theorem ultraconnectedSpace : UltraconnectedSpace ReverseNatExtensionBernstein :
 theorem completelyNormalSpace : CompletelyNormalSpace ReverseNatExtensionBernstein := inferInstance
 
 /-- `ReverseNatExtensionBernstein` is not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace ReverseNatExtensionBernstein := by
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    ReverseNatExtensionBernstein := by
   let _ : TotallyPathDisconnectedSpace BernsteinPlane.carrier :=
     BernsteinPlane.totally_path_disconnected
-  exact ReverseNatExtension.not_arcConnectedSpace
+  exact ReverseNatExtension.not_injectivelyPathConnectedSpace
 
 /-- `ReverseNatExtensionBernstein` is locally connected. -/
 theorem locallyConnectedSpace : LocallyConnectedSpace ReverseNatExtensionBernstein := by

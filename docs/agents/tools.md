@@ -17,15 +17,10 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   `independence_leads` identifies named cells with opposite verified branches. For each such
   lead, check a forcing certificate and the exact equivalence in Lean. Neither output establishes
   a catalogue resolution by itself. The exclusions file has one pending problem ID per line.
-- `theory_pipeline.py update --strict --audit` builds the [theory engine](../theory-pipeline.md)
-  snapshot, including unrecorded proofs, signed answers, study constructions and conditional
-  counterexamples. Query it with `theory_guide.py --problem TBE-OP-5013`,
-  `--answer '~TBE-OP-5003'`, `--rank conjectures`, `--rank obligations` or `--rank hubs`.
-  `gen_problem_links.py` refreshes the published graph after a strict update.
-- `problem_implications.py --verify --exclude-file FILE` compares Type A literature statements,
-  checking candidate implications, incompatible pairs and exhaustive alternatives in Lean.
-  It tries recorded solution declarations with the required polarity. Use `--verify --lean` for
-  the checked Lean examples. With no verification flag it reports syntactic candidates only.
+- `theory_pipeline.py update --audit` checks incremental SAT results against cold solves.
+  See [theory discovery](../theory-pipeline.md).
+- `problem_implications.py`, `theorem_applications.py` and `literature_witness_search.py`
+  return research candidates as JSON. Their matches are unverified.
 - `literature_index.py find --query 'property,~other property' [--text TERM]
   [--source ID] [--direct] [--format json]`: retrieve unformalised textbook
   reference leads across all π-Base properties. `check --complete` validates
@@ -52,8 +47,7 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   `pi-base/data` (at its checked-out commit) into the `pi-base` layer. It only
   parses the clone and never executes anything from it. Refresh procedure:
   `data/sources/pi-base/README.md`.
-- `gen_mathlib_crosswalk_check.py [--check]` and `gen_content_check.py [--check]`: generate
-  (or verify) the Lean checks of the Mathlib crosswalk and of `content/` (see `data.md` and `content.md`).
+- [Verification](../verification.md) covers the catalogue, Mathlib crosswalk, awards and study inputs.
 - `lean_cache.py seed | build | status | prune | clean`: warm Lean builds across git worktrees.
   `seed` clones the `lean/.lake` of the closest compatible checkout into a worktree without one;
   `build` runs `lake build --wfail` through Lake's shared local artifact cache and publishes our
@@ -62,7 +56,7 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   of artifacts whose source is gone) are described in `lean.md`.
 - `new_space.py <id> --name "…" [--pibase S…] [--book N] [--lean-type "…"] [--construction "op(a, b)"]`,
   then `new_space.py <id> --check` and `--promote`: prepare a new space in `staging/spaces/<id>/` (outside
-  `content/`, so the shared check passes meanwhile) with a Lean stub in `lean/TopologyByExample/Wip/`, check it
+  `content/`, so the shared check passes meanwhile), create any missing `Wip/` starter, check it
   on a copy of `content/`, and `git mv` it into `content/spaces/` when complete (`topology_by_example.staging`;
   workflow in `content/README.md`, "Adding a space"). `--family F --hypothesis c,d --witness X=… --example "…"` scaffolds a
   member of a family; `<id> --new-family --name "…"` a new family in `staging/families/<id>/`, which moves into
@@ -205,119 +199,9 @@ named or constructed source-supported examples. The report is exact relative to
 these supplied models and witnesses; it does not establish that the search has
 exhausted spaces or that the questions are open in the literature.
 
-## Sparse study certificates
+## Sparse studies
 
-`tools/study_certificate.py --spec SPEC --output FILE.lean --json-output FILE.json`
-extracts unconditional canonical implication clauses, including induced clauses
-and condition implications, enumerates their study projections with SAT, and
-emits a chunked Lean candidate-cover certificate. All lookup tables and the proof
-tree are generated together from the same payload. Balanced lookup trees and
-small `decide +kernel` checks avoid the memory cost of a monolithic kernel check.
-Branch selection gives greater weight to shorter residual clauses. Installed
-bundles check the Boolean tree in `CandidateTable`, which imports only the generic
-checker; `CandidateCoverage` connects it to the shared topology theory afterward.
-Lake can therefore begin the finite check without waiting for topology proof providers.
-Each chunk is checked by `Certificate.checkMask`, with the partial assignment at
-its root written as two numeric bit masks (coordinates fixed true, fixed false);
-clause satisfaction is proved by direct terms from `Sparse.Satisfies`'s lemmas.
-Run the generated file with `lake env lean` from `lean/`.
-
-The default coverage theorem assumes the encoded clauses. `--topology` additionally
-emits named proofs from the canonical declarations, derives the signed clauses,
-and connects them to the Boolean row of the actual property expressions. It
-then applies coverage to that row. This does not certify witnesses or classify
-remaining candidates.
-Outputs belong under `work/` until that integration is implemented. The current
-renderer requires nonempty variable, clause, coordinate and candidate tables;
-the pure builder also handles contradictory theories. A node limit raises an
-error rather than producing a partial certificate. Tests compare projections
-and leaf semantics with independent exhaustive enumeration on small theories.
-
-## Study witness certificates
-
-`tools/study_witness_certificate.py --inventory FILE.json --output FILE.lean`
-selects a recorded verified recipe for each witnessed pattern by the additional
-proof nodes and carrier expressions it requires, accounting for already selected facts,
-validates its operators and transitive axiom requirements, and rechecks its
-signed properties with the current canonical evaluator. Contradictory rows,
-unknown values and duplicate patterns are rejected. Recipe nodes are registered
-only in a scratch content view. Output comments and optional `--manifest FILE`
-use normalized recipes.
-
-The existing conditional-proof engine reconstructs each fact with no extra
-axioms assumed. Closed intermediate lemmas and repeated side-condition proofs
-are shared across witnesses, and
-each final signed-property conjunction has an `assert_standard_axioms` check.
-The generated file must pass Lean before its witnesses are certified. Optional
-`--rows` also emits row equalities and existence theorems for the ordered study
-properties. It sorts the encoded words, checks their bounds and strict ordering
-in Lean, and proves a lower bound on the number of realised rows. The bundle
-below connects these bounds to the candidate cover; the standalone witness tool
-does not classify unwitnessed rows. Outputs belong under `work/`. Tests cover stale claims,
-contradictory evaluator results, invalid recipes, duplicate patterns and
-multiline recipe normalization.
-
-`tools/gen_study_bundles.py --reselect-witnesses STUDY [STUDY ...]` additionally
-compares installed recipes with fully proved named spaces in the specified
-studies, preserving the requested rows and axioms. Review affected monograph
-tables and prose before retaining new recipes: a published volume may teach a
-fixed witness basis even when other spaces realise the same profiles.
-Ordinary regeneration retains the recorded selected recipes. `--refresh-imports`
-recomputes explicit import plans after changing import discovery. Both operations
-produce unchecked sources until the Lean build and standard-axiom checks pass.
-
-Large witness tables use `Slices.NatTable`: a balanced tree whose checked summary
-proves its length, endpoint bounds and strict ordering in one traversal. Small
-tables retain direct lookup functions. Every lookup and ordering certificate is
-checked by Lean's kernel.
-
-The common topology proof lives in `Generated.StudyTheory.topology_satisfies`.
-Each `CandidateTable` repeats the literal clause data so the Boolean certificate
-can build independently. Lean checks that the shared prefix agrees by definitional
-equality. Only the ambient hypotheses need a study-specific proof in `CandidateCoverage`.
-
-Keep witness proof indices in insertion order. Fill each shard once, then prefer
-shards and groups already using the same spaces, subject to a size limit. Appending a row preserves earlier assignments.
-Shared facts use names derived from their space and property. Each half of the shards
-has its own `WitnessShared` module if needed, so a shared proof change can affect
-at most half the shards through this import. The same fact can occur in both halves.
-
-A large inventory is rendered by the bundle as `WitnessCore`, parallel `WitnessShardNN`
-modules and an `AllWitnessRows` facade. In the shards each shared fact whose tactic
-script has the engine's usual shape is rewritten as an equivalent term (other facts keep
-the tactic proof), and the per-command style linters for hand-written source are off;
-the facade proves `witnessRows_realised` by a balanced split on the index instead of
-`fin_cases`, and does not disable `Elab.async`. Together these halved the shards' CPU
-time; the statements are unchanged. The rewriting into terms is part of the proof engine
-(`term_mode_declaration` and `SharedProof(term_mode=True)` in `construction_lean.py`), and
-the conditional witness shards `Generated/SliceCheckConditional*` use it too. The list of
-style linters switched off is `GENERATED_STYLE_LINTERS` in `content_lean.py`; every large
-purely generated module switches them off (`CandidateCoverage`, `WitnessCore`, the witness
-shards, `AllWitnessRows`, `Generated/ContentCheck.lean`, `Generated/SliceCheck.lean` and the
-`Generated/SliceCheckConditional*` modules). The list includes Mathlib's whitespace linter
-(`linter.style.whitespace`), the largest single per-command cost in these modules: the owner
-approved switching it off in generated files on 2026-12-05, superseding on that point the
-batch-7 generated-style preflight policy. Linters that catch real defects (`unusedVariables`,
-`deprecated`, ...) are not on the list.
-
-`tools/study_certificate_bundle.py --spec SPEC --inventory FILE --output-dir DIR`
-combines the candidate cover and witness rows with a third Lean module proving
-their row agreement, cardinality bounds and classifier correctness. Its manifest
-records the exact candidate and witness index orders and SHA-256 digests of the
-UTF-8 source bytes. The manifest remains `generated-unchecked`: generation does
-not run Lean. Compile the candidate and witness modules before the classification
-module, with their output directory on `LEAN_PATH`. The bundle currently requires
-at least one witness. An unresolved classification means no listed witness
-matches, not that the combination is impossible or open in the literature.
-
-`study_update --verify` retains explicit import plans for unchanged proof bodies,
-checks resolved dependency bytes before and after verification, and checks a
-separate current-context interface before attaching reused proofs to a changed
-catalogue. Standalone generation accepts `--stable-imports` and `--import-plan`.
-See [the reuse contract](../study-update.md#resume-and-invalidate). The internal
-`study_lean_imports.lean` helper runs the pinned Lean parser; it never builds a
-library. New evidence needs one fresh baseline; old success records are not
-upgraded by editing their hashes.
+See [sparse studies](sparse-studies.md) and the [study workflow](../study-update.md).
 
 ## Property-assignment construction queries
 
@@ -340,14 +224,6 @@ rules, or a bounded incomplete search; those last two are not topological
 nonexistence claims. Near misses distinguish missing facts from conflicts and
 rank potential transfer-rule work across a query batch. Full property and
 condition states are retained; lower-status facts are filtered before evaluation.
-`--lean-output FILE.lean` automatically reconstructs the returned witnesses as
-Lean proofs of their requested signed properties and existence of actual spaces.
-It supports heterogeneous partial queries and explicit axiom hypotheses, shares
-intermediate proofs, and optionally saves declaration mappings with
-`--lean-manifest FILE.json`. Generation is unchecked: compile the batch once with
-`lake env lean FILE.lean` before counting new verified results. Search runs no
-Lean compilation per transition. Published study integration still uses the
-study certificate pipeline.
 
 ## Search from open-problem solutions
 
@@ -371,62 +247,8 @@ declarations and prove the actual catalogue proposition before recording a solut
 
 ### Mining the theory behind the catalogue
 
-Start at the repository root with the Lean library built for this checkout. Put pending
-solution IDs in `work/reserved.txt`, one per line. Use the changed-file lists of open PRs,
-including every page. The searches read the solutions already present in the checkout.
-For a worked run across six approaches, see the
-[campaign report](../../notes/open-problems-survey/theory-mining.md).
-
-**Constructions and missing theorems.** Enumerate all ordered pairs of base profiles,
-including each profile paired with itself, then extend a bounded selection of
-intermediate profiles. `--probe-instances` obtains side conditions in Lean.
-`--check-signatures` elaborates candidate auxiliary facts against the concrete space types.
-
-```sh
-uv run tools/solution_witness_search.py --all-pairs --deeper 180 --near-limit 800 \
-  --probe-instances --check-signatures --exclude-ids work/reserved.txt > work/profiles.json
-```
-
-The following replay uses every reported gap. For a shorter run, pass a profiles file with
-a smaller `near_misses` array. The tool tries parameterized declarations with
-each polarity and saves standalone Lean certificates for the successful applications.
-The ranking uses the full list of recipe gaps and can also use these checked facts.
-
-```sh
-uv run tools/theorem_applications.py work/profiles.json --per-sign 8 \
-  --exclude work/reserved.txt --probes work/Applications.lean \
-  --certificates work/ApplicationCertificates.lean --output work/applications.json
-uv run tools/rank_reuse.py work/profiles.json --applications work/applications.json > work/ranking.json
-```
-
-`row_progress` records the missing facts proved or refuted on each individual recipe.
-A refutation eliminates that recipe for the indicated question. The ranking counts distinct
-catalogue questions reachable with one rule or with a complementary pair. Its
-`hypothetical` and `after_checked_facts` entries still need proofs of the proposed rules.
-
-**Literature witnesses.** Try the registered function-space, group and continuum constructions
-against one-carrier existence questions and universal implications. `--controls` replays the
-source answers and writes their signed certificates and axiom lists. Use `--domain cp`,
-`--domain group` or `--domain continuum` for a targeted replay.
-
-```sh
-uv run tools/literature_witness_search.py --controls --reserved work/reserved.txt --out work/literature
-```
-
-A `SPECIALIZED` line means the witness satisfies the initial premises of a universal
-question. A `CONDITIONAL` line identifies an extra hypothesis that suffices for a witness.
-`PROVED` and `REFUTED` results have separate, compilable catalogue statements.
-
-**Relationships between questions.** Enable the canonical theory for implication search
-and try single-premise bridges adjacent to an existing solution. The second command follows
-the verified edges in both logical directions, including contraposition. It reports paths
-from recorded answers and the additional questions each possible answer would decide.
-
-```sh
-uv run tools/problem_implications.py --verify --canonical-theory --bridge-records \
-  --exclude-file work/reserved.txt > work/relations.json
-uv run tools/problem_consequences.py work/relations.json > work/consequences.json
-```
+Use the [theory discovery tools](../theory-pipeline.md) for candidate implications
+and constructions. Verify the original proof before adding a claim.
 
 For generated existence rows, compare each recorded witness with the properties required
 by unrecorded rows. This works even when the witness in Lean is an unnamed space obtained
@@ -487,9 +309,9 @@ only. Site builds started from the tests use `$TBX_SITE_JOBS` processes; under x
 `tests/conftest.py` sets it, unless set, to 1, because each render process holds its own copy
 of the site (about 3 GB). The suite
 also covers canonical validation, the grid, all study checks, pinned source
-differences, and exact bytes for ContentCheck, SliceCheck and MathlibCheck. A passing full
+differences, SAT projections and witness replay. A passing full
 run supplies those local gates without rerunning the equivalent standalone commands on
-unchanged inputs. Compilation and lint remain separate Lean checks. Follow the
+unchanged inputs. Compilation, lint and the [compiled catalogue checks](../verification.md) run separately. Follow the
 [change matrix](../../plans/unified-completion.md#study-workflow-and-validation-budget)
 for their cadence, and record inputs and results before reusing evidence.
 
@@ -509,17 +331,9 @@ at the recorded commit, it also checks that the importer reproduces the
 snapshot exactly. It validates the crosswalk and checks the pinned
 disagreements. `tests/test_content_data.py` checks the real `content/`: validity
 against the sources and crosswalks, grid completeness, every slice check, the pinned source
-differences, and that the generated `ContentCheck.lean` is up to date. `tests/test_site.py` (fixture) and
+differences and study projections. `tests/test_site.py` (fixture) and
 `tests/test_site_data.py` (the real site) test the site. Unit-test fixtures in `tests/fixtures/` (and the variants
 built by `tests/study_fixtures.py`) are synthetic toy data, never book or π-Base data.
-
-## Sparse study certificates
-
-Use the [sparse-study guide](sparse-studies.md) for candidate-cover generation,
-manifest installation and verification. The verifier refuses stale canonical
-imports without rebuilding them, then checks the three generated modules in
-dependency order. Prepare the library once per changed batch and reuse matching
-verification evidence; do not run large certificates after prose-only edits.
 
 ## Knowledge, serendipity, and bulk textbook tools
 
@@ -548,8 +362,8 @@ Read [the knowledge-tooling guide](../knowledge-tooling.md) and [the textbook-im
 
 ## Replaying π-Base theorems
 
-All 948 implications in the pinned snapshot have Lean proofs. The integration
-test checks each implication in isolation, using its signed premises as input
+All 948 implications in the pinned snapshot follow from Lean-checked catalogue
+rules. The integration test checks each implication in isolation, using its signed premises as input
 and requiring its own source ID as the reason for the conclusion. When
 refreshing the snapshot, use the missing-proof report to identify any new
 obligations before integrating the update.
@@ -557,7 +371,7 @@ obligations before integrating the update.
 `uv run python -m topology_by_example.pibase_theory` lists every theorem of
 the pinned snapshot in the canonical property vocabulary. Each entry includes
 its signed hypotheses and conclusion and the canonical theorem IDs supporting
-its Lean proof. Use `--missing` for queries without a proof. An empty support
+its deduction. Use `--missing` for queries without a proof. An empty support
 list means that the search did not find a proof from the available rules.
 It says nothing about the truth of the implication.
 
@@ -567,18 +381,16 @@ Prefix a property with `~` to negate it, quoting the argument in the shell.
 Assumptions are hypothetical. Each derived fact cites a π-Base theorem ID.
 The ordinary space profiles continue to cite the underlying canonical results.
 
-The generator translates property cross-ids with their signs, including the
+The replay translates property cross-ids with their signs, including the
 reversal between meagreness and second category. It allows an explicit
 nonemptiness hypothesis by translating it to the negation of emptiness.
 It excludes other side conditions and additional axioms. A SAT solver selects
-canonical implications. The proof generator specializes each one to the
-same space, derives literals by contradiction and splits into cases when
-propagation stalls. Lean checks each step. The source statements are never
-used as proof premises.
+canonical implications. Lean checks the original implications as part of the
+[catalogue check](../verification.md). An independent Python test uses only
+the selected rules to rule out a counterexample to each source statement.
+It propagates forced literals and checks both cases when propagation stalls.
 
-After adding a canonical implication, regenerate with
-`uv run tools/gen_content_check.py` and build the library. For example,
-`TopologyByExample.Generated.ContentCheck.PiBase.T000186` proves the
-implication from local countability to countable tightness. The source
+For example, `T000186` follows from these rules and takes local countability
+to countable tightness. The source
 statements are adapted from [π-Base/data](../../data/sources/pi-base/NOTICE.md)
 under CC BY 4.0.

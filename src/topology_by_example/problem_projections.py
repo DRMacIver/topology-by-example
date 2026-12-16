@@ -6,9 +6,7 @@ of the operation are passed to the ordinary space calculus.
 """
 from __future__ import annotations
 
-from .content_lean import _lit
-from .harvesting import CATALOGUE_IMPORTS, Certificate
-from .problem_parameters import ASSUMPTIONS, specialise, split_prefix
+from .problem_parameters import specialise, split_prefix
 from .problem_terms import head, lower, quantifier, space_body
 
 GROUPABLE = 'admits-topological-group-structure'
@@ -48,7 +46,7 @@ def projection(term, dictionary, properties):
         except ValueError:
             atom = None
         if atom and atom[0] in properties:
-            facts.setdefault(atom, f'a{count}')
+            facts.setdefault(atom, count)
             count += 1
             final = atom if universal else None
             break
@@ -58,7 +56,7 @@ def projection(term, dictionary, properties):
                 count += 1
             break
         if group and count == 0:
-            facts[(GROUPABLE, True)] = '⟨⟨g, a0⟩⟩'
+            facts[(GROUPABLE, True)] = 0
         else:
             try:
                 arg = lower(body[1], count) if universal else body[1]
@@ -66,7 +64,7 @@ def projection(term, dictionary, properties):
                     arg = lower(arg, 1, depth=1)
                 lit = dictionary.literal(arg)
                 if lit[0] in properties:
-                    facts.setdefault(lit, f'a{count}')
+                    facts.setdefault(lit, count)
             except ValueError:
                 pass  # Depends on a previous assumption or on the operation.
         count += 1
@@ -94,31 +92,6 @@ def parameter_projection(content, key, name, term, dictionary):
 
 
 def project(content, key, name, spec, *, prefix=0, instance=(), guard=None):
-    group, universal, facts, count, final = spec
-    args = ['X', 'g', 't'] if group else ['X', 't']
-    args = [f'p{i}' for i in range(prefix)] + args
-    args += [f'a{i}' for i in range(count)]
-    prop = ' ∧ '.join('(' + _lit(content, *lit, 'X') + ')' for lit in facts)
-    target = '∃ (X : Type) (_ : TopologicalSpace X), ' + prop
-    witness = '⟨X, t, ' + ', '.join(facts.values()) + '⟩'
-    code = 'set_option linter.unusedVariables false\n'
-    if universal:
-        code += f'theorem result (h : ¬ {name}) : {target} := by\n'
-        code += '  apply Classical.byContradiction\n  intro missing\n  apply h\n'
-        # Introduce all antecedents. If the conclusion is a recognised
-        # property, add its failure to the necessary counterexample facts.
-        if final and not final[1]:
-            last = args.pop()
-        code += '  intro ' + ' '.join(args) + '\n'
-        if final and not final[1]:
-            code += '  apply Classical.byContradiction\n'
-            code += f'  intro {last}\n'
-        code += '  exact False.elim (missing ' + witness + ')'
-    else:
-        binder = f'(guard : {ASSUMPTIONS[guard]}) ' if guard else ''
-        source = '@h ' + ' '.join(instance) if instance else 'h'
-        code += f'theorem result {binder}(h : {name}) : {target} := by\n'
-        code += '  obtain ⟨' + ', '.join(args) + '⟩ := ' + source + '\n  exact ' + witness
-    return (Certificate('project-' + key, CATALOGUE_IMPORTS, code, 'result'),
-            dict(key=key, kind='projection', universal=universal, group=group, facts=list(facts),
-                 parameters=prefix, instance=list(instance), requires=guard))
+    group, universal, facts, _, _ = spec
+    return dict(key=key, kind='projection', universal=universal, group=group, facts=list(facts),
+                parameters=prefix, instance=list(instance), requires=guard)

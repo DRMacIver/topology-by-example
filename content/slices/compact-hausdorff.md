@@ -34,7 +34,7 @@ properties:
 - connected
 order: 9
 sparse:
-  certificate: certificates/compact-hausdorff/manifest.json
+  witnesses: certificates/compact-hausdorff/witnesses.json
   allow_unresolved: true
   conditional_recipes:
   - recipe: compact-suslin-interval
@@ -907,11 +907,6 @@ sparse:
     - martins-axiom-sigma-centred
     - ~ch
     - sigma-centred-nsv-tower
-lean:
-  module: TopologyByExample.Slices.CompactHausdorff.StudyClassification
-  correctness: TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct
-  coverage: TopologyByExample.Slices.CompactHausdorff.Classification.topology_cover
-  bounds: TopologyByExample.Slices.CompactHausdorff.Classification.bounds
 ---
 This collection investigates twenty-eight properties of
 [compact](../properties/compact.md) [Hausdorff](../properties/t2.md) spaces, organised into five

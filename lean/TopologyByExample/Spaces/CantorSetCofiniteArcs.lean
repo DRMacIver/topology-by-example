@@ -564,7 +564,7 @@ private theorem linearPathI_mem_Icc (x y t : I) :
     exact ⟨show y.val ≤ (1 - t.val) * x.val + t.val * y.val by nlinarith,
       show (1 - t.val) * x.val + t.val * y.val ≤ x.val by nlinarith⟩
 
-instance arcConnectedSpace : ArcConnectedSpace Space := by
+instance arcConnectedSpace : InjectivelyPathConnectedSpace Space := by
   refine ⟨fun x y hxy ↦ ?_⟩
   refine ⟨(linearPathI x y).map continuous_toSpace, ?_⟩
   exact linearPathI_injective hxy
@@ -634,7 +634,7 @@ private theorem exists_Ioo_subset_Ioo_diff_finite {a b : ℝ} (hab : a < b) {F :
       · exact hz'.2 hzs
 
 private theorem arcConnectedSpace_cofinite_gap {x : I} {U : Set Space} (hU : (U : Set I) ⊆ gap x)
-    (hfin : (gap x \ (U : Set I)).Finite) : ArcConnectedSpace U := by
+    (hfin : (gap x \ (U : Set I)).Finite) : InjectivelyPathConnectedSpace U := by
   refine ⟨fun p q hpq ↦ ?_⟩
   have hpx : (p.val : I) ∈ gap x := hU p.prop
   obtain ⟨a, b, ha, hb, hloc⟩ := mem_cantorSetI_compl.1 (gap_subset x hpx)
@@ -952,7 +952,7 @@ private theorem isCompact_basicInterval {a b x : I} (hx : x ∈ cantorSetI)
 
 private theorem arcConnectedSpace_basicInterval {a b : I} (hab : a ≤ b)
     (ha : a = 0 ∨ a ∈ cantorSetIᶜ) (hb : b = 1 ∨ b ∈ cantorSetIᶜ) :
-    ArcConnectedSpace (basicIntervalSpace a b) := by
+    InjectivelyPathConnectedSpace (basicIntervalSpace a b) := by
   have hord := ordConnected_basicInterval hab ha hb
   refine ⟨fun p q hpq ↦ ?_⟩
   let pI : I := p.val
@@ -1052,7 +1052,7 @@ instance prespectralSpace : PrespectralSpace Space := by
     refine ⟨W, ⟨isOpen_cofinite_gap inter_subset_right hfin,
       isCompact_cofinite_gap inter_subset_right⟩, ⟨hxU, hxmem⟩, inter_subset_left⟩
 
-instance locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
+instance locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   refine ⟨fun x U hU hxU ↦ ?_⟩
   by_cases hx : (x : I) ∈ cantorSetI
   · obtain ⟨a, b, hax, hxb, ha, hb, hsub⟩ := exists_basicInterval_subset hx hU hxU

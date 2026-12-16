@@ -96,9 +96,10 @@ theorem not_pathPreconnectedSpace : ¬PathPreconnectedSpace CorkscrewDispersionT
   exact CorkscrewDispersionTree.not_pathPreconnectedSpace
 
 /-- `CorkscrewDispersionTreeRudin` is not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace CorkscrewDispersionTreeRudin := by
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    CorkscrewDispersionTreeRudin := by
   have : TotallySeparatedSpace RudinDowker.Space := PSpace.totallySeparatedSpace
-  exact CorkscrewDispersionTree.not_arcConnectedSpace
+  exact CorkscrewDispersionTree.not_injectivelyPathConnectedSpace
 
 /-- `CorkscrewDispersionTreeRudin` is not locally connected. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace CorkscrewDispersionTreeRudin := by
@@ -112,10 +113,10 @@ theorem not_locallyPathConnectedSpace :
   exact CorkscrewDispersionTree.not_locallyPathConnectedSpace
 
 /-- `CorkscrewDispersionTreeRudin` is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace :
-    ¬LocallyArcConnectedSpace CorkscrewDispersionTreeRudin := by
+theorem not_locallyInjectivelyPathConnectedSpace :
+    ¬LocallyInjectivelyPathConnectedSpace CorkscrewDispersionTreeRudin := by
   have : TotallySeparatedSpace RudinDowker.Space := PSpace.totallySeparatedSpace
-  exact CorkscrewDispersionTree.not_locallyArcConnectedSpace
+  exact CorkscrewDispersionTree.not_locallyInjectivelyPathConnectedSpace
 
 /-- `CorkscrewDispersionTreeRudin` is biconnected. -/
 theorem biconnectedSpace : BiconnectedSpace CorkscrewDispersionTreeRudin := by

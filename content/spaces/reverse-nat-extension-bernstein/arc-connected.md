@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.ReverseNatExtensionBernstein.not_arcConnectedSpace
+lean: TopologyByExample.ReverseNatExtensionBernstein.not_injectivelyPathConnectedSpace
 ---
 ## Proof
 

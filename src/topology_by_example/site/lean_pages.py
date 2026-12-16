@@ -787,9 +787,11 @@ def parse_module(text: str, name: str, path: str, *,
                     full = dname[len("_root_."):]
                 else:
                     full = f"{scope.namespace}.{dname}" if scope.namespace else dname
-            label = pending_label if kw == "example" else None
+            is_evidence = (kw == "theorem" and (dname or "").startswith("cert")
+                           and is_content_check_module(name))
+            label = pending_label if kw == "example" or is_evidence else None
             subject = _subject(label) if (label and is_content_check_module(name)) else None
-            if full:
+            if full and not subject:
                 anchor = anchor_for(full, line)
             elif subject:
                 prefix = {"result": "check-result-", "case": "check-case-",
@@ -912,6 +914,8 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         return out
     for path in sorted(root.rglob("*.lean")):
         rel = path.relative_to(lean_dir)
+        if rel.parts[1:3] == ("Generated", "Recipes"):
+            continue  # Local build inputs generated only for full certificate replay.
         if ".lake" in rel.parts or (len(rel.parts) > 2 and rel.parts[1] in HOLDING_DIRS):
             continue
         name = ".".join(rel.with_suffix("").parts)

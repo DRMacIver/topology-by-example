@@ -28,7 +28,7 @@ open Set Topology
 namespace TopologyByExample.DendriteTheory
 
 variable {X : Type*} [MetricSpace X] [CompactSpace X] [LocallyPathConnectedSpace X]
-variable [ArcConnectedSpace X] (hX : NoSimpleClosedCurve X) (a : X)
+variable [InjectivelyPathConnectedSpace X] (hX : NoSimpleClosedCurve X) (a : X)
 
 /-- A chosen finite set giving error less than the prescribed reciprocal scale. -/
 def approximationNet (n : ℕ) : Finset X :=
@@ -149,7 +149,8 @@ namespace TopologyByExample.DendriteTheory
 
 /-- The finite-hull construction supplies an actual inverse-limit homeomorphism. -/
 theorem exists_finiteTree_inverseLimit_homeomorph {X : Type*} [MetricSpace X] [CompactSpace X]
-    [LocallyPathConnectedSpace X] [ArcConnectedSpace X] (hX : NoSimpleClosedCurve X) (a : X) :
+    [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X] (hX : NoSimpleClosedCurve X)
+        (a : X) :
     Nonempty (X ≃ₜ SequentialInverseLimit.Limit (X := fun n ↦ TreeStage hX a n)
       (treeBonding hX a)) := ⟨treeLimitHomeomorph hX a⟩
 

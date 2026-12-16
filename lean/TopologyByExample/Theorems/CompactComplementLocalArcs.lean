@@ -119,13 +119,15 @@ private theorem arcJoined_of_le {p q : ℚ} {n : ℕ} (x y : basicSet p q n)
   let F (z : S) : basicSet p q n := ⟨ofReal z.val, hmem z⟩
   let a : S := ⟨_, le_rfl, hxy⟩
   let b : S := ⟨_, hxy, le_rfl⟩
-  have h : ArcJoined a b := (arcConnectedSpace_of_convex (convex_Icc _ _)).exists_injective_path a b
+  have h : ArcJoined a b := (injectivelyPathConnectedSpace_of_convex
+      (convex_Icc _ _)).exists_injective_path a b
   have hi : Function.Injective F := fun a b he ↦ Subtype.ext
     (congrArg (fun z : basicSet p q n ↦ toReal z.val) he)
   exact (h.map ((continuous_ofReal.comp continuous_subtypeVal).subtype_mk _) hi) hne
 
 /-- The compact complement topology on the real line is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace CompactComplement := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    CompactComplement := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   obtain ⟨V, ⟨⟨p, q, n⟩, rfl⟩, hxV, hVU⟩ :=
     isTopologicalBasis_basicSet.exists_subset_of_mem_open hx hU
