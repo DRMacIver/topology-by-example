@@ -32,7 +32,7 @@ row,witness,exclusion
 30,"wedge(l1-supercontinuum, van-mill-boolean-group)",
 31,,locally-connected-dispersion-no-isolated-implies-separable
 32,"wedge(erdos-fan(product(discrete-supercontinuum, rationals)), bernstein-connected-set)",
-33,,
+33,"wedge(arcless-dense-comb, erdos-fan(product(rationals, discrete-supercontinuum)))",
 34,bernstein-bouquet(discrete-supercontinuum),
 35,,locally-connected-dispersion-no-isolated-implies-separable
 36,"wedge(double-power-set-erdos-star, van-mill-boolean-group)",
@@ -95,7 +95,7 @@ row,witness,exclusion
 93,"wedge(van-mill-boolean-group, uniform-cone(discrete-power-set-reals))",
 94,,locally-connected-dispersion-no-isolated-implies-separable
 95,"wedge(erdos-fan(product(rationals, discrete-power-set-reals)), bernstein-connected-set)",
-96,,
+96,"wedge(arcless-dense-comb, erdos-fan(product(rationals, discrete-power-set-reals)))",
 97,bernstein-bouquet(discrete-power-set-reals),
 98,,locally-connected-dispersion-no-isolated-implies-separable
 99,"wedge(power-set-erdos-star, van-mill-boolean-group)",
@@ -193,7 +193,7 @@ row,witness,exclusion
 191,,locally-connected-dispersion-no-isolated-implies-separable
 192,"wedge(erdos-fan(kulesza-space), wheel-detached-spokes)",
 193,,locally-connected-dispersion-no-isolated-implies-separable
-194,,
+194,"wedge(arcless-dense-comb, erdos-fan(rationals-times-discrete-reals))",
 195,,locally-connected-dispersion-no-isolated-implies-separable
 196,"wedge(erdos-fan(rationals-times-discrete-reals), arcless-hereditarily-decomposable-continuum)",
 197,,locally-connected-dispersion-no-isolated-implies-separable
@@ -203,8 +203,8 @@ row,witness,exclusion
 201,"wedge(plane, wheel-detached-spokes)",
 202,"product(erdos-star, bernstein-connected-set)",
 203,"wedge(erdos-star, van-mill-boolean-group)",
-204,,
-205,,
+204,"product(arcless-dense-comb, arcless-hereditarily-decomposable-continuum)",
+205,"wedge(arcless-dense-comb, pseudo-arc)",
 206,"product(plane, bernstein-connected-set)",
 207,"wedge(plane, van-mill-boolean-group)",
 208,,
@@ -212,11 +212,11 @@ row,witness,exclusion
 210,,
 211,,locally-connected-metrizable-pathless-no-isolated-implies-nowhere-locally-compact
 212,"wedge(erdos-fan(rationals), wheel-detached-spokes)",
-213,,
-214,,
+213,"wedge(arcless-dense-comb, erdos-fan(rationals))",
+214,arcless-dense-comb,
 215,"wedge(knaster-kuratowski-fan, oscillatory-punctiform-graph)",
 216,"wedge(circle, wheel-detached-spokes)",
-217,,
+217,"wedge(arcless-dense-comb, arcless-hereditarily-decomposable-continuum)",
 218,,
 219,,
 220,,
@@ -283,13 +283,13 @@ row,witness,exclusion
 281,"wedge(real-power, finite-support-sequences)",
 282,"wedge(plane, finite-support-sequences)",
 283,"wedge(uniform-cone(rationals), rational-grid-with-diagonal)",
-284,,
+284,"wedge(dense-segment-fan, rational-grid-with-diagonal)",
 285,"wedge(complete-q-branching-tree, uniform-cone(rationals))",
-286,,
+286,"wedge(dense-segment-fan, complete-q-branching-tree)",
 287,uniform-cone(rationals),
-288,,
+288,dense-segment-fan,
 289,"wedge(circle, uniform-cone(rationals))",
-290,,
+290,"wedge(dense-segment-fan, unit-interval)",
 291,rational-grid-with-diagonal,
 292,"wedge(rational-grid-with-diagonal, unit-interval)",
 293,rational-grid,

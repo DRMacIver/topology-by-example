@@ -8,9 +8,11 @@ module
 public import TopologyByExample.Theorems.SpaceProperties.ArclessDispersion
 public import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.Separation.Connected
+import TopologyByExample.Theorems.BernsteinMeagreReservoir
+import TopologyByExample.Spaces.ArclessDecomposableProperties
 
 /-!
-# Two combs made from an arcless continuum
+# Three combs made from an arcless continuum
 
 Inside the square of the iterated radial sine continuum, take a horizontal spine and
 a sequence of vertical teeth. The first comb omits the limiting tooth except at the
@@ -207,13 +209,9 @@ instance : TotallyPathDisconnectedSpace Deleted := paths_constant _
 
 instance : TotallyPathDisconnectedSpace Punctured := paths_constant _
 
-private theorem dispersion {s : Set (K × K)} (hs : s ⊆ full) : HasCountableDispersionSet s := by
-  let D := insert p (range u)
-  have hD : D.Countable := (countable_range _).insert _
-  have hd : ∀ x ∈ D, x ∉ cut := by
-    rintro x (rfl | ⟨n, rfl⟩)
-    · exact p_notMem
-    · exact fun h ↦ exists_teeth.choose_spec.1 n (Or.inr h)
+private theorem dispersion_of_teeth {s : Set (K × K)} {D : Set K} (hD : D.Countable)
+    (hd : ∀ x ∈ D, x ∉ cut) (hs : s ⊆ {z | z.2 = p ∨ z.1 ∈ D}) :
+    HasCountableDispersionSet s := by
   let C := (cut ×ˢ {p}) ∪ (D ×ˢ cut)
   have hC : C.Countable := (cut_spec.1.prod (countable_singleton _)).union (hD.prod cut_spec.1)
   refine ⟨Subtype.val ⁻¹' C, hC.preimage Subtype.val_injective, ?_⟩
@@ -235,9 +233,96 @@ private theorem dispersion {s : Set (K × K)} (hs : s ⊆ full) : HasCountableDi
     rintro _ ⟨z, hz, rfl⟩
     exact (hxy z hz).2
 
+private theorem dispersion {s : Set (K × K)} (hs : s ⊆ full) : HasCountableDispersionSet s := by
+  let D := insert p (range u)
+  have hD : D.Countable := (countable_range _).insert _
+  have hd : ∀ x ∈ D, x ∉ cut := by
+    rintro x (rfl | ⟨n, rfl⟩)
+    · exact p_notMem
+    · exact fun h ↦ exists_teeth.choose_spec.1 n (Or.inr h)
+  exact dispersion_of_teeth hD hd hs
+
 instance : HasCountableDispersionSet Deleted :=
   dispersion (deleted_subset.trans inter_subset_left)
 
 instance : HasCountableDispersionSet Punctured := dispersion inter_subset_left
+
+/-- Dense teeth can be chosen away from all cuts. -/
+theorem exists_dense_teeth : ∃ D ⊆ cutᶜ, D.Countable ∧ Dense D :=
+  (dense_of_countable cut_spec.1).exists_countable_dense_subset
+
+/-- Countably many dense tooth positions avoiding the cuts. -/
+def positions : Set K := exists_dense_teeth.choose
+
+/-- The comb with teeth at a countable dense set of positions. -/
+def comb : Set (K × K) := {z | z.2 = p ∨ z.1 ∈ positions}
+
+/-- The dense arcless comb. -/
+abbrev DenseComb := ↥comb
+
+private theorem comb_eq : comb = ⋃ x : positions, (univ ×ˢ {p}) ∪ ({x.val} ×ˢ univ) := by
+  obtain ⟨a, ha⟩ := exists_dense_teeth.choose_spec.2.2.nonempty
+  ext z
+  rw [mem_iUnion]
+  constructor
+  · rintro (hz | hz)
+    · exact ⟨⟨a, ha⟩, Or.inl ⟨trivial, hz⟩⟩
+    · exact ⟨⟨_, hz⟩, Or.inr ⟨rfl, trivial⟩⟩
+  · rintro ⟨x, h | h⟩
+    · exact Or.inl h.2
+    · exact Or.inr ((show z.1 = x.val from h.1).symm ▸ x.property)
+instance : Nontrivial DenseComb := by
+  obtain ⟨x, y, h⟩ := exists_pair_ne K
+  exact ⟨⟨⟨(x, p), Or.inl rfl⟩, ⟨(y, p), Or.inl rfl⟩,
+    fun e ↦ h (congrArg (fun z : DenseComb ↦ z.val.1) e)⟩⟩
+
+instance : PreconnectedSpace DenseComb := by
+  apply isPreconnected_iff_preconnectedSpace.mp
+  rw [comb_eq]
+  apply isPreconnected_iUnion ⟨(p, p), mem_iInter.mpr fun _ ↦ Or.inl ⟨trivial, rfl⟩⟩
+  intro x
+  exact (isPreconnected_univ.prod isPreconnected_singleton).union' ⟨(x.val, p),
+    ⟨trivial, rfl⟩, rfl, trivial⟩ (isPreconnected_singleton.prod isPreconnected_univ)
+
+instance : SigmaCompactSpace DenseComb := by
+  have : Countable positions := exists_dense_teeth.choose_spec.2.1.to_subtype
+  apply isSigmaCompact_iff_sigmaCompactSpace.mp
+  rw [comb_eq]
+  exact isSigmaCompact_iUnion_of_isCompact _ fun _ ↦
+    (isCompact_univ.prod isCompact_singleton).union (isCompact_singleton.prod isCompact_univ)
+
+instance : HasCountableDispersionSet DenseComb :=
+  dispersion_of_teeth exists_dense_teeth.choose_spec.2.1
+    (fun _ hx ↦ exists_dense_teeth.choose_spec.1 hx) Subset.rfl
+
+instance : TotallyPathDisconnectedSpace DenseComb := paths_constant _
+
+/-- The spine is a retract, so the dense comb cannot be locally connected. -/
+theorem not_locallyConnected : ¬ LocallyConnectedSpace DenseComb := by
+  intro h
+  let i : K → DenseComb := fun x ↦ ⟨(x, p), Or.inl rfl⟩
+  have hi : Continuous i := (continuous_id.prodMk continuous_const).subtype_mk _
+  have hr : Continuous (fun z : DenseComb ↦ z.val.1) := continuous_fst.comp continuous_subtypeVal
+  exact SineInsertionConstruction.not_locallyConnectedSpace
+    (IsQuotientMap.of_comp hi hr IsQuotientMap.id).isCoinducing.locallyConnectedSpace
+
+/-- The dense comb is meagre in itself. -/
+theorem meagre : IsMeagre (univ : Set DenseComb) := by
+  have hpos : Dense positions := exists_dense_teeth.choose_spec.2.2
+  have hd : Dense comb := by
+    have h : Dense (positions ×ˢ (univ : Set K)) := hpos.prod dense_univ
+    apply Dense.mono _ h
+    intro z hz
+    exact Or.inr hz.1
+  have hs (x : K) : IsMeagre ({x} : Set K) := by
+    apply IsNowhereDense.isMeagre
+    change interior (closure {x}) = ∅
+    rw [closure_singleton, interior_singleton]
+  have ht : IsMeagre positions := by
+    rw [← biUnion_of_singleton positions]
+    exact isMeagre_biUnion exists_dense_teeth.choose_spec.2.1 fun x _ ↦ hs x
+  exact BernsteinMeagreReservoir.meagre_univ_of_dense_subset hd
+    (((hs p).preimage_of_isOpenMap continuous_snd isOpenMap_snd).union
+      (ht.preimage_of_isOpenMap continuous_fst isOpenMap_fst)) Subset.rfl
 
 end TopologyByExample.ArclessComb
