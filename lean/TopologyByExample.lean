@@ -1185,6 +1185,7 @@ public import TopologyByExample.Spaces.PsiPseudocompact
 public import TopologyByExample.Spaces.PsiSpace
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
 public import TopologyByExample.Spaces.PsiTwoLimit
+public import TopologyByExample.Spaces.PuncturedContinuumCube
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedInterval
@@ -1358,9 +1359,12 @@ public import TopologyByExample.Spaces.UltrafilterLevels
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.UncountableJohnstone
 public import TopologyByExample.Spaces.UncountablePetalBouquet
+public import TopologyByExample.Spaces.UniformAttachment
+public import TopologyByExample.Spaces.UniformAttachmentFans
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
+public import TopologyByExample.Spaces.UniformUltrafilterSequences
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.UniversalDendrite
 public import TopologyByExample.Spaces.UpperTopologyLexDirectSum
