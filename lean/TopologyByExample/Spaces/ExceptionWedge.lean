@@ -34,10 +34,24 @@ open Cardinal hiding univ
 
 namespace TopologyByExample.ExceptionWedge
 
-variable {X I : Type} {c : Bool} {x : X}
+/-- A filter specifying which collections of whole arms suffice at the tip.
+Every individual arm can be omitted from such a collection. -/
+structure Policy (I : Type) where
+  /-- The sets of indices of whole arms. -/
+  filter : Filter I
+  /-- Each arm admits individual control. -/
+  avoid : ∀ i, ∀ᶠ j in filter, j ≠ i
 
-/-- The arms share their base point. The flag selects countable instead of finite exceptions. -/
-inductive Space (I : Type) (c : Bool) {X : Type} (x : X)
+instance {I : Type} : Coe Bool (Policy I) where
+  coe c := ⟨RationalBouquet.large I c, fun i ↦ by
+    cases c
+    · exact eventually_cofinite_ne i
+    exact mem_cocountable.mpr (by simp)⟩
+
+variable {X I : Type} {c : Policy I} {x : X}
+
+/-- The arms share their base point. The policy controls convergence across arms. -/
+inductive Space (I : Type) (c : Policy I) {X : Type} (x : X)
   /-- The identified base point. -/
   | tip
   /-- A point away from the tip. -/
@@ -72,20 +86,15 @@ private theorem all_arms [Nonempty I] (p : Space I c x) : ∃ i y, arm i y = p :
   | tip => exact ⟨Classical.arbitrary I, x, arm_tip _⟩
   | pt i y => exact ⟨i, y.val, arm_pt _ _⟩
 
-private theorem countable_compl {s : Set I} (hs : s ∈ large I c) : sᶜ.Countable := by
+private theorem countable_compl {c : Bool} {s : Set I} (hs : s ∈ large I c) : sᶜ.Countable := by
   cases c
   · exact (show sᶜ.Finite from hs).countable
   exact mem_cocountable.mp hs
 
-private theorem neq_index (i : I) : ∀ᶠ j in large I c, j ≠ i := by
-  cases c
-  · exact eventually_cofinite_ne i
-  exact mem_cocountable.mpr (by simp)
-
 variable [TopologicalSpace X]
 
 instance : TopologicalSpace (Space I c x) where
-  IsOpen S := (∀ i, IsOpen (arm i ⁻¹' S)) ∧ (tip ∈ S → ∀ᶠ i in large I c, ∀ y, arm i y ∈ S)
+  IsOpen S := (∀ i, IsOpen (arm i ⁻¹' S)) ∧ (tip ∈ S → ∀ᶠ i in c.filter, ∀ y, arm i y ∈ S)
   isOpen_univ := ⟨fun _ ↦ isOpen_univ, fun _ ↦ Eventually.of_forall fun _ _ ↦ mem_univ _⟩
   isOpen_inter _ _ h k := ⟨fun i ↦ (h.1 i).inter (k.1 i), fun ha ↦
     ((h.2 ha.1).and (k.2 ha.2)).mono fun _ h q ↦ ⟨h.1 q, h.2 q⟩⟩
@@ -99,7 +108,7 @@ instance : TopologicalSpace (Space I c x) where
       exact ((h s hs).2 ha).mono fun _ hi q ↦ mem_sUnion.mpr ⟨s, hs, hi q⟩
 
 private theorem op {S : Set (Space I c x)} :
-    IsOpen S ↔ (∀ i, IsOpen (arm i ⁻¹' S)) ∧ (tip ∈ S → ∀ᶠ i in large I c, ∀ y, arm i y ∈ S) :=
+    IsOpen S ↔ (∀ i, IsOpen (arm i ⁻¹' S)) ∧ (tip ∈ S → ∀ᶠ i in c.filter, ∀ y, arm i y ∈ S) :=
   Iff.rfl
 
 private theorem cont (i : I) : Continuous (arm i : X → Space I c x) :=
@@ -179,7 +188,7 @@ private theorem spread_closed (V : I → Set X) (hx : ∀ i, x ∈ V i) (hv : �
   exact (hv i).isOpen_compl
 
 private theorem tip_nhds (V : I → Set X) (hx : ∀ i, V i ∈ 𝓝 x)
-    (hv : ∀ᶠ i in large I c, V i = univ) :
+    (hv : ∀ᶠ i in c.filter, V i = univ) :
     (spread V : Set (Space I c x)) ∈ 𝓝 tip := by
   let W (i) := interior (V i)
   have hw : ∀ i, x ∈ W i := fun i ↦ mem_interior_iff_mem_nhds.mpr (hx i)
@@ -208,7 +217,7 @@ private theorem retraction (i : I) :
       exact hs
     rw [show f ∘ arm j = fun _ ↦ x from funext (hb j h)]
     exact hs.preimage continuous_const
-  · filter_upwards [neq_index i] with j hji y
+  · filter_upwards [c.avoid i] with j hji y
     exact show f (arm j y) ∈ s by rw [hb j hji]; exact h
 
 instance [T1Space X] : T1Space (Space I c x) := by
@@ -272,7 +281,10 @@ instance [T3Space X] : RegularSpace (Space I c x) := by
         exact (hi.2 (by simpa using hb j h z.val)).elim
     exact hU (eq ▸ show arm i (f q) ∈ U from hi.1)
 
-instance [T3Space X] [CompletelyNormalSpace X] : CompletelyNormalSpace (Space I c x) := by
+/-- The punctured wedge is a topological sum of punctured arms. -/
+theorem punctured [T1Space X] :
+    ∃ f : (Σ _ : I, {y : X // y ≠ x}) → Space I c x,
+      IsOpenEmbedding f ∧ range f = {tip}ᶜ := by
   let f : (Σ _ : I, {y : X // y ≠ x}) → Space I c x := fun p ↦ pt p.1 p.2
   have he : IsOpenEmbedding f := by
     refine isOpenEmbedding_iff_continuous_injective_isOpenMap.mpr ⟨?_, ?_, ?_⟩
@@ -288,10 +300,13 @@ instance [T3Space X] [CompletelyNormalSpace X] : CompletelyNormalSpace (Space I 
         simp [f, Sigma.exists]
       rw [heq]
       exact isOpen_iUnion fun i ↦ (open_pt i).isOpenMap _ (isOpen_sigma_iff.mp hs i)
-  refine completelyNormalSpace_of_isOpenEmbedding he (y := tip) ?_
+  refine ⟨f, he, ?_⟩
   ext p
   cases p <;> simp [f, Sigma.exists]
 
+instance [T3Space X] [CompletelyNormalSpace X] : CompletelyNormalSpace (Space I c x) := by
+  obtain ⟨_, he, h⟩ := punctured (c := c) (x := x)
+  exact completelyNormalSpace_of_isOpenEmbedding he h
 
 /-- A connected first countable nontrivial arm forces nontrivial convergent sequences. -/
 theorem not_sequentiallyDiscrete [Nonempty I] [FirstCountableTopology X] [Nontrivial X]
@@ -439,6 +454,8 @@ theorem not_ccc [Uncountable I] :
     (show Function.Injective (Set.rangeFactorization L) from
       fun _ _ h ↦ hinj (congrArg Subtype.val h)))
 
+variable {c : Bool}
+
 omit [T1Space X] in
 private theorem not_gdelta [Uncountable I] : ¬IsGδ ({tip} : Set (Space I c x)) := by
   obtain ⟨y, hy⟩ := exists_ne x
@@ -467,7 +484,7 @@ theorem not_firstCountable [Uncountable I] : ¬FirstCountableTopology (Space I c
 end
 
 /-- A neighbourhood of the tip leaves at most countably many arms to cover. -/
-theorem lindelofSpace [LindelofSpace X] : LindelofSpace (Space I c x) := by
+theorem lindelofSpace {c : Bool} [LindelofSpace X] : LindelofSpace (Space I c x) := by
   constructor
   refine isLindelof_iff_countable_subcover.mpr ?_
   intro ι U ho h
@@ -573,8 +590,9 @@ theorem frechetUrysohnSpace [FirstCountableTopology X] [T1Space X] :
     obtain ⟨u, hu, ht⟩ := mem_closure_iff_seq_limit.mp h
     exact ⟨pt i ∘ u, hu, ((open_pt i).continuous.tendsto _).comp ht⟩
 
-private theorem avoid [T1Space X] {s : Set I} (hs : s.Countable) (z : {t // t ≠ x}) :
-    ∃ U ∈ 𝓝 (tip : Space I true x), ∀ i ∈ s, pt i z ∉ U := by
+private theorem avoid [T1Space X] (hle : c.filter ≤ cocountable)
+    {s : Set I} (hs : s.Countable) (z : {t // t ≠ x}) :
+    ∃ U ∈ 𝓝 (tip : Space I c x), ∀ i ∈ s, pt i z ∉ U := by
   classical
   let V (i) := if i ∈ s then ({z.val}ᶜ : Set X) else univ
   have hv (i) : V i ∈ 𝓝 x := by
@@ -583,32 +601,41 @@ private theorem avoid [T1Space X] {s : Set I} (hs : s.Countable) (z : {t // t �
     · exact isClosed_singleton.isOpen_compl.mem_nhds (Ne.symm z.property)
     · exact univ_mem
   refine ⟨spread V, tip_nhds _ hv ?_, fun i hi h ↦ ?_⟩
-  · apply (show ∀ᶠ i in cocountable, i ∉ s from mem_cocountable.mpr (by
+  · apply (show ∀ᶠ i in c.filter, i ∉ s from hle (mem_cocountable.mpr (by
       change sᶜᶜ.Countable
-      simpa)).mono
+      simpa))).mono
     exact fun i hi ↦ by simp [V, hi]
-  · have hz : z.val ∈ arm i ⁻¹' (spread V : Set (Space I true x)) := by simpa using h
+  · have hz : z.val ∈ arm i ⁻¹' (spread V : Set (Space I c x)) := by simpa using h
     rw [trace V (fun j ↦ mem_of_mem_nhds (hv j))] at hz
     simp [V, hi] at hz
 
 /-- The tip accumulates a transversal, but misses the closure of every countable part. -/
-theorem not_countablyTight [Uncountable I] [Nontrivial X] [T1Space X] :
-    ¬CountablyTightSpace (Space I true x) := by
+theorem not_tight_of_filter [Nontrivial X] [T1Space X] [c.filter.NeBot]
+    (hle : c.filter ≤ cocountable) :
+    ¬CountablyTightSpace (Space I c x) := by
   obtain ⟨y, hy⟩ := exists_ne x
   let z : {t // t ≠ x} := ⟨y, hy⟩
   intro h
-  let f : I → Space I true x := fun i ↦ pt i z
+  let f : I → Space I c x := fun i ↦ pt i z
   have ha : tip ∈ closure (range f) := by
     refine mem_closure_iff.mpr fun U ho hu ↦ ?_
-    have hc := countable_compl ((op.mp ho).2 hu)
-    obtain ⟨i, hi⟩ := nonempty_compl.mpr (fun h ↦ not_countable_univ (α := I) (h ▸ hc))
-    exact ⟨f i, by simpa [f] using (not_not.mp hi) z.val, mem_range_self _⟩
+    obtain ⟨i, hi⟩ := ((op.mp ho).2 hu).exists
+    exact ⟨f i, by simpa [f] using hi z.val, mem_range_self _⟩
   obtain ⟨S, hs, hc, hcl⟩ := h.out _ _ ha
   have hf : Function.Injective f := fun _ _ he ↦ (pt.inj he).1
-  obtain ⟨U, hu, hU⟩ := avoid (hc.preimage hf) z
+  obtain ⟨U, hu, hU⟩ := avoid hle (hc.preimage hf) z
   obtain ⟨p, hp, hps⟩ := mem_closure_iff_nhds.mp hcl _ hu
   obtain ⟨i, rfl⟩ := hs hps
   exact hU i hps hp
+
+/-- The cocountable wedge has uncountable tightness. -/
+theorem not_countablyTight [Uncountable I] [Nontrivial X] [T1Space X] :
+    ¬CountablyTightSpace (Space I true x) := by
+  have : (true : Policy I).filter.NeBot :=
+    ⟨fun he ↦ not_countable_univ (α := I) (by
+      have hh : (∅ : Set I) ∈ (true : Policy I).filter := by rw [he]; trivial
+      simpa using mem_cocountable.mp hh)⟩
+  exact not_tight_of_filter le_rfl
 
 private theorem finite_section [T1Space X] (z : {t // t ≠ x})
     {K : Set (Space I true x)} (hk : IsCompact K) :
@@ -624,7 +651,7 @@ private theorem finite_section [T1Space X] (z : {t // t ≠ x})
       (show f ⁻¹' K ∈ atTop from Eventually.of_forall fun n ↦ (e n).property))
   cases x with
   | tip =>
-    obtain ⟨U, hu, hU⟩ := avoid (countable_range g) z
+    obtain ⟨U, hu, hU⟩ := avoid (c := (true : Policy I)) le_rfl (countable_range g) z
     obtain ⟨n, hn⟩ := (mapClusterPt_iff_frequently.mp hx _
       hu).exists
     exact hU _ (mem_range_self n) hn
@@ -651,7 +678,7 @@ theorem not_sigmaCompact [Uncountable I] [T1Space X] [Nontrivial X] :
 
 omit [TopologicalSpace X] in
 /-- If an arm is no larger than the infinite index set, the wedge has the same cardinality. -/
-theorem card [Infinite I] [Nontrivial X] (h : #X ≤ #I) : #(Space I c x) = #I := by
+theorem card {c : Policy I} [Infinite I] [Nontrivial X] (h : #X ≤ #I) : #(Space I c x) = #I := by
   refine le_antisymm ?_ ?_
   · have hs : Function.Surjective (fun p : I × X ↦ (arm p.1 p.2 : Space I c x)) := by
       intro p
@@ -723,7 +750,8 @@ instance : LocallyConnectedSpace (Petal b) := by
   · exact BernsteinPlane.locallyConnectedSpace
 
 /-- Each arm is meagre and so is the wedge. -/
-theorem not_secondCategory [Nonempty I] : ¬¬IsMeagre (univ : Set (Space I c (origin b))) := by
+theorem not_secondCategory {c : Policy I} [Nonempty I] :
+    ¬¬IsMeagre (univ : Set (Space I c (origin b))) := by
   apply not_not.mpr
   apply meagre
   cases b
@@ -735,7 +763,7 @@ theorem bernstein_not_sigmaCompact [Nonempty I] : ¬SigmaCompactSpace (Space I c
   not_sigmaCompact_of_arm BernsteinPlane.not_sigmaCompactSpace
 
 /-- At least continuum many arms give a wedge of the same size as its index set. -/
-theorem cardinality [Infinite I] (h : 𝔠 ≤ #I) : #(Space I c (origin b)) = #I :=
+theorem cardinality {c : Policy I} [Infinite I] (h : 𝔠 ≤ #I) : #(Space I c (origin b)) = #I :=
   card (cardinal_mk_le_continuum_of_secondCountable_t0.trans h)
 
 end TopologyByExample.ExceptionWedge

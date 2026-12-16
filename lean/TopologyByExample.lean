@@ -1089,6 +1089,7 @@ public import TopologyByExample.Spaces.LambdaProfile
 public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.LayerPsi
 public import TopologyByExample.Spaces.LayeredMoore
+public import TopologyByExample.Spaces.LayeredWedge
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LeftRayOmegaPlusOne
 public import TopologyByExample.Spaces.LevelledHullCodedCylinder

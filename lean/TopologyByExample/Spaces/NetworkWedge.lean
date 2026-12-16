@@ -38,7 +38,7 @@ private theorem no_isolated {X : Type} [TopologicalSpace X] [T1Space X] [Preconn
 /-- No countable deletion disperses an uncountable wedge of nontrivial connected
 locally connected T₁ spaces. -/
 theorem not_dispersion {X I : Type} [TopologicalSpace X] [T1Space X] [Nontrivial X]
-    [PreconnectedSpace X] [LocallyConnectedSpace X] [Uncountable I] {c : Bool} {x : X} :
+    [PreconnectedSpace X] [LocallyConnectedSpace X] [Uncountable I] {c : Policy I} {x : X} :
     ¬HasCountableDispersionSet (Space I c x) := by
   rintro ⟨D, hc, hd⟩
   let idx : Space I c x → I

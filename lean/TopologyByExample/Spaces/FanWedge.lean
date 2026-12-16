@@ -29,7 +29,7 @@ namespace TopologyByExample.ExceptionWedge
 
 open Space
 
-variable {X I : Type} {c : Bool} {x : X} [TopologicalSpace X] [T1Space X]
+variable {X I : Type} {c : Policy I} {x : X} [TopologicalSpace X] [T1Space X]
 
 /-- Each arm with its base point deleted embeds as an open subspace. -/
 theorem punctured_arm (i : I) :
