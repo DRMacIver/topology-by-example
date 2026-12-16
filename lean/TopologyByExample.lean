@@ -2019,6 +2019,7 @@ public import TopologyByExample.Theorems.DispersionDoubleFixed
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionHomeoFixed
+public import TopologyByExample.Theorems.DispersionDensity
 public import TopologyByExample.Theorems.DispersionHomotopy
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionPoint
@@ -2914,6 +2915,7 @@ public import TopologyByExample.Theorems.WeakSeparationPFA
 public import TopologyByExample.Theorems.WeakSeparationSum
 public import TopologyByExample.Theorems.WeakSphere
 public import TopologyByExample.Theorems.WedgeAbelian
+public import TopologyByExample.Theorems.WedgeCategory
 public import TopologyByExample.Theorems.WedgeHomotopyAndBaireTransfers
 public import TopologyByExample.Theorems.WedgeRigid
 public import TopologyByExample.Theorems.WeightBounds
