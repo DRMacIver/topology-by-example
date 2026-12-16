@@ -1069,7 +1069,7 @@ noncomputable example : TopologicalSpace TopologyByExample.DoubleArrow := inferI
 example : Cardinal.mk TopologyByExample.DoubleArrow = Cardinal.continuum :=
     TopologyByExample.PowerCardinalities.doubleArrow
 -- double-arrow: complete-linearly-orderable = true
-example : ∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow :=
+example : ∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder :=
     TopologyByExample.DoubleArrow.exists_completeLinearOrder_orderTopology
 -- double-arrow: countable = false
 example : ¬(Countable TopologyByExample.DoubleArrow) :=

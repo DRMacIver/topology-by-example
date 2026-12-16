@@ -10,6 +10,7 @@ public import TopologyByExample.Slices.WeakSeparation.WitnessCore
 import TopologyByExample.Slices.WeakSeparation.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -277,10 +278,8 @@ private theorem factRK2FHF4XYCYC : ¬(TopologyByExample.SequentiallyDiscreteSpac
   propLogicEORSNBC7IGRK _ _ _ Shared00.factC2OUB45TNQ5G («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.ArensSpace)))
 private theorem factJ4KMQCFLND37 : TopologyByExample.CountablyTightSpace (spRYGSOAY3WFSZ) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factYOASZGDLHPCT Shared00.fact2ZWANFCUBX4H («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.ArensSpace)))
-private theorem factXSHGWHYU6CNV : T1Space TopologyByExample.CrossFan :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared00.factTQMQKVCTXB7B (fun _ ↦ «conditional_rule.unique-sequential-limits-implies-t1» (X := (TopologyByExample.CrossFan)))
 private theorem factO5CGHRF2H5G5 : T1Space (sp7D2J7IRV4EHN) :=
-  propLogicEZ2KJRZJYXM4 _ _ _ factXSHGWHYU6CNV Shared00.factAYXJTH4IA6D4 («conditional_rule.sum-t1» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.MultiFan)))
+  propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factXSHGWHYU6CNV Shared00.factAYXJTH4IA6D4 («conditional_rule.sum-t1» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.MultiFan)))
 private theorem factRHUTMZ3WIZE7 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp7D2J7IRV4EHN)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factUO5JGNIRVP74 («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.MultiFan)))
 private theorem factOTXPSPELGI3F : ¬(TopologyByExample.KCSpace (sp7D2J7IRV4EHN)) :=
@@ -340,7 +339,7 @@ private theorem factVEA74JETQKV3 : ¬(TopologyByExample.SequentiallyDiscreteSpac
 private theorem fact56JT4ORHTFIC : TopologyByExample.CountablyTightSpace (spIUVZFUWQM5EH) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.fact2ZWANFCUBX4H Shared00.factSO5ZIGTEFCC2 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.ArensSpace)) (Y := (TopologyByExample.CoherentFan)))
 private theorem factAR52AKJJTD5C : T1Space (spXM32NDWWR2JL) :=
-  propLogicWZFWVUAVDWQS _ _ _ factXSHGWHYU6CNV Shared00.factKHL7KR6KH3NS («conditional_rule.sum-t1» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.CoherentFan)))
+  propLogicWZFWVUAVDWQS _ _ _ Shared00.factXSHGWHYU6CNV Shared00.factKHL7KR6KH3NS («conditional_rule.sum-t1» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.CoherentFan)))
 private theorem factZDQY5REPESSX : ¬(TopologyByExample.UniqueSequentialLimitsSpace (spXM32NDWWR2JL)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factAKGXPRAXDWCG («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.CoherentFan)))
 private theorem factTKEI4RMKJ2T3 : ¬(TopologyByExample.KCSpace (spXM32NDWWR2JL)) :=
@@ -469,8 +468,10 @@ private theorem factDPBPOG3CCEUS : ¬(TopologyByExample.CountablyTightSpace (spX
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factU3GB6ULNG6PR («conditional_rule.sum-countable-tightness» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (TopologyByExample.CoherentFan)))
 private theorem fact5KMA4BIM7YKV : T1Space (spSWWOT3Z5OSGM) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factD64NVSAAUUNU Shared00.factGKKB7IZNHC63 («conditional_rule.sum-t1» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (TopologyByExample.RankExtension)))
+private theorem factDFBC6VVNNVOY : TopologyByExample.KCSpace TopologyByExample.OpenLongRay :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared00.factHRVL7DIBQ5TE (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.OpenLongRay)))
 private theorem factY6J4IOC6DBAT : TopologyByExample.UniqueSequentialLimitsSpace (OnePoint TopologyByExample.OpenLongRay) :=
-  propLogicDA662PRTXB2T _ _ Shared00.factDFBC6VVNNVOY («conditional_rule.one-point-compactification-kc-implies-unique-sequential-limits» (X := (TopologyByExample.OpenLongRay)))
+  propLogicDA662PRTXB2T _ _ factDFBC6VVNNVOY («conditional_rule.one-point-compactification-kc-implies-unique-sequential-limits» (X := (TopologyByExample.OpenLongRay)))
 private theorem factOSG5KN7PEERX : TopologyByExample.UniqueSequentialLimitsSpace (spSWWOT3Z5OSGM) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factY6J4IOC6DBAT Shared00.factY4AH5QMH26XT («conditional_rule.sum-unique-sequential-limits» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (TopologyByExample.RankExtension)))
 private theorem factMNJLUF4RGTEJ : ¬(TopologyByExample.KCSpace (spSWWOT3Z5OSGM)) :=
@@ -550,7 +551,7 @@ private theorem factPBIC7CHQEZYQ : ¬(TopologyByExample.SequentiallyDiscreteSpac
 private theorem factE56B6DUMS43V : ¬(TopologyByExample.CountablyTightSpace (spF6E4L7242QVY)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factU3GB6ULNG6PR («conditional_rule.sum-countable-tightness» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem factXTSEIPQAAEIG : T1Space (spE3L2Z63OPX34) :=
-  propLogicEZ2KJRZJYXM4 _ _ _ factXSHGWHYU6CNV Shared00.fact3I42ZXUZFZ4Q («conditional_rule.sum-t1» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.TightNovak.Space)))
+  propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factXSHGWHYU6CNV Shared00.fact3I42ZXUZFZ4Q («conditional_rule.sum-t1» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.TightNovak.Space)))
 private theorem factSCJUYUP6H24J : TopologyByExample.UniqueSequentialLimitsSpace (spE3L2Z63OPX34) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factTQMQKVCTXB7B Shared00.factA6MWFBSARZN3 («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.TightNovak.Space)))
 private theorem factOORQSWAALOUD : TopologyByExample.KCSpace (spE3L2Z63OPX34) :=
@@ -580,7 +581,7 @@ private theorem fact2T74H5CZRLBM : ¬(TopologyByExample.SequentiallyDiscreteSpac
 private theorem factID5A72TYX5VX : TopologyByExample.CountablyTightSpace (spE3L2Z63OPX34) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factAPLFSVNDWEOY Shared00.factAYZ3IFGTO7E2 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.TightNovak.Space)))
 private theorem factW4DATDQKETEA : T1Space (spKCEYXMWIR7N4) :=
-  propLogicWZFWVUAVDWQS _ _ _ factXSHGWHYU6CNV Shared00.fact5UDOMEBJFFOX («conditional_rule.sum-t1» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.ArensSpace)))
+  propLogicWZFWVUAVDWQS _ _ _ Shared00.factXSHGWHYU6CNV Shared00.fact5UDOMEBJFFOX («conditional_rule.sum-t1» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.ArensSpace)))
 private theorem factAI36ZYTOBW7C : TopologyByExample.UniqueSequentialLimitsSpace (spKCEYXMWIR7N4) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factTQMQKVCTXB7B Shared00.factGTVV37GQAMCQ («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.ArensSpace)))
 private theorem factEZ3OHFNITKSP : TopologyByExample.KCSpace (spKCEYXMWIR7N4) :=

@@ -89,24 +89,28 @@ private theorem two_of_not_subsingleton (h : ¬ Subsingleton X) : 2 ≤ #X :=
   two_le_iff_one_lt.mpr (lt_of_not_ge (mt le_one_iff_subsingleton.mp h))
 
 /-- A sum of two nontrivial sets has at least four points. -/
-theorem four_sum {Z : Type u} : Subsingleton X ∨ Subsingleton Z ∨ 4 ≤ #(X ⊕ Z) := by
+theorem four_sum {Z : Type v} : Subsingleton X ∨ Subsingleton Z ∨ 4 ≤ #(X ⊕ Z) := by
   by_cases hx : Subsingleton X
   · exact .inl hx
   by_cases hz : Subsingleton Z
   · exact .inr (.inl hz)
-  rw [mk_sum, lift_id, lift_id]
+  rw [mk_sum]
+  have hX : 2 ≤ lift.{v} #X := by rw [← lift_two.{v, u}, lift_le]; exact two_of_not_subsingleton hx
+  have hZ : 2 ≤ lift.{u} #Z := by rw [← lift_two.{u, v}, lift_le]; exact two_of_not_subsingleton hz
   exact .inr (.inr ((by norm_num : (4 : Cardinal) = 2 + 2).le.trans
-    (add_le_add (two_of_not_subsingleton hx) (two_of_not_subsingleton hz))))
+    (add_le_add hX hZ)))
 
 /-- A product of two nontrivial sets has at least four points. -/
-theorem four_prod {Z : Type u} : Subsingleton X ∨ Subsingleton Z ∨ 4 ≤ #(X × Z) := by
+theorem four_prod {Z : Type v} : Subsingleton X ∨ Subsingleton Z ∨ 4 ≤ #(X × Z) := by
   by_cases hx : Subsingleton X
   · exact .inl hx
   by_cases hz : Subsingleton Z
   · exact .inr (.inl hz)
-  rw [mk_prod, lift_id, lift_id]
+  rw [mk_prod]
+  have hX : 2 ≤ lift.{v} #X := by rw [← lift_two.{v, u}, lift_le]; exact two_of_not_subsingleton hx
+  have hZ : 2 ≤ lift.{u} #Z := by rw [← lift_two.{u, v}, lift_le]; exact two_of_not_subsingleton hz
   exact .inr (.inr ((by norm_num : (4 : Cardinal) = 2 * 2).le.trans
-    (mul_le_mul' (two_of_not_subsingleton hx) (two_of_not_subsingleton hz))))
+    (mul_le_mul' hX hZ)))
 
 /-- A two-point set has fewer than three elements. -/
 theorem not_three (h : #X = 2) : ¬ 3 ≤ #X := by rw [h]; norm_num

@@ -13,6 +13,7 @@ import TopologyByExample.Cardinals.Bases
 import TopologyByExample.Cardinals.StandardExamples
 import TopologyByExample.Cardinals.StandardMoreOrdinals
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -136,7 +137,6 @@ import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularOpenAlgebra
-import TopologyByExample.Theorems.SampleTrivialResolutions
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -450,15 +450,15 @@ private theorem fact3OMUMSVLVNQ6 : ¬(CompactSpace (TopologyByExample.Cocountabl
   propLogicHSOW4744KAQM _ _ factFY2PW5VHG3HH (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.CocountableTopology ℝ)))
 private theorem factFYOEJ3PLGDDN : ¬(CompactSpace (spU65CBXRJ4N65)) :=
   propLogic6X4LPGK4BAIJ _ _ _ fact3OMUMSVLVNQ6 («conditional_rule.sum-compact» (X := (TopologyByExample.CocountableTopology ℝ)) (Y := (Ultrafilter ℕ)))
-private theorem fact2CNDQHD2RQF5 : TopologyByExample.PSpace (TopologyByExample.CocountableTopology ℝ) :=
+private theorem fact5IF5Y7K623NX : TopologyByExample.CountableSetsClosed (TopologyByExample.CocountableTopology ℝ) :=
   (by
     let X := ℝ
-    exact (TopologyByExample.SampleTrivialResolutions.cocountableTopology_pSpace))
+    exact (TopologyByExample.CocountableTopology.countableSetsClosed))
 private theorem factZJ3KCVIMI5A5 : ¬(TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.CocountableTopology ℝ)) := TopologyByExample.HomeoGroups.cocountableReal_not_compactOpenHomeoGroup
 private theorem factA2EJOJKMBCYB : ¬(Finite (TopologyByExample.CocountableTopology ℝ)) :=
   propLogicBTI3WTX5LYSO _ _ factZJ3KCVIMI5A5 (fun _ ↦ «conditional_rule.finite-implies-compact-open-homeo-group» (X := (TopologyByExample.CocountableTopology ℝ)))
 private theorem fact4MLMLQG7GJDV : ¬(CountablyCompactSpace (TopologyByExample.CocountableTopology ℝ)) :=
-  propLogicDYFBLI66A5FD _ _ _ _ fact2CNDQHD2RQF5 factSLNXFEIEW5TO factA2EJOJKMBCYB (fun _ _ _ ↦ «conditional_rule.p-space-countably-compact-finite» (X := (TopologyByExample.CocountableTopology ℝ)))
+  propLogicZZGHTQPGM6GV _ _ _ fact5IF5Y7K623NX factA2EJOJKMBCYB (fun _ _ ↦ «conditional_rule.countable-sets-closed-countably-compact-implies-finite» (X := (TopologyByExample.CocountableTopology ℝ)))
 private theorem factIADFNA4ZUQU5 : ¬(CountablyCompactSpace (spU65CBXRJ4N65)) :=
   propLogic6X4LPGK4BAIJ _ _ _ fact4MLMLQG7GJDV («conditional_rule.sum-countably-compact» (X := (TopologyByExample.CocountableTopology ℝ)) (Y := (Ultrafilter ℕ)))
 private theorem factRONXHIBWZ2L3 : ¬(TopologyByExample.AnticompactSpace (spU65CBXRJ4N65)) :=

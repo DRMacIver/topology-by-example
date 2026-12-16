@@ -12,6 +12,7 @@ import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Cardinals.Basic
 import TopologyByExample.Cardinals.StandardNovakDouble
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -250,10 +251,8 @@ private theorem factKZG6RSYDJHHS : FrechetUrysohnSpace (sp56MDKWF3K2LL) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.factPNHK3FYS57ZE Shared01.factTOWZTXYV4FJK («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.ThomasPlank)))
 private theorem factP2FWLGVEQZIH : ¬(FirstCountableTopology (sp56MDKWF3K2LL)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.fact6GGYV7OHGJFK («conditional_rule.sum-first-countable» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.ThomasPlank)))
-private theorem factJQW7XUVCHZLQ : HereditarilyLindelofSpace TopologyByExample.Telophase :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared01.factAPZA6JVM3FJ3 (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-lindelof» (X := (TopologyByExample.Telophase)))
 private theorem factB44DH52LEUUU : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.Telophase) :=
-  propLogic4Y7JZ2XRXGXJ _ _ _ factJQW7XUVCHZLQ factMFRIY6AAJOGG (fun _ _ ↦ «conditional_rule.sequentially-discrete-hereditarily-lindelof-implies-anticompact» (X := (TopologyByExample.Telophase)))
+  propLogicHSOW4744KAQM _ _ Shared01.factKC6URO7TTYPP (fun _ ↦ «conditional_rule.sequentially-discrete-implies-unique-sequential-limits» (X := (TopologyByExample.Telophase)))
 private theorem factJ63KXSGMP3QQ : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp56MDKWF3K2LL)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factB44DH52LEUUU («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.ThomasPlank)))
 private theorem factWIYE6FJRAFNJ : TopologyByExample.CountablyTightSpace (sp56MDKWF3K2LL) :=
