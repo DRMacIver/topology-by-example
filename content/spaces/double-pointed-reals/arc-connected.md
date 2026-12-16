@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.arcConnectedSpace_real_prod_indiscrete
+lean: TopologyByExample.injectivelyPathConnectedSpace_real_prod_indiscrete
 ---
 Let $(x, i)$ and $(y, j)$ be two distinct points of $\mathbb{R} \times \{0, 1\}$. We construct
 an injective continuous map $\gamma : I \to \mathbb{R} \times \{0, 1\}$ from $(x, i)$ to

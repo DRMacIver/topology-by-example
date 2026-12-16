@@ -1,0 +1,20 @@
+problem_id: TBE-OP-6171
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 120
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeo2VanMillThin.tbe_op_6171
+notes: >-
+  Constructed a noncompact nonmetrizable Hausdorff uniquely homogeneous space
+  X = VanMill.Carrier × (Equiv.Perm (Fin 3) × ℤ, τ_thin) whose homeomorphism
+  group is uncountable, nonabelian, nontorsion, and fails to be a topological
+  group under the compact-open topology, and which is not countable dense
+  homogeneous. The second factor carries a ThinTopology refinement of a 4-color
+  2-way contact Cayley graph topology (with central discontinuity nets whose
+  product escapes the basic neighborhood of the identity), while a ZFC
+  application of VanMill.exists_univ_of_countable_overlaps shows every
+  continuous map from VanMill.Carrier into a countable T₁ space is constant,
+  splitting Homeo(X) as VanMill.Carrier × (S₃ × ℤ).

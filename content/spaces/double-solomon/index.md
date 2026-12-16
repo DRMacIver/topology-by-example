@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ScatteredDoubleSolomon.Space
-  module: TopologyByExample.Spaces.ScatteredDoubleSolomon
+  module: TopologyByExample.Spaces.General.Bundle18
 forms:
   subject: the double of Solomon’s scattered space
 ---

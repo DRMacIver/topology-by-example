@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HewittStarIndiscreteTail
-  module: TopologyByExample.Spaces.HewittStarIndiscreteTail
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle08
 forms:
   subject: the Hewitt star indiscrete tail
 ---

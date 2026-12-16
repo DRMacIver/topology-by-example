@@ -7,25 +7,23 @@ module
 
 public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Slices.S5
 public import TopologyByExample.Spaces.BaireSpace
-public import TopologyByExample.Spaces.CofiniteNat
-public import TopologyByExample.Spaces.DiscreteReals
-public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Spaces.FranklinRajagopalanInitial
-public import TopologyByExample.Spaces.FranklinRajagopalanPlank
-public import TopologyByExample.Spaces.FranklinRajagopalanPoint
-public import TopologyByExample.Spaces.FranklinRajagopalanSums
-public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.RealAndMetric.Bundle04
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle05
+public import TopologyByExample.Spaces.General.Bundle05
 public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Spaces.LeftRay
-public import TopologyByExample.Spaces.LexicographicSquare
-public import TopologyByExample.Spaces.RationalSequenceCompactification
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Spaces.RealAndMetric.Bundle06
+public import TopologyByExample.Spaces.DomainTheory.Bundle01
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Spaces.VaughanSpace
-public import TopologyByExample.Theorems.SeparationQuotient
+public import TopologyByExample.Spaces.SetTheoretic.Bundle03
+public import TopologyByExample.Theorems.Separation.Bundle01
 
 /-!
 # The highlights study: the base spaces and the unconditional results

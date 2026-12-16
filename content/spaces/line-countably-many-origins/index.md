@@ -12,7 +12,7 @@ cross_ids:
   pi-base: S000084
 construction: base
 lean:
-  module: TopologyByExample.Theorems.LinesWithOrigins
+  module: TopologyByExample.Theorems.General.Bundle02
 forms:
   subject: the line with countably infinitely many origins
 ---

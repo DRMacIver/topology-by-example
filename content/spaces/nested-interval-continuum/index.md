@@ -13,7 +13,7 @@ construction:
   - indiscrete-reals
 lean:
   type: TopologyByExample.NestedIntervalContinuum.Space
-  module: TopologyByExample.Spaces.NestedIntervalContinuum
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle08
 references:
 - source: steen-seebach-2e
   locator: Example 52, pp. 76–77

@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.S1ClusterCT1NonT2NonCM.nontrivial}
 lean:
   type: TopologyByExample.S1ClusterCT1NonT2NonCM
-  module: TopologyByExample.Spaces.CorkscrewDispersionTreeTwoLimitRudin
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
 forms:
   subject: the Tychonoff corkscrew dispersion tree over the two-limit sequence and Rudin’s Dowker space
 references:

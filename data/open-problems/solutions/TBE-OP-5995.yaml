@@ -1,0 +1,18 @@
+problem_id: TBE-OP-5995
+resolution: disproved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.KnasterBouquetInversion.op5995
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/872
+notes: Inversion is discontinuous. Shrinking and stretching legs of the Knaster-Kuratowski fan by endpoint-preserving
+  similarities of a small Cantor cylinder around the leg over 1/4 gives a "hotel" homeomorphism of two
+  petals that keeps heights and fixes a neighbourhood of the base point, so it extends by the identity
+  to the bouquet. A compact set meets only finitely many petals away from the apex and the base points,
+  so for a second petal outside them and a small cylinder the hotel lies in any given compact-open neighbourhood
+  of the identity, while its inverse moves a point of the first petal to the second. The argument works
+  over any infinite base space; Rudin's Dowker space enters only through being infinite. The proof uses
+  no hypothesis beyond ZFC. Not checked by a human. Not claimed as new.
+points: 20

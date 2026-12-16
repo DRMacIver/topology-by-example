@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LargeRigidTree.Space (ℝ)
-  module: TopologyByExample.Spaces.LargeRigidTree
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle03
 forms:
   subject: the rigid ultrafilter tree of cardinality continuum
 ---

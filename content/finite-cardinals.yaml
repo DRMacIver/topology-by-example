@@ -1,4 +1,5 @@
 # Space, weight, density, Lindelöf degree, spread, extent, Lean profile.
+- [antipodal-sign-triples, 13, 4, 3, 6, 3, TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal]
 - [discrete-three, 3, 3, 3, 3, 3, TopologyByExample.Cardinals.Unfloored.Examples.discreteThree]
 - [empty-space, 0, 0, 0, 0, 0, TopologyByExample.Cardinals.Unfloored.Examples.emptySpace]
 - [excluded-point-countable, 3, 2, 1, 2, 1, TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable]
@@ -11,6 +12,7 @@
 - [indiscrete-three, 1, 1, 1, 1, 0, TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree]
 - [indiscrete-three-closed-extension, 2, 1, 1, 1, 0, TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension]
 - [indiscrete-three-open-extension, 2, 1, 1, 1, 1, TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension]
+- [nonzero-sign-triples, 26, 8, 6, 12, 6, TopologyByExample.Cardinals.Unfloored.SignRanks.sheet]
 - [one-point-open-extension, 2, 1, 1, 1, 1, TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension]
 - [one-point-space, 1, 1, 1, 1, 1, TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace]
 - [opc-sierpinski-space, 3, 2, 2, 2, 2, TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace]
@@ -22,6 +24,7 @@
 - [sierpinski-cube, 8, 1, 1, 3, 1, TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube]
 - [sierpinski-space, 2, 1, 1, 1, 1, TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace]
 - [sierpinski-square, 4, 1, 1, 2, 1, TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare]
+- [sign-triple-symmetry-quotient, 2197, 64, 27, 648, 27, TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral]
 - [three-point-discrete, 3, 3, 3, 3, 3, TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete]
 - [two-indiscrete-pairs, 2, 2, 2, 2, 0, TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs]
 - [two-point-indiscrete, 1, 1, 1, 1, 0, TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete]

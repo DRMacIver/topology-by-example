@@ -16,7 +16,7 @@ cross_ids:
   pi-base: S000034
 construction: base
 lean:
-  module: TopologyByExample.Theorems.SecondLimitOrdinal
+  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
 forms:
   subject: 'the ordinal space $[0, \omega \cdot 2]$'
 ---

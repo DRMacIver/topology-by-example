@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.SuspendedPlane.nonempty}
 lean:
   type: TopologyByExample.SuspendedPlane
-  module: TopologyByExample.Spaces.CWSuspendedPlane
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the suspension of the real projective plane
 ---

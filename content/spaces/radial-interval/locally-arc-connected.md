@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.RadialInterval.locallyArcConnectedSpace
+lean: TopologyByExample.RadialInterval.locallyInjectivelyPathConnectedSpace
 ---
 Each line $\ell$ through the origin is the image of an injective continuous map
 from the [locally arc connected](../real-line/locally-arc-connected.md) real

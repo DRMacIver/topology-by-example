@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_real_prod_indiscrete
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_real_prod_indiscrete
 ---
 The sets $J \times \{0, 1\}$, where $J = (a, b)$ ranges over nonempty open intervals in
 $\mathbb{R}$, form a base of open sets for $\mathbb{R} \times \{0, 1\}$. The

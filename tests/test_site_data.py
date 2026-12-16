@@ -3,11 +3,9 @@ record has a page, the front page presents the studies and content/home.md, and 
 page agrees with the slice algorithm."""
 
 import html as html_lib
-import hashlib
 import json
 import re
 from pathlib import Path
-from urllib.parse import unquote
 
 import pytest
 
@@ -292,103 +290,18 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
 
 
 @pytest.mark.integration
-def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
-    """Each selected recipe reaches its own proof, with all certificate anchors preserved.
-
-    Read each large output and raw source once, never once per linked witness.
-    """
+def test_sparse_study_explains_the_verification_boundary(built):
     site = built.site
-    sparse = site.c.slices[SPARSE_STUDY].sparse
-    manifest = sparse.manifest
-    prefix, declarations = manifest['module_prefix'], manifest['declarations']
-    shard_files = sorted(k for k in manifest['source_sha256'] if k.startswith('WitnessShard'))
-    expected = {
-        prefix + ('.CandidateTable' if 'CandidateTable.lean' in manifest['source_sha256']
-                  else '.CandidateCoverage'): {declarations['candidates']},
-        prefix + '.AllWitnessRows': {
-            declarations['row'], declarations['realised'], declarations['witness_rows'],
-        } if shard_files else {
-            declarations['row'], declarations['realised'], declarations['witness_rows'],
-            *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in manifest['witnesses']),
-        },
-        prefix + '.StudyClassification': {
-            declarations['classify'], *(manifest['lean'][k] for k in ('correctness', 'coverage', 'bounds')),
-        },
-    }
-    if shard_files:
-        from topology_by_example.sparse_studies import partition_witness_shards
-        for sf in shard_files:
-            expected[prefix + '.' + Path(sf).stem] = set()
-        pattern_to_shard = partition_witness_shards(manifest['witnesses'], len(shard_files))
-        for w in manifest['witnesses']:
-            shard_idx = pattern_to_shard[w['pattern']]
-            expected[f"{prefix}.WitnessShard{shard_idx:02d}"].add(
-                f"{prefix}.Witnesses.realises{w['proof_index']}"
-            )
-    for extra in manifest['source_sha256']:
-        mod_name = prefix + '.' + Path(extra).stem
-        expected.setdefault(mod_name, set())
-    all_certificate_mods = set()
-    for s in site.c.slices.values():
-        if s.sparse is not None:
-            m = s.sparse.manifest
-            p = m['module_prefix']
-            for extra in m['source_sha256']:
-                all_certificate_mods.add(p + '.' + Path(extra).stem)
-    assert {m.name for m in site.lean_modules if m.certificate_mode and not m.compact} == all_certificate_mods
-    sections = {}
-    for name, endpoints in expected.items():
-        mod = site.lean_module[name]
-        assert mod.endpoint_names == endpoints
-        page = (built.out / mod.page).read_text(encoding='utf-8')
-        sections[mod.page] = dict(re.findall(r'<section class="lean-decl" id="([^"]+)"(.*?)</section>', page, re.S))
-        assert set(sections[mod.page]) == endpoints
-        assert page.count('class="lean lean-statement"') == len(endpoints)
-        assert 'class="lean-proof"' not in page
-        ids = set(re.findall(r'\bid="([^"]+)"', page))
-        assert {d.anchor for d in mod.decls} <= ids
-        index = re.search(r'<table class="lean lean-declaration-index">(.*?)</table>', page, re.S).group(1)
-        assert len(re.findall(r'<tr(?: |>)', index)) == len(mod.decls) + 1
-        for decl in mod.endpoints:
-            code = re.search(r'<pre class="lean lean-statement"><code>(.*?)</code></pre>',
-                             sections[mod.page][decl.anchor], re.S).group(1)
-            assert html_lib.unescape(re.sub(r'<[^>]+>', '', code)).strip() == decl.statement.strip()
-        raw = (built.out / mod.raw_page).read_bytes()
-        assert raw == mod.raw_bytes()
-        assert hashlib.sha256(raw).hexdigest() == manifest['source_sha256'][Path(mod.raw_page).name]
-        assert raw == site.lean_dir.joinpath(*name.split('.')).with_suffix('.lean').read_bytes()
-        links = re.findall(r'<a href="([^"]+)" download>', page)
-        assert len(links) == 1
-        assert ((built.out / mod.page).parent / links[0]).resolve() == (built.out / mod.raw_page).resolve()
-
-    study_page = (built.out / site.page_path('slice', SPARSE_STUDY)).read_text(encoding='utf-8')
-    occurrence_items = dict(re.findall(rf'<li id="c-{SPARSE_STUDY}-([01]+)"(.*?)</li>', study_page, re.S))
-    for witness in manifest['witnesses']:
-        key = ('slice-witness', f"{SPARSE_STUDY}/{witness['pattern']}")
-        target, anchor = site.lean_links[key]
-        assert anchor == f"{prefix}.Witnesses.realises{witness['proof_index']}"
-        assert anchor in sections[target]
-        item = occurrence_items[witness['pattern']]
-        assert f'href="{site.lean_href(*key, "../")}"' in item
-    conditional_page = (built.out / 'lean/Generated/SliceCheck.html').read_text(encoding='utf-8')
-    conditional_anchors = set(re.findall(r'<section class="lean-decl" id="([^"]+)"', conditional_page))
-    conditional_items = dict(re.findall(rf'<li id="conditional-{SPARSE_STUDY}-([01]+)"(.*?)</li>', study_page, re.S))
-    for i, recipe in enumerate(sparse.conditional_recipes):
-        key = ('slice-conditional-witness', f'{SPARSE_STUDY}/{i}')
-        target, anchor = site.lean_links[key]
-        assert target == 'lean/Generated/SliceCheck.html'
-        assert anchor == f'TopologyByExample.Generated.SliceCheck.«sparse.{SPARSE_STUDY}».conditionalWitness{i}'
-        assert anchor in conditional_anchors
-        # Check the actual recipe association, not just existence of an arbitrary proof link.
-        matching = [code for code, records in site.studies[SPARSE_STUDY].sparse_conditionals.items()
-                    if any(cd.proof_key == key[1] and cd.witness == parse_expr(recipe.recipe)
-                           and cd.witness_requires == recipe.axioms for cd in records)]
-        assert len(matching) == 1
-        row = matching[0]
-        item = occurrence_items[row] if row in occurrence_items else conditional_items[row]
-        assert f'href="{site.lean_href(*key, "../")}"' in item
-        for axiom in recipe.axioms:
-            assert f'href="../axioms/{axiom}.html"' in item
+    for sid, study in site.c.slices.items():
+        if not study.sparse:
+            continue
+        page = (built.out / site.page_path("slice", sid)).read_text()
+        assert "SAT solver" in page and "outside Lean" in page
+        assert "AllWitnessRows" not in page
+        assert "slice-witness" not in {kind for kind, _ in site.lean_links}
+        for i, recipe in enumerate(study.sparse.conditional_recipes):
+            assert any(cd.witness == parse_expr(recipe.recipe) and cd.witness_requires == recipe.axioms
+                       for group in site.studies[sid].sparse_conditionals.values() for cd in group)
 
 
 @pytest.mark.integration
@@ -682,51 +595,12 @@ def test_front_page_and_navigation(built, content):
 
 
 @pytest.mark.integration
-def test_generated_lean_modules_are_compact(built):
-    """The generated check modules get compact pages: every declaration the site links to, from a
-    content page or from code or a docstring shown on any Lean page, shown as on a full page
-    (statement, proof collapsed, its links), an index of every declaration (each keeping its anchor)
-    and the exact source as a download. Every link to a declaration of a compact page lands on a
-    shown declaration."""
-    import os
-
+def test_lean_pages_link_to_original_terms(built):
     site = built.site
-    compact = {m.page: m for m in site.lean_modules if m.compact}
-    assert {m.name for m in compact.values()} == {
-        m.name for m in site.lean_modules if m.name.startswith(site_build.COMPACT_PREFIX)}
-    check = site.lean_module["TopologyByExample.Generated.ContentCheck.Core"]
-    assert check.compact and check.endpoints
-    html = (built.out / check.page).read_text(encoding="utf-8")
-    assert "Statements referred to on this site" in html and 'id="declaration-index"' in html
-    assert (built.out / check.raw_page).read_bytes() == (site.repo_root / check.path).read_bytes()
-    assert all(f'id="{d.anchor}"' in html for d in check.decls)
-    shown = {}
-    for page in compact:
-        text = (built.out / page).read_text(encoding="utf-8")
-        shown[page] = dict(re.findall(r'<section class="lean-decl" id="([^"]+)"(.*?)</section>', text, re.S))
-    # a shown statement keeps its proof, collapsed as on a full page, with its links
-    slice_check = site.lean_module["TopologyByExample.Generated.SliceCheck"]
-    with_proof = [d for d in slice_check.endpoints if d.proof and not site.show_body_inline(d)]
-    assert with_proof
-    for d in with_proof:
-        sec = shown[slice_check.page][d.anchor]
-        assert '<details class="lean-proof">' in sec and re.search(r'<details class="lean-proof">.*<a href=', sec, re.S)
-    # every link to a declaration of a compact page, from any page, lands on a shown declaration
-    anchors = {page: {d.anchor for d in m.decls} for page, m in compact.items()}
-    missed, followed = [], 0
-    for rel, scan in site.scans.items():
-        parent = os.path.dirname(rel)
-        for link, _line in scan.links:
-            path, sep, frag = link.partition("#")
-            if not sep or ":" in path:
-                continue
-            target = os.path.normpath(os.path.join(parent, path)) if path else rel
-            frag = unquote(frag)
-            if target in compact and frag in anchors[target]:
-                followed += 1
-                if frag not in shown[target]:
-                    missed.append((rel, target, frag))
-    assert followed > 1000 and missed == []
+    assert not any(m.name.startswith("TopologyByExample.Generated.") for m in site.lean_modules)
+    for page, terms in site.terms.items():
+        html = html_lib.unescape((built.out / page).read_text())
+        assert all(term in html and anchor in site.scans[page].ids for anchor, (_, term) in terms.items())
 
 
 @pytest.mark.integration
@@ -774,6 +648,9 @@ def test_cardinal_functions(built):
     assert t.unfloored["sierpinski-space"].values["pseudocharacter"] is None
     assert t.unfloored["finite-discrete"].values["pseudocharacter"] == 1
     assert t.unfloored["finite-presentation-22851dff"].parameters == (93, 93, 6, 42, 45, 42)
+    assert t.unfloored["nonzero-sign-triples"].parameters == (26, 26, 8, 6, 12, 6)
+    assert t.unfloored["antipodal-sign-triples"].parameters == (13, 13, 4, 3, 6, 3)
+    assert t.unfloored["sign-triple-symmetry-quotient"].parameters == (2197, 2197, 64, 27, 648, 27)
     for sid, raw in t.unfloored.items():
         assert set(raw.values) == set(t.functions)
         assert len(raw.comparisons()) == len(t.functions) ** 2

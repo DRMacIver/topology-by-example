@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SolomonVariant.Space
-  module: TopologyByExample.Spaces.SolomonVariant
+  module: TopologyByExample.Spaces.General.Bundle16
 forms:
   subject: the Solomon space with repeated isolated levels
 ---

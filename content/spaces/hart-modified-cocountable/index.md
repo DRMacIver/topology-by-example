@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HartModifiedCocountable
-  module: TopologyByExample.Spaces.HartModifiedProperties
+  module: TopologyByExample.Spaces.General.Bundle16
 references:
   - {source: pi-base, locator: S000183}
   - {source: hart-2023-modified-cocountable, locator: "Answer of 18 August 2023", note: "The continuum-sized representative follows S000183."}

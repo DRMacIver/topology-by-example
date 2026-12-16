@@ -4,7 +4,7 @@ aliases: []
 construction: base
 lean:
   type: TopologyByExample.RudinTree
-  module: TopologyByExample.Spaces.RudinTree
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
 forms:
   subject: Rudin's cyclic monotonically normal space
 ---

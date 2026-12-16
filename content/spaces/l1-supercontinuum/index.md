@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨0⟩"}
 lean:
   type: TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum
-  module: TopologyByExample.Theorems.SizeThreeGapResolutions
+  module: TopologyByExample.Theorems.General.Bundle21
 forms:
   subject: the $\ell^1$ space on $\mathcal{P}(\mathcal{P}(\mathbb{R}))$
 ---

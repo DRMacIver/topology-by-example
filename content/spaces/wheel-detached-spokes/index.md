@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.WheelDetachedSpokes"
-  module: TopologyByExample.Spaces.WheelDetachedSpokes
+  module: TopologyByExample.Spaces.General.Bundle03
 ---
 ## Definition
 

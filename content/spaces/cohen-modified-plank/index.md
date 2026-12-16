@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CohenModifiedPlank
-  module: TopologyByExample.Spaces.CohenModifiedPlank
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
 references:
   - {source: pi-base, locator: S000207}
 forms:

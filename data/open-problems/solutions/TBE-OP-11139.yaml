@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11139
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11139.curated100Frontier11139
+notes: >-
+  A nine-point finite T₀ space: the six-point model of the 2-sphere with three beat points attached
+  so that the poset is rigid (a search certificate). Its fundamental group is trivial (a Tietze
+  certificate); it is not contractible, since retracting onto the sphere model and applying the
+  antipodal map gives a self-map without fixed points, while contractible finite T₀ spaces have the
+  fixed-point property. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution with the face poset of a tetrahedral boundary with
+  chains attached; Claude Opus 5.5 repaired it with the decorated finite sphere above and formalized
+  it. An earlier formalization attempt skipped the problem; this retry succeeded. Separate Claude
+  Opus 5.5 sessions reviewed the Lean.
+points: 10

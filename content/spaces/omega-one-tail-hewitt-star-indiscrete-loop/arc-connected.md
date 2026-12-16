@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop.arcConnectedSpace
+lean: TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop.injectivelyPathConnectedSpace
 ---
 ## Proof
 

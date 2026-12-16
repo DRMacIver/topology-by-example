@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.IntervalAbsorbingTails
-  module: TopologyByExample.Spaces.IntervalWithAbsorbingTails
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle11
 forms:
   subject: 'the interval $[-1, 1]$ with absorbing tails'
 ---

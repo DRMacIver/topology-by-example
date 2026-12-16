@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BernsteinNiemytzkiCorkscrew.Space
-  module: TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
+  module: TopologyByExample.Spaces.Polish.Bundle11
 forms:
   subject: the Bernstein–Niemytzki corkscrew
 ---

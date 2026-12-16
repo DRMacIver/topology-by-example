@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5905
+resolution: consistent
+side: consistent_not
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesCompact13.not_op5905"
+forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+points: 60
+notes: >-
+  Under MA(ℵ₁), every ccc Corson compactum is metrizable (Šapirovskiĭ's theorem), contradicting the failure of first-countability. Half-award for consistent nonexistence.

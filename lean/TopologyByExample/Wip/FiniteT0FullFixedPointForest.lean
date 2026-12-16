@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.FinitePosetDimension
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle04
 public import TopologyByExample.Wip.FiniteT0FullFixedPointGraph
 
 /-!

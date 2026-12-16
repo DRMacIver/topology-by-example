@@ -2,7 +2,7 @@
 name: Open subsets of Peano continua are locally arc connected
 kind: general
 status: lean
-lean: TopologyByExample.Peano.locallyArcConnectedSpace_open
+lean: TopologyByExample.Peano.locallyInjectivelyPathConnectedSpace_open
 references:
 - source: nadler-continuum-theory
   locator: 8.24–8.25, p. 131

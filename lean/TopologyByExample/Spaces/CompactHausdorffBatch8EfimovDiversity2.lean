@@ -10,27 +10,26 @@ public import Mathlib.Data.Nat.Nth
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Separation.Basic
-public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
-public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
-public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
-public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
-public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle10
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle11
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle03
+public import TopologyByExample.Spaces.General.Bundle01
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Spaces.StoneCechRemainder
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.ParovicenkoCH
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.StoneCechClosedCopies
-public import TopologyByExample.Theorems.StoneCechRemainder
-public import TopologyByExample.Theorems.StoneCechRemainderInterface
-public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle02
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 
 /-!
 # Efimov compacta diversity under diamond: stalk duplicates, Parovičenko, and sums
@@ -5125,7 +5124,8 @@ private theorem countablyTightSpace_capSet {h : Diamond} (μ : OrdStage) :
         intro U hUo hpU
         have hopen : IsOpen (Subtype.val ⁻¹' ((OnePoint.some : OrdEfimovL h → Space h) '' U) :
             Set (capSet (h := h) μ)) :=
-          (OnePoint.isOpenEmbedding_coe.isOpenMap U hUo).preimage continuous_subtypeVal
+          (OnePoint.isOpenEmbedding_coe.isOpenMap U hUo).preimage
+            (continuous_subtypeVal : Continuous (Subtype.val : capSet (h := h) μ → Space h))
         obtain ⟨q, ⟨r, hrU, hrq⟩, hqA⟩ := mem_closure_iff.1 hz _ hopen ⟨p, hpU, rfl⟩
         exact ⟨r, hrU, q, hqA, hrq.symm⟩
       obtain ⟨D, hDsub, hDcnt, hpD⟩ :=

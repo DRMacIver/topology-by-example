@@ -9,7 +9,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne
-  module: TopologyByExample.Spaces.HomogeneousCellularity.Properties
+  module: TopologyByExample.Spaces.HomogeneousCellularity.Bundle01
 forms:
   subject: the homogeneous compactum of cellularity $\aleph_1$
 ---

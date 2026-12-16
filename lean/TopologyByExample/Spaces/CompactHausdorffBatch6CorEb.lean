@@ -12,7 +12,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Separation
 

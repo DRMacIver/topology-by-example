@@ -3,7 +3,7 @@ name: Sparse diagonal grid
 construction: base
 lean:
   type: TopologyByExample.Spaces.SparseGapGrid.X
-  module: TopologyByExample.Spaces.SparseGapGrid
+  module: TopologyByExample.Spaces.General.Bundle29
 forms:
   subject: the sparse diagonal grid
 ---

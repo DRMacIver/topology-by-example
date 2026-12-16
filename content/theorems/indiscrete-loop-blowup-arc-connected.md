@@ -6,8 +6,8 @@ clauses:
   - [~arg1.has-closed-point, ~arg1.arc-connected, result.arc-connected]
   - [~arg1.has-closed-point, ~result.arc-connected, arg1.arc-connected]
 status: lean
-lean: TopologyByExample.IndiscreteLoopBlowUp.arcConnectedSpace_iff
-lean_proof: "⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.arcConnectedSpace_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.arcConnectedSpace_iff.mp h⟩"
+lean: TopologyByExample.IndiscreteLoopBlowUp.injectivelyPathConnectedSpace_iff
+lean_proof: "⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.injectivelyPathConnectedSpace_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.injectivelyPathConnectedSpace_iff.mp h⟩"
 ---
 ## Statement
 

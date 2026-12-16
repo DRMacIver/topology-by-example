@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FastSphereRows
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
 public import TopologyByExample.Wip.FiniteT0FastSeparate
 import TopologyByExample.Crosswalk.AssertDecl
 
@@ -76,7 +76,8 @@ private theorem pairedMax (hs : SemiregularSpace Y) {p : A × Y} (hp : Paired p)
   have lt : t < p := lt_of_le_of_ne ⟨above.1, le⟩ ne
   exact (lt_irrefl p) ((ht p).mpr lt)
 
-private structure Layers (F : Frame A) : Prop where
+/-- Two-point levels of a finite sphere, with no beat points at either extreme. -/
+structure Layers (F : Frame A) : Prop where
   above : ∀ a : A, IsMax a → F.a ≤ a
   same : ∀ a : A, F.a < a ↔ F.b < a
   orbit : ∀ a b : A, (IsMin b ↔ IsMin a) → (IsMax b ↔ IsMax a) → b = a ∨ b = F.swap a
@@ -115,7 +116,8 @@ private theorem related_iff [Finite A] [Finite Y] (l : Layers F) (hs : Semiregul
 
 variable [Finite A] [Finite Y]
 
-private theorem second (l : Layers F) (hs : SemiregularSpace Y) (hr : OrderRigid Y)
+/-- An automorphism preserves the rigid semiregular coordinate. -/
+theorem second (l : Layers F) (hs : SemiregularSpace Y) (hr : OrderRigid Y)
     (e : Equiv.Perm (A × Y)) (he : PreservesOrder e) (p : A × Y) : (e p).2 = p.2 := by
   have mono {f : Equiv.Perm (A × Y)} (h : PreservesOrder f) {u v : A × Y}
       (le : u.2 ≤ v.2) : (f u).2 ≤ (f v).2 :=
@@ -135,7 +137,8 @@ private theorem second (l : Layers F) (hs : SemiregularSpace Y) (hr : OrderRigid
     simpa only [e.symm_apply_apply] using mono he.symm h
   exact (eq he p).symm.trans (hr k hk _)
 
-private def marking (l : Layers F) (hs : SemiregularSpace Y) (hr : OrderRigid Y) :
+/-- The level swaps give a marking of the product by a rigid semiregular space. -/
+def marking (l : Layers F) (hs : SemiregularSpace Y) (hr : OrderRigid Y) :
     Marking (A × Y) false [] where
   e := Equiv.prodCongr (⟨F.swap, F.swap, F.twice, F.twice⟩ : Equiv.Perm A) (Equiv.refl _)
   order u v := and_congr (F.order u.1 v.1) Iff.rfl
@@ -166,8 +169,13 @@ private def marking (l : Layers F) (hs : SemiregularSpace Y) (hr : OrderRigid Y)
     have orbit := l.orbit p.1 (f p.1) low (isMax_apply_iff_of_preservesOrder hf _)
     exact orbit.imp (fun h ↦ Prod.ext h (snd p)) (fun h ↦ Prod.ext h (snd p))
 
+/-- The marking swaps only the sphere coordinate. -/
+theorem marking_e (l : Layers F) (hs : SemiregularSpace Y) (hr : OrderRigid Y) (x : A × Y) :
+    (marking l hs hr).e x = (F.swap x.1, x.2) := by rfl
+
 omit [TopologicalSpace Y] [Topology.IsUpperSet Y] [Finite A] [Finite Y] in
-private theorem noBeat (l : Layers F) (p : A × Y) (hp : IsMax p) : ¬ IsDownBeatPoint p := by
+/-- Original product maxima cannot be confused with attached leaves. -/
+theorem noBeat (l : Layers F) (p : A × Y) (hp : IsMax p) : ¬ IsDownBeatPoint p := by
   obtain ⟨ha, _⟩ := Prod.isMax_iff.mp hp
   rintro ⟨z, hz, greatest⟩
   have below (a : A) (h : a < p.1) : (a, p.2) ≤ z :=
@@ -179,14 +187,16 @@ private theorem noBeat (l : Layers F) (p : A × Y) (hp : IsMax p) : ¬ IsDownBea
   exact l.beat _ ha ⟨z.1, lt_of_le_not_ge hz.le.1
     (fun h ↦ hz.not_ge ⟨h, (below _ lt).2⟩), fun a h ↦ (below a h).1⟩
 
-private theorem sphereLayers : Layers sphereFrame := by
+/-- The six-point sphere has three two-point levels. -/
+theorem sphereLayers : Layers sphereFrame := by
   constructor
   all_goals try unfold IsMax
   all_goals try unfold IsMin
   all_goals try unfold IsDownBeatPoint
   all_goals decide +kernel
 
-private theorem circleLayers : Layers circleFrame := by
+/-- The four-point circle has two two-point levels. -/
+theorem circleLayers : Layers circleFrame := by
   constructor
   all_goals try unfold IsMax
   all_goals try unfold IsMin

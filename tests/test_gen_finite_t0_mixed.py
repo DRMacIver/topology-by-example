@@ -17,5 +17,3 @@ def test_forced_squares():
     domains = p.cert.propagate(witness, p.cert.degree_domains(witness), True, p.cert.Stats())
     assert max(map(int.bit_count, domains)) == 4
     assert p.forced_squares(witness)
-
-

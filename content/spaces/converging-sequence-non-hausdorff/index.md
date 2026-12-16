@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)"
-  module: TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
+  module: TopologyByExample.Spaces.General.Bundle13
 ---
 ## Definition
 

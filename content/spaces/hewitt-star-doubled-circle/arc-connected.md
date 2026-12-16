@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.HewittStarDoubledCircle.arcConnectedSpace
+lean: TopologyByExample.HewittStarDoubledCircle.injectivelyPathConnectedSpace
 ---
 Let $x, y \in X$ be distinct. Because the [Bernstein–Niemytzki corkscrew](../bernstein-niemytzki-corkscrew/index.md) is [arc connected](../../properties/arc-connected.md), there exist injective paths $p_{\uparrow} : I \to T$ from $a^-$ to $a^+$ and $p_{\downarrow} : I \to T$ from $a^+$ to $a^-$.
 

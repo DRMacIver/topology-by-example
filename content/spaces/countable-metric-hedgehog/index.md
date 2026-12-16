@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.Spaces.CountableMetricHedgehog.not_compact)"}
 lean:
   type: TopologyByExample.Spaces.CountableMetricHedgehog.Hedgehog
-  module: TopologyByExample.Spaces.CountableMetricHedgehog
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle01
 forms:
   subject: the countable metric hedgehog
 ---

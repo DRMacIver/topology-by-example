@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨(⊥ : TopologyByExample.LeftRay)⟩"}
 lean:
   type: TopologyByExample.LeftRay
-  module: TopologyByExample.Spaces.LeftRay
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
 references:
   - {source: steen-seebach-2e, locator: "Examples 49–50, p. 74", note: 'the left order topology on a linearly ordered set, defined alongside the right order topology; this space is its instance on $\omega_1$'}
 forms:

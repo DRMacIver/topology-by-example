@@ -11,7 +11,7 @@ public import TopologyByExample.Wip.FiniteT0FullHigmanAsphericalBlockCert
 public import TopologyByExample.Wip.FiniteT0FullHigmanAsphericalCircleCert
 public import TopologyByExample.Wip.FiniteT0FullHigmanAsphericalWedgeCert
 public import TopologyByExample.Wip.GroupTheoryBSAffineModel
-public import TopologyByExample.Wip.GroupTheoryHigman
+public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
 
 /-!
 # The pieces of the opposite Higman model

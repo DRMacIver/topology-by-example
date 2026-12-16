@@ -9,23 +9,21 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Covering.AddCircle
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.InductiveDimension.Functions
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Spaces.Brooms
-public import TopologyByExample.Spaces.DispersionDouble
-public import TopologyByExample.Spaces.ErdosDimension
-public import TopologyByExample.Spaces.IndecomposableExamples
-public import TopologyByExample.Spaces.RationalErdosDimension
-public import TopologyByExample.Spaces.SineCurves
-public import TopologyByExample.Spaces.UniversalDendrite
-public import TopologyByExample.Theorems.PathToArc
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart03
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Spaces.General.Bundle06
+public import TopologyByExample.Spaces.Polish.Bundle03
+public import TopologyByExample.Spaces.General.Bundle17
+public import TopologyByExample.Spaces.Polish.Bundle04
+public import TopologyByExample.Spaces.Polish.Bundle02
+public import TopologyByExample.Spaces.General.Bundle30
+public import TopologyByExample.Theorems.Connectedness.Bundle07
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic1
-public import TopologyByExample.Theorems.PolishSpacesClassic2
-public import TopologyByExample.Theorems.PolishSpacesCompactDim
-public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PolishSpacesOrderDim
+public import TopologyByExample.Theorems.Polish.Bundle08
+public import TopologyByExample.Theorems.Polish.Bundle04
+public import TopologyByExample.Theorems.Polish.Bundle05
+public import TopologyByExample.Theorems.Polish.Bundle06
 
 /-!
 # Polish-space atlas v3: operator transfers, dimension engines, and classic space evaluations
@@ -2562,132 +2560,6 @@ theorem dispersionDouble_dimAtMostOne : DimAtMostOneSpace DispersionDouble.Space
       ⟨eL '' S₁, eL '' S₂, hcovL, hzd_img eL S₁ hS1, hzd_img eL S₂ hS2⟩
   exact dimAtMostOne_of_union_two_zeroDimensional D₁ D₂ hDcov
 
-/-- The two-point Erdős dispersion double is nowhere locally compact. -/
-theorem dispersionDouble_nowhereLocallyCompact :
-    NowhereLocallyCompactSpace DispersionDouble.Space := by
-  by_contra hnlc
-  have _ : PunctiformSpace DispersionDouble.Space := biconnected_t2_punctiform
-  have hsub : Subsingleton DispersionDouble.Space :=
-    connected_t2_punctiform_not_nowhereLocallyCompact_subsingleton hnlc
-  exact DispersionDouble.join_ne_apex
-    (DispersionDouble.upper_injective (hsub.elim (DispersionDouble.upper DispersionDouble.join)
-      DispersionDouble.point))
-
-/-- The two-point Erdős dispersion double is not rigid (swapping the upper and lower copies is a
-nontrivial autohomeomorphism). -/
-theorem dispersionDouble_not_rigid : ¬RigidSpace DispersionDouble.Space := by
-  intro ⟨hrig⟩
-  have hflip_mem : ∀ z : DispersionDouble.Space,
-      (z.val.1, -z.val.2) ∈ DispersionDouble.carrier := by
-    intro z
-    rcases z.property with h | h
-    · exact Or.inr (by dsimp; rw [h])
-    · exact Or.inl (by dsimp; rw [h, neg_neg])
-  let flip : DispersionDouble.Space ≃ₜ DispersionDouble.Space :=
-    { toFun := fun z ↦ ⟨(z.val.1, -z.val.2), hflip_mem z⟩
-      invFun := fun z ↦ ⟨(z.val.1, -z.val.2), hflip_mem z⟩
-      left_inv := fun z ↦ Subtype.ext (Prod.ext rfl (neg_neg _))
-      right_inv := fun z ↦ Subtype.ext (Prod.ext rfl (neg_neg _))
-      continuous_toFun :=
-        ((continuous_fst.comp continuous_subtypeVal).prodMk
-          (continuous_snd.comp continuous_subtypeVal).neg).subtype_mk hflip_mem
-      continuous_invFun :=
-        ((continuous_fst.comp continuous_subtypeVal).prodMk
-          (continuous_snd.comp continuous_subtypeVal).neg).subtype_mk hflip_mem }
-  let x₁ : CompleteErdosSpace := ⟨lp.single 2 0 1, fun n ↦ by
-    rw [lp.coeFn_single]
-    by_cases hn : n = 0
-    · subst hn; simp only [Pi.single_eq_same]; exact Or.inr ⟨0, by norm_num⟩
-    · simp only [Pi.single_eq_of_ne hn]; exact Or.inl rfl⟩
-  let s₁ : DispersionDouble.Seed := CompleteErdosInfinity.ofErdos x₁
-  have hs₁_ne_apex : s₁ ≠ DispersionDouble.apex := CompleteErdosInfinity.ofErdos_ne_point x₁
-  have hs₁_ne_join : s₁ ≠ DispersionDouble.join := fun h ↦ by
-    have h0 := congrArg (fun x : CompleteErdosSpace ↦ x.val 0)
-      (CompleteErdosInfinity.ofErdos_injective h)
-    change x₁.val 0 = (0 : ℝ) at h0
-    simp [x₁] at h0
-  have hdisp_ne : DispersionDouble.displacement s₁ ≠ 0 := by
-    rw [ne_eq, DispersionDouble.displacement_eq_zero_iff]
-    rintro (h | h)
-    · exact hs₁_ne_apex h
-    · exact hs₁_ne_join h
-  have hfix : flip (DispersionDouble.upper s₁) = DispersionDouble.upper s₁ := by
-    rw [hrig flip]; rfl
-  have h2 := congrArg (fun z : DispersionDouble.Space ↦ z.val.2) hfix
-  change -DispersionDouble.displacement s₁ = DispersionDouble.displacement s₁ at h2
-  exact hdisp_ne (by linarith)
-
-/-- The two-point Erdős dispersion double does not embed into `ℝ`. -/
-theorem dispersionDouble_not_embeddableInRealLine :
-    ¬EmbeddableInRealLine DispersionDouble.Space := by
-  intro _
-  have _ : PunctiformSpace DispersionDouble.Space := biconnected_t2_punctiform
-  have _ : ZeroDimensionalSpace DispersionDouble.Space :=
-    embeddableInRealLine_punctiform_zeroDimensional
-  have _ : TotallySeparatedSpace DispersionDouble.Space := inferInstance
-  have hsub : Subsingleton DispersionDouble.Space :=
-    subsingleton_of_preconnected_totallyDisconnected
-  exact DispersionDouble.join_ne_apex
-    (DispersionDouble.upper_injective (hsub.elim (DispersionDouble.upper DispersionDouble.join)
-      DispersionDouble.point))
-
-/-- The two-point Erdős dispersion double is not homogeneous: deleting its common apex leaves a
-totally disconnected nontrivial space, while deleting `upper join` leaves a connected space. -/
-theorem dispersionDouble_not_homogeneous : ¬HomogeneousSpace DispersionDouble.Space := by
-  intro ⟨hhom⟩
-  let j := DispersionDouble.upper DispersionDouble.join
-  obtain ⟨h, hh⟩ := hhom DispersionDouble.point j
-  have hj_compl : ({j}ᶜ : Set DispersionDouble.Space) =
-      (DispersionDouble.upper '' ({DispersionDouble.join}ᶜ : Set DispersionDouble.Seed)) ∪
-      (DispersionDouble.lower '' ({DispersionDouble.join}ᶜ : Set DispersionDouble.Seed)) := by
-    ext z
-    simp only [mem_compl_iff, mem_singleton_iff, mem_union, mem_image]
-    constructor
-    · intro hzj
-      rcases DispersionDouble.eq_upper_or_lower z with hz | hz
-      · refine Or.inl ⟨DispersionDouble.projection z, fun hEq ↦ hzj ?_, hz.symm⟩
-        rw [hz, hEq]
-      · refine Or.inr ⟨DispersionDouble.projection z, fun hEq ↦ hzj ?_, hz.symm⟩
-        rw [hz, hEq, DispersionDouble.lower_join]
-    · rintro (⟨x, hx, rfl⟩ | ⟨x, hx, rfl⟩)
-      · exact fun hEq ↦ hx (DispersionDouble.upper_injective hEq)
-      · exact fun hEq ↦ hx (DispersionDouble.lower_injective (hEq.trans
-          DispersionDouble.lower_join.symm))
-  have hseed_conn : IsPreconnected ({DispersionDouble.join}ᶜ : Set DispersionDouble.Seed) :=
-    isPreconnected_compl_ofErdos 0
-  have hj_conn : IsPreconnected ({j}ᶜ : Set DispersionDouble.Space) := by
-    rw [hj_compl]
-    exact (hseed_conn.image DispersionDouble.upper
-      DispersionDouble.continuous_upper.continuousOn).union DispersionDouble.point
-      ⟨DispersionDouble.apex, DispersionDouble.join_ne_apex.symm, rfl⟩
-      ⟨DispersionDouble.apex, DispersionDouble.join_ne_apex.symm, DispersionDouble.lower_apex⟩
-      (hseed_conn.image DispersionDouble.lower DispersionDouble.continuous_lower.continuousOn)
-  have himg : h '' ({DispersionDouble.point}ᶜ : Set DispersionDouble.Space) =
-      ({j}ᶜ : Set DispersionDouble.Space) := by
-    rw [image_compl_eq h.bijective, image_singleton, hh]
-  have hpt_conn : IsPreconnected ({DispersionDouble.point}ᶜ : Set DispersionDouble.Space) := by
-    have hpre : h.symm '' ({j}ᶜ : Set DispersionDouble.Space) =
-        ({DispersionDouble.point}ᶜ : Set DispersionDouble.Space) := by
-      rw [← himg, ← image_comp]; simp
-    rw [← hpre]
-    exact hj_conn.image h.symm h.symm.continuous.continuousOn
-  have hsub := DispersionDouble.isTotallyDisconnected_compl_point _ Subset.rfl hpt_conn
-  let x₁ : CompleteErdosSpace := ⟨lp.single 2 0 1, fun n ↦ by
-    rw [lp.coeFn_single]
-    by_cases hn : n = 0
-    · subst hn; simp only [Pi.single_eq_same]; exact Or.inr ⟨0, by norm_num⟩
-    · simp only [Pi.single_eq_of_ne hn]; exact Or.inl rfl⟩
-  have hne : DispersionDouble.upper (CompleteErdosInfinity.ofErdos 0) ≠
-      DispersionDouble.upper (CompleteErdosInfinity.ofErdos x₁) := by
-    intro hEq
-    have h0 := congrArg (fun x : CompleteErdosSpace ↦ x.val 0)
-      (CompleteErdosInfinity.ofErdos_injective (DispersionDouble.upper_injective hEq))
-    change (0 : ℝ) = x₁.val 0 at h0
-    simp [x₁] at h0
-  exact hne (hsub
-    (fun hEq ↦ CompleteErdosInfinity.ofErdos_ne_point 0 (DispersionDouble.upper_injective hEq))
-    (fun hEq ↦ CompleteErdosInfinity.ofErdos_ne_point x₁ (DispersionDouble.upper_injective hEq)))
-
 /-! ### 5C. The infinite broom -/
 
 /-- The infinite broom does not have the fixed-point property: projecting onto the half-open base
@@ -4958,13 +4830,13 @@ theorem universalDendrite_hasCountableDispersionSet :
     TopologicalSpace.metrizableSpaceMetric UniversalDendriteConstruction.Space
   have _ : LocallyPathConnectedSpace UniversalDendriteConstruction.Space :=
     LocallyConnectedPaths.locallyPathConnectedSpace
-  have _ : ArcConnectedSpace UniversalDendriteConstruction.Space :=
-    UniversalDendriteConstruction.arcConnectedSpace
+  have _ : InjectivelyPathConnectedSpace UniversalDendriteConstruction.Space :=
+    UniversalDendriteConstruction.injectivelyPathConnectedSpace
   refine ⟨UniversalDendriteConstruction.retainedPorts,
     UniversalDendriteConstruction.countable_retainedPorts, ?_⟩
   intro S hSsub hSconn a ha b hb
   by_contra hab
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path a b hab
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path a b hab
   have hpsub : range p ⊆ S :=
     UniversalDendriteConstruction.dendriteSpace.2.2.2.2.arc_subset_of_isPreconnected
       hSconn ha hb p hp

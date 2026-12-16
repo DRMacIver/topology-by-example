@@ -28,7 +28,22 @@ def _target(seed: int = 1, size: int = 60) -> list[int]:
 
 
 def test_properties_match_the_lean_order():
-    text = (gen.ROOT / "lean/TopologyByExample/Slices/FiniteT0/Exclusion.lean").read_text()
+    finite_t0_dir = gen.ROOT / "lean/TopologyByExample/Slices/FiniteT0"
+    direct = finite_t0_dir / "Exclusion.lean"
+    if direct.exists():
+        text = direct.read_text()
+    else:
+        text = ""
+        marker = "-- Source: TopologyByExample.Slices.FiniteT0.Exclusion\n"
+        for path in sorted(finite_t0_dir.glob("BundlePart*.lean")):
+            txt = path.read_text()
+            if marker in txt:
+                for part in re.split(r"(?=^-- Source: )", txt, flags=re.M):
+                    if part.startswith(marker):
+                        text = part
+                        break
+                break
+        assert text, "Could not find Exclusion source in Slices/FiniteT0/"
     slugs = re.findall(r'\| \.\w+ => "([a-z-]+)"', text)
     assert tuple(slugs) == gen.PROPERTIES
 
@@ -62,17 +77,6 @@ def test_cover_and_certificate_cut_out_exactly_the_target():
     assert pieces[-1].kind in ("split", "accept", "reject")
 
 
-def test_render_is_well_formed():
-    target = _target(size=20)
-    candidates = gen.prime_implicates(target, 5, require=None)
-    chosen = gen.lazy_cover(target, candidates, lambda c: len(c) ** 2, log=lambda _: None)
-    tree = gen.certificate(chosen, target)
-    text = gen.render("Test", "Test", chosen, target, tree, "test")
-    assert all(len(line) <= 100 for line in text.splitlines())
-    assert text.count("(") == text.count(")")
-    assert f"Certificate 32 {len(target)} {len(chosen)}" in text
-
-
 def test_rule_groups_and_final_module(tmp_path):
     doc = {"format": "finite-t0-lean-clauses-v1", "groups": [
         {"inputs": [], "rules": [{"reason": "a", "clause": ["~acyclic", "rationally-acyclic"]}]},
@@ -84,6 +88,3 @@ def test_rule_groups_and_final_module(tmp_path):
     plain, conditional = gen.load_rule_groups(path)
     assert plain == [((27, False), (28, True))]
     assert conditional == [((22, False), (23, True), (27, False))]
-    text = gen.render_final(2260)
-    assert all(len(line) <= 100 for line in text.splitlines())
-    assert "realisedRows.ncard ≤ 2260" in text and "FiniteHurewiczAcyclic" not in text

@@ -1,13 +1,11 @@
 """Certify the archived 84-point acyclic order and its edge-path presentation."""
 
-import argparse
 
 import finite_t0_homology_certificates as hom
 import finite_t0_pi1_certificates as pi
 import gen_finite_t0_compact as compact
 import gen_finite_t0_finite_pi as finite
 
-OUTPUT = finite.DIRECTORY / "FiniteT0Acyclic84.lean"
 
 ORDER = (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536,
  131072, 262144, 524288, 1048576, 2097152, 4194304, 8388608, 16777216, 50331649,
@@ -32,52 +30,3 @@ def presentation():
     target = pi.targets()["higmanPres"]
     model = pi.Model("acyclic84", "", "the acyclic order", ORDER, target.lean)
     return pi.certify_order(model, target, ORDER, root=56)
-
-
-def generate():
-    imports = ["FullHigmanPres", "FullHomologyCertValues", "CompactPart1", "FastLiteral"]
-    header = finite.graphs.header(imports, "An acyclic 84-point order with Higman's group",
-                                  """The spanning tree rooted at point 56 gives an edge-path
-presentation that reduces to the four cyclic relations of Higman's group.""")
-    em = pi.gc.Emitter()
-    em.add(header.replace("gen_finite_t0_graphs.py", "gen_finite_t0_acyclic84.py")
-           .replace("/-!", "import TopologyByExample.Crosswalk.AssertDecl\n\n/-!"))
-    em.add("""namespace TopologyByExample.FinitePoset.HomologyCert
-
-open Code
-
-set_option linter.longDeclaration false
-""")
-    cert, _ = hom.lean_fast_certificate("Acyclic84", ORDER, "The archived 84-point order.")
-    em.add(cert)
-    em.add("""end TopologyByExample.FinitePoset.HomologyCert
-
-namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
-
-open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
-""")
-    pi.emit_body(em, presentation(), existing_code="HomologyCert.Acyclic84.code")
-    em.add("""theorem acyclic84_acyclic : AcyclicSpace acyclic84Code.Space :=
-  HomologyCert.Acyclic84.agrees.acyclic.mpr rfl
-
-theorem acyclic84_fixed : OrderFixedPointProperty acyclic84Code.Space := by
-  have : RationallyAcyclicSpace acyclic84Code.Space :=
-    HomologyCert.Acyclic84.agrees.rationallyAcyclic.mpr rfl
-  exact fixedPointProperty_iff.mp (FiniteT0.fixedPointProperty_of_rationallyAcyclicSpace _)
-
-assert_standard_axioms acyclic84_acyclic
-assert_standard_axioms acyclic84_fixed
-assert_standard_axioms acyclic84_pi1Values
-""")
-    em.add(pi.FOOTER)
-    return compact.group_literals(em.render())
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    if parser.parse_args().check:
-        if OUTPUT.read_text() != generate():
-            raise SystemExit(f"Stale file {OUTPUT}")
-    else:
-        OUTPUT.write_text(generate())

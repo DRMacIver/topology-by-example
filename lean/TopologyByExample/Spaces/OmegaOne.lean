@@ -18,12 +18,10 @@ import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.OmegaBounded
-import TopologyByExample.Theorems.OrderTopology
+import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
 import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.PlankNotNormal
+import TopologyByExample.Theorems.Separation.Bundle01
 import TopologyByExample.Theorems.SeparationVariants
-import TopologyByExample.Theorems.WellOrder
 
 /-!
 # The first uncountable ordinal `ω₁`

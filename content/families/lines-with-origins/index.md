@@ -24,7 +24,7 @@ conditions:
 lean:
   binders: "(I : Type u)"
   space: TopologyByExample.LineWithOrigins I
-  module: TopologyByExample.Theorems.LinesWithOrigins
+  module: TopologyByExample.Theorems.General.Bundle02
 references: []
 forms:
   subject: a line with several origins

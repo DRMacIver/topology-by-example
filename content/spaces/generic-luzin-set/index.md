@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: TopologyByExample.GenericLuzinSpace.nontrivial required_pos_ch}
 lean:
   type: TopologyByExample.GenericLuzinSpace
-  module: TopologyByExample.Spaces.GenericLuzinSpace
+  module: TopologyByExample.Spaces.Polish.Bundle10
 references:
   - {source: pi-base, locator: S000148}
   - {source: just-miller-scheepers-szeptycki-1995, locator: "Theorem 2.12, pp. 14–15"}

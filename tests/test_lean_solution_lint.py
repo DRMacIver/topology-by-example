@@ -23,7 +23,7 @@ def project(tmp_path, monkeypatch):
         file.parent.mkdir(parents=True, exist_ok=True)
         file.touch()
     monkeypatch.setattr(lint, "BATCH_SIZE", 3)
-    return ["TopologyByExample.OpenProblems.Solutions." + name
+    return ["TopologyByExample.OpenProblems.Resolved." + name
             for name in ["A", "Nested.B", "Nested.C", "Nested.D", "Z"]]
 
 
@@ -31,17 +31,11 @@ def test_batches_cover_nested_solutions_and_split_incompatible_imports(project, 
     checked = []
 
     def run(args, **kwargs):
-        if args[0] == "lean":
-            imports = Path(args[-1]).read_text().splitlines()
-            conflict = f"import {project[0]}" in imports and len(imports) > 1
-            return subprocess.CompletedProcess(args, int(conflict))
-        assert args[:2] == [lint.DRIVER, "--no-build"] and kwargs["check"]
-        if args[2] in project:
-            checked.append(args[2])
-        else:
-            assert args[2].startswith("TopologyByExample.")
-            source = lint.LIB.joinpath(*args[2].split(".")).with_suffix(".lean")
-            checked.extend(line.removeprefix("import ") for line in source.read_text().splitlines())
+        assert args[:3] == ["lean", "--run", "../tools/lint_modules.lean"]
+        if project[0] in args and len(args) > 4:
+            return subprocess.CompletedProcess(args, 2)
+        checked.extend(args[3:])
+        return subprocess.CompletedProcess(args, 0)
 
     monkeypatch.setattr(lint.subprocess, "run", run)
     lint.main()
@@ -51,10 +45,7 @@ def test_batches_cover_nested_solutions_and_split_incompatible_imports(project, 
 
 def test_linter_failure_is_fatal_and_cleans_up(project, monkeypatch):
     def run(args, **kwargs):
-        if args[0] == "lean":
-            return subprocess.CompletedProcess(args, 0)
-        assert kwargs["check"]
-        raise subprocess.CalledProcessError(1, args)
+        return subprocess.CompletedProcess(args, 1)
 
     monkeypatch.setattr(lint.subprocess, "run", run)
     with pytest.raises(subprocess.CalledProcessError):

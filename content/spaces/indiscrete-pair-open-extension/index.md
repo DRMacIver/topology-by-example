@@ -10,7 +10,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OpenExtension (WithTopology Bool ⊤)"
-  module: TopologyByExample.Operators.OpenExtension
+  module: TopologyByExample.Operators.ConsolidatedPart02
 ---
 ## Definition
 

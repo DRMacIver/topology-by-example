@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.StationaryGraph.SpaceTS
-  module: TopologyByExample.Spaces.StationaryGraphQuotients
+  module: TopologyByExample.Spaces.General.Bundle12
 forms:
   subject: the stationary graph single-fibre quotient
 ---

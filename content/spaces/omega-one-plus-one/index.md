@@ -12,7 +12,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: OnePoint TopologyByExample.OmegaOne
-  module: TopologyByExample.Spaces.OmegaOnePlusOne
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
 forms:
   subject: 'the closed ordinal space $[0, \omega_1]$'
 ---

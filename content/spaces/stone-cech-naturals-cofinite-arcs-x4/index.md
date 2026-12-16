@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BetaNCofiniteArcs
-  module: TopologyByExample.Spaces.StoneCechNaturalsCofiniteArcs
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle01
 forms:
   subject: 'the Stone–Čech compactification of $\mathbb{N}$ with cofinite arcs between all pairs'
 ---

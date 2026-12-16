@@ -1,0 +1,21 @@
+problem_id: TBE-OP-6015
+resolution: disproved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WheelDetachedSpokesCompactOpen.op6015
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/842
+notes: 'No: composition fails at the identity. A homeomorphism of the radii fixing everything outside
+  a compact interval of [1/4, 1], applied radially in a narrow sector of directions around a spoke
+  direction that misses the first spoke and whose boundary contains no spoke direction, is a
+  homeomorphism of the wheel. Take x = u_0/2, the inner end of the first spoke, L the point x together
+  with the points u_n/2 on spokes with directions tending to u_0, and U the set of points of length
+  greater than 7/16. Given a compact K and an open V containing the points within epsilon of x, the
+  segment of points t u_0 with 5/16 <= t < 1/2 misses the wheel and so has a neighbourhood missing K;
+  on a spoke close enough to u_0, a first reparametrisation moves the point of L to radius 1/2 - e
+  inside V, and a second one, supported in that neighbourhood and so fixing K, moves it on to radius
+  13/32, out of U. The proof uses no hypothesis beyond ZFC. Not checked by a human. Not claimed as
+  new.'
+points: 10

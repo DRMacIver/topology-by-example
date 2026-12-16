@@ -4,7 +4,7 @@ aliases: []
 construction: base
 lean:
   type: TopologyByExample.MarkedWordSpace
-  module: TopologyByExample.Spaces.MarkedWordSpace
+  module: TopologyByExample.Spaces.General.Bundle24
 references:
   - {source: pearl-2003-topology-proceedings-problems, locator: "Classic Problem VII, Related Problem (1), part D, p. 82", note: "asks for a submetrizable pseudonormal space that is not countably metacompact"}
 forms:

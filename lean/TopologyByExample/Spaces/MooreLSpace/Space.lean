@@ -6,9 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Topology.Instances.AddCircle.Real
-public import TopologyByExample.Spaces.MooreLSpace.HereditarilyLindelof
-public import TopologyByExample.Spaces.MooreLSpace.Interface
-import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Spaces.MooreLSpace.Bundle01
+import TopologyByExample.Axioms.ConsolidatedPart02
 
 /-!
 # Moore's L-space from a colouring

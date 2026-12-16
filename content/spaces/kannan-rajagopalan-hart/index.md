@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Kannan.Space
-  module: TopologyByExample.Spaces.KannanPropagation
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle02
 references:
   - {source: pi-base, locator: S000172}
   - {source: kannan-rajagopalan-1978-rigid-i, locator: "§2.5, pp. 121–127"}

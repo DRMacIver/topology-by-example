@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.NatTwoTopsAlexSpace
-  module: TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+  module: TopologyByExample.Spaces.DomainTheory.Bundle03
 forms:
   subject: the upper naturals with two incomparable top points
 ---

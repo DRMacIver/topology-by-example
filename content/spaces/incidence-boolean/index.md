@@ -10,7 +10,7 @@ witness_proofs:
 example: 'the direct sum of countably many copies of $C_2$'
 construction: base
 lean:
-  module: TopologyByExample.Spaces.IncidenceExamples
+  module: TopologyByExample.Spaces.General.Bundle04
 forms:
   subject: an incidence space of a Boolean group
 ---

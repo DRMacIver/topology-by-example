@@ -14,7 +14,7 @@ conditions:
     lean_proof: TopologyByExample.CompleteMetricBiconnected.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch
-  module: TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
+  module: TopologyByExample.Spaces.Polish.Bundle12
 forms:
   subject: the complete metric dispersion-free biconnected space
 references:

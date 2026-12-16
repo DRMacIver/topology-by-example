@@ -6,110 +6,72 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.SmythPowerdomain.Basic
-public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.DomainTheory.Bundle01
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.ArcTransfers
-public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.Separation.Bundle01
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.CauchySequenceCompletion
-public import TopologyByExample.Theorems.ClosedSetMetricCollapse
-public import TopologyByExample.Theorems.CocountableTopology
-public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.CoherentOpenUnion
-public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.General.Bundle01
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle02
+public import TopologyByExample.Theorems.General.Bundle10
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.Connectedness.Bundle04
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DenseFilterExpansion
-public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.SetTheoretic.Bundle09
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DiscreteCompactExtension
-public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle04
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheory.Bundle03
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.DoubleJones
-public import TopologyByExample.Theorems.Dowker
-public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
-public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
-public import TopologyByExample.Theorems.Effros
-public import TopologyByExample.Theorems.ExcludedPointTopologies
-public import TopologyByExample.Theorems.FilterAttachment
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.DowkerAlephTwo.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle04
+public import TopologyByExample.Theorems.SetTheoretic.Bundle07
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HewittRealcompactification
-public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
-public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.KappaDowker.Basic
-public import TopologyByExample.Theorems.KappaDowker.Cardinals
-public import TopologyByExample.Theorems.KappaDowker.Normal
-public import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.LinkedFilterRecursion
-public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.KappaDowker.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle06
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Morita.Balogh.Basic
-public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
-public import TopologyByExample.Theorems.Morita.Balogh.Setup
-public import TopologyByExample.Theorems.Morita.BingH
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
-public import TopologyByExample.Theorems.Morita.MichaelType
-public import TopologyByExample.Theorems.OnePointWithTop
-public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.Morita.Bundle02
+public import TopologyByExample.Theorems.Morita.Bundle01
+public import TopologyByExample.Theorems.General.Bundle08
 public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.Polish.Bundle03
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.PrueferPart01
-public import TopologyByExample.Theorems.RayExtensions
-public import TopologyByExample.Theorems.Realcompact
-public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.General.Bundle03
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+public import TopologyByExample.Theorems.RearrangementNumber.Bundle01
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SeqCompactProduct
-public import TopologyByExample.Theorems.SequentialInverseLimit
-public import TopologyByExample.Theorems.SigmaDiscreteBase
+public import TopologyByExample.Theorems.Compactness.Bundle03
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.General.Bundle04
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.StationaryGraphTail
-public import TopologyByExample.Theorems.StationaryGraphTopology
-public import TopologyByExample.Theorems.StationaryOrdinal
-public import TopologyByExample.Theorems.StoneCechConstruction
-public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
-public import TopologyByExample.Theorems.StoneFiniteCode
+public import TopologyByExample.Theorems.General.Bundle09
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
 public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.SuslinCarrier
-public import TopologyByExample.Theorems.TwinPoints
-public import TopologyByExample.Theorems.UltraconnectedMetacompact
-public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.Polish.Bundle08
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
-public import TopologyByExample.Theorems.ZeroSets
 
 /-!
 # Curated-100 size ≤ 3 frontier problems (shard 06)
@@ -330,12 +292,12 @@ def Curated100Frontier9493 : Prop :=
     TopologyByExample.KCSpace X ∧
     ¬(TopologyByExample.KCSquare X)
 
-/-- TBE-OP-9494: Space: locally arc connected, unique sequential limits, not well-filtered. Does
-there exist a topological space that is locally arc connected, has unique sequential limits, and
-is not well-filtered? -/
+/-- TBE-OP-9494: Space: locally injectively path connected, unique sequential limits, not
+well-filtered. Does there exist a topological space that is locally injectively path connected, has
+unique sequential limits, and is not well-filtered? -/
 def Curated100Frontier9494 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.WellFilteredSpace X)
 
@@ -1726,14 +1688,14 @@ def Curated100Frontier9655 : Prop :=
     T1Space X ∧
     ¬(TopologyByExample.SoberSpace X)
 
-/-- TBE-OP-9656: Space: simply connected, unique sequential limits, not arc connected. Does there
-exist a topological space that is simply connected, has unique sequential limits, and is not arc
-connected? -/
+/-- TBE-OP-9656: Space: simply connected, unique sequential limits, not injectively path connected.
+Does there exist a topological space that is simply connected, has unique sequential limits, and is
+not arc connected? -/
 def Curated100Frontier9656 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     SimplyConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
-    ¬(TopologyByExample.ArcConnectedSpace X)
+    ¬(TopologyByExample.InjectivelyPathConnectedSpace X)
 
 /-- TBE-OP-9657: Space: fixed-point property, not aspherical, not hereditarily paracompact. Does
 there exist a topological space that has the fixed-point property, is not aspherical, and is not
@@ -1882,12 +1844,12 @@ def Curated100Frontier9673 : Prop :=
     (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     ¬(Cardinal.mk X ≤ 2 ^ Cardinal.continuum)
 
-/-- TBE-OP-9674: Space: arc connected, has a countable dispersion set, not Fréchet–Urysohn. Does
-there exist a topological space that is arc connected, has a countable dispersion set, and is
-not Fréchet–Urysohn? -/
+/-- TBE-OP-9674: Space: injectively path connected, has a countable dispersion set, not
+Fréchet–Urysohn. Does there exist a topological space that is injectively path connected, has a
+countable dispersion set, and is not Fréchet–Urysohn? -/
 def Curated100Frontier9674 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(FrechetUrysohnSpace X)
 
@@ -2475,11 +2437,12 @@ def Curated100Frontier9743 : Prop :=
     TopologyByExample.StronglyConnectedSpace X ∧
     ¬(SigmaCompactSpace X)
 
-/-- TBE-OP-9744: Space: locally arc connected, semiregular, not coherent. Does there exist a
-topological space that is locally arc connected, is semiregular, and is not coherent? -/
+/-- TBE-OP-9744: Space: locally injectively path connected, semiregular, not coherent. Does there
+exist a topological space that is locally injectively path connected, is semiregular, and is not
+coherent? -/
 def Curated100Frontier9744 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.SemiregularSpace X ∧
     ¬(TopologyByExample.CoherentSpace X)
 
@@ -3230,12 +3193,12 @@ def Curated100Frontier9832 : Prop :=
     SimplyConnectedSpace X ∧
     ¬(¬ IsMeagre (Set.univ : Set X))
 
-/-- TBE-OP-9833: Space: arc connected, extremally disconnected, not weight at most $\mathfrak{c}$.
-Does there exist a topological space that is arc connected, is extremally disconnected, and does
-not have weight at most $\mathfrak{c}$? -/
+/-- TBE-OP-9833: Space: injectively path connected, extremally disconnected, not weight at most
+$\mathfrak{c}$. Does there exist a topological space that is injectively path connected, is
+extremally disconnected, and does not have weight at most $\mathfrak{c}$? -/
 def Curated100Frontier9833 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     ExtremallyDisconnected X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
@@ -3904,14 +3867,14 @@ def Curated100Frontier9911 : Prop :=
     TopologyByExample.RigidSpace X ∧
     ¬(SequentialSpace X)
 
-/-- TBE-OP-9912: Space: contractible, unique sequential limits, not arc connected. Does there exist
-a topological space that is contractible, has unique sequential limits, and is not arc
+/-- TBE-OP-9912: Space: contractible, unique sequential limits, not injectively path connected. Does
+there exist a topological space that is contractible, has unique sequential limits, and is not arc
 connected? -/
 def Curated100Frontier9912 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ContractibleSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
-    ¬(TopologyByExample.ArcConnectedSpace X)
+    ¬(TopologyByExample.InjectivelyPathConnectedSpace X)
 
 /-- TBE-OP-9913: Space: fixed-point property, not aspherical, not completely normal. Does there
 exist a topological space that has the fixed-point property, is not aspherical, and is not
@@ -4172,12 +4135,12 @@ def Curated100Frontier9942 : Prop :=
     TopologyByExample.SigmaLocallyFiniteBase X ∧
     ¬(TopologyByExample.MetacompactSpace X)
 
-/-- TBE-OP-9943: Space: arc connected, has a countable dispersion set, not sequential. Does there
-exist a topological space that is arc connected, has a countable dispersion set, and is not
-sequential? -/
+/-- TBE-OP-9943: Space: injectively path connected, has a countable dispersion set, not sequential.
+Does there exist a topological space that is injectively path connected, has a countable dispersion
+set, and is not sequential? -/
 def Curated100Frontier9943 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(SequentialSpace X)
 
@@ -4234,13 +4197,13 @@ def Curated100Frontier9949 : Prop :=
     TotallyDisconnectedSpace X ∧
     ¬(TopologyByExample.SequentiallyDiscreteSpace X)
 
-/-- TBE-OP-9950: Space: has a countable dispersion set, locally arc connected, not sequential. Does
-there exist a topological space that has a countable dispersion set, is locally arc connected,
-and is not sequential? -/
+/-- TBE-OP-9950: Space: has a countable dispersion set, locally injectively path connected, not
+sequential. Does there exist a topological space that has a countable dispersion set, is locally
+injectively path connected, and is not sequential? -/
 def Curated100Frontier9950 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasCountableDispersionSet X ∧
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     ¬(SequentialSpace X)
 
 /-- TBE-OP-9951: Space: has a countable dispersion set, ultraconnected, not weakly locally compact.
@@ -4340,14 +4303,14 @@ def Curated100Frontier9961 : Prop :=
     TopologyByExample.StronglyConnectedSpace X ∧
     ¬(LindelofSpace X)
 
-/-- TBE-OP-9962: Space: locally path connected, unique sequential limits, not locally arc connected.
-Does there exist a topological space that is locally path connected, has unique sequential
-limits, and is not locally arc connected? -/
+/-- TBE-OP-9962: Space: locally path connected, unique sequential limits, not locally injectively
+path connected. Does there exist a topological space that is locally path connected, has unique
+sequential limits, and is not locally injectively path connected? -/
 def Curated100Frontier9962 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     LocallyPathConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
-    ¬(TopologyByExample.LocallyArcConnectedSpace X)
+    ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X)
 
 /-- TBE-OP-9963: Space: admits a topological group structure, anticompact, not hereditarily
 paracompact. Does there exist a topological space that admits a topological group structure, is
@@ -4384,12 +4347,12 @@ def Curated100Frontier9966 : Prop :=
     TopologyByExample.SemiregularSpace X ∧
     ¬(TopologyByExample.CoherentSpace X)
 
-/-- TBE-OP-9967: Space: arc connected, contains a copy of $\beta\mathbb{N}$, has a countable
-dispersion set. Does there exist a topological space that is arc connected, contains a copy of
-$\beta\mathbb{N}$, and has a countable dispersion set? -/
+/-- TBE-OP-9967: Space: injectively path connected, contains a copy of $\beta\mathbb{N}$, has a
+countable dispersion set. Does there exist a topological space that is injectively path connected,
+contains a copy of $\beta\mathbb{N}$, and has a countable dispersion set? -/
 def Curated100Frontier9967 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.ContainsBetaNat X ∧
     TopologyByExample.HasCountableDispersionSet X
 
@@ -4965,5 +4928,98 @@ def Curated100Frontier10034 : Prop :=
     TopologicalSpace.SeparableSpace X ∧
     TopologyByExample.SubmetrizableSpace X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
+
+/-! ### Follow-ups with arcs as embeddings -/
+
+/-- TBE-OP-11207: Space: arc connected, has a countable dispersion set, not Fréchet–Urysohn (with
+arcs). Does there exist a topological space that is arc connected, has a countable dispersion set,
+and is not Fréchet–Urysohn, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11207 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.HasCountableDispersionSet X ∧
+    ¬(FrechetUrysohnSpace X)
+
+/-- TBE-OP-11208: Space: arc connected, has a countable dispersion set, not sequential (with arcs).
+Does there exist a topological space that is arc connected, has a countable dispersion set, and is
+not sequential, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11208 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.HasCountableDispersionSet X ∧
+    ¬(SequentialSpace X)
+
+/-- TBE-OP-11209: Space: arc connected, contains a copy of $\beta\mathbb{N}$, has a countable
+dispersion set (with arcs). Does there exist a topological space that is arc connected, contains a
+copy of $\beta\mathbb{N}$, and has a countable dispersion set, where arcs are embeddings of [0, 1]?
+-/
+def Curated100Frontier11209 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.ContainsBetaNat X ∧
+    TopologyByExample.HasCountableDispersionSet X
+
+/-- TBE-OP-11214: Space: arc connected, extremally disconnected, not weight at most $\mathfrak{c}$
+(with arcs). Does there exist a topological space that is arc connected, is extremally disconnected,
+and does not have weight at most $\mathfrak{c}$, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11214 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    ExtremallyDisconnected X ∧
+    ¬(TopologyByExample.WeightAtMostContinuum X)
+
+/-- TBE-OP-11221: Space: locally arc connected, semiregular, not coherent (with arcs). Does there
+exist a topological space that is locally arc connected, is semiregular, and is not coherent, where
+arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11221 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.SemiregularSpace X ∧
+    ¬(TopologyByExample.CoherentSpace X)
+
+/-- TBE-OP-11222: Space: has a countable dispersion set, locally arc connected, not sequential (with
+arcs). Does there exist a topological space that has a countable dispersion set, is locally arc
+connected, and is not sequential, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11222 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.HasCountableDispersionSet X ∧
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    ¬(SequentialSpace X)
+
+/-- TBE-OP-11224: Space: simply connected, unique sequential limits, not arc connected (with arcs).
+Does there exist a topological space that is simply connected, has unique sequential limits, and is
+not arc connected, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11224 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    SimplyConnectedSpace X ∧
+    TopologyByExample.UniqueSequentialLimitsSpace X ∧
+    ¬(TopologyByExample.ArcConnectedSpace X)
+
+/-- TBE-OP-11225: Space: contractible, unique sequential limits, not arc connected (with arcs). Does
+there exist a topological space that is contractible, has unique sequential limits, and is not arc
+connected, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11225 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    ContractibleSpace X ∧
+    TopologyByExample.UniqueSequentialLimitsSpace X ∧
+    ¬(TopologyByExample.ArcConnectedSpace X)
+
+/-- TBE-OP-11226: Space: locally path connected, unique sequential limits, not locally arc connected
+(with arcs). Does there exist a topological space that is locally path connected, has unique
+sequential limits, and is not locally arc connected, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11226 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    LocallyPathConnectedSpace X ∧
+    TopologyByExample.UniqueSequentialLimitsSpace X ∧
+    ¬(TopologyByExample.LocallyArcConnectedSpace X)
+
+/-- TBE-OP-11228: Space: locally arc connected, unique sequential limits, not well-filtered (with
+arcs). Does there exist a topological space that is locally arc connected, has unique sequential
+limits, and is not well-filtered, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11228 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.UniqueSequentialLimitsSpace X ∧
+    ¬(TopologyByExample.WellFilteredSpace X)
 
 end TopologyByExample.OpenProblems.FrontierMined

@@ -11,7 +11,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.ConcentricCircles"
-  module: TopologyByExample.Spaces.ConcentricCircles
+  module: TopologyByExample.Spaces.General.Bundle01
 ---
 ## Definition
 

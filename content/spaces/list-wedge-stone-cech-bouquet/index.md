@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ListWedge.Beta
-  module: TopologyByExample.Spaces.ListWedge
+  module: TopologyByExample.Spaces.CWComplexes.Bundle08
 forms:
   subject: the wedge of the list space with the bouquet over βℕ
 ---

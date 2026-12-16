@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ArcConnectedness
-import TopologyByExample.Theorems.ArcPathTools
+import TopologyByExample.Theorems.Connectedness.Bundle01
 import TopologyByExample.Theorems.BiconnectedObstructions
-import TopologyByExample.Theorems.CompletelyMetrizableUnion
-import TopologyByExample.Theorems.CountablyMetacompactProducts
+import TopologyByExample.Theorems.Separation.Bundle01
+import TopologyByExample.Theorems.Compactness.Bundle01
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.GridProperties
@@ -17,7 +17,7 @@ import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationVariants
-import TopologyByExample.Theorems.UniformConeMetacompact
+import TopologyByExample.Theorems.Compactness.Bundle03
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 
@@ -1046,8 +1046,9 @@ theorem pathPreconnectedSpace_iff :
     exact ⟨fun a b ↦ (hj a).symm.trans (hj b)⟩
 
 /-- Arc connectedness of a closed-point wedge passes to its left summand. -/
-theorem arcConnectedSpace_left (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : IsClosed ({y₀} : Set Y))
-    [h : ArcConnectedSpace (WedgeAt X Y x₀ y₀)] : ArcConnectedSpace X := by
+theorem injectivelyPathConnectedSpace_left (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : IsClosed
+    ({y₀} : Set Y))
+    [h : InjectivelyPathConnectedSpace (WedgeAt X Y x₀ y₀)] : InjectivelyPathConnectedSpace X := by
   refine ⟨fun a b hab ↦ ?_⟩
   obtain ⟨p, hp⟩ := h.exists_injective_path (inl (x₀ := x₀) (y₀ := y₀) a) (inl b)
     (fun e ↦ hab (inl_injective e))
@@ -1154,14 +1155,16 @@ theorem arcConnectedSpace_left (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : IsCl
   rw [← hxs, ← hxt, retractLeft_inl, retractLeft_inl] at hst
   exact hp (hxs.symm.trans ((congrArg inl hst).trans hxt))
 
-theorem arcConnectedSpace_iff (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : IsClosed ({y₀} : Set Y)) :
-    ArcConnectedSpace (WedgeAt X Y x₀ y₀) ↔ ArcConnectedSpace X ∧ ArcConnectedSpace Y := by
+theorem injectivelyPathConnectedSpace_iff (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : IsClosed
+    ({y₀} : Set Y)) :
+    InjectivelyPathConnectedSpace (WedgeAt X Y x₀ y₀) ↔ InjectivelyPathConnectedSpace X ∧
+        InjectivelyPathConnectedSpace Y := by
   constructor
   · intro h
-    have hX : ArcConnectedSpace X := arcConnectedSpace_left hx₀ hy₀
-    have hswap : ArcConnectedSpace (WedgeAt Y X y₀ x₀) :=
-      (Homeomorph.arcConnectedSpace_iff swapHomeomorph).mp h
-    have hY : ArcConnectedSpace Y := arcConnectedSpace_left hy₀ hx₀
+    have hX : InjectivelyPathConnectedSpace X := injectivelyPathConnectedSpace_left hx₀ hy₀
+    have hswap : InjectivelyPathConnectedSpace (WedgeAt Y X y₀ x₀) :=
+      (Homeomorph.injectivelyPathConnectedSpace_iff swapHomeomorph).mp h
+    have hY : InjectivelyPathConnectedSpace Y := injectivelyPathConnectedSpace_left hy₀ hx₀
     exact ⟨hX, hY⟩
   · rintro ⟨hX, hY⟩
     refine ⟨fun a b hab ↦ ?_⟩
@@ -1632,9 +1635,10 @@ private def openSubspaceWedgeHomeomorph {U : Set X} {V : Set Y}
           rw [hright_eq] at hmemS
           exact Or.inr ⟨y.val, hmem.mp hmemS, inr_of_ne y.property⟩
 
-theorem locallyArcConnectedSpace_left
+theorem locallyInjectivelyPathConnectedSpace_left
     (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : IsClosed ({y₀} : Set Y))
-    [hLAC : LocallyArcConnectedSpace (WedgeAt X Y x₀ y₀)] : LocallyArcConnectedSpace X := by
+    [hLAC : LocallyInjectivelyPathConnectedSpace
+        (WedgeAt X Y x₀ y₀)] : LocallyInjectivelyPathConnectedSpace X := by
   refine ⟨fun x U hU hxU ↦ ?_⟩
   by_cases hx : x = x₀
   · subst x
@@ -1673,17 +1677,18 @@ theorem locallyArcConnectedSpace_left
               (v.property (inl_eq_inr_iff.mp (heq.trans (inr_of_ne v.property).symm)).2)
           · have hwv : w = v.val := inr_injective (heq.trans (inr_of_ne v.property).symm)
             simpa [V', hwv, inr_of_ne v.property] using hw
-    have hVarc' : ArcConnectedSpace ↥(inl (x₀ := x₀) (y₀ := y₀) '' U' ∪ inr '' V') := by
+    have hVarc' : InjectivelyPathConnectedSpace ↥(inl (x₀ := x₀) (y₀ := y₀) '' U' ∪ inr '' V') := by
       rw [← hVeq]; exact hVarc
-    have hWarc : ArcConnectedSpace (WedgeAt U' V' ⟨x₀, hx₀U'⟩ ⟨y₀, hy₀V'⟩) :=
-      (Homeomorph.arcConnectedSpace_iff (openSubspaceWedgeHomeomorph hx₀U' hy₀V')).mpr hVarc'
+    have hWarc : InjectivelyPathConnectedSpace (WedgeAt U' V' ⟨x₀, hx₀U'⟩ ⟨y₀, hy₀V'⟩) :=
+      (Homeomorph.injectivelyPathConnectedSpace_iff
+          (openSubspaceWedgeHomeomorph hx₀U' hy₀V')).mpr hVarc'
     have hx₀_sub : IsClosed ({(⟨x₀, hx₀U'⟩ : U')} : Set U') := by
       have : ({(⟨x₀, hx₀U'⟩ : U')} : Set U') = Subtype.val ⁻¹' {x₀} := by ext ⟨u, _⟩; simp
       rw [this]; exact hx₀.preimage continuous_subtypeVal
     have hy₀_sub : IsClosed ({(⟨y₀, hy₀V'⟩ : V')} : Set V') := by
       have : ({(⟨y₀, hy₀V'⟩ : V')} : Set V') = Subtype.val ⁻¹' {y₀} := by ext ⟨v, _⟩; simp
       rw [this]; exact hy₀.preimage continuous_subtypeVal
-    exact ⟨U', hU'o, hx₀U', hU'U, arcConnectedSpace_left hx₀_sub hy₀_sub⟩
+    exact ⟨U', hU'o, hx₀U', hU'U, injectivelyPathConnectedSpace_left hx₀_sub hy₀_sub⟩
   · let W : Set (WedgeAt X Y x₀ y₀) := inl '' (U \ {x₀})
     have hWo : IsOpen W := isOpen_image_inl_of_notMem (hU.sdiff hx₀) (by simp)
     obtain ⟨V, hVo, hxV, hVW, hVarc⟩ := hLAC.exists_open (inl x) W hWo ⟨x, ⟨hxU, hx⟩, rfl⟩
@@ -1714,16 +1719,18 @@ theorem locallyArcConnectedSpace_left
       rw [← hus, ← hut, retractLeft_inl, retractLeft_inl] at h1
       exact hp (Subtype.ext (hus.symm.trans ((congrArg inl h1).trans hut)))
 
-theorem locallyArcConnectedSpace_iff
+theorem locallyInjectivelyPathConnectedSpace_iff
     (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : IsClosed ({y₀} : Set Y)) :
-    LocallyArcConnectedSpace (WedgeAt X Y x₀ y₀) ↔
-      LocallyArcConnectedSpace X ∧ LocallyArcConnectedSpace Y := by
+    LocallyInjectivelyPathConnectedSpace (WedgeAt X Y x₀ y₀) ↔
+      LocallyInjectivelyPathConnectedSpace X ∧ LocallyInjectivelyPathConnectedSpace Y := by
   constructor
   · intro h
-    have hX : LocallyArcConnectedSpace X := locallyArcConnectedSpace_left hx₀ hy₀
-    have hswap : LocallyArcConnectedSpace (WedgeAt Y X y₀ x₀) :=
-      (Homeomorph.locallyArcConnectedSpace_iff swapHomeomorph).mp h
-    have hY : LocallyArcConnectedSpace Y := locallyArcConnectedSpace_left hy₀ hx₀
+    have hX : LocallyInjectivelyPathConnectedSpace X
+        := locallyInjectivelyPathConnectedSpace_left hx₀ hy₀
+    have hswap : LocallyInjectivelyPathConnectedSpace (WedgeAt Y X y₀ x₀) :=
+      (Homeomorph.locallyInjectivelyPathConnectedSpace_iff swapHomeomorph).mp h
+    have hY : LocallyInjectivelyPathConnectedSpace Y
+        := locallyInjectivelyPathConnectedSpace_left hy₀ hx₀
     exact ⟨hX, hY⟩
   · rintro ⟨hX, hY⟩
     refine ⟨fun z W hW hz ↦ ?_⟩
@@ -1739,12 +1746,13 @@ theorem locallyArcConnectedSpace_iff
       have hy₀_sub : IsClosed ({(⟨y₀, hy₀V⟩ : V)} : Set V) := by
         have : ({(⟨y₀, hy₀V⟩ : V)} : Set V) = Subtype.val ⁻¹' {y₀} := by ext ⟨v, _⟩; simp
         rw [this]; exact hy₀.preimage continuous_subtypeVal
-      have hWarc : ArcConnectedSpace (WedgeAt U V ⟨x₀, hx₀U⟩ ⟨y₀, hy₀V⟩) :=
-        (arcConnectedSpace_iff hx₀_sub hy₀_sub).mpr ⟨hUarc, hVarc⟩
+      have hWarc : InjectivelyPathConnectedSpace (WedgeAt U V ⟨x₀, hx₀U⟩ ⟨y₀, hy₀V⟩) :=
+        (injectivelyPathConnectedSpace_iff hx₀_sub hy₀_sub).mpr ⟨hUarc, hVarc⟩
       refine ⟨inl '' U ∪ inr '' V, isOpen_union_image hUo hVo hx₀U hy₀V,
         Or.inl ⟨x₀, hx₀U, inl_base⟩,
         union_subset (image_subset_iff.mpr hUW) (image_subset_iff.mpr hVW),
-        (Homeomorph.arcConnectedSpace_iff (openSubspaceWedgeHomeomorph hx₀U hy₀V)).mp hWarc⟩
+        (Homeomorph.injectivelyPathConnectedSpace_iff
+            (openSubspaceWedgeHomeomorph hx₀U hy₀V)).mp hWarc⟩
     | left x =>
       have hO : IsOpen (inl ⁻¹' W \ {x₀}) := hW.1.sdiff hx₀
       have hxO : x.val ∈ inl ⁻¹' W \ {x₀} := ⟨by simpa [inl_of_ne x.property] using hz, x.property⟩

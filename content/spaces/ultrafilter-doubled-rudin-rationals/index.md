@@ -11,7 +11,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals
-  module: TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
+  module: TopologyByExample.Spaces.Polish.Bundle14
 forms:
   subject: the ultrafilter-attached doubled product of Rudin’s Dowker space and the rationals
 references:

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import importlib.util
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -73,8 +72,8 @@ def run(src: Path, **kw):
     return ct.consolidate(src, "Lib", **kw)
 
 
-def imports_of(txt: str) -> list[str]:
-    return re.findall(r"^import (\S+)$", txt, re.M)
+def module(res, name):
+    return next(m for m in res.map["new_modules"] if m["name"] == name)
 
 
 def test_grouping_layers_and_acyclicity(tmp_path):
@@ -91,8 +90,8 @@ def test_grouping_layers_and_acyclicity(tmp_path):
     graph = {n: [i for i in m["imports"] if i.startswith("Lib")] for n, m in mods.items()}
     ct.check_acyclic([ct.NewModule(n, [], imports=i) for n, i in graph.items()])
     assert graph["Lib.A.Part2"] == ["Lib.G.Part2"]
-    assert imports_of(res.files["Lib.lean"]) == ["Lib.G", "Lib.A"]
-    assert imports_of(res.files["Lib/A.lean"]) == ["Lib.A.Part1", "Lib.A.Part2"]
+    assert res.map["root_imports"] == ["Lib.G", "Lib.A"]
+    assert res.map["new_umbrellas"]["Lib.A"] == ["Lib.A.Part1", "Lib.A.Part2"]
 
 
 def test_directory_groups_merge_without_cycle(tmp_path):
@@ -100,9 +99,9 @@ def test_directory_groups_merge_without_cycle(tmp_path):
     assert res.map["modules"] == {
         "Lib.A.X": "Lib.A", "Lib.A.Y": "Lib.A", "Lib.G.Basic": "Lib.G", "Lib.G.Two": "Lib.G",
     }
-    a = res.files["Lib/A.lean"]
-    assert imports_of(a) == ["Mathlib", "Lib.G"]  # union, rewritten, deduplicated, no self-import
-    assert a.index("section X") < a.index("section Y")
+    a = module(res, "Lib.A")
+    assert a["imports"] == ["Mathlib", "Lib.G"]
+    assert a["items"] == ["Lib.A.X", "Lib.A.Y"]
     assert res.map["new_umbrellas"] == {}
 
 
@@ -111,37 +110,21 @@ def test_max_lines_splits_in_order(tmp_path):
     assert res.map["modules"]["Lib.A.X"] == "Lib.A.Part1"
     assert res.map["modules"]["Lib.A.Y"] == "Lib.A.Part2"
     assert res.map["new_umbrellas"]["Lib.A"] == ["Lib.A.Part1", "Lib.A.Part2"]
-    assert imports_of(res.files["Lib/A/Part2.lean"]) == ["Mathlib", "Lib.G.Part2"]  # Y does not import X
+    assert module(res, "Lib.A.Part2")["imports"] == ["Mathlib", "Lib.G.Part2"]  # Y does not import X
 
 
-def test_sections_headers_and_docstrings(tmp_path):
-    res = run(make_lib(tmp_path))
-    y = res.files["Lib/A/Part2.lean"]
-    assert y.count("Copyright (c) 2026") == 1
-    assert y.startswith(HEADER)
-    assert "This file was written by" not in y
-    assert "The items collected here were written by Claude (Anthropic's AI model)" in y
-    assert "a generator written by Claude" in y
-    assert "* `Lib.A.Y`: Lib 1.2: Y" in y
-    assert "## Lib 1.2: Y" in y  # the item's heading, demoted, as a section docstring
-    # the unclosed `noncomputable section` is closed before the item's section ends
-    assert re.search(r"end Lib\n\nend\n\nend Y\n", y)
-    assert y.index("section Y") < y.index("noncomputable section")
+def test_plan_contains_no_source(tmp_path):
+    result = run(make_lib(tmp_path))
+    assert not hasattr(result, "files")
+    assert "theorem " not in json.dumps(result.map)
 
 
 def test_private_clash_renamed_precisely(tmp_path):
     res = run(make_flat_lib(tmp_path))
-    y = x = res.files["Lib/A.lean"]
     renames = {(r["item"], r["old"]): r["new"] for r in res.map["private_renames"]}
     assert renames[("Lib.A.Y", "Lib.helper")] == "helper_Y"
     assert renames[("Lib.A.X", "Lib.helper")] == "helper_X"
-    assert "private theorem helper_Y : two = 2" in y
-    assert "helper_Y.symm.symm" in y
-    assert "@helper_Y" in y
-    assert "Lib.helper_Y" in y
-    assert "Other.helper" in y  # a different name, not renamed
-    assert "-- helper in a comment stays" in y
-    assert "theorem x_thm : helper_X = 1" in x
+    assert all(r["occurrences"] >= 2 for r in res.map["private_renames"])
 
 
 def test_no_rename_without_clash(tmp_path):
@@ -150,7 +133,6 @@ def test_no_rename_without_clash(tmp_path):
     res = run(src)
     assert res.map["modules"]["Lib.A.X"] == res.map["modules"]["Lib.A.Y"] == "Lib.A"
     assert res.map["private_renames"] == []
-    assert "private def helper : Nat := base" in res.files["Lib/A.lean"]
 
 
 def test_private_in_different_modules_not_renamed(tmp_path):
@@ -161,7 +143,7 @@ def test_private_in_different_modules_not_renamed(tmp_path):
 def test_standalone_exception(tmp_path):
     res = run(make_lib(tmp_path), standalone={"Lib.A.Y"})
     assert res.map["modules"]["Lib.A.Y"] == "Lib.A.Y"
-    assert "Lib.A.Y" in imports_of(res.files["Lib.lean"])
+    assert "Lib.A.Y" in res.map["root_imports"]
 
 
 def test_refuses_sorry(tmp_path):
@@ -173,17 +155,13 @@ def test_refuses_sorry(tmp_path):
         run(src)
 
 
-def test_cli_refuses_nonempty_out_and_writes_map(tmp_path):
+def test_cli_reports_map_and_leaves_library_unchanged(tmp_path):
     src = make_lib(tmp_path / "src")
-    out = tmp_path / "out"
-    out.mkdir()
-    (out / "keep.txt").write_text("x")
-    assert ct.main(["--lib", "Lib", "--src", str(src), "--out", str(out)]) == 1
-    assert ct.main(["--lib", "Lib", "--src", str(src), "--out", str(out), "--force"]) == 0
-    assert (out / "keep.txt").exists()
-    mp = json.loads((out / "Lib.consolidation.json").read_text())
-    assert set(mp["modules"]) == {"Lib.A.X", "Lib.A.Y", "Lib.G.Basic", "Lib.G.Two"}
-    assert (out / "Lib/A/Part2.lean").exists()
+    files = {p: p.read_bytes() for p in tmp_path.rglob("*.lean")}
+    output = tmp_path / "modules.json"
+    assert ct.main(["--lib", "Lib", "--src", str(src), "--map", str(output)]) == 0
+    assert set(json.loads(output.read_text())["modules"]) == {"Lib.A.X", "Lib.A.Y", "Lib.G.Basic", "Lib.G.Two"}
+    assert files == {p: p.read_bytes() for p in tmp_path.rglob("*.lean")}
 
 
 def test_lexer_identifiers():
@@ -208,13 +186,11 @@ def test_module_system_files_and_top_level_items(tmp_path):
         "Lib/Bridge.lean": item(["Lib.M.Q", "Lib.A"], "Bridge", "namespace Lib\n\ndef r : Nat := q\n\nend Lib"),
     }
     res = run(make_lib(tmp_path, extra))
-    m = res.files["Lib/M.lean"]
-    assert m.split("-/\n", 1)[1].startswith("module\n\npublic import Mathlib\n")
-    assert "@[expose] public section" in m
-    assert re.search(r"end Lib\n\nend\n\nend Q\n", m)  # the open public section is closed
+    m = module(res, "Lib.M")
+    assert m["is_module"] and "Mathlib" in m["imports"]
     assert res.map["modules"]["Lib.Bridge"] == "Lib.Bridge"  # a top-level item keeps its module
-    assert "import Lib.M" in res.files["Lib/Bridge.lean"]
-    assert "Lib.Bridge" in imports_of(res.files["Lib.lean"])
+    assert "Lib.M" in module(res, "Lib.Bridge")["imports"]
+    assert "Lib.Bridge" in res.map["root_imports"]
 
 
 def test_depth_split_puts_early_items_first(tmp_path):
@@ -237,19 +213,6 @@ def test_depth_split_puts_early_items_first(tmp_path):
     assert depth["Lib.A.X"] == "Lib.A.Part2"  # waits for G.Big
 
 
-def test_docstring_after_open_is_lifted_and_standalone_kept_verbatim(tmp_path):
-    src = make_flat_lib(tmp_path)
-    y = (HEADER + "import Lib.G.Two\n\nopen Set\n\n/-!\n# Lib 1.2: Y\n\nProse.\n\n" + WHO + "\n-/\n\n"
-         "namespace Lib\n\nend Lib\n")
-    (src / "Lib/A/Y.lean").write_text(y)
-    a = run(src).files["Lib/A.lean"]
-    assert "This file was written by" not in a
-    assert "## Lib 1.2: Y" in a
-    assert a.index("## Lib 1.2: Y") < a.rindex("open Set")
-    res = run(src, standalone={"Lib.A.Y"})
-    assert res.files["Lib/A/Y.lean"] == y.replace("import Lib.G.Two", "import Lib.G")  # only imports change
-
-
 def write(root: Path, files: dict[str, str]) -> Path:
     for rel, txt in files.items():
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -268,32 +231,20 @@ def two_items(tmp_path, x_body: str, y_body: str, y_imports=("Lib.G.Basic",)) ->
     })
 
 
-def test_items_provenance_option(tmp_path):
-    res = run(make_flat_lib(tmp_path), provenance="The items come from the raw import.")
-    a = res.files["Lib/A.lean"]
-    assert "The items come from the raw import. This file was assembled by" in a
-    assert "The items collected here were written by" not in a
-
-
 def test_preserved_umbrella_and_root_order(tmp_path):
     src = make_flat_lib(tmp_path)
     (src / "Lib.lean").write_text("import Lib.G\nimport Lib.A\n")
     umb = HEADER + "import Lib.G.Basic\nimport Lib.G.Two\n"
     (src / "Lib/G.lean").write_text(umb)
     res = run(src, no_merge={"Lib.G"})
-    assert res.files["Lib/G.lean"] == umb  # an umbrella over unchanged files is kept byte for byte
-    assert res.files["Lib/G/Basic.lean"] == (src / "Lib/G/Basic.lean").read_text()
-    assert imports_of(res.files["Lib.lean"]) == ["Lib.G", "Lib.A"]
+    assert module(res, "Lib.G.Basic")["items"] == ["Lib.G.Basic"]
+    assert res.map["root_imports"] == ["Lib.G", "Lib.A"]
     assert res.map["umbrellas"]["Lib.G"] == ["Lib.G"]
 
 
 def test_duplicate_theorem_with_same_statement_is_omitted(tmp_path):
     thm = "/-- doc -/\ntheorem dup : base = 1 := rfl"
     res = run(two_items(tmp_path, thm, thm + "\n\ntheorem useY : base = 1 := dup"))
-    a = res.files["Lib/A.lean"]
-    assert a.count("theorem dup :") == 1
-    assert "`Lib.dup` is also declared, with the same statement, in `Lib.A.X`" in a
-    assert "theorem useY : base = 1 := dup" in a
     [d] = res.map["dropped_duplicate_theorems"]
     assert (d["item"], d["kept_in"], d["action"]) == ("Lib.A.Y", "Lib.A.X", "omitted")
 
@@ -302,12 +253,9 @@ def test_duplicate_theorem_with_other_statement_keeps_last_public(tmp_path):
     x = "/-- first doc -/\ntheorem dup {n : Nat} : n = n := rfl\n\ntheorem useX : base = base := dup"
     y = "/-- second doc -/\ntheorem dup (n : Nat) : n = n := rfl"
     res = run(two_items(tmp_path, x, y))
-    a = res.files["Lib/A.lean"]
-    # the earlier copy becomes private to its item; the last copy stays public with the first doc comment
-    assert "private theorem dup_X {n : Nat} : n = n := rfl" in a
-    assert "theorem useX : base = base := dup_X" in a
-    assert "/-- first doc -/\ntheorem dup (n : Nat) : n = n := rfl" in a
-    assert "second doc" not in a
+    [d] = res.map["dropped_duplicate_theorems"]
+    assert (d["item"], d["kept_in"], d["action"]) == ("Lib.A.X", "Lib.A.Y", "made private as dup_X")
+    assert d["occurrences"] == 2
 
 
 def test_capture_qualified_from_ilean(tmp_path):
@@ -321,14 +269,13 @@ def test_capture_qualified_from_ilean(tmp_path):
     (ilean / "Lib/A/Y.ilean").write_text(json.dumps({"version": 6, "module": "Lib.A.Y", "references": [
         [0, "Other", "foo"], {"definition": None, "usages": [[line, col, line, col + 3, "Lib.bar"]]}]}))
     res = run(src, ilean_dir=ilean)
-    assert "theorem bar : True := _root_.foo" in res.files["Lib/A.lean"]
     assert res.map["qualified_captures"][0]["was"] == "foo"
-    assert "theorem bar : True := foo" in run(src).files["Lib/A.lean"]  # without .ilean: unchanged
+    assert not run(src).map["qualified_captures"]
 
 
 def test_private_instance_of_unimported_item_made_local(tmp_path):
     res = run(two_items(tmp_path, "private instance instX : Inhabited Nat := ⟨2⟩", "def y : Nat := 0"))
-    assert "private local instance instX : Inhabited Nat" in res.files["Lib/A.lean"]
+    assert res.map["private_instances_made_local"] == [{"item": "Lib.A.X", "instance": "Lib.instX"}]
     res = run(two_items(tmp_path / "b", "private instance instX : Inhabited Nat := ⟨2⟩", "def y : Nat := 0",
                         y_imports=("Lib.A.X",)))
-    assert "private instance instX" in res.files["Lib/A.lean"]  # Y imported X: left as it was
+    assert not res.map["private_instances_made_local"]

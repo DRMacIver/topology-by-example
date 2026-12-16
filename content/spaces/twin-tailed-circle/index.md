@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.TwinTailedCircle
-  module: TopologyByExample.Spaces.CWTwinCircle
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the twin-tailed circle
 ---

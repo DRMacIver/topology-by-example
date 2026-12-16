@@ -6,10 +6,10 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
-public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
-public import TopologyByExample.Spaces.CompactSuslinInterval
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.UniformConeCovering
+public import TopologyByExample.Theorems.Compactness.Bundle08
 
 /-!
 # Twelve perfectly normal frontier problems under diamond

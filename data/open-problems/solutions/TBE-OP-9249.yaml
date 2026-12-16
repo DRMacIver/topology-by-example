@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9249
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TwoCardinalRealcompact.op9249
+points: 10
+notes: >-
+  The two-cardinal P-space already used for TBE-OP-9241 is hereditarily
+  paracompact and Hausdorff. Its cardinality is below every measurable cardinal.
+  The two-cardinal example is a realcompact nonradial P-space.

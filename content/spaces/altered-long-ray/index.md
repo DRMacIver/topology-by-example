@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.AlteredLongRay
-  module: TopologyByExample.Spaces.AlteredLongRay
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
 forms:
   subject: the altered long ray
 ---

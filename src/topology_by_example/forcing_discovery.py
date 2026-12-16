@@ -700,13 +700,13 @@ _TBE_ID_RE = re.compile(r"TBE-OP-(\d{4})")
 
 
 def scan_axiom_bridges(repo_root: Path = REPO_ROOT) -> dict[str, BridgeInfo]:
-    """Scan ``lean/TopologyByExample/Axioms/Independence/*.lean`` for live bridges."""
-    indep_dir = repo_root / "lean" / "TopologyByExample" / "Axioms" / "Independence"
+    """Scan ``lean/TopologyByExample/Axioms/**/*.lean`` for live bridges."""
+    axioms_dir = repo_root / "lean" / "TopologyByExample" / "Axioms"
     sentence_to_axiom = {a.forcing_sentence: a.id for a in FORCING_AXIOMS}
     found: dict[str, BridgeInfo] = {}
 
-    if indep_dir.is_dir():
-        for lean_file in sorted(indep_dir.glob("*.lean")):
+    if axioms_dir.is_dir():
+        for lean_file in sorted(axioms_dir.rglob("*.lean")):
             text = lean_file.read_text(encoding="utf-8")
             rel = str(lean_file.relative_to(repo_root))
             # Match def <name> : IndependentOfZFC / ConsistentWithZFC / ConsistentRelativeToSupercompact

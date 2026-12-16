@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Wild.WRP3
-  module: TopologyByExample.Spaces.CWWildProfiles
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the real projective three-space with an oscillating mapping cylinder
 ---

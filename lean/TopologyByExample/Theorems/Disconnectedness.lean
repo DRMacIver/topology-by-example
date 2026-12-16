@@ -9,7 +9,7 @@ public import Mathlib.Topology.Sequences
 import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.SierpinskiContinuum
+import TopologyByExample.Theorems.Connectedness.Bundle03
 
 /-!
 # Discrete, scattered, extremally disconnected and totally path disconnected spaces

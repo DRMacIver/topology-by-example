@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.RealDirectSum.nonempty}
 lean:
   type: "TopologyByExample.RealDirectSum"
-  module: TopologyByExample.Spaces.RealDirectSum
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle12
 forms:
   subject: the countable direct sum of real lines
 ---

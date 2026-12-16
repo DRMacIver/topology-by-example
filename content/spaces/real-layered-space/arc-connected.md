@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MediumCluster7MainClosures.RealLayeredSpace.not_arcConnectedSpace
+lean: TopologyByExample.MediumCluster7MainClosures.RealLayeredSpace.not_injectivelyPathConnectedSpace
 ---
 ## Proof
 

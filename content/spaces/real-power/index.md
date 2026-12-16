@@ -12,7 +12,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "ℕ → ℝ"
-  module: TopologyByExample.Spaces.RealPower
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle03
 references:
   - {source: encyclopedia-general-topology, locator: "Article k-11, p. 497", note: "Anderson's theorem and the Kadec–Anderson theorem"}
 forms:

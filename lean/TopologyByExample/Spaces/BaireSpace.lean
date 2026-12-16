@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.ConsolidatedPart01
 
 /-!
 # The Baire space `ℕ^ℕ`

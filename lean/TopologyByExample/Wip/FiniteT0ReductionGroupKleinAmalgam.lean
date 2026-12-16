@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullGroupCertTorsionFree
-public import TopologyByExample.Wip.GroupTheoryPushoutI
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
+public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
 import Mathlib.Tactic.Group
 
 /-!

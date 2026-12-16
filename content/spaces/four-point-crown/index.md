@@ -13,7 +13,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.FourPointCrown
-  module: TopologyByExample.Spaces.HomeomorphismGroupSpaces
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle04
 forms:
   subject: the four-point crown
 ---

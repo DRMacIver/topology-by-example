@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0CompactCommon
-public import TopologyByExample.Wip.FiniteT0FastPerm
-public import TopologyByExample.Wip.FiniteT0FastPairs
-public import TopologyByExample.Wip.FiniteT0FastPieces
-public import TopologyByExample.Wip.FiniteT0FastLiteral
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 
 /-!
 # Cores with finite nonabelian fundamental group

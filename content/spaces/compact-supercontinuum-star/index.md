@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.CompactSupercontinuumStar.nontrivial
 lean:
   type: TopologyByExample.CompactSupercontinuumStar.Space
-  module: TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle07
 forms:
   subject: the compact supercontinuum star
 ---

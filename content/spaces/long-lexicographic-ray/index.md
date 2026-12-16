@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.LongLexicographicRayProfile.nontrivial
 lean:
   type: TopologyByExample.LongLexicographicRay
-  module: TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
+  module: TopologyByExample.Spaces.General.Bundle28
 forms:
   subject: the long lexicographic ray
 ---

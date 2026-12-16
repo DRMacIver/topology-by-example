@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.NaturalsSupercontinuumPower
-  module: TopologyByExample.Spaces.NaturalsSupercontinuumPower
+  module: TopologyByExample.Spaces.General.Bundle23
 forms:
   subject: the supercontinuum power of the naturals
 references:

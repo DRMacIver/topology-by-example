@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.DeletedRadius.locallyArcConnectedSpace
+lean: TopologyByExample.DeletedRadius.locallyInjectivelyPathConnectedSpace
 ---
 We show that every basic open neighbourhood $B_r(p)$ is arc connected. Since the space is
 [submetrizable](submetrizable.md), it is Hausdorff, so any continuous injective map from the

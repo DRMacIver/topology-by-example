@@ -13,7 +13,7 @@ cross_ids:
   pi-base: S000015
 construction: base
 lean:
-  module: TopologyByExample.Spaces.CofiniteNat
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
 references:
   - {source: steen-seebach-2e, locator: "Example 18", note: "as the finite complement topology on a countable space"}
 forms:

@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.GolombSpace"
-  module: TopologyByExample.Spaces.GolombSpace
+  module: TopologyByExample.Spaces.General.Bundle05
 forms:
   subject: the Golomb space
 ---

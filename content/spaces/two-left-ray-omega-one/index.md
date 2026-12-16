@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay
-  module: TopologyByExample.Spaces.LeftRay
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
 forms:
   subject: 'the disjoint sum of two copies of the left ray topology on $\omega_1$'
 ---

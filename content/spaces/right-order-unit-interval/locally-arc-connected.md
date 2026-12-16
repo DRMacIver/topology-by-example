@@ -1,8 +1,8 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.RealRayArcs.locallyArcConnectedSpace
-lean_proof: "TopologyByExample.RealRayArcs.locallyArcConnectedSpace (X := Set.Icc (0 : ℝ) 1)"
+lean: TopologyByExample.RealRayArcs.locallyInjectivelyPathConnectedSpace
+lean_proof: "TopologyByExample.RealRayArcs.locallyInjectivelyPathConnectedSpace (X := Set.Icc (0 : ℝ) 1)"
 ---
 Every open set in the right order topology on the unit interval is an upper set,
 so it contains the straight segment between any two of its points.

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.GroupTheoryBaumslagSolitar
+public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
 public import TopologyByExample.Wip.GroupTheoryBSAsphericalAffine
 
 /-!

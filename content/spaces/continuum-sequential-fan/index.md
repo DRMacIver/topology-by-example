@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CoreProductTransfers.ContinuumSequentialFan
-  module: TopologyByExample.Operators.CoreProductTransfers
+  module: TopologyByExample.Operators.ConsolidatedPart03
 forms:
   subject: the continuum sequential fan
 ---

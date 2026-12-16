@@ -11,7 +11,7 @@ conditions:
     lean_proof: TopologyByExample.FiniteRSW.sum_nontrivial
 lean:
   type: TopologyByExample.FiniteRSW.SumSpace
-  module: TopologyByExample.Spaces.FiniteRSWProfile
+  module: TopologyByExample.Spaces.General.Bundle31
 forms:
   subject: the sum of finite-coordinate Rubin–Schori–Walsh sections
 ---

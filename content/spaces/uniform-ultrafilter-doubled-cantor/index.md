@@ -12,7 +12,7 @@ conditions:
     lean_proof: "TopologyByExample.UniformUltrafilterDoubledCantor.nontrivial"
 lean:
   type: TopologyByExample.UniformUltrafilterDoubledCantor
-  module: TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
+  module: TopologyByExample.Spaces.Polish.Bundle11
 forms:
   subject: the uniform ultrafilter doubled Cantor space
 ---

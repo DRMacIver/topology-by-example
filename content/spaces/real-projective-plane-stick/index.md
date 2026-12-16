@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RP2Stick
-  module: TopologyByExample.Spaces.CWThetaProductsSurface
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the real projective plane with an attached interval
 ---

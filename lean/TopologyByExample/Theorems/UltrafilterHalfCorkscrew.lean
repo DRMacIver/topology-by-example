@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Order.Filter.Ultrafilter.Basic
 public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
 public import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.PlankNotNormal
+import TopologyByExample.Theorems.Separation.Bundle01
 
 /-!
 # Ultrafilter deleted Tychonoff plank and half-corkscrew

@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.UniformCone.nontrivial}
 lean:
   type: TopologyByExample.UniformCone TopologyByExample.BingExampleH.Space
-  module: TopologyByExample.Spaces.BingExampleHCone
+  module: TopologyByExample.Spaces.General.Bundle28
 forms:
   subject: the uniform-height cone over Bing's Example H
 ---

@@ -7,13 +7,13 @@ module
 
 public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
-public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Slices.S4
 public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Spaces.Mysior
+public import TopologyByExample.Spaces.General.Bundle08
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.RationalSequenceCompactification
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.RealAndMetric.Bundle06
+public import TopologyByExample.Spaces.DomainTheory.Bundle01
 
 /-!
 # The separation study, unconditionally

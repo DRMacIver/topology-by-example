@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Euler
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Theorems.CWComplexProperties
 
 /-!

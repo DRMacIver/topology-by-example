@@ -1,12 +1,11 @@
 problem_id: TBE-OP-10727
 resolution: disproved
+points: 10
 date: '2026-12-16'
 contributor: David R. MacIver
 github: DRMacIver
 agent: Antigravity
 model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryEngineFrontierZfc.op10727
-notes: 'Refuted in ZFC: biconnected spaces are well-filtered, and well-filtered core-compact
-  spaces are locally compact (hence weakly locally compact). Discovered by the topological
-  space query engine.'
-points: 10
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TheoryEngineBatch.op10727
+notes: Disproved in ZFC via the theory engine using verified implications (biconnected-implies-well-filtered,
+  well-filtered-core-compact-implies-locally-compact, locally-compact-implies-weakly-locally-compact).

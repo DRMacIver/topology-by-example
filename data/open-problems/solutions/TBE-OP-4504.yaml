@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4504
+resolution: consistent
+side: consistent
+date: "2026-12-16"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ScatteredSeparation.op4504_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The quotient collapsing two parallel lines in the scattered refinement of the plane
+  under CH gives a perfectly normal scattered space that is not totally separated.
+  The equivalence with TBE-OP-4505 gives the stated consistency direction.
+  This uses the existing Volume 1 construction. The ZFC question remains open.

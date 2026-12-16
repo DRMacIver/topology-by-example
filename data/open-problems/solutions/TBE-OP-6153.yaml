@@ -1,0 +1,12 @@
+problem_id: TBE-OP-6153
+resolution: equivalent
+equivalent_to: TBE-OP-6138
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesDomainEquiv.op6153_iff_op6138"
+points: 60
+notes: >-
+  ZFC equivalence between TBE-OP-6153 (compact, Baire) and TBE-OP-6138 (noncompact, non-Baire), obtained by composing the ClosedExtension / (X ⊕ ℕ) compactness equivalence with the TopExt / (X ⊕ NatScott) Baire equivalence.

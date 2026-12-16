@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.EulerCode
-public import TopologyByExample.Wip.FiniteT0FullPi1CertBridge
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 public import TopologyByExample.Wip.FiniteT0FullHigmanAsphericalPieces
 public import TopologyByExample.Wip.FiniteT0ReductionAsphericalHomology
 

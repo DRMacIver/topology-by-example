@@ -2,8 +2,6 @@
 import dataclasses
 import re
 import shutil
-import subprocess
-import sys
 from pathlib import Path
 
 import pytest
@@ -11,7 +9,6 @@ import study_fixtures as sf
 from test_site import leanify
 from topology_by_example.content import (derived_cases, facts, grid, load_content,
                                         space_row, validate_content)
-from topology_by_example.content_lean import render
 from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site.publish import lean_only, listed_spaces
 
@@ -81,27 +78,6 @@ def test_remaining_report_includes_derived_independence(conditional_sum, status)
     assert 'beta' not in c.spaces['pair'].values
 
 
-def test_conditional_generator_does_not_import_html_dependencies(conditional_sum):
-    # The standalone generator's declared environment has YAML and SAT, but no
-    # HTML renderer. A fresh process catches accidental package-initializer imports.
-    script = '''
-import builtins, sys
-from pathlib import Path
-sys.path.insert(0, sys.argv[2])
-original_import = builtins.__import__
-def limited_import(name, *args, **kwargs):
-    if name.split('.')[0] in {'jinja2', 'markdown', 'latex2mathml', 'pygments'}:
-        raise ModuleNotFoundError(name)
-    return original_import(name, *args, **kwargs)
-builtins.__import__ = limited_import
-from topology_by_example.content import load_content
-from topology_by_example.content_lean import render
-assert 'Derived case of pair/beta' in render(load_content(Path(sys.argv[1])))
-'''
-    subprocess.run([sys.executable, '-c', script, str(conditional_sum),
-                    str(Path(__file__).resolve().parents[1] / 'src')], check=True)
-
-
 def test_unverified_branch_not_published(conditional_sum, tmp_path):
     p = conditional_sum / 'spaces/s001/beta.md'
     p.write_text(p.read_text().replace('value: true, status: lean, lean: Toy.decl',
@@ -124,11 +100,6 @@ def test_unverified_branch_not_published(conditional_sum, tmp_path):
 
 def test_branch_proofs_generated_and_rendered(conditional_sum, tmp_path):
     c = load_content(conditional_sum)
-    text = render(c)
-    assert '-- Derived case of pair/beta under toy-axiom:' in text
-    assert '-- Derived case of pair/beta under ~toy-axiom:' in text
-    assert 'Toy.decl' in text and 'clear * -' in text
-    assert all(line == line.rstrip() for line in text.splitlines() if 'clear * -' in line)
     result = build_site(tmp_path / 'site', conditional_sum, SiteConfig(strict=True), with_sources=False)
     html = (result.out / 'spaces/pair.html').read_text()
     assert 'Independent of ZFC. Its value in each case:' in html
@@ -150,8 +121,6 @@ A second sum.
     cases = derived_cases(c, 'nested', 'beta')
     assert [cs.value for cs in cases] == [False, True]
     assert any(s == 'pair' for s, _, _ in cases[0].derivation.premises)
-    text = render(c)
-    assert '-- Derived case of nested/beta under toy-axiom:' in text
     # Re-deriving from the Lean-only view must not reuse a stale full-content cache.
     c.theorems['sum-beta'] = dataclasses.replace(c.theorems['sum-beta'], status='proved')
     pub = lean_only(c)
@@ -211,35 +180,6 @@ def test_contextual_backward_transfer_is_not_advertised(conditional_sum):
     assert not derived_cases(c,'pair','extra')
 
 
-def test_negated_axiom_implication_uses_normalized_propositions(conditional_sum):
-    from topology_by_example.conditional_lean import ConditionalProof
-    c = load_content(conditional_sum)
-    original = c.axioms['toy-axiom']
-    c.axioms['a'] = dataclasses.replace(original,id='a',lean='P')
-    c.axioms['b'] = dataclasses.replace(original,id='b',lean='Q')
-    base = c.theorems['sum-beta']
-    c.theorems['a-implies-not-b'] = dataclasses.replace(base,id='a-implies-not-b',kind='general',
-        axiom_implication=('a','~b'),lean='himp')
-    pr = ConditionalProof(c,('b',))
-    pr.axiom('~a')
-    text = '\n'.join(pr.lines)
-    assert '(P) → (¬(Q)) := himp' in text
-    assert ': ¬(P) := by tauto' in text
-    assert 'mt himp a1' not in text
-
-
-def test_template_carrier_aliases_and_axiom_aware_check_ids(conditional_sum):
-    from topology_by_example.site.lean_pages import _subject
-    c = load_content(conditional_sum)
-    c.theorems['sum-beta'] = dataclasses.replace(c.theorems['sum-beta'],
-        lean_proof='Toy.decl (X := X) (Y := Y)')
-    text = render(c)
-    assert 'let X : Type _ := Toy' in text and 'let Y : Type _ := Toy' in text
-    assert 'Toy.decl (X := X) (Y := Y)' in text
-    assert _subject('-- Derived case of pair/beta under ~toy-axiom: true') == (
-        'derived-case', 'pair/beta/~toy-axiom')
-
-
 def test_missing_argument_is_left_for_validation(conditional_sum):
     c = load_content(conditional_sum)
     c.spaces['pair'].args = ('missing', 's001')
@@ -278,33 +218,3 @@ def test_iterable_assumptions_and_published_split_identity(conditional_sum):
     full = derived_cases(c,'pair','beta')
     pub = derived_cases(lean_only(c),'pair','beta')
     assert full[0].axioms == pub[0].axioms == ('z-lean',)
-    generated = render(c)
-    assert '-- Derived case of s001/beta under z-lean:' in generated
-    assert '-- Derived case of pair/beta under z-lean:' in generated
-
-
-def test_conditional_rules_bind_axioms_without_capturing_branch_names(conditional_sum):
-    from topology_by_example.conditional_lean import ConditionalProof, render_rules
-    c = load_content(conditional_sum)
-    original = c.axioms['toy-axiom']
-    c.axioms['other'] = dataclasses.replace(original, id='other', lean='OtherAxiom')
-    rule = c.theorems['sum-beta']
-    c.theorems['axiom-link'] = dataclasses.replace(rule, id='axiom-link',
-        kind='general', axiom_implication=('toy-axiom','other'),
-        lean='axiomLink', lean_proof=None)
-    c.theorems['sum-beta'] = dataclasses.replace(rule, axioms=('other','toy-axiom'))
-    pr = ConditionalProof(c, ('toy-axiom',))
-    pr.prove('pair','beta')
-    text = '\n'.join(pr.lines)
-    assert pr.ax['toy-axiom'] == 'branchAxiom1'
-    assert 'let a2 : ' in text and ':= branchAxiom1' in text
-    assert '«conditional_rule.sum-beta» (a1 := a1) (a2 := a2)' in text
-    rules = '\n'.join(render_rules(c, pr.rules))
-    assert 'private abbrev «conditional_rule.sum-beta» :=' in rules
-    assert 'fun (a1 :' in rules
-    assert '(X : Type _) (Y : Type _)' in rules
-    c.theorems['sum-beta'] = dataclasses.replace(rule, shared_universe=True)
-    for private in (False, True):
-        shared = '\n'.join(render_rules(c, {'sum-beta'}, private=private))
-        assert '«conditional_rule.sum-beta».{uCarrier}' in shared
-        assert '(X Y : Type uCarrier)' in shared

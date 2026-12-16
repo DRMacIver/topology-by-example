@@ -13,7 +13,7 @@ conditions:
     lean_proof: TopologyByExample.AsymmetricBaireMillerSet.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.AsymmetricBaireMillerSet
-  module: TopologyByExample.Spaces.AsymmetricBaireMillerSet
+  module: TopologyByExample.Spaces.Polish.Bundle12
 forms:
   subject: the asymmetric Baire Miller biconnected set
 ---

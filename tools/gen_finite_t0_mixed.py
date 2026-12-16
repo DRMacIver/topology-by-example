@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).parent))
 import gen_finite_t0_finite_pi as finite  # noqa: E402
 import gen_finite_t0_free_pi as free  # noqa: E402
-import gen_finite_t0_graphs as graphs  # noqa: E402
 import gen_finite_t0_reduced as reduced  # noqa: E402
 import gen_finite_t0_witnesses as projected  # noqa: E402
 from finite_poset_search import Order  # noqa: E402
@@ -558,112 +556,3 @@ FIXED_ROWS: dict[int, Order] = {
     1465398464: (1, 2, 5, 11, 19, 35, 66, 194, 283, 555, 1075, 2115, 4379, 8747, 17459, 34899,
         67659, 133219, 297043, 591947, 1150587, 2263931, 4327523, 12716131, 21171579),
 }
-
-
-def header(imports: list[str], title: str, description: str) -> str:
-    return graphs.header(imports, title, description).replace("gen_finite_t0_graphs.py",
-                                                            "gen_finite_t0_mixed.py")
-
-
-def generate_rows(index: int, cores: list[tuple[str, Order]]) -> str:
-    namespace = f"TopologyByExample.FinitePoset.{PREFIX}{index}"
-    imports = [free.PREFIX, "ReducedForcedSquares"]
-    body = [header(imports, f"Witnesses with previously certified cores, part {index + 1}",
-                   """Each partition identifies the components and gives the beat deletions
-to the listed cores. The order and map properties are checked on the full space."""),
-            f"""namespace {namespace}
-
-open MapSearch Pi1Cert.Examples
-"""]
-    return finite.row_body(body, namespace, cores, ROWS, list(ROWS)[index::PARTS], try_squares=True)
-
-
-def generate_fixed(cores: list[tuple[str, Order]]) -> str:
-    namespace = f"TopologyByExample.FinitePoset.{PREFIX}Fixed"
-    body = [header([free.PREFIX], "Rationally acyclic witnesses",
-                   """Rational acyclicity gives the fixed-point property on each core.
-The beat deletions transfer it to the original space."""),
-            f"""namespace {namespace}
-
-open MapSearch Pi1Cert.Examples
-"""]
-    finite_cores = finite.new_cores()
-    fixed = []
-    for i in (11, 12, 15, 16):
-        core = projected.CoreClass(i, finite_cores[i])
-        fixed.append(core)
-        body.append(f"""/-- The core of a rationally acyclic witness. -/
-abbrev {core.name} := finitePi{i}Code
-
-theorem {core.name}_fpp : OrderFixedPointProperty {core.name}.Space := by
-  have : RationallyAcyclicSpace {core.name}.Space :=
-    HomologyCert.FinitePi{i}.agrees.rationallyAcyclic.mpr rfl
-  exact fixedPointProperty_iff.mp (FiniteT0.fixedPointProperty_of_rationallyAcyclicSpace _)
-""")
-    return finite.row_body(body, namespace, cores, FIXED_ROWS, list(FIXED_ROWS), fixed=tuple(fixed))
-
-
-def count() -> int:
-    return (len(reduced.generate()[1]) + len(reduced.CIRCLE_ROWS) + len(graphs.GRAPH_ROWS)
-             + len(finite.ROWS) + len(free.ROWS) + len(ROWS) + len(FIXED_ROWS))
-
-
-def aggregate() -> str:
-    parts = [f"{PREFIX}{i}" for i in range(PARTS)]
-    parts.append(PREFIX + "Fixed")
-    result = header(parts, "Witnesses with previously certified cores",
-                    """Check the cumulative list of words for repetitions.""")
-    return combine(result, PREFIX, parts + [free.PREFIX], count())
-
-
-def combine(result: str, namespace: str, parts: list[str], total: int) -> str:
-    """Append earlier batches last to keep elaboration shallow."""
-    result = free.with_bucket_check(result)
-    words = " ++\n    ".join(f"{m}.words" for m in parts)
-    proof = " <|\n    ".join(f"{m}.allRealised.append" for m in parts[:-1])
-    return result + f"""
-namespace TopologyByExample.FinitePoset.{namespace}
-
-/-- Cumulative list of certified words. -/
-def words : List ℕ :=
-  {words}
-
-theorem allRealised : AllRealised32 words :=
-  {proof} <|
-    {parts[-1]}.allRealised
-
-theorem lowerBound : {total} ≤ realisedRows.ncard :=
-  ReducedBuckets.lowerBound_of_checks allRealised (by decide +kernel) (by decide +kernel)
-    (by decide +kernel)
-
-end TopologyByExample.FinitePoset.{namespace}
-"""
-
-
-def generate() -> dict[Path, str]:
-    cores = free.previous() + [(f"freePi{i}", c) for i, c in enumerate(free.new_cores())]
-    base = "FiniteT0" + PREFIX
-    files = {finite.DIRECTORY / f"{base}{i}.lean": generate_rows(i, cores) for i in range(PARTS)}
-    files[finite.DIRECTORY / f"{base}Fixed.lean"] = generate_fixed(cores)
-    files[finite.DIRECTORY / f"{base}.lean"] = aggregate()
-    return files
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--study", type=Path)
-    args = parser.parse_args()
-    if args.study:
-        finite.check_snapshot(args.study, ROWS | FIXED_ROWS)
-    for path, text in generate().items():
-        if args.check:
-            if not path.exists() or path.read_text() != text:
-                raise SystemExit(f"stale generated file {path}")
-        elif not path.exists() or path.read_text() != text:
-            path.write_text(text)
-    print(f"{len(ROWS) + len(FIXED_ROWS)} full words")
-
-
-if __name__ == "__main__":
-    main()

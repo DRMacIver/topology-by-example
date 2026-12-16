@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.OpenNatSierpinskiCircle.nontrivial
 lean:
   type: TopologyByExample.OpenNatSierpinskiCircle
-  module: TopologyByExample.Spaces.OpenNatSierpinskiCircle
+  module: TopologyByExample.Spaces.DomainTheory.Bundle02
 forms:
   subject: 'the open-natural extension of the Sierpiński circle'
 ---

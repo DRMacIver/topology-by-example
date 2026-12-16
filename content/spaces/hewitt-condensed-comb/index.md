@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HewittCondensedComb
-  module: TopologyByExample.Spaces.HewittCondensedComb
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
 forms:
   subject: the Hewitt condensation of the comb space
 ---

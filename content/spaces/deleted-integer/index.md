@@ -12,7 +12,7 @@ construction:
   - indiscrete-reals
 lean:
   type: TopologyByExample.DeletedIntegerContinuum.Space
-  module: TopologyByExample.Spaces.DeletedIntegerContinuum
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle05
 references:
 - source: steen-seebach-2e
   locator: Example 7

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.ForbiddenTriples.Generated.Exclusions0
 public import TopologyByExample.ForbiddenTriples.Generated.Exclusions1
 public import TopologyByExample.ForbiddenTriples.Generated.Exclusions2
@@ -900,8 +900,8 @@ assert_standard_axioms T092_pairs
 
 /-- Each signed face of T093 is realizable, with CH where indicated. -/
 theorem T093_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.HasIsolatedPoint X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(TopologyByExample.CoverGames.Wins .omega .fin .sequence X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.HasIsolatedPoint X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(TopologyByExample.CoverGames.Wins .omega .fin .sequence X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.HasIsolatedPoint X) ∧ (¬(TopologyByExample.CoverGames.Wins .omega .fin .sequence X))) :=
   ⟨face0476, face0484, face0586⟩
 assert_standard_axioms T093_pairs
@@ -1172,8 +1172,8 @@ assert_standard_axioms T126_pairs
 
 /-- Each signed face of T127 is realizable, with CH where indicated. -/
 theorem T127_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.HereditarilyRealcompactSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.HereditarilyRealcompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.HereditarilyRealcompactSpace X) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) :=
   ⟨face1099, face1102, face0602⟩
 assert_standard_axioms T127_pairs
@@ -1340,9 +1340,9 @@ assert_standard_axioms T147_pairs
 
 /-- Each signed face of T148 is realizable, with CH where indicated. -/
 theorem T148_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) ∧ (TopologicalSpace.NoetherianSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocallyArcConnectedSpace X)) ∧ (TopologicalSpace.NoetherianSpace X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X)) ∧ (TopologicalSpace.NoetherianSpace X)) :=
   ⟨face0234, face0228, face1489⟩
 assert_standard_axioms T148_pairs
 
@@ -1396,8 +1396,8 @@ assert_standard_axioms T154_pairs
 
 /-- Each signed face of T155 is realizable, with CH where indicated. -/
 theorem T155_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.EberleinCompactSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.EberleinCompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EberleinCompactSpace X) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) :=
   ⟨face1098, face1102, face0461⟩
 assert_standard_axioms T155_pairs
@@ -1452,8 +1452,8 @@ assert_standard_axioms T161_pairs
 
 /-- Each signed face of T162 is realizable, with CH where indicated. -/
 theorem T162_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (CompletelyNormalSpace X ∧ T2Space X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (CompletelyNormalSpace X ∧ T2Space X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (CompletelyNormalSpace X ∧ T2Space X) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) :=
   ⟨face1096, face1102, face0274⟩
 assert_standard_axioms T162_pairs
@@ -1492,8 +1492,8 @@ assert_standard_axioms T166_pairs
 
 /-- Each signed face of T167 is realizable, with CH where indicated. -/
 theorem T167_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.DyadicSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.DyadicSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.DyadicSpace X) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) :=
   ⟨face1097, face1102, face0455⟩
 assert_standard_axioms T167_pairs
@@ -1548,8 +1548,8 @@ assert_standard_axioms T173_pairs
 
 /-- Each signed face of T174 is realizable, with CH where indicated. -/
 theorem T174_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Local X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Local X) ∧ (¬(T25Space X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyArcConnectedSpace X) ∧ (¬(T25Space X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.UltraparacompactSpace X) ∧ (¬(T25Space X))) :=
   ⟨face0751, face0753, face1040⟩
 assert_standard_axioms T174_pairs
@@ -1644,9 +1644,9 @@ assert_standard_axioms T185_pairs
 
 /-- Each signed face of T186 is realizable, with CH where indicated. -/
 theorem T186_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) ∧ (TopologyByExample.EmbeddedArcs.Connected X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) ∧ (TopologyByExample.ArcConnectedSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face0240, face0243, face0477⟩
 assert_standard_axioms T186_pairs
 
@@ -1676,9 +1676,9 @@ assert_standard_axioms T189_pairs
 
 /-- Each signed face of T190 is realizable, with CH where indicated. -/
 theorem T190_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.Alpha.Space .two X)) ∧ (TopologyByExample.EmbeddedArcs.Connected X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.Alpha.Space .two X)) ∧ (TopologyByExample.ArcConnectedSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.Alpha.Space .two X)) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face1075, face1081, face0477⟩
 assert_standard_axioms T190_pairs
 
@@ -2052,8 +2052,8 @@ assert_standard_axioms T236_pairs
 
 /-- Each signed face of T237 is realizable, with CH where indicated. -/
 theorem T237_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.CountableSetsClosed X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(IndiscreteTopology X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.InjectivelyPathConnectedSpace X) ∧ (TopologyByExample.CountableSetsClosed X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.InjectivelyPathConnectedSpace X) ∧ (¬(IndiscreteTopology X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.CountableSetsClosed X) ∧ (¬(IndiscreteTopology X))) :=
   ⟨face0085, face0087, face0383⟩
 assert_standard_axioms T237_pairs
@@ -2084,8 +2084,8 @@ assert_standard_axioms T240_pairs
 
 /-- Each signed face of T241 is realizable, with CH where indicated. -/
 theorem T241_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.FiniteHomeomorphismGroup X)) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face0478, face0477, face1355⟩
 assert_standard_axioms T241_pairs
@@ -2260,9 +2260,9 @@ assert_standard_axioms T262_pairs
 
 /-- Each signed face of T263 is realizable, with CH where indicated. -/
 theorem T263_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.CompactTests.KOmega true X) ∧ (¬(TopologyByExample.EmbeddedArcs.Local X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.CompactTests.KOmega true X) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.CompactTests.KOmega true X) ∧ (LocallyPathConnectedSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.EmbeddedArcs.Local X)) ∧ (LocallyPathConnectedSpace X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocallyArcConnectedSpace X)) ∧ (LocallyPathConnectedSpace X)) :=
   ⟨face0673, face0651, face1505⟩
 assert_standard_axioms T263_pairs
 
@@ -2308,9 +2308,9 @@ assert_standard_axioms T268_pairs
 
 /-- Each signed face of T269 is realizable, with CH where indicated. -/
 theorem T269_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.HereditarilyParacompactSpace X)) ∧ (TopologyByExample.EmbeddedArcs.Local X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.HereditarilyParacompactSpace X)) ∧ (TopologyByExample.LocallyArcConnectedSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.HereditarilyParacompactSpace X)) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Local X) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face1418, face1422, face0751⟩
 assert_standard_axioms T269_pairs
 
@@ -2332,8 +2332,8 @@ assert_standard_axioms T271_pairs
 
 /-- Each signed face of T272 is realizable, with CH where indicated. -/
 theorem T272_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(TopologyByExample.FinitelyGeneratedHomologySpace X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(TopologyByExample.FinitelyGeneratedHomologySpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.FinitelyGeneratedHomologySpace X)) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face0479, face0477, face1360⟩
 assert_standard_axioms T272_pairs
@@ -2548,8 +2548,8 @@ assert_standard_axioms T298_pairs
 
 /-- Each signed face of T299 is realizable, with CH where indicated. -/
 theorem T299_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyArcConnectedSpace X) ∧ (¬(TopologyByExample.UltranormalSpace X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyArcConnectedSpace X) ∧ (ZeroDimensionalSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∧ (¬(TopologyByExample.UltranormalSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∧ (ZeroDimensionalSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.UltranormalSpace X)) ∧ (ZeroDimensionalSpace X)) :=
   ⟨face0746, face0745, face1667⟩
 assert_standard_axioms T299_pairs
@@ -2613,8 +2613,8 @@ assert_standard_axioms T306_pairs
 /-- Each signed face of T307 is realizable, with CH where indicated. -/
 theorem T307_pairs :
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EberleinCompactSpace X) ∧ (LocallyContractibleSpace (X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EberleinCompactSpace X) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EberleinCompactSpace X) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) :=
   ⟨face0459, face0462, face0723⟩
 assert_standard_axioms T307_pairs
 
@@ -2716,9 +2716,9 @@ assert_standard_axioms T319_pairs
 
 /-- Each signed face of T320 is realizable, with CH where indicated. -/
 theorem T320_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (TopologyByExample.SeparableCompression X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocallyArcConnectedSpace X)) ∧ (TopologyByExample.SeparableCompression X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.SeparableCompression X)) :=
   ⟨face0723, face0718, face1490⟩
 assert_standard_axioms T320_pairs
 
@@ -2740,8 +2740,8 @@ assert_standard_axioms T322_pairs
 
 /-- Each signed face of T323 is realizable, with CH where indicated. -/
 theorem T323_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.EmbeddedArcs.Connected X)) ∧ (TopologyByExample.CompactTests.KOmega true X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.EmbeddedArcs.Connected X)) ∧ (SimplyConnectedSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.CompactTests.KOmega true X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (SimplyConnectedSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.CompactTests.KOmega true X) ∧ (SimplyConnectedSpace X)) :=
   ⟨face1330, face1331, face0664⟩
 assert_standard_axioms T323_pairs
@@ -2804,8 +2804,8 @@ assert_standard_axioms T330_pairs
 
 /-- Each signed face of T331 is realizable, with CH where indicated. -/
 theorem T331_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(CompletelyRegularSpace X ∧ T2Space X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(CompletelyRegularSpace X ∧ T2Space X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(CompletelyRegularSpace X ∧ T2Space X)) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face0486, face0477, face1663⟩
 assert_standard_axioms T331_pairs
@@ -2837,8 +2837,8 @@ assert_standard_axioms T334_pairs
 /-- Each signed face of T335 is realizable, with CH where indicated. -/
 theorem T335_pairs :
     (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) :=
   ⟨face0715, face0723, face0743⟩
 assert_standard_axioms T335_pairs
 
@@ -2909,8 +2909,8 @@ assert_standard_axioms T343_pairs
 /-- Each signed face of T344 is realizable, with CH where indicated. -/
 theorem T344_pairs :
     (∃ (X : Type) (_ : TopologicalSpace X), ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) ∧ (LocallyContractibleSpace (X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) :=
   ⟨face0029, face0033, face0723⟩
 assert_standard_axioms T344_pairs
 
@@ -3012,9 +3012,9 @@ assert_standard_axioms T356_pairs
 
 /-- Each signed face of T357 is realizable, with CH where indicated. -/
 theorem T357_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.Alpha.Space .two X)) ∧ (TopologyByExample.EmbeddedArcs.Local X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.Alpha.Space .two X)) ∧ (TopologyByExample.LocallyArcConnectedSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.Alpha.Space .two X)) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Local X) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face1078, face1081, face0751⟩
 assert_standard_axioms T357_pairs
 
@@ -3212,8 +3212,8 @@ assert_standard_axioms T381_pairs
 
 /-- Each signed face of T382 is realizable, with CH where indicated. -/
 theorem T382_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Local X) ∧ (¬(TopologyByExample.RadialSpace X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Local X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyArcConnectedSpace X) ∧ (¬(TopologyByExample.RadialSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.RadialSpace X)) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face0752, face0751, face1588⟩
 assert_standard_axioms T382_pairs
@@ -3252,8 +3252,8 @@ assert_standard_axioms T386_pairs
 
 /-- Each signed face of T387 is realizable, with CH where indicated. -/
 theorem T387_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.HasIsolatedPoint X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(TopologyByExample.CoverGames.Wins .compact .fin .current X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.HasIsolatedPoint X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(TopologyByExample.CoverGames.Wins .compact .fin .current X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.HasIsolatedPoint X) ∧ (¬(TopologyByExample.CoverGames.Wins .compact .fin .current X))) :=
   ⟨face0476, face0483, face0585⟩
 assert_standard_axioms T387_pairs
@@ -3628,8 +3628,8 @@ assert_standard_axioms T433_pairs
 
 /-- Each signed face of T434 is realizable, with CH where indicated. -/
 theorem T434_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.HereditarilyParacompactSpace X)) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face0480, face0477, face1422⟩
 assert_standard_axioms T434_pairs
@@ -3812,8 +3812,8 @@ assert_standard_axioms T456_pairs
 
 /-- Each signed face of T457 is realizable, with CH where indicated. -/
 theorem T457_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(IsEmpty X ∨ SimplyConnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(IsEmpty X ∨ SimplyConnectedSpace X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.UltraparacompactSpace X) ∧ (¬(IsEmpty X ∨ SimplyConnectedSpace X))) :=
   ⟨face0477, face0488, face1039⟩
 assert_standard_axioms T457_pairs
@@ -3916,9 +3916,9 @@ assert_standard_axioms T469_pairs
 
 /-- Each signed face of T470 is realizable, with CH where indicated. -/
 theorem T470_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (TopologyByExample.MonotonicallyNormalSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocallyArcConnectedSpace X)) ∧ (TopologyByExample.MonotonicallyNormalSpace X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.MonotonicallyNormalSpace X)) :=
   ⟨face0723, face0716, face1487⟩
 assert_standard_axioms T470_pairs
 
@@ -4028,8 +4028,8 @@ assert_standard_axioms T483_pairs
 
 /-- Each signed face of T484 is realizable, with CH where indicated. -/
 theorem T484_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.SeparableCompression X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.SeparableCompression X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.SeparableCompression X) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) :=
   ⟨face1100, face1102, face0972⟩
 assert_standard_axioms T484_pairs
@@ -4284,9 +4284,9 @@ assert_standard_axioms T515_pairs
 
 /-- Each signed face of T516 is realizable, with CH where indicated. -/
 theorem T516_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.CozeroComplementedSpace X)) ∧ (TopologyByExample.EmbeddedArcs.Connected X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.CozeroComplementedSpace X)) ∧ (TopologyByExample.ArcConnectedSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.CozeroComplementedSpace X)) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face1292, face1298, face0477⟩
 assert_standard_axioms T516_pairs
 
@@ -4420,8 +4420,8 @@ assert_standard_axioms T532_pairs
 
 /-- Each signed face of T533 is realizable, with CH where indicated. -/
 theorem T533_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(CompactlyCoherentSpace X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(CompactlyCoherentSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(CompactlyCoherentSpace X)) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face0481, face0477, face1461⟩
 assert_standard_axioms T533_pairs
@@ -4500,8 +4500,8 @@ assert_standard_axioms T542_pairs
 
 /-- Each signed face of T543 is realizable, with CH where indicated. -/
 theorem T543_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(TopologyByExample.RadialSpace X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(TopologyByExample.RadialSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.RadialSpace X)) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face0485, face0477, face1588⟩
 assert_standard_axioms T543_pairs
@@ -4604,8 +4604,8 @@ assert_standard_axioms T555_pairs
 
 /-- Each signed face of T556 is realizable, with CH where indicated. -/
 theorem T556_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(LocallyConnectedSpace X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(LocallyConnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(LocallyConnectedSpace X)) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face0482, face0477, face1500⟩
 assert_standard_axioms T556_pairs
@@ -4740,8 +4740,8 @@ assert_standard_axioms T572_pairs
 
 /-- Each signed face of T573 is realizable, with CH where indicated. -/
 theorem T573_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Local X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Local X) ∧ (¬(TopologyByExample.RadialMore.Weak X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyArcConnectedSpace X) ∧ (¬(TopologyByExample.RadialMore.Weak X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.UltraparacompactSpace X) ∧ (¬(TopologyByExample.RadialMore.Weak X))) :=
   ⟨face0751, face0754, face1041⟩
 assert_standard_axioms T573_pairs
@@ -4820,9 +4820,9 @@ assert_standard_axioms T582_pairs
 
 /-- Each signed face of T583 is realizable, with CH where indicated. -/
 theorem T583_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.CountableSetsClosed X) ∧ (¬(TopologyByExample.EmbeddedArcs.Local X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.CountableSetsClosed X) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.CountableSetsClosed X) ∧ (LocallyPathConnectedSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.EmbeddedArcs.Local X)) ∧ (LocallyPathConnectedSpace X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocallyArcConnectedSpace X)) ∧ (LocallyPathConnectedSpace X)) :=
   ⟨face0388, face0363, face1505⟩
 assert_standard_axioms T583_pairs
 
@@ -5253,8 +5253,8 @@ assert_standard_axioms T636_pairs
 /-- Each signed face of T637 is realizable, with CH where indicated. -/
 theorem T637_pairs :
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.DyadicSpace X) ∧ (LocallyContractibleSpace (X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.DyadicSpace X) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.DyadicSpace X) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) :=
   ⟨face0453, face0457, face0723⟩
 assert_standard_axioms T637_pairs
 
@@ -5348,9 +5348,9 @@ assert_standard_axioms T648_pairs
 
 /-- Each signed face of T649 is realizable, with CH where indicated. -/
 theorem T649_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X) ∧ (¬(TopologyByExample.ArcConnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X) ∧ (¬(TopologyByExample.InjectivelyPathConnectedSpace X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) :=
   ⟨face0024, face0023, face1102⟩
 assert_standard_axioms T649_pairs
 
@@ -5380,9 +5380,9 @@ assert_standard_axioms T652_pairs
 
 /-- Each signed face of T653 is realizable, with CH where indicated. -/
 theorem T653_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (TopologyByExample.Develop.Moore X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocallyArcConnectedSpace X)) ∧ (TopologyByExample.Develop.Moore X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.Develop.Moore X)) :=
   ⟨face0723, face0717, face1488⟩
 assert_standard_axioms T653_pairs
 
@@ -5404,8 +5404,8 @@ assert_standard_axioms T655_pairs
 
 /-- Each signed face of T656 is realizable, with CH where indicated. -/
 theorem T656_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(TopologyByExample.LocalHomotopy.LocalSimple (X)))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (ZeroDimensionalSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.InjectivelyPathConnectedSpace X) ∧ (¬(TopologyByExample.LocalHomotopy.LocalSimple (X)))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.InjectivelyPathConnectedSpace X) ∧ (ZeroDimensionalSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocalHomotopy.LocalSimple (X))) ∧ (ZeroDimensionalSpace X)) :=
   ⟨face0088, face0086, face1521⟩
 assert_standard_axioms T656_pairs
@@ -6174,8 +6174,8 @@ assert_standard_axioms T748_pairs
 
 /-- Each signed face of T749 is realizable, with CH where indicated. -/
 theorem T749_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(TopologyByExample.CoverGames.Wins .omega .fin .sequence X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(TopologyByExample.CoverGames.Wins .omega .fin .sequence X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.CoverGames.Wins .omega .fin .sequence X)) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face0484, face0477, face1550⟩
 assert_standard_axioms T749_pairs
@@ -6358,8 +6358,8 @@ assert_standard_axioms T771_pairs
 
 /-- Each signed face of T772 is realizable, with CH where indicated. -/
 theorem T772_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TotallyDisconnectedSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (TotallyDisconnectedSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TotallyDisconnectedSpace X) ∧ (TopologyByExample.LocalHomotopy.WeakContractible (X))) :=
   ⟨face1101, face1102, face1023⟩
 assert_standard_axioms T772_pairs
@@ -6630,9 +6630,9 @@ assert_standard_axioms T805_pairs
 
 /-- Each signed face of T806 is realizable, with CH where indicated. -/
 theorem T806_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.AbelianHomeomorphismGroup X)) ∧ (TopologyByExample.ArcConnectedSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.AbelianHomeomorphismGroup X)) ∧ (TopologyByExample.InjectivelyPathConnectedSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.AbelianHomeomorphismGroup X)) ∧ (TopologyByExample.CountableSetsClosed X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.CountableSetsClosed X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.InjectivelyPathConnectedSpace X) ∧ (TopologyByExample.CountableSetsClosed X)) :=
   ⟨face1058, face1061, face0085⟩
 assert_standard_axioms T806_pairs
 
@@ -6694,9 +6694,9 @@ assert_standard_axioms T813_pairs
 
 /-- Each signed face of T814 is realizable, with CH where indicated. -/
 theorem T814_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (LocallyContractibleSpace (X)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocallyArcConnectedSpace X)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace X)) :=
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace X)) :=
   ⟨face0723, face0720, face1491⟩
 assert_standard_axioms T814_pairs
 
@@ -6750,8 +6750,8 @@ assert_standard_axioms T820_pairs
 
 /-- Each signed face of T821 is realizable, with CH where indicated. -/
 theorem T821_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.EmbeddedArcs.Connected X)) ∧ (TopologyByExample.HasDispersionPoint X)) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.EmbeddedArcs.Connected X)) ∧ (TopologyByExample.CompactTests.KOmega true X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.HasDispersionPoint X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.ArcConnectedSpace X)) ∧ (TopologyByExample.CompactTests.KOmega true X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.HasDispersionPoint X) ∧ (TopologyByExample.CompactTests.KOmega true X)) :=
   ⟨face1329, face1330, face0567⟩
 assert_standard_axioms T821_pairs
@@ -6990,8 +6990,8 @@ assert_standard_axioms T850_pairs
 
 /-- Each signed face of T851 is realizable, with CH where indicated. -/
 theorem T851_pairs :
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(TopologyByExample.UltraconnectedSpace X))) ∧
-    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(TopologyByExample.UltraconnectedSpace X))) ∧
+    (∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (TopologyByExample.UltraparacompactSpace X)) ∧
     (∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.UltraconnectedSpace X)) ∧ (TopologyByExample.UltraparacompactSpace X)) :=
   ⟨face0487, face0477, face1665⟩
 assert_standard_axioms T851_pairs

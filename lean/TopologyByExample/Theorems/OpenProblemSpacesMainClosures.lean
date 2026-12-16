@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
-public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
+public import TopologyByExample.Spaces.General.Bundle26
+public import TopologyByExample.Spaces.General.Bundle20
 public import TopologyByExample.Spaces.RudinPart03
-public import TopologyByExample.Spaces.RudinPart04
+public import TopologyByExample.Spaces.SetTheoretic.Bundle05
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -18,7 +18,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 
@@ -2407,7 +2407,8 @@ private theorem uncountableJohnstone_no_injective_continuous
 
 /-- `UncountableJohnstoneDcpo` is not arc-connected: no injective continuous map from `[0, 1]`
 exists. -/
-theorem uncountableJohnstone_not_arcConnected : ¬ ArcConnectedSpace UncountableJohnstoneDcpo := by
+theorem uncountableJohnstone_not_injectivelyPathConnected : ¬ InjectivelyPathConnectedSpace
+    UncountableJohnstoneDcpo := by
   intro harc
   let a : UncountableJohnstoneDcpo := ⟨.top ⊥⟩
   let b : UncountableJohnstoneDcpo := ⟨.top (Order.succ ⊥)⟩
@@ -2418,8 +2419,8 @@ theorem uncountableJohnstone_not_arcConnected : ¬ ArcConnectedSpace Uncountable
   exact uncountableJohnstone_no_injective_continuous p p.continuous hp_inj
 
 /-- `UncountableJohnstoneDcpo` is not locally arc-connected: it has no injective path at all. -/
-theorem uncountableJohnstone_not_locallyArcConnected :
-    ¬ LocallyArcConnectedSpace UncountableJohnstoneDcpo := by
+theorem uncountableJohnstone_not_locallyInjectivelyPathConnected :
+    ¬ LocallyInjectivelyPathConnectedSpace UncountableJohnstoneDcpo := by
   intro hloc
   obtain ⟨U, hUo, hmem, -, hUarc⟩ :=
     hloc.exists_open ⟨.top ⊥⟩ Set.univ isOpen_univ trivial

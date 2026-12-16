@@ -5,8 +5,8 @@ operator: countable-power
 clauses:
 - [~arg1.arc-connected, ~arg1.locally-arc-connected, result.locally-arc-connected]
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_pi
-lean_proof: "fun h₁ h₂ ↦ @TopologyByExample.locallyArcConnectedSpace_pi ℕ (fun _ ↦ X) (fun _ ↦ inferInstance) (fun _ ↦ h₁) (fun _ ↦ h₂)"
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_pi
+lean_proof: "fun h₁ h₂ ↦ @TopologyByExample.locallyInjectivelyPathConnectedSpace_pi ℕ (fun _ ↦ X) (fun _ ↦ inferInstance) (fun _ ↦ h₁) (fun _ ↦ h₂)"
 ---
 ## Statement
 

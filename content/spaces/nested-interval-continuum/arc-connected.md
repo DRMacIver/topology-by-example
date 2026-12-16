@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.NestedIntervalContinuum.arcConnectedSpace
+lean: TopologyByExample.NestedIntervalContinuum.injectivelyPathConnectedSpace
 ---
 Every nonempty open set contains the entire block $\{0\} \times \mathbb{R}$, since $0$ is the greatest element in the reversed order on $\mathbb{N}$ and the second factor $Y$ is indiscrete. Let $x = (m, a)$ and $y = (n, b)$ be distinct points of $N \times Y$, and choose a real number $c > \max(a, b)$. Define $f : I \to N \times Y$ by $f(t) = (0, c + t)$.
 

@@ -10,7 +10,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.Balogh.Space
-  module: TopologyByExample.Spaces.BaloghSpaces
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
 forms:
   subject: Balogh’s Dowker space
 references:

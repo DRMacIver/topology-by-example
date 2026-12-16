@@ -6,7 +6,7 @@ construction:
   args: [reciprocal-deletion, unit-interval]
 lean:
   type: "TopologyByExample.PolishLineGap.Space ⊕ unitInterval"
-  module: TopologyByExample.Spaces.PolishLineGapCompact
+  module: TopologyByExample.Spaces.Polish.Bundle02
 forms:
   subject: the unit-fraction complement with a closed interval
 ---

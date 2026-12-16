@@ -12,7 +12,7 @@ conditions:
     lean_proof: "TopologyByExample.CompactUniformUltrafilterOmegaOne.nontrivial"
 lean:
   type: TopologyByExample.CompactUniformUltrafilterOmegaOne
-  module: TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
 forms:
   subject: the compactified uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$
 ---

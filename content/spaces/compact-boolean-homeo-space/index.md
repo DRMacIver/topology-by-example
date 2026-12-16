@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.CompactBooleanHomeoSpace.Point
-  module: TopologyByExample.Spaces.CompactBooleanHomeoSpace
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle06
 forms:
   subject: the compact Boolean homeomorphism space
 ---

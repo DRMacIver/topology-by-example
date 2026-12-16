@@ -7,13 +7,13 @@ module
 
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Baire.Lemmas
-public import TopologyByExample.Spaces.BaloghSpaces
-public import TopologyByExample.Spaces.CHBouquetProfiles
-public import TopologyByExample.Spaces.CofiniteChains
-public import TopologyByExample.Spaces.CompactCantorBiconnected
-public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
-public import TopologyByExample.Spaces.TightNovak
-public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
+public import TopologyByExample.Spaces.SetTheoretic.Bundle05
+public import TopologyByExample.Spaces.SetTheoretic.Bundle08
+public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.Polish.Bundle06
+public import TopologyByExample.Spaces.General.Bundle28
+public import TopologyByExample.Spaces.SetTheoretic.Bundle04
+public import TopologyByExample.Theorems.SetTheoretic.Bundle13
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.FullNormality

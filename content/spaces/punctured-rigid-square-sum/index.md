@@ -9,7 +9,7 @@ conditions:
   lean_proof: "by nonempty_of_literal (TopologyByExample.PuncturedRigidSquareSum.not_lindelofSpace)"
 lean:
   type: TopologyByExample.PuncturedRigidSquareSum.Space
-  module: TopologyByExample.Spaces.PuncturedRigidSquareSum
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle08
 forms:
   subject: the sum of punctured rigid squares
 ---

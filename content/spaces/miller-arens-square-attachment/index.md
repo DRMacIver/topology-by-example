@@ -14,7 +14,7 @@ conditions:
     lean_proof: TopologyByExample.S2MillerRefinements.MillerArensSquare.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.S2MillerRefinements.MillerArensSquare required_pos_ch
-  module: TopologyByExample.Spaces.MillerAttachmentSpaces
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle06
 forms:
   subject: the Miller attachment of the Arens square
 references:

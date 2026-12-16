@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9754
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9754.curated100Frontier9754
+notes: >-
+  Finitely supported bit strings on the integers up to a level n, open sets being the sets closed
+  under extension and open on each level: closed sets are closed under truncation, so the space is
+  ultraconnected; shifts and finite flips are homeomorphisms acting transitively; and one bit splits
+  small open sets, so it is not locally connected. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness, with a simpler proof that it is not locally connected.
+  An earlier formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus
+  5.5 sessions reviewed the Lean.
+points: 10

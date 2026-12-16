@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HewittTelophase
-  module: TopologyByExample.Spaces.HewittTelophase
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle07
 forms:
   subject: the Hewitt star condensation over the telophase space
 ---

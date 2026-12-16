@@ -14,7 +14,7 @@ construction: base
 conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.OpenLongRayUpper.nontrivial}
 lean:
-  module: TopologyByExample.Spaces.OpenLongRayUpper
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
 forms:
   subject: the closed-ray topology on an order without a greatest element in which every countable subset is bounded above
 ---

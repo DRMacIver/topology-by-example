@@ -16,11 +16,11 @@ def toy():
 def test_signed_replay_with_contradiction_and_negative_conclusion(toy):
     a, b, c = ('alpha', True), ('beta', True), ('gamma', False)
     edge = Rule('other', (b,), c, 'other h0', ('Toy.Other',))
-    imports, proof, deps = reconstruct(toy, [a], [c], extra=[edge])
-    assert 'Toy.Other' in imports
-    assert 'deriveProfileRule' in proof and len(deps) == 2
-    _, reverse, _ = reconstruct(toy, [('gamma', True)], [('alpha', False)], extra=[edge])
-    assert 'fun hx' in reverse
+    forward = reconstruct(toy, [a], [c], extra=[edge])
+    assert 'Toy.Other' in forward.modules
+    assert [lit for lit, _ in forward.steps] == [b, c]
+    reverse = reconstruct(toy, [('gamma', True)], [('alpha', False)], extra=[edge])
+    assert [lit for lit, _ in reverse.steps] == [('beta', False), ('alpha', False)]
     with pytest.raises(ValueError, match='No reconstruction'):
         reconstruct(toy, [b], [a])
     with pytest.raises(ValueError, match='Contradiction'):
@@ -45,9 +45,9 @@ def test_row_recognition_keeps_ambient_and_rejects_unknown_tail(toy):
     assert targets(toy, items, body + ' ∧ Hidden X')[2] == ['q']
 
 
-def test_partial_profile_retains_unused_inputs_in_catalogue_order(toy):
-    _, proof, _ = reconstruct(toy, [('gamma', False), ('alpha', True)], [('beta', True)])
-    assert '(_h0 :' in proof and '(h1 :' in proof and ' X t h1)' in proof
+def test_partial_profile_tracks_which_inputs_were_used(toy):
+    trace = reconstruct(toy, [('gamma', False), ('alpha', True)], [('beta', True)])
+    assert trace.inputs == (('alpha', True),)
 
 
 @pytest.mark.parametrize('sign', [False, True])
@@ -64,24 +64,17 @@ def test_failed_literal_proof_uses_only_the_conflict_core(toy, sign):
     learned = failed_literal(toy, [c], goal, [left, right])
     assert learned.conclusion == goal and learned.premises == ()
     assert {'Toy.Left', 'Toy.Right'} <= set(learned.imports)
-    assert ('Classical.byContradiction' in learned.proof) == (not sign)
-    assert 'have deny' in learned.proof
+    assert set(learned.source.split(' / ')) == {'left', 'right'}
 
 
-def test_consequences_import_catalogue_modules_not_namespaces(toy, monkeypatch):
+def test_consequences_trace_the_same_carrier(toy):
     from topology_by_example import consequences
 
-    problems = {
-        key: {'lean_name': f'Example.Questions.{key}', 'lean_module': f'Example.Group{key}'}
-        for key in ('A', 'B')
-    }
-    seed = [('alpha', True), ('beta', True)]
-    rows = {'A': seed, 'B': seed[::-1]}
-    cert, _ = consequences.reduction(toy, seed, rows, ('A', 'B'), problems, [], 'reduction')
-    assert {'Example.GroupA', 'Example.GroupB'} <= set(cert.imports)
-    assert 'Example.Questions' not in cert.imports
-
-    monkeypatch.setattr(consequences, 'existence_proof', lambda *a, **kw: ([], '', 'proof'))
-    cert = consequences.witness(toy, 'A', seed, [], 'witness', problems['B'])
-    assert cert.imports == ('Example.GroupB',)
-    assert 'theorem result : Example.Questions.B' in cert.body
+    a, b = ('alpha', True), ('beta', True)
+    rows = {'A': [a], 'B': [b]}
+    report = dict(excluded=[], matches={'B': ['A']}, obligations=[])
+    plans, unsupported = consequences.plan(toy, rows, {'B': {b}}, {'A': {a}}, report, [], limit=1)
+    assert not any(unsupported.values())
+    plan, = plans
+    assert (plan['source'], plan['goal']) == ('A', 'B')
+    assert plan['dependencies'] == ('alpha-implies-beta',)

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HilbertCountableComplement
-  module: TopologyByExample.Spaces.HilbertSpaceCountableComplement
+  module: TopologyByExample.Spaces.General.Bundle19
 forms:
   subject: 'the Hilbert space $\ell^2$ with the countable complement topology'
 ---

@@ -3,7 +3,7 @@ name: 'Two-limit row fan'
 construction: base
 lean:
   type: TopologyByExample.MultiFan
-  module: TopologyByExample.Spaces.MultiFan
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
 forms:
   subject: 'the two-limit row fan'
 ---

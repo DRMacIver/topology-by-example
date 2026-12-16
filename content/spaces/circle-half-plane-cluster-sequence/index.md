@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.CircleHalfPlaneCluster.Space"
-  module: TopologyByExample.Spaces.CircleHalfPlaneClusterSequence
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle13
 ---
 ## Definition
 

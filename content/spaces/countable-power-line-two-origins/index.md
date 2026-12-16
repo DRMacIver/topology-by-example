@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → TopologyByExample.LineWithOrigins Bool"
-  module: TopologyByExample.Theorems.OpenProblemSpaceProperties
+  module: TopologyByExample.Theorems.General.Bundle23
 forms:
   subject: the countable power of the line with two origins
 ---

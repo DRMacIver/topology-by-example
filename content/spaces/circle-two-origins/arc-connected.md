@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.WithOrigins.arcConnectedSpace_circle
+lean: TopologyByExample.WithOrigins.injectivelyPathConnectedSpace_circle
 ---
 ## Proof
 

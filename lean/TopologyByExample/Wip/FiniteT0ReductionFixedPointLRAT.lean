@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Data.Nat.Pairing
 public import Std.Tactic.BVDecide.LRAT.Checker
-public import TopologyByExample.Slices.FiniteT0.Code
+public import TopologyByExample.Slices.FiniteT0.BundlePart01
 public import TopologyByExample.Wip.FiniteT0ReductionFixedPointSAT
 
 /-!

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FastSum
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Wip.FiniteT0ReducedCosets
 import TopologyByExample.Wip.FiniteT0ReducedBuckets
 

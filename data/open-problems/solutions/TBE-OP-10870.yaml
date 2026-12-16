@@ -1,11 +1,15 @@
 problem_id: TBE-OP-10870
 resolution: proved
-date: '2026-12-16'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryEngineFrontierZfc.op10870
-notes: Witnessed by the Klein bottle, found automatically by the topological space
-  query engine.
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Haiku 5.5 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedContentWitnesses1.curated100Frontier10870
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/846
+notes: The witness is the Klein bottle (the library's KleinBottle). It is compact and strongly locally
+  homogeneous and completely metrizable, hence countable dense homogeneous. It is second countable, hence
+  hereditarily separable, and its fundamental group is not abelian. The proof uses no hypothesis beyond
+  ZFC. Claude Haiku 5.5 drafted the Lean from library declarations and Claude Opus 5.5 checked it. Not
+  checked by a human. Not claimed as new.
 points: 10

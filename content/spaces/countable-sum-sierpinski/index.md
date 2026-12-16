@@ -9,7 +9,7 @@ construction:
   args: [discrete-naturals, sierpinski-space]
 lean:
   type: ℕ × Prop
-  module: TopologyByExample.Spaces.SimpleProducts
+  module: TopologyByExample.Spaces.General.Bundle15
 references:
   - {source: steen-seebach-2e, locator: "Example 55, p. 78", note: "on the positive integers, a set being open when with each odd number it contains the next even number"}
 forms:

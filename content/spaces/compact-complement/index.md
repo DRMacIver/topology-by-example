@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.CompactComplement"
-  module: TopologyByExample.Spaces.CompactComplement
+  module: TopologyByExample.Spaces.General.Bundle01
 references:
   - {source: steen-seebach-2e, locator: "Example 22, p. 51", note: "definition"}
 forms:

@@ -12,7 +12,7 @@ conditions:
   lean_proof: TopologyByExample.KnasterTychonoffPlankBouquet.nontrivial
 lean:
   type: TopologyByExample.KnasterTychonoffPlankBouquet
-  module: TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
+  module: TopologyByExample.Spaces.Polish.Bundle09
 forms:
   subject: the Knaster–Kuratowski bouquet over the Tychonoff plank
 references:

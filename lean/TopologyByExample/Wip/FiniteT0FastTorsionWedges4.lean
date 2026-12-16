@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FastWedgeRow
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
 public import TopologyByExample.Wip.FiniteT0FastMarked
 
 /-!

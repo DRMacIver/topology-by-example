@@ -6,110 +6,72 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.SmythPowerdomain.Basic
-public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.DomainTheory.Bundle01
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.ArcTransfers
-public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.Separation.Bundle01
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.CauchySequenceCompletion
-public import TopologyByExample.Theorems.ClosedSetMetricCollapse
-public import TopologyByExample.Theorems.CocountableTopology
-public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.CoherentOpenUnion
-public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.General.Bundle01
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle02
+public import TopologyByExample.Theorems.General.Bundle10
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.Connectedness.Bundle04
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DenseFilterExpansion
-public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.SetTheoretic.Bundle09
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DiscreteCompactExtension
-public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle04
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheory.Bundle03
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.DoubleJones
-public import TopologyByExample.Theorems.Dowker
-public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
-public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
-public import TopologyByExample.Theorems.Effros
-public import TopologyByExample.Theorems.ExcludedPointTopologies
-public import TopologyByExample.Theorems.FilterAttachment
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.DowkerAlephTwo.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle04
+public import TopologyByExample.Theorems.SetTheoretic.Bundle07
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HewittRealcompactification
-public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
-public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.KappaDowker.Basic
-public import TopologyByExample.Theorems.KappaDowker.Cardinals
-public import TopologyByExample.Theorems.KappaDowker.Normal
-public import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.LinkedFilterRecursion
-public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.KappaDowker.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle06
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Morita.Balogh.Basic
-public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
-public import TopologyByExample.Theorems.Morita.Balogh.Setup
-public import TopologyByExample.Theorems.Morita.BingH
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
-public import TopologyByExample.Theorems.Morita.MichaelType
-public import TopologyByExample.Theorems.OnePointWithTop
-public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.Morita.Bundle02
+public import TopologyByExample.Theorems.Morita.Bundle01
+public import TopologyByExample.Theorems.General.Bundle08
 public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.Polish.Bundle03
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.PrueferPart01
-public import TopologyByExample.Theorems.RayExtensions
-public import TopologyByExample.Theorems.Realcompact
-public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.General.Bundle03
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+public import TopologyByExample.Theorems.RearrangementNumber.Bundle01
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SeqCompactProduct
-public import TopologyByExample.Theorems.SequentialInverseLimit
-public import TopologyByExample.Theorems.SigmaDiscreteBase
+public import TopologyByExample.Theorems.Compactness.Bundle03
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.General.Bundle04
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.StationaryGraphTail
-public import TopologyByExample.Theorems.StationaryGraphTopology
-public import TopologyByExample.Theorems.StationaryOrdinal
-public import TopologyByExample.Theorems.StoneCechConstruction
-public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
-public import TopologyByExample.Theorems.StoneFiniteCode
+public import TopologyByExample.Theorems.General.Bundle09
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
 public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.SuslinCarrier
-public import TopologyByExample.Theorems.TwinPoints
-public import TopologyByExample.Theorems.UltraconnectedMetacompact
-public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.Polish.Bundle08
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
-public import TopologyByExample.Theorems.ZeroSets
 
 /-!
 # Curated-100 size ≤ 3 frontier problems (shard 05)
@@ -577,11 +539,11 @@ def Curated100Frontier8959 : Prop :=
     TotallyDisconnectedSpace X ∧
     ¬(TopologyByExample.CountablyMetacompactSpace X)
 
-/-- TBE-OP-8960: Space: arc connected, semiregular, not coherent. Does there exist a topological
-space that is arc connected, is semiregular, and is not coherent? -/
+/-- TBE-OP-8960: Space: injectively path connected, semiregular, not coherent. Does there exist a
+topological space that is injectively path connected, is semiregular, and is not coherent? -/
 def Curated100Frontier8960 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.SemiregularSpace X ∧
     ¬(TopologyByExample.CoherentSpace X)
 
@@ -2673,14 +2635,14 @@ def Curated100Frontier9203 : Prop :=
     T25Space X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
-/-- TBE-OP-9204: Space: contains a copy of $\beta\mathbb{N}$, hyperconnected, locally arc connected.
-Does there exist a topological space that contains a copy of $\beta\mathbb{N}$, is
-hyperconnected, and is locally arc connected? -/
+/-- TBE-OP-9204: Space: contains a copy of $\beta\mathbb{N}$, hyperconnected, locally injectively
+path connected. Does there exist a topological space that contains a copy of $\beta\mathbb{N}$, is
+hyperconnected, and is locally injectively path connected? -/
 def Curated100Frontier9204 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ContainsBetaNat X ∧
     PreirreducibleSpace X ∧
-    TopologyByExample.LocallyArcConnectedSpace X
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X
 
 /-- TBE-OP-9205: Space: contractible, unique sequential limits, not well-filtered. Does there exist
 a topological space that is contractible, has unique sequential limits, and is not
@@ -4890,12 +4852,12 @@ def Curated100Frontier9464 : Prop :=
     TopologyByExample.BiconnectedSpace X ∧
     ¬(TopologicalSpace.SeparableSpace X)
 
-/-- TBE-OP-9465: Space: arc connected, has a countable dispersion set, not countable tightness. Does
-there exist a topological space that is arc connected, has a countable dispersion set, and does
-not have countable tightness? -/
+/-- TBE-OP-9465: Space: injectively path connected, has a countable dispersion set, not countable
+tightness. Does there exist a topological space that is injectively path connected, has a countable
+dispersion set, and does not have countable tightness? -/
 def Curated100Frontier9465 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(TopologyByExample.CountablyTightSpace X)
 
@@ -4942,5 +4904,34 @@ def Curated100Frontier9470 : Prop :=
     Cardinal.mk X < Cardinal.continuum ∧
     TopologyByExample.LocallyRelativelyCompactSpace X ∧
     ¬(TopologyByExample.CountablyParacompactSpace X)
+
+/-! ### Follow-ups with arcs as embeddings -/
+
+/-- TBE-OP-11206: Space: arc connected, has a countable dispersion set, not countable tightness
+(with arcs). Does there exist a topological space that is arc connected, has a countable dispersion
+set, and does not have countable tightness, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11206 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.HasCountableDispersionSet X ∧
+    ¬(TopologyByExample.CountablyTightSpace X)
+
+/-- TBE-OP-11213: Space: contains a copy of $\beta\mathbb{N}$, hyperconnected, locally arc connected
+(with arcs). Does there exist a topological space that contains a copy of $\beta\mathbb{N}$, is
+hyperconnected, and is locally arc connected, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11213 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ContainsBetaNat X ∧
+    PreirreducibleSpace X ∧
+    TopologyByExample.LocallyArcConnectedSpace X
+
+/-- TBE-OP-11220: Space: arc connected, semiregular, not coherent (with arcs). Does there exist a
+topological space that is arc connected, is semiregular, and is not coherent, where arcs are
+embeddings of [0, 1]? -/
+def Curated100Frontier11220 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.SemiregularSpace X ∧
+    ¬(TopologyByExample.CoherentSpace X)
 
 end TopologyByExample.OpenProblems.FrontierMined

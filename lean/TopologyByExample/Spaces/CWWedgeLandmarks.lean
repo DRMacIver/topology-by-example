@@ -8,10 +8,10 @@ module
 public import Mathlib.GroupTheory.FreeGroup.Reduce
 public import Mathlib.Topology.Covering.Quotient
 public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Spaces.CountableBouquetOfCircles
+public import TopologyByExample.Spaces.General.Bundle05
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexOperators
+public import TopologyByExample.Theorems.CWComplexes.Bundle02
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 

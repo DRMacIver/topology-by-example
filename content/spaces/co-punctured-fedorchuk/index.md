@@ -4,7 +4,7 @@ construction: base
 requires: [diamond]
 lean:
   type: TopologyByExample.PuncturedFedorchuk.CoSpace required_pos_diamond
-  module: TopologyByExample.Spaces.PuncturedFedorchuk
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle07
 forms:
   subject: 'the compact-complement space of the punctured Fedorchuk compactum'
 ---

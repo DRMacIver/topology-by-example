@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.PolishLineGap.nonempty}
 lean:
   type: "TopologyByExample.PolishLineGap.Space"
-  module: TopologyByExample.Spaces.PolishLineGap
+  module: TopologyByExample.Spaces.Polish.Bundle02
 forms:
   subject: the real line with the positive unit fractions removed
 ---

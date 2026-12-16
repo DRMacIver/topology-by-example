@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [arc-connected, cardinality-less-than-c]
 conclusion: subsingleton
 status: lean
-lean: TopologyByExample.subsingleton_of_arcConnectedSpace_of_cardinalityLessThanContinuum
+lean: TopologyByExample.subsingleton_of_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum
 ---
 ## Statement
 

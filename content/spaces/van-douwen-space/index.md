@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily
-  module: TopologyByExample.Spaces.VanDouwenProperties
+  module: TopologyByExample.Spaces.General.Bundle10
 cross_ids:
   pi-base: S000161
 references:

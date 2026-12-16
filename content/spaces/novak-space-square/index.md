@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier"
-  module: TopologyByExample.Spaces.NovakNotNormal
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle04
 forms:
   subject: the square of Novak's space
 ---

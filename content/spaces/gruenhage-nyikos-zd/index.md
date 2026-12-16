@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.GruenhageNyikosZd.nontrivial
 lean:
   type: TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch
-  module: TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle10
 references:
   - source: kunen-1980-independence-proofs
     locator: Chapter II, §2 (Martin’s axiom and Q-sets)

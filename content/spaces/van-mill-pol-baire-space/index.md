@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by by_contra! h; exact TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_countablePower_not_baire inferInstance"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace
-  module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
+  module: TopologyByExample.Spaces.General.Bundle26
 forms:
   subject: the van Mill–Pol Baire space
 ---

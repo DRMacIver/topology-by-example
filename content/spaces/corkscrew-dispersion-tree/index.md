@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CorkscrewDispersionTreeUnit
-  module: TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
 forms:
   subject: the Tychonoff corkscrew dispersion tree
 ---

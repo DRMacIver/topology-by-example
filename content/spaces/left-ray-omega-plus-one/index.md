@@ -18,7 +18,7 @@ cross_ids:
   pi-base: S000166
 construction: base
 lean:
-  module: TopologyByExample.Spaces.LeftRayOmegaPlusOne
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
 forms:
   subject: the left ray topology on $\omega+1$
 references:

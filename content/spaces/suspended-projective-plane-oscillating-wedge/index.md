@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.Wild.WSuspendedPlane.nonempty}
 lean:
   type: TopologyByExample.Wild.WSuspendedPlane
-  module: TopologyByExample.Spaces.CWSuspendedWild
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the suspension of the real projective plane with an oscillating mapping cylinder
 ---

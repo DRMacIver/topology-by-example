@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.DomainTheorySpaces
-public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.DomainTheory.Bundle03
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Connectedness
@@ -15,7 +15,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
 
 /-!
 # Main-property closures for domain-theory and non-Hausdorff base spaces
@@ -581,8 +581,8 @@ theorem unitIntervalScottSpace_completelyNormalSpace :
     · exact Or.inr (UnitIntervalScottSpace.specLE_iff.2 h)
 
 /-- `UnitIntervalScottSpace` is locally arc connected. -/
-theorem unitIntervalScottSpace_locallyArcConnectedSpace :
-    LocallyArcConnectedSpace UnitIntervalScottSpace where
+theorem unitIntervalScottSpace_locallyInjectivelyPathConnectedSpace :
+    LocallyInjectivelyPathConnectedSpace UnitIntervalScottSpace where
   exists_open x U hU hxU := by
     refine ⟨U, hU, hxU, Subset.rfl, ⟨fun p q hpq ↦ ?_⟩⟩
     have hval_ne : p.val.val.val ≠ q.val.val.val := fun hEq ↦
@@ -656,8 +656,8 @@ theorem realScottSpace_completelyNormalSpace : CompletelyNormalSpace RealScottSp
     · exact Or.inr (RealScottSpace.specLE_iff.2 h)
 
 /-- `RealScottSpace` is locally arc connected. -/
-theorem realScottSpace_locallyArcConnectedSpace :
-    LocallyArcConnectedSpace RealScottSpace where
+theorem realScottSpace_locallyInjectivelyPathConnectedSpace :
+    LocallyInjectivelyPathConnectedSpace RealScottSpace where
   exists_open x U hU hxU := by
     refine ⟨U, hU, hxU, Subset.rfl, ⟨fun p q hpq ↦ ?_⟩⟩
     have hval_ne : p.val.val ≠ q.val.val := fun hEq ↦
@@ -1589,8 +1589,8 @@ theorem omegaOneSuccScottSpace_separableSpace : SeparableSpace OmegaOneSuccScott
     · exact WithTop.coe_lt_top b
 
 /-- `OmegaOneSuccScottSpace` is not arc connected. -/
-theorem omegaOneSuccScottSpace_not_arcConnectedSpace :
-    ¬ArcConnectedSpace OmegaOneSuccScottSpace := fun h ↦ by
+theorem omegaOneSuccScottSpace_not_injectivelyPathConnectedSpace :
+    ¬InjectivelyPathConnectedSpace OmegaOneSuccScottSpace := fun h ↦ by
   obtain ⟨γ, hγinj⟩ := h.exists_injective_path ⟨(⊥ : OmegaOne)⟩ ⟨⊤⟩
     (fun hEq ↦ WithTop.coe_ne_top (congrArg OmegaOneSuccScottSpace.val hEq))
   let toOpt : OmegaOneSuccScottSpace → Option OmegaOne := fun x ↦
@@ -1719,8 +1719,8 @@ theorem omegaOneTwoCopiesAlexSpace_not_separableSpace :
   exact not_lt_of_ge (hc ⟨d, hdD, rfl⟩) hdU
 
 /-- `OmegaOneTwoCopiesAlexSpace` is not arc connected. -/
-theorem omegaOneTwoCopiesAlexSpace_not_arcConnectedSpace :
-    ¬ArcConnectedSpace OmegaOneTwoCopiesAlexSpace := fun h ↦ by
+theorem omegaOneTwoCopiesAlexSpace_not_injectivelyPathConnectedSpace :
+    ¬InjectivelyPathConnectedSpace OmegaOneTwoCopiesAlexSpace := fun h ↦ by
   obtain ⟨γ, hγinj⟩ := h.exists_injective_path ⟨(⊥, false)⟩ ⟨(⊥, true)⟩ (fun hEq ↦
     Bool.false_ne_true (congrArg (fun z : OmegaOneTwoCopiesAlexSpace ↦ z.val.2) hEq))
   refine not_injective_continuous_unitInterval_of_omegaOne_tails
@@ -1744,8 +1744,8 @@ theorem omegaOneTwoCopiesAlexSpace_not_arcConnectedSpace :
       exact (((finite_singleton _).insert _).subset hsub).countable
 
 /-- `OmegaOneTwoCopiesAlexSpace` is not locally arc connected. -/
-theorem omegaOneTwoCopiesAlexSpace_not_locallyArcConnectedSpace :
-    ¬LocallyArcConnectedSpace OmegaOneTwoCopiesAlexSpace := fun h ↦ by
+theorem omegaOneTwoCopiesAlexSpace_not_locallyInjectivelyPathConnectedSpace :
+    ¬LocallyInjectivelyPathConnectedSpace OmegaOneTwoCopiesAlexSpace := fun h ↦ by
   obtain ⟨V, hVopen, h0V, _, hVarc⟩ := h.exists_open ⟨(⊥, false)⟩ univ isOpen_univ trivial
   have h1V : (⟨(Order.succ ⊥, false)⟩ : OmegaOneTwoCopiesAlexSpace) ∈ V :=
     hVopen _ h0V _ (Or.inr (Order.lt_succ ⊥))
@@ -1906,15 +1906,15 @@ private theorem twoOmegaOneTopScottSpace_not_inj_path
       exact (((finite_singleton _).insert _).subset hsub).countable
 
 /-- `TwoOmegaOneTopScottSpace` is not arc connected. -/
-theorem twoOmegaOneTopScottSpace_not_arcConnectedSpace :
-    ¬ArcConnectedSpace TwoOmegaOneTopScottSpace := fun h ↦ by
+theorem twoOmegaOneTopScottSpace_not_injectivelyPathConnectedSpace :
+    ¬InjectivelyPathConnectedSpace TwoOmegaOneTopScottSpace := fun h ↦ by
   obtain ⟨γ, hγinj⟩ := h.exists_injective_path ⟨Sum.inl (⊥, false)⟩ ⟨Sum.inr ()⟩
     (fun hEq ↦ Sum.inl_ne_inr (congrArg TwoOmegaOneTopScottSpace.val hEq))
   exact twoOmegaOneTopScottSpace_not_inj_path γ.continuous hγinj
 
 /-- `TwoOmegaOneTopScottSpace` is not locally arc connected. -/
-theorem twoOmegaOneTopScottSpace_not_locallyArcConnectedSpace :
-    ¬LocallyArcConnectedSpace TwoOmegaOneTopScottSpace := fun h ↦ by
+theorem twoOmegaOneTopScottSpace_not_locallyInjectivelyPathConnectedSpace :
+    ¬LocallyInjectivelyPathConnectedSpace TwoOmegaOneTopScottSpace := fun h ↦ by
   obtain ⟨V, hVopen, htopV, _, hVarc⟩ := h.exists_open ⟨Sum.inr ()⟩ univ isOpen_univ trivial
   rcases hVopen with rfl | ⟨α, β, _, _, rfl⟩
   · exact htopV
@@ -2139,14 +2139,16 @@ private theorem specRealSpace_exists_inj_path_in {U : Set SpecRealSpace} (hU : I
       hf_inj, hf_mem⟩
 
 /-- `SpecRealSpace` is arc connected. -/
-theorem specRealSpace_arcConnectedSpace : ArcConnectedSpace SpecRealSpace where
+theorem specRealSpace_injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace SpecRealSpace
+    where
   exists_injective_path x y hxy := by
     obtain ⟨γ, hγinj, _⟩ := specRealSpace_exists_inj_path_in isOpen_univ (mem_univ x)
       (mem_univ y) hxy
     exact ⟨γ, hγinj⟩
 
 /-- `SpecRealSpace` is locally arc connected. -/
-theorem specRealSpace_locallyArcConnectedSpace : LocallyArcConnectedSpace SpecRealSpace where
+theorem specRealSpace_locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    SpecRealSpace where
   exists_open x U hU hxU := by
     refine ⟨U, hU, hxU, Subset.rfl, ⟨fun p q hpq ↦ ?_⟩⟩
     obtain ⟨γ, hγinj, hγmem⟩ := specRealSpace_exists_inj_path_in hU p.property q.property
@@ -2327,8 +2329,8 @@ private theorem qpair_sep_Icc : ∀ t₁ t₂ : I, t₁ ≠ t₂ → (t₁ ≠ 0
     exact ⟨ab', Or.inr ⟨hA, hB⟩⟩
 
 /-- `PowerNatScottSpace` is locally arc connected. -/
-theorem powerNatScottSpace_locallyArcConnectedSpace :
-    LocallyArcConnectedSpace PowerNatScottSpace where
+theorem powerNatScottSpace_locallyInjectivelyPathConnectedSpace :
+    LocallyInjectivelyPathConnectedSpace PowerNatScottSpace where
   exists_open x U hU hxU := by
     classical
     obtain ⟨F, hFx, hFU⟩ := hU x hxU

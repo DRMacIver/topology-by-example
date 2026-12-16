@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullPi1CertBridge
-public import TopologyByExample.Wip.FiniteT0FullHigmanPres
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 
 /-!
 # The fundamental group of the core of the 161-point Higman block model

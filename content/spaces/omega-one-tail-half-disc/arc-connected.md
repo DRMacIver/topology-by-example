@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OmegaOneTailHalfDisc.arcConnectedSpace
+lean: TopologyByExample.OmegaOneTailHalfDisc.injectivelyPathConnectedSpace
 ---
 ## Proof
 

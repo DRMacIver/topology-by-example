@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.WeakHilbert.arcConnectedSpace
+lean: TopologyByExample.WeakHilbert.injectivelyPathConnectedSpace
 ---
 For distinct $x, y \in H$, the straight segment $t \mapsto (1 - t)x + ty$
 on $I = [0, 1]$ is injective. Its composition with every continuous linear

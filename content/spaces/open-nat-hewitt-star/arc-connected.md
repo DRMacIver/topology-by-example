@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OpenNatHewittStar.arcConnectedSpace
+lean: TopologyByExample.OpenNatHewittStar.injectivelyPathConnectedSpace
 ---
 ## Proof
 

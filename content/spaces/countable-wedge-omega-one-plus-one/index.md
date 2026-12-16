@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CountableWedgeOmegaOne
-  module: TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
+  module: TopologyByExample.Spaces.CWComplexes.Bundle08
 forms:
   subject: 'the countable wedge of $[0, \omega_1]$ at $\omega_1$'
 ---

@@ -8,8 +8,8 @@ module
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Spaces.CompactHausdorffBatch8QSetCompacta
+public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle11
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import Mathlib.Analysis.Normed.Group.InfiniteSum
@@ -21,17 +21,17 @@ import Mathlib.Topology.Instances.Rat
 import Mathlib.Topology.MetricSpace.Perfect
 import Mathlib.Topology.Separation.GDelta
 import Mathlib.Topology.UrysohnsLemma
-import TopologyByExample.Operators.OnePoint
-import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
+import TopologyByExample.Operators.ConsolidatedPart01
+import TopologyByExample.Theorems.CompactHausdorff.Bundle07
 import TopologyByExample.Theorems.CompactHausdorffClasses
-import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
+import TopologyByExample.Theorems.CompactHausdorff.Bundle02
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.LuzinSets
-import TopologyByExample.Theorems.OnePointCompletelyNormal
+import TopologyByExample.Theorems.Polish.Bundle09
+import TopologyByExample.Theorems.Separation.Bundle01
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Separation
 

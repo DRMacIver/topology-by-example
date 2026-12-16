@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FiniteSupportSequences
-  module: TopologyByExample.Spaces.FiniteSupportSequences
+  module: TopologyByExample.Spaces.General.Bundle07
 forms:
   subject: the space of eventually-zero real sequences
 ---

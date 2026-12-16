@@ -1,0 +1,11 @@
+problem_id: TBE-OP-8188
+resolution: disproved
+points: 10
+date: '2026-12-16'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TheoryEngineBatch.op8188
+notes: Disproved in ZFC via the theory engine using verified implications (TopologyByExample.OpenProblems.Solutions.CdhSeparation.t1_of_separable_cdh,
+  t1-implies-d-space).

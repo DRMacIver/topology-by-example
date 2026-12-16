@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.AlexandroffDuplicate.nontrivial}
 lean:
   type: TopologyByExample.AlexandroffDuplicate TopologyByExample.IndiscreteIrrationalExtension
-  module: TopologyByExample.Operators.CoreDuplicateTransfers
+  module: TopologyByExample.Operators.ConsolidatedPart05
 forms:
   subject: the Alexandroff duplicate of the indiscrete irrational extension of the real line
 ---

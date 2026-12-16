@@ -32,7 +32,8 @@ from topology_by_example.content import (
     space_row,
     validate_content,
 )
-from topology_by_example.content_lean import _render_slice, render, render_slices, slice_lean_name
+from topology_by_example.content_lean import slice_lean_name
+from topology_by_example import catalogue
 from topology_by_example.slices import (
     Independent,
     Refuted,
@@ -399,7 +400,7 @@ def test_side_conditions(copy):
                                        "construction: base\nconditions:\n  - {condition: nonempty, status: proved}\n"))
     c = load_content(copy)
     assert any("gamma-implies-beta is violated" in x for x in space_row(c, "s001").contradictions)
-    assert "[Nonempty X] :" in render(c)  # the condition is a hypothesis of the theorem's statement
+    assert any(["inst", "c1", "Nonempty X"] in claim["vars"] for claim in catalogue.laws(c))
 
 
 def test_side_condition_implied_by(copy):
@@ -411,10 +412,9 @@ def test_side_condition_implied_by(copy):
     c = load_content(copy)
     assert validate_content(c) == []
     assert c.conditions["nonempty"].implied_by == (("alpha", False),)
-    out = render(c)
-    assert "-- nonempty is implied by ~alpha" in out
-    assert f"    (¬({c.properties['alpha'].lean})) → (Nonempty X) :=\n    fun h ↦ Foo.proof h" in out.replace(
-        "(X : Type u) [TopologicalSpace X] :\n", "")
+    r = next(r for r in catalogue.direct(c) if r["label"] == "alpha/nonempty")
+    assert r["target"] == ["implies", ["not", c.properties["alpha"].lean], "Nonempty X"]
+    assert r["proof"] == "fun h ↦ Foo.proof h"
     # a proof is required, unknown properties and malformed literals are refused
     write(copy / "conditions.yaml", f"- id: nonempty\n  lean: Nonempty X\n  {forms}\n  implied_by: [~alpha]\n")
     assert any("implied_by_proof" in x for x in load_content(copy).problems)
@@ -434,7 +434,7 @@ def test_general_theorem(copy):
     assert validate_content(c) == []
     t = c.theorems["big-theorem"]
     assert t.properties() == {"alpha"} and t.id not in {i.id for i in c.implications()}
-    assert "assert_standard_axioms Foo.bar" in render(c)
+    assert catalogue.declaration("Foo.bar") in catalogue.laws(c)
     write(copy / "theorems" / "bad.md", "---\nname: Bad\nkind: general\nhypotheses: [alpha]\nstatus: proved\n---\nx\n")
     assert any("not a field of a general theorem" in p for p in load_content(copy).problems)
 
@@ -620,25 +620,14 @@ def test_compare_pinned():
 
 def test_render_slices(toy):
     assert slice_lean_name("s1") == "S1" and slice_lean_name("big-slice") == "BigSlice"
-    assert "-- slice toy: no Lean module TopologyByExample.Slices.Toy" in render_slices(toy, lean_dir=FIXTURE)
-    text = "\n".join(_render_slice(toy, toy.slices["toy"]))
-    assert "(TopologyByExample.Slices.Toy.prop 0).Holds X ↔" in text
-    assert "def toyTable : List (Row 3 × Outcome 3 4) := [" in text
-    assert text.count("    (![") == 8
-    assert "example : TopologyByExample.Slices.Toy.data.top = 0 := rfl" in text
-    # both checks of the full table are emitted, and go through the kernel (the elaborator's `decide`
-    # exceeds the recursion limit on a 512-row table)
-    assert "example : toyTable.map (·.1.toList) = (Row.all 3).map Row.toList :=" in text
-    assert text.count("decide +kernel") == 2
-    assert ("example : toyTable.all (fun e ↦ TopologyByExample.Slices.Toy.data.solve e.1 == e.2) = true := by\n"
-            "  decide +kernel") in text
+    assert len(check_slice(toy, toy.slices["toy"]).results) == 8
 
 
-def test_render_lean(toy):
-    text = render(toy, lean_dir=FIXTURE)  # no hand-written modules there
-    assert "example (X : Type u) [TopologicalSpace X] [ToyAlpha X] :\n    ToyBeta X :=\n    inferInstance" in text
-    assert "-- sum-alpha: status proved" in text
-    assert "TopologicalSpace (X ⊕ Y)" in text
+def test_original_claims(toy):
+    laws = list(catalogue.laws(toy))
+    assert any(["inst", "h1", "ToyAlpha X"] in r["vars"] and r["target"] == "ToyBeta X"
+               and r["proof"] == "inferInstance" for r in laws)
+    assert not any(r["label"] == "sum-alpha" for r in laws)
 
 
 def test_clause_sets_compared_by_logical_equivalence():
@@ -861,14 +850,9 @@ def test_theory_projection_guard_fails(copy):
 def test_render_lean_named_implication_with_non_class_hypothesis(copy):
     _secondary(copy, "delta", "∀ s : Set X, s.Countable")
     _implication(copy, "alpha-delta-implies-beta", "alpha, delta", "beta", "lean", "lean: Toy.foo\n")
-    text = render(load_content(copy), lean_dir=FIXTURE)
-    assert ("example (X : Type u) [TopologicalSpace X] [ToyAlpha X] (h2 : ∀ s : Set X, s.Countable) :\n"
-            "    ToyBeta X :=\n    Toy.foo h2") in text
-    assert "open Set Filter Topology Cardinal" in text
-
-
-# ---------------------------------------------------------------------------
-# Results about a single space
+    r = next(r for r in catalogue.laws(load_content(copy)) if r["proof"] == "Toy.foo")
+    assert r["args"] == ["h2"]
+    assert r["vars"][-1] == ["hyp", "h2", "∀ s : Set X, s.Countable"]
 
 
 def test_space_results(toy, copy):
@@ -877,16 +861,14 @@ def test_space_results(toy, copy):
     r = sp.results["toy-lemma"]
     assert r.key == "s110/toy-lemma" and r.status == "proved" and r.order is None and r.axioms == ()
     assert r in list(iter_records(toy))
-    assert "-- Result" not in render(toy, lean_dir=FIXTURE)  # only lean-status results are checked
+    assert catalogue.declaration("Toy.lemma") not in catalogue.facts(toy)
     idx = copy / "spaces" / "s110" / "index.md"
     idx.write_text(idx.read_text().replace("lean: null", "lean: {type: Toy, module: Toy}"))
     f = copy / "spaces" / "s110" / "results" / "toy-lemma.md"
     f.write_text(f.read_text().replace("status: proved", "status: lean\nlean: Toy.lemma"))
     c = load_content(copy)
     assert validate_content(c) == []
-    text = render(c, lean_dir=FIXTURE)
-    assert ("-- Result s110/toy-lemma: A toy lemma about $s_{110}$\nnoncomputable example := @Toy.lemma\n"
-            "assert_standard_axioms Toy.lemma") in text
+    assert catalogue.declaration("Toy.lemma") in catalogue.facts(c)
 
 
 def test_space_result_schema_errors(copy):
@@ -1188,62 +1170,10 @@ def test_render_lean_independent_cases(copy):
                  .replace("value: true, status: proved", "value: true, status: lean, lean: Toy.c2, lean_proof: \"fun h ↦ Toy.c2 h\""))
     c = load_content(copy)
     assert validate_content(c) == []
-    text = render(c, lean_dir=FIXTURE)
-    assert ("-- Case 1 of s001/beta: toy-axiom → beta = false\n"
-            "example : (True) → (¬(ToyBeta Toy001)) :=\n    Toy.c1") in text
-    assert ("-- Case 2 of s001/beta: ~toy-axiom → beta = true\n"
-            "example : (¬(True)) → (ToyBeta Toy001) :=\n    fun h ↦ Toy.c2 h") in text
-    assert "-- s001: beta = independent" not in text
-
-
-def test_render_slice_with_a_chain(copy):
-    """A chain is a clause of the Lean data like any other, keyed by its theorem ids; its
-    hypotheses are listed in order of first appearance along the chain."""
-    from topology_by_example.content_lean import slice_clauses
-
-    sf.chain_study(copy)
-    c = load_content(copy)
-    text = "\n".join(_render_slice(c, c.slices["toy"]))
-    assert f"    ⟨[0], some 1⟩ -- 0: {sf.CHAIN_KEY}" in text
-    assert "def toyTable : List (Row 3 × Outcome 3 4) := [" in text  # no open rows: the full table
-    assert f"refuted by {sf.CHAIN_KEY}" in text
-    # first appearance along the chain, not slice order: gamma, then alpha
-    (copy / "theorems" / "alpha-implies-delta.md").unlink()
-    sf.implication(copy, "gamma-alpha-implies-delta", "gamma, alpha", "delta")
-    sf.set_slice(copy, "[alpha-implies-delta, delta-implies-beta]", "[gamma-alpha-implies-delta, delta-implies-beta]")
-    c = load_content(copy)
-    assert validate_content(c) == []
-    (x, hyps, concl), = [e for e in slice_clauses(c, c.slices["toy"]) if e[0].chain]
-    assert x.order == ("gamma", "alpha", "beta") and (hyps, concl) == ([2, 0], 1)
-
-
-def test_render_slice_with_open_rows(copy):
-    """A study with open rows: the module's open rows are checked against the content's, the
-    Python result on every row is a compact table compared with `solveExcept` by kernel
-    evaluation, and the `lean` field's theorems have the shapes with the open rows set aside."""
-    sf.open_study(copy)
-    sf.set_slice(copy, "top_space: top\n", "top_space: top\nlean:\n  module: TopologyByExample.Slices.Toy.Complete\n"
-                 "  correctness: Toy.correct\n  completeness: Toy.complete\n")
-    c = load_content(copy)
-    s = c.slices["toy"]
-    text = "\n".join(_render_slice(c, s))
-    ns = "TopologyByExample.Slices.Toy"
-    assert (f"example : {ns}.openRows.map Row.toList = [\n    [false, false, false],\n    [false, false, true]\n"
-            "    ] := by decide") in text
-    assert "def toyTable : List OutcomeCode := [" in text
-    assert "    .open, -- 000: open (toy-problem)" in text
-    assert "    .refuted 0, -- 100: refuted by alpha-implies-beta" in text
-    assert "    .witness [0] -- 111: witness" in text
-    assert "    .witness [1, 2], -- 010: witness" in text
-    assert (f"example : (Row.all 3).map (fun r ↦ ({ns}.data.solveExcept {ns}.openRows r).code {ns}.data) =\n"
-            "    toyTable := by") in text
-    assert "decide +kernel" in text
-    assert f"({ns}.data.solveExcept {ns}.openRows r).Correct {ns}.data {ns}.openRows {ns}.prop B r :=" in text
-    assert "  ⟨_, fun r ↦ Toy.correct (r := r)⟩" in text
-    assert f"example : ∀ r : Row 3, r ∉ {ns}.openRows →" in text
-    assert "  fun r hr ↦ Toy.complete (r := r) hr" in text
-    assert "#print axioms Toy.complete" in text
-    assert "Outcome 3" not in text
+    cases = [r for r in catalogue.facts(c) if r["label"].startswith("s001/beta")]
+    assert [r["proof"] for r in cases] == ["Toy.c1", "fun h ↦ Toy.c2 h"]
+    assert cases[0]["target"] == ["implies", "True", ["not", ["at", "ToyBeta X", "Toy001"]]]
+    assert cases[1]["target"] == ["implies", ["not", "True"], ["at", "ToyBeta X", "Toy001"]]
 
 
 def test_conditional_results_of_a_study(copy):
@@ -1293,26 +1223,6 @@ def test_problem_lean_list_and_axiom_negation(copy):
     assert c.axioms["toy-axiom"].negation == "the toy axiom fails"
     p.write_text(p.read_text().replace("{declaration: Toy.result, statement:", "{declaration: Toy.result, what:"))
     assert any("'lean' must be a list of {declaration" in x for x in load_content(copy).problems)
-
-
-def test_conditional_and_count_in_the_slice_check(copy):
-    """The generated slice check states each conditional result with the axioms' statements as
-    hypotheses, the count under them, and checks the axioms they use."""
-    from topology_by_example.content_lean import _render_conditional, _render_count
-
-    sf.conditional_study(copy)
-    sf.set_slice(copy, "conditional_spaces: [s001]",
-                 "conditional_spaces: [s001]\nconditional:\n  - axioms: [toy-axiom]\n    completeness: Toy.complete\n"
-                 "    count: Toy.count\n")
-    c = load_content(copy)
-    text = "\n".join(_render_conditional(c, c.slices["toy"], "Ns", 3, 5))
-    assert "example : (True) → ∀ r : Row 3,\n    ((∃ X : TopCat.{u}, Realises Ns.prop X r) ↔ Ns.data.Consistent r) :=\n" \
-           "  fun h₁ r ↦ Toy.complete h₁ (r := r)" in text
-    assert "example : (True) → {r : Row 3 | ∃ X : TopCat.{u}, Realises Ns.prop X r}.ncard = 5 :=\n" \
-           "  fun h₁ ↦ Toy.count h₁" in text
-    assert "#print axioms Toy.complete" in text and "#print axioms Toy.count" in text
-    # without axioms, a study with open rows bounds the count
-    assert _render_count("Ns", 3, 5, 2, "Toy.n")[0].endswith(".ncard ∈ Set.Icc 3 5 :=")
 
 
 # ---------------------------------------------------------------------------
@@ -1482,7 +1392,7 @@ def test_incompatible_inherited_requirements_are_rejected(copy):
     assert any('pair/index.md' in p and 'jointly consistent' in p for p in problems)
 
 
-def test_generator_binds_required_axioms_for_dependent_types_and_proofs(copy):
+def test_verifier_binds_required_axioms_for_dependent_types_and_proofs(copy):
     from topology_by_example.content_lean import required_axiom_name
 
     write(copy / 'axioms' / 'ch.md', TOY_AXIOM)
@@ -1492,10 +1402,9 @@ def test_generator_binds_required_axioms_for_dependent_types_and_proofs(copy):
     sp.lean = {'type': 'ConditionalSpace required_pos_ch', 'module': 'ConditionalSpace'}
     v = sp.values['gamma']
     v.status, v.lean, v.lean_proof = 'lean', 'conditionalGamma', 'conditionalGamma required_pos_ch'
-    out = render(c, lean_dir=FIXTURE)
-    assert 'example (required_pos_ch : True) : TopologicalSpace (ConditionalSpace required_pos_ch)' in out
-    assert 'conditionalGamma required_pos_ch' in out
-    assert 'set_option linter.unusedVariables false\n' in out
+    r = next(r for r in catalogue.facts(c) if r["label"] == "s001/gamma")
+    assert r["vars"] == [["hyp", "required_pos_ch", "True"]]
+    assert r["proof"] == v.lean_proof
     assert required_axiom_name('~ch') == 'required_neg_ch'
     assert required_axiom_name('a-b') != required_axiom_name('a_2d_b')
 

@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.HewittStarDoubledCircle.not_locallyArcConnectedSpace
+lean: TopologyByExample.HewittStarDoubledCircle.not_locallyInjectivelyPathConnectedSpace
 ---
 Because $T$ is Hausdorff, fix disjoint open neighbourhoods $E^-$ of $a^-$ and $E^+$ of $a^+$ in $T$. For any subset $S \subseteq B$, define $G(S) \subseteq X$ inductively as the smallest subset of $X$ containing $\iota(S)$ such that whenever $c_i(a^+) \in G(S)$ (respectively $c_i(a^-) \in G(S)$), all ordinary points $(i, k, u)$ with $(k, u) \in E^+$ (respectively $E^-$) belong to $G(S)$.
 

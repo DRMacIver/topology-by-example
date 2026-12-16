@@ -10,12 +10,11 @@ public import Mathlib.Data.Nat.Log
 public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Spaces.BucketHandle
-public import TopologyByExample.Spaces.RigidDendrite
+public import TopologyByExample.Spaces.Polish.Bundle08
+public import TopologyByExample.Spaces.GroupsAndActions.Bundle04
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic1
-public import TopologyByExample.Theorems.PolishSpacesDimDecomp
-public import TopologyByExample.Theorems.PolishSpacesOrderDim
+public import TopologyByExample.Theorems.Polish.Bundle08
+public import TopologyByExample.Theorems.Polish.Bundle06
 
 /-!
 # Rigid dendrite attachments and landmark rigid Polish spaces

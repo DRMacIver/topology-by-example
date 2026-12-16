@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8810
+resolution: literature_resolution
+side: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8810.not_curated100Frontier8810
+notes: >-
+  Lutzer's theorem: a linearly ordered space with a Gδ diagonal is metrizable. A submetrizable space
+  has a Gδ diagonal, so every submetrizable linearly orderable space is metrizable. The Lean proof
+  builds a development from convex neighbourhoods inside the open sets around the diagonal and
+  applies Bing's metrization theorem through monotone normality. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude
+  Opus 5.5 formalized it, following Astra's verdict and its appeal to Lutzer's theorem. An earlier
+  formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

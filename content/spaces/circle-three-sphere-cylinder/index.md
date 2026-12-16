@@ -5,7 +5,7 @@ construction:
   args: [circle-cross-three-sphere, unit-interval]
 lean:
   type: "(Circle × TopologyByExample.ThreeSphere) × unitInterval"
-  module: TopologyByExample.Spaces.CWCylinderExamples
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the cylinder on the product of the circle and the three-sphere
 ---

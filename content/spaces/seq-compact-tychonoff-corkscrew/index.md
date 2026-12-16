@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_not_completelyRegular)"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew
-  module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
+  module: TopologyByExample.Spaces.General.Bundle26
 forms:
   subject: the sequentially compact Tychonoff corkscrew
 ---

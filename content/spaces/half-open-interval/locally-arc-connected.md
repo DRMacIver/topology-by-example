@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_halfOpenInterval
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_halfOpenInterval
 ---
 ## Proof
 

@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.TwoEndedQuadrant"
-  module: TopologyByExample.Spaces.TwoEndedQuadrant
+  module: TopologyByExample.Spaces.General.Bundle25
 ---
 ## Definition
 

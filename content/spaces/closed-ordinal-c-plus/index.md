@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.ClosedOrdinalCPlus.nontrivial
 lean:
   type: TopologyByExample.ClosedOrdinalCPlus.Space
-  module: TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle06
 forms:
   subject: the closed ordinal space $[0, \mathfrak{c}^+]$
 ---

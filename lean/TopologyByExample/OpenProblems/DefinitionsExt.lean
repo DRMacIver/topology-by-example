@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Theorems.TopologicalGroupDefinitions
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle01
 
 /-!
 # Extended Pure-Topology Definitions for Exhaustive Open-Problem Formalizations
@@ -40,18 +40,20 @@ each open cover `𝒰` a countable open refinement `r 𝒰` such that `𝒰` ref
 refines `r 𝒱`. -/
 def IsMonotonicallyLindelof (X : Type u) [TopologicalSpace X] : Prop :=
   ∃ r : Set (Set X) → Set (Set X),
-    (∀ 𝒰, (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
+    (∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
       (r 𝒰).Countable ∧ (∀ V ∈ r 𝒰, IsOpen V ∧ ∃ U ∈ 𝒰, V ⊆ U) ∧ ⋃₀ (r 𝒰) = univ) ∧
-    ∀ 𝒰 𝒱, (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ → (∀ W ∈ 𝒱, IsOpen W) → ⋃₀ 𝒱 = univ →
+    ∀ 𝒰 𝒱 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
+      (∀ W ∈ 𝒱, IsOpen W) → ⋃₀ 𝒱 = univ →
       (∀ U ∈ 𝒰, ∃ W ∈ 𝒱, U ⊆ W) → ∀ V ∈ r 𝒰, ∃ W ∈ r 𝒱, V ⊆ W
 
 /-- A topological space `X` is *monotonically compact* if there is an operator `r` assigning to
 each open cover `𝒰` a finite open refinement `r 𝒰` preserving refinement order. -/
 def IsMonotonicallyCompact (X : Type u) [TopologicalSpace X] : Prop :=
   ∃ r : Set (Set X) → Set (Set X),
-    (∀ 𝒰, (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
+    (∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
       (r 𝒰).Finite ∧ (∀ V ∈ r 𝒰, IsOpen V ∧ ∃ U ∈ 𝒰, V ⊆ U) ∧ ⋃₀ (r 𝒰) = univ) ∧
-    ∀ 𝒰 𝒱, (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ → (∀ W ∈ 𝒱, IsOpen W) → ⋃₀ 𝒱 = univ →
+    ∀ 𝒰 𝒱 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
+      (∀ W ∈ 𝒱, IsOpen W) → ⋃₀ 𝒱 = univ →
       (∀ U ∈ 𝒰, ∃ W ∈ 𝒱, U ⊆ W) → ∀ V ∈ r 𝒰, ∃ W ∈ r 𝒱, V ⊆ W
 
 /-- A topological space `X` is *monotonically countably paracompact* if every decreasing sequence

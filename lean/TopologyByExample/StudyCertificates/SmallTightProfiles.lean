@@ -1,0 +1,297 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.OpenProblems.Resolved.FrontierMinedCompactHausdorff
+public import TopologyByExample.StudyCertificates.CompactLaws
+import TopologyByExample.Theorems.Compactness.Bundle05
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
+public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
+import TopologyByExample.Theorems.CompactHausdorff.Bundle07
+import TopologyByExample.Theorems.CompactHausdorff.Bundle06
+import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.CompactHausdorff.Bundle09
+import TopologyByExample.Operators.Sum
+
+/-!
+# Small compacta of countable tightness that fail sequential compactness
+
+The seed hypotheses separate the external forcing arguments from the verified
+operations and checks against all 598 candidate words.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+public section
+
+open Set Topology TopologicalSpace
+open scoped TopologyByExample
+
+namespace TopologyByExample.OpenProblems.Solutions.SmallTightProfiles
+
+open Slices.CompactHausdorff Slices.CompactHausdorff.Witnesses
+
+-- These premises belong to the calling study. A global instance would assert them unconditionally.
+set_option linter.concreteInstances false
+variable [StudyInputs]
+open CompactHausdorff
+
+/-- Low bit first, in the order of the compact study. -/
+def bits (n : Nat) (i : Fin 28) := n.testBit i.val
+
+omit [StudyInputs] in
+private theorem coord {X : Type} [TopologicalSpace X] {r : Fin 28 → Bool}
+    (h : studyRow X = r) (i : Fin 28) : studyProperty X i ↔ r i = true := by
+  rw [← h]
+  classical
+  exact decide_eq_true_iff.symm
+
+private def flags (s c z : Bool) (X : Type) [TopologicalSpace X] : Prop :=
+  CompactSpace X ∧ T2Space X ∧ CardinalityAtMostContinuum X ∧ CountablyTightSpace X ∧
+    ¬ SeqCompactSpace X ∧ HasNontrivialConvergentSequence X ∧ ¬ CompletelyNormalSpace X ∧
+    ¬ HereditarilySeparableSpace X ∧ (SeparableSpace X ↔ s = true) ∧
+    (studyProperty X 6 ↔ c = true) ∧ (ZeroDimensionalSpace X ↔ z = true)
+
+private theorem sums (h : Seed) (i : PartnerSpace)
+    (h2 : witnessRows i 2 = true) (h10 : witnessRows i 10 = true)
+    (h13 : witnessRows i 13 = true) (h17 : witnessRows i 17 = false)
+    (h18 : witnessRows i 18 = false) :
+    ∃ (Z : Type) (_ : TopologicalSpace Z), Nonempty Z ∧ ¬PreconnectedSpace Z ∧
+      flags (witnessRows i 5) (witnessRows i 6) (witnessRows i 20) Z := by
+  obtain ⟨Y, t, ⟨hc, ht⟩, hr⟩ := witnessRows_realised i
+  obtain ⟨X, _, _, _, hx, hxt, hn, hz, hs⟩ := h
+  have hq : HasNontrivialConvergentSequence Y := (coord hr 13).mpr h13
+  obtain ⟨_, y, _⟩ := hq.out
+  have : Nonempty Y := ⟨y⟩
+  have : Nonempty X := by
+    by_contra hem
+    have := not_nonempty_iff.mp hem
+    exact hn inferInstance
+  refine ⟨X ⊕ Y, inferInstance, inferInstance, not_preconnectedSpace_sum,
+    inferInstance, inferInstance, cardinalityAtMostContinuum_sum_iff.mpr ⟨hx, (coord hr 2).mpr h2⟩,
+    countablyTightSpace_sum_iff.mpr ⟨hxt, (coord hr 10).mpr h10⟩,
+    fun h' ↦ hn (seqCompactSpace_sum_iff.mp h').1,
+    hasNontrivialConvergentSequence_sum_iff.mpr (.inr hq),
+    fun h' ↦ Bool.eq_false_iff.mp h17 ((coord hr 17).mp (completelyNormalSpace_sum_iff.mp h').2),
+    fun h' ↦ Bool.eq_false_iff.mp h18
+      ((coord hr 18).mp (hereditarilySeparableSpace_sum_iff.mp h').2),
+    separableSpace_sum_iff.trans ((and_iff_right hs).trans (coord hr 5)),
+    ccc_sum_iff.trans
+      ((and_iff_right countableChainCondition_of_separableSpace).trans (coord hr 6)),
+    zeroDimensionalSpace_sum_iff.trans ((and_iff_right hz).trans (coord hr 20))⟩
+
+private def word (s c z k : Bool) : ℕ :=
+  (if s then 9324 else if c then 9292 else 9228) +
+    (if z then 1048576 else 0) + (if k then 134217728 else 0)
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
+-- Propagate the distinguishing properties and check the encoding of the free flags.
+omit [StudyInputs] in
+private theorem unique_word (r : Fin 28 → Bool) (hr : Compatible r)
+    (h2 : r 2 = true) (h10 : r 10 = true) (h12 : r 12 = false) (h13 : r 13 = true)
+      (h17 : r 17 = false) (h18 : r 18 = false) :
+    r = bits (word (r 5) (r 6) (r 20) (r 27)) := by
+  obtain ⟨a, laws⟩ := hr
+  have admissible : r 5 = true → r 6 = true := by grind only
+  have facts : r 0 = false ∧ r 1 = false ∧ r 2 = true ∧ r 3 = true ∧ r 4 = false ∧ r 7 = false ∧
+      r 8 = false ∧ r 9 = false ∧ r 10 = true ∧ r 11 = false ∧ r 12 = false ∧
+      r 13 = true ∧ r 14 = false ∧ r 15 = false ∧ r 16 = false ∧ r 17 = false ∧
+      r 18 = false ∧ r 19 = false ∧ r 21 = false ∧ r 22 = false ∧ r 23 = false ∧
+      r 24 = false ∧ r 25 = false ∧ r 26 = false := by
+    grind only
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23⟩ := facts
+  apply Slices.CompactHausdorff.ext
+  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23]
+  generalize r 5 = b5, r 6 = b6, r 20 = b20, r 27 = b27 at admissible ⊢
+  revert admissible
+  revert b5 b6 b20 b27
+  decide +kernel
+
+private theorem realise {s c z k : Bool} {X : Type} [TopologicalSpace X]
+    (h : flags s c z X) (hk : PreconnectedSpace X ↔ k = true) :
+    bits (word s c z k) ∈ realisedRows := by
+  obtain ⟨hc, ht, h2, h10, h12, h13, h17, h18, h5, h6, h20⟩ := h
+  let r := Witnesses.studyRow X
+  have hi : Witnesses.studyRow X = r := rfl
+  have laws := compatible X
+  have hw := unique_word r laws ((coord hi 2).mp h2) ((coord hi 10).mp h10)
+    (Bool.eq_false_iff.mpr (mt (coord hi 12).mpr h12)) ((coord hi 13).mp h13)
+    (Bool.eq_false_iff.mpr (mt (coord hi 17).mpr h17))
+    (Bool.eq_false_iff.mpr (mt (coord hi 18).mpr h18))
+  rw [Bool.eq_iff_iff.mpr ((coord hi 5).symm.trans h5),
+    Bool.eq_iff_iff.mpr ((coord hi 6).symm.trans h6),
+    Bool.eq_iff_iff.mpr ((coord hi 20).symm.trans h20),
+    Bool.eq_iff_iff.mpr ((coord hi 27).symm.trans hk)] at hw
+  refine ⟨X, _, ⟨hc, ht⟩, hi.trans ?_⟩
+  exact hw
+
+private theorem cone {s c z : Bool} {X : Type} [TopologicalSpace X] [Nonempty X]
+    (h : flags s c z X) : bits (word s c false true) ∈ realisedRows := by
+  obtain ⟨hc, ht, h2, h10, h12, _, h17, h18, h5, h6, _⟩ := h
+  apply realise (X := UniformCone X) _ (iff_of_true inferInstance rfl)
+  exact ⟨UniformCone.compactSpace, inferInstance, uniformCone_cardinalityAtMostContinuum_iff.mpr h2,
+    uniformCone_countablyTight_iff.mpr h10, mt uniformCone_seqCompact_iff.mp h12,
+    uniformCone_hasNontrivialConvergentSequence,
+    uniformCone_not_completelyNormal_of_not_perfectlyNormal (fun _ ↦ h17 inferInstance),
+    mt uniformCone_hereditarilySeparable_iff.mp h18, uniformCone_separable_iff.trans h5,
+    uniformCone_ccc_iff.trans h6, iff_of_false uniformCone_not_zeroDimensional (by decide)⟩
+
+omit [StudyInputs] in
+private theorem suslin {z : Bool} {X : Type} [TopologicalSpace X] [Nonempty X]
+    (h : flags true true z X) (st : SuslinLine.ExistsBinarySouslinTree) :
+    ∃ (Z : Type) (_ : TopologicalSpace Z), Nonempty Z ∧ ¬PreconnectedSpace Z ∧
+      flags false true z Z := by
+  obtain ⟨hc, ht, h2, h10, h12, h13, h17, h18, _, h6, h20⟩ := h
+  let Y := SuslinDoubleArrow.ConditionalSpace st
+  have := SuslinDoubleArrow.Conditional.compactSpace (h := st)
+  have := SuslinDoubleArrow.Conditional.t2Space (h := st)
+  have := SuslinDoubleArrow.Conditional.nonempty (h := st)
+  have := SuslinDoubleArrow.Conditional.firstCountableTopology (h := st)
+  refine ⟨X ⊕ Y, inferInstance, inferInstance, not_preconnectedSpace_sum, inferInstance,
+    inferInstance, cardinalityAtMostContinuum_sum_iff.mpr
+      ⟨h2, SuslinDoubleArrow.cardinalityAtMostContinuum (SuslinLine.chosenLine st)⟩,
+    countablyTightSpace_sum_iff.mpr ⟨h10, sequential_countablyTight⟩,
+    fun h' ↦ h12 (seqCompactSpace_sum_iff.mp h').1,
+    hasNontrivialConvergentSequence_sum_iff.mpr (.inl h13),
+    fun h' ↦ h17 (completelyNormalSpace_sum_iff.mp h').1,
+    fun h' ↦ h18 (hereditarilySeparableSpace_sum_iff.mp h').1,
+    iff_of_false (fun h' ↦ SuslinDoubleArrow.Conditional.not_separableSpace
+      (separableSpace_sum_iff.mp h').2) (by decide),
+    iff_of_true (ccc_sum_iff.mpr ⟨h6.mpr rfl,
+      SuslinDoubleArrow.Conditional.countableChainCondition⟩)
+      rfl, zeroDimensionalSpace_sum_iff.trans
+        ((and_iff_left SuslinDoubleArrow.Conditional.zeroDimensionalSpace).trans h20)⟩
+
+/-- Nine complete words. Four sums use the starting examples,
+two further sums add the Suslin double arrow, and three cones connect them. -/
+theorem nine (h : Seed) (st : SuslinLine.ExistsBinarySouslinTree) :
+    bits 9228 ∈ realisedRows ∧ bits 1057804 ∈ realisedRows ∧ bits 134226956 ∈ realisedRows ∧
+    bits 9324 ∈ realisedRows ∧ bits 1057900 ∈ realisedRows ∧ bits 134227052 ∈ realisedRows ∧
+    bits 9292 ∈ realisedRows ∧ bits 1057868 ∈ realisedRows ∧ bits 134227020 ∈ realisedRows := by
+  obtain ⟨_, _, _, hn, h0⟩ := sums h .circlesFranklin rfl rfl rfl rfl rfl
+  obtain ⟨_, _, _, hn', h1⟩ := sums h .duplicateFranklin rfl rfl rfl rfl rfl
+  obtain ⟨_, _, _, hs, h2⟩ := sums h .bucketFranklin rfl rfl rfl rfl rfl
+  obtain ⟨_, _, _, hs', h3⟩ := sums h .cantorFranklin rfl rfl rfl rfl rfl
+  obtain ⟨_, _, _, hc, h4⟩ := suslin h2 st
+  obtain ⟨_, _, _, hc', h5⟩ := suslin h3 st
+  exact ⟨realise (k := false) h0 (iff_of_false hn (by decide)),
+    realise (k := false) h1 (iff_of_false hn' (by decide)), cone h0,
+    realise (k := false) h2 (iff_of_false hs (by decide)),
+    realise (k := false) h3 (iff_of_false hs' (by decide)), cone h2,
+    realise (k := false) h4 (iff_of_false hc (by decide)),
+    realise (k := false) h5 (iff_of_false hc' (by decide)), cone h4⟩
+
+open Cardinal FrontierMined
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
+-- Propagate the distinguishing properties and check the encoding of the free flags.
+omit [StudyInputs] in
+private theorem hs_unique (r : Fin 28 → Bool) (hr : Compatible r)
+    (h2 : r 2 = true) (h12 : r 12 = false) (h13 : r 13 = true) (h17 : r 17 = false)
+      (h18 : r 18 = true) :
+    r = bits (if r 27 then 134489196 else if r 20 then 1320044 else 271468) := by
+  obtain ⟨a, laws⟩ := hr
+  have admissible : r 27 = true → r 20 = false := by grind only
+  have facts : r 0 = false ∧ r 1 = false ∧ r 2 = true ∧ r 3 = true ∧ r 4 = false ∧ r 5 = true ∧
+      r 6 = true ∧ r 7 = false ∧ r 8 = false ∧ r 9 = false ∧ r 10 = true ∧
+      r 11 = false ∧ r 12 = false ∧ r 13 = true ∧ r 14 = false ∧ r 15 = false ∧
+      r 16 = false ∧ r 17 = false ∧ r 18 = true ∧ r 19 = false ∧ r 21 = false ∧
+      r 22 = false ∧ r 23 = false ∧ r 24 = false ∧ r 25 = false ∧ r 26 = false := by
+    grind only
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25⟩ := facts
+  apply Slices.CompactHausdorff.ext
+  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25]
+  generalize r 20 = b20, r 27 = b27 at admissible ⊢
+  revert admissible
+  revert b20 b27
+  decide +kernel
+
+private theorem hs_realise {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+    {k z : Bool} (h2 : CardinalityAtMostContinuum X) (h12 : ¬SeqCompactSpace X)
+    (h13 : HasNontrivialConvergentSequence X) (h17 : ¬CompletelyNormalSpace X)
+    (h18 : HereditarilySeparableSpace X) (h20 : ZeroDimensionalSpace X ↔ z = true)
+    (h27 : PreconnectedSpace X ↔ k = true) :
+    bits (if k then 134489196 else if z then 1320044 else 271468) ∈ realisedRows := by
+  let r := Witnesses.studyRow X
+  have hi : Witnesses.studyRow X = r := rfl
+  have laws := compatible X
+  have hw := hs_unique r laws ((coord hi 2).mp h2)
+    (Bool.eq_false_iff.mpr (mt (coord hi 12).mpr h12))
+    ((coord hi 13).mp h13) (Bool.eq_false_iff.mpr (mt (coord hi 17).mpr h17)) ((coord hi 18).mp h18)
+  rw [Bool.eq_iff_iff.mpr ((coord hi 20).symm.trans h20),
+    Bool.eq_iff_iff.mpr ((coord hi 27).symm.trans h27)] at hw
+  refine ⟨X, _, ⟨inferInstance, inferInstance⟩, hi.trans ?_⟩
+  exact hw
+private theorem hs_product {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+    [Nonempty X] [ZeroDimensionalSpace X] [HereditarilySeparableSpace X]
+    (hx : CardinalityAtMostContinuum X) (hn : ¬SeqCompactSpace X)
+    (hp : ¬PerfectlyNormalSpace X) (i : PartnerSpace)
+    (h2 : witnessRows i 2 = true) (h4 : witnessRows i 4 = true)
+    (h13 : witnessRows i 13 = true) (h27 : witnessRows i 27 = false) :
+    bits (if witnessRows i 20 then 1320044 else 271468) ∈ realisedRows := by
+  obtain ⟨Y, t, ⟨hc, ht⟩, hr⟩ := witnessRows_realised i
+  have hm : MetrizableSpace Y := (coord hr 4).mpr h4
+  have hq : HasNontrivialConvergentSequence Y := (coord hr 13).mpr h13
+  obtain ⟨f, y, hf, hy⟩ := hq.out
+  have : Nonempty Y := ⟨y⟩
+  have hns : ¬SeqCompactSpace (X × Y) := by
+    intro h
+    apply hn
+    have h' := h.isSeqCompact_univ.image continuous_fst.seqContinuous
+    rw [image_univ, Prod.fst_surjective.range_eq] at h'
+    exact isSeqCompact_univ_iff.mp h'
+  have hex : ∃ N, ∀ n : ℕ, f (n + N) ≠ y := by
+    by_cases h : y ∈ range f
+    · obtain ⟨j, rfl⟩ := h
+      exact ⟨j+1, fun n h ↦ by have := hf h; omega⟩
+    exact ⟨0, fun n hh ↦ h ⟨_, hh⟩⟩
+  obtain ⟨N, hN⟩ := hex
+  have hyc : CardinalityAtMostContinuum Y := (coord hr 2).mpr h2
+  exact hs_realise (X := X × Y) (k := false) (z := witnessRows i 20)
+    (cardinalityAtMostContinuum_prod hx hyc) hns
+    (hasNontrivialConvergentSequence_prod_iff.mpr (.inr hq))
+    (not_completelyNormalSpace_prod hp (hy.comp (Filter.tendsto_add_atTop_nat N)) hN)
+    product_hereditarilySeparable_of_secondCountable_right
+    (zeroDimensionalSpace_prod_iff.trans
+      ((and_iff_right (inferInstance : ZeroDimensionalSpace X)).trans (coord hr 20)))
+    (iff_of_false (fun h ↦ Bool.eq_false_iff.mp h27
+      ((coord hr 27).mp (preconnectedSpace_prod_iff.mp h).2)) (by decide))
+
+/-- Three more complete profiles using the hereditary separability conclusion
+from the second claim in the proof of Dow's Theorem 4.4. -/
+theorem three (h : BranchModel true) :
+    bits 1320044 ∈ realisedRows ∧ bits 271468 ∈ realisedRows ∧ bits 134489196 ∈ realisedRows := by
+  obtain ⟨he, X, t, hc, ht, hi, ⟨e⟩, hz, _, _, hn, hh⟩ := h
+  have hcard : CardinalityAtMostContinuum X := by
+    apply (Cardinal.mk_le_of_injective e.injective).trans
+    simpa [mk_arrow, OmegaOne] using he.le
+  have hns : ¬ SeqCompactSpace X := fun _ ↦
+    hn (seqCompact_infinite_hasNontrivialConvergentSequence (not_finite_iff_infinite.mpr hi))
+  have hp : ¬PerfectlyNormalSpace X := by
+    intro h
+    have : FirstCountableTopology X :=
+      firstCountableTopology_of_countablyCompactSpace_of_perfectlyNormalSpace
+    exact hns inferInstance
+  have := hh rfl
+  have : CompactSpace (UniformCone X) := UniformCone.compactSpace
+  exact ⟨hs_product hcard hns hp .cantor rfl rfl rfl rfl,
+    hs_product hcard hns hp .twoTori rfl rfl rfl rfl,
+    hs_realise (X := UniformCone X) (k := true) (z := false)
+      (uniformCone_cardinalityAtMostContinuum_iff.mpr hcard)
+      (mt uniformCone_seqCompact_iff.mp hns) uniformCone_hasNontrivialConvergentSequence
+      (uniformCone_not_completelyNormal_of_not_perfectlyNormal hp)
+      (uniformCone_hereditarilySeparable_iff.mpr (hh rfl))
+      (iff_of_false uniformCone_not_zeroDimensional (by decide)) (iff_of_true inferInstance rfl)⟩
+
+end TopologyByExample.OpenProblems.Solutions.SmallTightProfiles

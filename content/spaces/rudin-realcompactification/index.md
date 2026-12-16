@@ -13,7 +13,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.RudinRealcompactification.Space
-  module: TopologyByExample.Spaces.RudinPart04
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
 forms:
   subject: Rudin’s realcompactification
 references:

@@ -3,8 +3,9 @@
 [![Checks][checks-badge]][checks] [![Pages][pages-badge]][pages]
 
 A formalised, modernised and vastly expanded successor to Steen & Seebach's *Counterexamples in
-Topology*, with every published result proved in [Lean 4](https://lean-lang.org) on top of
-[Mathlib](https://github.com/leanprover-community/mathlib4).
+Topology*. [Lean 4](https://lean-lang.org) and [Mathlib](https://github.com/leanprover-community/mathlib4)
+verify the original claims. Python derives the grid and checks study witnesses against SAT
+enumeration. The [verification guide](docs/verification.md) explains what each check establishes.
 
 What began as a formalised counterexample catalogue has grown into a multi-volume mathematical
 library and research programme spanning **731 topological spaces**, **302 properties**, **3,250
@@ -20,6 +21,11 @@ Steven Clontz and James Dabbs (CC BY 4.0). π-Base is the model for a table of s
 properties filled in by deduction; many of our spaces and properties were chosen from it, its
 values are the predictions our proofs confirm or correct, and each of our pages that corresponds
 to a π-Base entry links to it. π-Base does not endorse this project.
+
+All 948 theorems in the [pinned π-Base snapshot](data/sources/pi-base/snapshot.yaml)
+follow from [Lean-checked catalogue rules](docs/verification.md).
+You can [run deductions using just these theorems](docs/agents/tools.md#replaying-π-base-theorems)
+and trace each inference to its π-Base ID.
 
 **Read it at the [published site][site].**
 
@@ -156,7 +162,7 @@ site](https://topologybyexample.com/problems/)):
   uv run tools/pick_problem.py --bias accessible --type zfc --format prompt
   ```
   Each resolved problem lives in its own file under `data/open-problems/solutions/<ID>.yaml` and
-  `lean/TopologyByExample/OpenProblems/Solutions/`, so concurrent PRs never conflict.
+  a new module under `lean/TopologyByExample/OpenProblems/Resolved/`, so concurrent PRs never conflict.
 
 ### 4. Formalised Textbook Foundations (`lean/Textbooks/`)
 
@@ -197,7 +203,7 @@ lean/
   TopologyByExample/       canonical Lean 4 library on pinned Mathlib: Spaces/, Theorems/,
                            Operators/, Axioms/, Slices/, Forcing/, Cardinals/, OpenProblems/,
                            Generated/, Crosswalk/, and Wip/ (see lean/README.md)
-  HilbertSmith/, Vaught/,  isolated imported Lean proof subpackages used by OpenProblems/Solutions/
+  HilbertSmith/, Vaught/,  isolated imported Lean proof subpackages used by OpenProblems/Resolved/
   OAI/                     (p-adic Hilbert–Smith, infinitary Vaught counterexample, fixed points)
   Textbooks/               isolated Tier-2 Lake package: Engelking/ and Halbeisen/
 notes/                     maintained roadmap (ROADMAP.md), monograph roadmap, open-problems
@@ -205,7 +211,7 @@ notes/                     maintained roadmap (ROADMAP.md), monograph roadmap, o
 src/topology_by_example/   Python package: source validation, deduction, crosswalks, canonical
                            content, sparse study certificates, construction search, and static site
 tools/                     standalone scripts: pick_problem.py, lean_index.py, textbook_import.py,
-                           gen_content_check.py, gen_mathlib_crosswalk_check.py, new_space.py, ...
+                           check_catalogue.lean, check_awards.py, new_space.py, ...
 tests/                     pytest suite (synthetic fixtures + data-integrity + site + monograph checks)
 .github/workflows/         CI: checks.yml (Python + Lean), pages.yml (monograph PDFs + site),
                            textbooks.yml (path-filtered Tier-2 textbook builds)
@@ -254,12 +260,13 @@ The essentials, as continuous integration runs them (`.github/workflows/`):
 
 ```sh
 uv sync
+(cd lean && lake exe cache get && lake build --wfail && lake lint)   # build before checking records
 uv run pytest                                          # unit, data-integrity, monograph & site tests
 uv run python -m topology_by_example.content check     # content/, grid, slices, source differences
-uv run tools/gen_content_check.py --check              # generated Lean checks are up to date
-uv run tools/gen_mathlib_crosswalk_check.py --check
+uv run python -m topology_by_example.catalogue          # check claims against the compiled library
+uv run python -m topology_by_example.study_replay       # compare SAT projections and replay recipes
+uv run tools/check_awards.py [--orphans]              # check awards, or list possible omissions
 uv run python monographs/build.py --all --check        # generated monograph LaTeX/BibTeX up to date
-(cd lean && lake exe cache get && lake build --wfail && lake lint)   # Lean: no errors, no warnings
 uv run python -m topology_by_example.site build --strict   # the site, as published, into _site/
 uv run python -m topology_by_example.site serve            # preview at http://127.0.0.1:8000/_site/index.html
 ```
@@ -278,6 +285,7 @@ uv run tools/lean_index.py build && uv run tools/lean_index.py search --conclude
 uv run python -m topology_by_example.content decide --slice compact-hausdorff --row ...
 uv run python -m topology_by_example.content grid                    # every space × property cell
 uv run python -m topology_by_example.compare_pibase                  # book vs pi-Base comparison
+uv run python -m topology_by_example.pibase_theory --deduce monotonically-normal dieudonne-complete
 ```
 
 ## Contributing

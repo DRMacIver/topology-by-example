@@ -5,13 +5,13 @@ operator: product
 clauses:
   - [~arg2.ultraconnected, ~arg1.arc-connected, arg1.totally-path-disconnected, result.arc-connected]
 status: lean
-lean: TopologyByExample.arcConnectedSpace_prod_ultraconnected_of_not_totallyPathDisconnected
+lean: TopologyByExample.injectivelyPathConnectedSpace_prod_ultraconnected_of_not_totallyPathDisconnected
 lean_proof: |
   fun _ _ ↦ by
     by_cases h : TopologyByExample.TotallyPathDisconnectedSpace X
     · exact Or.inl h
     · exact Or.inr
-        (TopologyByExample.arcConnectedSpace_prod_ultraconnected_of_not_totallyPathDisconnected h)
+        (TopologyByExample.injectivelyPathConnectedSpace_prod_ultraconnected_of_not_totallyPathDisconnected h)
 ---
 ## Statement
 

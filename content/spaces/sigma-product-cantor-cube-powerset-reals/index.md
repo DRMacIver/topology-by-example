@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨⟨fun _ ↦ false, by change {i : Set ℝ | false = true}.Finite; simp⟩⟩"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals
-  module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
+  module: TopologyByExample.Spaces.General.Bundle26
 forms:
   subject: 'the $\sigma$-product of the Cantor cube $2^{\mathcal{P}(\mathbb{R})}$'
 ---

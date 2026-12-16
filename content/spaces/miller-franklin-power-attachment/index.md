@@ -14,7 +14,7 @@ conditions:
     lean_proof: TopologyByExample.S2MillerRefinements.MillerFranklinPower.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.S2MillerRefinements.MillerFranklinPower required_pos_ch
-  module: TopologyByExample.Spaces.MillerAttachmentSpaces
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle06
 forms:
   subject: the Miller attachment of the countable power of the Franklin–Rajagopalan space
 references:

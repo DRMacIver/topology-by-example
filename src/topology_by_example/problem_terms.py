@@ -8,58 +8,19 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
-from pathlib import Path
-import subprocess
-from tempfile import TemporaryDirectory
 
-from .harvesting import CATALOGUE_IMPORTS, DOC, HEADER, LEAN
-
-_ENCODER = r'''
-open Lean
-
-partial def encode (e : Expr) : Json := Id.run do
-  match e with
-  | .forallE _ a b bi =>
-    return toJson #[toJson "all", encode a, encode b, toJson (toString (repr bi))]
-  | .lam _ a b _ => return toJson #[toJson "lam", encode a, encode b]
-  | .letE _ _ v b _ => return encode (b.instantiate1 v)
-  | .mdata _ b => return encode b
-  | .app .. => return toJson (#[encode e.getAppFn] ++ e.getAppArgs.map encode)
-  | .const n _ => return toJson n.toString
-  | .bvar n => return toJson n
-  | _ => return toJson (toString e)
-
-run_cmd do
-  let env ← getEnv
-  let mut rows := #[]
-  for line in (← IO.FS.lines INPUT_FILE) do
-    let [key,n] := line.splitOn " " | throwError "bad line"
-    let some (.defnInfo info) := env.find? n.toName | throwError "missing {n}"
-    rows := rows.push (key, encode info.value)
-  IO.FS.writeFile OUTPUT_FILE (Json.mkObj rows.toList).compress
-end CoverageAudit
-'''
+from .catalogue import claim, modules, run_checks
+from .mathlib_crosswalk import LEAN_DIR as LEAN, load_mathlib_crosswalk
 
 
 def extract(content, records):
-    """Elaborate property probes in exactly the environment of the problems."""
-    names = {key: p['lean_name'] for key, p in records.items()}
-    code = [HEADER, *(f'import {m}' for m in CATALOGUE_IMPORTS), DOC, 'namespace CoverageAudit',
-            'set_option linter.unusedVariables false', 'set_option maxHeartbeats 0']
-    for index, (key, p) in enumerate(content.properties.items()):
-        code.append(f'def p{index} : Prop := ∃ (X : Type) (_ : TopologicalSpace X), {p.lean}')
-        names[key] = f'CoverageAudit.p{index}'
-    with TemporaryDirectory() as tmp:
-        source, manifest, output = (Path(tmp) / file for file in ('Terms.lean', 'names', 'terms'))
-        manifest.write_text(''.join(f'{k} {v}\n' for k, v in names.items()))
-        code.append(_ENCODER.replace('INPUT_FILE', json.dumps(str(manifest)))
-                    .replace('OUTPUT_FILE', json.dumps(str(output))))
-        source.write_text('\n'.join(code))
-        subprocess.run(['lake', 'env', 'lean', '-DwarningAsError=true', str(source)],
-                       cwd=LEAN, check=True)
-        values = json.loads(output.read_text())
-    if values.keys() != names.keys():
-        raise ValueError('Incomplete catalogue term extraction')
+    """Index definitions and property expressions in the same compiled environment."""
+    checks = [claim(key, [], None, p["lean_name"]) for key, p in records.items()]
+    checks.extend(claim(key, [], "Prop", p.lean) for key, p in content.properties.items())
+    imports = [*modules(load_mathlib_crosswalk()), "TopologyByExample.OpenProblems"]
+    values = run_checks(checks, imports, "terms")
+    if len(values) != len(checks):
+        raise ValueError("Incomplete catalogue term extraction")
     probes = {key: values.pop(key) for key in content.properties}
     return values, probes
 

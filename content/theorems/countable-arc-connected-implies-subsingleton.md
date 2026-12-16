@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [countable, arc-connected]
 conclusion: subsingleton
 status: lean
-lean: TopologyByExample.subsingleton_of_countable_of_arcConnectedSpace
+lean: TopologyByExample.subsingleton_of_countable_of_injectivelyPathConnectedSpace
 ---
 ## Statement
 

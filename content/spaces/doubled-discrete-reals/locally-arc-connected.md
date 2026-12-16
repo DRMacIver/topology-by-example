@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.DoubledDiscreteReals.not_locallyArcConnectedSpace
+lean: TopologyByExample.DoubledDiscreteReals.not_locallyInjectivelyPathConnectedSpace
 ---
 Let $\gamma : I \to \mathbb{R} \times \{0, 1\}$ be any continuous path. Its composition with the
 first projection into the discrete space $\mathbb{R}$ is continuous on the connected interval

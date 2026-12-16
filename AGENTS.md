@@ -30,12 +30,11 @@ derived from them (`docs/agents/design.md`).
   nothing is marked `proved` without a complete proof, and derived values are never stored (`docs/agents/content.md`).
 - **Never edit generated files or imported layers by hand**: `data/sources/*/charts/*.csv` (change
   `transcription/adjudications.csv` and run `tools/assemble_charts.py`), the π-Base snapshot
-  (`tools/import_pibase.py`), the pinned book–π-Base disagreements (`compare_pibase --write-disagreements`),
-  `lean/TopologyByExample/Crosswalk/MathlibCheck.lean`, `Generated/ContentCheck.lean` and `Generated/SliceCheck.lean`
-  (regenerate them with `tools/gen_mathlib_crosswalk_check.py` and `tools/gen_content_check.py`). The
-  open-problem award link check `lean/TopologyByExample/OpenProblems/Solutions/LinkCheck/` is generated, never
-  committed (gitignored) and never hand-edited: run `uv run tools/gen_open_problem_solution_check.py` before
-  `lake build` after any change to a solution record; CI's Lean job generates it the same way.
+  (`tools/import_pibase.py`), the pinned book–π-Base disagreements (`compare_pibase --write-disagreements`).
+- **Generate Lean only for one-time authoring.** Reviewed open-problem statements and starter
+  modules become ordinary editable source. Never regenerate Lean for builds, freshness checks,
+  certificates, temporary verifiers or lint wrappers. [Check original claims](docs/verification.md)
+  against the compiled library and compute derived profiles and study coverage externally.
 - **Lean.** Mathlib is pinned (`lean/lake-manifest.json`, `docs/agents/lean.md`). Never build Mathlib from source:
   always `lake exe cache get`. Never run `lake update` or change the pin unless the owner asks. `lake build` must
   pass with no errors and no warnings (`lake build --wfail`; an incremental build replays stored warnings, so it is
@@ -108,13 +107,11 @@ conventions for disclosure and is transparent wherever a convention is unclear.
     happened).
   Do not add any AI system or its vendor to `Authors:` or `Copyright`, and do not "fix" existing headers to
   include one. Existing files keep their disclosure; a file substantially rewritten by another system names
-  both. Library-root import files (`lean/TopologyByExample.lean`), like `Mathlib.lean`, have no header. The
-  generators write the owner's header into the generated Lean files, whose docstrings say instead that the
-  generator was written by Claude under his direction. A file adapted from someone else's code keeps the
+  both. Library-root import files (`lean/TopologyByExample.lean`), like `Mathlib.lean`, have no header.
+  Check the human author on new-space stubs and replace the disclosure placeholder before integration.
+  A file adapted from someone else's code keeps the
   original copyright and authors in its header as well (the Sorgenfrey files, adapted from Mathlib; see
-  `LICENSING.md`). Notes and briefs under `notes/` end with the same kind of disclosure paragraph. The Lean
-  stub from `tools/new_space.py` defaults to the owner's header. Check the human author and
-  replace the disclosure placeholder with the appropriate credit before integration.
+  `LICENSING.md`). Notes and briefs under `notes/` end with the same kind of disclosure paragraph.
 - **Upstream contributions** (owner only, none planned: see "Hard rules"; the owner wants to talk to the Lean
   community first). If one is ever made:
   - **Mathlib:** the PR description must say which AI tools were used and how. Add the
@@ -136,13 +133,13 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   `P ↔ Q` with another open problem closes the lower-rated one; one file may hold several awards (`awards:`).
   A model question (catalogue `model_question: consistent_not` or `consistent`, e.g. "does A imply Q?" stated
   as `A → Q`, answered by a certified countermodel) is closed in full by its named side alone; the opposite
-  side and equivalences are rejected. Owner-issued bonuses live in `data/open-problems/bonuses/`. Regenerate the link check with
-  `tools/gen_open_problem_solution_check.py`; its `--orphans` report lists unawarded problems that a
+  side and equivalences are rejected. Owner-issued bonuses live in `data/open-problems/bonuses/`.
+  Run `uv run tools/check_awards.py` after building. Its `--orphans` report lists unawarded problems that a
   solution theorem seems to settle, for the owner to credit. Put the Lean
-  proof under `lean/TopologyByExample/OpenProblems/Solutions/` — do **not** edit `lean/TopologyByExample.lean`
+  proof in a new module under `lean/TopologyByExample/OpenProblems/Resolved/` — do **not** edit `lean/TopologyByExample.lean`
   or `lean/TopologyByExample/OpenProblems/Solutions.lean`, as `lean/lakefile.toml` builds all modules under
-  `OpenProblems/Solutions/` automatically via `globs`, keeping concurrent PRs conflict-free. The main library and its generated checks must never import
-  `OpenProblems` (the generated award link check lives inside it, under `OpenProblems/Solutions/LinkCheck/`). Move reusable mathematics into its subject module and let the solution apply it to the
+  `OpenProblems/` automatically via `globs`, keeping concurrent PRs conflict-free. The main
+  library must never import `OpenProblems`. Move reusable mathematics into its subject module and let the solution apply it to the
   catalogue statement. Credit the human
   operator (`David R. MacIver` / `github: DRMacIver` for owner-directed sessions, or the external contributor's
   own name/handle), disclose `agent` and `model` — where `model` lists only the AI model name(s) with version
@@ -198,11 +195,11 @@ uv run pytest                                          # unit tests + data-integ
 uv run pytest -m 'not integration'                     # broad synthetic development checks
 uv run python -m topology_by_example.content check     # validate content/, grid, slices, source differences
 uv run python -m topology_by_example.remaining <space-id>      # what remains for a space (--all: progress report)
-uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean checks of content/ and the slices
-uv run tools/gen_mathlib_crosswalk_check.py [--check]  # regenerate (verify) the Lean check of the Mathlib crosswalk
+uv run python -m topology_by_example.catalogue          # check claims against the compiled library
+uv run python -m topology_by_example.study_replay       # compare SAT projections and replay recipes
+uv run tools/check_awards.py [--orphans]              # check awards, or list possible omissions
 uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold a staged space; then --check, --promote
 uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site; Lean-verified results only
-uv run tools/gen_open_problem_solution_check.py [--orphans]   # generate the award link check (gitignored; then lake build); report unawarded proofs
 uv run tools/check_solution_points.py --base <ref>     # awards and bonuses pinned correctly against a base (CI on PRs)
 (cd lean && lake exe cache get && lake build --wfail)  # build the Lean library (never Mathlib from source)
 uv run tools/lean_cache.py seed                        # new worktree: clone a warm lean/.lake from the closest checkout
@@ -210,8 +207,7 @@ uv run tools/lean_cache.py build [lake args]           # lake build --wfail shar
 (cd lean && lake lint)                                 # environment linters (docBlame, simpNF, ...)
 ```
 
-Continuous integration runs full `uv run pytest` (including content validation, generated-file
-freshness and strict/draft site builds), `lake build --wfail` and `lake lint`; on a pull request the Lean
+Continuous integration runs full `uv run pytest` (including content validation, study replay and strict/draft site builds), `lake build --wfail` and `lake lint`; on a pull request the Lean
 job builds and lints only when Lean inputs change, waiting for main's cached build of the base commit
 (`docs/agents/lean.md`). Pages builds its
 deployment artifact with `site build --strict` (`.github/workflows/`). The test suite is described
@@ -236,11 +232,11 @@ Delegation is optional for unrelated work.
   building on them. Briefs for hard problems expect success and leave the rigour to the separate check.
 - **Workers** write only under `staging/` and `lean/TopologyByExample/Wip/`, never run state-changing git
   commands, and use targeted checks: no full builds, lint, pytest or inventory searches of their own. Each parcel
-  runs the real generator on a scratch copy before handing back. Long-running workers keep a notebook under
+  checks the original claims against the compiled library before handing back. Long-running workers keep a notebook under
   `work/` so they can be resumed, and deliver results in stages. The coordinator commits each returned parcel
   with explicit paths.
 - **Validation** is chosen by changed inputs (the plan's validation matrix). Full pytest already includes content
-  validation, generated-file freshness and the strict and draft site builds, so do not rerun equivalent
+  validation, study replay and the strict and draft site builds, so do not rerun equivalent
   standalone checks on the same inputs. Preserve Lean caches, and reuse recorded clean-build and lint evidence
   when all Lean inputs are unchanged. Plan-only edits need no executable checks. Record the relevant input
   fingerprints and results.

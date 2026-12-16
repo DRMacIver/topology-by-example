@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.NoncommCoprod
-public import TopologyByExample.Wip.FiniteT0FullGroupCertExamples
-
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
 public import TopologyByExample.Crosswalk.AssertDecl
+
 
 /-!
 # The group of the pending candidate 2137f244

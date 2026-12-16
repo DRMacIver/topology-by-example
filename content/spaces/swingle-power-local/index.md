@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.SwinglePowerLocal.nontrivial}
 lean:
   type: TopologyByExample.SwinglePowerLocal
-  module: TopologyByExample.Spaces.SwingleProfiles
+  module: TopologyByExample.Spaces.General.Bundle25
 forms:
   subject: the local Swingle expansion with a power fibre
 ---

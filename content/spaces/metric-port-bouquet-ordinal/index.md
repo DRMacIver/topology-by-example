@@ -13,7 +13,7 @@ conditions:
     lean_proof: TopologyByExample.CHBouquet.Ordinal.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.CHBouquet.Ordinal required_pos_ch
-  module: TopologyByExample.Spaces.CHBouquetProfiles
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle08
 forms:
   subject: the metric port bouquet over the countable ordinals
 ---

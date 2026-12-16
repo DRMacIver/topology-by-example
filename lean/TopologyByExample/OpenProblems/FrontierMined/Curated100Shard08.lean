@@ -6,110 +6,72 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Axioms.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.SmythPowerdomain.Basic
-public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.DomainTheory.Bundle01
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.ArcTransfers
-public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.Separation.Bundle01
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.CauchySequenceCompletion
-public import TopologyByExample.Theorems.ClosedSetMetricCollapse
-public import TopologyByExample.Theorems.CocountableTopology
-public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.CoherentOpenUnion
-public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.General.Bundle01
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle02
+public import TopologyByExample.Theorems.General.Bundle10
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.Connectedness.Bundle04
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DenseFilterExpansion
-public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.SetTheoretic.Bundle09
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DiscreteCompactExtension
-public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle04
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheory.Bundle03
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.DoubleJones
-public import TopologyByExample.Theorems.Dowker
-public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
-public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
-public import TopologyByExample.Theorems.Effros
-public import TopologyByExample.Theorems.ExcludedPointTopologies
-public import TopologyByExample.Theorems.FilterAttachment
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.DowkerAlephTwo.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle04
+public import TopologyByExample.Theorems.SetTheoretic.Bundle07
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HewittRealcompactification
-public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
-public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.KappaDowker.Basic
-public import TopologyByExample.Theorems.KappaDowker.Cardinals
-public import TopologyByExample.Theorems.KappaDowker.Normal
-public import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.LinkedFilterRecursion
-public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.KappaDowker.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle06
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Morita.Balogh.Basic
-public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
-public import TopologyByExample.Theorems.Morita.Balogh.Setup
-public import TopologyByExample.Theorems.Morita.BingH
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
-public import TopologyByExample.Theorems.Morita.MichaelType
-public import TopologyByExample.Theorems.OnePointWithTop
-public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.Morita.Bundle02
+public import TopologyByExample.Theorems.Morita.Bundle01
+public import TopologyByExample.Theorems.General.Bundle08
 public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.Polish.Bundle03
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.PrueferPart01
-public import TopologyByExample.Theorems.RayExtensions
-public import TopologyByExample.Theorems.Realcompact
-public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.General.Bundle03
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+public import TopologyByExample.Theorems.RearrangementNumber.Bundle01
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SeqCompactProduct
-public import TopologyByExample.Theorems.SequentialInverseLimit
-public import TopologyByExample.Theorems.SigmaDiscreteBase
+public import TopologyByExample.Theorems.Compactness.Bundle03
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.General.Bundle04
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.StationaryGraphTail
-public import TopologyByExample.Theorems.StationaryGraphTopology
-public import TopologyByExample.Theorems.StationaryOrdinal
-public import TopologyByExample.Theorems.StoneCechConstruction
-public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
-public import TopologyByExample.Theorems.StoneFiniteCode
+public import TopologyByExample.Theorems.General.Bundle09
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
 public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.SuslinCarrier
-public import TopologyByExample.Theorems.TwinPoints
-public import TopologyByExample.Theorems.UltraconnectedMetacompact
-public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.Polish.Bundle08
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
-public import TopologyByExample.Theorems.ZeroSets
 
 /-!
 # Curated-100 size ≤ 3 frontier problems (shard 08)
@@ -452,11 +414,12 @@ def Curated100Frontier10636 : Prop :=
     ¬(TopologyByExample.CountablyParacompactSpace X) ∧
     ¬(TopologyByExample.PseudocompactSpace X)
 
-/-- TBE-OP-10637: Space: locally arc connected, P-space, not Fréchet–Urysohn. Does there exist a
-topological space that is locally arc connected, is a P-space, and is not Fréchet–Urysohn? -/
+/-- TBE-OP-10637: Space: locally injectively path connected, P-space, not Fréchet–Urysohn. Does
+there exist a topological space that is locally injectively path connected, is a P-space, and is not
+Fréchet–Urysohn? -/
 def Curated100Frontier10637 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(FrechetUrysohnSpace X)
 
@@ -597,12 +560,12 @@ def Curated100Frontier10653 : Prop :=
     TopologyByExample.RadialSpace X ∧
     ¬(BaireSpace X)
 
-/-- TBE-OP-10654: Space: arc connected, Noetherian, not weight at most $\mathfrak{c}$. Does there
-exist a topological space that is arc connected, is Noetherian, and does not have weight at most
-$\mathfrak{c}$? -/
+/-- TBE-OP-10654: Space: injectively path connected, Noetherian, not weight at most $\mathfrak{c}$.
+Does there exist a topological space that is injectively path connected, is Noetherian, and does not
+have weight at most $\mathfrak{c}$? -/
 def Curated100Frontier10654 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologicalSpace.NoetherianSpace X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
@@ -1197,27 +1160,29 @@ def Curated100Frontier10723 : Prop :=
     TopologyByExample.RigidSpace X ∧
     ¬(CompletelyNormalSpace X)
 
-/-- TBE-OP-10724: Space: arc connected, P-space, not countable tightness. Does there exist a
-topological space that is arc connected, is a P-space, and does not have countable tightness? -/
+/-- TBE-OP-10724: Space: injectively path connected, P-space, not countable tightness. Does there
+exist a topological space that is injectively path connected, is a P-space, and does not have
+countable tightness? -/
 def Curated100Frontier10724 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(TopologyByExample.CountablyTightSpace X)
 
-/-- TBE-OP-10725: Space: arc connected, rigid, not $d$-space. Does there exist a topological space
-that is arc connected, is rigid, and is not a $d$-space? -/
+/-- TBE-OP-10725: Space: injectively path connected, rigid, not $d$-space. Does there exist a
+topological space that is injectively path connected, is rigid, and is not a $d$-space? -/
 def Curated100Frontier10725 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.DSpace X)
 
-/-- TBE-OP-10726: Space: arc connected, P-space, not locally connected. Does there exist a
-topological space that is arc connected, is a P-space, and is not locally connected? -/
+/-- TBE-OP-10726: Space: injectively path connected, P-space, not locally connected. Does there
+exist a topological space that is injectively path connected, is a P-space, and is not locally
+connected? -/
 def Curated100Frontier10726 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(LocallyConnectedSpace X)
 
@@ -1511,11 +1476,12 @@ def Curated100Frontier10760 : Prop :=
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.SoberSpace X)
 
-/-- TBE-OP-10761: Space: locally arc connected, P-space, not locally compact. Does there exist a
-topological space that is locally arc connected, is a P-space, and is not locally compact? -/
+/-- TBE-OP-10761: Space: locally injectively path connected, P-space, not locally compact. Does
+there exist a topological space that is locally injectively path connected, is a P-space, and is not
+locally compact? -/
 def Curated100Frontier10761 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(LocallyCompactSpace X)
 
@@ -1769,12 +1735,12 @@ def Curated100Frontier10790 : Prop :=
     PerfectlyNormalSpace X ∧
     ¬(TopologyByExample.CountablyTightSpace X)
 
-/-- TBE-OP-10791: Space: locally arc connected, P-space, not countable tightness. Does there exist a
-topological space that is locally arc connected, is a P-space, and does not have countable
-tightness? -/
+/-- TBE-OP-10791: Space: locally injectively path connected, P-space, not countable tightness. Does
+there exist a topological space that is locally injectively path connected, is a P-space, and does
+not have countable tightness? -/
 def Curated100Frontier10791 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(TopologyByExample.CountablyTightSpace X)
 
@@ -1882,11 +1848,11 @@ def Curated100Frontier10803 : Prop :=
     ¬(TopologyByExample.DSpace X) ∧
     ¬(TopologyByExample.RigidSpace X)
 
-/-- TBE-OP-10804: Space: locally arc connected, rigid, not $d$-space. Does there exist a topological
-space that is locally arc connected, is rigid, and is not a $d$-space? -/
+/-- TBE-OP-10804: Space: locally injectively path connected, rigid, not $d$-space. Does there exist
+a topological space that is locally injectively path connected, is rigid, and is not a $d$-space? -/
 def Curated100Frontier10804 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.DSpace X)
 
@@ -2012,19 +1978,20 @@ def Curated100Frontier10818 : Prop :=
     SimplyConnectedSpace X ∧
     ¬(ContractibleSpace X)
 
-/-- TBE-OP-10819: Space: arc connected, has a countable dispersion set, not radial. Does there exist
-a topological space that is arc connected, has a countable dispersion set, and is not radial? -/
+/-- TBE-OP-10819: Space: injectively path connected, has a countable dispersion set, not radial.
+Does there exist a topological space that is injectively path connected, has a countable dispersion
+set, and is not radial? -/
 def Curated100Frontier10819 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(TopologyByExample.RadialSpace X)
 
-/-- TBE-OP-10820: Space: arc connected, P-space, not sequential. Does there exist a topological
-space that is arc connected, is a P-space, and is not sequential? -/
+/-- TBE-OP-10820: Space: injectively path connected, P-space, not sequential. Does there exist a
+topological space that is injectively path connected, is a P-space, and is not sequential? -/
 def Curated100Frontier10820 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(SequentialSpace X)
 
@@ -2036,11 +2003,12 @@ def Curated100Frontier10821 : Prop :=
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.WellFilteredSpace X)
 
-/-- TBE-OP-10822: Space: arc connected, P-space, not locally path connected. Does there exist a
-topological space that is arc connected, is a P-space, and is not locally path connected? -/
+/-- TBE-OP-10822: Space: injectively path connected, P-space, not locally path connected. Does there
+exist a topological space that is injectively path connected, is a P-space, and is not locally path
+connected? -/
 def Curated100Frontier10822 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(LocallyPathConnectedSpace X)
 
@@ -2367,11 +2335,12 @@ def Curated100Frontier10860 : Prop :=
     TotallyDisconnectedSpace X ∧
     ¬(TotallySeparatedSpace X)
 
-/-- TBE-OP-10861: Space: locally arc connected, P-space, not sequential. Does there exist a
-topological space that is locally arc connected, is a P-space, and is not sequential? -/
+/-- TBE-OP-10861: Space: locally injectively path connected, P-space, not sequential. Does there
+exist a topological space that is locally injectively path connected, is a P-space, and is not
+sequential? -/
 def Curated100Frontier10861 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(SequentialSpace X)
 
@@ -2617,13 +2586,13 @@ def Curated100Frontier10889 : Prop :=
     ¬(TopologyByExample.DSpace X) ∧
     ¬(¬ IsMeagre (Set.univ : Set X))
 
-/-- TBE-OP-10890: Space: has a countable dispersion set, locally arc connected, not $d$-space. Does
-there exist a topological space that has a countable dispersion set, is locally arc connected,
-and is not a $d$-space? -/
+/-- TBE-OP-10890: Space: has a countable dispersion set, locally injectively path connected, not
+$d$-space. Does there exist a topological space that has a countable dispersion set, is locally
+injectively path connected, and is not a $d$-space? -/
 def Curated100Frontier10890 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasCountableDispersionSet X ∧
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     ¬(TopologyByExample.DSpace X)
 
 /-- TBE-OP-10891: Space: Noetherian, sequential, not Fréchet–Urysohn. Does there exist a topological
@@ -2822,29 +2791,31 @@ def Curated100Frontier10915 : Prop :=
     TopologyByExample.CWComplexSpace X ∧
     ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
 
-/-- TBE-OP-10916: Space: Alexandrov, arc connected, not limit point compact. Does there exist a
-topological space that is Alexandrov, is arc connected, and is not limit point compact? -/
+/-- TBE-OP-10916: Space: Alexandrov, injectively path connected, not limit point compact. Does there
+exist a topological space that is Alexandrov, is injectively path connected, and is not limit point
+compact? -/
 def Curated100Frontier10916 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     AlexandrovDiscrete X ∧
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)))
 
-/-- TBE-OP-10917: Space: Alexandrov, arc connected, not locally arc connected. Does there exist a
-topological space that is Alexandrov, is arc connected, and is not locally arc connected? -/
+/-- TBE-OP-10917: Space: Alexandrov, injectively path connected, not locally injectively path
+connected. Does there exist a topological space that is Alexandrov, is injectively path connected,
+and is not locally injectively path connected? -/
 def Curated100Frontier10917 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     AlexandrovDiscrete X ∧
-    TopologyByExample.ArcConnectedSpace X ∧
-    ¬(TopologyByExample.LocallyArcConnectedSpace X)
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
+    ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X)
 
-/-- TBE-OP-10918: Space: Alexandrov, arc connected, not weight at most $\mathfrak{c}$. Does there
-exist a topological space that is Alexandrov, is arc connected, and does not have weight at most
-$\mathfrak{c}$? -/
+/-- TBE-OP-10918: Space: Alexandrov, injectively path connected, not weight at most $\mathfrak{c}$.
+Does there exist a topological space that is Alexandrov, is injectively path connected, and does not
+have weight at most $\mathfrak{c}$? -/
 def Curated100Frontier10918 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     AlexandrovDiscrete X ∧
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
 /-- TBE-OP-10919: Space: Alexandrov, cardinality equal to $\mathfrak{c}$, rigid. Does there exist a
@@ -2947,78 +2918,83 @@ def Curated100Frontier10930 : Prop :=
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.PseudocompactSpace X)
 
-/-- TBE-OP-10931: Space: arc connected, core-compact, not weakly locally compact. Does there exist a
-topological space that is arc connected, is core-compact, and is not weakly locally compact? -/
+/-- TBE-OP-10931: Space: injectively path connected, core-compact, not weakly locally compact. Does
+there exist a topological space that is injectively path connected, is core-compact, and is not
+weakly locally compact? -/
 def Curated100Frontier10931 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.CoreCompactSpace X ∧
     ¬(WeaklyLocallyCompactSpace X)
 
-/-- TBE-OP-10932: Space: arc connected, P-space, not radial. Does there exist a topological space
-that is arc connected, is a P-space, and is not radial? -/
+/-- TBE-OP-10932: Space: injectively path connected, P-space, not radial. Does there exist a
+topological space that is injectively path connected, is a P-space, and is not radial? -/
 def Curated100Frontier10932 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(TopologyByExample.RadialSpace X)
 
-/-- TBE-OP-10933: Space: arc connected, P-space, not weakly locally compact. Does there exist a
-topological space that is arc connected, is a P-space, and is not weakly locally compact? -/
+/-- TBE-OP-10933: Space: injectively path connected, P-space, not weakly locally compact. Does there
+exist a topological space that is injectively path connected, is a P-space, and is not weakly
+locally compact? -/
 def Curated100Frontier10933 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(WeaklyLocallyCompactSpace X)
 
-/-- TBE-OP-10934: Space: arc connected, P-space, not weight at most $\mathfrak{c}$. Does there exist
-a topological space that is arc connected, is a P-space, and does not have weight at most
-$\mathfrak{c}$? -/
+/-- TBE-OP-10934: Space: injectively path connected, P-space, not weight at most $\mathfrak{c}$.
+Does there exist a topological space that is injectively path connected, is a P-space, and does not
+have weight at most $\mathfrak{c}$? -/
 def Curated100Frontier10934 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
-/-- TBE-OP-10935: Space: arc connected, fixed-point property, not countably metacompact. Does there
-exist a topological space that is arc connected, has the fixed-point property, and is not
-countably metacompact? -/
+/-- TBE-OP-10935: Space: injectively path connected, fixed-point property, not countably
+metacompact. Does there exist a topological space that is injectively path connected, has the
+fixed-point property, and is not countably metacompact? -/
 def Curated100Frontier10935 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.FixedPointProperty X ∧
     ¬(TopologyByExample.CountablyMetacompactSpace X)
 
-/-- TBE-OP-10936: Space: arc connected, fixed-point property, not countably paracompact. Does there
-exist a topological space that is arc connected, has the fixed-point property, and is not
-countably paracompact? -/
+/-- TBE-OP-10936: Space: injectively path connected, fixed-point property, not countably
+paracompact. Does there exist a topological space that is injectively path connected, has the
+fixed-point property, and is not countably paracompact? -/
 def Curated100Frontier10936 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.FixedPointProperty X ∧
     ¬(TopologyByExample.CountablyParacompactSpace X)
 
-/-- TBE-OP-10937: Space: arc connected, P-space, not limit point compact. Does there exist a
-topological space that is arc connected, is a P-space, and is not limit point compact? -/
+/-- TBE-OP-10937: Space: injectively path connected, P-space, not limit point compact. Does there
+exist a topological space that is injectively path connected, is a P-space, and is not limit point
+compact? -/
 def Curated100Frontier10937 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)))
 
-/-- TBE-OP-10938: Space: arc connected, Noetherian, not locally arc connected. Does there exist a
-topological space that is arc connected, is Noetherian, and is not locally arc connected? -/
+/-- TBE-OP-10938: Space: injectively path connected, Noetherian, not locally injectively path
+connected. Does there exist a topological space that is injectively path connected, is Noetherian,
+and is not locally injectively path connected? -/
 def Curated100Frontier10938 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologicalSpace.NoetherianSpace X ∧
-    ¬(TopologyByExample.LocallyArcConnectedSpace X)
+    ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X)
 
-/-- TBE-OP-10939: Space: arc connected, Noetherian, not locally path connected. Does there exist a
-topological space that is arc connected, is Noetherian, and is not locally path connected? -/
+/-- TBE-OP-10939: Space: injectively path connected, Noetherian, not locally path connected. Does
+there exist a topological space that is injectively path connected, is Noetherian, and is not
+locally path connected? -/
 def Curated100Frontier10939 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologicalSpace.NoetherianSpace X ∧
     ¬(LocallyPathConnectedSpace X)
 
@@ -3214,12 +3190,12 @@ def Curated100Frontier10961 : Prop :=
 
 /-- TBE-OP-10962: Space: contains a copy of $\beta\mathbb{N}$, extremally disconnected, locally arc
 connected. Does there exist a topological space that contains a copy of $\beta\mathbb{N}$, is
-extremally disconnected, and is locally arc connected? -/
+extremally disconnected, and is locally injectively path connected? -/
 def Curated100Frontier10962 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ContainsBetaNat X ∧
     ExtremallyDisconnected X ∧
-    TopologyByExample.LocallyArcConnectedSpace X
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X
 
 /-- TBE-OP-10963: Space: contains a copy of $\beta\mathbb{N}$, fixed-point property, totally path
 disconnected. Does there exist a topological space that contains a copy of $\beta\mathbb{N}$,
@@ -3280,21 +3256,22 @@ def Curated100Frontier10969 : Prop :=
     TopologyByExample.HomogeneousSpace X ∧
     ¬(WeaklyLocallyCompactSpace X)
 
-/-- TBE-OP-10970: Space: core-compact, locally arc connected, not locally compact. Does there exist
-a topological space that is core-compact, is locally arc connected, and is not locally compact? -/
+/-- TBE-OP-10970: Space: core-compact, locally injectively path connected, not locally compact. Does
+there exist a topological space that is core-compact, is locally injectively path connected, and is
+not locally compact? -/
 def Curated100Frontier10970 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CoreCompactSpace X ∧
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     ¬(LocallyCompactSpace X)
 
-/-- TBE-OP-10971: Space: core-compact, locally arc connected, not weakly locally compact. Does there
-exist a topological space that is core-compact, is locally arc connected, and is not weakly
-locally compact? -/
+/-- TBE-OP-10971: Space: core-compact, locally injectively path connected, not weakly locally
+compact. Does there exist a topological space that is core-compact, is locally injectively path
+connected, and is not weakly locally compact? -/
 def Curated100Frontier10971 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CoreCompactSpace X ∧
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     ¬(WeaklyLocallyCompactSpace X)
 
 /-- TBE-OP-10972: Space: core-compact, rigid, not weakly locally compact. Does there exist a
@@ -3496,13 +3473,13 @@ def Curated100Frontier10995 : Prop :=
     TopologyByExample.KCSquare X ∧
     ¬(TopologyByExample.SoberSpace X)
 
-/-- TBE-OP-10996: Space: has a countable dispersion set, locally arc connected, not well-filtered.
-Does there exist a topological space that has a countable dispersion set, is locally arc
-connected, and is not well-filtered? -/
+/-- TBE-OP-10996: Space: has a countable dispersion set, locally injectively path connected, not
+well-filtered. Does there exist a topological space that has a countable dispersion set, is locally
+arc connected, and is not well-filtered? -/
 def Curated100Frontier10996 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasCountableDispersionSet X ∧
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     ¬(TopologyByExample.WellFilteredSpace X)
 
 /-- TBE-OP-10997: Space: hereditarily Lindelöf, submetrizable, not separable. Does there exist a
@@ -3555,28 +3532,29 @@ def Curated100Frontier11002 : Prop :=
     ¬(¬ IsMeagre (Set.univ : Set X)) ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
-/-- TBE-OP-11003: Space: locally arc connected, Noetherian, not radial. Does there exist a
-topological space that is locally arc connected, is Noetherian, and is not radial? -/
+/-- TBE-OP-11003: Space: locally injectively path connected, Noetherian, not radial. Does there
+exist a topological space that is locally injectively path connected, is Noetherian, and is not
+radial? -/
 def Curated100Frontier11003 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologicalSpace.NoetherianSpace X ∧
     ¬(TopologyByExample.RadialSpace X)
 
-/-- TBE-OP-11004: Space: locally arc connected, P-space, not radial. Does there exist a topological
-space that is locally arc connected, is a P-space, and is not radial? -/
+/-- TBE-OP-11004: Space: locally injectively path connected, P-space, not radial. Does there exist a
+topological space that is locally injectively path connected, is a P-space, and is not radial? -/
 def Curated100Frontier11004 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(TopologyByExample.RadialSpace X)
 
-/-- TBE-OP-11005: Space: locally arc connected, P-space, not weakly locally compact. Does there
-exist a topological space that is locally arc connected, is a P-space, and is not weakly locally
-compact? -/
+/-- TBE-OP-11005: Space: locally injectively path connected, P-space, not weakly locally compact.
+Does there exist a topological space that is locally injectively path connected, is a P-space, and
+is not weakly locally compact? -/
 def Curated100Frontier11005 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(WeaklyLocallyCompactSpace X)
 
@@ -3880,11 +3858,12 @@ def Curated100Frontier11041 : Prop :=
     TopologyByExample.UltraconnectedSpace X ∧
     ¬(ContractibleSpace X)
 
-/-- TBE-OP-11042: Space: locally arc connected, P-space, not core-compact. Does there exist a
-topological space that is locally arc connected, is a P-space, and is not core-compact? -/
+/-- TBE-OP-11042: Space: locally injectively path connected, P-space, not core-compact. Does there
+exist a topological space that is locally injectively path connected, is a P-space, and is not
+core-compact? -/
 def Curated100Frontier11042 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
     ¬(TopologyByExample.CoreCompactSpace X)
 
@@ -3967,13 +3946,13 @@ def Curated100Frontier11051 : Prop :=
     TopologyByExample.HomogeneousSpace X ∧
     ¬(TopologyByExample.CountablyMetacompactSpace X)
 
-/-- TBE-OP-11052: Space: fixed-point property, locally arc connected, not countably metacompact.
-Does there exist a topological space that has the fixed-point property, is locally arc
+/-- TBE-OP-11052: Space: fixed-point property, locally injectively path connected, not countably
+metacompact. Does there exist a topological space that has the fixed-point property, is locally arc
 connected, and is not countably metacompact? -/
 def Curated100Frontier11052 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.FixedPointProperty X ∧
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     ¬(TopologyByExample.CountablyMetacompactSpace X)
 
 /-- TBE-OP-11053: Space: realcompact, scattered, not countably metacompact. Does there exist a
@@ -4001,13 +3980,13 @@ def Curated100Frontier11055 : Prop :=
     TopologyByExample.SubmetrizableSpace X ∧
     ¬(TopologyByExample.CountablyMetacompactSpace X)
 
-/-- TBE-OP-11056: Space: fixed-point property, locally arc connected, not countably paracompact.
-Does there exist a topological space that has the fixed-point property, is locally arc
+/-- TBE-OP-11056: Space: fixed-point property, locally injectively path connected, not countably
+paracompact. Does there exist a topological space that has the fixed-point property, is locally arc
 connected, and is not countably paracompact? -/
 def Curated100Frontier11056 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.FixedPointProperty X ∧
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     ¬(TopologyByExample.CountablyParacompactSpace X)
 
 /-- TBE-OP-11057: Space: locally relatively compact, rigid, not countably paracompact. Does there
@@ -4138,12 +4117,12 @@ def Curated100Frontier11071 : Prop :=
     TopologyByExample.LocallyRelativelyCompactSpace X ∧
     ¬(TopologyByExample.SigmaLocallyFiniteBase X)
 
-/-- TBE-OP-11072: Space: arc connected, has a countable dispersion set, not cardinality at most
-$2^{\mathfrak{c}}$. Does there exist a topological space that is arc connected, has a countable
-dispersion set, and does not have cardinality at most $2^{\mathfrak{c}}$? -/
+/-- TBE-OP-11072: Space: injectively path connected, has a countable dispersion set, not cardinality
+at most $2^{\mathfrak{c}}$. Does there exist a topological space that is injectively path connected,
+has a countable dispersion set, and does not have cardinality at most $2^{\mathfrak{c}}$? -/
 def Curated100Frontier11072 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(Cardinal.mk X ≤ 2 ^ Cardinal.continuum)
 
@@ -4285,12 +4264,12 @@ def Curated100Frontier11088 : Prop :=
     TopologyByExample.HomogeneousSpace X ∧
     ¬(NormalSpace X)
 
-/-- TBE-OP-11089: Space: arc connected, has a countable dispersion set, not weight at most
-$\mathfrak{c}$. Does there exist a topological space that is arc connected, has a countable
-dispersion set, and does not have weight at most $\mathfrak{c}$? -/
+/-- TBE-OP-11089: Space: injectively path connected, has a countable dispersion set, not weight at
+most $\mathfrak{c}$. Does there exist a topological space that is injectively path connected, has a
+countable dispersion set, and does not have weight at most $\mathfrak{c}$? -/
 def Curated100Frontier11089 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
@@ -4303,11 +4282,11 @@ def Curated100Frontier11090 : Prop :=
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(TopologyByExample.WellFilteredSpace X)
 
-/-- TBE-OP-11091: Space: arc connected, rigid, not semiregular. Does there exist a topological space
-that is arc connected, is rigid, and is not semiregular? -/
+/-- TBE-OP-11091: Space: injectively path connected, rigid, not semiregular. Does there exist a
+topological space that is injectively path connected, is rigid, and is not semiregular? -/
 def Curated100Frontier11091 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.SemiregularSpace X)
 
@@ -4336,11 +4315,12 @@ def Curated100Frontier11094 : Prop :=
     ¬ IsMeagre (Set.univ : Set X) ∧
     ¬(BaireSpace X)
 
-/-- TBE-OP-11095: Space: arc connected, fixed-point property, not $d$-space. Does there exist a
-topological space that is arc connected, has the fixed-point property, and is not a $d$-space? -/
+/-- TBE-OP-11095: Space: injectively path connected, fixed-point property, not $d$-space. Does there
+exist a topological space that is injectively path connected, has the fixed-point property, and is
+not a $d$-space? -/
 def Curated100Frontier11095 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.FixedPointProperty X ∧
     ¬(TopologyByExample.DSpace X)
 
@@ -4790,13 +4770,13 @@ def Curated100Frontier11147 : Prop :=
     TopologyByExample.LocallyRelativelyCompactSpace X ∧
     ¬(TopologyByExample.CountablyParacompactSpace X)
 
-/-- TBE-OP-11148: Space: fixed-point property, locally arc connected, not $d$-space. Does there
-exist a topological space that has the fixed-point property, is locally arc connected, and is
-not a $d$-space? -/
+/-- TBE-OP-11148: Space: fixed-point property, locally injectively path connected, not $d$-space.
+Does there exist a topological space that has the fixed-point property, is locally injectively path
+connected, and is not a $d$-space? -/
 def Curated100Frontier11148 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.FixedPointProperty X ∧
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     ¬(TopologyByExample.DSpace X)
 
 /-- TBE-OP-11149: Space: homogeneous, Noetherian, not extremally disconnected. Does there exist a
@@ -4855,5 +4835,127 @@ def Curated100Frontier11155 : Prop :=
     TopologyByExample.RigidSpace X ∧
     TopologyByExample.ScatteredSpace X ∧
     ¬(TopologyByExample.PseudocompactSpace X)
+
+/-! ### Follow-ups with arcs as embeddings -/
+
+/-- TBE-OP-11203: Space: arc connected, has a countable dispersion set, not radial (with arcs). Does
+there exist a topological space that is arc connected, has a countable dispersion set, and is not
+radial, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11203 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.HasCountableDispersionSet X ∧
+    ¬(TopologyByExample.RadialSpace X)
+
+/-- TBE-OP-11204: Space: arc connected, has a countable dispersion set, not cardinality at most
+$2^{\mathfrak{c}}$ (with arcs). Does there exist a topological space that is arc connected, has a
+countable dispersion set, and does not have cardinality at most $2^{\mathfrak{c}}$, where arcs are
+embeddings of [0, 1]? -/
+def Curated100Frontier11204 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.HasCountableDispersionSet X ∧
+    ¬(Cardinal.mk X ≤ 2 ^ Cardinal.continuum)
+
+/-- TBE-OP-11205: Space: arc connected, has a countable dispersion set, not weight at most
+$\mathfrak{c}$ (with arcs). Does there exist a topological space that is arc connected, has a
+countable dispersion set, and does not have weight at most $\mathfrak{c}$, where arcs are embeddings
+of [0, 1]? -/
+def Curated100Frontier11205 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.HasCountableDispersionSet X ∧
+    ¬(TopologyByExample.WeightAtMostContinuum X)
+
+/-- TBE-OP-11211: Space: contains a copy of $\beta\mathbb{N}$, extremally disconnected, locally arc
+connected (with arcs). Does there exist a topological space that contains a copy of
+$\beta\mathbb{N}$, is extremally disconnected, and is locally arc connected, where arcs are
+embeddings of [0, 1]? -/
+def Curated100Frontier11211 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ContainsBetaNat X ∧
+    ExtremallyDisconnected X ∧
+    TopologyByExample.LocallyArcConnectedSpace X
+
+/-- TBE-OP-11216: Space: arc connected, core-compact, not weakly locally compact (with arcs). Does
+there exist a topological space that is arc connected, is core-compact, and is not weakly locally
+compact, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11216 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.CoreCompactSpace X ∧
+    ¬(WeaklyLocallyCompactSpace X)
+
+/-- TBE-OP-11217: Space: core-compact, locally arc connected, not locally compact (with arcs). Does
+there exist a topological space that is core-compact, is locally arc connected, and is not locally
+compact, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11217 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.CoreCompactSpace X ∧
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    ¬(LocallyCompactSpace X)
+
+/-- TBE-OP-11218: Space: core-compact, locally arc connected, not weakly locally compact (with
+arcs). Does there exist a topological space that is core-compact, is locally arc connected, and is
+not weakly locally compact, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11218 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.CoreCompactSpace X ∧
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    ¬(WeaklyLocallyCompactSpace X)
+
+/-- TBE-OP-11231: Space: arc connected, rigid, not semiregular (with arcs). Does there exist a
+topological space that is arc connected, is rigid, and is not semiregular, where arcs are embeddings
+of [0, 1]? -/
+def Curated100Frontier11231 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.RigidSpace X ∧
+    ¬(TopologyByExample.SemiregularSpace X)
+
+/-- TBE-OP-11232: Space: has a countable dispersion set, locally arc connected, not well-filtered
+(with arcs). Does there exist a topological space that has a countable dispersion set, is locally
+arc connected, and is not well-filtered, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11232 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.HasCountableDispersionSet X ∧
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    ¬(TopologyByExample.WellFilteredSpace X)
+
+/-- TBE-OP-11233: Space: arc connected, fixed-point property, not countably metacompact (with arcs).
+Does there exist a topological space that is arc connected, has the fixed-point property, and is not
+countably metacompact, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11233 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.FixedPointProperty X ∧
+    ¬(TopologyByExample.CountablyMetacompactSpace X)
+
+/-- TBE-OP-11234: Space: arc connected, fixed-point property, not countably paracompact (with arcs).
+Does there exist a topological space that is arc connected, has the fixed-point property, and is not
+countably paracompact, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11234 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.FixedPointProperty X ∧
+    ¬(TopologyByExample.CountablyParacompactSpace X)
+
+/-- TBE-OP-11235: Space: fixed-point property, locally arc connected, not countably metacompact
+(with arcs). Does there exist a topological space that has the fixed-point property, is locally arc
+connected, and is not countably metacompact, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11235 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.FixedPointProperty X ∧
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    ¬(TopologyByExample.CountablyMetacompactSpace X)
+
+/-- TBE-OP-11236: Space: fixed-point property, locally arc connected, not countably paracompact
+(with arcs). Does there exist a topological space that has the fixed-point property, is locally arc
+connected, and is not countably paracompact, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11236 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.FixedPointProperty X ∧
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    ¬(TopologyByExample.CountablyParacompactSpace X)
 
 end TopologyByExample.OpenProblems.FrontierMined

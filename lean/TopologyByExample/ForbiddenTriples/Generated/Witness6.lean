@@ -6,241 +6,154 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Homeomorph.TransferInstance
-public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Axioms.ConsolidatedPart01
 public import TopologyByExample.ForbiddenTriples.Generated.Rules
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Operators.ConsolidatedPart01
+public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.SmythPowerdomain.Basic
-public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.BernsteinConnectedSet
-public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
-public import TopologyByExample.Spaces.BingPart02
-public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.Polish.Bundle06
+public import TopologyByExample.Spaces.Polish.Bundle11
+public import TopologyByExample.Spaces.General.Bundle22
+public import TopologyByExample.Spaces.CWComplexes.Bundle02
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.CWStar
-public import TopologyByExample.Spaces.CWTheta
-public import TopologyByExample.Spaces.CWThetaProductsCircle
-public import TopologyByExample.Spaces.CWWild
-public import TopologyByExample.Spaces.CWWildCylinder
-public import TopologyByExample.Spaces.CWWildOrbits
-public import TopologyByExample.Spaces.ClubFan
-public import TopologyByExample.Spaces.CollapsedBernstein
-public import TopologyByExample.Spaces.CompactComplement
-public import TopologyByExample.Spaces.CrossFan
-public import TopologyByExample.Spaces.DiscreteReals
-public import TopologyByExample.Spaces.DoubledDiscreteReals
-public import TopologyByExample.Spaces.EverywhereDoubledLine
-public import TopologyByExample.Spaces.FanCardinality
-public import TopologyByExample.Spaces.ForkPower
-public import TopologyByExample.Spaces.GapGrid
-public import TopologyByExample.Spaces.ListWedge
-public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.CWComplexes.Bundle03
+public import TopologyByExample.Spaces.CWComplexes.Bundle07
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.General.Bundle01
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Spaces.RealAndMetric.Bundle04
+public import TopologyByExample.Spaces.RealAndMetric.Bundle09
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle14
+public import TopologyByExample.Spaces.General.Bundle19
+public import TopologyByExample.Spaces.General.Bundle28
+public import TopologyByExample.Spaces.CWComplexes.Bundle08
 public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.NoetherianMAD
-public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
-public import TopologyByExample.Spaces.RayExtensionBernsteinCone
-public import TopologyByExample.Spaces.RealDirectSum
-public import TopologyByExample.Spaces.RealLine
-public import TopologyByExample.Spaces.StarMetrization
-public import TopologyByExample.Spaces.ThomasPlank
-public import TopologyByExample.Spaces.WeakHilbert
-public import TopologyByExample.Theorems.AbelianCog
-public import TopologyByExample.Theorems.AlexandrovSpaces
-public import TopologyByExample.Theorems.AntiSequential
-public import TopologyByExample.Theorems.ArcConnectedExamples
+public import TopologyByExample.Spaces.DomainTheory.Bundle02
+public import TopologyByExample.Spaces.Polish.Bundle13
+public import TopologyByExample.Spaces.RealAndMetric.Bundle12
+public import TopologyByExample.Spaces.RealAndMetric.Bundle03
+public import TopologyByExample.Spaces.General.Bundle27
+public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
+public import TopologyByExample.Spaces.General.Bundle11
+public import TopologyByExample.Theorems.General.Bundle01
+public import TopologyByExample.Theorems.DomainTheory.Bundle01
+public import TopologyByExample.Theorems.General.Bundle07
+public import TopologyByExample.Theorems.Connectedness.Bundle01
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.ArcTransfers
-public import TopologyByExample.Theorems.BiconnectedT0
-public import TopologyByExample.Theorems.BingSupport
-public import TopologyByExample.Theorems.BoundedClosedHausdorff
-public import TopologyByExample.Theorems.BouquetClassical
+public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle12
+public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Theorems.General.Bundle10
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.CWNormal
-public import TopologyByExample.Theorems.CantorBendixsonRank
-public import TopologyByExample.Theorems.CardinalityBounds
+public import TopologyByExample.Theorems.CWComplexes.Bundle02
+public import TopologyByExample.Theorems.Polish.Bundle02
+public import TopologyByExample.Theorems.SetTheoretic.Bundle01
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CauchySequenceCompletion
-public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.ClosedSetMetricCollapse
-public import TopologyByExample.Theorems.CocountableTopology
-public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.CoherentOpenUnion
-public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CollectionwiseNormal
-public import TopologyByExample.Theorems.CompactAbelian.ProductChars
-public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
+public import TopologyByExample.Theorems.General.Bundle18
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle02
+public import TopologyByExample.Theorems.Separation.Bundle04
+public import TopologyByExample.Theorems.CompactAbelian.Bundle01
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle07
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactPathlessCone
-public import TopologyByExample.Theorems.CompactTests
+public import TopologyByExample.Theorems.Connectedness.Bundle04
+public import TopologyByExample.Theorems.Compactness.Bundle06
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.CompatibleGroupSeparation
-public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.CompletelyNormalCoherent
-public import TopologyByExample.Theorems.ConeIntegers
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle01
+public import TopologyByExample.Theorems.General.Bundle15
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.CountableExtent
-public import TopologyByExample.Theorems.CountableSpread
+public import TopologyByExample.Theorems.SetTheoretic.Bundle11
 public import TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.CozeroMore
-public import TopologyByExample.Theorems.CuratedHundredResolutions
-public import TopologyByExample.Theorems.CuratedPruningPass1
-public import TopologyByExample.Theorems.CuratedPruningPass3
-public import TopologyByExample.Theorems.CutPoints
-public import TopologyByExample.Theorems.DenseFilterExpansion
-public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.General.Bundle21
+public import TopologyByExample.Theorems.SetTheoretic.Bundle09
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DiscreteCompactExtension
-public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-public import TopologyByExample.Theorems.DispersionExamples
+public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle04
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.DomainTheoryLandmarks
-public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheory.Bundle03
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.DoubleJones
-public import TopologyByExample.Theorems.Dowker
-public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
-public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
-public import TopologyByExample.Theorems.Effros
-public import TopologyByExample.Theorems.EmbeddedArcs
-public import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.EuclideanEmbedding
-public import TopologyByExample.Theorems.ExcludedPointTopologies
-public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
-public import TopologyByExample.Theorems.FactorTransfers
-public import TopologyByExample.Theorems.FewerThanContinuum
-public import TopologyByExample.Theorems.FilterAttachment
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.FortissimoSpaces
-public import TopologyByExample.Theorems.FullNormalCountableParacompact
+public import TopologyByExample.Theorems.General.Bundle14
+public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.DowkerAlephTwo.Bundle01
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle06
+public import TopologyByExample.Theorems.MetricAndDimension.Bundle03
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Theorems.General.Bundle26
+public import TopologyByExample.Theorems.Connectedness.Bundle08
+public import TopologyByExample.Theorems.SetTheoretic.Bundle04
+public import TopologyByExample.Theorems.SetTheoretic.Bundle07
 public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.FullParacompact
-public import TopologyByExample.Theorems.GDeltaProperties
-public import TopologyByExample.Theorems.GenericPoints
+public import TopologyByExample.Theorems.Compactness.Bundle02
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
-public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.KappaDowker.Basic
-public import TopologyByExample.Theorems.KappaDowker.Cardinals
-public import TopologyByExample.Theorems.KappaDowker.Normal
-public import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.KappaDowker.Bundle01
+public import TopologyByExample.Theorems.SetTheoretic.Bundle06
 public import TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.LocalOrder
+public import TopologyByExample.Theorems.Connectedness.Bundle12
 public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.LongOrderArcs
-public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.Connectedness.Bundle05
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 public import TopologyByExample.Theorems.MediumCluster1MainClosures
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Morita.Balogh.Basic
-public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
-public import TopologyByExample.Theorems.Morita.Balogh.Setup
-public import TopologyByExample.Theorems.Morita.BingH
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
-public import TopologyByExample.Theorems.Morita.MichaelType
-public import TopologyByExample.Theorems.Networks
-public import TopologyByExample.Theorems.OmegaBounded
-public import TopologyByExample.Theorems.OnePointWithTop
-public import TopologyByExample.Theorems.OpenNatExtension
-public import TopologyByExample.Theorems.OpenOrbitDomain
-public import TopologyByExample.Theorems.OpenOrbitSeparation
-public import TopologyByExample.Theorems.OrderCountablyMetacompact
-public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.Morita.Bundle02
+public import TopologyByExample.Theorems.Morita.Bundle01
+public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.DomainTheory.Bundle02
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle06
 public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.PSpacesCompactness
-public import TopologyByExample.Theorems.PSpacesPermanence
-public import TopologyByExample.Theorems.ParaDirected
+public import TopologyByExample.Theorems.General.Bundle23
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PathlessDegreeZero
-public import TopologyByExample.Theorems.PointGames
-public import TopologyByExample.Theorems.PolishBiconnectedDispersion
-public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
-public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
-public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
+public import TopologyByExample.Theorems.Connectedness.Bundle07
+public import TopologyByExample.Theorems.Compactness.Bundle07
+public import TopologyByExample.Theorems.Polish.Bundle03
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Bundle03
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Bundle01
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesExamples
-public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PolishSpacesOperators2
-public import TopologyByExample.Theorems.PolishSpacesOrderDim
+public import TopologyByExample.Theorems.Polish.Bundle04
+public import TopologyByExample.Theorems.Polish.Bundle05
+public import TopologyByExample.Theorems.Polish.Bundle06
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.PortAdjunction
-public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Theorems.PropertyCombinations
-public import TopologyByExample.Theorems.PrueferPart01
-public import TopologyByExample.Theorems.PseudoProperties
-public import TopologyByExample.Theorems.RadialMore
-public import TopologyByExample.Theorems.RayExtensions
-public import TopologyByExample.Theorems.Realcompact
-public import TopologyByExample.Theorems.RearrangementNumber.Riemann
-public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.RegularOpenAlgebra
-public import TopologyByExample.Theorems.RetractMetacompactness
-public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.ScottCompleteLattice
-public import TopologyByExample.Theorems.SeparableCompression
+public import TopologyByExample.Theorems.General.Bundle03
+public import TopologyByExample.Theorems.Connectedness.Bundle02
+public import TopologyByExample.Theorems.General.Bundle19
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+public import TopologyByExample.Theorems.RearrangementNumber.Bundle01
+public import TopologyByExample.Theorems.Compactness.Bundle03
+public import TopologyByExample.Theorems.DomainTheory.Bundle04
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SeqCompactProduct
-public import TopologyByExample.Theorems.SequentialInverseLimit
-public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
-public import TopologyByExample.Theorems.SigmaDiscreteBase
+public import TopologyByExample.Theorems.SetTheoretic.Bundle13
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SlitCompletion
-public import TopologyByExample.Theorems.SmallCardinalities
-public import TopologyByExample.Theorems.SmallCardinalityLargeWeight
+public import TopologyByExample.Theorems.General.Bundle04
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SpecializationContractions
-public import TopologyByExample.Theorems.StationaryGraphTail
-public import TopologyByExample.Theorems.StationaryGraphTopology
-public import TopologyByExample.Theorems.StationaryOrdinal
-public import TopologyByExample.Theorems.StoneCechConstruction
-public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
-public import TopologyByExample.Theorems.StoneFiniteCode
+public import TopologyByExample.Theorems.General.Bundle09
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
 public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.SuslinCarrier
-public import TopologyByExample.Theorems.TailCleanupMainClosures
-public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
-public import TopologyByExample.Theorems.TriageBatch3Theorems
-public import TopologyByExample.Theorems.TriageBatch6Theorems
-public import TopologyByExample.Theorems.TriageBatch9Theorems
-public import TopologyByExample.Theorems.TwinPoints
-public import TopologyByExample.Theorems.UltraconnectedMetacompact
-public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.Polish.Bundle08
+public import TopologyByExample.Theorems.General.Bundle24
+public import TopologyByExample.Theorems.AlgebraicTopology.Bundle01
+public import TopologyByExample.Theorems.General.Bundle13
+public import TopologyByExample.Theorems.General.Bundle20
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import TopologyByExample.Theorems.UpperMetacompactness
-public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
-public import TopologyByExample.Theorems.ZeroSets
 
 /-!
 # Realizations of the signed pairs
@@ -411,7 +324,7 @@ private abbrev «conditional_rule.almost-discrete-implies-not-open-orbits» :=
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.anticompact-arc-connected-implies-subsingleton» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.ArcConnectedSpace X] ↦ (TopologyByExample.anticompact_arcConnected_subsingleton : Subsingleton X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] ↦ (TopologyByExample.anticompact_injectivelyPathConnected_subsingleton : Subsingleton X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -441,17 +354,17 @@ private abbrev «conditional_rule.anticompact-weakly-locally-compact-implies-ale
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.arc-connected-implies-path-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] ↦ (inferInstance : TopologyByExample.PathPreconnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] ↦ (inferInstance : TopologyByExample.PathPreconnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.arc-connected-no-nontrivial-convergent-sequence-implies-subsingleton» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] (h2 : ¬(TopologyByExample.HasNontrivialConvergentSequence X)) ↦ (TopologyByExample.arcConnected_not_hasNontrivialConvergentSequence_subsingleton h2 : Subsingleton X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] (h2 : ¬(TopologyByExample.HasNontrivialConvergentSequence X)) ↦ (TopologyByExample.injectivelyPathConnected_not_hasNontrivialConvergentSequence_subsingleton h2 : Subsingleton X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.arc-connected-t2-implies-embedded-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [T2Space X] ↦ (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.EmbeddedArcs.Connected X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] [T2Space X] ↦ (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.ArcConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -636,7 +549,7 @@ private abbrev «conditional_rule.core-compact-t1-p-space-implies-discrete» :=
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.countable-arc-connected-implies-subsingleton» :=
-  fun (X : Type _) [TopologicalSpace X] [Countable X] [TopologyByExample.ArcConnectedSpace X] ↦ (TopologyByExample.subsingleton_of_countable_of_arcConnectedSpace : Subsingleton X)
+  fun (X : Type _) [TopologicalSpace X] [Countable X] [TopologyByExample.InjectivelyPathConnectedSpace X] ↦ (TopologyByExample.subsingleton_of_countable_of_injectivelyPathConnectedSpace : Subsingleton X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1091,7 +1004,7 @@ private abbrev «conditional_rule.linearly-orderable-implies-t2» :=
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.locally-arc-connected-implies-locally-path-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] ↦ (inferInstance : LocallyPathConnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] ↦ (inferInstance : LocallyPathConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1116,7 +1029,7 @@ private abbrev «conditional_rule.locally-contractible-implies-locally-simply-co
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.locally-embedded-arc-connected-implies-locally-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] ↦ (TopologyByExample.EmbeddedArcs.local_arc : TopologyByExample.LocallyArcConnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] ↦ (TopologyByExample.EmbeddedArcs.local_arc : TopologyByExample.LocallyInjectivelyPathConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -2490,16 +2403,16 @@ private theorem fact61 : TopologicalSpace.PseudoMetrizableSpace ℝ := by
   have h95 : TopologicalSpace.PseudoMetrizableSpace ℝ := propLogic3 (TopologicalSpace.MetrizableSpace ℝ) (TopologicalSpace.PseudoMetrizableSpace ℝ) fact60 h98
   exact h95
 
-private theorem fact62 : TopologyByExample.ArcConnectedSpace ℝ := TopologyByExample.arcConnectedSpace_of_real_vector_space
+private theorem fact62 : TopologyByExample.InjectivelyPathConnectedSpace ℝ := TopologyByExample.injectivelyPathConnectedSpace_of_real_vector_space
 
 private theorem fact63 : TopologyByExample.HasNontrivialConvergentSequence ℝ := by
-  have h100 : (TopologyByExample.ArcConnectedSpace ℝ) → (¬(TopologyByExample.HasNontrivialConvergentSequence ℝ)) → (Subsingleton ℝ) := by
+  have h100 : (TopologyByExample.InjectivelyPathConnectedSpace ℝ) → (¬(TopologyByExample.HasNontrivialConvergentSequence ℝ)) → (Subsingleton ℝ) := by
     clear * -
     let X : Type _ := ℝ
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace ℝ := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace ℝ := h1
     exact («conditional_rule.arc-connected-no-nontrivial-convergent-sequence-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton ℝ)
-  have h99 : TopologyByExample.HasNontrivialConvergentSequence ℝ := propLogic12 (TopologyByExample.ArcConnectedSpace ℝ) (TopologyByExample.HasNontrivialConvergentSequence ℝ) (Subsingleton ℝ) fact62 fact4 h100
+  have h99 : TopologyByExample.HasNontrivialConvergentSequence ℝ := propLogic12 (TopologyByExample.InjectivelyPathConnectedSpace ℝ) (TopologyByExample.HasNontrivialConvergentSequence ℝ) (Subsingleton ℝ) fact62 fact4 h100
   exact h99
 
 private theorem fact64 : HereditarilyLindelofSpace ℝ := by
@@ -2780,14 +2693,14 @@ private theorem fact93 : ¬(CompactSpace ℝ ∧ T2Space ℝ ∧ PreconnectedSpa
   exact h151
 
 private theorem fact94 : ¬(Countable ℝ) := by
-  have h155 : (Countable ℝ) → (TopologyByExample.ArcConnectedSpace ℝ) → (Subsingleton ℝ) := by
+  have h155 : (Countable ℝ) → (TopologyByExample.InjectivelyPathConnectedSpace ℝ) → (Subsingleton ℝ) := by
     clear * -
     let X : Type _ := ℝ
     intro h1 h2
     let : Countable ℝ := h1
-    let : TopologyByExample.ArcConnectedSpace ℝ := h2
+    let : TopologyByExample.InjectivelyPathConnectedSpace ℝ := h2
     exact («conditional_rule.countable-arc-connected-implies-subsingleton» (X := X) : Subsingleton ℝ)
-  have h154 : ¬(Countable ℝ) := propLogic19 (TopologyByExample.ArcConnectedSpace ℝ) (Countable ℝ) (Subsingleton ℝ) fact62 fact4 h155
+  have h154 : ¬(Countable ℝ) := propLogic19 (TopologyByExample.InjectivelyPathConnectedSpace ℝ) (Countable ℝ) (Subsingleton ℝ) fact62 fact4 h155
   exact h154
 
 private theorem fact95 : ¬(TopologyByExample.CountableHomeomorphismGroup ℝ) := by
@@ -2893,14 +2806,14 @@ private theorem fact104 : ¬(TopologyByExample.CoverGames.Wins .point .one .sequ
   exact h173
 
 private theorem fact105 : ¬(TopologyByExample.AnticompactSpace ℝ) := by
-  have h177 : (TopologyByExample.AnticompactSpace ℝ) → (TopologyByExample.ArcConnectedSpace ℝ) → (Subsingleton ℝ) := by
+  have h177 : (TopologyByExample.AnticompactSpace ℝ) → (TopologyByExample.InjectivelyPathConnectedSpace ℝ) → (Subsingleton ℝ) := by
     clear * -
     let X : Type _ := ℝ
     intro h1 h2
     let : TopologyByExample.AnticompactSpace ℝ := h1
-    let : TopologyByExample.ArcConnectedSpace ℝ := h2
+    let : TopologyByExample.InjectivelyPathConnectedSpace ℝ := h2
     exact («conditional_rule.anticompact-arc-connected-implies-subsingleton» (X := X) : Subsingleton ℝ)
-  have h176 : ¬(TopologyByExample.AnticompactSpace ℝ) := propLogic22 (TopologyByExample.AnticompactSpace ℝ) (TopologyByExample.ArcConnectedSpace ℝ) (Subsingleton ℝ) fact62 fact4 h177
+  have h176 : ¬(TopologyByExample.AnticompactSpace ℝ) := propLogic22 (TopologyByExample.AnticompactSpace ℝ) (TopologyByExample.InjectivelyPathConnectedSpace ℝ) (Subsingleton ℝ) fact62 fact4 h177
   exact h176
 
 private theorem fact106 : ¬(TopologyByExample.PSpace ℝ) := by
@@ -3035,24 +2948,24 @@ private theorem fact121 : ¬(TopologyByExample.LocalHomotopy.LocalContractible (
   have h197 : ¬(TopologyByExample.LocalHomotopy.LocalContractible ((TopologyByExample.ClubFan ℕ))) := propLogic14 (TopologyByExample.LocalHomotopy.LocalContractible ((TopologyByExample.ClubFan ℕ))) (TopologyByExample.LocalHomotopy.LocalSimple ((TopologyByExample.ClubFan ℕ))) fact120 h200
   exact h197
 
-private theorem fact122 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClubFan ℕ)) := by
-  have h203 : (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClubFan ℕ)) → (LocallyPathConnectedSpace (TopologyByExample.ClubFan ℕ)) := by
+private theorem fact122 : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.ClubFan ℕ)) := by
+  have h203 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.ClubFan ℕ)) → (LocallyPathConnectedSpace (TopologyByExample.ClubFan ℕ)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ClubFan ℕ
+    intro h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.ClubFan ℕ) := h1
+    exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace (TopologyByExample.ClubFan ℕ))
+  have h202 : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.ClubFan ℕ)) := propLogic14 (TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.ClubFan ℕ)) (LocallyPathConnectedSpace (TopologyByExample.ClubFan ℕ)) fact118 h203
+  exact h202
+
+private theorem fact123 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClubFan ℕ)) := by
+  have h204 : (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClubFan ℕ)) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.ClubFan ℕ)) := by
     clear * -
     let X : Type _ := TopologyByExample.ClubFan ℕ
     intro h1
     let : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClubFan ℕ) := h1
-    exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace (TopologyByExample.ClubFan ℕ))
-  have h202 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClubFan ℕ)) := propLogic14 (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClubFan ℕ)) (LocallyPathConnectedSpace (TopologyByExample.ClubFan ℕ)) fact118 h203
-  exact h202
-
-private theorem fact123 : ¬(TopologyByExample.EmbeddedArcs.Local (TopologyByExample.ClubFan ℕ)) := by
-  have h204 : (TopologyByExample.EmbeddedArcs.Local (TopologyByExample.ClubFan ℕ)) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClubFan ℕ)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.ClubFan ℕ
-    intro h1
-    let : TopologyByExample.EmbeddedArcs.Local (TopologyByExample.ClubFan ℕ) := h1
-    exact («conditional_rule.locally-embedded-arc-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClubFan ℕ))
-  have h201 : ¬(TopologyByExample.EmbeddedArcs.Local (TopologyByExample.ClubFan ℕ)) := propLogic1 (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClubFan ℕ)) (TopologyByExample.EmbeddedArcs.Local (TopologyByExample.ClubFan ℕ)) fact122 h204
+    exact («conditional_rule.locally-embedded-arc-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.ClubFan ℕ))
+  have h201 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClubFan ℕ)) := propLogic1 (TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.ClubFan ℕ)) (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClubFan ℕ)) fact122 h204
   exact h201
 
 private theorem fact124 : ¬(TopologyByExample.RadialSpace (TopologyByExample.ClubFan ℕ)) := TopologyByExample.ClubFan.not_radialSpace
@@ -3546,17 +3459,17 @@ private theorem fact180 : ¬(TopologyByExample.CountablyTightSpace (OnePoint Top
 
 private theorem fact181 : ¬(TopologyByExample.CozeroComplementedSpace (OnePoint TopologyByExample.OpenLongRay)) := TopologyByExample.CozeroMore.longCircle
 
-private theorem fact182 : TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay) := TopologyByExample.LongCircle.arcConnectedSpace
+private theorem fact182 : TopologyByExample.InjectivelyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay) := TopologyByExample.LongCircle.injectivelyPathConnectedSpace
 
-private theorem fact183 : TopologyByExample.EmbeddedArcs.Connected (OnePoint TopologyByExample.OpenLongRay) := by
-  have h298 : (TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) → (T2Space (OnePoint TopologyByExample.OpenLongRay)) → (TopologyByExample.EmbeddedArcs.Connected (OnePoint TopologyByExample.OpenLongRay)) := by
+private theorem fact183 : TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay) := by
+  have h298 : (TopologyByExample.InjectivelyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) → (T2Space (OnePoint TopologyByExample.OpenLongRay)) → (TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) := by
     clear * -
     let X : Type _ := OnePoint TopologyByExample.OpenLongRay
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay) := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay) := h1
     let : T2Space (OnePoint TopologyByExample.OpenLongRay) := h2
-    exact («conditional_rule.arc-connected-t2-implies-embedded-arc-connected» (X := X) : TopologyByExample.EmbeddedArcs.Connected (OnePoint TopologyByExample.OpenLongRay))
-  have h297 : TopologyByExample.EmbeddedArcs.Connected (OnePoint TopologyByExample.OpenLongRay) := propLogic4 (TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.EmbeddedArcs.Connected (OnePoint TopologyByExample.OpenLongRay)) (T2Space (OnePoint TopologyByExample.OpenLongRay)) fact182 fact154 h298
+    exact («conditional_rule.arc-connected-t2-implies-embedded-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay))
+  have h297 : TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay) := propLogic4 (TopologyByExample.InjectivelyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) (T2Space (OnePoint TopologyByExample.OpenLongRay)) fact182 fact154 h298
   exact h297
 
 private theorem fact184 : LocallyConnectedSpace (OnePoint TopologyByExample.OpenLongRay) := TopologyByExample.LongCircle.locallyConnectedSpace
@@ -3572,13 +3485,13 @@ private theorem fact185 : TopologyByExample.LocalHomotopy.OpenComponents ((OnePo
   exact h299
 
 private theorem fact186 : TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.OpenLongRay) := by
-  have h303 : (TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) → (TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.OpenLongRay)) := by
+  have h303 : (TopologyByExample.InjectivelyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) → (TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.OpenLongRay)) := by
     clear * -
     let X : Type _ := OnePoint TopologyByExample.OpenLongRay
     intro h1
-    let : TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay) := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay) := h1
     exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.OpenLongRay))
-  have h302 : TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.OpenLongRay) := propLogic3 (TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.OpenLongRay)) fact182 h303
+  have h302 : TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.OpenLongRay) := propLogic3 (TopologyByExample.InjectivelyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) (TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.OpenLongRay)) fact182 h303
   exact h302
 
 private theorem fact187 : TopologyByExample.LocalHomotopy.OpenPathComponents ((OnePoint TopologyByExample.OpenLongRay)) := by
@@ -4796,7 +4709,7 @@ private theorem fact329 : TopologyByExample.LocalHomotopy.SemiContractible ((Top
   have h527 : TopologyByExample.LocalHomotopy.SemiContractible ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤)) := propLogic0 (TopologyByExample.LocalHomotopy.SemiContractible ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤))) (TopologyByExample.LocalHomotopy.WeakLocalContractible ((Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤))) fact328 h530
   exact h527
 
-private theorem fact330 : TopologyByExample.ArcConnectedSpace TopologyByExample.WeakHilbert.Space := TopologyByExample.WeakHilbert.arcConnectedSpace
+private theorem fact330 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WeakHilbert.Space := TopologyByExample.WeakHilbert.injectivelyPathConnectedSpace
 
 private theorem fact331 : TopologyByExample.SubmetrizableSpace TopologyByExample.WeakHilbert.Space := TopologyByExample.WeakHilbert.submetrizableSpace
 
@@ -4830,15 +4743,15 @@ private theorem fact334 : T2Space TopologyByExample.WeakHilbert.Space := by
   have h532 : T2Space TopologyByExample.WeakHilbert.Space := propLogic0 (T2Space TopologyByExample.WeakHilbert.Space) (T25Space TopologyByExample.WeakHilbert.Space) fact333 h537
   exact h532
 
-private theorem fact335 : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.WeakHilbert.Space := by
-  have h538 : (TopologyByExample.ArcConnectedSpace TopologyByExample.WeakHilbert.Space) → (T2Space TopologyByExample.WeakHilbert.Space) → (TopologyByExample.EmbeddedArcs.Connected TopologyByExample.WeakHilbert.Space) := by
+private theorem fact335 : TopologyByExample.ArcConnectedSpace TopologyByExample.WeakHilbert.Space := by
+  have h538 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WeakHilbert.Space) → (T2Space TopologyByExample.WeakHilbert.Space) → (TopologyByExample.ArcConnectedSpace TopologyByExample.WeakHilbert.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.WeakHilbert.Space
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.WeakHilbert.Space := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WeakHilbert.Space := h1
     let : T2Space TopologyByExample.WeakHilbert.Space := h2
-    exact («conditional_rule.arc-connected-t2-implies-embedded-arc-connected» (X := X) : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.WeakHilbert.Space)
-  have h531 : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.WeakHilbert.Space := propLogic4 (TopologyByExample.ArcConnectedSpace TopologyByExample.WeakHilbert.Space) (TopologyByExample.EmbeddedArcs.Connected TopologyByExample.WeakHilbert.Space) (T2Space TopologyByExample.WeakHilbert.Space) fact330 fact334 h538
+    exact («conditional_rule.arc-connected-t2-implies-embedded-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace TopologyByExample.WeakHilbert.Space)
+  have h531 : TopologyByExample.ArcConnectedSpace TopologyByExample.WeakHilbert.Space := propLogic4 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WeakHilbert.Space) (TopologyByExample.ArcConnectedSpace TopologyByExample.WeakHilbert.Space) (T2Space TopologyByExample.WeakHilbert.Space) fact330 fact334 h538
   exact h531
 
 private theorem fact336 : ¬(SequentialSpace TopologyByExample.WeakHilbert.Space) := TopologyByExample.WeakHilbert.not_sequentialSpace
@@ -5997,7 +5910,7 @@ theorem face0387 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.C
 assert_standard_axioms face0387
 
 /-- `club-fan` realizes `countable-sets-closed ~locally-embedded-arc-connected`. -/
-theorem face0388 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.CountableSetsClosed X) ∧ (¬(TopologyByExample.EmbeddedArcs.Local X)) := by
+theorem face0388 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.CountableSetsClosed X) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace X)) := by
   exact ⟨(TopologyByExample.ClubFan ℕ), inferInstance, fact116, fact123⟩
 assert_standard_axioms face0388
 
@@ -6142,7 +6055,7 @@ theorem face1276 : ∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExampl
 assert_standard_axioms face1276
 
 /-- `long-circle` realizes `~cozero-complemented embedded-arc-connected`. -/
-theorem face1292 : ∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.CozeroComplementedSpace X)) ∧ (TopologyByExample.EmbeddedArcs.Connected X) := by
+theorem face1292 : ∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.CozeroComplementedSpace X)) ∧ (TopologyByExample.ArcConnectedSpace X) := by
   exact ⟨(OnePoint TopologyByExample.OpenLongRay), inferInstance, fact181, fact183⟩
 assert_standard_axioms face1292
 
@@ -6343,7 +6256,7 @@ theorem face1290 : ∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExampl
 assert_standard_axioms face1290
 
 /-- `weak-hilbert-space` realizes `embedded-arc-connected ~k1-space`. -/
-theorem face0481 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(CompactlyCoherentSpace X)) := by
+theorem face0481 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(CompactlyCoherentSpace X)) := by
   exact ⟨(TopologyByExample.WeakHilbert.Space), inferInstance, fact335, fact337⟩
 assert_standard_axioms face0481
 

@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.OmegaOneTailRationalsIndiscrete.nontrivial
 lean:
   type: TopologyByExample.OmegaOneTailRationalsIndiscrete
-  module: TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
 forms:
   subject: 'the $\omega_1$ tail extension of $\mathbb{Q}$ times an indiscrete pair'
 ---
