@@ -1361,6 +1361,9 @@ public import TopologyByExample.Spaces.UncountableJohnstone
 public import TopologyByExample.Spaces.UncountablePetalBouquet
 public import TopologyByExample.Spaces.UniformAttachment
 public import TopologyByExample.Spaces.UniformAttachmentFans
+public import TopologyByExample.Spaces.UniformBridgeTree
+public import TopologyByExample.Spaces.UniformBridgeTreeCover
+public import TopologyByExample.Spaces.UniformBridgeTreeSeparation
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
