@@ -856,6 +856,10 @@ public import TopologyByExample.Spaces.EvaluationGlue
 public import TopologyByExample.Spaces.EvaluationLevels
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FanBridgeTree
+public import TopologyByExample.Spaces.FanBridgeTreeBase
+public import TopologyByExample.Spaces.FanBridgeTreeConnected
+public import TopologyByExample.Spaces.FanBridgeTreeLabels
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FanTree
 public import TopologyByExample.Spaces.FedorchukSpine
@@ -1252,9 +1256,16 @@ public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.ScottCircles
 public import TopologyByExample.Spaces.ScottPowerSetOmegaOne
 public import TopologyByExample.Spaces.SelectorTopology
+public import TopologyByExample.Spaces.SeparableLevelsConnected
+public import TopologyByExample.Spaces.SeparableLevelsMatrix
+public import TopologyByExample.Spaces.SeparableLevelsRows
+public import TopologyByExample.Spaces.SeparableLevelsSpace
+public import TopologyByExample.Spaces.SeparableLevelsTails
 public import TopologyByExample.Spaces.SeqCompactNonUrysohn
 public import TopologyByExample.Spaces.SeqCompactTychonoffCorkscrew
 public import TopologyByExample.Spaces.SequenceLinePreimageInBetaD
+public import TopologyByExample.Spaces.SequentialBridgeTree
+public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SharpLayeredSpace
 public import TopologyByExample.Spaces.Sierpinski
@@ -1355,6 +1366,7 @@ public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.UltrafilterChain
 public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
+public import TopologyByExample.Spaces.UltrafilterCubeExtension
 public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
 public import TopologyByExample.Spaces.UltrafilterLevels
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
@@ -2696,6 +2708,8 @@ public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationQuotientProduct
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
+public import TopologyByExample.Theorems.SequentialBridgeCylinder
+public import TopologyByExample.Theorems.SequentialCube
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SharpOrbits
 public import TopologyByExample.Theorems.ShrinkingPatch
