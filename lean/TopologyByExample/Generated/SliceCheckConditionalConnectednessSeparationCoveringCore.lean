@@ -185,6 +185,7 @@ public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PiCech
 public import TopologyByExample.Theorems.PiCharts
 public import TopologyByExample.Theorems.PiDoors
+public import TopologyByExample.Theorems.PiMonotoneShrink
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
@@ -241,6 +242,7 @@ public import TopologyByExample.Theorems.StationaryOrdinal
 public import TopologyByExample.Theorems.StoneCechConstruction
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
+public import TopologyByExample.Theorems.StronglyConnectedCovering
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SuslinCarrier
@@ -2275,6 +2277,12 @@ theorem «conditional_rule.metrizable-implies-first-countable» (X : Type _) [To
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.metrizable-implies-monotonically-normal» (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
+    TopologyByExample.MonotonicallyNormalSpace X :=
+  TopologyByExample.monotoneNormal_of_metrizable
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.metrizable-implies-paracompact» (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     ParacompactSpace X :=
   TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace
@@ -2314,6 +2322,12 @@ theorem «conditional_rule.metrizable-implies-t2» (X : Type _) [TopologicalSpac
 theorem «conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [WeaklyLocallyCompactSpace X] :
     TopologicalSpace.IsCompletelyMetrizableSpace X :=
   TopologyByExample.isCompletelyMetrizableSpace_of_metrizableSpace_of_weaklyLocallyCompactSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.monotonically-normal-implies-shrinking» (X : Type _) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
+    TopologyByExample.ShrinkingSpace X :=
+  TopologyByExample.MonotoneCover.shrinking
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -3363,6 +3377,12 @@ theorem «conditional_rule.sequentially-discrete-implies-totally-path-disconnect
 theorem «conditional_rule.shrinking-implies-normal» (X : Type _) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] :
     NormalSpace X :=
   TopologyByExample.normal_of_shrinking
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.shrinking-strongly-connected-implies-compact» (X : Type _) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] [TopologyByExample.StronglyConnectedSpace X] :
+    CompactSpace X :=
+  TopologyByExample.SatM.compactSpace_of_shrinking_stronglyConnected
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

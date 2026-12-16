@@ -45,6 +45,7 @@ public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
+public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -130,6 +131,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealRayArcs
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
@@ -547,25 +549,37 @@ theorem fact24 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(D
 theorem fact25 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.MillerBiconnectedSet) :=
   propLogic44 _ _ _ (fact14 branchAxiom1) (fact24 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.MillerBiconnectedSet)))
 @[nolint unusedArguments]
-theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.MillerBiconnectedSet) :=
-  propLogic19 _ _ _ (fact5 branchAxiom1) (fact18 branchAxiom1) (fun _ _ ↦ «conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := (TopologyByExample.MillerBiconnectedSet)))
+theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.MonotonicallyNormalSpace TopologyByExample.MillerBiconnectedSet :=
+  propLogic0 _ _ (fact0 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-monotonically-normal» (X := (TopologyByExample.MillerBiconnectedSet)))
 @[nolint unusedArguments]
-theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.MillerBiconnectedSet :=
+theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.ShrinkingSpace TopologyByExample.MillerBiconnectedSet :=
+  propLogic0 _ _ (fact26 branchAxiom1) (fun _ ↦ «conditional_rule.monotonically-normal-implies-shrinking» (X := (TopologyByExample.MillerBiconnectedSet)))
+@[nolint unusedArguments]
+theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace TopologyByExample.MillerBiconnectedSet) :=
+  propLogic109 _ _ _ (fact0 branchAxiom1) (fact23 branchAxiom1) (fun _ _ ↦ «conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» (X := (TopologyByExample.MillerBiconnectedSet)))
+@[nolint unusedArguments]
+theorem fact29 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompactSpace TopologyByExample.MillerBiconnectedSet) :=
+  propLogic6 _ _ (fact28 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.MillerBiconnectedSet)))
+@[nolint unusedArguments]
+theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.MillerBiconnectedSet) :=
+  propLogic109 _ _ _ (fact27 branchAxiom1) (fact29 branchAxiom1) (fun _ _ ↦ «conditional_rule.shrinking-strongly-connected-implies-compact» (X := (TopologyByExample.MillerBiconnectedSet)))
+@[nolint unusedArguments]
+theorem fact31 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.MillerBiconnectedSet :=
   propLogic4 _ _ _ (fact14 branchAxiom1) (fact1 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (TopologyByExample.MillerBiconnectedSet)))
 @[nolint unusedArguments]
-theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet) :=
+theorem fact32 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet) :=
   propLogic44 _ _ _ (fact15 branchAxiom1) (fact24 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.MillerBiconnectedSet)))
 @[nolint unusedArguments]
-theorem fact29 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet) :=
-  propLogic5 _ _ (fact28 branchAxiom1) (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.MillerBiconnectedSet)))
+theorem fact33 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet) :=
+  propLogic5 _ _ (fact32 branchAxiom1) (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.MillerBiconnectedSet)))
 @[nolint unusedArguments]
-theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.MillerBiconnectedSet := TopologyByExample.MillerBiconnectedSet.secondCountableTopology
+theorem fact34 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.MillerBiconnectedSet := TopologyByExample.MillerBiconnectedSet.secondCountableTopology
 @[nolint unusedArguments]
-theorem fact31 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet) :=
+theorem fact35 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet) :=
   propLogic38 _ _ _ (fact14 branchAxiom1) (fact16 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-has-cut-point-implies-dispersion-point» (X := (TopologyByExample.MillerBiconnectedSet)))
 @[nolint unusedArguments]
-theorem fact32 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) := by
-  have h57 : (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) → (¬(Subsingleton TopologyByExample.MillerBiconnectedSet)) → (∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) → (TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet) := by
+theorem fact36 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) := by
+  have h65 : (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) → (¬(Subsingleton TopologyByExample.MillerBiconnectedSet)) → (∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) → (TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet) := by
     clear * -
     let X : Type _ := TopologyByExample.MillerBiconnectedSet
     intro h1 h2 h3
@@ -573,30 +587,24 @@ theorem fact32 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(�
     first
     | exact («conditional_rule.connected-linearly-orderable-has-cut-point» (X := X) (h2 := h2) (h3 := h3) : TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet)
     | exact («conditional_rule.connected-linearly-orderable-has-cut-point» (X := X) (h2 := h2) (h3 := ⟨inferInstance, h3.choose_spec⟩) : TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet)
-  have h54 : ¬(∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) := propLogic160 (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet) (∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) (Subsingleton TopologyByExample.MillerBiconnectedSet) (fact15 branchAxiom1) (fact18 branchAxiom1) (fact31 branchAxiom1) h57
-  exact h54
+  have h62 : ¬(∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) := propLogic160 (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet) (∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) (Subsingleton TopologyByExample.MillerBiconnectedSet) (fact15 branchAxiom1) (fact18 branchAxiom1) (fact35 branchAxiom1) h65
+  exact h62
 @[nolint unusedArguments]
-theorem fact33 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace TopologyByExample.MillerBiconnectedSet) :=
-  propLogic143 _ _ _ _ (fact30 branchAxiom1) (fact2 branchAxiom1) (fact32 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.zero-dimensional-second-countable-t1-implies-linearly-orderable» (X := (TopologyByExample.MillerBiconnectedSet)))
+theorem fact37 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace TopologyByExample.MillerBiconnectedSet) :=
+  propLogic143 _ _ _ _ (fact34 branchAxiom1) (fact2 branchAxiom1) (fact36 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.zero-dimensional-second-countable-t1-implies-linearly-orderable» (X := (TopologyByExample.MillerBiconnectedSet)))
 @[nolint unusedArguments]
-theorem fact34 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.MillerBiconnectedSet) :=
+theorem fact38 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.MillerBiconnectedSet) :=
   propLogic54 _ _ _ (fact0 branchAxiom1) (fact23 branchAxiom1) (fun _ _ ↦ «conditional_rule.scattered-metrizable-implies-completely-metrizable» (X := (TopologyByExample.MillerBiconnectedSet)))
 @[nolint unusedArguments]
-theorem fact35 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyParacompactSpace TopologyByExample.MillerBiconnectedSet :=
+theorem fact39 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyParacompactSpace TopologyByExample.MillerBiconnectedSet :=
   propLogic1 _ _ (fact12 branchAxiom1) (fun _ ↦ «conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (TopologyByExample.MillerBiconnectedSet)))
 @[nolint unusedArguments]
-theorem fact36 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.MillerBiconnectedSet :=
-  propLogic1 _ _ (fact35 branchAxiom1) (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.MillerBiconnectedSet)))
-@[nolint unusedArguments]
-theorem fact37 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace TopologyByExample.MillerBiconnectedSet) :=
-  propLogic109 _ _ _ (fact0 branchAxiom1) (fact23 branchAxiom1) (fun _ _ ↦ «conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» (X := (TopologyByExample.MillerBiconnectedSet)))
-@[nolint unusedArguments]
-theorem fact38 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompactSpace TopologyByExample.MillerBiconnectedSet) :=
-  propLogic6 _ _ (fact37 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.MillerBiconnectedSet)))
+theorem fact40 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.MillerBiconnectedSet :=
+  propLogic1 _ _ (fact39 branchAxiom1) (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.MillerBiconnectedSet)))
 end conditionalProof17
 open conditionalProof17 in
 theorem conditionalWitness17 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : (T0Space TopologyByExample.MillerBiconnectedSet) ∧ (T1Space TopologyByExample.MillerBiconnectedSet) ∧ (T2Space TopologyByExample.MillerBiconnectedSet) ∧ (T25Space TopologyByExample.MillerBiconnectedSet) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.MillerBiconnectedSet) ∧ (RegularSpace TopologyByExample.MillerBiconnectedSet) ∧ (CompletelyRegularSpace TopologyByExample.MillerBiconnectedSet) ∧ (NormalSpace TopologyByExample.MillerBiconnectedSet) ∧ (CompletelyNormalSpace TopologyByExample.MillerBiconnectedSet) ∧ (PerfectlyNormalSpace TopologyByExample.MillerBiconnectedSet) ∧ (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(LocallyConnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.MillerBiconnectedSet) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.MillerBiconnectedSet)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.MillerBiconnectedSet) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(TotallySeparatedSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.MillerBiconnectedSet)) ∧ (¬(DiscreteTopology TopologyByExample.MillerBiconnectedSet)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.MillerBiconnectedSet) ∧ (¬(CompactSpace TopologyByExample.MillerBiconnectedSet)) ∧ (ParacompactSpace TopologyByExample.MillerBiconnectedSet) :=
-  ⟨(fact3 branchAxiom1), (fact2 branchAxiom1), (fact1 branchAxiom1), (fact6 branchAxiom1), (fact5 branchAxiom1), (fact7 branchAxiom1), (fact10 branchAxiom1), (fact11 branchAxiom1), (fact13 branchAxiom1), (fact12 branchAxiom1), (fact15 branchAxiom1), (fact20 branchAxiom1), (fact19 branchAxiom1), (fact21 branchAxiom1), (fact22 branchAxiom1), (fact25 branchAxiom1), (fact14 branchAxiom1), (fact16 branchAxiom1), (fact26 branchAxiom1), (fact27 branchAxiom1), (fact28 branchAxiom1), (fact29 branchAxiom1), (fact33 branchAxiom1), (fact34 branchAxiom1), (fact24 branchAxiom1), (fact0 branchAxiom1), (fact23 branchAxiom1), (fact36 branchAxiom1), (fact38 branchAxiom1), (fact8 branchAxiom1)⟩
+  ⟨(fact3 branchAxiom1), (fact2 branchAxiom1), (fact1 branchAxiom1), (fact6 branchAxiom1), (fact5 branchAxiom1), (fact7 branchAxiom1), (fact10 branchAxiom1), (fact11 branchAxiom1), (fact13 branchAxiom1), (fact12 branchAxiom1), (fact15 branchAxiom1), (fact20 branchAxiom1), (fact19 branchAxiom1), (fact21 branchAxiom1), (fact22 branchAxiom1), (fact25 branchAxiom1), (fact14 branchAxiom1), (fact16 branchAxiom1), (fact30 branchAxiom1), (fact31 branchAxiom1), (fact32 branchAxiom1), (fact33 branchAxiom1), (fact37 branchAxiom1), (fact38 branchAxiom1), (fact24 branchAxiom1), (fact0 branchAxiom1), (fact23 branchAxiom1), (fact40 branchAxiom1), (fact29 branchAxiom1), (fact8 branchAxiom1)⟩
 
 namespace conditionalProof27
 @[nolint unusedArguments]

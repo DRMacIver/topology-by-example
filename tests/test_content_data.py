@@ -196,12 +196,17 @@ def test_references_render(content):
 
 
 def test_pibase_theory(content, refs):
-    from topology_by_example.pibase_theory import deduce, replays
+    from topology_by_example.pibase_theory import Replay, deduce, replays
 
     rules = replays(content, refs.pibase)
     by_id = {r.uid: r for r in rules}
     assert by_id.keys() == refs.pibase.theorems.keys()
-    assert sum(bool(r.support) for r in rules) >= 946
+    assert not [rule.uid for rule in rules if not rule.support]
+    for rule in rules:
+        facts, conflicts = deduce([rule], dict(rule.hypotheses))
+        prop, sign = rule.conclusion
+        assert not conflicts and facts[prop].value == sign, rule.uid
+        assert facts[prop].theorem == rule.uid
     facts, conflicts = deduce(
         [by_id["T000685"]], {"topological-manifold": True, "compact": True, "subsingleton": False}
     )
@@ -228,7 +233,9 @@ def test_pibase_theory(content, refs):
     assert not conflicts and "has-closed-point" not in facts
     facts, conflicts = deduce([by_id["T000630"]], {"t1": True, "has-closed-point": False})
     assert not conflicts and facts["empty-space-property"].value
-    for rule in rules:
-        if not rule.support:
-            with pytest.raises(ValueError, match="no proof"):
-                rule.clause("X")
+    # A new, unsupported source claim must never become a usable rule.
+    unproved = Replay("synthetic", (("compact", True),), ("finite", True), ())
+    with pytest.raises(ValueError, match="no proof"):
+        unproved.clause("X")
+    facts, conflicts = deduce([unproved], {"compact": True})
+    assert not conflicts and "finite" not in facts

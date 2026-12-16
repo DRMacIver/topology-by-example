@@ -184,9 +184,10 @@ def render_replays(c: Content, pb: PiBase) -> list[str]:
         if (len(query.support) == 1 and not direct.conditions and direct.hypotheses == query.hypotheses
                 and direct.conclusion == query.conclusion):
             lines.append(f"    {target} := {proofs[direct.id]}")
-            continue
-        lines.append(f"    {target} := by")
-        lines.extend(_refutation(c, query, proofs))
+        else:
+            lines.append(f"    {target} := by")
+            lines.extend(_refutation(c, query, proofs))
+        lines.append(f"assert_standard_axioms {query.uid}")
     return lines
 
 
