@@ -895,7 +895,9 @@ public import TopologyByExample.Spaces.FibreLine
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FiniteBernsteinPower
 public import TopologyByExample.Spaces.FiniteBooleanPower
+public import TopologyByExample.Spaces.FiniteNetworkPower
 public import TopologyByExample.Spaces.FiniteNonabelian
+public import TopologyByExample.Spaces.FinitePointedPower
 public import TopologyByExample.Spaces.FiniteOrbitExamples
 public import TopologyByExample.Spaces.FinitePresentation22851dff
 public import TopologyByExample.Spaces.FiniteRSW

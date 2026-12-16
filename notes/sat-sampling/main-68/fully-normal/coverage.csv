@@ -445,9 +445,9 @@ row,witness,exclusion
 443,"sum(cantor-cube-two-to-c, van-mill-boolean-group)",
 444,"sum(sum(discrete-three, finite-support-bernstein-large), bernstein-graph-cantor-cube)",
 445,"product(cantor-cube-two-to-c, arcless-dense-comb)",
-446,,
+446,"sum(finite-support-network-large, pathless-graph(stone-cech-naturals))",
 447,"sum(cantor-cube-two-to-c, sine-continuum-network-square)",
-448,,
+448,"sum(finite-support-network-large, gated-continuum)",
 449,"sum(cofinal-flips-rigid-branches, product(gated-continuum, product(sum(beta-nat-identified-pair, measure-algebra-two-to-c), rigid-tree-layer)))",
 450,,
 451,"sum(cofinal-flips, product(gated-continuum, measure-algebra-two-to-c))",
@@ -542,13 +542,13 @@ row,witness,exclusion
 540,"sum(sum(van-mill-boolean-group, arens-space), sigma-product-cantor-cube-double-powerset-reals)",
 541,"sum(sum(discrete-three, finite-support-bernstein-large), sequential-bernstein-square)",
 542,"sum(sum(sine-continuum-network-square, rigid-tree-layer), sigma-product-cantor-cube-double-powerset-reals)",
-543,,
+543,"sum(finite-support-network-large, pathless-graph(rigid-tree-layer))",
 544,"sum(sum(appert-space, pseudo-arc), sigma-product-cantor-cube-double-powerset-reals)",
-545,,
+545,"sum(finite-support-network-large, sum(discrete-three, pathless-graph(rigid-tree-layer)))",
 546,"product(sum(pseudo-arc, franklin-compact), sigma-product-cantor-cube-double-powerset-reals)",
-547,,
+547,"sum(finite-support-network-large, network-comb)",
 548,"sum(sum(pseudo-arc, arens-space), sigma-product-cantor-cube-double-powerset-reals)",
-549,,
+549,"sum(finite-support-network-large, sum(network-comb, one-point-space))",
 550,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 551,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 552,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
@@ -625,9 +625,9 @@ row,witness,exclusion
 623,"sum(van-mill-boolean-group, sigma-product-cantor-cube-double-powerset-reals)",
 624,"sum(discrete-three, finite-support-bernstein-large)",
 625,"sum(sine-continuum-network-square, sigma-product-cantor-cube-double-powerset-reals)",
-626,,
+626,"sum(finite-support-network-large, network-bouquet)",
 627,"sum(pseudo-arc, sigma-product-cantor-cube-double-powerset-reals)",
-628,,
+628,"sum(finite-support-network-large, discrete-three)",
 629,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 630,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 631,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
@@ -872,10 +872,10 @@ row,witness,exclusion
 870,"wedge(finite-support-bernstein-large, bernstein-graph-cantor-cube)",
 871,"wedge(pseudo-arc, knaster-quotient(cantor-cube-two-to-c))",
 872,"wedge(wedge(bernstein-sine-network, finite-support-bernstein-large), bernstein-graph-cantor-cube)",
-873,,
-874,,
-875,,
-876,,
+873,"wedge(finite-support-network-large, wedge(arcless-dense-comb, pathless-graph(stone-cech-naturals)))",
+874,"wedge(finite-support-network-large, pathless-graph(stone-cech-naturals))",
+875,"wedge(finite-support-network-large, product(gated-continuum, pseudo-arc))",
+876,"wedge(finite-support-network-large, gated-continuum)",
 877,,
 878,,
 879,,
@@ -929,14 +929,14 @@ row,witness,exclusion
 927,"wedge(finite-support-bernstein-large, sequential-bernstein-square)",
 928,"wedge(knaster-quotient(franklin-compact), finite-support-bernstein-large)",
 929,"wedge(wedge(bernstein-sine-network, finite-support-bernstein-large), sequential-bernstein-square)",
-930,,
-931,,
-932,,
-933,,
-934,,
-935,,
-936,,
-937,,
+930,"wedge(finite-support-network-large, wedge(arcless-dense-comb, pathless-graph(rigid-tree-layer)))",
+931,"wedge(finite-support-network-large, pathless-graph(rigid-tree-layer))",
+932,"wedge(finite-support-network-large, wedge(pseudo-arc, pathless-graph(rigid-tree-layer)))",
+933,"wedge(finite-support-network-large, wedge(pathless-circle-limit-cube, pathless-graph(rigid-tree-layer)))",
+934,"wedge(finite-support-network-large, wedge(arcless-dense-comb, network-comb))",
+935,"wedge(finite-support-network-large, network-comb)",
+936,"wedge(finite-support-network-large, wedge(pseudo-arc, network-comb))",
+937,"wedge(finite-support-network-large, wedge(pathless-circle-limit-cube, network-comb))",
 938,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 939,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 940,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
@@ -971,10 +971,10 @@ row,witness,exclusion
 969,finite-support-bernstein-large,
 970,"wedge(erdos-star, finite-support-bernstein-large)",
 971,"wedge(bernstein-sine-network, finite-support-bernstein-large)",
-972,,
-973,,
-974,,
-975,,
+972,"wedge(finite-support-network-large, arcless-dense-comb)",
+973,finite-support-network-large,
+974,"wedge(finite-support-network-large, pseudo-arc)",
+975,"wedge(finite-support-network-large, pathless-circle-limit-cube)",
 976,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 977,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 978,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
@@ -2744,13 +2744,13 @@ row,witness,exclusion
 2742,"sum(arens-space, sum(sigma-product-cantor-cube-powerset-reals, van-mill-boolean-group))",
 2743,"sum(sum(discrete-three, finite-support-bernstein-power), sequential-bernstein-square)",
 2744,"sum(rigid-tree-layer, sum(sigma-product-cantor-cube-powerset-reals, sine-continuum-network-square))",
-2745,,
+2745,"sum(finite-support-network-power, pathless-graph(rigid-tree-layer))",
 2746,"sum(appert-space, sum(sigma-product-cantor-cube-powerset-reals, pseudo-arc))",
-2747,,
+2747,"sum(finite-support-network-power, sum(discrete-three, pathless-graph(rigid-tree-layer)))",
 2748,"sum(sigma-product-cantor-cube-powerset-reals, product(pseudo-arc, rational-attachment))",
-2749,,
+2749,"sum(finite-support-network-power, network-comb)",
 2750,"sum(arens-space, sum(sigma-product-cantor-cube-powerset-reals, pseudo-arc))",
-2751,,
+2751,"sum(finite-support-network-power, sum(network-comb, one-point-space))",
 2752,,pfa-lindelof-countable-tightness-weight
 2753,,pfa-lindelof-countable-tightness-weight
 2754,,pfa-lindelof-countable-tightness-weight
@@ -2875,9 +2875,9 @@ row,witness,exclusion
 2873,"sum(sigma-product-cantor-cube-powerset-reals, van-mill-boolean-group)",
 2874,"sum(discrete-three, finite-support-bernstein-power)",
 2875,"sum(sigma-product-cantor-cube-powerset-reals, sine-continuum-network-square)",
-2876,,
+2876,"sum(finite-support-network-power, network-bouquet)",
 2877,"sum(sigma-product-cantor-cube-powerset-reals, pseudo-arc)",
-2878,,
+2878,"sum(finite-support-network-power, discrete-three)",
 2879,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 2880,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 2881,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
@@ -3234,14 +3234,14 @@ row,witness,exclusion
 3232,"wedge(finite-support-bernstein-power, sequential-bernstein-square)",
 3233,"wedge(knaster-quotient(franklin-compact), finite-support-bernstein-power)",
 3234,"wedge(wedge(bernstein-sine-network, finite-support-bernstein-power), sequential-bernstein-square)",
-3235,,
-3236,,
-3237,,
-3238,,
-3239,,
-3240,,
-3241,,
-3242,,
+3235,"wedge(finite-support-network-power, wedge(arcless-dense-comb, pathless-graph(rigid-tree-layer)))",
+3236,"wedge(finite-support-network-power, pathless-graph(rigid-tree-layer))",
+3237,"wedge(finite-support-network-power, wedge(pseudo-arc, pathless-graph(rigid-tree-layer)))",
+3238,"wedge(finite-support-network-power, wedge(pathless-circle-limit-cube, pathless-graph(rigid-tree-layer)))",
+3239,"wedge(finite-support-network-power, wedge(arcless-dense-comb, network-comb))",
+3240,"wedge(finite-support-network-power, network-comb)",
+3241,"wedge(finite-support-network-power, wedge(pseudo-arc, network-comb))",
+3242,"wedge(finite-support-network-power, wedge(pathless-circle-limit-cube, network-comb))",
 3243,,pfa-lindelof-countable-tightness-weight
 3244,,pfa-lindelof-countable-tightness-weight
 3245,,pfa-lindelof-countable-tightness-weight
@@ -3308,10 +3308,10 @@ row,witness,exclusion
 3306,finite-support-bernstein-power,
 3307,"wedge(erdos-star, finite-support-bernstein-power)",
 3308,"wedge(bernstein-sine-network, finite-support-bernstein-power)",
-3309,,
-3310,,
-3311,,
-3312,,
+3309,"wedge(finite-support-network-power, arcless-dense-comb)",
+3310,finite-support-network-power,
+3311,"wedge(finite-support-network-power, pseudo-arc)",
+3312,"wedge(finite-support-network-power, pathless-circle-limit-cube)",
 3313,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 3314,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 3315,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
