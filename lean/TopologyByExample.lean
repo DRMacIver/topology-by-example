@@ -660,6 +660,7 @@ public import TopologyByExample.Spaces.CocountableCopies
 public import TopologyByExample.Spaces.CocountableFibreProperties
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CodedCylinderSpace
+public import TopologyByExample.Spaces.CofinalFlips
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CofiniteEarring
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
@@ -1293,6 +1294,7 @@ public import TopologyByExample.Spaces.SeparableLevelsTails
 public import TopologyByExample.Spaces.SeqCompactNonUrysohn
 public import TopologyByExample.Spaces.SeqCompactTychonoffCorkscrew
 public import TopologyByExample.Spaces.SequenceLinePreimageInBetaD
+public import TopologyByExample.Spaces.SequentialBernstein
 public import TopologyByExample.Spaces.SequentialBridgeTree
 public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
 public import TopologyByExample.Spaces.SequentialFan
@@ -1367,6 +1369,7 @@ public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties
 public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.ThinBridgeTree
 public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.ThreeColourGraph
@@ -2033,6 +2036,8 @@ public import TopologyByExample.Theorems.DenseCompleteGDelta
 public import TopologyByExample.Theorems.DenseFilterData
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DenseGeneralPosition
+public import TopologyByExample.Theorems.DenseGraph
+public import TopologyByExample.Theorems.DenseGraphLindelof
 public import TopologyByExample.Theorems.DenseIntervalHomeomorphisms
 public import TopologyByExample.Theorems.DenseOpenRefinement
 public import TopologyByExample.Theorems.DensePointMetacompact

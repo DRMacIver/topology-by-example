@@ -62,7 +62,8 @@ private def ordSample : BiconnectedBridge.Ord :=
       (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.2) h),
     fun _ h ↦ p_ne_q (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.1) h)⟩
 
-private theorem mk_ord_eq_continuum : #BiconnectedBridge.Ord = 𝔠 := by
+/-- The ordinary part of a bridge has size continuum. -/
+theorem mk_ord_eq_continuum : #BiconnectedBridge.Ord = 𝔠 := by
   apply le_antisymm
   · have hZ : #BiconnectedBridge.Z ≤ 𝔠 :=
       (mk_set_le _).trans_eq (by simp [mk_prod, mk_real, continuum_mul_self])
@@ -157,13 +158,9 @@ private theorem isClosedEmbedding_spine : IsClosedEmbedding BiconnectedBridge.sp
   rw [hr]
   exact isClosed_singleton.preimage (continuous_fst.comp continuous_subtypeVal)
 
-/-- The closed copy of the single ultrafilter space obstructs sequentiality of the bridge tree. -/
-theorem not_sequentialSpace [TopologicalSpace B] [T1Space B] [Nonempty B] :
-    ¬SequentialSpace (BiconnectedBridgeTree B) := by
+/-- A single bridge already fails to be sequential. -/
+theorem bridge_not_sequential : ¬SequentialSpace BiconnectedBridge.Space := by
   intro _
-  let b : B := Classical.ofNonempty
-  have : SequentialSpace BiconnectedBridge.Space :=
-    sequentialSpace_of_isClosedEmbedding (isClosedEmbedding_copy_base b)
   have : SequentialSpace UltrafilterNat :=
     sequentialSpace_of_isClosedEmbedding isClosedEmbedding_spine
   let f : SingleUltrafilter freeU → UltrafilterNat :=
@@ -207,14 +204,22 @@ theorem not_sequentialSpace [TopologicalSpace B] [T1Space B] [Nonempty B] :
   exact SingleUltrafilter.not_isOpen_singleton_point
     (isOpen_discrete ({SingleUltrafilter.point freeU} : Set (SingleUltrafilter freeU)))
 
-/-! ### Failure of sequential discreteness -/
-
-/-- A fixed finite row of a bridge contains an injective sequence converging to its foot,
-refuting sequential discreteness. -/
-theorem not_sequentiallyDiscreteSpace [TopologicalSpace B] [Nonempty B] :
-    ¬SequentiallyDiscreteSpace (BiconnectedBridgeTree B) := by
+/-- The closed copy of the single ultrafilter space obstructs sequentiality of the bridge tree. -/
+theorem not_sequentialSpace [TopologicalSpace B] [T1Space B] [Nonempty B] :
+    ¬SequentialSpace (BiconnectedBridgeTree B) := by
   intro _
   let b : B := Classical.ofNonempty
+  have : SequentialSpace BiconnectedBridge.Space :=
+    sequentialSpace_of_isClosedEmbedding (isClosedEmbedding_copy_base b)
+  exact bridge_not_sequential this
+
+/-! ### Failure of sequential discreteness -/
+
+/-- An injective continuous image of the bridge has a nontrivial convergent sequence. -/
+theorem not_sequentiallyDiscrete_of_bridge {X : Type*} [TopologicalSpace X]
+    {f : BiconnectedBridge.Space → X} (hf : Continuous f) (hi : Function.Injective f) :
+    ¬SequentiallyDiscreteSpace X := by
+  intro _
   let seqZ : ℕ → BiconnectedBridge.Z := fun n ↦
     ⟨(KnasterKuratowski.someEndpoint, 1 / (n + 3 : ℝ)),
       KnasterKuratowski.someEndpoint_mem.1,
@@ -243,16 +248,23 @@ theorem not_sequentiallyDiscreteSpace [TopologicalSpace B] [Nonempty B] :
     change (1 : ℝ) / (↑(n + 2) + 1) = 1 / (↑n + 3)
     push_cast
     ring
-  let u : ℕ → BiconnectedBridgeTree B := fun n ↦ copy (base b) (slice 0 (seqZ n))
+  let u : ℕ → X := fun n ↦ f (slice 0 (seqZ n))
   have hu_inj : Function.Injective u :=
-    (injective_copy_base b).comp fun m n h ↦
+    hi.comp fun m n h ↦
       hseqZ_inj (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.1) h)
-  have hu_tendsto : Tendsto u atTop (𝓝 (copy (base b) (slice 0 p))) :=
-    ((continuous_copy (base b)).comp (continuous_slice 0)).continuousAt.tendsto.comp hseqZ_tendsto
-  have : HasNontrivialConvergentSequence (BiconnectedBridgeTree B) :=
-    ⟨u, copy (base b) (slice 0 p), hu_inj, hu_tendsto⟩
+  have hu_tendsto : Tendsto u atTop (𝓝 (f (slice 0 p))) :=
+    (hf.comp (continuous_slice 0)).continuousAt.tendsto.comp hseqZ_tendsto
+  have : HasNontrivialConvergentSequence X :=
+    ⟨u, f (slice 0 p), hu_inj, hu_tendsto⟩
   exact CompactHausdorff.sequentiallyDiscrete_not_hasNontrivialConvergentSequence
-    (X := BiconnectedBridgeTree B) inferInstance
+    (X := X) inferInstance
+
+/-- A fixed finite row of a bridge contains an injective sequence converging to its foot,
+refuting sequential discreteness. -/
+theorem not_sequentiallyDiscreteSpace [TopologicalSpace B] [Nonempty B] :
+    ¬SequentiallyDiscreteSpace (BiconnectedBridgeTree B) :=
+  not_sequentiallyDiscrete_of_bridge (continuous_copy (base (Classical.ofNonempty : B)))
+    (injective_copy_base _)
 
 /-! ### Failure of the countable chain condition -/
 
@@ -518,7 +530,8 @@ private theorem isClosed_constBand [TopologicalSpace B] {K : Set BiconnectedBrid
   rw [heq]
   split <;> first | exact hK.union isClosed_singleton | simpa using hK
 
-private theorem exists_child_in_open_sdiff [TopologicalSpace B]
+/-- Every neighbourhood meets a child outside a prescribed closed trace missing the foot. -/
+theorem exists_child_in_open_sdiff [TopologicalSpace B]
     {U : Set (BiconnectedBridgeTree B)} (hU : IsOpen U) {x : BiconnectedBridgeTree B} (hx : x ∈ U)
     {K : Set BiconnectedBridge.Space} (hK : IsClosed K) (hneg : neg ∉ K) :
     ∃ u : BiconnectedBridge.Ord, child x u ∈ U ∧ u.val ∉ K := by
@@ -663,7 +676,8 @@ theorem countablyTightSpace [TopologicalSpace B] [CountablyTightSpace B] :
     subset_closure rfl⟩
   exact closure_minimal hAA' hA'cl hx
 
-private theorem countablyTightSpace_of_isInducing {X Y : Type*} [TopologicalSpace X]
+/-- Countable tightness passes to subspaces. -/
+theorem countablyTightSpace_of_isInducing {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [CountablyTightSpace Y] {f : X → Y} (hf : IsInducing f) :
     CountablyTightSpace X := by
   constructor
