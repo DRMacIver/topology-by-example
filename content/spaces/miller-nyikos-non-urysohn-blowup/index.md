@@ -14,7 +14,7 @@ conditions:
   lean_proof: TopologyByExample.MillerNyikosNonUrysohnBlowUp.nontrivial required_pos_diamond
 lean:
   type: TopologyByExample.MillerNyikosNonUrysohnBlowUp required_pos_diamond
-  module: TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle07
 forms:
   subject: the Miller cone blow-up over Nyikos’s diamond Dowker space and the countable non-Urysohn space
 references:

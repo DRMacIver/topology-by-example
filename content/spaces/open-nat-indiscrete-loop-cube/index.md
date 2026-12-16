@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.OpenNatIndiscreteLoopCube.nontrivial
 lean:
   type: TopologyByExample.OpenNatIndiscreteLoopCube
-  module: TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
+  module: TopologyByExample.Spaces.General.Bundle29
 forms:
   subject: the open-natural extension of the indiscrete loop blow-up of the continuum cube
 ---

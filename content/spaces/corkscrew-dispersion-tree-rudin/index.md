@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CorkscrewDispersionTreeRudin
-  module: TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
 forms:
   subject: the Tychonoff corkscrew dispersion tree over Rudin’s Dowker space
 references:

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CircleRP2Stick
-  module: TopologyByExample.Spaces.CWThetaProductsTubes
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the product of the circle and the real projective plane with an attached interval
 ---

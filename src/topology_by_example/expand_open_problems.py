@@ -2075,11 +2075,15 @@ def mine_monograph_rows(
     ]
 
     cert_dir = content.root / "certificates"
-    target_studies = (
-        list(studies)
-        if studies
-        else sorted(p.parent.name for p in cert_dir.glob("*/manifest.json"))
-    )
+    if studies:
+        target_studies = list(studies)
+    else:
+        found_studies = {p.parent.name for p in cert_dir.glob("*/manifest.json")}
+        found_studies.update(
+            sid for sid, sl in content.slices.items()
+            if sl.sparse is not None and sl.sparse.manifest is not None
+        )
+        target_studies = sorted(found_studies)
 
     used_lean_names: set[str] = set(existing.existing_short_names)
     used_lean_names.update(fn.rsplit(".", 1)[-1] for fn in existing.existing_full_names)
@@ -2095,10 +2099,14 @@ def mine_monograph_rows(
 
     try:
         for sid in target_studies:
-            manifest = cert_dir / sid / "manifest.json"
-            if not manifest.is_file():
-                continue
-            data = json.loads(manifest.read_text(encoding="utf-8"))
+            sl = content.slices.get(sid)
+            if sl is not None and sl.sparse is not None and sl.sparse.manifest is not None:
+                data = sl.sparse.manifest
+            else:
+                manifest = cert_dir / sid / "manifest.json"
+                if not manifest.is_file():
+                    continue
+                data = json.loads(manifest.read_text(encoding="utf-8"))
             props: list[str] = list(data["properties"])
             ambient: list[str] = list(data.get("ambient") or ())
             cands: list[str] = list(data["candidate_patterns"])

@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.InterlockingInterval"
-  module: TopologyByExample.Spaces.InterlockingInterval
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle05
 references:
   - {source: steen-seebach-2e, locator: "Example 54, p. 77", note: "definition"}
 forms:

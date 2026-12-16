@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.PointStar (TopologyByExample.RealProjectivePlane) ⊕ TopologyByExample.FigureEight"
-  module: TopologyByExample.Spaces.PointStar
+  module: TopologyByExample.Spaces.General.Bundle32
 forms:
   subject: the star of pointed projective planes plus a figure-eight
 ---

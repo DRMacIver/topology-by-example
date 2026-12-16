@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.JiaDcpo
-  module: TopologyByExample.Spaces.JiaDcpo
+  module: TopologyByExample.Spaces.DomainTheory.Bundle03
 forms:
   subject: Jia's countable dcpo
 references:

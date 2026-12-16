@@ -14,7 +14,7 @@ cross_ids:
   pi-base: S000154
 construction: base
 lean:
-  module: TopologyByExample.Theorems.FortSpaces
+  module: TopologyByExample.Theorems.SetTheoretic.Bundle07
 forms:
   subject: the uncountable Fort space
 ---

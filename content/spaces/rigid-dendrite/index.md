@@ -13,7 +13,7 @@ conditions:
   lean: TopologyByExample.RigidDendrite.nontrivial
 lean:
   type: TopologyByExample.RigidDendrite
-  module: TopologyByExample.Spaces.RigidDendrite
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle04
 forms:
   subject: the rigid compact dendrite
 ---

@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point
-  module: TopologyByExample.Spaces.CofinitePointExamples
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle08
 forms:
   subject: the cofinite-point extension of the countable branch space
 ---

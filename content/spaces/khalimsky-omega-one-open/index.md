@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.KhalimskyOmegaOneOpen
-  module: TopologyByExample.Spaces.KhalimskyOmegaOneOpen
+  module: TopologyByExample.Spaces.DomainTheory.Bundle04
 forms:
   subject: 'the Khalimsky topology on $\omega_1$'
 ---

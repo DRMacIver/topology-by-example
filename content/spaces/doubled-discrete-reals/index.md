@@ -7,7 +7,7 @@ construction:
   args: [discrete-reals, indiscrete-pair]
 lean:
   type: TopologyByExample.DoubledDiscreteReals.Space
-  module: TopologyByExample.Spaces.DoubledDiscreteReals
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle09
 references:
   - {source: steen-seebach-2e, locator: 'Example 5, item 7, p. 44'}
 forms:

@@ -12,7 +12,7 @@ conditions:
     lean_proof: "inferInstance"
 lean:
   type: TopologyByExample.UltrafilterDiscreteExtension
-  module: TopologyByExample.Spaces.UltrafilterDiscreteExtension
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle03
 forms:
   subject: the ultrafilter discrete extension by $\omega_1$
 ---

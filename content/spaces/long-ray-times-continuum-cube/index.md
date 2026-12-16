@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.LongRay × TopologyByExample.ContinuumCube"
-  module: TopologyByExample.Spaces.ContinuumCubeProducts
+  module: TopologyByExample.Spaces.General.Bundle19
 forms:
   subject: the long-ray product with the continuum cube
 references:

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BranchingLine.Space
-  module: TopologyByExample.Spaces.BranchingLine
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle13
 forms:
   subject: the branching line with finite switch sets
 ---

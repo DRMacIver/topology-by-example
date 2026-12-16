@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.CountableWedgeMooreZ2.nonempty}
 lean:
   type: TopologyByExample.CountableWedgeMooreZ2
-  module: TopologyByExample.Spaces.CountableWedgeMooreSpacesZ2
+  module: TopologyByExample.Spaces.CWComplexes.Bundle08
 forms:
   subject: 'the countable CW wedge of Moore spaces $M(\mathbb{Z}/2, 2)$'
 ---

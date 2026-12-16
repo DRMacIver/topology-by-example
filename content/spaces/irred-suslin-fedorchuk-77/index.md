@@ -16,7 +16,7 @@ conditions:
   lean_proof: TopologyByExample.IrredSuslinFedorchuk77.nontrivial required_pos_binary_2d_souslin_2d_tree required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
 lean:
   type: TopologyByExample.IrredSuslinFedorchuk77.Space required_pos_binary_2d_souslin_2d_tree required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
-  module: TopologyByExample.Spaces.CompactHausdorffBatch12SuslinFedorchuk77
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle09
 references:
 - source: handbook-set-theoretic-topology
   locator: Chapter 3 (van Douwen), p. 132

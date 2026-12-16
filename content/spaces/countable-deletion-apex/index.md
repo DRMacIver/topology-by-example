@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CountableDeletionApex
-  module: TopologyByExample.Spaces.CountableDeletionApex
+  module: TopologyByExample.Spaces.General.Bundle24
 forms:
   subject: the countable-deletion line with a dispersion apex
 ---

@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.StationaryStaircase.not_countablyMetacompactSpace)"}
 lean:
   type: TopologyByExample.StationaryStaircase
-  module: TopologyByExample.Spaces.StationaryStaircase
+  module: TopologyByExample.Spaces.General.Bundle17
 forms:
   subject: the stationary staircase
 ---

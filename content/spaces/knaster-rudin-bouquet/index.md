@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.KnasterRudinBouquet
-  module: TopologyByExample.Spaces.KnasterRudinBouquet
+  module: TopologyByExample.Spaces.Polish.Bundle11
 forms:
   subject: the Knaster–Kuratowski bouquet over Rudin’s Dowker space
 references:

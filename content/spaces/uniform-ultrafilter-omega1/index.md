@@ -12,7 +12,7 @@ conditions:
     lean_proof: "TopologyByExample.UniformUltrafilterOmegaOne.nontrivial"
 lean:
   type: TopologyByExample.UniformUltrafilterOmegaOne
-  module: TopologyByExample.Spaces.UniformUltrafilterOmegaOne
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
 forms:
   subject: the countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$
 ---

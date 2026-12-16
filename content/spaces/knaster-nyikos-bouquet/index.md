@@ -12,7 +12,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.KnasterNyikosBouquet required_pos_diamond
-  module: TopologyByExample.Spaces.KnasterNyikosBouquet
+  module: TopologyByExample.Spaces.Polish.Bundle11
 forms:
   subject: the Knaster–Kuratowski bouquet over Nyikos’s diamond Dowker space
 references:

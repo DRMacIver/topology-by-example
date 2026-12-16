@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HewittBernsteinTPD.Space
-  module: TopologyByExample.Spaces.HewittBernsteinTPD
+  module: TopologyByExample.Spaces.Polish.Bundle13
 forms:
   subject: Hewitt's condensed Bernstein TPD corkscrew
 ---

@@ -3,7 +3,7 @@ name: 'Countable ordinals with two points at infinity'
 construction: base
 lean:
   type: TopologyByExample.RankExtension
-  module: TopologyByExample.Spaces.RankExtension
+  module: TopologyByExample.Spaces.General.Bundle08
 forms:
   subject: 'the two-point extension of the countable ordinals'
 ---

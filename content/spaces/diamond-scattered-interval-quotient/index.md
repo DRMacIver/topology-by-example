@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Conj3ScatteredNormalZD.SpaceTS required_pos_diamond
-  module: TopologyByExample.Spaces.DiamondScatteredInterval
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle10
 forms:
   subject: the diamond scattered interval single-fibre quotient
 ---

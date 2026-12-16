@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CircleDoubledSequence
-  module: TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
+  module: TopologyByExample.Spaces.Polish.Bundle13
 forms:
   subject: the circle with a doubled convergent sequence
 ---

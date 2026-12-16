@@ -8,7 +8,7 @@ conditions:
     lean_proof: "⟨TopologyByExample.ErdosStar.tip⟩"
 lean:
   type: TopologyByExample.ErdosStar.Space
-  module: TopologyByExample.Spaces.ErdosStars
+  module: TopologyByExample.Spaces.Polish.Bundle17
 forms:
   subject: the Erdős star
 ---

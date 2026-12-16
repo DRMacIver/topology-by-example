@@ -10,7 +10,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.ClopenDispersionTree.Space
-  module: TopologyByExample.Spaces.ClopenDispersionTree
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
 forms:
   subject: the clopen dispersion tree
 ---

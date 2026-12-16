@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan"
-  module: TopologyByExample.Operators.CorePowerTransfers
+  module: TopologyByExample.Operators.ConsolidatedPart03
 forms:
   subject: the countable power of the real cofinite fan
 ---

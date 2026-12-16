@@ -16,7 +16,7 @@ cross_ids:
   pi-base: S000150
 construction: base
 lean:
-  module: TopologyByExample.Theorems.ClosedRayTopologies
+  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
 forms:
   subject: the closed-ray topology on a countable set with a least and a greatest element, not conversely well-ordered
 ---

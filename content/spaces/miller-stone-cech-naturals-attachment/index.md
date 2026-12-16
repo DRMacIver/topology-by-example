@@ -14,7 +14,7 @@ conditions:
     lean_proof: TopologyByExample.S2MillerRefinements.MillerStoneCechNaturals.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.S2MillerRefinements.MillerStoneCechNaturals required_pos_ch
-  module: TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
+  module: TopologyByExample.Spaces.General.Bundle28
 forms:
   subject: 'the Miller attachment of $\beta\mathbb{N}$'
 references:

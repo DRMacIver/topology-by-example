@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ThreeColourGraph.Space
-  module: TopologyByExample.Spaces.ThreeColourGraph
+  module: TopologyByExample.Spaces.General.Bundle15
 forms:
   subject: the three-colour incidence graph with a common limit
 ---

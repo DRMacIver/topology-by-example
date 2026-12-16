@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point
-  module: TopologyByExample.Spaces.CodedCylinderSpace
+  module: TopologyByExample.Spaces.General.Bundle28
 forms:
   subject: the cofinite-point extension of the coded cylinder space
 ---

@@ -9,7 +9,7 @@ construction:
   args: [real-line, discrete-naturals]
 lean:
   type: ℝ × ℕ
-  module: TopologyByExample.Spaces.SimpleProducts
+  module: TopologyByExample.Spaces.General.Bundle15
 forms:
   subject: the product of the real line and the natural numbers
 ---

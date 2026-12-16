@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.JoinedLongRays
-  module: TopologyByExample.Spaces.JoinedLongRays
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
 forms:
   subject: the joined long rays
 ---

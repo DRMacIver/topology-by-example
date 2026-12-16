@@ -17,7 +17,7 @@ construction: base
 conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
-  module: TopologyByExample.Spaces.DiscreteReals
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle04
 references:
   - {source: steen-seebach-2e, locator: "Example 3", note: "the discrete topology on an arbitrary uncountable set"}
 forms:

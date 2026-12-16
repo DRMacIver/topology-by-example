@@ -13,7 +13,7 @@ conditions:
   lean_proof: TopologyByExample.ContinuumSequentialFan.instNontrivial
 lean:
   type: TopologyByExample.ContinuumSequentialFan
-  module: TopologyByExample.Spaces.CuratedPruningPass2Spaces
+  module: TopologyByExample.Spaces.General.Bundle26
 forms:
   subject: the real-indexed sequential fan
 ---

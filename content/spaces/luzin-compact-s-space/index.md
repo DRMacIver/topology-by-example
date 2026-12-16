@@ -12,7 +12,7 @@ conditions:
   lean: TopologyByExample.LuzinCompactS.nontrivial
 lean:
   type: TopologyByExample.LuzinCompactS.Space required_pos_ch
-  module: TopologyByExample.Spaces.CompactHausdorffBatch9LuzinCompactS
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle05
 references:
 - source: handbook-set-theoretic-topology
   locator: Chapter 7 (Roitman)

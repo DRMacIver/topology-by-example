@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ScatteredDoubleInterval
-  module: TopologyByExample.Spaces.ScatteredDoubleInterval
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle10
 forms:
   subject: the scattered double of the unit interval
 ---

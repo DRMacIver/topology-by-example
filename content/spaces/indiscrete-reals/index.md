@@ -16,7 +16,7 @@ cross_ids:
   pi-base: S000194
 construction: base
 lean:
-  module: TopologyByExample.Theorems.IndiscreteCardinality
+  module: TopologyByExample.Theorems.MetricAndDimension.Bundle01
 forms:
   subject: the indiscrete real line
 ---

@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.UniformCone.nontrivial}
 lean:
   type: TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ)
-  module: TopologyByExample.Spaces.CocountableRealCone
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle13
 forms:
   subject: the uniform-height cone over the cocountable reals
 ---

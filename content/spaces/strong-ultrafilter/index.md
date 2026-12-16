@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.StrongUltrafilter"
-  module: TopologyByExample.Spaces.StrongUltrafilter
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle03
 references:
   - {source: steen-seebach-2e, locator: "Example 113, pp. 135–136", note: "on the positive integers"}
 forms:

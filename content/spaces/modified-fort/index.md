@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.ModifiedFort ℝ"
-  module: TopologyByExample.Spaces.ModifiedFort
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle05
 forms:
   subject: the modified Fort space
 ---

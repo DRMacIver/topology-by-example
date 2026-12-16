@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Wild.WTube
-  module: TopologyByExample.Spaces.CWWildProfiles
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the product of the circle and the sphere with an oscillating mapping cylinder
 ---

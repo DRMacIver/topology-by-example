@@ -6,7 +6,7 @@ construction:
   args: [omega-one-power]
 lean:
   type: "TopologyByExample.ClosedExtension (ℕ → TopologyByExample.OmegaOne)"
-  module: TopologyByExample.Operators.ClosedExtension
+  module: TopologyByExample.Operators.ConsolidatedPart01
 forms:
   subject: the closed extension of the countable power of the first uncountable ordinal
 ---

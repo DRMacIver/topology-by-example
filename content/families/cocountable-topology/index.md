@@ -7,7 +7,7 @@ conditions:
 lean:
   binders: "(X : Type u)"
   space: TopologyByExample.CocountableTopology X
-  module: TopologyByExample.Theorems.CocountableTopology
+  module: TopologyByExample.Theorems.SetTheoretic.Bundle02
 references:
   - {source: steen-seebach-2e, locator: "Example 20, p. 50", note: "as the countable complement topology on an uncountable set"}
 forms:

@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.LineWithDoubledRationals"
-  module: TopologyByExample.Spaces.LineWithDoubledRationals
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle13
 forms:
   subject: the line with doubled rationals
 ---

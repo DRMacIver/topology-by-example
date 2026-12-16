@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.PointedIrrationalExtension"
-  module: TopologyByExample.Spaces.RealExtensions
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle03
 forms:
   subject: the pointed irrational extension of the real line
 ---

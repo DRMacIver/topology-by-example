@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DoubleArrow
-  module: TopologyByExample.Spaces.DoubleArrow
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle01
 references:
   - {source: steen-seebach-2e, locator: "Example 95", note: "as the weak parallel line topology"}
   - {source: handbook-set-theoretic-topology, locator: "ch. 1 (Hodel), Example 14.4, p. 51", note: "the double arrow space of Alexandroff and Urysohn, there with the two isolated points included"}

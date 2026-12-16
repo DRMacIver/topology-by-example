@@ -5,7 +5,7 @@ construction:
   args: [discrete-reals]
 lean:
   type: "TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)"
-  module: TopologyByExample.Operators.OpenExtension
+  module: TopologyByExample.Operators.ConsolidatedPart02
 forms:
   subject: the open extension of the uncountable discrete space
 ---

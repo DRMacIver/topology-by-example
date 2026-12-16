@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.CountableBouquet"
-  module: TopologyByExample.Spaces.CountableBouquetOfCircles
+  module: TopologyByExample.Spaces.General.Bundle05
 forms:
   subject: the countable bouquet of circles
 ---

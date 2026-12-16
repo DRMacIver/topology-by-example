@@ -10,7 +10,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.StoneCechRemainder
-  module: TopologyByExample.Spaces.StoneCechRemainder
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle01
 references:
 - source: gillman-jerison
   locator: Problems 6R.1 and 6S, pp. 98–99

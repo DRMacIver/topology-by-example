@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.RigidTreeAttachment.Space.tree []⟩"}
 lean:
   type: "TopologyByExample.RigidTreeAttachment.Power"
-  module: TopologyByExample.Spaces.RigidTreeExamples
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle07
 forms:
   subject: "the rigid tree attached to the continuum power of the naturals"
 ---

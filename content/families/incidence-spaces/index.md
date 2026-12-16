@@ -11,7 +11,7 @@ conditions:
 lean:
   binders: '(M : TopologyByExample.Spaces.Incidence.Model)'
   space: TopologyByExample.Spaces.Incidence.Model.X M
-  module: TopologyByExample.Spaces.IncidenceExamples
+  module: TopologyByExample.Spaces.General.Bundle04
 forms:
   subject: an incidence space of a group
 ---

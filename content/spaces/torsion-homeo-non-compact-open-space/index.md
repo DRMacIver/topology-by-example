@@ -3,7 +3,7 @@ name: Torsion homeomorphism group non-compact-open space
 construction: base
 lean:
   type: TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point
-  module: TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle02
 forms:
   subject: the torsion homeomorphism group non-compact-open space
 ---

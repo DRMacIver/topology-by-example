@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ContinuumCube
-  module: TopologyByExample.Spaces.ContinuumCube
+  module: TopologyByExample.Spaces.General.Bundle06
 forms:
   subject: the continuum cube
 references:

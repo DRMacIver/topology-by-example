@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LexicographicIntegerOmegaOne
-  module: TopologyByExample.Spaces.LexicographicIntegerOmegaOne
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
 forms:
   subject: the lexicographically ordered integer power over the countable ordinals
 references:

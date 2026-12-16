@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CantorCofiniteArcs
-  module: TopologyByExample.Spaces.CantorSetCofiniteArcs
+  module: TopologyByExample.Spaces.Polish.Bundle01
 forms:
   subject: 'the Cantor set with cofinite arcs across dyadic gaps'
 ---

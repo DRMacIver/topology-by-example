@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → CofiniteTopology ℕ"
-  module: TopologyByExample.Theorems.OpenProblemSpaceProperties
+  module: TopologyByExample.Theorems.General.Bundle23
 forms:
   subject: the countable power of the cofinite topology on the natural numbers
 ---

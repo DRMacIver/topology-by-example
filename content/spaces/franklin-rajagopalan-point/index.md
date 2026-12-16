@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FranklinRajagopalanPoint
-  module: TopologyByExample.Spaces.FranklinRajagopalanPoint
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
 references:
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Example 7.1, p. 133", note: "spaces built from towers"}
 forms:

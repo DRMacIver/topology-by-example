@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.AlexandroffDuplicate.nontrivial}
 lean:
   type: TopologyByExample.AlexandroffDuplicate (CofiniteTopology ℕ)
-  module: TopologyByExample.Operators.CoreDuplicateTransfers
+  module: TopologyByExample.Operators.ConsolidatedPart05
 forms:
   subject: the Alexandroff duplicate of the cofinite topology on $\mathbb{N}$
 ---

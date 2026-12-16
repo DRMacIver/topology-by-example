@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal TopologyByExample.AttachedDispersionFan.not_t1Space"}
 lean:
   type: TopologyByExample.AttachedDispersionFan
-  module: TopologyByExample.Spaces.AttachedDispersionFan
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle06
 forms:
   subject: the Knaster–Kuratowski fan with an attached open point
 ---

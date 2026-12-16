@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.StrongParallelLine"
-  module: TopologyByExample.Spaces.StrongParallelLine
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle07
 ---
 ## Definition
 

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BridgeProfiles.PlankOrdinal
-  module: TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+  module: TopologyByExample.Spaces.Polish.Bundle16
 forms:
   subject: the ultrafilter bridge tree over the Tychonoff plank and the countable ordinals
 ---

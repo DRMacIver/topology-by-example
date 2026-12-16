@@ -4,7 +4,7 @@ aliases: []
 construction: base
 lean:
   type: TopologyByExample.Spaces.RigidTree.DenseExtension
-  module: TopologyByExample.Spaces.RigidTreeProperties
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle08
 forms:
   subject: the dense-point extension of the rigid cardinal-labelled tree
 ---

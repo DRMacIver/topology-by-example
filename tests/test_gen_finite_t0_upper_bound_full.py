@@ -28,7 +28,22 @@ def _target(seed: int = 1, size: int = 60) -> list[int]:
 
 
 def test_properties_match_the_lean_order():
-    text = (gen.ROOT / "lean/TopologyByExample/Slices/FiniteT0/Exclusion.lean").read_text()
+    finite_t0_dir = gen.ROOT / "lean/TopologyByExample/Slices/FiniteT0"
+    direct = finite_t0_dir / "Exclusion.lean"
+    if direct.exists():
+        text = direct.read_text()
+    else:
+        text = ""
+        marker = "-- Source: TopologyByExample.Slices.FiniteT0.Exclusion\n"
+        for path in sorted(finite_t0_dir.glob("BundlePart*.lean")):
+            txt = path.read_text()
+            if marker in txt:
+                for part in re.split(r"(?=^-- Source: )", txt, flags=re.M):
+                    if part.startswith(marker):
+                        text = part
+                        break
+                break
+        assert text, "Could not find Exclusion source in Slices/FiniteT0/"
     slugs = re.findall(r'\| \.\w+ => "([a-z-]+)"', text)
     assert tuple(slugs) == gen.PROPERTIES
 

@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.ModifiedTelophase"
-  module: TopologyByExample.Spaces.ModifiedTelophase
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle01
 forms:
   subject: the modified telophase space
 ---

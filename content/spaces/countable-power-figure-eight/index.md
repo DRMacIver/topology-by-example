@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.FigureEightSpectrum.nontrivial_power}
 lean:
   type: "ℕ → TopologyByExample.FigureEight"
-  module: TopologyByExample.Spaces.OpenSpectrum
+  module: TopologyByExample.Spaces.General.Bundle31
 forms:
   subject: the countable power of the figure-eight
 ---

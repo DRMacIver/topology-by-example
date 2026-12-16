@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → TopologyByExample.FranklinRajagopalan"
-  module: TopologyByExample.Spaces.FranklinRajagopalanPower
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle05
 forms:
   subject: the countable power of the Franklin–Rajagopalan space
 ---

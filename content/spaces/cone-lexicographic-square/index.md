@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ConeLexicographicSquare
-  module: TopologyByExample.Spaces.ConeLexicographicSquare
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
 forms:
   subject: the cone over the lexicographic square
 ---

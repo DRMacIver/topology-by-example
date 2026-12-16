@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.FranklinCompact.nontrivial
 lean:
   type: TopologyByExample.FranklinCompact.Space
-  module: TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle05
 forms:
   subject: Franklin's compactum
 ---

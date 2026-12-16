@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.IncidenceCycles.Space
-  module: TopologyByExample.Spaces.IncidenceCycles
+  module: TopologyByExample.Spaces.General.Bundle14
 forms:
   subject: the incidence space of six sequences
 ---

@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.WheelWithoutHub
-  module: TopologyByExample.Spaces.WheelWithoutHub
+  module: TopologyByExample.Spaces.General.Bundle05
 references:
   - {source: steen-seebach-2e, locator: "Example 132, p. 150", note: "definition"}
 forms:

@@ -8,7 +8,7 @@ construction:
   args: [real-line, one-point-space]
 lean:
   type: "ℝ ⊕ Unit"
-  module: TopologyByExample.Spaces.RealLine
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle03
 forms:
   subject: the real line with an isolated point
 ---

@@ -14,7 +14,7 @@ conditions:
 lean:
   type: TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred
     required_neg_ch
-  module: TopologyByExample.Spaces.CompactHausdorffBatch8QSetCompacta
+  module: TopologyByExample.Spaces.CompactHausdorff.Bundle11
 references:
 - source: kunen-1980-independence-proofs
   locator: Chapter II, §2

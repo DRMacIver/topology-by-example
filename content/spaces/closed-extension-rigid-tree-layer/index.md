@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ClosedExtension TopologyByExample.RigidTreeLayer.X
-  module: TopologyByExample.Spaces.RigidTreeExtensions
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle08
 forms:
   subject: the closed extension of the rigid tree layer
 ---

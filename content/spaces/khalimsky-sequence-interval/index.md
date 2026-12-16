@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.KhalimskySequenceInterval
-  module: TopologyByExample.Spaces.KhalimskySequenceInterval
+  module: TopologyByExample.Spaces.DomainTheory.Bundle01
 forms:
   subject: the Khalimsky sequence interval
 ---

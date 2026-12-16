@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FiniteCircleEarring.Space
-  module: TopologyByExample.Theorems.FiniteHomotopyExamples
+  module: TopologyByExample.Theorems.AlgebraicTopology.Bundle04
 forms:
   subject: the shrinking bouquet of four-point circles
 ---

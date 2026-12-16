@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OrbitArray.Point false
-  module: TopologyByExample.Spaces.OrbitPairs
+  module: TopologyByExample.Spaces.GroupsAndActions.Bundle07
 forms:
   subject: the partition into finite blocks of every positive size
 ---

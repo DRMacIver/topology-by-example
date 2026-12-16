@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.RealProjectivePlane.nontrivial}
 lean:
   type: TopologyByExample.RealProjectivePlane
-  module: TopologyByExample.Spaces.RealProjectivePlane
+  module: TopologyByExample.Spaces.CWComplexes.Bundle01
 forms:
   subject: the real projective plane
 ---

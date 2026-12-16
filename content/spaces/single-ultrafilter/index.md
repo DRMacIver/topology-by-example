@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.SingleUltrafilter.not_weaklyLocallyCompactSpace_hyperfilter)"}
 lean:
   type: "TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)"
-  module: TopologyByExample.Spaces.SingleUltrafilter
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
 references:
   - {source: steen-seebach-2e, locator: "Example 114, pp. 136–137", note: "on the positive integers, for a nonprincipal ultrafilter"}
 forms:

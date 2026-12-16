@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Wild.PRP3
-  module: TopologyByExample.Spaces.CWWildPaired
+  module: TopologyByExample.Spaces.CWComplexes.Bundle08
 forms:
   subject: the prism over the real projective three-space with paired oscillating cylinders
 ---

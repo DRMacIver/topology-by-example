@@ -5,7 +5,7 @@ construction:
   args: [punctured-open-interval]
 lean:
   type: "TopologyByExample.OpenExtension (ℝ ⊕ ℝ)"
-  module: TopologyByExample.Operators.CoreExtensionTransfers
+  module: TopologyByExample.Operators.ConsolidatedPart03
 forms:
   subject: the open extension of the punctured open interval
 ---

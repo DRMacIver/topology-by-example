@@ -12,7 +12,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.BingExampleG.Space"
-  module: TopologyByExample.Spaces.BingPart02
+  module: TopologyByExample.Spaces.General.Bundle22
 references:
   - {source: steen-seebach-2e, locator: "Examples 142–143, pp. 157–158"}
 ---

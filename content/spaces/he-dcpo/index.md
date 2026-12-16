@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HeDcpo
-  module: TopologyByExample.Spaces.HeDcpo
+  module: TopologyByExample.Spaces.DomainTheory.Bundle05
 forms:
   subject: He's locally compact dcpo
 references:

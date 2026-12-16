@@ -327,15 +327,28 @@ MODULES = {
 }
 
 
+def _find_cardinals_source(module: str) -> str:
+    cardinals_dir = ROOT / "lean" / "TopologyByExample" / "Cardinals"
+    direct = cardinals_dir / f"{module}.lean"
+    if direct.exists():
+        return direct.read_text(encoding="utf-8")
+    marker = f"-- Source: TopologyByExample.Cardinals.{module}\n"
+    for path in sorted(cardinals_dir.glob("*.lean")):
+        text = path.read_text(encoding="utf-8")
+        if marker in text:
+            return text
+    raise FileNotFoundError(direct)
+
+
 def generate_proof_index() -> str:
     """Keep the proof references and the electronic index in agreement."""
     rows = []
     for name, code in GROUPS.items():
         module = MODULES[code]
-        source = ROOT / "lean" / "TopologyByExample" / "Cardinals" / f"{module}.lean"
+        text = _find_cardinals_source(module)
         declaration = WITNESSES[name].theorem
         short = declaration.split(".")[-1]
-        if not re.search(rf"^theorem (?:[\w.]+\.)?{short}\b", source.read_text(encoding="utf-8"), re.M):
+        if not re.search(rf"^theorem (?:[\w.]+\.)?{short}\b", text, re.M):
             raise ValueError(f"Missing theorem {declaration} in {module}")
         tex = declaration.replace("_", r"\_")
         rows.append(rf"\textsf{{{code}}} & \cmod{{{module}}} & \texttt{{{tex}}}\\")

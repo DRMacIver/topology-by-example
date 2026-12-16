@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofiniteLeftRayRat
-  module: TopologyByExample.Spaces.CofiniteLeftRayRat
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
 forms:
   subject: the join of the cofinite and left ray topologies on the rationals
 ---

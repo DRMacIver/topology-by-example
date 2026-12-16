@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.UltrafilterCantorChain
-  module: TopologyByExample.Spaces.ParacompactCantorChains
+  module: TopologyByExample.Spaces.Polish.Bundle06
 forms:
   subject: the ultrafilter Cantor chain
 ---

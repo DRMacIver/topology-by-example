@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofiniteSigns.Space
-  module: TopologyByExample.Spaces.CofiniteSigns
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle09
 forms:
   subject: the antipodal sign triples with a dense cofinite subspace
 ---

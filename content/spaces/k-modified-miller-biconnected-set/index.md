@@ -14,7 +14,7 @@ conditions:
     lean_proof: TopologyByExample.S2MillerRefinements.KModifiedMiller.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.S2MillerRefinements.KModifiedMiller.Space required_pos_ch
-  module: TopologyByExample.Spaces.KModifiedMiller
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle06
 forms:
   subject: the K-modified Miller biconnected set
 references:

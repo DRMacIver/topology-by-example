@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FanTree.Space
-  module: TopologyByExample.Spaces.FanTree
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
 forms:
   subject: the tree of hyperconnected blocks with convergent fans
 ---

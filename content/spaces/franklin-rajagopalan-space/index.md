@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal TopologyByExample.FranklinRajagopalan.not_compactSpace"}
 lean:
   type: TopologyByExample.FranklinRajagopalan
-  module: TopologyByExample.Spaces.FranklinRajagopalan
+  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
 references:
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Example 7.1, p. 133", note: "spaces built from towers, and their sequential compactness"}
   - {source: handbook-set-theoretic-topology, locator: "ch. 12 (Vaughan), Example 2.11, pp. 574–575", note: 'the Franklin–Rajagopalan space; first countable when $\mathfrak{t} = \omega_1$'}

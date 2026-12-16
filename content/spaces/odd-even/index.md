@@ -9,7 +9,7 @@ construction:
   args: [discrete-naturals, indiscrete-pair]
 lean:
   type: ℕ × WithTopology Bool ⊤
-  module: TopologyByExample.Spaces.OddEven
+  module: TopologyByExample.Spaces.General.Bundle14
 references:
   - {source: steen-seebach-2e, locator: "Example 6, p. 43", note: "as the partition topology on the positive integers whose parts are the pairs $\\{2k - 1, 2k\\}$"}
 forms:

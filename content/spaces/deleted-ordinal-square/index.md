@@ -12,7 +12,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.DeletedOrdinalSquare
-  module: TopologyByExample.Spaces.DeletedOrdinalProperties
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
 references:
 - source: gillman-jerison
   locator: Problem 8L, p. 128

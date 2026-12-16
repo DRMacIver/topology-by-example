@@ -3,7 +3,7 @@ name: Gap grid
 construction: base
 lean:
   type: TopologyByExample.Spaces.GapGrid.X
-  module: TopologyByExample.Spaces.GapGrid
+  module: TopologyByExample.Spaces.General.Bundle28
 forms:
   subject: the gap grid
 ---

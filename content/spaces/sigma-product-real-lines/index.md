@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: '↥(TopologyByExample.PointGames.sigmaGroup ℝ)'
-  module: TopologyByExample.Theorems.PointGames
+  module: TopologyByExample.Theorems.Compactness.Bundle07
 forms:
   subject: the Σ-product of continuum many real lines
 ---

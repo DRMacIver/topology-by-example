@@ -15,7 +15,7 @@ cross_ids:
   pi-base: S000220
 construction: base
 lean:
-  module: TopologyByExample.Theorems.ClosedRayTopologies
+  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
 forms:
   subject: the closed-ray topology on a set with a least element in which every countable subset is bounded
 ---

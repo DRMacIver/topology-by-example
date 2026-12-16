@@ -3,7 +3,7 @@ name: Deleted Fort cube
 construction: base
 lean:
   type: TopologyByExample.Spaces.DeletedFortCube.Space
-  module: TopologyByExample.Spaces.DeletedFortCube
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle10
 forms:
   subject: the deleted Fort cube
 ---

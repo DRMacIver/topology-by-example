@@ -14,7 +14,7 @@ construction: base
 # Every value the row needs should come from a family value whose `when` the hypothesis
 # implies; a value file here is proved for the witness only (marked so on the site).
 lean:
-  module: TopologyByExample.Spaces.FortissimoTwoToC
+  module: TopologyByExample.Spaces.RealAndMetric.Bundle05
 # forms: {subject: the ...}   (required if another space is built from this one)
 ---
 ## Definition

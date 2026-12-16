@@ -12,7 +12,7 @@ cross_ids:
   pi-base: S000007
 construction: base
 lean:
-  module: TopologyByExample.Theorems.ParticularPointTopologies
+  module: TopologyByExample.Theorems.General.Bundle10
 forms:
   subject: a finite particular point topology with at least three points
 ---

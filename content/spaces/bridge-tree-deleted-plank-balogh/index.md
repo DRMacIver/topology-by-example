@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BridgeProfiles.DeletedPlankBalogh
-  module: TopologyByExample.Spaces.BiconnectedBridgeProfiles
+  module: TopologyByExample.Spaces.Polish.Bundle15
 forms:
   subject: the ultrafilter bridge tree over the deleted Tychonoff plank and Balogh’s space
 ---

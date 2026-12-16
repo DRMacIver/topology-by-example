@@ -14,7 +14,7 @@ example: the least ordinal of cardinality $\aleph_\omega$
 example_name: discrete $\aleph_\omega$
 construction: base
 lean:
-  module: TopologyByExample.Spaces.DiscreteAlephOmega
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle13
 forms:
   subject: discrete $\aleph_\omega$
 ---

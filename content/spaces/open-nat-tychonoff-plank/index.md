@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.OpenNatTychonoffPlank.nontrivial
 lean:
   type: TopologyByExample.OpenNatTychonoffPlank
-  module: TopologyByExample.Spaces.OpenNatTychonoffPlank
+  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
 forms:
   subject: the open-natural extension of the Tychonoff plank
 ---

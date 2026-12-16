@@ -30,9 +30,17 @@ def codes(base: dict[int, doubles.Source], *, projected: bool = False) -> dict[i
     """Read explicit order masks, optionally including the early shared witnesses."""
     shared = {}
     if projected:
-        batches = doubles.DIRECTORY.parent / "Slices/FiniteT0/Witnesses"
-        for path in sorted(batches.glob("Batch*.lean")):
-            for name, rows in re.findall(r"def (w\d+) : Code := ⟨\[([\d\s,]*)\]", path.read_text()):
+        finite_t0_dir = doubles.DIRECTORY.parent / "Slices/FiniteT0"
+        batches = finite_t0_dir / "Witnesses"
+        batch_texts = [path.read_text() for path in sorted(batches.glob("Batch*.lean"))]
+        if finite_t0_dir.exists():
+            for path in sorted(finite_t0_dir.glob("BundlePart*.lean")):
+                txt = path.read_text()
+                for part in re.split(r"(?=^-- Source: )", txt, flags=re.M):
+                    if part.startswith("-- Source: TopologyByExample.Slices.FiniteT0.Witnesses.Batch"):
+                        batch_texts.append(part)
+        for text in batch_texts:
+            for name, rows in re.findall(r"def (w\d+) : Code := ⟨\[([\d\s,]*)\]", text):
                 shared["Witnesses." + name] = tuple(map(int, rows.split(","))) if rows else ()
     result = {}
     for ns in sorted({s.namespace for s in base.values()}):

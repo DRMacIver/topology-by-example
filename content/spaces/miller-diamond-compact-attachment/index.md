@@ -14,7 +14,7 @@ conditions:
     lean_proof: TopologyByExample.S2MillerRefinements.MillerDiamondCompact.nontrivial required_pos_diamond
 lean:
   type: TopologyByExample.S2MillerRefinements.MillerDiamondCompact required_pos_diamond
-  module: TopologyByExample.Spaces.MillerDiamondCompactAttachment
+  module: TopologyByExample.Spaces.SetTheoretic.Bundle06
 forms:
   subject: the Miller attachment of the diamond scattered compactification
 references:

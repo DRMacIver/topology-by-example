@@ -5,7 +5,7 @@ construction:
   args: [real-projective-plane, unit-interval]
 lean:
   type: "TopologyByExample.RealProjectivePlane × unitInterval"
-  module: TopologyByExample.Spaces.CWCylinderExamples
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the cylinder on the real projective plane
 ---

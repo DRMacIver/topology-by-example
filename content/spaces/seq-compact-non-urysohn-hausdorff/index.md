@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.seqCompactNonUrysohnHausdorff_not_urysohn)"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff
-  module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
+  module: TopologyByExample.Spaces.General.Bundle26
 forms:
   subject: the sequentially compact non-Urysohn Hausdorff space
 ---

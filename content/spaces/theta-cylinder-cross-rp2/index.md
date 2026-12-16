@@ -5,7 +5,7 @@ construction:
   args: [theta-cylinder, real-projective-plane]
 lean:
   type: "(TopologyByExample.ThetaGraph × unitInterval) × TopologyByExample.RealProjectivePlane"
-  module: TopologyByExample.Spaces.CWGraphProducts
+  module: TopologyByExample.Spaces.CWComplexes.Bundle07
 forms:
   subject: the product of the cylinder on the theta graph and the real projective plane
 ---
