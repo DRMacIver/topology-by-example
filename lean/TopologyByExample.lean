@@ -1188,6 +1188,7 @@ public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Spaces.PseudoArc
+public import TopologyByExample.Spaces.PseudoArcSquares
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PsiPseudocompact
