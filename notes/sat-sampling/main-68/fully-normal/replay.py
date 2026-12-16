@@ -62,7 +62,11 @@ def main():
                              p.established_conditions(c, key).items() if status == "lean")
 
     variables, rules = p.canonical_rules(c)
-    a8 = load_open_problems_catalogue().by_id["TBE-OP-1681"]
+    problems = load_open_problems_catalogue().by_id
+    g4 = problems["TBE-OP-2949"]
+    assert g4.state == "half" and g4.lean_name.endswith(
+        ".TallFirstCountableT5CccNotHereditarilySeparableZfc")
+    a8 = problems["TBE-OP-1681"]
     assert a8.state == "open" and a8.lean_name.endswith(
         ".RudinA8HereditarilyNormalCccCountablyTightCardLeC")
     open_cases = Counter()
@@ -88,6 +92,14 @@ def main():
             if witness:
                 assert not exclusion and target <= facts[witness], (i, witness, target - facts[witness])
                 witnessed += 1
+            elif exclusion == g4.id:
+                assert {("completely-normal", True), ("t2", True),
+                        ("countable-chain-condition", True), ("first-countable", True)} <= target
+                seed = theory.encode(target)
+                assert theory.solver.solve(assumptions=seed), i
+                assert not theory.solver.solve(
+                    assumptions=seed + [variables["hereditarily-separable"]]), i
+                open_cases[g4.id] += 1
             elif exclusion == a8.id:
                 # Countable cellularity is the ccc. The two negative cardinal
                 # signs together give strict inequality by trichotomy.

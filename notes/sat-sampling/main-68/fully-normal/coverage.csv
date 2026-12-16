@@ -6797,41 +6797,41 @@ row,witness,exclusion
 6795,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 6796,"sum(countable-star, complete-q-branching-tree)",
 6797,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-6798,,
-6799,,
-6800,,
-6801,,
-6802,,
-6803,,
-6804,,
-6805,,
-6806,,
-6807,,
+6798,,TBE-OP-2949
+6799,,TBE-OP-2949
+6800,,TBE-OP-2949
+6801,,TBE-OP-2949
+6802,,TBE-OP-2949
+6803,,TBE-OP-2949
+6804,,TBE-OP-2949
+6805,,TBE-OP-2949
+6806,,TBE-OP-2949
+6807,,TBE-OP-2949
 6808,"product(double-arrow, rational-grid-with-diagonal)",
 6809,"product(double-arrow, rational-grid)",
 6810,"product(double-arrow, bernstein-connected-set)",
 6811,"product(double-arrow, arcless-dense-comb)",
-6812,,
-6813,,
+6812,,TBE-OP-2949
+6813,,TBE-OP-2949
 6814,"sum(plane, sorgenfrey-line)",
 6815,"sum(pseudo-arc, sorgenfrey-line)",
 6816,"sum(double-arrow, sine-continuum-network-square)",
-6817,,
-6818,,
-6819,,
-6820,,
-6821,,
-6822,,
-6823,,
-6824,,
-6825,,
-6826,,
+6817,,TBE-OP-2949
+6818,,TBE-OP-2949
+6819,,TBE-OP-2949
+6820,,TBE-OP-2949
+6821,,TBE-OP-2949
+6822,,TBE-OP-2949
+6823,,TBE-OP-2949
+6824,,TBE-OP-2949
+6825,,TBE-OP-2949
+6826,,TBE-OP-2949
 6827,,
 6828,,
 6829,,
 6830,,
-6831,,
-6832,,
+6831,,TBE-OP-2949
+6832,,TBE-OP-2949
 6833,,
 6834,"sum(dense-segment-fan, butterfly-space)",
 6835,,
@@ -6840,36 +6840,36 @@ row,witness,exclusion
 6838,"sum(double-arrow, punctured-pseudo-arc-square)",
 6839,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 6840,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-6841,,
-6842,,
-6843,,
-6844,,
-6845,,
+6841,,TBE-OP-2949
+6842,,TBE-OP-2949
+6843,,TBE-OP-2949
+6844,,TBE-OP-2949
+6845,,TBE-OP-2949
 6846,,
 6847,,
-6848,,
+6848,,TBE-OP-2949
 6849,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-6850,,
-6851,,
-6852,,
-6853,,
-6854,,
-6855,,
-6856,,
-6857,,
-6858,,
-6859,,
-6860,,
-6861,,
-6862,,
-6863,,
-6864,,
-6865,,
-6866,,
-6867,,
-6868,,
-6869,,
-6870,,
+6850,,TBE-OP-2949
+6851,,TBE-OP-2949
+6852,,TBE-OP-2949
+6853,,TBE-OP-2949
+6854,,TBE-OP-2949
+6855,,TBE-OP-2949
+6856,,TBE-OP-2949
+6857,,TBE-OP-2949
+6858,,TBE-OP-2949
+6859,,TBE-OP-2949
+6860,,TBE-OP-2949
+6861,,TBE-OP-2949
+6862,,TBE-OP-2949
+6863,,TBE-OP-2949
+6864,,TBE-OP-2949
+6865,,TBE-OP-2949
+6866,,TBE-OP-2949
+6867,,TBE-OP-2949
+6868,,TBE-OP-2949
+6869,,TBE-OP-2949
+6870,,TBE-OP-2949
 6871,"sum(rational-grid, product(double-arrow, erdos-space))",
 6872,"sum(arcless-dense-comb, product(double-arrow, erdos-space))",
 6873,"product(double-arrow, product(rationals, erdos-norm-extension))",
@@ -6878,11 +6878,11 @@ row,witness,exclusion
 6876,"product(sum(double-arrow, unit-interval), rationals)",
 6877,"sum(arcless-dense-comb, product(double-arrow, rationals))",
 6878,"product(double-arrow, rationals)",
-6879,,
-6880,,
-6881,,
-6882,,
-6883,,
+6879,,TBE-OP-2949
+6880,,TBE-OP-2949
+6881,,TBE-OP-2949
+6882,,TBE-OP-2949
+6883,,TBE-OP-2949
 6884,"sum(circle, sorgenfrey-line)",
 6885,"sum(double-arrow, infinite-cage)",
 6886,"sum(double-arrow, arcless-dense-comb)",
@@ -7393,40 +7393,40 @@ row,witness,exclusion
 7391,,
 7392,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7393,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-7394,,
-7395,,
-7396,,
-7397,,
-7398,,
-7399,,
-7400,,
-7401,,
-7402,,
-7403,,
+7394,,TBE-OP-2949
+7395,,TBE-OP-2949
+7396,,TBE-OP-2949
+7397,,TBE-OP-2949
+7398,,TBE-OP-2949
+7399,,TBE-OP-2949
+7400,,TBE-OP-2949
+7401,,TBE-OP-2949
+7402,,TBE-OP-2949
+7403,,TBE-OP-2949
 7404,"product(uniform-cone(double-arrow), bernstein-connected-set)",
 7405,"product(uniform-cone(double-arrow), arcless-dense-comb)",
 7406,,
 7407,,
-7408,,
-7409,,
+7408,,TBE-OP-2949
+7409,,TBE-OP-2949
 7410,"wedge(split-interval-pseudo-arc, van-mill-boolean-group)",
 7411,"wedge(split-interval-pseudo-arc, sine-continuum-network-square)",
-7412,,
-7413,,
-7414,,
-7415,,
-7416,,
-7417,,
-7418,,
-7419,,
-7420,,
-7421,,
+7412,,TBE-OP-2949
+7413,,TBE-OP-2949
+7414,,TBE-OP-2949
+7415,,TBE-OP-2949
+7416,,TBE-OP-2949
+7417,,TBE-OP-2949
+7418,,TBE-OP-2949
+7419,,TBE-OP-2949
+7420,,TBE-OP-2949
+7421,,TBE-OP-2949
 7422,,
 7423,,
 7424,,
 7425,,
-7426,,
-7427,,
+7426,,TBE-OP-2949
+7427,,TBE-OP-2949
 7428,,
 7429,"wedge(sine-continuum-network, butterfly-space)",
 7430,,
@@ -7436,18 +7436,18 @@ row,witness,exclusion
 7434,"wedge(split-interval-pseudo-arc, punctured-pseudo-arc-square)",
 7435,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7436,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-7437,,
-7438,,
+7437,,TBE-OP-2949
+7438,,TBE-OP-2949
 7439,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7440,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-7441,,
-7442,,
+7441,,TBE-OP-2949
+7442,,TBE-OP-2949
 7443,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7444,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-7445,,
-7446,,
-7447,,
-7448,,
+7445,,TBE-OP-2949
+7446,,TBE-OP-2949
+7447,,TBE-OP-2949
+7448,,TBE-OP-2949
 7449,,
 7450,,
 7451,,
@@ -8430,20 +8430,20 @@ row,witness,exclusion
 8428,,
 8429,,
 8430,,
-8431,,
-8432,,
-8433,,
-8434,,
+8431,,TBE-OP-2949
+8432,,TBE-OP-2949
+8433,,TBE-OP-2949
+8434,,TBE-OP-2949
 8435,,
 8436,,
-8437,,
-8438,,
-8439,,
-8440,,
-8441,,
-8442,,
-8443,,
-8444,,
+8437,,TBE-OP-2949
+8438,,TBE-OP-2949
+8439,,TBE-OP-2949
+8440,,TBE-OP-2949
+8441,,TBE-OP-2949
+8442,,TBE-OP-2949
+8443,,TBE-OP-2949
+8444,,TBE-OP-2949
 8445,,
 8446,,
 8447,,
@@ -9609,34 +9609,34 @@ row,witness,exclusion
 9607,,
 9608,,
 9609,"wedge(countable-star, complete-q-branching-tree)",
-9610,,
-9611,,
-9612,,
-9613,,
-9614,,
+9610,,TBE-OP-2949
+9611,,TBE-OP-2949
+9612,,TBE-OP-2949
+9613,,TBE-OP-2949
+9614,,TBE-OP-2949
 9615,"product(uniform-cone(double-arrow), rational-grid-with-diagonal)",
 9616,"product(uniform-cone(double-arrow), rational-grid)",
-9617,,
+9617,,TBE-OP-2949
 9618,"wedge(uniform-cone(double-arrow), real-power)",
-9619,,
-9620,,
-9621,,
-9622,,
-9623,,
-9624,,
+9619,,TBE-OP-2949
+9620,,TBE-OP-2949
+9621,,TBE-OP-2949
+9622,,TBE-OP-2949
+9623,,TBE-OP-2949
+9624,,TBE-OP-2949
 9625,,
 9626,"wedge(uniform-cone(bernstein-connected-set), butterfly-space)",
 9627,,
 9628,"wedge(dense-segment-fan, butterfly-space)",
 9629,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-9630,,
-9631,,
-9632,,
-9633,,
-9634,,
+9630,,TBE-OP-2949
+9631,,TBE-OP-2949
+9632,,TBE-OP-2949
+9633,,TBE-OP-2949
+9634,,TBE-OP-2949
 9635,,
 9636,,
-9637,,
+9637,,TBE-OP-2949
 9638,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 9639,,
 9640,,

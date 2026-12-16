@@ -55,3 +55,13 @@ cellularity takes the supremum of the sizes of those families. The
 negative signs for both equality with and strict inequality below the
 continuum force size strictly above the continuum. Thus any example in
 one of these rows would answer A8 negatively. The converse need not hold.
+
+For [Tall’s G4](../../../../lean/TopologyByExample/OpenProblems/CardinalInvariantsAndPartitions.lean#L635),
+the replay checks first countability, hereditary normality, Hausdorff
+separation, the countable chain condition and failure of hereditary
+separability. The [Souslin line argument](../../../../lean/TopologyByExample/OpenProblems/Solutions/TallG4.lean)
+establishes one consistency direction for the catalogue problem. It
+does not witness the full rows. [Larson and Tall, Theorem 3 I(1)](https://www.math.toronto.edu/tall/publications/LT.pdf#page=3)
+give a model ruling out all these rows. The latter direction is still
+unformalised here, so these cases use the half-solved catalogue
+problem rule and are kept out of the certified exclusion count.

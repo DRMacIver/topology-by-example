@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2949
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-16"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.tallG4_of_binarySouslinTree"
+    forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+    points: 30
+    notes: >-
+      A binary Souslin tree gives a first-countable, completely normal Hausdorff
+      Souslin line satisfying the countable chain condition. The line itself is
+      nonseparable. This verifies the positive consistency direction of Tall's G4.
+      For the converse in the literature, Larson and Tall, Locally compact perfectly
+      normal spaces, Fundamenta Mathematicae 210 (2010), Theorem 3 I(1), p. 288,
+      obtain hereditary separability in a model of MA at aleph one restricted to
+      posets preserving a coherent Souslin tree, followed by forcing with the tree.
