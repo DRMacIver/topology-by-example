@@ -204,7 +204,7 @@ theorem isFamilyUltrafilter_of_isPPointUltrafilter {u : Ultrafilter ℕ}
     rintro m ⟨k, hkx, hkeq⟩
     have hkw : k ∈ w n := by
       change (Nat.unpair (f k)).1 = n
-      simp [hkeq]
+      simp only [hkeq, Nat.unpair_pair]
     exact ⟨k, ⟨hkx, hkw⟩, by simp [hkeq]⟩
 
 /-- A free ultrafilter on `ℕ` is a `Fin × Fin`-ultrafilter if and only if it is a P-point. -/
@@ -216,7 +216,7 @@ theorem isFamilyUltrafilter_fubiniIdeal_iff {u : Ultrafilter ℕ} :
 theorem singleton_mem_fubiniIdeal (k : ℕ) : {k} ∈ fubiniIdeal :=
   Eventually.of_forall fun n ↦ (Set.finite_singleton (Nat.unpair k).2).subset fun m hm ↦ by
     have hm : Nat.pair n m = k := hm
-    simp [← hm]
+    simp only [← hm, Nat.unpair_pair, mem_singleton_iff]
 
 /-- `Fin × Fin` is closed under subsets. -/
 theorem mem_fubiniIdeal_of_subset {A B : Set ℕ} (hA : A ∈ fubiniIdeal) (hBA : B ⊆ A) :
@@ -528,10 +528,10 @@ private def initial : AddSubgroup Seq where
   zero_mem' := Eventually.of_forall fun _ ↦ rfl
   add_mem' := by
     intro x y hx hy
-    exact (Eventually.and hx hy).mono fun n h ↦ by simp [h.1, h.2]
+    exact (Eventually.and hx hy).mono fun n h ↦ by simp only [Pi.add_apply, h.1, h.2, add_zero]
   neg_mem' := by
     intro x hx
-    exact Eventually.mono hx fun n h ↦ by simp [h]
+    exact Eventually.mono hx fun n h ↦ by simp only [Pi.neg_apply, h, neg_zero]
 
 private theorem initial_countable : (initial : Set Seq).Countable := by
   let pad : (Σ m : ℕ, Fin m → ℤ) → Seq :=
@@ -542,8 +542,8 @@ private theorem initial_countable : (initial : Set Seq).Countable := by
   refine ⟨⟨m, fun i ↦ x i⟩, ?_⟩
   funext n
   by_cases hn : n < m
-  · simp [pad, hn]
-  · simp [pad, hn, hm n (le_of_not_gt hn)]
+  · simp only [hn, ↓reduceDIte, pad]
+  · simp only [hn, ↓reduceDIte, hm n (le_of_not_gt hn), pad]
 
 private abbrev Choices (f : ℕ → ℕ) :=
   ∀ n : ℕ, {p : ℤ × ℤ // f n < max p.1.natAbs p.2.natAbs}
@@ -892,7 +892,8 @@ private theorem square {G : AddSubgroup Seq} (h : ∀ f, Beats f G) :
     exact hab n
   have hu₁ : u.1.val n = 0 := hu.1
   have hu₂ : u.2.val n = 0 := hu.2
-  have heq : size n (p + u) = size n p := by simp [size, hu₁, hu₂]
+  have heq : size n (p + u) = size n p := by simp only [Prod.fst_add, AddSubgroup.coe_add,
+      Pi.add_apply, hu₁, add_zero, Prod.snd_add, hu₂, size]
   rw [heq] at hsize
   exact (not_lt_of_ge (Finset.le_sup hp)) hsize
 
@@ -972,7 +973,7 @@ variable {S : Type} {c : Cardinal}
 cardinal `c`. -/
 def coSmall (S : Type) (c : Cardinal.{0}) (hc : ℵ₀ ≤ c) : Filter S where
   sets := {B | #(Bᶜ : Set S) ≤ c}
-  univ_sets := by simp
+  univ_sets := by simp only [mem_ofPred_eq, compl_univ, mk_eq_zero, zero_le]
   sets_of_superset {B B'} hB hBB' := (mk_le_mk_of_subset (compl_subset_compl.2 hBB')).trans hB
   inter_sets {B B'} hB hB' := by
     change #((B ∩ B')ᶜ : Set S) ≤ c
@@ -1735,13 +1736,14 @@ lemma isSequentiallyQuotientMap_proj : IsSequentiallyQuotientMap proj := by
     have hne' : ∀ᶠ n in atTop, (y n : ℝ) ≠ 0 := hv.eventually_ne hne
     have hinv : Tendsto (fun n => ((y n : ℝ))⁻¹ - 1) atTop (𝓝 ((y₀ : ℝ)⁻¹ - 1)) :=
       (hv.inv₀ hne).sub_const 1
-    have hlim : (y₀ : ℝ)⁻¹ - 1 = (Nat.pair K J : ℝ) := by rw [hKJ, ht]; simp
+    have hlim : (y₀ : ℝ)⁻¹ - 1 = (Nat.pair K J : ℝ) := by rw [hKJ, ht]; simp only [one_div,
+        inv_inv, add_sub_cancel_right]
     rw [hlim] at hinv
     have hinv' : Tendsto (fun n => (Nat.pair (kk n) (jj n) : ℝ)) atTop
         (𝓝 (Nat.pair K J : ℝ)) := by
       refine hinv.congr' ?_
       filter_upwards [hne'] with n hn
-      rw [hkj n hn, ht]; simp
+      rw [hkj n hn, ht]; simp only [one_div, inv_inv, add_sub_cancel_right]
     have hev := eventually_eq_of_tendsto_nat hinv'
     obtain ⟨n, hn1, hn2, hn3⟩ := (hev.and (hne'.and hfr)).exists
     apply hn3
@@ -3150,7 +3152,7 @@ lemma card_fourSums_le (D : Finset (ZMod q)) :
     simp only [mem_product, natDigits, mem_image] at hx
     obtain ⟨⟨a', ha', rfl⟩, ⟨b', hb', rfl⟩, ⟨c', hc', rfl⟩, ⟨d', hd', rfl⟩⟩ := hx
     refine mem_image.2 ⟨(a', b', c', d'), by simp [ha', hb', hc', hd'], ?_⟩
-    simp
+    simp only [Nat.cast_add, ZMod.natCast_val, ZMod.cast_id', id_eq]
 
 omit [NeZero q] in
 /-- Digit expansions add digitwise. -/
@@ -3225,7 +3227,7 @@ lemma volume_digitSet_eq_zero (hq : 2 ≤ q) (D : Finset (ZMod q))
         (fun n ↦ by positivity) (fun n ↦ by
           have := le_of_mem_fourSums (hs n)
           have h1 : ((4 * (q - 1) : ℕ) : ℝ) = 4 * ((q : ℝ) - 1) := by
-            rw [Nat.cast_mul, Nat.cast_sub (by omega)]; simp
+            rw [Nat.cast_mul, Nat.cast_sub (by omega)]; simp only [Nat.cast_ofNat, Nat.cast_one]
           rw [← h1]; exact_mod_cast this) m
       refine Set.mem_biUnion (x := fun i : Fin m ↦ s i)
         (Fintype.mem_piFinset.2 fun i ↦ hs i) ?_
@@ -3296,7 +3298,7 @@ lemma exists_digits_residue {D : Finset (ZMod q)} (hD : ∀ z, ∃ a ∈ D, ∃ 
     have hdvd : (q : ℤ) ∣ N - ((a'.val : ℤ) - b'.val) := by
       rw [← ZMod.intCast_eq_intCast_iff_dvd_sub]
       push_cast
-      simp [hab]
+      simp only [ZMod.natCast_val, ZMod.cast_id', id_eq, hab]
     obtain ⟨N', hN'⟩ := hdvd
     obtain ⟨a, b, ha, hb, hab', j, hj⟩ := ih N'
     refine ⟨fun n ↦ if n = m then a'.val else a n, fun n ↦ if n = m then b'.val else b n,
@@ -3816,7 +3818,7 @@ private lemma lift_move
   obtain ⟨n, hn⟩ := Infinite.exists_notMem_finset (J.image Prod.snd)
   have hJ : (e, n) ∉ J := fun h => hn (Finset.mem_image_of_mem _ h)
   refine ⟨FreeGroup.of (e, n) * b, ?_, ?_⟩
-  · simp [project_of_notMem hJ, b, project_include]
+  · simp only [map_mul, project_of_notMem hJ, project_include, one_mul, b]
   · simpa [act] using he
 
 private lemma rightBounded [Nonempty L] (homog : ∀ x y : L, ∃ e : L ≃o L, e x = y)
@@ -3837,7 +3839,7 @@ private lemma rightBounded [Nonempty L] (homog : ∀ x y : L, ∃ e : L ≃o L, 
   obtain ⟨c, hcC, hcg⟩ := hc ((act L g).symm m)
   let q : FreeGroup J × C := (project J g, ⟨c, hcC⟩)
   refine ⟨a q, mem_range_self q, g * (a q)⁻¹, hPJ ⟨?_, ?_⟩, by group⟩
-  · simp [ha, q]
+  · simp only [map_mul, map_inv, ha, mul_inv_cancel, map_one, q]
   · intro p hp
     have hpS : p ∈ S := Finset.mem_insert_of_mem hp
     have hpa : (act L (a q)).symm p ≤ c := by
@@ -4030,7 +4032,7 @@ theorem disproved : ¬ XuZhaoFirstCountableWellFilteredUpperVietorisEqualsScott 
     rintro b _ ⟨c, he⟩
     have hz : (∞ : OnePoint ℕ) = (n : OnePoint ℕ) :=
       congrArg (fun t : Space => t.val.2) he
-    simp at hz
+    simp only [OnePoint.infty_ne_coe] at hz
   obtain ⟨U, hu, hU, h⟩ := basic ho hr
   obtain ⟨L, n, F, hL, hcard, hp⟩ := slice_in_open U hu hU
   obtain ⟨E, hE, he⟩ := h L hL n

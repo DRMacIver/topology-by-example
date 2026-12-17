@@ -679,4 +679,43 @@ theorem exists_ctm_not_pfa : ∃ M : CTM.{0}, ¬ Satisfies M.carrier pfaSentence
   exact ⟨M, fun hSat => chIn_implies_not_martinAxiomAleph1In hCH
     (pfaIn_implies_martinAxiomAleph1In (satisfies_pfaSentence.mp hSat))⟩
 
+/-- The three hypotheses used in the sequence-closure argument hold together in Model 12. -/
+def sequenceClosureModel : ConsistentRelativeToSupercompact
+    (SetTheory.PFA ∧ towerNumber = 𝔠 ∧ SetTheory.OCAAleph1) where
+  sentence := .and pfaSentence (.and towerNumberEqContinuumSentence ocaAleph1Sentence)
+  isSentence := by
+    change max _ (max _ _) = 0
+    rw [isSentence_pfaSentence, isSentence_towerNumberEqContinuumSentence,
+      isSentence_ocaAleph1Sentence]
+    rfl
+  faithful := and_congr satisfies_pfaSentence_univ_iff
+    (and_congr satisfies_towerNumberEqContinuumSentence_univ_iff
+      satisfies_ocaAleph1Sentence_univ_iff)
+  model := by
+    intro M κ hκ
+    obtain ⟨N, _, hp, _, ho, _, _, _, _, _, _, _, _, ht, _⟩ :=
+      exists_ctm_model12_pfa_of_supercompact M hκ
+    have : TransitiveModel N.carrier := N.model
+    exact ⟨N, hp, satisfies_towerNumberEqContinuumSentence_iff.mpr ht,
+      satisfies_ocaAleph1Sentence.mpr ho⟩
+
+/-- The two hypotheses used for the negative direction hold together in a countable
+transitive model, relative to a countable transitive ground model with a supercompact.
+This projects the joint model certificate used for sequence closures. -/
+def weakSeparationModel : ConsistentRelativeToSupercompact
+    (SetTheory.PFA ∧ towerNumber = 𝔠) where
+  sentence := .and pfaSentence towerNumberEqContinuumSentence
+  isSentence := by
+    change max _ _ = 0
+    rw [isSentence_pfaSentence, isSentence_towerNumberEqContinuumSentence]
+    rfl
+  faithful := and_congr satisfies_pfaSentence_univ_iff
+    satisfies_towerNumberEqContinuumSentence_univ_iff
+  model := by
+    intro M κ hκ
+    obtain ⟨N, _, hp, _, _, _, _, _, _, _, _, _, _, ht, _⟩ :=
+      exists_ctm_model12_pfa_of_supercompact M hκ
+    have : TransitiveModel N.carrier := N.model
+    exact ⟨N, hp, satisfies_towerNumberEqContinuumSentence_iff.mpr ht⟩
+
 end TopologyByExample.Forcing

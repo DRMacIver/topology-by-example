@@ -348,26 +348,80 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-      - name: Sync wave 0, rebalance & Wave 1 build
-        id: w1
+      - name: Wait for wave 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 0
+
+      - name: Download wave 0
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w0-*
+          path: /tmp/wave-0
+          merge-multiple: true
+
+      - name: Unpack wave 0 & rebalance (after w0)
+        id: r0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 tools/lean_ci_shards.py sync-wave \
+          python3 tools/lean_ci_shards.py unpack-wave \
             --plan /tmp/lean-shard-plan.json \
             --wave 0 \
+            --dir /tmp/wave-0 \
             --build-dir lean/.lake/build \
             --skip-shard "w0-${{ matrix.worker }}"
-          python3 tools/lean_ci_shards.py rebalance \
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 1; then
+            python3 tools/lean_ci_shards.py rebalance \
+              --plan /tmp/lean-shard-plan.json \
+              --lean-dir lean \
+              --build-dir lean/.lake/build \
+              --after-wave 0 \
+              --out /tmp/lean-shard-plan.json
+          fi
+          if python3 tools/lean_ci_shards.py is-silo --plan /tmp/lean-shard-plan.json --worker "${{ matrix.worker }}"; then
+            echo "is_silo=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_silo=false" >> "$GITHUB_OUTPUT"
+          fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 1; then
+            echo "has_w1=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_w1=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Barrier-free silo build & pack
+        id: silo
+        if: steps.r0.outputs.is_silo == 'true'
+        run: |
+          set -euo pipefail
+          shard=$(python3 tools/lean_ci_shards.py silo-shard --plan /tmp/lean-shard-plan.json)
+          targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
+          echo "Building barrier-free silo $shard on fastest VM ${{ matrix.worker }}..."
+          (cd lean && lake build --wfail --fail-fast $targets)
+          python3 tools/lean_ci_shards.py pack \
             --plan /tmp/lean-shard-plan.json \
-            --lean-dir lean \
-            --build-dir lean/.lake/build \
-            --after-wave 0 \
-            --out /tmp/lean-shard-plan.json
+            --shard "$shard" \
+            --out "/tmp/out/${shard}.tar.zst"
+          echo "shard=$shard" >> "$GITHUB_OUTPUT"
+
+      - name: Upload barrier-free silo
+        if: steps.r0.outputs.is_silo == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-out-${{ steps.silo.outputs.shard }}
+          path: /tmp/out/${{ steps.silo.outputs.shard }}.tar.zst
+          compression-level: 0
+          retention-days: 1
+
+      - name: Wave 1 build, measure VM speed & pack
+        id: w1
+        if: steps.r0.outputs.is_silo != 'true' && steps.r0.outputs.has_w1 == 'true'
+        run: |
+          set -euo pipefail
           shard="w1-${{ matrix.worker }}"
-          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 1 \
-              && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
+          if python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
             t0=$SECONDS
             (cd lean && lake build --wfail --fail-fast $targets) 2>&1 | tee /tmp/w1-build.log
@@ -387,9 +441,14 @@ jobs:
             echo "Worker ${{ matrix.worker }} has no work in wave 1."
             echo "has_out=false" >> "$GITHUB_OUTPUT"
           fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 2; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Upload wave 1
-        if: steps.w1.outputs.has_out == 'true'
+        if: steps.r0.outputs.is_silo != 'true' && steps.w1.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: lean-out-w1-${{ matrix.worker }}
@@ -397,20 +456,31 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-      - name: Sync wave 1, rebalance & Wave 2 build
+      - name: Wait for wave 1
+        if: steps.r0.outputs.is_silo != 'true' && steps.w1.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 1
+
+      - name: Download wave 1
+        if: steps.r0.outputs.is_silo != 'true' && steps.w1.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w1-*
+          path: /tmp/wave-1
+          merge-multiple: true
+
+      - name: Wave 2 unpack, rebalance, build & pack
         id: w2
+        if: steps.r0.outputs.is_silo != 'true' && steps.w1.outputs.has_next == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if ! python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 2; then
-            echo "No wave 2 in rebalanced plan."
-            echo "has_out=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          python3 tools/lean_ci_shards.py sync-wave \
+          python3 tools/lean_ci_shards.py unpack-wave \
             --plan /tmp/lean-shard-plan.json \
             --wave 1 \
+            --dir /tmp/wave-1 \
             --build-dir lean/.lake/build \
             --skip-shard "w1-${{ matrix.worker }}"
           python3 tools/lean_ci_shards.py rebalance \
@@ -441,9 +511,14 @@ jobs:
             echo "Worker ${{ matrix.worker }} has no work in wave 2."
             echo "has_out=false" >> "$GITHUB_OUTPUT"
           fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 3; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Upload wave 2
-        if: steps.w2.outputs.has_out == 'true'
+        if: steps.r0.outputs.is_silo != 'true' && steps.w2.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: lean-out-w2-${{ matrix.worker }}
@@ -451,20 +526,31 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-      - name: Sync wave 2, rebalance & Wave 3 build
+      - name: Wait for wave 2
+        if: steps.r0.outputs.is_silo != 'true' && steps.w2.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 2
+
+      - name: Download wave 2
+        if: steps.r0.outputs.is_silo != 'true' && steps.w2.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w2-*
+          path: /tmp/wave-2
+          merge-multiple: true
+
+      - name: Wave 3 unpack, rebalance, build & pack
         id: w3
+        if: steps.r0.outputs.is_silo != 'true' && steps.w2.outputs.has_next == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if ! python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 3; then
-            echo "No wave 3 in rebalanced plan."
-            echo "has_out=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          python3 tools/lean_ci_shards.py sync-wave \
+          python3 tools/lean_ci_shards.py unpack-wave \
             --plan /tmp/lean-shard-plan.json \
             --wave 2 \
+            --dir /tmp/wave-2 \
             --build-dir lean/.lake/build \
             --skip-shard "w2-${{ matrix.worker }}"
           python3 tools/lean_ci_shards.py rebalance \
@@ -487,9 +573,14 @@ jobs:
             echo "Worker ${{ matrix.worker }} has no work in wave 3."
             echo "has_out=false" >> "$GITHUB_OUTPUT"
           fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 4; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Upload wave 3
-        if: steps.w3.outputs.has_out == 'true'
+        if: steps.r0.outputs.is_silo != 'true' && steps.w3.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: lean-out-w3-${{ matrix.worker }}
@@ -497,24 +588,36 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-      - name: Wave 4 build & pack
+      - name: Wait for wave 3
+        if: steps.r0.outputs.is_silo != 'true' && steps.w3.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 3
+
+      - name: Download wave 3
+        if: steps.r0.outputs.is_silo != 'true' && steps.w3.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w3-*
+          path: /tmp/wave-3
+          merge-multiple: true
+
+      - name: Wave 4 unpack, build & pack
         id: w4
+        if: steps.r0.outputs.is_silo != 'true' && steps.w3.outputs.has_next == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if ! python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 4; then
-            echo "No wave 4 in rebalanced plan."
-            echo "has_out=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          python3 tools/lean_ci_shards.py sync-wave \
+          python3 tools/lean_ci_shards.py unpack-wave \
             --plan /tmp/lean-shard-plan.json \
             --wave 3 \
+            --dir /tmp/wave-3 \
             --build-dir lean/.lake/build \
             --skip-shard "w3-${{ matrix.worker }}"
           shard="w4-${{ matrix.worker }}"
-          if python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 4 \
+              && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
             (cd lean && lake build --wfail --fail-fast $targets)
             python3 tools/lean_ci_shards.py pack \
@@ -526,9 +629,14 @@ jobs:
             echo "Worker ${{ matrix.worker }} has no work in wave 4."
             echo "has_out=false" >> "$GITHUB_OUTPUT"
           fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 5; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Upload wave 4
-        if: steps.w4.outputs.has_out == 'true'
+        if: steps.r0.outputs.is_silo != 'true' && steps.w4.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: lean-out-w4-${{ matrix.worker }}
@@ -536,24 +644,36 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-      - name: Wave 5 build & pack
+      - name: Wait for wave 4
+        if: steps.r0.outputs.is_silo != 'true' && steps.w4.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 4
+
+      - name: Download wave 4
+        if: steps.r0.outputs.is_silo != 'true' && steps.w4.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w4-*
+          path: /tmp/wave-4
+          merge-multiple: true
+
+      - name: Wave 5 unpack, build & pack
         id: w5
+        if: steps.r0.outputs.is_silo != 'true' && steps.w4.outputs.has_next == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if ! python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 5; then
-            echo "No wave 5 in rebalanced plan."
-            echo "has_out=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          python3 tools/lean_ci_shards.py sync-wave \
+          python3 tools/lean_ci_shards.py unpack-wave \
             --plan /tmp/lean-shard-plan.json \
             --wave 4 \
+            --dir /tmp/wave-4 \
             --build-dir lean/.lake/build \
             --skip-shard "w4-${{ matrix.worker }}"
           shard="w5-${{ matrix.worker }}"
-          if python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 5 \
+              && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
             (cd lean && lake build --wfail --fail-fast $targets)
             python3 tools/lean_ci_shards.py pack \
@@ -565,9 +685,14 @@ jobs:
             echo "Worker ${{ matrix.worker }} has no work in wave 5."
             echo "has_out=false" >> "$GITHUB_OUTPUT"
           fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 6; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Upload wave 5
-        if: steps.w5.outputs.has_out == 'true'
+        if: steps.r0.outputs.is_silo != 'true' && steps.w5.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: lean-out-w5-${{ matrix.worker }}
@@ -575,24 +700,36 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-      - name: Wave 6 build & pack
+      - name: Wait for wave 5
+        if: steps.r0.outputs.is_silo != 'true' && steps.w5.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 5
+
+      - name: Download wave 5
+        if: steps.r0.outputs.is_silo != 'true' && steps.w5.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w5-*
+          path: /tmp/wave-5
+          merge-multiple: true
+
+      - name: Wave 6 unpack, build & pack
         id: w6
+        if: steps.r0.outputs.is_silo != 'true' && steps.w5.outputs.has_next == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if ! python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 6; then
-            echo "No wave 6 in rebalanced plan."
-            echo "has_out=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          python3 tools/lean_ci_shards.py sync-wave \
+          python3 tools/lean_ci_shards.py unpack-wave \
             --plan /tmp/lean-shard-plan.json \
             --wave 5 \
+            --dir /tmp/wave-5 \
             --build-dir lean/.lake/build \
             --skip-shard "w5-${{ matrix.worker }}"
           shard="w6-${{ matrix.worker }}"
-          if python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 6 \
+              && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
             (cd lean && lake build --wfail --fail-fast $targets)
             python3 tools/lean_ci_shards.py pack \
@@ -604,9 +741,14 @@ jobs:
             echo "Worker ${{ matrix.worker }} has no work in wave 6."
             echo "has_out=false" >> "$GITHUB_OUTPUT"
           fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 7; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Upload wave 6
-        if: steps.w6.outputs.has_out == 'true'
+        if: steps.r0.outputs.is_silo != 'true' && steps.w6.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: lean-out-w6-${{ matrix.worker }}
@@ -614,24 +756,36 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-      - name: Wave 7 build & pack
+      - name: Wait for wave 6
+        if: steps.r0.outputs.is_silo != 'true' && steps.w6.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 6
+
+      - name: Download wave 6
+        if: steps.r0.outputs.is_silo != 'true' && steps.w6.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w6-*
+          path: /tmp/wave-6
+          merge-multiple: true
+
+      - name: Wave 7 unpack, build & pack
         id: w7
+        if: steps.r0.outputs.is_silo != 'true' && steps.w6.outputs.has_next == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if ! python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 7; then
-            echo "No wave 7 in rebalanced plan."
-            echo "has_out=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          python3 tools/lean_ci_shards.py sync-wave \
+          python3 tools/lean_ci_shards.py unpack-wave \
             --plan /tmp/lean-shard-plan.json \
             --wave 6 \
+            --dir /tmp/wave-6 \
             --build-dir lean/.lake/build \
             --skip-shard "w6-${{ matrix.worker }}"
           shard="w7-${{ matrix.worker }}"
-          if python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 7 \
+              && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
             (cd lean && lake build --wfail --fail-fast $targets)
             python3 tools/lean_ci_shards.py pack \
@@ -643,9 +797,14 @@ jobs:
             echo "Worker ${{ matrix.worker }} has no work in wave 7."
             echo "has_out=false" >> "$GITHUB_OUTPUT"
           fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 8; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Upload wave 7
-        if: steps.w7.outputs.has_out == 'true'
+        if: steps.r0.outputs.is_silo != 'true' && steps.w7.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: lean-out-w7-${{ matrix.worker }}
@@ -653,24 +812,36 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-      - name: Wave 8 build & pack
+      - name: Wait for wave 7
+        if: steps.r0.outputs.is_silo != 'true' && steps.w7.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 7
+
+      - name: Download wave 7
+        if: steps.r0.outputs.is_silo != 'true' && steps.w7.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w7-*
+          path: /tmp/wave-7
+          merge-multiple: true
+
+      - name: Wave 8 unpack, build & pack
         id: w8
+        if: steps.r0.outputs.is_silo != 'true' && steps.w7.outputs.has_next == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if ! python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 8; then
-            echo "No wave 8 in rebalanced plan."
-            echo "has_out=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          python3 tools/lean_ci_shards.py sync-wave \
+          python3 tools/lean_ci_shards.py unpack-wave \
             --plan /tmp/lean-shard-plan.json \
             --wave 7 \
+            --dir /tmp/wave-7 \
             --build-dir lean/.lake/build \
             --skip-shard "w7-${{ matrix.worker }}"
           shard="w8-${{ matrix.worker }}"
-          if python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 8 \
+              && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
             (cd lean && lake build --wfail --fail-fast $targets)
             python3 tools/lean_ci_shards.py pack \
@@ -683,8 +854,9 @@ jobs:
             echo "has_out=false" >> "$GITHUB_OUTPUT"
           fi
 
+
       - name: Upload wave 8
-        if: steps.w8.outputs.has_out == 'true'
+        if: steps.r0.outputs.is_silo != 'true' && steps.w8.outputs.has_out == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: lean-out-w8-${{ matrix.worker }}
@@ -755,50 +927,7 @@ jobs:
             lake build --no-build Mathlib
           fi
 
-      # Warm PR path: wait for main's build of the base commit so we do not rebuild unrelated changes.
-      - name: Wait for main's build of the base commit
-        if: >-
-          env.LIBRARY == 'true' && env.COLD != 'true' && env.CLEAN != 'true'
-          && github.event_name == 'pull_request' && env.CACHE_BASE != ''
-        timeout-minutes: 35
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          deadline=$((SECONDS + 30 * 60))
-          while :; do
-            if ! cached=$(gh api "repos/$GH_REPO/actions/caches?ref=refs/heads/main&key=$CACHE_BASE" --jq '.total_count'); then
-              echo "::warning::could not list caches; not waiting for main's build of $BASE"
-              exit 0
-            fi
-            if [ "$cached" -gt 0 ]; then
-              echo "main's build of $BASE is cached"
-              exit 0
-            fi
-            if ! runs=$(gh api "repos/$GH_REPO/actions/workflows/checks.yml/runs?head_sha=$BASE&branch=main&event=push" \
-                --jq '.workflow_runs[] | select(.status != "completed") | .id'); then
-              echo "::warning::could not list main's runs; not waiting for main's build of $BASE"
-              exit 0
-            fi
-            building=
-            for run in $runs; do
-              status=$(gh api "repos/$GH_REPO/actions/runs/$run/jobs" \
-                --jq '.jobs[] | select(.name == "Lean (lake build --wfail, lake lint)") | .status' || echo unknown)
-              if [ "$status" != completed ]; then building=$run; fi
-            done
-            if [ -z "$building" ]; then
-              echo "No Checks run on main is building $BASE; using the newest cached build"
-              exit 0
-            fi
-            if [ "$SECONDS" -ge "$deadline" ]; then
-              echo "::warning::main's build of $BASE (run $building) did not finish within 30 minutes; using the newest cached build"
-              exit 0
-            fi
-            echo "Waiting for main's build of $BASE (run $building)"
-            sleep 60
-          done
-
-      # Warm path: restore cached lean/.lake/build.
+      # Warm path: restore cached lean/.lake/build (newest matching build on main; no wait).
       - name: Restore our build
         id: build-cache
         if: env.LIBRARY == 'true' && env.COLD != 'true' && env.CLEAN != 'true'
@@ -819,25 +948,8 @@ jobs:
         if: env.LIBRARY == 'true'
         run: uv sync --locked
 
-      # Cold path: stream completed waves as they arrive, rebalance after Wave 0, and lint waves 0..W-2.
-      - name: Download shard plan
-        if: env.COLD == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          name: lean-shard-plan
-          path: /tmp
-
-      - name: Stream cold waves and lint intermediate waves
-        if: env.COLD == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          python3 tools/lean_ci_shards.py merge-stream \
-            --plan /tmp/lean-shard-plan.json \
-            --lean-dir lean
-
       # Fast stand-in for Mathlib's longLine linter (lines containing http are exempt).
+      # Placed before cold wave streaming so on cold PR runs it executes during Wave 0 (0s CP cost).
       - name: Long lines in changed Lean files
         if: env.BUILD == 'true' && github.event_name == 'pull_request' && env.BASE != ''
         run: |
@@ -862,6 +974,422 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
 
+      # Counterexamples/ declarations only inspect Mathlib sources from SquashFS, so on cold runs
+      # this runs during Wave 0 (0s critical-path cost) and also covers library-only PRs.
+      - name: Check Counterexamples declarations
+        if: env.LIBRARY == 'true'
+        run: .venv/bin/pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
+
+      # Cold path: stream completed waves via actions/download-artifact@v4 (zero REST zip quota),
+      # rebalance identically after w0/w1/w2, and lint waves 0..W-2 while workers build.
+      - name: Download shard plan
+        if: env.COLD == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: lean-shard-plan
+          path: /tmp
+
+      - name: Wait for wave 0
+        if: env.COLD == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 0
+
+      - name: Download wave 0
+        if: env.COLD == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w0-*
+          path: /tmp/wave-0
+          merge-multiple: true
+
+      - name: Unpack & rebalance & lint wave 0
+        id: m_w0
+        if: env.COLD == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/lean_ci_shards.py unpack-wave \
+            --plan /tmp/lean-shard-plan.json \
+            --wave 0 \
+            --dir /tmp/wave-0 \
+            --build-dir lean/.lake/build
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 1; then
+            python3 tools/lean_ci_shards.py rebalance \
+              --plan /tmp/lean-shard-plan.json \
+              --lean-dir lean \
+              --build-dir lean/.lake/build \
+              --after-wave 0 \
+              --out /tmp/lean-shard-plan.json
+          fi
+          python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 0 > /tmp/wave-0-lint.txt
+          if [ -s /tmp/wave-0-lint.txt ]; then
+            echo "Linting wave 0 ($(wc -l < /tmp/wave-0-lint.txt) modules)..."
+            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-0-lint.txt)
+          fi
+          if python3 tools/lean_ci_shards.py has-silo --plan /tmp/lean-shard-plan.json; then
+            echo "has_silo=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_silo=false" >> "$GITHUB_OUTPUT"
+          fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 1; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Wait for wave 1
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 1
+
+      - name: Download wave 1
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w1-*
+          path: /tmp/wave-1
+          merge-multiple: true
+
+      - name: Unpack & rebalance & lint wave 1
+        id: m_w1
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/lean_ci_shards.py unpack-wave \
+            --plan /tmp/lean-shard-plan.json \
+            --wave 1 \
+            --dir /tmp/wave-1 \
+            --build-dir lean/.lake/build
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 2; then
+            python3 tools/lean_ci_shards.py rebalance \
+              --plan /tmp/lean-shard-plan.json \
+              --lean-dir lean \
+              --build-dir lean/.lake/build \
+              --after-wave 1 \
+              --out /tmp/lean-shard-plan.json
+          fi
+          python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 1 > /tmp/wave-1-lint.txt
+          if [ -s /tmp/wave-1-lint.txt ]; then
+            echo "Linting wave 1 ($(wc -l < /tmp/wave-1-lint.txt) modules)..."
+            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-1-lint.txt)
+          fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 2; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Wait for wave 2
+        if: env.COLD == 'true' && steps.m_w1.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 2
+
+      - name: Download wave 2
+        if: env.COLD == 'true' && steps.m_w1.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w2-*
+          path: /tmp/wave-2
+          merge-multiple: true
+
+      - name: Unpack & rebalance & lint wave 2
+        id: m_w2
+        if: env.COLD == 'true' && steps.m_w1.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/lean_ci_shards.py unpack-wave \
+            --plan /tmp/lean-shard-plan.json \
+            --wave 2 \
+            --dir /tmp/wave-2 \
+            --build-dir lean/.lake/build
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 3; then
+            python3 tools/lean_ci_shards.py rebalance \
+              --plan /tmp/lean-shard-plan.json \
+              --lean-dir lean \
+              --build-dir lean/.lake/build \
+              --after-wave 2 \
+              --out /tmp/lean-shard-plan.json
+          fi
+          python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 2 > /tmp/wave-2-lint.txt
+          if [ -s /tmp/wave-2-lint.txt ]; then
+            echo "Linting wave 2 ($(wc -l < /tmp/wave-2-lint.txt) modules)..."
+            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-2-lint.txt)
+          fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 3; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Wait for wave 3
+        if: env.COLD == 'true' && steps.m_w2.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 3
+
+      - name: Download wave 3
+        if: env.COLD == 'true' && steps.m_w2.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w3-*
+          path: /tmp/wave-3
+          merge-multiple: true
+
+      - name: Unpack & lint wave 3
+        id: m_w3
+        if: env.COLD == 'true' && steps.m_w2.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/lean_ci_shards.py unpack-wave \
+            --plan /tmp/lean-shard-plan.json \
+            --wave 3 \
+            --dir /tmp/wave-3 \
+            --build-dir lean/.lake/build
+          python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 3 > /tmp/wave-3-lint.txt
+          if [ -s /tmp/wave-3-lint.txt ]; then
+            echo "Linting wave 3 ($(wc -l < /tmp/wave-3-lint.txt) modules)..."
+            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-3-lint.txt)
+          fi
+          if [ ! -f /tmp/compiled-claims-done ] \
+              && [ -f lean/.lake/build/lib/lean/TopologyByExample/Crosswalk/AssertDecl.olean ] \
+              && [ -f lean/.lake/build/lib/lean/TopologyByExample/Slices/S1/Complete.olean ]; then
+            echo "Running test_compiled_claims.py early during wave wait..."
+            .venv/bin/pytest -n 1 tests/test_compiled_claims.py
+            touch /tmp/compiled-claims-done
+          fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 4; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Wait for wave 4
+        if: env.COLD == 'true' && steps.m_w3.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 4
+
+      - name: Download wave 4
+        if: env.COLD == 'true' && steps.m_w3.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w4-*
+          path: /tmp/wave-4
+          merge-multiple: true
+
+      - name: Unpack & lint wave 4
+        id: m_w4
+        if: env.COLD == 'true' && steps.m_w3.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/lean_ci_shards.py unpack-wave \
+            --plan /tmp/lean-shard-plan.json \
+            --wave 4 \
+            --dir /tmp/wave-4 \
+            --build-dir lean/.lake/build
+          python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 4 > /tmp/wave-4-lint.txt
+          if [ -s /tmp/wave-4-lint.txt ]; then
+            echo "Linting wave 4 ($(wc -l < /tmp/wave-4-lint.txt) modules)..."
+            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-4-lint.txt)
+          fi
+          if [ ! -f /tmp/compiled-claims-done ] \
+              && [ -f lean/.lake/build/lib/lean/TopologyByExample/Crosswalk/AssertDecl.olean ] \
+              && [ -f lean/.lake/build/lib/lean/TopologyByExample/Slices/S1/Complete.olean ]; then
+            echo "Running test_compiled_claims.py early during wave wait..."
+            .venv/bin/pytest -n 1 tests/test_compiled_claims.py
+            touch /tmp/compiled-claims-done
+          fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 5; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Wait for wave 5
+        if: env.COLD == 'true' && steps.m_w4.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 5
+
+      - name: Download wave 5
+        if: env.COLD == 'true' && steps.m_w4.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w5-*
+          path: /tmp/wave-5
+          merge-multiple: true
+
+      - name: Unpack & lint wave 5
+        id: m_w5
+        if: env.COLD == 'true' && steps.m_w4.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/lean_ci_shards.py unpack-wave \
+            --plan /tmp/lean-shard-plan.json \
+            --wave 5 \
+            --dir /tmp/wave-5 \
+            --build-dir lean/.lake/build
+          python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 5 > /tmp/wave-5-lint.txt
+          if [ -s /tmp/wave-5-lint.txt ]; then
+            echo "Linting wave 5 ($(wc -l < /tmp/wave-5-lint.txt) modules)..."
+            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-5-lint.txt)
+          fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 6; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Wait for wave 6
+        if: env.COLD == 'true' && steps.m_w5.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 6
+
+      - name: Download wave 6
+        if: env.COLD == 'true' && steps.m_w5.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w6-*
+          path: /tmp/wave-6
+          merge-multiple: true
+
+      - name: Unpack & lint wave 6
+        id: m_w6
+        if: env.COLD == 'true' && steps.m_w5.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/lean_ci_shards.py unpack-wave \
+            --plan /tmp/lean-shard-plan.json \
+            --wave 6 \
+            --dir /tmp/wave-6 \
+            --build-dir lean/.lake/build
+          python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 6 > /tmp/wave-6-lint.txt
+          if [ -s /tmp/wave-6-lint.txt ]; then
+            echo "Linting wave 6 ($(wc -l < /tmp/wave-6-lint.txt) modules)..."
+            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-6-lint.txt)
+          fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 7; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Wait for wave 7
+        if: env.COLD == 'true' && steps.m_w6.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 7
+
+      - name: Download wave 7
+        if: env.COLD == 'true' && steps.m_w6.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w7-*
+          path: /tmp/wave-7
+          merge-multiple: true
+
+      - name: Unpack & lint wave 7
+        id: m_w7
+        if: env.COLD == 'true' && steps.m_w6.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/lean_ci_shards.py unpack-wave \
+            --plan /tmp/lean-shard-plan.json \
+            --wave 7 \
+            --dir /tmp/wave-7 \
+            --build-dir lean/.lake/build
+          python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 7 > /tmp/wave-7-lint.txt
+          if [ -s /tmp/wave-7-lint.txt ]; then
+            echo "Linting wave 7 ($(wc -l < /tmp/wave-7-lint.txt) modules)..."
+            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-7-lint.txt)
+          fi
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 8; then
+            echo "has_next=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_next=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Wait for wave 8
+        if: env.COLD == 'true' && steps.m_w7.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 8
+
+      - name: Download wave 8
+        if: env.COLD == 'true' && steps.m_w7.outputs.has_next == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-w8-*
+          path: /tmp/wave-8
+          merge-multiple: true
+
+      - name: Unpack & lint wave 8
+        id: m_w8
+        if: env.COLD == 'true' && steps.m_w7.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/lean_ci_shards.py unpack-wave \
+            --plan /tmp/lean-shard-plan.json \
+            --wave 8 \
+            --dir /tmp/wave-8 \
+            --build-dir lean/.lake/build
+          python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 8 > /tmp/wave-8-lint.txt
+          if [ -s /tmp/wave-8-lint.txt ]; then
+            echo "Linting wave 8 ($(wc -l < /tmp/wave-8-lint.txt) modules)..."
+            (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-8-lint.txt)
+          fi
+
+
+      - name: Wait for barrier-free silo
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --silo
+
+      - name: Download barrier-free silo
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lean-out-silo-*
+          path: /tmp/wave-silo
+          merge-multiple: true
+
+      - name: Unpack barrier-free silo & verify workers
+        if: env.COLD == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if python3 tools/lean_ci_shards.py has-silo --plan /tmp/lean-shard-plan.json; then
+            python3 tools/lean_ci_shards.py unpack-wave \
+              --plan /tmp/lean-shard-plan.json \
+              --silo \
+              --dir /tmp/wave-silo \
+              --build-dir lean/.lake/build
+          fi
+          python3 tools/lean_ci_shards.py check-failures
+
       # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
       # replay their stored messages, so an old warning fails the build as a new one does.
       - name: lake build --wfail
@@ -870,47 +1398,40 @@ jobs:
         working-directory: lean
         run: lake build --wfail --fail-fast
 
-      # Run post-build checks across 2 balanced buckets to stay well within 16 GiB RAM:
-      # bucket A = catalogue (~44s), bucket B = awards + counterexamples + rank + merge-lint + compiled-claims (~46s).
-      - name: Check claims, awards, rank data, and Counterexamples declarations
-        if: env.LIBRARY == 'true'
+      # Run post-build checks across 2 balanced, non-thrashing buckets (~32-44s each):
+      # bucket A = catalogue (runs check_catalogue || study_inputs in parallel, ~32s)
+      # bucket B = awards + rank-export + merge-lint + compiled-claims (serial, ~42s)
+      - name: Check claims, awards, and rank data
+        if: env.BUILD == 'true'
         run: |
           set -euo pipefail
 
           (
             set -euo pipefail
-            if [ "$BUILD" = "true" ]; then
-              echo "=== Running catalogue ==="
-              .venv/bin/python -m topology_by_example.catalogue
-            else
-              echo "=== Running counterexamples ==="
-              .venv/bin/pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
-            fi
+            echo "=== Running catalogue ==="
+            .venv/bin/python -m topology_by_example.catalogue
           ) > /tmp/check-worker-a.log 2>&1 &
           pid_a=$!
 
-          pid_b=
-          if [ "$BUILD" = "true" ]; then
-            (
-              set -euo pipefail
-              echo "=== Running awards ==="
-              .venv/bin/python tools/check_awards.py
-              echo "=== Running counterexamples ==="
-              .venv/bin/pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
-              echo "=== Running rank-export ==="
-              (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
-              if [ "$COLD" = "true" ]; then
-                echo "=== Running merge lint (final wave + merge roots) ==="
-                python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge > /tmp/merge-lint.txt
-                if [ -s /tmp/merge-lint.txt ]; then
-                  (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
-                fi
+          (
+            set -euo pipefail
+            echo "=== Running awards ==="
+            .venv/bin/python tools/check_awards.py
+            echo "=== Running rank-export ==="
+            (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
+            if [ "$COLD" = "true" ]; then
+              echo "=== Running merge lint (final wave + merge roots) ==="
+              python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge > /tmp/merge-lint.txt
+              if [ -s /tmp/merge-lint.txt ]; then
+                (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
               fi
+            fi
+            if [ ! -f /tmp/compiled-claims-done ]; then
               echo "=== Running compiled-claims ==="
-              .venv/bin/pytest -n 2 tests/test_compiled_claims.py
-            ) > /tmp/check-worker-b.log 2>&1 &
-            pid_b=$!
-          fi
+              .venv/bin/pytest -n 1 tests/test_compiled_claims.py
+            fi
+          ) > /tmp/check-worker-b.log 2>&1 &
+          pid_b=$!
 
           failed=0
           for entry in "A:$pid_a:/tmp/check-worker-a.log" "B:$pid_b:/tmp/check-worker-b.log"; do
@@ -930,10 +1451,8 @@ jobs:
           done
           if [ "$failed" -ne 0 ]; then exit 1; fi
 
-          if [ "$BUILD" = "true" ]; then
-            git diff --exit-code -- '*.lean'
-            test -z "$(git ls-files --others --exclude-standard -- '*.lean')"
-          fi
+          git diff --exit-code -- '*.lean'
+          test -z "$(git ls-files --others --exclude-standard -- '*.lean')"
 
       # Only main publishes the unified build cache.
       - name: Drop build-setup files before saving

@@ -365,11 +365,31 @@ impl DpllEnv {
         self.space_by_expr.insert(expr.clone(), sid);
         self.cards.register_space(sid);
 
-        // 1. If named space: assert its verified direct/inherited Lean facts and conditions FIRST,
-        //    so SAT unit-propagation immediately knows direct facts before chaining implications!
+        // 1. If named space (or an operator application definitionally equal to a named space,
+        //    such as `product(sorgenfrey-line, sorgenfrey-line)` = `sorgenfrey-plane`): assert its
+        //    verified direct/inherited Lean facts and conditions FIRST, so SAT unit-propagation
+        //    immediately knows direct facts before chaining implications!
+        let defeq_named_id: Option<String> = if named_id.is_none() {
+            if let SpaceExpr::Op { op, args } = expr {
+                let arg_names: Option<Vec<String>> = args
+                    .iter()
+                    .map(|a| match a {
+                        SpaceExpr::Named { id } => Some(id.clone()),
+                        _ => None,
+                    })
+                    .collect();
+                arg_names
+                    .and_then(|an| kb.op_to_defeq_space.get(&(op.clone(), an)).copied())
+                    .map(|si| kb.kb.spaces[si].id.clone())
+            } else {
+                None
+            }
+        } else {
+            None
+        };
         let mut deferred_construction: Option<(String, Vec<String>)> = None;
-        if let Some(ref sp_id) = named_id {
-            if let Some(&sp_i) = kb.space_idx.get(sp_id) {
+        if let Some(ref sp_id) = named_id.as_ref().or(defeq_named_id.as_ref()) {
+            if let Some(&sp_i) = kb.space_idx.get(*sp_id) {
                 let sp = kb.kb.spaces[sp_i].clone();
                 let reqs_met = sp.requires.iter().all(|r| self.axioms.contains(r));
                 if reqs_met {
@@ -388,9 +408,11 @@ impl DpllEnv {
                             );
                         }
                     }
-                    if let Some(ref constr) = sp.construction {
-                        deferred_construction =
-                            Some((constr.operator.clone(), constr.args.clone()));
+                    if named_id.is_some() {
+                        if let Some(ref constr) = sp.construction {
+                            deferred_construction =
+                                Some((constr.operator.clone(), constr.args.clone()));
+                        }
                     }
                     for ic in &sp.independent_cases {
                         if ic.axioms.iter().all(|a| self.axioms.contains(a)) {

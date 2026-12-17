@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0262
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondObstructions.op0262
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  Under Jensen’s diamond use the scattered refinement constructed in
+  Theorems.DiamondScatteredProperties. Its countable closed sets are compact. Any infinite
+  set without accumulation points would thus have a countably infinite closed compact
+  subset without accumulation points. The continuous projection hits each coordinate at
+  its own ordinal level.

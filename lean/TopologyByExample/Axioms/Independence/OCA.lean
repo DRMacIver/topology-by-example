@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.NSVTower
+public import TopologyByExample.Axioms.ProperForcingAxiom
 
 /-!
 # Todorčević's Open Coloring Axiom at `ℵ₁` (`OCA(ℵ₁)`): faithfulness and independence
@@ -43,19 +44,6 @@ David R. MacIver, who reviews it and is responsible for it.
 open scoped Cardinal Ordinal
 
 namespace TopologyByExample.SetTheory
-
-/-- **Todorčević's Open Coloring Axiom at `ℵ₁` (`OCA(ℵ₁)`)**: for every subset `X ⊆ (ℕ → ℕ)` of
-Baire space of cardinality `#X ≤ ℵ₁` and every symmetric open subset `K₀ ⊆ (ℕ → ℕ) × (ℕ → ℕ)`,
-either `X` has an uncountable `K₀`-homogeneous subset, or `X` is covered by countably many
-`K₁`-homogeneous subsets. -/
-def OCAAleph1 : Prop :=
-  ∀ (X : Set (ℕ → ℕ)), #X ≤ Cardinal.aleph 1 →
-    ∀ (K₀ : Set ((ℕ → ℕ) × (ℕ → ℕ))),
-      IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
-      (∃ H : Set (ℕ → ℕ), H ⊆ X ∧ ¬ H.Countable ∧
-        ∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∈ K₀) ∨
-      (∃ C : ℕ → Set (ℕ → ℕ), X ⊆ ⋃ n, C n ∧
-        ∀ n, ∀ x ∈ C n, ∀ y ∈ C n, x ≠ y → (x, y) ∉ K₀)
 
 /-- Full `OCA` on arbitrary separable metric spaces implies `OCAAleph1` on subspaces of Baire space
 `ℕ → ℕ`. -/

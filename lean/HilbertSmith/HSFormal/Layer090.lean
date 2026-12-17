@@ -136,7 +136,7 @@ lemma star_fstX_eq {i k k' : ℤ} (h : (ComplexShape.down ℤ).Rel i k)
     J.star (fstX f i k' h') = (A.XIsoOfEq (by simp only [ComplexShape.down_Rel] at h h'; omega :
       k' = k)).hom ≫ J.star (fstX f i k h) := by
   obtain rfl : k' = k := by simp only [ComplexShape.down_Rel] at h h'; omega
-  simp
+  simp only [XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 end ConeStarD
 
@@ -191,7 +191,7 @@ lemma cone_ext_to_star {B D : ChainComplex V ℤ} (j : B ⟶ D) {A : V} (i k : �
   have e : 𝟙 ((cone j).X i) = J.star (inlX j k i h) ≫ J.star (fstX j i k h) +
       J.star (inrX j i) ≫ J.star (sndX j i) := by
     rw [← J.star_comp, ← J.star_comp, ← J.star_add, ← cone.id_X j i k h]
-    simp
+    simp only [homotopyCofiber_X, StrictInvolution.star_id]
   rw [← comp_id f, ← comp_id g, e]
   simp only [comp_add, ← assoc, h₁, h₂]
 
@@ -244,10 +244,11 @@ variable {B D : ChainComplex V ℤ} (j : B ⟶ D) {pB : B ⟶ B} {pD : D ⟶ D} 
 
 lemma desuspMap_inr_comm :
     desuspMap pD ≫ desuspMap (inr j) = desuspMap (inr j) ≫ desuspMap (coneMap pB pD h) := by
-  rw [← desuspMap_comp, ← desuspMap_comp]; congr 1; ext n; simp
+  rw [← desuspMap_comp, ← desuspMap_comp]; congr 1; ext n; simp only [homotopyCofiber_X, comp_f,
+      inr_f, inrX_coneMap_f]
 
 lemma coneFst_comm : desuspMap (coneMap pB pD h) ≫ coneFst j = coneFst j ≫ pB := by
-  ext n; simp
+  ext n; simp only [desusp_X, homotopyCofiber_X, comp_f, desuspMap_f, coneFst_f, coneMap_f_fstX]
 end DesuspCone
 
 
@@ -280,12 +281,12 @@ def coneSnd : cone T.i₁ ⟶ T.E :=
 
 @[reassoc (attr := simp)]
 lemma inrX_coneSnd_f (r : ℤ) : inrX T.i₁ r ≫ T.coneSnd.f r = 𝟙 _ := by
-  simp [coneSnd]
+  simp only [PairData.zero_D, coneSnd, inrX_desc_f, id_f]
 
 @[reassoc (attr := simp)]
 lemma inlX_coneSnd_f (r k : ℤ) (h : (ComplexShape.down ℤ).Rel k r) :
     inlX T.i₁ r k h ≫ T.coneSnd.f k = 0 := by
-  simp [coneSnd, Homotopy.ofEq]
+  simp only [PairData.zero_D, coneSnd, Homotopy.ofEq, inlX_desc_f, Pi.zero_apply]
 
 /-- The top duality of the triad with empty second face, `Ψ₀ : Cone(i)^{N+2-*} ⟶ E`,
 `Ψ₀(α, β) = δφ β + (-1)^{r+1} i δφ_W α`. -/
@@ -444,7 +445,7 @@ lemma R_comm (i : ℤ) : (dualHom J N T.jZ ≫ P.φ ≫ T.jZ).f i =
             XIsoOfEq_hom_comp_XIsoOfEq_hom, XIsoOfEq_comp_f_comp_XIsoOfEq]
           rw [show τ N i * (i.negOnePow * ((i + 1) * (N + 1 - (i + 1))).negOnePow) = 1 by
             simp only [τ]; triad_sign_tac]
-          simp
+          simp only [one_smul, add_neg_cancel]
     · apply ext_to_X T.Φ (i + 1) i (down_rel_succ _)
       · simp [R, J.star_comp, bcrel_star_sndX_star_d_assoc _ _ _ hs,
           star_fstX_star_inlX_of_eq_assoc,
@@ -452,7 +453,7 @@ lemma R_comm (i : ℤ) : (dualHom J N T.jZ ≫ P.φ ≫ T.jZ).f i =
         simp only [star_d_XIsoOfEq, smul_smul]
         rw [show (i + 1).negOnePow * i.negOnePow = -1 by triad_sign_tac,
           show (i + 1 + 1).negOnePow * (i + 1).negOnePow = -1 by triad_sign_tac]
-        simp
+        simp only [Units.neg_smul, one_smul, neg_neg, add_neg_cancel]
       · apply ext_to_X T.i₀ (i + 1) i (down_rel_succ _)
         · simp [R, J.star_comp, bcrel_star_sndX_star_d_assoc _ _ _ hs,
             star_fstX_star_inlX_of_eq_assoc,
@@ -462,7 +463,7 @@ lemma R_comm (i : ℤ) : (dualHom J N T.jZ ≫ P.φ ≫ T.jZ).f i =
           simp only [← star_f_XIsoOfEq_assoc, XIsoOfEq_hom_comp_XIsoOfEq_hom_assoc]
           rw [show (i + 1 + 1).negOnePow = i.negOnePow by
             rw [Int.negOnePow_succ, Int.negOnePow_succ, neg_neg]]
-          simp
+          simp only [neg_add_cancel]
         · simp [R, J.star_comp, bcrel_star_sndX_star_d_assoc _ _ _ hs,
             star_fstX_star_inlX_of_eq_assoc,
             d_sndX_assoc T.Φ (i + 1 + 1) (i + 1) (down_rel_succ _),
@@ -474,7 +475,7 @@ lemma R_comm (i : ℤ) : (dualHom J N T.jZ ≫ P.φ ≫ T.jZ).f i =
             XIsoOfEq_hom_comp_XIsoOfEq_hom, XIsoOfEq_rfl, Iso.refl_hom, comp_id]
           rw [show τ N i * (i.negOnePow * ((i + 1) * (N + 1 + 1 - (i + 1))).negOnePow) =
             -(i + 1 + 1).negOnePow by simp only [τ]; triad_sign_tac]
-          simp
+          simp only [Units.neg_smul, neg_neg, add_neg_cancel]
 
 /-- `R` is self-transposed: `R^* = (-1)^{k(N+1-k)} R`. -/
 lemma star_R (s k : ℤ) (h : s + k = N + 1) :
@@ -518,11 +519,11 @@ lemma R_comm_pZ (s k : ℤ) (h : s + k = N + 1) :
 @[reassoc]
 lemma R_cast (s s' k : ℤ) (hs : s = s') (h : s + k = N + 1) (h' : s' + k = N + 1) :
     (T.ZD.XIsoOfEq hs).hom ≫ T.R s' k h' = T.R s k h := by
-  subst hs; simp
+  subst hs; simp only [desusp_X, homotopyCofiber_X, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 lemma R_pZ_eqToHom (s k k' : ℤ) (hk : k = k') (h : s + k = N + 1) (h' : s + k' = N + 1) :
     T.R s k h ≫ T.pZ.f k ≫ eqToHom (congrArg T.ZD.X hk) = T.R s k' h' ≫ T.pZ.f k' := by
-  subst hk; simp
+  subst hk; simp only [desusp_X, homotopyCofiber_X, desuspMap_f, eqToHom_refl, comp_id]
 
 @[reassoc (attr := simp)]
 lemma jZ_pZ : T.jZ ≫ T.pZ = T.jZ := by
@@ -536,9 +537,9 @@ lemma jZ_f_pZ_f (r : ℤ) : T.jZ.f r ≫ T.pZ.f r = T.jZ.f r := by
 @[reassoc (attr := simp)]
 lemma p_jZ : P.p ≫ T.jZ = T.jZ := by
   ext r
-  simp
+  simp only [desusp_X, homotopyCofiber_X, comp_f, jZ_f, PairData.p_f_comp_j_f_assoc]
 
-lemma jZ_kar : P.p ≫ T.jZ ≫ T.pZ = T.jZ := by simp
+lemma jZ_kar : P.p ≫ T.jZ ≫ T.pZ = T.jZ := by simp only [jZ_pZ, p_jZ]
 
 /-- **The relative structure of the new face** `δφ_Z : j_Z φ j_Z^* ≃ 0`, with top components
 `R ≫ p_Z`. -/
@@ -989,9 +990,9 @@ lemma KarSplit.isKarEquiv_i (S : KarSplit eK eM eQ i q) (heK : eK ≫ eK = eK)
     { t := fun n ↦ eK.f n
       s := fun _ ↦ 0
       t_kar := fun n ↦ by rw [← comp_f, ← comp_f, heK, heK]
-      s_kar := fun n ↦ by simp
-      it := fun n ↦ by simp
-      sq := fun n ↦ by simp
+      s_kar := fun n ↦ by simp only [zero_f, zero_comp, comp_zero]
+      it := fun n ↦ by simp only [id_f, id_comp]
+      sq := fun n ↦ by simp only [zero_f, comp_zero]
       total := fun n ↦ by simp }
   have h := isKarEquiv_middle_of_comm heK heK (show (0 : K ⟶ K) ≫ 0 = 0 by simp) heK heM heQ
     (by simp) (by simp) hi hq S₀ S (l := eK) (m := eK ≫ i) (r := 0) (by simp [heK])
@@ -1009,10 +1010,10 @@ lemma KarSplit.isKarEquiv_q (S : KarSplit eK eM eQ i q) (heK : eK ≫ eK = eK)
   let S₀ : KarSplit (0 : Q ⟶ Q) eQ eQ (0 : Q ⟶ Q) (𝟙 Q) :=
     { t := fun _ ↦ 0
       s := fun n ↦ eQ.f n
-      t_kar := fun n ↦ by simp
+      t_kar := fun n ↦ by simp only [zero_f, comp_zero]
       s_kar := fun n ↦ by rw [← comp_f, ← comp_f, heQ, heQ]
-      it := fun n ↦ by simp
-      sq := fun n ↦ by simp
+      it := fun n ↦ by simp only [zero_f, comp_zero]
+      sq := fun n ↦ by simp only [id_f, comp_id]
       total := fun n ↦ by simp }
   have h := isKarEquiv_middle_of_comm heK heM heQ (show (0 : Q ⟶ Q) ≫ 0 = 0 by simp) heQ heQ
     hi hq (by simp) (by simp) S S₀ (l := 0) (m := q) (r := eQ) (by simp)
@@ -1143,10 +1144,12 @@ lemma trace_cycle (s k : ℤ) (h : s + k = N + 1) :
       J.star (T.κp.f (s + 1)) ≫ J.star (sndX T.Φ (s + 1)) := by
     rw [← J.star_comp, ← J.star_comp, desuspMap_f, coneMap_f_sndX]
   have e₃ : J.star (fstX T.ΦW (s + 1) s (down_rel_succ s)) ≫ J.star (T.i₀'.f s) = 0 := by
-    rw [← J.star_comp, i₀'_f]; simp
+    rw [← J.star_comp, i₀'_f]; simp only [dualComplex_X, assoc, inrX_fstX, comp_zero,
+        StrictInvolution.star_zero]
   have e₄ : J.star (sndX T.ΦW (s + 1)) ≫ J.star (T.i₀'.f s) =
       J.star (inlX (0 : W.D ⟶ Z0) s (s + 1) (down_rel_succ s)) ≫ J.star (W.pD.f s) := by
-    rw [← J.star_comp, ← J.star_comp, i₀'_f]; simp
+    rw [← J.star_comp, ← J.star_comp, i₀'_f]; simp only [homotopyCofiber_X, assoc, inrX_sndX,
+        comp_id]
   apply cone.ext_star (J := J) T.ΦW (s + 1) s (down_rel_succ s)
   · rw [reassoc_of% e₁, reassoc_of% e₃, star_fstX_R_assoc]
     simp [desuspMap_f]
@@ -1189,7 +1192,7 @@ def trace : TriadOn W (T.relBdData hE) where
 @[simp] lemma trace_i₁ : (T.trace hE).i₁ = T.i₁' := rfl
 
 lemma trace_top (r : ℤ) : (T.trace hE).top r = 0 := by
-  simp [top, hTop, trace, Homotopy.ofEq]
+  simp only [trace, Homotopy.ofEq, desusp_X, homotopyCofiber_X, top, hTop, Pi.zero_apply, comp_zero]
 
 /-! #### The source `Cone(i₀')^{N+2-*}` -/
 
@@ -1386,7 +1389,7 @@ lemma qT_eQT : T.qT ≫ T.eQT = T.qT := by
   rw [coneMap_comp]; exact coneMap_eq_of_eq _ _ (by simp) (by simp [T.pM_idem])
 
 lemma pE_iT : T.pE ≫ T.iT = T.iT := by
-  ext n; simp [iT_f, ιT]
+  ext n; simp only [homotopyCofiber_X, comp_f, iT_f, ιT, pE_idem, idem_f_assoc]
 
 lemma iT_eMT : T.iT ≫ T.eMT = T.iT := by
   ext n
@@ -1492,12 +1495,12 @@ lemma isKarEquiv_iT : IsKarEquiv T.pE T.eMT T.iT :=
 @[reassoc (attr := simp)]
 lemma inlX_βS (k' k : ℤ) (h : (ComplexShape.down ℤ).Rel k k') :
     inlX T.i₀' k' k h ≫ T.βS.f k = 0 := by
-  simp [inlX_desc_f _ _ _ _ _ h, Homotopy.ofEq]
+  simp only [dualComplex_X, inlX_desc_f _ _ _ _ _ h, Homotopy.ofEq, Pi.zero_apply]
 
 @[reassoc (attr := simp)]
 lemma inrX_βS (k : ℤ) : inrX T.i₀' k ≫ T.βS.f k =
     fstX T.ΦW (k + 1) k (down_rel_succ k) ≫ (dualHom J (N + 1 + 1) T.pE).f k := by
-  simp [coneFst]
+  simp only [desusp_X, homotopyCofiber_X, dualComplex_X, inrX_desc_f, coneFst, comp_f, dualHom_f]
 
 @[reassoc (attr := simp)]
 lemma star_βS_star_inlX (k' k : ℤ) (h : (ComplexShape.down ℤ).Rel k k') :
@@ -1587,7 +1590,7 @@ lemma botFam'_zero : botFam' s 0 1 (by simp) = -s := by simp [botFam']
 
 omit [HasBinaryBiproducts V] in
 lemma botFam'_ne {i j : ℤ} (h : (ComplexShape.down ℤ).Rel j i) (hi : i ≠ 0) :
-    botFam' s i j h = 0 := by simp [botFam', hi]
+    botFam' s i j h = 0 := by simp only [botFam', hi, ↓reduceDIte]
 
 /-- `x = p - (d s + s d)`-type modification, homotopic to `p`. -/
 @[implicit_reducible]
@@ -1608,7 +1611,7 @@ lemma botX'_f_neg (hneg : ∀ k, k < 0 → p.f k = 0) {k : ℤ} (hk : k < 0) : (
   rw [botX', add_f_apply, Homotopy.nullHomotopicMap'_f (show (ComplexShape.down ℤ).Rel (k + 1) k by
     simp) (show (ComplexShape.down ℤ).Rel k (k - 1) by simp), botFam'_ne s _ (by omega),
     botFam'_ne s _ (by omega), hneg k hk]
-  simp
+  simp only [comp_zero, zero_comp, add_zero]
 
 omit [HasBinaryBiproducts V] in
 lemma botHomotopy'_kar (hs : p.f 0 ≫ s ≫ p.f 1 = s) (i j : ℤ) :
@@ -1621,8 +1624,8 @@ lemma botHomotopy'_kar (hs : p.f 0 ≫ s ≫ p.f 1 = s) (i j : ℤ) :
     · subst hi
       obtain rfl : j = 1 := by omega
       rw [botFam'_zero, neg_comp, comp_neg, hs]
-    · rw [botFam'_ne s h hi]; simp
-  · simp
+    · rw [botFam'_ne s h hi]; simp only [zero_comp, comp_zero]
+  · simp only [zero_comp, comp_zero]
 
 omit [HasBinaryBiproducts V] in
 /-- **Cutting the bottom**: if `(K, p)` vanishes below `0` and the bottom differential is split
@@ -1713,7 +1716,7 @@ def transportD (hpD' : pD' ≫ pD' = pD') : RelRawPair P where
   pD := pD'
   pD_idem := hpD'
   j := X.j ≫ e.f
-  j_kar := by simp [reassoc_of% X.p_comp_j]
+  j_kar := by simp only [assoc, KarHtpyEquiv.fp, reassoc_of% X.p_comp_j]
   δφ := X.transportDδφ e
   δφ_kar r r' := by
     have h₁ : (dualHom J N pD').f r ≫ (dualHom J N e.f).f r = (dualHom J N e.f).f r := by
@@ -1726,7 +1729,7 @@ def transportD (hpD' : pD' ≫ pD' = pD') : RelRawPair P where
         fun r r' ↦ (dualHom J N e.f).f r ≫ X.δφ.hom r r' ≫ e.f.f r' := rfl
     rw [e₁, transposeHomFamily_conj', transposeHomFamily_eq X.symm]
   poincare := by
-    have hc : P.p ≫ X.j ≫ e.f = X.j ≫ e.f := by simp [reassoc_of% X.p_comp_j]
+    have hc : P.p ≫ X.j ≫ e.f = X.j ≫ e.f := by simp only [reassoc_of% X.p_comp_j]
     rw [relDuality_transportDδφ X e hc]
     have hC := isKarEquiv_coneMap P.p_idem X.pD_idem P.p_idem hpD' X.j_kar
       (j' := X.j ≫ e.f) (by simp [reassoc_of% X.p_comp_j]) (by simp) e.f_kar hc
@@ -1824,7 +1827,7 @@ lemma botS_d (hab : T.pE.f 0 ≫ (a ≫ T.top 0 + b ≫ T.i₀.f 0 + c ≫ T.E.d
       a ≫ T.top 0 + b ≫ T.i₀.f 0 + c ≫ T.E.d 1 0 := by
     simp [d_sndX_assoc T.Φ 1 0 (by simp), d_sndX T.i₀ 1 0 (by simp), add_assoc]
   have hp0 : T.pZc.f 0 ≫ sndX T.Φ 0 ≫ sndX T.i₀ 0 = sndX T.Φ 0 ≫ sndX T.i₀ 0 ≫ T.pE.f 0 := by
-    rw [pZc_f_zero]; simp
+    rw [pZc_f_zero]; simp only [homotopyCofiber_X, assoc, inrX_sndX_assoc, inrX_sndX, comp_id]
   calc T.botS a b c ≫ (cone T.Φ).d 1 0 = (T.pZc.f 0 ≫ sndX T.Φ 0 ≫ sndX T.i₀ 0) ≫
         ((a ≫ inlX T.Φ 0 1 (by simp) + b ≫ inlX T.i₀ 0 1 (by simp) ≫ inrX T.Φ 1 +
           c ≫ inrX T.i₀ 1 ≫ inrX T.Φ 1) ≫ (cone T.Φ).d 1 0 ≫ sndX T.Φ 0 ≫ sndX T.i₀ 0) ≫
@@ -1903,10 +1906,11 @@ lemma isKarEquiv_mapH_Φ (hT : T.IsPoincareTopMod F) :
   have e₁ : (F.projF.mapDualIso (N + 1 + 1) T.E).symm.inv ≫ dualHom F.quot.inv (N + 1 + 1)
       (F.projF.mapH T.pE) ≫ (F.projF.mapDualIso (N + 1 + 1) T.E).symm.hom =
       F.projF.mapH (dualHom A.inv (N + 1 + 1) T.pE) := by
-    rw [F.projF.dualHom_mapH]; simp
+    rw [F.projF.dualHom_mapH]; simp only [Iso.symm_inv, Iso.symm_hom, assoc, Iso.hom_inv_id,
+        comp_id, Iso.hom_inv_id_assoc]
   have e₂ : (F.projF.mapDualIso (N + 1 + 1) T.E).symm.inv ≫
       F.projF.mapDual (transposeHom A.inv (N + 1 + 1) T.Ψ₀) = F.projF.mapH T.Φ := by
-    rw [F.projF.mapDual_eq]; simp [Φ]
+    rw [F.projF.mapDual_eq]; simp only [Iso.symm_inv, Iso.hom_inv_id_assoc, Φ]
   rwa [e₁, e₂] at h₂
 
 /-- **The new face is contractible modulo `U`** if the top is Poincaré modulo `U`. -/
@@ -2099,7 +2103,7 @@ theorem isPoincareTopMod_iff (hW : W.IsPoincare) (hP : ∀ r, F.U (P.C.X r)) :
       dualHom F.quot.inv (N + 1 + 1) (F.proj.mapH T.coneIdem₀) := by
     rw [← dualHom_comp, ← dualHom_comp, hc]
     congr 1
-    simp
+    simp only [quotData_D, quotData_j, IsIso.inv_hom_id_assoc, assoc, IsIso.inv_hom_id, comp_id]
   unfold IsPoincareTopMod PairData.IsPoincare
   change IsKarEquiv (dualHom F.quot.inv (N + 1 + 1) (F.proj.mapH T.coneIdem₀)) (F.proj.mapH T.pE)
     (F.proj.mapDual T.Ψ₀) ↔ _
@@ -2130,14 +2134,14 @@ def epsF (r : ℤ) : T.E.X r ⟶ T.E.X r :=
 
 @[simp] lemma epsF_zero : T.epsF ε 0 = ε := by simp [epsF]
 
-lemma epsF_ne {r : ℤ} (h : r ≠ 0) : T.epsF ε r = 0 := by simp [epsF, h]
+lemma epsF_ne {r : ℤ} (h : r ≠ 0) : T.epsF ε r = 0 := by simp only [epsF, h, ↓reduceDIte]
 
 /-- The compressed idempotent `q = p_E - ε` (`ε` only in degree `0`). -/
 def qF (r : ℤ) : T.E.X r ⟶ T.E.X r := T.pE.f r - T.epsF ε r
 
-lemma qF_ne {r : ℤ} (h : r ≠ 0) : T.qF ε r = T.pE.f r := by simp [qF, T.epsF_ne ε h]
+lemma qF_ne {r : ℤ} (h : r ≠ 0) : T.qF ε r = T.pE.f r := by simp only [qF, T.epsF_ne ε h, sub_zero]
 
-lemma qF_zero : T.qF ε 0 = T.pE.f 0 - ε := by simp [qF]
+lemma qF_zero : T.qF ε 0 = T.pE.f 0 - ε := by simp only [qF, epsF_zero]
 
 @[reassoc]
 lemma pE_f_idem (r : ℤ) : T.pE.f r ≫ T.pE.f r = T.pE.f r := by rw [← comp_f, T.pE_idem]
@@ -2167,7 +2171,7 @@ include hp0 hε in
 @[reassoc]
 lemma qF_idem (r : ℤ) : T.qF ε r ≫ T.qF ε r = T.qF ε r := by
   by_cases h : r = 0
-  · subst h; simp [qF_zero, hp0, hε]
+  · subst h; simp only [qF_zero, hp0, comp_sub, comp_id, sub_comp, id_comp, hε, sub_self, sub_zero]
   · rw [T.qF_ne ε h, T.pE_f_idem]
 
 lemma map_qF (hU : FactorsThrough F.U ε) (r : ℤ) :
@@ -2185,12 +2189,12 @@ of `d`. -/
 def flatE : ChainComplex A ℤ where
   X := T.E.X
   d i j := T.pE.f i ≫ T.E.d i j ≫ T.qF ε j
-  shape i j h := by simp [T.E.shape i j h]
+  shape i j h := by simp only [T.E.shape i j h, zero_comp, comp_zero]
   d_comp_d' i j k _ hjk := by
     by_cases h : j = 0
     · subst h
       obtain rfl : k = -1 := by simp at hjk; omega
-      simp [qF_neg_one]
+      simp only [Int.reduceNeg, Hom.comm_assoc, qF_neg_one, comp_zero]
     · simp only [assoc, T.qF_ne ε h, T.pE_f_idem_assoc, T.pE.comm_assoc j k,
         HomologicalComplex.d_comp_d_assoc, zero_comp, comp_zero]
 
@@ -2202,7 +2206,7 @@ def flatTo : T.E ⟶ T.flatE ε where
     by_cases h : i = 0
     · subst h
       obtain rfl : j = -1 := by simp at hij; omega
-      simp [qF_neg_one]
+      simp only [Int.reduceNeg, flatE_X, flatE_d, qF_neg_one, comp_zero]
     · simp only [flatE_d]
       rw [T.qF_ne ε h, ← assoc, T.pE_f_idem, T.pE.comm_assoc, p_qF hp0]
 
@@ -2214,7 +2218,7 @@ def flatP : T.flatE ε ⟶ T.flatE ε where
     by_cases h : i = 0
     · subst h
       obtain rfl : j = -1 := by simp at hij; omega
-      simp [qF_neg_one]
+      simp only [flatE_X, Int.reduceNeg, flatE_d, qF_neg_one, comp_zero]
     · simp only [flatE_d]
       rw [T.qF_ne ε h, ← assoc, T.pE_f_idem, assoc, assoc, qF_idem hp0 hε]
 
@@ -2255,7 +2259,7 @@ def flat (hN : 0 ≤ N + 1) : TriadOn W (PairData.zero P) where
   i₀ := T.i₀ ≫ T.flatTo ε hp0
   i₀_kar := by rw [assoc, T.flatTo_flatP ε hp0 hε, ← assoc, T.pD_comp_i₀]
   i₁ := 0
-  i₁_kar := by simp
+  i₁_kar := by simp only [PairData.zero_D, PairData.zero_pD, zero_comp, comp_zero]
   comm := T.flat_comm ε hp0
   δφ := T.flatδφ ε hp0
   δφ_kar r r' := by
@@ -2278,7 +2282,7 @@ omit hp0 in
 @[reassoc]
 lemma XIsoOfEq_star_qF {a a' : ℤ} (h : a = a') :
     (T.E.XIsoOfEq h).hom ≫ A.inv.star (T.qF ε a') = A.inv.star (T.qF ε a) ≫ (T.E.XIsoOfEq h).hom := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, id_comp, comp_id]
 
 lemma flat_top (hN : 0 ≤ N + 1) (r : ℤ) : (T.flat ε hp0 hε hN).top r =
     A.inv.star (T.qF ε (N + 1 + 1 - r)) ≫ T.top r ≫ T.qF ε r := by
@@ -2600,7 +2604,7 @@ theorem exists_of_quotPair (hW : W.IsPoincare) (hP : ∀ r, F.U (P.C.X r))
     · rw [dualHom_f, degTrunc_f_of_mem hd'' h.1, degTrunc_f_of_mem hd'' h.2]
       erw [A.inv.star_id]
       rw [id_comp, comp_id]
-    · rw [hHr r r' (by tauto)]; simp
+    · rw [hHr r r' (by tauto)]; simp only [dualComplex_X, dualHom_f, zero_comp, comp_zero]
   let T : TriadOn W (PairData.zero P) := ofRel (X₀ := W) j'' τ (degTrunc_idem hd'')
     (fun r hr ↦ supportedIn_degTrunc hd'' r (by omega)) hi_kar hgj H hHs hHc H_kar hHsymm
   refine ⟨T, ?_, supportedIn_degTrunc hd'', fun r h₁ h₂ ↦ degTrunc_f_of_mem hd'' ⟨h₁, h₂⟩⟩
@@ -2616,9 +2620,10 @@ theorem exists_of_quotPair (hW : W.IsPoincare) (hP : ∀ r, F.U (P.C.X r))
       Functor.mapHomologicalComplex_map_f, hτ]
     split_ifs with h
     · rw [hpY r h.1 h.2]; erw [comp_id, id_comp]; exact KaroubiFiltration.iso_hom_inv_f e r
-    · rw [hp0 r h]; simp
+    · rw [hp0 r h]; simp only [Functor.mapHomologicalComplex_obj_X, karTrunc_X, comp_zero,
+        zero_comp]
   have hgf : (karTruncTo pD pD_idem ≫ e.inv) ≫ e.hom ≫ karTruncFrom pD pD_idem = pD := by
-    ext r; simp
+    ext r; simp only [assoc, Iso.inv_hom_id_assoc, karTruncTo_comp_from]
   have hfk : F.proj.mapH τ ≫ (e.hom ≫ karTruncFrom pD pD_idem) ≫ pD =
       e.hom ≫ karTruncFrom pD pD_idem := by
     ext r
@@ -2626,7 +2631,7 @@ theorem exists_of_quotPair (hW : W.IsPoincare) (hP : ∀ r, F.U (P.C.X r))
       assoc, f_idem pD pD_idem]
     split_ifs with h
     · erw [id_comp]
-    · rw [hp0 r h]; simp
+    · rw [hp0 r h]; simp only [Functor.mapHomologicalComplex_obj_X, karTrunc_X, comp_zero]
   have hj : F.proj.mapH j'' ≫ e.hom ≫ karTruncFrom pD pD_idem = j := by
     rw [← assoc, hje, assoc, karTruncTo_comp_from, hjp]
   exact isKarEquiv_relDuality_of_strict (quotBd F hW hP).p_idem pD_idem

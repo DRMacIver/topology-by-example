@@ -773,14 +773,15 @@ impl<'a> ProverState<'a> {
                 let mut cands: Vec<SpaceExpr> = Vec::new();
                 let mut seen: HashSet<String> = HashSet::new();
                 // Prioritize classic non-productive counterexample seeds (`sorgenfrey-line`,
-                // `real-line`, `discrete-two`, ...) when they satisfy the member hypothesis,
-                // before falling back to generic `generate_space_candidates` results.
+                // `real-line`, `unit-interval`, `first-uncountable-ordinal`, `finite-discrete`, ...)
+                // when they satisfy the member hypothesis, before falling back to generic candidates.
                 let priority_seeds = [
                     "sorgenfrey-line",
                     "real-line",
-                    "first-uncountable-ordinal",
-                    "discrete-two",
                     "unit-interval",
+                    "first-uncountable-ordinal",
+                    "finite-discrete",
+                    "discrete-naturals",
                 ];
                 if let Some((mem_var, mem_body)) = find_member_forall_body(body, var) {
                     let (req_pos, req_neg, _, _, _) =
@@ -836,23 +837,48 @@ impl<'a> ProverState<'a> {
                         _ => true,
                     });
                 }
-                for member in cands.into_iter().take(5) {
-                    self.deadline.check()?;
-                    if self.nodes_visited >= self.budget.max_prover_nodes {
-                        break;
-                    }
-                    let prod = SpaceExpr::Op {
-                        op: "countable-power".to_string(),
-                        args: vec![member.clone()],
-                    };
-                    let inst = subst_family_const_formula(body, var, &member, &prod);
-                    if let Some(sub) = self.prove(env, &inst, bound_spaces, bound_cards)? {
-                        return Ok(Some(ProofNode::ExistsConstFamily {
-                            var: var.clone(),
-                            member,
-                            prod,
-                            body: Box::new(sub),
-                        }));
+                // Try constant families indexed by:
+                // 1) `2` (`member^2 ≃ₜ member × member`, e.g. Sorgenfrey plane refutes normal/paracompact/Lindelof)
+                // 2) `ℕ` (`countable-power(member)`, e.g. `ℝ^ℕ` refutes locally-compact)
+                // 3) `aleph_1` (`member^aleph_1`, e.g. `I^aleph_1` refutes metrizable / first-countable)
+                // 4) `c` (`member^c`)
+                let index_variants: [Option<CardExpr>; 4] = [
+                    Some(CardExpr::Nat { value: 2 }),
+                    None,
+                    Some(CardExpr::Const {
+                        id: "aleph1".to_string(),
+                    }),
+                    Some(CardExpr::Const {
+                        id: "c".to_string(),
+                    }),
+                ];
+                let family_members: Vec<SpaceExpr> = cands.into_iter().take(5).collect();
+                for idx_exp in index_variants {
+                    for member in &family_members {
+                        self.deadline.check()?;
+                        if self.nodes_visited >= self.budget.max_prover_nodes {
+                            break;
+                        }
+                        let prod = match &idx_exp {
+                            None => SpaceExpr::Op {
+                                op: "countable-power".to_string(),
+                                args: vec![member.clone()],
+                            },
+                            Some(exp) => SpaceExpr::Power {
+                                base: Box::new(member.clone()),
+                                exp: Box::new(exp.clone()),
+                            },
+                        };
+                        let inst = subst_family_const_formula(body, var, member, &prod);
+                        if let Some(sub) = self.prove(env, &inst, bound_spaces, bound_cards)? {
+                            return Ok(Some(ProofNode::ExistsConstFamily {
+                                var: var.clone(),
+                                index_exp: idx_exp,
+                                member: member.clone(),
+                                prod,
+                                body: Box::new(sub),
+                            }));
+                        }
                     }
                 }
                 Ok(None)

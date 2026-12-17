@@ -124,91 +124,15 @@ pub fn extract_var_hints(
     let mut neg = vec![0u64; kb.prop_words];
     collect_var_bit_requirements(var, body, kb, &mut pos, &mut neg);
 
-    // Fast bitset fixed-point propagation (forward + contrapositive) over active KB implications.
-    let set_bit = |pos: &mut [u64], neg: &mut [u64], pi: usize, val: bool| -> bool {
-        let w = pi / 64;
-        let bit = 1u64 << (pi % 64);
-        let dst = if val { &mut pos[w] } else { &mut neg[w] };
-        if (*dst & bit) == 0 {
-            *dst |= bit;
-            true
-        } else {
-            false
-        }
-    };
-    let has_bit = |pos: &[u64], neg: &[u64], pi: usize, val: bool| -> bool {
-        let w = pi / 64;
-        let bit = 1u64 << (pi % 64);
-        if val {
-            (pos[w] & bit) != 0
-        } else {
-            (neg[w] & bit) != 0
-        }
-    };
-
-    if pos.iter().any(|&w| w != 0) || neg.iter().any(|&w| w != 0) {
-        let mut changed = true;
-        let mut iters = 0usize;
-        while changed && iters < 16 {
-            changed = false;
-            iters += 1;
-            for cimp in &kb.compiled_implications {
-                if cimp.has_conditions {
-                    continue;
-                }
-                if !cimp.axioms.is_empty() && !cimp.axioms.iter().all(|a| env.axioms.contains(a)) {
-                    continue;
-                }
-                // Forward firing: all hypotheses hold => conclusion holds.
-                if let Some((cpi, cval)) = cimp.concl {
-                    if !has_bit(&pos, &neg, cpi, cval)
-                        && cimp.hyps.iter().all(|&(pi, v)| has_bit(&pos, &neg, pi, v))
-                    {
-                        changed |= set_bit(&mut pos, &mut neg, cpi, cval);
-                    }
-                    // Contrapositive firing: conclusion is false and all but one hyp hold.
-                    if has_bit(&pos, &neg, cpi, !cval) && !cimp.hyps.is_empty() {
-                        let mut missing: Option<(usize, bool)> = None;
-                        let mut ok = true;
-                        for &(pi, v) in &cimp.hyps {
-                            if !has_bit(&pos, &neg, pi, v) {
-                                if missing.is_none() {
-                                    missing = Some((pi, v));
-                                } else {
-                                    ok = false;
-                                    break;
-                                }
-                            }
-                        }
-                        if ok {
-                            if let Some((mpi, mv)) = missing {
-                                changed |= set_bit(&mut pos, &mut neg, mpi, !mv);
-                            }
-                        }
-                    }
-                } else if !cimp.hyps.is_empty() {
-                    // Pure exclusion clause `¬(h1 ∧ ... ∧ hk)`: if all but one hold, last is false.
-                    let mut missing: Option<(usize, bool)> = None;
-                    let mut ok = true;
-                    for &(pi, v) in &cimp.hyps {
-                        if !has_bit(&pos, &neg, pi, v) {
-                            if missing.is_none() {
-                                missing = Some((pi, v));
-                            } else {
-                                ok = false;
-                                break;
-                            }
-                        }
-                    }
-                    if ok {
-                        if let Some((mpi, mv)) = missing {
-                            changed |= set_bit(&mut pos, &mut neg, mpi, !mv);
-                        }
-                    }
-                }
-            }
-        }
-    }
+    // Fast bitset fixed-point propagation via trigger index `kb.imp_by_falsified_lit` (~2µs).
+    let mut dummy_conds = 0u64;
+    let _ = crate::research::propagate_single_space_bits(
+        kb,
+        &mut pos,
+        &mut neg,
+        &mut dummy_conds,
+        &env.axioms,
+    );
 
     (pos, neg, rel_hints, family_hint, card_funcs)
 }
@@ -221,6 +145,18 @@ pub enum RelHint {
     ImageOf(SpaceExpr),
     HomeoTo(SpaceExpr),
     NotEmbedsIn(SpaceExpr),
+    /// Negated existential source: `forall(y, P(y) -> ~surjects(quals, y, var))`
+    /// where `source_props` are positive property ids forced on `y`.
+    NotSurjectsFrom {
+        source_props: Vec<String>,
+        quals: crate::ast::MapQuals,
+    },
+    /// Negated existential target: `forall(y, P(y) -> ~embeds(quals, var, y))`
+    /// where `target_props` are positive property ids forced on `y`.
+    NotEmbedsIntoProp {
+        target_props: Vec<String>,
+        quals: crate::ast::EmbedQuals,
+    },
 }
 
 fn collect_card_funcs_for_var(var: &str, c: &CardExpr, out: &mut Vec<String>) {
@@ -271,6 +207,77 @@ fn collect_local_hints(
             ..
         } if inner_var != var => {
             collect_local_hints(var, body, rels, family, card_funcs);
+        }
+        Formula::Quant {
+            quant: Quantifier::Forall,
+            var: y_var,
+            sort: Sort::Space,
+            body,
+        } if y_var != var => {
+            // Detect refutation clauses of the form:
+            //   `forall(y, ~P1(y) | ... | ~surjects(q, y, var))`
+            //   `forall(y, ~P1(y) | ... | ~embeds(q, var, y))`
+            fn flatten_or_refs<'a>(f: &'a Formula, out: &mut Vec<&'a Formula>) {
+                match f {
+                    Formula::Or(items) => {
+                        for it in items {
+                            flatten_or_refs(it, out);
+                        }
+                    }
+                    other => out.push(other),
+                }
+            }
+            let mut disj = Vec::new();
+            flatten_or_refs(body, &mut disj);
+            let mut y_props: Vec<String> = Vec::new();
+            let mut not_surj_quals: Option<crate::ast::MapQuals> = None;
+            let mut not_emb_quals: Option<crate::ast::EmbedQuals> = None;
+            for d in &disj {
+                if let Formula::Not(inner) = d {
+                    match inner.as_ref() {
+                        Formula::Atom(Atom::Prop { prop, space })
+                            if matches!(space, SpaceExpr::Var { name } if name == y_var) =>
+                        {
+                            if !y_props.contains(prop) {
+                                y_props.push(prop.clone());
+                            }
+                        }
+                        Formula::Atom(Atom::Surjects {
+                            source,
+                            target,
+                            quals,
+                        }) if matches!(source, SpaceExpr::Var { name } if name == y_var)
+                            && matches!(target, SpaceExpr::Var { name } if name == var) =>
+                        {
+                            not_surj_quals = Some(*quals);
+                        }
+                        Formula::Atom(Atom::Embeds {
+                            source,
+                            target,
+                            quals,
+                        }) if matches!(source, SpaceExpr::Var { name } if name == var)
+                            && matches!(target, SpaceExpr::Var { name } if name == y_var) =>
+                        {
+                            not_emb_quals = Some(*quals);
+                        }
+                        _ => {}
+                    }
+                }
+            }
+            if !y_props.is_empty() {
+                if let Some(q) = not_surj_quals {
+                    rels.push(RelHint::NotSurjectsFrom {
+                        source_props: y_props.clone(),
+                        quals: q,
+                    });
+                }
+                if let Some(q) = not_emb_quals {
+                    rels.push(RelHint::NotEmbedsIntoProp {
+                        target_props: y_props,
+                        quals: q,
+                    });
+                }
+            }
         }
         Formula::Atom(atom) => match atom {
             Atom::CardCmp { left, right, .. } => {
@@ -797,6 +804,150 @@ pub fn generate_space_candidates(
                     );
                 }
             }
+            RelHint::NotSurjectsFrom {
+                source_props,
+                quals,
+            } => {
+                // Propagate `source_props` on `y`, then find any `surjects` relational transfer
+                // whose premise holds on `y`; prioritize simple spaces violating its conclusion!
+                let mut y_pos = vec![0u64; kb.prop_words];
+                let mut y_neg = vec![0u64; kb.prop_words];
+                let mut y_conds = 0u64;
+                for p in source_props {
+                    if let Some(&pi) = kb.prop_idx.get(p) {
+                        y_pos[pi / 64] |= 1u64 << (pi % 64);
+                    }
+                }
+                let _ = crate::research::propagate_single_space_bits(
+                    kb,
+                    &mut y_pos,
+                    &mut y_neg,
+                    &mut y_conds,
+                    &env.axioms,
+                );
+                let mut violated_props: Vec<usize> = Vec::new();
+                for tr in &kb.kb.relational_transfers {
+                    if tr.relation == "surjects"
+                        && tr.guards.is_empty()
+                        && quals.entails(tr.map_quals)
+                    {
+                        if let (Some(&pi), Some(&ci)) = (
+                            kb.prop_idx.get(&tr.premise_prop),
+                            kb.prop_idx.get(&tr.conclusion_prop),
+                        ) {
+                            if (y_pos[pi / 64] & (1u64 << (pi % 64))) != 0
+                                && !violated_props.contains(&ci)
+                            {
+                                violated_props.push(ci);
+                            }
+                        }
+                    }
+                }
+                if !violated_props.is_empty() {
+                    let mut scored: Vec<(usize, u32)> = Vec::new();
+                    for (si, sp) in kb.kb.spaces.iter().enumerate() {
+                        if !sp.requires.iter().all(|r| env.axioms.contains(r)) {
+                            continue;
+                        }
+                        if !bits_match(
+                            &kb.space_pos_bits[si],
+                            &kb.space_neg_bits[si],
+                            &req_pos,
+                            &req_neg,
+                            false,
+                        ) {
+                            continue;
+                        }
+                        if violated_props.iter().any(|&ci| {
+                            (kb.space_neg_bits[si][ci / 64] & (1u64 << (ci % 64))) != 0
+                        }) {
+                            scored.push((si, sp.simplicity_rank));
+                        }
+                    }
+                    scored.sort_by_key(|&(si, rank)| (rank, kb.kb.spaces[si].id.len(), &kb.kb.spaces[si].id));
+                    for (si, _) in scored.into_iter().take(8) {
+                        push_cand(
+                            &mut candidates,
+                            &mut seen,
+                            SpaceExpr::Named {
+                                id: kb.kb.spaces[si].id.clone(),
+                            },
+                        );
+                    }
+                }
+            }
+            RelHint::NotEmbedsIntoProp {
+                target_props,
+                quals,
+            } => {
+                // Propagate `target_props` on `y`, then find any `embeds` relational transfer
+                // whose premise holds on `y`; prioritize simple spaces violating its conclusion!
+                let mut y_pos = vec![0u64; kb.prop_words];
+                let mut y_neg = vec![0u64; kb.prop_words];
+                let mut y_conds = 0u64;
+                for p in target_props {
+                    if let Some(&pi) = kb.prop_idx.get(p) {
+                        y_pos[pi / 64] |= 1u64 << (pi % 64);
+                    }
+                }
+                let _ = crate::research::propagate_single_space_bits(
+                    kb,
+                    &mut y_pos,
+                    &mut y_neg,
+                    &mut y_conds,
+                    &env.axioms,
+                );
+                let mut violated_props: Vec<usize> = Vec::new();
+                for tr in &kb.kb.relational_transfers {
+                    if tr.relation == "embeds"
+                        && tr.guards.is_empty()
+                        && quals.entails(tr.embed_quals)
+                    {
+                        if let (Some(&pi), Some(&ci)) = (
+                            kb.prop_idx.get(&tr.premise_prop),
+                            kb.prop_idx.get(&tr.conclusion_prop),
+                        ) {
+                            if (y_pos[pi / 64] & (1u64 << (pi % 64))) != 0
+                                && !violated_props.contains(&ci)
+                            {
+                                violated_props.push(ci);
+                            }
+                        }
+                    }
+                }
+                if !violated_props.is_empty() {
+                    let mut scored: Vec<(usize, u32)> = Vec::new();
+                    for (si, sp) in kb.kb.spaces.iter().enumerate() {
+                        if !sp.requires.iter().all(|r| env.axioms.contains(r)) {
+                            continue;
+                        }
+                        if !bits_match(
+                            &kb.space_pos_bits[si],
+                            &kb.space_neg_bits[si],
+                            &req_pos,
+                            &req_neg,
+                            false,
+                        ) {
+                            continue;
+                        }
+                        if violated_props.iter().any(|&ci| {
+                            (kb.space_neg_bits[si][ci / 64] & (1u64 << (ci % 64))) != 0
+                        }) {
+                            scored.push((si, sp.simplicity_rank));
+                        }
+                    }
+                    scored.sort_by_key(|&(si, rank)| (rank, kb.kb.spaces[si].id.len(), &kb.kb.spaces[si].id));
+                    for (si, _) in scored.into_iter().take(8) {
+                        push_cand(
+                            &mut candidates,
+                            &mut seen,
+                            SpaceExpr::Named {
+                                id: kb.kb.spaces[si].id.clone(),
+                            },
+                        );
+                    }
+                }
+            }
             RelHint::Contains(sub) => {
                 if all_vars_in_scope(sub, bound_space_vars, bound_card_vars) {
                     push_cand(&mut candidates, &mut seen, sub.clone());
@@ -973,6 +1124,37 @@ pub fn generate_space_candidates(
                                     args: vec![tgt.clone()],
                                 },
                             );
+                        }
+                    }
+                    // Prioritize registered universal surjection models (`cantor-set`, `stone-cech-naturals`,
+                    // `stone-cech-two-to-c`, `baire-space`, ...) that match the required property bits!
+                    for udef in &kb.kb.universal_relations {
+                        if udef.relation != "surjects" || !udef.map_quals.entails(*quals) {
+                            continue;
+                        }
+                        if let crate::kb::UniversalSpacePattern::Named { ref id } =
+                            udef.universal_space
+                        {
+                            if let Some(&ui) = kb.space_idx.get(id) {
+                                if kb.kb.spaces[ui]
+                                    .requires
+                                    .iter()
+                                    .all(|r| env.axioms.contains(r))
+                                    && bits_match(
+                                        &kb.space_pos_bits[ui],
+                                        &kb.space_neg_bits[ui],
+                                        &req_pos,
+                                        &req_neg,
+                                        false,
+                                    )
+                                {
+                                    push_cand(
+                                        &mut candidates,
+                                        &mut seen,
+                                        SpaceExpr::Named { id: id.clone() },
+                                    );
+                                }
+                            }
                         }
                     }
                     if let SpaceExpr::Named { id } = tgt {
@@ -1219,7 +1401,9 @@ pub fn generate_space_candidates(
 
     // 5. Generic transfer-driven backward construction search across ALL registered operators
     //    when no named space satisfies the target (or we have fewer than 4 total candidates)!
-    if (exact_count == 0 || candidates.len() < 4)
+    let req_contradictory = (0..kb.prop_words).any(|w| (req_pos[w] & req_neg[w]) != 0);
+    if !req_contradictory
+        && (exact_count == 0 || candidates.len() < 4)
         && op_var_targets.is_empty()
         && budget.max_construction_depth > 0
         && family_hint.is_none()

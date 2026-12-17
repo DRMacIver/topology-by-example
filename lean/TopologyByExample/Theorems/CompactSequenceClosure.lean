@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.PFA
+public import TopologyByExample.Axioms.ProperForcingAxiom
 import all TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 public import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
@@ -117,27 +117,3 @@ theorem seqCompact_of_pfa_tower_coloring (hp : SetTheory.PFA) (ht : towerNumber 
   exact tight_of_restricted_coloring ho
 
 end TopologyByExample.CompactHausdorff
-
-namespace TopologyByExample.Forcing
-
-/-- The three hypotheses used in the sequence-closure argument hold together in Model 12. -/
-def sequenceClosureModel : ConsistentRelativeToSupercompact
-    (SetTheory.PFA ∧ towerNumber = 𝔠 ∧ SetTheory.OCAAleph1) where
-  sentence := .and pfaSentence (.and towerNumberEqContinuumSentence ocaAleph1Sentence)
-  isSentence := by
-    change max _ (max _ _) = 0
-    rw [isSentence_pfaSentence, isSentence_towerNumberEqContinuumSentence,
-      isSentence_ocaAleph1Sentence]
-    rfl
-  faithful := and_congr satisfies_pfaSentence_univ_iff
-    (and_congr satisfies_towerNumberEqContinuumSentence_univ_iff
-      satisfies_ocaAleph1Sentence_univ_iff)
-  model := by
-    intro M κ hκ
-    obtain ⟨N, _, hp, _, ho, _, _, _, _, _, _, _, _, ht, _⟩ :=
-      exists_ctm_model12_pfa_of_supercompact M hκ
-    have : TransitiveModel N.carrier := N.model
-    exact ⟨N, hp, satisfies_towerNumberEqContinuumSentence_iff.mpr ht,
-      satisfies_ocaAleph1Sentence.mpr ho⟩
-
-end TopologyByExample.Forcing
