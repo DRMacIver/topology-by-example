@@ -185,6 +185,7 @@ public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.GapTransfers
 public import TopologyByExample.Operators.HedgehogCone
+public import TopologyByExample.Operators.KolmogorovQuotient
 public import TopologyByExample.Operators.LeafBundle001
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.PointBlowUp
