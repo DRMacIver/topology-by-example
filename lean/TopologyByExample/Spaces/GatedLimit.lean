@@ -105,6 +105,11 @@ structure Good (f : Rule) (P : Set OmegaOne) : Prop where
   loc : LocallyConnectedSpace (K f P)
   /-- Every completed earlier stage has connected fibers. -/
   mono : ∀ i, ∀ h : Iic i ⊆ P, HasConnectedFibers (restrict f h)
+  /-- The projection to the initial block stage has connected fibers. -/
+  mono_empty : HasConnectedFibers (restrict f (empty_subset P))
+  /-- Preimages of locally connected subsets of the initial block remain locally connected. -/
+  loc_preimage : ∀ M : Set Block, LocallyConnectedSpace M →
+    LocallyConnectedSpace ↥((fun p : K f P ↦ p.val.1) ⁻¹' M)
   /-- Open sets can be reached with an open set of parameters. -/
   dense : ∀ U : Set (K f P), IsOpen U → U.Nonempty → (interior (param f P ⁻¹' U)).Nonempty
 
@@ -200,7 +205,7 @@ theorem limitGood (H : ∀ i ∈ P, Good f (Iic i)) : Good f P := by
     exact ⟨i,_, ((r i).continuous.isClosedMap _ isOpen_interior.isClosed_compl).isOpen_compl,
       fun ⟨y,hy,he⟩ ↦ hi x rfl y hy he.symm, fun y hy ↦ interior_subset
         (by_contra fun hn ↦ hy (mem_image_of_mem _ hn))⟩
-  refine ⟨?_, ?_, fun i hi ↦ mono ⟨i,hi (mem_Iic.mpr le_rfl)⟩, ?_⟩
+  refine ⟨?_, ?_, fun i hi ↦ mono ⟨i,hi (mem_Iic.mpr le_rfl)⟩, ?_, ?_, ?_⟩
   · have : Nonempty (K f P) := ⟨param f P 0⟩
     have : PreconnectedSpace (K f P) := by
       constructor
@@ -218,6 +223,62 @@ theorem limitGood (H : ∀ i ∈ P, Good f (Iic i)) : Good f P := by
     exact ⟨_, (preimage_mono hwv).trans hvu, hw.preimage (r i).continuous, hxw, ⟨⟨x,hxw⟩,
       isPreconnected_preimage_of_connectedFibers (r i).continuous.isClosedMap (mono i)
         hc.isPreconnected (by rw [range_eq_univ.mpr (onto f (h i))]; exact subset_univ _)⟩⟩
+  · intro x
+    apply connected_image f lo
+      (isClosed_singleton.preimage (restrict f (empty_subset P)).continuous)
+    intro j
+    have he : r j '' (restrict f (empty_subset P) ⁻¹' {x}) =
+        restrict f (empty_subset (Iic j.val)) ⁻¹' {x} := by
+      ext z
+      constructor
+      · rintro ⟨p, hp, rfl⟩
+        exact (restrict_comp f (h j) (empty_subset _) p).trans hp
+      · intro hz
+        obtain ⟨p, rfl⟩ := onto f (h j) z
+        exact ⟨p, (restrict_comp f (h j) (empty_subset _) p).symm.trans hz, rfl⟩
+    rw [he]
+    exact (H j j.property).mono_empty x
+  · intro M hM
+    let SP : Set (K f P) := (fun p : K f P ↦ p.val.1) ⁻¹' M
+    apply locallyConnectedSpace_iff_subsets_isOpen_isConnected.mpr
+    intro x U hu
+    rw [nhds_subtype, mem_comap] at hu
+    obtain ⟨U', hU', hU'sub⟩ := hu
+    obtain ⟨i, V, hv, hxV, hvu⟩ := basis x.val U' hU'
+    let Si : Set (K f (Iic i.val)) := (fun q : K f (Iic i.val) ↦ q.val.1) ⁻¹' M
+    have hloc_i : LocallyConnectedSpace Si := (H i i.property).loc_preimage M hM
+    have hri_mem : r i x.val ∈ Si := x.property
+    obtain ⟨W, hWV, hWopen, hxW, hWconn⟩ :=
+      locallyConnectedSpace_iff_subsets_isOpen_isConnected.mp hloc_i ⟨r i x.val, hri_mem⟩
+        (Subtype.val ⁻¹' V) (continuous_subtypeVal.continuousAt.preimage_mem_nhds (hv.mem_nhds hxV))
+    let W' : Set (K f (Iic i.val)) := Subtype.val '' W
+    obtain ⟨O, hOopen, hOW⟩ := Topology.IsInducing.subtypeVal.isOpen_iff.mp hWopen
+    have hW'_sub_Si : W' ⊆ Si := by rintro _ ⟨q, _, rfl⟩; exact q.property
+    have hW'_sub_V : W' ⊆ V := by rintro _ ⟨q, hq, rfl⟩; exact hWV hq
+    have hW'_conn : IsPreconnected W' :=
+      hWconn.isPreconnected.image Subtype.val continuous_subtypeVal.continuousOn
+    have hpre_sub : r i ⁻¹' W' ⊆ SP := fun p hp ↦ hW'_sub_Si hp
+    have hpre_eq : (Subtype.val ⁻¹' (r i ⁻¹' W') : Set SP) =
+        Subtype.val ⁻¹' (r i ⁻¹' O) := by
+      ext ⟨p, hp⟩
+      change r i p ∈ W' ↔ r i p ∈ O
+      have hmem : (⟨r i p, hp⟩ : Si) ∈ W ↔ r i p ∈ O := by
+        rw [← hOW]; rfl
+      constructor
+      · rintro ⟨q, hq, hqp⟩
+        have : q = ⟨r i p, hp⟩ := Subtype.ext hqp
+        exact hmem.mp (this ▸ hq)
+      · intro hO'
+        exact ⟨⟨r i p, hp⟩, hmem.mpr hO', rfl⟩
+    refine ⟨Subtype.val ⁻¹' (r i ⁻¹' W'), fun p hp ↦ hU'sub (hvu (hW'_sub_V hp)), ?_,
+      ⟨⟨r i x.val, hri_mem⟩, hxW, rfl⟩, ?_⟩
+    · rw [hpre_eq]
+      exact (hOopen.preimage (r i).continuous).preimage continuous_subtypeVal
+    · refine ⟨⟨x, ⟨⟨r i x.val, hri_mem⟩, hxW, rfl⟩⟩, ?_⟩
+      refine Topology.IsInducing.subtypeVal.isPreconnected_image.mp ?_
+      rw [Subtype.image_preimage_coe, inter_eq_right.mpr hpre_sub]
+      exact isPreconnected_preimage_of_connectedFibers (r i).continuous.isClosedMap (mono i)
+        hW'_conn (by rw [range_eq_univ.mpr (onto f (h i))]; exact subset_univ _)
   · rintro U hu ⟨x,hx⟩
     obtain ⟨i,V,hv,hx,hvu⟩ := basis x U (hu.mem_nhds hx)
     apply ((H i i.property).dense V hv ⟨_,hx⟩).mono

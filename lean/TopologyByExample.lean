@@ -249,6 +249,7 @@ public import TopologyByExample.Spaces.GatedRealise
 public import TopologyByExample.Spaces.GatedSlalom
 public import TopologyByExample.Spaces.GatedWedge
 public import TopologyByExample.Spaces.GatedStage
+public import TopologyByExample.Spaces.GatedSubspace
 public import TopologyByExample.Spaces.GatedSuccessor
 public import TopologyByExample.Spaces.GatedTests
 public import TopologyByExample.Spaces.GatedWindow

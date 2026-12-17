@@ -121,4 +121,81 @@ instance [CompactSpace X] [T2Space X] [LocallyConnectedSpace X] :
     (union_subset (image_subset_iff.mpr hs) hL)
     (Or.inr ⟨rfl, fun _ _ ↦ left_mem_uIcc⟩)
 
+/-- The preimage of any locally connected subspace of `X` remains locally connected in `T.space`. -/
+theorem locallyConnectedSpace_preimage [CompactSpace X] [T2Space X] (S : Set X)
+    [LocallyConnectedSpace S] : LocallyConnectedSpace ↥(T.prev ⁻¹' S) := by
+  apply locallyConnectedSpace_iff_connected_subsets.mpr
+  intro p U hu
+  rw [nhds_subtype, mem_comap] at hu
+  obtain ⟨U', hU', hU'sub⟩ := hu
+  obtain ⟨W⟩ := T.window p.val hU'
+  obtain ⟨m, hk, hw, hm⟩ := T.control W
+  let BS := S × (ℕ → I)
+  let emb : C(BS, B) :=
+    ⟨fun b ↦ (b.1.val, b.2), (continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd⟩
+  let fS : C(BS, BS) :=
+    ⟨fun b ↦ (b.1, m b.2), continuous_fst.prodMk (m.continuous.comp continuous_snd)⟩
+  let ES : Set BS := {b | emb b ∈ W.V ∧ T.feasible W.l W.h (emb b)}
+  let pB : BS := (⟨T.prev p.val, p.property⟩, p.val.val.1.2)
+  have hE : ∀ᶠ b in 𝓝 pB, fS b ∈ ES := by
+    have hcont : Continuous (fun b : BS ↦ (emb (fS b), p.val.val.2)) :=
+      (emb.continuous.comp fS.continuous).prodMk continuous_const
+    have ht := hcont.tendsto pB
+    refine (ht.eventually hm).mono fun b hb ↦ ⟨hb.1, fun j ↦ ?_⟩
+    exact ⟨_, hb.2 j, T.allowed_clamp (emb (fS b)) j (p.val.val.2 j)⟩
+  have : LocallyConnectedSpace I := locallyConnectedSpace_of_orderTopology
+  obtain ⟨D, hd, hc, hs⟩ := locallyConnectedSpace_iff_connected_subsets.mp
+    (inferInstance : LocallyConnectedSpace BS) pB _ hE
+  let CS : Set BS := connectedComponentIn ES (fS pB)
+  have hCS : CS ⊆ ES := connectedComponentIn_subset _ _
+  let C : Set B := emb '' CS
+  have hC_conn : IsPreconnected C :=
+    isPreconnected_connectedComponentIn.image emb emb.continuous.continuousOn
+  let K : Set T.space := T.box W.l W.h ∩ T.proj ⁻¹' C
+  have hK_sub_S : K ⊆ T.prev ⁻¹' S := by
+    rintro q ⟨_, b, _, hbq⟩
+    change (T.proj q).1 ∈ S
+    rw [← hbq]
+    exact b.1.property
+  have hK_conn : IsPreconnected K :=
+    T.connected_box _ _ hC_conn fun _ ⟨b, hb, hbe⟩ ↦ hbe ▸ (hCS hb).2
+  refine ⟨Subtype.val ⁻¹' K, ?_, ?_, fun q hq ↦ hU'sub (W.sub q.val hq.1 ?_)⟩
+  · let projS : C(↥(T.prev ⁻¹' S), BS) :=
+      ⟨fun q ↦ (⟨T.prev q.val, q.property⟩, q.val.val.1.2),
+        ((T.prev.continuous.comp continuous_subtypeVal).subtype_mk fun q ↦ q.property).prodMk
+          (continuous_snd.comp (T.proj.continuous.comp continuous_subtypeVal))⟩
+    have hd' : projS ⁻¹' D ∈ 𝓝 p := projS.continuous.continuousAt.preimage_mem_nhds hd
+    have hv : Subtype.val ⁻¹' (T.proj ⁻¹' W.V) ∈ 𝓝 p :=
+      (T.proj.continuous.comp continuous_subtypeVal).continuousAt.preimage_mem_nhds
+        (W.op.mem_nhds W.mem)
+    have hbox' : Subtype.val ⁻¹' (T.box W.l W.h) ∈ 𝓝 p :=
+      continuous_subtypeVal.continuousAt.preimage_mem_nhds W.box_mem
+    filter_upwards [hd', hv, hbox'] with q hq hV hbox
+    refine ⟨hbox, ?_⟩
+    let bS : BS := projS q
+    let LS : Set BS := {bS.1} ×ˢ pi univ (fun i ↦ uIcc (bS.2 i) (m bS.2 i))
+    have hl : IsPreconnected LS :=
+      isPreconnected_singleton.prod (isPreconnected_univ_pi fun _ ↦ isPreconnected_uIcc)
+    have hf : fS bS ∈ LS := ⟨rfl, fun _ _ ↦ right_mem_uIcc⟩
+    have hLS : LS ⊆ ES := by
+      rintro ⟨x, t⟩ ⟨(rfl : x = bS.1), ht⟩
+      refine ⟨W.stay (emb bS) hV t (fun i hi ↦ ?_), fun j ↦ ?_⟩
+      · have he : t i ∈ uIcc (bS.2 i) (m bS.2 i) := ht i trivial
+        simpa [emb, hk _ i hi] using he
+      · by_cases hj : j ∈ W.F
+        · exact ⟨_, hbox j, T.weaken (q.val.property j)
+            (hw bS.2 t (fun i ↦ ht i trivial) j hj)⟩
+        · exact ⟨_, W.free j hj _, T.allowed_clamp (bS.1.val, t) j 0⟩
+    have hconn := (hc.image fS fS.continuous.continuousOn).union'
+      ⟨_, mem_image_of_mem fS hq, hf⟩ hl
+    have hbCS : bS ∈ CS := hconn.subset_connectedComponentIn
+      (Or.inl (mem_image_of_mem fS (mem_of_mem_nhds hd)))
+      (union_subset (image_subset_iff.mpr hs) hLS)
+      (Or.inr ⟨rfl, fun _ _ ↦ left_mem_uIcc⟩)
+    exact ⟨bS, hbCS, rfl⟩
+  · refine Topology.IsInducing.subtypeVal.isPreconnected_image.mp ?_
+    rwa [Subtype.image_preimage_coe, inter_eq_right.mpr hK_sub_S]
+  · rcases hq.2 with ⟨b, hb, hbe⟩
+    exact hbe ▸ (hCS hb).1
+
 end TopologyByExample.Gated.Tests

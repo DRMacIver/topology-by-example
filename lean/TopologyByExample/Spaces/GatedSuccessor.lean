@@ -75,7 +75,8 @@ theorem nextStage (X : Stage) : ∃ (Y : Stage) (b : Step X Y), Nonempty (Param 
   obtain ⟨T, ht, hcol⟩ := makeTestsStrong hs
   obtain ⟨g, hg⟩ := separate X T
   let Y : Stage := { carrier := T.space, sep := g, inj := hg }
-  let b : Step X Y := ⟨T.prev, T.prev_onto, T.prev_mono, ht, hcol⟩
+  let b : Step X Y := ⟨T.prev, T.prev_onto, T.prev_mono, ht, hcol,
+    fun S hS ↦ @Tests.locallyConnectedSpace_preimage _ _ _ T _ _ S hS⟩
   obtain ⟨f, hp, hd⟩ := params X T
   exact ⟨Y, b, ⟨⟨f, hp, hd⟩⟩⟩
 

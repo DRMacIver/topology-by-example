@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,901 |
+| Unconditional witness | 6,921 |
 | Excluded in ZFC | 1,117 |
 | Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,112 |
-| Unresolved | 401 |
+| Unresolved | 381 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 401
+## Progress from 784 to 381
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -273,6 +273,26 @@ the PFA cases retain the stronger consistency assumption described in the README
       dispersion / wedge / sum rows (Rows `8032`, `8034` and siblings). Full ledger replay passes:
       `6901 witnessed, 1529 excluded, 1112 open, 401 remaining`
       (`249 direct, 152 conditional, 0 cyclic`).
+15. **Lindelöf non-$\sigma$-compact locally connected subspaces of the gated continuum (`GatedSubspace`; `401 → 381`).**
+    - Extended `GatedLocal`, `GatedStage`, `GatedSuccessor`, `GatedLimit`, and `GatedRealise` so
+      that every stage preserves local connectedness of preimages of locally connected subspaces of
+      the initial cube `Block = ℝ → I`, and proved that the projection $\pi_0 : \text{Gated.Space}
+      \to \text{Block}$ has connected fibres (`mono_empty`).
+    - Formalised [GatedSubspace](../../../../lean/TopologyByExample/Spaces/GatedSubspace.lean),
+      pulling back $M = \{b \in I^{\mathbb{R}} : \forall n \in \mathbb{N},\, b(n) < 1 \text{ and }
+      (b(0) \in \mathbb{Q} \text{ or } b(1) \in \mathbb{Q})\}$ (`GatedSubspace.Meagre`, Row `3141`)
+      and $B = \{b \in I^{\mathbb{R}} : \forall n \in \mathbb{N},\, b(n) < 1\}$ (`GatedSubspace.Baire`,
+      Row `3152`), registered as
+      [gated-meagre-subspace](../../../../content/spaces/gated-meagre-subspace/index.md) and
+      [gated-baire-subspace](../../../../content/spaces/gated-baire-subspace/index.md).
+    - All 30 Lean claims pass `topology_by_example.catalogue`, `lake build --wfail TopologyByExample`,
+      `runLinter` on all 6 touched `Gated*` modules, and `content check`.
+    - Harvesting witnessed **20** rows (`401 → 381`), clearing all 20 remaining locally connected,
+      sequentially discrete, non-$\sigma$-compact, no-countable-dispersion-set rows (`38, 40, 450,
+      452, 695, 697, 878, 880, 2161, 2163, 2580, 2581, 2588, 2593, 2944, 2946, 3136, 3141, 3151,
+      3152`). Full ledger replay passes:
+      `6921 witnessed, 1529 excluded, 1112 open, 381 remaining`
+      (`249 direct, 132 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 

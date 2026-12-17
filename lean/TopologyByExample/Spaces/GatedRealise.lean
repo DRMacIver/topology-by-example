@@ -105,12 +105,26 @@ theorem emptyGood (f : Rule) : Good f ∅ := by
     rintro U ho ⟨x,hx⟩
     exact ⟨(x, 0), mem_interior_iff_mem_nhds.mpr
       ((ho.preimage continuous_fst).mem_nhds (show (x, 0) ∈ (Prod.fst : A → Block) ⁻¹' U from hx))⟩
-  obtain ⟨H,_,hd⟩ := realise (f := f) (P := ∅) (e := e)
+  obtain ⟨H,hH,hd⟩ := realise (f := f) (P := ∅) (e := e)
     (continuous_id.prodMk continuous_const) (fun _ _ h ↦ congrArg Prod.fst h)
     hu (fun x ↦ by ext <;> simp [e,param,cut])
   refine ⟨H.surjective.connectedSpace H.continuous,
-    H.symm.isOpenEmbedding.locallyConnectedSpace, fun i h ↦ ?_, hd⟩
-  exact (h (mem_Iic.mpr le_rfl)).elim
+    H.symm.isOpenEmbedding.locallyConnectedSpace, fun i h ↦ (h (mem_Iic.mpr le_rfl)).elim,
+    ?_, ?_, hd⟩
+  · intro x
+    have heq : restrict f (empty_subset ∅) ⁻¹' {x} = {x} := by
+      ext p
+      rw [mem_preimage, show restrict f (empty_subset ∅) p = p from Subtype.ext (fixed f p)]
+    rw [heq]
+    exact isPreconnected_singleton
+  · intro M hM
+    let eM : ↥((fun p : K f ∅ ↦ p.val.1) ⁻¹' M) ≃ₜ M :=
+      H.symm.subtype (p := fun p : K f ∅ ↦ p.val.1 ∈ M) (q := fun b : Block ↦ b ∈ M)
+        fun p ↦ by
+          have hp := hH (H.symm p)
+          rw [H.apply_symm_apply] at hp
+          simp [hp, e]
+    exact eM.isOpenEmbedding.locallyConnectedSpace
 
 /-- The previous blocks as a function of the parameters. -/
 def prior (f : Rule) (i : OmegaOne) (x : A) : A := (param f (Iio i) x).val
@@ -240,7 +254,7 @@ theorem successor (i : OmegaOne) (h : Good f (Iio i))
   have key' (p : K f (Iic i)) : cut (Iio i) p.val = (old (H.symm p)).val := by
     simpa using key (H.symm p)
   refine ⟨⟨H.surjective.connectedSpace H.continuous, H.symm.isOpenEmbedding.locallyConnectedSpace,
-    ?_, hd⟩, ?_, ?_⟩
+    ?_, ?_, ?_, hd⟩, ?_, ?_⟩
   · intro j hj x
     rcases lt_or_eq_of_le (show j ≤ i from hj (mem_Iic.mpr le_rfl)) with lt | rfl
     · have sub : Iic j ⊆ Iio i := Iic_subset_Iio.mpr lt
@@ -262,6 +276,35 @@ theorem successor (i : OmegaOne) (h : Good f (Iio i))
       rw [mem_preimage, show restrict f hj p = p from Subtype.ext (fixed f p)]
     rw [heq]
     exact isPreconnected_singleton
+  · intro x
+    let T := restrict f (empty_subset (Iio i)) ⁻¹' {x}
+    have ht : IsPreconnected T := h.mono_empty x
+    have hc' := isPreconnected_preimage_of_connectedFibers b.f.continuous.isClosedMap
+      b.mono ht (by rw [range_eq_univ.mpr b.onto]; exact subset_univ _)
+    have heq : restrict f (empty_subset (Iic i)) ⁻¹' {x} = H.symm ⁻¹' (old ⁻¹' T) := by
+      ext p
+      change restrict f (empty_subset (Iic i)) p = x ↔
+        restrict f (empty_subset (Iio i)) (old (H.symm p)) = x
+      have ha : restrict f (empty_subset (Iic i)) p =
+          restrict f (empty_subset (Iio i)) (old (H.symm p)) :=
+        Subtype.ext ((cut_cut (empty_subset (Iio i)) _).symm.trans
+          (congrArg (cut ∅) (key' p)))
+      rw [ha]
+    rw [heq]
+    exact H.symm.isInducing.isPreconnected_image.mp (by
+      rw [image_preimage_eq _ H.symm.surjective]; exact hc')
+  · intro M hM
+    let S : Set (K f (Iio i)) := (fun q : K f (Iio i) ↦ q.val.1) ⁻¹' M
+    have hlocY : LocallyConnectedSpace ↥(old ⁻¹' S) :=
+      b.loc_preimage S (h.loc_preimage M hM)
+    let eM : ↥((fun p : K f (Iic i) ↦ p.val.1) ⁻¹' M) ≃ₜ ↥(old ⁻¹' S) :=
+      H.symm.subtype (p := fun p : K f (Iic i) ↦ p.val.1 ∈ M)
+        (q := fun y : Y ↦ y ∈ old ⁻¹' S) fun p ↦ by
+          have hp := hH (H.symm p)
+          rw [H.apply_symm_apply] at hp
+          change p.val.1 ∈ M ↔ (old (H.symm p)).val.1 ∈ M
+          rw [hp]
+    exact eM.isOpenEmbedding.locallyConnectedSpace
   · intro v p hv
     filter_upwards [b.kill _ _ ((H.symm.continuous.tendsto p).comp hv)] with n hn
     rw [key',key']

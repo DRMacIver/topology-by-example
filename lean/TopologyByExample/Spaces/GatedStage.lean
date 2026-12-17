@@ -56,6 +56,8 @@ structure Step (X Y : Stage) where
   colour : ∀ v : ℕ → Y, Function.Injective (fun n ↦ f (v n)) →
     ∃ k : ℕ → ℕ, Function.Injective k ∧ ∀ S : Set ℕ, ∃ g : C(Y, I),
       ∀ n, (n ∈ S → g (v (k n)) = 1) ∧ (n ∉ S → g (v (k n)) = 0)
+  /-- Preimages of locally connected subspaces remain locally connected. -/
+  loc_preimage : ∀ S : Set X, LocallyConnectedSpace S → LocallyConnectedSpace ↥(f ⁻¹' S)
 
 /-- Parametrising each new layer using independent real coordinates. -/
 structure Param {X Y : Stage} (b : Step X Y) where
