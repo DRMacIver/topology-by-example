@@ -14,7 +14,7 @@ public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # Two witnesses under Jensen's diamond

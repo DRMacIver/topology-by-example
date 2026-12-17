@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
-public import TopologyByExample.OpenProblems.Solutions.CompactOpenPush
-public import TopologyByExample.OpenProblems.Solutions.UniformCorkscrewConeCompactOpen
+public import TopologyByExample.Theorems.Consolidated.CompactOpen
+public import TopologyByExample.OpenProblems.Resolved.CompactOpenQuestions
 public import TopologyByExample.OpenProblems.CompactOpenQuestions
 
 /-!

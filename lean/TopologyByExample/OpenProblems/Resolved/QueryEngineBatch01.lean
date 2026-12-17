@@ -5,54 +5,25 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order
-public import TopologyByExample.ForbiddenTriples.LocalPaths
-public import TopologyByExample.ForbiddenTriples.Separation
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-public import TopologyByExample.Operators.ConsolidatedPart03
-public import TopologyByExample.Operators.ConsolidatedPart04
-public import TopologyByExample.Prelude
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle09
-public import TopologyByExample.Spaces.DomainTheory.Bundle01
-public import TopologyByExample.Spaces.DomainTheory.Bundle06
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle01
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Compactness.Bundle07
-public import TopologyByExample.Theorems.Connectedness.Bundle02
-public import TopologyByExample.Theorems.Connectedness.Bundle04
-public import TopologyByExample.Theorems.Connectedness.Bundle12
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.General.Bundle10
-public import TopologyByExample.Theorems.General.Bundle13
-public import TopologyByExample.Theorems.General.Bundle14
-public import TopologyByExample.Theorems.General.Bundle15
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle07
-public import TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle06
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PiBase.Bundle01
-public import TopologyByExample.Theorems.PiBase.Bundle02
-public import TopologyByExample.Theorems.PiBase.Bundle04
-public import TopologyByExample.Theorems.PiBase.Bundle05
-public import TopologyByExample.Theorems.Separation.Bundle04
-public import TopologyByExample.Theorems.Separation.Bundle05
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
-public import TopologyByExample.Theorems.SetTheoretic.Bundle02
-public import TopologyByExample.Theorems.SetTheoretic.Bundle08
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.Submetrizable
+import TopologyByExample.ForbiddenTriples.LocalPaths
+import TopologyByExample.ForbiddenTriples.Separation
+import TopologyByExample.Operators.GapTransfers
+import TopologyByExample.Theorems.ClosedCoverTransfers
+import TopologyByExample.Theorems.CofinitePairs
+import TopologyByExample.Theorems.Consolidated.Sweep29
+import TopologyByExample.Theorems.LeafBundle009
+import TopologyByExample.Theorems.LeafBundle018
+import TopologyByExample.Theorems.LeafBundle022
+import TopologyByExample.Theorems.LeafBundle023
+import TopologyByExample.Theorems.LeafBundle025
+import TopologyByExample.Theorems.LeafBundle026
+import TopologyByExample.Theorems.OrderMore
+import TopologyByExample.Theorems.TinyBundle054
 
 /-!
 # Query-engine resolutions (batch 01): 12 curated frontier open problems

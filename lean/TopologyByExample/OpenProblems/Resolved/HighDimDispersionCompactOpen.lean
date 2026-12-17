@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
-public import TopologyByExample.Spaces.RSWHomeoGroup
+public import TopologyByExample.Spaces.TinyBundle016
 public import TopologyByExample.OpenProblems.CompactOpenQuestions
 
 /-!

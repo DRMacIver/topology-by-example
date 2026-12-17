@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.CompactOpenQuestions
-public import TopologyByExample.OpenProblems.Solutions.BridgeTreeCompactOpen
+public import TopologyByExample.OpenProblems.Resolved.CompactOpenQuestions
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces

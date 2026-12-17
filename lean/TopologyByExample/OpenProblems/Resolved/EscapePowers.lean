@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.OpenProblems.Opit1SetTheoretic
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
-import all TopologyByExample.OpenProblems.Solutions.Escape
+import all TopologyByExample.OpenProblems.Resolved.SetTheoreticFlagship
 import TopologyByExample.Theorems.GDeltaProperties
-import TopologyByExample.Theorems.SeqCompactProduct
+import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # First countable factors and a single power under CH

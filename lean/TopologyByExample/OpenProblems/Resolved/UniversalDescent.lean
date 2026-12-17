@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.Opit2Ch38To55
-import TopologyByExample.OpenProblems.Solutions.TbeOp3077
+import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55
 
 /-!
 # Universal U-3-surjectivity implies effective descent (TBE-OP-4109)

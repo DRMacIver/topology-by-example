@@ -18,9 +18,9 @@ import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 import TopologyByExample.Theorems.CountableSpread
 import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
-import TopologyByExample.Theorems.Sapirovskii.PiCharacterTightness
-import TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv7
-import all TopologyByExample.OpenProblems.Solutions.DiamondObstructions
+import TopologyByExample.Theorems.SparseTwin088
+import TopologyByExample.OpenProblems.Resolved.ProfilesMultiPart02
+import all TopologyByExample.OpenProblems.Resolved.DiamondObstructions
 
 /-!
 # Cardinal invariants of a compact Suslin interval
