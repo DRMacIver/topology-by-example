@@ -316,6 +316,7 @@ public import TopologyByExample.Spaces.BiconnectedGroups.Parabola
 public import TopologyByExample.Spaces.BiconnectedGroups.Recursion
 public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
 public import TopologyByExample.Spaces.BinaryLeafTree
+public import TopologyByExample.Spaces.BinaryPrefix
 public import TopologyByExample.Spaces.BingExampleHCone
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
@@ -474,6 +475,7 @@ public import TopologyByExample.Spaces.CountableExceptionHedgehog
 public import TopologyByExample.Spaces.CountableScottLattice
 public import TopologyByExample.Spaces.CountableSpectrum
 public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
+public import TopologyByExample.Spaces.CountableSupports
 public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
 public import TopologyByExample.Spaces.CrossFan
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
@@ -680,6 +682,7 @@ public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.KannanHausdorff
 public import TopologyByExample.Spaces.KannanPropagation
 public import TopologyByExample.Spaces.KatetovSubspace
+public import TopologyByExample.Spaces.KhalimskyFanBasis
 public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KhalimskyOmegaOneOpen
@@ -1467,6 +1470,7 @@ public import TopologyByExample.Theorems.CountableClopenSeparation
 public import TopologyByExample.Theorems.CountableClosed
 public import TopologyByExample.Theorems.CountableDeletionTransfer
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableKernels
 public import TopologyByExample.Theorems.CountableLocalOrder
 public import TopologyByExample.Theorems.CountableMapsPairs
 public import TopologyByExample.Theorems.CountableObstructions
