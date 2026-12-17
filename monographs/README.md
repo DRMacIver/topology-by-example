@@ -41,6 +41,10 @@ ISO publication date (`YYYY-MM-DD`) in its `monograph.yaml`:
 - **`PATCH` (`X.Y.Z`)** — editorial, typographical, cross-reference, layout, or
   citation improvements leaving mathematical claims unchanged.
 
+**Branch rule:** Do not bump version numbers repeatedly during development on a
+branch. Keep the version number stable throughout branch development and bump it
+at most once for a merge to `main`.
+
 ## Authorship and Licence
 
 Monographs in this series have no human author: their exposition, organisation,
