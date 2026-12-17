@@ -282,6 +282,7 @@ jobs:
           path: /tmp/lean-shard-plan.json
           compression-level: 0
           retention-days: 1
+          overwrite: true
 
   lean-worker:
     name: Lean worker ${{ matrix.worker }}
@@ -347,6 +348,7 @@ jobs:
           path: /tmp/out/w0-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
+          overwrite: true
 
       - name: Wait for wave 0
         env:
@@ -354,11 +356,10 @@ jobs:
         run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 0
 
       - name: Download wave 0
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w0-*
           path: /tmp/wave-0
-          merge-multiple: true
 
       - name: Unpack wave 0 & rebalance (after w0)
         id: r0
@@ -414,6 +415,7 @@ jobs:
           path: /tmp/out/${{ steps.silo.outputs.shard }}.tar.zst
           compression-level: 0
           retention-days: 1
+          overwrite: true
 
       - name: Wave 1 build, measure VM speed & pack
         id: w1
@@ -455,6 +457,7 @@ jobs:
           path: /tmp/out/w1-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
+          overwrite: true
 
       - name: Wait for wave 1
         if: steps.r0.outputs.is_silo != 'true' && steps.w1.outputs.has_next == 'true'
@@ -464,11 +467,10 @@ jobs:
 
       - name: Download wave 1
         if: steps.r0.outputs.is_silo != 'true' && steps.w1.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w1-*
           path: /tmp/wave-1
-          merge-multiple: true
 
       - name: Wave 2 unpack, rebalance, build & pack
         id: w2
@@ -525,6 +527,7 @@ jobs:
           path: /tmp/out/w2-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
+          overwrite: true
 
       - name: Wait for wave 2
         if: steps.r0.outputs.is_silo != 'true' && steps.w2.outputs.has_next == 'true'
@@ -534,11 +537,10 @@ jobs:
 
       - name: Download wave 2
         if: steps.r0.outputs.is_silo != 'true' && steps.w2.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w2-*
           path: /tmp/wave-2
-          merge-multiple: true
 
       - name: Wave 3 unpack, rebalance, build & pack
         id: w3
@@ -587,6 +589,7 @@ jobs:
           path: /tmp/out/w3-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
+          overwrite: true
 
       - name: Wait for wave 3
         if: steps.r0.outputs.is_silo != 'true' && steps.w3.outputs.has_next == 'true'
@@ -596,11 +599,10 @@ jobs:
 
       - name: Download wave 3
         if: steps.r0.outputs.is_silo != 'true' && steps.w3.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w3-*
           path: /tmp/wave-3
-          merge-multiple: true
 
       - name: Wave 4 unpack, build & pack
         id: w4
@@ -643,6 +645,7 @@ jobs:
           path: /tmp/out/w4-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
+          overwrite: true
 
       - name: Wait for wave 4
         if: steps.r0.outputs.is_silo != 'true' && steps.w4.outputs.has_next == 'true'
@@ -652,11 +655,10 @@ jobs:
 
       - name: Download wave 4
         if: steps.r0.outputs.is_silo != 'true' && steps.w4.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w4-*
           path: /tmp/wave-4
-          merge-multiple: true
 
       - name: Wave 5 unpack, build & pack
         id: w5
@@ -699,6 +701,7 @@ jobs:
           path: /tmp/out/w5-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
+          overwrite: true
 
       - name: Wait for wave 5
         if: steps.r0.outputs.is_silo != 'true' && steps.w5.outputs.has_next == 'true'
@@ -708,11 +711,10 @@ jobs:
 
       - name: Download wave 5
         if: steps.r0.outputs.is_silo != 'true' && steps.w5.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w5-*
           path: /tmp/wave-5
-          merge-multiple: true
 
       - name: Wave 6 unpack, build & pack
         id: w6
@@ -755,6 +757,7 @@ jobs:
           path: /tmp/out/w6-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
+          overwrite: true
 
       - name: Wait for wave 6
         if: steps.r0.outputs.is_silo != 'true' && steps.w6.outputs.has_next == 'true'
@@ -764,11 +767,10 @@ jobs:
 
       - name: Download wave 6
         if: steps.r0.outputs.is_silo != 'true' && steps.w6.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w6-*
           path: /tmp/wave-6
-          merge-multiple: true
 
       - name: Wave 7 unpack, build & pack
         id: w7
@@ -811,6 +813,7 @@ jobs:
           path: /tmp/out/w7-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
+          overwrite: true
 
       - name: Wait for wave 7
         if: steps.r0.outputs.is_silo != 'true' && steps.w7.outputs.has_next == 'true'
@@ -820,11 +823,10 @@ jobs:
 
       - name: Download wave 7
         if: steps.r0.outputs.is_silo != 'true' && steps.w7.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w7-*
           path: /tmp/wave-7
-          merge-multiple: true
 
       - name: Wave 8 unpack, build & pack
         id: w8
@@ -863,6 +865,7 @@ jobs:
           path: /tmp/out/w8-${{ matrix.worker }}.tar.zst
           compression-level: 0
           retention-days: 1
+          overwrite: true
 
   lean:
     # Retain the existing required check name for branch protection.
@@ -997,11 +1000,10 @@ jobs:
 
       - name: Download wave 0
         if: env.COLD == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w0-*
           path: /tmp/wave-0
-          merge-multiple: true
 
       - name: Unpack & rebalance & lint wave 0
         id: m_w0
@@ -1047,11 +1049,10 @@ jobs:
 
       - name: Download wave 1
         if: env.COLD == 'true' && steps.m_w0.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w1-*
           path: /tmp/wave-1
-          merge-multiple: true
 
       - name: Unpack & rebalance & lint wave 1
         id: m_w1
@@ -1092,11 +1093,10 @@ jobs:
 
       - name: Download wave 2
         if: env.COLD == 'true' && steps.m_w1.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w2-*
           path: /tmp/wave-2
-          merge-multiple: true
 
       - name: Unpack & rebalance & lint wave 2
         id: m_w2
@@ -1137,11 +1137,10 @@ jobs:
 
       - name: Download wave 3
         if: env.COLD == 'true' && steps.m_w2.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w3-*
           path: /tmp/wave-3
-          merge-multiple: true
 
       - name: Unpack & lint wave 3
         id: m_w3
@@ -1181,11 +1180,10 @@ jobs:
 
       - name: Download wave 4
         if: env.COLD == 'true' && steps.m_w3.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w4-*
           path: /tmp/wave-4
-          merge-multiple: true
 
       - name: Unpack & lint wave 4
         id: m_w4
@@ -1225,11 +1223,10 @@ jobs:
 
       - name: Download wave 5
         if: env.COLD == 'true' && steps.m_w4.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w5-*
           path: /tmp/wave-5
-          merge-multiple: true
 
       - name: Unpack & lint wave 5
         id: m_w5
@@ -1254,6 +1251,34 @@ jobs:
             echo "has_next=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # Silo finishes ~2-3 minutes before the final wave; overlap its download & unpack
+      # with Merge's idle wait for wave 6 so zero time is spent on silo after the final wave.
+      - name: Wait for barrier-free silo (early)
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w5.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --silo
+
+      - name: Download barrier-free silo (early)
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w5.outputs.has_next == 'true'
+        uses: ./.github/actions/download-wave-artifacts
+        with:
+          pattern: lean-out-silo-*
+          path: /tmp/wave-silo
+
+      - name: Unpack barrier-free silo (early)
+        id: m_silo_early
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w5.outputs.has_next == 'true'
+        run: |
+          set -euo pipefail
+          python3 tools/lean_ci_shards.py unpack-wave \
+            --plan /tmp/lean-shard-plan.json \
+            --silo \
+            --dir /tmp/wave-silo \
+            --build-dir lean/.lake/build
+          touch /tmp/silo-unpacked
+          echo "done=true" >> "$GITHUB_OUTPUT"
+
       - name: Wait for wave 6
         if: env.COLD == 'true' && steps.m_w5.outputs.has_next == 'true'
         env:
@@ -1262,11 +1287,10 @@ jobs:
 
       - name: Download wave 6
         if: env.COLD == 'true' && steps.m_w5.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w6-*
           path: /tmp/wave-6
-          merge-multiple: true
 
       - name: Unpack & lint wave 6
         id: m_w6
@@ -1285,6 +1309,11 @@ jobs:
             echo "Linting wave 6 ($(wc -l < /tmp/wave-6-lint.txt) modules)..."
             (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-6-lint.txt)
           fi
+          if [ ! -f /tmp/rank-export-done ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path("lean/.lake/build/lib/lean"); imps = re.findall(r"^import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("tools/RankExport.lean").read_text(), re.M); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
+            echo "Running RankExport.lean early during wave wait..."
+            (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
+            touch /tmp/rank-export-done
+          fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 7; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
           else
@@ -1299,11 +1328,10 @@ jobs:
 
       - name: Download wave 7
         if: env.COLD == 'true' && steps.m_w6.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w7-*
           path: /tmp/wave-7
-          merge-multiple: true
 
       - name: Unpack & lint wave 7
         id: m_w7
@@ -1336,11 +1364,10 @@ jobs:
 
       - name: Download wave 8
         if: env.COLD == 'true' && steps.m_w7.outputs.has_next == 'true'
-        uses: actions/download-artifact@v4
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-w8-*
           path: /tmp/wave-8
-          merge-multiple: true
 
       - name: Unpack & lint wave 8
         id: m_w8
@@ -1362,18 +1389,17 @@ jobs:
 
 
       - name: Wait for barrier-free silo
-        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true'
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_silo_early.outputs.done != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --silo
 
       - name: Download barrier-free silo
-        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true'
-        uses: actions/download-artifact@v4
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_silo_early.outputs.done != 'true'
+        uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-silo-*
           path: /tmp/wave-silo
-          merge-multiple: true
 
       - name: Unpack barrier-free silo & verify workers
         if: env.COLD == 'true'
@@ -1381,7 +1407,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if python3 tools/lean_ci_shards.py has-silo --plan /tmp/lean-shard-plan.json; then
+          if [ ! -f /tmp/silo-unpacked ] && python3 tools/lean_ci_shards.py has-silo --plan /tmp/lean-shard-plan.json; then
             python3 tools/lean_ci_shards.py unpack-wave \
               --plan /tmp/lean-shard-plan.json \
               --silo \
@@ -1417,8 +1443,10 @@ jobs:
             set -euo pipefail
             echo "=== Running awards ==="
             .venv/bin/python tools/check_awards.py
-            echo "=== Running rank-export ==="
-            (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
+            if [ ! -f /tmp/rank-export-done ]; then
+              echo "=== Running rank-export ==="
+              (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
+            fi
             if [ "$COLD" = "true" ]; then
               echo "=== Running merge lint (final wave + merge roots) ==="
               python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge > /tmp/merge-lint.txt
