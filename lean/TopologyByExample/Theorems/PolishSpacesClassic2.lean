@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Spaces.TinyBundle008
+public import TopologyByExample.Spaces.TinyBundle014
 import Mathlib.Tactic.TypeStar
 
 /-!

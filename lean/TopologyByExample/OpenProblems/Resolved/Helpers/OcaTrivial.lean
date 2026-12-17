@@ -6,7 +6,6 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Theorems.Consolidated.OcaTrivial
 public import TopologyByExample.Theorems.Consolidated.OcaTrivialPart02
 
 /-!

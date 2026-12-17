@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.LocalProperties
 import Mathlib.Tactic.TypeStar
 

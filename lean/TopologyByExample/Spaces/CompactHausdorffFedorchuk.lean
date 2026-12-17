@@ -5,10 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
+public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
+public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.DiamondLadders
+public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.TypeStar
 
 /-!

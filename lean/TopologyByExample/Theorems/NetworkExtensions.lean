@@ -5,13 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
-public import TopologyByExample.Spaces.OpcArensFort
-public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.SparseTwin006
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.NetworkValues
+import TopologyByExample.Theorems.CompactnessVariants
 import Mathlib.Tactic.TypeStar
 
 /-!

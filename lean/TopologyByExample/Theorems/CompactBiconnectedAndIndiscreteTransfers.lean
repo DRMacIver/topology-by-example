@@ -7,10 +7,11 @@ module
 
 public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Theorems.BiconnectedObstructions
-import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
+import TopologyByExample.Theorems.HomeomorphInvariance
+import TopologyByExample.Theorems.Paracompactness
 import Mathlib.Tactic.TypeStar
 
 /-!

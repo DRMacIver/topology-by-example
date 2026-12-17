@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.PolishSpacesCore
+public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.TinyBundle011
-public import TopologyByExample.Theorems.TinyBundle015
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import Mathlib.Tactic.TypeStar
 

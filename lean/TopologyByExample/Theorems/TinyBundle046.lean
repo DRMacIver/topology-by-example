@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
+import TopologyByExample.Theorems.RightOrderTopologies
 import Mathlib.Tactic.TypeStar
 
 /-!

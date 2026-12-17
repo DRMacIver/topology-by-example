@@ -7,10 +7,11 @@ module
 
 public import TopologyByExample.Theorems.CountableClopenSeparation
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+public import TopologyByExample.Theorems.SparseTwin085
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.TinyBundle037
-public import TopologyByExample.Theorems.TinyBundle040
 public import TopologyByExample.Theorems.TotallySeparatedInversion
+import TopologyByExample.Theorems.DiscreteNaturalsPower
 import Mathlib.Tactic.TypeStar
 
 /-!

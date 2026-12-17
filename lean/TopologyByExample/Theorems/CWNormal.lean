@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Theorems.CWComplexExclusionsBase
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.Paracompactness
 import Mathlib.Tactic.TypeStar
 
 /-!

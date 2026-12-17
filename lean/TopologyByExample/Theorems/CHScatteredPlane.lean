@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ScatteredMetricRefinement
+import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # A scattered refinement of the real plane under CH

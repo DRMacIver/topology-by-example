@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.StandardOrdinals
 public import TopologyByExample.Cardinals.TinyBundle007
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.SigmaProductCantorCube
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Spaces.CantorSet
 
 /-!
 # `TopologyByExample.Cardinals.TinyBundle008`

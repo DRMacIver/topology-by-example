@@ -14,11 +14,11 @@ public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.RationalSequenceCompactification
-public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Spaces.TinyBundle004
+import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.SparseTwin009
 
 /-!

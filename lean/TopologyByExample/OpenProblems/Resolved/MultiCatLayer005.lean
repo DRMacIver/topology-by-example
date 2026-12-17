@@ -11,29 +11,15 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-public import TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard01
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard06
-import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.PuncturedRigidSquareSum
+public import TopologyByExample.Spaces.RigidRationalSequence
+public import TopologyByExample.Spaces.RigidTreeExtensions
+public import TopologyByExample.Spaces.RigidTreeWithApex
 import TopologyByExample.Spaces.RigidTreeExamples
-import TopologyByExample.Theorems.CWComplexExclusions
-import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
-public import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.CuratedPruningPass1
-import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.KCSquare
-import TopologyByExample.Theorems.PolishSpacesCore
-import TopologyByExample.Theorems.SparseTwin009
-import TopologyByExample.Theorems.SparseTwin016
-import TopologyByExample.Theorems.SparseTwin059
-import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer005`

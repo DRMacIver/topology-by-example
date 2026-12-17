@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.TinyBundle019
 import Mathlib.Tactic.TypeStar
 

@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Compactness.CountablyCompact
+import Mathlib.Algebra.Order.Archimedean.Basic
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 
 /-!

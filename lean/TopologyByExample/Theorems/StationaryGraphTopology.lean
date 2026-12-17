@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.SparseTwin008
 import Mathlib.Tactic.TypeStar
 

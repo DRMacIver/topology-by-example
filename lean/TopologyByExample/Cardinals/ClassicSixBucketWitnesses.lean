@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
-public import TopologyByExample.Cardinals.GchConsistency
+public import TopologyByExample.Cardinals.GchSpaces
 
 /-!
 # Bucket B and Bucket D witnesses for the Classic Six classification

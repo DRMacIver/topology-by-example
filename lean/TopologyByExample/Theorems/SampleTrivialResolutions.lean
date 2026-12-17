@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
+public import TopologyByExample.Theorems.SparseTwin046
+import TopologyByExample.Theorems.Indiscrete
 import Mathlib.Tactic.Lemma
 
 /-!

@@ -77,6 +77,7 @@ public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 import TopologyByExample.Theorems.UniqueSequentialPaths
 public import TopologyByExample.Theorems.SparseTwin009
+import TopologyByExample.Theorems.GDeltaProperties
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard04`

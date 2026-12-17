@@ -7,13 +7,7 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart01
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
-public import TopologyByExample.Theorems.CWComplexOfClosed
-public import TopologyByExample.Theorems.CWDispersion
-public import TopologyByExample.Theorems.CWLefschetz
-public import TopologyByExample.Theorems.CWMonotoneNormal
-public import TopologyByExample.Theorems.CWNormal
-public import TopologyByExample.Theorems.CWTorsion
-public import TopologyByExample.Theorems.SparseTwin030
+import TopologyByExample.Theorems.CWCompactTheorems
 import Mathlib.Tactic.TypeStar
 
 /-!

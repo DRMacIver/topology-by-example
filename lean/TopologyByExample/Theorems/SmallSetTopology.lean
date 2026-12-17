@@ -5,7 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.SparseTwin001
 public import TopologyByExample.Theorems.SparseTwin074

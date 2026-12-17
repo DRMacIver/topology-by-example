@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.Theorems.LuzinSets
+import TopologyByExample.Operators.CountablePower
 
 /-!
 # The special Luzin space under CH

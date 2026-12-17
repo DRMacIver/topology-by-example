@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Theorems.TinyBundle029
 public import TopologyByExample.Theorems.TinyBundle031
+import TopologyByExample.Theorems.TinyBundle028
 import Mathlib.Tactic.TypeStar
 
 /-!

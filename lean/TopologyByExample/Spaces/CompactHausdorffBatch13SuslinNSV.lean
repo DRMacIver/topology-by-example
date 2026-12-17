@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Spaces.CompactSuslinInterval
 import Mathlib.Tactic.TypeStar
 
 /-!

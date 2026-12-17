@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Theorems.SparseTwin023
 public import TopologyByExample.Theorems.SparseTwin038
 public import TopologyByExample.Theorems.TinyBundle004
-public import TopologyByExample.Theorems.TinyBundle005
 import Mathlib.Tactic.TypeStar
 
 /-!

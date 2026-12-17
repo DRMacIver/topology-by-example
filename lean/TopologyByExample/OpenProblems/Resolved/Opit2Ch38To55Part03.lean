@@ -33,6 +33,7 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer015
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
 public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
 public import TopologyByExample.Theorems.Consolidated.TbeOp0879
+import TopologyByExample.Spaces.CWManifoldLandmarks
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part03`

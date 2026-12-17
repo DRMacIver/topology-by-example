@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.TinyBundle018
-public import TopologyByExample.Theorems.TinyBundle010
-public import TopologyByExample.Theorems.PathToArc
+import TopologyByExample.Theorems.DomainTheoryProperties
 import Mathlib.Tactic.TypeStar
 
 /-!

@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TinyBundle033
+public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
+public import TopologyByExample.Theorems.TinyBundle033
 public import TopologyByExample.Theorems.TinyBundle045
-public import TopologyByExample.Theorems.TorontoTraces
 import Mathlib.Tactic.TypeStar
 
 /-!

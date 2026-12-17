@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
 import Mathlib.Tactic.TypeStar
 
 /-!

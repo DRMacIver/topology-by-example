@@ -13,6 +13,7 @@ import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.EngelkingIntegration
 import TopologyByExample.Theorems.SparseTwin047
+import TopologyByExample.Spaces.ChenScott
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.DomainProfilesPart02`

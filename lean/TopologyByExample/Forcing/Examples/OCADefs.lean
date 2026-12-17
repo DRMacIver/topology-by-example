@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.AxiomConsistency
 
 /-!
 # Internal `OCA(ℵ₁)` Definitions and First-Order Sentence

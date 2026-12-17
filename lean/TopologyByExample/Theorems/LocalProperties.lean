@@ -7,10 +7,11 @@ module
 
 public import Mathlib.Topology.LocalAtTarget
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
-public import TopologyByExample.Spaces.LeftRay
-public import TopologyByExample.Spaces.SparseTwin029
 public import TopologyByExample.Spaces.KhalimskyLine
+public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.RealExtensions
+public import TopologyByExample.Spaces.SparseTwin029
+public import TopologyByExample.Spaces.SparseTwin051
 public import TopologyByExample.Spaces.StrongUltrafilter
 import Mathlib.Tactic.TypeStar
 

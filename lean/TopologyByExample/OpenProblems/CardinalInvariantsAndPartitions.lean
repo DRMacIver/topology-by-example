@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Open Problems on Cardinal Invariants, Reflection, Scattered Spaces, and Partitions

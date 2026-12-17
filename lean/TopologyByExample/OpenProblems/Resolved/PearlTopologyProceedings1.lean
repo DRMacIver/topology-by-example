@@ -24,6 +24,7 @@ public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Theorems.SparseTwin023
 public import TopologyByExample.Theorems.SparseTwin088
 public import TopologyByExample.Theorems.TinyBundle043
+import TopologyByExample.Theorems.DiscreteNaturalsPower
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings1`

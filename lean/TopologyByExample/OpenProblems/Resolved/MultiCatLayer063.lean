@@ -7,22 +7,15 @@ module
 
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
-public import TopologyByExample.OpenProblems.QagtPartQ1
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
-import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer060
-public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer061
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer062
-import TopologyByExample.OpenProblems.Resolved.Opit2Ch57To70
-public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2
 public import TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblems
-public import TopologyByExample.OpenProblems.Resolved.TkachukCpVol4
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer026
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer032
 public import TopologyByExample.Theorems.Consolidated.TreeLikePart02
 public import TopologyByExample.Theorems.PolishSpacesOperators
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
+import TopologyByExample.OpenProblems.Resolved.Opit2Ch57To70
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer063`

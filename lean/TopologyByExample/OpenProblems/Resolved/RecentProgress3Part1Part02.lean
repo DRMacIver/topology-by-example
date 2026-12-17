@@ -31,6 +31,8 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer020
 public import TopologyByExample.Theorems.Consolidated.Sapirovskii
 public import TopologyByExample.Theorems.Consolidated.TbeOp0322
 public import TopologyByExample.Theorems.Consolidated.WeakDimension
+import TopologyByExample.Theorems.Sapirovskii.Mapping
+public import TopologyByExample.Theorems.Sapirovskii.Basic
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1Part02`

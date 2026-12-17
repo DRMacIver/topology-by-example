@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.TinyBundle062
+public import TopologyByExample.Theorems.TinyBundle057
 public import TopologyByExample.Theorems.TinyBundle064
+import TopologyByExample.Spaces.CWManifoldBase
+import TopologyByExample.Theorems.MillerStripGraphs
 import Mathlib.Tactic.TypeStar
 
 /-!

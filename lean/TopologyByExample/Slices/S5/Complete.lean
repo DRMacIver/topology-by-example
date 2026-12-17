@@ -7,25 +7,24 @@ module
 
 public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
-public import TopologyByExample.Operators.OnePoint
+import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Slices.S5
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Spaces.FranklinRajagopalanInitial
-public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPlank
+public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LeftRay
-public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.RationalSequenceCompactification
-public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Theorems.SparseTwin013
+import TopologyByExample.Theorems.CompactnessVariants
 
 /-!
 # The highlights study: the base spaces and the unconditional results

@@ -32,20 +32,13 @@ public import TopologyByExample.OpenProblems.SelectionAndReals
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
 public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
-import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.HeDcpo
 public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
 public import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
-import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheorySeedValues
-import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.HurewiczSquare.Main
-import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.PolishSpacesDimDecomp
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin024
 public import TopologyByExample.Theorems.SparseTwin089
+import TopologyByExample.Theorems.EngelkingIntegration
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer049`

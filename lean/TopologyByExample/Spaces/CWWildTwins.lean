@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CWWildAttach
+import TopologyByExample.Spaces.CWWildWedge
 import Mathlib.Tactic.Lemma
 
 /-!

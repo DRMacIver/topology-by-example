@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.CountableComplementExtension
@@ -16,10 +17,9 @@ public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.StrongUltrafilter
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.TwoLimitLattice
 import Mathlib.Tactic.TypeStar
 

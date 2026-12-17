@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.Examples.PFAModelCore
 public import TopologyByExample.Forcing.Examples.PFAModelOCA
 

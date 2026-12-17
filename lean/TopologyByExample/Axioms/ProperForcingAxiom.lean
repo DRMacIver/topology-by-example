@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Spaces.RudinPart03
+public import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.TypeStar
 
 /-!

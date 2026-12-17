@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.NovakCofiniteExtension
-public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.KCSquare
+import TopologyByExample.Spaces.TinyBundle017
 import Mathlib.Tactic.TypeStar
 
 /-!

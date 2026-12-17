@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.StationaryGraphTopology
 import Mathlib.Tactic.TypeStar
 

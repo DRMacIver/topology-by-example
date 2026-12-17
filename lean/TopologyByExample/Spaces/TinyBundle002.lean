@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Topology.Baire.CompleteMetrizable
 public import TopologyByExample.Spaces.TinyBundle001
-public import TopologyByExample.Theorems.SparseTwin022
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle002`

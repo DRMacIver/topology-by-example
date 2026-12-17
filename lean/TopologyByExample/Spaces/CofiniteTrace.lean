@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Theorems.PathToArc
+public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # A cofinite trace on a rigid continuum

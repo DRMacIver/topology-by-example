@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
-public import TopologyByExample.Spaces.TinyBundle004
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 import Mathlib.Tactic.TypeStar
 

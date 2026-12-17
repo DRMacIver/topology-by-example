@@ -89,10 +89,9 @@ public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.Separation.SeparatedNhds
 public import Mathlib.Topology.UniformSpace.Defs
 public import Mathlib.Topology.UnitInterval
+import Mathlib.Topology.InductiveDimension.Functions
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242`

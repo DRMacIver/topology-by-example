@@ -38,6 +38,7 @@ import TopologyByExample.Theorems.Consolidated.GeneralLayer021
 public import TopologyByExample.Theorems.Consolidated.Glasner
 public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
 public import TopologyByExample.Theorems.Consolidated.TbeOp1003
+import TopologyByExample.Spaces.CWManifoldLandmarks
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part02`

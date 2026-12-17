@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 import Mathlib.Topology.MetricSpace.Perfect
-public import TopologyByExample.Cardinals.ClassicSix
-import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Cardinals.SpacesCore
 public import TopologyByExample.Theorems.SparseTwin022
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # A first-countable Lindelöf ccc space of density continuum

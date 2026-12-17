@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.OrdinalCardinalities
+import TopologyByExample.Theorems.SparseTwin022
 import Mathlib.Tactic.TypeStar
 
 /-!

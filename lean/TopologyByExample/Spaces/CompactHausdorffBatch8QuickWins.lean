@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Spaces.CompactHausdorffBatch7NyikosBella
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.Helly
+public import TopologyByExample.Spaces.RadialPlane
+public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.UniformConeCompact
 
 /-!

@@ -5,7 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.DeLaVega.GdeltaDensity
 public import TopologyByExample.Theorems.SparseTwin049
 
 /-!

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.RudinPart03
+public import Mathlib.SetTheory.Cardinal.Cofinality.Club
+public import TopologyByExample.Spaces.RudinPart01
 
 /-!
 # The diamond principle on the first uncountable ordinal

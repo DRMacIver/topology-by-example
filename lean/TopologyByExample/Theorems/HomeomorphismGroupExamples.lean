@@ -7,11 +7,12 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import TopologyByExample.Spaces.RealProjectivePlane
-public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.HomeomorphismGroupOperators
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.SparseTwin046
+import TopologyByExample.Theorems.HomeomorphismGroupCore
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 

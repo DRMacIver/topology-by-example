@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.TinyBundle050
-public import TopologyByExample.Theorems.SparseTwin048
 import Mathlib.Tactic.Linter.Style
 
 /-!

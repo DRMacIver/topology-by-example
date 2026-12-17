@@ -14,14 +14,8 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.MetricSpace.PiNat
 import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblems
-public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
-public import TopologyByExample.Spaces.BaireSpace
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
 public import TopologyByExample.Theorems.Consolidated.TbeOp0442
 public import TopologyByExample.Theorems.Consolidated.TbeOp0838Part02
-public import TopologyByExample.Theorems.TinyBundle010
-public import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblemsPart02`

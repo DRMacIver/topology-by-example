@@ -5,7 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Theorems.BranchP
+public import TopologyByExample.Spaces.SparseTwin013
+public import TopologyByExample.Spaces.SparseTwin015
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin043`

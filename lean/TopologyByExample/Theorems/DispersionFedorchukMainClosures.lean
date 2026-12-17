@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
 public import TopologyByExample.Spaces.SmallFedorchuk
-public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.SwingleMillerMainClosures
 import Mathlib.Tactic.TypeStar

@@ -7,22 +7,16 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.CWComplexes
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer001
-public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWSuspendedPlane
 public import TopologyByExample.Spaces.CWThetaProductsTubes
 public import TopologyByExample.Spaces.CWWild
-public import TopologyByExample.Spaces.SparseTwin042
 public import TopologyByExample.Spaces.Presentation.Results
-public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.CWHopf
 public import TopologyByExample.Theorems.CWLefschetz
 public import TopologyByExample.Theorems.CWTorsion
-public import TopologyByExample.Theorems.Consolidated.AsphericalCW
 public import TopologyByExample.Theorems.Consolidated.CWFirstHomology
 public import TopologyByExample.Theorems.Consolidated.ComplexPlane
-public import TopologyByExample.Theorems.Consolidated.LefschetzPart02
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
-public import TopologyByExample.Theorems.PolishSpacesOperators
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCWComplexes`

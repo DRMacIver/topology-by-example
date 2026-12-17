@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CoordinateCardinalities
+import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Theorems.TinyBundle010
 import Mathlib.Tactic.TypeStar
 
 /-!

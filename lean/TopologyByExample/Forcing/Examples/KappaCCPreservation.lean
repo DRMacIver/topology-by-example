@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.GchRegularBounds
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!

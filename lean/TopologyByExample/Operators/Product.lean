@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableChainCondition

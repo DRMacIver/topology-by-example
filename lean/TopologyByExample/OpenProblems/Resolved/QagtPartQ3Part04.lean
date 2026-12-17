@@ -45,6 +45,7 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
 public import TopologyByExample.Theorems.Consolidated.Sapirovskii
 public import TopologyByExample.Theorems.Consolidated.TbeOp0221
 public import TopologyByExample.Theorems.HomeomorphInvariance
+import TopologyByExample.Theorems.SparseTwin088
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part04`

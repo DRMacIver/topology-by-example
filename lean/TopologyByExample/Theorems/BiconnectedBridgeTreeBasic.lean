@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.BiconnectedBridge
-public import TopologyByExample.Theorems.BiconnectedObstructions
 import Mathlib.Tactic.TypeStar
 
 /-!

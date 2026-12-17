@@ -9,19 +9,19 @@ public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
-public import TopologyByExample.Theorems.SparseTwin045
-public import TopologyByExample.Theorems.Consolidated.Sweep30
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
-public import TopologyByExample.Theorems.MediumCluster2MainClosures
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.HewittCondensationObstructions
-public import TopologyByExample.Theorems.HewittTPDCondensation
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesGlue
 public import TopologyByExample.Theorems.PolishSpacesPseudoArc
 public import TopologyByExample.Theorems.SolenoidProducts
+public import TopologyByExample.Theorems.SparseTwin045
+import TopologyByExample.Spaces.ArclessDecomposableProperties
+import TopologyByExample.Theorems.PolishSpacesOperators2
+import TopologyByExample.Theorems.UniformConeCompact
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.Consolidated.Sweep30
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30Part04`

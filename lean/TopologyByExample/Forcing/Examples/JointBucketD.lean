@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Examples.BucketDGCH
-public import TopologyByExample.Forcing.Examples.HigherSouslinGCH
-import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.LargeCardinals.Supercompact
 
 /-!

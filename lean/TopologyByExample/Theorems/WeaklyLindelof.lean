@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Spaces.AlteredLongRay
 public import TopologyByExample.Spaces.CohenModifiedPlank
-public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.PolLocalMetric
-public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 import Mathlib.Tactic.TypeStar
 

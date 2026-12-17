@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SparseTwin042
-public import TopologyByExample.Theorems.SparseTwin051
+public import Mathlib.Topology.Sets.Opens
+import Mathlib.Algebra.Order.Archimedean.Basic
 
 /-!
 # A graph with three cofinite vertex colours

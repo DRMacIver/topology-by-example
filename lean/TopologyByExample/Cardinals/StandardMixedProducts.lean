@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.StandardCubeValues
-import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.DeletedFortCube
+import TopologyByExample.Cardinals.StandardOrdinals
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Mixed products and the deleted Fort cube

@@ -5,8 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Spaces.CountableDeletion
-public import TopologyByExample.Spaces.RigidAttachments
+public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.PolishSpacesProperties
 import Mathlib.Tactic.TypeStar
 
 /-!

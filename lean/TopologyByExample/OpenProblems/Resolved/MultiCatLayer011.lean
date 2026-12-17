@@ -47,6 +47,7 @@ import TopologyByExample.Theorems.SparseTwin029
 import TopologyByExample.Theorems.UniqueSequentialLimits
 import TopologyByExample.Theorems.UniqueSequentialPaths
 import TopologyByExample.Theorems.TinyBundle015
+import TopologyByExample.Theorems.ApexConsequences
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer011`

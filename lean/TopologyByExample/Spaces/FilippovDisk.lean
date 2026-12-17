@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Theorems.PathToArc
+import TopologyByExample.Theorems.CompactnessVariants
 
 /-!
 # Filippov's blown-up disk under CH

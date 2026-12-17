@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.TychonoffPlank
-public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.SparseTwin046
-public import TopologyByExample.Theorems.TinyBundle029
+import TopologyByExample.Theorems.Paracompactness
 import Mathlib.Tactic.TypeStar
 
 /-!

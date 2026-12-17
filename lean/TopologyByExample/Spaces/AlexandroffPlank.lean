@@ -5,7 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TinyBundle040
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+import Mathlib.Topology.UniformSpace.Uniformizable
+public import TopologyByExample.Spaces.OmegaOne
+import TopologyByExample.Operators.Product
+import TopologyByExample.Spaces.TychonoffPlank
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.Submetrizable
 import Mathlib.Tactic.TypeStar
 
 /-!

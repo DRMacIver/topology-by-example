@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.NonUrysohn
+public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Theorems.MillerConeBlowUp
 public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
 import Mathlib.Tactic.TypeStar

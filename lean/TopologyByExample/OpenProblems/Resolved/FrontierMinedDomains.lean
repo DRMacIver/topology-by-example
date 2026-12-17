@@ -24,6 +24,7 @@ import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.NoetherianCountability
 public import TopologyByExample.Theorems.SparseTwin056
+import TopologyByExample.Spaces.ChenScott
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedDomains`

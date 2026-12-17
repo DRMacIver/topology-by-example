@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CocountableBouquet
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.Networks
-public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PseudoProperties
-import Mathlib.Tactic.TypeStar
 import TopologyByExample.Theorems.LeafBundle025
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Small neighbourhoods and the action of homeomorphisms

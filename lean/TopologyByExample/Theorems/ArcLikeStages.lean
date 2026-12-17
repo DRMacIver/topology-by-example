@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.SparseTwin003
 public import TopologyByExample.Theorems.TinyBundle037
+import TopologyByExample.Theorems.CompactnessVariants
 import Mathlib.Tactic.TypeStar
 
 /-!

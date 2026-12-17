@@ -14,11 +14,8 @@ public import Mathlib.Topology.LocallyFinite
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.ShrinkingLemma
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.OpenProblems.Resolved.Helpers.FreeBoolean
 public import TopologyByExample.Theorems.Consolidated.Dimension
-public import TopologyByExample.Theorems.Consolidated.FreeBoolean
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.Dimension`

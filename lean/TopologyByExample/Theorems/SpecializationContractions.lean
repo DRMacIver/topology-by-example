@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.HasClosedPoint
+import TopologyByExample.Theorems.ConnectednessExtremes
 import Mathlib.Tactic.TypeStar
 
 /-!

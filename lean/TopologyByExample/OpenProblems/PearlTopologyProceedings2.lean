@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Theorems.TinyBundle052
-public import TopologyByExample.Theorems.Metacompactness
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
 # Open Pure-Topology Problems from *Problems from Topology Proceedings* (Pearl, 2003), Part 2

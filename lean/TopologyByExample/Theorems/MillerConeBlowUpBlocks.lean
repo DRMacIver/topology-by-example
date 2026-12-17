@@ -5,9 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.NonUrysohn
-public import TopologyByExample.Spaces.NyikosPart03
+public import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Instances.RatLemmas
+public import TopologyByExample.Spaces.SorgenfreyLine
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.TinyBundle004
+import TopologyByExample.Spaces.SorgenfreyPlane
+import TopologyByExample.Theorems.Submetrizable
 import Mathlib.Tactic.TypeStar
 
 /-!

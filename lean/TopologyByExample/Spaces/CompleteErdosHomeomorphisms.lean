@@ -6,6 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.ErdosProfile
+public import TopologyByExample.Spaces.SparseTwin006
 public import TopologyByExample.Theorems.TotallySeparatedInversion
 
 /-!

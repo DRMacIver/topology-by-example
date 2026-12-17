@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.OCAFull
-public import TopologyByExample.Forcing.Examples.PFAModel
+public import TopologyByExample.Forcing.Examples.PFAModelOCA
 
 /-!
 # `PFA` Implies the Full Open Coloring Axiom

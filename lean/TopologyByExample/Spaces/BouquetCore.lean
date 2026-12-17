@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CWComplexExclusionsBase
 public import Mathlib.GroupTheory.FreeGroup.Reduce
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CWComplexProperties
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 

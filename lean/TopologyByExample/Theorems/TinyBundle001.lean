@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.SparseTwin002
 public import TopologyByExample.Theorems.SparseTwin005
 public import TopologyByExample.Theorems.SparseTwin007

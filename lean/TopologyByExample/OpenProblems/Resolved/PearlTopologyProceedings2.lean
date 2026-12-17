@@ -29,6 +29,8 @@ public import TopologyByExample.Theorems.Consolidated.Sapirovskii
 public import TopologyByExample.Theorems.Consolidated.TreeLike
 public import TopologyByExample.Theorems.Consolidated.UniformlyPathConnected
 public import TopologyByExample.Theorems.SzentmiklossyFirstCountableLSpace
+import TopologyByExample.Theorems.Sapirovskii.Mapping
+import TopologyByExample.Theorems.SparseTwin088
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings2`

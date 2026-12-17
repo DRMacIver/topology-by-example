@@ -11,14 +11,8 @@ public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
-public import TopologyByExample.Spaces.SparseTwin006
 public import TopologyByExample.Spaces.SparseTwin024
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.PolishSpacesAtlasBase
-public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.SparseTwin031
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer001`

@@ -6,6 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.SeqCompactTychonoffCorkscrew
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Operators.Product
+import TopologyByExample.Theorems.SparseTwin085
+import TopologyByExample.Theorems.TinyBundle010
+import TopologyByExample.Theorems.TinyBundle036
 
 /-!
 # The sequentially compact Tychonoff corkscrew

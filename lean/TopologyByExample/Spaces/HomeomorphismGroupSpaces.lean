@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Theorems.HomeomorphismGroupOperators
+import Mathlib.Topology.Covering.Basic
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.RightOrderTopologies
+import TopologyByExample.Theorems.HomeomorphismGroupCore
+import TopologyByExample.Theorems.SparseTwin015
 
 /-!
 # Spaces for the homeomorphism groups study

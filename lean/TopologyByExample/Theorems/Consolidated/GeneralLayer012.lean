@@ -7,18 +7,16 @@ module
 
 public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.Analysis.Normed.Module.WeakDual
-import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.MooreLSpace.Oscillation
 public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Spaces.SparseTwin013
-public import TopologyByExample.Spaces.SparseTwin043
-import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotient
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.DeLaVega.Pseudobase
-public import TopologyByExample.Theorems.DowkerAlephTwo.Combinatorics
-public import TopologyByExample.Theorems.ScottBridge
+public import TopologyByExample.Theorems.SparseTwin023
+import TopologyByExample.Spaces.ContinuumCube
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.TinyBundle009
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer012`

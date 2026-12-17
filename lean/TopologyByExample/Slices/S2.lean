@@ -5,11 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Topology.NoetherianSpace
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Slices.Horn
-public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.CompactnessVariants
 
 /-!
 # The second study: compactness and its variants

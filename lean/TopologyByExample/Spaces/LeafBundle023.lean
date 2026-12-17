@@ -6,7 +6,6 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import TopologyByExample.Spaces.CountableExceptionHedgehog
-public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.SeparationMore
 

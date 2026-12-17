@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Theorems.TinyBundle011
-public import TopologyByExample.Theorems.TinyBundle012
 import Mathlib.Tactic.TypeStar
 
 /-!

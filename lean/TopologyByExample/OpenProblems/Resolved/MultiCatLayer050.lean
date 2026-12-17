@@ -17,27 +17,15 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.OpenProblems.QagtPartQ3
-public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
 public import TopologyByExample.Spaces.FiniteSupportFilters
-import TopologyByExample.Theorems.TinyBundle009
-import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.BoolValued
-public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
-public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotRealcompact
-import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.EngelkingIntegration
-import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.TinyBundle015
 public import TopologyByExample.Theorems.OrderConnectedIntervals
-import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.SparseTwin009
-import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.TinyBundle015
+import TopologyByExample.Theorems.CompactHausdorffCore
+import TopologyByExample.Theorems.EngelkingIntegration
 import TopologyByExample.Theorems.SparseTwin021
-import TopologyByExample.Theorems.SparseTwin059
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer050`

@@ -8,9 +8,10 @@ module
 import Mathlib.Topology.InductiveDimension.Functions
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.LongRay
+public import TopologyByExample.Spaces.RadialPlane
 import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
+import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 
 /-!
 # Batch 4 ZFC compact Hausdorff spaces

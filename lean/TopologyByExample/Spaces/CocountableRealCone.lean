@@ -5,13 +5,13 @@ Authors: Deklan Webster
 -/
 module
 
-import TopologyByExample.Operators.CoreProductTransfers
-public import TopologyByExample.Spaces.SparseTwin022
-import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.PolishSpacesOperators
-import TopologyByExample.Theorems.SparseTwin068
+public import TopologyByExample.Theorems.SparseTwin046
 public import TopologyByExample.Theorems.UniformConeTransfers
+import TopologyByExample.Operators.CoreProductTransfers
+import TopologyByExample.Theorems.SparseTwin068
+import TopologyByExample.Theorems.SparseTwin085
+import TopologyByExample.Theorems.TinyBundle028
 import Mathlib.Tactic.TypeStar
 
 /-!

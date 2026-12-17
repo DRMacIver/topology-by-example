@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.HasClosedPoint
+import TopologyByExample.Spaces.StoneCechNaturals
 
 /-!
 # Resolutions of elementary size-2 frontier gaps

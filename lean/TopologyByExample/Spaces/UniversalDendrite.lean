@@ -5,8 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.BoxRealPower
+public import TopologyByExample.Spaces.FiniteRealIntervalSums
+public import TopologyByExample.Spaces.Pseudocircle
+public import TopologyByExample.Spaces.RationalErdosDimension
+public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendriteUniversality
+public import TopologyByExample.Theorems.Door
+public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.TinyBundle055
 public import TopologyByExample.Theorems.TinyBundle069
 import Mathlib.Tactic.TypeStar
 

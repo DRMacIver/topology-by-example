@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
 public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.Submetrizable
+import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 
 /-!
 # The finite-support subspace of the countable power of the closed ordinal interval

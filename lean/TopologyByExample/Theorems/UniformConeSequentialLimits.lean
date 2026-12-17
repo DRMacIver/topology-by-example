@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Operators.GapTransfers
-public import TopologyByExample.Spaces.TinyBundle011
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 import Mathlib.Tactic.TypeStar
 
 /-!

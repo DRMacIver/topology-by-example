@@ -6,14 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FranklinRajagopalan
-public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationVariants
 import Mathlib.Tactic.TypeStar
 
 /-!

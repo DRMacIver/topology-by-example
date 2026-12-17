@@ -25,37 +25,18 @@ public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 public import TopologyByExample.OpenProblems.RecentProgress2
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
-public import TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard01
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.TopologicalGroups
-public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.DiscreteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportFilters
-public import TopologyByExample.Spaces.TinyBundle014
-import TopologyByExample.Theorems.TinyBundle012
-import TopologyByExample.Theorems.Category
+public import TopologyByExample.Spaces.LargeRigidTree
+public import TopologyByExample.Theorems.CountableSpread
+public import TopologyByExample.Theorems.TinyBundle069
 import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
-import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactPerfectlyNormalSeparable
-import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.CountableSpread
-import TopologyByExample.Theorems.CuratedPruningPass1
-import TopologyByExample.Theorems.DomainTheoryCore
 import TopologyByExample.Theorems.EngelkingIntegration
-import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.KCSquare
-import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationMore
 import TopologyByExample.Theorems.SizeThreeGapResolutions
-import TopologyByExample.Theorems.SizeTwoGapResolutions
-import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.SparseTwin009
-import TopologyByExample.Theorems.SparseTwin016
-import TopologyByExample.Theorems.SparseTwin047
-public import TopologyByExample.Theorems.TinyBundle069
-import TopologyByExample.Theorems.TinyBundle015
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer003`

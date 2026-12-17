@@ -6,15 +6,16 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.PointBlowUp
-import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.OpenNatHewittStar
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
+import TopologyByExample.Operators.ProductTransfers
+import TopologyByExample.Spaces.TinyBundle019
+import TopologyByExample.Theorems.Indiscrete
 import Mathlib.Tactic.TypeStar
 
 /-!

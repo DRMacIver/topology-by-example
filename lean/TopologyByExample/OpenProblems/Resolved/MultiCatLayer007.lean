@@ -121,6 +121,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.ZeroSetCompactness
+import TopologyByExample.Theorems.BranchP
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer007`

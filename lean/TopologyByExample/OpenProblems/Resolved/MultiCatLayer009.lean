@@ -5,16 +5,6 @@ Authors: David R. MacIver, Evgenii Pavlov, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.FullyT4Pseudocompact
-
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Topology.Algebra.Module.Cardinality
-import Mathlib.Topology.ContinuousMap.T0Sierpinski
-import Mathlib.Topology.WithTopology
-public import TopologyByExample.Axioms.TowerNumber
-import TopologyByExample.ForbiddenTriples.LocalChains
-import TopologyByExample.ForbiddenTriples.Separation
-import TopologyByExample.ForbiddenTriples.TinyBundle001
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
@@ -24,122 +14,26 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 public import TopologyByExample.OpenProblems.FrontierMined.Polish
-public import TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard01
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ1
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.PointwiseFunctionSpace
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.SmythPowerdomain.Basic
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Operators.SparseTwin002
-public import TopologyByExample.Operators.Sum
-import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-public import TopologyByExample.Spaces.TinyBundle005
-import TopologyByExample.Spaces.OpenLongRayUpper
-public import TopologyByExample.Theorems.ArcConnectedness
-import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.TinyBundle072
-import TopologyByExample.Theorems.ClosedRayTopologies
-public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.CollectionwiseNormal
-import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactPathlessCone
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableDispersionSet
-import TopologyByExample.Theorems.CuratedPruningPass1
-public import TopologyByExample.Theorems.TinyBundle064
-public import TopologyByExample.Theorems.DenseFilterExpansion
-public import TopologyByExample.Theorems.DiamondScatteredQuotient
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.ExcludedPointTopologies
-public import TopologyByExample.Theorems.FilterAttachment
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.GDeltaProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Theorems.FullyT4Pseudocompact
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
-import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.Indiscrete
-public import TopologyByExample.Theorems.KappaDowker.Normal
-public import TopologyByExample.Theorems.LinesWithOrigins
-import TopologyByExample.Theorems.MediumCluster1MainClosures
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
-public import TopologyByExample.Theorems.TinyBundle004
-public import TopologyByExample.Theorems.OpenNatExtension
-public import TopologyByExample.Theorems.PSpaces
-import TopologyByExample.Theorems.ParaDirected
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PolishBiconnectedDispersion
-public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
-public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PseudoProperties
-public import TopologyByExample.Theorems.RayExtensions
-public import TopologyByExample.Theorems.RearrangementNumber.Riemann
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SequentialInverseLimit
-public import TopologyByExample.Theorems.SigmaDiscreteBase
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-import TopologyByExample.Theorems.SizeTwoGapResolutions
-public import TopologyByExample.Theorems.SlitCompletion
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin003
-public import TopologyByExample.Theorems.SparseTwin004
-public import TopologyByExample.Theorems.SparseTwin005
-public import TopologyByExample.Theorems.SparseTwin006
-public import TopologyByExample.Theorems.SparseTwin007
-public import TopologyByExample.Theorems.SparseTwin008
-public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SparseTwin010
-public import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin014
-public import TopologyByExample.Theorems.SparseTwin015
 public import TopologyByExample.Theorems.SparseTwin016
-public import TopologyByExample.Theorems.SparseTwin021
-public import TopologyByExample.Theorems.SparseTwin023
-public import TopologyByExample.Theorems.SparseTwin045
-public import TopologyByExample.Theorems.SparseTwin046
-public import TopologyByExample.Theorems.SparseTwin048
-public import TopologyByExample.Theorems.SparseTwin058
-public import TopologyByExample.Theorems.SparseTwin059
-public import TopologyByExample.Theorems.SparseTwin061
-public import TopologyByExample.Theorems.SparseTwin064
-public import TopologyByExample.Theorems.SparseTwin070
-public import TopologyByExample.Theorems.SparseTwin076
-public import TopologyByExample.Theorems.SparseTwin077
-public import TopologyByExample.Theorems.SparseTwin078
-public import TopologyByExample.Theorems.SparseTwin083
-public import TopologyByExample.Theorems.SparseTwin085
-import TopologyByExample.Theorems.SpecializationContractions
-public import TopologyByExample.Theorems.StationaryGraphTail
-public import TopologyByExample.Theorems.StationaryGraphTopology
-public import TopologyByExample.Theorems.StationaryOrdinal
-public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
-public import TopologyByExample.Theorems.StoneFiniteCode
-public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.SuslinCarrier
-public import TopologyByExample.Theorems.TwinPoints
-public import TopologyByExample.Theorems.UltraconnectedMetacompact
-public import TopologyByExample.Theorems.ZeroSetCompactness
+import TopologyByExample.ForbiddenTriples.LocalChains
+import TopologyByExample.ForbiddenTriples.Separation
+import TopologyByExample.ForbiddenTriples.TinyBundle001
+import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
+import TopologyByExample.Spaces.FiniteSupportPaths
+import TopologyByExample.Spaces.OpenLongRayUpper
+import TopologyByExample.Theorems.MediumCluster1MainClosures
+import TopologyByExample.Theorems.ParaDirected
+
+import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Topology.Algebra.Module.Cardinality
+import Mathlib.Topology.ContinuousMap.T0Sierpinski
+import Mathlib.Topology.WithTopology
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer009`

@@ -10,7 +10,6 @@ import Mathlib.GroupTheory.FreeGroup.Reduce
 import Mathlib.SetTheory.Cardinal.Free
 import Mathlib.Topology.Compactness.LocallyFinite
 import Mathlib.Topology.Ultrafilter
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
@@ -19,22 +18,16 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
 public import TopologyByExample.OpenProblems.Opit2Ch18To37
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 public import TopologyByExample.OpenProblems.Resolved.Opit1GeneralContinuaAlgCp
 public import TopologyByExample.OpenProblems.TopologicalGroups
 public import TopologyByExample.Spaces.ForkTips
-import TopologyByExample.Spaces.TinyBundle017
-import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Consolidated.TbeOp0049
 public import TopologyByExample.Theorems.Consolidated.TbeOp0049Part02
 public import TopologyByExample.Theorems.Consolidated.TbeOp1608
 public import TopologyByExample.Theorems.Consolidated.TreeLike
-import TopologyByExample.Theorems.Metacompactness
-import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.SparseTwin008
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Spaces.TinyBundle017
 import TopologyByExample.Theorems.SparseTwin016
 
 /-!

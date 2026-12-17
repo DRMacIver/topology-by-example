@@ -8,7 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Group.Tannery
 public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Spaces.SparseTwin014
-public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.SparseTwin013
 import Mathlib.Tactic.TypeStar
 

@@ -11,6 +11,8 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer038
+import TopologyByExample.Spaces.TinyBundle006
+import TopologyByExample.Theorems.SparseTwin003
 import Mathlib.Tactic.Basify
 import Mathlib.Tactic.ENatToNat
 import Mathlib.Tactic.Echelon.Zsqrtd

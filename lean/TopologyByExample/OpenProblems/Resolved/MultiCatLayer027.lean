@@ -16,9 +16,6 @@ public import TopologyByExample.OpenProblems.Resolved.CpTheoryAndFunctionSpaces
 public import TopologyByExample.OpenProblems.Resolved.Helpers.Dimension
 public import TopologyByExample.OpenProblems.TkachukCpVol4
 public import TopologyByExample.OpenProblems.TopologicalGroups
-import TopologyByExample.Operators.Sum
-import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Consolidated.Dimension
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer027`

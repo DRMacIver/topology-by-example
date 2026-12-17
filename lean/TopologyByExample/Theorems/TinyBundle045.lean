@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.DuncanSpace
-public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Theorems.ArcLikeStages
 public import TopologyByExample.Theorems.PolishSpacesOrderDim
+public import TopologyByExample.Theorems.SparseTwin085
 public import TopologyByExample.Theorems.TinyBundle043
 import Mathlib.Tactic.TypeStar
 

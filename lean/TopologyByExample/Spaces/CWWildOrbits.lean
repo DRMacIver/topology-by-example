@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CWWildWedge
+public import TopologyByExample.Spaces.CWWild
 
 /-!
 # Orbits in a wedge at a unique cut point

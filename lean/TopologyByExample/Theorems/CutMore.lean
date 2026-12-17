@@ -16,13 +16,14 @@ public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.RadialInterval
+public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Spaces.SparseTwin029
 public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Spaces.WheelWithoutHub
-public import TopologyByExample.Theorems.ManyOriginsCardinality
+import TopologyByExample.Spaces.HalfOpenInterval
 import Mathlib.Tactic.TypeStar
 
 /-!

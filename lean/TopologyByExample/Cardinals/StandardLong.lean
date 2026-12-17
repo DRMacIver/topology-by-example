@@ -8,9 +8,11 @@ module
 public import TopologyByExample.Cardinals.SparseTwin002
 public import TopologyByExample.Cardinals.StandardCompact
 public import TopologyByExample.Cardinals.StandardDominatingOne
-import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Spaces.AlteredLongRay
+public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.LongRationalRay
-public import TopologyByExample.Spaces.LongSpaceCardinalities
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Spaces.LongCircle
 
 /-!
 # The long line and its relatives

@@ -70,6 +70,7 @@ public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.WedgeAndTailProperties
+import TopologyByExample.Operators.WedgeBlowUpCovering
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedOtherProperties`

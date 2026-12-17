@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Theorems.Category

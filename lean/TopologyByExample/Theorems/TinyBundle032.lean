@@ -10,7 +10,6 @@ public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.TinyBundle020
 import Mathlib.Tactic.TypeStar
 

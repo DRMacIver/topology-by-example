@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.SpecializationPairs
-public import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # Gao's space of binary functions on integer initial segments

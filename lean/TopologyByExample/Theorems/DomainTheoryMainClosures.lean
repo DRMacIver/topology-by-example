@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.OrdinalCardinalities
 import Mathlib.Tactic.TypeStar

@@ -5,7 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Analysis.Normed.Field.Lemmas
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Normed.Order.Lattice
 public import TopologyByExample.Spaces.HeOrder
+public import TopologyByExample.Theorems.DomainTheoryProperties
+import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 
 /-!
 # `TopologyByExample.Spaces.HeCompact`

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
+public import TopologyByExample.Theorems.DispersionPoint
 import Mathlib.Tactic.TypeStar
 
 /-!

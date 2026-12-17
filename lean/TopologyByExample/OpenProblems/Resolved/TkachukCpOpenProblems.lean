@@ -13,18 +13,8 @@ import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.NatEmbedding
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
-import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.TinyBundle047
-public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer026
-public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
-public import TopologyByExample.Theorems.CpOmegaOnePlusOne.SigmaMetacompact
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.SparseTwin023
-public import TopologyByExample.Theorems.TinyBundle057
-public import TopologyByExample.Theorems.SparseTwin004
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblems`

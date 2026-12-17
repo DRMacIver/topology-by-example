@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.RealUltrafilters
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.TinyBundle022
+public import TopologyByExample.Theorems.RealUltrafilters
 public import TopologyByExample.Theorems.Submetrizable
+import TopologyByExample.Theorems.Paracompactness
 import Mathlib.Tactic.TypeStar
 
 /-!

@@ -143,6 +143,7 @@ public import TopologyByExample.Theorems.TinyBundle024
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.ZeroSetCompactness
+import TopologyByExample.Theorems.SparseTwin016
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer004`

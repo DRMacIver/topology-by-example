@@ -6,6 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Spaces.RudinPart03
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # Guessing ladders from diamond

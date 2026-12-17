@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.GroupTheory.GroupAction.Ring
 public import TopologyByExample.Theorems.CWHopfBase
 import Mathlib.Tactic.TypeStar
 

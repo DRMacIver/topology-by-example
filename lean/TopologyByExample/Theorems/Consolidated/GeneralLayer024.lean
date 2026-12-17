@@ -8,6 +8,7 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer022
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
+import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer024`

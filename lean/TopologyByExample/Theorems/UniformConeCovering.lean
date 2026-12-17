@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.TinyBundle044
 import Mathlib.Tactic.TypeStar
 
 /-!

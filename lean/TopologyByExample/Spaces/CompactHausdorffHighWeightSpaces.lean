@@ -5,8 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.CantorBendixsonRank
+public import TopologyByExample.Theorems.CompactHausdorffClasses
+public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 import TopologyByExample.Theorems.FortSpaces
+import TopologyByExample.Theorems.SparseTwin003
 
 /-!
 # High-weight and Boolean ZFC compact Hausdorff spaces

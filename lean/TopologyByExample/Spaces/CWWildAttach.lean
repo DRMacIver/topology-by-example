@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.CWThetaProductsStick
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Theorems.PolishSpacesAtlasBase
+import TopologyByExample.Spaces.CWWildWedge
 import Mathlib.Tactic.Lemma
 
 /-!

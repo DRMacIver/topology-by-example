@@ -6,30 +6,27 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.AlteredLongRay
+public import TopologyByExample.Spaces.BouquetCore
 public import TopologyByExample.Spaces.CWStar
-public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
-public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CountableComplementExtension
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.IntegerBroom
-public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.LongLexicographicProduct
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
 public import TopologyByExample.Spaces.RadialInterval
+public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Spaces.RealsContinuumPower
-public import TopologyByExample.Spaces.SparseTwin025
 public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.ThomasCorkscrew
-public import TopologyByExample.Spaces.TopologistsSineCurveChain
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.WeakHilbert

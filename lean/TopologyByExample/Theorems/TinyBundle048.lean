@@ -6,9 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Theorems.CantorBendixsonRank
+public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.SparseTwin047
+public import TopologyByExample.Theorems.SparseTwin085
+public import TopologyByExample.Theorems.TinyBundle026
 import Mathlib.Tactic.TypeStar
 
 /-!

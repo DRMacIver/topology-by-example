@@ -5,8 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.RudinPart04
-public import TopologyByExample.Theorems.TinyBundle022
+import Mathlib.Order.CompletePartialOrder
+public import TopologyByExample.Spaces.RudinPart01
+public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.Metacompactness
+import TopologyByExample.Spaces.RudinPart02
+import TopologyByExample.Theorems.NormalCountablyMetacompact
 import Batteries.Linter.Basic
 import Batteries.Linter.Misc
 

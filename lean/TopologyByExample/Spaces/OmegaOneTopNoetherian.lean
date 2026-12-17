@@ -5,6 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
+public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.WellOrderUpperSets
 

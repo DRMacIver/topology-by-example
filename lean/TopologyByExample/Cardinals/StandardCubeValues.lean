@@ -6,10 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.TinyBundle008
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+import TopologyByExample.Cardinals.StandardOrdinals
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Cantor cubes, Tychonoff cubes and finite supports

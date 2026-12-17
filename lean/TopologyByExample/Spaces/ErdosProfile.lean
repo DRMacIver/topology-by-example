@@ -5,8 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.TinyBundle013
-public import TopologyByExample.Spaces.TinyBundle008
+import Mathlib.Topology.UniformSpace.Uniformizable
+public import TopologyByExample.Spaces.TinyBundle001
+public import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Operators.Product
+import TopologyByExample.Theorems.SparseTwin022
+import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.TypeStar
 
 /-!

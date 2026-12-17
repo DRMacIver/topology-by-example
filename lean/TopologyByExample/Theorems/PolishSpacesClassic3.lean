@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ArclessDecomposableProperties
+public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
-public import TopologyByExample.Spaces.IrrationalCoordinateProperties
 public import TopologyByExample.Spaces.RationalTangentDisc
+import TopologyByExample.Spaces.IndecomposableExamples
+import TopologyByExample.Theorems.PolishSpacesCompactDim
 import Mathlib.Tactic.TypeStar
 
 /-!

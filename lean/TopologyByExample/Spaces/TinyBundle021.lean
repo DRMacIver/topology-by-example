@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.TinyBundle017
-public import TopologyByExample.Theorems.SequentialCube
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle021`

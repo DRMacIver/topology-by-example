@@ -5,9 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.BingPart02
+public import Mathlib.SetTheory.Ordinal.Topology
+public import TopologyByExample.Spaces.ArensFort
+public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.FortissimoSierpinski
+public import TopologyByExample.Theorems.PSpaces
+import TopologyByExample.Theorems.Indiscrete
+import TopologyByExample.Theorems.SparseTwin015
+import TopologyByExample.Theorems.SparseTwin058
 import Mathlib.Tactic.TypeStar
 
 /-!

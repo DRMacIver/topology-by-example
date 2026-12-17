@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Convex
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.SparseTwin002
 import Mathlib.Tactic.TypeStar
 

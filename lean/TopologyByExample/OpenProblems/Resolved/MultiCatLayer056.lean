@@ -31,6 +31,8 @@ public import TopologyByExample.Theorems.SparseTwin086
 import TopologyByExample.Theorems.TriageBatch4Theorems
 import TopologyByExample.Theorems.TinyBundle067
 public import TopologyByExample.Theorems.WellOrderLowerSet
+import TopologyByExample.Theorems.TinyBundle015
+import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer056`

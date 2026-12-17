@@ -9,7 +9,6 @@ public import Mathlib.Topology.ShrinkingLemma
 public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.TinyBundle021
-public import TopologyByExample.Theorems.TinyBundle026
 import Mathlib.Tactic.TypeStar
 
 /-!

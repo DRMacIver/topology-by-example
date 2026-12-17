@@ -19,17 +19,8 @@ import Mathlib.Topology.Order.LeftRightNhds
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3216
 public import TopologyByExample.OpenProblems.TkachukCpVol4
-public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Theorems.BetaNatLEquivalence
 public import TopologyByExample.Theorems.CompactHausdorffExamples
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Consolidated.TbeOp0449
-public import TopologyByExample.Theorems.CpLinear
-import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.SparseTwin010
-public import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TkachukCpVol4`

@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Spaces.DisjointCubes
-public import TopologyByExample.Spaces.FiniteRealIntervalSums
-public import TopologyByExample.Spaces.SparseTwin011
 public import TopologyByExample.Spaces.SparseTwin038
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 

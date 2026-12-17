@@ -7,9 +7,10 @@ module
 
 public import Mathlib.Topology.Instances.ZMod
 public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
-public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin024
+public import TopologyByExample.Theorems.SparseTwin085
+public import TopologyByExample.Theorems.TinyBundle028
 import Mathlib.Tactic.TypeStar
 
 /-!

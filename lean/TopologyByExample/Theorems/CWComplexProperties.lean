@@ -15,7 +15,6 @@ public import Mathlib.Topology.CWComplex.Classical.Basic
 public import Mathlib.Topology.Homotopy.HSpaces
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import TopologyByExample.Prelude
-public import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!
 # CW-complex and algebraic topology properties

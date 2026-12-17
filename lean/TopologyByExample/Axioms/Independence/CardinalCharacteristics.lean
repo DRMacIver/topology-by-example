@@ -5,9 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Forcing.Examples.RandomAndLargeMA
-public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
+public import TopologyByExample.Axioms.Independence.BinarySouslinTree
+public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
+public import TopologyByExample.Forcing.Examples.DominatingNumberBase
+import TopologyByExample.Forcing.Examples.RandomModel
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Cardinal characteristics of the continuum: faithfulness and independence

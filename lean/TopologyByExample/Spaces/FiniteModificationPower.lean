@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.TychonoffCorkscrew
+public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # A homogeneous Urysohn space that is not functionally Hausdorff

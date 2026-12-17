@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
 public import TopologyByExample.Theorems.OrdinalCardinalities
 import Mathlib.Tactic.TypeStar
 

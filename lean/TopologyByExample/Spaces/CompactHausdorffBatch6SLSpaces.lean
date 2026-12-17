@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
-public import TopologyByExample.Theorems.TinyBundle033
 public import TopologyByExample.Theorems.ScatteredMetricRefinement
+public import TopologyByExample.Theorems.TinyBundle033
 public import TopologyByExample.Theorems.UniformConeCompact
 
 /-!

@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.NovakNormalReduction
 public import TopologyByExample.Spaces.SparseTwin010
 public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Theorems.StoneCechButterflyCH
+import TopologyByExample.Theorems.SpecializationPairs
 import Mathlib.Tactic.TypeStar
 
 /-!

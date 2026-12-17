@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 import Mathlib.Tactic.TypeStar

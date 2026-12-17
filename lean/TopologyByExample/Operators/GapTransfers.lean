@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Theorems.SpecializationContractions
+import TopologyByExample.Theorems.TinyBundle026
 
 /-!
 # Additional operator transfer theorems

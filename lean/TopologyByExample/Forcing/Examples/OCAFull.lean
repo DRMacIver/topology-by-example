@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.OCAModel
-public import TopologyByExample.Forcing.Layer020
-public import TopologyByExample.Forcing.Layer021
+public import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # Full Open Coloring Axiom inside a Countable Transitive Model

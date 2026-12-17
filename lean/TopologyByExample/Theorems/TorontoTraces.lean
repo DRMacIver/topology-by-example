@@ -8,7 +8,6 @@ module
 public import Mathlib.Topology.NatEmbedding
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.Door
 import Mathlib.Tactic.TypeStar
 

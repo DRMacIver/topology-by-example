@@ -25,6 +25,7 @@ public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Theorems.Consolidated.DimensionGap
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import TopologyByExample.Theorems.MillerGlobalSeparator
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ContinuaAndDimension`

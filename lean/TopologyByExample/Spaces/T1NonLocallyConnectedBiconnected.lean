@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
-public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
-public import TopologyByExample.Spaces.RudinPart04
+public import TopologyByExample.Spaces.NyikosPart03
+public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.TwoLimitSequence
+public import TopologyByExample.Theorems.MillerConeBlowUp
 import Mathlib.Tactic.TypeStar
 
 /-!

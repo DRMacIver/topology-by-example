@@ -11,6 +11,7 @@ import TopologyByExample.Spaces.HausdorffBranchSpace
 public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
 public import TopologyByExample.Theorems.CWSubmetrizable
 public import TopologyByExample.Theorems.CountableDeletionTransfer
+import TopologyByExample.Spaces.RigidAttachments
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard02`

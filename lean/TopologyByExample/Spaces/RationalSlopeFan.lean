@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
-public import TopologyByExample.Theorems.DispersionPoint
 
 /-!
 # A completely regular meagre space with a dispersion point

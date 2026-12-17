@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Topology.CWComplex.Classical.Subcomplex
-public import TopologyByExample.Spaces.RealDirectSum
+public import TopologyByExample.Theorems.CWComplexProperties
 
 /-!
 # A cell structure on a closed set makes it a CW-complex

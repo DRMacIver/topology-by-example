@@ -5,8 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.BoxRealPower
+public import TopologyByExample.Spaces.CountableBouquetOfCircles
+public import TopologyByExample.Spaces.WeakHilbert
+public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompleteBiconnectedPart01
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.MillerStageCurves
+import TopologyByExample.Theorems.TinyBundle062
 import Mathlib.Tactic.TypeStar
 
 /-!

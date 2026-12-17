@@ -7,13 +7,13 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Topology.Baire.BaireMeasurable
+public import Mathlib.Topology.Instances.CantorSet
 public import TopologyByExample.Theorems.BrownMonotoneEngulfing
 public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.SparseTwin062
 public import TopologyByExample.Theorems.SparseTwin078
 public import TopologyByExample.Theorems.SparseTwin083
 public import TopologyByExample.Theorems.TinyBundle001
-public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.TinyBundle003
 import Mathlib.Tactic.TypeStar
 

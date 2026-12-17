@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Slices.Horn
 public import TopologyByExample.Spaces.DiscreteReals

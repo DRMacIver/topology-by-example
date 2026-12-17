@@ -29,6 +29,7 @@ public import TopologyByExample.Theorems.KappaDowker
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.SmallDiagonalReflection
+import TopologyByExample.Theorems.Morita.ConjecturesBC
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoreticFlagship`

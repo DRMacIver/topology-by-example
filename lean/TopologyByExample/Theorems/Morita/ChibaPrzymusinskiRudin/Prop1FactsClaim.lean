@@ -6,6 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1FactsFour
+public import TopologyByExample.Theorems.Morita.Pairs
 
 /-!
 # Chiba–Przymusiński–Rudin, Proposition 1: the countability Claim

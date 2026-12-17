@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CompleteMetricBiconnected
 public import TopologyByExample.Theorems.OpenProblemTheorems
+public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 import Batteries.Linter.Basic
 import Batteries.Linter.Misc
 import Mathlib.Tactic.TypeStar

@@ -6,17 +6,18 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.Basic
-import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-import TopologyByExample.Theorems.NoetherianCountability
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.UniqueSequentialLimits
+import TopologyByExample.Cardinals.Inequalities
+import TopologyByExample.Theorems.NoetherianCountability
 import TopologyByExample.Theorems.ScatteredOpenOrbits
 import TopologyByExample.Theorems.ScatteredPSpaceHomeomorphisms
+import TopologyByExample.Theorems.SparseTwin051
 import TopologyByExample.Theorems.SparseTwin056
 import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 import TopologyByExample.Theorems.WedgeAndTailProperties
 import Mathlib.Tactic.TypeStar
 

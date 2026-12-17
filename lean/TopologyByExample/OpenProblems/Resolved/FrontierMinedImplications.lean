@@ -51,6 +51,9 @@ public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
 public import TopologyByExample.Theorems.TinyBundle025
 public import TopologyByExample.Theorems.SparseTwin075
 public import TopologyByExample.Theorems.SpaceProperties.DeletedPlankRadial
+import TopologyByExample.Theorems.MultipleOriginArcs
+import TopologyByExample.Spaces.SigmaProductCantorCube
+import TopologyByExample.Theorems.LeafBundle031
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedImplications`

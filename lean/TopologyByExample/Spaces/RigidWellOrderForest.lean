@@ -7,6 +7,10 @@ module
 
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Theorems.CompactHausdorffCore
+public import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Spaces.StoneCechNaturals
+import TopologyByExample.Theorems.DomainTheoryCore
+import TopologyByExample.Theorems.SparseTwin015
 
 /-!
 # Rigid Alexandrov spaces assembled from initial segments

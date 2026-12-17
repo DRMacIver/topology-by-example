@@ -11,32 +11,14 @@ public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer001
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Spaces.SparseTwin003
-public import TopologyByExample.Spaces.SparseTwin007
-public import TopologyByExample.Spaces.AttachedDispersionFan
-public import TopologyByExample.Spaces.BaloghSpaces
-public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
-public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
-public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
-public import TopologyByExample.Spaces.BingPart02
-public import TopologyByExample.Spaces.CollapsedBernstein
-public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
-import TopologyByExample.Spaces.SparseTwin014
 public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
-public import TopologyByExample.Theorems.SparseTwin042
-public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.ScatteredSobriety
 public import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.Consolidated.CompleteErdos
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.PseudoArcExtension
 public import TopologyByExample.Theorems.Consolidated.Sweep29
-public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
 
 /-!

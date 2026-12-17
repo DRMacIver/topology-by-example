@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Spaces.LeafBundle026
-public import TopologyByExample.Spaces.SparseTwin010
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.FinitePosetRefinement.Arbitrary
 public import TopologyByExample.Theorems.FinitePosetRefinement.BabelTail
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Intrinsic Brouwer-type characterisations of the Babel cubes

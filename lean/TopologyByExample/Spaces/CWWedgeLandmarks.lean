@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.CWWedgeBase
+public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Theorems.CWComplexExclusions
+import TopologyByExample.Theorems.SparseTwin031
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 

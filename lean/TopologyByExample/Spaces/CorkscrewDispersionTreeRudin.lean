@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Theorems.CorkscrewDispersionTree
+import TopologyByExample.Theorems.NormalCountablyMetacompact
 
 /-!
 # The Tychonoff corkscrew dispersion tree over Rudin's Dowker space

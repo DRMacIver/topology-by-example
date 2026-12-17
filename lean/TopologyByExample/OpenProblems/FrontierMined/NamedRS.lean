@@ -11,19 +11,19 @@ public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.RSWPol
-public import TopologyByExample.Spaces.SparseTwin025
-public import TopologyByExample.Spaces.SparseTwin037
 public import TopologyByExample.Spaces.RealDirectSum
-public import TopologyByExample.Spaces.SparseTwin055
-public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
-public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
+public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.SolomonVariant
+public import TopologyByExample.Spaces.SparseTwin025
+public import TopologyByExample.Spaces.SparseTwin037
+public import TopologyByExample.Spaces.SparseTwin055
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.SwingleProfiles
 

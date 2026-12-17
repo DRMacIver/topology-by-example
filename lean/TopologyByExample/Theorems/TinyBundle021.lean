@@ -12,6 +12,7 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin042
 public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.TinyBundle014
+import TopologyByExample.Theorems.TinyBundle005
 import Mathlib.Tactic.TypeStar
 
 /-!

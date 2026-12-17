@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-public import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Batch 3 Completion (Models 2, 3, 5a, 5b, 6) and Models 7a & 7b

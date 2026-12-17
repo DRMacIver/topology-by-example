@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.ClassicSix
-public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Cardinals.SpacesGchFrontier
 public import TopologyByExample.Crosswalk.AssertDecl
 

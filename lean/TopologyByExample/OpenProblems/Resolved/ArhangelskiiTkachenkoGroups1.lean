@@ -22,16 +22,13 @@ public import Mathlib.Topology.Instances.Int
 public import Mathlib.Topology.Instances.ZMod
 import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.Metrizable.CompletelyMetrizable
-import TopologyByExample.Cardinals.SpacesCore
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
-import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SparseTwin015
-import TopologyByExample.Theorems.SparseTwin006
-import TopologyByExample.Theorems.SparseTwin003
+import TopologyByExample.Cardinals.SpacesCore
+import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups1`

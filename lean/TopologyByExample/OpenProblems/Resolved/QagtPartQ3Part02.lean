@@ -11,16 +11,13 @@ public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.TietzeExtension
 import Mathlib.Topology.Ultrafilter
-public import TopologyByExample.OpenProblems.QagtPartQ3
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3
 public import TopologyByExample.Spaces.DiscreteReals
-public import TopologyByExample.Spaces.SparseTwin008
-import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer013
-public import TopologyByExample.Theorems.Consolidated.Sapirovskii
-import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.Sapirovskii.Basic
+import TopologyByExample.Spaces.DoubleUltrafilter
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part02`
