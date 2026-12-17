@@ -51,7 +51,10 @@ The Babel cube is strongly self-similar. It is
 [homeomorphic to its countable power](results/power.md) and to
 [its product with any countable product of nonempty finite T₀ spaces](results/product-with-finite-spaces.md);
 [every point has a base of open neighbourhoods homeomorphic to it](results/open-copies.md), and
-[every nonempty compact open subset is homeomorphic to it](results/compact-open-sets.md). It is homeomorphic to
+[every nonempty compact open subset is homeomorphic to it](results/compact-open-sets.md). Even so,
+its lattice of compact open subsets is
+[not homogeneous](results/non-homogeneous-compact-open-lattice.md), and it contains
+[infinite ascending specialisation chains](results/specialisation-chains.md). It is homeomorphic to
 [the product of the Cantor set and the connected Babel cube](results/cantor-decomposition.md), so
 [its components are copies of the connected Babel cube](results/components.md) and
 [its space of components is the Cantor set](results/component-space.md). Among nonempty

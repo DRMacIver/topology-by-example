@@ -111,7 +111,11 @@ Cantor set. Hence $X \cong 2^{\mathbb{N}} \times \mathcal{C} \cong \mathcal{B}$ 
 
 Condition (1) is equivalent to requiring that every spectral map (a continuous map under which
 preimages of compact open sets are compact) from $X$ to a finite T₀ space factors through a
-projection $X \cong G \times Y \to G$ onto a finite T₀ direct factor.
+projection $X \cong G \times Y \to G$ onto a finite T₀ direct factor. For connected spaces,
+splitting every single compact open subset already suffices, as shown in
+[the Brouwer-type characterisation of the connected Babel cube](../../connected-babel-cube/results/brouwer-characterisation.md);
+whether single-set splitting suffices in the disconnected setting is an
+[open problem](../../../problems/single-compact-open-factor-splitting.md).
 
 Neither condition can be omitted or weakened to retractions. Let $S_\omega = \mathbb{N} \cup
 \{\infty\}$ carry the Scott topology whose nonempty open sets are the rays $[n, \infty]$
@@ -121,7 +125,9 @@ which every point has a base of open neighbourhoods homeomorphic to $\mathcal{B}
 Yet $\mathcal{B} \times S_\omega$ is not homeomorphic to any product of finite T₀ spaces: for any
 $b \in \mathcal{B}$, the specialisation interval between $(b, \infty)$ and $(b, 0)$ is infinite
 and totally ordered by specialisation, whereas in any product of finite T₀ spaces a totally ordered
-specialisation interval can vary in at most one coordinate and is therefore finite. On the other
+specialisation interval can vary in at most one coordinate and is therefore finite (in contrast to
+[unbounded ascending specialisation chains](specialisation-chains.md), which do occur in
+$\mathcal{B}$). On the other
 hand, adjoining a two-point chain $m_P < a_P < b_P$ above a chosen point $m_P$ of each factor $P$
 of $\mathcal{B}^{\mathbb{N}}$ produces a countable product $W$ of nonempty finite T₀ spaces
 (hence satisfying (1)) in which every nonempty finite T₀ space is a retract of every nonempty open
