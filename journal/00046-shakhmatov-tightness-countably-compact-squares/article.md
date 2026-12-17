@@ -11,7 +11,7 @@ In this paper we answer both questions in the negative in $\mathsf{ZFC}$: **ther
 
 Because every subgroup of a Cantor cube $(\mathbb{Z}/2\mathbb{Z})^\lambda$ is zero-dimensional and Tychonoff, a single group refutes both Shakhmatov's Problem L8 and Arhangel'skii's Open Problem 24 simultaneously. In fact, $G$ enjoys two stronger properties than required: every countable subset of $G$ has compact closure ($\omega$-boundedness), and every subset of $G$ has a relatively dense subset of cardinality at most $\mathfrak{c}^{++}$ (hereditary density at most $\mathfrak{c}^{++}$).
 
-Notice that Shakhmatov's Problem L8 also raises a separate follow-up question for countable tightness—whether $t(G) = \aleph_0$ implies $t(G \times G) = \aleph_0$ for a countably compact Hausdorff group. Because our group has tightness bounded by $\mathfrak{c}^{++}$ and square tightness $\mathfrak{c}^{+++}$, that countable-tightness question remains open.
+Notice that Shakhmatov's Problem L8 also raises a separate follow-up question for countable tightness—whether $t(G) = \aleph_0$ implies $t(G \times G) = \aleph_0$ for a countably compact Hausdorff group (TBE-OP-11239). Because our group has tightness bounded by $\mathfrak{c}^{++}$ and square tightness $\mathfrak{c}^{+++}$, that countable-tightness question remains open.
 
 ### How the construction works
 

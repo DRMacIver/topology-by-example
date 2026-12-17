@@ -2,7 +2,7 @@ id: TBE-J-00046
 slug: shakhmatov-tightness-countably-compact-squares
 title: "Tightness Can Increase on Squaring an $\\omega$-Bounded Boolean Group"
 short_title: "Tightness of squares of countably compact groups"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Topological Groups"
 models:
@@ -74,6 +74,10 @@ novelty_note: >-
   implies $t(G \times G) = \aleph_0$ for a countably compact Hausdorff group)
   is not addressed by this construction.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Added link to follow-up open problem TBE-OP-11239 (countable-tightness case of Problem L8)."
+    pdf: "releases/TBE-J-00046-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

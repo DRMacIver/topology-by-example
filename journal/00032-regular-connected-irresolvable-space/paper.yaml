@@ -2,7 +2,7 @@ id: TBE-J-00032
 slug: regular-connected-irresolvable-space
 title: "An Infinite Regular Connected Irresolvable Space in $\\mathsf{ZFC}$"
 short_title: "An infinite regular connected irresolvable space"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "General & Ordered Topology"
 models:
@@ -54,6 +54,10 @@ novelty_note: >-
   conclusion; as always, no priority claim is made beyond the checked
   references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Added link to follow-up open problem TBE-OP-11246 (normal connected irresolvable space in ZFC)."
+    pdf: "releases/TBE-J-00032-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."
