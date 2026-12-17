@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Separation.Connected
+public import TopologyByExample.Theorems.CompactHausdorffClasses
+public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.TinyBundle029
 import Mathlib.Tactic.TypeStar

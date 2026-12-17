@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Spaces.StarMetrization
-public import TopologyByExample.Theorems.CWComplexExclusions
-import TopologyByExample.Theorems.CWSubmetrizable
 public import TopologyByExample.Theorems.CompactTests
-import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
+import TopologyByExample.Spaces.StarMetrization
+import TopologyByExample.Theorems.CWSubmetrizable
+import TopologyByExample.Theorems.NetworkValues
 import Mathlib.Tactic.TypeStar
 
 /-!

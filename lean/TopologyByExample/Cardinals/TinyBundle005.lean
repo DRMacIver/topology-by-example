@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Cardinals.SparseTwin002
 public import TopologyByExample.Cardinals.TinyBundle004
+public import TopologyByExample.Spaces.StoneCechRemainder
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

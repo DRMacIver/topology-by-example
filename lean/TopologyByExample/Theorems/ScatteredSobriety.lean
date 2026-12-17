@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.DomainTheoryCore
+public import TopologyByExample.Theorems.DomainTheoryProperties
 import Mathlib.Tactic.TypeStar
 
 /-!

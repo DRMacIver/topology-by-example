@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CWCircleBase
-public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.CWWedgeBase
+import TopologyByExample.Theorems.CWComplexExclusions
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 

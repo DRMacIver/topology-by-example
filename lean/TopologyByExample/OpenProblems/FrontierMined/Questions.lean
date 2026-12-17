@@ -7,14 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Spaces.BoxRealPower
-public import TopologyByExample.Spaces.DuncanSpace
-public import TopologyByExample.Spaces.Ellentuck
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
-public import TopologyByExample.Spaces.TinyBundle013
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Selected problems from the literature and studies

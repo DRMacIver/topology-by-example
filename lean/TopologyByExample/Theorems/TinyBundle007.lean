@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.HalfOpenInterval
-public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.SparseTwin014
 public import TopologyByExample.Theorems.TinyBundle006
 public import TopologyByExample.Theorems.UltraconnectedDispersion
+import TopologyByExample.Theorems.TinyBundle005
 import Mathlib.Tactic.TypeStar
 
 /-!

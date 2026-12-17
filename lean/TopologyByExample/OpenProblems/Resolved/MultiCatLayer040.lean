@@ -5,13 +5,20 @@ Authors: Evgenii Pavlov, Deklan Webster, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
+public import Mathlib.Basic.Finite.Defs
+public import Mathlib.Order.Directed
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.SetTheory.ZFC.Basic
+import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.SetTheory.Cardinal.Continuum
+import Mathlib.SetTheory.ZFC.Ordinal
+import Mathlib.Topology.Bases
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups1Part03
 import TopologyByExample.OpenProblems.Resolved.Helpers.FreeBoolean
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer039
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer060
 import TopologyByExample.OpenProblems.Resolved.SetTheoreticFlagship
-public import TopologyByExample.Theorems.Consolidated.PerfectNormal
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer040`

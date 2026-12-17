@@ -6,7 +6,6 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Topology.MetricSpace.Thickening
-public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 

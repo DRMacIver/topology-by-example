@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Nat.Nth
-public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SparseTwin010
 public import TopologyByExample.Theorems.SparseTwin022
+import TopologyByExample.Operators.Product
 
 /-!
 # Duncan's space and its properties

@@ -4,7 +4,7 @@ status: series
 volume: 1
 title: Separation, Connectedness, and Covering
 subtitle: A Complete Classification of Thirty Topological Properties
-version: "0.3.9"
+version: "0.3.11"
 date: "2026-12-17"
 slice: connectedness-separation-covering
 summary: >-

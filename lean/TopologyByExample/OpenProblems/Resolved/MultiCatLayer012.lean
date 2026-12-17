@@ -13,29 +13,12 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DiscreteErdosStars
 public import TopologyByExample.Spaces.ListWedge
 import TopologyByExample.Spaces.OmegaOneTopNoetherian
 import TopologyByExample.Spaces.RigidWellOrderForest
-import TopologyByExample.Theorems.BiconnectedObstructions
-import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompleteProperties
-import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.CuratedPruningPass1
-import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.KCSquare
-import TopologyByExample.Theorems.TinyBundle009
-import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-import TopologyByExample.Theorems.SizeTwoGapResolutions
-import TopologyByExample.Theorems.Submetrizable
 import TopologyByExample.Theorems.TriageBatch4Theorems
-import TopologyByExample.Theorems.UniqueSequentialLimits
-import TopologyByExample.Theorems.WellOrderUpperSets
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer012`

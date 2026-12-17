@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Spaces.CantorSetPerfect
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SparseTwin004
 public import TopologyByExample.Theorems.SparseTwin044
 

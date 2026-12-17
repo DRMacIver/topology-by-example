@@ -6,11 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.BundlePart11
-public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart01
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
-public import TopologyByExample.Slices.FiniteT0.BundlePart04
-public import TopologyByExample.Slices.FiniteT0.BundlePart09
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 import Mathlib.Tactic.TypeStar
 
 /-!

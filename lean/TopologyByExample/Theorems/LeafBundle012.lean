@@ -8,13 +8,12 @@ module
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.CocountableFibreProperties
+public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
-public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.CountableScottLattice
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.Gao
-public import TopologyByExample.Spaces.LambdaProfile
-public import TopologyByExample.Spaces.MisraPart03
+public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.OpenNatKhalimskyOmegaOne
 public import TopologyByExample.Spaces.OpenNatTychonoffPlank
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
@@ -25,6 +24,7 @@ public import TopologyByExample.Spaces.SparseTwin055
 public import TopologyByExample.Spaces.WeakPPointDeletion
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.TailCleanupMainClosures
+import TopologyByExample.Theorems.TinyBundle031
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 

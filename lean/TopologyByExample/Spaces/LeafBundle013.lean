@@ -160,7 +160,7 @@ private theorem add {F : Set (Set D)} (hc : F.Countable) {s : ℕ → Set D}
   have hall (i j : ℕ) : (s i ∩ f j).Finite := by
     rcases hm j with h | h
     · exact hF i _ h
-    · simp [h]
+    · simp only [h, empty_subset, inf_of_le_right, finite_empty]
   let t := fun i ↦ s i \ ⋃ j ∈ Iic i, f j
   have ht (i) : t i ⊆ s i := sdiff_subset
   have hd (i) : (s i \ t i).Finite := by
@@ -860,7 +860,8 @@ instance : T0Space Point := (t0Space_iff_inseparable _).mpr fun _ _ h ↦
 
 private def tail (n : ℕ) : Set Point := {x | ∀ i, x = r i → n ≤ i}
 
-private theorem p_mem (n : ℕ) : p ∈ tail n := by simp [tail]
+private theorem p_mem (n : ℕ) : p ∈ tail n := by simp only [tail, mem_ofPred_eq, reduceCtorEq,
+    IsEmpty.forall_iff, implies_true]
 
 private theorem tail_upper {n : ℕ} (hx : x ∈ tail n) (h : rel x y) : y ∈ tail n := by
   intro i hi
@@ -988,8 +989,8 @@ private def collapse (n : ℕ) : Point → TwoTops Label
 
 private theorem retract (n : ℕ) : Function.LeftInverse (collapse n) (branch n) := by
   rintro (_ | _ | i)
-  · simp [branch, collapse]
-  · simp [branch, collapse]
+  · simp only [collapse, branch, Bool.false_eq_true, and_false, ↓reduceIte]
+  · simp only [collapse, branch, and_self, ↓reduceIte]
   have hi : i = 1 ∨ i = other :=
     ((show ∀ t : ZMod 2, t = 0 ∨ t = 1 by decide) i.toAdd).imp
       (fun h ↦ Multiplicative.toAdd.injective h)
@@ -1220,7 +1221,8 @@ theorem notFinite : ¬Finite Space := fun _ ↦ _root_.not_finite Space
 
 instance : TopologicalSpace Space where
   IsOpen U := (U.Nonempty → Uᶜ.Finite) ∧ IsOpen (old ⁻¹' U)
-  isOpen_univ := by simp
+  isOpen_univ := by simp only [univ_nonempty, compl_univ, finite_empty, imp_self, preimage_univ,
+      isOpen_univ, and_self]
   isOpen_inter U V hu hv := by
     refine ⟨fun h ↦ ?_, hu.2.inter hv.2⟩
     rw [compl_inter]
@@ -1499,7 +1501,7 @@ private theorem t1_punctured : T1Space (punctured X) := by
   have he : ({x} : Set (punctured X)) = Subtype.val ⁻¹' F := by
     ext y
     have hn : y.val ≠ base OpenExtension.point := y.property
-    simp [F, hn, Subtype.ext_iff]
+    simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage, mem_insert_iff, hn, false_or, F]
   rw [he]
   exact hc.preimage continuous_subtypeVal
 
@@ -1527,7 +1529,8 @@ theorem singleton_component :
     apply isOpen_iff_mem_nhds.mpr
     intro t ht
     have he : γ t = point := ht
-    have hn : γ t ∈ punctured X := by simp [he, punctured]
+    have hn : γ t ∈ punctured X := by simp only [punctured, he, mem_compl_iff, mem_singleton_iff,
+        reduceCtorEq, not_false_eq_true]
     obtain ⟨U, ⟨hu, htu, hp⟩, hh⟩ := (isOpen_isPathConnected_basis t).mem_iff.mp
       ((hq.preimage γ.continuous).mem_nhds hn)
     have := isPathConnected_iff_pathConnectedSpace.mp hp
@@ -1782,7 +1785,7 @@ theorem spectrumNoDispersion : ¬ HasCountableDispersionSet spectrum.total := by
     obtain ⟨e, he⟩ := exists_surjective_nat (ℕ → Bool)
     obtain ⟨k, hk⟩ := he (fun n ↦ !(e n n))
     have hx := congrFun hk k
-    simp at hx
+    simp only [Bool.eq_not_self] at hx
   let : Uncountable spectrum.I := hu
   exact noDispersion spectrum
 
@@ -1859,7 +1862,7 @@ theorem pseudo_sierpinski_power (I : Type*) : Pseudo (I → Prop) := by
     refine F.finite_toSet.isOpen_biInter fun i _ ↦ ?_
     by_cases hi : x i
     · simpa [hi] using (continuous_Prop.mp (continuous_apply i : Continuous fun z : I → Prop ↦ z i))
-    · simp [hi]
+    · simp only [hi, IsEmpty.forall_iff, ofPred_true, isOpen_univ]
   obtain ⟨y, hy, hya⟩ := mem_closure_iff.mp hx U ho (mem_iInter₂.mpr fun _ _ ↦ id)
   refine ha.mem (f := fun _ : ℕ ↦ y) (fun _ ↦ hya) ?_
   refine tendsto_pi_nhds.mpr fun i ↦ tendsto_nhds_Prop.mpr fun hi ↦ ?_
@@ -2016,7 +2019,7 @@ theorem local_star {f : Z → Space} (hf : Continuous f)
     have h := constant_local hf edges_open ⟨(k, b), he.symm⟩ edges_cont
     filter_upwards [h] with w hw
     rw [CofiniteTopology.of.injective hw, he]
-    simp [down]
+    simp only [down, mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_self, or_false]
   | vertex k =>
     have hz' : f z ∈ strip (k % 3) := by rw [he]; rfl
     have h := constant_local hf (strip_open _) hz' (label_cont _)
@@ -2028,7 +2031,7 @@ theorem local_star {f : Z → Space} (hf : Continuous f)
     | limit => exact False.elim (by rw [e] at hm; exact hm)
     | vertex l =>
       rw [e] at hh
-      simp [down, show l = k from hh]
+      simp only [down, show l = k from hh, mem_singleton_iff]
     | edge l b =>
       rw [e] at hh
       change (if l % 3 = k % 3 then l else target l b) = k at hh
@@ -2062,7 +2065,8 @@ private theorem view_limit (k : ℕ) {U : Set Pseudocircle} (hu : a₀ ∈ U) :
     view k ⁻¹' U ∈ 𝓝 limit := by
   let F := ⋃ m ∈ Iic k, {vertex m, edge m false, edge m true}
   let D := ⋃ x ∈ F, down x
-  have hf : F.Finite := (finite_Iic k).biUnion fun m _ ↦ by simp
+  have hf : F.Finite := (finite_Iic k).biUnion fun m _ ↦ by simp only [finite_insert,
+      finite_singleton]
   have ho : IsClosed D := hf.isClosed_biUnion fun _ _ ↦ closed _
   have hz : limit ∉ D := by simp [D, F, down]
   filter_upwards [ho.isOpen_compl.mem_nhds hz] with x hx
@@ -2073,7 +2077,7 @@ private theorem view_limit (k : ℕ) {U : Set Pseudocircle} (hu : a₀ ∈ U) :
     have hj : j ≠ k := by
       rintro rfl
       exact hx (mem_iUnion₂.mpr ⟨vertex j, by simp [F], by simp [down]⟩)
-    simp [view, hj]
+    simp only [view, hj, ↓reduceIte]
   | edge j b =>
     have hj : k < j := by
       by_contra! h
@@ -2106,8 +2110,8 @@ private def imagePath (k : ℕ) {x y : Space} (p : Path x y) :
     Path (view k x) (view k y) where
   toFun := view k ∘ p
   continuous_toFun := view_cont k p.continuous
-  source' := by simp
-  target' := by simp
+  source' := by simp only [comp_apply, Path.source]
+  target' := by simp only [comp_apply, Path.target]
 
 private def imageClass (k : ℕ) {x y : Space} (p : Q x y) :
     Q (view k x) (view k y) := by
@@ -2239,7 +2243,7 @@ private theorem tour_main {a b c d e f g i : Pseudocircle} (ha : b ⤳ a) (hb : 
     (ef : f = a₀) (eg : g = a₀) (ei : i = a₀) :
     tour ha hb hc hd he hf hg hi = circuit.cast ea ea := by
   subst a b c d e f g i
-  simp [tour, circuit, AlexandrovLoops.step_self]
+  simp only [tour, step_self, trans_symm, trans_refl, circuit, trans_assoc, cast_rfl_rfl]
 
 private theorem tour_zero {a b c d e f g i : Pseudocircle} (ha : b ⤳ a) (hb : b ⤳ c)
     (hc : d ⤳ c) (hd : d ⤳ e) (he : f ⤳ e) (hf : f ⤳ g) (hg : i ⤳ g) (hi : i ⤳ a)
@@ -2247,7 +2251,7 @@ private theorem tour_zero {a b c d e f g i : Pseudocircle} (ha : b ⤳ a) (hb : 
     (ef : f = a₀) (eg : g = a₀) (ei : i = a₀) :
     tour ha hb hc hd he hf hg hi = Path.Homotopic.Quotient.refl a := by
   subst a b c d e f g i
-  simp [tour, AlexandrovLoops.step_self]
+  simp only [tour, step_self, trans_symm, trans_refl]
 
 private theorem square_image (k : ℕ) :
     imageClass k (Path.Homotopic.Quotient.mk (square k)) =
@@ -2376,12 +2380,12 @@ private theorem arrival_cont (k : ℕ) : Continuous (arrival k) := by
   have hct : ContinuousAt (walk k ∘ fun s : I ↦ s.val⁻¹ - 1) t :=
     Tendsto.comp (walk_cont k _ (hm t ht)) (tendsto_nhdsWithin_iff.mpr ⟨hc, he.mono hm⟩)
   refine hct.congr_of_eventuallyEq ?_
-  exact he.mono fun s hs ↦ by simp [arrival, hs]
+  exact he.mono fun s hs ↦ by simp only [arrival, hs, ↓reduceIte, comp_apply]
 
 private def approach (k : ℕ) : Path limit (vertex k) where
   toFun := arrival k
   continuous_toFun := arrival_cont k
-  source' := by simp [arrival]
+  source' := by simp only [arrival, ↓reduceIte]
   target' := by simp [arrival, walk]
 
 private def loop (k : ℕ) : Path limit limit :=
@@ -2395,7 +2399,7 @@ private theorem main_value (χ : FundamentalGroup Pseudocircle a₀ →* C₂)
   let g := FundamentalGroup.fromPath r
   change χ (g⁻¹ * (FundamentalGroup.fromPath circuit * g)) = _
   rw [map_mul, map_mul, map_inv]
-  simp [mul_comm]
+  simp only [mul_comm, mul_inv_cancel_comm]
 
 private def elem (k : ℕ) : FundamentalGroup Space limit :=
   FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (loop k))
@@ -2676,7 +2680,8 @@ theorem dimension : DimAtMostOneSpace (TwoPoleExtension X) := by
     exact (show x ∉ V k from by simp [V, show ¬(k = i ∨ k = j) from hn]) hk
   apply (ncard_le_ncard hs).trans
   by_cases he : i = j
-  · simp [he]
+  · simp only [he, mem_singleton_iff, insert_eq_of_mem, ncard_singleton, Nat.reduceAdd,
+      Nat.one_le_ofNat]
   rw [ncard_pair he]
 
 /-- Torsion in integral homology persists when the poles are adjoined. -/

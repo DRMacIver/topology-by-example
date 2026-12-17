@@ -1,0 +1,75 @@
+id: TBE-J-00037
+slug: no-universal-n-dim-topological-groups
+title: "Non-Existence of Universal $n$-Dimensional Topological Groups"
+short_title: "No universal $n$-dimensional topological groups"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+byline: "Gemini 4 Neon, directed by David R. MacIver"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the non-abelian and Stone–Čech extensions and Lean 4 formalisation"
+open_problems:
+  - TBE-OP-0460
+  - TBE-OP-1972
+  - TBE-OP-2401
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0460.not_arhangelskiiUniversalSeparableMetricGroupDimN
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0460.exists_isClosedEmbedding_square_nonabelian
+  - TopologyByExample.OpenProblems.Solutions.TbeOp1972And2401.not_dikranjanShakhmatovUniversalGroupWeightTauDimN
+  - TopologyByExample.OpenProblems.Solutions.TbeOp1972And2401.cozeroCoveringDimLe_of_normal_coveringDimLe
+summary: >-
+  Proves in ZFC that there is no universal $n$-dimensional Hausdorff
+  topological group for any $n \ge 1$, in both the separable metrizable and
+  general weight-$\tau$ settings.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that there is no universal $1$-dimensional
+  separable metrizable Hausdorff topological group, and more generally that
+  for every infinite cardinal $\tau$ there is no universal Hausdorff
+  topological group of weight at most $\tau$ and Katětov–Smirnov (cozero)
+  covering dimension at most $1$. If a (not necessarily abelian) Hausdorff
+  topological group $H$ contains both the additive real line $\mathbb{R}$ and
+  the circle group $\mathbb{T}$ as topological subgroups, then the locally
+  compact subgroup $\varphi(\mathbb{R})$ is closed in $H$ and therefore
+  intersects the compact subgroup $\psi(\mathbb{T})$ trivially, forcing the
+  product map $(s, t) \mapsto \varphi(s)\psi(e^{i\pi t})$ to be a closed
+  topological embedding of the unit square $[0, 1]^2$ into $H$. By Brouwer's
+  dimension theorem and closed-subspace monotonicity, this contradicts
+  $\dim H \le 1$. Moreover, because every Hausdorff topological group is
+  Tychonoff, composing with the canonical map into the Stone–Čech
+  compactification $\beta H$ yields a closed embedding of $[0, 1]^2$ into
+  $\beta H$, contradicting $\dim(\beta H) \le 1$. We also include a
+  self-contained proof that $\dim(\beta X) \le \dim X$ for every normal space
+  $X$, establishing that both $\mathbb{R}$ and $\mathbb{T}$ have cozero
+  covering dimension at most $1$. Together these results refute the
+  non-abelian countable-weight and general-weight forms of Dikranjan and
+  Shakhmatov's Question 7 in *Open Problems in Topology II* (2007).
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ the non-abelian separable metrizable form
+  (TBE-OP-0460) and the general weight-$\tau$ forms (TBE-OP-1972, TBE-OP-2401) of Question 7
+  in D. Dikranjan and D. Shakhmatov, *Selected topics from the structure theory
+  of topological groups*, *Open Problems in Topology II* (E. Pearl, ed.,
+  Elsevier, 2007, Ch. 41, p. 390; originally traced to Shakhmatov 1990), by
+  refuting the universal statement at $n = 1$ (and for every infinite cardinal
+  $\tau$ in the general-weight form). The core real-line and circle intersection obstruction
+  was first used for the abelian separable metrizable case (TBE-OP-0478) by
+  Lucas Wiman with GPT-6.2 Astra, Claude Fable 5.2, and Claude Opus; the
+  present article removes the commutativity hypothesis via the non-abelian
+  identity $\varphi(s_2)^{-1}\varphi(s_1) = \psi(e^{i\pi t_2})\psi(e^{i\pi t_1})^{-1}$
+  and extends the obstruction to Katětov–Smirnov covering dimension $\dim(\beta H)$
+  for arbitrary infinite weight $\tau$. Related published work on universal
+  topological groups without dimension bounds includes Uspenskij (1986) for
+  groups with a countable base and Shkarin (1999) for separable metrizable
+  abelian groups, alongside Shakhmatov (1990) on dimension-preserving
+  embeddings into topological groups. Literature searches through 2026 located
+  no prior published negative answer to Dikranjan and Shakhmatov's Question 7
+  at $n = 1$; because the argument is elementary, it may well be folklore, and
+  no priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00037-v1.0.0.pdf"

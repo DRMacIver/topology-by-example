@@ -14,9 +14,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
-import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Theorems.Consolidated.TbeOp0051
-public import TopologyByExample.Theorems.TinyBundle037
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit1GeneralContinuaAlgCp`
@@ -222,7 +220,7 @@ private theorem infiniteDim : Opit1GeneralContinuaAlgCp.IsInfiniteDimRealSpace B
   refine ⟨g, fun c h ↦ hg ?_⟩
   rw [h]
   change (evalCLM ℝ a) _ = (evalCLM ℝ b) _
-  simp [map_sum, he]
+  simp only [Finset.univ_eq_attach, map_sum, map_smul, evalCLM_apply, he, smul_eq_mul]
 
 private abbrev Pair := {q : K × K // q.1 ≠ q.2}
 private abbrev Param := Pair × K × ℝ
@@ -236,7 +234,7 @@ private theorem evalDiff_apply (p : Param) (g : B) :
 private theorem evalDiff_ne (p : Param) : evalDiff p ≠ 0 := by
   intro h
   have ht := DFunLike.congr_fun h (1 : B)
-  simp [evalDiff_apply] at ht
+  simp only [evalDiff_apply, ne_eq, one_apply, sub_self, mul_one, zero_add, zero_apply] at ht
   obtain ⟨g,hg⟩ := separates p.1.property
   have h' := DFunLike.congr_fun h g
   rw [evalDiff_apply] at h'
@@ -288,7 +286,8 @@ theorem negative_as_printed :
       (by simp : (0 : ℝ) ∈ closure ({0}ᶜ : Set ℝ))
   apply (hval ⟨evalDiff (v a 0), evalDiff_ne _⟩).1
   ext z
-  have hz : evalDiff (v a 0) = evalDiff (v z 0) := by simp [evalDiff,v]
+  have hz : evalDiff (v a 0) = evalDiff (v z 0) := by simp only [evalDiff, ne_eq, zero_smul,
+      add_zero, v]
   change f ⟨evalDiff (v a 0),_⟩ z = 0
   simpa only [F, ← hz] using hzero z
 
@@ -391,7 +390,7 @@ private theorem finite_near (hv : Dense (Submodule.span ℝ (Set.range v) : Set 
         mul_le_mul (by exact_mod_cast (le_max_left _ _).trans hmi)
           (hz.le.trans hsum) hr.le (by positivity)
   have hw : w v (k / 2) z = 0 := max_eq_left (sub_nonpos.2 hwi)
-  simp [coeff, hw]
+  simp only [coeff, hw, zero_mul, neg_zero, ite_self]
 
 private def selector (u : X B) : B := ∑' k : ℕ, coeff v k u • v k
 
@@ -410,7 +409,7 @@ private theorem continuous_selector (hv : Dense (Submodule.span ℝ (Set.range v
 private theorem ann_partial (N : ℕ) (u : X B) :
     u.val (∑ k ∈ range (2 * N), coeff v k u • v k) = 0 := by
   induction N with
-  | zero => simp
+  | zero => simp only [ne_eq, mul_zero, Finset.range_zero, sum_empty, map_zero]
   | succ N ih =>
     rw [Nat.mul_succ, Finset.sum_range_succ, Finset.sum_range_succ, map_add, map_add, ih]
     simp only [ContinuousLinearMap.map_smul, smul_eq_mul, ceven, codd, eval]
@@ -441,7 +440,7 @@ private theorem pointwise (hi : LinearIndependent ℝ v)
         have := mem_range.1 hk
         dsimp [n] at this
         omega)), abs_zero]
-    simp [w, zero]
+    simp only [w, zero, mul_zero, sub_zero, zero_le_one, sup_of_le_right]
   have hcoeff := linearIndependent_iff'.1 hi _ _ he
   have h0 := hcoeff (2 * n) (mem_range.2 (by dsimp [n, M]; omega))
   have h1 := hcoeff (2 * n + 1) (mem_range.2 (by dsimp [n, M]; omega))
@@ -1133,12 +1132,12 @@ private def insertChain {α : Type*} [PartialOrder α] (a : α) : List α → Li
 private lemma mem_insertChain {α : Type*} [PartialOrder α] (a : α) (l : List α) (x : α) :
     x ∈ insertChain a l ↔ x = a ∨ x ∈ l := by
   induction l with
-  | nil => simp [insertChain]
+  | nil => simp only [insertChain, List.mem_cons, List.not_mem_nil, or_false]
   | cons b t ih =>
     dsimp [insertChain]
     split_ifs
-    · simp
-    · simp [ih, or_left_comm]
+    · simp only [List.mem_cons]
+    · simp only [List.mem_cons, ih, or_left_comm]
 
 private lemma pairwise_insertChain {α : Type*} [PartialOrder α] (a : α) (l : List α)
     (hl : l.Pairwise (· < ·)) (hcomp : ∀ b ∈ l, a < b ∨ b < a) :
@@ -1348,7 +1347,7 @@ private lemma adjChain_drop {α : Type*} {R : α → α → Prop} :
     ∀ (k : ℕ) (l : List α), adjChain R l → adjChain R (l.drop k)
   | 0, _, h => h
   | _ + 1, [], _ => trivial
-  | _ + 1, [_], _ => by simp [adjChain]
+  | _ + 1, [_], _ => by simp only [List.drop_succ_cons, List.drop_nil, adjChain]
   | k + 1, _ :: b :: rest, h => adjChain_drop k (b :: rest) h.2
 
 /-- Telescoping of `lam` along a chain whose adjacent entries satisfy `psi a v = phi b v`. -/
@@ -1434,7 +1433,8 @@ private lemma abelDiff_bound (F : Sq → Sq)
       dx (abelDiff F Sq.x (a :: rest)) A B C D + dy (abelDiff F Sq.y (a :: rest)) A B C D ≤
         (a.r - ((a :: rest).getLast (List.cons_ne_nil a rest)).r) * h
   | a, [], _ => by
-    simp [abelDiff, dx, dy]
+    simp only [dx, abelDiff, add_zero, sub_self, zero_div, dy, List.getLast_singleton, zero_mul,
+        Std.le_refl]
   | a, b :: rest, hpw => by
     have hab : a < b := (List.pairwise_cons.mp hpw).1 b (List.mem_cons_self ..)
     have hrest : (b :: rest).Pairwise (· < ·) := (List.pairwise_cons.mp hpw).2
@@ -1804,7 +1804,8 @@ private lemma card_hitsZero_add_badCells_le (F : Sq → Sq)
 private lemma fin_sum_sub_telescope :
     ∀ (n : ℕ) (g : Fin (n + 1) → ℝ),
       ∑ i : Fin n, (g i.succ - g i.castSucc) = g (Fin.last n) - g 0
-  | 0, g => by simp
+  | 0, g => by simp only [univ_eq_empty, sum_sub_distrib, sum_empty, sub_self, Fin.last_zero,
+      Fin.isValue]
   | n + 1, g => by
     rw [Fin.sum_univ_castSucc]
     have ih := fin_sum_sub_telescope n (fun i => g i.castSucc)
@@ -2090,7 +2091,8 @@ private lemma fiber_identities (F : Sq → Sq) (R : Finset Sq)
       have hFrC : F (mkSq v r) ∈ Cfin F R v :=
         mem_filter.mpr ⟨hmem_R _ hmr, r, hr₀, hr₁, rfl⟩
       exact not_lt_of_ge (hmax _ hFrC) hlt
-    have hins : insert (0 : ℝ) (∅ : Set ℝ) = {0} := by ext; simp
+    have hins : insert (0 : ℝ) (∅ : Set ℝ) = {0} := by ext; simp only [insert_empty_eq,
+        Set.mem_singleton_iff]
     dsimp [psi]; rw [hemp, hins, csSup_singleton]
   cases hle : l with
   | nil => exact absurd hle hl_ne
@@ -2156,7 +2158,7 @@ private lemma fiber_identities (F : Sq → Sq) (R : Finset Sq)
             List.getElem_drop
           rw [hidx, ← hkq]
           by_cases hj0 : j = 0
-          · subst hj0; simp
+          · subst hj0; simp only [add_zero, Std.le_refl]
           · exact (List.pairwise_iff_getElem.mp hlpw k (k + j) hk hjk (by omega)).le
         · rintro ⟨hqC, hle_q⟩
           obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp ((hlmem q).mpr hqC)
@@ -2417,7 +2419,7 @@ private lemma top_abel_eq (F : Sq → Sq) (R Rstar Rbdy : Finset Sq)
       have hstar_cons : ∑ q ∈ Rstar, lam F q v =
           lam F q₀ v + ((q₁ :: rest').map (fun q => lam F q v)).sum := by
         rw [hRstar_eq, List.sum_toFinset _ hnodup]
-        simp [List.map_cons, List.sum_cons]
+        simp only [List.map_cons, List.sum_cons]
       have hrbdy_split := (Finset.sum_filter_add_sum_filter_not Rbdy (q₁ ≤ ·)
         (fun q => lam F q v)).symm
       linarith
@@ -2700,7 +2702,7 @@ private lemma cell_div_bound (F : Sq → Sq) (R : Finset Sq)
       symm
       refine Finset.sum_subset (Finset.filter_subset _ _) ?_
       intro q hq hnot
-      have hns : q ∉ Rstar := by rw [hRstar_empty]; simp
+      have hns : q ∉ Rstar := by rw [hRstar_empty]; simp only [notMem_empty, not_false_eq_true]
       have h0 := hzero_outside q hq hns hnot
       simp only [mem_insert, mem_singleton] at hv
       rcases hv with rfl | rfl | rfl | rfl <;> simp [h0]
@@ -2761,7 +2763,7 @@ private lemma cell_div_bound (F : Sq → Sq) (R : Finset Sq)
     | nil =>
       exfalso; apply hRstar_empty
       ext q; simp only [Finset.notMem_empty, iff_false]
-      intro hq; have := (hlmem q).mpr hq; rw [hle] at this; simp at this
+      intro hq; have := (hlmem q).mpr hq; rw [hle] at this; simp only [List.not_mem_nil] at this
     | cons q₀ rest =>
       rw [hle] at hlpw hlmem
       have hq₀R : q₀ ∈ R := (mem_filter.mp ((hlmem q₀).mp (List.mem_cons_self ..))).1
@@ -2926,7 +2928,7 @@ private lemma hitsZero_cornerMax_bound (F : Sq → Sq)
             (2 / (N : ℝ)) := mul_le_mul_of_nonneg_right hcnt_r (by positivity)
       _ = _ := halg
   have hbad_def : (hitsZero F m q).filter Pbad = badCells F m k q := by
-    ext p; simp [badCells, Pbad]
+    ext p; simp only [Nat.cast_pow, Nat.cast_ofNat, gt_iff_lt, mem_filter, badCells, Pbad]
   rw [hbad_def] at hsplit
   linarith
 
@@ -2970,10 +2972,12 @@ private lemma grid_global_ineq (F : Sq → Sq) (R : Finset Sq)
         fin_sum_sub_telescope (2 ^ m) (fun i => G (gridPt m i j.succ))]
       have hR1 : (gridPt m (Fin.last (2 ^ m)) j.castSucc).x = 1 := by
         dsimp [gridPt]; exact div_self hN_pos.ne'
-      have hL1 : (gridPt m 0 j.castSucc).x = 0 := by dsimp [gridPt]; simp
+      have hL1 : (gridPt m 0 j.castSucc).x = 0 := by dsimp [gridPt]; simp only [CharP.cast_eq_zero,
+          Nat.cast_pow, Nat.cast_ofNat, zero_div]
       have hR2 : (gridPt m (Fin.last (2 ^ m)) j.succ).x = 1 := by
         dsimp [gridPt]; exact div_self hN_pos.ne'
-      have hL2 : (gridPt m 0 j.succ).x = 0 := by dsimp [gridPt]; simp
+      have hL2 : (gridPt m 0 j.succ).x = 0 := by dsimp [gridPt]; simp only [CharP.cast_eq_zero,
+          Nat.cast_pow, Nat.cast_ofNat, zero_div]
       have hr1 := hG_right _ hR1
       have hl1 := hG_left _ hL1
       have hr2 := hG_right _ hR2
@@ -3005,10 +3009,12 @@ private lemma grid_global_ineq (F : Sq → Sq) (R : Finset Sq)
         fin_sum_sub_telescope (2 ^ m) (fun j => H (gridPt m i.succ j))]
       have hT1 : (gridPt m i.castSucc (Fin.last (2 ^ m))).y = 1 := by
         dsimp [gridPt]; exact div_self hN_pos.ne'
-      have hB1 : (gridPt m i.castSucc 0).y = 0 := by dsimp [gridPt]; simp
+      have hB1 : (gridPt m i.castSucc 0).y = 0 := by dsimp [gridPt]; simp only [CharP.cast_eq_zero,
+          Nat.cast_pow, Nat.cast_ofNat, zero_div]
       have hT2 : (gridPt m i.succ (Fin.last (2 ^ m))).y = 1 := by
         dsimp [gridPt]; exact div_self hN_pos.ne'
-      have hB2 : (gridPt m i.succ 0).y = 0 := by dsimp [gridPt]; simp
+      have hB2 : (gridPt m i.succ 0).y = 0 := by dsimp [gridPt]; simp only [CharP.cast_eq_zero,
+          Nat.cast_pow, Nat.cast_ofNat, zero_div]
       have ht1 := hH_top _ hT1
       have hb1 := hH_bot _ hB1
       have ht2 := hH_top _ hT2
@@ -3053,7 +3059,7 @@ private lemma grid_global_ineq (F : Sq → Sq) (R : Finset Sq)
       rw [Finset.sum_comm]
       exact Finset.sum_congr rfl fun q _ => by
         rw [← Finset.sum_filter]
-        congr 1; ext p; simp
+        congr 1; ext p; simp only [Prod.mk.eta, subset_univ, filter_mem_eq_of_subset]
     calc _ ≤ _ := h1
       _ = (∑ _i : Fin N, ∑ _j : Fin N, ((1 + c) / (N : ℝ))) +
           (∑ i : Fin N, ∑ j : Fin N,
@@ -3157,7 +3163,7 @@ private lemma not_isFinitelyContinuousDCPO_P :
           ∑ j : Fin T, (-Atot (j.succ.val * k) - -Atot (j.castSucc.val * k)) :=
         Finset.sum_congr rfl fun j _ => by simp [Fin.val_succ, Fin.val_castSucc]; ring
       rw [hrew, hsub]
-      simp [Fin.val_last]
+      simp only [Fin.val_last, Fin.coe_ofNat_eq_mod, Nat.zero_mod, zero_mul, sub_neg_eq_add]
       ring
     linarith [hAtot_le 0, hAtot_nonneg (T * k)]
   obtain ⟨j, hj⟩ := hex_j
@@ -3286,7 +3292,7 @@ theorem extend {f : X → Circle} (A : Fin m → X → ℝ)
     · intro i
       by_cases hi : i = b
       · rw [hi, hnew, Circle.exp_add, Circle.exp_sub, he a x hxa, he b x hxb, hw]
-        simp
+        simp only [div_self', mul_one]
       rw [show v i = w i from update_of_ne hi _ _, hw]
     · intro p h'
       rcases mem_insert_iff.mp h' with rfl | h'
@@ -3340,12 +3346,13 @@ theorem small {f : X → Circle} (hf : Continuous f) (x : X) :
   let g := fun y => f y / f x
   have hg : Continuous (fun y => (g y : ℂ)) :=
     continuous_subtypeVal.comp (hf.div' continuous_const)
-  have hx : (g x : ℂ) = 1 := by simp [g]
+  have hx : (g x : ℂ) = 1 := by simp only [div_self', Circle.coe_one, g]
   have hsl : (g x : ℂ) ∈ Complex.slitPlane := hx.symm ▸ Complex.one_mem_slitPlane
   let a := fun y => Complex.arg (g y)
   have hc : ContinuousAt a x :=
     (Complex.continuousAt_arg hsl).comp (f := fun y => (g y : ℂ)) hg.continuousAt
-  have ha : |a x| < π / 4 := by simp [a, hx, Real.pi_pos]
+  have ha : |a x| < π / 4 := by simp only [hx, Complex.arg_one, abs_zero, pi_pos,
+      div_pos_iff_of_pos_left, Nat.ofNat_pos, a]
   obtain ⟨W, hW, ho, hw⟩ := mem_nhds_iff.mp (Filter.inter_mem
     (hg.continuousAt.preimage_mem_nhds (Complex.isOpen_slitPlane.mem_nhds hsl))
     (hc.abs.preimage_mem_nhds (isOpen_Iio.mem_nhds ha)))
@@ -4016,8 +4023,8 @@ private theorem exists_stepFun_wayBelow (hX : IsCoreCompactSpace X)
         ext x
         simp only [mem_preimage, mem_union, stepFun]
         by_cases hxV : x ∈ V
-        · simp [hxV, hzW]
-        · simp [hxV]
+        · simp only [hxV, ↓reduceIte, hzW, true_or]
+        · simp only [hxV, ↓reduceIte, false_or]
       rw [heq]
       exact hVopen.union (hbotCont.isOpen_preimage W hW)
     · have heq : stepFun ⁻¹' W = (fun x => localBot hL (f.val x)) ⁻¹' W := by
@@ -4031,7 +4038,7 @@ private theorem exists_stepFun_wayBelow (hX : IsCoreCompactSpace X)
             rw [← localBot_eq_of_le hL hzf]
             exact localBot_le hL z
           exact hzW (hWscott.1 _ hbotW _ hbot_le_z)
-        · simp [hxV]
+        · simp only [hxV, ↓reduceIte]
       rw [heq]
       exact hbotCont.isOpen_preimage W hW
   let g : FunSpace X P := ⟨stepFun, hstepCont⟩

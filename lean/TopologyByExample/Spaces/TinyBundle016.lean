@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.TinyBundle015
+public import TopologyByExample.Theorems.CWCompactTheorems
+public import TopologyByExample.Theorems.SparseTwin021
 public import TopologyByExample.Theorems.SparseTwin029
 import Mathlib.Tactic.Lemma
 

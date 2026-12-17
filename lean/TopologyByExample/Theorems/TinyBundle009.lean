@@ -9,12 +9,11 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.Separation.NotNormal
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin022
 import Mathlib.Tactic.TypeStar
 
 /-!

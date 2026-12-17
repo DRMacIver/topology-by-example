@@ -29,7 +29,7 @@ open TopologyByExample.UltrafilterCorkscrew TopologyByExample.BiconnectedBridge
 
 namespace TopologyByExample.BiconnectedBridgeTree
 
-variable {B : Type} [TopologicalSpace B]
+variable {B : Type*} [TopologicalSpace B]
 
 private def branch (n : ℕ) : BiconnectedBridge.Ord :=
   ⟨spine (.ofNat n),
@@ -273,7 +273,10 @@ theorem closed_discrete :
     exact congrArg _ he
   · have hi : Function.Injective (mark (B := B)) :=
       fun _ _ he ↦ (child.inj (child.inj he).1).2
-    exact ordinary_large.trans_eq (mk_congr (Equiv.ofInjective _ hi))
+    let f : BiconnectedBridge.Ord → range (mark (B := B)) := fun x ↦ ⟨mark x, mem_range_self x⟩
+    have hf : Function.Injective f := fun _ _ h ↦ hi (congrArg Subtype.val h)
+    simpa only [Cardinal.lift_continuum, Cardinal.lift_uzero] using
+      (Cardinal.lift_le.mpr ordinary_large).trans (Cardinal.lift_mk_le'.mpr ⟨⟨f, hf⟩⟩)
 
 end Width
 
@@ -297,27 +300,30 @@ private theorem tight_bridge : CountablyTightSpace Space := by
   exact closure_mono ((subset_iUnion (fun n ↦ slice n '' C n) n).trans subset_union_right)
     (image_closure_subset_closure_image (continuous_slice n) (mem_image_of_mem _ (hd n ha)))
 
+private theorem tight_pull {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [h : CountablyTightSpace Y] {A : Set X} {f : Y → X} (hf : Continuous f) :
+    IsClosed (f ⁻¹' {y | ∃ C ⊆ A, C.Countable ∧ y ∈ closure C}) := by
+  apply isClosed_of_closure_subset
+  intro y hy
+  obtain ⟨T,ht,hc,hcl⟩ := h.out _ _ hy
+  have : Countable T := hc.to_subtype
+  choose C hs hn hd using fun t : T ↦
+    (show ∃ C ⊆ A, C.Countable ∧ f t ∈ closure C from ht t.property)
+  refine ⟨⋃ t, C t,iUnion_subset hs,countable_iUnion hn,?_⟩
+  change y ∈ f ⁻¹' closure (⋃ t, C t)
+  exact closure_minimal (fun t ht' ↦
+    closure_mono (subset_iUnion C ⟨t,ht'⟩) (hd ⟨t,ht'⟩)) (isClosed_closure.preimage hf) hcl
+
 omit [T1Space B] [Nonempty B] in
 /-- The bridge tree over a countably tight starting space is countably tight. -/
 theorem tight [CountablyTightSpace B] : CountablyTightSpace (BiconnectedBridgeTree B) := by
   refine ⟨fun A x hx ↦ ?_⟩
-  let D := {y | ∃ C ⊆ A, C.Countable ∧ y ∈ closure C}
+  let D := {y : BiconnectedBridgeTree B | ∃ C ⊆ A, C.Countable ∧ y ∈ closure C}
   have hA : A ⊆ D := fun y hy ↦
     ⟨{y},singleton_subset_iff.mpr hy,countable_singleton _,subset_closure rfl⟩
-  have pull {Y : Type} [TopologicalSpace Y] [h : CountablyTightSpace Y]
-      {f : Y → BiconnectedBridgeTree B} (hf : Continuous f) : IsClosed (f ⁻¹' D) := by
-    apply isClosed_of_closure_subset
-    intro y hy
-    obtain ⟨T,ht,hc,hcl⟩ := h.out _ _ hy
-    have : Countable T := hc.to_subtype
-    choose C hs hn hd using fun t : T ↦ (show f t ∈ D from ht t.property)
-    refine ⟨⋃ t, C t,iUnion_subset hs,countable_iUnion hn,?_⟩
-    change y ∈ f ⁻¹' closure (⋃ t, C t)
-    exact closure_minimal (fun t ht' ↦
-      closure_mono (subset_iUnion C ⟨t,ht'⟩) (hd ⟨t,ht'⟩)) (isClosed_closure.preimage hf) hcl
   let := tight_bridge
   exact closure_minimal hA
-    (isClosed_iff.mpr ⟨pull continuous_base,fun w ↦ pull (continuous_copy w)⟩) hx
+    (isClosed_iff.mpr ⟨tight_pull continuous_base, fun w ↦ tight_pull (continuous_copy w)⟩) hx
 
 omit [T1Space B] [Nonempty B] in
 /-- A first-countable starting space suffices for countable tightness. -/

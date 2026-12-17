@@ -9,9 +9,12 @@ public import TopologyByExample.Spaces.CoSober.VanDouwen
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Rigid
 public import TopologyByExample.Spaces.CompleteQBranchingTree.FixedPoint
 public import TopologyByExample.Spaces.CompleteQBranchingTree.Noncompact
+public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
 public import TopologyByExample.Spaces.MooreLSpace.Oscillation
 public import TopologyByExample.Spaces.MooreLSpace.Space
+public import TopologyByExample.Spaces.NestedIntervalContinuum
+public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.SeqCompactNonUrysohn
 public import TopologyByExample.Spaces.SeqCompactTychonoffCorkscrew
 public import TopologyByExample.Spaces.SigmaProductCantorCube
@@ -22,6 +25,7 @@ public import TopologyByExample.Spaces.VanMillPolBaire.BaireStationary
 public import TopologyByExample.Spaces.VanMillPolBaire.Product
 public import TopologyByExample.Theorems.ScottBridge
 public import TopologyByExample.Theorems.SparseTwin089
+import TopologyByExample.Theorems.EngelkingIntegration
 
 /-!
 # Canonical spaces integrated from solved frontier and sharpness open problems

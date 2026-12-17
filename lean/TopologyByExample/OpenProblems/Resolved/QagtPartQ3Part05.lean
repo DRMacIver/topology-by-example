@@ -6,10 +6,14 @@ Authors: Lucas Wiman, Deklan Webster
 module
 
 public import Mathlib.Topology.MetricSpace.Perfect
-public import TopologyByExample.OpenProblems.QagtPartQ3
+public import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Topology.UniformSpace.Uniformizable
+public import TopologyByExample.Theorems.Consolidated.TbeOp0607
 import TopologyByExample.OpenProblems.Resolved.QagtPartQ3
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part04
-public import TopologyByExample.Theorems.Consolidated.TbeOp0607
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part05`

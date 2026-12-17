@@ -21,7 +21,6 @@ public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Spaces.SparseTwin024
 public import TopologyByExample.Spaces.SparseTwin052
-public import TopologyByExample.Spaces.TangoraProperties
 public import TopologyByExample.Spaces.UncountablePetalBouquet
 public import TopologyByExample.Spaces.WheelWithoutHub
 import Mathlib.Tactic.TypeStar

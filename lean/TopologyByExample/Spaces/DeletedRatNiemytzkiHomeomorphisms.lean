@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
+import TopologyByExample.Theorems.TinyBundle062
 
 /-!
 # The deleted rational Bernstein–Niemytzki corkscrew

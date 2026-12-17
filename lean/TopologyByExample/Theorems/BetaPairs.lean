@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Theorems.GDeltaProperties
-public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.TightnessNetworkBounds

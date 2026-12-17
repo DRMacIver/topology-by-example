@@ -6,7 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MisraPart02
+public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Metacompactness
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import Aesop.Frontend.Tactic
 import Aesop.Main
 import Mathlib.Tactic.TypeStar

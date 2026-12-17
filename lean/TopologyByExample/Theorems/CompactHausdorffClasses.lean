@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompactHausdorffCore
+public import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Spaces.CantorSet
 import TopologyByExample.Theorems.TinyBundle031
 
 /-!

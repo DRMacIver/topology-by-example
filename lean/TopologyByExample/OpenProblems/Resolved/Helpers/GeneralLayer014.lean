@@ -9,6 +9,7 @@ import Mathlib.Topology.ShrinkingLemma
 import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
+public import Mathlib.Topology.UnitInterval
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 
 /-!

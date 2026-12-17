@@ -7,6 +7,7 @@ module
 
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
 public import TopologyByExample.Spaces.TinyBundle002
+import TopologyByExample.Theorems.SparseTwin022
 
 /-!
 # `TopologyByExample.Spaces.VanMill.Construction`

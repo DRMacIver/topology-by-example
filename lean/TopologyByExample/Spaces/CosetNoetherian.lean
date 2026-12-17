@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Data.Nat.Nth
+import Mathlib.Topology.Covering.Basic
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties

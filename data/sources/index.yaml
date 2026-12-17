@@ -3037,3 +3037,44 @@
   publisher: "Séminaire Maurey-Schwartz, exposé 4, École Polytechnique"
   isbn: null
   url: https://www.numdam.org/item/SAF_1977-1978____A3_0/
+
+- id: borodulin-nadzieja-inamdar-2017-measures-slaloms
+  kind: reference
+  authors: [Piotr Borodulin-Nadzieja, Tanmay Inamdar]
+  title: Measures and slaloms
+  edition: null
+  year: 2017
+  publisher: "Fundamenta Mathematicae 239, 149–176"
+  isbn: null
+  doi: 10.4064/fm318-10-2016
+  url: https://www.impan.pl/shop/en/publication/transaction/download/product/91800
+
+- id: banakh-et-al-suslinian-number
+  kind: reference
+  authors: [T. Banakh, V. V. Fedorchuk, J. Nikiel, M. Tuncali]
+  title: The Suslinian number and other cardinal invariants of continua
+  edition: null
+  year: 2009
+  publisher: arXiv
+  isbn: null
+  url: https://arxiv.org/abs/0903.0813
+
+- id: swardson-1984-closed-sets
+  kind: reference
+  authors: [Mary Anne Swardson]
+  title: The character of certain closed sets
+  year: 1984
+  journal: Canadian Journal of Mathematics
+  volume: 36
+  pages: 38–57
+  url: https://doi.org/10.4153/CJM-1984-004-1
+
+- id: wage-1976-extremally-disconnected
+  kind: reference
+  authors: [Michael L. Wage]
+  title: Extremally disconnected S-spaces
+  year: 1976
+  journal: Topology Proceedings
+  volume: 1
+  pages: 181–185
+  url: https://topology.nipissingu.ca/tp/reprints/v01/tp01019s.pdf

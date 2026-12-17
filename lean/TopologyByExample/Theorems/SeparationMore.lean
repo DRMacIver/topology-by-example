@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.OpcArensFort

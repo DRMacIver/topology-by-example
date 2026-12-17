@@ -10,7 +10,6 @@ import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Algebra.Semigroup
 public import Mathlib.Topology.Maps.Proper.Basic
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006`

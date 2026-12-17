@@ -10,7 +10,6 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import TopologyByExample.Spaces.SparseTwin011
-import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart02`

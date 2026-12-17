@@ -9,12 +9,20 @@ module
 public import Mathlib.Data.Bool.Set
 import Mathlib.GroupTheory.FreeGroup.Reduce
 import Mathlib.Topology.Ultrafilter
-public import TopologyByExample.OpenProblems.ContinuaAndDimension
-public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
-public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
-public import TopologyByExample.OpenProblems.Opit2Ch57To70
-public import TopologyByExample.OpenProblems.QagtPartQ1
-public import TopologyByExample.OpenProblems.RecentProgress2
+public import Mathlib.Topology.MetricSpace.Defs
+public import Mathlib.Topology.Metrizable.Basic
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Real.Hyperreal
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.Filter.Ultrafilter.Cardinality
+import Mathlib.Topology.Compactness.CountablyCompact
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import TopologyByExample.OpenProblems.Resolved.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer009
 import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010
@@ -32,10 +40,6 @@ public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part05
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress2
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress2Part02
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1
-public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
-public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
-public import TopologyByExample.OpenProblems.TopologicalGroups
-import TopologyByExample.Theorems.Consolidated.GeneralLayer030
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer065`

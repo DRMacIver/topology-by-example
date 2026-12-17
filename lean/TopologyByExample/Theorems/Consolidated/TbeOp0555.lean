@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.AxiomConsistency
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 public import TopologyByExample.Theorems.SparseTwin010
 import Mathlib.Tactic.TypeStar

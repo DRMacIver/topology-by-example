@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Homotopy.Product
+import Mathlib.Topology.MetricSpace.Completion
 public import TopologyByExample.Spaces.SparseTwin034
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin053
 public import TopologyByExample.Theorems.Submetrizable
 import Mathlib.SetTheory.Cardinal.Free
-import Mathlib.Topology.Homotopy.Product
 import Mathlib.Tactic.TypeStar
 
 /-!

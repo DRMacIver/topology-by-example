@@ -5,14 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.MeasureTheory.MeasurableSpace.Basic
+public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Theorems.BelowMeasurable
+public import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!
 # Sequentially continuous two-valued maps on cubes
 
 An argument from *Sequentially continuous mappings of product spaces*, Theorem 2.4.
 A sequentially clopen test separating a set from all its finite subsets gives a
-countably complete free ultrafilter. This gives continuity below measurable size.
+countably complete free ultrafilter. The same argument works for the subspace
+of measurable supports if the measurable cuts determine a point from the
+selected fibres of maps into sets below measurable size. Taking the discrete
+sigma algebra recovers the full cube theorem.
 
 This file was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
@@ -24,12 +30,15 @@ open scoped Cardinal
 namespace TopologyByExample
 namespace SequentialCube
 
-variable {I : Type} {P : Set I → Prop}
+variable {I : Type} [MeasurableSpace I] [MeasurableSingletonClass I] {P : Set I → Prop}
 
-private def Stable (P : Set I → Prop) : Prop :=
-  ∀ (s : ℕ → Set I) (a : Set I), (∀ i, ∀ᶠ n in atTop, i ∈ s n ↔ i ∈ a) →
+private structure Stable (P : Set I → Prop) : Prop where
+  meas : ∀ s, P s → MeasurableSet s
+  limit : ∀ (s : ℕ → Set I) (a : Set I), (∀ n, MeasurableSet (s n)) →
+    (∀ i, ∀ᶠ n in atTop, i ∈ s n ↔ i ∈ a) →
     ∀ᶠ n in atTop, P (s n) ↔ P a
 
+omit [MeasurableSpace I] [MeasurableSingletonClass I] in
 private theorem down {s : ℕ → Set I} (hs : Antitone s) (i : I) :
     ∀ᶠ n in atTop, i ∈ s n ↔ i ∈ ⋂ j, s j := by
   by_cases h : i ∈ ⋂ j, s j
@@ -37,37 +46,9 @@ private theorem down {s : ℕ → Set I} (hs : Antitone s) (i : I) :
   obtain ⟨n, hn⟩ := not_forall.mp (mt mem_iInter.mpr h)
   exact (eventually_ge_atTop n).mono fun _ hlo ↦ iff_of_false (fun hi ↦ hn (hs hlo hi)) h
 
-private theorem squeeze {s t : ℕ → Set I} (hs : Antitone s)
-    (ht : ∀ n, t n ⊆ s n) (hb : ∀ n, (⋂ j, s j) ⊆ t n) (i : I) :
-    ∀ᶠ n in atTop, i ∈ t n ↔ i ∈ ⋂ j, s j :=
-  (down hs i).mono fun n hn ↦ ⟨fun hi ↦ hn.mp (ht n hi), fun hi ↦ hb n hi⟩
-
-private theorem thin {a d : Set I} (hp : Stable P) (hd : P d) (ha : a ⊆ d) :
-    ∃ b, a ⊆ b ∧ b ⊆ d ∧ P b ∧
-      ∀ s t, a ⊆ s → s ⊆ t → t ⊆ b → P s → P t := by
-  by_contra! h
-  let T := {b : Set I // a ⊆ b ∧ b ⊆ d ∧ P b}
-  choose u v hu huv hv hpu hpv using fun b : T ↦ h b.val b.property.1 b.property.2.1 b.property.2.2
-  let step (b : T) : T := ⟨u b, hu b, (huv b).trans ((hv b).trans b.property.2.1), hpu b⟩
-  let r (n : ℕ) := step^[n] (⟨d, ha, Subset.rfl, hd⟩ : T)
-  have hr (n : ℕ) : (r (n+1)).val = u (r n) := by simp [r, Function.iterate_succ_apply', step]
-  let s (n : ℕ) := (r n).val
-  have hs : Antitone s := antitone_nat_of_succ_le fun n ↦ by
-    change (r (n+1)).val ⊆ _
-    rw [hr]
-    exact (huv _).trans (hv _)
-  have hb (n : ℕ) : (⋂ j, s j) ⊆ v (r n) := by
-    refine (iInter_subset s (n+1)).trans ?_
-    change (r (n+1)).val ⊆ _
-    rw [hr]
-    exact huv _
-  obtain ⟨n, hx, hy⟩ := ((hp s _ (down hs)).and
-    (hp (fun n ↦ v (r n)) _ (squeeze hs (fun n ↦ hv _) hb))).exists
-  exact hpv _ (hy.mpr (hx.mp (r n).property.2.2))
-
 private theorem finite_limit {a : Set I} (hp : Stable P)
     {s : Set I} (hf : ∀ b, a ⊆ b → b ⊆ s → (b \ a).Finite → ¬ P b)
-    (ha : a ⊆ s) (hs : (s \ a).Countable) : ¬ P s := by
+    (hma : MeasurableSet a) (ha : a ⊆ s) (hs : (s \ a).Countable) : ¬ P s := by
   classical
   have := hs.to_subtype
   obtain ⟨e, he⟩ := Countable.exists_injective_nat (s \ a : Set I)
@@ -83,7 +64,8 @@ private theorem finite_limit {a : Set I} (hp : Stable P)
       rintro (h|⟨x, _, rfl⟩)
       · exact hi (ha h)
       · exact hi x.property.1
-  obtain ⟨n, hn⟩ := (hp t s ht).exists
+  obtain ⟨n, hn⟩ := (hp.limit t s (fun n ↦ hma.union
+    (((finite_Iic n).preimage he.injOn).image Subtype.val).measurableSet) ht).exists
   have sub : t n ⊆ s := union_subset ha (image_subset_iff.mpr (fun x _ ↦ x.property.1))
   exact fun h ↦ hf (t n) subset_union_left sub
     ((((finite_Iic n).preimage he.injOn).image Subtype.val).subset
@@ -92,6 +74,7 @@ private theorem finite_limit {a : Set I} (hp : Stable P)
 private structure Gap (P : Set I → Prop) where
   a : Set I
   d : Set I
+  ma : MeasurableSet a
   sub : a ⊆ d
   pos : P d
   neg : ∀ b, a ⊆ b → b ⊆ d → (b \ a).Finite → ¬ P b
@@ -142,49 +125,52 @@ private theorem overlap (hp : Stable P) (g : Gap P) :
     intro i hi
     obtain ⟨n, hn⟩ := (ht i).exists
     exact (r (φ n)).property.2.1 (hvb _ (hn.mpr hi))
-  obtain ⟨n, hn⟩ := (hp _ L ht).exists
-  exact finite_limit hp (fun b hb hb' ↦ g.neg b hb (hb'.trans hL)) ha
+  obtain ⟨n, hn⟩ := (hp.limit _ L (fun n ↦ hp.meas _ (hpv _)) ht).exists
+  exact finite_limit hp (fun b hb hb' ↦ g.neg b hb (hb'.trans hL)) g.ma ha
     (hE.mono fun i hi ↦ (hi.1.resolve_left hi.2).choose) (hn.mp (hpv _))
 
 private def test (g : Gap P) (s : Set I) := P (g.a ∪ (s ∩ g.d))
 
 private structure Prime (g : Gap P) : Prop where
-  mono : ∀ s t, s ⊆ t → test g s → test g t
+  mono : ∀ s t, MeasurableSet t → s ⊆ t → test g s → test g t
   disjoint : ∀ s t, Disjoint s t → test g s → ¬test g t
-  join : ∀ s t, Disjoint s t → test g (s ∪ t) → test g s ∨ test g t
+  join : ∀ s t, MeasurableSet s → MeasurableSet t → Disjoint s t →
+    test g (s ∪ t) → test g s ∨ test g t
 
 private theorem advance (hp : Stable P) (h : ∀ g : Gap P, ¬ Prime g) (g : Gap P) :
-    ∃ k : Gap P, ∃ t, g.a ⊆ k.a ∧ k.d ⊆ g.d ∧
+    ∃ k : Gap P, ∃ t, MeasurableSet t ∧ g.a ⊆ k.a ∧ k.d ⊆ g.d ∧
       g.a ⊆ t ∧ t ⊆ g.d ∧ ¬ P t ∧ k.d \ k.a ⊆ t := by
-  obtain ⟨b, hab, hbd, hb, hi⟩ := overlap hp g
-  obtain ⟨d, had, hdb, hd, hm⟩ := thin hp hb hab
-  have hdd := hdb.trans hbd
-  let v : Gap P := ⟨g.a, d, had, hd, fun x ha hx ↦ g.neg x ha (hx.trans hdd)⟩
-  have mon : ∀ s t, s ⊆ t → test v s → test v t := by
-    intro s t hst hs
-    exact hm _ _ subset_union_left (union_subset_union_right _ (inter_subset_inter_left _ hst))
-      (union_subset had inter_subset_right) hs
+  obtain ⟨d, had, hdd, hd, hi⟩ := overlap hp g
+  let v : Gap P := ⟨g.a, d, g.ma, had, hd, fun x ha hx ↦ g.neg x ha (hx.trans hdd)⟩
   have ds (s t : Set I) (hst : Disjoint s t) (hs : test v s) (ht : test v t) : False := by
-    have hu (z : Set I) : g.a ∪ (z ∩ d) ⊆ b :=
-      (union_subset had inter_subset_right).trans hdb
+    have hu (z : Set I) : g.a ∪ (z ∩ d) ⊆ d := union_subset had inter_subset_right
     apply hi _ _ subset_union_left subset_union_left (hu s) (hu t) hs ht
     exact (finite_empty).subset fun i h' ↦
       (disjoint_left.mp hst (h'.1.1.resolve_left h'.2).1 (h'.1.2.resolve_left h'.2).1).elim
-  have hj : ¬ ∀ s t, Disjoint s t → test v (s ∪ t) → test v s ∨ test v t :=
-    fun hj ↦ h v ⟨mon, ds, hj⟩
+  have hj : ¬ ∀ s t, MeasurableSet s → MeasurableSet t → Disjoint s t →
+      test v (s ∪ t) → test v s ∨ test v t := by
+    intro hj
+    refine h v ⟨?_, ds, hj⟩
+    intro s t mt hst hs
+    have hu : test v (t ∪ tᶜ) := by simpa [test, v, union_eq_self_of_subset_left had]
+    exact (hj _ _ mt mt.compl disjoint_compl_right hu).resolve_right
+      (ds _ _ (disjoint_compl_right.mono_left hst) hs)
   push Not at hj
-  obtain ⟨s, t, hst, hj, hs, ht⟩ := hj
+  obtain ⟨s, t, ms, mt, hst, hj, hs, ht⟩ := hj
+  have md := hp.meas d hd
+  have mx := g.ma.union (ms.inter md)
+  have my := g.ma.union (mt.inter md)
   let x := g.a ∪ (s ∩ d)
   let y := g.a ∪ (t ∩ d)
   let z := g.a ∪ ((s ∪ t) ∩ d)
   have ax : g.a ⊆ x := subset_union_left
   have ay : g.a ⊆ y := subset_union_left
-  have zb : z ⊆ b := (union_subset had inter_subset_right).trans hdb
+  have zb : z ⊆ d := union_subset had inter_subset_right
   have eq : z = x ∪ y := by ext i; simp [x, y, z]; tauto
   have xz : x ⊆ z := eq.symm ▸ subset_union_left
   have yz : y ⊆ z := eq.symm ▸ subset_union_right
   by_cases hx : ∀ w, x ⊆ w → w ⊆ z → (w \ x).Finite → ¬ P w
-  · exact ⟨⟨x, z, xz, hj, hx⟩, y, ax, zb.trans hbd, ay, (yz.trans zb).trans hbd,
+  · exact ⟨⟨x, z, mx, xz, hj, hx⟩, y, my, ax, zb.trans hdd, ay, (yz.trans zb).trans hdd,
       ht, fun i hi ↦ (show i ∈ x ∪ y from eq ▸ hi.1).resolve_left hi.2⟩
   push Not at hx
   obtain ⟨w, xw, wz, hfw, hw⟩ := hx
@@ -198,12 +184,12 @@ private theorem advance (hp : Stable P) (h : ∀ g : Gap P, ¬ Prime g) (g : Gap
       intro hyi
       exact disjoint_left.mp hst (hxi.resolve_left hi.2).1 (hyi.resolve_left hi.2).1
     exact Or.inl ⟨hi.1.1, hxi⟩
-  exact ⟨⟨y, z, yz, hj, hy⟩, x, ay, zb.trans hbd, ax, (xz.trans zb).trans hbd,
+  exact ⟨⟨y, z, my, yz, hj, hy⟩, x, mx, ay, zb.trans hdd, ax, (xz.trans zb).trans hdd,
     hs, fun i hi ↦ (show i ∈ x ∪ y from eq ▸ hi.1).resolve_right hi.2⟩
 
 private theorem prime_gap (hp : Stable P) (g : Gap P) : ∃ k : Gap P, Prime k := by
   by_contra! h
-  choose f t ha hd hat htd ht hdt using advance hp h
+  choose f t mt ha hd hat htd ht hdt using advance hp h
   let r (n : ℕ) := f^[n] g
   have hr (n : ℕ) : r (n+1) = f (r n) := Function.iterate_succ_apply' _ _ _
   have hA : Monotone (fun n ↦ (r n).a) :=
@@ -221,63 +207,86 @@ private theorem prime_gap (hp : Stable P) (g : Gap P) : ∃ k : Gap P, Prime k :
     refine ⟨fun hit ↦ hn.mp (htd _ hit), fun hit ↦ hdt _ ?_⟩
     rw [← hr]
     exact ⟨mem_iInter.mp hit (n+1), hi _⟩
-  obtain ⟨n, hx, hy⟩ := ((hp _ _ (down hD)).and (hp _ _ hT)).exists
+  obtain ⟨n, hx, hy⟩ := ((hp.limit _ _ (fun n ↦ hp.meas _ (r n).pos) (down hD)).and
+    (hp.limit _ _ (fun n ↦ mt _) hT)).exists
   exact ht _ (hy.mpr (hx.mp (r n).pos))
 
-private theorem no_gap (hp : Stable P) (hi : BelowMeasurable I) (g : Gap P) : False := by
+/-- A family of choices on measurable cuts is pinned to a single point if
+it chooses a fibre of every measurable map to a set below measurable size. -/
+@[expose] public def Pinned (I : Type) [MeasurableSpace I] : Prop :=
+  ∀ Q : Set I → Prop,
+    (∀ s t, MeasurableSet t → s ⊆ t → Q s → Q t) →
+    (∀ s, MeasurableSet s → Q s ∨ Q sᶜ) →
+    (∀ s t, MeasurableSet s → MeasurableSet t → Q s → Q t → Q (s ∩ t)) →
+    (∀ (J : Type) (_ : BelowMeasurable J) (d : I → J),
+      (∀ s, MeasurableSet (d ⁻¹' s)) → ∃ j, Q (d ⁻¹' {j})) →
+    ∃ i, Q {i}
+
+private theorem no_gap (hp : Stable P) (hi : Pinned I) (g : Gap P) : False := by
   classical
   obtain ⟨v, hv⟩ := prime_gap hp g
   have hu : test v univ := by
     simpa only [test, univ_inter, union_eq_self_of_subset_left v.sub] using v.pos
-  have hc (s : Set I) : ¬ test v sᶜ ↔ test v s := by
-    refine ⟨fun h ↦ (hv.join s sᶜ disjoint_compl_right ?_).resolve_right h,
+  have hc (s : Set I) (hs : MeasurableSet s) : ¬ test v sᶜ ↔ test v s := by
+    refine ⟨fun h ↦ (hv.join s sᶜ hs hs.compl disjoint_compl_right ?_).resolve_right h,
       hv.disjoint _ _ disjoint_compl_right⟩
     rwa [union_compl_self]
-  have hi' (s t : Set I) (hs : test v s) (ht : test v t) : test v (s ∩ t) := by
+  have hi' (s t : Set I) (ms : MeasurableSet s) (mt : MeasurableSet t)
+      (hs : test v s) (ht : test v t) : test v (s ∩ t) := by
     have e : (s ∩ t) ∪ (s \ t) = s := by ext; simp
-    exact (hv.join (s ∩ t) (s \ t) (disjoint_left.mpr fun _ h h' ↦ h'.2 h.2)
+    exact (hv.join (s ∩ t) (s \ t) (ms.inter mt) (ms.diff mt)
+      (disjoint_left.mpr fun _ h h' ↦ h'.2 h.2)
       (e.symm ▸ hs : test v ((s ∩ t) ∪ (s \ t)))).resolve_right
-        (fun h ↦ (hc t).mpr ht (hv.mono _ _ (sdiff_subset_compl _ _) h))
-  let l : Filter I := {
-    sets := {s | test v s}
+        (fun h ↦ (hc t mt).mpr ht (hv.mono _ _ mt.compl (sdiff_subset_compl _ _) h))
+  suffices h : ∃ i, test v {i} by
+    obtain ⟨i,hx⟩ := h
+    exact v.neg _ subset_union_left (union_subset v.sub inter_subset_right)
+      ((finite_singleton i).subset fun _ h ↦ (h.1.resolve_left h.2).1) hx
+  apply hi (test v) hv.mono (fun s ms ↦ or_iff_not_imp_right.mpr (hc s ms).mp) hi'
+  intro J hj d md
+  let l : Filter J := {
+    sets := {s | test v (d ⁻¹' s)}
     univ_sets := hu
-    sets_of_superset := fun hs hst ↦ hv.mono _ _ hst hs
-    inter_sets := hi' _ _ }
-  let u := Ultrafilter.ofComplNotMemIff l hc
-  have hcc : CountableInterFilter (u : Filter I) := by
-    constructor
-    intro S hS hmem
-    let e := enumerateCountable hS univ
-    have he (n : ℕ) : e n ∈ l := by
-      rcases range_enumerateCountable_subset hS univ (mem_range_self n) with h|h
-      · rw [show e n = univ from h]
-        exact hu
-      exact hmem _ h
-    let t (n : ℕ) := ⋂ j ≤ n, e j
-    have hm (n : ℕ) : t n ∈ l :=
-      (biInter_mem (finite_Iic n)).mpr fun j _ ↦ he j
-    have hs : Antitone t := by
-      intro n m hnm i h
-      exact mem_iInter₂.mpr fun j hj ↦ mem_iInter₂.mp h j (hj.trans hnm)
-    let D := ⋂ j, t j
-    have ht (i : I) :
-        ∀ᶠ n in atTop, i ∈ v.a ∪ (t n ∩ v.d) ↔ i ∈ v.a ∪ (D ∩ v.d) := by
-      filter_upwards [down hs i] with n hn
-      simp only [mem_union, mem_inter_iff, hn, D]
-    obtain ⟨n, hn⟩ := (hp _ _ ht).exists
-    refine hv.mono D (⋂₀ S) ?_ (hn.mp (hm n))
-    intro i hi s h
-    obtain ⟨j, rfl⟩ := subset_range_enumerate hS univ h
-    exact mem_iInter₂.mp (mem_iInter.mp hi j) j le_rfl
-  obtain ⟨i, hx⟩ := hi.out u hcc
-  exact v.neg _ subset_union_left (union_subset v.sub inter_subset_right)
-    ((finite_singleton i).subset fun _ h ↦ (h.1.resolve_left h.2).1) hx
+    sets_of_superset := fun hs hst ↦ hv.mono _ _ (md _) (preimage_mono hst) hs
+    inter_sets := fun hs ht ↦ hi' _ _ (md _) (md _) hs ht }
+  let u := Ultrafilter.ofComplNotMemIff l (fun s ↦ hc _ (md s))
+  refine hj.out u ?_
+  constructor
+  intro S hS hmem
+  let e := enumerateCountable hS univ
+  have he (n : ℕ) : e n ∈ l := by
+    rcases range_enumerateCountable_subset hS univ (mem_range_self n) with h|h
+    · rw [show e n = univ from h]
+      exact hu
+    exact hmem _ h
+  let t (n : ℕ) := ⋂ j ≤ n, e j
+  have hm (n : ℕ) : t n ∈ l :=
+    (biInter_mem (finite_Iic n)).mpr fun j _ ↦ he j
+  have hs : Antitone t := by
+    intro n m hnm i h
+    exact mem_iInter₂.mpr fun j hj ↦ mem_iInter₂.mp h j (hj.trans hnm)
+  let D := ⋂ j, t j
+  have ht (i : I) :
+      ∀ᶠ n in atTop, i ∈ v.a ∪ (d ⁻¹' t n ∩ v.d) ↔ i ∈ v.a ∪ (d ⁻¹' D ∩ v.d) := by
+    filter_upwards [down hs (d i)] with n hn
+    simp only [mem_union, mem_inter_iff, mem_preimage, hn, D]
+  obtain ⟨n, hn⟩ := (hp.limit _ _ (fun n ↦ v.ma.union ((md _).inter (hp.meas _ v.pos))) ht).exists
+  refine hv.mono (d ⁻¹' D) _ (md (⋂₀ S)) (preimage_mono ?_) (hn.mp (hm n))
+  intro i hi s h
+  obtain ⟨j, rfl⟩ := subset_range_enumerate hS univ h
+  exact mem_iInter₂.mp (mem_iInter.mp hi j) j le_rfl
 
-private theorem finite_test {f : (I → Bool) → Bool} (hf : SeqContinuous f) (x : I → Bool) :
-    ∃ s : Set I, s.Finite ∧ ∀ y, EqOn y x s → {i | y i ≠ x i}.Finite → f y = f x := by
+/-- The cube restricted to binary functions with measurable support. -/
+@[expose] public def part (I : Type) [MeasurableSpace I] : Set (I → Bool) :=
+  {x | MeasurableSet {i | x i = true}}
+
+omit [MeasurableSingletonClass I] in
+private theorem finite_test {f : part I → Bool} (hf : SeqContinuous f) (x : part I) :
+    ∃ s : Set I, s.Finite ∧ ∀ y : part I, EqOn y.val x.val s →
+      {i | y.val i ≠ x.val i}.Finite → f y = f x := by
   classical
   by_contra! h
-  let d (y : I → Bool) := {i | y i ≠ x i}
+  let d (y : part I) := {i | y.val i ≠ x.val i}
   obtain ⟨r, hr, hd⟩ := exists_seq_of_forall_finset_exists
     (fun y ↦ (d y).Finite ∧ f y ≠ f x) (fun y z ↦ Disjoint (d y) (d z)) (by
       intro s hs
@@ -286,6 +295,7 @@ private theorem finite_test {f : (I → Bool) → Bool} (hf : SeqContinuous f) (
       refine ⟨z, ⟨hz, hn⟩, fun y hy ↦ disjoint_left.mpr fun i hi hi' ↦ ?_⟩
       exact hi' (he (mem_iUnion₂.mpr ⟨y, hy, hi⟩)))
   have ht : Tendsto r atTop (𝓝 x) := by
+    apply tendsto_subtype_rng.mpr
     apply tendsto_pi_nhds.mpr
     intro i
     apply tendsto_nhds_of_eventually_eq
@@ -299,23 +309,46 @@ private theorem finite_test {f : (I → Bool) → Bool} (hf : SeqContinuous f) (
   obtain ⟨n, hn⟩ := hh.exists
   exact (hr n).2 hn
 
-/-- Below measurable size every sequentially continuous binary test is continuous. -/
-public theorem continuous_of_belowMeasurable (hi : BelowMeasurable I)
-    {f : (I → Bool) → Bool} (hf : SeqContinuous f) : Continuous f := by
+/-- Sequential continuity suffices on the measurable part of a pinned cube. -/
+public theorem continuous_on_part (hi : Pinned I)
+    {f : part I → Bool} (hf : SeqContinuous f) : Continuous f := by
   classical
   refine continuous_iff_continuousAt.mpr fun x ↦ ?_
   obtain ⟨s, hs, h⟩ := finite_test hf x
   apply tendsto_nhds_of_eventually_eq
-  have he : ∀ᶠ y in 𝓝 x, ∀ i ∈ s, y i = x i := by
+  have he : ∀ᶠ y in 𝓝 x, ∀ i ∈ s, y.val i = x.val i := by
     refine (eventually_all_finite hs).mpr fun i _ ↦ ?_
-    have ht := (continuous_apply i (A := fun _ : I ↦ Bool)).tendsto x
+    have ht := ((continuous_apply i (A := fun _ : I ↦ Bool)).comp
+      (continuous_subtypeVal (p := fun z ↦ z ∈ part I))).tendsto x
     rwa [nhds_discrete (α := Bool), tendsto_pure] at ht
   filter_upwards [he] with y hy
-  let z (t : Set I) (i : I) := if i ∈ t then y i else x i
-  let Q (t : Set I) := f (z t) ≠ f x
+  let z (t : Set I) (i : I) := if i ∈ t then y.val i else x.val i
+  have mz (t : Set I) (mt : MeasurableSet t) : z t ∈ part I := by
+    have mx : MeasurableSet {i | x.val i = true} := x.property
+    have my : MeasurableSet {i | y.val i = true} := y.property
+    change MeasurableSet {i | z t i = true}
+    rw [show {i | z t i = true} = (t ∩ {i | y.val i = true}) ∪
+      (tᶜ ∩ {i | x.val i = true}) from by ext i; by_cases ht : i ∈ t <;> simp [z,ht]]
+    exact (mt.inter my).union (mt.compl.inter mx)
+  let Q (t : Set I) := ∃ mt : MeasurableSet t, f ⟨z t,mz t mt⟩ ≠ f x
   have hq : Stable Q := by
-    intro t a ht
-    have hz : Tendsto (fun n ↦ z (t n)) atTop (𝓝 (z a)) := by
+    refine ⟨fun _ h ↦ h.choose,?_⟩
+    intro t a mt ht
+    have ma : MeasurableSet a := by
+      have ha : a = ⋃ n, ⋂ m ≥ n, t m := by
+        ext i
+        obtain ⟨k,hk⟩ := eventually_atTop.1 (ht i)
+        exact ⟨fun hi ↦ mem_iUnion.mpr ⟨k,mem_iInter₂.mpr fun m hm ↦ (hk m hm).mpr hi⟩,
+          fun hi ↦ by
+            obtain ⟨n,hn⟩ := mem_iUnion.mp hi
+            exact (hk (max n k) (le_max_right _ _)).mp
+              (mem_iInter₂.mp hn _ (le_max_left _ _))⟩
+      rw [ha]
+      exact MeasurableSet.iUnion fun n ↦ MeasurableSet.iInter fun m ↦
+        MeasurableSet.iInter fun _ ↦ mt m
+    have hz : Tendsto (fun n ↦ (⟨z (t n),mz _ (mt n)⟩ : part I)) atTop
+        (𝓝 (⟨z a,mz _ ma⟩ : part I)) := by
+      apply tendsto_subtype_rng.mpr
       apply tendsto_pi_nhds.mpr
       intro i
       apply tendsto_nhds_of_eventually_eq
@@ -324,12 +357,14 @@ public theorem continuous_of_belowMeasurable (hi : BelowMeasurable I)
     have hh := hf hz
     rw [nhds_discrete, tendsto_pure] at hh
     filter_upwards [hh] with n hn
-    change f (z (t n)) = _ at hn
-    simp only [Q, hn]
+    change f ⟨z (t n),mz _ (mt n)⟩ = f ⟨z a,mz _ ma⟩ at hn
+    exact ⟨fun ⟨_,h⟩ ↦ ⟨ma,hn ▸ h⟩,fun ⟨_,h⟩ ↦ ⟨mt n,hn.symm ▸ h⟩⟩
   by_contra hxy
-  refine no_gap hq hi ⟨∅, univ, empty_subset _, ?_, ?_⟩
-  · simpa [Q, show z univ = y by ext; simp [z]] using hxy
+  refine no_gap hq hi ⟨∅, univ, MeasurableSet.empty, empty_subset _, ?_, ?_⟩
+  · refine ⟨MeasurableSet.univ,?_⟩
+    rwa [show (⟨z univ,_⟩ : part I) = y from Subtype.ext (by ext; simp [z])]
   intro b _ _ hb hbad
+  obtain ⟨mb,hbad⟩ := hbad
   apply hbad
   apply h
   · intro i his
@@ -339,6 +374,17 @@ public theorem continuous_of_belowMeasurable (hi : BelowMeasurable I)
     by_contra hh
     have hb' : i ∉ b := fun h ↦ hh ⟨h, notMem_empty _⟩
     exact hi (by simp [z, hb'])
+
+omit [MeasurableSpace I] [MeasurableSingletonClass I] in
+/-- Below measurable size every sequentially continuous binary test is continuous. -/
+public theorem continuous_of_belowMeasurable (hi : BelowMeasurable I)
+    {f : (I → Bool) → Bool} (hf : SeqContinuous f) : Continuous f := by
+  let : MeasurableSpace I := ⊤
+  let : MeasurableSingletonClass I := ⟨fun _ ↦ trivial⟩
+  have hp : Pinned I := fun _ _ _ _ h ↦ h I hi id fun _ ↦ trivial
+  have hc : Continuous (fun y : part I ↦ f y.val) :=
+    continuous_on_part hp fun _ _ h ↦ hf (tendsto_subtype_rng.mp h)
+  exact hc.comp (continuous_id.subtype_mk (fun _ ↦ trivial))
 
 end SequentialCube
 

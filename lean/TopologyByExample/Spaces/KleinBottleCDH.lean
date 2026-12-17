@@ -5,7 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import Mathlib.Topology.MetricSpace.Contracting
 public import TopologyByExample.Spaces.SparseTwin042
+import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.TypeStar
 
 /-!

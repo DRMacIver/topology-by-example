@@ -5,11 +5,12 @@ Authors: Lucas Wiman, Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.RecentProgress2
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Algebra.Field.ZMod
+public import TopologyByExample.Theorems.Consolidated.TbeOp0473
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242Part02
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress2
-public import TopologyByExample.Theorems.Consolidated.TbeOp0473
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.RecentProgress2Part02`

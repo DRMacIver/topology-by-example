@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.ForkTools
+public import TopologyByExample.Spaces.OmegaOne
 
 /-!
 # A meagre contractible P-space with finite compact subsets

@@ -1,0 +1,455 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\hL}{hL}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Line}{\mathcal{L}}
+\newcommand{\code}{\operatorname{code}}
+\newcommand{\nxt}{\operatorname{nxt}}
+\newcommand{\lbl}{\operatorname{labels}}
+\newcommand{\tagfn}{\operatorname{tag}}
+\newcommand{\area}{\Delta}
+
+\title[Spread and Hereditary Lindel\"of Degree of $C_p(X) \times C_p(X)$]{Spread and Hereditary Lindel\"of Degree of Squares $C_p(X) \times C_p(X)$}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ a nonempty Tychonoff space $X$ whose space $\Cp{X}$ of continuous real-valued functions with the topology of pointwise convergence satisfies
+\[
+  s(\Cp{X}) \;\le\; \hL(\Cp{X}) \;\le\; \aleph_1 \;<\; \aleph_2 \;\le\; s(\Cp{X} \times \Cp{X}) \;\le\; \hL(\Cp{X} \times \Cp{X}).
+\]
+In particular, both the spread and the hereditary Lindel\"of degree of $\Cp{X}$ can increase strictly upon squaring. This answers in the negative Open Problems~4.4.13 and~4.4.14 of Tkachuk (2014, Vol.~2), attributed to Arhangel'skii, as well as the higher-cardinal questions adjoining Problems~18 and~19 of Arhangel'skii in \emph{Open Problems in Topology} (1990), already at $\kappa = \aleph_1$ and $n = 2$. The space $X$ is a union of $\omega_2$ copies of the plane $\R^2$ inside $(\R^2)^{\omega_2}$, whose off-diagonal transition maps are drawn from a countable dense sequence of continuous line-valued maps of $\R^2$ according to a $\ZFC$ matrix coloring on $\omega_2$ built via Shelah's $\aleph_2$-coloring method (1997) and Moore's simultaneous block oscillation theorem (2006). Pairs of functions in $\Cp{X} \times \Cp{X}$ detect a nondegenerate triangle on each copy of $\R^2$, producing a discrete subspace of size $\aleph_2$, whereas individual scalar functions cannot distinguish $\R^2$ from a line on finitely many points, allowing the matrix coloring to rule out right-separated sequences of length $\omega_2$ in $\Cp{X}$.
+\end{abstract}
+\JournalMasthead{TBE-J-00024}{1.0.1}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original construction, proof, and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster. Settles \TbeOp{0441}, \TbeOpNum{0442}, \TbeOpNum{3502}, and \TbeOpNum{3503}. Article page: \url{https://topologybyexample.com/journal/00024/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a Tychonoff space $X$, let $\Cp{X}$ denote the space of all continuous real-valued functions on $X$ endowed with the topology of pointwise convergence. By the classical duality theorems of Zenor~\cite{Zenor1980} and Velichko~\cite{Velichko1981} (see also~\cite{Arhangelskii1992}), for every infinite cardinal $\kappa$, the hereditary Lindel\"of degree $\hL$ and hereditary density $hd$ satisfy
+\begin{align*}
+  \hL(\Cp{X}^\omega) \le \kappa &\iff \forall n < \omega,\; hd(X^n) \le \kappa, \\
+  hd(\Cp{X}^\omega) \le \kappa &\iff \forall n < \omega,\; \hL(X^n) \le \kappa.
+\end{align*}
+It is natural to ask whether passing from $\Cp{X}$ to its square $\Cp{X} \times \Cp{X}$ can strictly increase either the hereditary Lindel\"of degree $\hL$ or the spread $s$. In \emph{Open Problems in Topology}~\cite[Ch.~31, Problems~18--19, p.~608]{Arhangelskii1990}, A.\ V.\ Arhangel'skii asked whether $\hL(\Cp{X}) = \aleph_0$ implies $\hL(\Cp{X}^n) = \aleph_0$ and whether $s(\Cp{X}) = \aleph_0$ implies $s(\Cp{X}^n) = \aleph_0$ for all finite $n$, and immediately raised the corresponding higher-cardinal questions for an arbitrary infinite cardinal $\kappa$ (\TbeOp{3502} and \TbeOp{3503}). In Volume~2 of \emph{A $C_p$-Theory Problem Book}~\cite[Open Problems~4.4.13--4.4.14, p.~545]{Tkachuk2014}, V.\ V.\ Tkachuk formulated the general square-equality questions, attributed to Arhangel'skii:
+\begin{itemize}
+  \item \emph{Open Problem~4.4.13} (\TbeOp{0441}): For every nonempty Tychonoff space $X$, does $\hL(\Cp{X} \times \Cp{X}) = \hL(\Cp{X})$?
+  \item \emph{Open Problem~4.4.14} (\TbeOp{0442}): For every nonempty Tychonoff space $X$, does $s(\Cp{X} \times \Cp{X}) = s(\Cp{X})$?
+\end{itemize}
+
+In this paper we construct a single $\ZFC$ counterexample settling all four questions in the negative.
+
+\begin{theorem}\label{thm:main}
+There exists in $\ZFC$ a nonempty Tychonoff space $X$ such that
+\[
+  s(\Cp{X}) \;\le\; \hL(\Cp{X}) \;\le\; \aleph_1 \;<\; \aleph_2 \;\le\; s(\Cp{X} \times \Cp{X}) \;\le\; \hL(\Cp{X} \times \Cp{X}).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:problems}
+In $\ZFC$:
+\begin{enumerate}[label=(\roman*)]
+  \item Open Problems~4.4.13 (\TbeOp{0441}) and~4.4.14 (\TbeOp{0442}) of~\cite{Tkachuk2014} have negative answers: there is a nonempty Tychonoff space $X$ with $\hL(\Cp{X} \times \Cp{X}) > \hL(\Cp{X})$ and $s(\Cp{X} \times \Cp{X}) > s(\Cp{X})$.
+  \item The higher-cardinal questions adjoining Problems~18 (\TbeOp{3502}) and~19 (\TbeOp{3503}) of~\cite{Arhangelskii1990} have negative answers already for $\kappa = \aleph_1$ and $n = 2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Literature status and the countable case]
+The combinatorial engine of \cref{sec:matrix} combines the close-pair and minimal-walk coloring method of Shelah~\cite[\S1]{Shelah1997} with the simultaneous block oscillation theorem of Moore~\cite[Theorem~4.3]{Moore2006}. Because \cref{thm:main} separates $\aleph_1$ from $\aleph_2$, the countable case $\kappa = \aleph_0$---Arhangel'skii's original Problems~18 (\TbeOp{11242}) and~19 (\TbeOp{11243}) of~\cite{Arhangelskii1990}---remains open in $\ZFC$. Literature searches through 2026 located no prior published $\ZFC$ counterexample to $\hL(\Cp{X} \times \Cp{X}) = \hL(\Cp{X})$ or $s(\Cp{X} \times \Cp{X}) = s(\Cp{X})$. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Cardinal invariants and right-separated sequences}\label{sec:cardinals}
+
+For a topological space $Y$, let $L(Y)$ denote the \emph{Lindel\"of degree} of $Y$, the least cardinal $\kappa$ such that every open cover of $Y$ has a subcover of cardinality at most $\kappa$. The \emph{hereditary Lindel\"of degree} and \emph{spread} of $Y$ are defined by
+\[
+  \hL(Y) \;=\; \sup\{L(D) : D \subseteq Y\}, \qquad
+  s(Y) \;=\; \sup\{\card{D} : D \subseteq Y \text{ is discrete}\}.
+\]
+(Adding $\aleph_0$ to these definitions does not affect any inequality at $\aleph_1$ and $\aleph_2$.)
+
+\begin{lemma}\label{lem:spread-le-hL}
+For every topological space $Y$, we have $s(Y) \le \hL(Y)$.
+\end{lemma}
+
+\begin{proof}
+Let $D \subseteq Y$ be a discrete subspace. Then $\mathcal{U} = \{\{x\} : x \in D\}$ is an open cover of $D$ in the subspace topology. Any subcover $\mathcal{V} \subseteq \mathcal{U}$ must contain $\{x\}$ for every $x \in D$, so $\card{D} \le \card{\mathcal{V}}$. Hence $\card{D} \le L(D) \le \hL(Y)$. Taking the supremum over all discrete subspaces $D \subseteq Y$ yields $s(Y) \le \hL(Y)$.
+\end{proof}
+
+\begin{lemma}\label{lem:hit-hL}
+Let $Y$ be a topological space. Suppose that for every sequence $(f_\alpha)_{\alpha < \omega_2}$ in $Y$ and every sequence $(U_\alpha)_{\alpha < \omega_2}$ of open subsets of $Y$ with $f_\alpha \in U_\alpha$ for all $\alpha < \omega_2$, there exist $\alpha < \beta < \omega_2$ such that $f_\beta \in U_\alpha$. Then $\hL(Y) \le \aleph_1$.
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that $\hL(Y) > \aleph_1$. Then there exist a subspace $D \subseteq Y$ and an open cover $\mathcal{U}$ of $D$ (in the subspace topology) having no subcover of cardinality at most $\aleph_1$. For each $x \in D$, choose $u(x) \in \mathcal{U}$ with $x \in u(x)$ and an open subset $V(x) \subseteq Y$ with $V(x) \cap D = u(x)$.
+
+We define a sequence $(f_\alpha)_{\alpha < \omega_2}$ in $D$ by transfinite recursion. Given $(f_\beta)_{\beta < \alpha}$ for some $\alpha < \omega_2$, the family $\{u(f_\beta) : \beta < \alpha\} \subseteq \mathcal{U}$ has cardinality at most $\card{\alpha} \le \aleph_1$, so it cannot cover $D$; choose $f_\alpha \in D \setminus \bigcup_{\beta < \alpha} u(f_\beta)$. Now $f_\alpha \in V(f_\alpha)$ for every $\alpha < \omega_2$. By hypothesis there exist $\alpha < \beta < \omega_2$ such that $f_\beta \in V(f_\alpha)$. Since $f_\beta \in D$, this implies $f_\beta \in V(f_\alpha) \cap D = u(f_\alpha)$, contradicting the choice of $f_\beta$.
+\end{proof}
+
+\section{A matrix coloring on \texorpdfstring{$\omega_2$}{omega\_2}}\label{sec:matrix}
+
+We identify each ordinal $\alpha$ with the set of ordinals strictly below $\alpha$, and write $k = \{0, 1, \dots, k-1\}$ for $k \in \omega$. A family $\mathcal{A}$ of $k$-tuples in a regular cardinal $\lambda$ is \emph{arbitrarily high} if for every $\xi < \lambda$ there exists $a \in \mathcal{A}$ with $a(i) > \xi$ for all $i < k$; similarly, a family $\mathcal{R}$ of finite subsets of $\lambda$ is \emph{arbitrarily high} if for every $\xi < \lambda$ there exists $B \in \mathcal{R}$ with $B \subseteq (\xi, \lambda)$.
+
+\begin{definition}[Matrix coloring]\label{def:matrix-color}
+A function $c : \omega_2 \times \omega_2 \to \omega$ is a \emph{matrix coloring} if for every $k \in \omega$, every subset $S \subseteq \omega_2$, every family of injective $k$-tuples $(a_\alpha : k \to \omega_2)_{\alpha \in S}$ satisfying
+\[
+  \forall \xi < \omega_2,\; \exists \alpha \in S,\; \bigl(\xi < \alpha \text{ and } \forall i < k,\; \xi < a_\alpha(i)\bigr),
+\]
+and every matrix $H : k \times k \to \omega$, there exist $\alpha, \beta \in S$ such that $\alpha < \beta$, $a_\alpha(i) < a_\beta(j)$ for all $i, j < k$, and $c(a_\alpha(i), a_\beta(j)) = H(i, j)$ for all $i, j < k$.
+\end{definition}
+
+The goal of this section is to prove in $\ZFC$ that a matrix coloring exists (\cref{thm:matrix-color}). We assemble it in four stages: a diagonal coloring on $\omega_1$, a coloring of finite subsets of $\omega_1$, a constant block coloring on $\omega_2$ via minimal walks, and finally a bit-separation coding into $2^{\omega_1}$.
+
+\subsection{Diagonal coloring on \texorpdfstring{$\omega_1$}{omega\_1}}
+
+Let $\T = \R/\Z$ be the compact circle group. Recall that a family $(z_\alpha)_{\alpha \in I}$ in $\T$ is \emph{$\Z$-linearly independent} if whenever $F \subseteq I$ is finite and $(n_\alpha)_{\alpha \in F} \in \Z^F$ satisfies $\sum_{\alpha \in F} n_\alpha z_\alpha = 0$ in $\T$, we have $n_\alpha = 0$ for all $\alpha \in F$. Since $\aleph_1 \le \cont = \dim_{\Q}(\R)$, choosing a $\Q$-linearly independent subset $\{1\} \cup \{\theta_\alpha : \alpha < \omega_1\} \subseteq \R$ yields a $\Z$-linearly independent family $(z_\alpha)_{\alpha < \omega_1}$ in $\T$ via $z_\alpha = \theta_\alpha \bmod 1$.
+
+\begin{lemma}[Uniform Kronecker theorem]\label{lem:uniform-kronecker}
+Let $k \in \omega$, let $z_0, \dots, z_{k-1} \in \T$ be $\Z$-linearly independent, and let $V \subseteq \T^k$ be a nonempty open set. Write $z = (z_0, \dots, z_{k-1}) \in \T^k$. Then there exists $N \in \omega$ such that for every $u \in \T^k$ there is $m \le N$ with $u + m z \in V$.
+\end{lemma}
+
+\begin{proof}
+By Kronecker's theorem, the set $\{m z : m \in \omega\}$ is dense in $\T^k$ (equivalently, no nontrivial character of $\T^k$ vanishes at $z$). Hence for every $u \in \T^k$, the nonempty open set $V - u$ meets $\{m z : m \in \omega\}$, so the open sets $W_m = \{u \in \T^k : u + m z \in V\}$ ($m \in \omega$) cover $\T^k$. By compactness of $\T^k$, finitely many sets $W_m$ ($m \in F$) cover $\T^k$; taking $N = \max(F \cup \{0\})$ completes the proof.
+\end{proof}
+
+We also use Moore's simultaneous block oscillation theorem~\cite[Theorem~4.3]{Moore2006}:
+
+\begin{theorem}[Moore~\cite{Moore2006}]\label{thm:moore-osc}
+There exists a function $o : \omega_1 \times \omega_1 \to \omega$ such that for all $k, l \in \omega$, all arbitrarily high families $A \subseteq \omega_1^k$ and $B \subseteq \omega_1^l$, and every $n \in \omega$, there exist $a \in A$ and $b_0, b_1, \dots, b_n \in B$ such that for all $i < k$, $j < l$, and $m \le n$,
+\[
+  a(i) < b_m(j) \qquad\text{and}\qquad o(a(i), b_m(j)) = o(a(i), b_0(j)) + m.
+\]
+\end{theorem}
+
+\begin{proposition}[Diagonal coloring on $\omega_1$]\label{prop:diagonal}
+There exists $d : \omega_1 \times \omega_1 \to \omega_1$ such that for every $k \in \omega$, every arbitrarily high family $A \subseteq \omega_1^k$ of injective $k$-tuples, and every $\gamma < \omega_1$, there exist $a, b \in A$ such that $a(i) < b(j)$ for all $i, j < k$ and $d(a(i), b(i)) = \gamma$ for all $i < k$.
+\end{proposition}
+
+\begin{proof}
+Fix a $\Z$-linearly independent family $(z_\alpha)_{\alpha < \omega_1}$ in $\T$, a function $o : \omega_1 \times \omega_1 \to \omega$ as in \cref{thm:moore-osc}, a sequence $(U_n)_{n \in \omega}$ of pairwise disjoint nonempty open subsets of $\T$, and for each $\beta < \omega_1$ a surjection $e_\beta : \omega \to \beta + 1$. Define $\tagfn : \T \to \omega$ by $\tagfn(x) = n$ if $x \in U_n$ and $\tagfn(x) = 0$ otherwise, and set
+\[
+  d(\alpha, \beta) \;=\; e_\beta\bigl(\tagfn(o(\alpha, \beta)\, z_\alpha)\bigr).
+\]
+
+Let $k \in \omega$, let $A \subseteq \omega_1^k$ be an arbitrarily high family of injective $k$-tuples, and let $\gamma < \omega_1$. For each $\xi < \omega_1$, choose $b_\xi \in A$ such that $b_\xi(i) > \max(\gamma, \xi)$ for all $i < k$. Since $\gamma \le b_\xi(i)$, we may choose $t_\xi : k \to \omega$ such that $e_{b_\xi(i)}(t_\xi(i)) = \gamma$ for all $i < k$. As $\omega^k$ is countable and $\omega_1$ is regular uncountable, there exists $v : k \to \omega$ such that $I_1 = \{\xi < \omega_1 : t_\xi = v\}$ is unbounded in $\omega_1$. Set $B = \{b_\xi : \xi \in I_1\} \subseteq A$, which is arbitrarily high.
+
+Put $V = \prod_{i < k} U_{v(i)}$, a nonempty open subset of $\T^k$. For each $\xi < \omega_1$, since $b_\xi$ is injective, the tuple $(z_{b_\xi(0)}, \dots, z_{b_\xi(k-1)})$ is $\Z$-linearly independent, so \cref{lem:uniform-kronecker} yields $N_\xi \in \omega$ such that every $u \in \T^k$ has some $m \le N_\xi$ with $u + m (z \circ b_\xi) \in V$. Pick $n \in \omega$ such that $I_2 = \{\xi < \omega_1 : N_\xi = n\}$ is unbounded in $\omega_1$, and set $C = \{b_\xi : \xi \in I_2\} \subseteq A$, which is also arbitrarily high.
+
+Applying \cref{thm:moore-osc} to $C$, $B$, and $n$, we obtain $\xi \in I_2$ and $a_0, \dots, a_n \in B$ such that $b_\xi(i) < a_r(j)$ and $o(b_\xi(i), a_r(j)) = o(b_\xi(i), a_0(j)) + r$ for all $i, j < k$ and $r \le n$. Define $u \in \T^k$ by $u_i = o(b_\xi(i), a_0(i))\, z_{b_\xi(i)}$. By the choice of $N_\xi = n$, there exists $m \le n$ such that $u_i + m\, z_{b_\xi(i)} \in U_{v(i)}$ for every $i < k$. For this $m$, writing $a_m = b_\eta$ with $\eta \in I_1$, we have
+\[
+  o(b_\xi(i), a_m(i))\, z_{b_\xi(i)} \;=\; u_i + m\, z_{b_\xi(i)} \;\in\; U_{v(i)},
+\]
+hence $\tagfn(o(b_\xi(i), a_m(i))\, z_{b_\xi(i)}) = v(i) = t_\eta(i)$, and therefore
+\[
+  d(b_\xi(i), a_m(i)) \;=\; e_{b_\eta(i)}(t_\eta(i)) \;=\; \gamma
+\]
+for every $i < k$. Taking $a = b_\xi$ and $b = a_m$ finishes the proof.
+\end{proof}
+
+\subsection{Coloring finite subsets of \texorpdfstring{$\omega_1$}{omega\_1}}
+
+Following the closest-pair argument of Shelah~\cite[\S1]{Shelah1997}, we lift \cref{prop:diagonal} to finite subsets of $\omega_1$.
+
+\begin{proposition}[Finite-subset coloring on $\omega_1$]\label{prop:finite-color}
+There exists $c_{\mathrm{fin}} : [\omega_1]^{<\omega} \to \omega_1$ such that for every family $(F_\alpha)_{\alpha < \omega_1}$ of finite subsets of $\omega_1$ with $\alpha \in F_\alpha$ for all $\alpha < \omega_1$, and every $\gamma < \omega_1$, there exist $\alpha < \beta < \omega_1$ such that $c_{\mathrm{fin}}(t) = \gamma$ for every $t \subseteq F_\alpha \cup F_\beta$ containing both $\alpha$ and $\beta$.
+\end{proposition}
+
+\begin{proof}
+Since $\aleph_1 \le 2^{\aleph_0}$, fix an injection $z : \omega_1 \hookrightarrow 2^\omega$. For distinct $x, y < \omega_1$, let $\Delta_z(x, y) = \min\{n \in \omega : z(x)(n) \neq z(y)(n)\}$ be the length of the longest common initial segment of $z(x)$ and $z(y)$. For any finite subset $t \subseteq \omega_1$, if $\card{t} \ge 2$ choose a pair $p(t) = (p_1(t), p_2(t)) \in t \times t$ with $p_1(t) < p_2(t)$ maximizing $\Delta_z(p_1(t), p_2(t))$; if $\card{t} < 2$, set $p(t) = (0, 0)$. Let $d : \omega_1 \times \omega_1 \to \omega_1$ be the diagonal coloring from \cref{prop:diagonal}, and define
+\[
+  c_{\mathrm{fin}}(t) \;=\; d(p_1(t), p_2(t)).
+\]
+
+Given $(F_\alpha)_{\alpha < \omega_1}$ with $\alpha \in F_\alpha$ and $\gamma < \omega_1$, apply the $\Delta$-system lemma to obtain an uncountable set $S \subseteq \omega_1$ and a finite root $R$ such that $F_\alpha \cap F_\beta = R$ for all distinct $\alpha, \beta \in S$. Set $G_\alpha = F_\alpha \setminus R$ and $T = S \setminus R$; then $T$ is uncountable, the sets $(G_\alpha)_{\alpha \in T}$ are pairwise disjoint, and $\alpha \in G_\alpha$ for every $\alpha \in T$.
+
+For each $\alpha \in T$, because $F_\alpha$ is finite and $z$ is injective, there is $r_\alpha \in \omega$ such that the map $x \mapsto z(x)\upharpoonright r_\alpha$ is injective on $F_\alpha$. Thin $T$ successively to an uncountable subset $W \subseteq T$ on which $\card{G_\alpha} = k$ is constant, $r_\alpha = m$ is constant, and---letting $a_\alpha : k \to \omega_1$ be the strictly increasing enumeration of $G_\alpha$---the pair
+\[
+  \bigl(z(\alpha)\upharpoonright m,\; (z(a_\alpha(l))\upharpoonright m)_{l < k}\bigr) \;\in\; 2^m \times (2^m)^k
+\]
+is constant. Because the sets $G_\alpha$ ($\alpha \in W$) are pairwise disjoint and $W$ is uncountable, for every $\delta < \omega_1$ at most countably many $\alpha \in W$ have $G_\alpha \cap (\delta + 1) \neq \emptyset$; hence $\{a_\alpha : \alpha \in W\}$ is an arbitrarily high family of injective $k$-tuples in $\omega_1$.
+
+By \cref{prop:diagonal}, there exist $\alpha, \beta \in W$ such that $a_\alpha(l) < a_\beta(l')$ for all $l, l' < k$ and $d(a_\alpha(l), a_\beta(l)) = \gamma$ for all $l < k$. Since $\alpha \in G_\alpha = \operatorname{im}(a_\alpha)$ and $\beta \in G_\beta = \operatorname{im}(a_\beta)$, we have $\alpha < \beta$.
+
+Now let $t \subseteq F_\alpha \cup F_\beta$ contain both $\alpha$ and $\beta$, and write $(x, y) = p(t)$. Because $\alpha, \beta \in t$, $\alpha < \beta$, and $z(\alpha)\upharpoonright m = z(\beta)\upharpoonright m$, maximality of $\Delta_z(x, y)$ gives $x < y$ and $z(x)\upharpoonright m = z(y)\upharpoonright m$. Since $w \mapsto z(w)\upharpoonright m$ is injective on $F_\alpha$ and on $F_\beta$, the distinct elements $x, y$ cannot both lie in $F_\alpha$ and cannot both lie in $F_\beta$. Thus one of $x, y$ belongs to $F_\alpha \setminus F_\beta = G_\alpha$ and the other to $F_\beta \setminus F_\alpha = G_\beta$. Since every element of $G_\alpha$ is strictly less than every element of $G_\beta$ and $x < y$, we must have $x \in G_\alpha$ and $y \in G_\beta$. Write $x = a_\alpha(l)$ and $y = a_\beta(l')$. Because $\alpha, \beta \in W$,
+\[
+  z(a_\alpha(l))\upharpoonright m \;=\; z(x)\upharpoonright m \;=\; z(y)\upharpoonright m \;=\; z(a_\beta(l'))\upharpoonright m \;=\; z(a_\alpha(l'))\upharpoonright m.
+\]
+Injectivity of $w \mapsto z(w)\upharpoonright m$ on $F_\alpha \supseteq G_\alpha$ forces $l = l'$. Consequently, $c_{\mathrm{fin}}(t) = d(a_\alpha(l), a_\beta(l)) = \gamma$.
+\end{proof}
+
+\subsection{Stationary partition and minimal walks on \texorpdfstring{$\omega_2$}{omega\_2}}
+
+Let $E = \{\delta < \omega_2 : \cf(\delta) = \omega_1\}$, which is a stationary subset of $\omega_2$. For each $\eta < \omega_2$, since $\card{\eta} \le \aleph_1$, fix an injection $\code_\eta : \eta \hookrightarrow \omega_1$.
+
+\begin{lemma}[Stationary partition of $E$]\label{lem:stat-part}
+There exists a map $h : \omega_2 \to \omega_1$ such that $E \cap h^{-1}(\{i\})$ is stationary in $\omega_2$ for every $i < \omega_1$.
+\end{lemma}
+
+\begin{proof}
+Because $\cf(\omega_2) = \omega_2 > \aleph_1$, any partition of a stationary subset of $\omega_2$ into $\aleph_1$ pieces has at least one stationary piece. For each $\xi < \omega_2$, partitioning the stationary set $E \cap (\xi, \omega_2)$ by $\eta \mapsto \code_\eta(\xi) \in \omega_1$ yields $g(\xi) < \omega_1$ such that $E \cap (\xi, \omega_2) \cap \{\eta : \code_\eta(\xi) = g(\xi)\}$ is stationary. Partitioning $E$ by $\xi \mapsto g(\xi) \in \omega_1$ yields $k < \omega_1$ such that $E \cap g^{-1}(\{k\})$ is stationary, hence of cardinality $\aleph_2 \ge \aleph_1$. Choose $\aleph_1$ distinct ordinals $(b_i)_{i < \omega_1}$ in $E \cap g^{-1}(\{k\})$, and set
+\[
+  C_i \;=\; \{\eta \in E : b_i < \eta \text{ and } \code_\eta(b_i) = k\}.
+\]
+Each $C_i$ is stationary by choice of $g(b_i) = k$. Moreover, the sets $C_i$ ($i < \omega_1$) are pairwise disjoint: if $\eta \in C_i \cap C_j$, then $\code_\eta(b_i) = k = \code_\eta(b_j)$, whence $b_i = b_j$ by injectivity of $\code_\eta$ and thus $i = j$. Defining $h(\eta) = i$ if $\eta \in C_i$ and $h(\eta) = 0$ otherwise gives $C_i \subseteq E \cap h^{-1}(\{i\})$, so each $E \cap h^{-1}(\{i\})$ is stationary.
+\end{proof}
+
+For ordinals $\xi < \eta < \omega_2$, define $\nxt(\xi, \eta)$ to be the unique ordinal $\zeta \in [\xi, \eta)$ minimizing $\code_\eta(\zeta)$ (and $\nxt(\xi, \eta) = \eta$ if $\eta \le \xi$). Then $\xi \le \nxt(\xi, \eta) < \eta$ whenever $\xi < \eta$. Given a map $h : \omega_2 \to \omega_1$, define the finite set $\lbl_h(\xi, \eta) \subseteq \omega_1$ by well-founded recursion on $\eta$:
+\[
+  \lbl_h(\xi, \eta) \;=\;
+  \begin{cases}
+    \{h(\eta)\} \cup \lbl_h(\xi, \nxt(\xi, \eta)) & \text{if } \xi < \eta, \\
+    \emptyset & \text{if } \eta \le \xi.
+  \end{cases}
+\]
+Clearly $h(\eta) \in \lbl_h(\xi, \eta)$ whenever $\xi < \eta$.
+
+\begin{lemma}[Walk factoring at cofinality $\omega_1$]\label{lem:walk-factor}
+Let $h : \omega_2 \to \omega_1$, let $\delta \in E$, and let $B \subseteq (\delta, \omega_2)$ be finite. Then there exists $\theta < \delta$ such that for every $x \in (\theta, \delta)$ and every $y \in B$,
+\[
+  \lbl_h(x, y) \;=\; \lbl_h(x, \delta) \cup \lbl_h(\delta, y).
+\]
+\end{lemma}
+
+\begin{proof}
+We first show that for any single $\eta > \delta$, there exists $\gamma < \delta$ such that $\nxt(x, \eta) = \nxt(\delta, \eta)$ for all $x \in (\gamma, \delta]$. Put $y_0 = \nxt(\delta, \eta) \in [\delta, \eta)$ and $S = \{y < \eta : \code_\eta(y) < \code_\eta(y_0)\}$. Because $\code_\eta$ is injective and $\code_\eta(y_0) < \omega_1$, the set $S$ is countable. By minimality of $\code_\eta(y_0)$ on $[\delta, \eta)$, we have $S \subseteq \delta$. Since $\cf(\delta) = \omega_1$, there exists $\gamma < \delta$ with $S \subseteq \gamma + 1$. Then for any $x \in (\gamma, \delta]$, no $y \in [x, \eta)$ lies in $S$, so $y_0 \in [x, \eta)$ still has least $\code_\eta$-value on $[x, \eta)$, giving $\nxt(x, \eta) = y_0$.
+
+Next, by well-founded induction on $y \ge \delta$, we show there is $\gamma_y < \delta$ such that $\lbl_h(x, y) = \lbl_h(x, \delta) \cup \lbl_h(\delta, y)$ for all $x \in (\gamma_y, \delta)$. For $y = \delta$, since $\lbl_h(\delta, \delta) = \emptyset$, any $\gamma_\delta < \delta$ works. For $y > \delta$, pick $s < \delta$ such that $\nxt(x, y) = \nxt(\delta, y)$ for all $x \in (s, \delta]$, and by the induction hypothesis applied to $\nxt(\delta, y) \in [\delta, y)$, pick $t < \delta$ working for $\nxt(\delta, y)$. Setting $\gamma_y = \max(s, t) < \delta$, for every $x \in (\gamma_y, \delta)$ we have
+\begin{align*}
+  \lbl_h(x, y) &= \{h(y)\} \cup \lbl_h(x, \nxt(\delta, y)) \\
+  &= \{h(y)\} \cup \lbl_h(x, \delta) \cup \lbl_h(\delta, \nxt(\delta, y))
+  = \lbl_h(x, \delta) \cup \lbl_h(\delta, y).
+\end{align*}
+Finally, for finite $B \subseteq (\delta, \omega_2)$, take $\theta < \delta$ strictly above $\gamma_y$ for all $y \in B$ (using $\cf(\delta) = \omega_1$).
+\end{proof}
+
+\subsection{Constant block coloring and the matrix coloring on \texorpdfstring{$\omega_2$}{omega\_2}}
+
+\begin{proposition}[Constant block coloring on $\omega_2$]\label{prop:block-color}
+There exists $g : \omega_2 \times \omega_2 \to \omega_1$ such that for every arbitrarily high family $\mathcal{R}$ of finite subsets of $\omega_2$ and every $\gamma < \omega_1$, there exist $A, B \in \mathcal{R}$ such that $x < y$ and $g(x, y) = \gamma$ for all $x \in A$ and $y \in B$.
+\end{proposition}
+
+\begin{proof}
+Let $h : \omega_2 \to \omega_1$ be as in \cref{lem:stat-part} and $c_{\mathrm{fin}} : [\omega_1]^{<\omega} \to \omega_1$ as in \cref{prop:finite-color}. Define
+\[
+  g(x, y) \;=\; c_{\mathrm{fin}}(\lbl_h(x, y)).
+\]
+Let $\mathcal{R}$ be an arbitrarily high family of finite subsets of $\omega_2$ and let $\gamma < \omega_1$. Call an ordinal $\delta < \omega_2$ \emph{rich} if for every $\xi < \delta$ there exists $B \in \mathcal{R}$ with $B \subseteq (\xi, \delta)$. Choosing for each $\xi < \omega_2$ a block $B_\xi \in \mathcal{R}$ with $B_\xi \subseteq (\xi, \omega_2)$ and a strict upper bound $f_0(\xi) < \omega_2$ for $B_\xi$, every closure point of $f_0$ is rich; hence the set of rich ordinals contains a club $C \subseteq \omega_2$.
+
+Fix $i < \omega_1$, and let $S_i = E \cap h^{-1}(\{i\}) \cap C$, which is stationary in $\omega_2$. For each $\eta \in S_i$, since $B_\eta \subseteq (\eta, \omega_2)$, \cref{lem:walk-factor} yields a cutoff $\rho_i(\eta) < \eta$ such that $\lbl_h(x, y) = \lbl_h(x, \eta) \cup \lbl_h(\eta, y)$ for all $x \in (\rho_i(\eta), \eta)$ and $y \in B_\eta$. By Fodor's pressing-down lemma on $S_i$, there exists $\theta_i < \omega_2$ such that $T_i = \{\eta \in S_i : \rho_i(\eta) = \theta_i\}$ is stationary, hence cofinal in $\omega_2$. For every $\eta \in T_i$, every $y \in B_\eta$, and every $x \in (\theta_i, \eta)$, we have $i = h(\eta) \in \lbl_h(x, \eta) \subseteq \lbl_h(x, y)$.
+
+Choose $b < \omega_2$ strictly above $\theta_i$ for all $i < \omega_1$ (possible as $\cf(\omega_2) = \omega_2 > \aleph_1$), and for each $i < \omega_1$ and $\xi < \omega_2$ choose $q_i(\xi) \in T_i$ with $q_i(\xi) > \xi$. The set of common closure points of $(q_i)_{i < \omega_1}$,
+\[
+  D \;=\; \bigcap_{i < \omega_1} \{\delta < \omega_2 : \forall \xi < \delta,\; q_i(\xi) < \delta\},
+\]
+is a club in $\omega_2$. Pick $\delta \in E \cap D$ with $\delta > b$. We verify two properties of $\delta$:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Upward blocks:} For each $i < \omega_1$, put $\eta = q_i(\delta) \in T_i$. Then $\theta_i < b < \delta < \eta$, so $B_i := B_\eta \in \mathcal{R}$ satisfies $B_i \subseteq (\delta, \omega_2)$ and $i \in \lbl_h(\delta, y)$ for every $y \in B_i$.
+  \item \emph{Downward blocks:} For each $j < \omega_1$ and every $\xi < \delta$, put $\eta = q_j(\xi) \in T_j$. Since $\delta \in D$, we have $\xi < \eta < \delta$, and since $\eta \in T_j \subseteq E \cap C$, $\eta$ is rich with $h(\eta) = j$. Applying \cref{lem:walk-factor} to $\{\delta\}$ at $\eta$ gives $s < \eta$ such that $\lbl_h(x, \delta) = \lbl_h(x, \eta) \cup \lbl_h(\eta, \delta)$ for all $x \in (s, \eta)$. By richness of $\eta$, there exists $A \in \mathcal{R}$ with $A \subseteq (\max(\xi, s), \eta)$; then every $x \in A$ satisfies $\xi < x < \delta$ and $j = h(\eta) \in \lbl_h(x, \eta) \subseteq \lbl_h(x, \delta)$.
+\end{enumerate}
+
+For each $i < \omega_1$, apply \cref{lem:walk-factor} to $B_i$ at $\delta$ to obtain $\mu_i < \delta$ such that $\lbl_h(x, y) = \lbl_h(x, \delta) \cup \lbl_h(\delta, y)$ for all $x \in (\mu_i, \delta)$ and $y \in B_i$. For each $j < \omega_1$, since $j$ is countable and $\cf(\delta) = \omega_1$, pick $\xi_j < \delta$ strictly above $\mu_i$ for all $i < j$, and by~(2) choose $A_j \in \mathcal{R}$ with $A_j \subseteq (\xi_j, \delta)$ and $j \in \lbl_h(x, \delta)$ for all $x \in A_j$.
+
+For each $i < \omega_1$, define the finite subset of $\omega_1$
+\[
+  F_i \;=\; \{i\} \;\cup\; \bigcup_{x \in A_i} \lbl_h(x, \delta) \;\cup\; \bigcup_{y \in B_i} \lbl_h(\delta, y).
+\]
+By \cref{prop:finite-color}, there exist $i < j < \omega_1$ such that $c_{\mathrm{fin}}(t) = \gamma$ for every $t \subseteq F_i \cup F_j$ containing both $i$ and $j$. Now take $A = A_j \in \mathcal{R}$ and $B = B_i \in \mathcal{R}$. For every $x \in A_j$ and $y \in B_i$, we have $\mu_i < \xi_j < x < \delta < y$, so
+\[
+  \lbl_h(x, y) \;=\; \lbl_h(x, \delta) \cup \lbl_h(\delta, y) \;\subseteq\; F_j \cup F_i,
+\]
+and $\lbl_h(x, y)$ contains both $j \in \lbl_h(x, \delta)$ and $i \in \lbl_h(\delta, y)$. Therefore $g(x, y) = c_{\mathrm{fin}}(\lbl_h(x, y)) = \gamma$.
+\end{proof}
+
+\begin{theorem}[Existence of a matrix coloring]\label{thm:matrix-color}
+There exists in $\ZFC$ a matrix coloring $c : \omega_2 \times \omega_2 \to \omega$.
+\end{theorem}
+
+\begin{proof}
+Since $\aleph_2 \le 2^{\aleph_1}$, fix an injection $z : \omega_2 \hookrightarrow 2^{\omega_1}$. Let $\mathcal{T}$ be the set of all pairs $(s, \tau)$ where $s \subseteq \omega_1$ is finite and $\tau : 2^s \times 2^s \to \omega$. Since $\card{[\omega_1]^{<\omega}} = \aleph_1$ and for each finite $s$ the set of functions $2^s \times 2^s \to \omega$ is countable, $\card{\mathcal{T}} = \aleph_1$; fix an injection $e : \mathcal{T} \hookrightarrow \omega_1$. Let $g : \omega_2 \times \omega_2 \to \omega_1$ be the block coloring of \cref{prop:block-color}, and define $c : \omega_2 \times \omega_2 \to \omega$ by
+\[
+  c(x, y) \;=\;
+  \begin{cases}
+    \tau(z(x)\upharpoonright s,\, z(y)\upharpoonright s) & \text{if } g(x, y) = e(s, \tau), \\
+    0 & \text{if } g(x, y) \notin \operatorname{im}(e).
+  \end{cases}
+\]
+
+To verify \cref{def:matrix-color}, let $k \in \omega$, let $S \subseteq \omega_2$, let $(a_\alpha : k \to \omega_2)_{\alpha \in S}$ be injective $k$-tuples with the highness property, and let $H : k \times k \to \omega$. For each $\xi < \omega_2$, choose $\alpha_\xi \in S$ with $\alpha_\xi > \xi$ and $a_{\alpha_\xi}(i) > \xi$ for all $i < k$. Because $a_{\alpha_\xi}$ and $z$ are injective, there is a finite set $s_\xi \subseteq \omega_1$ such that the tuple $u_\xi : k \to 2^{s_\xi}$ given by $u_\xi(i) = z(a_{\alpha_\xi}(i))\upharpoonright s_\xi$ is injective. The set of all pairs $(s, u)$ with $s \in [\omega_1]^{<\omega}$ and $u : k \to 2^s$ has cardinality $\aleph_1 < \omega_2 = \cf(\omega_2)$, so there exists a single pair $(s, u)$ such that $J = \{\xi < \omega_2 : (s_\xi, u_\xi) = (s, u)\}$ is cofinal in $\omega_2$. Since $u : k \to 2^s$ is injective, the map $(i, j) \mapsto (u(i), u(j))$ is injective, so we may choose $\tau : 2^s \times 2^s \to \omega$ satisfying $\tau(u(i), u(j)) = H(i, j)$ for all $i, j < k$.
+
+Let $\mathcal{R}$ be the family of finite sets $B_\xi = \{\alpha_\xi\} \cup \{a_{\alpha_\xi}(i) : i < k\}$ for $\xi \in J$. Since $J$ is cofinal in $\omega_2$ and every element of $B_\xi$ exceeds $\xi$, $\mathcal{R}$ is arbitrarily high. Applying \cref{prop:block-color} to $\mathcal{R}$ with color $e(s, \tau)$ yields $\xi, \eta \in J$ such that every element of $B_\xi$ is strictly less than every element of $B_\eta$ and $g(x, y) = e(s, \tau)$ for all $x \in B_\xi$ and $y \in B_\eta$. Putting $\alpha = \alpha_\xi \in S$ and $\beta = \alpha_\eta \in S$, we obtain $\alpha < \beta$, $a_\alpha(i) < a_\beta(j)$, and
+\[
+  c(a_\alpha(i), a_\beta(j)) \;=\; \tau\bigl(z(a_\alpha(i))\upharpoonright s,\, z(a_\beta(j))\upharpoonright s\bigr) \;=\; \tau(u(i), u(j)) \;=\; H(i, j)
+\]
+for all $i, j < k$.
+\end{proof}
+
+\section{The space \texorpdfstring{$X$}{X} and the discrete family in \texorpdfstring{$\Cp{X} \times \Cp{X}$}{Cp(X) x Cp(X)}}\label{sec:space}
+
+Call a continuous map $u : \R^2 \to \R^2$ \emph{line-valued} if there exist $v, w \in \R^2$ such that for every $t \in \R^2$ there is $r \in \R$ with $u(t) = v + r(w - v)$. Let $\Line \subseteq C(\R^2, \R^2)$ be the subspace of all line-valued continuous maps equipped with the compact-open topology. Since $\R^2$ is locally compact, Hausdorff, and second-countable, $C(\R^2, \R^2)$ with the compact-open topology is second-countable, and therefore its nonempty subspace $\Line$ (containing the constant map $0$) is separable. Fix a dense sequence $(s_n)_{n \in \omega}$ in $\Line$. Because point evaluation $u \mapsto u(t)$ is continuous in the compact-open topology, $(s_n)_{n \in \omega}$ has the following approximation property: for any finite set of points $t_1, \dots, t_m \in \R^2$ and open sets $U_1, \dots, U_m \subseteq \R^2$, if some $u \in \Line$ satisfies $u(t_r) \in U_r$ for all $1 \le r \le m$, then there exists $n \in \omega$ such that $s_n(t_r) \in U_r$ for all $1 \le r \le m$.
+
+\begin{construction}\label{con:space}
+Fix a coloring $c : \omega_2 \times \omega_2 \to \omega$. For $\alpha, \beta < \omega_2$, define the continuous coordinate transition map $\varphi_{\alpha, \beta} : \R^2 \to \R^2$ by
+\[
+  \varphi_{\alpha, \beta}(t) \;=\;
+  \begin{cases}
+    t & \text{if } \alpha = \beta, \\
+    s_{c(\alpha, \beta)}(t) & \text{if } \alpha < \beta, \\
+    (0, 0) & \text{if } \beta < \alpha.
+  \end{cases}
+\]
+For each $\alpha < \omega_2$, define the continuous map $p_\alpha : \R^2 \to (\R^2)^{\omega_2}$ by $p_\alpha(t)(\beta) = \varphi_{\alpha, \beta}(t)$. Let
+\[
+  X \;=\; \bigcup_{\alpha < \omega_2} p_\alpha(\R^2) \;\subseteq\; (\R^2)^{\omega_2}
+\]
+with the subspace topology inherited from the product $(\R^2)^{\omega_2}$.
+\end{construction}
+
+Since $(\R^2)^{\omega_2}$ is Tychonoff, $X$ is a nonempty Tychonoff space, and each $p_\alpha : \R^2 \to X$ is continuous. Note also that $\varphi_{\alpha, \beta}$ is line-valued whenever $\alpha \neq \beta$, and consequently $\varphi_{\alpha, \beta} \circ u \in \Line$ for every $\alpha, \beta < \omega_2$ and every $u \in \Line$ (when $\alpha = \beta$, $\varphi_{\alpha, \alpha} \circ u = u \in \Line$; when $\alpha \neq \beta$, the image of $\varphi_{\alpha, \beta} \circ u$ lies inside the image line of $\varphi_{\alpha, \beta}$).
+
+\begin{proposition}\label{prop:square-spread}
+For every coloring $c : \omega_2 \times \omega_2 \to \omega$, the space $X$ of \cref{con:space} satisfies
+\[
+  s(\Cp{X} \times \Cp{X}) \;\ge\; \aleph_2.
+\]
+\end{proposition}
+
+\begin{proof}
+Define twice the signed triangle area $\area : (\R^2)^3 \to \R$ by
+\[
+  \area(p, q, r) \;=\; (q_1 - p_1)(r_2 - p_2) - (q_2 - p_2)(r_1 - p_1).
+\]
+If $u : \R^2 \to \R^2$ is line-valued, say $u(t) = v + \lambda(t)(w - v)$, then substituting $p = u(t_1)$, $q = u(t_2)$, $r = u(t_3)$ yields $\area(u(t_1), u(t_2), u(t_3)) = 0$ identically.
+
+For each $\beta < \omega_2$, let $\pi_\beta = (\pi_{\beta, 1}, \pi_{\beta, 2}) \in \Cp{X} \times \Cp{X}$ be the pair of continuous real coordinate projections given by $(\pi_{\beta, 1}(x), \pi_{\beta, 2}(x)) = x(\beta)$ for $x \in X$. Identifying each pair $g = (g_1, g_2) \in \Cp{X} \times \Cp{X}$ with the map $x \mapsto (g_1(x), g_2(x))$ from $X$ to $\R^2$, define $T_\alpha : \Cp{X} \times \Cp{X} \to \R$ for each $\alpha < \omega_2$ by
+\[
+  T_\alpha(g) \;=\; \area\bigl(g(p_\alpha(0,0)),\; g(p_\alpha(1,0)),\; g(p_\alpha(0,1))\bigr).
+\]
+Because point evaluation is continuous on $\Cp{X}$, each $T_\alpha$ is continuous on $\Cp{X} \times \Cp{X}$. For any $\alpha, \beta < \omega_2$ and $t \in \R^2$, we have $(\pi_{\beta, 1}(p_\alpha(t)), \pi_{\beta, 2}(p_\alpha(t))) = \varphi_{\alpha, \beta}(t)$. Hence:
+\begin{itemize}
+  \item If $\beta = \alpha$, then $\varphi_{\alpha, \alpha} = \mathrm{id}_{\R^2}$, so $T_\alpha(\pi_\alpha) = \area((0,0), (1,0), (0,1)) = 1 \neq 0$.
+  \item If $\beta \neq \alpha$, then $\varphi_{\alpha, \beta}$ is line-valued, so $T_\alpha(\pi_\beta) = 0$.
+\end{itemize}
+In particular, $\alpha \mapsto \pi_\alpha$ is injective, and the open sets $W_\alpha = \{g \in \Cp{X} \times \Cp{X} : T_\alpha(g) \neq 0\}$ satisfy $W_\alpha \cap \{\pi_\beta : \beta < \omega_2\} = \{\pi_\alpha\}$ for every $\alpha < \omega_2$. Thus $\{\pi_\alpha : \alpha < \omega_2\}$ is a discrete subspace of $\Cp{X} \times \Cp{X}$ of cardinality $\aleph_2$, giving $s(\Cp{X} \times \Cp{X}) \ge \aleph_2$.
+\end{proof}
+
+\section{Scalar tests and the upper bound \texorpdfstring{$\hL(\Cp{X}) \le \aleph_1$}{hL(Cp(X)) <= aleph\_1}}\label{sec:upper}
+
+We now show that when $c$ is a matrix coloring, $\Cp{X}$ has no right-separated sequence of length $\omega_2$. The key geometric ingredient is that a single continuous scalar function on $\R^2$ cannot detect the difference between $\R^2$ and a line on any finite set of points.
+
+\begin{lemma}[Scalar-test lemma]\label{lem:scalar-tests}
+For every continuous function $f : \R^2 \to \R$ and every finite subset $F \subseteq \R^2$, there exists a line-valued continuous map $u \in \Line$ such that $f(u(t)) = f(t)$ for all $t \in F$.
+\end{lemma}
+
+\begin{proof}
+If $F = \emptyset$, take $u = 0 \in \Line$. Otherwise choose $v, w \in F$ such that $f(v) \le f(t) \le f(w)$ for all $t \in F$. The map $r \mapsto f(v + r(w - v))$ is continuous on $\R$ and takes the values $f(v)$ at $r = 0$ and $f(w)$ at $r = 1$. By the intermediate value theorem, for each $t \in F$ there exists $r_t \in [0, 1]$ such that $f(v + r_t(w - v)) = f(t)$. Since $F$ is finite, it is closed and discrete in the normal space $\R^2$, so by the Tietze extension theorem there exists a continuous function $g : \R^2 \to \R$ with $g(t) = r_t$ for all $t \in F$. Then $u(t) = v + g(t)(w - v)$ lies in $\Line$ and satisfies $f(u(t)) = f(v + r_t(w - v)) = f(t)$ for every $t \in F$.
+\end{proof}
+
+Fix countable bases $\mathcal{B}_{\R}$ for $\R$ and $\mathcal{B}_{\R^2}$ for $\R^2$. For the rest of this section, let $c : \omega_2 \times \omega_2 \to \omega$ be a fixed matrix coloring and let $X$ be the space of \cref{con:space}.
+
+\begin{lemma}[Support and auxiliary line data]\label{lem:supports}
+Let $f \in \Cp{X}$ and let $U \subseteq \Cp{X}$ be an open neighbourhood of $f$. Then there exist a finite set $F \subseteq X$, functions $x \mapsto i_x \in \omega_2$, $x \mapsto t_x \in \R^2$, and $x \mapsto B_x \in \mathcal{B}_{\R}$ on $F$, a family $(u_\alpha)_{\alpha < \omega_2}$ in $\Line$, a finite set $s \subseteq \omega_2$, and open sets $V_{x, \beta} \subseteq \R^2$ ($x \in F$, $\beta < \omega_2$) such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $f(p_{i_x}(t_x)) \in B_x$ and $i_x \in s$ for all $x \in F$;
+  \item every $g \in \Cp{X}$ satisfying $g(p_{i_x}(t_x)) \in B_x$ for all $x \in F$ belongs to $U$;
+  \item $\varphi_{i_x, \beta}(u_{i_x}(t_x)) \in V_{x, \beta}$ for all $x \in F$ and $\beta < \omega_2$;
+  \item for every $x \in F$ and $y \in X$, if $y(\beta) \in V_{x, \beta}$ for all $\beta \in s$, then $f(y) \in B_x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $U$ is open in the pointwise topology on $\Cp{X}$, there exist a finite set $F \subseteq X$ and basic open sets $B_x \in \mathcal{B}_{\R}$ ($x \in F$) with $f(x) \in B_x$ such that $\{g \in \Cp{X} : \forall x \in F,\; g(x) \in B_x\} \subseteq U$. For each $x \in F$, choose $i_x < \omega_2$ and $t_x \in \R^2$ with $x = p_{i_x}(t_x)$. This establishes~(i) (apart from $i_x \in s$) and~(ii).
+
+For each $\alpha < \omega_2$, apply \cref{lem:scalar-tests} to the continuous function $f \circ p_\alpha : \R^2 \to \R$ and the finite set $\{t_x : x \in F\}$ to obtain $u_\alpha \in \Line$ such that $f(p_\alpha(u_\alpha(t_x))) = f(p_\alpha(t_x))$ for all $x \in F$. In particular, for each $x \in F$, the auxiliary point $\tilde{x} = p_{i_x}(u_{i_x}(t_x)) \in X$ satisfies $f(\tilde{x}) = f(x) \in B_x$. Because $f$ is continuous on $X \subseteq (\R^2)^{\omega_2}$, there exist a finite set $S_x \subseteq \omega_2$ and open sets $V_{x, \beta} \subseteq \R^2$ (with $V_{x, \beta} = \R^2$ for $\beta \notin S_x$) such that $\tilde{x}(\beta) = \varphi_{i_x, \beta}(u_{i_x}(t_x)) \in V_{x, \beta}$ for all $\beta < \omega_2$, and every $y \in X$ with $y(\beta) \in V_{x, \beta}$ for all $\beta \in S_x$ satisfies $f(y) \in B_x$. Setting $s = \{i_x : x \in F\} \cup \bigcup_{x \in F} S_x$ satisfies~(i)--(iv).
+\end{proof}
+
+Fix $\gamma < \omega_2$ and $k \in \omega$. Define the set of \emph{labels} $\Lambda(\gamma, k) = \gamma \sqcup k$ (disjoint union of the static indices below $\gamma$ and the $k$ moving positions). For any tuple $a : k \to \omega_2$, let $\operatorname{idx}_a : \Lambda(\gamma, k) \to \omega_2$ send a static label $\delta < \gamma$ to $\delta$ and a moving label $r < k$ to $a(r)$. A \emph{pattern} for $(\gamma, k)$ is a pair $P = (H, \mathcal{Q})$ where $H : k \times k \to \omega$ is a color matrix and $\mathcal{Q}$ is a finite subset of $\Lambda(\gamma, k) \times \mathcal{B}_{\R^2} \times \mathcal{B}_{\R}$. We say that $g \in \Cp{X}$ \emph{passes $P$ at $a$} if for every $(\lambda, W, B) \in \mathcal{Q}$ and every $t \in W$, we have $g(p_{\operatorname{idx}_a(\lambda)}(t)) \in B$.
+
+\begin{lemma}[Transfer pattern]\label{lem:transfer}
+Let $f \in \Cp{X}$, let $U \subseteq \Cp{X}$ be an open neighbourhood of $f$, and let $s \subseteq \omega_2$ be the finite support from \cref{lem:supports}. Suppose $\gamma < \omega_2$, $k \in \omega$, and $a : k \to \omega_2$ satisfies $a(r) \ge \gamma$ for all $r < k$ and $s \subseteq \gamma \cup \operatorname{im}(a)$. Then there exists a pattern $P = (H, \mathcal{Q})$ for $(\gamma, k)$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item every $g \in \Cp{X}$ that passes $P$ at $a$ belongs to $U$;
+  \item for every $k$-tuple $b : k \to \omega_2$ satisfying $b(r) \ge \gamma$, $b(r) < a(l)$, and $c(b(r), a(l)) = H(r, l)$ for all $r, l < k$, the function $f$ passes $P$ at $b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $(F, i_x, t_x, B_x, u_\alpha, s, V_{x, \beta})$ be the data of \cref{lem:supports} for $(f, U)$. For each pair $(r, l) \in k \times k$, let $F_r = \{x \in F : i_x = a(r)\}$. The composed map $v_{r, l} = \varphi_{a(r), a(l)} \circ u_{a(r)}$ belongs to $\Line$, and by \cref{lem:supports}(iii) satisfies $v_{r, l}(t_x) \in V_{x, a(l)}$ for every $x \in F_r$. By density of $(s_n)_{n \in \omega}$ in $\Line$, choose $H(r, l) \in \omega$ such that
+\[
+  s_{H(r, l)}(t_x) \;\in\; V_{x, a(l)} \qquad \text{for all } x \in F_r.
+\]
+
+For each $x \in F$, since $i_x \in s \subseteq \gamma \cup \operatorname{im}(a)$, choose a label $\lambda_x \in \Lambda(\gamma, k)$ with $\operatorname{idx}_a(\lambda_x) = i_x$: take $\lambda_x$ to be the static label $i_x$ if $i_x < \gamma$, and a moving label $r < k$ with $a(r) = i_x$ otherwise. We choose a basic open patch $W_x \in \mathcal{B}_{\R^2}$ containing $t_x$ as follows:
+\begin{itemize}
+  \item If $\lambda_x$ is static ($i_x < \gamma$), then $f(p_{i_x}(t_x)) \in B_x$; by continuity of $f \circ p_{i_x}$, pick $W_x \in \mathcal{B}_{\R^2}$ with $t_x \in W_x$ such that $f(p_{i_x}(t)) \in B_x$ for all $t \in W_x$.
+  \item If $\lambda_x$ is a moving label $r < k$ (so $i_x = a(r)$), then $t_x$ lies in the open set $\bigcap_{l < k} s_{H(r, l)}^{-1}(V_{x, a(l)})$; pick $W_x \in \mathcal{B}_{\R^2}$ with $t_x \in W_x$ contained in this finite intersection.
+\end{itemize}
+Set $\mathcal{Q} = \{(\lambda_x, W_x, B_x) : x \in F\}$ and $P = (H, \mathcal{Q})$.
+
+For~(i), if $g \in \Cp{X}$ passes $P$ at $a$, then for every $x \in F$, taking $t = t_x \in W_x$ gives $g(p_{i_x}(t_x)) = g(p_{\operatorname{idx}_a(\lambda_x)}(t_x)) \in B_x$, so $g \in U$ by \cref{lem:supports}(ii).
+
+For~(ii), let $b : k \to \omega_2$ satisfy $b(r) \ge \gamma$, $b(r) < a(l)$, and $c(b(r), a(l)) = H(r, l)$ for all $r, l < k$. Fix $x \in F$ and $t \in W_x$. If $\lambda_x$ is static, then $\operatorname{idx}_b(\lambda_x) = i_x$, so $f(p_{\operatorname{idx}_b(\lambda_x)}(t)) = f(p_{i_x}(t)) \in B_x$ by choice of $W_x$. Suppose instead that $\lambda_x$ is a moving label $r < k$, so $\operatorname{idx}_b(\lambda_x) = b(r)$ and $i_x = a(r)$. By \cref{lem:supports}(iv), to prove $f(p_{b(r)}(t)) \in B_x$ it suffices to verify $\varphi_{b(r), \beta}(t) \in V_{x, \beta}$ for every $\beta \in s$:
+\begin{itemize}
+  \item If $\beta < \gamma$, then $\beta < \gamma \le b(r)$ and $\beta < \gamma \le a(r) = i_x$, so $\varphi_{b(r), \beta}(t) = (0, 0) = \varphi_{i_x, \beta}(u_{i_x}(t_x)) \in V_{x, \beta}$ by \cref{lem:supports}(iii).
+  \item If $\beta = a(l)$ for some $l < k$, then $b(r) < a(l)$, so $\varphi_{b(r), a(l)}(t) = s_{c(b(r), a(l))}(t) = s_{H(r, l)}(t) \in V_{x, a(l)}$ because $t \in W_x$.
+\end{itemize}
+Hence $f(p_{b(r)}(t)) \in B_x$, showing that $f$ passes $P$ at $b$.
+\end{proof}
+
+\begin{proposition}\label{prop:upper-hL}
+If $c : \omega_2 \times \omega_2 \to \omega$ is a matrix coloring, then the space $X$ of \cref{con:space} satisfies $\hL(\Cp{X}) \le \aleph_1$.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:hit-hL}, it suffices to take any sequence $(f_\alpha)_{\alpha < \omega_2}$ in $\Cp{X}$ and open sets $(U_\alpha)_{\alpha < \omega_2}$ with $f_\alpha \in U_\alpha$, and find $\alpha < \beta < \omega_2$ with $f_\beta \in U_\alpha$.
+
+For each $\alpha < \omega_2$, let $s_\alpha \subseteq \omega_2$ be the finite support given by \cref{lem:supports} for $(f_\alpha, U_\alpha)$. For each $\alpha \in E = \{\delta < \omega_2 : \cf(\delta) = \omega_1\}$, since $s_\alpha \cap \alpha$ is finite, there exists $d(\alpha) < \alpha$ strictly above every element of $s_\alpha \cap \alpha$. By Fodor's lemma on $E$, there exists $\gamma < \omega_2$ such that $E_\gamma = \{\alpha \in E : d(\alpha) = \gamma\}$ is stationary, hence cofinal in $\omega_2$.
+
+For each $\alpha \in E_\gamma$, we have $\gamma < \alpha$. Enumerate $s_\alpha \setminus \alpha$ injectively as a tuple $a_\alpha : k_\alpha \to \omega_2$; then $a_\alpha(r) \ge \alpha > \gamma$ for all $r < k_\alpha$, and $s_\alpha \subseteq \gamma \cup \operatorname{im}(a_\alpha)$. Applying \cref{lem:transfer} yields a pattern $P_\alpha$ for $(\gamma, k_\alpha)$ witnessing properties~(i) and~(ii) for $(f_\alpha, U_\alpha, a_\alpha)$.
+
+For fixed $\gamma < \omega_2$ and $k \in \omega$, we have $\card{\Lambda(\gamma, k)} \le \aleph_1$, $\card{\mathcal{B}_{\R^2}} = \card{\mathcal{B}_{\R}} = \aleph_0$, and $\card{\omega^{k \times k}} = \aleph_0$, so there are at most $\aleph_1$ patterns for $(\gamma, k)$, and hence at most $\aleph_1$ pairs $(k, P)$ in total. Since $E_\gamma$ is stationary and $\cf(\omega_2) = \omega_2 > \aleph_1$, there exists a single pair $(k, P)$ with $P = (H, \mathcal{Q})$ such that
+\[
+  S \;=\; \{\alpha \in E_\gamma : (k_\alpha, P_\alpha) = (k, P)\}
+\]
+is stationary, hence cofinal in $\omega_2$. For every $\xi < \omega_2$, choosing $\alpha \in S$ with $\alpha > \xi$ gives $a_\alpha(r) \ge \alpha > \xi$ for all $r < k$.
+
+Applying the matrix coloring property (\cref{def:matrix-color}) of $c$ to $k$, $S$, $(a_\alpha)_{\alpha \in S}$, and $H$, we obtain $\alpha, \beta \in S$ such that $\alpha < \beta$, $a_\alpha(r) < a_\beta(l)$, and $c(a_\alpha(r), a_\beta(l)) = H(r, l)$ for all $r, l < k$. Since $a_\alpha(r) > \gamma$ for all $r < k$, \cref{lem:transfer}(ii) applied to $(f_\beta, U_\beta, a_\beta)$ with $b = a_\alpha$ shows that $f_\beta$ passes $P$ at $a_\alpha$. Then \cref{lem:transfer}(i) applied to $(f_\alpha, U_\alpha, a_\alpha)$ gives $f_\beta \in U_\alpha$, completing the proof.
+\end{proof}
+
+\section{Proof of the main theorem and corollary}
+
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{thm:matrix-color}, there exists in $\ZFC$ a matrix coloring $c : \omega_2 \times \omega_2 \to \omega$. Let $X$ be the nonempty Tychonoff space of \cref{con:space} built from $c$. By \cref{lem:spread-le-hL}, \cref{prop:upper-hL}, and \cref{prop:square-spread},
+\[
+  s(\Cp{X}) \;\le\; \hL(\Cp{X}) \;\le\; \aleph_1 \;<\; \aleph_2 \;\le\; s(\Cp{X} \times \Cp{X}) \;\le\; \hL(\Cp{X} \times \Cp{X}). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:problems}]
+Part~(i) is immediate from \cref{thm:main}, since $\hL(\Cp{X}) \le \aleph_1 < \aleph_2 \le \hL(\Cp{X} \times \Cp{X})$ and $s(\Cp{X}) \le \aleph_1 < \aleph_2 \le s(\Cp{X} \times \Cp{X})$. Part~(ii) follows because $\Cp{X}^2$ is homeomorphic to $\Cp{X} \times \Cp{X}$, so the same space $X$ satisfies $s(\Cp{X}) \le \hL(\Cp{X}) \le \aleph_1$ while $s(\Cp{X}^2)$ and $\hL(\Cp{X}^2)$ are both at least $\aleph_2$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Arhangelskii1990}
+A.\ V.\ Arhangel'skii, \emph{Problems in $C_p$-theory}, in \emph{Open Problems in Topology} (J.\ van Mill and G.\ M.\ Reed, eds.), North-Holland, Amsterdam, 1990, pp.~601--615.
+
+\bibitem{Arhangelskii1992}
+A.\ V.\ Arhangel'skii, \emph{Topological Function Spaces}, Mathematics and its Applications (Soviet Series), vol.~78, Kluwer Academic Publishers, Dordrecht, 1992.
+
+\bibitem{Moore2006}
+J.\ T.\ Moore, \emph{A solution to the $L$ space problem}, J.\ Amer.\ Math.\ Soc.\ \textbf{19} (2006), no.~3, 717--736.
+
+\bibitem{Shelah1997}
+S.\ Shelah, \emph{Colouring and non-productivity of $\aleph_2$-c.c.}, Ann.\ Pure Appl.\ Logic \textbf{84} (1997), no.~2, 153--174.
+
+\bibitem{Tkachuk2014}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Special Features of Function Spaces}, Problem Books in Mathematics, Springer, Cham, 2014.
+
+\bibitem{Velichko1981}
+N.\ V.\ Velichko, \emph{Weak topology of spaces of continuous functions}, Mat.\ Zametki \textbf{30} (1981), no.~5, 703--712 (Russian); English transl., Math.\ Notes \textbf{30} (1981), 849--854.
+
+\bibitem{Zenor1980}
+P.\ Zenor, \emph{Hereditary $\mathfrak{m}$-separability and the hereditary $\mathfrak{m}$-Lindel\"of property in product spaces and function spaces}, Fund.\ Math.\ \textbf{106} (1980), no.~3, 175--180.
+\end{thebibliography}
+
+\end{document}

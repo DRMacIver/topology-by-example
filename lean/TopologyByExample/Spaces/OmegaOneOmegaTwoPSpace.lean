@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.Separation
 import Mathlib.Tactic.Lemma
 
 /-!

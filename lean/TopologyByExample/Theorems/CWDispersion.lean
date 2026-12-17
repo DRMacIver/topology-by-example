@@ -7,8 +7,10 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Analysis.Normed.Module.Connected
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
+public import Mathlib.Topology.CWComplex.Classical.Basic
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-!
 # CW-complexes with a countable dispersion set

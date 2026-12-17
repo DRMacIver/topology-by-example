@@ -5,7 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
 import Mathlib.Tactic.TypeStar
 

@@ -9,10 +9,9 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.SetTheory.Cardinal.Ordinal
 public import Mathlib.Topology.Compactification.StoneCech
-public import TopologyByExample.Cardinals.Inequalities
+import Mathlib.Combinatorics.SimpleGraph.Paths
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010
-public import TopologyByExample.Spaces.OmegaOne
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.BetaNatAndUltrafilters`

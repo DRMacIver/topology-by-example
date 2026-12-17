@@ -6,8 +6,13 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Topology.Instances.ZMod
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.PolishSpacesExamples
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Algebra.Group.Subgroup.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Defs.Sequences
+public import Mathlib.Topology.Separation.Regular
+import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Data.ZMod.Basic
 
 /-!
 # A Fréchet–Urysohn group of even finitely supported functions that is not normal

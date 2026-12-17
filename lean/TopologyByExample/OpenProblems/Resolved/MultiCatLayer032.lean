@@ -5,8 +5,10 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
-public import TopologyByExample.OpenProblems.RecentProgress2
+import Mathlib.SetTheory.Cardinal.Order
+import Mathlib.Topology.Algebra.Group.Defs
+import Mathlib.Topology.GDelta.Basic
+import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer031
 
 /-!

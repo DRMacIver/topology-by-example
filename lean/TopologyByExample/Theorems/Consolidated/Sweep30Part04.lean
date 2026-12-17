@@ -9,18 +9,19 @@ public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
-public import TopologyByExample.Theorems.SparseTwin045
-public import TopologyByExample.Theorems.Consolidated.Sweep30
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
-public import TopologyByExample.Theorems.MediumCluster2MainClosures
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.HewittTPDCondensation
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesGlue
 public import TopologyByExample.Theorems.PolishSpacesPseudoArc
 public import TopologyByExample.Theorems.SolenoidProducts
+public import TopologyByExample.Theorems.SparseTwin045
+import TopologyByExample.Spaces.ArclessDecomposableProperties
+import TopologyByExample.Theorems.PolishSpacesOperators2
+import TopologyByExample.Theorems.UniformConeCompact
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.Consolidated.Sweep30
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30Part04`
@@ -69,126 +70,7 @@ open TopologyByExample.OpenProblems.Solutions.Sweep30BCompactness
 
 /-! ### `BiconnectedBridgeTree` obstructions moved to `BiconnectedBridgeTreeBasic` -/
 
-/-! ### `HewittBaseCondensation` and `HewittTPDCondensation` obstructions -/
-
-/-- `HewittBaseCondensation.Condensed B attach` is never countably compact: picking one ordinary
-point per real-indexed corkscrew copy yields an infinite closed discrete subset. -/
-theorem hewittBaseCondensation_not_countablyCompactSpace {B : Type} [TopologicalSpace B]
-    (attach : (B ⊕ ℝ) → HewittBaseCondensation.RawPoint B × HewittBaseCondensation.RawPoint B) :
-    ¬CountablyCompactSpace (HewittBaseCondensation.Condensed B attach) := by
-  open HewittBaseCondensation in
-  intro _
-  let f (n : ℕ) : Condensed B attach := ⟨.cork (.inr (n : ℝ)) 0 (Niemytzki.axisPt 0)⟩
-  have hfinj : Function.Injective f := fun m n h ↦ by
-    have hraw := congrArg Condensed.toRaw h
-    injection hraw with hi _ _
-    exact_mod_cast Sum.inr.inj hi
-  have hfin : (range f).Finite := by
-    refine finite_of_forall_isClosed fun T hT ↦ ?_
-    rw [isClosed_iff]
-    refine ⟨?_, fun j ↦ ?_⟩
-    · have hpre : base attach ⁻¹' T = ∅ := eq_empty_of_forall_notMem fun b hb ↦ by
-        obtain ⟨n, hn⟩ := hT hb
-        have hraw := congrArg Condensed.toRaw hn
-        cases hraw
-      rw [hpre]
-      exact isClosed_empty
-    · have hsub : copy attach j ⁻¹' T ⊆
-          {DoubleJones.Space.neg, DoubleJones.Space.pos,
-            DoubleJones.Space.point 0 (Niemytzki.axisPt 0)} := by
-        intro t ht
-        cases t with
-        | neg => exact Or.inl rfl
-        | pos => exact Or.inr (Or.inl rfl)
-        | point k y =>
-          obtain ⟨n, hn⟩ := hT ht
-          have hraw := congrArg Condensed.toRaw hn
-          injection hraw with _ hk hy
-          exact Or.inr (Or.inr (by subst hk hy; rfl))
-      exact (((Set.finite_singleton _).insert _).insert _).subset hsub |>.isClosed
-  exact Set.infinite_range_of_injective hfinj hfin
-
-/-- The corkscrew copy index of a point in `HewittTPDCondensation.Condensed B attach`, if it is
-not a base point. -/
-private def hewittTPDIdx {B : Type} {attach : (B ⊕ ℝ) → HewittTPDCondensation.RawPoint B ×
-    HewittTPDCondensation.RawPoint B}
-    (x : HewittTPDCondensation.Condensed B attach) : Option (B ⊕ ℝ) :=
-  match x.toRaw with
-  | .base _ => none
-  | .cork i _ _ => some i
-
-/-- `HewittTPDCondensation.Condensed B attach` is never separable (for any `B` and `attach`). -/
-theorem hewittTPDCondensation_not_separableSpace {B : Type} [TopologicalSpace B]
-    (attach : (B ⊕ ℝ) → HewittTPDCondensation.RawPoint B × HewittTPDCondensation.RawPoint B) :
-    ¬SeparableSpace (HewittTPDCondensation.Condensed B attach) := by
-  open HewittTPDCondensation in
-  intro _
-  obtain ⟨D, hDcount, hDdense⟩ := exists_countable_dense (Condensed B attach)
-  let J : ℕ → Set (B ⊕ ℝ) := Nat.rec
-    { i | ∃ x ∈ D, hewittTPDIdx x = some i }
-    (fun _ prev ↦ { i | ∃ j ∈ prev, ∃ b : Bool, hewittTPDIdx (anchor attach j b) = some i })
-  have hJcount : ∀ n, (J n).Countable := by
-    intro n
-    induction n with
-    | zero =>
-      have hsub : J 0 ⊆ (fun o : Option (B ⊕ ℝ) ↦ o.elim (Sum.inr 0) id) ''
-          (hewittTPDIdx '' D) := by
-        rintro i ⟨x, hxD, hxi⟩
-        exact ⟨some i, ⟨x, hxD, hxi⟩, rfl⟩
-      exact ((hDcount.image hewittTPDIdx).image _).mono hsub
-    | succ n ih =>
-      let f : (B ⊕ ℝ) × Bool → Option (B ⊕ ℝ) := fun p ↦ hewittTPDIdx (anchor attach p.1 p.2)
-      have hprod : (J n ×ˢ (univ : Set Bool)).Countable := ih.prod Set.countable_univ
-      have hsub : J (n + 1) ⊆ (fun o : Option (B ⊕ ℝ) ↦ o.elim (Sum.inr 0) id) ''
-          (f '' (J n ×ˢ (univ : Set Bool))) := by
-        rintro i ⟨j, hj, b, hjb⟩
-        exact ⟨some i, ⟨(j, b), ⟨hj, trivial⟩, hjb⟩, rfl⟩
-      exact ((hprod.image f).image _).mono hsub
-  let Jall : Set (B ⊕ ℝ) := ⋃ n, J n
-  have hJall_count : Jall.Countable := Set.countable_iUnion hJcount
-  have hex : ∃ i₀ : B ⊕ ℝ, i₀ ∉ Jall := by
-    by_contra h
-    push Not at h
-    have hcount : Countable (B ⊕ ℝ) :=
-      (Set.countable_univ_iff.1 (by rwa [eq_univ_of_forall h] at hJall_count))
-    have hR : Countable ℝ := Function.Injective.countable (Sum.inr_injective (α := B) (β := ℝ))
-    exact (not_le_of_gt Cardinal.aleph0_lt_continuum) (Cardinal.mk_real ▸ Cardinal.mk_le_aleph0)
-  obtain ⟨i₀, hi₀⟩ := hex
-  let W : Set (Condensed B attach) := { x | ∃ i ∉ Jall, hewittTPDIdx x = some i }
-  have hWopen : IsOpen W := by
-    rw [isOpen_iff]
-    refine ⟨?_, fun j ↦ ?_⟩
-    · have hpre : base attach ⁻¹' W = ∅ := by
-        ext b
-        simp [W, hewittTPDIdx, base]
-      rw [hpre]
-      exact isOpen_empty
-    · by_cases hj : j ∈ Jall
-      · obtain ⟨n, hjn⟩ := mem_iUnion.1 hj
-        have hpre : copy attach j ⁻¹' W = ∅ := by
-          ext t
-          simp only [mem_preimage, mem_empty_iff_false, iff_false]
-          rintro ⟨i, hi, hti⟩
-          cases t with
-          | neg => exact hi (mem_iUnion.2 ⟨n + 1, j, hjn, false, hti⟩)
-          | pos => exact hi (mem_iUnion.2 ⟨n + 1, j, hjn, true, hti⟩)
-          | point k y =>
-            have hji : j = i := Option.some.inj hti
-            exact hi (hji ▸ hj)
-        rw [hpre]
-        exact isOpen_empty
-      · rw [← isClosed_compl_iff]
-        have hsub : (copy attach j ⁻¹' W)ᶜ ⊆ {DoubleJones.Space.neg, DoubleJones.Space.pos} := by
-          intro t ht
-          cases t with
-          | neg => exact Or.inl rfl
-          | pos => exact Or.inr rfl
-          | point k y => exact (ht ⟨j, hj, rfl⟩).elim
-        exact ((Set.finite_singleton _).union (Set.finite_singleton _)).subset hsub |>.isClosed
-  have hWne : W.Nonempty :=
-    ⟨⟨.cork i₀ 0 (BernsteinTPDCorkscrew.axis 0)⟩, i₀, hi₀, rfl⟩
-  obtain ⟨x, ⟨i, hi, hxi⟩, hxD⟩ := hDdense.inter_open_nonempty W hWopen hWne
-  exact hi (mem_iUnion.2 ⟨0, x, hxD, hxi⟩)
+/-! ### Hewitt condensation obstructions moved to `HewittCondensationObstructions` -/
 
 /-! ### `ScatteredOmegaOneInterval` compact sets are countable -/
 
@@ -560,7 +442,7 @@ theorem rnlcp_not_locallyConnected :
     refine dense_iInter_of_isOpen (fun n ↦ isOpen_compl_singleton) fun n ↦ ?_
     exact dense_compl_singleton_iff_not_open.2 fun ho ↦ by
       have he := hn.out _ (isCompact_singleton (x := badSeq n))
-      simp [ho.interior_eq] at he
+      simp only [ho.interior_eq, singleton_nonempty, Nonempty.ne_empty] at he
   obtain ⟨q, hqU, hqnot⟩ := hdense.inter_open_nonempty U hUo ⟨x₀.val.1, h1U⟩
   have hqne : q ≠ x₀.val.1 := mem_iInter.1 hqnot 0
   have hqmem : (q, x₀.val.2) ∈ (range fun n ↦
@@ -648,7 +530,7 @@ theorem hedgehog_not_locallyCompact :
   let seq : ℕ → H := fun i ↦
     ⟨lp.single (E := fun _ : ℕ ↦ ℝ) 1 i t, fun j ↦ by
       by_cases h : j = i
-      · subst j; simp [htpos.le, htle1]
+      · subst j; simp only [lp.single_apply, Pi.single_eq_same, mem_Icc, htpos.le, htle1, and_self]
       · rw [lp.single_apply_ne (E := fun _ : ℕ ↦ ℝ) 1 i t h]; exact ⟨le_rfl, zero_le_one⟩,
      fun j k hjk ↦ by
       by_cases hj : j = i
@@ -1341,7 +1223,7 @@ theorem realSumOnePointNat_not_cdh : ¬CountableDenseHomogeneousSpace (ℝ ⊕ O
     intro hopen
     have h1 : IsOpen ({OnePoint.infty} : Set (OnePoint ℕ)) := by
       have hpre : Sum.inr ⁻¹' ({Sum.inr OnePoint.infty} : Set (ℝ ⊕ OnePoint ℕ)) =
-          {OnePoint.infty} := by ext z; simp
+          {OnePoint.infty} := by ext z; simp only [mem_preimage, mem_singleton_iff, Sum.inr.injEq]
       rw [← hpre]
       exact hopen.preimage continuous_inr
     obtain ⟨n, hn⟩ := exists_some_mem_of_infty_mem h1 rfl
@@ -1979,13 +1861,13 @@ theorem dyadicL2_separable : SeparableSpace DyadicL2Group := by
             (fun n ↦ by split_ifs <;> simp [sq_nonneg])
         have hpart := hsum_ite.sum_add_tsum_nat_add N
         have hzero : (∑ i ∈ Finset.range N, if i < N then (0 : ℝ) else (x.val i) ^ 2) = 0 :=
-          Finset.sum_eq_zero fun i hi ↦ by simp [Finset.mem_range.1 hi]
+          Finset.sum_eq_zero fun i hi ↦ by simp only [Finset.mem_range.1 hi, ↓reduceIte]
         rw [hzero, zero_add] at hpart
         rw [← hpart]
         congr 1
         funext k
         have hnot : ¬k + N < N := by omega
-        simp [hnot]
+        simp only [hnot, ↓reduceIte]
       rw [hshift]
       linarith
     have hsub0 : (∑' n : ℕ, (x.val n) ^ 2) - (∑' n : ℕ, (x.val n) ^ 2) = 0 := sub_self _
@@ -2014,7 +1896,7 @@ theorem dyadicL2_separable : SeparableSpace DyadicL2Group := by
       change ((finPt N f).val n - x.val n) ^ 2 = _
       by_cases h : n < N
       · simp [finPt, h, ← hf ⟨n, h⟩]
-      · simp [finPt, h]
+      · simp only [h, ↓reduceDIte, zero_sub, even_two, Even.neg_pow, ↓reduceIte, finPt]
     rw [hterm]
     exact htail
   nlinarith [norm_nonneg ((finPt N f).val - x.val)]
@@ -2126,11 +2008,11 @@ private theorem dyadicL2_step {U : Set DyadicL2Group} (hUball : U ⊆ Metric.bal
       by_cases hlt : n < N
       · have hne : n ≠ N := by omega
         have hlt' : n < N + 1 := by omega
-        simp [hlt, hlt', hne]
+        simp only [hlt', ↓reduceIte, ne_eq, hne, not_false_eq_true, update_of_ne, hlt]
       · by_cases heq' : n = N
         · subst heq'; simp [hm0]
         · have hnot : ¬n < N + 1 := by omega
-          simp [hlt, hnot]
+          simp only [hnot, ↓reduceIte, hlt]
     rw [heq]; exact hfU
   refine ⟨((m₀ - 1 : ℕ) : ℤ), not_not.1 (Nat.find_min hnotAll (by omega)), ?_⟩
   have hcast : ((m₀ - 1 : ℕ) : ℤ) + 1 = (m₀ : ℤ) := by omega
@@ -2148,7 +2030,8 @@ theorem dyadicL2_not_zeroDimensional : ¬ZeroDimensionalSpace DyadicL2Group := b
     ⟨fun _ ↦ 0, by
       have h0 : dyadicPrefix (fun _ ↦ 0) 0 = 0 := by
         apply Subtype.ext; apply lp.ext; funext n
-        rw [dyadicPrefix_apply]; simp
+        rw [dyadicPrefix_apply]; simp only [not_lt_zero, ↓reduceIte, ZeroMemClass.coe_zero,
+            PreLp.zero_apply]
       rw [h0]; exact h0U⟩
     fun N s ↦ ⟨Function.update s.val N (dyadicL2_step hUball N s.val s.property).choose,
       (dyadicL2_step hUball N s.val s.property).choose_spec.1⟩
@@ -2167,7 +2050,7 @@ theorem dyadicL2_not_zeroDimensional : ¬ZeroDimensionalSpace DyadicL2Group := b
     by_cases h : n < N
     · simp only [h, ↓reduceIte, g]
       rw [hrec_stable (n + 1) N n (Nat.lt_succ_self n) h]
-    · simp [h]
+    · simp only [h, ↓reduceIte]
   have hpref_U : ∀ N, dyadicPrefix g N ∈ U := fun N ↦ (hpref_eq N).symm ▸ (recState N).property
   have hsum_le : ∀ N : ℕ, ∑ n ∈ Finset.range N, ((g n : ℝ) / (2 : ℝ) ^ n) ^ 2 ≤ 1 := fun N ↦ by
     have hlt : dist (dyadicPrefix g N).val 0 < 1 := hUball (hpref_U N)
@@ -2181,7 +2064,8 @@ theorem dyadicL2_not_zeroDimensional : ¬ZeroDimensionalSpace DyadicL2Group := b
         rw [dyadicPrefix_apply, ite_eq_left (Finset.mem_range.1 hn)]
       · intro n hn
         have hnot : ¬n < N := by simpa [Finset.mem_range] using hn
-        rw [dyadicPrefix_apply, ite_eq_right hnot]; simp
+        rw [dyadicPrefix_apply, ite_eq_right hnot]; simp only [ne_eq, OfNat.ofNat_ne_zero,
+            not_false_eq_true, zero_pow]
     linarith
   have hsummable : Summable (fun n : ℕ ↦ ((g n : ℝ) / (2 : ℝ) ^ n) ^ 2) :=
     summable_of_sum_range_le (fun _ ↦ sq_nonneg _) hsum_le
@@ -2229,7 +2113,7 @@ theorem dyadicL2_not_zeroDimensional : ¬ZeroDimensionalSpace DyadicL2Group := b
         have h2 := hsummable.sum_add_tsum_nat_add N
         have hz : (∑ i ∈ Finset.range N,
             if i < N then (0 : ℝ) else ((g i : ℝ) / (2 : ℝ) ^ i) ^ 2) = 0 :=
-          Finset.sum_eq_zero fun i hi ↦ by simp [Finset.mem_range.1 hi]
+          Finset.sum_eq_zero fun i hi ↦ by simp only [Finset.mem_range.1 hi, ↓reduceIte]
         rw [hz, zero_add] at h1
         have htail_eq : (∑' k : ℕ,
             if k + N < N then (0 : ℝ) else ((g (k + N) : ℝ) / (2 : ℝ) ^ (k + N)) ^ 2) =
@@ -2259,7 +2143,7 @@ theorem dyadicL2_not_zeroDimensional : ¬ZeroDimensionalSpace DyadicL2Group := b
       · change ((ySeq N).val N - (dyadicPrefix g (N + 1)).val N) ^ 2 = _
         have hgN : g N =
             (dyadicL2_step hUball N (recState N).val (recState N).property).choose := by
-          simp [g, recState]
+          simp only [Nat.zero_eq, Nat.succ_eq_add_one, update_self, g, recState]
         dsimp only [ySeq]
         rw [dyadicPrefix_apply, dyadicPrefix_apply, ite_eq_left (Nat.lt_succ_self N),
           ite_eq_left (Nat.lt_succ_self N), Function.update_self, hgN]
@@ -2791,7 +2675,7 @@ private theorem paWeight_nonneg (p : PA) : 0 ≤ paWeight p :=
   mul_nonneg dist_nonneg dist_nonneg
 
 private theorem paWeight_eq_zero_iff (p : PA) : paWeight p = 0 ↔ p = paA ∨ p = paB := by
-  simp [paWeight, mul_eq_zero, dist_eq_zero]
+  simp only [paWeight, mul_eq_zero, dist_eq_zero]
 
 /-- Upper embedding of the pseudo-arc into `ℝ³`. -/
 def paEmb0 (p : PA) : (ℝ × ℝ) × ℝ := (p.val, paWeight p)
@@ -2837,16 +2721,17 @@ theorem paDouble_preconnected : PreconnectedSpace PseudoArcDouble := by
     let f : PA → PseudoArcDouble := fun p ↦ ⟨paEmb0 p, Or.inl ⟨p, rfl⟩⟩
     have hf : Continuous f := isClosedEmbedding_paEmb0.continuous.subtype_mk _
     have hr : range f = Subtype.val ⁻¹' range paEmb0 := by
-      ext x; simp [f, Subtype.ext_iff]
+      ext x; simp only [mem_range, Subtype.ext_iff, Subtype.exists, Prod.exists, mem_preimage, f]
     rw [← hr]; exact isPreconnected_range hf
   have h1 : IsPreconnected (Subtype.val ⁻¹' range paEmb1 : Set PseudoArcDouble) := by
     let f : PA → PseudoArcDouble := fun p ↦ ⟨paEmb1 p, Or.inr ⟨p, rfl⟩⟩
     have hf : Continuous f := isClosedEmbedding_paEmb1.continuous.subtype_mk _
     have hr : range f = Subtype.val ⁻¹' range paEmb1 := by
-      ext x; simp [f, Subtype.ext_iff]
+      ext x; simp only [mem_range, Subtype.ext_iff, Subtype.exists, Prod.exists, mem_preimage, f]
     rw [← hr]; exact isPreconnected_range hf
   have hmeet : paEmb0 paA = paEmb1 paB := by
-    simp [paEmb0, paEmb1, paA, paB, paWeight]
+    simp only [paEmb0, paA, paWeight, dist_self, paB, zero_mul, paEmb1, sub_self, neg_zero,
+        mul_zero]
   exact h0.union ⟨paEmb0 paA, Or.inl ⟨paA, rfl⟩⟩ ⟨paA, rfl⟩ ⟨paB, hmeet.symm⟩ h1
 
 /-- `PseudoArcDouble` does not have the fixed-point property (the affine swap involution has no
@@ -3706,7 +3591,8 @@ theorem not_coveringDimLe_fin_pa (n : ℕ) :
   have hUo : ∀ k, IsOpen (U k) := fun k ↦ Fin.lastCases (by
     simp only [U, Fin.lastCases_last]
     have heq : {x : Fin d → PA | ∀ j : Fin d, x j ≠ paB} =
-        ⋂ j : Fin d, {x : Fin d → PA | x j ≠ paB} := by ext x; simp
+        ⋂ j : Fin d, {x : Fin d → PA | x j ≠ paB} := by ext x; simp only [ne_eq, mem_ofPred_eq,
+            mem_iInter]
     rw [heq]
     exact isOpen_iInter_of_finite fun j ↦ isOpen_ne_fun (continuous_apply j) continuous_const)
     (fun i ↦ by
@@ -3715,7 +3601,8 @@ theorem not_coveringDimLe_fin_pa (n : ℕ) :
         isOpen_ne_fun (continuous_apply i) continuous_const
       have h2 : IsOpen {x : Fin d → PA | ∀ j : Fin d, j < i → x j ≠ paB} := by
         have heq : {x : Fin d → PA | ∀ j : Fin d, j < i → x j ≠ paB} =
-            ⋂ j : {j : Fin d // j < i}, {x : Fin d → PA | x j.val ≠ paB} := by ext x; simp
+            ⋂ j : {j : Fin d // j < i}, {x : Fin d → PA | x j.val ≠ paB} := by ext x; simp only [
+                ne_eq, mem_ofPred_eq, mem_iInter, Subtype.forall]
         rw [heq]
         exact isOpen_iInter_of_finite fun j ↦
           isOpen_ne_fun (continuous_apply j.val) continuous_const
@@ -3760,8 +3647,8 @@ theorem not_coveringDimLe_fin_pa (n : ℕ) :
     let x' : Fin d → PA := Function.update x i paA
     have hqx' : q x' = y := funext fun j ↦ by
       by_cases h : j = i
-      · subst h; simp [q, x', hfa, hy0]
-      · simp [q, x', h, ← congrFun hx j]
+      · subst h; simp only [update_self, hfa, hy0, q, x']
+      · simp only [ne_eq, h, not_false_eq_true, update_of_ne, ← congrFun hx j, q, x']
     have hU := hVU i.castSucc (hyW x' hqx')
     simp only [U, Fin.lastCases_castSucc, x'] at hU
     exact hU.1 (by simp)
@@ -3771,8 +3658,8 @@ theorem not_coveringDimLe_fin_pa (n : ℕ) :
     let x' : Fin d → PA := Function.update x i paB
     have hqx' : q x' = y := funext fun j ↦ by
       by_cases h : j = i
-      · subst h; simp [q, x', hfb, hy1]
-      · simp [q, x', h, ← congrFun hx j]
+      · subst h; simp only [update_self, hfb, hy1, q, x']
+      · simp only [ne_eq, h, not_false_eq_true, update_of_ne, ← congrFun hx j, q, x']
     have hU := hVU k (hyW x' hqx')
     refine Fin.lastCases (fun hU' _ ↦ ?_) (fun j hU' hlt ↦ ?_) k hU hik
     · simp only [U, Fin.lastCases_last, x'] at hU'
@@ -4001,7 +3888,8 @@ theorem irrPlane_cdh : CountableDenseHomogeneousSpace IrrationalCoordinatePlane 
   have hQc : Q.Countable := countable_range _
   have hQd : Dense Q := by
     have heq : Q = range ((↑) : ℚ → ℝ) ×ˢ range ((↑) : ℚ → ℝ) := by
-      ext ⟨x, y⟩; simp [Q, Prod.ext_iff]
+      ext ⟨x, y⟩; simp only [mem_range, Prod.ext_iff, Prod.exists, exists_and_left,
+          exists_and_right, mem_prod, Q]
     rw [heq]
     exact Rat.denseRange_cast.prod Rat.denseRange_cast
   have hmem_compl : ∀ p : ℝ × ℝ, p ∈ irrationalCoordinateSet ↔ p ∉ Q := fun ⟨x, y⟩ ↦ by

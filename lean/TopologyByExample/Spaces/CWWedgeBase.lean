@@ -7,10 +7,7 @@ module
 
 public import Mathlib.GroupTheory.FreeGroup.Reduce
 public import TopologyByExample.Spaces.BouquetCore
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesExamples
-public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar

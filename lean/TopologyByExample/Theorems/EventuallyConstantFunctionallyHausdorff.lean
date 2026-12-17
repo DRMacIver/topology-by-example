@@ -5,6 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
+import Mathlib.Data.ENat.Lattice
 public import TopologyByExample.Spaces.EventuallyConstantOmegaOneENat
 public import TopologyByExample.Theorems.SeparationVariants
 

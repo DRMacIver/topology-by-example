@@ -1,0 +1,333 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SLtilde}{\widetilde{\mathrm{SL}}_2(\R)}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\MAP}{\mathsf{MAP}}
+\newcommand{\MinAP}{\mathsf{MinAP}}
+
+\title[Minimal Groups and Chu Quasi-Duality: Obstructions and Open Problems]{Minimal Topological Groups and Chu Quasi-Duality: Recent Obstructions and Open Problems}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize directed by David R. MacIver}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We survey five recent results in the structure theory of minimal topological groups and unitary duality (published in this journal as Articles \texttt{TBE-J-00028}, \texttt{TBE-J-00029}, \texttt{TBE-J-00045}, \texttt{TBE-J-00057}, and \texttt{TBE-J-00058}), together with five prominent open problems that remain unresolved in $\ZFC$. On the positive side, every infinite precompact minimal Hausdorff topological group---and hence every infinite countably compact minimal or totally minimal Hausdorff group---contains a nontrivial convergent sequence, resolving Problem~23 of Dikranjan and Shakhmatov (2007) and Question~9.1(i)--(ii) of Dikranjan and Megrelishvili (2014). On the obstruction side, four explicit constructions establish sharp structural limits: the universal cover $\SLtilde$ embeds into no locally compact minimal Hausdorff group; a semidirect product of a compact torus by a Boolean $\Sigma$-product yields a countably compact minimal group whose quotient by its identity component is not minimal; the torsion subgroup of $\T^{2^{\cont}}$ is an abelian group that is not minimizable modulo compact; and the discrete group of null-homotopic continuous self-maps of $S^3$ is a maximally almost periodic group whose canonical evaluation image is not dense in its Chu quasi-dual and fails to induce an isomorphism of Bohr compactifications. We organise the shared duality, representation-theoretic, and semidirect-product mechanisms unifying these theorems, and examine five surviving open questions concerning countable discrete groups in Chu quasi-duality (\TbeOp{11244}, new), the posets of Hausdorff and precompact group topologies on abelian groups (Dikranjan--Shakhmatov; \TbeOp{2013} and \TbeOp{1970}), and Glasner's problem on extreme amenability of minimally almost periodic abelian and monothetic groups (Glasner--Pestov; \TbeOp{0078} and \TbeOp{0079}).
+\end{abstract}
+\JournalMasthead{TBE-J-00066}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Thematic survey written by Gemini 4 Neon, directed by David R.\ MacIver, synthesising Articles \texttt{TBE-J-00028}, \texttt{TBE-J-00029}, \texttt{TBE-J-00045}, \texttt{TBE-J-00057}, and \texttt{TBE-J-00058} (each machine-checked in Lean~4). Article page: \url{https://topologybyexample.com/journal/00066/}. CC BY 4.0.}
+
+\section{Introduction}\label{sec:intro}
+
+A central theme of topological algebra is the extent to which compactness-like topological rigidity and finite-dimensional representation theory determine the structure of a Hausdorff topological group. Two classical benchmarks frame this inquiry. First, a Hausdorff topological group $(G, \tau)$ is \emph{minimal}---a notion introduced independently by Stephenson~\cite{Stephenson1971} and Do\"{\i}tchinov~\cite{Doitchinov1972}---if it admits no strictly coarser Hausdorff group topology; equivalently, every continuous bijective homomorphism from $G$ onto a Hausdorff topological group is a homeomorphism. Every compact Hausdorff group is minimal, and in the abelian setting the landmark theorem of Prodanov and Stoyanov~\cite{PS1984} shows that every minimal abelian Hausdorff group is \emph{precompact}, meaning that it embeds as a dense topological subgroup of a compact Hausdorff abelian group (see also the monograph of Dikranjan, Prodanov, and Stoyanov~\cite{DPS1990}). Second, at the level of unitary representations, a Hausdorff topological group $G$ is \emph{maximally almost periodic} ($\MAP$) if its continuous finite-dimensional unitary representations separate points of $G$, and \emph{minimally almost periodic} ($\MinAP$) if every continuous finite-dimensional unitary representation of $G$ is trivial. Seeking a common framework for Pontryagin duality of locally compact abelian groups and Tannaka--Krein duality of compact groups, Chu~\cite{Chu1966} introduced the \emph{Chu quasi-dual} $G^{\times\times}$ of a locally compact group $G$, together with the canonical evaluation homomorphism $\varepsilon : G \to G^{\times\times}$.
+
+Outside the compact and abelian worlds, however, both minimality and unitary duality exhibit striking phenomena that resist naive generalisation. Non-abelian minimal groups need not be precompact---indeed, connected semisimple Lie groups with finite centre such as $\SL_n(\R)$ are minimal---and products or Hausdorff quotients of minimal groups need not remain minimal. Likewise, even discrete $\MAP$ groups can fail Chu duality, as Thom~\cite{Thom2013} demonstrated for the discrete free group $F_2$.
+
+This survey synthesises five recent articles in \emph{Topology by Example}~\cite{TBEJ00028,TBEJ00029,TBEJ00045,TBEJ00057,TBEJ00058} that resolve eleven open problems from the surveys of Dikranjan and Shakhmatov~\cite{DS2007}, Galindo, Hern\'andez, and Wu~\cite{GHW2007}, Dikranjan and Megrelishvili~\cite{DM2014}, Dikranjan, He, and Peng~\cite{DHP2024}, and Dikranjan~\cite{Dikranjan2026}. \Cref{tab:summary} summarises the five anchor results, the questions they settle, and their governing mathematical mechanisms.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the five anchor articles surveyed in this paper.}\label{tab:summary}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.1cm}l>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+Article & Problems settled & Outcome & Core mechanism \\
+\midrule
+\texttt{TBE-J-00028}~\cite{TBEJ00028} & \TbeOp{0242}, \TbeOpNum{1576} & Positive ($\ZFC$) & Essentiality, dual averaging, Peter--Weyl packing \\
+\texttt{TBE-J-00029}~\cite{TBEJ00029} & \TbeOp{0682}, \TbeOpNum{0322}, \TbeOpNum{1578}, \TbeOpNum{2003}, \TbeOpNum{2865} & Negative ($\ZFC$) & Weyl analytic continuation, Gleason--Yamabe, character-orbit coarsening on $Z(M_0)$ \\
+\texttt{TBE-J-00045}~\cite{TBEJ00045} & \TbeOp{0464}, \TbeOpNum{1151} & Negative ($\ZFC$) & $C_0(S^3, S^3)$, antipode locus, $n^2$-bound, local two-commutator factorisation \\
+\texttt{TBE-J-00057}~\cite{TBEJ00057} & \TbeOp{0681} & Negative ($\ZFC$) & $(\T^{\{1,-1\}})^{\R} \rtimes \Sigma\{1,-1\}^{\R}$, conjugation recovery on compact torus \\
+\texttt{TBE-J-00058}~\cite{TBEJ00058} & \TbeOp{0887} & Negative ($\ZFC$) & $t(\T^{2^{\cont}})$, surjection $B \twoheadrightarrow \Q$, Pontryagin annihilator in completion \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The remainder of the paper is organised as follows. \Cref{sec:abelian-precompact} reviews essentiality and the Prodanov--Stoyanov framework, presenting both the positive convergent-sequence theorem for precompact minimal groups (\texttt{TBE-J-00028}) and the Pontryagin-duality obstruction to minimizability modulo compact (\texttt{TBE-J-00058}). \Cref{sec:nonabelian} turns to non-abelian obstructions: the non-minimal component quotient of a countably compact minimal group (\texttt{TBE-J-00057}) and the impossibility of embedding $\SLtilde$ into any locally compact minimal group (\texttt{TBE-J-00029}). \Cref{sec:chu} treats Chu quasi-duality and Bohr compactifications, presenting the discrete counterexample $C_0(S^3, S^3)$ (\texttt{TBE-J-00045}). \Cref{sec:themes} distils the recurring technical tools shared across these five proofs. Finally, \Cref{sec:open} surveys five major surviving open questions (\TbeOp{11244}, \TbeOp{2013}, \TbeOp{1970}, \TbeOp{0078}, and \TbeOp{0079}) and explains how the new obstructions clarify what remains unknown.
+
+Throughout, all topological groups are assumed to be Hausdorff unless explicitly stated otherwise, $\T = \{z \in \C : |z| = 1\}$ denotes the compact circle group, and $\widehat{A} = \Hom_{\mathrm{cont}}(A, \T)$ denotes the Pontryagin dual of a locally compact abelian group $A$.
+
+\section{Essentiality, Compact Completions, and Minimal Rigidity}\label{sec:abelian-precompact}
+
+The foundational bridge between minimality and compact group theory is the essentiality criterion of Stephenson~\cite{Stephenson1971} and Banaschewski~\cite{Banaschewski1974}.
+
+\begin{definition}\label{def:essential}
+Let $G$ be a dense subgroup of a Hausdorff topological group $K$. We say that $G$ is \emph{essential} in $K$ if $G \cap N \ne \{1\}$ for every nontrivial closed normal subgroup $N \trianglelefteq K$.
+\end{definition}
+
+\begin{theorem}[Banaschewski--Stephenson criterion~\cite{Stephenson1971,Banaschewski1974}]\label{thm:bs}
+A dense subgroup $G$ of a compact Hausdorff group $K$ is minimal if and only if $G$ is essential in $K$.
+\end{theorem}
+
+Combined with two classical precompactness theorems---the Comfort--Ross theorem~\cite{CR1966} that every pseudocompact (in particular, every countably compact) Hausdorff topological group is precompact, and the Prodanov--Stoyanov theorem~\cite{PS1984} that every minimal abelian Hausdorff group is precompact---Theorem~\ref{thm:bs} reduces a broad range of structural problems about minimal groups to the behaviour of essential dense subgroups of compact Hausdorff groups.
+
+\subsection{Convergent sequences in precompact minimal groups}
+
+Every infinite compact Hausdorff group contains a nontrivial convergent sequence, a classical corollary of the dyadicity of compact groups. For \emph{countably compact} groups, by contrast, consistent counterexamples exist under $\CH$ (Hajnal and Juh\'asz~\cite{HJ1976}) and under Martin's Axiom (van Douwen~\cite{vanDouwen1980}). When minimality is imposed alongside commutativity, Shakhmatov~\cite{Shakhmatov2009} used the Prodanov--Stoyanov theorem to prove that every infinite minimal abelian group contains a nontrivial convergent sequence, while also constructing non-abelian totally minimal groups (necessarily non-precompact) with no nontrivial convergent sequences.
+
+Dikranjan and Shakhmatov~\cite[Problem~23, p.~393]{DS2007} and Dikranjan and Megrelishvili~\cite[Question~9.1(i)--(ii), p.~314]{DM2014} asked whether every infinite countably compact minimal (or totally minimal) Hausdorff group must contain a nontrivial convergent sequence (\TbeOp{0242} and \TbeOp{1576}). Article~\texttt{TBE-J-00028}~\cite{TBEJ00028} resolves both questions in the affirmative in $\ZFC$ by proving the stronger precompact theorem without any commutativity or nilpotency assumptions.
+
+\begin{theorem}[{\cite{TBEJ00028}}]\label{thm:seq}
+Every infinite precompact minimal Hausdorff topological group contains an injective convergent sequence. In particular, every infinite countably compact minimal (and hence every infinite countably compact totally minimal) Hausdorff topological group contains a nontrivial convergent sequence, settling \TbeOp{0242} and \TbeOp{1576} affirmatively in $\ZFC$.
+\end{theorem}
+
+The proof in~\cite{TBEJ00028} embeds an infinite precompact minimal group $G$ densely into its compact Weil completion $K$ and assumes towards a contradiction that $G$ has no nontrivial convergent sequence. Essentiality (\Cref{thm:bs}) immediately imposes two strong constraints on $K$:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Descending-chain finiteness:} every descending sequence $S_0 \supseteq S_1 \supseteq \cdots$ of closed normal subgroups of $K$ with finite intersection is eventually finite (otherwise intersecting with small conjugation-invariant identity neighbourhoods would force $G$ to pick a nontrivial sequence converging to $1$).
+\item \emph{Finite trace in first-countable compacta:} every compact first-countable subspace of $K$ intersects $G$ in a finite set.
+\end{enumerate}
+From these two properties, the proof drives $K$ itself to be first-countable, contradicting that $G$ is infinite:
+\begin{itemize}
+\item \emph{Profinite normal subgroups are finite:} a Zorn's-lemma argument on independent families of maximal $K$-invariant kernels shows that whenever a family of such kernels inside a closed normal subgroup has finite intersection, a finite subfamily already does, forcing every closed totally disconnected normal subgroup of $K$ to be finite.
+\item \emph{Abelian normal subgroups are finite:} if $C \trianglelefteq K$ is an infinite closed abelian normal subgroup, its identity component $A = C^\circ$ is nontrivial and connected, so $\widehat{A}$ contains an element $\chi$ of infinite order. Because $K$ acts on the discrete dual $\widehat{A}$ with finite orbits, averaging a rational homomorphism $\varphi : \widehat{A} \to \Q$ (with $\varphi(\chi) = 1$) over the orbits of the stabiliser of $\chi$ produces a homomorphism $\psi : \widehat{A} \to \Q$ with finitely many $K$-translates. The polar of the common kernel of those translates is compact and metrizable, hence meets $G$ in a finite subgroup $F$; clearing denominators on characters separating $F$ yields a contradiction.
+\item \emph{Peter--Weyl packing bound:} for any continuous contractive representation $\rho : K \to D$ into a finite-dimensional real normed algebra $D$ of dimension $d$, any strictly ascending chain of closed normal subgroups above $\ker \rho$ formed by adjoining closed connected normal subgroups has length at most $5^d$, proved by rescaling elements at prescribed distance to pack a $1$-separated set into the ball of radius $2$ in $D$. By the Peter--Weyl theorem, kernels of such representations are closed normal $G_\delta$ subgroups separating points of $K$. Combining the packing bound with the finiteness of closed abelian normal subgroups produces a finite closed normal $G_\delta$ subgroup of $K$, and hence shows that $\{1\}$ is a $G_\delta$ set in $K$---so $K$ is first-countable, a contradiction.
+\end{itemize}
+
+\subsection{Abelian groups not minimizable modulo compact}
+
+Because the Prodanov--Stoyanov theorem forces every minimal abelian group to be precompact, many abstract abelian groups (such as $(\R, +)$) admit no minimal Hausdorff group topology at all. In their 2024 survey, Dikranjan, He, and Peng~\cite[Question~2.3, p.~83]{DHP2024} asked whether this obstruction disappears once one allows a compact kernel: an abstract abelian group $G$ is \emph{minimizable modulo compact} if $G$ is algebraically isomorphic to $H / K$ for some minimal abelian Hausdorff topological group $H$ and some compact subgroup $K \le H$. Question~2.3 (\TbeOp{0887}) asked whether every abstract abelian group is minimizable modulo compact.
+
+Article~\texttt{TBE-J-00058}~\cite{TBEJ00058} refutes this in $\ZFC$ using an explicit divisible torsion group of cardinality $2^{\cont}$.
+
+\begin{theorem}[{\cite{TBEJ00058}}]\label{thm:modcompact}
+Let $I$ be a set of cardinality $2^{\cont}$ (specifically, $I = \pow{\T^{\N}}$), and let $G = t(\T^I)$ be the torsion subgroup of the product $\T^I$. Then $G$ is not minimizable modulo compact, settling \TbeOp{0887} in the negative in $\ZFC$.
+\end{theorem}
+
+The argument in~\cite{TBEJ00058} turns the Prodanov--Stoyanov theorem and Pontryagin duality into an algebraic obstruction valid for any torsion abelian group $G$ whose point-separating abstract character subgroups all surject onto $\Q$:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Algebraic character property:} $G = t(\T^I)$ is divisible and contains an injective copy of $I$ consisting of elements of order $2$ supported on single coordinates. Any point-separating subgroup $B \le \Hom(G, \T)$ must therefore be uncountable (else $I$ would embed into $\T^{\N}$, contradicting $2^{\cont} > \cont$) and torsion-free (by divisibility of $G$). A maximal $\Z$-linearly independent subset of $B$ is uncountable, so mapping a countably infinite subset of it onto $\Q$ and extending by divisibility of $\Q$ yields a surjection $q : B \twoheadrightarrow \Q$.
+\item \emph{Pontryagin annihilator contradiction:} suppose for contradiction that $\pi : H \twoheadrightarrow G$ is a surjective homomorphism with compact kernel $K \le H$, where $H$ is minimal abelian Hausdorff. By Prodanov--Stoyanov~\cite{PS1984}, $H$ embeds densely into a compact abelian group $C$ via $i : H \hookrightarrow C$. Since $i(K)$ is closed in $C$, the continuous characters of $C$ vanishing on $i(K)$ induce a point-separating subgroup $B \le \Hom(G, \T)$ that embeds into $\widehat{C}$. Extending $q : B \twoheadrightarrow \Q$ to a homomorphism $p : \widehat{C} \to \Q$ and letting $N = (\ker p)^\perp \le C$ be the closed annihilator of $\ker p$, we find that $N$ is nontrivial (since $\ker p \subsetneq \widehat{C}$) yet meets $i(H)$ trivially (using that every $\pi(h) \in G$ has finite order $n \ge 1$ and $q$ is surjective onto $\Q$). This contradicts \Cref{thm:bs}.
+\end{enumerate}
+
+\section{Non-Abelian Obstructions: Quotients and Embeddings}\label{sec:nonabelian}
+
+When commutativity is dropped, minimal groups simultaneously gain new avenues for rigidity (via conjugation) and encounter new representation-theoretic obstructions to local compactness. Articles~\texttt{TBE-J-00057} and~\texttt{TBE-J-00029} illustrate both phenomena sharply.
+
+\subsection{Non-minimal component quotients of countably compact minimal groups}
+
+For any topological group $G$, the connected component of the identity $c(G)$ is a closed normal subgroup, and $G / c(G)$ is totally disconnected. A group is \emph{totally minimal} if all of its Hausdorff quotients are minimal; ordinary minimal groups need not be totally minimal. Nevertheless, in the abelian case, every countably compact minimal abelian group $G$ has minimal component quotient $G / c(G)$ (recalled as Theorem~5.9(a) in~\cite{DHP2024}). Dikranjan, He, and Peng~\cite[Question~5.10, p.~98]{DHP2024} asked whether commutativity can be omitted (\TbeOp{0681}).
+
+Article~\texttt{TBE-J-00057}~\cite{TBEJ00057} shows that commutativity is indispensable.
+
+\begin{theorem}[{\cite{TBEJ00057}}]\label{thm:compquot}
+Let $F = \{1, -1\}$ be the discrete two-element group, let $B \le F^{\R}$ be the $\Sigma$-product consisting of all functions $b \in F^{\R}$ with countable support (with the subspace topology from $F^{\R}$), and let $A = (\T^F)^{\R}$ be the compact connected torus of pairs of circles indexed by $\R$. Form the topological semidirect product $W = A \rtimes B$, where $b \in B$ acts on $A$ by swapping the two circle coordinates at each index $i \in \supp(b)$. Then $W$ is a countably compact minimal Hausdorff topological group with compact identity component $c(W) = A$, yet the quotient $W / c(W) \cong B$ is not minimal. This settles \TbeOp{0681} in the negative in $\ZFC$.
+\end{theorem}
+
+The conceptual lesson of \Cref{thm:compquot} is transparent: in a non-abelian semidirect product $A \rtimes B$, a compact connected normal subgroup $A$ can act as a rigid conjugation detector that locks down the topology of a non-minimal quotient $B$. Specifically, in any coarser Hausdorff group topology $\tau'$ on $W$, the compact subgroup $A$ retains its topology; conjugating the fixed marker element $m \in A$ placing $(-1, 1)$ in every circle pair by an arbitrary $w = (f, b) \in W$ kills $f$ and flips the pair at index $i$ precisely when $b(i) = -1$, recovering $b$ continuously from $\tau'$ and forcing $\tau'$ to coincide with the product topology. Countable compactness follows because every sequence in $W$ has countable total support and therefore lies in a compact subspace, whereas $B$ fails minimality by \Cref{thm:bs} because $B$ is dense in $F^{\R}$ yet misses the nontrivial two-element closed diagonal subgroup $\Delta = \{(c)_{i \in \R} : c \in F\} \le F^{\R}$.
+
+\subsection{Locally compact groups that embed in no locally compact minimal group}
+
+In the unrestricted category of Hausdorff topological groups, minimal groups are completely universal: Uspenskij~\cite{Uspenskij2008} proved that every Hausdorff topological group embeds as a topological subgroup of a minimal group, and Megrelishvili~\cite{Megrelishvili2008} strengthened this to show that every Hausdorff topological group is a topological group retract of a minimal group. Dikranjan and Megrelishvili~\cite[Question~5.26, p.~282]{DM2014} and Dikranjan~\cite[Sec.~A.3, p.~24]{Dikranjan2026} asked whether this universality persists within the category of locally compact groups or Lie groups: does every locally compact Hausdorff group embed as a subgroup (\TbeOp{0682}) or retract (\TbeOp{0322}, \TbeOp{1578}) of a locally compact minimal Hausdorff group, and is every Lie group a retract of a minimal Lie group (\TbeOp{2003}) or of a locally compact minimal group (\TbeOp{2865})?
+
+Article~\texttt{TBE-J-00029}~\cite{TBEJ00029} answers all five questions in the negative in $\ZFC$, showing that the classical non-linearity of the universal covering group $\SLtilde$ of $\SL_2(\R)$ upgrades to a topological obstruction against embedding into \emph{any} locally compact minimal Hausdorff group, even disconnected and non-Lie.
+
+\begin{theorem}[{\cite{TBEJ00029}}]\label{thm:sl2tilde}
+Suppose a topological group $G$ admits two continuous one-parameter subgroups $x, y : \R \to G$ whose Weyl elements $w(t) = x(t)y(-t^{-1})x(t)$ satisfy the positive-parameter relation
+\[
+  w(t) w(1)^{-1} w(t) = w(t^2) \qquad (t > 0).
+\]
+Then in any locally compact minimal Hausdorff topological group $M$ containing $G$ as a locally compact topological subgroup, the cyclic subgroup $\langle w(1)^4 \rangle$ has compact closure. In particular, $\SLtilde$ embeds into no locally compact minimal Hausdorff topological group, settling \TbeOp{0682}, \TbeOp{0322}, \TbeOp{1578}, \TbeOp{2003}, and \TbeOp{2865} in the negative in $\ZFC$.
+\end{theorem}
+
+The proof in~\cite{TBEJ00029} links three distinct areas of topological group theory:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Entire analytic continuation in complex Banach algebras:} for any continuous homomorphism $\rho : G \to D^\times$ into the invertible group of a unital complex Banach algebra $D$, the one-parameter subgroups $\rho \circ x$ and $\rho \circ y$ are exponential, so $W(z) = \exp(e^z X)\exp(-e^{-z} Y)\exp(e^z X)$ is an entire $D$-valued function satisfying $W(z)\rho(w(1))^{-1}W(z) = W(2z)$ on $\R$ and hence on $\C$. Evaluating at $z = \pi i$ yields $\rho(w(1)^4) = 1$.
+\item \emph{Centrality of the representation kernel:} in the identity component $M_0$ of the ambient locally compact group $M$, Gleason--Yamabe approximation~\cite{Gleason1952,Yamabe1953} by connected Lie quotients $M_0/N$ together with the complexified adjoint representation shows that every element annihilated by all continuous Banach-algebra representations of $M_0$ lies in the centre $Z(M_0)$.
+\item \emph{Equivariant character-orbit coarsening:} for $B = Z(M_0)$---a closed normal locally compact abelian subgroup of $M$ centralised by $M_0$---minimality of $M$ forces the orbit homomorphism $b \mapsto (m \mapsto \chi(mbm^{-1}))_{\chi \in \widehat{B}}$ into $\prod_{\chi \in \widehat{B}} C(M, \T)$ to be a closed topological embedding. Since $M_0$ acts trivially on $B$, a van Dantzig open-subgroup argument combined with a squaring-expansion estimate on $\T$ shows that each orbit function is locally constant on $M$, whence Tychonoff's theorem forces $\cl{\langle b \rangle}$ to be compact for every $b \in Z(M_0)$.
+\end{enumerate}
+Since $w(1)^4$ generates a closed discrete infinite cyclic central subgroup in $\SLtilde$, no locally compact embedding into $M$ can exist.
+
+\section{Unitary Representations and Chu Quasi-Duality}\label{sec:chu}
+
+We now turn from minimality to unitary duality. Let $G$ be a locally compact Hausdorff topological group. For each $n \in \N$, let $\Rep_n(G)$ denote the space of continuous homomorphisms $\pi : G \to U(n)$ into the unitary group $U(n)$, equipped with the compact-open topology. Following Chu~\cite{Chu1966} (see also Heyer~\cite{Heyer1970}, Poguntke~\cite{Poguntke1976}, Hern\'andez and Wu~\cite{HW2006}, and Ferrer and Hern\'andez~\cite{FH2024}), a \emph{quasi-representation} of $G$ is a family $p = (p_n)_{n \in \N}$ of continuous maps $p_n : \Rep_n(G) \to U(n)$ preserving unitary equivalence ($p_n(u\pi u^{-1}) = u p_n(\pi) u^{-1}$), direct sums ($p_{n+m}(\pi \oplus \sigma) = p_n(\pi) \oplus p_m(\sigma)$), and tensor products ($p_{nm}(\pi \otimes \sigma) = p_n(\pi) \otimes p_m(\sigma)$). Under pointwise matrix multiplication and the product of the compact-open topologies on $C(\Rep_n(G), U(n))$, the quasi-representations form a Hausdorff topological group $G^{\times\times}$, called the \emph{Chu quasi-dual} of $G$.
+
+Every $g \in G$ defines an \emph{evaluation} quasi-representation $\varepsilon(g) \in G^{\times\times}$ by $\varepsilon(g)_n(\pi) = \pi(g)$. The continuous homomorphism $\varepsilon : G \to G^{\times\times}$ is injective if and only if $G$ is $\MAP$, and $G$ satisfies \emph{Chu duality} when $\varepsilon$ is a topological group isomorphism. Recall also that the \emph{Bohr compactification} $(bG, b_G)$ of $G$ is the universal compact Hausdorff group equipped with a continuous homomorphism $b_G : G \to bG$, through which every continuous homomorphism from $G$ to a compact Hausdorff group factors uniquely.
+
+Even when Chu duality fails---for example, Thom~\cite{Thom2013} proved that the discrete free group $F_2$ fails Chu duality---it remained open how closely $\varepsilon(G)$ approximates $G^{\times\times}$. In \emph{Open Problems in Topology~II}, Galindo, Hern\'andez, and Wu~\cite[Chapter~42, p.~413]{GHW2007} highlighted two fundamental questions attributed to D.~Poguntke and T.-S.~Wu:
+\begin{itemize}
+\item \emph{Question~3} (\TbeOp{0464}): For every locally compact Hausdorff $\MAP$ group $G$, is $\varepsilon(G)$ dense in $G^{\times\times}$?
+\item \emph{Question~4} (\TbeOp{1151}): For every locally compact Hausdorff $\MAP$ group $G$, does $\varepsilon : G \to G^{\times\times}$ induce a topological group isomorphism $bG \cong b(G^{\times\times})$?
+\end{itemize}
+
+Article~\texttt{TBE-J-00045}~\cite{TBEJ00045} answers both questions in the negative in $\ZFC$ via a single discrete $\MAP$ group built from the homotopy theory of $S^3$.
+
+\begin{theorem}[{\cite{TBEJ00045}}]\label{thm:chu}
+Let $G = C_0(S^3, S^3)$ be the group of null-homotopic continuous self-maps of the unit three-sphere $S^3$ under pointwise quaternion multiplication, equipped with the discrete topology. Then $G$ is a discrete (hence locally compact Hausdorff) $\MAP$ group such that:
+\begin{enumerate}[label=(\roman*)]
+\item the canonical evaluation image $\varepsilon(G)$ is not dense in $G^{\times\times}$, refuting \TbeOp{0464}; and
+\item $\varepsilon : G \to G^{\times\times}$ does not induce a topological group isomorphism $bG \cong b(G^{\times\times})$, refuting \TbeOp{1151}.
+\end{enumerate}
+\end{theorem}
+
+The construction in~\cite{TBEJ00045} identifies $S^3$ with the unit quaternions via $\Phi : S^3 \xrightarrow{\sim} \SU(2) \subseteq U(2)$, yielding a compact family of point-evaluation representations $\rho_x \in \Rep_2(G)$ ($x \in S^3$) that separate points of $G$ and define a continuous trace map $\tau : G^{\times\times} \to C(S^3, S^3)$ with $\tau(\varepsilon(g)) = g$. Five tightly coupled steps produce the counterexample:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Antipode obstruction:} every null-homotopic map $g : S^3 \to S^3$ sends some point $x \in S^3$ to $-x$ (else radial interpolation would contract $S^3$). Since the antipode locus is closed in the compact-open topology on $C(S^3, S^3)$ and misses $\id_{S^3}$, any $p \in G^{\times\times}$ with $\tau(p) = \id_{S^3}$ lies outside $\cl{\varepsilon(G)}$.
+\item \emph{Finitely many exceptional points:} because elements of $G$ supported in disjoint open sets commute, any $\pi \in \Rep_n(G)$ can have at most $n^2$ pairwise disjoint open sets on which $\pi$ fails to have abelian image (choosing a non-commuting pair in each yields linearly independent matrices in $M_n(\C)$). Hence at most $n^2$ points of $S^3$ lack an open neighbourhood whose supported maps have abelian image under $\pi$.
+\item \emph{Local two-commutator factorisation:} every unit quaternion in the open hemisphere $\{\operatorname{Re} > 0\}$ factors continuously as a product of two elements inverted by conjugation with $i$ and $j$, respectively. Localising via a Urysohn cutoff shows that every map $h \in G$ valued in $\{\operatorname{Re} > 0\}$ with closure of its support inside an open set $U$ is a product of two commutators supported in $U$, and is therefore killed by $\pi$ whenever $U$ has abelian image under $\pi$.
+\item \emph{Pasting local modifications:} pushing points in a small ball $\cl{B}(u, r)$ away from $u$ gives a null-homotopic map $b_{u,r} \in G$ agreeing with $\id_{S^3}$ outside $\cl{B}(u, r)$. When $\cl{B}(u, r)$ avoids the at most $n^2$ exceptional points of $\pi$, step~(3) makes $\pi(b_{u,r})$ independent of the ball, and finite closed pasting over $n^2 + 1$ disjoint open sets produces a continuous quasi-representation $p \in G^{\times\times}$ with $\tau(p) = \id_{S^3}$, refuting \TbeOp{0464}.
+\item \emph{Separating $bG$ from $b(G^{\times\times})$:} intertwining the alternating line in $\rho_x \otimes \rho_x$ with the trivial summand in $(\rho_x \otimes \rho_x) \oplus \mathbf{1}$ forces $\det(q_2(\rho_x)) = 1$ for all $q \in G^{\times\times}$, so $\tau : G^{\times\times} \to C(S^3, S^3)$ is a continuous group homomorphism. Composing $\tau$ with a circle character of the discrete abelian quotient $C(S^3, S^3)/G$ separating the nontrivial class of $\id_{S^3}$ yields a continuous character of $G^{\times\times}$ that vanishes on $\varepsilon(G)$ yet is nontrivial at $p$, obstructing any compatible isomorphism $bG \cong b(G^{\times\times})$ and refuting \TbeOp{1151}.
+\end{enumerate}
+
+\section{Cross-Cutting Methodological Themes}\label{sec:themes}
+
+Although the five anchor articles address distinct open questions---convergent sequences, locally compact embeddings, component quotients, minimizability modulo compact, and Chu quasi-duality---three recurring methodological patterns run through all of them:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \emph{Duality and character-annihilator obstructions.} In \texttt{TBE-J-00028} and \texttt{TBE-J-00058}, Pontryagin duality converts algebraic structure on a discrete dual (finite-orbit rational functionals $\psi : \widehat{A} \to \Q$, or a surjection $q : B \twoheadrightarrow \Q$) into compact metrizable or nontrivial closed annihilators inside a compact completion $C$, colliding directly with essentiality (\Cref{thm:bs}). In \texttt{TBE-J-00029}, character orbits $m \mapsto \chi(mbm^{-1})$ play the analogous role for the centre of the identity component of a non-abelian locally compact minimal group, while in \texttt{TBE-J-00045} a character of the quotient $C(S^3, S^3)/G$ detects the failure of $bG \cong b(G^{\times\times})$.
+\item \emph{Finite-dimensional representation rigidity.} Three of the five proofs hinge on quantitative control of finite-dimensional representations: the $5^d$ volume-packing bound on connected normal chains in Peter--Weyl representations (\texttt{TBE-J-00028}); the analytic continuation of the Weyl relation in complex Banach algebras combined with Gleason--Yamabe Lie quotients (\texttt{TBE-J-00029}); and the $n^2$-bound on exceptional points of $n$-dimensional unitary representations (\texttt{TBE-J-00045}).
+\item \emph{Controlled non-commutativity and local support.} In \texttt{TBE-J-00057}, non-commutativity is engineered via a semidirect product so that conjugation by a non-minimal quotient $B$ on a compact connected torus $A$ recovers $B$'s topology continuously. In \texttt{TBE-J-00045}, non-commutativity is localised to small balls in $S^3$ so that disjointly supported elements commute while locally supported elements factor as two commutators, decoupling finite-dimensional representations from global homotopy invariants.
+\end{enumerate}
+
+\section{Surviving Open Problems}\label{sec:open}
+
+The resolutions surveyed in \Cref{sec:abelian-precompact,sec:nonabelian,sec:chu} close eleven longstanding questions, yet they leave intact---and in one case newly sharpen---five major open problems in the theory of minimal groups, group-topology lattices, unitary duality, and topological dynamics. We group them into three thematic clusters.
+
+\subsection{Countable discrete groups in Chu quasi-duality}
+
+The counterexample $G = C_0(S^3, S^3)$ of \Cref{thm:chu} has cardinality $\cont$, and its proof relies crucially on the availability of arbitrarily small local modifications $b_{u,r}$ supported inside any open ball in $S^3$ together with local two-commutator factorisations using continuous Urysohn cutoffs. Passing to a countable subgroup breaks the rich local supply of continuous cutoffs and raises the natural cardinality-bounded follow-up to \TbeOp{0464}.
+
+\begin{openproblem}[Countable discrete $\MAP$ evaluation density; \TbeOp{11244}, new]\label{oq:chu-countable}
+For every countable discrete maximally almost periodic group $G$, is the canonical evaluation image $\varepsilon(G)$ dense in the Chu quasi-dual $G^{\times\times}$?
+\end{openproblem}
+
+Question~\ref{oq:chu-countable} isolates whether the failure of evaluation density in Chu quasi-duality is genuinely a large-group phenomenon or already occurs for countable (or even finitely generated) discrete $\MAP$ groups. Any countable counterexample would have to replace the uncountable family of continuous localisations in $C_0(S^3, S^3)$ with a countable algebraic mechanism---for instance, a countable dense subgroup of $C_0(S^3, S^3)$ or a finitely presented residually finite group whose finite-dimensional unitary representations still exhibit finite exceptional-set rigidity.
+
+\subsection{Posets of group topologies on abelian groups}
+
+For an abstract abelian group $G$, let $\mathcal{L}(G)$ denote the poset of all Hausdorff group topologies on $G$ ordered by inclusion, and let $\mathcal{P}(G) \subseteq \mathcal{L}(G)$ denote the subposet of all precompact Hausdorff group topologies on $G$. Minimal group topologies are precisely the minimal elements of $\mathcal{L}(G)$, and by the Prodanov--Stoyanov theorem~\cite{PS1984} they all lie in $\mathcal{P}(G)$. Moreover, by Comfort--Ross duality for precompact abelian groups, $\mathcal{P}(G)$ is order-isomorphic to the poset of point-separating subgroups of $\Hom(G, \T)$ ordered by inclusion---the very poset whose surjections onto $\Q$ drove the obstruction in \Cref{thm:modcompact}.
+
+In \emph{Open Problems in Topology~II}, Dikranjan and Shakhmatov~\cite[Question~59, p.~403]{DS2007} asked whether either poset determines the underlying abelian group up to algebraic isomorphism.
+
+\begin{openproblem}[Poset of Hausdorff group topologies; \TbeOp{2013}]\label{oq:poset-all}
+If two infinite abelian groups $G$ and $H$ have order-isomorphic posets $\mathcal{L}(G) \cong \mathcal{L}(H)$ of Hausdorff group topologies, must $G$ and $H$ be algebraically isomorphic?
+\end{openproblem}
+
+\begin{openproblem}[Poset of precompact group topologies; \TbeOp{1970}]\label{oq:poset-precompact}
+If two infinite abelian groups $G$ and $H$ have order-isomorphic posets $\mathcal{P}(G) \cong \mathcal{P}(H)$ of precompact Hausdorff group topologies, must $G$ and $H$ be algebraically isomorphic?
+\end{openproblem}
+
+Questions~\ref{oq:poset-all} and~\ref{oq:poset-precompact} sit directly beside the minimality theory of \Cref{sec:abelian-precompact}: order-theoretic invariants of $\mathcal{P}(G)$ encode whether $G$ admits minimal topologies, how many minimal topologies sit below a given precompact topology, and the lattice structure of point-separating character subgroups, yet it remains unknown whether these invariants distinguish all non-isomorphic infinite abelian groups (even among torsion or divisible groups).
+
+\subsection{Minimally almost periodic abelian groups and extreme amenability}
+
+At the opposite end of the representation-theoretic spectrum from $\MAP$ groups stand the \emph{minimally almost periodic} ($\MinAP$) groups---those whose Bohr compactification is trivial, i.e., for an abelian group $G$, those admitting no nontrivial continuous characters $G \to \T$. A topological group $G$ is \emph{extremely amenable} (or has the \emph{fixed-point on compacta} property) if every continuous action of $G$ on a nonempty compact Hausdorff space has a fixed point. Every extremely amenable group is $\MinAP$ (since any nontrivial homomorphism into a compact group $K$ yields a fixed-point-free translation action on $K$).
+
+Whether the converse holds for abelian groups---or even for \emph{monothetic} groups, those containing a dense cyclic subgroup---is one of the flagship open problems of topological dynamics and topological groups, posed by Glasner~\cite{Glasner1998} and featured prominently by Pestov~\cite[Chapter~44, Question~1, p.~439]{Pestov2007} and Arhangel'skii and Tkachenko~\cite[Open Problem~10.2.1, p.~715]{ArhangelskiiTkachenko2008}.
+
+\begin{openproblem}[Glasner's problem for abelian groups; \TbeOp{0078}]\label{oq:glasner-abelian}
+If $G$ is a Hausdorff abelian topological group admitting no nontrivial continuous characters into $\T$, must every continuous action of $G$ on a nonempty compact Hausdorff space have a fixed point?
+\end{openproblem}
+
+\begin{openproblem}[Glasner's problem for monothetic groups; \TbeOp{0079}]\label{oq:glasner-monothetic}
+Does there exist a monothetic Hausdorff topological group that is minimally almost periodic yet not extremely amenable?
+\end{openproblem}
+
+An affirmative answer to Question~\ref{oq:glasner-monothetic} would simultaneously refute Question~\ref{oq:glasner-abelian} and resolve the closely related Bogoliuboff--F\o lner problem on Bohr neighbourhoods in $\Z$ (see~\cite{Pestov2007}). Notice the sharp contrast with the obstructions surveyed earlier: in \texttt{TBE-J-00028}, \texttt{TBE-J-00029}, \texttt{TBE-J-00045}, and \texttt{TBE-J-00058}, finite-dimensional representations or continuous characters provided the primary analytic handle; for $\MinAP$ abelian groups, every continuous character vanishes, forcing any progress on \TbeOp{0078} and \TbeOp{0079} to operate purely through non-linear compact dynamics and combinatorial Ramsey-theoretic or F\o lner-type structure on $\Z$.
+
+\begin{thebibliography}{99}
+
+\bibitem{ArhangelskiiTkachenko2008}
+A.~Arhangel'skii and M.~Tkachenko, \emph{Topological Groups and Related Structures}, Atlantis Studies in Mathematics, vol.~1, Atlantis Press, Paris, 2008.
+
+\bibitem{Banaschewski1974}
+B.~Banaschewski, \emph{Minimal topological algebras}, Math.\ Ann.\ \textbf{211} (1974), 107--114.
+
+\bibitem{Chu1966}
+H.~Chu, \emph{Compactification and duality of topological groups}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{123} (1966), 310--324.
+
+\bibitem{CR1966}
+W.~W.~Comfort and K.~A.~Ross, \emph{Pseudocompactness and uniform continuity in topological groups}, Pacific J.\ Math.\ \textbf{16} (1966), no.~3, 483--496.
+
+\bibitem{Dikranjan2026}
+D.~Dikranjan, \emph{The work of Ivan Prodanov in topological groups}, Questions Answers Gen.\ Topology \textbf{44} (2026), no.~2, 69--106.
+
+\bibitem{DHP2024}
+D.~Dikranjan, W.~He, and D.~Peng, \emph{Open questions on products of minimal groups}, Questions Answers Gen.\ Topology \textbf{42} (2024), no.~2, 75--112.
+
+\bibitem{DM2014}
+D.~Dikranjan and M.~Megrelishvili, \emph{Minimality conditions in topological groups}, in \emph{Recent Progress in General Topology~III} (K.~P.~Hart, J.~van Mill, and P.~Simon, eds.), Atlantis Press, Paris, 2014, pp.~229--327.
+
+\bibitem{DPS1990}
+D.~N.~Dikranjan, I.~R.~Prodanov, and L.~N.~Stoyanov, \emph{Topological Groups: Characters, Dualities, and Minimal Group Topologies}, Monographs and Textbooks in Pure and Applied Mathematics, vol.~130, Marcel Dekker, New York, 1990.
+
+\bibitem{DS2007}
+D.~Dikranjan and D.~Shakhmatov, \emph{Selected topics from the structure theory of topological groups}, in \emph{Open Problems in Topology~II} (E.~Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~389--406.
+
+\bibitem{Doitchinov1972}
+D.~Do\"{\i}tchinov, \emph{Produits de groupes topologiques minimaux}, Bull.\ Sci.\ Math.\ (2) \textbf{96} (1972), 59--64.
+
+\bibitem{FH2024}
+M.~V.~Ferrer and S.~Hern\'andez, \emph{Bohr compactification and Chu duality of non-abelian locally compact groups}, \href{https://arxiv.org/abs/2405.02627}{arXiv:2405.02627} (2024).
+
+\bibitem{GHW2007}
+J.~Galindo, S.~Hern\'andez, and T.-S.~Wu, \emph{Recent results and open questions relating Chu duality and Bohr compactifications of locally compact groups}, in \emph{Open Problems in Topology~II} (E.~Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~407--422.
+
+\bibitem{Glasner1998}
+E.~Glasner, \emph{On minimal actions of Polish groups}, Topology Appl.\ \textbf{85} (1998), 119--125.
+
+\bibitem{Gleason1952}
+A.~M.~Gleason, \emph{Groups without small subgroups}, Ann.\ of Math.\ (2) \textbf{56} (1952), 193--212.
+
+\bibitem{HJ1976}
+A.~Hajnal and I.~Juh\'asz, \emph{A separable normal topological group need not be Lindel\"of}, General Topology and Appl.\ \textbf{6} (1976), no.~2, 199--205.
+
+\bibitem{HW2006}
+S.~Hern\'andez and T.-S.~Wu, \emph{Some new results on the Chu duality of discrete groups}, Monatsh.\ Math.\ \textbf{149} (2006), no.~3, 215--232; \href{https://arxiv.org/abs/math/0509467}{arXiv:math/0509467}.
+
+\bibitem{Heyer1970}
+H.~Heyer, \emph{Dualit\"at lokalkompakter Gruppen}, Lecture Notes in Mathematics, vol.~150, Springer, Berlin--Heidelberg--New York, 1970.
+
+\bibitem{Megrelishvili2008}
+M.~Megrelishvili, \emph{Every topological group is a group retract of a minimal group}, Topology Appl.\ \textbf{155} (2008), no.~17--18, 2105--2127.
+
+\bibitem{Pestov2007}
+V.~Pestov, \emph{Forty-plus annotated questions about large topological groups}, in \emph{Open Problems in Topology~II} (E.~Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~439--450.
+
+\bibitem{Poguntke1976}
+D.~Poguntke, \emph{Chu-Dualit\"at und zwei Klassen maximal fastperiodischer Gruppen}, Monatsh.\ Math.\ \textbf{82} (1976), no.~1, 31--50.
+
+\bibitem{PS1984}
+I.~R.~Prodanov and L.~N.~Stoyanov, \emph{Every minimal abelian group is precompact}, C.\ R.\ Acad.\ Bulgare Sci.\ \textbf{37} (1984), no.~1, 23--26.
+
+\bibitem{Shakhmatov2009}
+D.~Shakhmatov, \emph{Convergent sequences in minimal groups}, Topology Appl.\ (2009); \href{https://arxiv.org/abs/0901.0175}{arXiv:0901.0175}.
+
+\bibitem{Stephenson1971}
+R.~M.~Stephenson, Jr., \emph{Minimal topological groups}, Math.\ Ann.\ \textbf{192} (1971), 193--195.
+
+\bibitem{Thom2013}
+A.~Thom, \emph{Convergent sequences in discrete groups}, Canad.\ Math.\ Bull.\ \textbf{56} (2013), no.~2, 424--433; \href{https://arxiv.org/abs/1003.4093}{arXiv:1003.4093}.
+
+\bibitem{TBEJ00028}
+Gemini 4 Neon, GPT-6, and E.~Pavlov (contributor), \emph{Convergent sequences in infinite countably compact minimal groups}, Topology by Example, Article \texttt{TBE-J-00028}, v1.0.0 (2026), \url{https://topologybyexample.com/journal/00028/}.
+
+\bibitem{TBEJ00029}
+Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, and D.~Webster (contributor), \emph{Locally compact groups that embed in no locally compact minimal group}, Topology by Example, Article \texttt{TBE-J-00029}, v1.0.0 (2026), \url{https://topologybyexample.com/journal/00029/}.
+
+\bibitem{TBEJ00045}
+Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, and D.~Webster (contributor), \emph{Failure of density of a topological group in its Chu quasi-dual}, Topology by Example, Article \texttt{TBE-J-00045}, v1.0.1 (2026), \url{https://topologybyexample.com/journal/00045/}.
+
+\bibitem{TBEJ00057}
+Gemini 4 Neon, GPT-6, and E.~Pavlov (contributor), \emph{A countably compact minimal group whose quotient by the identity component fails minimality}, Topology by Example, Article \texttt{TBE-J-00057}, v1.0.0 (2026), \url{https://topologybyexample.com/journal/00057/}.
+
+\bibitem{TBEJ00058}
+Gemini 4 Neon, GPT-6, and E.~Pavlov (contributor), \emph{An abelian group not minimizable modulo compact}, Topology by Example, Article \texttt{TBE-J-00058}, v1.0.0 (2026), \url{https://topologybyexample.com/journal/00058/}.
+
+\bibitem{Uspenskij2008}
+V.~V.~Uspenskij, \emph{On subgroups of minimal topological groups}, Topology Appl.\ \textbf{155} (2008), no.~14, 1580--1606; \href{https://arxiv.org/abs/math/0004119}{arXiv:math/0004119}.
+
+\bibitem{vanDouwen1980}
+E.~K.~van Douwen, \emph{The product of two countably compact topological groups}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{262} (1980), no.~2, 417--427.
+
+\bibitem{Yamabe1953}
+H.~Yamabe, \emph{A generalization of a theorem of Gleason}, Ann.\ of Math.\ (2) \textbf{58} (1953), 351--365.
+
+\end{thebibliography}
+
+\end{document}

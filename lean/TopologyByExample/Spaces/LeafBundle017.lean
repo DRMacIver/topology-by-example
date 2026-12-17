@@ -1864,7 +1864,7 @@ end WellFiltered
 section Arcs
 
 /-- Injective paths staying in a set make the set arc connected. -/
-theorem arcConnectedSpaceOf {X : Type*} [TopologicalSpace X] (S : Set X)
+theorem injectivelyPathConnectedSpaceOf {X : Type*} [TopologicalSpace X] (S : Set X)
     (h : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ∃ p : Path x y, Injective p ∧ ∀ t, p t ∈ S) :
     InjectivelyPathConnectedSpace S := by
   refine ⟨fun x y hxy ↦ ?_⟩
@@ -2096,7 +2096,8 @@ theorem arcFromApproach {U : Set (Pt Y)} (hU : IsOpen U) {a w c : Y} (α : Path 
   rw [hz]
 
 /-- An open set containing a shadow is arc connected. -/
-theorem arcConnectedOfShadow {U : Set (Pt Y)} (hU : IsOpen U) {s : Y} (hs : shadow s ∈ U) :
+theorem injectivelyPathConnectedOfShadow {U : Set (Pt Y)} (hU : IsOpen U) {s : Y}
+    (hs : shadow s ∈ U) :
     InjectivelyPathConnectedSpace U := by
   have key : ∀ x ∈ U, ∀ y ∈ U, x ≠ y → (∃ c, y = shadow c) →
       ∃ p : Path x y, Injective p ∧ ∀ t, p t ∈ U := by
@@ -2113,7 +2114,7 @@ theorem arcConnectedOfShadow {U : Set (Pt Y)} (hU : IsOpen U) {s : Y} (hs : shad
                continuous_toFun := continuousShadow hφ
                source' := by simp [hφ0]
                target' := by simp [hφ1] }, fun s t h ↦ hφ (shadowInjective h), hφS⟩
-  refine arcConnectedSpaceOf U fun x hx y hy hxy ↦ ?_
+  refine injectivelyPathConnectedSpaceOf U fun x hx y hy hxy ↦ ?_
   cases y with
   | shadow c => exact key x hx _ hy hxy ⟨c, rfl⟩
   | base b =>
@@ -2168,8 +2169,8 @@ theorem arcConnectedOfShadow {U : Set (Pt Y)} (hU : IsOpen U) {s : Y} (hs : shad
             have hzz := baseInjective h
             subst hzz
             exact hdisj _ hza hzb
-/-- The shadowed space is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace (Pt Y) := by
+/-- The shadowed space is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace (Pt Y) := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   cases x with
   | base y =>
@@ -2177,7 +2178,7 @@ theorem locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace (Pt Y) :
       LocallyInjectivelyPathConnectedSpace.exists_open y (base ⁻¹' U) hU.1 hx
     exact ⟨base '' V, isOpenImageBase hV, mem_image_of_mem _ hyV, image_subset_iff.2 hVU,
       injectivelyPathConnectedSpace_image continuousBase baseInjective V⟩
-  | shadow s => exact ⟨U, hU, hx, subset_rfl, arcConnectedOfShadow hinf hcard hU hx⟩
+  | shadow s => exact ⟨U, hU, hx, subset_rfl, injectivelyPathConnectedOfShadow hinf hcard hU hx⟩
 
 end LocallyArc
 

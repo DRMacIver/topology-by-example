@@ -227,7 +227,8 @@ instance instTopologicalSpacePsi : TopologicalSpace Psi where
 def nhdSet (a : madFamily) (F : Set ℕ) : Set Psi :=
   {Psi.mad a} ∪ Psi.nat '' (a.val \ F)
 
-private theorem isOpen_singleton_nat (n : ℕ) : IsOpen ({Psi.nat n} : Set Psi) :=
+/-- Each natural number is isolated in the Ψ-space. -/
+theorem isOpen_singleton_nat (n : ℕ) : IsOpen ({Psi.nat n} : Set Psi) :=
   fun _ h ↦ False.elim (Psi.noConfusion (mem_singleton_iff.1 h))
 
 private theorem isClosed_singleton_nat (n : ℕ) : IsClosed ({Psi.nat n} : Set Psi) := by
@@ -237,7 +238,8 @@ private theorem isClosed_singleton_nat (n : ℕ) : IsClosed ({Psi.nat n} : Set P
   by_contra hmn
   exact hm (fun h ↦ hmn (Psi.nat.inj (mem_singleton_iff.1 h)))
 
-private theorem isOpen_nhdSet (a : madFamily) {F : Set ℕ} (hF : F.Finite) :
+/-- Deleting finitely many isolated points preserves openness of the basic neighbourhood. -/
+theorem isOpen_nhdSet (a : madFamily) {F : Set ℕ} (hF : F.Finite) :
     IsOpen (nhdSet a F) := by
   intro b hb
   have hba : b = a := by
@@ -265,7 +267,8 @@ private theorem isClosed_nhdSet (a : madFamily) (F : Set ℕ) :
   · exact False.elim (Psi.noConfusion (mem_singleton_iff.1 h1))
   · exact ⟨hnb, Psi.nat.inj hm ▸ hma⟩
 
-private theorem isCompact_nhdSet (a : madFamily) (F : Set ℕ) :
+/-- The basic neighbourhoods are compact. -/
+theorem isCompact_nhdSet (a : madFamily) (F : Set ℕ) :
     IsCompact (nhdSet a F) := by
   classical
   rw [isCompact_iff_finite_subcover]

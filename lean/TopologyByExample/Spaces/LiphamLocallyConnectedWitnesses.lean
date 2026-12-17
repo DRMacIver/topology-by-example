@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
+import TopologyByExample.Theorems.ConnectednessExtremes
 import Mathlib.Tactic.TypeStar
 
 /-!

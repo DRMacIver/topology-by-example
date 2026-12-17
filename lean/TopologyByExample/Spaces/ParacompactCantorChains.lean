@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.TinyBundle008
+import TopologyByExample.Theorems.Paracompactness
 import Mathlib.Tactic.TypeStar
 
 /-!

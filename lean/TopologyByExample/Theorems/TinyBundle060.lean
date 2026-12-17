@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.SparseTwin021
 import Mathlib.Tactic.TypeStar

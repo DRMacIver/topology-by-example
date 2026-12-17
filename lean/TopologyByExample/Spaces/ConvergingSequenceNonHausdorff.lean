@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Spaces.OpcSequentialFan
+import TopologyByExample.Operators.OnePoint
 
 /-!
 # A convergent sequence of non-Hausdorff compact spaces

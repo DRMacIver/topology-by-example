@@ -5,7 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.BingExampleHCone
+public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.SparseTwin013
+import TopologyByExample.Theorems.TinyBundle039
 import Mathlib.Tactic.TypeStar
 
 /-!

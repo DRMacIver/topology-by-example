@@ -6,16 +6,13 @@ Authors: Lucas Wiman, Deklan Webster
 module
 
 public import Mathlib.Topology.Instances.ENat
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
-public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer050
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer055
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37
-public import TopologyByExample.Theorems.TinyBundle052
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer013
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SparseTwin007
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer062`

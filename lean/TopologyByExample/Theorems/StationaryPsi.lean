@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
+public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # A Ψ-like space over `ω₁` from disjoint stationary sets

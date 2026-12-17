@@ -40,8 +40,8 @@ universe u v
 
 /-! ### 1. Anticompact + (locally) arc connected -/
 
-/-- An anticompact arc-connected space has at most one point, since any injective path from
-`[0, 1]` has an infinite compact range. -/
+/-- An anticompact injectively path connected space has at most one point, since any injective path
+from `[0, 1]` has an infinite compact range. -/
 theorem subsingleton_of_anticompact_injectivelyPathConnected {X : Type u} [TopologicalSpace X]
     [AnticompactSpace X] [InjectivelyPathConnectedSpace X] : Subsingleton X := by
   refine ⟨fun x y ↦ ?_⟩
@@ -52,13 +52,13 @@ theorem subsingleton_of_anticompact_injectivelyPathConnected {X : Type u} [Topol
   have hinf : (range p).Infinite := infinite_range_of_injective hp
   exact hinf hfin
 
-/-- Every anticompact arc-connected space is discrete (in fact, a subsingleton). -/
+/-- Every anticompact injectively path connected space is discrete (in fact, a subsingleton). -/
 theorem discreteTopology_of_anticompact_injectivelyPathConnected {X : Type u} [TopologicalSpace X]
     [AnticompactSpace X] [InjectivelyPathConnectedSpace X] : DiscreteTopology X := by
   have : Subsingleton X := subsingleton_of_anticompact_injectivelyPathConnected
   infer_instance
 
-/-- Every anticompact locally arc-connected space is discrete. -/
+/-- Every anticompact locally injectively path connected space is discrete. -/
 theorem discreteTopology_of_anticompact_locallyInjectivelyPathConnected {X : Type u}
     [TopologicalSpace X]
     [AnticompactSpace X] [LocallyInjectivelyPathConnectedSpace X] : DiscreteTopology X := by
@@ -568,7 +568,7 @@ abbrev L1SuperContinuum : Type := lp (fun _ : SizeTwoGapResolutions.SuperContinu
 theorem l1SuperContinuum_completelyMetrizable :
     IsCompletelyMetrizableSpace L1SuperContinuum := inferInstance
 
-/-- `L1SuperContinuum` is arc connected (every normed real vector space is). -/
+/-- `L1SuperContinuum` is injectively path connected (every normed real vector space is). -/
 theorem l1SuperContinuum_injectivelyPathConnected : InjectivelyPathConnectedSpace L1SuperContinuum
     := by
   refine ⟨fun x y hxy ↦ ?_⟩
@@ -588,7 +588,7 @@ theorem l1SuperContinuum_injectivelyPathConnected : InjectivelyPathConnectedSpac
     · linarith
     · exact (hxy (sub_eq_zero.mp hyx).symm).elim
 
-/-- `L1SuperContinuum` is locally arc connected (every normed real vector space is). -/
+/-- `L1SuperContinuum` is locally injectively path connected (every normed real vector space is). -/
 theorem l1SuperContinuum_locallyInjectivelyPathConnected : LocallyInjectivelyPathConnectedSpace
     L1SuperContinuum :=
   locallyInjectivelyPathConnectedSpace_of_normedSpace

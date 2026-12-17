@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.TychonoffCorkscrew
+import TopologyByExample.Theorems.TinyBundle009
 
 /-!
 # The uniform cone over the Tychonoff corkscrew

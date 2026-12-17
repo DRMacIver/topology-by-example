@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
+import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 import Mathlib.Tactic.Lemma
 
 /-!

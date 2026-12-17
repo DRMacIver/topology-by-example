@@ -82,11 +82,11 @@ def inc (n : ℕ) (x : X) : CountableWedge X x₀ :=
   if h : x = x₀ then .glue else .branch n ⟨x, h⟩
 
 @[simp] lemma inc_base (n : ℕ) : inc (x₀ := x₀) n x₀ = .glue := by
-  simp [inc]
+  simp only [inc, ↓reduceDIte]
 
 lemma inc_of_ne (n : ℕ) {x : X} (hx : x ≠ x₀) :
     inc (x₀ := x₀) n x = .branch n ⟨x, hx⟩ := by
-  simp [inc, hx]
+  simp only [inc, hx, ↓reduceDIte, ne_eq]
 
 lemma inc_injective (n : ℕ) : Function.Injective (inc (x₀ := x₀) n) := by
   intro a b h
@@ -107,14 +107,14 @@ def retract (n : ℕ) : CountableWedge X x₀ → X
 @[simp] lemma retract_inc_same (n : ℕ) (x : X) :
     retract (x₀ := x₀) n (inc n x) = x := by
   by_cases hx : x = x₀
-  · simp [hx]
-  · simp [inc_of_ne n hx, retract]
+  · simp only [hx, inc_base, retract_glue]
+  · simp only [retract, inc_of_ne n hx, ne_eq, ↓reduceIte]
 
 @[simp] lemma retract_inc_ne {m n : ℕ} (hmn : m ≠ n) (x : X) :
     retract (x₀ := x₀) n (inc m x) = x₀ := by
   by_cases hx : x = x₀
-  · simp [hx]
-  · simp [inc_of_ne m hx, retract, hmn]
+  · simp only [hx, inc_base, retract_glue]
+  · simp only [retract, inc_of_ne m hx, ne_eq, hmn, ↓reduceIte]
 
 section Topology
 
@@ -128,7 +128,7 @@ lemma isOpen_iff {U : Set (CountableWedge X x₀)} :
     IsOpen U ↔ ∀ n : ℕ, IsOpen (inc n ⁻¹' U) := by
   rw [show IsOpen U ↔ @IsOpen _ (⨆ n : ℕ, TopologicalSpace.coinduced (inc n) inferInstance) U
     from Iff.rfl, isOpen_iSup_iff]
-  simp [isOpen_coinduced]
+  simp only [isOpen_coinduced]
 
 lemma isClosed_iff {F : Set (CountableWedge X x₀)} :
     IsClosed F ↔ ∀ n : ℕ, IsClosed (inc n ⁻¹' F) := by
@@ -297,8 +297,8 @@ omit [TopologicalSpace X] in
 lemma mem_stage_inc_of_lt {n N : ℕ} (h : n < N) (x : X) :
     inc (x₀ := x₀) n x ∈ stage N := by
   by_cases hx : x = x₀
-  · simp [hx, stage]
-  · simp [inc_of_ne n hx, stage, h]
+  · simp only [stage, ne_eq, hx, inc_base, mem_ofPred_eq]
+  · simp only [stage, ne_eq, inc_of_ne n hx, mem_ofPred_eq, h]
 
 omit [TopologicalSpace X] in
 lemma retract_eq_base_of_mem_stage {N : ℕ} {w : CountableWedge X x₀} (hw : w ∈ stage N) :
@@ -307,7 +307,7 @@ lemma retract_eq_base_of_mem_stage {N : ℕ} {w : CountableWedge X x₀} (hw : w
   | glue => rfl
   | branch n x =>
     have hn : n < N := hw
-    simp [retract, Nat.ne_of_lt hn]
+    simp only [retract, Nat.ne_of_lt hn, ↓reduceIte]
 
 /-- Retraction of the countable wedge onto its `N`-th finite stage. -/
 def stageRetract (N : ℕ) : CountableWedge X x₀ → stage (x₀ := x₀) N
@@ -322,15 +322,15 @@ lemma continuous_stageRetract (N : ℕ) : Continuous (stageRetract (x₀ := x₀
         fun x ↦ ⟨inc m x, mem_stage_inc_of_lt hm x⟩ := by
       funext x
       by_cases hx : x = x₀
-      · simp [hx, stageRetract]
-      · simp [inc_of_ne m hx, stageRetract, hm]
+      · simp only [hx, Function.comp_apply, stageRetract, inc_base]
+      · simp only [Function.comp_apply, stageRetract, inc_of_ne m hx, ne_eq, hm, ↓reduceDIte]
     rw [hfun]
     exact (continuous_inc m).subtype_mk _
   · have hfun : stageRetract (x₀ := x₀) N ∘ inc m = fun _ ↦ ⟨.glue, trivial⟩ := by
       funext x
       by_cases hx : x = x₀
-      · simp [hx, stageRetract]
-      · simp [inc_of_ne m hx, stageRetract, hm]
+      · simp only [hx, Function.comp_apply, stageRetract, inc_base]
+      · simp only [Function.comp_apply, stageRetract, inc_of_ne m hx, ne_eq, hm, ↓reduceDIte]
     rw [hfun]
     exact continuous_const
 
@@ -575,7 +575,7 @@ private lemma concreteMapChain_injective_of_injective (R : Type) [CommRing R]
     simp only [concreteMapChain, Finsupp.lmapDomain_apply, Finsupp.mapDomain_apply, Finsupp.sum]
     by_cases hs : s ∈ c.support
     · rw [Finset.sum_eq_single s]
-      · simp
+      · simp only [Finsupp.single_eq_same]
       · intro t _ hts
         exact Finsupp.single_eq_of_ne (fun h ↦ hts (hcomp_inj h).symm)
       · intro h; exact absurd hs h
@@ -888,8 +888,9 @@ private lemma isOpen_ambientU : IsOpen (ambientU gb N) := by
     have : inc (x₀ := x₀) m ⁻¹' ambientU gb m = gb.nbhd := by
       ext x
       by_cases hx : x = x₀
-      · simp [hx, ambientU, gb.mem]
-      · simp [inc_of_ne m hx, ambientU]
+      · simp only [ambientU, ne_eq, preimage_ofPred_eq, hx, mem_ofPred_eq, inc_base, gb.mem]
+      · simp only [ambientU, ne_eq, preimage_ofPred_eq, mem_ofPred_eq, inc_of_ne m hx,
+          not_true_eq_false, false_or]
     rw [this]; exact gb.isOpen
   · have : inc (x₀ := x₀) m ⁻¹' ambientU gb N = univ := by
       ext x; by_cases hx : x = x₀ <;> simp [hx, inc_of_ne, ambientU, hm]
@@ -906,8 +907,8 @@ private lemma isOpen_ambientV : IsOpen (ambientV gb N) := by
   · have : inc (x₀ := x₀) m ⁻¹' ambientV gb N = gb.nbhd := by
       ext x
       by_cases hx : x = x₀
-      · simp [hx, ambientV, gb.mem]
-      · simp [inc_of_ne m hx, ambientV, hm]
+      · simp only [ambientV, ne_eq, preimage_ofPred_eq, hx, mem_ofPred_eq, inc_base, gb.mem]
+      · simp only [ambientV, ne_eq, preimage_ofPred_eq, mem_ofPred_eq, inc_of_ne m hx, hm, false_or]
     rw [this]; exact gb.isOpen
 
 private def stageU : Set (stage (x₀ := x₀) (N + 1)) :=
@@ -984,8 +985,8 @@ private def stageUHomotopyEquiv :
           HU_amb (p.1, ⟨inc m p.2.val, p.2.property⟩)) = fun p ↦ inc m p.2.val := by
         funext ⟨t, ⟨x, hx⟩⟩
         by_cases hx0 : x = x₀
-        · simp [hx0, HU_amb]
-        · simp [inc_of_ne m hx0, HU_amb, hm]
+        · simp only [ne_eq, hx0, inc_base, HU_amb]
+        · simp only [ne_eq, inc_of_ne m hx0, hm, ↓reduceDIte, HU_amb]
       rw [heq]
       exact (continuous_inc m).comp (continuous_subtypeVal.comp continuous_snd)
   have hHU_mem : ∀ p : I × stageU gb N, HU_amb (p.1, ⟨p.2.val.val, p.2.property⟩) ∈ stage (N + 1) ∧
@@ -999,8 +1000,9 @@ private def stageUHomotopyEquiv :
         refine ⟨mem_stage_inc_of_lt (Nat.lt_succ_self N) _, ?_⟩
         have hmem := (gb.homotopy (t, ⟨x.val, hwU.resolve_left (not_not.mpr hn)⟩)).property
         by_cases hx0 : (gb.homotopy (t, ⟨x.val, hwU.resolve_left (not_not.mpr hn)⟩)).val = x₀
-        · simp [hx0, ambientU]
-        · simp [inc_of_ne N hx0, ambientU, hmem]
+        · simp only [ambientU, ne_eq, hx0, inc_base, mem_ofPred_eq]
+        · simp only [ambientU, ne_eq, inc_of_ne N hx0, mem_ofPred_eq, not_true_eq_false, hmem,
+            or_true]
       · simp only [HU_amb, hn, ↓reduceDIte]
         exact ⟨hwS, hwU⟩
   refine
@@ -1021,7 +1023,7 @@ private def stageUHomotopyEquiv :
           by_cases hn : n = N
           · simp only [HU_amb, hn, ↓reduceDIte, gb.map_zero]
             exact inc_of_ne N x.property
-          · simp [HU_amb, hn]
+          · simp only [ne_eq, hn, ↓reduceDIte, ContinuousMap.id_apply, HU_amb]
       map_one_left := fun ⟨⟨w, hwS⟩, hwU⟩ ↦ by
         apply Subtype.ext; apply Subtype.ext
         cases w with
@@ -1071,7 +1073,7 @@ private def stageVHomotopyEquiv :
           HV_amb (p.1, ⟨inc m p.2.val, p.2.property⟩)) = fun p ↦ inc m p.2.val := by
         funext ⟨t, ⟨x, hx⟩⟩
         by_cases hx0 : x = x₀
-        · simp [hx0, HV_amb]
+        · simp only [ne_eq, hx0, inc_base, HV_amb]
         · dsimp only
           have hinc : inc (x₀ := x₀) N x = .branch N ⟨x, hx0⟩ := inc_of_ne N hx0
           simp only [HV_amb, hm, hinc, ↓reduceDIte]
@@ -1114,8 +1116,8 @@ private def stageVHomotopyEquiv :
         refine ⟨mem_stage_inc_of_lt hlt _, ?_⟩
         have hmem := (gb.homotopy (t, ⟨x.val, hwV.resolve_left hn⟩)).property
         by_cases hx0 : (gb.homotopy (t, ⟨x.val, hwV.resolve_left hn⟩)).val = x₀
-        · simp [hx0, ambientV]
-        · simp [inc_of_ne n hx0, ambientV, hmem]
+        · simp only [ambientV, ne_eq, hx0, inc_base, mem_ofPred_eq]
+        · simp only [ambientV, ne_eq, inc_of_ne n hx0, mem_ofPred_eq, hmem, or_true]
   refine
     { toFun := toF
       invFun := invF
@@ -1132,13 +1134,14 @@ private def stageVHomotopyEquiv :
         | glue => rfl
         | branch n x =>
           by_cases hn : n = N
-          · simp [HV_amb, hn]
+          · simp only [ne_eq, hn, ↓reduceDIte, ContinuousMap.id_apply, HV_amb]
           · simp only [HV_amb, hn, ↓reduceDIte, gb.map_zero]
             exact inc_of_ne n x.property
       map_one_left := fun ⟨⟨w, hwS⟩, hwV⟩ ↦ by
         apply Subtype.ext; apply Subtype.ext
         cases w with
-        | glue => simp [HV_amb, toF, invF]
+        | glue => simp only [ne_eq, ContinuousMap.comp_apply, ContinuousMap.coe_mk, retract_glue,
+            inc_base, HV_amb, invF, toF]
         | branch n x =>
           by_cases hn : n = N
           · simp only [HV_amb, hn, ↓reduceDIte, toF, invF, ContinuousMap.comp_apply,
@@ -1181,7 +1184,7 @@ private lemma stageUV_contractible :
       · subst hx0
         simp only [inc_base, HUV_amb]
         have hf := gb.fixes_base t
-        simp [hf]
+        simp only [hf, inc_base]
       · simp only [inc_of_ne m hx0, HUV_amb]
     rw [heq]
     exact (continuous_inc m).comp (continuous_subtypeVal.comp
@@ -1200,7 +1203,8 @@ private lemma stageUV_contractible :
       refine ⟨mem_stage_inc_of_lt hwS _, ?_⟩
       have hmem := (gb.homotopy (t, ⟨x.val, hmem_nbhd n x hwUV⟩)).property
       by_cases hx0 : (gb.homotopy (t, ⟨x.val, hmem_nbhd n x hwUV⟩)).val = x₀
-      · simp [hx0, ambientUV, ambientU, ambientV]
+      · simp only [ambientU, ne_eq, ambientV, hx0, inc_base, mem_inter_iff, mem_ofPred_eq,
+          and_self, ambientUV]
       · simp [inc_of_ne n hx0, ambientUV, ambientU, ambientV, hmem]
   have hnull : (ContinuousMap.id _).Homotopic (ContinuousMap.const _ baseUV) := ⟨{
     toFun := fun p ↦ ⟨⟨HUV_amb (p.1, ⟨p.2.val.val, p.2.property⟩), (hHUV_mem p).1⟩, (hHUV_mem p).2⟩
@@ -1219,7 +1223,7 @@ private lemma stageUV_contractible :
       cases w with
       | glue => rfl
       | branch n x =>
-        simp [HUV_amb, gb.map_one, baseUV]
+        simp only [ne_eq, gb.map_one, inc_base, ContinuousMap.const_apply, HUV_amb, baseUV]
   }⟩
   exact ⟨⟨{
     toFun := ContinuousMap.const _ ()
@@ -1451,7 +1455,7 @@ def goodBasepointRP2 : CountableWedge.GoodBasepoint RealProjectivePlane rp2Basep
       intro h0
       apply hp
       rw [hp_val]
-      simp [RealProjectivePlane.projMatrix, h0]
+      simp only [RealProjectivePlane.projMatrix, Fin.isValue, h0, mul_zero, zero_div]
     have hnorm : ‖p.rep‖ ≠ 0 := norm_ne_zero_iff.mpr p.rep_ne_zero
     have hvec : WithLp.toLp 2 ![1,
         (1 - (0 : ℝ)) * (RealProjectivePlane.proj p 0 1 / RealProjectivePlane.proj p 0 0),
@@ -1478,7 +1482,7 @@ def goodBasepointRP2 : CountableWedge.GoodBasepoint RealProjectivePlane rp2Basep
   map_one := fun ⟨p, hp⟩ ↦ by
     apply Subtype.ext
     change Projectivization.mk ℝ _ _ = rp2Basepoint
-    simp [rp2Basepoint]
+    simp only [Icc.coe_one, sub_self, Fin.isValue, zero_mul, rp2Basepoint]
   fixes_base := fun t ↦ by
     apply Subtype.ext
     apply RealProjectivePlane.injective_proj
@@ -1493,7 +1497,7 @@ def goodBasepointRP2 : CountableWedge.GoodBasepoint RealProjectivePlane rp2Basep
       simp [RealProjectivePlane.projMatrix]
     dsimp only
     rw [h01, h02]
-    simp [rp2Basepoint, RealProjectivePlane.proj_mk]
+    simp only [rp2Basepoint, Fin.isValue, RealProjectivePlane.proj_mk, zero_div, mul_zero]
 
 theorem nonempty : Nonempty CountableWedgeRP2 := inferInstance
 
@@ -1814,7 +1818,7 @@ theorem tenth {G : Type*} [Group G] (x t : G) (h : t ^ 5 = x ^ 2)
       _ = w := by rw [← hx.eq]; unfold w; group
   have he (n : ℕ) : t ^ n * w * t ^ n = w := by
     induction n with
-    | zero => simp
+    | zero => simp only [pow_zero, one_mul, mul_one]
     | succ n ih =>
       calc
         _ = (t * t ^ n) * w * (t ^ n * t) := by rw [← pow_succ', ← pow_succ]
@@ -1846,14 +1850,14 @@ private theorem word_null (j : Bool) : loop (word j) = 1 := by
   have hp : ((word j).map (continuous_incl attaching)).Homotopic (Path.refl _) := by
     apply Detection.null_of_square H
     · intro s
-      simp [H]
+      simp only [petalLoop_apply, ContinuousMap.coe_mk, cyl_one, H]
     · intro t
       change cyl attaching (petalLoop j 0, t) = cyl attaching (petalLoop j 1, t)
       rw [(petalLoop j).source, (petalLoop j).target]
     · intro s
       change incl attaching (word j s) = cyl attaching (petalLoop j s, 0)
       rw [cyl_zero]
-      simp [attaching]
+      simp only [attaching, petalLoop_apply, relatorMap_petal]
   exact congrArg CategoryTheory.End.of (Quotient.sound hp)
 
 /-- The two generator classes satisfy the attaching relations. -/
@@ -1911,7 +1915,8 @@ private theorem project_loop (i : ℕ × X) (p : Path i.2 i.2) :
     toFun := ({1} : Set I).piecewise (fun _ ↦ branch i i.2) (fun _ ↦ hub)
     continuous_toFun := isClosed_singleton.continuous_piecewise_of_specializes
       continuous_const continuous_const fun _ ↦ jump i
-    source' := by simp
+    source' := by simp only [mem_singleton_iff, zero_ne_one, not_false_eq_true,
+        piecewise_eq_of_notMem]
     target' := by simp [inc] }
   let q := (s.trans (p.map (inc i).continuous)).trans s.symm
   refine ⟨q, ?_⟩
@@ -1976,7 +1981,7 @@ theorem subsingleton_of_fg_hub (h : Group.FG (FundamentalGroup (PointStar X) hub
         have hj : j ≠ i := by
           rintro rfl
           exact hn (Finset.mem_image_of_mem _ ((mem_region F _ y).mp hv))
-        simp [project, hj]
+        simp only [project, hj, ↓reduceIte]
     change φ g = 1
     rw [← hp g]
     change FundamentalGroup.fromPath ⟦(p g).map f.continuous⟧ = _
@@ -2526,8 +2531,8 @@ private noncomputable def leftHomeomorph : (leftSet : Set WedgePoset) ≃ₜ Bas
   have h1 : ∀ w : leftSet, leftIncl (leftProj w) = w := by
     rintro ⟨w, hw⟩
     cases w with
-    | glue => simp [leftProj, leftIncl]
-    | left x hx => simp [leftProj, leftIncl, hx]
+    | glue => simp only [leftIncl, leftProj, ↓reduceDIte]
+    | left x hx => simp only [leftIncl, leftProj, hx, ↓reduceDIte]
     | right x hx => exact False.elim (hw x hx rfl)
   have h2 : ∀ x : BasePoset, leftProj (leftIncl x) = x := by
     intro x
@@ -2551,7 +2556,7 @@ private noncomputable def leftHomeomorph : (leftSet : Set WedgePoset) ≃ₜ Bas
         have hb : b ∈ leftSet := isUpperSet_leftSet hab a.property
         exact ⟨⟨b, hb⟩, hs hab ha, rfl⟩
       · ext x
-        simp
+        simp only [Subtype.val_injective, preimage_image_eq]
   exact homeomorphOfOrderEquiv
     { toFun := leftProj
       invFun := leftIncl
@@ -2585,8 +2590,8 @@ private noncomputable def rightHomeomorph : (rightSet : Set WedgePoset) ≃ₜ B
   have h1 : ∀ w : rightSet, rightIncl (rightProj w) = w := by
     rintro ⟨w, hw⟩
     cases w with
-    | glue => simp [rightProj, rightIncl]
-    | right x hx => simp [rightProj, rightIncl, hx]
+    | glue => simp only [rightIncl, rightProj, ↓reduceDIte]
+    | right x hx => simp only [rightIncl, rightProj, hx, ↓reduceDIte]
     | left x hx => exact False.elim (hw x hx rfl)
   have h2 : ∀ x : BasePoset, rightProj (rightIncl x) = x := by
     intro x
@@ -2610,7 +2615,7 @@ private noncomputable def rightHomeomorph : (rightSet : Set WedgePoset) ≃ₜ B
         have hb : b ∈ rightSet := isUpperSet_rightSet hab a.property
         exact ⟨⟨b, hb⟩, hs hab ha, rfl⟩
       · ext x
-        simp
+        simp only [Subtype.val_injective, preimage_image_eq]
   exact homeomorphOfOrderEquiv
     { toFun := rightProj
       invFun := rightIncl

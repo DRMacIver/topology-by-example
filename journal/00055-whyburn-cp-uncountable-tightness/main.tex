@@ -1,0 +1,435 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\bnum}{\mathfrak{b}}
+\newcommand{\bplus}{\mathfrak{b}^+}
+\newcommand{\err}{\operatorname{err}}
+
+\title[Whyburn $C_p(X)$ of Uncountable Tightness]{A Whyburn Function Space $C_p(X)$ of Uncountable Tightness}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ a Tychonoff space $X$ whose pointwise function space $\Cp{X}$ is a Whyburn (AP) space yet fails to have countable tightness. This answers in the negative Question~4.4 of Bella and Yaschenko (1999), reprinted as Open Problem~4.2.1 in Volume~2 of Tkachuk's $C_p$-theory problem book (2014). Starting from a bounding scale $\{h_\alpha : \alpha < \bnum\}$ of strictly increasing functions $\N \to \N$, we adjoin a limit point to each column of a countable grid $\N \times \N$ together with an ordinal spine of length $\bnum$, declaring each cell, each column with its limit, and each initial segment of the spine together with the cells on or below its graph to be clopen. The spine witnesses that $X$ is not Lindel\"of, so $\Cp{X}$ fails countable tightness. To show that $\Cp{X}$ is Whyburn, we approximate any $z \in \cl{A} \setminus A$ by a countable union of closed subsets $B_k \subseteq A$ controlling $z$ on growing finite parts of the grid and column limits while covering all $k$-tuples of spine levels. Unboundedness of the scale couples tails of the spine to tails of the column limits, allowing a diagonalisation and transfinite thinning onto separated transition intervals that keeps each $B_k$ closed and prevents any extraneous accumulation point outside $\bigcup_k B_k$.
+\end{abstract}
+\JournalMasthead{TBE-J-00055}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0639}. Article page: \url{https://topologybyexample.com/journal/00055/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a Tychonoff space $X$, let $\Cp{X}$ denote the space of all continuous functions $f : X \to \R$ equipped with the topology of pointwise convergence, i.e., the subspace topology inherited from $\R^X$. A topological space $Z$ is called a \emph{Whyburn space} (or an \emph{AP-space}, for \emph{approximation by points}) if for every subset $A \subseteq Z$ and every point $z \in \cl{A} \setminus A$, there exists a subset $B \subseteq A$ such that
+\[
+  \cl{B} \setminus B \;=\; \{z\}.
+\]
+A space $Z$ has \emph{countable tightness} if for every subset $A \subseteq Z$ and every $z \in \cl{A}$, there exists a countable subset $C \subseteq A$ with $z \in \cl{C}$.
+
+The AP property was introduced by Pultr and Tozzi~\cite{PultrTozzi1993} in connection with quotient maps and studied further by Simon~\cite{Simon1994}; the terminology \emph{Whyburn space} was introduced by Pelant, Tkachenko, Tkachuk, and Wilson~\cite{PelantTkachenkoTkachukWilson2003}. In their systematic investigation of AP and WAP spaces in $C_p$-theory, Bella and Yaschenko~\cite[Question~4.4, p.~535]{BellaYaschenko1999} asked whether $\Cp{X}$ being an AP-space forces $\Cp{X}$ to have countable tightness. The question was reprinted by Tkachuk~\cite[Vol.~2, Open Problem~4.2.1, p.~541]{Tkachuk2014} (\TbeOp{0639}). Related work on Whyburn function spaces includes Murtinov\'a's theorem~\cite{Murtinova2008} that $\Cp{\Cp{X}}$ is Whyburn only when $X$ is finite.
+
+In this paper we answer Bella and Yaschenko's question in the negative in $\ZFC$, with no hypothesis on the value of the bounding number $\bnum$.
+
+\begin{theorem}\label{thm:main}
+There exists in $\ZFC$ a Tychonoff space $X$ such that $\Cp{X}$ is a Whyburn space and $\Cp{X}$ does not have countable tightness.
+\end{theorem}
+
+The space $X$ is inspired by the Franklin--Rajagopalan construction~\cite{FranklinRajagopalan1971}, replacing a tower of subsets of $\N$ by the regions below the graphs of a bounding scale on $\N \times \N$ and adding a limit point to each column. The failure of countable tightness of $\Cp{X}$ follows directly from the fact that $X$ is not Lindel\"of, via the Arhangel'skii--Pytkeev theorem~\cite{Arhangelskii1976} (of which we include a short self-contained proof of the needed direction).
+
+\begin{remark}[Literature status]
+Literature searches through 2026 located no prior published resolution of Question~4.4 of Bella and Yaschenko~\cite{BellaYaschenko1999} (Open Problem~4.2.1 of Tkachuk~\cite[Vol.~2, p.~541]{Tkachuk2014}). We make no priority claim beyond the literature checked and present the following complete, self-contained $\ZFC$ construction and proof.
+\end{remark}
+
+\section{The bounding-scale space and its basic properties}
+
+Let $\N = \{0, 1, 2, \dots\}$. For $f, g : \N \to \N$, we write $f \le^* g$ if there exists $N \in \N$ such that $f(n) \le g(n)$ for all $n \ge N$, and $f <^* g$ if there exists $N \in \N$ such that $f(n) < g(n)$ for all $n \ge N$. A family $\mathcal{F} \subseteq \N^\N$ is \emph{unbounded} if there is no $g \in \N^\N$ such that $f \le^* g$ for all $f \in \mathcal{F}$. The \emph{bounding number} $\bnum$ is the least cardinality of an unbounded family in $\N^\N$.
+
+We identify $\bnum$ with the corresponding initial ordinal, i.e., the well-ordered set of all ordinals $\alpha < \bnum$, equipped with its order topology. Recall that $\bnum$ is an uncountable regular cardinal ($\aleph_1 \le \bnum \le \cont$): every subset of $\bnum$ of cardinality strictly less than $\bnum$ has an upper bound in $\bnum$, and in particular every countable sequence in $\bnum$ has a supremum in $\bnum$. Moreover, $\bnum$ has a least element $0$ and no greatest element, and every initial segment $[0, \alpha] = [0, \alpha + 1)$ is clopen in the order topology on $\bnum$.
+
+\begin{lemma}[Bounding scale]\label{lem:scale}
+There exists a family $\{h_\alpha : \alpha < \bnum\}$ of functions $\N \to \N$ such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item each $h_\alpha : \N \to \N$ is strictly increasing;
+  \item for all $\alpha < \beta < \bnum$, we have $h_\alpha <^* h_\beta$;
+  \item the family $\{h_\alpha : \alpha < \bnum\}$ is unbounded in $(\N^\N, \le^*)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix an unbounded family $\{g_\alpha : \alpha < \bnum\} \subseteq \N^\N$. We define $h_\alpha : \N \to \N$ by transfinite recursion on $\alpha < \bnum$. Given $\{h_\gamma : \gamma < \alpha\}$, since $\card{\alpha} < \bnum$, this family is not unbounded, so there exists $u_\alpha : \N \to \N$ such that $h_\gamma \le^* u_\alpha$ for every $\gamma < \alpha$. Define $h_\alpha$ recursively on $\N$ by
+\[
+  h_\alpha(0) = \max\bigl(g_\alpha(0), u_\alpha(0)\bigr) + 1,
+  \qquad
+  h_\alpha(n + 1) = \max\bigl(h_\alpha(n), g_\alpha(n + 1), u_\alpha(n + 1)\bigr) + 1.
+\]
+Then $h_\alpha$ is strictly increasing, $g_\alpha(n) \le h_\alpha(n)$ for all $n \in \N$, and $u_\alpha(n) < h_\alpha(n)$ for all $n \in \N$. Since $h_\gamma \le^* u_\alpha$ for every $\gamma < \alpha$, it follows that $h_\gamma <^* h_\alpha$. Finally, if some $v \in \N^\N$ satisfied $h_\alpha \le^* v$ for all $\alpha < \bnum$, then $g_\alpha \le^* v$ for all $\alpha < \bnum$, contradicting the unboundedness of $\{g_\alpha : \alpha < \bnum\}$.
+\end{proof}
+
+Fix once and for all a bounding scale $\{h_\alpha : \alpha < \bnum\}$ as in \cref{lem:scale}.
+
+\begin{construction}\label{con:space}
+Let $X$ be the disjoint union of three sets:
+\begin{itemize}
+  \item \emph{cells} $c(n, m)$ for $(n, m) \in \N \times \N$;
+  \item \emph{column tips} $t(n)$ for $n \in \N$;
+  \item \emph{levels} $\ell(\alpha)$ for $\alpha < \bnum$.
+\end{itemize}
+For each $x \in X$, define a characteristic test function $\tau_x : X \to \{0, 1\} \subseteq \R$ as follows:
+\begin{align*}
+  \tau_{c(j, k)}(y) &= 1 \iff y = c(j, k), \\
+  \tau_{t(j)}(y) &= 1 \iff y = t(j) \text{ or } y = c(j, m) \text{ for some } m \in \N, \\
+  \tau_{\ell(\alpha)}(y) &= 1 \iff \bigl(y = \ell(\beta) \text{ with } \beta \le \alpha\bigr) \text{ or } \bigl(y = c(n, m) \text{ with } m \le h_\alpha(n)\bigr).
+\end{align*}
+Let $\Phi : X \to \R^X$ be the map $\Phi(y) = (\tau_x(y))_{x \in X}$, and endow $X$ with the coarsest topology making every $\tau_x : X \to \R$ continuous (equivalently, the initial topology with respect to $\Phi : X \to \R^X$).
+\end{construction}
+
+\begin{lemma}\label{lem:basic}
+The space $X$ has the following basic properties:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\Phi : X \to \R^X$ is a topological embedding, so $X$ is a Tychonoff space.
+  \item The map $\ell : \bnum \to X$, $\alpha \mapsto \ell(\alpha)$, is continuous.
+  \item $X$ is not Lindel\"of.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By definition of the topology on $X$, it suffices to check that $\Phi$ is injective. Suppose $\Phi(y) = \Phi(y')$.
+\begin{itemize}
+  \item If $y = c(n, m)$, then $\tau_{c(n, m)}(y') = \tau_{c(n, m)}(y) = 1$, forcing $y' = c(n, m)$.
+  \item If $y = t(n)$, then $y'$ cannot be a cell (by the first case), and $\tau_{t(n)}(y') = \tau_{t(n)}(y) = 1$ forces $y' = t(n)$.
+  \item If $y = \ell(\alpha)$, then $y'$ must also be a level, say $y' = \ell(\beta)$. Evaluating $\tau_{\ell(\beta)}$ and $\tau_{\ell(\alpha)}$ at $y$ and $y'$ yields $\alpha \le \beta$ and $\beta \le \alpha$, whence $\alpha = \beta$.
+\end{itemize}
+Since $\R^X$ is Tychonoff and $\Phi$ embeds $X$ into $\R^X$, $X$ is Tychonoff.
+
+(2) To verify continuity of $\ell : \bnum \to X$, it suffices to check that $\tau_x \circ \ell : \bnum \to \R$ is continuous for every $x \in X$. For $x = c(j, k)$ or $x = t(j)$, $\tau_x \circ \ell$ is identically $0$. For $x = \ell(\alpha)$, $\tau_{\ell(\alpha)} \circ \ell$ is the indicator function of $[0, \alpha]$, which is clopen in the order topology on $\bnum$ and hence continuous.
+
+(3) For each $x \in X$, let $U_x = \{y \in X : \tau_x(y) > 0\}$. Each $U_x$ is open in $X$ and contains $x$, so $\{U_x : x \in X\}$ is an open cover of $X$. Suppose for contradiction that $S \subseteq X$ is countable and $X = \bigcup_{x \in S} U_x$. The set $A = \{\alpha < \bnum : \ell(\alpha) \in S\}$ is countable; since $\bnum$ is regular and uncountable, there exists $\beta < \bnum$ with $\alpha < \beta$ for all $\alpha \in A$. Pick $x \in S$ with $\ell(\beta) \in U_x$. By definition of $\tau_x$, $x$ cannot be a cell or a column tip, so $x = \ell(\alpha)$ for some $\alpha \in A$; but then $\tau_{\ell(\alpha)}(\ell(\beta)) = 0$ because $\alpha < \beta$, contradicting $\ell(\beta) \in U_x$.
+\end{proof}
+
+\begin{proposition}\label{prop:not-ct}
+The function space $\Cp{X}$ does not have countable tightness.
+\end{proposition}
+
+\begin{proof}
+We verify the relevant direction of the Arhangel'skii--Pytkeev theorem~\cite{Arhangelskii1976}: if $\Cp{X}$ has countable tightness for a Tychonoff space $X$, then $X$ is Lindel\"of. Indeed, suppose $\Cp{X}$ has countable tightness and let $\{U_i : i \in I\}$ be an open cover of $X$. For each $x \in X$, pick $i(x) \in I$ with $x \in U_{i(x)}$, and by complete regularity choose a continuous function $g_x : X \to [0, 1]$ with $g_x(x) = 0$ and $g_x(y) = 1$ for all $y \in X \setminus U_{i(x)}$. For every finite subset $s \subseteq X$, define $F_s \in \Cp{X}$ by $F_s(y) = \prod_{x \in s} g_x(y)$. The zero function $0 \in \Cp{X}$ lies in the closure of $\mathcal{F} = \{F_s : s \subseteq X \text{ finite}\}$, since for any finite $D \subseteq X$ we have $F_D(x) = 0$ for all $x \in D$. By countable tightness of $\Cp{X}$, there is a countable subfamily $\{F_{s_k} : k \in \N\} \subseteq \mathcal{F}$ with $0 \in \cl{\{F_{s_k} : k \in \N\}}$. Set $J = \bigcup_{k \in \N} \{i(x) : x \in s_k\}$, which is countable. If some $y \in X$ failed to lie in $\bigcup_{j \in J} U_j$, then $y \notin U_{i(x)}$ for every $k \in \N$ and $x \in s_k$, so $F_{s_k}(y) = 1$ for all $k \in \N$; passing to the closure would give $0 = 1$, a contradiction. Thus $X$ is Lindel\"of.
+
+Since $X$ is Tychonoff and not Lindel\"of by \cref{lem:basic}, $\Cp{X}$ cannot have countable tightness.
+\end{proof}
+
+Next we record the convergence properties of the grid cells and the key closure lemma linking tails of levels to column tips.
+
+\begin{lemma}\label{lem:conv}
+In the space $X$:
+\begin{enumerate}[label=(\arabic*)]
+  \item For every $n \in \N$, $c(n, m) \to t(n)$ as $m \to \infty$.
+  \item Let $\alpha < \bnum$ and let $(n_k)_{k \in \N}$, $(m_k)_{k \in \N}$ be sequences in $\N$ with $n_k \to \infty$. If for every $\beta < \bnum$ we have
+  \[
+    m_k \le h_\beta(n_k) \;\Longleftrightarrow\; \alpha \le \beta \qquad\text{for all sufficiently large } k,
+  \]
+  then $c(n_k, m_k) \to \ell(\alpha)$ as $k \to \infty$.
+  \item For every $\alpha < \bnum$, $c(n, h_\alpha(n)) \to \ell(\alpha)$ as $n \to \infty$.
+  \item The grid $\{c(n, m) : n, m \in \N\}$ is dense in $X$. Consequently, any two distinct continuous functions $f, g \in \Cp{X}$ differ at some cell $c(n, m)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $X$ has the initial topology with respect to $\Phi$, a sequence $(y_k)$ converges to $y$ in $X$ if and only if $\tau_x(y_k) \to \tau_x(y)$ for every $x \in X$.
+
+(1) Fix $n \in \N$ and $x \in X$. If $x = c(j, k)$, then $\tau_x(c(n, m)) = 0 = \tau_x(t(n))$ for all $m > k$. If $x = t(j)$, then $\tau_x(c(n, m)) = \tau_x(t(n))$ for all $m \in \N$. If $x = \ell(\alpha)$, then $\tau_x(c(n, m)) = 0 = \tau_x(t(n))$ for all $m > h_\alpha(n)$. Thus $c(n, m) \to t(n)$.
+
+(2) Fix $x \in X$. If $x = c(j, l)$ or $x = t(j)$, then since $n_k \to \infty$, we have $n_k > j$ and hence $\tau_x(c(n_k, m_k)) = 0 = \tau_x(\ell(\alpha))$ for all sufficiently large $k$. If $x = \ell(\beta)$, the hypothesis gives $\tau_{\ell(\beta)}(c(n_k, m_k)) = \tau_{\ell(\beta)}(\ell(\alpha))$ for all sufficiently large $k$. Hence $c(n_k, m_k) \to \ell(\alpha)$.
+
+(3) Apply (2) with $n_k = k$ and $m_k = h_\alpha(k)$: for $\alpha < \beta$ we have $h_\alpha <^* h_\beta$; for $\alpha = \beta$ we have $h_\alpha(k) \le h_\alpha(k)$ for all $k$; and for $\beta < \alpha$ we have $h_\beta <^* h_\alpha$, so $h_\alpha(k) > h_\beta(k)$ for all sufficiently large $k$.
+
+(4) Every column tip and every level is a limit of cells by (1) and (3), so the grid is dense in $X$. If $f, g \in \Cp{X}$ agree on all cells, then $\{x \in X : f(x) = g(x)\}$ is a closed dense subset of $X$, hence equals $X$.
+\end{proof}
+
+\begin{lemma}[Tips in closure]\label{lem:tips-closure}
+Let $U \subseteq X$ be an open set and let $\alpha_0 < \bnum$ be such that $\ell(\alpha) \in U$ for all $\alpha \ge \alpha_0$. Then $t(n) \in \cl{U}$ for all sufficiently large $n \in \N$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $t(n) \notin \cl{U}$ for infinitely many $n \in \N$. Choose a sequence $(n_k)_{k \in \N}$ in $\N$ such that $n_k \ge k$ and $t(n_k) \notin \cl{U}$ for every $k \in \N$; in particular, $n_k \to \infty$. For each $k \in \N$, since $X \setminus \cl{U}$ is an open neighbourhood of $t(n_k)$ and $c(n_k, m) \to t(n_k)$ as $m \to \infty$ (\cref{lem:conv}(1)), there exists $m_k \in \N$ such that
+\[
+  h_{\alpha_0}(n_k) < m_k \qquad\text{and}\qquad c(n_k, m_k) \notin U.
+\]
+Consider the set
+\[
+  S \;=\; \bigl\{\beta < \bnum : m_k \le h_\beta(n_k) \text{ for infinitely many } k \in \N\bigr\}.
+\]
+We claim that $S$ is nonempty. If $S = \emptyset$, then for every $\beta < \bnum$ we have $h_\beta(n_k) < m_k$ for all sufficiently large $k$. Because $h_\beta$ is strictly increasing and $k \le n_k$, this implies $h_\beta(k) \le h_\beta(n_k) < m_k$ for all sufficiently large $k$, so $k \mapsto m_k$ eventually dominates every $h_\beta$, contradicting the unboundedness of $\{h_\beta : \beta < \bnum\}$.
+
+Let $\beta = \min S$, and choose a strictly increasing sequence $(p_j)_{j \in \N}$ in $\N$ such that $m_{p_j} \le h_\beta(n_{p_j})$ for all $j \in \N$. Note that $n_{p_j} \to \infty$ as $j \to \infty$. First, we must have $\alpha_0 \le \beta$: if $\beta < \alpha_0$, then $h_\beta <^* h_{\alpha_0}$, so for sufficiently large $j$ we obtain $m_{p_j} \le h_\beta(n_{p_j}) < h_{\alpha_0}(n_{p_j})$, contradicting $h_{\alpha_0}(n_{p_j}) < m_{p_j}$. Second, we claim that $c(n_{p_j}, m_{p_j}) \to \ell(\beta)$ as $j \to \infty$, by \cref{lem:conv}(2):
+\begin{itemize}
+  \item if $\beta < \gamma$, then $h_\beta <^* h_\gamma$, so for all sufficiently large $j$ we have $m_{p_j} \le h_\beta(n_{p_j}) < h_\gamma(n_{p_j})$;
+  \item if $\gamma = \beta$, then $m_{p_j} \le h_\beta(n_{p_j})$ holds for all $j$;
+  \item if $\gamma < \beta$, then $\gamma \notin S$ by minimality of $\beta$, so $m_k > h_\gamma(n_k)$ for all sufficiently large $k$, and hence $m_{p_j} > h_\gamma(n_{p_j})$ for all sufficiently large $j$.
+\end{itemize}
+Since $\beta \ge \alpha_0$, we have $\ell(\beta) \in U$. As $U$ is open and $c(n_{p_j}, m_{p_j}) \to \ell(\beta)$, it follows that $c(n_{p_j}, m_{p_j}) \in U$ for some $j$, contradicting $c(n_k, m_k) \notin U$ for all $k$.
+\end{proof}
+
+\begin{lemma}[Tail dichotomy]\label{lem:tail-dichotomy}
+Let $\varphi : \bnum \to \R$ be continuous and let $r < s$ in $\R$. Then either $\varphi(\alpha) < s$ for all sufficiently large $\alpha < \bnum$, or $\varphi(\alpha) > r$ for all sufficiently large $\alpha < \bnum$.
+\end{lemma}
+
+\begin{proof}
+Suppose both alternatives fail. Then both $\{\alpha < \bnum : \varphi(\alpha) \le r\}$ and $\{\alpha < \bnum : \varphi(\alpha) \ge s\}$ are cofinal in $\bnum$. We construct recursively a sequence $\alpha_0 \le \beta_0 \le \alpha_1 \le \beta_1 \le \cdots$ in $\bnum$ such that $\varphi(\alpha_n) \le r$ and $\varphi(\beta_n) \ge s$ for every $n \in \N$. Since $\bnum$ has uncountable cofinality, $\gamma = \sup_{n \in \N} \alpha_n = \sup_{n \in \N} \beta_n$ belongs to $\bnum$. Both $(\alpha_n)$ and $(\beta_n)$ converge to $\gamma$ in the order topology on $\bnum$. By continuity of $\varphi$, we obtain $\varphi(\gamma) \le r$ and $\varphi(\gamma) \ge s$, contradicting $r < s$.
+\end{proof}
+
+\section{Closed selections on separated transition intervals}
+
+Fix $z \in \Cp{X}$. For $f \in \Cp{X}$ and $x \in X$, define the pointwise error
+\[
+  \err_z(f, x) \;=\; \lvert f(x) - z(x) \rvert.
+\]
+For fixed $f \in \Cp{X}$, the map $x \mapsto \err_z(f, x)$ is continuous on $X$; for fixed $x \in X$, the evaluation error $f \mapsto \err_z(f, x)$ is continuous on $\Cp{X}$.
+
+\begin{lemma}[Separated indices]\label{lem:separated-indices}
+For any $\alpha_0 < \bnum$ and any function $\beta : \bnum \to \bnum$, there exists a function $\sigma : \bnum \to \bnum$ such that for all $\xi, \eta < \bnum$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\alpha_0 < \sigma(\xi)$;
+  \item $\xi \le \sigma(\xi)$;
+  \item if $\xi < \eta$, then $\beta(\sigma(\xi)) < \sigma(\eta)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We define $\sigma(\xi)$ by transfinite recursion on $\xi < \bnum$. Having defined $\sigma(\zeta)$ for all $\zeta < \xi$, the set $\{\beta(\sigma(\zeta)) : \zeta < \xi\}$ has cardinality at most $\card{\xi} < \bnum$, so by regularity of $\bnum$ there exists $\gamma < \bnum$ with $\beta(\sigma(\zeta)) < \gamma$ for all $\zeta < \xi$. Setting $\sigma(\xi) = \max(\alpha_0 + 1, \xi, \gamma)$ satisfies (1)--(3).
+\end{proof}
+
+\begin{lemma}\label{lem:exists-large}
+Let $r < t$ in $\R$, $\alpha_0 < \bnum$, and $g \in \Cp{X}$. If $\err_z(g, t(n)) \ge t$ for all sufficiently large $n \in \N$, then there exists $\gamma < \bnum$ with $\alpha_0 < \gamma$ and $\err_z(g, \ell(\gamma)) > r$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $\err_z(g, \ell(\gamma)) \le r$ for all $\gamma > \alpha_0$. Choose $d \in (r, t)$ and put $U = \{x \in X : \err_z(g, x) < d\}$. Then $U$ is open in $X$ and contains $\ell(\gamma)$ for all $\gamma \ge \alpha_0 + 1$. By \cref{lem:tips-closure}, $t(n) \in \cl{U}$ for all sufficiently large $n \in \N$. Pick $n \in \N$ large enough that both $t(n) \in \cl{U}$ and $\err_z(g, t(n)) \ge t$. Since $\{x \in X : \err_z(g, x) \le d\}$ is closed and contains $U$, it contains $\cl{U}$, giving $t \le \err_z(g, t(n)) \le d < t$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Closed selection]\label{prop:closed-selection}
+Let $P \subseteq \Cp{X}$, $r < t$ in $\R$, $\alpha_0 < \bnum$, and $m \in \N$. Suppose that for every $\xi < \bnum$ there exists $f_\xi \in P$ such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\err_z(f_\xi, \ell(\gamma)) < r$ for all $\gamma \in (\alpha_0, \xi]$;
+  \item $\err_z(f_\xi, \ell(\gamma)) \ge t$ for all sufficiently large $\gamma < \bnum$;
+  \item $\err_z(f_\xi, t(n)) \ge t$ for all $n \ge m$.
+\end{enumerate}
+Then there exists a closed subset $B \subseteq \Cp{X}$ with $B \subseteq P$ such that for every $\xi < \bnum$ there is $f \in B$ satisfying $\err_z(f, \ell(\gamma)) < r$ for all $\gamma \in (\alpha_0, \xi]$.
+\end{proposition}
+
+\begin{proof}
+For each $\xi < \bnum$, choose $\beta(\xi) < \bnum$ such that $\err_z(f_\xi, \ell(\gamma)) \ge t$ for all $\gamma \ge \beta(\xi)$. By \cref{lem:separated-indices}, there exists $\sigma : \bnum \to \bnum$ such that $\alpha_0 < \sigma(\xi)$, $\xi \le \sigma(\xi)$, and $\beta(\sigma(\xi)) < \sigma(\eta)$ whenever $\xi < \eta$. Put
+\[
+  g_\xi = f_{\sigma(\xi)}, \qquad s_\xi = \sigma(\xi), \qquad b_\xi = \beta(\sigma(\xi)), \qquad B = \{g_\xi : \xi < \bnum\}.
+\]
+Clearly $B \subseteq P$. Moreover, for every $\xi < \bnum$, since $\xi \le s_\xi$, we have $\err_z(g_\xi, \ell(\gamma)) < r$ for all $\gamma \in (\alpha_0, \xi]$. Note also that for all $\xi, \eta < \bnum$:
+\begin{itemize}
+  \item $\alpha_0 < s_\xi$, and if $\xi < \eta$ then $b_\xi < s_\eta$;
+  \item $\err_z(g_\xi, \ell(\gamma)) < r$ for all $\gamma \in (\alpha_0, s_\xi]$;
+  \item $\err_z(g_\xi, \ell(\gamma)) \ge t$ for all $\gamma > b_\xi$;
+  \item $\err_z(g_\xi, t(n)) \ge t$ for all $n \ge m$.
+\end{itemize}
+
+It remains to prove that $B$ is closed in $\Cp{X}$. Let $g \in \cl{B}$. For every $n \ge m$, since $\err_z(h, t(n)) \ge t$ for all $h \in B$ and $h \mapsto \err_z(h, t(n))$ is continuous, we have $\err_z(g, t(n)) \ge t$. By \cref{lem:exists-large}, the set
+\[
+  S \;=\; \{\gamma < \bnum : \alpha_0 < \gamma \text{ and } \err_z(g, \ell(\gamma)) > r\}
+\]
+is nonempty. Let $\gamma^* = \min S$.
+
+Because $\gamma \mapsto \err_z(g, \ell(\gamma))$ is continuous on $\bnum$ (\cref{lem:basic}(2)) and $\alpha_0 < \gamma^*$, there exists $\lambda < \gamma^*$ such that $\err_z(g, \ell(u)) > r$ for every $u \in (\lambda, \gamma^*]$. By minimality of $\gamma^*$, every $u \in (\alpha_0, \gamma^*)$ satisfies $\err_z(g, \ell(u)) \le r$, and consequently $u \le \lambda$.
+
+We next show that $\alpha_0 + 1 < \gamma^*$. For every $\xi < \bnum$, we have $\alpha_0 < s_\xi$, hence $\alpha_0 + 1 \le s_\xi$, and therefore $\err_z(g_\xi, \ell(\alpha_0 + 1)) < r$. Passing to the closure yields $\err_z(g, \ell(\alpha_0 + 1)) \le r$. Since $\err_z(g, \ell(\gamma^*)) > r$, we cannot have $\gamma^* = \alpha_0 + 1$, so $\alpha_0 + 1 < \gamma^*$. Applying the bound of the previous paragraph to $u = \alpha_0 + 1$ gives $\alpha_0 < \alpha_0 + 1 \le \lambda < \gamma^*$, and hence $\err_z(g, \ell(\lambda)) \le r < t$.
+
+Define the open neighbourhood of $g$ in $\Cp{X}$:
+\[
+  U \;=\; \bigl\{h \in \Cp{X} : \err_z(h, \ell(\gamma^*)) > r \text{ and } \err_z(h, \ell(\lambda)) < t\bigr\}.
+\]
+Suppose $g_\xi \in U$. If $\gamma^* \le s_\xi$, then $\gamma^* \in (\alpha_0, s_\xi]$ would imply $\err_z(g_\xi, \ell(\gamma^*)) < r$, contradicting $g_\xi \in U$; hence $s_\xi < \gamma^*$, and since $\alpha_0 < s_\xi$, we obtain $s_\xi \le \lambda$. Likewise, if $b_\xi < \lambda$, then $\err_z(g_\xi, \ell(\lambda)) \ge t$, contradicting $g_\xi \in U$; hence $\lambda \le b_\xi$. Thus
+\[
+  g_\xi \in U \;\Longrightarrow\; s_\xi \le \lambda \le b_\xi.
+\]
+
+Because $g \in \cl{B}$ and $U$ is open containing $g$, there exists $\xi_0 < \bnum$ with $g_{\xi_0} \in U$. For any $\xi < \bnum$ with $g_\xi \in U$: if $\xi_0 < \xi$, then $b_{\xi_0} < s_\xi \le \lambda \le b_{\xi_0}$, which is impossible; if $\xi < \xi_0$, then $b_\xi < s_{\xi_0} \le \lambda \le b_\xi$, also impossible. Therefore $B \cap U = \{g_{\xi_0}\}$. Since $U$ is open and $g \in \cl{B} \cap U$, we have $g \in \cl{B \cap U} = \cl{\{g_{\xi_0}\}} = \{g_{\xi_0}\}$ (as $\Cp{X}$ is Hausdorff), so $g = g_{\xi_0} \in B$.
+\end{proof}
+
+\section{Covering finite tuples of levels}
+
+We now combine \cref{prop:closed-selection} with a diagonalisation on $\bnum$ and compactness of the one-point order compactification of $\bnum$ to cover all $k$-tuples of levels by a single closed selection.
+
+\begin{lemma}[Uniform intervals]\label{lem:uniform-intervals}
+Let $D$ be a set with $\card{D} < \bnum$, and let $R \subseteq D \times \bnum \times \bnum$ be a relation such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{(Monotonicity)} if $R(d, \alpha, \beta)$ holds and $\alpha \le \alpha'$, $\beta' \le \beta$, then $R(d, \alpha', \beta')$ holds;
+  \item \emph{(Local existence)} for every $\beta \in \bnum$ with $0 < \beta$, there exist $d \in D$ and $\alpha < \beta$ such that $R(d, \alpha, \beta)$ holds.
+\end{enumerate}
+Then there exist $d \in D$ and $\alpha < \bnum$ such that $R(d, \alpha, \beta)$ holds for all $\beta < \bnum$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that for every $(d, \alpha) \in D \times \bnum$ there exists $\psi(d, \alpha) < \bnum$ such that $R(d, \alpha, \psi(d, \alpha))$ fails. For each $\alpha < \bnum$, since $\card{D} < \bnum$ and $\bnum$ is regular, choose $u(\alpha) < \bnum$ such that $\psi(d, \alpha) < u(\alpha)$ for all $d \in D$. Define a strictly increasing sequence $(v_n)_{n \in \N}$ in $\bnum$ by
+\[
+  v_0 = 0, \qquad v_{n+1} = \max\bigl(v_n + 1, u(v_n)\bigr).
+\]
+Let $\beta = \sup_{n \in \N} v_n < \bnum$. Since $0 = v_0 < v_1 \le \beta$, hypothesis (2) yields $d \in D$ and $\alpha < \beta$ with $R(d, \alpha, \beta)$. Because $\alpha < \sup_{n \in \N} v_n$, there is $n \in \N$ with $\alpha < v_n$. Then $\alpha \le v_n$ and $\psi(d, v_n) < u(v_n) \le v_{n+1} \le \beta$, so monotonicity gives $R(d, v_n, \psi(d, v_n))$, contradicting the choice of $\psi$.
+\end{proof}
+
+To keep the parameter set $D$ of cardinality strictly less than $\bnum$ when approximating around a finite set $F \subseteq \bnum$, we use basic open patches cut out by finitely many lower endpoints below an upper bound of $F$. Given a finite set $F \subseteq \bnum$, an ordinal $q < \bnum$ with $\alpha \le q$ for all $\alpha \in F$, and a finite subset $p \subseteq [0, q)$, define
+\[
+  V(F, p) \;=\; \bigcup_{\alpha \in F} \Bigl([0, \alpha] \cap \bigcap_{\substack{\gamma \in p \\ \gamma < \alpha}} (\gamma, \bnum)\Bigr).
+\]
+Each $V(F, p)$ is an open neighbourhood of $F$ in $\bnum$. Conversely, if $U \subseteq \bnum$ is open and $F \subseteq U$, then there exists a finite $p \subseteq [0, q)$ with $V(F, p) \subseteq U$: for each $\alpha \in F$ with $\alpha > 0$, pick $\gamma_\alpha < \alpha$ such that $(\gamma_\alpha, \alpha] \subseteq U$ (note $\gamma_\alpha < \alpha \le q$), and take $p = \{\gamma_\alpha : \alpha \in F,\, \alpha > 0\}$ (for $\alpha = 0$, $[0, 0] = \{0\} \subseteq U$ already holds). Furthermore, letting $[[0, q)]^{<\omega}$ denote the collection of all finite subsets of $[0, q)$, the set
+\[
+  D_q \;=\; [[0, q)]^{<\omega} \times \N
+\]
+satisfies $\card{D_q} < \bnum$: indeed, $\card{[0, q)} < \bnum$ and $\bnum$ is an uncountable cardinal, so $\card{[[0, q)]^{<\omega}} \le \max(\aleph_0, \card{[0, q)}) < \bnum$, and multiplying by $\aleph_0$ preserves strict inequality below $\bnum$.
+
+\begin{lemma}\label{lem:cover-near}
+Fix $z \in \Cp{X}$, $P \subseteq \Cp{X}$, and real numbers $r < t < s$. Suppose that for every finite subset $G \subseteq \bnum$, there exists $f \in P$ with $\err_z(f, \ell(\gamma)) < r$ for all $\gamma \in G$. Then for every finite subset $F \subseteq \bnum$, there exist an open set $V \subseteq \bnum$ containing $F$, an ordinal $\alpha_0 < \bnum$, and a closed subset $B \subseteq \Cp{X}$ with $B \subseteq P$, such that for every $\beta < \bnum$ there exists $f \in B$ satisfying
+\[
+  \err_z(f, \ell(\gamma)) < s \qquad\text{for all } \gamma \le \beta \text{ with } \gamma \in V \text{ or } \gamma > \alpha_0.
+\]
+\end{lemma}
+
+\begin{proof}
+Consider first the case in which there exists $f \in P$ such that $\err_z(f, \ell(\alpha)) < r$ for all $\alpha \in F$ and $\err_z(f, \ell(\gamma)) < s$ for all sufficiently large $\gamma < \bnum$, say for all $\gamma \ge \alpha_0$. Put $V = \{\gamma < \bnum : \err_z(f, \ell(\gamma)) < r\}$ and $B = \{f\}$. Then $V$ is open in $\bnum$ containing $F$, $B \subseteq P$ is closed in the Hausdorff space $\Cp{X}$, and $f$ satisfies the conclusion for every $\beta < \bnum$ (since $r < s$).
+
+Now assume that no such $f \in P$ exists. Pick $q < \bnum$ with $\alpha \le q$ for all $\alpha \in F$ (taking $q = 0$ if $F = \emptyset$). For each finite $p \subseteq [0, q)$, set
+\[
+  Q_p \;=\; \bigl\{f \in P : \err_z(f, \ell(\gamma)) < r \text{ for all } \gamma \in V(F, p)\bigr\}.
+\]
+Define a relation $H$ on $D_q \times \bnum \times \bnum$ by declaring that $H((p, m), \alpha, \beta)$ holds if and only if there exists $f \in Q_p$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $\err_z(f, \ell(\gamma)) < r$ for all $\gamma \in (\alpha, \beta]$;
+  \item $\err_z(f, \ell(\gamma)) \ge t$ for all sufficiently large $\gamma < \bnum$;
+  \item $\err_z(f, t(n)) \ge t$ for all $n \ge m$.
+\end{enumerate}
+Condition (1) of \cref{lem:uniform-intervals} holds trivially: if $\alpha \le \alpha'$ and $\beta' \le \beta$, then $(\alpha', \beta'] \subseteq (\alpha, \beta]$.
+
+To verify condition (2) of \cref{lem:uniform-intervals}, let $\beta \in \bnum$ with $0 < \beta$. Applying our hypothesis to $G = F \cup \{\beta\}$ yields $f \in P$ with $\err_z(f, \ell(\gamma)) < r$ for all $\gamma \in F \cup \{\beta\}$. Since $U_f = \{\gamma < \bnum : \err_z(f, \ell(\gamma)) < r\}$ is open in $\bnum$ and contains $F \cup \{\beta\}$, there exist a finite $p \subseteq [0, q)$ with $V(F, p) \subseteq U_f$ (so $f \in Q_p$) and an ordinal $\alpha < \beta$ with $(\alpha, \beta] \subseteq U_f$. Applying \cref{lem:tail-dichotomy} to the continuous function $\gamma \mapsto \err_z(f, \ell(\gamma))$ and the pair $t < s$, the first alternative ($\err_z(f, \ell(\gamma)) < s$ eventually) is ruled out by our case assumption; hence $\err_z(f, \ell(\gamma)) > t$ for all sufficiently large $\gamma < \bnum$. Applying \cref{lem:tips-closure} to the open set $\{x \in X : \err_z(f, x) > t\}$ shows that $t(n)$ lies in its closure for all sufficiently large $n \in \N$, say for all $n \ge m$. Consequently $\err_z(f, t(n)) \ge t$ for all $n \ge m$, verifying $H((p, m), \alpha, \beta)$.
+
+Since $\card{D_q} < \bnum$, \cref{lem:uniform-intervals} supplies $(p, m) \in D_q$ and $\alpha_0 < \bnum$ such that $H((p, m), \alpha_0, \beta)$ holds for every $\beta < \bnum$. Applying \cref{prop:closed-selection} to $Q_p$, $r < t$, $\alpha_0$, and $m$ yields a closed set $B \subseteq Q_p \subseteq P$ such that for every $\beta < \bnum$ there exists $f \in B$ with $\err_z(f, \ell(\gamma)) < r$ for all $\gamma \in (\alpha_0, \beta]$. Putting $V = V(F, p)$, every $f \in B \subseteq Q_p$ also satisfies $\err_z(f, \ell(\gamma)) < r$ for all $\gamma \in V$. Since $r < s$, the triple $(V, \alpha_0, B)$ has the required properties.
+\end{proof}
+
+\begin{proposition}[Covering tuples of levels]\label{prop:cover-tuples}
+Fix $z \in \Cp{X}$, $P \subseteq \Cp{X}$, and real numbers $r < t < s$. Suppose that for every finite subset $G \subseteq \bnum$, there exists $f \in P$ with $\err_z(f, \ell(\gamma)) < r$ for all $\gamma \in G$. Then for every $k \in \N$, there exists a closed subset $B \subseteq \Cp{X}$ with $B \subseteq P$ such that for every $k$-tuple $(\alpha_1, \dots, \alpha_k) \in \bnum^k$, there is $f \in B$ satisfying
+\[
+  \err_z(f, \ell(\alpha_i)) < s \qquad\text{for all } i \in \{1, \dots, k\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\bplus = \bnum \cup \{\infty\}$ be the ordinal $\bnum + 1$ with its order topology. Because $\bplus$ is a complete linear order, $\bplus$ is compact, and therefore $(\bplus)^k$ is compact.
+
+For each $x = (x_1, \dots, x_k) \in (\bplus)^k$, let $F_x = \{x_i : 1 \le i \le k,\, x_i < \infty\} \subseteq \bnum$. Applying \cref{lem:cover-near} to $F_x$ yields an open set $V_x \subseteq \bnum$ containing $F_x$, an ordinal $\alpha_x < \bnum$, and a closed subset $B_x \subseteq P$. Set
+\[
+  W_x \;=\; V_x \cup (\alpha_x, \infty] \;\subseteq\; \bplus,
+  \qquad
+  U_x \;=\; (W_x)^k \;\subseteq\; (\bplus)^k.
+\]
+Since $\bnum$ is open in $\bplus$ and $(\alpha_x, \infty]$ is open in $\bplus$, $W_x$ is open in $\bplus$, so $U_x$ is open in $(\bplus)^k$. Moreover, $x \in U_x$: for each $i$, if $x_i < \infty$ then $x_i \in F_x \subseteq V_x \subseteq W_x$, while if $x_i = \infty$ then $\infty \in (\alpha_x, \infty] \subseteq W_x$.
+
+By compactness of $(\bplus)^k$, there exists a finite subset $L \subseteq (\bplus)^k$ such that $(\bplus)^k = \bigcup_{x \in L} U_x$. Define
+\[
+  B \;=\; \bigcup_{x \in L} B_x.
+\]
+As a finite union of closed subsets of $P$, $B$ is closed in $\Cp{X}$ and satisfies $B \subseteq P$.
+
+Now let $y = (\alpha_1, \dots, \alpha_k) \in \bnum^k \subseteq (\bplus)^k$. Pick $x \in L$ with $y \in U_x$; then for every $i \in \{1, \dots, k\}$ we have $\alpha_i \in W_x \cap \bnum = V_x \cup (\alpha_x, \bnum)$. Choose an upper bound $\beta < \bnum$ for $\{\alpha_1, \dots, \alpha_k\}$ (taking $\beta = 0$ if $k = 0$). By the conclusion of \cref{lem:cover-near} for $B_x$, there exists $f \in B_x \subseteq B$ such that $\err_z(f, \ell(\alpha_i)) < s$ for all $i \in \{1, \dots, k\}$.
+\end{proof}
+
+\section{The Whyburn property of \texorpdfstring{$\Cp{X}$}{Cp(X)}}
+
+We now assemble the proof of \cref{thm:main}.
+
+\begin{theorem}\label{thm:whyburn}
+The function space $\Cp{X}$ is a Whyburn space.
+\end{theorem}
+
+\begin{proof}
+Let $A \subseteq \Cp{X}$ and let $z \in \cl{A} \setminus A$. For each $k \in \N$, define the finite grid-and-tip sample
+\[
+  S_k \;=\; \{t(i) : i < k\} \cup \{c(i, j) : i < k,\; j < k\} \;\subseteq\; X
+\]
+and the tolerance $\varepsilon_k = \frac{1}{k + 1}$.
+
+We first construct, for each $k \in \N$, a closed subset $B_k \subseteq \Cp{X}$ with $B_k \subseteq A$ such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\err_z(f, x) < \varepsilon_k$ for all $f \in B_k$ and all $x \in S_k$;
+  \item for every finite subset $F \subseteq \bnum$ with $\card{F} \le k$, there exists $f \in B_k$ such that $\err_z(f, \ell(\alpha)) < \varepsilon_k$ for all $\alpha \in F$.
+\end{enumerate}
+To obtain $B_k$, choose real numbers $0 < r_k < t_k < \varepsilon_k$ (for instance, $r_k = \frac{1}{3(k+1)}$ and $t_k = \frac{2}{3(k+1)}$), and put
+\[
+  P_k \;=\; \bigl\{f \in A : \err_z(f, x) < r_k \text{ for all } x \in S_k\bigr\}.
+\]
+For every finite subset $G \subseteq \bnum$, the set $\{f \in \Cp{X} : \err_z(f, x) < r_k \text{ for all } x \in S_k \cup \ell(G)\}$ is an open neighbourhood of $z$ in $\Cp{X}$; since $z \in \cl{A}$, it contains some $f \in A$, which then belongs to $P_k$ and satisfies $\err_z(f, \ell(\gamma)) < r_k$ for all $\gamma \in G$. Applying \cref{prop:cover-tuples} to $P_k$, $r_k < t_k < \varepsilon_k$, and $k$ yields a closed set $B_k \subseteq P_k \subseteq A$. Every $f \in B_k \subseteq P_k$ satisfies $\err_z(f, x) < r_k < \varepsilon_k$ for all $x \in S_k$, giving (1). For any finite $F \subseteq \bnum$ with $\card{F} \le k$, if $k = 0$ then $F = \emptyset$ and \cref{prop:cover-tuples} applied to the unique $0$-tuple provides some $f \in B_0$; if $k \ge 1$, enumerate $F$ (repeating an element, or using $0$ if $F = \emptyset$) as a $k$-tuple $(\alpha_1, \dots, \alpha_k) \in \bnum^k$ and apply \cref{prop:cover-tuples} to obtain $f \in B_k$ with $\err_z(f, \ell(\alpha)) < \varepsilon_k$ for all $\alpha \in F$, giving (2).
+
+Now define
+\[
+  B \;=\; \bigcup_{k = 0}^\infty B_k \;\subseteq\; A.
+\]
+We claim that $\cl{B} \setminus B = \{z\}$.
+
+First, since $B \subseteq A$ and $z \notin A$, we have $z \notin B$. To see that $z \in \cl{B}$, let $D \subseteq X$ be any finite subset and let $\varepsilon > 0$. Since every cell $c(i, j)$ and every tip $t(i)$ belongs to $S_k$ for all sufficiently large $k$, we may choose $k \in \N$ large enough that
+\[
+  D \setminus \ell(\bnum) \subseteq S_k, \qquad \varepsilon_k < \varepsilon, \qquad \text{and} \qquad \card{D} \le k.
+\]
+Put $F = \{\alpha < \bnum : \ell(\alpha) \in D\}$; then $\card{F} \le \card{D} \le k$. By (2), there exists $f \in B_k \subseteq B$ such that $\err_z(f, \ell(\alpha)) < \varepsilon_k < \varepsilon$ for all $\alpha \in F$. By (1), this same $f$ satisfies $\err_z(f, x) < \varepsilon_k < \varepsilon$ for all $x \in D \setminus \ell(\bnum) \subseteq S_k$. Thus $\err_z(f, x) < \varepsilon$ for every $x \in D$. Because $D$ and $\varepsilon$ were arbitrary, $z \in \cl{B}$.
+
+Conversely, suppose $g \in \cl{B} \setminus B$ and assume for contradiction that $g \neq z$. By \cref{lem:conv}(4), there exist $i, j \in \N$ such that $\err_z(g, c(i, j)) > 0$. Pick $r \in \R$ with $0 < r < \err_z(g, c(i, j))$, and choose $K \in \N$ large enough that $c(i, j) \in S_n$ and $\varepsilon_n < r$ for all $n \ge K$. Consider the open neighbourhood
+\[
+  U \;=\; \bigl\{f \in \Cp{X} : \err_z(f, c(i, j)) > r\bigr\}
+\]
+of $g$ in $\Cp{X}$. For every $n \ge K$ and every $f \in B_n$, property (1) gives $\err_z(f, c(i, j)) < \varepsilon_n < r$, so $f \notin U$. Hence
+\[
+  B \cap U \;\subseteq\; \bigcup_{n < K} B_n.
+\]
+Since $U$ is open and $g \in \cl{B} \cap U$, we have $g \in \cl{B \cap U}$. Because $\bigcup_{n < K} B_n$ is a finite union of closed sets and therefore closed in $\Cp{X}$, it follows that $g \in \bigcup_{n < K} B_n \subseteq B$, contradicting $g \notin B$. Thus $g = z$, completing the proof that $\cl{B} \setminus B = \{z\}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+The space $X$ of \cref{con:space} is Tychonoff by \cref{lem:basic}(1). Its pointwise function space $\Cp{X}$ is Whyburn by \cref{thm:whyburn} and fails countable tightness by \cref{prop:not-ct}.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Arhangelskii1976}
+A.~V. Arhangel'skii,
+\emph{On some topological spaces that occur in functional analysis},
+Uspekhi Mat.\ Nauk \textbf{31} (1976), no.~5 (191), 17--32;
+English transl.\ in Russian Math.\ Surveys \textbf{31} (1976), no.~5, 14--30.
+
+\bibitem{BellaYaschenko1999}
+A.~Bella and I.~V. Yaschenko,
+\emph{On AP and WAP spaces},
+Comment.\ Math.\ Univ.\ Carolin.\ \textbf{40} (1999), no.~3, 531--536.
+
+\bibitem{FranklinRajagopalan1971}
+S.~P. Franklin and M.~Rajagopalan,
+\emph{Some examples in topology},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{155} (1971), 305--314.
+
+\bibitem{Murtinova2008}
+E.~Murtinov\'a,
+\emph{On (weakly) Whyburn spaces},
+Topology Appl.\ \textbf{155} (2008), no.~17, 2211--2215.
+
+\bibitem{PelantTkachenkoTkachukWilson2003}
+J.~Pelant, M.~G. Tkachenko, V.~V. Tkachuk, and R.~G. Wilson,
+\emph{Pseudocompact Whyburn spaces need not be Fr\'echet},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{131} (2003), no.~10, 3257--3265.
+
+\bibitem{PultrTozzi1993}
+A.~Pultr and A.~Tozzi,
+\emph{Equationally closed subframes and representation of quotient spaces},
+Cahiers Topologie G\'eom.\ Diff\'erentielle Cat\'eg.\ \textbf{34} (1993), no.~3, 167--183.
+
+\bibitem{Simon1994}
+P.~Simon,
+\emph{On accumulation points},
+Cahiers Topologie G\'eom.\ Diff\'erentielle Cat\'eg.\ \textbf{35} (1994), no.~4, 321--327.
+
+\bibitem{Tkachuk2014}
+V.~V. Tkachuk,
+\emph{A $C_p$-Theory Problem Book: Special Features of Function Spaces},
+Problem Books in Mathematics, Springer, Cham, 2014.
+
+\end{thebibliography}
+
+\end{document}

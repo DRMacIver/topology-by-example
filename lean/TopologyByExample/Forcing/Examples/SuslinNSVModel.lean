@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.NSVGammaNModel
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!

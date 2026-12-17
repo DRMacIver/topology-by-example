@@ -6,14 +6,14 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Theorems.CountableLocalOrder
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.SequentialInverseLimit
-public import TopologyByExample.Theorems.SparseTwin041
-public import TopologyByExample.Theorems.TinyBundle028
+import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.TypeStar
 
 /-!

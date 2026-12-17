@@ -124,91 +124,15 @@ pub fn extract_var_hints(
     let mut neg = vec![0u64; kb.prop_words];
     collect_var_bit_requirements(var, body, kb, &mut pos, &mut neg);
 
-    // Fast bitset fixed-point propagation (forward + contrapositive) over active KB implications.
-    let set_bit = |pos: &mut [u64], neg: &mut [u64], pi: usize, val: bool| -> bool {
-        let w = pi / 64;
-        let bit = 1u64 << (pi % 64);
-        let dst = if val { &mut pos[w] } else { &mut neg[w] };
-        if (*dst & bit) == 0 {
-            *dst |= bit;
-            true
-        } else {
-            false
-        }
-    };
-    let has_bit = |pos: &[u64], neg: &[u64], pi: usize, val: bool| -> bool {
-        let w = pi / 64;
-        let bit = 1u64 << (pi % 64);
-        if val {
-            (pos[w] & bit) != 0
-        } else {
-            (neg[w] & bit) != 0
-        }
-    };
-
-    if pos.iter().any(|&w| w != 0) || neg.iter().any(|&w| w != 0) {
-        let mut changed = true;
-        let mut iters = 0usize;
-        while changed && iters < 16 {
-            changed = false;
-            iters += 1;
-            for cimp in &kb.compiled_implications {
-                if cimp.has_conditions {
-                    continue;
-                }
-                if !cimp.axioms.is_empty() && !cimp.axioms.iter().all(|a| env.axioms.contains(a)) {
-                    continue;
-                }
-                // Forward firing: all hypotheses hold => conclusion holds.
-                if let Some((cpi, cval)) = cimp.concl {
-                    if !has_bit(&pos, &neg, cpi, cval)
-                        && cimp.hyps.iter().all(|&(pi, v)| has_bit(&pos, &neg, pi, v))
-                    {
-                        changed |= set_bit(&mut pos, &mut neg, cpi, cval);
-                    }
-                    // Contrapositive firing: conclusion is false and all but one hyp hold.
-                    if has_bit(&pos, &neg, cpi, !cval) && !cimp.hyps.is_empty() {
-                        let mut missing: Option<(usize, bool)> = None;
-                        let mut ok = true;
-                        for &(pi, v) in &cimp.hyps {
-                            if !has_bit(&pos, &neg, pi, v) {
-                                if missing.is_none() {
-                                    missing = Some((pi, v));
-                                } else {
-                                    ok = false;
-                                    break;
-                                }
-                            }
-                        }
-                        if ok {
-                            if let Some((mpi, mv)) = missing {
-                                changed |= set_bit(&mut pos, &mut neg, mpi, !mv);
-                            }
-                        }
-                    }
-                } else if !cimp.hyps.is_empty() {
-                    // Pure exclusion clause `¬(h1 ∧ ... ∧ hk)`: if all but one hold, last is false.
-                    let mut missing: Option<(usize, bool)> = None;
-                    let mut ok = true;
-                    for &(pi, v) in &cimp.hyps {
-                        if !has_bit(&pos, &neg, pi, v) {
-                            if missing.is_none() {
-                                missing = Some((pi, v));
-                            } else {
-                                ok = false;
-                                break;
-                            }
-                        }
-                    }
-                    if ok {
-                        if let Some((mpi, mv)) = missing {
-                            changed |= set_bit(&mut pos, &mut neg, mpi, !mv);
-                        }
-                    }
-                }
-            }
-        }
-    }
+    // Fast bitset fixed-point propagation via trigger index `kb.imp_by_falsified_lit` (~2µs).
+    let mut dummy_conds = 0u64;
+    let _ = crate::research::propagate_single_space_bits(
+        kb,
+        &mut pos,
+        &mut neg,
+        &mut dummy_conds,
+        &env.axioms,
+    );
 
     (pos, neg, rel_hints, family_hint, card_funcs)
 }
@@ -221,6 +145,18 @@ pub enum RelHint {
     ImageOf(SpaceExpr),
     HomeoTo(SpaceExpr),
     NotEmbedsIn(SpaceExpr),
+    /// Negated existential source: `forall(y, P(y) -> ~surjects(quals, y, var))`
+    /// where `source_props` are positive property ids forced on `y`.
+    NotSurjectsFrom {
+        source_props: Vec<String>,
+        quals: crate::ast::MapQuals,
+    },
+    /// Negated existential target: `forall(y, P(y) -> ~embeds(quals, var, y))`
+    /// where `target_props` are positive property ids forced on `y`.
+    NotEmbedsIntoProp {
+        target_props: Vec<String>,
+        quals: crate::ast::EmbedQuals,
+    },
 }
 
 fn collect_card_funcs_for_var(var: &str, c: &CardExpr, out: &mut Vec<String>) {
@@ -257,13 +193,18 @@ fn collect_local_hints(
                 collect_local_hints(var, item, rels, family, card_funcs);
             }
         }
-        Formula::Not(inner) => {
-            if let Formula::Atom(Atom::Embeds { source, target, .. }) = inner.as_ref() {
+        Formula::Not(inner) => match inner.as_ref() {
+            Formula::Atom(Atom::Embeds { source, target, .. }) => {
                 if matches!(source, SpaceExpr::Var { name } if name == var) {
                     rels.push(RelHint::NotEmbedsIn(target.clone()));
                 }
             }
-        }
+            Formula::Atom(Atom::CardCmp { left, right, .. }) => {
+                collect_card_funcs_for_var(var, left, card_funcs);
+                collect_card_funcs_for_var(var, right, card_funcs);
+            }
+            _ => {}
+        },
         Formula::Quant {
             quant: Quantifier::Exists,
             var: inner_var,
@@ -271,6 +212,77 @@ fn collect_local_hints(
             ..
         } if inner_var != var => {
             collect_local_hints(var, body, rels, family, card_funcs);
+        }
+        Formula::Quant {
+            quant: Quantifier::Forall,
+            var: y_var,
+            sort: Sort::Space,
+            body,
+        } if y_var != var => {
+            // Detect refutation clauses of the form:
+            //   `forall(y, ~P1(y) | ... | ~surjects(q, y, var))`
+            //   `forall(y, ~P1(y) | ... | ~embeds(q, var, y))`
+            fn flatten_or_refs<'a>(f: &'a Formula, out: &mut Vec<&'a Formula>) {
+                match f {
+                    Formula::Or(items) => {
+                        for it in items {
+                            flatten_or_refs(it, out);
+                        }
+                    }
+                    other => out.push(other),
+                }
+            }
+            let mut disj = Vec::new();
+            flatten_or_refs(body, &mut disj);
+            let mut y_props: Vec<String> = Vec::new();
+            let mut not_surj_quals: Option<crate::ast::MapQuals> = None;
+            let mut not_emb_quals: Option<crate::ast::EmbedQuals> = None;
+            for d in &disj {
+                if let Formula::Not(inner) = d {
+                    match inner.as_ref() {
+                        Formula::Atom(Atom::Prop { prop, space })
+                            if matches!(space, SpaceExpr::Var { name } if name == y_var) =>
+                        {
+                            if !y_props.contains(prop) {
+                                y_props.push(prop.clone());
+                            }
+                        }
+                        Formula::Atom(Atom::Surjects {
+                            source,
+                            target,
+                            quals,
+                        }) if matches!(source, SpaceExpr::Var { name } if name == y_var)
+                            && matches!(target, SpaceExpr::Var { name } if name == var) =>
+                        {
+                            not_surj_quals = Some(*quals);
+                        }
+                        Formula::Atom(Atom::Embeds {
+                            source,
+                            target,
+                            quals,
+                        }) if matches!(source, SpaceExpr::Var { name } if name == var)
+                            && matches!(target, SpaceExpr::Var { name } if name == y_var) =>
+                        {
+                            not_emb_quals = Some(*quals);
+                        }
+                        _ => {}
+                    }
+                }
+            }
+            if !y_props.is_empty() {
+                if let Some(q) = not_surj_quals {
+                    rels.push(RelHint::NotSurjectsFrom {
+                        source_props: y_props.clone(),
+                        quals: q,
+                    });
+                }
+                if let Some(q) = not_emb_quals {
+                    rels.push(RelHint::NotEmbedsIntoProp {
+                        target_props: y_props,
+                        quals: q,
+                    });
+                }
+            }
         }
         Formula::Atom(atom) => match atom {
             Atom::CardCmp { left, right, .. } => {
@@ -477,6 +489,140 @@ fn bits_match(
     true
 }
 
+/// Collect pairs `(f_lo, f_hi, symmetric)` of cardinal functions on `var` whose separation
+/// (`f_lo < f_hi`, or `f_lo != f_hi` when `symmetric = true`) is required by top-level `CardCmp`
+/// or `Not(CardCmp)` conjuncts in `f`.
+fn collect_card_sep_pairs(var: &str, f: &Formula, out: &mut Vec<(String, String, bool)>) {
+    fn func_of<'a>(var: &str, expr: &'a CardExpr) -> Option<&'a str> {
+        match expr {
+            CardExpr::Func { func, space }
+                if matches!(space.as_ref(), SpaceExpr::Var { name } if name == var) =>
+            {
+                Some(func.as_str())
+            }
+            _ => None,
+        }
+    }
+    match f {
+        Formula::And(items) => {
+            for item in items {
+                collect_card_sep_pairs(var, item, out);
+            }
+        }
+        Formula::Atom(Atom::CardCmp { left, op, right }) => {
+            if let (Some(fl), Some(fr)) = (func_of(var, left), func_of(var, right)) {
+                if fl != fr {
+                    match op {
+                        CmpOp::Lt => out.push((fl.to_string(), fr.to_string(), false)),
+                        CmpOp::Gt => out.push((fr.to_string(), fl.to_string(), false)),
+                        CmpOp::Ne => out.push((fl.to_string(), fr.to_string(), true)),
+                        _ => {}
+                    }
+                }
+            }
+        }
+        Formula::Not(inner) => {
+            if let Formula::Atom(Atom::CardCmp { left, op, right }) = inner.as_ref() {
+                if let (Some(fl), Some(fr)) = (func_of(var, left), func_of(var, right)) {
+                    if fl != fr {
+                        match op {
+                            CmpOp::Eq => out.push((fl.to_string(), fr.to_string(), true)),
+                            CmpOp::Ge => out.push((fl.to_string(), fr.to_string(), false)),
+                            CmpOp::Le => out.push((fr.to_string(), fl.to_string(), false)),
+                            _ => {}
+                        }
+                    }
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
+/// Fast O(1) bitmask check: does space `si`'s boolean profile (including active `independent_cases`)
+/// already separate any required `(f_lo, f_hi)` pair via `kb.kb.cardinal_bridges`
+/// (e.g. `f_lo <= aleph0` via `countable-chain-condition` and `f_hi > aleph0` via `~separable`)?
+fn space_separates_card_pairs(
+    si: usize,
+    env: &DpllEnv,
+    pairs: &[(String, String, bool)],
+    kb: &KbIndex,
+) -> bool {
+    if pairs.is_empty() {
+        return false;
+    }
+    let sp = &kb.kb.spaces[si];
+    let has_bit = |pi: usize, want_pos: bool| -> bool {
+        let w = pi / 64;
+        let bit = 1u64 << (pi % 64);
+        let base = if want_pos {
+            (kb.space_pos_bits[si][w] & bit) != 0
+        } else {
+            (kb.space_neg_bits[si][w] & bit) != 0
+        };
+        if base {
+            return true;
+        }
+        if !env.axioms.is_empty() {
+            for ic in &sp.independent_cases {
+                if ic.value == want_pos
+                    && kb.prop_idx.get(&ic.property) == Some(&pi)
+                    && ic.axioms.iter().all(|a| env.axioms.contains(a))
+                {
+                    return true;
+                }
+            }
+        }
+        false
+    };
+    let dir_sep = |f_lo: &str, f_hi: &str| -> bool {
+        for b_lo in &kb.kb.cardinal_bridges {
+            if b_lo.left != f_lo || !matches!(b_lo.op.as_str(), "=" | "<=" | "≤" | "<") {
+                continue;
+            }
+            if let Some(ref dom) = b_lo.domain {
+                if !kb.prop_idx.get(dom).is_some_and(|&di| has_bit(di, true)) {
+                    continue;
+                }
+            }
+            let Some(&pi_lo) = kb.prop_idx.get(&b_lo.property) else {
+                continue;
+            };
+            if !has_bit(pi_lo, true) {
+                continue;
+            }
+            for b_hi in &kb.kb.cardinal_bridges {
+                if b_hi.left != f_hi || b_hi.right != b_lo.right {
+                    continue;
+                }
+                if !matches!(b_hi.op.as_str(), "=" | "<=" | "≤") {
+                    continue;
+                }
+                // `b_hi` false implies `f_hi > threshold` when `b_hi.op` is `<=`, OR when `b_hi.op`
+                // is `=` and `b_hi.right == "aleph0"` for standard invariants floored at `aleph0`.
+                if b_hi.op == "=" && (b_hi.right != "aleph0" || f_hi == "size" || f_hi == "card") {
+                    continue;
+                }
+                if let Some(ref dom) = b_hi.domain {
+                    if !kb.prop_idx.get(dom).is_some_and(|&di| has_bit(di, true)) {
+                        continue;
+                    }
+                }
+                let Some(&pi_hi) = kb.prop_idx.get(&b_hi.property) else {
+                    continue;
+                };
+                if has_bit(pi_hi, false) {
+                    return true;
+                }
+            }
+        }
+        false
+    };
+    pairs
+        .iter()
+        .any(|(fl, fr, sym)| dir_sep(fl, fr) || (*sym && dir_sep(fr, fl)))
+}
+
 /// Generate ranked candidate `SpaceExpr` instantiations for an existential variable `var`.
 pub fn generate_space_candidates(
     env: &DpllEnv,
@@ -487,10 +633,18 @@ pub fn generate_space_candidates(
     kb: &KbIndex,
     budget: SearchBudget,
     deadline: Deadline,
+    allowed_named_spaces: Option<&HashSet<String>>,
 ) -> Result<Vec<SpaceExpr>, String> {
     deadline.check()?;
     let (req_pos, req_neg, rel_hints, family_hint, card_funcs) =
         extract_var_hints(env, var, body, kb);
+    // If bitset propagation already found `P(var) ∧ ¬P(var)` in the active axiom theory,
+    // no space can satisfy `body`; return immediately before scanning spaces or constructions.
+    if (0..kb.prop_words).any(|w| (req_pos[w] & req_neg[w]) != 0) {
+        return Ok(Vec::new());
+    }
+    let mut card_sep_pairs = Vec::new();
+    collect_card_sep_pairs(var, body, &mut card_sep_pairs);
     let op_var_targets = extract_op_var_targets(var, body, kb);
     let mut candidates: Vec<SpaceExpr> = Vec::new();
     let mut seen: HashSet<SpaceExpr> = HashSet::new();
@@ -797,6 +951,150 @@ pub fn generate_space_candidates(
                     );
                 }
             }
+            RelHint::NotSurjectsFrom {
+                source_props,
+                quals,
+            } => {
+                // Propagate `source_props` on `y`, then find any `surjects` relational transfer
+                // whose premise holds on `y`; prioritize simple spaces violating its conclusion!
+                let mut y_pos = vec![0u64; kb.prop_words];
+                let mut y_neg = vec![0u64; kb.prop_words];
+                let mut y_conds = 0u64;
+                for p in source_props {
+                    if let Some(&pi) = kb.prop_idx.get(p) {
+                        y_pos[pi / 64] |= 1u64 << (pi % 64);
+                    }
+                }
+                let _ = crate::research::propagate_single_space_bits(
+                    kb,
+                    &mut y_pos,
+                    &mut y_neg,
+                    &mut y_conds,
+                    &env.axioms,
+                );
+                let mut violated_props: Vec<usize> = Vec::new();
+                for tr in &kb.kb.relational_transfers {
+                    if tr.relation == "surjects"
+                        && tr.guards.is_empty()
+                        && quals.entails(tr.map_quals)
+                    {
+                        if let (Some(&pi), Some(&ci)) = (
+                            kb.prop_idx.get(&tr.premise_prop),
+                            kb.prop_idx.get(&tr.conclusion_prop),
+                        ) {
+                            if (y_pos[pi / 64] & (1u64 << (pi % 64))) != 0
+                                && !violated_props.contains(&ci)
+                            {
+                                violated_props.push(ci);
+                            }
+                        }
+                    }
+                }
+                if !violated_props.is_empty() {
+                    let mut scored: Vec<(usize, u32)> = Vec::new();
+                    for (si, sp) in kb.kb.spaces.iter().enumerate() {
+                        if !sp.requires.iter().all(|r| env.axioms.contains(r)) {
+                            continue;
+                        }
+                        if !bits_match(
+                            &kb.space_pos_bits[si],
+                            &kb.space_neg_bits[si],
+                            &req_pos,
+                            &req_neg,
+                            false,
+                        ) {
+                            continue;
+                        }
+                        if violated_props.iter().any(|&ci| {
+                            (kb.space_neg_bits[si][ci / 64] & (1u64 << (ci % 64))) != 0
+                        }) {
+                            scored.push((si, sp.simplicity_rank));
+                        }
+                    }
+                    scored.sort_by_key(|&(si, rank)| (rank, kb.kb.spaces[si].id.len(), &kb.kb.spaces[si].id));
+                    for (si, _) in scored.into_iter().take(8) {
+                        push_cand(
+                            &mut candidates,
+                            &mut seen,
+                            SpaceExpr::Named {
+                                id: kb.kb.spaces[si].id.clone(),
+                            },
+                        );
+                    }
+                }
+            }
+            RelHint::NotEmbedsIntoProp {
+                target_props,
+                quals,
+            } => {
+                // Propagate `target_props` on `y`, then find any `embeds` relational transfer
+                // whose premise holds on `y`; prioritize simple spaces violating its conclusion!
+                let mut y_pos = vec![0u64; kb.prop_words];
+                let mut y_neg = vec![0u64; kb.prop_words];
+                let mut y_conds = 0u64;
+                for p in target_props {
+                    if let Some(&pi) = kb.prop_idx.get(p) {
+                        y_pos[pi / 64] |= 1u64 << (pi % 64);
+                    }
+                }
+                let _ = crate::research::propagate_single_space_bits(
+                    kb,
+                    &mut y_pos,
+                    &mut y_neg,
+                    &mut y_conds,
+                    &env.axioms,
+                );
+                let mut violated_props: Vec<usize> = Vec::new();
+                for tr in &kb.kb.relational_transfers {
+                    if tr.relation == "embeds"
+                        && tr.guards.is_empty()
+                        && quals.entails(tr.embed_quals)
+                    {
+                        if let (Some(&pi), Some(&ci)) = (
+                            kb.prop_idx.get(&tr.premise_prop),
+                            kb.prop_idx.get(&tr.conclusion_prop),
+                        ) {
+                            if (y_pos[pi / 64] & (1u64 << (pi % 64))) != 0
+                                && !violated_props.contains(&ci)
+                            {
+                                violated_props.push(ci);
+                            }
+                        }
+                    }
+                }
+                if !violated_props.is_empty() {
+                    let mut scored: Vec<(usize, u32)> = Vec::new();
+                    for (si, sp) in kb.kb.spaces.iter().enumerate() {
+                        if !sp.requires.iter().all(|r| env.axioms.contains(r)) {
+                            continue;
+                        }
+                        if !bits_match(
+                            &kb.space_pos_bits[si],
+                            &kb.space_neg_bits[si],
+                            &req_pos,
+                            &req_neg,
+                            false,
+                        ) {
+                            continue;
+                        }
+                        if violated_props.iter().any(|&ci| {
+                            (kb.space_neg_bits[si][ci / 64] & (1u64 << (ci % 64))) != 0
+                        }) {
+                            scored.push((si, sp.simplicity_rank));
+                        }
+                    }
+                    scored.sort_by_key(|&(si, rank)| (rank, kb.kb.spaces[si].id.len(), &kb.kb.spaces[si].id));
+                    for (si, _) in scored.into_iter().take(8) {
+                        push_cand(
+                            &mut candidates,
+                            &mut seen,
+                            SpaceExpr::Named {
+                                id: kb.kb.spaces[si].id.clone(),
+                            },
+                        );
+                    }
+                }
+            }
             RelHint::Contains(sub) => {
                 if all_vars_in_scope(sub, bound_space_vars, bound_card_vars) {
                     push_cand(&mut candidates, &mut seen, sub.clone());
@@ -822,25 +1120,8 @@ pub fn generate_space_candidates(
                             );
                         }
                     }
-                    for orel in &kb.kb.operator_relations {
-                        if orel.relation != "embeds" || orel.arg_index != 0 {
-                            continue;
-                        }
-                        if let Some(&oi) = kb.op_idx.get(&orel.operator) {
-                            if kb.kb.operators[oi].arity == 1
-                                && tried_ops.insert(orel.operator.as_str())
-                            {
-                                push_cand(
-                                    &mut candidates,
-                                    &mut seen,
-                                    SpaceExpr::Op {
-                                        op: orel.operator.clone(),
-                                        args: vec![sub.clone()],
-                                    },
-                                );
-                            }
-                        }
-                    }
+                    // Always keep `sum(sub, discrete-spaces(2^|sub|))` ahead of the unbounded
+                    // operator-relations loop so candidate truncation cannot drop it.
                     push_cand(
                         &mut candidates,
                         &mut seen,
@@ -861,6 +1142,25 @@ pub fn generate_space_candidates(
                             ],
                         },
                     );
+                    for orel in &kb.kb.operator_relations {
+                        if orel.relation != "embeds" || orel.arg_index != 0 {
+                            continue;
+                        }
+                        if let Some(&oi) = kb.op_idx.get(&orel.operator) {
+                            if kb.kb.operators[oi].arity == 1
+                                && tried_ops.insert(orel.operator.as_str())
+                            {
+                                push_cand(
+                                    &mut candidates,
+                                    &mut seen,
+                                    SpaceExpr::Op {
+                                        op: orel.operator.clone(),
+                                        args: vec![sub.clone()],
+                                    },
+                                );
+                            }
+                        }
+                    }
                     if let SpaceExpr::Named { id } = sub {
                         for cr in &kb.kb.concrete_relations {
                             if cr.relation == "embeds" && &cr.source == id {
@@ -973,6 +1273,37 @@ pub fn generate_space_candidates(
                                     args: vec![tgt.clone()],
                                 },
                             );
+                        }
+                    }
+                    // Prioritize registered universal surjection models (`cantor-set`, `stone-cech-naturals`,
+                    // `stone-cech-two-to-c`, `baire-space`, ...) that match the required property bits!
+                    for udef in &kb.kb.universal_relations {
+                        if udef.relation != "surjects" || !udef.map_quals.entails(*quals) {
+                            continue;
+                        }
+                        if let crate::kb::UniversalSpacePattern::Named { ref id } =
+                            udef.universal_space
+                        {
+                            if let Some(&ui) = kb.space_idx.get(id) {
+                                if kb.kb.spaces[ui]
+                                    .requires
+                                    .iter()
+                                    .all(|r| env.axioms.contains(r))
+                                    && bits_match(
+                                        &kb.space_pos_bits[ui],
+                                        &kb.space_neg_bits[ui],
+                                        &req_pos,
+                                        &req_neg,
+                                        false,
+                                    )
+                                {
+                                    push_cand(
+                                        &mut candidates,
+                                        &mut seen,
+                                        SpaceExpr::Named { id: id.clone() },
+                                    );
+                                }
+                            }
                         }
                     }
                     if let SpaceExpr::Named { id } = tgt {
@@ -1100,6 +1431,9 @@ pub fn generate_space_candidates(
         if !sp.requires.iter().all(|r| env.axioms.contains(r)) {
             continue;
         }
+        if allowed_named_spaces.is_some_and(|allowed| !allowed.contains(&sp.id)) {
+            continue;
+        }
         if let Some(ref fam) = family_hint {
             if sp.family.as_deref() != Some(fam.as_str()) {
                 continue;
@@ -1142,9 +1476,18 @@ pub fn generate_space_candidates(
             }
         }
     }
+    let bridge_sep_flags: HashMap<usize, bool> = if card_sep_pairs.is_empty() {
+        HashMap::new()
+    } else {
+        exact_spaces
+            .iter()
+            .map(|&si| (si, space_separates_card_pairs(si, env, &card_sep_pairs, kb)))
+            .collect()
+    };
     exact_spaces.sort_by_key(|&si| {
         let sp = &kb.kb.spaces[si];
-        let card_priority = if card_funcs.is_empty() {
+        let bridge_sep = bridge_sep_flags.get(&si).copied().unwrap_or(false);
+        let card_priority = if card_funcs.is_empty() || bridge_sep {
             0u8
         } else if sp
             .cardinals
@@ -1152,9 +1495,9 @@ pub fn generate_space_candidates(
             .any(|cf| card_funcs.iter().any(|f| cf.left == *f || cf.right == *f))
             || sp.simplicity_rank < 300
         {
-            0u8
-        } else {
             1u8
+        } else {
+            2u8
         };
         (
             card_priority,
@@ -1171,12 +1514,14 @@ pub fn generate_space_candidates(
         if candidates.len() >= budget.max_candidates_per_var {
             break;
         }
-        if !card_funcs.is_empty() {
+        if !card_funcs.is_empty() && allowed_named_spaces.is_none() {
             let sp = &kb.kb.spaces[si];
-            let has_rel_card = sp
-                .cardinals
-                .iter()
-                .any(|cf| card_funcs.iter().any(|f| cf.left == *f || cf.right == *f));
+            let bridge_sep = bridge_sep_flags.get(&si).copied().unwrap_or(false);
+            let has_rel_card = bridge_sep
+                || sp
+                    .cardinals
+                    .iter()
+                    .any(|cf| card_funcs.iter().any(|f| cf.left == *f || cf.right == *f));
             if !has_rel_card {
                 if non_card_count >= 12 {
                     continue;
@@ -1219,7 +1564,9 @@ pub fn generate_space_candidates(
 
     // 5. Generic transfer-driven backward construction search across ALL registered operators
     //    when no named space satisfies the target (or we have fewer than 4 total candidates)!
-    if (exact_count == 0 || candidates.len() < 4)
+    let req_contradictory = (0..kb.prop_words).any(|w| (req_pos[w] & req_neg[w]) != 0);
+    if !req_contradictory
+        && (exact_count == 0 || candidates.len() < 4.min(budget.max_candidates_per_var))
         && op_var_targets.is_empty()
         && budget.max_construction_depth > 0
         && family_hint.is_none()

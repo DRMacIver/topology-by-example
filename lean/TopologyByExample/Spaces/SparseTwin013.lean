@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Order.Completion
-import Mathlib.SetTheory.Ordinal.FixedPoint
 public import Mathlib.Tactic.DeriveCountable
 public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.MetricSpace.Polish
@@ -15,6 +14,7 @@ public import Mathlib.Topology.Order.ScottTopology
 public import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
+public import Mathlib.SetTheory.Ordinal.FixedPoint
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin013`

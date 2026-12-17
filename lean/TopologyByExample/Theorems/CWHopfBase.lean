@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SparseTwin033
+public import Mathlib.LinearAlgebra.DFinsupp
 import Mathlib.Tactic.TypeStar
 
 /-!

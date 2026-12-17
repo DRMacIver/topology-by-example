@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Diamond
+import TopologyByExample.Theorems.Disconnectedness
 
 /-!
 # Scattered refinements over a metric target

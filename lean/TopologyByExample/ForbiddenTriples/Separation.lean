@@ -5,8 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.ChenScott
+public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.NovakNotNormal
+public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.LeafBundle031
+public import TopologyByExample.Theorems.SparseTwin021
+public import TopologyByExample.Theorems.SparseTwin031
+public import TopologyByExample.Theorems.TinyBundle055
 import Mathlib.Tactic.TypeStar
 
 /-!

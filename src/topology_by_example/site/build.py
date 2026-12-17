@@ -3198,7 +3198,7 @@ class Site:
         for i in range(0, len(parts), 2):
             if "TBE-OP-" in parts[i]:
                 parts[i] = re.sub(
-                    r"\bTBE-OP-\d{4}\b",
+                    r"\bTBE-OP-\d{4,5}\b",
                     lambda m: (
                         f'<a href="{escape(root + pe.page_path)}">{m.group(0)}</a>'
                         if (pe := self.journal_problem_entry(m.group(0))) is not None
@@ -3236,6 +3236,55 @@ class Site:
         if self.catalogue is None:
             return None
         return self.catalogue.by_id.get(problem_id)
+
+    def journal_problems_heading(self, paper: JournalPaper) -> str:
+        noun = "open problems" if len(paper.open_problems) != 1 else "open problem"
+        entries = [
+            pe for pid in paper.open_problems
+            if (pe := self.journal_problem_entry(pid)) is not None
+        ]
+        if entries and any(pe.state in ("open", "half") for pe in entries):
+            return f"Partially resolves {noun}"
+        return f"Resolves {noun}"
+
+    @staticmethod
+    def _short_surname(name: str) -> str:
+        clean = re.sub(r",?\s+Jr\.?$", "", name.strip()).strip()
+        parts = clean.split()
+        if not parts:
+            return clean
+        if len(parts) >= 2 and parts[-2].lower() in {"van", "von", "de", "di", "da", "del", "la", "le"}:
+            return f"{parts[-2]} {parts[-1]}"
+        return parts[-1]
+
+    def journal_problem_origin(self, pe: OpenProblemEntry) -> str:
+        if pe.provenance in ("frontier-mined", "classification") or any(
+            a.startswith("Topology by Example") for a in pe.origin_authors
+        ):
+            return "new"
+        surnames: list[str] = []
+        for a in pe.origin_authors:
+            s = self._short_surname(a)
+            if s and s not in surnames:
+                surnames.append(s)
+        if not surnames:
+            return ""
+        if len(surnames) == 1:
+            return surnames[0]
+        if len(surnames) == 2:
+            return f"{surnames[0]} & {surnames[1]}"
+        if len(surnames) == 3:
+            return f"{surnames[0]}, {surnames[1]} & {surnames[2]}"
+        return f"{surnames[0]} et al."
+
+    def journal_problem_citation(self, pe: OpenProblemEntry) -> str:
+        origin = self.journal_problem_origin(pe)
+        if origin == "new":
+            return "new"
+        loc = pe.locator.strip()
+        if origin and loc:
+            return f"{origin}; {loc}"
+        return origin or loc
 
     def _theorem_highlight_card(self, entry, root: str) -> dict[str, Any] | None:
         """Render one curated theorem highlight, or ``None`` if the theorem is not published."""

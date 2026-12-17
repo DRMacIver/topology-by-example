@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.UpperBoundMaps
 public import TopologyByExample.Slices.FiniteT0.BundlePart11
+public import TopologyByExample.Slices.FiniteT0.UpperBoundMaps
 public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
+public import TopologyByExample.Theorems.SparseTwin029
 import Mathlib.Tactic.TypeStar
 
 /-!

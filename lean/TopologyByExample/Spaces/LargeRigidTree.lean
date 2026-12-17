@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Order.Filter.Cocardinal
 public import Mathlib.Order.Filter.Ultrafilter.Cardinality
-public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.PolishSpacesProperties

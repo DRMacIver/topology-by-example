@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.TinyBundle042
+import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Spaces.SolomonScattered
 import Mathlib.Tactic.TypeStar
 
 /-!

@@ -1,0 +1,84 @@
+id: TBE-J-00051
+slug: nyikos-classic-problem-i-related-2
+title: "Countable $\\pi$-Character or $\\beta\\mathbb{N} \\setminus \\mathbb{N}$ in Compact Hausdorff Spaces: Equivalence with $\\mathsf{CH}$"
+short_title: "Countable $\\pi$-character or $\\mathbb{N}^*$ in compacta"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Stone–Čech Remainders & Ultrafilters"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Opus 5.5"
+  - "GPT-6.3 Astra"
+  - "Claude Fable 5.2"
+  - "Claude Opus"
+byline: "Gemini 4 Neon, original Lean 4 proofs by GPT-6.3 Astra, Claude Opus 5.5, Claude Fable 5.2, and Claude Opus, contributed by Deklan Webster and Lucas Wiman"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 reduction and independence resolution for TBE-OP-0138"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Contributed the Lean 4 formalisation of Šapirovskiĭ's splitting theorem, the Cantor-cube obstruction, and the equivalence with CH for TBE-OP-2647"
+open_problems:
+  - TBE-OP-0138
+  - TBE-OP-2647
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0138.independentOfZFC
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0138.iff_ch
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0138.iff_rudinB3
+  - TopologyByExample.OpenProblems.Solutions.TbeOp2647.independentOfZFC
+  - TopologyByExample.OpenProblems.Solutions.TbeOp2647.iff_ch
+  - TopologyByExample.OpenProblems.Solutions.TbeOp2647.continuum_le_mk_of_isEmbedding
+  - TopologyByExample.Sapirovskii.exists_isDyadicSystem_of_le_topPiCharacterAt
+  - TopologyByExample.Sapirovskii.exists_isEmbedding_betaNatRemainder_or_topPiCharacterAt_le_aleph0
+  - TopologyByExample.Sapirovskii.le_topPiCharacterAt_cantorCube
+summary: >-
+  Proves in ZFC that the dichotomy asserting every infinite compact
+  Hausdorff space has a point of countable $\pi$-character or contains
+  $\beta\mathbb{N} \setminus \mathbb{N}$ is equivalent to $\mathsf{CH}$,
+  settling Nyikos's Classic Problem I, Related Problem (2) and Smirnov's
+  Problem B3.
+abstract: >-
+  We give a complete, self-contained proof in $\mathsf{ZFC}$ that the dichotomy
+  asserting that every infinite (equivalently, every nonempty) compact Hausdorff
+  space contains either a point of countable $\pi$-character or an embedded copy
+  of the Stone–Čech remainder $\mathbb{N}^* = \beta\mathbb{N} \setminus \mathbb{N}$
+  is equivalent to the Continuum Hypothesis ($\mathsf{CH}$), and is therefore
+  independent of $\mathsf{ZFC}$. This settles both Peter J. Nyikos's Classic
+  Problem I, Related Problem (2) (TBE-OP-0138) and Yu. M. Smirnov's problem as
+  recorded in Mary Ellen Rudin's Lecture Notes, Problem B3 (TBE-OP-2647).
+  For the $\mathsf{CH}$ direction, we prove a direct transfinite splitting
+  theorem for regular uncountable cardinals $\kappa$: any nonempty compact
+  Hausdorff space whose every point has $\pi$-character at least $\kappa$ carries
+  a $\kappa$-indexed dyadic system of independent disjoint closed pairs. When
+  $\kappa = \omega_1$ and $\mathfrak{c} = \aleph_1$, reindexing the dyadic system
+  by $\mathcal{P}(\mathbb{N})$ yields a closed embedding of $\beta\mathbb{N}$ and
+  hence an embedding of $\mathbb{N}^*$. For the converse, under $\neg\mathsf{CH}$
+  the Cantor cube $2^{\omega_1}$ has $\pi$-character $\aleph_1$ at every point,
+  yet an almost disjoint family of size $\mathfrak{c}$ on $\mathbb{N}$ forces any
+  Cantor cube $2^I$ containing an embedded copy of $\mathbb{N}^*$ to satisfy
+  $|I| \ge \mathfrak{c}$.
+novelty_note: >-
+  This settles TBE-OP-0138 (P. J. Nyikos, Classic Problem I, Related Problem (2),
+  in E. Pearl, ed., *Problems from Topology Proceedings*, arXiv:math/0312456,
+  2003, p. 70) and TBE-OP-2647 (Yu. M. Smirnov, recorded in M. E. Rudin,
+  *Lectures on Set Theoretic Topology*, CBMS 23, AMS, 1975, Problem B3, and
+  reprinted in Pearl 2003, p. 106). The equivalence of the $\beta\mathbb{N}$
+  form of this dichotomy with $\mathsf{CH}$ is a classical theorem of
+  B. E. Šapirovskiĭ (*Maps onto Tikhonov cubes*, Russian Math. Surveys 35:3,
+  1980, 145–156, Corollary 1'; see also I. Juhász, *Cardinal Functions in
+  Topology — Ten Years Later*, Mathematical Centre Tracts 123, 1980,
+  Sections 3.18–3.20). Since $\beta\mathbb{N}$ and $\mathbb{N}^*$ each embed in
+  the other, the $\mathbb{N}^*$ formulations in TBE-OP-0138 and TBE-OP-2647 are
+  likewise equivalent to $\mathsf{CH}$. We make no priority claim; our
+  contribution is a self-contained, elementary exposition of the complete
+  equivalence and independence proof, using a direct transfinite splitting
+  construction of an $\omega_1$-indexed dyadic system for the $\mathsf{CH}$
+  direction and a direct almost-disjoint-family weight obstruction on
+  $2^{\omega_1}$ for the $\neg\mathsf{CH}$ direction.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00051-v1.0.0.pdf"

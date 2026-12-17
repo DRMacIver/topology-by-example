@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SparseTwin010
 
 /-!
 # Discrete source representatives of larger cardinality

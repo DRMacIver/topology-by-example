@@ -5,9 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
-public import TopologyByExample.Spaces.MooreLSpace.Oscillation
-public import TopologyByExample.Spaces.MooreLSpace.Space
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.MooreLSpace`

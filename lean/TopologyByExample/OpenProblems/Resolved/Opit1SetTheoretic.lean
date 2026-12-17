@@ -12,34 +12,20 @@ import Mathlib.SetTheory.Cardinal.Aleph
 import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.SetTheory.Ordinal.Principal
 import Mathlib.Topology.Connected.Basic
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.DiamondStat
-public import TopologyByExample.Axioms.Independence.DiamondStatGch
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.OpenProblems.Opit1SetTheoretic
-public import TopologyByExample.OpenProblems.Resolved.Helpers.MaMetaLindelof
-public import TopologyByExample.Spaces.ConcentricCircles
-public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.TinyBundle019
-public import TopologyByExample.Spaces.StoneCechRemainder
-public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer030
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer013
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer032
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer026
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer030
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer032
 public import TopologyByExample.Theorems.CountablyParacompactCwh
-public import TopologyByExample.Theorems.SpecialAronszajnCountablyParacompact
-public import TopologyByExample.Theorems.SparseTwin059
-public import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
 public import TopologyByExample.Theorems.FirstCountableNormalCwhSingular
-public import TopologyByExample.Theorems.TinyBundle037
-public import TopologyByExample.Theorems.TinyBundle033
-public import TopologyByExample.Theorems.SparseTwin023
 public import TopologyByExample.Theorems.SparseTwin001
+public import TopologyByExample.Theorems.SpecialAronszajnCountablyParacompact
 public import TopologyByExample.Theorems.TorontoTraces
+import TopologyByExample.Theorems.DowkerAlephTwo.Space
+import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
+public import TopologyByExample.OpenProblems.Resolved.Helpers.MaMetaLindelof
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit1SetTheoretic`

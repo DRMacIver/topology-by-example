@@ -6,6 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+public import TopologyByExample.Spaces.CWManifoldBase
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.CWCompactTheorems
 import Mathlib.Tactic.TypeStar

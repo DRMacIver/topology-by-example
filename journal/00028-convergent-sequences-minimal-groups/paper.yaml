@@ -1,0 +1,76 @@
+id: TBE-J-00028
+slug: convergent-sequences-minimal-groups
+title: "Convergent Sequences in Infinite Countably Compact Minimal Groups"
+short_title: "Convergent sequences in countably compact minimal groups"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the proof and Lean 4 formalisation"
+open_problems:
+  - TBE-OP-0242
+  - TBE-OP-1576
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.MinimalSequence.sequence_of_dense_minimal
+  - TopologyByExample.OpenProblems.Solutions.MinimalSequence.op0242
+  - TopologyByExample.OpenProblems.Solutions.MinimalSequence.op1576
+  - TopologyByExample.OpenProblems.Solutions.MinimalSequence.bounded_kernel
+summary: >-
+  Proves in ZFC that every infinite precompact—and in particular every
+  infinite countably compact—minimal Hausdorff topological group contains a
+  nontrivial convergent sequence, settling questions of Dikranjan,
+  Shakhmatov, and Megrelishvili.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that every infinite precompact minimal Hausdorff
+  topological group—that is, every infinite minimal Hausdorff topological group
+  that embeds densely into a compact Hausdorff group—contains a nontrivial
+  convergent sequence. Since every countably compact Hausdorff topological group
+  is precompact, it follows immediately that every infinite countably compact
+  minimal Hausdorff topological group, and in particular every infinite countably
+  compact totally minimal Hausdorff topological group, contains a nontrivial
+  convergent sequence. This settles in the affirmative Problem 23 of Dikranjan
+  and Shakhmatov (2007) and Question 9.1(i)–(ii) of Dikranjan and Megrelishvili
+  (2014). Assuming towards a contradiction that a dense minimal subgroup $G$ of
+  a compact Hausdorff group $K$ contains no nontrivial convergent sequence,
+  essentiality of $G$ in $K$ forces every descending sequence of closed normal
+  subgroups of $K$ with finite intersection to become finite, while $G$ meets
+  every compact first-countable subspace of $K$ in a finite set. From these two
+  obstructions we deduce that every closed totally disconnected normal subgroup
+  of $K$ is finite, that every closed abelian normal subgroup of $K$ is finite
+  (via finite-orbit averaging of rational functionals on the Pontryagin dual),
+  and—using a volume-packing bound on chains of connected normal subgroups inside
+  finite-dimensional unitary representations from the Peter–Weyl theorem—that
+  $K$ itself is first-countable, contradicting that $G$ is infinite.
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ Problem 23 of Dikranjan and Shakhmatov,
+  *Selected topics from the structure theory of topological groups* (in *Open
+  Problems in Topology II*, 2007, Ch. 41, p. 393; TBE-OP-0242), recalled on p. 26
+  of Dikranjan and Shakhmatov, *Characterizing Lie groups by controlling their
+  zero-dimensional subgroups* (*Forum Math.* 30 (2018), 295–320; arXiv:1705.03425),
+  as well as its totally minimal special case, Question 9.1(ii) of Dikranjan and
+  Megrelishvili, *Minimality conditions in topological groups* (in *Recent
+  Progress in General Topology III*, 2014, Ch. 6, p. 314; TBE-OP-1576). In prior
+  published work, Shakhmatov (*Topology Appl.*, arXiv:0901.0175, 2009) proved
+  that every infinite minimal abelian group contains a nontrivial convergent
+  sequence (using the Prodanov–Stoyanov theorem that minimal abelian groups are
+  precompact) and constructed non-abelian totally minimal groups without
+  nontrivial convergent sequences (answering Question 9.1(iii) in the negative).
+  The present theorem establishes the general precompact minimal case without
+  commutativity or nilpotency hypotheses, recovering the abelian case and
+  answering the countably compact (and pseudocompact) minimal and totally
+  minimal questions in the affirmative. Literature searches through 2026 located
+  no prior published resolution of the general non-nilpotent countably compact
+  or precompact minimal cases; as always, no priority claim is made beyond the
+  checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00028-v1.0.0.pdf"

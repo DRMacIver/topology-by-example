@@ -6,15 +6,22 @@ Authors: David R. MacIver, Deklan Webster, Lucas Wiman, Evgenii Pavlov
 -/
 module
 
+import Mathlib.Topology.Separation.Connected
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.FrontierMined.Domains
 public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
-public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 public import TopologyByExample.OpenProblems.FrontierMined.NamedGHI
-public import TopologyByExample.OpenProblems.FrontierMined.NamedNOPQ
-public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
-public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
 public import TopologyByExample.OpenProblems.FrontierMined.Polish
+public import TopologyByExample.Theorems.ExcludedPointTopologies
+public import TopologyByExample.Theorems.OpenProblemTheorems
+public import TopologyByExample.Theorems.TinyBundle024
+public import TopologyByExample.Theorems.TinyBundle055
+import TopologyByExample.Operators.SparseTwin002
+import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
+import TopologyByExample.Theorems.PolishSpacesSmallStrata
+import TopologyByExample.Theorems.RightOrderSourceRepresentatives
+import TopologyByExample.Theorems.TinyBundle032
+import TopologyByExample.Theorems.TinyBundle046
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedABC
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedDEF
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedJKLM
@@ -23,30 +30,6 @@ public import TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedRS
 import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer003
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55
-import TopologyByExample.Operators.SparseTwin002
-import TopologyByExample.Spaces.CountableBouquetOfCircles
-public import TopologyByExample.Spaces.DiscreteReals
-public import TopologyByExample.Spaces.OscillatoryGraph
-import TopologyByExample.Spaces.TwoLimitLattice
-import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
-import TopologyByExample.Theorems.CompactParacompactProfiles
-import TopologyByExample.Theorems.Consolidated.Sweep29
-import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.ExcludedPointTopologies
-import TopologyByExample.Theorems.TinyBundle032
-import TopologyByExample.Theorems.TinyBundle019
-public import TopologyByExample.Theorems.OpenProblemTheorems
-public import TopologyByExample.Theorems.OrderIntervals
-import TopologyByExample.Theorems.PolishSpacesExclusionsV3
-public import TopologyByExample.Theorems.PolishSpacesOperators
-import TopologyByExample.Theorems.PolishSpacesOperators2
-public import TopologyByExample.Theorems.PolishSpacesPseudoArc
-import TopologyByExample.Theorems.PolishSpacesSmallStrata
-import TopologyByExample.Theorems.RightOrderSourceRepresentatives
-import TopologyByExample.Theorems.TinyBundle008
-import TopologyByExample.Theorems.TinyBundle046
-public import TopologyByExample.Theorems.TinyBundle024
-public import TopologyByExample.Theorems.TinyBundle055
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer015`

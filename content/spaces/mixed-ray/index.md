@@ -19,8 +19,8 @@ it.
 
 ## Description
 
-The space is [completely normal](completely-normal.md), [arc connected](arc-connected.md) and
-[locally arc connected](locally-arc-connected.md). It is [T₀](t0.md) and
+The space is [completely normal](completely-normal.md), [injectively path connected](injectively-path-connected.md) and
+[locally injectively path connected](locally-injectively-path-connected.md). It is [T₀](t0.md) and
 [has a closed point](has-closed-point.md), although the singleton at zero
 [is not closed](t1.md). The open cover by bounded initial intervals shows that it
 [fails countable metacompactness](countably-metacompact.md).

@@ -21,62 +21,40 @@ import Mathlib.Topology.Instances.Discrete
 public import Mathlib.Topology.Instances.ZMod
 public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.Sequences
-import TopologyByExample.ForbiddenTriples.Cardinals
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
-public import TopologyByExample.Spaces.RationalSlopeFan
-public import TopologyByExample.Spaces.SparseTwin017
 public import TopologyByExample.Spaces.CantorBranchRefinement
 public import TopologyByExample.Spaces.CountableClosureRefinement
-public import TopologyByExample.Spaces.SeparableRigidCW
-public import TopologyByExample.Spaces.SparseTwin014
-public import TopologyByExample.Spaces.EventuallyConstantOmegaOneENat
-public import TopologyByExample.Spaces.LabelledOmegaOne
 public import TopologyByExample.Spaces.IntervalSuspension
-public import TopologyByExample.Spaces.SparseTwin039
 public import TopologyByExample.Spaces.KnasterKuratowskiSheets
+public import TopologyByExample.Spaces.LabelledOmegaOne
+public import TopologyByExample.Spaces.RationalSlopeFan
 public import TopologyByExample.Spaces.RemovableRefinement
 public import TopologyByExample.Spaces.SectionIdeal
+public import TopologyByExample.Spaces.SeparableRigidCW
 public import TopologyByExample.Spaces.SparseTwin015
-public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.SparseTwin017
+public import TopologyByExample.Spaces.SparseTwin039
 public import TopologyByExample.Spaces.Strands
 public import TopologyByExample.Spaces.ThinDeletedReal
 public import TopologyByExample.Spaces.UpperNatRigidSum
-public import TopologyByExample.Theorems.TinyBundle011
-public import TopologyByExample.Theorems.ArcPathTools
-public import TopologyByExample.Theorems.SparseTwin014
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.TinyBundle020
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.SparseTwin056
-public import TopologyByExample.Theorems.SparseTwin060
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
-public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EventuallyConstantFunctionallyHausdorff
 public import TopologyByExample.Theorems.HairyDendrite
-public import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.KnasterDowkerBouquet
-public import TopologyByExample.Theorems.TinyBundle028
-public import TopologyByExample.Theorems.SparseTwin058
-public import TopologyByExample.Theorems.SparseTwin074
 public import TopologyByExample.Theorems.LutzerGDeltaDiagonal
-import TopologyByExample.Theorems.PairDensity
-public import TopologyByExample.Theorems.PolishSpacesExamples
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.RealPowerNotCompletelyNormal
-public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.RigidT0
-import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
-import TopologyByExample.Theorems.SigmaCompactPerfectlyNormalWeight
 public import TopologyByExample.Theorems.SmallSetTopology
+public import TopologyByExample.Theorems.SparseTwin060
 public import TopologyByExample.Theorems.StronglyConnectedPower
 public import TopologyByExample.Theorems.TinyBundle031
 public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import TopologyByExample.ForbiddenTriples.Cardinals
+import TopologyByExample.Theorems.GDeltaProperties
+import TopologyByExample.Theorems.PairDensity
+import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
+import TopologyByExample.Theorems.SigmaCompactPerfectlyNormalWeight
+import TopologyByExample.Theorems.SparseTwin056
 import TopologyByExample.Theorems.UniqueSequentialPaths
-public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard04`
@@ -2117,7 +2095,7 @@ theorem rayFun_mem {U : Set (OnePoint E)} (hU : ∞ ∈ U) {y : E} {J : Set ℕ}
 
 /-! ### The space -/
 
-/-- Every neighbourhood of `∞` that is open is arc connected. -/
+/-- Every neighbourhood of `∞` that is open is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_of_infty {U : Set (OnePoint E)} (hUo : IsOpen U)
     (hU : ∞ ∈ U) :
     TopologyByExample.InjectivelyPathConnectedSpace U := by
@@ -2186,7 +2164,7 @@ theorem injectivelyPathConnectedSpace_of_infty {U : Set (OnePoint E)} (hUo : IsO
           rw [ray_apply_of_ne (Ne.symm hm2), ray_apply_of_ne (Ne.symm hm2')] at this
           exact (hj this).elim
 
-/-- Products of finitely many coordinate balls are arc connected. -/
+/-- Products of finitely many coordinate balls are injectively path connected. -/
 theorem injectivelyPathConnectedSpace_pi {J : Set ℕ} {x : E} {ε : ℕ → ℝ} :
     TopologyByExample.InjectivelyPathConnectedSpace
       (((↑) : E → OnePoint E) '' J.pi fun i ↦ Metric.ball (x i) (ε i)) := by
@@ -2206,7 +2184,7 @@ theorem injectivelyPathConnectedSpace_pi {J : Set ℕ} {x : E} {ε : ℕ → ℝ
     simp only [add_right_inj] at h
     exact Subtype.ext (smul_left_injective ℝ hab h)
 
-/-- The one-point compactification of `E` is locally arc connected. -/
+/-- The one-point compactification of `E` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace :
     TopologyByExample.LocallyInjectivelyPathConnectedSpace (OnePoint E) := by
   refine ⟨fun x U hU hx ↦ ?_⟩

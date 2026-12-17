@@ -14,8 +14,6 @@ public import TopologyByExample.Theorems.Consolidated.Deep
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.Sweep30
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedHomeomorphismsPart02`

@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.NovakTightness
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest

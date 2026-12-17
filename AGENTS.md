@@ -28,6 +28,9 @@ derived from them (`docs/agents/design.md`).
   between our content and a source are pinned with a note in `data/crosswalks/content--sources/differences.yaml`.
 - **Results are proved in Lean before they are listed.** The published site shows only Lean-verified results;
   nothing is marked `proved` without a complete proof, and derived values are never stored (`docs/agents/content.md`).
+- **Every journal paper must be formalised.** Follow the claim-by-claim verification and independent
+  review in [journal/README.md](journal/README.md) before publication or revision, including surveys.
+  Reuse the compiled library and formalise any missing steps or stronger claims before release.
 - **Never edit generated files or imported layers by hand**: `data/sources/*/charts/*.csv` (change
   `transcription/adjudications.csv` and run `tools/assemble_charts.py`), the π-Base snapshot
   (`tools/import_pibase.py`), the pinned book–π-Base disagreements (`compare_pibase --write-disagreements`).
@@ -211,7 +214,7 @@ uv run tools/lean_cache.py build [lake args]           # lake build --wfail shar
 ```
 
 Continuous integration runs full `uv run pytest` (including content validation, study replay and strict/draft site builds), `lake build --wfail` and `lake lint`; on a pull request the Lean
-job builds and lints only when Lean inputs change, waiting for main's cached build of the base commit
+job builds and lints only when Lean inputs change, restoring the newest matching cached build on main
 (`docs/agents/lean.md`). Pages builds its
 deployment artifact with `site build --strict` (`.github/workflows/`). The test suite is described
 in `docs/agents/tools.md`. The textbook Lake package (`lean/Textbooks`) is built by a separate
@@ -305,6 +308,7 @@ Read the ones your task touches.
 | [`docs/agents/design.md`](docs/agents/design.md) | before proposing a change of direction or design: the owner's decisions and conventions |
 | [`docs/agents/state.md`](docs/agents/state.md) | to know what each study, phase and batch built (counts, spaces, Lean files) |
 | [`docs/agents/working-method.md`](docs/agents/working-method.md) | before running or joining a batch of work: pipeline, worker conditions, lessons |
+| [`docs/agents/merge-open-prs.md`](docs/agents/merge-open-prs.md) | when reviewing, fixing, adjudicating priority for, and unifying open pull requests onto `main` |
 | [`docs/agents/content.md`](docs/agents/content.md) | before editing `content/` (with `content/README.md` and `content/STYLE.md`) |
 | [`docs/agents/data.md`](docs/agents/data.md) | before touching `data/`: source layers, crosswalks, chart transcription, schemas |
 | [`docs/agents/references.md`](docs/agents/references.md) | before consulting or citing a reference copy: ids, page offsets, bundling conventions |

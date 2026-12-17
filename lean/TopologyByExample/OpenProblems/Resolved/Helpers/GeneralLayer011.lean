@@ -10,6 +10,15 @@ public import Mathlib.SetTheory.Cardinal.Aleph
 public import Mathlib.SetTheory.Cardinal.Free
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer009
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010
+public import Mathlib.Topology.Algebra.Group.Defs
+public import Mathlib.Topology.Defs.Sequences
+public import Mathlib.Topology.MetricSpace.Defs
+import Mathlib.GroupTheory.FreeGroup.Reduce
+import Mathlib.Logic.Equiv.Fintype
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Topology.Sequences
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer011`

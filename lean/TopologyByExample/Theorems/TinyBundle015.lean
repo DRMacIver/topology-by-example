@@ -8,7 +8,6 @@ module
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.SmallClasses

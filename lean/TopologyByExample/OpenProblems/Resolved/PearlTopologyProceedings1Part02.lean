@@ -13,9 +13,7 @@ import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 import Mathlib.Topology.MetricSpace.PiNat
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
-import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
-public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.TinyBundle031
 
 /-!

@@ -14,6 +14,7 @@ public import TopologyByExample.Theorems.PolishSpacesKeller
 import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.TinyBundle069
 import Mathlib.Tactic.Lemma
+public import TopologyByExample.Theorems.OpenNatExtension
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle017`

@@ -5,12 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Theorems.PolishSpacesAtlasBase
-public import TopologyByExample.Theorems.PolishSpacesKeller
-public import TopologyByExample.Theorems.PolishSpacesOperators2
-public import TopologyByExample.Theorems.UniformConeCompact
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 

@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.StandardLimits
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.LexicographicPlaneGroup
-public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
+public import TopologyByExample.Spaces.MichaelLine
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Cellular families in the Michael line and lexicographic orders

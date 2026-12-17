@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.DeLaVega.Traces
 public import TopologyByExample.Theorems.SparseTwin088
+import TopologyByExample.Theorems.DeLaVega.GdeltaDensity
 
 /-!
 # From density at most `𝔠` to cardinality at most `𝔠` in homogeneous compacta

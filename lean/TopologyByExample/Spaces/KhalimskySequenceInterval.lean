@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # The Khalimsky sequence interval

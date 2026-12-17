@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Order.Interval.Set.Nat
-public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Separation

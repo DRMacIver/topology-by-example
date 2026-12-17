@@ -12,14 +12,15 @@ import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.SetTheory.Cardinal.Subfield
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Topology.Algebra.Module.Cardinality
+public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
-public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 public import TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin
-public import TopologyByExample.OpenProblems.Opit1SetTheoretic
-public import TopologyByExample.OpenProblems.Opit2Ch38To55
-public import TopologyByExample.OpenProblems.QagtPartQ2
-public import TopologyByExample.OpenProblems.QagtPartQ3
+public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
+public import TopologyByExample.OpenProblems.TopologicalGroups
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
+public import TopologyByExample.Theorems.Lawrence.Main
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer005
 import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
@@ -30,17 +31,6 @@ public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer052
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2
 import TopologyByExample.OpenProblems.Resolved.QagtPartQ3
 public import TopologyByExample.OpenProblems.Resolved.TkachukCpVol4
-public import TopologyByExample.OpenProblems.SetTheoreticFlagship
-public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
-public import TopologyByExample.OpenProblems.TopologicalGroups
-public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
-public import TopologyByExample.Theorems.Lawrence.Main
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.SparseTwin008
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer060`

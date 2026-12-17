@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.RudinPart04
+public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Theorems.DispersionTail
+import TopologyByExample.Spaces.RudinPart03
 
 /-!
 # The dispersion tail over Rudin's Dowker space

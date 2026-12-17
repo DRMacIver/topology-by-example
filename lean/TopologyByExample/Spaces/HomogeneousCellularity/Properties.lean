@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.HomogeneousCellularity.Extensions
 public import TopologyByExample.Theorems.TinyBundle039
-public import TopologyByExample.Theorems.SparseTwin021
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 

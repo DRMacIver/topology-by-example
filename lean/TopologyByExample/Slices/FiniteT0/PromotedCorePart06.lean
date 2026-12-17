@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.BundlePart09
 public import TopologyByExample.Slices.FiniteT0.BundlePart12
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart06a
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart06b
 public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch17
 import Mathlib.Tactic.TypeStar
 

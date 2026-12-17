@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Spaces.GoodManifoldPart02
 public import TopologyByExample.Spaces.SparseTwin052
+public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SparseTwin048
 import Mathlib.Tactic.TypeStar
 
 /-!

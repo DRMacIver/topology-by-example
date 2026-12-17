@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Analysis.Real.OfDigits
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
@@ -19,6 +18,7 @@ public import Mathlib.Topology.MetricSpace.Sequences
 public import Mathlib.Topology.UrysohnsLemma
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
+public import Mathlib.Analysis.Real.OfDigits
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer035`

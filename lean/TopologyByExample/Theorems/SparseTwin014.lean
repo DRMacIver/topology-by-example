@@ -165,7 +165,7 @@ theorem exists_arc_to {w q : X} (γ : Path w q) (hγ : Function.Injective γ) (h
     · simp only [f, hs1, ite_false] at hs
       exact (hs rfl).elim
 
-/-- The minimal neighbourhood is arc connected. -/
+/-- The minimal neighbourhood is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_of_minimal
     [InjectivelyPathConnectedSpace X] : InjectivelyPathConnectedSpace V := by
   refine ⟨fun y z hyz ↦ ?_⟩
@@ -215,7 +215,7 @@ theorem injectivelyPathConnectedSpace_of_minimal
 
 end Minimal
 
-/-- An arc connected Alexandrov space is locally arc connected. -/
+/-- An injectively path connected Alexandrov space is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_of_alexandrovDiscrete [AlexandrovDiscrete X]
     [InjectivelyPathConnectedSpace X] : LocallyInjectivelyPathConnectedSpace X where
   exists_open x U hU hxU := by

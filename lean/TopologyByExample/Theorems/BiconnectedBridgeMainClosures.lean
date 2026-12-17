@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Theorems.FullNormalityTransfers
-public import TopologyByExample.Theorems.TinyBundle025
 public import TopologyByExample.Theorems.SparseTwin016
+public import TopologyByExample.Theorems.TinyBundle025
+import TopologyByExample.Theorems.CompactHausdorffCore
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -34,7 +35,7 @@ namespace TopologyByExample.BiconnectedBridgeTree
 
 section General
 
-variable {B : Type}
+variable {B : Type*}
 
 /-! ### Helper: row index and cardinality of `BiconnectedBridge.Ord` -/
 
@@ -58,7 +59,8 @@ private def ordSample : BiconnectedBridge.Ord :=
       (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.2) h),
     fun _ h ↦ p_ne_q (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.1) h)⟩
 
-private theorem mk_ord_eq_continuum : #BiconnectedBridge.Ord = 𝔠 := by
+/-- The ordinary part of a bridge has size continuum. -/
+theorem mk_ord_eq_continuum : #BiconnectedBridge.Ord = 𝔠 := by
   apply le_antisymm
   · have hZ : #BiconnectedBridge.Z ≤ 𝔠 :=
       (mk_set_le _).trans_eq (by simp [mk_prod, mk_real, continuum_mul_self])
@@ -153,13 +155,9 @@ private theorem isClosedEmbedding_spine : IsClosedEmbedding BiconnectedBridge.sp
   rw [hr]
   exact isClosed_singleton.preimage (continuous_fst.comp continuous_subtypeVal)
 
-/-- The closed copy of the single ultrafilter space obstructs sequentiality of the bridge tree. -/
-theorem not_sequentialSpace [TopologicalSpace B] [T1Space B] [Nonempty B] :
-    ¬SequentialSpace (BiconnectedBridgeTree B) := by
+/-- A single bridge already fails to be sequential. -/
+theorem bridge_not_sequential : ¬SequentialSpace BiconnectedBridge.Space := by
   intro _
-  let b : B := Classical.ofNonempty
-  have : SequentialSpace BiconnectedBridge.Space :=
-    sequentialSpace_of_isClosedEmbedding (isClosedEmbedding_copy_base b)
   have : SequentialSpace UltrafilterNat :=
     sequentialSpace_of_isClosedEmbedding isClosedEmbedding_spine
   let f : SingleUltrafilter freeU → UltrafilterNat :=
@@ -203,14 +201,22 @@ theorem not_sequentialSpace [TopologicalSpace B] [T1Space B] [Nonempty B] :
   exact SingleUltrafilter.not_isOpen_singleton_point
     (isOpen_discrete ({SingleUltrafilter.point freeU} : Set (SingleUltrafilter freeU)))
 
-/-! ### Failure of sequential discreteness -/
-
-/-- A fixed finite row of a bridge contains an injective sequence converging to its foot,
-refuting sequential discreteness. -/
-theorem not_sequentiallyDiscreteSpace [TopologicalSpace B] [Nonempty B] :
-    ¬SequentiallyDiscreteSpace (BiconnectedBridgeTree B) := by
+/-- The closed copy of the single ultrafilter space obstructs sequentiality of the bridge tree. -/
+theorem not_sequentialSpace [TopologicalSpace B] [T1Space B] [Nonempty B] :
+    ¬SequentialSpace (BiconnectedBridgeTree B) := by
   intro _
   let b : B := Classical.ofNonempty
+  have : SequentialSpace BiconnectedBridge.Space :=
+    sequentialSpace_of_isClosedEmbedding (isClosedEmbedding_copy_base b)
+  exact bridge_not_sequential this
+
+/-! ### Failure of sequential discreteness -/
+
+/-- An injective continuous image of the bridge has a nontrivial convergent sequence. -/
+theorem not_sequentiallyDiscrete_of_bridge {X : Type*} [TopologicalSpace X]
+    {f : BiconnectedBridge.Space → X} (hf : Continuous f) (hi : Function.Injective f) :
+    ¬SequentiallyDiscreteSpace X := by
+  intro _
   let seqZ : ℕ → BiconnectedBridge.Z := fun n ↦
     ⟨(KnasterKuratowski.someEndpoint, 1 / (n + 3 : ℝ)),
       KnasterKuratowski.someEndpoint_mem.1,
@@ -239,16 +245,23 @@ theorem not_sequentiallyDiscreteSpace [TopologicalSpace B] [Nonempty B] :
     change (1 : ℝ) / (↑(n + 2) + 1) = 1 / (↑n + 3)
     push_cast
     ring
-  let u : ℕ → BiconnectedBridgeTree B := fun n ↦ copy (base b) (slice 0 (seqZ n))
+  let u : ℕ → X := fun n ↦ f (slice 0 (seqZ n))
   have hu_inj : Function.Injective u :=
-    (injective_copy_base b).comp fun m n h ↦
+    hi.comp fun m n h ↦
       hseqZ_inj (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.1) h)
-  have hu_tendsto : Tendsto u atTop (𝓝 (copy (base b) (slice 0 p))) :=
-    ((continuous_copy (base b)).comp (continuous_slice 0)).continuousAt.tendsto.comp hseqZ_tendsto
-  have : HasNontrivialConvergentSequence (BiconnectedBridgeTree B) :=
-    ⟨u, copy (base b) (slice 0 p), hu_inj, hu_tendsto⟩
+  have hu_tendsto : Tendsto u atTop (𝓝 (f (slice 0 p))) :=
+    (hf.comp (continuous_slice 0)).continuousAt.tendsto.comp hseqZ_tendsto
+  have : HasNontrivialConvergentSequence X :=
+    ⟨u, f (slice 0 p), hu_inj, hu_tendsto⟩
   exact CompactHausdorff.sequentiallyDiscrete_not_hasNontrivialConvergentSequence
-    (X := BiconnectedBridgeTree B) inferInstance
+    (X := X) inferInstance
+
+/-- A fixed finite row of a bridge contains an injective sequence converging to its foot,
+refuting sequential discreteness. -/
+theorem not_sequentiallyDiscreteSpace [TopologicalSpace B] [Nonempty B] :
+    ¬SequentiallyDiscreteSpace (BiconnectedBridgeTree B) :=
+  not_sequentiallyDiscrete_of_bridge (continuous_copy (base (Classical.ofNonempty : B)))
+    (injective_copy_base _)
 
 /-! ### Failure of the countable chain condition -/
 
@@ -514,7 +527,8 @@ private theorem isClosed_constBand [TopologicalSpace B] {K : Set BiconnectedBrid
   rw [heq]
   split <;> first | exact hK.union isClosed_singleton | simpa using hK
 
-private theorem exists_child_in_open_sdiff [TopologicalSpace B]
+/-- Every neighbourhood meets a child outside a prescribed closed trace missing the foot. -/
+theorem exists_child_in_open_sdiff [TopologicalSpace B]
     {U : Set (BiconnectedBridgeTree B)} (hU : IsOpen U) {x : BiconnectedBridgeTree B} (hx : x ∈ U)
     {K : Set BiconnectedBridge.Space} (hK : IsClosed K) (hneg : neg ∉ K) :
     ∃ u : BiconnectedBridge.Ord, child x u ∈ U ∧ u.val ∉ K := by
@@ -624,38 +638,45 @@ private theorem countablyTightSpace_bridge : CountablyTightSpace BiconnectedBrid
         (hCcl n ⟨hy, rfl⟩)
   exact ⟨C', hC'sub, hC'c, closure_minimal hAcl isClosed_closure hx⟩
 
+/-- The countable closure of a set has closed inverse image under every continuous
+map from a space of countable tightness. -/
+theorem tightPreimage {T : Type*} [TopologicalSpace T] (A : Set T)
+    {Y : Type*} [TopologicalSpace Y] [CountablyTightSpace Y]
+    (f : Y → T) (hf : Continuous f) :
+    IsClosed (f ⁻¹' {y | ∃ C ⊆ A, C.Countable ∧ y ∈ closure C}) := by
+  let A' : Set T := {y | ∃ C ⊆ A, C.Countable ∧ y ∈ closure C}
+  rw [← closure_subset_iff_isClosed]
+  intro y hy
+  obtain ⟨D, hD, hDc, hyD⟩ := CountablyTightSpace.out (f ⁻¹' A') y hy
+  have hD' : ∀ d : D, ∃ C ⊆ A, C.Countable ∧ f d.val ∈ closure C := fun d ↦ hD d.property
+  choose C hCA hCc hCmem using hD'
+  have : Countable D := hDc.to_subtype
+  let U : Set T := ⋃ d : D, C d
+  have hUA : U ⊆ A := iUnion_subset hCA
+  have hUc : U.Countable := countable_iUnion hCc
+  have hDU : D ⊆ f ⁻¹' closure U := fun d hd ↦
+    closure_mono (subset_iUnion C ⟨d, hd⟩) (hCmem ⟨d, hd⟩)
+  have hfy : f y ∈ closure U :=
+    closure_minimal hDU (isClosed_closure.preimage hf) hyD
+  exact ⟨U, hUA, hUc, hfy⟩
+
 /-- Countable tightness passes from the seed to the whole bridge tree via the final topology. -/
 theorem countablyTightSpace [TopologicalSpace B] [CountablyTightSpace B] :
     CountablyTightSpace (BiconnectedBridgeTree B) := by
   constructor
   intro A x hx
   let A' : Set (BiconnectedBridgeTree B) := {y | ∃ C ⊆ A, C.Countable ∧ y ∈ closure C}
-  have hstep : ∀ {Y : Type} [TopologicalSpace Y] [CountablyTightSpace Y]
-      (f : Y → BiconnectedBridgeTree B), Continuous f → IsClosed (f ⁻¹' A') := by
-    intro Y _ _ f hf
-    rw [← closure_subset_iff_isClosed]
-    intro y hy
-    obtain ⟨D, hD, hDc, hyD⟩ := CountablyTightSpace.out (f ⁻¹' A') y hy
-    have hD' : ∀ d : D, ∃ C ⊆ A, C.Countable ∧ f d.val ∈ closure C := fun d ↦ hD d.property
-    choose C hCA hCc hCmem using hD'
-    have : Countable D := hDc.to_subtype
-    let U : Set (BiconnectedBridgeTree B) := ⋃ d : D, C d
-    have hUA : U ⊆ A := iUnion_subset hCA
-    have hUc : U.Countable := countable_iUnion hCc
-    have hDU : D ⊆ f ⁻¹' closure U := fun d hd ↦
-      closure_mono (subset_iUnion C ⟨d, hd⟩) (hCmem ⟨d, hd⟩)
-    have hfy : f y ∈ closure U :=
-      closure_minimal hDU (isClosed_closure.preimage hf) hyD
-    exact ⟨U, hUA, hUc, hfy⟩
   have hA'cl : IsClosed A' := by
     rw [isClosed_iff]
     let : CountablyTightSpace BiconnectedBridge.Space := countablyTightSpace_bridge
-    exact ⟨hstep base continuous_base, fun w ↦ hstep (copy w) (continuous_copy w)⟩
+    exact ⟨tightPreimage A base continuous_base,
+      fun w ↦ tightPreimage A (copy w) (continuous_copy w)⟩
   have hAA' : A ⊆ A' := fun y hy ↦ ⟨{y}, singleton_subset_iff.mpr hy, countable_singleton y,
     subset_closure rfl⟩
   exact closure_minimal hAA' hA'cl hx
 
-private theorem countablyTightSpace_of_isInducing {X Y : Type*} [TopologicalSpace X]
+/-- Countable tightness passes to subspaces. -/
+theorem countablyTightSpace_of_isInducing {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [CountablyTightSpace Y] {f : X → Y} (hf : IsInducing f) :
     CountablyTightSpace X := by
   constructor
@@ -678,13 +699,16 @@ theorem not_countablyTightSpace_of_not [TopologicalSpace B] (h : ¬CountablyTigh
 
 /-! ### Cardinality -/
 
-/-- Whenever the seed has cardinality at most continuum, the bridge tree has cardinality
-continuum. -/
-theorem cardinality_eq_continuum (hB : #B ≤ 𝔠) :
-    #(BiconnectedBridgeTree B) = 𝔠 := by
+/-- The bridge tree has the larger of continuum and the seed cardinality. -/
+theorem cardinality_eq_max :
+    #(BiconnectedBridgeTree B) = max #B 𝔠 := by
+  let κ := max #B 𝔠
+  have hc : 𝔠 ≤ κ := le_max_right _ _
+  have hB : #B ≤ κ := le_max_left _ _
+  have hk := aleph0_le_continuum.trans hc
   apply le_antisymm
   · let layer (d : ℕ) : Set (BiconnectedBridgeTree B) := {x | x.depth = d}
-    have hlayer : ∀ d : ℕ, #(layer d) ≤ 𝔠 := by
+    have hlayer : ∀ d : ℕ, #(layer d) ≤ κ := by
       intro d
       induction d with
       | zero =>
@@ -709,8 +733,8 @@ theorem cardinality_eq_continuum (hB : #B ≤ 𝔠) :
           | child _ _ => exact (Nat.succ_ne_zero _ hx).elim
         calc #(layer 0) ≤ #(ℕ ⊕ B) := mk_le_of_injective he
           _ = ℵ₀ + #B := by simp [mk_sum]
-          _ ≤ 𝔠 + 𝔠 := add_le_add aleph0_le_continuum hB
-          _ = 𝔠 := add_eq_left aleph0_le_continuum le_rfl
+          _ ≤ κ + κ := add_le_add hk hB
+          _ = κ := add_eq_left hk le_rfl
       | succ d ih =>
         let e : layer (d + 1) → layer d × BiconnectedBridge.Ord := fun ⟨x, hx⟩ ↦
           match x, hx with
@@ -731,21 +755,32 @@ theorem cardinality_eq_continuum (hB : #B ≤ 𝔠) :
               have hu : u = t := congrArg Prod.snd hxy
               subst hw; subst hu; rfl
         calc #(layer (d + 1)) ≤ #(layer d × BiconnectedBridge.Ord) := mk_le_of_injective he
-          _ = #(layer d) * #BiconnectedBridge.Ord := by simp [mk_prod]
-          _ ≤ 𝔠 * 𝔠 := mul_le_mul' ih mk_ord_eq_continuum.le
-          _ = 𝔠 := continuum_mul_self
+          _ = #(layer d) * 𝔠 := by simp [mk_prod, mk_ord_eq_continuum]
+          _ ≤ κ * κ := mul_le_mul' ih hc
+          _ = κ := mul_eq_self hk
     let f : BiconnectedBridgeTree B → Σ d : ℕ, layer d := fun x ↦ ⟨x.depth, ⟨x, rfl⟩⟩
     have hf : Function.Injective f := fun x y h ↦ by
       have := congrArg (fun z : Σ d : ℕ, layer d ↦ z.2.val) h
       exact this
     calc #(BiconnectedBridgeTree B) ≤ #(Σ d : ℕ, layer d) := mk_le_of_injective hf
       _ = Cardinal.sum (fun d : ℕ ↦ #(layer d)) := mk_sigma _
-      _ ≤ Cardinal.sum (fun _ : ℕ ↦ 𝔠) := Cardinal.sum_le_sum _ _ hlayer
-      _ = ℵ₀ * 𝔠 := by simp [Cardinal.sum_const]
-      _ = 𝔠 := mul_eq_right aleph0_le_continuum aleph0_le_continuum aleph0_ne_zero
-  · rw [← mk_ord_eq_continuum]
-    exact mk_le_of_injective (f := fun p : BiconnectedBridge.Ord ↦ child (apex 0) p)
+      _ ≤ Cardinal.sum (fun _ : ℕ ↦ κ) := Cardinal.sum_le_sum _ _ hlayer
+      _ = ℵ₀ * κ := by simp [Cardinal.sum_const]
+      _ = κ := mul_eq_right hk hk aleph0_ne_zero
+  · refine max_le (mk_le_of_injective base_injective) ?_
+    have hi : Function.Injective (fun p : BiconnectedBridge.Ord ↦ child (B := B) (apex 0) p) :=
       fun _ _ h ↦ (child.inj h).2
+    simpa [mk_ord_eq_continuum] using lift_mk_le_lift_mk_of_injective hi
+
+/-- A seed of size at most continuum gives a tree of size continuum. -/
+theorem cardinality_eq_continuum (hB : #B ≤ 𝔠) :
+    #(BiconnectedBridgeTree B) = 𝔠 :=
+  cardinality_eq_max.trans (max_eq_right hB)
+
+/-- A seed of size $2^{\mathfrak{c}}$ gives a tree of the same size. -/
+theorem cardinality_eq_two_pow_continuum (hB : #B = 2 ^ 𝔠) :
+    #(BiconnectedBridgeTree B) = 2 ^ 𝔠 := by
+  rw [cardinality_eq_max, hB, max_eq_left (cantor 𝔠).le]
 
 /-- If the seed has cardinality exceeding $2^{\mathfrak{c}}$, so does the bridge tree. -/
 theorem not_cardinality_atMost_of_not (hB : ¬(#B ≤ 2 ^ 𝔠)) :

@@ -6,23 +6,13 @@ Authors: Evgenii Pavlov, Deklan Webster, Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.OpenProblems.RecentProgress2
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
+import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer052
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer055
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part02
-public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
-public import TopologyByExample.Theorems.Consolidated.TreeLike
-import TopologyByExample.Theorems.KCSquare
-import TopologyByExample.Theorems.SparseTwin016
-import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer061`

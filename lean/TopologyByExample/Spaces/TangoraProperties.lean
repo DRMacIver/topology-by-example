@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.SparseTwin044
+public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # `TopologyByExample.Spaces.TangoraProperties`

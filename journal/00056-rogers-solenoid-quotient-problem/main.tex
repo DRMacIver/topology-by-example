@@ -1,0 +1,360 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Sph}{S^1}
+\newcommand{\argp}{\operatorname{arg}}
+
+\title[Rogers's Solenoid-Quotient Problem for Cyclic Homogeneous Curves]{A Negative Answer to Rogers's Solenoid-Quotient Problem for Cyclic Indecomposable Homogeneous Curves}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, directed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We give a negative answer in $\ZFC$ to J.\ T.\ Rogers, Jr.'s solenoid-quotient problem for cyclic indecomposable homogeneous curves (Problem~91 of W.\ Lewis's \emph{Continuum Theory Problems}, catalogued as \TbeOp{0721}) and to its non-tree-like formulation without fiber homogeneity (Contributed Problem~F21 in \emph{Problems from Topology Proceedings}, catalogued as \TbeOp{1225}). We establish a self-contained cohomological obstruction: if a compact Hausdorff space $X$ admits two continuous maps $g_0, g_1 : X \to \Sph$ satisfying no nontrivial integral relation $g_0(x)^a g_1(x)^b = \exp(F(x))$ with $(a, b) \in \Z^2 \setminus \{(0, 0)\}$ and continuous $F : X \to \R$, then $X$ admits an essential continuous map onto $\Sph$, is not tree-like, is not homeomorphic to any solenoid, and admits no continuous, open, closed surjection onto a solenoid whose fibers are all tree-like continua. The proof combines three direct arguments: lifting circle maps on tree-like continua via spanning-tree alignment on fine nerves, descending circle maps along continuous decompositions with tree-like fibers via Tietze extension and fiberwise minimum normalization, and proving pairwise integral dependence of circle maps on every solenoid by passage to a finite coordinate stage along a continuous real winding path. Applying this obstruction to the homogeneous indecomposable metric curve constructed in companion article~\cite{TBEJ00009} refutes both \TbeOp{0721} and \TbeOp{1225}.
+\end{abstract}
+\JournalMasthead{TBE-J-00056}{1.1.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, reviewed by Claude Opus 5.5; directed by Deklan Webster. Settles \TbeOp{0721} and \TbeOp{1225}. Article page: \url{https://topologybyexample.com/journal/00056/}. CC BY 4.0.}
+
+\section{Introduction}
+
+A \emph{metric continuum} is a nonempty, compact, connected metrizable space; a \emph{curve} is a metric continuum of covering dimension~$1$ (that is, $\dim(X) \le 1$ and $\dim(X) \not\le 0$). A continuum $X$ is \emph{homogeneous} if for every $x, y \in X$ there is a self-homeomorphism $h : X \xrightarrow{\sim} X$ with $h(x) = y$, and \emph{indecomposable} if it cannot be expressed as the union of two proper subcontinua. Let $\Sph = \{z \in \mathbb{C} : |z| = 1\}$ be the unit circle, with universal covering map $\exp : \R \to \Sph$, $\exp(t) = e^{it}$, and principal argument $\argp : \Sph \to (-\pi, \pi]$ satisfying $\exp(\argp(z)) = z$.
+
+A continuous map $f : X \to \Sph$ is \emph{nullhomotopic} (or \emph{inessential}) if there exist $c \in \Sph$ and a continuous homotopy $H : X \times [0, 1] \to \Sph$ such that $H(x, 0) = f(x)$ and $H(x, 1) = c$ for all $x \in X$; otherwise $f$ is \emph{essential}. A continuum $X$ is \emph{cyclic} (in the sense of Rogers and Lewis) if it admits an essential continuous map $g : X \to \Sph$.
+
+A \emph{solenoid} is a topological space homeomorphic to the inverse limit
+\[
+  \Sigma_{\mathbf{m}} \;=\; \bigl\{\, x \in (\Sph)^{\N} : \forall k \in \N,\; x_{k+1}^{m_k} = x_k \,\bigr\}
+\]
+for some sequence of integers $\mathbf{m} = (m_k)_{k \in \N}$ with $m_k \ge 2$ for every $k \in \N$, equipped with the subspace topology from the product $(\Sph)^{\N}$. A \emph{tree-like continuum} is a metric continuum $K$ such that every finite open cover of $K$ admits a finite refinement by nonempty open sets $U_1, \dots, U_m$ ($m \ge 1$) of order at most~$2$ (no three distinct members intersect) whose nerve is a tree: connected, with exactly $m - 1$ unordered intersecting pairs $\{i, j\}$ ($i < j$). A \emph{continuous decomposition} of a compact Hausdorff space $X$ onto a Hausdorff quotient $Y$ is a continuous, open, closed surjection $\pi : X \to Y$.
+
+Following Hagopian's characterization of solenoids~\cite{Hagopian1977} and Rogers's decomposition theorems for homogeneous continua~\cite{Rogers1982}, every classical cyclic indecomposable homogeneous curve was either a solenoid or a solenoid of pseudo-arcs. In~\cite{KrupskiRogers1991}, P.\ Krupski and J.\ T.\ Rogers, Jr.\ proved that for \emph{finitely cyclic} homogeneous curves---inverse limits of finite graphs of bounded genus---this dichotomy holds unconditionally: every non-tree-like finitely cyclic homogeneous curve is either a solenoid or admits a continuous decomposition into tree-like homogeneous continua with quotient space a solenoid.
+
+Without the bounded-genus restriction, Rogers posed the following two closely related problems, both compiled in E.\ Pearl's \emph{Problems from Topology Proceedings}~\cite{Pearl2003}:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Rogers's cyclic solenoid-quotient dichotomy} (W.\ Lewis~\cite[Problem~91, p.~380]{Lewis1983}; reprinted in~\cite[Lewis, Problem~91, p.~175; Rogers, pp.~207--208]{Pearl2003}; catalogued as \TbeOp{0721}): Must every cyclic, indecomposable, homogeneous one-dimensional metric continuum either be a solenoid or admit a continuous decomposition into tree-like homogeneous continua with quotient space a solenoid?
+  \item \emph{Rogers's non-tree-like solenoid-decomposition problem} (\cite[Contributed Problems, F21, p.~28]{Pearl2003}; catalogued as \TbeOp{1225}): Must every indecomposable, homogeneous, non-tree-like metric curve that is not a solenoid admit a continuous decomposition into tree-like continua whose quotient is a solenoid?
+\end{enumerate}
+(A closely related formulation assuming both an essential circle map and non-solenoidality appeared in~\cite[Ch.~20, Question~22, p.~309]{Rogers1990} and was settled in companion article~\cite{TBEJ00009} alongside Lewis and Rogers's circle-likeness question.)
+
+In this paper we answer both \TbeOp{0721} and \TbeOp{1225} in the negative by isolating the general circle-map obstruction that excludes both solenoids and solenoid quotients with tree-like fibers.
+
+\begin{definition}[Pairwise dependence of circle maps]
+A topological space $X$ is \emph{circle-pair dependent} if for every pair of continuous maps $f, g : X \to \Sph$, there exist $(a, b) \in \Z^2 \setminus \{(0, 0)\}$ and a continuous function $F : X \to \R$ such that
+\[
+  \exp(F(x)) \;=\; f(x)^a g(x)^b \qquad \text{for all } x \in X.
+\]
+\end{definition}
+
+Equivalently, $X$ fails to be circle-pair dependent if and only if there exist continuous maps $g_0, g_1 : X \to \Sph$ such that whenever $a, b \in \Z$ and $F : X \to \R$ is continuous with $\exp(F(x)) = g_0(x)^a g_1(x)^b$ for all $x \in X$, necessarily $a = b = 0$.
+
+\begin{theorem}[Cohomological obstruction to solenoid quotients]\label{thm:obstruction}
+Let $X$ be a compact Hausdorff space that is not circle-pair dependent. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $X$ admits a continuous map $f : X \to \Sph$ that has no continuous real lift $F : X \to \R$ with $\exp \circ F = f$;
+  \item $f$ is essential (not nullhomotopic), so $X$ is cyclic whenever $X$ is a continuum;
+  \item $X$ is not a tree-like continuum;
+  \item $X$ is not homeomorphic to any solenoid;
+  \item there exists no continuous, open, closed surjection $\pi : X \to Y$ onto a solenoid $Y$ such that every fiber $\pi^{-1}(y)$ ($y \in Y$) is a tree-like continuum.
+\end{enumerate}
+\end{theorem}
+
+Combining \cref{thm:obstruction} with the homogeneous indecomposable metric curve constructed in companion article~\cite{TBEJ00009} yields the negative resolution of both open problems.
+
+\begin{theorem}\label{thm:main}
+There exists a homogeneous, indecomposable, one-dimensional metric continuum $X$ that admits an essential continuous map onto $\Sph$, is not tree-like, is not homeomorphic to any solenoid, and admits no continuous, open, closed surjection onto a solenoid whose fibers are all tree-like continua. Consequently, both \TbeOp{0721} and \TbeOp{1225} have negative answers in $\ZFC$.
+\end{theorem}
+
+\begin{remark}[Literature status]
+Krupski and Rogers~\cite{KrupskiRogers1991} proved a positive answer to Rogers's solenoid-quotient question under the additional hypothesis that the homogeneous curve is finitely cyclic (an inverse limit of finite graphs of bounded genus), complementing Hagopian's characterization of solenoids~\cite{Hagopian1977} and Rogers's decomposition theorems~\cite{Rogers1982,Rogers1990}. Literature searches through 2026 across published continuum-theory articles and arXiv preprints located no prior negative resolution of \TbeOp{0721} or \TbeOp{1225}; the underlying homogeneous indecomposable curve is constructed in companion article~\cite{TBEJ00009}, and no priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Pullback of pairwise dependence and homotopy lifting}
+
+We begin with two elementary properties of circle-pair dependence and real lifts.
+
+\begin{lemma}[Pullback of circle-pair dependence]\label{lem:pullback-dep}
+Let $p : X \to Y$ be a continuous map between topological spaces such that for every continuous $f : X \to \Sph$ there exist continuous maps $g : Y \to \Sph$ and $F : X \to \R$ satisfying $f(x) = g(p(x))\exp(F(x))$ for all $x \in X$. If $Y$ is circle-pair dependent, then $X$ is circle-pair dependent.
+\end{lemma}
+
+\begin{proof}
+Let $f_0, f_1 : X \to \Sph$ be continuous. By hypothesis, choose continuous maps $u_0, u_1 : Y \to \Sph$ and $U_0, U_1 : X \to \R$ such that $f_i(x) = u_i(p(x))\exp(U_i(x))$ for all $x \in X$ and $i \in \{0, 1\}$. Since $Y$ is circle-pair dependent, there exist $(a, b) \in \Z^2 \setminus \{(0, 0)\}$ and a continuous function $H : Y \to \R$ such that $\exp(H(y)) = u_0(y)^a u_1(y)^b$ for all $y \in Y$. Define $F : X \to \R$ by
+\[
+  F(x) \;=\; H(p(x)) + a U_0(x) + b U_1(x).
+\]
+Then $F$ is continuous, and for every $x \in X$,
+\begin{align*}
+  \exp(F(x))
+  &\;=\; \exp(H(p(x))) \, \exp(U_0(x))^a \, \exp(U_1(x))^b \\
+  &\;=\; u_0(p(x))^a u_1(p(x))^b \, \exp(U_0(x))^a \, \exp(U_1(x))^b \\
+  &\;=\; f_0(x)^a f_1(x)^b. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{lemma}[Real lifts of nullhomotopic circle maps]\label{lem:null-angle}
+If $f : X \to \Sph$ is continuous and nullhomotopic, then there exists a continuous function $F : X \to \R$ such that $\exp(F(x)) = f(x)$ for all $x \in X$.
+\end{lemma}
+
+\begin{proof}
+Let $c \in \Sph$ and let $H : X \times [0, 1] \to \Sph$ be a continuous homotopy with $H(x, 0) = f(x)$ and $H(x, 1) = c$ for all $x \in X$. Define the reversed homotopy $K : [0, 1] \times X \to \Sph$ by $K(t, x) = H(x, 1 - t)$, and define the constant map $u : X \to \R$ by $u(x) = \argp(c)$. Then $K(0, x) = H(x, 1) = c = \exp(u(x))$ for all $x \in X$. Because $\exp : \R \to \Sph$ is a covering map, the homotopy lifting property yields a continuous lift $L : [0, 1] \times X \to \R$ with $\exp(L(t, x)) = K(t, x)$ for all $(t, x) \in [0, 1] \times X$ and $L(0, x) = u(x)$. Setting $F(x) = L(1, x)$ defines a continuous function $F : X \to \R$ satisfying
+\[
+  \exp(F(x)) \;=\; K(1, x) \;=\; H(x, 0) \;=\; f(x)
+\]
+for every $x \in X$.
+\end{proof}
+
+\section{Real lifts on tree-like continua}
+
+We next prove that every continuous circle map on a tree-like continuum admits a continuous real lift, using only the combinatorial nerve-tree definition.
+
+\begin{lemma}[Local small-oscillation lifts]\label{lem:small-lift}
+Let $X$ be a topological space, let $f : X \to \Sph$ be continuous, and let $x \in X$. Then there exist an open neighborhood $W$ of $x$ and a function $A : X \to \R$ such that $A$ is continuous at every $y \in W$, $\exp(A(y)) = f(y)$ for all $y \in X$, and $|A(y) - A(z)| < \pi/2$ for all $y, z \in W$.
+\end{lemma}
+
+\begin{proof}
+Put $g(y) = f(y) / f(x) \in \Sph$. Then $g$ is continuous and $g(x) = 1$ lies in the open slit plane $\mathbb{C} \setminus (-\infty, 0]$, on which the principal argument $\argp$ is continuous. Setting $a(y) = \argp(g(y))$, we have $a(x) = 0$ and $a$ is continuous at $x$. Hence
+\[
+  W \;=\; \bigl\{\, y \in X : g(y) \in \mathbb{C} \setminus (-\infty, 0] \text{ and } |a(y)| < \pi/4 \,\bigr\}
+\]
+is an open neighborhood of $x$. Define $A(y) = a(y) + \argp(f(x))$. On $W$, $g$ stays in $\mathbb{C} \setminus (-\infty, 0]$, so $A$ is continuous at every $y \in W$. For every $y \in X$, $\exp(A(y)) = \exp(a(y)) \exp(\argp(f(x))) = (f(y)/f(x)) f(x) = f(y)$. Finally, for any $y, z \in W$, $|A(y) - A(z)| = |a(y) - a(z)| \le |a(y)| + |a(z)| < \pi/4 + \pi/4 = \pi/2$.
+\end{proof}
+
+\begin{proposition}[Real lifts on tree-like continua]\label{prop:tree-lift}
+If $K$ is a tree-like continuum and $f : K \to \Sph$ is continuous, then there exists a continuous function $F : K \to \R$ such that $\exp(F(x)) = f(x)$ for all $x \in K$.
+\end{proposition}
+
+\begin{proof}
+For each $x \in K$, apply \cref{lem:small-lift} to obtain an open neighborhood $V_x$ of $x$ and a function $a_x : K \to \R$ continuous at every point of $V_x$, satisfying $\exp(a_x(y)) = f(y)$ for all $y \in K$, and having oscillation $|a_x(y) - a_x(z)| < \pi/2$ on $V_x$. By compactness of $K$, finitely many sets $V_{x_1}, \dots, V_{x_r}$ cover $K$. Since $K$ is tree-like, this finite open cover admits a finite refinement by nonempty open sets $U_1, \dots, U_m$ ($m \ge 1$) covering $K$ whose nerve is connected and has exactly $m - 1$ unordered edges
+\[
+  \mathcal{E} \;=\; \bigl\{\, (i, j) \in \{1, \dots, m\}^2 : i < j \text{ and } U_i \cap U_j \neq \emptyset \,\bigr\}.
+\]
+For each $i \in \{1, \dots, m\}$, pick an index $\rho(i) \in \{1, \dots, r\}$ with $U_i \subseteq V_{x_{\rho(i)}}$ and set $A_i = a_{x_{\rho(i)}}$.
+
+First observe that for any $i, j \in \{1, \dots, m\}$ and $x, y \in U_i \cap U_j$, the difference $t = (A_i(x) - A_j(x)) - (A_i(y) - A_j(y))$ satisfies
+\[
+  |t| \;\le\; |A_i(x) - A_i(y)| + |A_j(x) - A_j(y)| \;<\; \frac{\pi}{2} + \frac{\pi}{2} \;=\; \pi
+\]
+and $\exp(t) = (f(x)/f(x)) / (f(y)/f(y)) = 1$. Since $\argp(\exp(t)) = t$ for $t \in (-\pi, \pi]$, this forces $t = 0$. Thus $A_i - A_j$ is constant on $U_i \cap U_j$.
+
+We now prove by induction on $k \in \{0, 1, \dots, m - 1\}$ that there exist a subset $S_k \subseteq \{1, \dots, m\}$ of cardinality $k + 1$, a subset $E_k \subseteq \mathcal{E}$ of cardinality $k$, and a shift function $w^{(k)} : \{1, \dots, m\} \to \R$ with $\exp(w^{(k)}_i) = 1$ for all $i$, such that every $(i, j) \in E_k$ satisfies $i, j \in S_k$ and
+\[
+  A_i(x) + w^{(k)}_i \;=\; A_j(x) + w^{(k)}_j \qquad \text{for all } x \in U_i \cap U_j.
+\]
+For $k = 0$, take $S_0 = \{1\}$, $E_0 = \emptyset$, and $w^{(0)} \equiv 0$.
+
+For the inductive step, suppose $(S_k, E_k, w^{(k)})$ has been constructed with $k < m - 1$. Since $0 < |S_k| = k + 1 < m$ and the nerve of $\{U_1, \dots, U_m\}$ is connected, there exist $a \in S_k$ and $b \notin S_k$ with $U_a \cap U_b \neq \emptyset$ (indeed, a path in the nerve from any element of $S_k$ to any element outside $S_k$ must cross from $S_k$ to its complement at some step). Fix $x_0 \in U_a \cap U_b$, and define $w^{(k+1)}$ to agree with $w^{(k)}$ on all indices other than $b$, while setting
+\[
+  w^{(k+1)}_b \;=\; A_a(x_0) - A_b(x_0) + w^{(k)}_a.
+\]
+Then $\exp(w^{(k+1)}_b) = (f(x_0)/f(x_0)) \exp(w^{(k)}_a) = 1$. Because $A_a - A_b$ is constant on $U_a \cap U_b$, every $y \in U_a \cap U_b$ satisfies
+\[
+  A_a(y) + w^{(k+1)}_a \;=\; A_a(y) + w^{(k)}_a \;=\; A_b(y) + (A_a(x_0) - A_b(x_0) + w^{(k)}_a) \;=\; A_b(y) + w^{(k+1)}_b.
+\]
+Let $e = (a, b)$ if $a < b$ and $e = (b, a)$ if $b < a$. Since $b \notin S_k$, we have $e \in \mathcal{E} \setminus E_k$. Setting $S_{k+1} = S_k \cup \{b\}$ and $E_{k+1} = E_k \cup \{e\}$ preserves all previously aligned edges (whose endpoints lie in $S_k$ and therefore exclude $b$) and completes the induction.
+
+At $k = m - 1$, we have $E_{m-1} \subseteq \mathcal{E}$ and $|E_{m-1}| = m - 1 = |\mathcal{E}|$, so $E_{m-1} = \mathcal{E}$. Write $w = w^{(m-1)}$. Then $A_i(x) + w_i = A_j(x) + w_j$ holds for every $i, j \in \{1, \dots, m\}$ and every $x \in U_i \cap U_j$. For each $x \in K$, choose an index $j(x)$ with $x \in U_{j(x)}$ and define $F(x) = A_{j(x)}(x) + w_{j(x)}$. On the open neighborhood $U_{j(x)}$ of $x$, $F$ agrees identically with the function $y \mapsto A_{j(x)}(y) + w_{j(x)}$, which is continuous at $x$. Hence $F : K \to \R$ is continuous, and $\exp(F(x)) = \exp(A_{j(x)}(x)) \exp(w_{j(x)}) = f(x) \cdot 1 = f(x)$ for all $x \in K$.
+\end{proof}
+
+\section{Descent along continuous decompositions with tree-like fibers}
+
+We now show that any continuous map to $\Sph$ factors through a continuous decomposition with tree-like fibers up to multiplication by the exponential of a continuous real-valued function.
+
+\begin{lemma}[Local saturated lifts]\label{lem:local-lift}
+Let $\pi : X \to Y$ be a continuous closed map from a compact Hausdorff space $X$ to a Hausdorff space $Y$, let $y \in Y$ be such that $\pi^{-1}(y)$ is a tree-like continuum, and let $f : X \to \Sph$ be continuous. Then there exist an open neighborhood $V \subseteq Y$ of $y$ and a function $A : X \to \R$ such that $A$ is continuous at every $x \in \pi^{-1}(V)$ and $\exp(A(x)) = f(x)$ for all $x \in X$.
+\end{lemma}
+
+\begin{proof}
+By \cref{prop:tree-lift}, the restriction $f \upharpoonright \pi^{-1}(y)$ admits a continuous real lift $u : \pi^{-1}(y) \to \R$ with $\exp(u(x)) = f(x)$ for all $x \in \pi^{-1}(y)$. Since $Y$ is Hausdorff and $\pi$ is continuous, $\pi^{-1}(y)$ is closed in the compact Hausdorff (hence normal) space $X$. By Tietze's extension theorem, there exists a continuous function $\tilde{u} : X \to \R$ extending $u$.
+
+Define $r(x) = f(x) / \exp(\tilde{u}(x)) \in \Sph$. Then $r$ is continuous, and the set $B = \{x \in X : r(x) \in \mathbb{C} \setminus (-\infty, 0]\}$ is open in $X$ and contains $\pi^{-1}(y)$ (where $r \equiv 1$). Because $\pi$ is closed, $V = Y \setminus \pi(X \setminus B)$ is an open neighborhood of $y$ in $Y$ with $\pi^{-1}(V) \subseteq B$. Define $A : X \to \R$ by
+\[
+  A(x) \;=\; \argp(r(x)) + \tilde{u}(x).
+\]
+For every $x \in X$, $\exp(A(x)) = r(x) \exp(\tilde{u}(x)) = f(x)$. For every $x \in \pi^{-1}(V) \subseteq B$, $r(x)$ lies in the open slit plane where $\argp$ is continuous, so $A$ is continuous at $x$.
+\end{proof}
+
+\begin{proposition}[Factoring circle maps through tree-like decompositions]\label{prop:descent}
+Let $\pi : X \to Y$ be a continuous, open, closed surjection from a compact Hausdorff space $X$ onto a Hausdorff space $Y$ such that every fiber $\pi^{-1}(y)$ ($y \in Y$) is a tree-like continuum. Then for every continuous map $f : X \to \Sph$, there exist continuous maps $g : Y \to \Sph$ and $F : X \to \R$ such that
+\[
+  f(x) \;=\; g(\pi(x)) \exp(F(x)) \qquad \text{for all } x \in X.
+\]
+\end{proposition}
+
+\begin{proof}
+For each $y \in Y$, apply \cref{lem:local-lift} to choose an open neighborhood $V_y \subseteq Y$ of $y$ and a function $A_y : X \to \R$ that is continuous at every point of $\pi^{-1}(V_y)$ and satisfies $\exp(A_y(x)) = f(x)$ for all $x \in X$.
+
+For any $y \in Y$ and $z \in V_y$, the fiber $\pi^{-1}(z)$ is nonempty (by surjectivity of $\pi$) and compact (as a closed subset of $X$), and $A_y$ is continuous on $\pi^{-1}(z)$. Thus $A_y(\pi^{-1}(z))$ is a nonempty compact subset of $\R$, and the minimum
+\[
+  m_y(z) \;=\; \min_{x \in \pi^{-1}(z)} A_y(x)
+\]
+is attained. We verify that $m_y : V_y \to \R$ is continuous at every $z \in V_y$:
+\begin{itemize}
+  \item \emph{Lower semicontinuity:} Suppose $a < m_y(z)$. For every $x \in \pi^{-1}(z)$, we have $A_y(x) > a$ and $A_y$ is continuous at $x$, so $x$ lies in the open set $U = \Int(A_y^{-1}((a, \infty)))$. Because $\pi$ is closed, $W = V_y \setminus \pi(X \setminus U)$ is an open neighborhood of $z$ in $Y$. For every $z' \in W$, we have $\pi^{-1}(z') \subseteq U$, so $A_y(x') > a$ for every $x' \in \pi^{-1}(z')$; since the minimum is attained, $m_y(z') > a$.
+  \item \emph{Upper semicontinuity:} Suppose $m_y(z) < b$. Choose $x \in \pi^{-1}(z)$ with $A_y(x) = m_y(z) < b$. Since $A_y$ is continuous at $x$, $A_y^{-1}((-\infty, b))$ is a neighborhood of $x$ in $X$. Because $\pi$ is an open map, $\pi(A_y^{-1}((-\infty, b))) \cap V_y$ is a neighborhood of $z$ in $Y$, and for every $z'$ in this neighborhood there exists $w \in \pi^{-1}(z')$ with $A_y(w) < b$, whence $m_y(z') \le A_y(w) < b$.
+\end{itemize}
+
+Next, fix any $z \in Y$ and any $y, y' \in Y$ with $z \in V_y \cap V_{y'}$. Both $A_y$ and $A_{y'}$ are continuous on the connected fiber $\pi^{-1}(z)$, and $\exp(A_y(w) - A_{y'}(w)) = f(w)/f(w) = 1$ for all $w \in \pi^{-1}(z)$. By uniqueness of lifts to the covering space $\exp : \R \to \Sph$ on a connected space, $A_y - A_{y'}$ is constant on $\pi^{-1}(z)$: there exists $c \in \R$ with $A_y(w) - A_{y'}(w) = c$ for all $w \in \pi^{-1}(z)$. Taking minima over $w \in \pi^{-1}(z)$ gives $m_y(z) - m_{y'}(z) = c$, and therefore
+\[
+  A_y(w) - m_y(z) \;=\; A_{y'}(w) - m_{y'}(z) \qquad \text{for all } w \in \pi^{-1}(z).
+\]
+
+Now define $F : X \to \R$ and $g : Y \to \Sph$ by
+\[
+  F(x) \;=\; A_{\pi(x)}(x) - m_{\pi(x)}(\pi(x)), \qquad g(y) \;=\; \exp(m_y(y)).
+\]
+Fix $x_0 \in X$ and put $y_0 = \pi(x_0)$. For every $x$ in the open neighborhood $\pi^{-1}(V_{y_0})$ of $x_0$, we have $\pi(x) \in V_{y_0} \cap V_{\pi(x)}$, so the normalization identity above gives $F(x) = A_{y_0}(x) - m_{y_0}(\pi(x))$. Since $A_{y_0}$ is continuous at $x_0$ and $m_{y_0} \circ \pi$ is continuous at $x_0$, $F$ is continuous at $x_0$. Thus $F : X \to \R$ is continuous.
+
+For every $x \in X$,
+\[
+  g(\pi(x)) \exp(F(x)) \;=\; \exp(m_{\pi(x)}(\pi(x))) \exp(A_{\pi(x)}(x) - m_{\pi(x)}(\pi(x))) \;=\; \exp(A_{\pi(x)}(x)) \;=\; f(x).
+\]
+Finally, because $\pi : X \to Y$ is a continuous open surjection, it is a quotient map. Since $g \circ \pi = f / (\exp \circ F)$ is continuous on $X$, it follows that $g : Y \to \Sph$ is continuous.
+\end{proof}
+
+\section{Pairwise integral dependence on solenoids}
+
+In this section we show that every solenoid is circle-pair dependent, by passing to a common finite coordinate stage and lifting along a continuous real winding path.
+
+Throughout this section, let
+\[
+  \Omega \;=\; \bigl\{\, z \in \Sph : z \in \mathbb{C} \setminus (-\infty, 0] \text{ and } |\argp(z)| < \pi/4 \,\bigr\},
+\]
+an open neighborhood of $1$ in $\Sph$.
+
+\begin{lemma}[Continuity of an angle section]\label{lem:arg-section}
+Let $X$ be a compact Hausdorff space, let $j : X \to \Sph$ be continuous, and let $B : X \times \R \to \R$ be a function such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $B$ is continuous at every point $(x, t) \in X \times \R$ with $\exp(t) = j(x)$;
+  \item $B(x, -\pi) = B(x, \pi)$ whenever $j(x) = \exp(\pi)$.
+\end{enumerate}
+Then the function $H : X \to \R$ defined by $H(x) = B(x, \argp(j(x)))$ is continuous.
+\end{lemma}
+
+\begin{proof}
+Consider the closed (hence compact) subset
+\[
+  K \;=\; \bigl\{\, (x, t) \in X \times [-\pi, \pi] : \exp(t) = j(x) \,\bigr\}
+\]
+of the compact Hausdorff space $X \times [-\pi, \pi]$, and let $q : K \to X$ be the first projection $q(x, t) = x$. Since $K$ is compact and $X$ is Hausdorff, $q$ is a continuous closed map. It is surjective because $(x, \argp(j(x))) \in K$ for every $x \in X$. Hence $q : K \to X$ is a quotient map.
+
+We verify that $H \circ q = B \upharpoonright K$. Let $(x, t) \in K$, so $t \in [-\pi, \pi]$ and $\exp(t) = j(x) = \exp(\argp(j(x)))$. Because $\exp$ is injective on $(-\pi, \pi]$ and $\argp(j(x)) \in (-\pi, \pi]$, if $t > -\pi$ then $t = \argp(j(x))$ and hence $H(x) = B(x, t)$. If $t = -\pi$, then $j(x) = \exp(-\pi) = \exp(\pi)$, so $\argp(j(x)) = \pi$ and condition~(ii) gives $H(x) = B(x, \pi) = B(x, -\pi) = B(x, t)$. By condition~(i), $B \upharpoonright K$ is continuous on $K$; since $q$ is a quotient map, $H : X \to \R$ is continuous.
+\end{proof}
+
+\begin{lemma}[Degree relative to a circle coordinate]\label{lem:degree}
+Let $X$ be a compact Hausdorff space, let $j : X \to \Sph$ and $s : \R \to X$ be continuous maps with $j(s(t)) = \exp(t)$ for all $t \in \R$, and let $f : X \to \Sph$ be a continuous map such that $f(x)/f(y) \in \Omega$ whenever $j(x) = j(y)$. Then there exist $k \in \Z$ and a continuous function $F : X \to \R$ such that
+\[
+  \exp(F(x)) \;=\; f(x) / j(x)^k \qquad \text{for all } x \in X.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\R$ is simply connected and $\exp : \R \to \Sph$ is a covering map, the continuous path $f \circ s : \R \to \Sph$ lifts to a continuous function $L : \R \to \R$ with $\exp(L(t)) = f(s(t))$ for all $t \in \R$. For $(x, t) \in X \times \R$, set
+\[
+  \delta(x, t) \;=\; \argp\bigl(f(x) / f(s(t))\bigr),
+\]
+so that $\exp(\delta(x, t)) = f(x) / f(s(t))$, and put $e = \delta(s(\pi), -\pi)$. Then
+\[
+  \exp\bigl(L(\pi) - L(-\pi) - e\bigr) \;=\; \frac{f(s(\pi))}{f(s(-\pi))} \cdot \frac{f(s(-\pi))}{f(s(\pi))} \;=\; 1,
+\]
+so there exists $k \in \Z$ such that $L(\pi) - L(-\pi) - e = 2\pi k$.
+
+Whenever $x \in X$ satisfies $j(x) = \exp(\pi) = \exp(-\pi)$, we have $j(x) = j(s(-\pi)) = j(s(\pi))$, so by hypothesis all three numbers $\delta(x, -\pi)$, $\delta(x, \pi)$, and $e$ lie in $(-\pi/4, \pi/4)$. Consequently, both $\delta(x, -\pi)$ and $\delta(x, \pi) + e$ belong to $[-\pi/2, \pi/2]$ and satisfy
+\[
+  \exp\bigl(\delta(x, \pi) + e\bigr) \;=\; \frac{f(x)}{f(s(\pi))} \cdot \frac{f(s(\pi))}{f(s(-\pi))} \;=\; \frac{f(x)}{f(s(-\pi))} \;=\; \exp\bigl(\delta(x, -\pi)\bigr).
+\]
+Since $\exp$ is injective on $[-\pi/2, \pi/2]$, this forces $\delta(x, -\pi) = \delta(x, \pi) + e$.
+
+Define $B : X \times \R \to \R$ by $B(x, t) = L(t) + \delta(x, t) - kt$. Whenever $\exp(t) = j(x)$, we have $j(x) = j(s(t))$ and hence $f(x)/f(s(t)) \in \Omega \subseteq \mathbb{C} \setminus (-\infty, 0]$, so $\delta$ (and hence $B$) is continuous at $(x, t)$. Moreover, whenever $j(x) = \exp(\pi)$,
+\[
+  B(x, -\pi) \;=\; L(-\pi) + \delta(x, \pi) + e + k\pi \;=\; (L(\pi) - 2\pi k) + \delta(x, \pi) + k\pi \;=\; B(x, \pi).
+\]
+By \cref{lem:arg-section}, $F(x) = B(x, \argp(j(x)))$ is continuous on $X$, and for every $x \in X$,
+\[
+  \exp(F(x)) \;=\; f(s(\argp(j(x)))) \cdot \frac{f(x)}{f(s(\argp(j(x))))} \cdot \exp(\argp(j(x)))^{-k} \;=\; f(x) / j(x)^k. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Solenoids are circle-pair dependent]\label{prop:solenoid-dep}
+Every solenoid $Y$ is circle-pair dependent.
+\end{proposition}
+
+\begin{proof}
+Since circle-pair dependence is preserved under homeomorphism, we may assume $Y = \Sigma_{\mathbf{m}}$ for a sequence $\mathbf{m} = (m_k)_{k \in \N}$ with $m_k \ge 2$ for all $k$. Each equation $x_{k+1}^{m_k} = x_k$ defines a closed subset of the compact Hausdorff product $(\Sph)^{\N}$, so $\Sigma_{\mathbf{m}}$ is compact Hausdorff.
+
+Let $f, g : \Sigma_{\mathbf{m}} \to \Sph$ be continuous. For each $n \in \N$, put $D_n = \{(x, y) \in \Sigma_{\mathbf{m}}^2 : x_n = y_n\}$. Each $D_n$ is closed in $\Sigma_{\mathbf{m}}^2$, $D_{n+1} \subseteq D_n$ (since $x_{n+1} = y_{n+1}$ implies $x_n = x_{n+1}^{m_n} = y_{n+1}^{m_n} = y_n$), and $\bigcap_{n \in \N} D_n$ is the diagonal of $\Sigma_{\mathbf{m}}^2$, which is contained in the open set
+\[
+  U \;=\; \bigl\{\, (x, y) \in \Sigma_{\mathbf{m}}^2 : f(x)/f(y) \in \Omega \text{ and } g(x)/g(y) \in \Omega \,\bigr\}.
+\]
+By compactness of $\Sigma_{\mathbf{m}}^2$, the decreasing closed sets $D_n \setminus U$ have empty intersection and hence $D_n \subseteq U$ for some $n \in \N$.
+
+Define $d_k = \prod_{i < k} m_i > 0$ for $k \in \N$, and define $s : \R \to \Sigma_{\mathbf{m}}$ by $s(t)_k = \exp(t \cdot d_n / d_k)$. Because $d_{k+1} = d_k m_k$, we have $s(t)_{k+1}^{m_k} = \exp(m_k \cdot t d_n / d_{k+1}) = \exp(t d_n / d_k) = s(t)_k$, so $s$ is a well-defined continuous map into $\Sigma_{\mathbf{m}}$ with $s(t)_n = \exp(t)$ for all $t \in \R$. Let $j : \Sigma_{\mathbf{m}} \to \Sph$ be the $n$-th coordinate projection $j(x) = x_n$. Since $D_n \subseteq U$, \cref{lem:degree} applies to both $f$ and $g$, yielding integers $p, r \in \Z$ and continuous functions $u, v : \Sigma_{\mathbf{m}} \to \R$ such that
+\[
+  \exp(u(x)) \;=\; f(x) / j(x)^p \qquad\text{and}\qquad \exp(v(x)) \;=\; g(x) / j(x)^r
+\]
+for all $x \in \Sigma_{\mathbf{m}}$. If $p = 0$, take $(a, b) = (1, 0)$ and $F = u$, giving $\exp(F(x)) = f(x)$. If $p \neq 0$, take $(a, b) = (r, -p) \neq (0, 0)$ and $F = r u - p v$; then $F$ is continuous and
+\[
+  \exp(F(x)) \;=\; \bigl(f(x) / j(x)^p\bigr)^r \bigl(g(x) / j(x)^r\bigr)^{-p} \;=\; f(x)^r g(x)^{-p}
+\]
+for all $x \in \Sigma_{\mathbf{m}}$.
+\end{proof}
+
+\section{Proofs of the main theorems}
+
+We now assemble the ingredients to prove \cref{thm:obstruction} and \cref{thm:main}.
+
+\begin{proof}[Proof of \cref{thm:obstruction}]
+Since $X$ is not circle-pair dependent, there exist continuous maps $g_0, g_1 : X \to \Sph$ such that whenever $a, b \in \Z$ and $F : X \to \R$ is continuous with $\exp(F(x)) = g_0(x)^a g_1(x)^b$ for all $x \in X$, necessarily $a = b = 0$.
+
+(i) Taking $f = g_0$, if there existed a continuous $F : X \to \R$ with $\exp \circ F = g_0$, then taking $(a, b) = (1, 0)$ would contradict the independence of $g_0$ and $g_1$.
+
+(ii) By \cref{lem:null-angle}, $f = g_0$ cannot be nullhomotopic, so $f$ is essential and $X$ is cyclic.
+
+(iii) By \cref{prop:tree-lift}, every continuous map from a tree-like continuum to $\Sph$ admits a continuous real lift, so (i) implies that $X$ is not a tree-like continuum.
+
+(iv) By \cref{prop:solenoid-dep}, every solenoid is circle-pair dependent, so $X$ cannot be homeomorphic to any solenoid.
+
+(v) Suppose towards a contradiction that $\pi : X \to Y$ is a continuous, open, closed surjection onto a solenoid $Y$ such that every fiber $\pi^{-1}(y)$ ($y \in Y$) is a tree-like continuum. Since $Y$ is a solenoid, $Y$ is Hausdorff and circle-pair dependent by \cref{prop:solenoid-dep}. By \cref{prop:descent}, every continuous map $X \to \Sph$ factors through $\pi$ up to multiplication by $\exp \circ F$ for a continuous $F : X \to \R$. Applying \cref{lem:pullback-dep} shows that $X$ is circle-pair dependent, contradicting our hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+By Theorem~1.1 of companion article~\cite{TBEJ00009}, there exists a nondegenerate, homogeneous, indecomposable metric continuum $X$ of covering dimension $\dim(X) = 1$ (so $\dim(X) \le 1$ and $\dim(X) \not\le 0$) that admits continuous maps $g_0, g_1 : X \to \Sph$ satisfying no nontrivial integral relation $\exp(F(x)) = g_0(x)^a g_1(x)^b$ with $(a, b) \in \Z^2 \setminus \{(0, 0)\}$ and continuous $F : X \to \R$. Thus $X$ is a compact Hausdorff space that is not circle-pair dependent.
+
+Applying \cref{thm:obstruction} to $X$ yields:
+\begin{itemize}
+  \item $X$ admits an essential continuous map onto $\Sph$, is not homeomorphic to any solenoid, and admits no continuous, open, closed surjection onto a solenoid whose fibers are all tree-like continua (in particular, none whose fibers are tree-like homogeneous continua). This refutes \TbeOp{0721}.
+  \item $X$ is not tree-like, is not homeomorphic to any solenoid, and admits no continuous, open, closed surjection onto a solenoid whose fibers are all tree-like continua. This refutes \TbeOp{1225}. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Open questions}
+
+The cohomological obstruction in \cref{thm:obstruction} isolates circle-pair independence ($\operatorname{rank}[X, \Sph] \ge 2$) as the exact barrier to solenoid quotients with tree-like fibers, raising two natural follow-up questions:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Converse in rank one} (\TbeOp{11257}): Must every cyclic homogeneous indecomposable metric curve $X$ that is circle-pair dependent (i.e., $\operatorname{rank}[X, \Sph] = 1$) either be a solenoid or admit a continuous decomposition into tree-like homogeneous continua with quotient space a solenoid?
+  \item \emph{Realizable cohomology ranks}: Which ranks (finite $k \ge 2$ versus infinite) can the abelian group $[X, \Sph] \cong \check{H}^1(X; \Z)$ realize among homogeneous indecomposable metric curves?
+\end{enumerate}
+
+\begin{thebibliography}{10}
+\bibitem{TBEJ00009}
+Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, and Deklan Webster (director), \emph{Homogeneous Indecomposable Curves Without Circle-Likeness or Solenoid Decompositions}, Topology by Example, Article~TBE-J-00009, Version~1.0.0, 2026. \url{https://topologybyexample.com/journal/00009/}.
+
+\bibitem{Hagopian1977}
+C.\ L.\ Hagopian, \emph{A characterization of solenoids}, Pacific J.\ Math.\ \textbf{68}:2 (1977), 425--435.
+
+\bibitem{KrupskiRogers1991}
+P.\ Krupski and J.\ T.\ Rogers, Jr., \emph{Finitely cyclic homogeneous continua}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{113}:4 (1991), 1173--1177.
+
+\bibitem{Lewis1983}
+W.\ Lewis, \emph{Continuum theory problems}, Topology Proc.\ \textbf{8}:2 (1983), 361--394.
+
+\bibitem{Pearl2003}
+E.\ Pearl (ed.), \emph{Problems from Topology Proceedings}, 2003 (arXiv:math/0312456).
+
+\bibitem{Rogers1982}
+J.\ T.\ Rogers, Jr., \emph{Decompositions of homogeneous continua}, Pacific J.\ Math.\ \textbf{99}:1 (1982), 137--144.
+
+\bibitem{Rogers1990}
+J.\ T.\ Rogers, Jr., \emph{Tree-like curves and three classical problems}, in \emph{Open Problems in Topology} (J.\ van Mill and G.\ M.\ Reed, eds.), North-Holland, Amsterdam, 1990, pp.\ 303--318.
+\end{thebibliography}
+
+\end{document}

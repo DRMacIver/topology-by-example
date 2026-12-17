@@ -14,7 +14,6 @@ import Mathlib.Topology.Baire.LocallyCompactRegular
 import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
-public import TopologyByExample.OpenProblems.Opit2Ch01To17
 public import TopologyByExample.OpenProblems.QagtPartQ2
 public import TopologyByExample.OpenProblems.RecentProgress2
 public import TopologyByExample.OpenProblems.RecentProgress3Part2

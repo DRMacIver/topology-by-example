@@ -141,6 +141,13 @@ def test_check_journal_releases_immutability_and_versioning(tmp_path: Path):
     # Unchanged branch passes.
     assert check_journal_releases(base, root=tmp_path) == []
 
+    # Site-index metadata-only change (e.g. adding summary to paper.yaml) passes without bump.
+    orig_yaml = (pdir / "paper.yaml").read_text(encoding="utf-8")
+    (pdir / "paper.yaml").write_text(orig_yaml + 'summary: "Short index summary."\n', encoding="utf-8")
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "Add index summary")
+    assert check_journal_releases(base, root=tmp_path) == []
+
     # Modifying main.tex without bumping version fails.
     (pdir / "main.tex").write_text("% edited\n", encoding="utf-8")
     _git(tmp_path, "add", ".")

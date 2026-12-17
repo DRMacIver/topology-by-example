@@ -26,7 +26,6 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.OpenProblems.FrontierMined.Questions
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
-public import TopologyByExample.OpenProblems.Opit2Ch01To17
 public import TopologyByExample.OpenProblems.Opit2Ch18To37
 public import TopologyByExample.OpenProblems.Opit2Ch38To55
 public import TopologyByExample.OpenProblems.Opit2Ch57To70
@@ -39,15 +38,10 @@ public import TopologyByExample.OpenProblems.RecentProgress3Part2
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
 public import TopologyByExample.OpenProblems.TkachukCpVol4
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.RudinPart04
+public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.SparseTwin021
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.NonRealcompactMeasurable
-public import TopologyByExample.Theorems.TinyBundle022
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.Submetrizable
+import TopologyByExample.Theorems.ParacompactRealcompactness
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ProfilesMultiPart02`

@@ -7,9 +7,18 @@ module
 
 public import Mathlib.Topology.Algebra.Order.Archimedean
 import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
-public import TopologyByExample.OpenProblems.QagtPartQ2
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.SetTheory.Ordinal.Topology
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part03
-public import TopologyByExample.Spaces.OmegaOne
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part02`

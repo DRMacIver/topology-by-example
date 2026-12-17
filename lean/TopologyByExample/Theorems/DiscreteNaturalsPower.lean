@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SparseTwin011
 import Mathlib.Tactic.TypeStar
 

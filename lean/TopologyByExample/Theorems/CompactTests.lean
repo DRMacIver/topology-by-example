@@ -6,13 +6,14 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
-public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.WeakHilbert
+public import TopologyByExample.Theorems.SparseTwin085
 import TopologyByExample.Theorems.ClosedRetracts
 import Mathlib.Tactic.TypeStar
 

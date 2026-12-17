@@ -6,7 +6,12 @@ Authors: Deklan Webster, Lucas Wiman
 module
 
 public import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
-public import TopologyByExample.OpenProblems.QagtPartQ2
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.SetTheory.Cardinal.Continuum
+public import Mathlib.Topology.Compactification.StoneCech
+public import TopologyByExample.Theorems.Consolidated.TbeOp3279Part02
+import TopologyByExample.Theorems.Consolidated.KorovinOrbits
+import TopologyByExample.Theorems.TinyBundle031
 import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0316
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp2703
@@ -15,11 +20,6 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.WijsmanBaire
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part03
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part04
-public import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.Consolidated.KorovinOrbits
-public import TopologyByExample.Theorems.Consolidated.TbeOp3279Part02
-public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
-import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part05`

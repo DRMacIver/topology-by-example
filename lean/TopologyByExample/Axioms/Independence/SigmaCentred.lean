@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Axioms.Independence.NSVTower
 public import TopologyByExample.Forcing.Examples.SuslinNSVModel
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import Mathlib.Tactic.TypeStar
 
 /-!

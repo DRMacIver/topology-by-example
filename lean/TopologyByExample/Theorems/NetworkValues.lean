@@ -6,17 +6,17 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ButterflySpace
-public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SparseTwin027
 public import TopologyByExample.Spaces.SparseTwin051
 public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.Networks
+import TopologyByExample.Theorems.CompactnessVariants
 import Mathlib.Tactic.TypeStar
 
 /-!

@@ -19,32 +19,13 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.Spaces.DiscreteSupportExtension
-import TopologyByExample.Spaces.DoubleUltrafilter
-import TopologyByExample.Spaces.FreeUltrafilterTopology
-import TopologyByExample.Spaces.UltrafilterAttachment
-public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableDispersionSet
-import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.TinyBundle048
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.SparseTwin016
-public import TopologyByExample.Theorems.TinyBundle008
-import TopologyByExample.Theorems.SparseTwin047
-public import TopologyByExample.Theorems.TinyBundle003
-import TopologyByExample.Theorems.SparseTwin068
-public import TopologyByExample.Theorems.SpecializationContractions
-public import TopologyByExample.Theorems.TinyBundle045
-public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TinyBundle024
-import TopologyByExample.Theorems.UniqueSequentialPaths
+public import TopologyByExample.Theorems.TriageBatch4Theorems
+import TopologyByExample.Spaces.DoubleUltrafilter
+import TopologyByExample.Theorems.SparseTwin068
 import TopologyByExample.Theorems.TinyBundle015
+import TopologyByExample.Theorems.UniqueSequentialPaths
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer057`

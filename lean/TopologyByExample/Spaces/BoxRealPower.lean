@@ -5,8 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TinyBundle019
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.Submetrizable
+public import TopologyByExample.Theorems.TinyBundle019
+import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Spaces.RealExtensions
 import Mathlib.Tactic.TypeStar
 
 /-!

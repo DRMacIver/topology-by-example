@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.SparseTwin012
 public import TopologyByExample.Spaces.SparseTwin051
-public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.SparseTwin010
 public import TopologyByExample.Theorems.SparseTwin038

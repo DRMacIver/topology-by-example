@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CWCompactLandmarks
-public import TopologyByExample.Spaces.ChenScott
+public import TopologyByExample.Spaces.ChenTopology
+public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWCompactTheorems
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar

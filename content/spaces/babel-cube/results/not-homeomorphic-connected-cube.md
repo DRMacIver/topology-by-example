@@ -11,7 +11,7 @@ $\mathcal{B}$ is not homeomorphic to the
 
 ## Proof
 
-The space $\mathcal{C}$ is [path connected](../../connected-babel-cube/arc-connected.md), hence
+The space $\mathcal{C}$ is [path connected](../../connected-babel-cube/injectively-path-connected.md), hence
 connected, while $\mathcal{B}$ is [not connected](../connected.md), and connectedness is preserved
 by homeomorphisms. $\blacksquare$
 

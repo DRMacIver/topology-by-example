@@ -6,11 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.Spaces.OpcHewittCondensations
-public import TopologyByExample.Theorems.KCSquare
+public import TopologyByExample.Spaces.HewittCondensedBernsteinCone
+public import TopologyByExample.Spaces.HewittCondensedComb
 public import TopologyByExample.Theorems.TinyBundle015
 public import TopologyByExample.Theorems.TinyBundle066
 public import TopologyByExample.Theorems.UniformConeCovering
+import TopologyByExample.Spaces.CWManifoldBase
 import Mathlib.Tactic.TypeStar
 
 /-!

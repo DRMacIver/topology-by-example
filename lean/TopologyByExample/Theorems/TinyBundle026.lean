@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.TinyBundle005
 import Mathlib.Tactic.TypeStar

@@ -12,13 +12,11 @@ import Mathlib.GroupTheory.Index
 import Mathlib.GroupTheory.Subgroup.Centralizer
 import Mathlib.Topology.Algebra.PontryaginDual
 public import TopologyByExample.OpenProblems.RecentProgress3Part1
-import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
 public import TopologyByExample.OpenProblems.TopologicalGroups
 import TopologyByExample.Theorems.Consolidated.GeneralLayer012
 import TopologyByExample.Theorems.Consolidated.GeneralLayer014
 import TopologyByExample.Theorems.Consolidated.GeneralLayer030
-import TopologyByExample.Theorems.Consolidated.TbeOp0322
-import TopologyByExample.Theorems.Separation
+import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer028`

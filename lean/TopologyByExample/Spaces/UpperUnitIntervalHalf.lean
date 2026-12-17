@@ -284,7 +284,7 @@ theorem injective_arcPath (hxy : x ≠ y) (hLM : L ≠ M)
 
 end arcPath
 
-/-- Every open set of `W` is arc connected. -/
+/-- Every open set of `W` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_of_isOpen {U : Set W}
     (hU : IsOpen U) : InjectivelyPathConnectedSpace U := by
   refine ⟨fun a b hab ↦ ?_⟩
@@ -367,7 +367,7 @@ theorem injectivelyPathConnectedSpace_of_isOpen {U : Set W}
   intro u v h
   exact injective_arcPath (hL := hL) (hM := hM) hxy hLM hxs hys (congrArg Subtype.val h)
 
-/-- `W` is locally arc connected. -/
+/-- `W` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace W :=
   ⟨fun _ U hU hx ↦ ⟨U, hU, hx, subset_rfl, injectivelyPathConnectedSpace_of_isOpen hU⟩⟩
 

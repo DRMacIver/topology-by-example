@@ -10,7 +10,6 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer013
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer038
 
 /-!

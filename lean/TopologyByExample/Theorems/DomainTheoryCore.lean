@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.UrysohnsLemma
+public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 import Mathlib.Tactic.TypeStar

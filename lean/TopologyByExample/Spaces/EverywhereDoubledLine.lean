@@ -8,7 +8,6 @@ module
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.TwinPoints
 import Mathlib.Tactic.TypeStar
 

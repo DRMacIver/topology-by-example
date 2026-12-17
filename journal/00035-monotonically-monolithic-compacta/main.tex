@@ -1,0 +1,263 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Fin}[1]{[#1]^{<\omega}}
+
+\title[Dense Metrizable Subspaces in Monotonically Monolithic Compacta]{Dense Metrizable Subspaces and Metrizability of CCC Monotonically Monolithic Compacta}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that every monotonically monolithic compact Hausdorff space $X$ contains a dense $G_\delta$ metrizable subspace, and that if in addition $X$ satisfies the countable chain condition, then $X$ is metrizable. Using Gruenhage's finite-subset external network characterization of monotone monolithicity, we recursively construct a sequence of pairwise disjoint open families with dense union, each cell carrying a finite set of marked points inherited from its parent, such that the closures of cells at stage $n + 1$ decide the first $n + 1$ closed network sets indexed by subsets of the parent's marks. Compactness forces the cells containing any point $x$ of the dense $G_\delta$ intersection $D$ of the level unions to form a neighbourhood base at $x$ in $X$. Recording the unique cell at each level therefore embeds $D$ into a countable product of discrete spaces, proving that $D$ is metrizable. Under the countable chain condition every level is countable, so all marks together form a countable dense subset of $X$; the resulting countable closed network separates points by Urysohn functions and embeds $X$ into a countable product of real lines. Since every Collins--Roscoe space is monotonically monolithic, this answers affirmatively three open problems of V.\ V.\ Tkachuk (2013, 2016, 2017).
+\end{abstract}
+\JournalMasthead{TBE-J-00035}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0648}, \TbeOpNum{0851}, \TbeOpNum{1791}, and \TbeOpNum{2197}. Article page: \url{https://topologybyexample.com/journal/00035/}. CC BY 4.0.}
+
+\section{Introduction}
+
+The existence of dense metrizable subspaces and the metrizability of spaces satisfying the countable chain condition (ccc) are central structural questions for classes of non-metrizable compacta arising in functional analysis and $C_p$-theory. Every Eberlein or Gul'ko compactum contains a dense $G_\delta$ metrizable subspace and is metrizable whenever it is ccc, whereas both properties fail for general Corson compacta: Todor\v{c}evi\'c~\cite{Todorcevic1984} constructed a Corson compactum with no dense metrizable subspace, and under $\CH$ there exist non-metrizable ccc Corson compacta.
+
+Between Gul'ko compacta and Corson compacta lie the \emph{Collins--Roscoe spaces}, arising from the structuring mechanism of Collins and Roscoe~\cite{CR1984}, and the broader class of \emph{monotonically monolithic spaces}, introduced by Tkachuk~\cite{Tkachuk2009}. Gruenhage~\cite{Gruenhage2012} proved that every Collins--Roscoe space is monotonically monolithic, that every monotonically monolithic compact Hausdorff space is Corson compact, and that monotone monolithicity is characterized by a finite-subset external network assignment. Because Tkachuk~\cite{Tkachuk2013} constructed a Collins--Roscoe compactum that is not Gul'ko compact, the structure theory of Gul'ko compacta does not apply directly. In~\cite[Questions~4.8--4.10]{Tkachuk2013}, repeated in his monograph~\cite[Open Problems~4.7.6 and~4.7.7, p.~663]{Tkachuk2016} and survey~\cite[Problems~11, 12, and~18]{Tkachuk2017}, Tkachuk posed three questions:
+\begin{itemize}
+  \item \emph{Question~4.8 / Problem~18} (\TbeOp{2197}): Must every compact Hausdorff Collins--Roscoe space have a dense metrizable subspace?
+  \item \emph{Question~4.9 / Open Problem~4.7.6 / Problem~11} (\TbeOp{0851}, \TbeOpNum{1791}): Must every monotonically monolithic compact Hausdorff space have a dense metrizable subspace?
+  \item \emph{Question~4.10 / Open Problem~4.7.7 / Problem~12} (\TbeOp{0648}): Must every monotonically monolithic compact Hausdorff space with the countable chain condition be metrizable?
+\end{itemize}
+
+In this paper we answer all three questions in the affirmative in $\ZFC$.
+
+\begin{theorem}\label{thm:dense-metrizable}
+Every monotonically monolithic compact Hausdorff space $X$ contains a dense $G_\delta$ metrizable subspace.
+\end{theorem}
+
+\begin{corollary}\label{cor:collins-roscoe}
+Every compact Hausdorff Collins--Roscoe space contains a dense $G_\delta$ metrizable subspace.
+\end{corollary}
+
+\begin{theorem}\label{thm:ccc-metrizable}
+Every monotonically monolithic compact Hausdorff space $X$ satisfying the countable chain condition is metrizable. In particular, every ccc compact Hausdorff Collins--Roscoe space is metrizable.
+\end{theorem}
+
+\begin{remark}[Literature status]
+Literature searches through 2026 across \emph{Topology Proceedings}, \emph{Topology and its Applications}, \emph{Questions and Answers in General Topology}, and arXiv located no prior published resolution of Questions~4.8--4.10 of~\cite{Tkachuk2013}. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Preliminaries and closed external networks}
+
+For a set $X$, we write $\Fin{X}$ for the family of all finite subsets of $X$. Let $X$ be a topological space. A family $\mathcal{N}$ of subsets of $X$ is an \emph{external network} for a subset $A \subseteq X$ in $X$ if for every $x \in A$ and every open set $U \subseteq X$ with $x \in U$, there exists $P \in \mathcal{N}$ such that $x \in P \subseteq U$.
+
+Following Gruenhage's characterization~\cite{Gruenhage2012}, a topological space $X$ is \emph{monotonically monolithic} if there exists an assignment $F \mapsto \mathcal{N}(F)$ from $\Fin{X}$ to countable families of subsets of $X$ such that for every subset $A \subseteq X$, the union $\bigcup\{\mathcal{N}(F) : F \in \Fin{A}\}$ is an external network for $\cl{A}$ in $X$.
+
+A topological space $X$ has the \emph{Collins--Roscoe property} (property $(G)$ of~\cite{CR1984}) if there exists an assignment $x \mapsto \mathcal{G}(x)$ sending each point $x \in X$ to a countable family of subsets of $X$ such that for every $x \in X$ and every open set $U \subseteq X$ with $x \in U$, there exists an open neighbourhood $V$ of $x$ with $V \subseteq U$ such that for every $y \in V$, some $P \in \mathcal{G}(y)$ satisfies $x \in P \subseteq U$.
+
+The \emph{cellularity} $c(X)$ is the supremum of cardinalities of families of pairwise disjoint nonempty open subsets of $X$. We say that $X$ satisfies the \emph{countable chain condition} (ccc) if $c(X) \le \aleph_0$, i.e., every family of pairwise disjoint nonempty open subsets of $X$ is countable.
+
+For completeness we include Gruenhage's short reduction~\cite{Gruenhage2012} of the Collins--Roscoe property to monotone monolithicity.
+
+\begin{lemma}\label{lem:cr-to-mm}
+Every Collins--Roscoe space is monotonically monolithic.
+\end{lemma}
+
+\begin{proof}
+Let $x \mapsto \mathcal{G}(x)$ witness the Collins--Roscoe property on $X$. For each $F \in \Fin{X}$, define $\mathcal{N}(F) = \bigcup_{y \in F} \mathcal{G}(y)$. Since $F$ is finite and each $\mathcal{G}(y)$ is countable, $\mathcal{N}(F)$ is countable. Now let $A \subseteq X$, let $x \in \cl{A}$, and let $U \subseteq X$ be an open neighbourhood of $x$. By the Collins--Roscoe property there exists an open set $V$ with $x \in V \subseteq U$ such that for every $y \in V$, some $P \in \mathcal{G}(y)$ satisfies $x \in P \subseteq U$. Since $x \in \cl{A}$, there is a point $y \in V \cap A$. Choosing $P \in \mathcal{G}(y)$ with $x \in P \subseteq U$, we have $\{y\} \in \Fin{A}$ and $P \in \mathcal{N}(\{y\})$, so $\bigcup\{\mathcal{N}(F) : F \in \Fin{A}\}$ is an external network for $\cl{A}$ in $X$.
+\end{proof}
+
+In a regular space, we may enumerate the network families by $\N$ and replace their members by their closures.
+
+\begin{definition}\label{def:closed-network}
+A \emph{closed-network assignment} on a topological space $X$ is a map $N : \Fin{X} \times \N \to \pow{X}$ such that for every subset $A \subseteq X$, every point $x \in \cl{A}$, and every neighbourhood $W$ of $x$ in $X$, there exist $F \in \Fin{A}$ and $i \in \N$ such that
+\[
+  x \;\in\; \cl{N(F, i)} \;\subseteq\; W.
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:networks}
+Every regular monotonically monolithic space admits a closed-network assignment.
+\end{lemma}
+
+\begin{proof}
+Let $F \mapsto \mathcal{N}(F)$ witness monotone monolithicity on $X$. For each $F \in \Fin{X}$, since $\mathcal{N}(F)$ is countable, choose a map $i \mapsto N(F, i)$ from $\N$ to $\pow{X}$ whose range contains $\mathcal{N}(F)$ (for instance, set $N(F, i) = \emptyset$ when $\mathcal{N}(F) = \emptyset$, and take a surjection $\N \to \mathcal{N}(F)$ otherwise).
+
+Let $A \subseteq X$, $x \in \cl{A}$, and let $W$ be a neighbourhood of $x$. By regularity of $X$, there exists a closed neighbourhood $K$ of $x$ with $K \subseteq W$. Then $\Int(K)$ is an open neighbourhood of $x$, so by monotone monolithicity there exist $F \in \Fin{A}$ and $P \in \mathcal{N}(F)$ with $x \in P \subseteq \Int(K)$. Choose $i \in \N$ such that $N(F, i) = P$. Since $N(F, i) \subseteq \Int(K) \subseteq K$ and $K$ is closed, we obtain $x \in N(F, i) \subseteq \cl{N(F, i)} \subseteq K \subseteq W$.
+\end{proof}
+
+\section{Refinement of open levels and the branch basis lemma}
+
+The core of the proof is a recursive construction of pairwise disjoint open refinements whose cells carry finite sets of marked points and decide finitely many closed network sets at each stage. We begin with two elementary lemmas.
+
+\begin{lemma}[Finite-test refinement]\label{lem:refine-open}
+Let $X$ be a regular space, let $\{C_j : j \in J\}$ be a finite family of subsets of $X$, and let $W \subseteq X$ be a nonempty open set. Then there exists a nonempty open set $V \subseteq X$ such that $\cl{V} \subseteq W$ and, for every $j \in J$,
+\[
+  \cl{V} \cap \cl{C_j} \neq \emptyset \;\Longrightarrow\; V \subseteq \cl{C_j}.
+\]
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $|J|$. If $J = \emptyset$, pick $x \in W$; by regularity choose a closed neighbourhood $K$ of $x$ with $K \subseteq W$, and set $V = \Int(K)$. Then $V$ is open, $x \in V$ (so $V$ is nonempty), and $\cl{V} \subseteq K \subseteq W$.
+
+For the inductive step, write $J = J' \cup \{j_0\}$ with $j_0 \notin J'$. Consider two cases:
+\begin{itemize}
+  \item If $W \subseteq \cl{C_{j_0}}$, apply the inductive hypothesis to $\{C_j : j \in J'\}$ and $W$ to obtain a nonempty open set $V$ with $\cl{V} \subseteq W$ deciding all $j \in J'$. Then $V \subseteq \cl{V} \subseteq W \subseteq \cl{C_{j_0}}$, so the condition holds for $j_0$ as well.
+  \item Otherwise, $W \setminus \cl{C_{j_0}}$ is a nonempty open set. Apply the inductive hypothesis to $\{C_j : j \in J'\}$ and $W \setminus \cl{C_{j_0}}$ to obtain a nonempty open set $V$ with $\cl{V} \subseteq W \setminus \cl{C_{j_0}} \subseteq W$ deciding all $j \in J'$. Since $\cl{V} \cap \cl{C_{j_0}} = \emptyset$, the implication for $j_0$ holds vacuously. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Maximal disjoint subfamily]\label{lem:dense-disjoint}
+Let $X$ be a topological space and let $\mathcal{S} \subseteq \pow{X}$ be a family of subsets of $X$ such that every nonempty open set $W \subseteq X$ contains a nonempty member of $\mathcal{S}$. Then there exists a pairwise disjoint subfamily $\mathcal{M} \subseteq \mathcal{S}$ whose union $\bigcup \mathcal{M}$ is dense in $X$.
+\end{lemma}
+
+\begin{proof}
+Consider the collection $\mathfrak{P} = \{\mathcal{M} \subseteq \mathcal{S} : \mathcal{M} \text{ is pairwise disjoint}\}$, ordered by inclusion. If $\mathfrak{C} \subseteq \mathfrak{P}$ is a chain, then $\bigcup \mathfrak{C} \subseteq \mathcal{S}$ is pairwise disjoint: any two distinct members of $\bigcup \mathfrak{C}$ belong to a common element of $\mathfrak{C}$ and are therefore disjoint. By Zorn's lemma, $\mathfrak{P}$ has a maximal element $\mathcal{M}$.
+
+To verify that $\bigcup \mathcal{M}$ is dense in $X$, let $W \subseteq X$ be any nonempty open set, and suppose towards a contradiction that $W \cap \bigcup \mathcal{M} = \emptyset$. By hypothesis there exists a nonempty $V \in \mathcal{S}$ with $V \subseteq W$. Then $V$ is disjoint from every member of $\mathcal{M}$, so $\mathcal{M} \cup \{V\} \in \mathfrak{P}$. By maximality of $\mathcal{M}$ we must have $V \in \mathcal{M}$, which contradicts $V \subseteq W$ and $W \cap \bigcup \mathcal{M} = \emptyset$ because $V$ is nonempty.
+\end{proof}
+
+We now formalize the levels of our recursive construction.
+
+\begin{definition}\label{def:level}
+A \emph{level} $L$ on a topological space $X$ consists of:
+\begin{enumerate}[label=(\roman*)]
+  \item a family $\mathcal{U}(L)$ of pairwise disjoint open subsets of $X$ (called \emph{cells}) whose union $\bigcup \mathcal{U}(L)$ is dense in $X$; and
+  \item an assignment $U \mapsto M_L(U) \in \Fin{X}$ (the \emph{marks} of $U$) for each $U \in \mathcal{U}(L)$, satisfying $U \cap M_L(U) \neq \emptyset$.
+\end{enumerate}
+In particular, every cell $U \in \mathcal{U}(L)$ is nonempty.
+\end{definition}
+
+Given a closed-network assignment $N : \Fin{X} \times \N \to \pow{X}$, a natural number $n \in \N$, and a level $L$ on $X$, we say that a subset $V \subseteq X$ is an \emph{$(N, n)$-child} of a cell $U \in \mathcal{U}(L)$ if
+\begin{enumerate}[label=(\alph*)]
+  \item $\cl{V} \subseteq U$, and
+  \item for every $F \subseteq M_L(U)$ and every $i \le n$, if $\cl{V} \cap \cl{N(F, i)} \neq \emptyset$, then $V \subseteq \cl{N(F, i)}$.
+\end{enumerate}
+We say that a level $L'$ \emph{steps from $L$ at stage $n$} (with respect to $N$) if for every cell $V \in \mathcal{U}(L')$, there exists a cell $U \in \mathcal{U}(L)$ such that $V$ is an $(N, n)$-child of $U$ and $M_L(U) \subseteq M_{L'}(V)$.
+
+\begin{proposition}\label{prop:levels}
+Let $X$ be a regular space and let $N : \Fin{X} \times \N \to \pow{X}$ be a closed-network assignment on $X$. Then there exists a sequence $(L_n)_{n \in \N}$ of levels on $X$ such that $L_{n+1}$ steps from $L_n$ at stage $n$ for every $n \in \N$.
+\end{proposition}
+
+\begin{proof}
+We construct $L_0$ directly and then prove that every level $L$ admits a successor level $L'$ stepping from $L$ at stage $n$.
+
+For the base level $L_0$, let $\mathcal{U}(L_0) = \{X\}$ if $X \neq \emptyset$, and $\mathcal{U}(L_0) = \emptyset$ if $X = \emptyset$. When $X \neq \emptyset$, choose a point $x_0 \in X$ and set $M_{L_0}(X) = \{x_0\}$; clearly $L_0$ is a level. (When $X = \emptyset$, $\mathcal{U}(L_0) = \emptyset$ trivially satisfies \cref{def:level}.)
+
+For the successor step, fix a level $L$ and $n \in \N$. Define
+\[
+  \mathcal{S} \;=\; \{V \subseteq X : V \text{ is open, } V \neq \emptyset, \text{ and } V \text{ is an } (N, n)\text{-child of some } U \in \mathcal{U}(L)\}.
+\]
+We claim that every nonempty open set $W \subseteq X$ contains a nonempty member of $\mathcal{S}$. Indeed, since $\bigcup \mathcal{U}(L)$ is dense in $X$, there exists a cell $U \in \mathcal{U}(L)$ such that $W \cap U$ is nonempty and open. Since $M_L(U)$ is finite, the index set
+\[
+  J \;=\; \{(F, i) : F \subseteq M_L(U) \text{ and } i \le n\}
+\]
+is finite. Applying \cref{lem:refine-open} to the nonempty open set $W \cap U$ and the finite family $\{N(F, i) : (F, i) \in J\}$ produces a nonempty open set $V \subseteq X$ with $\cl{V} \subseteq W \cap U$ such that for all $(F, i) \in J$, if $\cl{V} \cap \cl{N(F, i)} \neq \emptyset$ then $V \subseteq \cl{N(F, i)}$. Hence $V$ is an $(N, n)$-child of $U$, so $V \in \mathcal{S}$, and $V \subseteq \cl{V} \subseteq W$.
+
+By \cref{lem:dense-disjoint}, there exists a pairwise disjoint subfamily $\mathcal{M} \subseteq \mathcal{S}$ whose union $\bigcup \mathcal{M}$ is dense in $X$. For each $V \in \mathcal{M}$, choose a cell $U_V \in \mathcal{U}(L)$ of which $V$ is an $(N, n)$-child, choose a point $a_V \in V$, and set $M'(V) = M_L(U_V) \cup \{a_V\}$. Then $M'(V)$ is finite, $a_V \in V \cap M'(V)$, and $M_L(U_V) \subseteq M'(V)$. Setting $\mathcal{U}(L') = \mathcal{M}$ and $M_{L'} = M'$ yields a level $L'$ stepping from $L$ at stage $n$.
+
+Recursively applying this successor construction starting from $L_0$ produces the desired sequence $(L_n)_{n \in \N}$.
+\end{proof}
+
+We now prove the key compactness argument: along any branch passing through a point of the intersection of the level unions, the cells form a neighbourhood base at that point.
+
+\begin{lemma}[Branch basis lemma]\label{lem:branch-basis}
+Let $X$ be a compact Hausdorff space, let $N$ be a closed-network assignment on $X$, and let $(L_n)_{n \in \N}$ be a sequence of levels on $X$ such that $L_{n+1}$ steps from $L_n$ at stage $n$ for every $n \in \N$. Suppose $x \in X$ and $(U_n)_{n \in \N}$ is a sequence of cells with $U_n \in \mathcal{U}(L_n)$ and $x \in U_n$ for every $n \in \N$. Then $\{U_n : n \in \N\}$ is a neighbourhood base at $x$ in $X$: for every neighbourhood $W$ of $x$ in $X$, there exists $n \in \N$ with $U_n \subseteq W$.
+\end{lemma}
+
+\begin{proof}
+For each $n \in \N$, write $B_n = M_{L_n}(U_n) \in \Fin{X}$, and put $A = \bigcup_{n=0}^{\infty} B_n$.
+
+First we observe that for every $n \in \N$, the cell $U_{n+1}$ is an $(N, n)$-child of $U_n$ and $B_n \subseteq B_{n+1}$. Indeed, since $L_{n+1}$ steps from $L_n$ at stage $n$, there is some cell $U' \in \mathcal{U}(L_n)$ such that $U_{n+1}$ is an $(N, n)$-child of $U'$ and $M_{L_n}(U') \subseteq B_{n+1}$. Then $x \in U_{n+1} \subseteq \cl{U_{n+1}} \subseteq U'$; since also $x \in U_n$ and the cells of $L_n$ are pairwise disjoint, we must have $U' = U_n$. In particular, $B_0 \subseteq B_1 \subseteq B_2 \subseteq \cdots$ is an increasing chain of finite subsets with union $A$.
+
+For each $n \in \N$, set $K_n = \cl{A} \cap \cl{U_n}$. Each $K_n$ is closed in the compact space $X$, hence compact. Each $K_n$ is nonempty, because $U_n \cap B_n \neq \emptyset$ by \cref{def:level}(ii) and $B_n \subseteq A \subseteq \cl{A}$. Moreover, $\cl{U_{n+1}} \subseteq U_n \subseteq \cl{U_n}$, so $K_{n+1} \subseteq K_n$ for all $n \in \N$. By compactness of $X$, the decreasing sequence $(K_n)_{n \in \N}$ of nonempty closed sets has nonempty intersection; choose a point
+\[
+  p \;\in\; \bigcap_{n=0}^{\infty} K_n \;=\; \cl{A} \cap \bigcap_{n=0}^{\infty} \cl{U_n}.
+\]
+
+We claim that for every neighbourhood $W$ of $p$ in $X$, there exists $n \in \N$ with $U_n \subseteq W$. Indeed, since $p \in \cl{A}$ and $N$ is a closed-network assignment, there exist $F \in \Fin{A}$ and $i \in \N$ such that $p \in \cl{N(F, i)} \subseteq W$. Because $F$ is finite and $(B_m)_{m \in \N}$ is an increasing sequence with union $A$, there exists $m \in \N$ such that $F \subseteq B_m$. Set $n = \max(m, i)$. Then $F \subseteq B_n = M_{L_n}(U_n)$ and $i \le n$. Furthermore, $p \in \cl{U_{n+1}} \cap \cl{N(F, i)}$, so this intersection is nonempty. Since $U_{n+1}$ is an $(N, n)$-child of $U_n$, condition~(b) yields
+\[
+  U_{n+1} \;\subseteq\; \cl{N(F, i)} \;\subseteq\; W,
+\]
+proving the claim.
+
+Finally, we deduce that $p = x$. If $p \neq x$, then $X \setminus \{x\}$ is an open neighbourhood of $p$ (as $X$ is Hausdorff), so the claim gives $n \in \N$ with $U_n \subseteq X \setminus \{x\}$, contradicting $x \in U_n$. Hence $p = x$, and the claim becomes the desired neighbourhood-base property at $x$.
+\end{proof}
+
+\section{Proofs of the main theorems}
+
+\begin{proof}[Proof of \cref{thm:dense-metrizable}]
+Let $X$ be a monotonically monolithic compact Hausdorff space. Since $X$ is compact Hausdorff, it is regular (in fact normal) and a Baire space. By \cref{lem:networks}, $X$ admits a closed-network assignment $N$, and by \cref{prop:levels} there exists a sequence $(L_n)_{n \in \N}$ of levels on $X$ such that $L_{n+1}$ steps from $L_n$ at stage $n$ for every $n \in \N$.
+
+Define
+\[
+  D \;=\; \bigcap_{n=0}^{\infty} \bigcup \mathcal{U}(L_n).
+\]
+For each $n \in \N$, the union $\bigcup \mathcal{U}(L_n)$ is an open dense subset of $X$. Since $X$ is a Baire space, $D$ is a dense $G_\delta$ subset of $X$.
+
+It remains to show that $D$ is metrizable. For each $n \in \N$, endow the set $\mathcal{U}(L_n)$ with the discrete topology, and consider the product space
+\[
+  P \;=\; \prod_{n=0}^{\infty} \mathcal{U}(L_n).
+\]
+Every point $x \in D$ belongs to $\bigcup \mathcal{U}(L_n)$ for each $n \in \N$; since the cells of $L_n$ are pairwise disjoint, there is a unique cell $U_n(x) \in \mathcal{U}(L_n)$ with $x \in U_n(x)$. Define $\Phi : D \to P$ by $\Phi(x) = (U_n(x))_{n \in \N}$.
+
+\emph{Continuity of $\Phi$.} Fix $n \in \N$ and $x \in D$. The set $D \cap U_n(x)$ is an open neighbourhood of $x$ in $D$. For every $y \in D \cap U_n(x)$, both $U_n(y)$ and $U_n(x)$ contain $y$, so pairwise disjointness of $\mathcal{U}(L_n)$ forces $U_n(y) = U_n(x)$. Thus the $n$-th coordinate map $x \mapsto U_n(x)$ is locally constant into the discrete space $\mathcal{U}(L_n)$, hence continuous. Therefore $\Phi$ is continuous.
+
+\emph{Injectivity of $\Phi$.} If $x, y \in D$ satisfy $\Phi(x) = \Phi(y)$, then $y \in U_n(y) = U_n(x)$ for every $n \in \N$. By \cref{lem:branch-basis}, $\{U_n(x) : n \in \N\}$ is a neighbourhood base at $x$ in the Hausdorff space $X$, so every neighbourhood of $x$ contains $y$; hence $x = y$.
+
+\emph{Openness onto $\Phi(D)$.} Let $S \subseteq D$ be open in $D$ and let $x \in S$. Choose an open set $W \subseteq X$ such that $x \in D \cap W \subseteq S$. By \cref{lem:branch-basis}, there exists $n \in \N$ such that $U_n(x) \subseteq W$. The cylinder
+\[
+  C \;=\; \{f \in P : f(n) = U_n(x)\}
+\]
+is open in $P$ and contains $\Phi(x)$. If $y \in D$ satisfies $\Phi(y) \in C$, then $U_n(y) = U_n(x)$, whence $y \in U_n(y) = U_n(x) \subseteq W$ and so $y \in D \cap W \subseteq S$. Thus $\Phi(x) \in C \cap \Phi(D) \subseteq \Phi(S)$, showing that $\Phi(S)$ is open in $\Phi(D)$.
+
+Therefore $\Phi$ is a topological embedding of $D$ into $P$. As a countable product of discrete spaces, $P$ is metrizable (for instance, by the ultrametric $d(f, g) = 2^{-\min\{n \in \N : f(n) \neq g(n)\}}$ for $f \neq g$), so its subspace $\Phi(D)$, and hence $D$, is metrizable.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:collins-roscoe}]
+Immediate from \cref{lem:cr-to-mm} and \cref{thm:dense-metrizable}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:ccc-metrizable}]
+Let $X$ be a monotonically monolithic compact Hausdorff space satisfying the countable chain condition. By \cref{lem:networks} and \cref{prop:levels}, choose a closed-network assignment $N$ on $X$ and a sequence $(L_n)_{n \in \N}$ of levels stepping with respect to $N$, and let $D = \bigcap_{n=0}^{\infty} \bigcup \mathcal{U}(L_n)$ be the dense $G_\delta$ subset from the proof of \cref{thm:dense-metrizable}.
+
+For each $n \in \N$, the cells in $\mathcal{U}(L_n)$ are pairwise disjoint nonempty open subsets of $X$, so $\mathcal{U}(L_n)$ is countable by the countable chain condition. Define
+\[
+  A \;=\; \bigcup_{n=0}^{\infty} \bigcup_{U \in \mathcal{U}(L_n)} M_{L_n}(U).
+\]
+As a countable union of countable unions of finite sets, $A$ is countable.
+
+We claim that $A$ is dense in $X$. Let $W \subseteq X$ be any nonempty open set. Since $D$ is dense in $X$, there exists a point $x \in D \cap W$. For each $n \in \N$, let $U_n(x) \in \mathcal{U}(L_n)$ be the unique cell containing $x$. By \cref{lem:branch-basis}, there exists $n \in \N$ with $U_n(x) \subseteq W$. By \cref{def:level}(ii), there exists a mark $a \in U_n(x) \cap M_{L_n}(U_n(x))$. Then $a \in W \cap A$, establishing that $A$ is dense in $X$.
+
+Finally, we deduce metrizability of $X$ from the countable dense subset $A$ and the closed-network assignment $N$. Because $A$ is countable, $\Fin{A}$ is countable, and hence $I = \Fin{A} \times \N$ is countable. For each $\alpha = (F, i) \in I$, write $C_\alpha = \cl{N(F, i)}$, and set
+\[
+  J \;=\; \{(\alpha, \beta) \in I \times I : C_\alpha \cap C_\beta = \emptyset\}.
+\]
+Then $J$ is countable. Since $X$ is compact Hausdorff, it is normal; by Urysohn's lemma, for each $j = (\alpha, \beta) \in J$ choose a continuous function $f_j : X \to [0, 1]$ such that $f_j \equiv 0$ on $C_\alpha$ and $f_j \equiv 1$ on $C_\beta$. Define $e : X \to \R^J$ by $e(x)_j = f_j(x)$. Then $e$ is continuous.
+
+To verify that $e$ is injective, let $x, y \in X$ with $x \neq y$. Since $X$ is Hausdorff, choose disjoint open neighbourhoods $U$ of $x$ and $V$ of $y$. Because $A$ is dense in $X$, both $x$ and $y$ lie in $\cl{A} = X$. Applying \cref{def:closed-network} yields $\alpha = (F, i) \in I$ and $\beta = (G, k) \in I$ such that $x \in C_\alpha \subseteq U$ and $y \in C_\beta \subseteq V$. Since $U \cap V = \emptyset$, we have $C_\alpha \cap C_\beta = \emptyset$, so $j = (\alpha, \beta) \in J$. Then $f_j(x) = 0 \neq 1 = f_j(y)$, whence $e(x) \neq e(y)$.
+
+Because $X$ is compact and $\R^J$ is Hausdorff, the continuous injection $e : X \to \R^J$ is a topological embedding. Since $J$ is countable, the product $\R^J$ is metrizable, and therefore $X$ is metrizable. The second assertion follows immediately from \cref{lem:cr-to-mm}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CR1984}
+P.\ J.\ Collins and A.\ W.\ Roscoe, \emph{Criteria for metrisability}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{90} (1984), no.~4, 631--640.
+
+\bibitem{Gruenhage2012}
+G.\ Gruenhage, \emph{Monotonically monolithic spaces, Corson compacts, and D-spaces}, Topology Appl.\ \textbf{159} (2012), no.~6, 1559--1564.
+
+\bibitem{Tkachuk2009}
+V.\ V.\ Tkachuk, \emph{Monolithic spaces and D-spaces revisited}, Topology Appl.\ \textbf{156} (2009), no.~4, 840--846.
+
+\bibitem{Tkachuk2013}
+V.\ V.\ Tkachuk, \emph{Lifting the Collins--Roscoe property by condensations}, Topology Proc.\ \textbf{42} (2013), 1--15.
+
+\bibitem{Tkachuk2016}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Functional Equivalencies}, Problem Books in Mathematics, Springer, Cham, 2016.
+
+\bibitem{Tkachuk2017}
+V.\ V.\ Tkachuk, \emph{Sixteen years of $C_p$-theory}, Questions Answers Gen.\ Topology \textbf{35} (2017), no.~1, 1--48.
+
+\bibitem{Todorcevic1984}
+S.\ Todor\v{c}evi\'c, \emph{Trees and linearly ordered sets}, in \emph{Handbook of Set-Theoretic Topology} (K.\ Kunen and J.\ E.\ Vaughan, eds.), North-Holland, Amsterdam, 1984, pp.~235--293.
+\end{thebibliography}
+
+\end{document}

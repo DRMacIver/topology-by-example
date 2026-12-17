@@ -619,6 +619,7 @@ fn propagate_operator_clauses(
     allow_hypothetical: bool,
     hyp_laws_used: &mut Vec<String>,
 ) -> bool {
+    let mut first_iter = true;
     loop {
         let mut changed = false;
         for cl in clauses {
@@ -702,11 +703,17 @@ fn propagate_operator_clauses(
                 }
             }
         }
+        if !changed {
+            if first_iter && *res_conds != 0 {
+                if !propagate_single_space_bits(kb, res_pos, res_neg, res_conds, axioms) {
+                    return false;
+                }
+            }
+            break;
+        }
+        first_iter = false;
         if !propagate_single_space_bits(kb, res_pos, res_neg, res_conds, axioms) {
             return false;
-        }
-        if !changed {
-            break;
         }
     }
     !has_contradiction(res_pos, res_neg)
@@ -1141,35 +1148,39 @@ pub fn compute_sufficient_arg_conditions(
         }
     }
 
-    // 2. Build reverse single-space implication index (`concl -> list of small hypothesis sets`)
-    //    so we can resolve `metrizable(op(x)) -> perfectly-normal(op(x))` backwards!
-    let mut rev_imps: HashMap<(usize, bool), Vec<Vec<(usize, bool)>>> = HashMap::new();
-    for imp in &kb.compiled_implications {
-        if imp.has_conditions {
-            continue;
-        }
-        if !imp.axioms.is_empty() && !imp.axioms.iter().all(|a| axioms.contains(a)) {
-            continue;
-        }
-        if imp.hyps.len() > 2 {
-            continue;
-        }
-        if let Some((cpi, cpos)) = imp.concl {
-            // Direct: hyps => (cpi, cpos)
-            rev_imps
-                .entry((cpi, cpos))
-                .or_default()
-                .push(imp.hyps.clone());
-            // Contrapositive for 1-hyp implications: ~concl => ~hyp
-            if imp.hyps.len() == 1 {
-                let (hpi, hpos) = imp.hyps[0];
-                rev_imps
-                    .entry((hpi, !hpos))
-                    .or_default()
-                    .push(vec![(cpi, !cpos)]);
+    // 2. Reuse precomputed ZFC reverse single-space implication index whenever no axiom-gated
+    //    implication is active; only augment with axiom-gated implications when needed.
+    let has_active_ax_imp = !axioms.is_empty()
+        && kb
+            .compiled_implications
+            .iter()
+            .any(|imp| !imp.has_conditions && !imp.axioms.is_empty() && imp.hyps.len() <= 2 && imp.axioms.iter().all(|a| axioms.contains(a)));
+    let owned_rev_imps;
+    let rev_imps: &HashMap<(usize, bool), Vec<Vec<(usize, bool)>>> = if !has_active_ax_imp {
+        &kb.zfc_rev_imps
+    } else {
+        let mut m = kb.zfc_rev_imps.clone();
+        for imp in &kb.compiled_implications {
+            if imp.has_conditions
+                || imp.axioms.is_empty()
+                || imp.hyps.len() > 2
+                || !imp.axioms.iter().all(|a| axioms.contains(a))
+            {
+                continue;
+            }
+            if let Some((cpi, cpos)) = imp.concl {
+                m.entry((cpi, cpos)).or_default().push(imp.hyps.clone());
+                if imp.hyps.len() == 1 {
+                    let (hpi, hpos) = imp.hyps[0];
+                    m.entry((hpi, !hpos))
+                        .or_default()
+                        .push(vec![(cpi, !cpos)]);
+                }
             }
         }
-    }
+        owned_rev_imps = m;
+        &owned_rev_imps
+    };
 
     // Helper: collect all minimal arg condition sets that achieve a single result literal `lit`
     // directly OR through 1–2 single-space implication steps on `result`.
@@ -1577,6 +1588,18 @@ fn op_can_reach_targets(
     let Some(clauses) = kb.transfers_by_op.get(op_id) else {
         return false;
     };
+    let needs_ax = !axioms.is_empty()
+        && (clauses
+            .iter()
+            .any(|cl| !cl.axioms.is_empty() && cl.axioms.iter().all(|a| axioms.contains(a)))
+            || kb.compiled_implications.iter().any(|imp| {
+                !imp.axioms.is_empty() && imp.axioms.iter().all(|a| axioms.contains(a))
+            }));
+    if !needs_ax {
+        if let Some((rpos, rneg)) = kb.op_zfc_reach.get(op_id) {
+            return bits_entail(rpos, rneg, req_pos, req_neg);
+        }
+    }
     let mut rpos = vec![0u64; kb.prop_words];
     let mut rneg = vec![0u64; kb.prop_words];
     for cl in clauses {
@@ -1727,48 +1750,15 @@ pub fn backward_search_constructions(
     budget: SearchBudget,
     deadline: Deadline,
 ) -> Result<Vec<SpaceExpr>, String> {
-    let raw_targets: Vec<(usize, bool)> = (0..kb.kb.properties.len())
-        .filter_map(|pi| {
-            if has_bit(req_pos, pi) {
-                Some((pi, true))
-            } else if has_bit(req_neg, pi) {
-                Some((pi, false))
-            } else {
-                None
-            }
-        })
-        .collect();
-    if raw_targets.is_empty() || budget.max_construction_depth == 0 {
+    if budget.max_construction_depth == 0 || has_contradiction(req_pos, req_neg) {
         return Ok(Vec::new());
     }
-    // Shrink implication-closed target bitmasks back to a minimal generating set so backward
-    // sufficient-condition search operates on e.g. 3–6 targets instead of 60 redundant implied bits!
-    let targets = if raw_targets.len() > 6 {
-        minimal_generating_literals(kb, req_pos, req_neg, axioms)
-    } else {
-        raw_targets
-    };
-
-    // Fast reachability pre-filter: find which unary/binary operators can POSSIBLY derive all targets.
-    let mut viable_unary: Vec<&str> = Vec::new();
-    let mut viable_binary: Vec<&str> = Vec::new();
-    for op in &kb.kb.operators {
-        if op.stub || (op.arity != 1 && op.arity != 2) || !kb.transfers_by_op.contains_key(&op.id) {
-            continue;
-        }
-        if op_can_reach_targets(kb, &op.id, req_pos, req_neg, axioms) {
-            if op.arity == 1 {
-                viable_unary.push(op.id.as_str());
-            } else {
-                viable_binary.push(op.id.as_str());
-            }
-        }
-    }
-    if viable_unary.is_empty() && viable_binary.is_empty() {
+    let has_any_req = req_pos.iter().any(|&w| w != 0) || req_neg.iter().any(|&w| w != 0);
+    if !has_any_req {
         return Ok(Vec::new());
     }
 
-    // Precompute available named spaces under `axioms` (zero-copy borrow in ZFC!)
+    // Precompute available named spaces ONCE under `axioms` (zero-copy borrow in ZFC!)
     let has_ax_imp = !axioms.is_empty()
         && kb
             .compiled_implications
@@ -1811,6 +1801,64 @@ pub fn backward_search_constructions(
         )
     });
 
+    backward_search_with_avail(kb, req_pos, req_neg, axioms, budget, deadline, &avail, false)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn backward_search_with_avail(
+    kb: &KbIndex,
+    req_pos: &[u64],
+    req_neg: &[u64],
+    axioms: &HashSet<String>,
+    budget: SearchBudget,
+    deadline: Deadline,
+    avail: &[(usize, Cow<'_, [u64]>, Cow<'_, [u64]>, u64)],
+    is_subsearch: bool,
+) -> Result<Vec<SpaceExpr>, String> {
+    if budget.max_construction_depth == 0 || has_contradiction(req_pos, req_neg) {
+        return Ok(Vec::new());
+    }
+    let raw_targets: Vec<(usize, bool)> = (0..kb.kb.properties.len())
+        .filter_map(|pi| {
+            if has_bit(req_pos, pi) {
+                Some((pi, true))
+            } else if has_bit(req_neg, pi) {
+                Some((pi, false))
+            } else {
+                None
+            }
+        })
+        .collect();
+    if raw_targets.is_empty() {
+        return Ok(Vec::new());
+    }
+    // Shrink implication-closed target bitmasks back to a minimal generating set so backward
+    // sufficient-condition search operates on e.g. 3–6 targets instead of 60 redundant implied bits!
+    let targets = if raw_targets.len() > 6 {
+        minimal_generating_literals(kb, req_pos, req_neg, axioms)
+    } else {
+        raw_targets
+    };
+
+    // Fast reachability pre-filter: find which unary/binary operators can POSSIBLY derive all targets.
+    let mut viable_unary: Vec<&str> = Vec::new();
+    let mut viable_binary: Vec<&str> = Vec::new();
+    for op in &kb.kb.operators {
+        if op.stub || (op.arity != 1 && op.arity != 2) || !kb.transfers_by_op.contains_key(&op.id) {
+            continue;
+        }
+        if op_can_reach_targets(kb, &op.id, req_pos, req_neg, axioms) {
+            if op.arity == 1 {
+                viable_unary.push(op.id.as_str());
+            } else {
+                viable_binary.push(op.id.as_str());
+            }
+        }
+    }
+    if viable_unary.is_empty() && viable_binary.is_empty() {
+        return Ok(Vec::new());
+    }
+
     let mut results: Vec<SpaceExpr> = Vec::new();
     let mut seen: HashSet<SpaceExpr> = HashSet::new();
     fn push_res(
@@ -1825,6 +1873,12 @@ pub fn backward_search_constructions(
     }
 
     // 1. ALL viable registered non-stub unary operators (automatically includes custom/specialized operators!)
+    let mut saved_unary_suffs: Vec<(&str, Vec<ArgConditionCandidate>)> = Vec::new();
+    let unary_screen_cap = if is_subsearch {
+        budget.max_construction_nodes.min(48)
+    } else {
+        budget.max_construction_nodes.min(256)
+    };
     for &op_id in &viable_unary {
         deadline.check()?;
         // Quick pruning: check unconditional properties of `op` (empty arg bits); if already contradicted, skip!
@@ -1836,13 +1890,14 @@ pub fn backward_search_constructions(
         }
 
         // Backward sufficient conditions tell us WHICH argument profiles to search for!
-        let suff_sets = compute_sufficient_arg_conditions(kb, op_id, 1, &targets, axioms, 12);
+        let suff_cap = if is_subsearch { 6 } else { 12 };
+        let suff_sets = compute_sufficient_arg_conditions(kb, op_id, 1, &targets, axioms, suff_cap);
         let mut tested_si: HashSet<usize> = HashSet::new();
 
         // First test spaces matching any backward sufficient condition set (exact match -> instant hit!)
         for suff in &suff_sets {
             let (ap, an, ac) = &suff.args[0];
-            for &(si, ref sp, ref sn, sc) in &avail {
+            for &(si, ref sp, ref sn, sc) in avail {
                 if (sc & ac) == *ac && bits_entail(sp, sn, ap, an) && tested_si.insert(si) {
                     let ev = eval_operator_bits(kb, op_id, &[(sp.as_ref(), sn.as_ref(), sc)], axioms);
                     if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
@@ -1858,6 +1913,9 @@ pub fn backward_search_constructions(
                     }
                 }
             }
+        }
+        if budget.max_construction_depth >= 2 && !suff_sets.is_empty() {
+            saved_unary_suffs.push((op_id, suff_sets));
         }
 
         // Fallback diverse screen for `op`: deduplicate `avail` by the bits that actually appear in `op`'s
@@ -1880,8 +1938,7 @@ pub fn backward_search_constructions(
         }
         let mut seen_sigs: HashSet<(Vec<u64>, Vec<u64>, u64)> = HashSet::new();
         let mut screened = 0usize;
-        let screen_cap = budget.max_construction_nodes.min(256);
-        for &(si, ref sp, ref sn, sc) in &avail {
+        for &(si, ref sp, ref sn, sc) in avail {
             if tested_si.contains(&si) {
                 continue;
             }
@@ -1892,8 +1949,11 @@ pub fn backward_search_constructions(
                 continue;
             }
             screened += 1;
-            if screened > screen_cap {
+            if screened > unary_screen_cap {
                 break;
+            }
+            if screened % 32 == 0 {
+                deadline.check()?;
             }
             let ev = eval_operator_bits(kb, op_id, &[(sp.as_ref(), sn.as_ref(), sc)], axioms);
             if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
@@ -1917,6 +1977,11 @@ pub fn backward_search_constructions(
     // 2. ALL viable registered non-stub binary operators (`sum`, `product`, `wedge`, `pointwise-function-space`,
     //    and any custom binary operators!), guided by backward sufficient conditions + profile dedup!
     let mut checked = 0usize;
+    let binary_node_cap = if is_subsearch {
+        budget.max_construction_nodes.min(64)
+    } else {
+        budget.max_construction_nodes
+    };
     for &op_id in &viable_binary {
         deadline.check()?;
         let empty_p = vec![0u64; kb.prop_words];
@@ -2031,7 +2096,7 @@ pub fn backward_search_constructions(
                     continue;
                 }
                 checked += 1;
-                if checked > budget.max_construction_nodes {
+                if checked > binary_node_cap {
                     break;
                 }
                 deadline.check()?;
@@ -2064,28 +2129,40 @@ pub fn backward_search_constructions(
     }
 
     // 3. Depth 2: if still empty and max_construction_depth >= 2, compose viable unary op over depth-1 ops!
+    //    Dominance pruning: since depth-1 search for `(req_pos, req_neg)` just returned empty, any
+    //    sub-target `(ap, an)` that ALREADY entails `(req_pos, req_neg)` cannot have a depth-1 witness
+    //    either — only recurse when `op_id` genuinely introduces/flips at least one target requirement!
     if results.is_empty() && budget.max_construction_depth >= 2 {
-        for &op_id in &viable_unary {
+        let mut sub_cache: HashMap<(Vec<u64>, Vec<u64>), Vec<SpaceExpr>> = HashMap::new();
+        for (op_id, suff_sets) in saved_unary_suffs {
             deadline.check()?;
-            let suff_sets = compute_sufficient_arg_conditions(kb, op_id, 1, &targets, axioms, 4);
-            for suff in suff_sets {
+            for suff in suff_sets.into_iter().take(4) {
                 let (ap, an, _) = &suff.args[0];
-                let sub_budget = SearchBudget {
-                    max_construction_depth: 1,
-                    max_construction_nodes: budget.max_construction_nodes / 2,
-                    ..budget
+                if bits_entail(ap, an, req_pos, req_neg) {
+                    continue;
+                }
+                let key = (ap.clone(), an.clone());
+                let inner_cands = if let Some(cached) = sub_cache.get(&key) {
+                    cached.clone()
+                } else {
+                    let sub_budget = SearchBudget {
+                        max_construction_depth: 1,
+                        max_construction_nodes: budget.max_construction_nodes / 2,
+                        ..budget
+                    };
+                    let found = backward_search_with_avail(
+                        kb, ap, an, axioms, sub_budget, deadline, avail, true,
+                    )?;
+                    sub_cache.insert(key, found.clone());
+                    found
                 };
-                if let Ok(inner_cands) =
-                    backward_search_constructions(kb, ap, an, axioms, sub_budget, deadline)
-                {
-                    for inner in inner_cands.into_iter().take(4) {
-                        let cand = SpaceExpr::Op {
-                            op: op_id.to_string(),
-                            args: vec![inner],
-                        };
-                        if push_res(&mut results, &mut seen, cand) {
-                            return Ok(results);
-                        }
+                for inner in inner_cands.into_iter().take(4) {
+                    let cand = SpaceExpr::Op {
+                        op: op_id.to_string(),
+                        args: vec![inner],
+                    };
+                    if push_res(&mut results, &mut seen, cand) {
+                        return Ok(results);
                     }
                 }
             }

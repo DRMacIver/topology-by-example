@@ -820,12 +820,12 @@ theorem containsBetaNat : ContainsBetaNat Continuum :=
   have : DyadicSpace Continuum := dyadic
   dyadic_not_weightAtMostContinuum_containsBetaNat not_weightAtMostContinuum
 
-/-- The quotient is arc connected. -/
+/-- The quotient is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Continuum :=
   have : PathConnectedSpace Continuum := pathConnected
   injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
-/-- The quotient is locally arc connected. -/
+/-- The quotient is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Continuum :=
   have : LocallyPathConnectedSpace Continuum := locallyPathConnected
   locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected

@@ -11,7 +11,6 @@ public import TopologyByExample.Spaces.TinyBundle007
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer032
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer035

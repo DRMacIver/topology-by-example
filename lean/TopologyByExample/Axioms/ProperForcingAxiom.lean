@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Spaces.RudinPart03
+public import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -311,6 +313,19 @@ theorem isProper_of_isCountablyClosed {P : Type*} [Preorder P] (hcc : IsCountabl
 /-- **`PFA` implies `MA(ℵ₁)`**. -/
 theorem martinsAxiomKappa_alephOne_of_pfa (hPFA : PFA) : MartinsAxiomKappa ℵ₁ :=
   fun P _ _ hccc D hD hle ↦ hPFA P (isProper_of_ccc hccc) D hD hle
+
+/-- **Todorčević's Open Coloring Axiom at `ℵ₁` (`OCA(ℵ₁)`)**: for every subset `X ⊆ (ℕ → ℕ)` of
+Baire space of cardinality `#X ≤ ℵ₁` and every symmetric open subset `K₀ ⊆ (ℕ → ℕ) × (ℕ → ℕ)`,
+either `X` has an uncountable `K₀`-homogeneous subset, or `X` is covered by countably many
+`K₁`-homogeneous subsets. -/
+def OCAAleph1 : Prop :=
+  ∀ (X : Set (ℕ → ℕ)), #X ≤ Cardinal.aleph 1 →
+    ∀ (K₀ : Set ((ℕ → ℕ) × (ℕ → ℕ))),
+      IsOpen K₀ → (∀ x y, (x, y) ∈ K₀ → (y, x) ∈ K₀) →
+      (∃ H : Set (ℕ → ℕ), H ⊆ X ∧ ¬ H.Countable ∧
+        ∀ x ∈ H, ∀ y ∈ H, x ≠ y → (x, y) ∈ K₀) ∨
+      (∃ C : ℕ → Set (ℕ → ℕ), X ⊆ ⋃ n, C n ∧
+        ∀ n, ∀ x ∈ C n, ∀ y ∈ C n, x ≠ y → (x, y) ∉ K₀)
 
 end TopologyByExample.SetTheory
 

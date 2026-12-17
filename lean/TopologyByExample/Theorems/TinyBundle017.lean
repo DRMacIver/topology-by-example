@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.TinyBundle002
 import Mathlib.Tactic.TypeStar

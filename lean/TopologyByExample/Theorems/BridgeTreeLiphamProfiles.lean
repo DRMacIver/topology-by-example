@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
-public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin025
 
 /-!
 # Lipham-space profile theorems for ultrafilter bridge trees
@@ -90,7 +86,7 @@ theorem not_countable_ord : ¬ Countable BiconnectedBridge.Ord := by
 
 section Generic
 
-variable {B : Type} [TopologicalSpace B]
+variable {B : Type*} [TopologicalSpace B]
 
 /-- Over a totally disconnected seed, `BiconnectedBridgeTree B` has a countable dispersion set
 (namely the countable set of global apexes `range apex`). -/
@@ -156,8 +152,7 @@ theorem not_lindelofSpace : ¬ LindelofSpace (BiconnectedBridgeTree B) := by
     · obtain ⟨r, hr⟩ := Set.mem_iUnion.mp h1
       exact Set.mem_iUnion.mpr ⟨some r, hr⟩
   obtain ⟨t, ht_cnt, ht_cov⟩ :=
-    isLindelof_iff_countable_subcover.mp (isLindelof_univ (X := BiconnectedBridgeTree B))
-      U hU_open hU_cov
+    (isLindelof_univ (X := BiconnectedBridgeTree B)).elim_countable_subcover U hU_open hU_cov
   -- Every `r : Ord` must have `some r ∈ t` since `f r` belongs to no other `U i`.
   have hsub_t :
       Set.range (Option.some : BiconnectedBridge.Ord → Option BiconnectedBridge.Ord) ⊆ t := by

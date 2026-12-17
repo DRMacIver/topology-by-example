@@ -17,19 +17,12 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
+public import TopologyByExample.Spaces.VanMillEberlein.Corson
+public import TopologyByExample.Spaces.VanMillEberlein.Homogeneous
 import TopologyByExample.Spaces.CompactHausdorffBatch7NyikosBella
 import TopologyByExample.Spaces.FenceFanProperties
 import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Spaces.VanMillEberlein.Corson
-public import TopologyByExample.Spaces.VanMillEberlein.Homogeneous
-import TopologyByExample.Theorems.CompactHausdorffClasses
-import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.EngelkingIntegration
-import TopologyByExample.Theorems.Metacompactness
-import TopologyByExample.Theorems.TinyBundle009
-import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.SparseTwin006
 import TopologyByExample.Theorems.SparseTwin072
 
 /-!

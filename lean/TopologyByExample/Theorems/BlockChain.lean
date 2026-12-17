@@ -5,6 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
+public import Mathlib.Algebra.Group.Subgroup.Defs
 public import TopologyByExample.Theorems.BlockData
 
 /-!

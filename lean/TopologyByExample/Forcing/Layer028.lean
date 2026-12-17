@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.SetTheory.Cardinal.NatCard
 public import TopologyByExample.Forcing.Layer027
 import Mathlib.Tactic.Lemma
 

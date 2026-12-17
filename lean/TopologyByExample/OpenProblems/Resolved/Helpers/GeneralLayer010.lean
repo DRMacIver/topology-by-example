@@ -11,16 +11,12 @@ import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Algebra.GroupCompletion
 import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 public import Mathlib.Topology.Maps.Proper.Basic
-public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer008
-import TopologyByExample.Theorems.Consolidated.GeneralLayer013
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer016
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer017
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
 import TopologyByExample.Theorems.Consolidated.GeneralLayer021
-public import TopologyByExample.Theorems.TinyBundle023
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer008
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010`

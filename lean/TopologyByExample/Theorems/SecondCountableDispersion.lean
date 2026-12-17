@@ -12,7 +12,8 @@ public import TopologyByExample.Theorems.SigmaCompactSubmetrizable
 /-!
 # Countable dispersion sets under CH
 
-A second-countable biconnected space has a countable dispersion set under CH.
+Under CH a hereditarily Lindelöf biconnected space of weight at most continuum
+has a countable dispersion set. In particular, this holds for second-countable spaces.
 In the absence of such a set, every countable deletion leaves a unique
 nondegenerate component. Choose one of least closure. Every further countable
 deletion preserves a connected dense subset of that component. A Bernstein
@@ -56,7 +57,42 @@ private theorem exists_large_component {A : Set X} (h : ¬IsTotallyDisconnected 
   rw [← heq]
   exact hEc.subset_connectedComponentIn hzE hEA
 
-variable [SecondCountableTopology X]
+variable [HereditarilyLindelofSpace X]
+
+omit [BiconnectedSpace X] in
+/-- Every open set is a countable union from a fixed basis. -/
+theorem mk_isOpen_le_continuum_of_hereditarilyLindelof [hw : WeightAtMostContinuum X] :
+    #{U : Set X | IsOpen U} ≤ continuum := by
+  classical
+  obtain ⟨B, hb, hB⟩ := hw.out
+  let C := {s : Set B // #s ≤ ℵ₀}
+  have hC : #C ≤ continuum := (mk_bounded_set_le B ℵ₀).trans
+    ((power_le_power_right (max_le hB aleph0_le_continuum)).trans_eq continuum_power_aleph0)
+  let f (s : C) := ⋃ b ∈ s.val, b.val
+  refine (mk_le_mk_of_subset (show {U : Set X | IsOpen U} ⊆ range f from ?_)).trans
+    (mk_range_le.trans hC)
+  intro U ho
+  let V (b : B) := if b.val ⊆ U then b.val else ∅
+  have hv (b : B) : IsOpen (V b) := by
+    unfold V
+    split
+    · exact hb.isOpen b.property
+    · exact isOpen_empty
+  obtain ⟨s, hs, hcov⟩ := (HereditarilyLindelofSpace.isLindelof U).elim_countable_subcover V hv
+    (fun x hx ↦ by
+      obtain ⟨b, hbb, hxb, hbu⟩ := hb.exists_subset_of_mem_open hx ho
+      exact mem_iUnion.mpr ⟨⟨b, hbb⟩, by simpa [V, hbu]⟩)
+  let T := {b ∈ s | b.val ⊆ U}
+  refine ⟨⟨T, le_aleph0_iff_set_countable.mpr (hs.mono (fun _ h ↦ h.1))⟩, ?_⟩
+  refine Subset.antisymm (iUnion₂_subset fun i hi ↦ hi.2) ?_
+  intro x hx
+  obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp (hcov hx)
+  unfold V at hxi
+  split at hxi
+  · rename_i h
+    exact mem_iUnion₂.mpr ⟨i, ⟨hi, h⟩, hxi⟩
+  · exact False.elim hxi
+
 
 /-- A component in which a dense connected subset survives every countable deletion. -/
 private theorem exists_persistent_component (h : ¬HasCountableDispersionSet X) :
@@ -68,7 +104,7 @@ private theorem exists_persistent_component (h : ¬HasCountableDispersionSet X) 
   have hmono : ∀ A B : I, A.val ⊆ B.val → C B ⊆ C A := by
     intro A B hAB
     exact hCmax A (C B) ((hCA B).trans (compl_subset_compl.mpr hAB)) (hCc B) (hCn B)
-  obtain ⟨J, hJc, hJ⟩ := isOpen_iUnion_countable
+  obtain ⟨J, hJc, hJ⟩ := eq_open_union_countable
     (fun A : I ↦ (closure (C A))ᶜ) fun _ ↦ isClosed_closure.isOpen_compl
   let A : I := ⟨⋃ B ∈ J, B.val, hJc.biUnion fun B _ ↦ B.property⟩
   refine ⟨C A, hCn A, fun D hD ↦ ?_⟩
@@ -82,8 +118,10 @@ private theorem exists_persistent_component (h : ¬HasCountableDispersionSet X) 
   obtain ⟨T, hT, hxT⟩ := mem_iUnion₂.mp hxU
   exact hxT (subset_closure (hmono T A (fun y hy ↦ mem_iUnion₂.mpr ⟨T, hT, hy⟩) hx))
 
-/-- Under CH every second-countable biconnected space has a countable dispersion set. -/
-theorem hasCountableDispersionSet_of_secondCountable_biconnected_ch
+/-- Under CH every hereditarily Lindelöf biconnected space of weight at most
+continuum has a countable dispersion set. -/
+theorem hasCountableDispersionSet_of_hereditarilyLindelof_biconnected_ch
+    [WeightAtMostContinuum X]
     (hCH : continuum.{0} = aleph 1) : HasCountableDispersionSet X := by
   by_contra h
   obtain ⟨C, hC, hsurvive⟩ := exists_persistent_component h
@@ -107,10 +145,8 @@ theorem hasCountableDispersionSet_of_secondCountable_biconnected_ch
       (by rw [inter_comm]; exact mem_closure_iff.mp (hCE hv) V hV hvV)
     exact hES hx ⟨hEC hx, Or.inl ⟨hxU, hxV⟩⟩
   have hcard : #G ≤ continuum := by
-    obtain ⟨b, hbc, -, hb⟩ := exists_countable_basis X
-    have : CountableNetwork X := ⟨⟨b, hbc, fun _ _ ho hx ↦ hb.exists_subset_of_mem_open hx ho⟩⟩
     let O := {U : Set X | IsOpen U}
-    have hO : #O ≤ continuum := CountableNetwork.mk_isOpen_le_continuum
+    have hO : #O ≤ continuum := mk_isOpen_le_continuum_of_hereditarilyLindelof
     let f : O × O → Set X := fun p ↦ obstacle p.1.val p.2.val
     have hsub : G ⊆ range f := by
       rintro S ⟨U, V, hU, hV, -, -, rfl⟩
@@ -137,5 +173,14 @@ theorem hasCountableDispersionSet_of_secondCountable_biconnected_ch
     (hdisj.mono inter_subset_left inter_subset_left)).elim
       ((nontrivial_of_pair_subset hab (subset_inter ha habC)).not_subsingleton)
       ((nontrivial_of_pair_subset hcd (subset_inter hb (hcdE.trans hEC))).not_subsingleton)
+
+omit [HereditarilyLindelofSpace X] in
+/-- Under CH every second-countable biconnected space has a countable dispersion set. -/
+theorem hasCountableDispersionSet_of_secondCountable_biconnected_ch
+    [SecondCountableTopology X] (hCH : continuum.{0} = aleph 1) : HasCountableDispersionSet X := by
+  obtain ⟨b, hbc, -, hb⟩ := exists_countable_basis X
+  have : CountableNetwork X := ⟨⟨b, hbc, fun _ _ ho hx ↦ hb.exists_subset_of_mem_open hx ho⟩⟩
+  have : WeightAtMostContinuum X := CountableNetwork.weightAtMostContinuum
+  exact hasCountableDispersionSet_of_hereditarilyLindelof_biconnected_ch hCH
 
 end TopologyByExample

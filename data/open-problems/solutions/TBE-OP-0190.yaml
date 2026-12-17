@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0190
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0190
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
+  The one-point compactification has countable tightness but fails sequentiality at
+  infinity. It is compact Hausdorff and therefore countably compact and regular.

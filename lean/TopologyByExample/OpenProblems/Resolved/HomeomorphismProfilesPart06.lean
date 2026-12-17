@@ -11,9 +11,6 @@ public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart06Engine
 import TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart06InstancesA
 import TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart06InstancesB
-import TopologyByExample.Spaces.SparseTwin011
-import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroupOperators
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart06`

@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.PointBlowUp
+public import TopologyByExample.Theorems.SparseTwin085
+public import TopologyByExample.Theorems.TinyBundle022
 import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Theorems.Compactness
 

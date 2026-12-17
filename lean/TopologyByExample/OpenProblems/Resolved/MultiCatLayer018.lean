@@ -9,6 +9,11 @@ public import TopologyByExample.OpenProblems.Resolved.CpTheoryAndFunctionSpacesP
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer017
 public import TopologyByExample.OpenProblems.Resolved.Opit1GeneralContinuaAlgCpPart02
 public import TopologyByExample.OpenProblems.Resolved.TopologicalGroups
+public import Mathlib.Data.ZMod.Defs
+public import Mathlib.Topology.Sets.VietorisTopology
+public import Mathlib.Topology.UnitInterval
+import Mathlib.Algebra.Order.Star.Real
+import TopologyByExample.Theorems.Consolidated.TreeLikePart02
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer018`

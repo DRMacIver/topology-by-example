@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.SparseTwin057
 public import TopologyByExample.Spaces.VanMill.Construction
+import TopologyByExample.Theorems.SparseTwin022
 
 /-!
 # `TopologyByExample.Spaces.VanMill.Main`

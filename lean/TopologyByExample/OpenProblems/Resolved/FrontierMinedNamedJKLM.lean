@@ -8,20 +8,10 @@ module
 public import Mathlib.Order.Filter.Curry
 public import Mathlib.Order.Monotone.Union
 public import TopologyByExample.OpenProblems.FrontierMined.NamedJKLM
-public import TopologyByExample.Spaces.SparseTwin041
-public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
-public import TopologyByExample.Spaces.KnasterOmegaOneBouquet
-public import TopologyByExample.Spaces.LongLine
-public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MisraPart03
-public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.ScatteredPSpaceHomeomorphisms
-public import TopologyByExample.Theorems.ScatteredSobriety
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedJKLM`

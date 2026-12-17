@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.MillerFreshPoints
+import TopologyByExample.Theorems.TinyBundle062
 import Mathlib.Tactic.TypeStar
 
 /-!

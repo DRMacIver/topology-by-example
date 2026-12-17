@@ -22,7 +22,7 @@ cube $\mathcal{C}$ if and only if:
 ## Proof
 
 *If $X \cong \mathcal{C}$.* Connectedness passes along homeomorphisms, and the connected Babel cube
-is [arc connected](../arc-connected.md), hence connected. Splitting off a coordinate homeomorphic
+is [injectively path connected](../injectively-path-connected.md), hence connected. Splitting off a coordinate homeomorphic
 to a given nonempty connected finite T₀ space gives (3), and splitting off the finite set of
 coordinates on which a compact open subset depends gives (2).
 

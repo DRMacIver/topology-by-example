@@ -73,6 +73,6 @@ countable set meeting
 and every branch point has
 [countably infinite neighbourhood-boundary order](results/branch-point-order.md).
 
-The space is [arc connected](arc-connected.md) and
-[locally arc connected](locally-arc-connected.md), and it is
+The space is [injectively path connected](injectively-path-connected.md) and
+[locally injectively path connected](locally-injectively-path-connected.md), and it is
 [not biconnected](biconnected.md).

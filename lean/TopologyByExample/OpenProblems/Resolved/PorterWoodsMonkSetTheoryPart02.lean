@@ -15,13 +15,10 @@ public import Mathlib.Topology.Algebra.FilterBasis
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Algebra.SeparationQuotient.Basic
 import Mathlib.Topology.MetricSpace.Closeds
-public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
+import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 import TopologyByExample.OpenProblems.Resolved.Helpers.FreeBoolean
 public import TopologyByExample.OpenProblems.Resolved.PorterWoodsMonkSetTheory
-import TopologyByExample.Spaces.SparseTwin001
-import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-import TopologyByExample.Theorems.Consolidated.GeneralLayer013
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PorterWoodsMonkSetTheoryPart02`

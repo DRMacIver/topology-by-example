@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
+public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.SparseTwin012
+import TopologyByExample.Spaces.TychonoffPlank
 import TopologyByExample.Theorems.SparseTwin007
 
 /-!

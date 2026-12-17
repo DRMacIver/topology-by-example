@@ -54,7 +54,7 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace OpenNatIndiscreteLoo
     (IndiscreteLoopBlowUp.completelyNormalSpace_iff.1
       (OpenNatExtension.completelyNormalSpace_iff.1 h))
 
-/-- `OpenNatIndiscreteLoopCube` is arc connected. -/
+/-- `OpenNatIndiscreteLoopCube` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OpenNatIndiscreteLoopCube
     := by
   let _ : InjectivelyPathConnectedSpace ContinuumCube := ContinuumCube.injectivelyPathConnectedSpace
@@ -71,7 +71,7 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OpenNatIndiscreteL
     IndiscreteLoopBlowUp.locallyPathConnectedSpace_iff.2 inferInstance
   exact OpenNatExtension.locallyPathConnectedSpace_iff.2 inferInstance
 
-/-- `OpenNatIndiscreteLoopCube` is not locally arc connected. -/
+/-- `OpenNatIndiscreteLoopCube` is not locally injectively path connected. -/
 theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
     OpenNatIndiscreteLoopCube :=
   OpenNatExtension.not_locallyInjectivelyPathConnectedSpace_of_not

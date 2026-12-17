@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Layer026
+import TopologyByExample.Forcing.Layer020
 
 /-!
 # `TopologyByExample.Forcing.Layer027`

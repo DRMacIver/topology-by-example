@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SparseTwin036
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Order.CompletePartialOrder
+public import TopologyByExample.Theorems.DomainTheoryProperties
+import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 
 /-!
 # `TopologyByExample.Spaces.ChenTopology`

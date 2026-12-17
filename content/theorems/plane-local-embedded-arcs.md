@@ -1,7 +1,7 @@
 ---
 name: Local embedded arcs in a product with the plane
 kind: general
-concerns: {properties: [locally-embedded-arc-connected, locally-path-connected, t1]}
+concerns: {properties: [locally-arc-connected, locally-path-connected, t1]}
 status: lean
 lean: TopologyByExample.EmbeddedArcs.local_plane
 ---
@@ -9,7 +9,7 @@ lean: TopologyByExample.EmbeddedArcs.local_plane
 
 If $X$ is [locally path connected](../properties/locally-path-connected.md)
 and [$T_1$](../properties/t1.md), then $X\times\mathbb R^2$ is
-[locally connected by embedded arcs](../properties/locally-embedded-arc-connected.md).
+[locally arc connected](../properties/locally-arc-connected.md).
 
 ## Proof
 

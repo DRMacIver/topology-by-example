@@ -5,7 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Theorems.CompactParacompactTransfers
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+import TopologyByExample.Theorems.Disconnectedness
 import Mathlib.Tactic.TypeStar
 
 /-!

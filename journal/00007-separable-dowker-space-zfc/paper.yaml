@@ -27,6 +27,10 @@ lean_declarations:
   - TopologyByExample.SeparableDowker.Trace.of_ch
   - TopologyByExample.SeparableDowker.of_aleph_two_le
   - TopologyByExample.DowkerAlephTwo.isDowkerSpace_core
+summary: >-
+  Constructs a separable Dowker space in ZFC—a separable, normal $T_1$ space
+  that is not countably paracompact—answering a longstanding question of M.
+  E. Rudin.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that there exists a separable Dowker space—a
   separable, normal $T_1$ space that is not countably paracompact—answering a

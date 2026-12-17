@@ -8,6 +8,7 @@ module
 public import Mathlib.Analysis.Real.OfDigits
 public import Mathlib.Topology.Baire.BaireMeasurable
 public import TopologyByExample.Theorems.RearrangementNumber.Catalogue
+public import Mathlib.Topology.Perfect
 public import TopologyByExample.Theorems.RearrangementNumber.RiemannBaire
 
 /-!

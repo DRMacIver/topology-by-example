@@ -7,20 +7,13 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.NamedDEF
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer001
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Spaces.ErdosNormExtension
 public import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
-public import TopologyByExample.Theorems.TinyBundle058
-public import TopologyByExample.Theorems.PolishSpacesAtlasBase
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.ScatteredOpenOrbits
+public import TopologyByExample.Theorems.TinyBundle058
+import TopologyByExample.Spaces.RationalErdosDimension
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedDEF`

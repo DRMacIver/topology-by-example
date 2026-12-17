@@ -42,6 +42,13 @@ AUX_PROPERTIES = (
     "alexandrov",
 )
 
+# The monograph follows Steen and Seebach in calling an injective path an arc
+# (remark rem:arc-convention); the catalogue calls these properties injective.
+PROP_NAME_OVERRIDES = {
+    "injectively-path-connected": "Arc connected",
+    "locally-injectively-path-connected": "Locally arc connected",
+}
+
 PROP_SHORT = {
     "t0": r"$T_0$",
     "t1": r"$T_1$",
@@ -55,10 +62,10 @@ PROP_SHORT = {
     "perfectly-normal": r"$T_6^*$",
     "connected": r"$\mathrm{C}$",
     "path-connected": r"$\mathrm{P}$",
-    "arc-connected": r"$\mathrm{A}$",
+    "injectively-path-connected": r"$\mathrm{A}$",
     "locally-connected": r"$\mathrm{LC}$",
     "locally-path-connected": r"$\mathrm{LP}$",
-    "locally-arc-connected": r"$\mathrm{LA}$",
+    "locally-injectively-path-connected": r"$\mathrm{LA}$",
     "biconnected": r"$\mathrm{Bic}$",
     "has-dispersion-point": r"$\mathrm{DP}$",
     "strongly-connected": r"$\mathrm{SC}$",
@@ -442,13 +449,13 @@ def generate_hasse_diagram(content, props: list[str], all_pats: list[str]) -> st
         # Pillar 4: Connectedness & Local Connectedness (x = 9.6 .. 11.7)
         "connected":              (10.1, 0.0, "con", r"Connected"),
         "path-connected":         (9.6,  1.6, "con", r"Path-Conn."),
-        "arc-connected":          (9.6,  3.2, "con", r"Arc-Conn."),
+        "injectively-path-connected":          (9.6,  3.2, "con", r"Arc-Conn."),
         "biconnected":            (11.7, 1.6, "ext", r"Biconnected"),
         "has-dispersion-point":   (11.7, 3.2, "ext", r"Disp.\ Point"),
         "strongly-connected":     (11.7, 4.6, "ext", r"Strongly Conn."),
         "locally-connected":      (10.3, 6.0, "con", r"Loc.\ Conn."),
         "locally-path-connected": (10.3, 7.3, "con", r"Loc.\ Path-C."),
-        "locally-arc-connected":  (10.3, 8.6, "con", r"Loc.\ Arc-C."),
+        "locally-injectively-path-connected":  (10.3, 8.6, "con", r"Loc.\ Arc-C."),
     }
 
     lines = [
@@ -538,8 +545,8 @@ def generate_metrizable_table(props: list[str], all_pats: list[str],
     metr = [p for p in all_pats if p[idx["metrizable"]] == "1"]
     # Interesting properties within metrizable (all sep=1, CM=1, Par=1, Met=1)
     varying = [
-        "connected", "path-connected", "arc-connected",
-        "locally-connected", "locally-path-connected", "locally-arc-connected",
+        "connected", "path-connected", "injectively-path-connected",
+        "locally-connected", "locally-path-connected", "locally-injectively-path-connected",
         "biconnected", "has-dispersion-point", "strongly-connected",
         "totally-path-disconnected", "totally-disconnected", "totally-separated",
         "zero-dimensional", "scattered", "discrete",
@@ -666,7 +673,7 @@ def generate_operator_table(content, props: list[str]) -> str:
     for i, p in enumerate(props):
         if i in breaks:
             lines.append(r"\midrule")
-        pname = tex_escape(content.properties[p].name)
+        pname = tex_escape(PROP_NAME_OVERRIDES.get(p, content.properties[p].name))
         cells = [summarize_cell(p, oid) for oid, _ in ops]
         lines.append(f"{pname} ({PROP_SHORT[p]}) & " + " & ".join(cells) + r" \\")
     lines.extend([
@@ -786,13 +793,22 @@ def generate_appendix_spaces(content, props: list[str],
     return "\n".join(lines) + "\n"
 
 
+def legacy_theorem_key(tid: str) -> str:
+    """Sort key giving theorem ids their pre-2026-12-16 spelling.
+
+    The greedy irredundancy pass depends on theorem order; sorting by the
+    old ids keeps the appendix basis unchanged by the arc-connectedness rename.
+    """
+    return tid.replace("injectively-path-connected", "arc-connected")
+
+
 def compute_irredundant_theorems(content, props: list[str], cand_set: set[str]) -> tuple[list[str], list[str]]:
     plist = list(props) + list(AUX_PROPERTIES)
     pset = set(plist)
     idx = {p: i for i, p in enumerate(plist)}
     thms = []
     thm_vars: dict[str, set[str]] = {}
-    for tid, t in sorted(content.theorems.items()):
+    for tid, t in sorted(content.theorems.items(), key=lambda kv: legacy_theorem_key(kv[0])):
         if t.operator or not t.conclusion or t.conditions:
             continue
         used = {p for p, _ in t.hypotheses} | {t.conclusion[0]}
@@ -830,7 +846,7 @@ def compute_irredundant_theorems(content, props: list[str], cand_set: set[str]) 
         key=lambda i: (
             0 if thm_vars[thms[i][0]] <= p30 else 1,
             len(thms[i][1]),
-            thms[i][0],
+            legacy_theorem_key(thms[i][0]),
         ),
         reverse=True,
     )

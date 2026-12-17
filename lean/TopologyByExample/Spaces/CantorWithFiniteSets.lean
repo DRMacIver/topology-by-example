@@ -5,7 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.CompactnessVariants
+public import Mathlib.Topology.Connected.TotallyDisconnected
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # The Cantor space with an open copy of the finite-set indicators

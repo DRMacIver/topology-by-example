@@ -7,9 +7,17 @@ module
 
 public import Mathlib.Topology.ShrinkingLemma
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
-public import TopologyByExample.OpenProblems.RecentProgress3Part2
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Analysis.RCLike.Basic
+import Mathlib.Combinatorics.SimpleGraph.Basic
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.OpenProblems.Resolved.ContinuaAndDimension
 public import TopologyByExample.OpenProblems.Resolved.CpTheoryAndFunctionSpaces
 public import TopologyByExample.OpenProblems.Resolved.Helpers.DimensionGap
@@ -21,15 +29,6 @@ public import TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37Part02
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ1
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part05
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1
-public import TopologyByExample.OpenProblems.SetTheoreticFlagship
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.CWStar
-public import TopologyByExample.Theorems.Consolidated.TbeOp0932
-public import TopologyByExample.Theorems.Consolidated.TreeLike
-public import TopologyByExample.Theorems.Consolidated.TreeLikePart02
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesKeller
-public import TopologyByExample.Theorems.SparseTwin031
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer017`

@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.NovakCofiniteExtension
-public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.KCSquare
+import TopologyByExample.Spaces.TinyBundle017
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -730,7 +730,7 @@ theorem hasDispersionPoint_pi_nat_iff :
 
 /-! ### 5. Counterexamples to false transfer rules -/
 
-/-- The two-point indiscrete space is not locally arc connected. -/
+/-- The two-point indiscrete space is not locally injectively path connected. -/
 theorem not_locallyInjectivelyPathConnectedSpace_indiscretePair :
     ¬ LocallyInjectivelyPathConnectedSpace (WithTopology Bool ⊤) := by
   intro h
@@ -779,7 +779,7 @@ private theorem indiscreteTopology_pi_nat_indiscretePair :
   · left
     exact not_nonempty_iff_eq_empty.1 hne
 
-/-- The countable power of the two-point indiscrete space is locally arc connected. -/
+/-- The countable power of the two-point indiscrete space is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace_pi_nat_indiscretePair :
     LocallyInjectivelyPathConnectedSpace (ℕ → WithTopology Bool ⊤) := by
   classical

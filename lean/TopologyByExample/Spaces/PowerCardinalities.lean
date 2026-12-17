@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Theorems.TinyBundle026
 import Mathlib.Tactic.TypeStar
 

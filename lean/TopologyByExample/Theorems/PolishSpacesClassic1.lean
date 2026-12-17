@@ -5,12 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.IndecomposableExamples
-public import TopologyByExample.Spaces.SimpleProducts
-public import TopologyByExample.Spaces.SparseTwin011
-public import TopologyByExample.Spaces.SparseTwin038
-public import TopologyByExample.Spaces.Torus
 import Mathlib.Tactic.TypeStar
 
 /-!

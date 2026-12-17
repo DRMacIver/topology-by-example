@@ -5,7 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SizeThreeGapResolutions
+import Mathlib.Order.CompletePartialOrder
+public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.PSpaces
+public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.SmallClasses
+import TopologyByExample.Spaces.StoneCechNaturals
+import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # Pruning Pass 1: elementary resolutions for the curated 100-property frontier

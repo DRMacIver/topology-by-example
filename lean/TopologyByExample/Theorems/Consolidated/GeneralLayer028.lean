@@ -5,7 +5,13 @@ Authors: Lucas Wiman, David R. MacIver, Evgenii Pavlov
 -/
 module
 
-public import Mathlib
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+public import Mathlib.Topology.Algebra.ProperAction.Basic
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.MetricSpace.Completion
 public import TopologyByExample.Spaces.OmegaOne
 
 /-!

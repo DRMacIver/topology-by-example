@@ -17,25 +17,13 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.Operators.HedgehogCone
-import TopologyByExample.Spaces.BingExampleHCone
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
 public import TopologyByExample.Spaces.RigidCubeQuotient.Puncture
-public import TopologyByExample.Spaces.SorgenfreyPlane
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SparseTwin015
 public import TopologyByExample.Theorems.SparseTwin054
-import TopologyByExample.Theorems.SparseTwin085
-import TopologyByExample.Theorems.TightP
 public import TopologyByExample.Theorems.UltraconnectedFixedPoints
+import TopologyByExample.Spaces.BingExampleHCone
+import TopologyByExample.Theorems.TightP
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer051`

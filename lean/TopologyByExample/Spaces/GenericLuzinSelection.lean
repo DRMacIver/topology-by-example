@@ -5,7 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Topology.UniformSpace.Uniformizable
+public import TopologyByExample.Spaces.InterlockingInterval
+public import TopologyByExample.Spaces.RealExtensions
+public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Theorems.LuzinSets
+public import TopologyByExample.Theorems.TinyBundle002
+import TopologyByExample.Theorems.TinyBundle007
 
 /-!
 # `TopologyByExample.Spaces.GenericLuzinSelection`

@@ -8,18 +8,20 @@ module
 public import TopologyByExample.Spaces.ChenDcpo
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
-public import TopologyByExample.Spaces.HewittCondensedComb
 public import TopologyByExample.Spaces.FedorchukSpine
 public import TopologyByExample.Spaces.GoodManifoldPart05
 public import TopologyByExample.Spaces.HewittCondensedBernsteinCone
 public import TopologyByExample.Spaces.HewittCondensedBernsteinNiemytzki
-public import TopologyByExample.Spaces.HewittTPDRudinBernstein
+public import TopologyByExample.Spaces.HewittCondensedComb
 public import TopologyByExample.Spaces.HewittCondensedLongPlank
+public import TopologyByExample.Spaces.HewittTPDRudinBernstein
 public import TopologyByExample.Spaces.JiaDcpo
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SparseGapGrid
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
+public import TopologyByExample.Theorems.ManyOriginsCardinality
+import TopologyByExample.Spaces.ChenScott
 import Mathlib.Tactic.TypeStar
 
 /-!

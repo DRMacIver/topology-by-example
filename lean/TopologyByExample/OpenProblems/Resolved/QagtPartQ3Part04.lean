@@ -28,23 +28,16 @@ import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.Topology.AlexandrovDiscrete
 import Mathlib.Topology.Algebra.Module.Cardinality
 public import Mathlib.Topology.Perfect
-public import TopologyByExample.OpenProblems.QagtPartQ3
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer001
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer008
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
+public import TopologyByExample.Theorems.Consolidated.TbeOp0221
+import TopologyByExample.Theorems.SparseTwin088
 import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
 import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010
 import TopologyByExample.OpenProblems.Resolved.QagtPartQ3
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part02
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part03
-public import TopologyByExample.Spaces.StoneCechRemainder
-import TopologyByExample.Theorems.SparseTwin010
-public import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.Consolidated.GeneralLayer012
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer001
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer016
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer008
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
-public import TopologyByExample.Theorems.Consolidated.Sapirovskii
-public import TopologyByExample.Theorems.Consolidated.TbeOp0221
-public import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part04`

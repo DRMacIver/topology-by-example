@@ -10,20 +10,15 @@ public import Mathlib.Order.KonigLemma
 public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.OpenProblems.QagtPartQ2
+public import Mathlib.Order.CompletePartialOrder
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
+public import TopologyByExample.Theorems.Consolidated.TbeOp2248
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007
 public import TopologyByExample.OpenProblems.Resolved.Helpers.WijsmanBaire
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part02
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part03
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Theorems.SparseTwin046
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer030
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
-public import TopologyByExample.Theorems.Consolidated.TbeOp2248
-public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part04`

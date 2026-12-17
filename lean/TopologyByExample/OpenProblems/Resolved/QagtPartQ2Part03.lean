@@ -5,7 +5,16 @@ Authors: Evgenii Pavlov, Lucas Wiman, Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.QagtPartQ2
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.CompactOpen
+public import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
+import Mathlib.Topology.Baire.CompleteMetrizable
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Topology.Compactification.OnePoint.Basic
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer009
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2
 

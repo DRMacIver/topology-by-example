@@ -6,24 +6,17 @@ Authors: David R. MacIver, Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Domains
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
 public import TopologyByExample.Operators.SmythPowerdomain
 public import TopologyByExample.Spaces.ChenDcpo
-public import TopologyByExample.Spaces.TinyBundle010
-import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.ManyChainsTop.Basic
-import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.SparseTwin056
-public import TopologyByExample.Theorems.Consolidated.CoSober
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.SparseTwin051
-public import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.NoetherianCountability
 public import TopologyByExample.Theorems.SparseTwin056
+import TopologyByExample.Spaces.ChenScott
+import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedDomains`

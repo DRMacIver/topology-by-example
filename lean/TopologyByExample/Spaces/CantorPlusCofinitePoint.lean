@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+import TopologyByExample.Theorems.Disconnectedness
 
 /-!
 # The Cantor set with a cofinite extra point

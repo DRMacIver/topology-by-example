@@ -25,15 +25,8 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.OpenProblems.FrontierMined.Questions
 public import TopologyByExample.OpenProblems.PolishProfiles
-import TopologyByExample.Operators.WedgeAt
-import TopologyByExample.Spaces.HighDimDispersionPolishSpace
-public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.BiconnectedObstructions
-import TopologyByExample.Theorems.TinyBundle010
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.ParacompactRealcompactness
-import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ProfilesMultiPart03`

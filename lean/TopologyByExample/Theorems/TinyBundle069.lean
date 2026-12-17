@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.CoreProductTransfers
-public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.TinyBundle020
 public import TopologyByExample.Theorems.DendriteBranchExtensions
 public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
+public import TopologyByExample.Theorems.RightOrderOmegaOneTail
 public import TopologyByExample.Theorems.TinyBundle068
 import Mathlib.Tactic.TypeStar
 

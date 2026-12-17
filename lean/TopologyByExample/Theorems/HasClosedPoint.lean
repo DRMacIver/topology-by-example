@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PathlessConeTransfers
+public import TopologyByExample.Theorems.SparseTwin085
 public import TopologyByExample.Theorems.TinyBundle039
 import Mathlib.Tactic.TypeStar
 

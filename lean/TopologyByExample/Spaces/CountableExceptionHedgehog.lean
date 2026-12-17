@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.TinyBundle002
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -108,7 +107,8 @@ def restrictPath {X : Type*} [TopologicalSpace X] {V : Set X} {x y : X} (p : Pat
   source' := Subtype.ext p.source
   target' := Subtype.ext p.target
 
-/-- A set in which any two distinct points are joined by an injective path is arc connected. -/
+/-- A set in which any two distinct points are joined by an injective path is injectively path
+connected. -/
 theorem injectivelyPathConnectedSpace_of {X : Type*} [TopologicalSpace X] {V : Set X}
     (h : ∀ x ∈ V, ∀ y ∈ V, x ≠ y → ∃ p : Path x y, Injective p ∧ ∀ u, p u ∈ V) :
     TopologyByExample.InjectivelyPathConnectedSpace V := by
@@ -299,7 +299,7 @@ theorem legPath_mem_star {U : Set Space} {i s : ℝ} (hs : arm i s ∈ star U) (
   · rw [h]
     exact arm_mem_star.2 fun t' ht' ↦ arm_mem_star.1 hs t' (ht'.trans hts)
 
-/-- Stars are arc connected. -/
+/-- Stars are injectively path connected. -/
 theorem injectivelyPathConnectedSpace_star {U : Set Space} :
     TopologyByExample.InjectivelyPathConnectedSpace (star U) := by
   refine injectivelyPathConnectedSpace_of fun x hx y hy hxy ↦ ?_
@@ -350,7 +350,7 @@ theorem isOpen_arm_image_Ioo (i c d : ℝ) : IsOpen (arm i '' Ioo c d) := by
   · obtain ⟨t, -, ht⟩ := h
     exact absurd ht (arm_ne_hub i t)
 
-/-- The hedgehog is locally arc connected. -/
+/-- The hedgehog is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace :
     TopologyByExample.LocallyInjectivelyPathConnectedSpace Space := by
   refine ⟨fun x U hU hx ↦ ?_⟩

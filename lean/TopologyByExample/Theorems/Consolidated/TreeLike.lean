@@ -8,6 +8,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.NumberTheory.Primorial
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 public import TopologyByExample.Theorems.TinyBundle037
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar

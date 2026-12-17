@@ -5,6 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
+import Mathlib.Topology.Covering.Basic
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!

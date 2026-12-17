@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.FiniteProfileBounds
-public import TopologyByExample.Cardinals.SparseTwin002
 public import TopologyByExample.Spaces.TinyBundle013
 import TopologyByExample.Crosswalk.AssertDecl
 

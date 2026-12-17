@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.TinyBundle047
 public import TopologyByExample.Theorems.TodorcevicPart02
+import TopologyByExample.Theorems.TinyBundle012
 
 /-!
 # Todorčević's strong S-space under b = aleph one

@@ -12,10 +12,7 @@ public import Mathlib.Topology.MetricSpace.Perfect
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
-public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Theorems.SparseTwin053
-public import TopologyByExample.Theorems.DiamondLadders
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CpTheoryAndFunctionSpaces`

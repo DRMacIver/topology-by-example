@@ -47,5 +47,5 @@ Consequently the space is
 and [hereditarily connected](../../families/right-order-topologies/values/hereditarily-connected.md),
 but [not scattered](../../families/right-order-topologies/values/not-scattered.md).
 It has [cardinality $\mathfrak{c}$](cardinality-c.md) and is both
-[arc connected](arc-connected.md) and
-[locally arc connected](locally-arc-connected.md).
+[injectively path connected](injectively-path-connected.md) and
+[locally injectively path connected](locally-injectively-path-connected.md).

@@ -7,24 +7,12 @@ module
 
 import Mathlib.Tactic.Linarith
 public import TopologyByExample.OpenProblems.FrontierMined.NamedGHI
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
-public import TopologyByExample.Spaces.HewittBernsteinTPD
-public import TopologyByExample.Spaces.HewittTPDRudinBernstein
-public import TopologyByExample.Spaces.HewittCondensedLongPlank
-public import TopologyByExample.Spaces.HewittCondensedRudinArc
-public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
-public import TopologyByExample.Spaces.HewittStarIndiscreteTail
 public import TopologyByExample.Spaces.TinyBundle021
-import TopologyByExample.Spaces.TinyBundle006
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
-import TopologyByExample.Theorems.Consolidated.GeneralLayer029
 public import TopologyByExample.Theorems.Consolidated.Sweep29
-public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
-public import TopologyByExample.Theorems.HomeomorphismGroupOperators
-public import TopologyByExample.Theorems.PolishSpacesAtlasBase
-public import TopologyByExample.Theorems.PolishSpacesDimDecomp
+public import TopologyByExample.Theorems.HewittCondensationObstructions
+import TopologyByExample.Theorems.Consolidated.GeneralLayer029
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedGHI`

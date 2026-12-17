@@ -19,6 +19,8 @@ public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Theorems.TinyBundle031
+import TopologyByExample.Spaces.DiscreteReals
+import TopologyByExample.Theorems.TinyBundle026
 import Aesop.Frontend.Tactic
 import Aesop.Main
 import Mathlib.Tactic.TypeStar

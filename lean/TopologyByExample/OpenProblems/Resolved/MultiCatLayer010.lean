@@ -5,6 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
+import Mathlib.Topology.Separation.Connected
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
@@ -13,44 +14,18 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-public import TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard01
 public import TopologyByExample.Spaces.CocountableAttachment
 public import TopologyByExample.Spaces.CountableDeletionApex
 public import TopologyByExample.Spaces.DiagonalSequenceLine
+public import TopologyByExample.Spaces.RigidTreeExtensions
 public import TopologyByExample.Spaces.SparseTwin047
-import TopologyByExample.Theorems.TinyBundle012
-import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.ClosedRetracts
-import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactHausdorffTransfers
-import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.TinyBundle064
-import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
-import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.EngelkingIntegration
-import TopologyByExample.Theorems.ForcingBaseTwin092
-import TopologyByExample.Theorems.TinyBundle011
-import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.TinyBundle028
-import TopologyByExample.Theorems.KCSquare
-import TopologyByExample.Theorems.PSpaces
-import TopologyByExample.Theorems.PolishSpacesCore
 import TopologyByExample.Theorems.SampleTrivialResolutions
-import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SizeTwoGapResolutions
-import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Theorems.SparseTwin016
 import TopologyByExample.Theorems.SparseTwin056
-import TopologyByExample.Theorems.SparseTwin059
-import TopologyByExample.Theorems.SpecializationContractions
-import TopologyByExample.Theorems.Submetrizable
-import TopologyByExample.Theorems.UniqueSequentialLimits
 import TopologyByExample.Theorems.TinyBundle015
+import TopologyByExample.Theorems.TinyBundle064
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer010`

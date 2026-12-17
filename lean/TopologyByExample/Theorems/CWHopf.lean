@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWManifoldBase
 public import TopologyByExample.Theorems.CWHopfProducts
 public import TopologyByExample.Theorems.CWHopfProjection
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof

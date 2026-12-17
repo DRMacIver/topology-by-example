@@ -6,13 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CoherentFan
-public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Spaces.VanMillPolBaire.BaireStationary
 public import TopologyByExample.Spaces.VanMillPolBaire.Product
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.KCSquare
+import TopologyByExample.Spaces.OpcRationals
+import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.TypeStar
 
 /-!

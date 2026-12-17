@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Layer018
-public import TopologyByExample.Forcing.Layer010
 
 /-!
 # Internal `H(θ)^M`, Regular Cardinals, and Countable Elementary Submodels

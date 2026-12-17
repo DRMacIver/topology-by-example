@@ -11,6 +11,7 @@ public import TopologyByExample.Spaces.SparseTwin043
 public import TopologyByExample.Spaces.TinyBundle006
 public import TopologyByExample.Spaces.TinyBundle007
 public import TopologyByExample.Theorems.TinyBundle021
+import TopologyByExample.Theorems.SeparationVariants
 import Mathlib.Tactic.TypeStar
 
 /-!

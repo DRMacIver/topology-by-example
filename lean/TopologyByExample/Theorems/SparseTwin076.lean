@@ -6,6 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.Morita.Balogh.Orderly
+import TopologyByExample.Theorems.Morita.Balogh.Ctrl
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin076`

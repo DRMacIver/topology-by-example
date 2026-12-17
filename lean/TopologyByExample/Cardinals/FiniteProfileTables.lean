@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Cardinals.TinyBundle003
 public import TopologyByExample.Spaces.FinitePresentation22851dff
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
-public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.Pseudocircle
+import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # `TopologyByExample.Cardinals.FiniteProfileTables`

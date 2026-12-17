@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.LargePowerTree
+public import Mathlib.SetTheory.Cardinal.Order
 
 /-!
 # Ordered tests for a layered Hausdorff space

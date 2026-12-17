@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0552
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0552
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
+  This first-countable separable countably compact space is noncompact. Diamond implies CH
+  and hence b = d, so the example witnesses the conclusion in a model satisfying the
+  antecedent.

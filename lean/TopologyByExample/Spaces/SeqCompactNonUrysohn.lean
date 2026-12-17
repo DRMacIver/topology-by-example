@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.TinyBundle012
+import TopologyByExample.Operators.OnePoint
 
 /-!
 # A sequentially compact Hausdorff space that is not Urysohn

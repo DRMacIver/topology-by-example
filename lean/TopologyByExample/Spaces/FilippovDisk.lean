@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Theorems.PathToArc
+import TopologyByExample.Theorems.CompactnessVariants
 
 /-!
 # Filippov's blown-up disk under CH
@@ -1615,13 +1616,13 @@ theorem preconnectedSpace : PreconnectedSpace (FilippovDisk hCH) := by
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace (FilippovDisk hCH) :=
   locallyPathConnectedSpace_filippovSet hCH
 
-/-- `FilippovDisk hCH` is arc connected. -/
+/-- `FilippovDisk hCH` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (FilippovDisk hCH) := by
   have : T2Space (FilippovDisk hCH) := t2Space hCH
   have : PathConnectedSpace (FilippovDisk hCH) := pathConnectedSpace hCH
   exact injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
-/-- `FilippovDisk hCH` is locally arc connected. -/
+/-- `FilippovDisk hCH` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     (FilippovDisk hCH) := by
   have : T2Space (FilippovDisk hCH) := t2Space hCH

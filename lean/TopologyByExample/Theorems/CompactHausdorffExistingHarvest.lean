@@ -10,8 +10,9 @@ public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.SparseTwin001
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Spaces.TychonoffPlank
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
+import TopologyByExample.Theorems.CompactHausdorffClasses
 
 /-!
 # Harvesting Compact Hausdorff study properties on existing spaces

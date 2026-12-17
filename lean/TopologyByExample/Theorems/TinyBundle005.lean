@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.CantorScheme
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.TinyBundle001
+public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.ZeroSetCompactness
 import Mathlib.Tactic.TypeStar

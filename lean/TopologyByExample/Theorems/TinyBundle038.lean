@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.TinyBundle035
+import TopologyByExample.Theorems.RightOrderTopologies
 import Mathlib.Tactic.TypeStar
 
 /-!

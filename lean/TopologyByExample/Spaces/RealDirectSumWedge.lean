@@ -7,6 +7,7 @@ module
 
 import all TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Theorems.CWComplexOfClosed
+public import TopologyByExample.Spaces.RealDirectSum
 
 /-!
 # The wedge of two copies of `ℝ^∞`

@@ -7,8 +7,14 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.WeakSpace
 public import Mathlib.Analysis.Normed.Module.WeakDual
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Theorems.TinyBundle007
+public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.SparseTwin009
+import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SparseTwin014
 
 /-!
 # The real separable Hilbert space in its weak topology
@@ -129,7 +135,7 @@ theorem separableSpace : SeparableSpace Space := by
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space
     := injectivelyPathConnectedSpace_of_real_vector_space
 
-/-- Open convex neighbourhoods form a basis and are arc connected. -/
+/-- Open convex neighbourhoods form a basis and are injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   let _ : LocallyConvexSpace ℝ Space :=
     inferInstanceAs (LocallyConvexSpace ℝ (WeakBilin (topDualPairing ℝ H).flip))

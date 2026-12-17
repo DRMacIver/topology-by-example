@@ -7,7 +7,6 @@ module
 
 public import Mathlib.NumberTheory.Real.Irrational
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.SparseTwin002
 public import TopologyByExample.Theorems.TwinPoints
 

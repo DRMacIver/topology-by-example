@@ -5,10 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.StudyCertificates.CompactExtraProfiles
-public import TopologyByExample.StudyCertificates.LargeSequentialProfiles
-public import TopologyByExample.StudyCertificates.SmallEfimov
-public import TopologyByExample.StudyCertificates.SmallTightProfiles
 
 /-!
 # Compact Hausdorff construction lemmas

@@ -9,7 +9,6 @@ public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
-public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Theorems.DomainProducts
 public import TopologyByExample.Theorems.FullNormalityTransfers

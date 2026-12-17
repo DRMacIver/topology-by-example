@@ -30,11 +30,11 @@
 <section aria-labelledby="formalisation-h">
   <h2 id="formalisation-h">Related entries</h2>
   {% if paper.open_problems %}
-  <h3>Open problems</h3>
+  <h3>{{ site.journal_problems_heading(paper) }}</h3>
   <ul class="item-list">
   {% for pid in paper.open_problems %}
     {% set pe = site.journal_problem_entry(pid) %}
-    <li>{% if pe %}<a href="{{ root }}{{ pe.page_path }}"><strong>{{ pid }}</strong></a> — {{ pe.title|notation }}{% else %}{{ pid }}{% endif %}</li>
+    <li>{% if pe %}<a href="{{ root }}{{ pe.page_path }}"><strong>{{ pid }}</strong></a>{% set cit = site.journal_problem_citation(pe) %}{% if cit %} ({{ cit }}){% endif %} — {{ pe.title|notation }}{% else %}{{ pid }}{% endif %}</li>
   {% endfor %}
   </ul>
   {% endif %}

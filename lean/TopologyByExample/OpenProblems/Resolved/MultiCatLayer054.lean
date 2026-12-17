@@ -24,21 +24,12 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.OpenProblems.GeneralAndOrdered
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
 public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
-import TopologyByExample.Spaces.KnasterKuratowskiFan
-public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Spaces.RudinTree
-import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.TinyBundle031
-import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.FactorTransfers
-import TopologyByExample.Theorems.ForcingBaseTwin092
-import TopologyByExample.Theorems.PathToArc
-import TopologyByExample.Theorems.PolishSpacesProperties
-import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SeparationVariants
-import TopologyByExample.Theorems.SparseTwin085
+public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Theorems.SubmetrizableRadial
+import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
+import TopologyByExample.Theorems.FactorTransfers
+import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer054`

@@ -5,13 +5,10 @@ Authors: Evgenii Pavlov
 -/
 module
 
-import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Spaces.RigidEnvelope
-public import TopologyByExample.Theorems.ApexConsequences
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CountableObstructions
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.TinyBundle015
+public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.DomainTheoryProperties
+import TopologyByExample.Operators.SmythPowerdomain.Basic
 
 /-!
 # Local and global obstructions in the rigid envelope

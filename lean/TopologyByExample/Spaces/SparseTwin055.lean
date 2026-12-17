@@ -6,6 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
+import Mathlib.Topology.Covering.Basic
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 

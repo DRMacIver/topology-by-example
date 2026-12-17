@@ -5,8 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.CWWedgeLandmarks
+public import TopologyByExample.Spaces.BouquetCore
+public import TopologyByExample.Theorems.SingularHomologyHurewicz
+import TopologyByExample.Spaces.CWManifoldBase
+import TopologyByExample.Spaces.CWWedgeBase
 import Mathlib.Tactic.TypeStar
 
 /-!

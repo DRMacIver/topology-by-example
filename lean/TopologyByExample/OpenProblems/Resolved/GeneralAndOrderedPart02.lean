@@ -7,11 +7,15 @@ module
 
 import Mathlib.Topology.Separation.DisjointCover
 import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.OpenProblems.GeneralAndOrdered
+public import Mathlib.Topology.Algebra.Group.Defs
+public import Mathlib.Topology.Compactness.CountablyCompact
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Sets.OpenCover
+import Mathlib.Topology.UniformSpace.Uniformizable
+import TopologyByExample.Theorems.Consolidated.GeneralLayer014
 public import TopologyByExample.OpenProblems.Resolved.GeneralAndOrdered
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
 import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
-import TopologyByExample.Theorems.Consolidated.GeneralLayer014
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.GeneralAndOrderedPart02`

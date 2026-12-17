@@ -476,7 +476,8 @@ theorem intervalPath (n : ℕ) {s₁ s₂ : Ioo (0 : ℝ) 1} (hne : s₁ ≠ s�
   · linarith
   · exact ⟨v, h, e ▸ hmin, e ▸ hmax⟩
 
-/-- A set is arc connected if any two distinct points are joined by an injective path in it. -/
+/-- A set is injectively path connected if any two distinct points are joined by an injective path
+in it. -/
 theorem injectivelyPathConnectedSpaceOfPaths {X : Type*} [TopologicalSpace X] (V : Set X)
     (h : ∀ x ∈ V, ∀ y ∈ V, x ≠ y → ∃ p : Path x y, Function.Injective p ∧ ∀ t, p t ∈ V) :
     InjectivelyPathConnectedSpace V := by

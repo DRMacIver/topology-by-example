@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.PolishSpacesProperties
+import TopologyByExample.Theorems.ConnectednessExtremes
 
 /-!
 # Countably incomplete uniform ultrafilter topology on `ω₁ × ℕ`

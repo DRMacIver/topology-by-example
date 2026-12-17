@@ -9,7 +9,6 @@ public import TopologyByExample.Spaces.ClusterSequenceBase
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Theorems.BlockWords
 public import TopologyByExample.Theorems.OrdinalRayArcs
-public import TopologyByExample.Theorems.PseudoProperties
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle024`

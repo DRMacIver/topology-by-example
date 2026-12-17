@@ -11,7 +11,6 @@ public import TopologyByExample.Spaces.SparseTwin006
 public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.TinyBundle009
 
 /-!

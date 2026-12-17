@@ -8,12 +8,12 @@ module
 import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Group.AddCircle
-import Mathlib.Data.Nat.Choose.Central
 import Mathlib.Data.Set.Card.Arithmetic
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Tactic.Positivity.Finset
+public import Mathlib.Data.Nat.Choose.Central
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Bohr`

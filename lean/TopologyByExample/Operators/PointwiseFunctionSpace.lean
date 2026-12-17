@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SeparationVariants
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # Pointwise function space $C_p(X, Y)$

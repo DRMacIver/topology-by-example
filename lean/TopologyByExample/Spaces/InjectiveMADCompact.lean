@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Theorems.TinyBundle025
+import TopologyByExample.Theorems.CompactHausdorffCore
+import TopologyByExample.Theorems.TinyBundle015
 
 /-!
 # `TopologyByExample.Spaces.InjectiveMADCompact`

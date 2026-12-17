@@ -11,6 +11,10 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import TopologyByExample.OpenProblems.Resolved.Helpers.IllanesContinuum
 public import TopologyByExample.OpenProblems.Resolved.Helpers.JonesTContinuous
+public import Mathlib.Topology.Sets.VietorisTopology
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.Topology.MetricSpace.Closeds
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.KnasterHyperspace`

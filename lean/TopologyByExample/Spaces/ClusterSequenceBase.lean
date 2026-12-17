@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.LocalProperties
+public import TopologyByExample.Theorems.SingularHomologyBase
+import TopologyByExample.Spaces.CWCircleBase
 import Mathlib.Tactic.TypeStar
 
 /-!

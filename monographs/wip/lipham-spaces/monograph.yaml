@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Lipham Spaces
 subtitle: A Work-in-Progress Partial Classification of Nineteen Properties of Nondegenerate Dispersion-Free Biconnected T1 Spaces
-version: "0.1.1"
+version: "0.1.2"
 date: "2026-12-17"
 slice: lipham-spaces
 summary: >-

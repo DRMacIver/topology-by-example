@@ -103,7 +103,7 @@ HOMEO_PROPS = {"homogeneous", "rigid", "countable-dense-homogeneous", "admits-to
 DIM_HOMOTOPY_PROPS = {
     "zero-dimensional", "cw-complex", "contractible", "simply-connected", "fixed-point-property",
     "aspherical", "abelian-fundamental-group", "torsion-free-fundamental-group",
-    "arc-connected", "locally-arc-connected", "path-connected", "locally-path-connected", "biconnected",
+    "injectively-path-connected", "locally-injectively-path-connected", "path-connected", "locally-path-connected", "biconnected",
 }
 COMPACT_PROPS = {
     "compact", "sequentially-compact", "countably-compact", "pseudocompact",

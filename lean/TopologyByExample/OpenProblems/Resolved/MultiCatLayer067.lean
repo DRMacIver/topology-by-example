@@ -8,12 +8,9 @@ module
 
 public import Mathlib.GroupTheory.Abelianization.Defs
 public import Mathlib.GroupTheory.FreeGroup.Basic
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
 public import TopologyByExample.OpenProblems.CompactaAndHomogeneity
-public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
-public import TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin
-public import TopologyByExample.OpenProblems.Opit2Ch38To55
+import TopologyByExample.Theorems.Networks
 import TopologyByExample.OpenProblems.Resolved.CardinalInvariantsAndPartitions
 import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer060
@@ -21,8 +18,6 @@ public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer063
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer066
 import TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblemsPart02
 public import TopologyByExample.OpenProblems.Resolved.TopologicalGroups
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer024
-import TopologyByExample.Theorems.Networks
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer067`

@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.KModifiedMiller
 public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.SparseTwin007
+import TopologyByExample.Spaces.FranklinRajagopalanPower
 import Mathlib.Tactic.TypeStar
 
 /-!

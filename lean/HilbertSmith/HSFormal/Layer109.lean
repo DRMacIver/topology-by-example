@@ -406,13 +406,15 @@ def ι₂ : Glue.S Y₂ (Zn Z) ⟶ Glue.S (XS Y Y₂) (uturn (bQ B) Z) :=
     sumSnd (Glue.bS Y₂ (Zn Z)) ≫ sumInr (bZ Z) ≫ sumInr (Glue.bS (XS Y Y₂) (uturn (bQ B) Z))
 
 omit [HasFiniteBiproducts V] in
-lemma Qp_fst : (Q (bQ B)).p ≫ sumFst (bQ B) = sumFst (bQ B) ≫ B.p := by simp
+lemma Qp_fst : (Q (bQ B)).p ≫ sumFst (bQ B) = sumFst (bQ B) ≫ B.p := by simp only [
+    SymPoincare.neg_C, add_comp, assoc, sumInl_sumFst, comp_id, sumInr_sumFst, comp_zero, add_zero]
 
 omit [HasFiniteBiproducts V] in
 lemma Qp_snd : (Q (bQ B)).p ≫ sumSnd (bQ B) = sumSnd (bQ B) ≫ B.p := by simp [SymPoincare.neg]
 
 omit [HasFiniteBiproducts V] in
-lemma inl_Qp : sumInl (bQ B) ≫ (Q (bQ B)).p = B.p ≫ sumInl (bQ B) := by simp
+lemma inl_Qp : sumInl (bQ B) ≫ (Q (bQ B)).p = B.p ≫ sumInl (bQ B) := by simp only [
+    SymPoincare.neg_C, comp_add, sumInl_sumFst_assoc, sumInl_sumSnd_assoc, zero_comp, add_zero]
 
 omit [HasFiniteBiproducts V] in
 lemma inr_Qp : sumInr (bQ B) ≫ (Q (bQ B)).p = B.p ≫ sumInr (bQ B) := by simp [SymPoincare.neg]
@@ -555,7 +557,7 @@ omit [Linear ℚ V] in
 lemma ιW_e₁ : Glue.ιW (σ (Q (bQ B))) (XS Y Y₂) (uturn (bQ B) Z) ≫ e₁ Y Y₂ Z =
     sumFst (bY Y Y₂) ≫ Glue.ιW (σ B) Y Z := by
   rw [Glue.ιW, assoc, e₁, Glue.inr_coneMap, ← assoc, Glue.ιW]
-  simp [π₁]
+  simp only [π₁, comp_add, sumInl_sumFst_assoc, sumInl_sumSnd_assoc, zero_comp, add_zero, assoc]
 
 omit [Linear ℚ V] in
 lemma ιW_e₂ : Glue.ιW (σ (Q (bQ B))) (XS Y Y₂) (uturn (bQ B) Z) ≫ e₂ Y Y₂ Z =
@@ -567,7 +569,7 @@ omit [Linear ℚ V] in
 lemma ιY_e₁ : Glue.ιY (σ (Q (bQ B))) (XS Y Y₂) (uturn (bQ B) Z) ≫ e₁ Y Y₂ Z =
     sumFst (bZ Z) ≫ Glue.ιY (σ B) Y Z := by
   rw [Glue.ιY, assoc, e₁, Glue.inr_coneMap, ← assoc, Glue.ιY]
-  simp [π₁]
+  simp only [π₁, comp_add, sumInr_sumFst_assoc, zero_comp, sumInr_sumSnd_assoc, zero_add, assoc]
 
 omit [Linear ℚ V] in
 lemma ιY_e₂ : Glue.ιY (σ (Q (bQ B))) (XS Y Y₂) (uturn (bQ B) Z) ≫ e₂ Y Y₂ Z =
