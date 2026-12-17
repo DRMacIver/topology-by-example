@@ -38,7 +38,9 @@ import io
 import json
 import os
 from pathlib import Path
+import random
 import re
+import shutil
 import statistics
 import subprocess
 import sys
@@ -66,10 +68,11 @@ MERGE_SEED_EXACT = frozenset({
 
 DEFAULT_TIMINGS_PATH = Path(__file__).resolve().with_name("lean_ci_timings.json")
 EFF_CORES_PER_RUNNER = 3.2
-WAVE0_BUDGET_S = 14.0
-SYNC_OVERHEAD_S = 13.0
+WAVE0_BUDGET_S = 20.0
+SYNC_OVERHEAD_S = 11.0
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
+SILO_PREFIXES = ("HilbertSmith.", "HSFormal.", "TauCeti.")
 
 
 def _load_lake_libs(lean_dir: Path) -> tuple[list[dict], list[str]]:
@@ -299,6 +302,80 @@ def _compute_merge_set(
         main_pool = set(all_mods)
         merge_set = set()
     return main_pool, merge_set
+
+
+def _compute_silo_set(
+    main_pool: set[str],
+    base_merge_set: set[str],
+    deps: dict[str, set[str]],
+    rdeps: dict[str, set[str]],
+    cpu: dict[str, float],
+    num_workers: int,
+) -> tuple[set[str], set[str]]:
+    """Identify an isolated barrier-free silo (e.g. ``HSFormal + TauCeti``) if viable.
+
+    Returns ``(silo_mods, effective_merge_set)``. Any tiny consumers of ``silo_mods``
+    outside the silo are moved to ``effective_merge_set`` so wave workers never wait
+    on the silo worker.
+    """
+    if num_workers < 6:
+        return set(), set(base_merge_set)
+    silo_cand = {m for m in main_pool if m.startswith(SILO_PREFIXES)}
+    if len(silo_cand) < 20:
+        return set(), set(base_merge_set)
+    ext_deps = {v for m in silo_cand for v in deps[m] if v not in silo_cand}
+    if ext_deps:
+        return set(), set(base_merge_set)
+
+    consumers: set[str] = set()
+    st = [w for m in silo_cand for w in rdeps[m] if w not in silo_cand]
+    while st:
+        u = st.pop()
+        if u in consumers:
+            continue
+        consumers.add(u)
+        for w in rdeps[u]:
+            if w not in consumers:
+                st.append(w)
+
+    extra_merge = consumers - base_merge_set
+    if len(extra_merge) > 10:
+        return set(), set(base_merge_set)
+    eff_merge = base_merge_set | consumers
+    _, _, mw = _sim_4cpu(eff_merge, deps, cpu)
+    if mw > 25.0:
+        return set(), set(base_merge_set)
+    return silo_cand, eff_merge
+
+
+def _make_silo_record(
+    silo_worker: str,
+    silo_mods: set[str],
+    speed: float,
+    deps: dict[str, set[str]],
+    rdeps: dict[str, set[str]],
+    cpu: dict[str, float],
+) -> dict:
+    """Build the shard record for a barrier-free silo worker."""
+    targets = sorted(u for u in silo_mods if not (rdeps[u] & silo_mods))
+    tot, mcp, wall = _sim_4cpu(silo_mods, deps, cpu)
+    ups = sorted(silo_mods)
+    return {
+        "id": f"silo-{silo_worker}",
+        "wave": "silo",
+        "wave_index": -1,
+        "worker": silo_worker,
+        "targets": targets,
+        "build_count": len(silo_mods),
+        "upload_modules": ups,
+        "upload_count": len(ups),
+        "lint_modules": [],
+        "lint_count": 0,
+        "est_cpu_s": round(tot, 1),
+        "est_cp_s": round(mcp, 1),
+        "est_wall_s": round(wall * speed, 1),
+        "vm_speed": round(speed, 4),
+    }
 
 
 def _pack_wave_cp_first(
@@ -531,11 +608,11 @@ def _plan_remaining_waves(
         leftover = rem0 - wd
         return [(wn, wd)], leftover, {"mode": "single_tail", "budget_s": 0.0, "md1": 45.0, "md": 45.0}
 
-    # Compact, fast 8-combo auto-tune grid (~1.5s total on 2,650 modules).
+    # Compact, fast 10-combo auto-tune grid (~1.5s total on 2,550 modules).
     best: tuple | None = None
-    for b_base in (48.0, 54.0, 60.0, 68.0):
+    for b_base in (50.0, 56.0, 62.0, 70.0, 78.0):
         budget = round(b_base * avg_s, 1)
-        for md1, md in ((25.0, 45.0), (40.0, 65.0)):
+        for md1, md in ((20.0, 38.0), (32.0, 55.0)):
             rem = set(rem0)
             done = set(done0)
             waves_out: list[tuple[list[set[str]], set[str]]] = []
@@ -546,9 +623,9 @@ def _plan_remaining_waves(
                 if not rem:
                     break
                 # Fold tiny remaining tail directly into Merge instead of paying a sync barrier.
-                if len(rem) <= 18:
+                if len(rem) <= 25:
                     _, _, mw_cand = _sim_4cpu(rem | base_merge_set, deps, cpu)
-                    if mw_cand <= max(14.0, base_mw + 10.0):
+                    if mw_cand <= max(26.0, base_mw + 16.0):
                         extra_merge = set(rem)
                         rem = set()
                         break
@@ -628,6 +705,9 @@ def _assemble_plan(
     rem_waves: list[tuple[list[set[str]], set[str]]],
     chosen_params: dict,
     rebalanced: bool,
+    rem_worker_ids: list[str] | None = None,
+    rem_speeds: list[float] | None = None,
+    silo_record: dict | None = None,
 ) -> dict:
     """Assemble and verify a complete schema-v3 shard plan."""
     num_waves = len(preserved_waves) + len(rem_waves)
@@ -663,11 +743,14 @@ def _assemble_plan(
         all_shards.extend(w_records)
         wave_records_by_idx.append(w_records)
 
+    eff_rem_workers = rem_worker_ids if rem_worker_ids is not None else worker_ids
+    eff_rem_speeds = rem_speeds if rem_speeds is not None else speeds
+
     start_idx = len(preserved_waves)
     for offset, (wnodes, wdone) in enumerate(rem_waves):
         wi = start_idx + offset
         w_records = _make_wave_records(
-            wi, worker_ids, wnodes, speeds, deps, rdeps, cpu
+            wi, eff_rem_workers, wnodes, eff_rem_speeds, deps, rdeps, cpu
         )
         owned = _assign_disjoint_owners(w_records, owned, cpu)
         w_walls = [s["est_wall_s"] for s in w_records]
@@ -684,6 +767,22 @@ def _assemble_plan(
         waves_map.append([s["id"] for s in w_records])
         all_shards.extend(w_records)
         wave_records_by_idx.append(w_records)
+
+    silo_info: dict | None = None
+    silo_tbe: list[str] = []
+    if silo_record is not None:
+        owned.update(silo_record["upload_modules"])
+        all_shards.append(silo_record)
+        silo_tbe = [
+            m for m in silo_record["upload_modules"] if m.startswith("TopologyByExample.")
+        ]
+        silo_info = {
+            "worker": silo_record["worker"],
+            "shard_id": silo_record["id"],
+            "modules": silo_record["upload_count"],
+            "est_wall_s": silo_record["est_wall_s"],
+            "vm_speed": silo_record["vm_speed"],
+        }
 
     w0_recs = wave_records_by_idx[0] if wave_records_by_idx else []
     wave0_planned_cpu = {
@@ -709,6 +808,7 @@ def _assemble_plan(
     merge_mods = sorted(all_mods - owned)
     merge_lint = sorted(
         set(final_wave_tbe)
+        | set(silo_tbe)
         | {m for m in merge_mods if m.startswith("TopologyByExample.")}
     )
     m_tot, m_cp, m_wall = _sim_4cpu(set(merge_mods), deps, cpu)
@@ -728,6 +828,7 @@ def _assemble_plan(
         "workers": worker_ids,
         "worker_speeds": speeds_map,
         "num_waves": num_waves,
+        "silo": silo_info,
         "chosen_params": chosen_params,
         "wave0_planned_cpu": wave0_planned_cpu,
         "summary": {
@@ -735,6 +836,7 @@ def _assemble_plan(
             "num_waves": num_waves,
             "waves_build_wall_s": round(total_build_wall, 1),
             "waves_sync_s": round(total_sync, 1),
+            "silo_est_wall_s": silo_info["est_wall_s"] if silo_info else 0.0,
             "merge_count": len(merge_mods),
             "merge_est_wall_s": round(m_wall, 1),
             "per_wave": wave_summaries,
@@ -770,22 +872,29 @@ def compute_plan(
     cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
 
     main_pool, base_merge_set = _compute_merge_set(all_mods, rdeps)
-    order = _topo_order(main_pool, deps)
+    silo_mods, eff_merge_set = _compute_silo_set(
+        main_pool, base_merge_set, deps, rdeps, cpu, workers
+    )
+    wave_pool = main_pool - silo_mods - (eff_merge_set - base_merge_set)
+
+    order = _topo_order(wave_pool, deps)
     rcp: dict[str, float] = {}
     for u in reversed(order):
-        rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in main_pool), default=0.0)
+        rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in wave_pool), default=0.0)
     fcp: dict[str, float] = {}
     for u in order:
-        fcp[u] = cpu[u] + max((fcp[v] for v in deps[u] if v in main_pool), default=0.0)
+        fcp[u] = cpu[u] + max((fcp[v] for v in deps[u] if v in wave_pool), default=0.0)
     max_cp = max(fcp.values(), default=0.0)
 
     worker_ids = [f"{i:02d}" for i in range(workers)]
     uniform_speeds = [1.0] * workers
     live_speeds = list(worker_speeds) if worker_speeds is not None else list(uniform_speeds)
 
-    if len(main_pool) <= 30 or max_cp <= 20.0 or max_waves <= 1:
+    if len(wave_pool) <= 30 or max_cp <= 20.0 or max_waves <= 1:
         w0_nodes, w0_done = _pack_wave_cp_first(
-            main_pool, set(), uniform_speeds, deps, rdeps, cpu, rcp, budget=1e9, max_dup=0.0
+            main_pool, set(), uniform_speeds, deps, rdeps, cpu, rcp if not silo_mods else {
+                u: cpu[u] for u in main_pool
+            }, budget=1e9, max_dup=0.0
         )
         rem_small = main_pool - w0_done
         if rem_small:
@@ -808,7 +917,7 @@ def compute_plan(
         )
 
     w0_nodes, w0_done = _pack_wave_cp_first(
-        main_pool,
+        wave_pool,
         set(),
         uniform_speeds,
         deps,
@@ -822,13 +931,25 @@ def compute_plan(
         0, worker_ids, w0_nodes, uniform_speeds, deps, rdeps, cpu
     )
 
-    rem0 = main_pool - w0_done
+    silo_record: dict | None = None
+    rem_worker_ids = list(worker_ids)
+    rem_speeds = list(live_speeds)
+    if silo_mods:
+        speed_by_w = {worker_ids[i]: live_speeds[i] for i in range(workers)}
+        silo_w = min(worker_ids, key=lambda w: (speed_by_w[w], w))
+        silo_record = _make_silo_record(
+            silo_w, silo_mods, speed_by_w[silo_w], deps, rdeps, cpu
+        )
+        rem_worker_ids = [w for w in worker_ids if w != silo_w]
+        rem_speeds = [speed_by_w[w] for w in rem_worker_ids]
+
+    rem0 = wave_pool - w0_done
     rem_waves, _, chosen_params = _plan_remaining_waves(
         rem0,
         w0_done,
-        base_merge_set,
-        worker_ids,
-        live_speeds,
+        eff_merge_set,
+        rem_worker_ids,
+        rem_speeds,
         deps,
         rdeps,
         cpu,
@@ -837,6 +958,8 @@ def compute_plan(
         max_waves=max_waves,
     )
     chosen_params["max_cp_s"] = round(max_cp, 1)
+    if silo_record is not None:
+        chosen_params["silo_worker"] = silo_record["worker"]
 
     return _assemble_plan(
         all_mods=all_mods,
@@ -850,6 +973,9 @@ def compute_plan(
         rem_waves=rem_waves,
         chosen_params=chosen_params,
         rebalanced=worker_speeds is not None,
+        rem_worker_ids=rem_worker_ids,
+        rem_speeds=rem_speeds,
+        silo_record=silo_record,
     )
 
 
@@ -907,8 +1033,9 @@ def record_speed(
     if n >= 3:
         raw_ratio = statistics.median(all_ratios)
         if wi == 0:
-            # Wave 0 is short & partially single-core: shrink toward 1.0 to avoid turbo-boost bias.
-            shrunk = (n * raw_ratio + 8.0 * 1.0) / (n + 8.0)
+            # Wave 0 is short & partially single-core: mild shrinkage toward 1.0 avoids bias
+            # while still letting Wave 1 shed load from slow VMs.
+            shrunk = (n * raw_ratio + 3.0 * 1.0) / (n + 3.0)
             method = "w0_shrunk_median"
         elif n < 10:
             shrunk = (n * raw_ratio + 2.0 * 1.0) / (n + 2.0)
@@ -1004,11 +1131,15 @@ def rebalance_plan(
     timings = _load_timings(timings_path)
     cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
     main_pool, base_merge_set = _compute_merge_set(all_mods, rdeps)
+    silo_mods, eff_merge_set = _compute_silo_set(
+        main_pool, base_merge_set, deps, rdeps, cpu, len(worker_ids)
+    )
+    wave_pool = main_pool - silo_mods - (eff_merge_set - base_merge_set)
 
-    order = _topo_order(main_pool, deps)
+    order = _topo_order(wave_pool, deps)
     rcp: dict[str, float] = {}
     for u in reversed(order):
-        rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in main_pool), default=0.0)
+        rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in wave_pool), default=0.0)
 
     preserved_waves: list[list[dict]] = []
     already_owned: set[str] = set()
@@ -1018,13 +1149,29 @@ def rebalance_plan(
         for s in recs:
             already_owned.update(s["upload_modules"])
 
-    rem = main_pool - already_owned
+    speed_by_w = {worker_ids[i]: speeds[i] for i in range(len(worker_ids))}
+    silo_record: dict | None = None
+    rem_worker_ids = list(worker_ids)
+    rem_speeds = list(speeds)
+    if silo_mods:
+        old_silo = old_plan.get("silo")
+        if after_wave >= 1 and isinstance(old_silo, dict) and old_silo.get("worker") in speed_by_w:
+            silo_w = str(old_silo["worker"])
+        else:
+            silo_w = min(worker_ids, key=lambda w: (speed_by_w[w], w))
+        silo_record = _make_silo_record(
+            silo_w, silo_mods, speed_by_w[silo_w], deps, rdeps, cpu
+        )
+        rem_worker_ids = [w for w in worker_ids if w != silo_w]
+        rem_speeds = [speed_by_w[w] for w in rem_worker_ids]
+
+    rem = wave_pool - already_owned
     rem_waves, _, chosen_params = _plan_remaining_waves(
         rem,
         already_owned,
-        base_merge_set,
-        worker_ids,
-        speeds,
+        eff_merge_set,
+        rem_worker_ids,
+        rem_speeds,
         deps,
         rdeps,
         cpu,
@@ -1036,6 +1183,8 @@ def rebalance_plan(
     chosen_params["measured_workers"] = measured_count
     chosen_params["speed_min"] = round(min(speeds), 3)
     chosen_params["speed_max"] = round(max(speeds), 3)
+    if silo_record is not None:
+        chosen_params["silo_worker"] = silo_record["worker"]
 
     new_plan = _assemble_plan(
         all_mods=all_mods,
@@ -1049,6 +1198,9 @@ def rebalance_plan(
         rem_waves=rem_waves,
         chosen_params=chosen_params,
         rebalanced=True,
+        rem_worker_ids=rem_worker_ids,
+        rem_speeds=rem_speeds,
+        silo_record=silo_record,
     )
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1078,6 +1230,23 @@ def verify_plan(
                     raise AssertionError(f"Module {m} owned by both {seen[m]} and {sid}")
                 seen[m] = sid
                 wave_mods[wi].add(m)
+
+    silo_mods: set[str] = set()
+    silo_info = plan.get("silo")
+    if isinstance(silo_info, dict) and silo_info.get("shard_id"):
+        sid = str(silo_info["shard_id"])
+        s = plan["shards"][sid]
+        for m in s["upload_modules"]:
+            if m in seen:
+                raise AssertionError(f"Module {m} owned by both {seen[m]} and {sid}")
+            seen[m] = sid
+            silo_mods.add(m)
+        for m in silo_mods:
+            bad = deps[m] - silo_mods
+            if bad:
+                raise AssertionError(
+                    f"Silo module {m} depends outside silo: {sorted(bad)[:5]}"
+                )
 
     for m in plan["merge"]["modules"]:
         if m in seen:
@@ -1232,41 +1401,93 @@ def _api_headers(token: str) -> dict[str, str]:
     }
 
 
-def _github_api_json(url: str, token: str, retries: int = 4) -> dict:
+def _github_api_json(
+    url: str,
+    token: str,
+    retries: int = 5,
+    etag_cache: dict[str, tuple[str, dict]] | None = None,
+) -> tuple[dict, int | None]:
+    """GET JSON from GitHub REST API with ETag (304 = 0 quota) and rate-limit backoff."""
     last_err: Exception | None = None
     for attempt in range(retries):
-        req = urllib.request.Request(url, headers=_api_headers(token))
+        headers = _api_headers(token)
+        if etag_cache is not None and url in etag_cache:
+            headers["If-None-Match"] = etag_cache[url][0]
+        req = urllib.request.Request(url, headers=headers)
         try:
             with _HTTP_OPENER.open(req, timeout=30) as resp:
-                return json.loads(resp.read().decode("utf-8"))
+                data = json.loads(resp.read().decode("utf-8"))
+                etag = resp.headers.get("ETag")
+                if etag_cache is not None and etag:
+                    etag_cache[url] = (etag, data)
+                rem_hdr = resp.headers.get("X-RateLimit-Remaining")
+                remaining = int(rem_hdr) if rem_hdr and rem_hdr.isdigit() else None
+                return data, remaining
+        except urllib.error.HTTPError as exc:
+            if exc.code == 304 and etag_cache is not None and url in etag_cache:
+                return etag_cache[url][1], None
+            last_err = exc
+            if exc.code in (403, 429) and attempt + 1 < retries:
+                wait_s = min(60.0, 5.0 * (2**attempt))
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                reset_hdr = exc.headers.get("X-RateLimit-Reset") if exc.headers else None
+                if retry_after and retry_after.isdigit():
+                    wait_s = min(60.0, max(1.0, float(retry_after)))
+                elif reset_hdr and reset_hdr.isdigit():
+                    delta = float(int(reset_hdr)) - time.time() + 1.0
+                    if delta > 0:
+                        wait_s = min(60.0, delta)
+                wait_s += random.uniform(0.5, 2.5)
+                print(
+                    f"::warning::GitHub API HTTP {exc.code} for {url}; backing off {wait_s:.1f}s",
+                    flush=True,
+                )
+                time.sleep(wait_s)
+                continue
+            if attempt + 1 < retries:
+                time.sleep(min(10.0, 0.75 * (2**attempt)))
         except Exception as exc:
             last_err = exc
             if attempt + 1 < retries:
-                time.sleep(min(8.0, 0.75 * (2**attempt)))
+                time.sleep(min(10.0, 0.75 * (2**attempt)))
     raise RuntimeError(f"GitHub API GET failed for {url}: {last_err}")
 
 
-def _list_run_artifacts(repo: str, run_id: str, token: str) -> dict[str, int]:
-    """Return ``{artifact_name: artifact_id}`` for all non-expired artifacts in run."""
+def _list_run_artifacts(
+    repo: str,
+    run_id: str,
+    token: str,
+    etag_cache: dict[str, tuple[str, dict]] | None = None,
+) -> tuple[dict[str, int], int | None]:
+    """Return ``({artifact_name: artifact_id}, min_ratelimit_remaining)``."""
     out: dict[str, int] = {}
+    min_rem: int | None = None
     page = 1
     while True:
         url = (
             f"https://api.github.com/repos/{repo}/actions/runs/{run_id}"
             f"/artifacts?per_page=100&page={page}"
         )
-        data = _github_api_json(url, token)
+        data, rem = _github_api_json(url, token, etag_cache=etag_cache)
+        if rem is not None:
+            min_rem = rem if min_rem is None else min(min_rem, rem)
         arts = data.get("artifacts", [])
         for a in arts:
             if not a.get("expired", False):
                 out[str(a["name"])] = int(a["id"])
-        if len(arts) < 100:
+        total_count = int(data.get("total_count", len(arts)))
+        if len(arts) < 100 or page * 100 >= total_count:
             break
         page += 1
-    return out
+    return out, min_rem
 
 
-def _check_worker_failures(repo: str, run_id: str, token: str) -> None:
+def _check_worker_failures(
+    repo: str,
+    run_id: str,
+    token: str,
+    etag_cache: dict[str, tuple[str, dict]] | None = None,
+) -> None:
     """Abort fast if any persistent Lean worker job has failed/cancelled."""
     page = 1
     failed: list[str] = []
@@ -1275,7 +1496,7 @@ def _check_worker_failures(repo: str, run_id: str, token: str) -> None:
             f"https://api.github.com/repos/{repo}/actions/runs/{run_id}"
             f"/jobs?per_page=100&page={page}"
         )
-        data = _github_api_json(url, token)
+        data, _ = _github_api_json(url, token, etag_cache=etag_cache)
         jobs = data.get("jobs", [])
         for j in jobs:
             name = str(j.get("name", ""))
@@ -1291,6 +1512,157 @@ def _check_worker_failures(repo: str, run_id: str, token: str) -> None:
         page += 1
     if failed:
         raise RuntimeError(f"Sibling worker job(s) failed: {', '.join(failed)}")
+
+
+def _expected_artifacts(
+    plan: dict, *, wave_idx: int | None = None, silo: bool = False
+) -> dict[str, str]:
+    """Return ``{artifact_name: shard_id}`` expected for a wave or silo."""
+    if silo:
+        silo_info = plan.get("silo")
+        if not isinstance(silo_info, dict) or not silo_info.get("shard_id"):
+            return {}
+        sid = str(silo_info["shard_id"])
+        return {f"lean-out-{sid}": sid}
+    assert wave_idx is not None
+    if wave_idx < 0 or wave_idx >= len(plan["waves"]):
+        return {}
+    return {f"lean-out-{sid}": sid for sid in plan["waves"][wave_idx]}
+
+
+def wait_wave(
+    plan_path: Path,
+    *,
+    wave_idx: int | None = None,
+    silo: bool = False,
+    timeout_s: int = 1500,
+    poll_s: float = 5.0,
+    job_check_s: float = 60.0,
+) -> float:
+    """Wait (using ETag-cached polling) until all artifacts for wave/silo are uploaded."""
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    expected = _expected_artifacts(plan, wave_idx=wave_idx, silo=silo)
+    if not expected:
+        return 0.0
+
+    label = "silo" if silo else f"wave {wave_idx}"
+    repo = os.environ["GITHUB_REPOSITORY"]
+    run_id = os.environ["GITHUB_RUN_ID"]
+    token = os.environ["GH_TOKEN"]
+
+    t0 = time.monotonic()
+    deadline = t0 + timeout_s
+    last_job_check = t0
+    etag_cache: dict[str, tuple[str, dict]] = {}
+    polls = 0
+
+    while True:
+        polls += 1
+        arts, min_rem = _list_run_artifacts(repo, run_id, token, etag_cache=etag_cache)
+        found = {name: arts[name] for name in expected if name in arts}
+        if len(found) == len(expected):
+            break
+        now = time.monotonic()
+        if now >= deadline:
+            missing = sorted(set(expected) - set(found))
+            raise TimeoutError(
+                f"Timed out waiting for {label} artifacts: {missing[:5]}"
+            )
+        if now - last_job_check >= job_check_s:
+            _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
+            last_job_check = now
+        base_sleep = 12.0 if (min_rem is not None and min_rem < 200) else poll_s
+        time.sleep(base_sleep + random.uniform(0.0, 2.0))
+
+    wait_s = time.monotonic() - t0
+    print(
+        f"Ready {label}: {len(expected)}/{len(expected)} artifacts after "
+        f"wait={wait_s:.1f}s ({polls} polls)",
+        flush=True,
+    )
+    return wait_s
+
+
+def _unpack_tar_zst_file(archive_path: Path, build_dir: Path) -> int:
+    """Unpack one ``.tar.zst`` file into ``build_dir`` using streaming zstd|tar."""
+    tar_flags = ["--skip-old-files"] if sys.platform != "darwin" else ["-k"]
+    zstd_proc = subprocess.Popen(
+        ["zstd", "-dc", "-q", str(archive_path)],
+        stdout=subprocess.PIPE,
+    )
+    tar_proc = subprocess.Popen(
+        ["tar", "-C", str(build_dir), *tar_flags, "-xf", "-"],
+        stdin=zstd_proc.stdout,
+    )
+    assert zstd_proc.stdout is not None
+    zstd_proc.stdout.close()
+    trc = tar_proc.wait()
+    zrc = zstd_proc.wait()
+    if zrc != 0 or (trc != 0 and sys.platform != "darwin"):
+        raise RuntimeError(
+            f"Unpack failed for {archive_path} (zstd={zrc}, tar={trc})"
+        )
+    return archive_path.stat().st_size
+
+
+def unpack_wave(
+    plan_path: Path,
+    archive_dir: Path,
+    build_dir: Path,
+    *,
+    wave_idx: int | None = None,
+    silo: bool = False,
+    skip_shard: str | None = None,
+    max_workers: int = 6,
+    cleanup: bool = True,
+) -> float:
+    """Verify and unpack downloaded ``.tar.zst`` archives for a wave or silo."""
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    expected = _expected_artifacts(plan, wave_idx=wave_idx, silo=silo)
+    if not expected:
+        return 0.0
+
+    label = "silo" if silo else f"wave {wave_idx}"
+    build_dir.mkdir(parents=True, exist_ok=True)
+    needed_sids = sorted(sid for sid in expected.values() if sid != skip_shard)
+    if not needed_sids:
+        if cleanup and archive_dir.is_dir():
+            shutil.rmtree(archive_dir, ignore_errors=True)
+        return 0.0
+
+    found_files: dict[str, Path] = {}
+    if archive_dir.is_dir():
+        for p in archive_dir.rglob("*.tar.zst"):
+            sid = p.name[: -len(".tar.zst")]
+            found_files.setdefault(sid, p)
+
+    missing = [sid for sid in needed_sids if sid not in found_files]
+    if missing:
+        raise FileNotFoundError(
+            f"Missing {len(missing)} downloaded archive(s) for {label} in {archive_dir}: "
+            f"{missing[:5]}"
+        )
+
+    t0 = time.monotonic()
+    total_bytes = 0
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futs = [
+            pool.submit(_unpack_tar_zst_file, found_files[sid], build_dir)
+            for sid in needed_sids
+        ]
+        for fut in as_completed(futs):
+            total_bytes += fut.result()
+
+    if cleanup and archive_dir.is_dir():
+        shutil.rmtree(archive_dir, ignore_errors=True)
+
+    unpack_s = time.monotonic() - t0
+    print(
+        f"Unpacked {label}: {len(needed_sids)}/{len(expected)} archives "
+        f"({total_bytes / (1024 * 1024):.1f} MiB) in {unpack_s:.1f}s",
+        flush=True,
+    )
+    return unpack_s
 
 
 def _download_and_unpack_artifact(
@@ -1376,10 +1748,11 @@ def sync_wave(
     t0 = time.monotonic()
     deadline = t0 + timeout_s
     last_job_check = t0
+    etag_cache: dict[str, tuple[str, dict]] = {}
     found: dict[str, int] = {}
 
     while True:
-        arts = _list_run_artifacts(repo, run_id, token)
+        arts, min_rem = _list_run_artifacts(repo, run_id, token, etag_cache=etag_cache)
         found = {name: arts[name] for name in expected if name in arts}
         if len(found) == len(expected):
             break
@@ -1389,10 +1762,11 @@ def sync_wave(
             raise TimeoutError(
                 f"Timed out waiting for wave {wave_idx} artifacts: {missing[:5]}"
             )
-        if now - last_job_check >= 15.0:
-            _check_worker_failures(repo, run_id, token)
+        if now - last_job_check >= 60.0:
+            _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
             last_job_check = now
-        time.sleep(1.5)
+        base_sleep = 12.0 if (min_rem is not None and min_rem < 200) else 5.0
+        time.sleep(base_sleep + random.uniform(0.0, 2.0))
 
     wait_s = time.monotonic() - t0
     to_fetch = [
@@ -1432,13 +1806,24 @@ def _print_plan_summary(prefix: str, plan: dict) -> None:
         for w in plan["waves"]
         for sid in w
     ]
+    silo_str = ""
+    silo_info = plan.get("silo")
+    if isinstance(silo_info, dict) and silo_info.get("shard_id"):
+        sid = str(silo_info["shard_id"])
+        digest_payload.append(
+            (sid, plan["shards"][sid]["targets"], plan["shards"][sid]["upload_modules"])
+        )
+        silo_str = (
+            f", silo={sid}({silo_info['modules']}m,{silo_info['est_wall_s']}s"
+            f"@{silo_info['vm_speed']}x)"
+        )
     digest = hashlib.sha256(
         json.dumps(digest_payload, separators=(",", ":")).encode("utf-8")
     ).hexdigest()[:12]
     print(
         f"{prefix} [{digest}] {plan['total_modules']} modules ({plan['chosen_params']}): "
         f"workers={s['workers']}, waves={s['num_waves']} "
-        f"({s['waves_build_wall_s']}s + {s['waves_sync_s']}s sync), "
+        f"({s['waves_build_wall_s']}s + {s['waves_sync_s']}s sync){silo_str}, "
         f"merge={s['merge_count']} ({s['merge_est_wall_s']}s)\n  {per_w}",
         flush=True,
     )
@@ -1539,6 +1924,42 @@ def main(argv: list[str] | None = None) -> int:
     p_lint.add_argument("--plan", type=Path, required=True)
     p_lint.add_argument("--shard", required=True)
 
+    p_wlint = sub.add_parser("wave-lint-targets", help="Print wave_lint modules for wave N")
+    p_wlint.add_argument("--plan", type=Path, required=True)
+    p_wlint.add_argument("--wave", type=int, required=True)
+
+    p_hsilo = sub.add_parser("has-silo", help="Exit 0 iff plan defines a barrier-free silo")
+    p_hsilo.add_argument("--plan", type=Path, required=True)
+
+    p_isilo = sub.add_parser("is-silo", help="Exit 0 iff worker W owns the barrier-free silo")
+    p_isilo.add_argument("--plan", type=Path, required=True)
+    p_isilo.add_argument("--worker", required=True)
+
+    p_sshard = sub.add_parser("silo-shard", help="Print the silo shard ID if present")
+    p_sshard.add_argument("--plan", type=Path, required=True)
+
+    p_wait = sub.add_parser(
+        "wait-wave", help="Wait via ETag-cached polling until wave or silo artifacts are ready"
+    )
+    p_wait.add_argument("--plan", type=Path, required=True)
+    p_wait.add_argument("--wave", type=int, default=None)
+    p_wait.add_argument("--silo", action="store_true")
+    p_wait.add_argument("--timeout", type=int, default=1500)
+    p_wait.add_argument("--poll", type=float, default=5.0)
+
+    p_unpack = sub.add_parser(
+        "unpack-wave", help="Unpack downloaded .tar.zst archives for a wave or silo"
+    )
+    p_unpack.add_argument("--plan", type=Path, required=True)
+    p_unpack.add_argument("--dir", type=Path, required=True)
+    p_unpack.add_argument("--build-dir", type=Path, default=Path("lean/.lake/build"))
+    p_unpack.add_argument("--wave", type=int, default=None)
+    p_unpack.add_argument("--silo", action="store_true")
+    p_unpack.add_argument("--skip-shard", default=None)
+    p_unpack.add_argument("--no-cleanup", action="store_true")
+
+    sub.add_parser("check-failures", help="Check whether any Lean worker job has failed")
+
     p_rec = sub.add_parser("record-speed", help="Record live VM speed ratio from a wave log")
     p_rec.add_argument("--plan", type=Path, required=True)
     p_rec.add_argument("--shard", required=True)
@@ -1616,6 +2037,66 @@ def main(argv: list[str] | None = None) -> int:
             mods = plan["shards"][args.shard]["lint_modules"]
         for m in mods:
             print(m)
+        return 0
+
+    if args.cmd == "wave-lint-targets":
+        plan = json.loads(args.plan.read_text(encoding="utf-8"))
+        for m in plan.get("wave_lint", {}).get(f"w{args.wave}", []):
+            print(m)
+        return 0
+
+    if args.cmd == "has-silo":
+        plan = json.loads(args.plan.read_text(encoding="utf-8"))
+        silo_info = plan.get("silo")
+        return 0 if isinstance(silo_info, dict) and silo_info.get("shard_id") else 1
+
+    if args.cmd == "is-silo":
+        plan = json.loads(args.plan.read_text(encoding="utf-8"))
+        silo_info = plan.get("silo")
+        if isinstance(silo_info, dict) and str(silo_info.get("worker", "")) == str(args.worker):
+            return 0
+        return 1
+
+    if args.cmd == "silo-shard":
+        plan = json.loads(args.plan.read_text(encoding="utf-8"))
+        silo_info = plan.get("silo")
+        if isinstance(silo_info, dict) and silo_info.get("shard_id"):
+            print(silo_info["shard_id"])
+            return 0
+        return 1
+
+    if args.cmd == "wait-wave":
+        if not args.silo and args.wave is None:
+            ap.error("wait-wave requires --wave N or --silo")
+        wait_wave(
+            args.plan,
+            wave_idx=args.wave,
+            silo=args.silo,
+            timeout_s=args.timeout,
+            poll_s=args.poll,
+        )
+        return 0
+
+    if args.cmd == "unpack-wave":
+        if not args.silo and args.wave is None:
+            ap.error("unpack-wave requires --wave N or --silo")
+        unpack_wave(
+            args.plan,
+            args.dir,
+            args.build_dir,
+            wave_idx=args.wave,
+            silo=args.silo,
+            skip_shard=args.skip_shard,
+            cleanup=not args.no_cleanup,
+        )
+        return 0
+
+    if args.cmd == "check-failures":
+        _check_worker_failures(
+            os.environ["GITHUB_REPOSITORY"],
+            os.environ["GITHUB_RUN_ID"],
+            os.environ["GH_TOKEN"],
+        )
         return 0
 
     if args.cmd == "record-speed":

@@ -96,21 +96,35 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     assert p1["rebalanced"] is True
     assert p1["waves"][0] == init_plan["waves"][0]
 
-    # Across Waves 1..W-1, the fastest VM (03, 0.74x) should do significantly more total CPU
-    # than the slowest VM (12, 1.44x), while keeping effective wave wall times tightly balanced.
+    # The fastest VM (03, 0.74x) is assigned the barrier-free HS silo after Wave 0.
+    assert p1["silo"] is not None
+    assert p1["silo"]["worker"] == "03"
+    assert p1["silo"]["shard_id"] == "silo-03"
+    assert p1["silo"]["modules"] >= 100
+    assert all(
+        p1["shards"][sid]["worker"] != "03"
+        for wi in range(1, p1["num_waves"])
+        for sid in p1["waves"][wi]
+    )
+
+    # Across Waves 1..W-1, the fastest remaining wave VM (00, 0.89x) should do significantly more
+    # total CPU than the slowest VM (12, 1.44x), while keeping wave wall times tightly balanced.
     fast_tot = sum(
-        s["est_cpu_s"] for s in p1["shards"].values() if s["wave_index"] >= 1 and s["worker"] == "03"
+        s["est_cpu_s"] for s in p1["shards"].values() if s["wave_index"] >= 1 and s["worker"] == "00"
     )
     slow_tot = sum(
         s["est_cpu_s"] for s in p1["shards"].values() if s["wave_index"] >= 1 and s["worker"] == "12"
     )
-    assert fast_tot > slow_tot * 1.5
+    assert fast_tot > slow_tot * 1.25
     w1_walls = [p1["shards"][sid]["est_wall_s"] for sid in p1["waves"][1]]
     assert max(w1_walls) - min(w1_walls) < 25.0
 
-    # Wave 1 full-load speed files (w1-*.json) must override w0-*.json and preserve Waves 0..1.
-    w1_speeds = [round(1.0 + (0.20 if idx == 3 else -0.20 if idx == 12 else 0.0), 3) for idx in range(17)]
+    # Wave 1 full-load speed files (w1-*.json) must override w0-*.json, preserve Waves 0..1,
+    # and keep the already-running silo worker ("03") locked.
+    w1_speeds = [round(1.0 + (0.20 if idx == 0 else -0.20 if idx == 12 else 0.0), 3) for idx in range(17)]
     for idx, ratio in enumerate(w1_speeds):
+        if idx == 3:
+            continue
         (speeds_dir / f"w1-{idx:02d}.json").write_text(
             json.dumps({"worker": f"{idx:02d}", "wave_index": 1, "speed_ratio": ratio}),
             encoding="utf-8",
@@ -119,7 +133,8 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     p3 = shards.rebalance_plan(out1, lean_dir, build_dir, out3, after_wave=1)
     assert p3["waves"][0] == p1["waves"][0]
     assert p3["waves"][1] == p1["waves"][1]
-    assert abs(p3["worker_speeds"]["03"] - 1.2) < 1e-3
+    assert p3["silo"]["worker"] == "03"
+    assert abs(p3["worker_speeds"]["00"] - 1.2) < 1e-3
     assert abs(p3["worker_speeds"]["12"] - 0.8) < 1e-3
 
 
@@ -159,8 +174,8 @@ def test_record_speed_parses_lake_build_log(tmp_path: Path):
     assert rec0["method"] == "w0_shrunk_median"
     assert rec0["samples"] == 3
     assert abs(rec0["raw_ratio"] - 0.75) < 1e-3
-    # Bayesian shrinkage with prior weight 8 toward 1.0: (3*0.75 + 8*1.0)/11 = 0.9318.
-    assert abs(rec0["speed_ratio"] - (3 * 0.75 + 8.0) / 11.0) < 1e-3
+    # Bayesian shrinkage with prior weight 3 toward 1.0: (3*0.75 + 3*1.0)/6 = 0.875.
+    assert abs(rec0["speed_ratio"] - (3 * 0.75 + 3.0) / 6.0) < 1e-3
     assert (build_dir / "_ci_speeds" / "w0-03.json").is_file()
 
     # Wave 1 records full-load module ratios; Wave 2 accumulates Wave 1 + Wave 2 ratios.
@@ -286,3 +301,79 @@ def test_cross_host_redirect_strips_authorization():
     )
     assert same_host is not None
     assert same_host.has_header("Authorization")
+
+
+def test_github_api_json_uses_etag_and_handles_304(monkeypatch):
+    import io
+    import urllib.error
+
+    shards = _load_shards_module()
+    seen_headers: list[dict[str, str]] = []
+    calls = 0
+
+    class _FakeResp:
+        def __init__(self, body: bytes, headers: dict[str, str]):
+            self._body = body
+            self.headers = headers
+
+        def read(self) -> bytes:
+            return self._body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def fake_open(req, timeout=30):
+        nonlocal calls
+        calls += 1
+        seen_headers.append(dict(req.header_items()))
+        if calls == 1:
+            return _FakeResp(
+                json.dumps({"total_count": 1, "artifacts": [{"name": "a", "id": 7}]}).encode(),
+                {"ETag": 'W/"abc123"', "X-RateLimit-Remaining": "950"},
+            )
+        raise urllib.error.HTTPError(req.full_url, 304, "Not Modified", {}, io.BytesIO(b""))
+
+    monkeypatch.setattr(shards._HTTP_OPENER, "open", fake_open)
+    cache: dict[str, tuple[str, dict]] = {}
+    url = "https://api.github.com/repos/o/r/actions/runs/1/artifacts?per_page=100&page=1"
+    data1, rem1 = shards._github_api_json(url, "tok", etag_cache=cache)
+    assert data1["total_count"] == 1
+    assert rem1 == 950
+    data2, rem2 = shards._github_api_json(url, "tok", etag_cache=cache)
+    assert data2 == data1
+    assert rem2 is None
+    assert seen_headers[1].get("If-none-match") == 'W/"abc123"'
+
+
+def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
+    shards = _load_shards_module()
+    src_build = tmp_path / "src_build"
+    (src_build / "lib" / "lean" / "Foo").mkdir(parents=True)
+    (src_build / "lib" / "lean" / "Foo" / "A.olean").write_text("aaa", encoding="utf-8")
+    (src_build / "lib" / "lean" / "Foo" / "B.olean").write_text("bbb", encoding="utf-8")
+
+    plan = {
+        "waves": [["w0-00", "w0-01"]],
+        "shards": {
+            "w0-00": {"id": "w0-00", "wave_index": 0, "worker": "00", "upload_modules": ["Foo.A"]},
+            "w0-01": {"id": "w0-01", "wave_index": 0, "worker": "01", "upload_modules": ["Foo.B"]},
+        },
+        "silo": None,
+    }
+    plan_path = tmp_path / "plan.json"
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+
+    dl_dir = tmp_path / "dl"
+    shards.pack_shard(plan_path, "w0-00", src_build, dl_dir / "w0-00.tar.zst")
+    shards.pack_shard(plan_path, "w0-01", src_build, dl_dir / "w0-01.tar.zst")
+
+    dst_build = tmp_path / "dst_build"
+    shards.unpack_wave(
+        plan_path, dl_dir, dst_build, wave_idx=0, skip_shard="w0-00", cleanup=True
+    )
+    assert not (dst_build / "lib" / "lean" / "Foo" / "A.olean").exists()
+    assert (dst_build / "lib" / "lean" / "Foo" / "B.olean").read_text(encoding="utf-8") == "bbb"
+    assert not dl_dir.exists()
