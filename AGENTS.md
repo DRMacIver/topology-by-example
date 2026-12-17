@@ -28,6 +28,9 @@ derived from them (`docs/agents/design.md`).
   between our content and a source are pinned with a note in `data/crosswalks/content--sources/differences.yaml`.
 - **Results are proved in Lean before they are listed.** The published site shows only Lean-verified results;
   nothing is marked `proved` without a complete proof, and derived values are never stored (`docs/agents/content.md`).
+- **Every journal paper must be formalised.** Follow the claim-by-claim verification and independent
+  review in [journal/README.md](journal/README.md) before publication or revision, including surveys.
+  Reuse the compiled library and formalise any missing steps or stronger claims before release.
 - **Never edit generated files or imported layers by hand**: `data/sources/*/charts/*.csv` (change
   `transcription/adjudications.csv` and run `tools/assemble_charts.py`), the π-Base snapshot
   (`tools/import_pibase.py`), the pinned book–π-Base disagreements (`compare_pibase --write-disagreements`).

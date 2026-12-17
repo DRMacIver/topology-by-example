@@ -97,9 +97,23 @@ journal/
    accurately cite all relevant prior and related results (authors, titles, venues, years,
    arXiv IDs). Record what was checked honestly in `novelty_note` and cite the verified
    references in `main.tex`.
-2. **Read the verified Lean proofs.** Write the mathematical paper directly from the
-   actual Lean formalisations so every hypothesis, construction, and proof step matches what
-   was proved.
+2. **Formalise every paper in Lean before release.** This includes surveys, companion papers
+   and revisions. Start from the existing library and read the proofs. For every result the
+   paper claims, including intermediate lemmas, reductions, corollaries, examples and
+   strengthenings in the abstract or web essay, identify the exact checked declaration
+   or proof step. Reuse existing proofs. Add ordinary Lean source for missing arguments,
+   including any composition of earlier results needed to obtain the stated conclusion.
+   Check quantifiers, separation assumptions, cardinal bounds and the scope of any model
+   hypotheses. A link to a related theorem or an award for the motivating problem alone
+   cannot establish coverage. Clearly distinguish open questions and attributed historical
+   background from results established by the paper.
+
+   Record the correspondence between claims and proof locations for review, and list the
+   public declarations supporting the paper in `paper.yaml` under `lean_declarations`.
+   Run the repository's Lean build and lint checks. Have the independent reviewer check the
+   correspondence against the compiled statements as well as reading the exposition.
+   If a claim outruns its proof, supply the proof or narrow the claim everywhere before
+   releasing. Apply this check again when revising the text.
 3. **Write complete, self-contained proofs.** Never ship a "proof sketch", "proof idea", or
    "proof outline". Define every non-standard term, symbol, and topology at or before first
    use. Keep abstracts (`paper.yaml` and `main.tex`) in standard mathematical language without
