@@ -319,14 +319,27 @@ def discover_journal_papers(journal_dir: Path, *, require_pdfs: bool = False) ->
     return papers
 
 
+_SITE_METADATA_ONLY_KEYS = frozenset(
+    {"summary", "open_problems", "open_problems_partial", "spaces"}
+)
+
+
+def _is_site_metadata_only_change(old_meta: dict[str, Any], new_meta: dict[str, Any]) -> bool:
+    """Return True if ``old_meta`` and ``new_meta`` differ only in site-index metadata fields."""
+    all_keys = set(old_meta) | set(new_meta)
+    changed_keys = {k for k in all_keys if old_meta.get(k) != new_meta.get(k)}
+    return bool(changed_keys) and changed_keys <= _SITE_METADATA_ONLY_KEYS
+
+
 def check_journal_releases(base_ref: str, *, root: Path) -> list[str]:
     """Verify journal release immutability and version-bump discipline against ``base_ref``.
 
     Rules enforced:
     1. No existing ``journal/*/releases/*.pdf`` present in ``base_ref`` may be modified or deleted.
-    2. If an existing paper's files changed since ``base_ref``, its semver version must strictly
-       increase, all previously listed versions must remain in ``versions``, and the new release PDF
-       must exist on disk.
+    2. If an existing paper's files changed since ``base_ref`` (other than pure site-index metadata
+       keys in ``paper.yaml`` such as ``summary`` or cross-reference lists), its semver version must
+       strictly increase, all previously listed versions must remain in ``versions``, and the new
+       release PDF must exist on disk.
     3. Every paper in ``journal/`` must have its current release PDF committed on disk.
     """
     errors: list[str] = []
@@ -377,6 +390,9 @@ def check_journal_releases(base_ref: str, *, root: Path) -> list[str]:
             continue
 
         old_meta = safe_load_yaml(base_show.stdout)
+        new_meta = safe_load_yaml((paper.source_dir / "paper.yaml").read_text(encoding="utf-8"))
+        if touched == [rel_yml] and _is_site_metadata_only_change(old_meta, new_meta):
+            continue
         old_ver_str = str(old_meta.get("version", ""))
         try:
             old_ver = parse_semver(old_ver_str)
