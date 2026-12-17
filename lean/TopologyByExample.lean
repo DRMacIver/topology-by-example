@@ -316,6 +316,7 @@ public import TopologyByExample.Spaces.BiconnectedGroups.Parabola
 public import TopologyByExample.Spaces.BiconnectedGroups.Recursion
 public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
 public import TopologyByExample.Spaces.BinaryLeafTree
+public import TopologyByExample.Spaces.BinaryPrefix
 public import TopologyByExample.Spaces.BingExampleHCone
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02

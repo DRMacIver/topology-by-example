@@ -742,6 +742,9 @@ and have a non-Menger square.
 - `TopologyByExample/Spaces/IndiscreteSums.lean`: the sums of a point and of two copies of the
   two-point indiscrete space.
 - `TopologyByExample/Spaces/InterlockingInterval.lean`: the interlocking interval topology.
+- `TopologyByExample/Spaces/BinaryPrefix.lean` gives the upper set topology on finite binary words.
+- `TopologyByExample/Spaces/CountableSupports.lean` gives separation and size results for finite support extensions.
+- `TopologyByExample/Theorems/CountableKernels.lean` constructs closed discrete kernels in countable submetacompact T₀ spaces.
 - `TopologyByExample/Spaces/KhalimskyLine.lean`: the Khalimsky (digital) line.
 - `TopologyByExample/Spaces/LongRay.lean`, `TopologyByExample/Spaces/LongLine.lean`: the long ray,
   the open long ray, the closed long ray (`OnePoint LongRay`) and the long line.
