@@ -2,7 +2,7 @@ id: TBE-J-00054
 slug: cvid-countable-connected-filter-space
 title: "A Countable Connected Hausdorff Space Whose Nondegenerate Connected Subsets Form a Filter"
 short_title: "Countable connected Hausdorff filter space"
-version: "1.0.1"
+version: "1.1.0"
 date: "2026-12-17"
 domain: "General Topology"
 models:
@@ -55,6 +55,10 @@ novelty_note: >-
   filter question; we make no priority claim and present this self-contained
   construction as an independently verified proof.
 versions:
+  - version: "1.1.0"
+    date: "2026-12-17"
+    summary: "Added Open questions section linking TBE-OP-11245, TBE-OP-11251, and TBE-OP-11252."
+    pdf: "releases/TBE-J-00054-v1.1.0.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Added link to follow-up open problem TBE-OP-11245 (countable connected Urysohn filter space)."

@@ -15,7 +15,7 @@
 \begin{abstract}
 We prove in $\ZFC$ that tightness need not be preserved when squaring a countably compact Hausdorff topological group, answering in the negative both D.\ B.\ Shakhmatov's Problem~L8 and A.\ V.\ Arhangel'skii's Open Problem~24 from \emph{Problems from Topology Proceedings} (2003). Setting $\mu = \cont^{++}$ and $\lambda = \cont^{+++}$, we decode the Shelah-style pattern matrix on $\lambda \times \lambda$ into nonzero pairs of bits above the diagonal and zero pairs on and below the diagonal, and define $G \subseteq (\Ftwo)^\lambda$ as the Boolean subgroup consisting of all evaluations of additive functionals on $(\Pair)^\lambda$ that depend only on countably many rows. Each countable support yields a compact piece of $G$, so $G$ is $\omega$-bounded and in particular countably compact, zero-dimensional, and Tychonoff. A column-replacement lemma in characteristic two combines with the pattern matrix to match an earlier point to a later point on any countable family of test coordinates, ruling out a left-separated sequence of length $\lambda$ and forcing $t(G) \le \hd(G) \le \mu$. By contrast, the paired rows in $G \times G$ accumulate at the identity while every subset of size at most $\mu$ is separated from the identity at a single sufficiently high coordinate, yielding $t(G \times G) = \lambda > \mu \ge t(G)$.
 \end{abstract}
-\JournalMasthead{TBE-J-00046}{1.0.1}{2026-12-17}
+\JournalMasthead{TBE-J-00046}{1.1.0}{2026-12-17}
 \maketitle
 \JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, directed and contributed by Deklan Webster. Settles \TbeOp{0677} and \TbeOpNum{2104}. Article page: \url{https://topologybyexample.com/journal/00046/}. CC BY 4.0.}
 
@@ -279,6 +279,15 @@ For the reverse inequality, let $A \subseteq G \times G$ and $x \in \cl{A}$. By 
 \begin{proof}[Proof of \cref{thm:main} and \cref{cor:problems}]
 Combining \cref{prop:omega-bounded}, \cref{prop:upper-bound}, and \cref{prop:sq-tightness} immediately yields \cref{thm:main}. Since $G$ is a countably compact Hausdorff topological group (and hence also a countably compact Tychonoff space) with $t(G) \le \cont^{++} < \cont^{+++} = t(G \times G)$, \cref{cor:problems} follows.
 \end{proof}
+
+\section{Open questions}
+
+The construction above achieves $t(G) \le \hd(G) \le \cont^{++} < \cont^{+++} = t(G \times G)$ for an $\omega$-bounded Boolean group, leaving several sharp threshold and higher-power questions open in $\ZFC$:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Countable tightness} (\TbeOp{11239}): If $G$ is a countably compact Hausdorff topological group with $t(G) \le \aleph_0$, must $t(G \times G) \le \aleph_0$?
+  \item \emph{Sharp cardinal threshold} (\TbeOp{11253}): Does there exist in $\ZFC$ an $\omega$-bounded (or countably compact) Hausdorff topological group $G$ with $t(G) \le \aleph_1 < t(G \times G)$?
+  \item \emph{Higher-power jumps} (\TbeOp{11254}): Does there exist in $\ZFC$ a countably compact Hausdorff topological group $G$ such that $t(G \times G) = t(G) < t(G \times G \times G)$?
+\end{enumerate}
 
 \begin{thebibliography}{9}
 \bibitem{TBE-J-00027}
