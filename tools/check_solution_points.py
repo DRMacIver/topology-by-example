@@ -141,10 +141,12 @@ def _entry(pid: str, catalogue: Mapping[str, Any]) -> Mapping[str, Any] | None:
 
 
 def rating(pid: str, catalogue: Mapping[str, Any], formula: Formula = problem_points) -> int | None:
-    """The award formula for ``pid`` in ``catalogue`` (``None`` if it has no such problem)."""
+    """The fixed bounty (or fallback formula) for ``pid`` in ``catalogue`` (``None`` if absent)."""
     p = _entry(pid, catalogue)
     if p is None:
         return None
+    if p.get("bounty") is not None:
+        return int(p["bounty"])
     return formula(str(p.get("tier") or "B").strip(), p.get("difficulty", "unknown"))
 
 

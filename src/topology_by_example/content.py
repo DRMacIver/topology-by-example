@@ -63,7 +63,7 @@ ROLES = ("main", "secondary")
 BOOKS = ("steen-seebach-2e",)
 
 PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references", "definition_note", "forms",
-                           "lean_invariant", "book_bundles"})
+                           "lean_invariant", "book_bundles", "added_date"})
 #: The grammatical forms of a property (or a side condition) for the site's generated sentences:
 #: ``predicate`` ("is separable", "satisfies the countable chain condition"), ``negation`` ("is not
 #: separable"), ``plural`` ("are separable") and ``plural_negation`` ("are not separable"), all
@@ -287,6 +287,9 @@ class Property:
     #: ``[t2]`` for a property the book defines for Hausdorff spaces only): the book's mark is
     #: compared with the conjunction, and the crosswalks' records for the book's property with it
     book_bundles: tuple[str, ...] = ()
+    #: Optional ISO date (``YYYY-MM-DD``) when this property was added to the repository, used by
+    #: the row-resolution scoring engine to enforce the 7-day cooldown on newly added properties.
+    added_date: str | None = None
 
     @property
     def main(self) -> bool:
@@ -1197,11 +1200,14 @@ def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True
         role = meta.get("role", "main")
         if role not in ROLES:
             raise _Bad(f"'role' must be one of {', '.join(ROLES)}")
+        added_date = _str(meta, "added_date", required=False)
+        if added_date is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", added_date):
+            raise _Bad("'added_date' must be an ISO date YYYY-MM-DD")
         c.properties[pid] = Property(
             pid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", PROPERTY_XIDS),
             _str(meta, "lean", required=False), body, path, _references(meta), role,
             _definition_note(meta), _forms(meta.get("forms")), _str(meta, "lean_invariant", required=False),
-            tuple(_str_list(meta, "book_bundles")),
+            tuple(_str_list(meta, "book_bundles")), added_date,
         )
 
     def op(oid, meta, body, path):

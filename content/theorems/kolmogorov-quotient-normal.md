@@ -1,18 +1,19 @@
 ---
 name: A space is normal if and only if its Kolmogorov quotient is
-kind: general
+kind: transfer
+operator: kolmogorov-quotient
+rule: iff-all
+property: normal
 status: lean
-lean: SeparationQuotient.normalSpace_iff
-concerns:
-  properties: [normal]
+lean: TopologyByExample.KolmogorovQuotient.normalSpace_iff
 ---
 ## Statement
 
 Let $X$ be a space, call two points of $X$ *indistinguishable* when they have exactly the same
 neighbourhoods, and let $q : X \to X_0$ be the quotient map onto the set $X_0$ of classes of
-indistinguishable points, with the quotient topology. ($X_0$ is the *Kolmogorov quotient* of
-$X$; it is [T₀](../properties/t0.md).) Then $X$ is [normal](../properties/normal.md) if and
-only if $X_0$ is.
+indistinguishable points, with the quotient topology. ($X_0$ is the
+[Kolmogorov quotient](../operators/kolmogorov-quotient.md) of $X$; it is
+[T₀](../properties/t0.md).) Then $X$ is [normal](../properties/normal.md) if and only if $X_0$ is.
 
 ## Proof
 

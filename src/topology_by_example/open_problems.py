@@ -294,6 +294,7 @@ class OpenProblemEntry:
     awards: tuple[SolutionRecord, ...] = ()
     difficulty: str = "unknown"
     difficulty_reason: str = ""
+    bounty_override: int | None = None
     legacy_points: int | None = None
     # ``open`` | ``half`` | ``solved`` | ``merged``, derived from the awards (``derive_state``).
     state: str = "open"
@@ -314,8 +315,16 @@ class OpenProblemEntry:
 
     @property
     def rating(self) -> int:
-        """The live catalogue rating."""
+        """The fixed bounty for this problem (explicit ``bounty`` in catalogue.json when set,
+        else calibrated from its historical tier/difficulty value)."""
+        if self.bounty_override is not None:
+            return self.bounty_override
         return problem_points(self.tier, self.difficulty)
+
+    @property
+    def bounty(self) -> int:
+        """Alias for the problem's fixed bounty (:attr:`rating`)."""
+        return self.rating
 
     def award_points(self, award: SolutionRecord) -> int:
         """The points ``award`` pays (0 when waived, the frozen ``legacy_points`` award for an
@@ -1128,6 +1137,7 @@ def load_open_problems_catalogue(
             awards=tuple(awards_by_id.get(pid, ())),
             difficulty=raw.get("difficulty", "unknown"),
             difficulty_reason=raw.get("difficulty_reason", "").strip(),
+            bounty_override=int(raw["bounty"]) if raw.get("bounty") is not None else None,
             legacy_points=legacy.get(pid),
             state=state,
             model_question=model_questions.get(pid, ""),

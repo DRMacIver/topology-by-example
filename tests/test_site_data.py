@@ -466,7 +466,7 @@ def _is_open_problems_desk_page(rel: Path) -> bool:
     if len(rel.parts) >= 3 and rel.parts[1] in ("domain", "resolved"):
         return True
     name = rel.name
-    return name in ("index.html", "leaderboard.html", "faq.html") or name.startswith("tbe-op-")
+    return name in ("index.html", "leaderboard.html", "bounds.html", "faq.html") or name.startswith("tbe-op-")
 
 def _reader_text(html: str) -> str:
     """The visible text of a page's main content, without its References section."""

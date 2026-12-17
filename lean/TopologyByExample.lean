@@ -208,6 +208,8 @@ public import TopologyByExample.Operators.GapTransfers
 public import TopologyByExample.Operators.HairyColimit
 public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.IliadisAbsolute
+public import TopologyByExample.Operators.IndiscreteBlowUps
+public import TopologyByExample.Operators.KolmogorovQuotient
 public import TopologyByExample.Operators.LeafBundle001
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.PathlessCircleCone
