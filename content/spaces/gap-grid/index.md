@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.GapGrid.X
-  module: TopologyByExample.Spaces.General.Bundle28
+  module: TopologyByExample.Spaces.GapGrid
 forms:
   subject: the gap grid
 ---

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Polish.Bundle03
+public import TopologyByExample.Theorems.PolishBiconnectedSeparators
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Compactness.Bundle03
+public import TopologyByExample.Theorems.SigmaCompactSubmetrizable
 
 /-!
 # Countable dispersion sets under CH

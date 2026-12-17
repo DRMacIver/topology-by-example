@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.KnasterOmegaOnePlusOneBouquet.nontrivial
 lean:
   type: TopologyByExample.KnasterOmegaOnePlusOneBouquet
-  module: TopologyByExample.Spaces.General.Bundle28
+  module: TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
 forms:
   subject: 'the Knaster–Kuratowski bouquet over $[0, \omega_1]$'
 references:

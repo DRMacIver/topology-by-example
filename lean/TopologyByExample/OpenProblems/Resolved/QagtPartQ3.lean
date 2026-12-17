@@ -21,15 +21,15 @@ public import Mathlib.Topology.LocallyFinite
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.SetTheoryFoundation
 import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.OpenProblems.QagtPartQ3
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.SigmaProduct.Bundle01
+import TopologyByExample.Spaces.SparseTwin017
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.Compactness.Bundle03
-import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+public import TopologyByExample.Theorems.TinyBundle010
+import TopologyByExample.Theorems.SparseTwin004
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ3`

@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Separation.NotNormal
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
 
 /-!

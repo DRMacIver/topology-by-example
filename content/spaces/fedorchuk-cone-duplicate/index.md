@@ -12,7 +12,7 @@ conditions:
   lean: TopologyByExample.FedorchukConeDuplicate.nontrivial
 lean:
   type: TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle12
+  module: TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 references:
 - source: handbook-set-theoretic-topology
   locator: Chapter 7 (Roitman) and Chapter 19

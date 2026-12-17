@@ -16,10 +16,10 @@ import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
 import TopologyByExample.OpenProblems.QagtPartQ1
 import TopologyByExample.OpenProblems.TkachukCpOpenProblems
-import TopologyByExample.Spaces.RealAndMetric.Bundle02
+import TopologyByExample.Spaces.SparseTwin039
 import TopologyByExample.Theorems.BiconnectedObstructions
 import TopologyByExample.Theorems.CompactHausdorffProperties
-import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+import TopologyByExample.Theorems.CpOmegaOneIsolatedTopRealcompact
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.NonModuleProfiles`

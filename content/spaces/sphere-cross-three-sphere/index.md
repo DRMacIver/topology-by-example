@@ -5,7 +5,7 @@ construction:
   args: [sphere, three-sphere]
 lean:
   type: "TopologyByExample.EuclSphere 2 × TopologyByExample.ThreeSphere"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: the product of the two-sphere and the three-sphere
 ---

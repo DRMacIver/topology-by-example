@@ -5,28 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Order.Real
-public import TopologyByExample.Spaces.Polish.Bundle06
-public import TopologyByExample.Spaces.SetTheoretic.Bundle06
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle06
-public import TopologyByExample.Spaces.SetTheoretic.Bundle08
-public import TopologyByExample.Spaces.General.Bundle29
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle10
-public import TopologyByExample.Spaces.Polish.Bundle07
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle02
-import all TopologyByExample.Spaces.GroupsAndActions.Bundle02
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle06
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Connectedness.Bundle10
-public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
+public import TopologyByExample.Spaces.KModifiedMiller
+public import TopologyByExample.Spaces.MixedRay
+public import TopologyByExample.Spaces.OpenNatHewittStar
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
+public import TopologyByExample.Spaces.RayExtensionRudinArc
+public import TopologyByExample.Spaces.ScottArensBernsteinSpace
+public import TopologyByExample.Spaces.SparseTwin025
+import all TopologyByExample.Spaces.SparseTwin025
+public import TopologyByExample.Spaces.UltrafilterRudinDowker
+public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for ten base spaces

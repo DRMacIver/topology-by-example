@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.InfiniteBroom"
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+  module: TopologyByExample.Spaces.SparseTwin018
 forms:
   subject: the infinite broom
 ---

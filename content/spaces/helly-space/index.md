@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Helly.Space
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle02
+  module: TopologyByExample.Spaces.Helly
 forms:
   subject: Helly space
 references:

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.KannanGrid.Space
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle10
+  module: TopologyByExample.Spaces.LeafBundle014
 forms:
   subject: the integer grid of Kannan–Rajagopalan–Hart spaces
 ---

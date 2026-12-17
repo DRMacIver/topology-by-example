@@ -6,7 +6,7 @@ construction:
   args: [right-order-reverse-naturals, indiscrete-pair]
 lean:
   type: Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle08
+  module: TopologyByExample.Spaces.NestedIntervalContinuum
 references:
   - {source: steen-seebach-2e, locator: "Example 52, pp. 76–77", note: "on the interval $(0, 1)$, with the open sets $\\emptyset$, $(0, 1)$ and $(0, 1 - 1/n)$ for $n \\ge 2$"}
 forms:

@@ -236,7 +236,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             right=_max_term(_arg_fn(0, func), _arg_fn(1, func)),
             desc=f"{func}(A ⊕ B) = max({func}(A), {func}(B))",
             lean_lines=(f"have _cb := TopologyByExample.Cardinals.{func}_sum ({{arg0}}) ({{arg1}})",),
-            lean_module="TopologyByExample.Cardinals.ConsolidatedPart01",
+            lean_module="TopologyByExample.Cardinals.Operators",
         )
         for func in ("card", "weight", "density", "cellularity", "lindelofDegree", "character")
     ),
@@ -249,7 +249,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
         right=_max_term(_arg_fn(0, "density"), _arg_fn(1, "density")),
         desc="density(A × B) ≤ max(density(A), density(B))",
         lean_lines=("have _cb := TopologyByExample.Cardinals.density_prod_le ({arg0}) ({arg1})",),
-        lean_module="TopologyByExample.Cardinals.ConsolidatedPart01",
+        lean_module="TopologyByExample.Cardinals.Operators",
     ),
     *(
         ConstructionCardinalLaw(
@@ -272,7 +272,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
                 f"    exact (TopologyByExample.Cardinals.{func}_eq_aleph0_iff.mpr inferInstance).le.trans "
                 f"((TopologyByExample.Cardinals.aleph0_le_{func} ({{arg0}})).trans (le_max_left _ _))",
             ),
-            lean_module="TopologyByExample.Cardinals.ConsolidatedPart01",
+            lean_module="TopologyByExample.Cardinals.Operators",
         )
         for func in ("weight", "character")
     ),
@@ -296,7 +296,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             "    have h0 : TopologyByExample.Cardinals.card (({arg0}) × ({arg1})) = ℵ₀ := by simp [TopologyByExample.Cardinals.card]\n"
             "    exact h0.le.trans ((TopologyByExample.Cardinals.aleph0_le_card ({arg0})).trans (le_max_left _ _))",
         ),
-        lean_module="TopologyByExample.Cardinals.ConsolidatedPart01",
+        lean_module="TopologyByExample.Cardinals.Operators",
     ),
     *(
         ConstructionCardinalLaw(
@@ -312,7 +312,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
                 "haveI : Nonempty ({arg1}) := not_isEmpty_iff.mp (by first | assumption | tauto | grind)",
                 f"have _cb := TopologyByExample.Cardinals.{func}_prod ({{arg0}}) ({{arg1}})",
             ),
-            lean_module="TopologyByExample.Cardinals.ConsolidatedPart01",
+            lean_module="TopologyByExample.Cardinals.Operators",
         )
         for func in ("card", "weight", "character")
     ),
@@ -328,7 +328,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             "haveI : CompactSpace ({arg1}) := by first | infer_instance | tauto | grind",
             "have _cb := TopologyByExample.Cardinals.Standard.extent_prod_compact_le (X := {arg0}) (Y := {arg1})",
         ),
-        lean_module="TopologyByExample.Cardinals.ConsolidatedPart07",
+        lean_module="TopologyByExample.Cardinals.LeafBundle001",
     ),
     ConstructionCardinalLaw(
         id="extent-prod-compact-left",
@@ -343,7 +343,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             "have _cb := (TopologyByExample.Cardinals.extent_homeomorph (Homeomorph.prodComm ({arg0}) ({arg1}))).le.trans "
             "(TopologyByExample.Cardinals.Standard.extent_prod_compact_le (X := {arg1}) (Y := {arg0}))",
         ),
-        lean_module="TopologyByExample.Cardinals.ConsolidatedPart07",
+        lean_module="TopologyByExample.Cardinals.LeafBundle001",
     ),
     # Countable power `ℕ → A`
     ConstructionCardinalLaw(
@@ -358,7 +358,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             "(κ := TopologyByExample.Cardinals.weight ({arg0})) "
             "(by simpa using TopologyByExample.Cardinals.aleph0_le_weight ({arg0})) le_rfl",
         ),
-        lean_module="TopologyByExample.Cardinals.ConsolidatedPart10",
+        lean_module="TopologyByExample.Cardinals.StandardOrdinals",
     ),
     ConstructionCardinalLaw(
         id="weight-countable-power-ge",
@@ -372,7 +372,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             "(f := fun (z : {arg0}) (_ : ℕ) ↦ z) "
             "(Function.LeftInverse.isEmbedding (f := fun u : ℕ → {arg0} ↦ u 0) (fun _ ↦ rfl) (continuous_apply (0 : ℕ)) (continuous_pi fun _ ↦ continuous_id))",
         ),
-        lean_module="TopologyByExample.Cardinals.ConsolidatedPart10",
+        lean_module="TopologyByExample.Cardinals.StandardCompact",
     ),
     # Arbitrary cardinal power `A^κ`
     ConstructionCardinalLaw(
@@ -389,7 +389,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             "(by rw [Cardinal.mk_out]; exact le_max_left _ _) (le_max_right _ _)",
             "have _cb_a0 := TopologyByExample.Cardinals.aleph0_le_weight ({arg0})",
         ),
-        lean_module="TopologyByExample.Cardinals.ConsolidatedPart10",
+        lean_module="TopologyByExample.Cardinals.StandardOrdinals",
     ),
     ConstructionCardinalLaw(
         id="weight-power-ge-of-pos",
@@ -411,7 +411,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             "have _cb_nz : (0 : Cardinal) < ({exp}) → ({exp}) ≠ 0 := ne_of_gt",
             "have _cb_ge1 : (1 : Cardinal) ≤ ({exp}) → ({exp}) ≠ 0 := fun h ↦ ne_of_gt (lt_of_lt_of_le zero_lt_one h)",
         ),
-        lean_module="TopologyByExample.Cardinals.ConsolidatedPart10",
+        lean_module="TopologyByExample.Cardinals.StandardCompact",
     ),
     ConstructionCardinalLaw(
         id="tightness-power-ge-exp",
@@ -427,7 +427,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             "have _cb : (({exp}) : Cardinal.{0}) ≤ TopologyByExample.Cardinals.tightness (Quotient.out (({exp}) : Cardinal.{0}) → {arg0}) := by\n"
             "  simpa [Cardinal.mk_out] using TopologyByExample.Cardinals.Standard.mk_le_tightness_power (Quotient.out (({exp}) : Cardinal.{0})) ({arg0})",
         ),
-        lean_module="TopologyByExample.Cardinals.ConsolidatedPart11",
+        lean_module="TopologyByExample.Cardinals.TinyBundle008",
     ),
     # One-point compactification `OnePoint A`
     ConstructionCardinalLaw(
@@ -438,7 +438,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
         right=_res_fn("character"),
         desc="character(A) ≤ character(OnePoint A)",
         lean_lines=("have _cb := TopologyByExample.Cardinals.Standard.character_le_onePoint ({arg0})",),
-        lean_module="TopologyByExample.Cardinals.ConsolidatedPart07",
+        lean_module="TopologyByExample.Cardinals.StandardOnePoint",
     ),
 )
 
@@ -474,15 +474,29 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     RelationalCardinalLaw("embed-card", "embeds", "card", "source_le_target",
                           "card is monotone under embedding", "TopologyByExample.Cardinals.card_le_of_injective hf.injective",
                           embed_quals=_eq_quals()),
+    RelationalCardinalLaw("embed-weight", "embeds", "weight", "source_le_target",
+                          "weight is monotone under embedding",
+                          "TopologyByExample.Cardinals.Standard.weight_le_of_embedding hf",
+                          lean_module="TopologyByExample.Cardinals.StandardCompact",
+                          embed_quals=_eq_quals()),
+    RelationalCardinalLaw("embed-networkWeight", "embeds", "networkWeight", "source_le_target",
+                          "networkWeight is monotone under embedding",
+                          "TopologyByExample.Cardinals.networkWeight_le_of_isInducing hf.isInducing",
+                          lean_module="TopologyByExample.Cardinals.SparseTwin002",
+                          embed_quals=_eq_quals()),
+    RelationalCardinalLaw("embed-character", "embeds", "character", "source_le_target",
+                          "character is monotone under embedding",
+                          "TopologyByExample.Cardinals.character_le_of_isEmbedding hf",
+                          embed_quals=_eq_quals()),
     *(
         RelationalCardinalLaw(
             f"embed-{func}", "embeds", func, "source_le_target",
             f"{func} is monotone under embedding",
             f"TopologyByExample.Cardinals.{func}_le_of_isEmbedding hf",
+            lean_module="TopologyByExample.Cardinals.SparseTwin002",
             embed_quals=_eq_quals(),
         )
-        for func in ("weight", "networkWeight", "character", "tightness", "spread",
-                     "hereditaryDensity", "hereditaryLindelof")
+        for func in ("tightness", "spread", "hereditaryDensity", "hereditaryLindelof")
     ),
     RelationalCardinalLaw("embed-pseudocharacter-t1", "embeds", "pseudocharacter", "source_le_target",
                           "pseudocharacter is monotone under embedding into T₁ space",
@@ -492,6 +506,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     RelationalCardinalLaw("closed-embed-extent", "embeds", "extent", "source_le_target",
                           "extent is monotone under closed embedding",
                           "TopologyByExample.Cardinals.extent_le_of_isClosedEmbedding hf",
+                          lean_module="TopologyByExample.Cardinals.SparseTwin002",
                           embed_quals=_eq_quals(closed=True)),
     RelationalCardinalLaw("closed-embed-lindelofDegree", "embeds", "lindelofDegree", "source_le_target",
                           "lindelofDegree is monotone under closed embedding",
@@ -500,7 +515,8 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     # Open embeddings
     RelationalCardinalLaw("open-embed-cellularity", "embeds", "cellularity", "source_le_target",
                           "cellularity is monotone under open embedding",
-                          "TopologyByExample.Cardinals.cellularity_le_of_isOpenEmbedding hf",
+                          "TopologyByExample.Cardinals.Standard.cellularity_le_of_openEmbedding hf",
+                          lean_module="TopologyByExample.Cardinals.LeafBundle001",
                           embed_quals=_eq_quals(open_=True)),
     RelationalCardinalLaw("open-embed-piWeight", "embeds", "piWeight", "source_le_target",
                           "piWeight is monotone under open embedding",
@@ -509,7 +525,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     RelationalCardinalLaw("open-embed-piCharacter", "embeds", "piCharacter", "source_le_target",
                           "piCharacter is monotone under open embedding",
                           "TopologyByExample.Cardinals.Standard.piCharacter_le_openEmbedding hf",
-                          lean_module="TopologyByExample.Cardinals.ConsolidatedPart11",
+                          lean_module="TopologyByExample.Cardinals.StandardLoopCube",
                           embed_quals=_eq_quals(open_=True)),
     # Dense embeddings
     RelationalCardinalLaw("dense-embed-density", "embeds", "density", "target_le_source",
@@ -529,6 +545,26 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
                           "card does not increase under continuous surjection",
                           "TopologyByExample.Cardinals.card_le_of_surjective hsurj",
                           map_quals=_mq_quals()),
+    RelationalCardinalLaw("surj-density", "surjects", "density", "target_le_source",
+                          "density does not increase under continuous surjection",
+                          "TopologyByExample.Cardinals.density_le_of_continuous_surjective hf hsurj",
+                          lean_module="TopologyByExample.Cardinals.Operators",
+                          map_quals=_mq_quals()),
+    RelationalCardinalLaw("surj-cellularity", "surjects", "cellularity", "target_le_source",
+                          "cellularity does not increase under continuous surjection",
+                          "TopologyByExample.Cardinals.cellularity_le_of_continuous_surjective hf hsurj",
+                          lean_module="TopologyByExample.Cardinals.Operators",
+                          map_quals=_mq_quals()),
+    RelationalCardinalLaw("surj-networkWeight", "surjects", "networkWeight", "target_le_source",
+                          "networkWeight does not increase under continuous surjection",
+                          "TopologyByExample.Cardinals.networkWeight_le_of_surjective hf hsurj",
+                          lean_module="TopologyByExample.Cardinals.TinyBundle004",
+                          map_quals=_mq_quals()),
+    RelationalCardinalLaw("surj-spread", "surjects", "spread", "target_le_source",
+                          "spread does not increase under continuous surjection",
+                          "TopologyByExample.Cardinals.Standard.spread_le_of_continuous_surjective hf hsurj",
+                          lean_module="TopologyByExample.Cardinals.TinyBundle006",
+                          map_quals=_mq_quals()),
     *(
         RelationalCardinalLaw(
             f"surj-{func}", "surjects", func, "target_le_source",
@@ -536,18 +572,17 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
             f"TopologyByExample.Cardinals.{func}_le_of_continuous_surjective hf hsurj",
             map_quals=_mq_quals(),
         )
-        for func in ("density", "cellularity", "lindelofDegree", "networkWeight", "spread",
-                     "hereditaryDensity", "hereditaryLindelof")
+        for func in ("lindelofDegree", "hereditaryDensity", "hereditaryLindelof")
     ),
     RelationalCardinalLaw("surj-extent-t1", "surjects", "extent", "target_le_source",
                           "extent does not increase under continuous surjection from T₁ space",
                           "TopologyByExample.Cardinals.Standard.extent_le_of_surjective hf hsurj",
-                          lean_module="TopologyByExample.Cardinals.ConsolidatedPart07",
+                          lean_module="TopologyByExample.Cardinals.LeafBundle001",
                           map_quals=_mq_quals(), guards=(("source", "t1", True),)),
     RelationalCardinalLaw("closed-surj-tightness", "surjects", "tightness", "target_le_source",
                           "tightness does not increase under closed continuous surjection",
                           "TopologyByExample.Cardinals.Standard.tightness_le_of_closed_surjection hf hclosed hsurj",
-                          lean_module="TopologyByExample.Cardinals.ConsolidatedPart07",
+                          lean_module="TopologyByExample.Cardinals.TinyBundle006",
                           map_quals=_mq_quals(closed=True)),
 )
 

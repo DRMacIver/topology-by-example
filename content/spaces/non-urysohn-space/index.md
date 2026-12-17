@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.NonUrysohn.pole false⟩"}
 lean:
   type: TopologyByExample.NonUrysohn
-  module: TopologyByExample.Spaces.General.Bundle08
+  module: TopologyByExample.Spaces.NonUrysohn
 forms:
   subject: the countable Hausdorff space that is not Urysohn
 ---

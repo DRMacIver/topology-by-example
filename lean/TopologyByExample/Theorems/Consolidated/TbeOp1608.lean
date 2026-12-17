@@ -7,17 +7,11 @@ module
 
 public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Connected.Basic
 import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.MetricSpace.Contracting
-public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.UnitInterval
 
 /-!

@@ -7,21 +7,13 @@ module
 
 public import Mathlib.Topology.Baire.BaireMeasurable
 public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Compactness.CountablyCompact
 public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.Irreducible
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Perfect
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.Connectedness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Foundations for further properties of spaces

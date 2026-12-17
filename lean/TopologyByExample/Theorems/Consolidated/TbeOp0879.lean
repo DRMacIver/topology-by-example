@@ -9,8 +9,6 @@ public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.MeasureTheory.Group.Integral
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.SetTheory.Cardinal.SchroederBernstein
-import Mathlib.Topology.Compactness.Lindelof
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0879`

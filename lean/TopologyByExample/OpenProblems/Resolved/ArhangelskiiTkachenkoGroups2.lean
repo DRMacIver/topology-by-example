@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Evgenii Pavlov, Lucas Wiman, Deklan Webster, David R. MacIver
 -/
@@ -22,16 +22,19 @@ import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Metrizable.Uniformity
 import Mathlib.Topology.Ultrafilter
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer005
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
 import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.SigmaProduct.Bundle01
+public import TopologyByExample.Spaces.SigmaProduct.Extent
+public import TopologyByExample.Spaces.SparseTwin017
 public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.CompactAbelian.Bundle01
+public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.Consolidated.FreeGroups
-public import TopologyByExample.Theorems.Consolidated.General
-public import TopologyByExample.Theorems.Consolidated.GeneralPart05
-public import TopologyByExample.Theorems.Consolidated.GeneralPart06
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer035
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups2`

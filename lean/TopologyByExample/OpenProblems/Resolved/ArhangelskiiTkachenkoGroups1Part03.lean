@@ -15,24 +15,26 @@ public import Mathlib.Topology.Compactness.CountablyCompact
 import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.Metrizable.Uniformity
 import Mathlib.Topology.Ultrafilter
-public import TopologyByExample.Axioms.ConsolidatedPart03
-import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups1Part02
 public import TopologyByExample.OpenProblems.Resolved.Helpers.HomogeneousED
-public import TopologyByExample.Spaces.General.Bundle01
+public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.Consolidated.GeneralPart04
-public import TopologyByExample.Theorems.Consolidated.GeneralPart05
-public import TopologyByExample.Theorems.Consolidated.GeneralPart07
-public import TopologyByExample.Theorems.Consolidated.GeneralPart08
-public import TopologyByExample.Theorems.Consolidated.GeneralPart09
-public import TopologyByExample.Theorems.Consolidated.GeneralPart11
-public import TopologyByExample.Theorems.Consolidated.GeneralPart12
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer006
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer030
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer035
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer018
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer022
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer010
 public import TopologyByExample.Theorems.Consolidated.OkunevProduct
-public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups1Part03`

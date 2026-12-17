@@ -5,7 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
 import TopologyByExample.Theorems.Consolidated.TbeOp0932
 
 /-!

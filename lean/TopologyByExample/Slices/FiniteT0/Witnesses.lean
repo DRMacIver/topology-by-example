@@ -6,10 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.BundlePart06
+public import TopologyByExample.Slices.FiniteT0.BundlePart06b
+public import TopologyByExample.Slices.FiniteT0.BundlePart06c
 public import TopologyByExample.Slices.FiniteT0.BundlePart08
 public import TopologyByExample.Slices.FiniteT0.BundlePart09
 public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch17
 public import TopologyByExample.Slices.FiniteT0.BundlePart07
+public import TopologyByExample.Slices.FiniteT0.BundlePart07b
+public import TopologyByExample.Slices.FiniteT0.BundlePart07c
 public import TopologyByExample.Slices.FiniteT0.BundlePart10
 
 /-!

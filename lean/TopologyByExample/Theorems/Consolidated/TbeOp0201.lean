@@ -6,7 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.SetTheory.Ordinal.FixedPointApproximants
-public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.SetTheoryFoundation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0201`

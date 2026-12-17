@@ -87,8 +87,8 @@ derived from them (`docs/agents/design.md`).
 
 ## AI authorship
 
-This project is primarily AI-authored, working under the direction of David R. MacIver, who reviews it and is
-responsible for it. The initial work through grid-completion batch 3 was written by Claude (Anthropic's AI model);
+This project is primarily AI-authored, working under the direction of David R. MacIver, who directs and
+maintains the repository and is responsible for it. The initial work through grid-completion batch 3 was written by Claude (Anthropic's AI model);
 Codex (OpenAI's AI model) began contributing on 2026-11-30. The project does not hide that it is AI-authored: it follows Mathlib's
 conventions for disclosure and is transparent wherever a convention is unclear.
 
@@ -97,8 +97,8 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   directed the work:
   - For sessions directed by the repository owner: `Copyright (c) 2026 David R. MacIver. All rights reserved.`
     and `Authors: David R. MacIver`, with the module docstring ending: `"This file was written by <system>
-    (<vendor>'s AI model) working under the direction of David R. MacIver, who reviews it and is responsible
-    for it."`
+    (<vendor>'s AI model) working under the direction of David R. MacIver."` (Do not claim line-by-line
+    human review unless it actually happened.)
   - For external contributors (including open-problem solution PRs): use **the contributor's own name** in
     `Copyright (c) 2026 <Contributor Name>. All rights reserved.` and `Authors: <Contributor Name>` (never
     attribute external work to `David R. MacIver`), and end the module docstring with an honest AI disclosure

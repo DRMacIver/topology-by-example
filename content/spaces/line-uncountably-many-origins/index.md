@@ -10,7 +10,7 @@ example: 'the real numbers $I = \mathbb{R}$'
 example_name: the line with continuum many origins
 construction: base
 lean:
-  module: TopologyByExample.Theorems.General.Bundle02
+  module: TopologyByExample.Theorems.LinesWithOrigins
 forms:
   subject: the line with uncountably many origins
 ---

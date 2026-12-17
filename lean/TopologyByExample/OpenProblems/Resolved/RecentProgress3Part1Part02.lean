@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Lucas Wiman, Deklan Webster, Heather Macbeth, Alexander Bentkamp, Evgenii Pavlov
 -/
@@ -20,13 +20,13 @@ import Mathlib.Topology.Algebra.Star.Unitary
 import Mathlib.Topology.Semicontinuity.Basic
 public import TopologyByExample.OpenProblems.RecentProgress3Part1
 public import TopologyByExample.OpenProblems.Resolved.Helpers.AffineRotations
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer011
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle10
+public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Theorems.Consolidated.AffineRotations
-import TopologyByExample.Theorems.Consolidated.General
-import TopologyByExample.Theorems.Consolidated.GeneralPart05
-public import TopologyByExample.Theorems.Consolidated.GeneralPart09
+import TopologyByExample.Theorems.Consolidated.GeneralLayer013
+import TopologyByExample.Theorems.Consolidated.GeneralLayer011
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer020
 public import TopologyByExample.Theorems.Consolidated.Sapirovskii
 public import TopologyByExample.Theorems.Consolidated.TbeOp0322
 public import TopologyByExample.Theorems.Consolidated.WeakDimension
@@ -177,7 +177,7 @@ theorem exists_compact_power_subset [T2Space G] [LocallyCompactSpace G] (n : ℕ
     ?_, (Set.pow_subset_pow_left (inter_subset_left.trans
       (hkb.trans interior_subset))).trans he⟩
   ext x
-  simp [Set.mem_inv, and_comm]
+  simp only [inter_inv, inv_inv, mem_inter_iff, Set.mem_inv, and_comm]
 
 /-- A finite power test for each neighborhood of the identity. -/
 def Detect (U : Set G) : Prop :=
@@ -695,7 +695,7 @@ private theorem eigenbasis {T : E →ₗ[ℂ] E}
     apply (Submodule.mem_orthogonal _ _).mpr
     intro w hw
     by_cases hw' : w = 0
-    · simp [hw']
+    · simp only [hw', inner_zero_left]
     have he := mem_eigenspace_iff.mp hw
     have h := ht w v
     rw [he, inner_smul_left, (Submodule.mem_orthogonal _ _).mp (hv μ) w hw] at h
@@ -770,8 +770,9 @@ private theorem inverse_diagonal (x : unitaryGroup ι ℂ) {d : ι → ℂ}
   rw [hd]
   ext i j
   by_cases hij : i = j
-  · subst i; simp
-  · simp [hij, Ne.symm hij]
+  · subst i; simp only [conjTranspose_apply, diagonal_apply_eq, RCLike.star_def]
+  · simp only [conjTranspose_apply, ne_eq, Ne.symm hij, not_false_eq_true, diagonal_apply_ne,
+      star_zero, hij]
 
 private theorem norm_one_diagonal (x : unitaryGroup ι ℂ) {d : ι → ℂ}
     (hd : x.val = Matrix.diagonal d) (i : ι) : conj (d i) * d i = 1 := by
@@ -815,7 +816,7 @@ private theorem compress (x : unitaryGroup ι ℂ) {d : ι → ℂ}
       rw [he j hj]
       rcases h with rfl | rfl
       · by_cases hj' : j = i <;> simp [hj']
-      · simp [hj]
+      · simp only [Finset.mem_insert, hj, false_or]
     obtain ⟨hit, hil⟩ := not_or.mp h
     obtain ⟨c, hc, b, hb, hbi, hbj⟩ := shift x hd N hn hx hit hil
     refine ⟨c * z, by rw [mul_assoc]; exact N.mul_mem hc hz, fun j => b j * a j,
@@ -825,7 +826,7 @@ private theorem compress (x : unitaryGroup ι ℂ) {d : ι → ℂ}
     by_cases hji : j = i
     · subst j
       simpa [hi] using hbi
-    · simp [hbj j hji hj, hji]
+    · simp only [hbj j hji hj, mul_ite, one_mul, Finset.mem_insert, hji, false_or]
 
 private def torus (l : ι) : Subgroup (unitaryGroup ι ℂ) where
   carrier := {u | ∃ d : ι → ℂ, u.val = Matrix.diagonal d ∧ ∀ i j, i ≠ l → j ≠ l → d i = d j}
@@ -849,7 +850,7 @@ private theorem torus_lifts (l : ι) : Lifts (torus l) := by
     group
   obtain ⟨z, hz, a, ha, he⟩ := compress u hd N hn hu l l Finset.univ
   refine ⟨z, ⟨a, ha, fun i j hi hj => ?_⟩, ?_⟩
-  · simp [he i hi, he j hj]
+  · simp only [he i hi, Finset.mem_univ, ↓reduceIte, he j hj]
   · convert N.mul_mem hz (hx v) using 1
     unfold u
     group
@@ -878,7 +879,7 @@ private theorem compact_unitary : CompactSpace (unitaryGroup ι ℂ) := by
   intro x hx
   rw [Metric.mem_closedBall, dist_zero_right]
   rcases subsingleton_or_nontrivial (Matrix ι ι ℂ) with h | h
-  · simp [Subsingleton.elim x 0]
+  · simp only [Subsingleton.elim x 0, norm_zero, zero_le_one]
   · exact (CStarRing.norm_coe_unitary (⟨x,hx⟩ : unitaryGroup ι ℂ)).le
 
 private abbrev Extra (ι : Type) := ι ⊕ Bool
@@ -894,7 +895,8 @@ private def pad : unitaryGroup ι ℂ →* unitaryGroup (Extra ι) ℂ where
     apply Subtype.ext
     change Matrix.fromBlocks (u.val * v.val) 0 0 1 =
       Matrix.fromBlocks u.val 0 0 (1 : Matrix Bool Bool ℂ) * Matrix.fromBlocks v.val 0 0 1
-    simp [Matrix.fromBlocks_multiply]
+    simp only [fromBlocks_multiply, Matrix.mul_zero, add_zero, Matrix.mul_one, Matrix.zero_mul,
+        mul_one, zero_add]
 
 private theorem pad_continuous : Continuous (pad (ι := ι)) := by
   exact continuous_subtypeVal.matrix_fromBlocks continuous_const continuous_const
@@ -912,8 +914,8 @@ private theorem pad_commutes (u : unitaryGroup ι ℂ) (z : unitaryGroup (Extra 
     d i * Matrix.fromBlocks u.val 0 0 (1 : Matrix Bool Bool ℂ) i j
   rcases i with i | i <;> rcases j with j | j
   · rw [he (.inl i) (.inl j) (by simp) (by simp), mul_comm]
-  · simp
-  · simp
+  · simp only [fromBlocks_apply₁₂, Matrix.zero_apply, zero_mul, mul_zero]
+  · simp only [fromBlocks_apply₂₁, Matrix.zero_apply, zero_mul, mul_zero]
   · by_cases h : i = j <;> simp [h]
 
 private theorem pad_separates (u : unitaryGroup ι ℂ)
@@ -947,7 +949,7 @@ public theorem op3297 :
   · have he : (Subgroup.pi univ H : Set ((x : I) → A x)) =
         ⋂ x : I, (fun z : (x : I) → A x => z x) ⁻¹' (H x : Set (A x)) := by
       ext z
-      simp [Subgroup.mem_pi]
+      simp only [SetLike.mem_coe, Subgroup.mem_pi, mem_univ, forall_const, mem_iInter, mem_preimage]
     rw [he]
     exact isClosed_iInter fun x => (torus_closed _).preimage (continuous_apply x)
   · intro k z hz
@@ -1196,7 +1198,7 @@ theorem closure_subset_bigC (hA : ∀ α, IsCompact (A α) ∧ ∀ p ∈ A α, p
     (hmono : ∀ α β : ℕ → ℕ, (∀ n, α n ≤ β n) → A α ⊆ A β) [T2Space X] {h : ℕ → ℕ}
     {S : Set (X × X)} (hS : S ⊆ bigC A h) (hc : S.Countable) : closure S ⊆ bigC A h := by
   rcases S.eq_empty_or_nonempty with rfl | hne
-  · simp
+  · simp only [finite_empty, Finite.isClosed, IsClosed.closure_eq, empty_subset]
   obtain ⟨s, rfl⟩ := hc.exists_eq_range hne
   refine subset_iInter fun m ↦ ?_
   have hz : ∀ n, s (n - m) ∈ bigK A (pre h n) := fun n ↦ mem_iInter.1 (hS (mem_range_self _)) n
@@ -1607,7 +1609,8 @@ theorem cubeK_pre_congr {g h : ℕ → ℕ} {n : ℕ} (hgh : ∀ i < n, g i = h 
 
 theorem cubeK_pre_zero (g : ℕ → ℕ) : cubeK K (pre g 0) = ⋃ f, K f := by
   ext x
-  simp [cubeK, extends_pre_iff]
+  simp only [cubeK, extends_pre_iff, not_lt_zero, IsEmpty.forall_iff, implies_true, iUnion_true,
+      mem_iUnion]
 
 theorem cubeK_pre_eq_iUnion (g : ℕ → ℕ) (n : ℕ) :
     cubeK K (pre g n) = ⋃ k, cubeK K (pre (Function.update g n k) (n + 1)) := by
@@ -1617,7 +1620,7 @@ theorem cubeK_pre_eq_iUnion (g : ℕ → ℕ) (n : ℕ) :
   · rintro ⟨f, hf, hx⟩
     refine ⟨f n, f, fun i hi ↦ ?_, hx⟩
     rcases (Nat.lt_succ_iff.1 hi).eq_or_lt with rfl | hi'
-    · simp
+    · simp only [Function.update_self]
     · rw [Function.update_of_ne hi'.ne, hf i hi']
   · rintro ⟨k, f, hf, hx⟩
     refine ⟨f, fun i hi ↦ ?_, hx⟩
@@ -1640,7 +1643,7 @@ def graphOn (s : Finset OmegaOne) (v : OmegaOne → Bool) : Finset (OmegaOne × 
 theorem fstSet_graphOn (s : Finset OmegaOne) (v : OmegaOne → Bool) :
     fstSet (graphOn s v) = s := by
   ext α
-  simp [fstSet, graphOn]
+  simp only [fstSet, graphOn, Finset.mem_image, exists_exists_and_eq_and, exists_eq_right]
 
 theorem box_graphOn (s : Finset OmegaOne) (v : OmegaOne → Bool) :
     box (fstSet (graphOn s v)) (sndFun (graphOn s v)) = box s v := by
@@ -1843,7 +1846,7 @@ theorem exists_bigAbove_caseB (hA : ¬ ∃ F : OmegaOne → ℕ → ℕ, ∀ g :
       exact h' ⟨g, fun α ↦ by by_contra h3; exact h'' ⟨α, h3⟩⟩⟩)
   -- Move the points of `T` into the cylinder.
   let T' : OmegaOne → OmegaOne → Bool := fun α γ ↦ if γ ∈ D₀ then r₀ γ else T α γ
-  have hT'c : ∀ α, T' α ∈ cyl D₀ r₀ := fun α γ hγ ↦ by simp [T', hγ]
+  have hT'c : ∀ α, T' α ∈ cyl D₀ r₀ := fun α γ hγ ↦ by simp only [hγ, ↓reduceIte, T']
   -- A branch of the tree along which uncountably many points stay.
   let St := (ℕ → ℕ) × Set OmegaOne
   have hstep : ∀ (n : ℕ) (st : St), (¬ st.2.Countable ∧
@@ -2205,7 +2208,7 @@ private lemma reducing_reflection (S : Finset Hilbert) (T : Finset (Hilbert →L
       apply span_le.mpr
       intro x hx
       apply mem_orthogonal_singleton_iff_inner_right.mpr
-      simp [z, lp.inner_single_left, hz x hx]
+      simp only [lp.inner_single_left, hz x hx, RCLike.inner_apply, Real.ringHom_apply, mul_one, z]
     have ho : z ∈ Wᗮ := by
       change z ∈ M.topologicalClosureᗮ
       rw [orthogonal_closure]
@@ -2284,7 +2287,7 @@ private theorem small_support (x : derived) : {i | x.val.val i ≠ 1}.Countable 
 
 private def difference : derived →* (ℝ → D) where
   toFun x i := x.val.val i * (x.val.val 0)⁻¹
-  map_one' := funext fun _ ↦ by change (1 : D) * 1⁻¹ = 1; simp
+  map_one' := funext fun _ ↦ by change (1 : D) * 1⁻¹ = 1; simp only [inv_one, mul_one]
   map_mul' x y := by
     funext i
     change (x.val.val i * y.val.val i) * (x.val.val 0 * y.val.val 0)⁻¹ =
@@ -2293,7 +2296,7 @@ private def difference : derived →* (ℝ → D) where
     obtain ⟨b, hb⟩ := derived_rot y i
     obtain ⟨c, hc⟩ := derived_rot x 0
     obtain ⟨d, hd⟩ := derived_rot y 0
-    simp [ha, hb, hc, hd, add_comm, add_left_comm, add_assoc]
+    simp only [ha, hb, r_mul_r, hc, hd, inv_r, neg_add_rev, add_comm, add_assoc, add_left_comm]
 
 private theorem difference_injective : Injective difference := by
   intro x y h
@@ -2978,7 +2981,7 @@ theorem compact_neighbourhood {N : Subgroup G} (hc : IsCompact (N : Set G))
       isOpen_interior.inv (mem_inv.mpr (hk (N.inv_mem hx)))⟩
   refine ⟨L, hK.inter hK.inv, hl, ?_, ?_⟩
   · ext x
-    simp [L, and_comm]
+    simp only [inter_inv, inv_inv, mem_inter_iff, Set.mem_inv, and_comm, L]
   · have h₈ : Y ^ 8 ⊆ U := by
       rw [show (8 : ℕ) = 2 * 2 * 2 from rfl, pow_mul, pow_mul]
       exact (pow_subset_pow_left ((pow_subset_pow_left hY).trans hZ)).trans hW
@@ -3142,9 +3145,9 @@ private theorem inner_eq_zero_of_far (hs : U⁻¹ = U) {u v : Lp ℂ 2 μ}
   filter_upwards [translation_ae μ a hu, hv] with x hx hy
   rw [hx, hy, comp_apply]
   by_cases h : f (a⁻¹ * x) = 0
-  · simp [h]
+  · simp only [h, RCLike.inner_apply, map_zero, mul_zero, Pi.zero_apply]
   by_cases h' : g x = 0
-  · simp [h']
+  · simp only [h', RCLike.inner_apply, zero_mul, Pi.zero_apply]
   have hi : (a⁻¹ * x)⁻¹ ∈ U ^ 2 := by
     have hh : (a⁻¹ * x)⁻¹ ∈ (U ^ 2)⁻¹ := by simpa using hf _ h
     rwa [← inv_pow, hs] at hh
@@ -3185,7 +3188,7 @@ theorem exists_test_vectors (hU : IsCompact U) (hn : U ∈ 𝓝 (1 : G)) (hs : U
     filter_upwards [hI] with x hx
     rw [hx]
     by_cases h : F x = 0
-    · simp [h]
+    · simp only [h, norm_zero, norm_nonneg]
     rw [indicator_of_mem (h₃ x h), norm_one]
     simpa [F, Real.norm_eq_abs, abs_of_nonneg (hb x).1] using (hb x).2
   have hl : MemLp F 2 μ := (Lp.memLp I).mono
@@ -3884,7 +3887,7 @@ theorem false_of_closureData [CompactSpace X] [T2Space X] (h𝓕 : IsGood x 𝓕
     obtain ⟨i, rfl⟩ : V ∈ range e := he ▸ hV𝒱
     let u : ℕ → X × X := fun m ↦ pr (Nat.pair i m)
     obtain ⟨q, hq⟩ := exists_clusterPt_of_compactSpace (map u atTop)
-    have hku : ∀ m, k (Nat.pair i m) = e i := fun m ↦ by simp [k]
+    have hku : ∀ m, k (Nat.pair i m) = e i := fun m ↦ by simp only [Nat.unpair_pair, k]
     have hmemZ : ∀ r ∈ closure (Wf (e i)) ∩ Zset D 𝒜, r ∈ O₁ ∩ O₂ := fun r ⟨hr, hrZ⟩ ↦
       hVO (hWcl _ hV𝒱 r hr hrZ)
     have hcoord : ∀ C : Set X, IsClosed C → (∀ m, (u m).1 ∈ C ∧ (u m).2 ∈ C) →

@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.BetaHalfLineHighWeightRemainder.nontrivial
 lean:
   type: TopologyByExample.BetaHalfLineHighWeightRemainder.Space
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle07
+  module: TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 forms:
   subject: the Stone–Čech remainder of $[0, \infty) \times [0, 1]^{2^{\mathfrak{c}}}$
 ---

@@ -6,13 +6,9 @@ Authors: Evgenii Pavlov
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.Analysis.Normed.Module.RCLike.Basic
-public import Mathlib.Analysis.Normed.Ring.Units
-public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Topology.MetricSpace.Sequences
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.AffineRotations`

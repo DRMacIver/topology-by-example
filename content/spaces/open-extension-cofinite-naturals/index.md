@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OpenExtension (CofiniteTopology ℕ)
-  module: TopologyByExample.Spaces.General.Bundle32
+  module: TopologyByExample.Spaces.LeafBundle013
 forms:
   subject: the open extension of the cofinite naturals
 ---

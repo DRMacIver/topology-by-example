@@ -6,7 +6,7 @@ construction:
   args: [omega-one]
 lean:
   type: "TopologyByExample.ClosedExtension TopologyByExample.OmegaOne"
-  module: TopologyByExample.Operators.ConsolidatedPart01
+  module: TopologyByExample.Operators.SparseTwin001
 forms:
   subject: the closed extension of the first uncountable ordinal
 ---

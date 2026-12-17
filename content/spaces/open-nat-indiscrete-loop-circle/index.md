@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.OpenNatIndiscreteLoopCircle.nontrivial
 lean:
   type: TopologyByExample.OpenNatIndiscreteLoopCircle
-  module: TopologyByExample.Spaces.General.Bundle29
+  module: TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 forms:
   subject: the open-natural extension of the indiscrete loop blow-up of the circle
 ---

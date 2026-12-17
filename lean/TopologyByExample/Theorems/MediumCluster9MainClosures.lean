@@ -5,34 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import TopologyByExample.Spaces.DomainTheory.Bundle06
+public import TopologyByExample.Spaces.ChenDcpo
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle06
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle12
-public import TopologyByExample.Spaces.CWComplexes.Bundle05
-public import TopologyByExample.Spaces.Polish.Bundle13
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle10
-public import TopologyByExample.Spaces.DomainTheory.Bundle03
-public import TopologyByExample.Spaces.SetTheoretic.Bundle06
-public import TopologyByExample.Spaces.DomainTheory.Bundle02
-public import TopologyByExample.Spaces.General.Bundle29
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.SetTheoretic.Bundle13
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Compactness.Bundle05
+public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
+public import TopologyByExample.Spaces.HewittCondensedComb
+public import TopologyByExample.Spaces.FedorchukSpine
+public import TopologyByExample.Spaces.GoodManifoldPart05
+public import TopologyByExample.Spaces.HewittCondensedBernsteinCone
+public import TopologyByExample.Spaces.HewittCondensedBernsteinNiemytzki
+public import TopologyByExample.Spaces.HewittTPDRudinBernstein
+public import TopologyByExample.Spaces.HewittCondensedLongPlank
+public import TopologyByExample.Spaces.JiaDcpo
+public import TopologyByExample.Spaces.SierpinskiCircle
+public import TopologyByExample.Spaces.SparseGapGrid
+public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for medium cluster 9 base spaces

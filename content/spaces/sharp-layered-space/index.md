@@ -3,7 +3,7 @@ name: Sharp layered space
 construction: base
 lean:
   type: TopologyByExample.Spaces.SharpLayeredSpace.X
-  module: TopologyByExample.Spaces.General.Bundle03
+  module: TopologyByExample.Spaces.SparseTwin055
 forms:
   subject: the sharp layered space
 ---

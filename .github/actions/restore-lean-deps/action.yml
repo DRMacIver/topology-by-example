@@ -1,0 +1,113 @@
+name: Restore Lean toolchain and Mathlib dependencies (SquashFS)
+description: >-
+  Restores ~/.elan and lean/.lake/packages from a single SquashFS cache image
+  mounted read-only with writable OverlayFS layers (~15s instead of ~86s tar
+  unpack). On a cache miss, fetches Mathlib's prebuilt cache, builds the
+  Batteries lint driver, packs the SquashFS image, and saves it.
+
+inputs:
+  ensure-only:
+    description: >-
+      If 'true', only checks whether the SquashFS cache already exists and
+      builds/saves it on a miss (without downloading or mounting on a hit).
+    required: false
+    default: 'false'
+
+outputs:
+  cache-hit:
+    description: Whether the SquashFS dependencies cache was hit.
+    value: ${{ steps.sqfs.outputs.cache-hit }}
+
+runs:
+  using: composite
+  steps:
+    - name: Compute SquashFS cache key
+      id: key
+      shell: bash
+      run: |
+        echo "key=lean-sqfs-v4-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}" >> "$GITHUB_OUTPUT"
+
+    - name: Restore SquashFS dependencies image
+      id: sqfs
+      uses: actions/cache/restore@v6
+      with:
+        path: /tmp/lean-deps-cache/lean-deps.sqfs
+        key: ${{ steps.key.outputs.key }}
+        lookup-only: ${{ inputs.ensure-only == 'true' }}
+
+    - name: Mount SquashFS dependencies (OverlayFS)
+      if: steps.sqfs.outputs.cache-hit == 'true' && inputs.ensure-only != 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        ovl_base="${RUNNER_TEMP:-/tmp}/lean-deps-ovl"
+        mkdir -p /tmp/lean-sqfs-ro \
+          "$ovl_base/elan-up" "$ovl_base/elan-wk" \
+          "$ovl_base/pkg-up" "$ovl_base/pkg-wk" \
+          "$HOME/.elan" lean/.lake/packages
+        if sudo mount -t squashfs -o ro,loop /tmp/lean-deps-cache/lean-deps.sqfs /tmp/lean-sqfs-ro \
+           && sudo mount -t overlay overlay -o "lowerdir=/tmp/lean-sqfs-ro/elan,upperdir=$ovl_base/elan-up,workdir=$ovl_base/elan-wk" "$HOME/.elan" \
+           && sudo mount -t overlay overlay -o "lowerdir=/tmp/lean-sqfs-ro/packages,upperdir=$ovl_base/pkg-up,workdir=$ovl_base/pkg-wk" lean/.lake/packages; then
+          echo "Mounted Lean dependencies via SquashFS + OverlayFS."
+        else
+          echo "::warning::SquashFS/OverlayFS mount failed; falling back to parallel unsquashfs."
+          if ! command -v unsquashfs >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq squashfs-tools
+          fi
+          rm -rf /tmp/lean-sqfs-unpacked
+          unsquashfs -processors "$(nproc)" -f -d /tmp/lean-sqfs-unpacked /tmp/lean-deps-cache/lean-deps.sqfs
+          rm -rf "$HOME/.elan" lean/.lake/packages
+          mv /tmp/lean-sqfs-unpacked/elan "$HOME/.elan"
+          mv /tmp/lean-sqfs-unpacked/packages lean/.lake/packages
+        fi
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+    - name: Install elan on cache miss
+      if: steps.sqfs.outputs.cache-hit != 'true'
+      uses: leanprover/lean-action@v1
+      with:
+        lake-package-directory: lean
+        auto-config: false
+        use-mathlib-cache: false
+        use-github-cache: false
+        build: false
+        test: false
+        lint: false
+
+    - name: Fetch Mathlib prebuilt cache and build lint driver on cache miss
+      if: steps.sqfs.outputs.cache-hit != 'true'
+      shell: bash
+      working-directory: lean
+      run: |
+        set -euo pipefail
+        lake exe cache get
+        lake build --no-build Mathlib
+        lake build batteries/runLinter
+
+    - name: Pack SquashFS dependencies image on cache miss
+      if: steps.sqfs.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        if ! command -v mksquashfs >/dev/null 2>&1; then
+          sudo apt-get update -qq && sudo apt-get install -y -qq squashfs-tools
+        fi
+        mkdir -p /tmp/lean-deps-cache /tmp/sqfs-stage
+        # Hardlink/move into staging tree so mksquashfs sees elan/ and packages/ at root.
+        mv "$HOME/.elan" /tmp/sqfs-stage/elan
+        mv lean/.lake/packages /tmp/sqfs-stage/packages
+        # Strip only the 117 MB mathlib cache binary (keep packages/*/.git intact for Lake).
+        rm -f /tmp/sqfs-stage/packages/mathlib/.lake/build/bin/cache
+        mksquashfs /tmp/sqfs-stage /tmp/lean-deps-cache/lean-deps.sqfs \
+          -b 128K -comp zstd -Xcompression-level 1 -processors "$(nproc)" -noappend -quiet
+        mv /tmp/sqfs-stage/elan "$HOME/.elan"
+        mv /tmp/sqfs-stage/packages lean/.lake/packages
+        rmdir /tmp/sqfs-stage
+        ls -lh /tmp/lean-deps-cache/lean-deps.sqfs
+
+    - name: Save SquashFS dependencies image
+      if: steps.sqfs.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: /tmp/lean-deps-cache/lean-deps.sqfs
+        key: ${{ steps.key.outputs.key }}

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.same
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
+  module: TopologyByExample.Spaces.BlockTrees
 forms:
   subject: the uniquely homogeneous tree of hyperconnected blocks
 ---

@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.ReverseNatExtensionOmegaOne.nontrivial
 lean:
   type: TopologyByExample.ReverseNatExtensionOmegaOne
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+  module: TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 forms:
   subject: 'the reverse-natural extension of $\omega_1$'
 ---

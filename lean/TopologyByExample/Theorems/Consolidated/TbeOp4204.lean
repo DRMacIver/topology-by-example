@@ -6,7 +6,6 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!

@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HewittStarDoubledCircle
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle08
+  module: TopologyByExample.Spaces.HewittStarDoubledCircle
 forms:
   subject: the Hewitt star condensation over the doubled-sequence circle
 ---

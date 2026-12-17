@@ -5,17 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Basic.Denumerable
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Logic.Equiv.Fin.Basic
-public import Mathlib.Order.Interval.Finset.Basic
-public import Mathlib.SetTheory.Cardinal.Finite
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Separation.Connected
-public import TopologyByExample.Spaces.Polish.Bundle07
+public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.RigidPseudoArcTree`

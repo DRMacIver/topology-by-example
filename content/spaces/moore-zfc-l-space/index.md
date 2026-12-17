@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.OpenProblemFrontierSpaces.mooreZfcLSpace_nonempty}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace
-  module: TopologyByExample.Spaces.General.Bundle26
+  module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
 forms:
   subject: Moore's ZFC L-space
 ---

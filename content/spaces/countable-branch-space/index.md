@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CountableCoreExample.Point
-  module: TopologyByExample.Spaces.General.Bundle06
+  module: TopologyByExample.Spaces.CountableCoreProfile
 forms:
   subject: the countable branch space
 ---

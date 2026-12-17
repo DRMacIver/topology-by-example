@@ -5,13 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.InductiveDimension.Classes
 import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
-public import Mathlib.Topology.MetricSpace.Pseudo.Pi
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 
 /-!

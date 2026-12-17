@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Questions
-import TopologyByExample.Spaces.SetTheoretic.Bundle05
+import TopologyByExample.Spaces.CHScatteredQuotients
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.Separation
 

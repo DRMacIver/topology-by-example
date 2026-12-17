@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SymmetricFan.Point
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
+  module: TopologyByExample.Spaces.LeafBundle018
 forms:
   subject: the symmetrizable fan with multiple limits
 ---

@@ -6,11 +6,10 @@ Authors: Deklan Webster
 module
 
 import Mathlib.Topology.NatEmbedding
-public import TopologyByExample.Spaces.MooreLSpace.Bundle01
-import TopologyByExample.Spaces.MooreLSpace.Space
+public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
 import TopologyByExample.Theorems.Consolidated.TbeOp0326
-public import TopologyByExample.Theorems.DowkerAlephTwo.Bundle01
-import TopologyByExample.Theorems.Morita.Bundle01
+public import TopologyByExample.Theorems.SparseTwin012
+import TopologyByExample.Theorems.TinyBundle004
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0442`

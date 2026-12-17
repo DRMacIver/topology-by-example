@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → WithTopology Bool ⊤"
-  module: TopologyByExample.Operators.ConsolidatedPart03
+  module: TopologyByExample.Operators.CorePowerTransfers
 forms:
   subject: the countable power of the two-point indiscrete space
 ---

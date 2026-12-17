@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop.nontrivial
 lean:
   type: TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+  module: TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 forms:
   subject: 'the $\omega_1$ tail extension of the indiscrete loop blow-up of the Hewitt star'
 ---

@@ -6,25 +6,26 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Operators.ConsolidatedPart02
-public import TopologyByExample.Spaces.CWComplexes.Bundle02
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
-public import TopologyByExample.Spaces.DomainTheory.Bundle03
-public import TopologyByExample.Spaces.General.Bundle14
-public import TopologyByExample.Spaces.RealAndMetric.Bundle02
-public import TopologyByExample.Spaces.RealAndMetric.Bundle12
-public import TopologyByExample.Spaces.RealAndMetric.Bundle03
-public import TopologyByExample.Spaces.RealAndMetric.Bundle09
-public import TopologyByExample.Spaces.RealAndMetric.Bundle11
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle06
-public import TopologyByExample.Spaces.Polish.Bundle08
-public import TopologyByExample.Spaces.SetTheoretic.Bundle05
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
-public import TopologyByExample.Spaces.Polish.Bundle07
-public import TopologyByExample.Spaces.General.Bundle03
-public import TopologyByExample.Spaces.General.Bundle16
-public import TopologyByExample.Spaces.General.Bundle12
-public import TopologyByExample.Spaces.General.Bundle25
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.RSWPol
+public import TopologyByExample.Spaces.SparseTwin025
+public import TopologyByExample.Spaces.SparseTwin037
+public import TopologyByExample.Spaces.RealDirectSum
+public import TopologyByExample.Spaces.SparseTwin055
+public import TopologyByExample.Spaces.RealsCocountablePoint
+public import TopologyByExample.Spaces.RealsContinuumPower
+public import TopologyByExample.Spaces.RigidCompactCombAttachment
+public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
+public import TopologyByExample.Spaces.RudinPart04
+public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
+public import TopologyByExample.Spaces.ScottArensBernsteinSpace
+public import TopologyByExample.Spaces.SolomonVariant
+public import TopologyByExample.Spaces.StationaryGraphQuotients
+public import TopologyByExample.Spaces.SwingleProfiles
 
 /-!
 # Named spaces with initials RS

@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.TychonoffCubeTwoToC.nontrivial
 lean:
   type: TopologyByExample.TychonoffCubeTwoToC.Space
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle07
+  module: TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 forms:
   subject: the Tychonoff cube of weight $2^{\mathfrak{c}}$
 ---

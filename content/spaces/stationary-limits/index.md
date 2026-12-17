@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.StationaryLimits.Space
-  module: TopologyByExample.Spaces.General.Bundle30
+  module: TopologyByExample.Spaces.LeafBundle012
 forms:
   subject: the space of countable ordinals with stationary second limits
 ---

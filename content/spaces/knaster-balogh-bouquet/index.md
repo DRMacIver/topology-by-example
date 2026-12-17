@@ -10,7 +10,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.Balogh.Bouquet
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
+  module: TopologyByExample.Spaces.BaloghSpaces
 forms:
   subject: the Knaster–Kuratowski bouquet over Balogh’s Dowker space
 ---

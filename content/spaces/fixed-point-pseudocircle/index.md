@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FixedPointPseudocircle.Space
-  module: TopologyByExample.Spaces.General.Bundle32
+  module: TopologyByExample.Spaces.FixedPointPseudocircle
 forms:
   subject: the pseudocircle with isolated points over one vertex
 ---

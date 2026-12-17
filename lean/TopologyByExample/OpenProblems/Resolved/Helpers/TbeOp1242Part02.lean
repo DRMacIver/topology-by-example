@@ -5,6 +5,11 @@ Authors: Lucas Wiman
 -/
 module
 
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Topology.InductiveDimension.Functions
+public import Mathlib.Topology.TietzeExtension
+
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 
 /-!

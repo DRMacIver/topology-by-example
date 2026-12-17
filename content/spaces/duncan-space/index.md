@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DuncanSpace
-  module: TopologyByExample.Spaces.General.Bundle14
+  module: TopologyByExample.Spaces.DuncanSpace
 forms:
   subject: Duncan's space
 references:

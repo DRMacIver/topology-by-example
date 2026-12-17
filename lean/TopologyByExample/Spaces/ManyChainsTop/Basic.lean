@@ -6,6 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.DomainTheoryProperties
+import Mathlib.Tactic.Lemma
 
 /-!
 # A countable well-filtered Scott $T_0$ space that is not core-compact

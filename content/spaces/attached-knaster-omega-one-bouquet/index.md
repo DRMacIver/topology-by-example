@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.AttachedKnasterOmegaOneBouquet.nontrivial
 lean:
   type: TopologyByExample.AttachedKnasterOmegaOneBouquet
-  module: TopologyByExample.Spaces.Polish.Bundle16
+  module: TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 forms:
   subject: 'the Knaster–Kuratowski bouquet over $\omega_1$ with an attached open point'
 ---

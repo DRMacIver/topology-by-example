@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.MooreLSpace.Bundle01
+public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
+public import TopologyByExample.Spaces.MooreLSpace.Oscillation
 public import TopologyByExample.Spaces.MooreLSpace.Space
 
 /-!

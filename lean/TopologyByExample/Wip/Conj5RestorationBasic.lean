@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.Conj5IntersectionDispersion
 public import TopologyByExample.Wip.Conj5CounterexampleObstruction
-public import TopologyByExample.Theorems.Polish.Bundle03
+public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import Mathlib.Order.Filter.Ultrafilter.Basic
 
 /-!

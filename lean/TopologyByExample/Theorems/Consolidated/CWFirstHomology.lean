@@ -5,27 +5,15 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 public import Mathlib.Topology.Algebra.Order.Floor
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Instances.Int
-public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Topology.Order.T5
-public import Mathlib.Topology.PartitionOfUnity
-public import Mathlib.Topology.Subpath
-public import Mathlib.Topology.TietzeExtension
-public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.AlgebraicTopology.Bundle01
-public import TopologyByExample.Theorems.CWComplexes.Bundle01
-import TopologyByExample.Theorems.CWComplexes.Bundle02
-import TopologyByExample.Theorems.Compactness.Bundle06
-public import TopologyByExample.Theorems.Connectedness.Bundle07
-import TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.SparseTwin017
+public import TopologyByExample.Theorems.CWCompactTheorems
+import TopologyByExample.Theorems.CompactParacompactTransfers
+import TopologyByExample.Theorems.PolishSpacesAtlasBase
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.CWFirstHomology`

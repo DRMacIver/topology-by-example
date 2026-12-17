@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Evgenii Pavlov, David R. MacIver, Deklan Webster, Lucas Wiman
 -/
@@ -18,12 +18,12 @@ import Mathlib.Topology.Sets.VietorisTopology
 public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
-public import TopologyByExample.Spaces.General.Bundle06
-public import TopologyByExample.Spaces.General.Bundle24
+public import TopologyByExample.Spaces.ContinuumCube
+public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.Compactness.Bundle02
-public import TopologyByExample.Theorems.Sapirovskii.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
+import TopologyByExample.Theorems.SparseTwin023
+public import TopologyByExample.Theorems.SparseTwin088
+public import TopologyByExample.Theorems.TinyBundle043
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings1`

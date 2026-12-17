@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RP3Stick"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle02
+  module: TopologyByExample.Spaces.CWCompactLandmarks
 forms:
   subject: 'real projective $3$-space with an attached interval'
 ---

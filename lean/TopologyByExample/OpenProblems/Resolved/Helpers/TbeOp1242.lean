@@ -5,7 +5,90 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib
+import Mathlib.Topology.ShrinkingLemma
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Algebra.Order.Floor.Defs
+import Mathlib.Algebra.Order.ZeroLEOne
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Algebra.CharZero.Defs
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Group.DivInvMonoid
+public import Mathlib.Algebra.Group.Even
+public import Mathlib.Algebra.Group.Monoid
+public import Mathlib.Algebra.Group.Nat.Defs
+public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Algebra.Order.Group.Unbundled.Abs
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Normed.Group.Defs
+public import Mathlib.Analysis.Normed.Ring.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Basic.Countable.Defs
+public import Mathlib.Basic.ExistsUnique
+public import Mathlib.Basic.Finite.Defs
+public import Mathlib.Basic.IsEmpty.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.SProd
+public import Mathlib.Basic.SetLike.Basic
+public import Mathlib.Data.Finset.Defs
+public import Mathlib.Data.Int.Cast.Defs
+public import Mathlib.Data.Nat.Basic
+public import Mathlib.Data.Nat.Cast.Defs
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Data.Nat.Init
+public import Mathlib.Data.Set.Basic
+public import Mathlib.Data.Set.BooleanAlgebra
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.Set.CoeSort
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Data.Set.Defs
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Data.Set.Subsingleton
+public import Mathlib.Order.CompleteBooleanAlgebra
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Defs
+public import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
+public import Mathlib.Order.Defs.Lattice
+public import Mathlib.Order.Defs.PartialOrder
+public import Mathlib.Order.Disjoint
+public import Mathlib.Order.Filter.AtTopBot.Defs
+public import Mathlib.Order.Filter.Defs
+public import Mathlib.Order.Heyting.Basic
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Order.Monotone.Defs
+public import Mathlib.Order.Notation
+public import Mathlib.Order.SetNotation
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Defs.Basic
+public import Mathlib.Topology.Defs.Filter
+public import Mathlib.Topology.Defs.Induced
+public import Mathlib.Topology.Homeomorph.Defs
+public import Mathlib.Topology.InductiveDimension.Classes
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.Metrizable.Basic
+public import Mathlib.Topology.Order
+public import Mathlib.Topology.Separation.Basic
+public import Mathlib.Topology.Separation.GDelta
+public import Mathlib.Topology.Separation.Regular
+public import Mathlib.Topology.Separation.SeparatedNhds
+public import Mathlib.Topology.UniformSpace.Defs
+public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCore

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.Spaces.RigidCompactCombAttachment.not_locallyConnectedSpace)"}
 lean:
   type: TopologyByExample.Spaces.RigidCompactCombAttachment.Space
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle06
+  module: TopologyByExample.Spaces.RigidCompactCombAttachment
 forms:
   subject: the rigid compact comb attachment
 ---

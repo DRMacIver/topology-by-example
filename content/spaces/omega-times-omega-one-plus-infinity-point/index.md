@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle13
+  module: TopologyByExample.Spaces.LeafBundle019
 forms:
   subject: the space $\omega \times \omega_1$ with a point at infinity
 ---

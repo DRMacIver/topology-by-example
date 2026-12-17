@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.SorgenfreyLine
 

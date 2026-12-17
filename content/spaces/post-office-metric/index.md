@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.PostOfficeMetric"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle05
+  module: TopologyByExample.Spaces.PostOfficeMetric
 forms:
   subject: the post office metric space
 ---

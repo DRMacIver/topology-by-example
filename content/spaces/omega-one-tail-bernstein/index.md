@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.OmegaOneTailBernstein.nontrivial
 lean:
   type: TopologyByExample.OmegaOneTailBernstein
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+  module: TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 forms:
   subject: 'the $\omega_1$ tail extension of the Bernstein connected set'
 ---

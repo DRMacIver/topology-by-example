@@ -5,14 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.BundlePart04
-public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
-import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
 public import TopologyByExample.Slices.FiniteT0.BundlePart12
-public import TopologyByExample.Slices.FiniteT0.BundlePart05
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.FixedPointModelsPart02`

@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OpenExtension TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop
-  module: TopologyByExample.Spaces.General.Bundle02
+  module: TopologyByExample.Spaces.ManyChainsTop
 forms:
   subject: countably many chains with a common bottom and top
 ---

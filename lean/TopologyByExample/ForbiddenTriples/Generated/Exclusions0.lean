@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.ForbiddenTriples.Generated.Rules
+import Batteries.Linter.Misc
 
 /-!
 # Forbidden triples, part 1

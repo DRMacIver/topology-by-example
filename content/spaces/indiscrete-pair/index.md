@@ -13,7 +13,7 @@ cross_ids:
   pi-base: [S000004]
 construction: base
 lean:
-  module: TopologyByExample.Spaces.General.Bundle05
+  module: TopologyByExample.Spaces.IndiscretePair
 references:
   - {source: steen-seebach-2e, locator: "Example 4", note: "the indiscrete topology on any set with at least two points, a family that includes this space"}
 forms:

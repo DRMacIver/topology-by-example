@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.CountableWedgeRP2.nonempty}
 lean:
   type: TopologyByExample.CountableWedgeRP2
-  module: TopologyByExample.Spaces.CWComplexes.Bundle04
+  module: TopologyByExample.Spaces.LeafBundle001
 forms:
   subject: the countable CW wedge of real projective planes
 ---

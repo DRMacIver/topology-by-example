@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.nontrivial
 lean:
   type: TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.Space required_pos_diamond
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle11
+  module: TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 references:
   - source: handbook-set-theoretic-topology
     locator: Chapter 7 (Roitman) and Chapter 19

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
+public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
 public import TopologyByExample.Wip.GroupTheoryBSAsphericalAffine
 
 /-!

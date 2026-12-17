@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.SignTriples.nontrivial}
 lean:
   type: TopologyByExample.SignTriples.Space
-  module: TopologyByExample.Theorems.AlgebraicTopology.Bundle04
+  module: TopologyByExample.Theorems.FiniteHomotopyExamples
 forms:
   subject: the antipodal quotient of the nonzero sign triples
 ---

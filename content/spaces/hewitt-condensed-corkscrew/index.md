@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HewittCondensedCorkscrew.Space
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle07
+  module: TopologyByExample.Spaces.HewittCondensedCorkscrew
 forms:
   subject: Hewitt's condensed corkscrew
 references:

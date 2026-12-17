@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨⟨⟨0, 0⟩⟩⟩"}
 lean:
   type: TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+  module: TopologyByExample.Spaces.GapGrid
 forms:
   subject: the real layered space with finite deletions
 ---

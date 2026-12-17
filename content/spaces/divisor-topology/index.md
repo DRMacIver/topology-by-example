@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.DivisorTopology"
-  module: TopologyByExample.Spaces.General.Bundle07
+  module: TopologyByExample.Spaces.SparseTwin029
 forms:
   subject: the divisor topology
 ---

@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofiniteRealChain
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+  module: TopologyByExample.Spaces.CofiniteChains
 forms:
   subject: the integer chain of cofinite reals
 ---

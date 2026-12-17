@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh
-  module: TopologyByExample.Spaces.Polish.Bundle15
+  module: TopologyByExample.Spaces.BiconnectedBridgeProfiles
 forms:
   subject: the ultrafilter bridge tree over the deleted Tychonoff corkscrew and Balogh’s space
 ---

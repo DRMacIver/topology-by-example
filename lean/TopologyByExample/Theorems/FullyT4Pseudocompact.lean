@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 import Mathlib.Topology.TietzeExtension
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Pseudocompact spaces with point-star refinements

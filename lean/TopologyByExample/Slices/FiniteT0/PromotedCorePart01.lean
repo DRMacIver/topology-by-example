@@ -5,20 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.ZMod.QuotientGroup
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.FiniteCyclic
-public import Mathlib.Topology.Covering.Quotient
-public import Mathlib.Topology.Inseparable
 public import TopologyByExample.Slices.FiniteT0.BundlePart05
-public import TopologyByExample.Slices.FiniteT0.BundlePart01
-public import TopologyByExample.Slices.FiniteT0.BundlePart03
-public import TopologyByExample.Slices.FiniteT0.BundlePart04
-public import TopologyByExample.Slices.FiniteT0.BundlePart02
-public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Theorems.CWCompact1D
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexes.Bundle02
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.PromotedCorePart01`

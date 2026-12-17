@@ -5,7 +5,7 @@ construction:
   args: [discrete-supercontinuum]
 lean:
   type: TopologyByExample.ClosedExtension TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum
-  module: TopologyByExample.Operators.ConsolidatedPart01
+  module: TopologyByExample.Operators.SparseTwin001
 forms:
   subject: the closed extension of the discrete double power set of the reals
 ---

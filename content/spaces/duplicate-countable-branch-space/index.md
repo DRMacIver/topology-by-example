@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.AlexandroffDuplicate.nontrivial}
 lean:
   type: TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point
-  module: TopologyByExample.Spaces.General.Bundle28
+  module: TopologyByExample.Spaces.DuplicateBranchSpace
 forms:
   subject: the Alexandroff duplicate of the countable branch space
 ---

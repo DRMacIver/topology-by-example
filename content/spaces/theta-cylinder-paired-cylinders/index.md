@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Wild.PTheta
-  module: TopologyByExample.Spaces.CWComplexes.Bundle08
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: the cylinder on the theta graph with paired oscillating cylinders
 ---

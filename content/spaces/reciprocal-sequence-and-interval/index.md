@@ -7,7 +7,7 @@ construction:
   args: [discrete-naturals, unit-interval]
 lean:
   type: ℕ ⊕ unitInterval
-  module: TopologyByExample.Theorems.General.Bundle14
+  module: TopologyByExample.Theorems.ReciprocalSubsets
 references:
   - {source: steen-seebach-2e, locator: 'Example 32, item 1, p. 60'}
 forms:

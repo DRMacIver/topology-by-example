@@ -5,11 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import TopologyByExample.Spaces.CWComplexes.Bundle01
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
-public import TopologyByExample.Theorems.Polish.Bundle15
-public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30Part05`

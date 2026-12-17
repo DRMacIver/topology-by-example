@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.HigherSouslinGCH
-public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
 import TopologyByExample.Forcing.LargeCardinals.Supercompact
+import Mathlib.Tactic.Lemma
 
 /-!
 # Consistency of Bucket D Witnesses with `ZFC + GCH`

@@ -17,9 +17,10 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.FreeBoolean
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3236
 public import TopologyByExample.Theorems.Consolidated.FreeBoolean
 public import TopologyByExample.Theorems.Consolidated.FreeGroups
-public import TopologyByExample.Theorems.Consolidated.GeneralPart04
-public import TopologyByExample.Theorems.Consolidated.GeneralPart08
-public import TopologyByExample.Theorems.Consolidated.GeneralPart11
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer032
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer018
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer022
 public import TopologyByExample.Theorems.Consolidated.TbeOp3236
 
 /-!

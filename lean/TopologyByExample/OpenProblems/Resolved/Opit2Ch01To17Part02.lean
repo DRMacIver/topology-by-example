@@ -8,11 +8,11 @@ module
 import Mathlib.Topology.Instances.CantorSet
 import Mathlib.Topology.Sets.Closeds
 public import TopologyByExample.OpenProblems.Opit2Ch01To17
-import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
+import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer009
 import TopologyByExample.OpenProblems.Resolved.Helpers.JonesTContinuous
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch01To17
-import TopologyByExample.Spaces.General.Bundle08
+import TopologyByExample.Spaces.NonUrysohn
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch01To17Part02`

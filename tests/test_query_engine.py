@@ -614,6 +614,54 @@ def test_real_content_kb_queries() -> None:
     assert engine.run("forall(x, embeds(open, x, two-pole-extension(x)))")["status"] == "yes"
     assert engine.run("forall(x, surjects(open, countable-power(x), x))")["status"] == "yes"
 
+    # Universal spaces: embeddings into Alexandroff/Tychonoff/Hilbert/Cantor cubes and universal surjections
+    r_univ_t0 = engine.run(
+        "exists(x, forall(y, (t0(y) and weight(y) < 2^aleph_0) -> y is a subspace of x))"
+    )
+    assert r_univ_t0["status"] == "yes"
+    assert r_univ_t0["proof"]["witness_assignments"] == [["x", "(sierpinski-space)^c"]]
+
+    r_univ_t0_compact = engine.run(
+        "exists(x, compact(x) & t0(x) & weight(x) <= 2^aleph_0 & forall(y, (t0(y) and weight(y) < 2^aleph_0) -> y is a subspace of x))"
+    )
+    assert r_univ_t0_compact["status"] == "yes"
+
+    r_univ_no_sc = engine.run(
+        "exists(x, second-countable(x) and forall(y, (t0(y) and weight(y) <= 2^aleph_0) -> y is a subspace of x))"
+    )
+    assert r_univ_no_sc["status"] == "no"
+    assert engine.run(
+        "exists(x, weight(x) < c & forall(y, (t0(y) & weight(y) <= c) -> embeds(y, x)))"
+    )["status"] == "no"
+    assert engine.run(
+        "exists(x, weight(x) <= aleph_0 & forall(y, (t0(y) & weight(y) <= aleph_1) -> embeds(y, x)))"
+    )["status"] == "no"
+    assert engine.run(
+        "forall(k : card, ~exists(x, weight(x) < k & forall(y, (t0(y) & weight(y) <= k) -> embeds(y, x))))"
+    )["status"] == "yes"
+
+    r_univ_hilbert = engine.run(
+        "exists(x, compact(x) & metrizable(x) & forall(y, (tychonoff-space(y) & second-countable(y)) -> embeds(y, x)))"
+    )
+    assert r_univ_hilbert["status"] == "yes"
+    assert r_univ_hilbert["proof"]["witness_assignments"] == [["x", "hilbert-cube"]]
+
+    assert engine.run(
+        "forall(k : card, exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) <= k) -> embeds(y, x))))"
+    )["status"] == "yes"
+    assert engine.run(
+        "exists(x, compact(x) & t2(x) & zero-dimensional(x) & forall(y, (zero-dimensional(y) & t0(y) & weight(y) <= c) -> embeds(y, x)))"
+    )["status"] == "yes"
+    assert engine.run(
+        "exists(x, compact(x) & t2(x) & forall(y, (compact(y) & t2(y) & separable(y) & ~empty-space-property(y)) -> surjects(x, y)))"
+    )["status"] == "yes"
+    assert engine.run(
+        "exists(x, polish(x) & forall(y, (polish(y) & ~empty-space-property(y)) -> surjects(x, y)))"
+    )["status"] == "yes"
+    assert engine.run(
+        "forall(k : card, exists(x, forall(y, (|y| <= k & ~empty-space-property(y)) -> surjects(x, y))))"
+    )["status"] == "yes"
+
     # Performance regressions: heavy multi-space relational, family-product, and hyperspace queries under 1s
     assert engine.run(
         "forall(x, forall(y, compact(x) & metrizable(x) & compact(y) & metrizable(y) & finite-dimensional(x) & surjects(cell-like, x, y) -> finite-dimensional(y)))",

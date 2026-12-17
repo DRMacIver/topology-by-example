@@ -5,11 +5,11 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Axioms.ConsolidatedPart03
+public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GammaSets
 public import TopologyByExample.OpenProblems.SelectionAndReals
-import TopologyByExample.Theorems.Consolidated.GeneralPart04
+import TopologyByExample.Theorems.Consolidated.GeneralLayer029
 public import TopologyByExample.Theorems.Consolidated.TbeOp1003
 
 /-!

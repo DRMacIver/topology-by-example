@@ -5,35 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Algebra.Field.ZMod
-public import Mathlib.Algebra.Module.ZMod
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-public import Mathlib.Basic.Finite.Prod
-public import Mathlib.Basic.Finite.Sigma
-public import Mathlib.Data.Fin.Tuple.Basic
-public import Mathlib.Data.Fin.VecNotation
-public import Mathlib.Data.Finset.Image
-public import Mathlib.Data.Finset.Max
-public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Rat.Denumerable
-public import Mathlib.Data.Set.Finite.Lattice
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import Mathlib.LinearAlgebra.LinearIndependent.Defs
-public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-public import Mathlib.LinearAlgebra.Quotient.Basic
-public import Mathlib.LinearAlgebra.Span.Defs
-public import Mathlib.Order.Filter.Cofinite
-public import Mathlib.Order.Filter.Germ.Basic
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Order.Filter.Ultrafilter.Defs
-public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Instances.ZMod
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp3311`

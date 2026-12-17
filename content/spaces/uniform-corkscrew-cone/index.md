@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.UniformConeCorkscrew.Space
-  module: TopologyByExample.Spaces.General.Bundle23
+  module: TopologyByExample.Spaces.UniformCorkscrewCone
 forms:
   subject: the uniform cone over the Tychonoff corkscrew
 ---

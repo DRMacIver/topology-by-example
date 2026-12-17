@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.KhalimskyLine"
-  module: TopologyByExample.Spaces.DomainTheory.Bundle02
+  module: TopologyByExample.Spaces.KhalimskyLine
 forms:
   subject: the Khalimsky line
 ---

@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.StoneCechOmegaOne.nontrivial
 lean:
   type: TopologyByExample.StoneCechOmegaOne.Space
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle04
+  module: TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 forms:
   subject: the Stone–Čech compactification of discrete $\omega_1$
 ---

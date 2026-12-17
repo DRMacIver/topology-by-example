@@ -5,7 +5,7 @@ construction:
   args: [circle, tailed-figure-eight]
 lean:
   type: Circle × TopologyByExample.TailedFigureEight
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.CWThetaProductsCircle
 forms:
   subject: the product of the circle and the figure-eight with a tail
 ---

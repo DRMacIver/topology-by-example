@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Data.Rat.Encodable
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Slices.Horn
-public import TopologyByExample.Spaces.Rationals
-public import TopologyByExample.Spaces.DomainTheory.Bundle01
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.Compactness
 

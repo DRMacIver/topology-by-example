@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.ClosedInfiniteBroom"
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+  module: TopologyByExample.Spaces.SparseTwin018
 forms:
   subject: the closed infinite broom
 ---

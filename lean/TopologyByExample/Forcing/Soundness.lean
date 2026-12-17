@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ConsolidatedPart06
+public import TopologyByExample.Forcing.Layer017
 
 /-!
 # First-Order Soundness and Syntactic Independence of `CH` from `ZFC`

@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Evgenii Pavlov, David R. MacIver, Lucas Wiman, Deklan Webster
 -/
@@ -14,11 +14,12 @@ import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Topology.ContinuousMap.Compact
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.Theorems.Consolidated.GeneralPart04
-public import TopologyByExample.Theorems.Consolidated.GeneralPart05
-public import TopologyByExample.Theorems.Consolidated.GeneralPart06
-import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
+import TopologyByExample.Theorems.SparseTwin007
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.RecentProgress3Part2`

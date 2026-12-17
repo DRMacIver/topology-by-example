@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Gustin
-  module: TopologyByExample.Spaces.General.Bundle05
+  module: TopologyByExample.Spaces.Gustin
 forms:
   subject: Gustin's sequence space
 references:

@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.Butterfly"
-  module: TopologyByExample.Spaces.General.Bundle01
+  module: TopologyByExample.Spaces.ButterflySpace
 references:
   - {source: engelking, locator: "Exercise 3.1.I, p. 136", note: "a variant, with the bow-ties bounded by circles tangent to the axis; perfectly normal, with a countable network"}
 forms:

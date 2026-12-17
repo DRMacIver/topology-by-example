@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.StoneCechUncountable.nontrivial
 lean:
   type: TopologyByExample.StoneCechUncountable.Space
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle06
+  module: TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 forms:
   subject: the Stone–Čech compactification of discrete $\mathfrak{c}$
 ---

@@ -12,7 +12,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle07
+  module: TopologyByExample.Spaces.CompactHausdorffOstaszewski
 references:
   - source: encyclopedia-general-topology
     locator: "pp. 166, 175"

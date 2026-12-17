@@ -13,7 +13,7 @@ conditions:
     lean_proof: TopologyByExample.OmegaOnePointMillerSet.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.OmegaOnePointMillerSet
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle08
+  module: TopologyByExample.Spaces.LeafBundle006
 forms:
   subject: the $\omega_1$-multiplied-point Baire Miller biconnected set
 ---

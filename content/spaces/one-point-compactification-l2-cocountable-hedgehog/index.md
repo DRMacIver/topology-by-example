@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SatW2CocountableHedgehog.Space
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle13
+  module: TopologyByExample.Spaces.LeafBundle005
 forms:
   subject: 'the one-point compactification of $\mathbb{R}^{\mathbb{N}}$ times the cocountable hedgehog of $\omega_1$ spines'
 ---

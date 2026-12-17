@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.GridProperties
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Disjoint connected sets in a biconnected space

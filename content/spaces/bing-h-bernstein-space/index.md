@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.BingHBernsteinSpace
-  module: TopologyByExample.Spaces.General.Bundle22
+  module: TopologyByExample.Spaces.BingPart02
 forms:
   subject: the complete Bernstein space over Bing’s Example H
 references:

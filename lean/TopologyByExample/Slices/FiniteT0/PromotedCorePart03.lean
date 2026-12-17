@@ -5,23 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Fintype.Sum
-public import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
-public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.LinearAlgebra.Matrix.Notation
-public import Mathlib.Order.Cover
-public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Topology.Separation.Hausdorff
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.BundlePart05
-public import TopologyByExample.Slices.FiniteT0.BundlePart03
-public import TopologyByExample.Slices.FiniteT0.BundlePart04
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
-public import TopologyByExample.Theorems.CWCompact1D
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.General.Bundle13
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.PromotedCorePart03`

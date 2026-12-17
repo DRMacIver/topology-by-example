@@ -425,6 +425,43 @@ pub struct OperatorRelationDef {
     pub desc: String,
 }
 
+/// Pattern describing the universal space in a `UniversalRelationLaw`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum UniversalSpacePattern {
+    Named { id: String },
+    Power { base: String },
+    CountablePower { base: String },
+    DiscreteParam,
+}
+
+/// Declarative universality theorem (`embeds(Y, U)` or `surjects(U, Y)`).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UniversalRelationLaw {
+    pub id: String,
+    /// `"embeds"` (`Y ↪ U`) or `"surjects"` (`U ↠ Y`)
+    pub relation: String,
+    #[serde(default)]
+    pub embed_quals: EmbedQuals,
+    #[serde(default)]
+    pub map_quals: MapQuals,
+    pub universal_space: UniversalSpacePattern,
+    #[serde(default)]
+    pub required_props: Vec<String>,
+    #[serde(default)]
+    pub required_conds: Vec<String>,
+    #[serde(default)]
+    pub card_func: Option<String>,
+    #[serde(default)]
+    pub card_bound: Option<String>,
+    pub lean_term: String,
+    #[serde(default)]
+    pub lean_module: String,
+    #[serde(default)]
+    pub theorem_id: Option<String>,
+    pub desc: String,
+}
+
 /// Relational property transfer rule (hereditary, closed-hereditary, continuous-image, etc.).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RelationalPropTransfer {
@@ -517,6 +554,8 @@ pub struct KnowledgeBase {
     pub relational_cardinal_laws: Vec<RelationalCardinalLaw>,
     #[serde(default)]
     pub operator_relations: Vec<OperatorRelationDef>,
+    #[serde(default)]
+    pub universal_relations: Vec<UniversalRelationLaw>,
     pub relational_transfers: Vec<RelationalPropTransfer>,
     pub concrete_relations: Vec<ConcreteRelation>,
     #[serde(default)]
@@ -890,7 +929,11 @@ impl KbIndex {
         let mut compiled_cond_implied_by = Vec::new();
         let mut cond_by_lit = vec![Vec::new(); num_props * 2];
         for (ci, cond) in kb.conditions.iter().enumerate() {
-            for (p, pos) in &cond.implied_by {
+            // Put `empty-space-property` first so `~empty-space-property -> nonempty` is always preferred
+            // over longer property-implication detours during SAT unit propagation.
+            let mut entries: Vec<&(String, bool)> = cond.implied_by.iter().collect();
+            entries.sort_by_key(|(p, _)| if p == "empty-space-property" { 0u8 } else { 1u8 });
+            for (p, pos) in entries {
                 if let Some(&pi) = prop_idx.get(p) {
                     compiled_cond_implied_by.push((ci, pi, *pos));
                     cond_by_lit[pi * 2 + usize::from(*pos)].push(ci);

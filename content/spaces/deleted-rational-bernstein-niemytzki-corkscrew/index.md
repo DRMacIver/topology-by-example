@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_not_completelyRegular)"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew
-  module: TopologyByExample.Spaces.General.Bundle26
+  module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
 forms:
   subject: the deleted rational Bernstein–Niemytzki corkscrew
 ---

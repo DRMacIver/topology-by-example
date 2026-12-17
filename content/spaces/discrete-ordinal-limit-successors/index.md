@@ -17,7 +17,7 @@ cross_ids:
   - 44
 construction: base
 lean:
-  module: TopologyByExample.Spaces.General.Bundle06
+  module: TopologyByExample.Spaces.DiscreteSourceCardinalities
 forms:
   subject: the successors of countable limit ordinals
 references:

@@ -4,7 +4,7 @@ aliases: []
 construction: base
 lean:
   type: TopologyByExample.WedgeTwoIcosahedral.Space
-  module: TopologyByExample.Spaces.CWComplexes.Bundle06
+  module: TopologyByExample.Spaces.LeafBundle001
 forms:
   subject: the wedge of two acyclic binary icosahedral 2-complexes
 ---

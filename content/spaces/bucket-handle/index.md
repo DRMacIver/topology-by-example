@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.BucketHandle.Space
-  module: TopologyByExample.Spaces.General.Bundle17
+  module: TopologyByExample.Spaces.IndecomposableExamples
 references:
 - source: nadler-continuum-theory
   locator: 2.9, p. 22

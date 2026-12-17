@@ -4,7 +4,7 @@ construction: base
 requires: [diamond]
 lean:
   type: TopologyByExample.SmallFedorchuk.Space required_pos_diamond
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle13
+  module: TopologyByExample.Spaces.SmallFedorchuk
 forms:
   subject: 'the small Fedorchuk subspace'
 ---

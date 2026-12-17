@@ -8,7 +8,7 @@ conditions:
     lean_proof: "⟨TopologyByExample.DiscreteErdosStar.tip (Set ℝ)⟩"
 lean:
   type: TopologyByExample.PowerSetErdosStar
-  module: TopologyByExample.Spaces.Polish.Bundle16
+  module: TopologyByExample.Spaces.DiscreteErdosStars
 forms:
   subject: the Erdős star over the discrete power set of the reals
 ---

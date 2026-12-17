@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ColumnLimitGrid
-  module: TopologyByExample.Spaces.General.Bundle06
+  module: TopologyByExample.Spaces.ColumnLimitProfile
 forms:
   subject: the column-limit grid
 ---

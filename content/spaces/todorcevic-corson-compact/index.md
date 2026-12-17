@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.TodorcevicCorsonCompact.nontrivial
 lean:
   type: TopologyByExample.TodorcevicCorsonCompact.Space
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle06
+  module: TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
 forms:
   subject: Todorčević's Corson non-Eberlein compactum
 ---

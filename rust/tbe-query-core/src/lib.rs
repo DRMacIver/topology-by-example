@@ -821,6 +821,7 @@ mod tests {
                     desc: "clopen summand embedding (right)".to_string(),
                 },
             ],
+            universal_relations: vec![],
             relational_transfers: vec![
                 RelationalPropTransfer {
                     id: "hereditary-metrizable".to_string(),

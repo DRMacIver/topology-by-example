@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Polish.Bundle01
-public import TopologyByExample.Theorems.Polish.Bundle03
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import Mathlib.Topology.DiscreteSubset
 
 /-!

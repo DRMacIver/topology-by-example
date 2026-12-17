@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Wip.FiniteT0FullHigmanAsphericalBlockData
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
-public import TopologyByExample.Theorems.AlgebraicTopology.Hurewicz
+public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
 
 /-!
 # A Baumslag–Solitar block of the Higman model is aspherical

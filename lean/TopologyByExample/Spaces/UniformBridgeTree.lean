@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Polish.Bundle07
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.BiconnectedBridge
+public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 
 /-!
 # A biconnected tree without a countable dispersion set

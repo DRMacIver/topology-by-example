@@ -18,13 +18,13 @@ public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.Resolved.CpTheoryAndFunctionSpaces
 public import TopologyByExample.OpenProblems.Resolved.Helpers.CpPointwiseDimension
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer008
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
-import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Theorems.Consolidated.CpPointwiseDimension
 public import TopologyByExample.Theorems.Consolidated.Dimension
-public import TopologyByExample.Theorems.Consolidated.General
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CpTheoryAndFunctionSpacesPart02`

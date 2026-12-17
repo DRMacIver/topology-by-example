@@ -17,7 +17,7 @@ cross_ids:
   pi-base: S000020
 construction: base
 lean:
-  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+  module: TopologyByExample.Theorems.SparseTwin015
 forms:
   subject: 'the ordinal space of a countable successor ordinal above $\omega$'
 ---
