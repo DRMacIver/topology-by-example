@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,921 |
+| Unconditional witness | 6,936 |
 | Excluded in ZFC | 1,117 |
 | Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,112 |
-| Unresolved | 381 |
+| Unresolved | 366 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 381
+## Progress from 784 to 366
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -293,6 +293,27 @@ the PFA cases retain the stronger consistency assumption described in the README
       3152`). Full ledger replay passes:
       `6921 witnessed, 1529 excluded, 1112 open, 381 remaining`
       (`249 direct, 132 conditional, 0 cyclic`).
+17. **Zero-dimensional Peng–Wu product and uniform tube dispersion (`PengWuZeroDim`, `UniformDispersion`).**
+    - Formalised [PengWuZeroDim](../../../../lean/TopologyByExample/Spaces/PengWuZeroDim.lean):
+      proved that every coordinate image of the Peng–Wu group omits $1$ (hence omits $1/(n+1)$ for
+      all $n \in \mathbb{N}$), establishing that `PengWu.Space` is zero-dimensional and
+      Fréchet–Urysohn, and formed `PengWuZeroDim.Space := PengWu.Space × (ℕ → ℚ)`, registered as
+      [peng-wu-zero-dim-product](../../../../content/spaces/peng-wu-zero-dim-product/index.md)
+      (12 claims verified) alongside `zero-dimensional` and `frechet-urysohn` on
+      [peng-wu-group](../../../../content/spaces/peng-wu-group/index.md) (10 claims verified).
+    - Formalised [UniformDispersion](../../../../lean/TopologyByExample/Spaces/UniformDispersion.lean):
+      uniform tube dispersion extension `Option (X × SheetQuotient.P)` staying first-countable at
+      the dispersion point even for non-compact $\sigma$-compact bases $X$, instantiated on
+      `MarkedBranches.Binary × (DoubleArrow × DoubleArrow)` as
+      [uniform-dispersion-marked-double-arrow-sq](../../../../content/spaces/uniform-dispersion-marked-double-arrow-sq/index.md)
+      (14 claims verified).
+    - Both modules pass `lake build --wfail TopologyByExample`, `runLinter`, `content check`, and
+      `tools/check_no_wip_imports.py`.
+    - Harvesting witnessed **15** rows (`381 → 366`): Rows `6594–6599, 6749–6751` from
+      `peng-wu-zero-dim-product` and Rows `5890–5891, 5898–5899, 8278, 8280` from
+      `uniform-dispersion-marked-double-arrow-sq`. Full ledger replay passes:
+      `6936 witnessed, 1529 excluded, 1112 open, 366 remaining`
+      (`247 direct, 119 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 

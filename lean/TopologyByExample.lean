@@ -354,6 +354,7 @@ public import TopologyByExample.Spaces.PathlessSplit
 public import TopologyByExample.Spaces.PathlessStage
 public import TopologyByExample.Spaces.PengWuBernstein
 public import TopologyByExample.Spaces.PengWuVec
+public import TopologyByExample.Spaces.PengWuZeroDim
 public import TopologyByExample.Spaces.PointAttachment
 public import TopologyByExample.Spaces.Polish.Bundle01
 public import TopologyByExample.Spaces.Polish.Bundle02
@@ -442,6 +443,7 @@ public import TopologyByExample.Spaces.UniformAttachmentFans
 public import TopologyByExample.Spaces.UniformBridgeTree
 public import TopologyByExample.Spaces.UniformBridgeTreeCover
 public import TopologyByExample.Spaces.UniformBridgeTreeSeparation
+public import TopologyByExample.Spaces.UniformDispersion
 public import TopologyByExample.Spaces.UniformUltrafilterSequences
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.UpperTopologyLexDirectSum
