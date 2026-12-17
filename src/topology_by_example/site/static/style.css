@@ -1139,3 +1139,8 @@ table.op-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule
 .bounty-group-details { margin: 0.45rem 0; border: 1px solid var(--rule); border-radius: 6px; padding: 0.45rem 0.75rem; background: var(--surface); }
 .bounty-group-details summary { cursor: pointer; font-family: var(--sans); font-weight: 600; font-size: 0.9rem; }
 .op-pill-bounty { border-color: #0f766e; color: #0f766e; font-weight: 600; }
+.op-bounty-tag { display: inline-block; margin-left: 0.25rem; padding: 0.02rem 0.32rem;
+  border-radius: 999px; font-family: var(--sans); font-size: 0.68rem; font-weight: 600;
+  color: #0f766e; border: 1px solid #0f766e; vertical-align: middle; white-space: nowrap; }
+.bounds-kpi .kpi-sub a { color: inherit; text-decoration: underline; text-decoration-style: dotted; }
+.bounds-kpi .kpi-sub a:hover { color: var(--fg); }

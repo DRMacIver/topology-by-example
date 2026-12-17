@@ -1657,8 +1657,16 @@
     var ty = opts.type || "";
     var prov = opts.prov || "";
     var st = opts.status || "open";
+    var bounty = opts.bounty || "";
     var rows = list.filter(function (x) {
-      if (st !== "all" && x.st !== st) return false;
+      if (st === "half") {
+        if (x.state !== "half") return false;
+      } else if (st === "unsolved") {
+        if ((x.state || x.st) !== "open") return false;
+      } else if (st !== "all" && x.st !== st) {
+        return false;
+      }
+      if (bounty === "1" && !(x.b > 0)) return false;
       if (tier && x.g !== tier) return false;
       if (opts.difficulty && x.difficulty !== opts.difficulty) return false;
       if (domain && x.d !== domain) return false;
@@ -1667,7 +1675,7 @@
       if (q && !matches(x.i + " | " + x.t + " | " + x.au + " | " + x.dl + " | " + x.src + " | " + x.ln, q)) return false;
       return true;
     });
-    if (opts.order === "points") rows.sort(function (a, b) { return b.points - a.points; });
+    if (opts.order === "points") rows.sort(function (a, b) { return (b.b || b.points) - (a.b || a.points); });
     if (opts.order === "importance") rows.sort(function (a, b) { return b.flagship - a.flagship; });
     if (opts.order === "easy" || opts.order === "hard") {
       rows.sort(function (a, b) {
@@ -1787,6 +1795,7 @@
     var typeEl = document.getElementById("op-type");
     var provEl = document.getElementById("op-prov");
     var statusEl = document.getElementById("op-status");
+    var bountyEl = document.getElementById("op-bounty");
     var topToolbar = document.getElementById("op-toolbar-top");
     var bottomToolbar = document.getElementById("op-toolbar-bottom");
     var countEl = document.getElementById("op-count");
@@ -1828,11 +1837,17 @@
           var domHref = esc(root + "problems/domain/" + x.d + ".html");
           var au = x.au ? '<span class="op-authors"> — ' + esc(x.au) + "</span>" : "";
           var stLabel = x.stl || (x.st === "solved" ? "Solved" : "Open");
+          var ptsCell = (x.points != null ? Number(x.points).toLocaleString() : "");
+          if (x.b > 0 && x.bm > 1) {
+            ptsCell += ' <span class="op-bounty-tag" title="Obstruction bounty: ' + esc(Number(x.b).toLocaleString()) + ' pts (' + esc(x.bm) + '×)">' + esc(x.bm) + "×</span>";
+          } else if (x.b > 0) {
+            ptsCell += ' <span class="op-bounty-tag" title="Obstruction bounty: ' + esc(Number(x.b).toLocaleString()) + ' pts">bounty</span>';
+          }
           return (
             "<tr>" +
             '<td class="op-cell-id"><a href="' + href + '"><code>' + esc(x.i) + "</code></a></td>" +
             '<td><span class="op-pill op-pill-tier op-tier-' + esc(x.g.toLowerCase()) + '">' + esc(x.g) + "</span></td>" +
-            "<td>" + esc(x.difficulty === "unknown" ? "Unrated" : x.difficulty) + "</td><td>" + esc(x.points) + "</td>" +
+            "<td>" + esc(x.difficulty === "unknown" ? "Unrated" : x.difficulty) + "</td><td>" + ptsCell + "</td>" +
             '<td><a href="' + href + '">' + (x.th || esc(x.t)) + "</a>" + au + "</td>" +
             '<td><a href="' + domHref + '">' + (x.dlh || esc(x.dl)) + "</a></td>" +
             '<td><span class="op-pill op-pill-type">' + esc(x.tyl) + "</span></td>" +
@@ -1860,7 +1875,8 @@
         domain: domEl ? domEl.value : "",
         type: typeEl ? typeEl.value : "",
         prov: provEl ? provEl.value : "",
-        status: statusEl ? statusEl.value : "open"
+        status: statusEl ? statusEl.value : "open",
+        bounty: bountyEl ? bountyEl.value : ""
       });
       if (randBtn) randBtn.disabled = !filtered.length;
       page = 0;
@@ -1868,10 +1884,32 @@
     }
 
     if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
-    [qEl, orderEl, difficultyEl, tierEl, domEl, typeEl, provEl, statusEl].forEach(function (el) {
+    [qEl, orderEl, difficultyEl, tierEl, domEl, typeEl, provEl, statusEl, bountyEl].forEach(function (el) {
       if (!el) return;
       el.addEventListener(el.tagName === "INPUT" ? "input" : "change", apply);
     });
+    if (typeof URLSearchParams === "function" && window.location && window.location.search) {
+      var params = new URLSearchParams(window.location.search);
+      var setIfValid = function (el, val) {
+        if (!el || val == null || val === "") return;
+        if (el.tagName === "SELECT") {
+          for (var i = 0; i < el.options.length; i++) {
+            if (el.options[i].value === val) { el.value = val; return; }
+          }
+        } else {
+          el.value = val;
+        }
+      };
+      setIfValid(qEl, params.get("q"));
+      setIfValid(tierEl, params.get("tier"));
+      setIfValid(difficultyEl, params.get("difficulty"));
+      setIfValid(domEl, params.get("domain"));
+      setIfValid(typeEl, params.get("type"));
+      setIfValid(provEl, params.get("prov"));
+      setIfValid(statusEl, params.get("status"));
+      setIfValid(bountyEl, params.get("bounty"));
+      setIfValid(orderEl, params.get("order"));
+    }
     if (randBtn) {
       randBtn.addEventListener("click", function () {
         var pool = filtered;

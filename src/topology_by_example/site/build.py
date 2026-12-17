@@ -4477,8 +4477,12 @@ class Site:
         biased random problem selection (works offline and from ``file://``)."""
         if self.catalogue is None:
             return []
-        return [
-            {
+        bounty_map = self.bounty_by_id
+        out: list[dict[str, Any]] = []
+        for p in self.catalogue.problems:
+            b = bounty_map.get(p.id)
+            active_b = b if (b is not None and b.status in ("open", "half_claimed")) else None
+            out.append({
                 "i": p.id,
                 "r": p.rank,
                 "s": p.slug,
@@ -4491,6 +4495,8 @@ class Site:
                 "g": p.tier,
                 "difficulty": p.difficulty,
                 "points": p.points,
+                "b": active_b.remaining_points if active_b is not None else 0,
+                "bm": active_b.multiplier if active_b is not None else 0,
                 "accessible": ACCESSIBLE_WEIGHTS[p.difficulty],
                 "flagship": TIER_POINTS[p.tier],
                 "ty": p.type_slug,
@@ -4504,9 +4510,8 @@ class Site:
                 "au": ", ".join(p.origin_authors),
                 "src": p.source_id,
                 "ln": p.short_lean_name,
-            }
-            for p in self.catalogue.problems
-        ]
+            })
+        return out
 
     @staticmethod
     def resolved_log_page_path(page: int) -> str:

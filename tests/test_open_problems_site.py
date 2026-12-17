@@ -750,13 +750,19 @@ def test_site_js_open_problems_helpers():
     script = f"""
     const s = require({json.dumps(str(js_path))});
     const list = [
-      {{i:"TBE-OP-0001", t:"Efimov", d:"set-theoretic-topology", dl:"Set", g:"S", difficulty:"D5", accessible:0.1, flagship:540, ty:"consistency", p:"literature", st:"open", au:"Efimov", src:"s", ln:"Efimov"}},
-      {{i:"TBE-OP-0002", t:"Boundary", d:"compacta-homogeneity", dl:"Comp", g:"B", difficulty:"D2", accessible:100, flagship:60, ty:"zfc", p:"frontier-mined", st:"open", au:"", src:"s", ln:"Bnd"}},
-      {{i:"TBE-OP-0003", t:"Solved one", d:"frontier-mined", dl:"Front", g:"C", difficulty:"unknown", ty:"zfc", p:"frontier-mined", st:"solved", au:"", src:"s", ln:"Slv"}}
+      {{i:"TBE-OP-0001", t:"Efimov", d:"set-theoretic-topology", dl:"Set", g:"S", difficulty:"D5", points:2160, b:10800, bm:5, accessible:0.1, flagship:540, ty:"consistency", p:"literature", st:"open", state:"half", au:"Efimov", src:"s", ln:"Efimov"}},
+      {{i:"TBE-OP-0002", t:"Boundary", d:"compacta-homogeneity", dl:"Comp", g:"B", difficulty:"D2", points:60, b:0, bm:0, accessible:100, flagship:60, ty:"zfc", p:"frontier-mined", st:"open", state:"open", au:"", src:"s", ln:"Bnd"}},
+      {{i:"TBE-OP-0003", t:"Solved one", d:"frontier-mined", dl:"Front", g:"C", difficulty:"unknown", points:10, b:0, bm:0, ty:"zfc", p:"frontier-mined", st:"solved", state:"solved", au:"", src:"s", ln:"Slv"}}
     ];
     const easy = s.filterOpenProblems(list, {{status:"all", order:"easy"}});
     const hard = s.filterOpenProblems(list, {{status:"all", order:"hard"}});
     if (easy[0] !== list[1] || hard[0] !== list[0] || hard[2] !== list[2]) throw new Error("difficulty order");
+    const halfOnly = s.filterOpenProblems(list, {{status:"half"}});
+    if (halfOnly.length !== 1 || halfOnly[0].i !== "TBE-OP-0001") throw new Error("half filter failed");
+    const unsolvedOnly = s.filterOpenProblems(list, {{status:"unsolved"}});
+    if (unsolvedOnly.length !== 1 || unsolvedOnly[0].i !== "TBE-OP-0002") throw new Error("unsolved filter failed");
+    const bountyOnly = s.filterOpenProblems(list, {{status:"open", bounty:"1"}});
+    if (bountyOnly.length !== 1 || bountyOnly[0].i !== "TBE-OP-0001") throw new Error("bounty filter failed");
     const rated = s.filterOpenProblems(list, {{difficulty:"D5"}});
     if (rated.length !== 1 || rated[0] !== list[0]) throw new Error("difficulty filter failed");
     if (s.pickWeightedProblem(list.slice(0, 2), "accessible", () => 0.01) !== list[1]) throw new Error("bias");

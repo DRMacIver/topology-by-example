@@ -4,13 +4,15 @@
 {% if site.catalogue is not none %}
 {% set cat = site.catalogue %}
 {% set tc = cat.tier_counts(only_open=true) %}
+{% set half_count = cat.half_solved_entries()|length %}
 <section class="op-hero" aria-labelledby="op-desk-h">
   <h1 id="op-desk-h">Open problems &amp; frontier conjectures</h1>
-  <p>{{ "{:,}".format(cat.open_count) }} formalised entries remain open, combining open problems from the topology literature with classification-frontier conjectures generated from this project’s property tables (use the <em>Origin</em> filter below to separate them). Standalone, human-readable proofs of flagship resolutions are published in the {% if site.journal_papers %}<a href="{{ root }}journal/index.html">Journal</a>{% else %}Journal{% endif %}; use <a href="{{ root }}find.html">Find &amp; query</a> to explore what is possible and surface new questions.</p>
+  <p>{{ "{:,}".format(cat.open_count) }} formalised entries remain open (including {{ "{:,}".format(half_count) }} half solved), combining open problems from the topology literature with classification-frontier conjectures generated from this project’s property tables (use the <em>Origin</em> filter below to separate them). Standalone, human-readable proofs of flagship resolutions are published in the {% if site.journal_papers %}<a href="{{ root }}journal/index.html">Journal</a>{% else %}Journal{% endif %}; use <a href="{{ root }}find.html">Find &amp; query</a> to explore what is possible and surface new questions.</p>
   <div class="op-actions">
-    <a class="op-btn op-btn-primary" href="{{ root }}problems/faq.html">Agent FAQ</a>
+    <a class="op-btn op-btn-primary" href="{{ root }}problems/bounds.html">Bounds &amp; bounties</a>
     <a class="op-btn" href="{{ root }}problems/leaderboard.html">Leaderboard</a>
     <a class="op-btn" href="{{ root }}problems/resolved/index.html">Resolved log ({{ "{:,}".format(cat.solved_count) }})</a>
+    <a class="op-btn" href="{{ root }}problems/faq.html">Agent FAQ</a>
     <span class="op-random-group js-only">
       <label class="sr-only" for="op-random-bias">Random selection bias</label>
       <select id="op-random-bias" aria-label="Random selection bias">
@@ -84,10 +86,21 @@
       <span>Status</span>
       <select id="op-status">
         <option value="open" selected>Open</option>
-        <option value="all">All</option>
+        <option value="half">Half solved ({{ "{:,}".format(half_count) }})</option>
+        <option value="unsolved">Open (no half award)</option>
         <option value="solved">Solved</option>
+        <option value="all">All</option>
       </select>
     </label>
+    {% if site.open_bounties %}
+    <label>
+      <span>Bounty</span>
+      <select id="op-bounty">
+        <option value="">All</option>
+        <option value="1">Has bounty ({{ "{:,}".format(site.open_bounties|length) }})</option>
+      </select>
+    </label>
+    {% endif %}
     <label>
       <span>Order by</span>
       <select id="op-order">
