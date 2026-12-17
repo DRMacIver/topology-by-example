@@ -449,7 +449,28 @@ def test_real_content_kb_queries() -> None:
     assert stats["implications"] > 1000
 
     assert engine.run("exists(x, connected(x) & compact(x))")["status"] == "yes"
-    assert engine.run("forall(x, compact(x) & t2(x) -> normal(x))")["status"] == "yes"
+    r_univ = engine.run("forall(x, compact(x) & t2(x) -> normal(x))")
+    assert r_univ["status"] == "yes"
+    assert "arbitrary space" not in (r_univ["proof"]["english"] or "")
+
+    # `!` alias for negation (coexisting with `!=`) and built-in shorthand/Unicode space aliases
+    assert engine.parse("exists(x, !compact(x) & |x| != 0)") == "exists(x, ~compact(x) & |x| != 0)"
+    assert engine.parse("assuming !ch : |omega_1| < |I|") == "assuming ~ch: |omega-one| < |unit-interval|"
+    for alias, target in [
+        ("R", "real-line"),
+        ("ℝ", "real-line"),
+        ("I", "unit-interval"),
+        ("Q", "rationals"),
+        ("ℚ", "rationals"),
+        ("N", "discrete-naturals"),
+        ("ℕ", "discrete-naturals"),
+        ("S1", "circle"),
+        ("S2", "sphere"),
+        ("S3", "three-sphere"),
+        ("R2", "plane"),
+        ("RP2", "real-projective-plane"),
+    ]:
+        assert engine.parse(f"compact({alias})") == f"compact({target})"
 
     # Simplicity ordering prefers elementary spaces over exotic constructions.
     r_big = engine.run("exists(x, aleph_1 < |x|)")
@@ -643,6 +664,8 @@ def test_parse_error_diagnostics(synth_engine: QueryEngine) -> None:
     assert "Did you forget a connective" in msg4
 
     # Natural forms that now parse directly
+    assert synth_engine.parse("exists(x, !compact(x) & |x| != 0)") == "exists(x, ~compact(x) & |x| != 0)"
+    assert synth_engine.parse("assuming !ch : |omega_1| < |I|") == "assuming ~ch: |omega-one| < |unit-interval|"
     assert synth_engine.parse("exists(x, y, y is homeomorphic to x)") == "exists(x, y, y ~= x)"
     assert synth_engine.parse("exists(x, y, y is not homeomorphic to x)") == "exists(x, y, ~(y ~= x))"
     assert synth_engine.parse("exists(x, y, y ≃ x)") == "exists(x, y, y ~= x)"

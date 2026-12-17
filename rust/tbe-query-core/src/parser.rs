@@ -282,7 +282,7 @@ enum TokKind {
     Colon,
     Amp,      // & or ∧
     Pipe,     // | or ∨
-    Tilde,    // ~ or ¬
+    Tilde,    // ~, !, or ¬
     Caret,    // ^
     Star,     // * or ×
     Plus,     // + or ⊔
@@ -457,7 +457,7 @@ fn tokenize(input: &str) -> Result<Vec<Token>, ParseError> {
             ':' => Some(TokKind::Colon),
             '&' | '∧' => Some(TokKind::Amp),
             '|' | '∨' => Some(TokKind::Pipe),
-            '~' | '¬' => Some(TokKind::Tilde),
+            '~' | '¬' | '!' => Some(TokKind::Tilde),
             '^' => Some(TokKind::Caret),
             '*' | '×' => Some(TokKind::Star),
             '+' | '⊔' => Some(TokKind::Plus),
@@ -580,7 +580,6 @@ fn tokenize(input: &str) -> Result<Vec<Token>, ParseError> {
         }
 
         let help = match c {
-            '!' => Some("Use `~` or `not` for logical negation (and `!=` for inequality).".to_string()),
             ';' => Some("Separate conjuncts with `&` (`and`), not `;`.".to_string()),
             '.' => Some("Use `:` after colon-style quantifier binders (e.g. `exists x, y: ...`), or parentheses `exists(x, y, ...)`.".to_string()),
             '"' | '\'' => Some("Identifiers and space names do not use quotes (e.g. `real-line`, `compact(x)`).".to_string()),
@@ -757,7 +756,7 @@ impl<'a> Parser<'a> {
             .map(|s| s.id.as_str())
             .chain(self.kb.kb.operators.iter().map(|o| o.id.as_str()))
             .chain(self.kb.kb.families.iter().map(|f| f.id.as_str()))
-            .chain(["R", "Q", "N", "Z", "I", "S1", "omega_1", "beta-nat", "cantor-set"]);
+            .chain(["R", "Q", "N", "I", "S1", "omega_1", "beta-nat", "cantor-set"]);
         suggest_closest(raw, iter, 3)
     }
 

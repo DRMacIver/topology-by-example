@@ -295,7 +295,7 @@
     let t = raw.trim();
     let positive = true;
     while (true) {
-      if (t.startsWith("~") || t.startsWith("¬")) {
+      if (t.startsWith("~") || t.startsWith("¬") || t.startsWith("!")) {
         positive = !positive;
         t = t.slice(1).trim();
       } else if (/^not\b/i.test(t)) {
@@ -1145,6 +1145,7 @@
       const line = lines[i].replace(/^[-•*]\s*/, "").trim();
       if (!line) continue;
       if (/^Take\s+`[^`]+`\s*=/.test(line)) continue;
+      if (/^Let\s+`[^`]+`\s+be an arbitrary\b/i.test(line)) continue;
       if (/^Goal\s+`[^`]+`\s+follows from the theory:?$/.test(line)) continue;
       if (/^By assumption:/i.test(line)) continue;
       if (/^By theorem\s+"/.test(line)) continue;
@@ -1193,7 +1194,11 @@
       body.appendChild(ul);
     }
     const extraNotes = rawLines.filter(function (l) {
-      return !/^Take\s+`[^`]+`\s*=/.test(l) && !/\bsatisfies side condition\b/.test(l);
+      return (
+        !/^Take\s+`[^`]+`\s*=/.test(l) &&
+        !/^Let\s+`[^`]+`\s+be an arbitrary\b/i.test(l) &&
+        !/\bsatisfies side condition\b/.test(l)
+      );
     });
     if (extraNotes.length) {
       body.appendChild(el("p", "q-details-subhead", "Steps:"));
@@ -1285,6 +1290,16 @@
           }
         });
         card.appendChild(ul);
+      } else if (!keyNotes.length) {
+        card.appendChild(
+          el(
+            "p",
+            "q-card-note",
+            opts.isRefutation
+              ? "Contradictory by the axioms and logic of the query."
+              : "Holds directly from the logical structure of the query."
+          )
+        );
       }
 
       const citedSpaces = (proof.cited_spaces || []).filter(function (sid) { return !!meta.spaces[sid]; });
