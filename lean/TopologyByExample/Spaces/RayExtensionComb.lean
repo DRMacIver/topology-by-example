@@ -44,7 +44,7 @@ theorem ultraconnectedSpace : UltraconnectedSpace RayExtensionComb := inferInsta
 /-- `RayExtensionComb` is completely normal. -/
 theorem completelyNormalSpace : CompletelyNormalSpace RayExtensionComb := inferInstance
 
-/-- `RayExtensionComb` is arc connected. -/
+/-- `RayExtensionComb` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace RayExtensionComb := by
   let _ : InjectivelyPathConnectedSpace CombSpace
       := injectivelyPathConnectedSpace_of_t2_pathPreconnected

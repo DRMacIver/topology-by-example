@@ -12,7 +12,7 @@ $y \notin \overline{\{x\}}$.
 
 ## Proof
 
-We use the notation of the proof that [$\mathcal{C}$ is arc connected](../arc-connected.md): the
+We use the notation of the proof that [$\mathcal{C}$ is injectively path connected](../injectively-path-connected.md): the
 smallest open neighbourhoods $N_a$, the sets of factors $P$, $Q$ and $R$, the intervals
 $(r_j, s_j)$ and the numbers $\delta_n = 1/(n + 3)$.
 
@@ -26,7 +26,7 @@ $\prod_X \overline{\{y_X\}}$, so some factor $X^*$ has $x_{X^*} \notin \overline
 that is, $y_{X^*} \notin N_{x_{X^*}}$; likewise some factor $Y^*$ has
 $x_{Y^*} \notin N_{y_{Y^*}}$ (possibly $Y^* = X^*$). Remove $X^*$ and $Y^*$ from $P$, $Q$ and $R$;
 these sets stay infinite. Define $\gamma$ on the factors of $P$, $Q$, $R$ and on the factors outside
-$P \cup Q \cup R \cup \{X^*, Y^*\}$ as in the proof of arc connectedness, and on $X^*$ and $Y^*$ by
+$P \cup Q \cup R \cup \{X^*, Y^*\}$ as in the proof of injective path connectedness, and on $X^*$ and $Y^*$ by
 the constant value $x_X$ on $[0, 1/3]$, a path from $x_X$ to $y_X$ on $[1/3, 2/3]$ and the constant
 value $y_X$ on $[2/3, 1]$. This is a path from $x$ to $y$. The open set
 $A^* = \gamma_{X^*}^{-1}(N_{x_{X^*}})$ contains $[0, 1/3]$ and is contained in $[0, 2/3)$, and the
@@ -50,7 +50,7 @@ particular $\gamma$ is injective: if $\gamma(s) = \gamma(t)$, every set in $\tau
 and $t$ or neither, so $s = t$. An injective continuous map whose preimages of open sets are
 exactly the open sets of its domain is a homeomorphism onto its image. $\blacksquare$
 
-So the injective paths that make $\mathcal{C}$ [arc connected](../arc-connected.md) cannot in
+So the injective paths that make $\mathcal{C}$ [injectively path connected](../injectively-path-connected.md) cannot in
 general be taken to be homeomorphisms onto their images: two distinct points one of which lies in
 the closure of the other, such as two points that differ only in a coordinate in a Sierpiński
 factor, are joined by no such path.

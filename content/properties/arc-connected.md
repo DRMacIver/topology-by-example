@@ -1,14 +1,10 @@
 ---
 name: Arc connected
-aliases: [injectively path connected]
-role: main
+role: secondary
 cross_ids:
-  steen-seebach: arc-connected
-  pi-base: P000038
-lean: TopologyByExample.InjectivelyPathConnectedSpace X
-lean_invariant: TopologyByExample.Homeomorph.injectivelyPathConnectedSpace_iff
-references:
-  - {source: steen-seebach-2e, locator: "p. 29"}
+  pi-base: P000095
+lean: TopologyByExample.ArcConnectedSpace X
+lean_invariant: TopologyByExample.EmbeddedArcs.connected_iff
 forms:
   adjective: arc connected
   predicate: is arc connected
@@ -18,16 +14,11 @@ forms:
 ---
 ## Definition
 
-A space $X$ is **arc connected** if for any distinct points $x, y \in X$ there
-is an injective continuous map $\gamma : [0, 1] \to X$ with $\gamma(0) = x$ and
-$\gamma(1) = y$. In particular the empty space and every one-point space are
-arc connected.
+An **arc** in a space $X$ is a homeomorphism $f$ from $[0,1]$ onto a
+subspace of $X$; it joins $f(0)$ to $f(1)$. A space $X$ is **arc connected**
+if any two distinct points $x,y\in X$ are joined by an arc. This includes the
+empty space and the one-point space.
 
-## Conventions
-
-- Some authors require $\gamma$ to be an embedding, that is, a homeomorphism
-  onto its image. In a Hausdorff space the two definitions coincide: any closed
-  subset of the compact space $[0, 1]$ is compact, so its image under a
-  continuous map $\gamma$ is compact and hence closed in the Hausdorff subspace
-  $\gamma([0, 1])$, making an injective continuous $\gamma$ a homeomorphism
-  onto its image.
+The weaker condition of [injective path connectedness](injectively-path-connected.md)
+asks only that $f$ be continuous and injective. The two coincide for
+[Hausdorff spaces](../theorems/injectively-path-connected-t2-implies-arc-connected.md).

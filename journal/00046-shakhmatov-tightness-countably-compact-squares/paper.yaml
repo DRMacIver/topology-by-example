@@ -2,7 +2,7 @@ id: TBE-J-00046
 slug: shakhmatov-tightness-countably-compact-squares
 title: "Tightness Can Increase on Squaring an $\\omega$-Bounded Boolean Group"
 short_title: "Tightness of squares of countably compact groups"
-version: "1.0.0"
+version: "1.1.0"
 date: "2026-12-17"
 domain: "Topological Groups"
 models:
@@ -29,6 +29,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0677.match_points
   - TopologyByExample.OpenProblems.Solutions.TbeOp0677.square_large
   - TopologyByExample.OpenProblems.Solutions.TbeOp0677.square_tightness
+summary: >-
+  Constructs in ZFC an $\omega$-bounded Boolean topological group whose
+  tightness strictly increases upon squaring, answering negatively
+  Shakhmatov's Problem L8 and Arhangel'skii's Open Problem 24.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that tightness need not be preserved when squaring
   a countably compact Hausdorff topological group, answering in the negative
@@ -74,6 +78,14 @@ novelty_note: >-
   implies $t(G \times G) = \aleph_0$ for a countably compact Hausdorff group)
   is not addressed by this construction.
 versions:
+  - version: "1.1.0"
+    date: "2026-12-17"
+    summary: "Added Open questions section linking TBE-OP-11239, TBE-OP-11253, and TBE-OP-11254."
+    pdf: "releases/TBE-J-00046-v1.1.0.pdf"
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Added link to follow-up open problem TBE-OP-11239 (countable-tightness case of Problem L8)."
+    pdf: "releases/TBE-J-00046-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

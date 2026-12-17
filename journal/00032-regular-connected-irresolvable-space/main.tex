@@ -15,7 +15,7 @@
 \begin{abstract}
 We construct in $\ZFC$ an infinite Tychonoff (in particular, regular $T_1$) connected irresolvable topological space, answering Question~1 of Pavlov (2007) and the corresponding Tychonoff question of Comfort and Garc\'ia-Ferreira (1996). The space is obtained as a dense subspace $X$ of the Tychonoff cube $\I^{2^{\cont}}$ of cardinality at most $\cont$. Starting from a countably independent matrix of entries in $\I$ indexed by a continuum-sized set of rows and $2^{\cont}$ labels, a transfinite recursion over all two-colourings of the rows adapts Lipin's coordinate modification: at each stage $\alpha < 2^{\cont}$, a fresh label is chosen and selectively zeroed on one colour inside a nonempty basic open region so that an open subset of the cube separates the two colours, while simultaneously attaching full vertical intervals to a finitely supported connected auxiliary set. Because closures of open subsets of a Tychonoff cube depend on at most countably many coordinates, any subspace reproducing all countable projections of a dense connected subset of $\I^{2^{\cont}}$ is itself dense and connected; the transfinite invariants ensure that $X$ reproduces every countable projection of the final connected auxiliary set.
 \end{abstract}
-\JournalMasthead{TBE-J-00032}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00032}{1.0.1}{2026-12-17}
 \maketitle
 \JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Deklan Webster. Settles \TbeOp{0075}. Article page: \url{https://topologybyexample.com/journal/00032/}. CC BY 4.0.}
 
@@ -367,7 +367,7 @@ Hence $X$ has no pair of disjoint dense subsets, i.e., $X$ is irresolvable.
 \end{proof}
 
 \begin{remark}[Related open questions]
-By Costantini's theorem~\cite{Costantini2005}, the space $X$ of \cref{thm:main} cannot be locally connected. Several stronger variants of Pavlov's Question~1 remain open in $\ZFC$, including whether there exists an infinite regular $T_1$ connected irresolvable space that is Lindel\"of (\cite[Ch.~7, Question~2]{Pavlov2007}; \TbeOp{2664}), an MI-space (\cite[Ch.~7, Question~3]{Pavlov2007}; \TbeOp{1372}), or feebly compact or pseudocompact (\TbeOp{2232}, \TbeOpNum{1390}).
+By Costantini's theorem~\cite{Costantini2005}, the space $X$ of \cref{thm:main} cannot be locally connected. Several stronger variants of Pavlov's Question~1 remain open in $\ZFC$, including whether there exists an infinite regular $T_1$ connected irresolvable space that is normal (\TbeOp{11246}), Lindel\"of (\cite[Ch.~7, Question~2]{Pavlov2007}; \TbeOp{2664}), an MI-space (\cite[Ch.~7, Question~3]{Pavlov2007}; \TbeOp{1372}), or feebly compact or pseudocompact (\TbeOp{2232}, \TbeOpNum{1390}).
 \end{remark}
 
 \begin{thebibliography}{9}

@@ -393,7 +393,7 @@ theorem hahn_mazurkiewicz {X : Type*} [TopologicalSpace X] [T2Space X] :
     let := metrizableSpaceMetric X
     exact exists_interval_surjection
 
-/-- Compact connected metrizable locally connected spaces are arc connected. -/
+/-- Compact connected metrizable locally connected spaces are injectively path connected. -/
 theorem injectivelyPathConnectedSpace {X : Type*} [TopologicalSpace X] [CompactSpace X]
     [MetrizableSpace X] [PreconnectedSpace X] [LocallyConnectedSpace X] :
     InjectivelyPathConnectedSpace X := by
@@ -407,14 +407,15 @@ theorem injectivelyPathConnectedSpace {X : Type*} [TopologicalSpace X] [CompactS
   · let : IsEmpty X := not_nonempty_iff.mp h
     exact ⟨fun x ↦ isEmptyElim x⟩
 
-/-- Compact metrizable locally connected spaces are locally arc connected. -/
+/-- Compact metrizable locally connected spaces are locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace {X : Type*} [TopologicalSpace X] [CompactSpace X]
     [MetrizableSpace X] [LocallyConnectedSpace X] : LocallyInjectivelyPathConnectedSpace X := by
   let := metrizableSpaceMetric X
   let : LocallyPathConnectedSpace X := LocallyConnectedPaths.locallyPathConnectedSpace
   exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
-/-- Every open subset of a compact metrizable locally connected space is locally arc connected. -/
+/-- Every open subset of a compact metrizable locally connected space is locally injectively path
+connected. -/
 theorem locallyInjectivelyPathConnectedSpace_open {X : Type*} [TopologicalSpace X] [CompactSpace X]
     [MetrizableSpace X] [LocallyConnectedSpace X] {U : Set X} (hU : IsOpen U) :
     LocallyInjectivelyPathConnectedSpace U := by

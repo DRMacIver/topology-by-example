@@ -18,11 +18,11 @@ Give $G \times E$ the [product topology](../../operators/product.md).
 ## Description
 
 The [countable](../gap-grid/countable.md) grid is
-[not arc connected](../../theorems/countable-arc-connected-implies-subsingleton.md),
-yet $G \times E$ is [arc connected](../../theorems/product-ultraconnected-arc-connected.md).
+[not injectively path connected](../../theorems/countable-injectively-path-connected-implies-subsingleton.md),
+yet $G \times E$ is [injectively path connected](../../theorems/product-ultraconnected-injectively-path-connected.md).
 Even when two distinct points $(x,u)$ and $(y,u)$ have the same vector coordinate,
 an injective path joins them. The vector travels out along a nonconstant
-[line segment](../l1-supercontinuum/arc-connected.md) and back.
+[line segment](../l1-supercontinuum/injectively-path-connected.md) and back.
 The grid coordinate is $x$ before the midpoint, $y$ after it and a
 [common lower bound](../gap-grid/ultraconnected.md) at the midpoint.
 

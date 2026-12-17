@@ -24,6 +24,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op3985
   - TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op0781
   - TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op0897
+summary: >-
+  Proves in ZFC that every countably compact Tychonoff space is a continuous
+  retract of a countably compact homogeneous Tychonoff space, yielding a ZFC
+  countably compact homogeneous space with a non-pseudocompact square.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that every countably compact Tychonoff space $Y$ is a
   continuous retract of a countably compact homogeneous Tychonoff space $X$. Given a

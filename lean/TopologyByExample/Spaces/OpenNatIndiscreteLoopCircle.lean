@@ -53,7 +53,7 @@ theorem completelyNormalSpace : CompletelyNormalSpace OpenNatIndiscreteLoopCircl
     IndiscreteLoopBlowUp.completelyNormalSpace_iff.2 inferInstance
   exact inferInstance
 
-/-- `OpenNatIndiscreteLoopCircle` is arc connected. -/
+/-- `OpenNatIndiscreteLoopCircle` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OpenNatIndiscreteLoopCircle
     := by
   let _ : InjectivelyPathConnectedSpace Circle
@@ -69,7 +69,7 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OpenNatIndiscreteL
     IndiscreteLoopBlowUp.locallyPathConnectedSpace_iff.2 inferInstance
   exact OpenNatExtension.locallyPathConnectedSpace_iff.2 inferInstance
 
-/-- `OpenNatIndiscreteLoopCircle` is not locally arc connected. -/
+/-- `OpenNatIndiscreteLoopCircle` is not locally injectively path connected. -/
 theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
     OpenNatIndiscreteLoopCircle :=
   OpenNatExtension.not_locallyInjectivelyPathConnectedSpace_of_not

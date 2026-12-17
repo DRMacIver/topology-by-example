@@ -11,7 +11,7 @@ By Markov's theorem, every Tychonoff space embeds into a Hausdorff topological g
 
 Following F. B. Jones's double-corkscrew method, we restrict the Niemytzki plane to the subspace $Y = (\mathbb{R} \times \{0\}) \cup (\mathbb{Q} \times \mathbb{Q}_{>0})$, glue integer-indexed copies of $Y$ alternately along a Bernstein set $B \subseteq \mathbb{R}$ on the $x$-axis and its complement $\mathbb{R} \setminus B$, adjoin two ideal endpoints $-\infty$ and $+\infty$, and delete $-\infty$. The resulting space—the deleted rational Bernstein–Niemytzki corkscrew—is first-countable, separable, regular, and $T_1$. A Baire-category propagation argument on $Y$ forces every continuous real-valued function on the two-ended corkscrew to take the same value at $-\infty$ and $+\infty$, which prevents $+\infty$ from being separated by a continuous function from the closed set of non-positive levels after $-\infty$ is removed.
 
-This settles the regular first-countable variant of Hrušák and Shibakov's Question 20(c) (TBE-OP-0891) as printed. Because the obstruction is failure of complete regularity, the normal first-countable variant of the same question remains separate and open.
+This settles the regular first-countable variant of Hrušák and Shibakov's Question 20(c) (TBE-OP-0891) as printed. Because the obstruction is failure of complete regularity, the Tychonoff (TBE-OP-11240) and normal (TBE-OP-11241) first-countable variants of the same question remain separate and open.
 
 ### Part II: A first-countable Tychonoff space outside every Fréchet–Urysohn group
 

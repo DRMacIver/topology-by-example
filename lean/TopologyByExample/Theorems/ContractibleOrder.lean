@@ -269,7 +269,8 @@ theorem firstCountableTopology_of_pathPreconnected_orderTopology
     · obtain ⟨d, hdD, hdu⟩ := hDcof (OrderDual.toDual u) hxu
       exact ⟨OrderDual.ofDual d, ⟨d, hdD, rfl⟩, hdu⟩
 
-/-- Every locally arc-connected linearly ordered topological space is first-countable. -/
+/-- Every locally injectively path connected linearly ordered topological space is first-countable.
+-/
 theorem firstCountableTopology_of_locallyInjectivelyPathConnected_orderTopology
     {X : Type*} [TopologicalSpace X] [LinearOrder X] [OrderTopology X]
     [LocallyInjectivelyPathConnectedSpace X] : FirstCountableTopology X := by

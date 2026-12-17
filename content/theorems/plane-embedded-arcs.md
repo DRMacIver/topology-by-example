@@ -1,7 +1,7 @@
 ---
 name: Embedded arcs in a product with the plane
 kind: general
-concerns: {properties: [embedded-arc-connected, path-connected, t1]}
+concerns: {properties: [arc-connected, path-connected, t1]}
 status: lean
 lean: TopologyByExample.EmbeddedArcs.plane
 ---
@@ -9,7 +9,7 @@ lean: TopologyByExample.EmbeddedArcs.plane
 
 If $X$ is nonempty, [path connected](../properties/path-connected.md) and
 [$T_1$](../properties/t1.md), then $X\times\mathbb R^2$ is
-[connected by embedded arcs](../properties/embedded-arc-connected.md).
+[arc connected](../properties/arc-connected.md).
 
 ## Proof
 

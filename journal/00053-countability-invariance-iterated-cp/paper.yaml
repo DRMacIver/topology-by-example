@@ -2,7 +2,7 @@ id: TBE-J-00053
 slug: countability-invariance-iterated-cp
 title: "Countability and Infinite Cardinality Are Preserved by Homeomorphisms of $C_p(C_p(X))$"
 short_title: "Countability and cardinality from $C_p(C_p(X))$"
-version: "1.0.0"
+version: "1.1.0"
 date: "2026-12-17"
 domain: "$C_p$-Theory & Function Spaces"
 models:
@@ -26,6 +26,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0843.character_stratum
   - TopologyByExample.OpenProblems.Solutions.TbeOp0843.sigma_of_homeo
   - TopologyByExample.OpenProblems.Solutions.TbeOp0843.finite_of_sigma
+summary: >-
+  Proves in ZFC that a homeomorphism $C_p(C_p(X)) \cong C_p(C_p(Y))$
+  preserves countability and every infinite cardinality, settling Open
+  Problems 4.6.7 and 4.5.11 of Tkachuk.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that if $X$ and $Y$ are Tychonoff spaces whose
   iterated pointwise function spaces $C_p(C_p(X))$ and $C_p(C_p(Y))$ are
@@ -61,6 +65,10 @@ novelty_note: >-
   homeomorphism questions; we make no priority claim and present a complete,
   self-contained proof.
 versions:
+  - version: "1.1.0"
+    date: "2026-12-17"
+    summary: "Added Open questions section linking TBE-OP-11255 and TBE-OP-11256."
+    pdf: "releases/TBE-J-00053-v1.1.0.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

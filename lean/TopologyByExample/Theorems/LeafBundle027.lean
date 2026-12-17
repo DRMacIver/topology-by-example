@@ -1445,7 +1445,8 @@ namespace TopologyByExample
 variable {X : Type*} [TopologicalSpace X]
 
 /-- Take the other factor in the indiscrete product theorem to be a singleton. -/
-theorem locallyArcConnectedSpace_of_large_indiscrete [IndiscreteTopology X] (h : ¬ #X < 𝔠) :
+theorem locallyInjectivelyPathConnectedSpace_of_large_indiscrete [IndiscreteTopology X]
+    (h : ¬ #X < 𝔠) :
     LocallyInjectivelyPathConnectedSpace X :=
   (Homeomorph.locallyInjectivelyPathConnectedSpace_iff (Homeomorph.prodUnique X Unit)).mp
     (locallyInjectivelyPathConnectedSpace_indiscrete_prod_of_not_small h)

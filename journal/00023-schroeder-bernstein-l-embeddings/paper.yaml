@@ -22,6 +22,9 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0449.rigid
   - TopologyByExample.OpenProblems.Solutions.TbeOp0449.Sky.embedding
   - TopologyByExample.OpenProblems.Solutions.TbeOp0449.operator_obstruction
+summary: >-
+  Refutes in ZFC the Schröder–Bernstein property for mutual $l$-embeddings
+  of Tychonoff spaces, answering Open Problem 4.4.6 of Tkachuk (2016).
 abstract: >-
   We construct in $\mathsf{ZFC}$ two Tychonoff spaces $X$ and $Y$ such that each
   admits an $l$-embedding into the other—a closed topological embedding accompanied

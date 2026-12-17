@@ -21,6 +21,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0460.exists_isClosedEmbedding_square_nonabelian
   - TopologyByExample.OpenProblems.Solutions.TbeOp1972And2401.not_dikranjanShakhmatovUniversalGroupWeightTauDimN
   - TopologyByExample.OpenProblems.Solutions.TbeOp1972And2401.cozeroCoveringDimLe_of_normal_coveringDimLe
+summary: >-
+  Proves in ZFC that there is no universal $n$-dimensional Hausdorff
+  topological group for any $n \ge 1$, in both the separable metrizable and
+  general weight-$\tau$ settings.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that there is no universal $1$-dimensional
   separable metrizable Hausdorff topological group, and more generally that

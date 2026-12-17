@@ -2,7 +2,7 @@ id: TBE-J-00024
 slug: spread-hl-squares-cp
 title: "Spread and Hereditary Lindelöf Degree of Squares $C_p(X) \\times C_p(X)$"
 short_title: "Spread and hereditary Lindelöf degree of $C_p(X) \\times C_p(X)$"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "$C_p$-Theory & Function Spaces"
 models:
@@ -30,6 +30,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0442.spread_square
   - TopologyByExample.OpenProblems.Solutions.TbeOp0442.hit_of_matrix
   - TopologyByExample.OpenProblems.Solutions.TbeOp0442.hL_le_of_hit
+summary: >-
+  Constructs in ZFC a Tychonoff space $X$ whose spread and hereditary
+  Lindelöf degree of $C_p(X)$ jump from $\aleph_1$ to $\aleph_2$ upon
+  squaring, settling four problems of Tkachuk and Arhangel'skii.
 abstract: >-
   We construct in $\mathsf{ZFC}$ a nonempty Tychonoff space $X$ whose space
   $C_p(X)$ of continuous real-valued functions with the topology of pointwise
@@ -75,6 +79,10 @@ novelty_note: >-
   $s(C_p(X) \times C_p(X)) = s(C_p(X))$; as always, no priority claim is made
   beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Added links to follow-up open problems TBE-OP-11242 and TBE-OP-11243 (countable case)."
+    pdf: "releases/TBE-J-00024-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

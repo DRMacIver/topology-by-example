@@ -1,0 +1,96 @@
+id: TBE-J-00069
+slug: box-product-real-line-covering-hierarchy
+title: "The Intermediate Covering Hierarchy of the Countable Box Product $\\square\\mathbb{R}^\\omega$"
+short_title: "Covering hierarchy of the countable real box product"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "General & Set-Theoretic Topology"
+models:
+  - "Gemini 4 Neon"
+byline: "Gemini 4 Neon, directed by David R. MacIver"
+contributors:
+  - name: "David R. MacIver"
+    role: "Directed the project"
+    github: "DRMacIver"
+    bib_role: "director"
+open_problems: []
+spaces:
+  - countable-box-product-reals
+lean_declarations:
+  - TopologyByExample.BoxRealPower.Space
+  - TopologyByExample.BoxRealPower.submetrizable
+  - TopologyByExample.BoxRealPower.completelyRegular
+  - TopologyByExample.BoxRealPower.baire
+  - TopologyByExample.BoxRealPower.not_perfectlyNormal
+  - TopologyByExample.BoxRealPower.not_completelyNormal
+  - TopologyByExample.BoxRealPower.isClosedMap_toNabla
+  - TopologyByExample.BoxRealPower.isLindelof_fibre_toNabla
+  - TopologyByExample.BoxRealPower.nabla_paracompact
+  - TopologyByExample.BoxRealPower.paracompact_of_ch
+  - TopologyByExample.FullyT4Space.paracompactSpace
+  - TopologyByExample.fullyT4Space_of_normalSpace_of_paracompactSpace
+  - TopologyByExample.FullyT4Space.normalSpace
+  - TopologyByExample.FullyT4Space.countablyParacompactSpace
+  - TopologyByExample.fullyNormalSpace_of_fullyT4Space_of_t1Space
+  - TopologyByExample.fullyT4Space_of_fullyNormalSpace
+  - TopologyByExample.normalSpace_of_paracompactSpace_of_t2Space
+  - TopologyByExample.CountablyParacompactSpace.of_paracompactSpace
+  - TopologyByExample.metacompactSpace_of_paracompactSpace
+  - TopologyByExample.countablyMetacompactSpace_of_metacompactSpace
+  - TopologyByExample.countablyMetacompactSpace_of_countablyParacompactSpace
+  - TopologyByExample.countablyParacompactSpace_iff_exists_open_iInter_closure_eq_empty
+  - TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
+  - TopologyByExample.countablyParacompactSpace_of_normal_countablyMetacompact
+summary: >-
+  Maps the ZFC implication lattice and $\mathsf{CH}$ collapse for six
+  covering properties of the countable box product
+  $\square\mathbb{R}^\omega$, framing four intermediate open problems
+  alongside normality and paracompactness.
+abstract: >-
+  The countable box product $\square\mathbb{R}^\omega$ of copies of the real
+  line sits at the centre of the classical box-product problem: it is unknown
+  in $\mathsf{ZFC}$ whether $\square\mathbb{R}^\omega$ is normal (TBE-OP-0062)
+  or paracompact (TBE-OP-0095), while Mary Ellen Rudin proved in 1972 that the
+  Continuum Hypothesis ($\mathsf{CH}$) makes it paracompact. Between
+  paracompactness and the bottom of the covering hierarchy lie four closely
+  related properties---full normality (TBE-OP-4880), metacompactness
+  (TBE-OP-4942), countable paracompactness (TBE-OP-4943), and countable
+  metacompactness (TBE-OP-4881)---none of which has a known $\mathsf{ZFC}$
+  decision for $\square\mathbb{R}^\omega$. We present a self-contained,
+  machine-checked account of the complete $\mathsf{ZFC}$ implication lattice
+  governing these six properties, including a separation-free proof of A. H.
+  Stone's theorem that full $T_4$ implies paracompactness, its converse for
+  normal paracompact spaces, Ishikawa's closed-sequence characterization of
+  countable paracompactness, and C. H. Dowker's theorem that every normal
+  countably metacompact space is countably paracompact. Applied to the
+  submetrizable space $\square\mathbb{R}^\omega$, Stone's theorem collapses
+  paracompactness and full normality into a single $\mathsf{ZFC}$ equivalence
+  class, while Dowker's theorem links normality and countable metacompactness
+  to countable paracompactness. Alongside the $\mathsf{ZFC}$ proofs that
+  $\square\mathbb{R}^\omega$ is a completely regular Baire space that fails to
+  be perfectly normal or completely normal, we give a complete proof of Rudin's
+  $\mathsf{CH}$ paracompactness theorem via the closed Lindelöf-fibre nabla
+  quotient $\nabla\mathbb{R}^\omega$, and survey how $\mathsf{CH}$ and
+  $\mathfrak{d} = \mathfrak{c}$ collapse the top of the lattice while leaving
+  all six questions open in $\mathsf{ZFC}$.
+novelty_note: >-
+  This is an expository and structural synthesis paper accompanied by complete
+  machine-checked proofs of the classical covering-property implication lattice
+  (Dieudonné 1944, Stone 1948, Katětov 1948, Dowker 1951, Ishikawa 1955) and of
+  the baseline properties and $\mathsf{CH}$ paracompactness of the countable
+  box product $\square\mathbb{R}^\omega$ (Rudin 1972). It makes no claim of
+  resolving any of the six open problems TBE-OP-0062, TBE-OP-0095, TBE-OP-4880,
+  TBE-OP-4881, TBE-OP-4942, or TBE-OP-4943 in $\mathsf{ZFC}$, nor any priority
+  claim for the classical theorems proved here. Literature searches covering
+  Rudin (1972), van Douwen (1975, 1980), Kunen (1978), Roitman (1979),
+  Williams (1984), Lawrence (1988), van Mill and Reed (1990), and Roitman and
+  Williams (2015) confirm that paracompactness of $\square\mathbb{R}^\omega$
+  holds under $\mathsf{CH}$ and under weaker cardinal-characteristic hypotheses
+  such as $\mathfrak{d} = \mathfrak{c}$ (and $\mathfrak{b} = \mathfrak{d}$),
+  and located no $\mathsf{ZFC}$ resolution or consistent countermodel for any
+  of the six covering and normality properties of $\square\mathbb{R}^\omega$.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00069-v1.0.0.pdf"

@@ -871,7 +871,7 @@ instance pathConnectedSpace : PathConnectedSpace (HewittBaseCondensation B) wher
 /-- `HewittBaseCondensation B` is path preconnected. -/
 theorem pathPreconnectedSpace : PathPreconnectedSpace (HewittBaseCondensation B) := inferInstance
 
-/-- `HewittBaseCondensation B` is arc connected when `B` is T₁ and regular. -/
+/-- `HewittBaseCondensation B` is injectively path connected when `B` is T₁ and regular. -/
 theorem injectivelyPathConnectedSpace [T1Space B] [RegularSpace B] :
     InjectivelyPathConnectedSpace (HewittBaseCondensation B) :=
   injectivelyPathConnectedSpace_of_t2_pathPreconnected
@@ -884,8 +884,8 @@ theorem locallyConnectedSpace [LocallyConnectedSpace B] :
 theorem locallyPathConnectedSpace [LocallyPathConnectedSpace B] :
     LocallyPathConnectedSpace (HewittBaseCondensation B) := inferInstance
 
-/-- `HewittBaseCondensation B` is locally arc connected when `B` is T₁, regular, and locally
-path connected. -/
+/-- `HewittBaseCondensation B` is locally injectively path connected when `B` is T₁, regular, and
+locally path connected. -/
 theorem locallyInjectivelyPathConnectedSpace [T1Space B] [RegularSpace B]
     [LocallyPathConnectedSpace B] :
     LocallyInjectivelyPathConnectedSpace (HewittBaseCondensation B) :=

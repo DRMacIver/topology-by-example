@@ -21,6 +21,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0639.disproof
   - TopologyByExample.OpenProblems.Solutions.TbeOp0639.whyburn
   - TopologyByExample.OpenProblems.Solutions.TbeOp0639.not_countablyTight
+summary: >-
+  Constructs in ZFC a Tychonoff space $X$ whose pointwise function space
+  $C_p(X)$ is Whyburn yet has uncountable tightness, refuting Question 4.4
+  of Bella and Yaschenko (1999).
 abstract: >-
   We construct in $\mathsf{ZFC}$ a Tychonoff space $X$ whose pointwise function
   space $C_p(X)$ is a Whyburn (AP) space yet fails to have countable tightness.

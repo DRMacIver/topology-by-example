@@ -129,7 +129,7 @@ theorem separableSpace : SeparableSpace Space := by
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space
     := injectivelyPathConnectedSpace_of_real_vector_space
 
-/-- Open convex neighbourhoods form a basis and are arc connected. -/
+/-- Open convex neighbourhoods form a basis and are injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   let _ : LocallyConvexSpace ℝ Space :=
     inferInstanceAs (LocallyConvexSpace ℝ (WeakBilin (topDualPairing ℝ H).flip))

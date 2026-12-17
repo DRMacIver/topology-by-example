@@ -47,7 +47,7 @@ theorem completelyNormalSpace : CompletelyNormalSpace ReverseNatExtensionCantor 
     TopologicalSpace.metrizableSpace_of_t3_secondCountable (ℕ → Bool)
   exact inferInstance
 
-/-- `ReverseNatExtensionCantor` is not arc connected. -/
+/-- `ReverseNatExtensionCantor` is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace ReverseNatExtensionCantor
     :=
   ReverseNatExtension.not_injectivelyPathConnectedSpace

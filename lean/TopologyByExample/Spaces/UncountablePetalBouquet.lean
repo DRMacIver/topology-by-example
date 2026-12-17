@@ -401,7 +401,7 @@ theorem radialPath_mem_starNbhd {F : Finset OmegaOne} {δ : ℝ} {α : OmegaOne}
     · right
       exact lt_of_le_of_lt (mul_le_of_le_one_left r.property.1.le t.property.2) hlt
 
-/-- Every star neighbourhood `starNbhd F δ` is arc connected. -/
+/-- Every star neighbourhood `starNbhd F δ` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_starNbhd (F : Finset OmegaOne) (δ : ℝ) :
     InjectivelyPathConnectedSpace (starNbhd F δ) := by
   refine ⟨fun ⟨x, hx⟩ ⟨y, hy⟩ hxy ↦ ?_⟩
@@ -561,14 +561,14 @@ theorem injectivelyPathConnectedSpace_starNbhd (F : Finset OmegaOne) (δ : ℝ) 
           · simp only [path12, Path.trans_apply, dite_eq_right hle]
             exact radialPath_mem_starNbhd hy _
 
-/-- `UncountablePetalBouquet` is arc connected. -/
+/-- `UncountablePetalBouquet` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace UncountablePetalBouquet := by
   have h := injectivelyPathConnectedSpace_starNbhd ∅ 1
   rw [starNbhd_empty_one] at h
   exact (Homeomorph.injectivelyPathConnectedSpace_iff
       (Homeomorph.Set.univ UncountablePetalBouquet)).mp h
 
-/-- `UncountablePetalBouquet` is locally arc connected. -/
+/-- `UncountablePetalBouquet` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     UncountablePetalBouquet := by
   refine ⟨fun x U hUo hxU ↦ ?_⟩

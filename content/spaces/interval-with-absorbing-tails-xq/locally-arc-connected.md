@@ -1,12 +1,6 @@
 ---
-value: true
+value: false
 status: lean
-lean: instance
+lean: TopologyByExample.IntervalAbsorbingTails.not_locallyEmbeddedArcConnected
 ---
-Let $U$ be an open neighbourhood of $x \in [-1, 1]$. We find an open arc-connected neighbourhood $V$ of $x$ with $V \subseteq U$.
-
-*Case $x = 0$.* Choose $N \in \mathbb{N}$ such that $\eta = \frac{5}{6} p_N$ satisfies $V = (-\eta, \eta) \subseteq U$. Then $V$ is open and convex in $[-1, 1]$, so straight Euclidean segments make $V$ arc connected.
-
-*Case $x \notin \{0\} \cup \{m_n : n \in \mathbb{N}\}$.* Choose $r > 0$ so that $V = (x - r, x + r) \cap [-1, 1] \subseteq U$ avoids every $m_n$. Then $V$ is open and convex, hence arc connected.
-
-*Case $x = m_n$.* Choose $\varepsilon, \delta \in (0, p_n / 4]$ so that $V = (m_n - \varepsilon, m_n + \varepsilon) \cup (p_n, p_n + \delta) \subseteq U$. Then $V$ is open. Each of the two subintervals is convex and therefore arc connected by straight segments. To join $u \in (p_n, p_n + \delta)$ to $m_n$, define $\gamma : I \to V$ by $\gamma(t) = p_n + (1 - t)(u - p_n)$ for $t < 1$ and $\gamma(1) = m_n$; $\gamma$ is injective, Euclidean-continuous on $[0, 1)$, and continuous at $1$ because every open neighbourhood of $m_n$ contains some right tail $(p_n, p_n + \delta')$. Concatenating $\gamma$ with a straight segment in $(m_n - \varepsilon, m_n + \varepsilon)$ joins $u$ to any other point of $(m_n - \varepsilon, m_n + \varepsilon)$ injectively; reversing joins the opposite direction. $\blacksquare$
+Every open neighbourhood $V$ of $0$ is Euclidean-open and therefore contains an interval $(-r, r)$ with $r > 0$. Choosing $n \in \mathbb{N}$ with $\frac{21}{10} p_n < r$ puts both $a_n = \frac{9}{10} p_n$ and $b_n = \frac{21}{10} p_n$ inside $V$. An embedded arc in $V$ from $a_n$ to $b_n$ would compose with the inclusion $V \hookrightarrow [-1, 1]$ to give an embedded arc in the whole space from $a_n$ to $b_n$, which is impossible since [no embedded arc joins $a_n$ to $b_n$](arc-connected.md). Hence $0$ has no open neighbourhood arc connected. $\blacksquare$

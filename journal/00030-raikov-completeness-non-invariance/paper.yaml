@@ -22,6 +22,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0160.evenSubgroup_not_raikov
   - TopologyByExample.TailTopologyGroup.tail_isClosed_range
   - TopologyByExample.TailTopologyGroup.homeo
+summary: >-
+  Proves in ZFC that Raĭkov completeness is not a topological invariant
+  among Hausdorff topological groups, answering negatively an open problem
+  of Arhangel'skii and Tkachenko.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that Raĭkov completeness is not a topological
   invariant within the class of Hausdorff topological groups, answering in the

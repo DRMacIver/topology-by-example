@@ -192,7 +192,7 @@ def test_pibase_theory(content, refs):
     # A consequence of the chart and path rules, without a separate canonical theorem.
     facts, conflicts = deduce([by_id["T000082"]], {"locally-euclidean-half-space": True})
     assert not conflicts
-    assert facts["locally-embedded-arc-connected"].theorem == "T000082"
+    assert facts["locally-arc-connected"].theorem == "T000082"
     facts, conflicts = deduce(rules, {"locally-euclidean-half-space": True, "homogeneous": True})
     assert not conflicts and facts["locally-n-euclidean"].value
     assert by_id["T000134"].conclusion == ("second-category", True)

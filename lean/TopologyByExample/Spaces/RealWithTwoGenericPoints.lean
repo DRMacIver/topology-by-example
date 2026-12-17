@@ -222,7 +222,7 @@ theorem eq_univ_of_isOpen_of_gen_mem {U : Set RealWithTwoGenericPoints} (hU : Is
   have : OpenExtension.point ∈ t := hb
   rw [OpenExtension.eq_univ_of_isOpen_of_point_mem ht this, preimage_univ]
 
-/-- The space is locally arc connected. -/
+/-- The space is locally injectively path connected. -/
 instance locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     RealWithTwoGenericPoints := by
   refine ⟨fun x U hU hx ↦ ?_⟩

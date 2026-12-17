@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0169
+resolution: literature_resolution
+side: consistent
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.LiphamPolishBiconnectedVL.tbe_op_0169"
+forcing_declaration: "TopologyByExample.Forcing.axLConsistentWithZFC"
+notes: "Formalized Kondo's Π¹₁-uniformization theorem in ZFC, Vidnyánszky's coanalytic induction principle (arXiv:1209.4267, Theorem 1.3) from Gödel's V = L (`axL`), and the `axLConsistentWithZFC` certificate, instantiating Rodrigues's Polish biconnected space without a dispersion point."
+points: 360

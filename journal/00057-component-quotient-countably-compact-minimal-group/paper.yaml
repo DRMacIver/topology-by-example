@@ -18,6 +18,10 @@ open_problems:
 spaces: []
 lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.ComponentQuotient.op0681
+summary: >-
+  Constructs in ZFC a non-abelian countably compact minimal Hausdorff
+  topological group whose quotient by its identity component fails to be
+  minimal, refuting Question 5.10 of Dikranjan, He, and Peng (2024).
 abstract: >-
   We construct in $\mathsf{ZFC}$ a non-abelian countably compact minimal
   Hausdorff topological group $W$ whose connected component of the identity

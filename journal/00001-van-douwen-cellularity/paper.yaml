@@ -23,6 +23,11 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.HomogeneousCellularity.not_vanDouwenHomogeneousCellularity
   - TopologyByExample.OpenProblems.Solutions.HomogeneousCellularity.comfortCompactHomogeneousCellularityAboveContinuum
   - TopologyByExample.OpenProblems.Solutions.HomogeneousCellularity.not_vanMillHomogeneousCompactCellularityBound
+summary: >-
+  Constructs in ZFC, for every infinite cardinal $\kappa$, a zero-
+  dimensional compact Hausdorff strongly $2$-homogeneous space of
+  cellularity $\kappa$, refuting the cellularity-bound questions of van
+  Douwen, Comfort, and van Mill.
 abstract: >-
   For every infinite cardinal $\kappa$, we construct in $\mathsf{ZFC}$ a
   zero-dimensional, compact Hausdorff, strongly $2$-homogeneous space $X_\kappa$

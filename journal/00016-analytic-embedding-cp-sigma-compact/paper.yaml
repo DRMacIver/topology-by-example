@@ -27,6 +27,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.AnalyticHost.resolution
   - TopologyByExample.OpenProblems.AnalyticHost.sigma_image
   - TopologyByExample.OpenProblems.AnalyticHost.sigma_of_resolution
+summary: >-
+  Proves in ZFC that if $C_p(X)$ embeds topologically into an analytic
+  Tychonoff space, then $X$ is $\sigma$-compact, settling questions of
+  Tkachuk and Arhangel'skii.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that if $X$ is a Tychonoff space whose pointwise
   function space $C_p(X)$ embeds topologically into an analytic Tychonoff space

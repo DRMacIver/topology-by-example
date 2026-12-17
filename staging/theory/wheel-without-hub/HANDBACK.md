@@ -56,7 +56,7 @@ and not weakly locally compact.
 ## Expanded columns still pending
 
 Staged theory already derives metacompactness, countable metacompactness, fully T4 and a
-sigma-locally finite base. Arc connectedness, local arc connectedness, biconnectedness and
+sigma-locally finite base. Injective path connectedness, local injective path connectedness, biconnectedness and
 having a dispersion point still require proofs. This parcel does not claim an expanded
 row is complete. Further work will use a separate additional-properties module so this
 first delivery stays stable during review.
@@ -66,19 +66,19 @@ David R. MacIver, who reviews it and is responsible for it.
 
 ## Additional delivery: complete
 
-`Wip/WheelAdditionalProperties.lean` proves arc connectedness, local arc
+`Wip/WheelAdditionalProperties.lean` proves injective path connectedness, local arc
 connectedness, failure of biconnectedness and absence of a dispersion point.
 The four direct value records are staged beside this handback. Both additional
 modules compile without warnings with `lake build
 TopologyByExample.Wip.WheelAdditionalProperties`.
 
-`Wip/ArcPathTools.lean` supplies circle arc connectedness and local arc
+`Wip/ArcPathTools.lean` supplies circle injective path connectedness and local arc
 connectedness, injectivity of concatenated arcs meeting only at their common
-endpoint, an arc-connected section/fiber theorem, continuous-bijection and image
-transfers, and inheritance of local arc connectedness by open subspaces.
+endpoint, an injectively path connected section/fiber theorem, continuous-bijection and image
+transfers, and inheritance of local injective path connectedness by open subspaces.
 
-The wheel local arc proof uses arc-connected radial intervals and collars over
-arc-connected subsets of the rim. The collar proof invokes the section/fiber
+The wheel local arc proof uses injectively path connected radial intervals and collars over
+injectively path connected subsets of the rim. The collar proof invokes the section/fiber
 theorem with the rim as section and radial intervals as fibers. The openness and
 neighborhood basis estimates reuse the same mathematics as the canonical local
 path proof.

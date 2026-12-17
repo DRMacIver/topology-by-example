@@ -49,9 +49,9 @@ products of one copy of each nonempty (connected) finite T₀ space.
   `not_fixedPointProperty`): the pseudocircle has a fixed-point-free self-homeomorphism;
 * neither is biconnected (`not_biconnectedSpace`): the connected cube has two disjoint
   specialisation pairs;
-* the connected cube is arc connected and locally arc connected (`arcConnectedSpace`,
-  `locallyArcConnectedSpace`), and two of its points are joined by an embedded arc exactly when
-  neither lies in the closure of the other (`exists_isEmbedding_path_iff`).
+* the connected cube is arc connected and locally arc connected (`injectivelyPathConnectedSpace`,
+  `locallyInjectivelyPathConnectedSpace`), and two of its points are joined by an embedded arc
+  exactly when neither lies in the closure of the other (`exists_isEmbedding_path_iff`).
 
 ## Results
 
@@ -1362,15 +1362,17 @@ theorem exists_injective_path {x y : ConnectedBabelCube} (hxy : x ≠ y) :
 
 /-- The connected Babel cube is injectively path connected: distinct points are joined by injective
 paths. -/
-theorem arcConnectedSpace : InjectivelyPathConnectedSpace ConnectedBabelCube :=
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace ConnectedBabelCube :=
   ⟨fun _ _ ↦ exists_injective_path⟩
 
 /-- The connected Babel cube is locally injectively path connected: it has a basis of open sets
 homeomorphic to it. -/
-theorem locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace ConnectedBabelCube := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    ConnectedBabelCube := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   obtain ⟨V, hVU, hV, hxV, ⟨e⟩⟩ := exists_open_homeomorph x (hU.mem_nhds hx)
-  exact ⟨V, hV, hxV, hVU, injectivelyPathConnectedSpace_of_homeomorph e.symm arcConnectedSpace⟩
+  exact ⟨V, hV, hxV, hVU, injectivelyPathConnectedSpace_of_homeomorph e.symm
+      injectivelyPathConnectedSpace⟩
 
 /-- **Embedded arcs in the connected Babel cube.** Two points are joined by an embedded arc
 exactly when neither lies in the closure of the other. -/

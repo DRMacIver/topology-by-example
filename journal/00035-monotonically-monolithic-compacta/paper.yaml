@@ -25,6 +25,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0648.dense_metrizable_cp
   - TopologyByExample.OpenProblems.Solutions.TbeOp0648.collinsRoscoe_dense_metrizable
   - TopologyByExample.OpenProblems.Solutions.TbeOp0648.ccc_metrizable
+summary: >-
+  Proves in ZFC that every monotonically monolithic compact Hausdorff space
+  has a dense $G_\delta$ metrizable subspace, and is metrizable whenever it
+  satisfies the countable chain condition.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that every monotonically monolithic compact Hausdorff
   space $X$ contains a dense $G_\delta$ metrizable subspace, and that if in addition
