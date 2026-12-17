@@ -48,8 +48,11 @@ at most once for a merge to `main`.
 ## Authorship and Licence
 
 Monographs in this series have no human author: their exposition, organisation,
-and prose are AI-generated under the direction and planning of David R.
-MacIver, backed by machine-checked Lean 4 proofs in `lean/`.
+and prose are AI-generated under the direction and planning of David R. MacIver.
+The theorems, witnesses, and exclusion claims reported as verified are backed by
+machine-checked Lean 4 proofs in `lean/`; the surrounding expository prose and
+contextual remarks are not mechanically checked and are not reviewed line by
+line by a human.
 
 - Prose (`chapters/`, `main.tex`, `preamble.tex`): CC BY 4.0, Copyright © 2026 David R. MacIver.
 - Build and table-generation scripts (`build.py`, `generate.py`): Apache 2.0.
