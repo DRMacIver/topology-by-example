@@ -9,12 +9,16 @@ the site directory (links to Lean sources in the checkout): those must name exis
 
 from __future__ import annotations
 
+import html.parser
 import os
 import re
 from dataclasses import dataclass, field
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+from .. import _query
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 #: elements whose end tag HTML lets you omit; we always close them, so treat them like the rest
@@ -155,7 +159,7 @@ class PageScan:
 
 def scan_page(path: Path, resources: bool = False) -> PageScan:
     """The :class:`PageScan` of a page file (with what it loads if ``resources``)."""
-    return PageScan.of(parse_page(path, _PageAndResources if resources else None))
+    return scan_text(path.read_text(encoding="utf-8"), resources)
 
 
 def scan_text(html: str, resources: bool = False) -> PageScan:
@@ -163,7 +167,72 @@ def scan_text(html: str, resources: bool = False) -> PageScan:
     carriage returns become line feeds)."""
     if "\r" in html:
         html = html.replace("\r\n", "\n").replace("\r", "\n")
-    return PageScan.of(_parse(html, _PageAndResources if resources else None))
+    page = _native_parse(html, resources) if NATIVE_SCAN else None
+    if page is None:
+        page = _parse(html, _PageAndResources if resources else None)
+    return PageScan.of(page)
+
+
+#: Whether :func:`scan_text` scans with the Rust scanner (``_query.scan_html``), which gives the
+#: same scan as :class:`_PageAndResources` (with ``html.parser``, its reference implementation)
+#: and hands any page it does not model exactly back to it. ``tests/test_site_scan.py`` and
+#: ``tests/test_site_data.py`` compare the two.
+NATIVE_SCAN = True
+
+#: how ``html.parser`` decodes the character references of attribute values (3.14 does not decode
+#: what looks like a named reference without a semicolon followed by ``=`` or a letter)
+_UNESCAPE_ATTR = getattr(html.parser, "_unescape_attrvalue", unescape)
+_SCRIPT_URL = re.compile(r"""(?:https?:)?//[A-Za-z0-9.-]+\.[A-Za-z]{2,}[^\s'"]*""")
+
+
+class _NativePage:
+    """A page as :func:`_native_parse` scanned it: what :class:`PageScan` reads of a
+    :class:`_PageAndResources`."""
+
+    __slots__ = ("ids", "links", "problems", "landmarks", "text", "found", "local", "_line")
+
+    def getpos(self) -> tuple[int, int]:
+        return self._line, 0
+
+
+def _native_parse(text: str, resources: bool) -> _NativePage | None:
+    """The scan of the Rust scanner, or None if it leaves the page to ``html.parser``."""
+    r = _query.scan_html(text, resources, unescape, _UNESCAPE_ATTR)
+    return None if r is None else native_page(r)
+
+
+def native_page(r: tuple) -> _NativePage:
+    """A page from the tuple of the Rust scanner (``_query.scan_html``, or the native renderer)."""
+    ids, links, problems, landmarks, joined, res = r
+    p = _NativePage()
+    p.ids = set(ids)
+    p.links = links
+    p.landmarks = landmarks
+    p.text = [joined]
+    p.found = []
+    p.local = []
+    out = []
+    for kind, line, *rest in problems:
+        if kind == "duplicate":
+            out.append(f"line {line}: duplicate id {rest[0]!r}")
+        elif kind == "nothing-open":
+            out.append(f"line {line}: </{rest[0]}> with nothing open")
+        elif kind == "mismatch":
+            out.append(f"line {line}: </{rest[0]}> closes <{rest[1]}> opened at line {rest[2]}")
+        else:
+            out.append(f"line {line}: <{rest[0]}> is never closed")
+    p.problems = out
+    for kind, line, *rest in res:
+        p._line = line
+        if kind == "url":
+            _Resources._url(p, rest[0], rest[1])
+        elif kind == "css":
+            for m in _CSS_URL.finditer(rest[0]):
+                _Resources._url(p, m.group(1) or m.group(2), rest[1])
+        else:
+            for m in _SCRIPT_URL.finditer(rest[0]):
+                p.found.append((line, f"URL in an inline script {m.group(0)!r}"))
+    return p
 
 
 def landmark_problems(page: _Page) -> list[str]:
@@ -228,72 +297,72 @@ def check_output(out: Path, scans: dict[str, PageScan], resources: bool = False)
 
 def _check_site(out: Path, pages: dict[Path, PageScan]) -> list[str]:
     problems: list[str] = []
-    # Each link target is normalised lexically (the output has no symbolic links of its own) and
-    # looked up on disk once: a 230-space site has some 100,000 links to a few thousand files.
-    kinds: dict[Path, str | None] = {}
+    # Paths are handled as strings (normalised lexically: the output has no symbolic links of its
+    # own) and each link target is looked up on disk once: a 230-space site has some 700,000
+    # links to a few thousand files.
+    by_str = {str(p): page for p, page in pages.items()}
+    kinds: dict[str, str | None] = {}
 
-    def kind(target: Path) -> str | None:
-        if target not in kinds:
-            kinds[target] = "dir" if target.is_dir() else ("file" if target.exists() else None)
-        return kinds[target]
+    def kind(target: str) -> str | None:
+        k = kinds.get(target, "")
+        if k == "":
+            k = kinds[target] = "dir" if os.path.isdir(target) else ("file" if os.path.exists(target) else None)
+        return k
 
-    other_ids: dict[Path, set[str]] = {}  # the ids of linked HTML files that are not among the pages
+    other_ids: dict[str, set[str]] = {}  # the ids of linked HTML files that are not among the pages
 
-    def ids_of(target: Path) -> set[str]:
-        tpage = pages.get(target)
+    def ids_of(target: str) -> set[str]:
+        tpage = by_str.get(target)
         if tpage is not None:
             return tpage.ids
         if target not in other_ids:
-            other_ids[target] = parse_page(target).ids
+            other_ids[target] = parse_page(Path(target)).ids
         return other_ids[target]
 
-    # How a link resolves depends only on the directory of the page and the link: None (not
-    # followed), or (target (None: the page itself), fragment, its kind on disk, the ids to find
-    # the fragment among, if it is checked).
-    resolved: dict[tuple[str, str], tuple[Path | None, str, str | None, set[str] | None] | None] = {}
-    targets: dict[tuple[str, str], tuple[Path, str | None]] = {}  # by directory and URL path
+    def html(target: str) -> bool:  # Path(target).suffix == ".html"
+        name = os.path.basename(target)
+        return name.endswith(".html") and name != ".html"
+
+    # How a link's path resolves depends only on the directory of the page and the path: (target,
+    # its kind on disk, whether a fragment is checked among its ids: an HTML file).
+    targets: dict[tuple[str, str], tuple[str, str | None, bool]] = {}
     for path, page in pages.items():
         rel = path.relative_to(out)
         problems += [f"{rel}: {x}" for x in page.problems]
-        parent = path.parent
-        here = str(parent)
+        spath = str(path)
+        here = os.path.dirname(spath)
+        own: tuple[str, str | None, bool] | None = None
         for href, line in page.links:
-            key = (here, href)
-            if key in resolved:
-                r = resolved[key]
-            else:
+            if ":" in href or "?" in href or href.startswith("//"):
                 parts = urlsplit(href)
                 if parts.scheme or href.startswith("//"):
-                    r = None
-                elif not parts.path:
-                    r = (None, parts.fragment, None, None)
-                else:
-                    tkey = (here, parts.path)
-                    if tkey in targets:
-                        target, k = targets[tkey]
-                    else:
-                        target = Path(os.path.normpath(parent / unquote(parts.path)))
-                        if target not in pages and kind(target) == "file":
-                            target = target.resolve()
-                        k = kind(target)
-                        targets[tkey] = target, k
-                    ids = ids_of(target) if k == "file" and parts.fragment and target.suffix == ".html" else None
-                    r = (target, parts.fragment, k, ids)
-                resolved[key] = r
-            if r is None:
-                continue
-            target, fragment, k, ids = r
-            if target is None:  # a link within the page
-                target, k = path, kind(path)
-                ids = ids_of(path) if k == "file" and fragment and path.suffix == ".html" else None
+                    continue
+                upath, fragment = parts.path, parts.fragment
+            else:
+                upath, _, fragment = href.partition("#")
+            if not upath:  # a link within the page
+                if own is None:
+                    k = kind(spath)
+                    own = (spath, k, k == "file" and html(spath))
+                target, k, checked = own
+            else:
+                tkey = (here, upath)
+                r = targets.get(tkey)
+                if r is None:
+                    target = os.path.normpath(os.path.join(here, unquote(upath)))
+                    if target not in by_str and kind(target) == "file":
+                        target = str(Path(target).resolve())
+                    k = kind(target)
+                    r = targets[tkey] = (target, k, k == "file" and html(target))
+                target, k, checked = r
             if k is None:
                 problems.append(f"{rel}:{line}: broken link {href!r}")
                 continue
             if k == "dir":
                 problems.append(f"{rel}:{line}: link {href!r} names a directory (use index.html)")
                 continue
-            if ids is not None and unquote(fragment) not in ids:
-                problems.append(f"{rel}:{line}: link {href!r}: no id {fragment!r} in {target.name}")
+            if fragment and checked and unquote(fragment) not in ids_of(target):
+                problems.append(f"{rel}:{line}: link {href!r}: no id {fragment!r} in {os.path.basename(target)}")
     return problems
 
 
@@ -365,7 +434,7 @@ class _Resources(HTMLParser):
             for m in _CSS_URL.finditer(data):
                 self._url(m.group(1) or m.group(2), "<style>")
         if self._script:
-            for m in re.finditer(r"""(?:https?:)?//[A-Za-z0-9.-]+\.[A-Za-z]{2,}[^\s'"]*""", data):
+            for m in _SCRIPT_URL.finditer(data):
                 self.found.append((self.getpos()[0], f"URL in an inline script {m.group(0)!r}"))
 
 

@@ -30,6 +30,12 @@ import markdown
 from latex2mathml.converter import convert as latex_to_mathml
 from markupsafe import Markup
 
+from .. import _query
+
+
+#: Convert Markdown with the Rust port of a subset of Python-Markdown where it applies (it hands
+#: anything else back); ``tests/test_native_site.py`` compares the two.
+NATIVE_MARKDOWN = True
 
 #: Returned by a link resolver for a target this build does not list: the link becomes plain text.
 EXCLUDED = object()
@@ -364,10 +370,12 @@ class Renderer:
         """Render a Markdown body from ``source_file`` for a page at depth ``root`` ("" or "../")."""
         where = str(source_file)
         stripped, spans = extract_math(text, where)
-        self._link_proc.resolve = self._resolver(source_file, root, where)
-        self._link_proc.shift = shift
-        self._md_body.reset()
-        html = self._md_body.convert(stripped)
+        html = _query.markdown(stripped, shift) if NATIVE_MARKDOWN else None
+        if html is None:
+            self._link_proc.resolve = self._resolver(source_file, root, where)
+            self._link_proc.shift = shift
+            self._md_body.reset()
+            html = self._md_body.convert(stripped)
         return Markup(restore_math(html, spans, where))
 
     def content_links(self, text: str, source_file: Path) -> list[str]:
@@ -420,8 +428,10 @@ class Renderer:
         """Render Markdown that is not a content body (a Lean docstring): mathematics typeset,
         links left as written."""
         stripped, spans = extract_math(text, where)
-        self._md_plain.reset()
-        html = self._md_plain.convert(stripped)
+        html = _query.markdown(stripped) if NATIVE_MARKDOWN else None
+        if html is None:
+            self._md_plain.reset()
+            html = self._md_plain.convert(stripped)
         return Markup(restore_math(html, spans, where))
 
     def inline(self, text: str, where: str) -> Markup:
@@ -433,8 +443,10 @@ class Renderer:
         if hit is not None:
             return hit
         stripped, spans = extract_math(text, where)
-        self._md_inline.reset()
-        html = self._md_inline.convert(stripped)
+        html = _query.markdown(stripped) if NATIVE_MARKDOWN else None
+        if html is None:
+            self._md_inline.reset()
+            html = self._md_inline.convert(stripped)
         html = re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S)
         out = cache[text] = Markup(restore_math(html, spans, where))
         return out

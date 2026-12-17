@@ -115,7 +115,7 @@ RELEASED = _ReleasedProof()
 DEFINITION_KINDS = ("def", "abbrev", "opaque")
 
 
-@dataclass
+@dataclass(slots=True)
 class Decl:
     kind: str
     name: str | None  # fully qualified; None for an example or an anonymous instance
@@ -143,7 +143,7 @@ class Decl:
         return self.name.rsplit(".", 1)[-1] if self.name else None
 
 
-@dataclass
+@dataclass(slots=True)
 class Item:
     kind: str  # "doc" (a module docstring), "decl", "context" (variable, notation, ...)
     text: str = ""
@@ -1054,7 +1054,8 @@ _FAST_WORD_KWS = frozenset(
 _FAST_ERR_KWS = frozenset(("sorry", "admit"))
 _FAST_KW_HTML = {w: f'<span class="lk">{w}</span>' for w in _FAST_WORD_KWS}
 _FAST_LO_HTML = {w: f'<span class="lo">{_escape_token(w)}</span>' for w in (*_LEXER.operators, *_LEXER.punctuation)}
-_FAST_ALL_OPS = sorted(set((*_LEXER.operators, *_LEXER.punctuation)), key=len, reverse=True)
+FAST_OPS = tuple(sorted(set((*_LEXER.operators, *_LEXER.punctuation))))
+_FAST_ALL_OPS = sorted(FAST_OPS, key=len, reverse=True)
 _FAST_PREFIX_CHARS = {w[0] for w in _FAST_ALL_OPS if len(w) > 1}
 _FAST_SIMPLE_OPS = "".join(re.escape(w) for w in _FAST_ALL_OPS if len(w) == 1 and w not in _FAST_PREFIX_CHARS)
 _FAST_COMPLEX_OPS = "|".join(re.escape(w) for w in _FAST_ALL_OPS if len(w) > 1 or w in _FAST_PREFIX_CHARS)

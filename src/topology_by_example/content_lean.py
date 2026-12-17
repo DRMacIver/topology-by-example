@@ -69,6 +69,13 @@ _TBE_REF_RE = re.compile(r"TopologyByExample(?:\.[A-Za-z0-9_']+)+")
 _DOTTED_REF_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']+)+")
 
 
+# What every pattern of :func:`_hand_written_index` starts with (a filter for the lines it reads).
+_COMMAND_LEAD_RE = re.compile(
+    r"@\[|(?:public|meta|import|namespace|noncomputable|section|end|private|protected|scoped|local|unsafe"
+    r"|def|abbrev|theorem|lemma|structure|inductive|class|opaque|instance)\b"
+)
+
+
 def _qualified_name(ns: list[str], name: str) -> str:
     if name.startswith("_root_."):
         return name.removeprefix("_root_.")
@@ -92,6 +99,8 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
         stack: list[tuple[str, str | None]] = []
         for line in text.splitlines():
             s = line.strip()
+            if not _COMMAND_LEAD_RE.match(s):
+                continue  # none of the patterns below can match (most lines: proofs)
             mi = _IMPORT_LINE_RE.match(s)
             if mi:
                 imps.add(mi.group(1))

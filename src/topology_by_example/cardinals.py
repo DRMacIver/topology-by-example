@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
+from .records import compact
 from .yaml_load import safe_load_yaml
 
 
@@ -587,7 +588,8 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
 )
 
 
-@dataclass(frozen=True)
+@compact
+@dataclass(frozen=True, slots=True)
 class Trail:
     """Leaf properties (signed), named results and direct computations used."""
     facts: tuple[str, ...] = ()
@@ -600,14 +602,16 @@ class Trail:
                      tuple(dict.fromkeys(self.axioms + other.axioms)))
 
 
-@dataclass(frozen=True)
+@compact
+@dataclass(frozen=True, slots=True)
 class Bound:
     term: str
     strict: bool
     proof: Trail
 
 
-@dataclass(frozen=True)
+@compact
+@dataclass(frozen=True, slots=True)
 class Value:
     lower: Bound | None = None
     upper: Bound | None = None

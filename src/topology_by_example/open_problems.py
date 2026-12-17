@@ -9,6 +9,7 @@ bibliographic metadata so both the static site generator and CLI tools (such as
 from __future__ import annotations
 
 import collections
+import functools
 import json
 import math
 import random
@@ -492,7 +493,15 @@ class OpenProblemsCatalogue:
 
     def merged_from(self, problem_id: str) -> tuple[OpenProblemEntry, ...]:
         """Problems merged (directly) into ``problem_id`` by an equivalence award."""
-        return tuple(p for p in self.problems if p.merged_into == problem_id)
+        return self._merged_from.get(problem_id, ())
+
+    @functools.cached_property
+    def _merged_from(self) -> dict[str, tuple[OpenProblemEntry, ...]]:
+        out: dict[str, list[OpenProblemEntry]] = {}
+        for p in self.problems:
+            if p.merged_into:
+                out.setdefault(p.merged_into, []).append(p)
+        return {k: tuple(v) for k, v in out.items()}
 
     def bonuses_for(self, problem_id: str) -> tuple[BonusEvent, ...]:
         return tuple(b for b in self.bonuses if problem_id in b.problem_ids)

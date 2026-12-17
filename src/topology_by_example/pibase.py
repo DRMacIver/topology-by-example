@@ -29,6 +29,7 @@ from typing import Any, Iterable, Mapping
 
 import yaml
 
+from .records import compact
 from .yaml_load import safe_load_yaml
 
 PROPERTIES_FILE = "properties.yaml"
@@ -540,7 +541,8 @@ def validate_pibase(pb: PiBase) -> list[str]:
 # Deduction
 
 
-@dataclass(frozen=True)
+@compact
+@dataclass(frozen=True, slots=True)
 class Derivation:
     """How one value was obtained: asserted (``theorem is None``) or from a theorem.
 

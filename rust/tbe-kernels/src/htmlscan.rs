@@ -1,0 +1,715 @@
+//! The scan of a built page for the site check (`site/check.py`, `_Page` and `_Resources`).
+//!
+//! The reference is Python's `html.parser.HTMLParser` driving those handlers. This scanner
+//! tokenizes the HTML the site generator writes the same way and reports the same events. It
+//! handles a conservative subset of HTML: wherever HTMLParser's behaviour is subtle or differs
+//! between Python versions (processing instructions, CDATA sections, bogus comments, unusual
+//! characters in tag or attribute names, malformed tags, unterminated constructs, ...), it gives
+//! up and returns `None`, and the caller parses the page with HTMLParser instead.
+//!
+//! Character references are decoded by the caller's functions (Python's own), so they are
+//! decoded exactly as HTMLParser decodes them.
+
+/// A problem the page has, in the order HTMLParser's handlers find them (messages are formatted
+/// by the caller).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Problem {
+    /// `line N: duplicate id 'x'`
+    DuplicateId { line: u32, id: String },
+    /// `line N: </tag> with nothing open`
+    NothingOpen { line: u32, tag: String },
+    /// `line N: </tag> closes <top> opened at line M`
+    Mismatch {
+        line: u32,
+        tag: String,
+        top: String,
+        top_line: u32,
+    },
+    /// `line N: <tag> is never closed`
+    NeverClosed { line: u32, tag: String },
+}
+
+/// What the external-resource scan must look at, in order (`_Resources`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Resource {
+    /// A URL from an attribute that loads something: (line, URL, what).
+    Url {
+        line: u32,
+        url: String,
+        what: String,
+    },
+    /// CSS to search for `url(...)` and `@import` (a `style` attribute or element): (line, CSS, what).
+    Css {
+        line: u32,
+        css: String,
+        what: String,
+    },
+    /// The text of an inline script, to search for URLs.
+    Script { line: u32, text: String },
+}
+
+/// The scan of one page.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Scan {
+    /// Every non-empty id, in order (duplicates included).
+    pub ids: Vec<String>,
+    /// Every `href` and `src`, with its line.
+    pub links: Vec<(String, u32)>,
+    pub problems: Vec<Problem>,
+    /// (tag, id, aria-label, class) of each `<nav>`, `<main>` and `<a href="#main">`.
+    pub landmarks: Vec<(String, Option<String>, Option<String>, Option<String>)>,
+    /// The text outside scripts and code, joined.
+    pub text: String,
+    /// Only when resources were asked for.
+    pub resources: Vec<Resource>,
+}
+
+const VOID: &[&str] = &[
+    "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track",
+    "wbr",
+];
+/// Raw-text elements. Python 3.14 reads all of these as raw text; earlier versions only
+/// `script` and `style`, so the others are scanned only when their content has no `<`.
+const CDATA_ELEMENTS: &[&str] = &["script", "style", "xmp", "iframe", "noembed", "noframes"];
+const RCDATA_ELEMENTS: &[&str] = &["textarea", "title"];
+const RESOURCE_ATTRS: &[(&str, &[&str])] = &[
+    ("script", &["src"]),
+    ("link", &["href"]),
+    ("img", &["src", "srcset"]),
+    ("source", &["src", "srcset"]),
+    ("iframe", &["src"]),
+    ("embed", &["src"]),
+    ("video", &["src", "poster"]),
+    ("audio", &["src"]),
+    ("track", &["src"]),
+    ("object", &["data"]),
+    ("input", &["src"]),
+    ("image", &["href", "xlink:href"]),
+    ("use", &["href", "xlink:href"]),
+];
+const LINK_RELS_NOT_LOADED: &[&str] = &[
+    "canonical",
+    "alternate",
+    "author",
+    "license",
+    "help",
+    "next",
+    "prev",
+    "search",
+];
+
+/// HTMLParser's whitespace inside tags (`[\t\n\r\f ]`).
+#[inline]
+fn is_tag_space(b: u8) -> bool {
+    matches!(b, b'\t' | b'\n' | b'\r' | b'\x0c' | b' ')
+}
+
+/// Characters whose handling inside a tag differs between Python versions (`\s` against
+/// `[\t\n\r\f ]`, and NUL): a tag containing one outside a quoted value is left to HTMLParser.
+#[inline]
+fn is_awkward(c: char) -> bool {
+    c == '\0'
+        || (c.is_whitespace() && !matches!(c, '\t' | '\n' | '\r' | '\x0c' | ' '))
+        || matches!(c, '\x1c'..='\x1f')
+}
+
+/// Whether `s` has a character [`is_awkward`] rejects (by bytes when it is ASCII).
+fn has_awkward(s: &str) -> bool {
+    if s.is_ascii() {
+        s.bytes()
+            .any(|b| matches!(b, b'\0' | b'\x0b' | b'\x1c'..=b'\x1f'))
+    } else {
+        s.chars().any(is_awkward)
+    }
+}
+
+fn is_plain_name(name: &str) -> bool {
+    name.bytes()
+        .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b':' | b'.'))
+}
+
+use std::borrow::Cow;
+
+type Attrs<'s> = Vec<(Cow<'s, str>, Option<Cow<'s, str>>)>;
+
+fn attr<'a, 's>(attrs: &'a Attrs<'s>, name: &str) -> Option<&'a Option<Cow<'s, str>>> {
+    // the last one wins, as in a dict made from the list
+    attrs.iter().rev().find(|(k, _)| k == name).map(|(_, v)| v)
+}
+
+fn attr_str<'a>(attrs: &'a Attrs<'_>, name: &str) -> Option<&'a str> {
+    attr(attrs, name).and_then(|v| v.as_deref())
+}
+
+fn attr_owned(attrs: &Attrs<'_>, name: &str) -> Option<String> {
+    attr_str(attrs, name).map(str::to_string)
+}
+
+/// A name in lower case, borrowed when it already is.
+fn lower(name: &str) -> Cow<'_, str> {
+    if name.bytes().any(|b| b.is_ascii_uppercase()) {
+        Cow::Owned(name.to_ascii_lowercase())
+    } else {
+        Cow::Borrowed(name)
+    }
+}
+
+struct Scanner<'s, U, A> {
+    src: &'s str,
+    bytes: &'s [u8],
+    /// the line of `pos_line_at`
+    line: u32,
+    pos_line_at: usize,
+    unescape: U,
+    unescape_attr: A,
+    resources: bool,
+    scan: Scan,
+    // _Page state
+    stack: Vec<(Cow<'s, str>, u32)>,
+    seen_ids: std::collections::HashSet<String>,
+    in_script: bool,
+    in_code: u32,
+    // _Resources state
+    res_style: bool,
+    res_script: bool,
+}
+
+impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
+    /// The line of byte offset `i` (offsets only move forward).
+    fn line_at(&mut self, i: usize) -> u32 {
+        debug_assert!(i >= self.pos_line_at);
+        self.line += self.bytes[self.pos_line_at..i]
+            .iter()
+            .filter(|&&b| b == b'\n')
+            .count() as u32;
+        self.pos_line_at = i;
+        self.line
+    }
+
+    fn data(&mut self, raw: &str, line: u32, escapable: bool) {
+        if raw.is_empty() {
+            return;
+        }
+        let owned;
+        let text: &str = if escapable && raw.contains('&') {
+            owned = (self.unescape)(raw);
+            &owned
+        } else {
+            raw
+        };
+        if !self.in_script && self.in_code == 0 {
+            self.scan.text.push_str(text);
+        }
+        if self.resources {
+            if self.res_style {
+                self.scan.resources.push(Resource::Css {
+                    line,
+                    css: text.to_string(),
+                    what: "<style>".into(),
+                });
+            }
+            if self.res_script {
+                self.scan.resources.push(Resource::Script {
+                    line,
+                    text: text.to_string(),
+                });
+            }
+        }
+    }
+
+    /// Parse the tag starting at `i` (just after `<`, or after `</`): its name, attributes and
+    /// the offset after it, and whether it ends with `/>`. `None`: give up on the page.
+    fn tag(&mut self, i: usize, attrs: &mut Attrs<'s>) -> Option<(Cow<'s, str>, usize, bool)> {
+        attrs.clear();
+        let src: &'s str = self.src;
+        let b = self.bytes;
+        let n = b.len();
+        let mut k = i;
+        if k >= n || !b[k].is_ascii_alphabetic() {
+            return None;
+        }
+        while k < n && !is_tag_space(b[k]) && b[k] != b'/' && b[k] != b'>' {
+            k += 1;
+        }
+        let name = &src[i..k];
+        if !is_plain_name(name) {
+            return None;
+        }
+        let tag = lower(name);
+        loop {
+            // separators: [\t\n\r\f ] or a slash not followed by '>'
+            while k < n && (is_tag_space(b[k]) || (b[k] == b'/' && k + 1 < n && b[k + 1] != b'>')) {
+                k += 1;
+            }
+            if k >= n {
+                return None;
+            }
+            if b[k] == b'>' {
+                return Some((tag, k + 1, false));
+            }
+            if b[k] == b'/' {
+                // the separators stop at a slash only when '>' follows it, or at the end of input
+                if k + 1 < n && b[k + 1] == b'>' {
+                    return Some((tag, k + 2, true));
+                }
+                return None;
+            }
+            // an attribute: it must follow a quote, whitespace or a slash
+            if !matches!(b[k - 1], b'\'' | b'"' | b'/') && !is_tag_space(b[k - 1]) {
+                return None;
+            }
+            let start = k;
+            while k < n && !is_tag_space(b[k]) && !matches!(b[k], b'/' | b'=' | b'>') {
+                k += 1;
+            }
+            let aname = &src[start..k];
+            if aname.is_empty() || !is_plain_name(aname) {
+                return None;
+            }
+            let mut j = k;
+            while j < n && is_tag_space(b[j]) {
+                j += 1;
+            }
+            let mut value = None;
+            if j < n && b[j] == b'=' {
+                j += 1;
+                while j < n && is_tag_space(b[j]) {
+                    j += 1;
+                }
+                if j >= n {
+                    return None;
+                }
+                let raw = match b[j] {
+                    q @ (b'"' | b'\'') => {
+                        let close = src[j + 1..].find(q as char)? + j + 1;
+                        let v = &src[j + 1..close];
+                        k = close + 1;
+                        v
+                    }
+                    // `a==b` and `a=>`: versions differ, or the tag is odd
+                    b'=' | b'>' => return None,
+                    _ => {
+                        let s = j;
+                        while j < n && b[j] != b'>' && !is_tag_space(b[j]) {
+                            j += 1;
+                        }
+                        let v = &src[s..j];
+                        // a bare value that looks quoted would be unquoted by HTMLParser
+                        if has_awkward(v) || v.ends_with(['"', '\'']) {
+                            return None;
+                        }
+                        k = j;
+                        v
+                    }
+                };
+                value = Some(if !raw.is_empty() && raw.contains('&') {
+                    Cow::Owned((self.unescape_attr)(raw))
+                } else {
+                    Cow::Borrowed(raw)
+                });
+            }
+            attrs.push((lower(aname), value));
+            if k < n && !is_tag_space(b[k]) && !matches!(b[k], b'/' | b'>') {
+                // e.g. a quoted value followed at once by another attribute: allowed (the
+                // lookbehind above accepts a quote), so carry on
+                if !matches!(b[k - 1], b'\'' | b'"') {
+                    return None;
+                }
+            }
+        }
+    }
+
+    fn start_tag(&mut self, tag: Cow<'s, str>, attrs: &Attrs<'s>, line: u32, selfclosing: bool) {
+        // _Page
+        if !attrs.is_empty() {
+            let id_val = attr_str(attrs, "id")
+                .filter(|s| !s.is_empty())
+                .map(str::to_string);
+            let href = attr_owned(attrs, "href");
+            let src = attr_owned(attrs, "src");
+            if !selfclosing
+                && (tag == "nav"
+                    || tag == "main"
+                    || (tag == "a" && href.as_deref() == Some("#main")))
+            {
+                self.scan.landmarks.push((
+                    tag.to_string(),
+                    attr_owned(attrs, "id"),
+                    attr_owned(attrs, "aria-label"),
+                    attr_owned(attrs, "class"),
+                ));
+            }
+            if let Some(id) = id_val {
+                if !selfclosing && !self.seen_ids.insert(id.clone()) {
+                    self.scan.problems.push(Problem::DuplicateId {
+                        line,
+                        id: id.clone(),
+                    });
+                }
+                if selfclosing {
+                    self.seen_ids.insert(id.clone());
+                }
+                self.scan.ids.push(id);
+            }
+            if let Some(h) = href {
+                self.scan.links.push((h, line));
+            }
+            if let Some(s) = src {
+                self.scan.links.push((s, line));
+            }
+        } else if !selfclosing && (tag == "nav" || tag == "main") {
+            self.scan
+                .landmarks
+                .push((tag.to_string(), None, None, None));
+        }
+        if !selfclosing {
+            if !VOID.contains(&tag.as_ref()) {
+                self.stack.push((tag.clone(), line));
+            }
+            if tag == "script" {
+                self.in_script = true;
+            } else if tag == "pre" || tag == "code" {
+                self.in_code += 1;
+            }
+        }
+        // _Resources (the same for a self-closing tag)
+        if self.resources {
+            self.resource_tag(&tag, attrs, line);
+        }
+    }
+
+    fn resource_tag(&mut self, tag: &str, attrs: &Attrs<'_>, line: u32) {
+        if !attrs.is_empty() {
+            let res_keys = RESOURCE_ATTRS
+                .iter()
+                .find(|(t, _)| *t == tag)
+                .map(|(_, k)| *k);
+            if res_keys.is_some() || tag == "script" {
+                if let Some(keys) = res_keys {
+                    let rels_not_loaded = if tag == "link" {
+                        let rel = attr_str(attrs, "rel").unwrap_or("");
+                        let rels: Vec<&str> = rel.split_ascii_whitespace().collect();
+                        // non-ASCII rels are left to HTMLParser by the caller's check below
+                        !rels.is_empty()
+                            && rels.iter().all(|r| {
+                                LINK_RELS_NOT_LOADED.contains(&r.to_ascii_lowercase().as_str())
+                            })
+                    } else {
+                        false
+                    };
+                    for k in keys {
+                        if let Some(v) = attr_str(attrs, k) {
+                            if !v.is_empty() && !rels_not_loaded {
+                                self.scan.resources.push(Resource::Url {
+                                    line,
+                                    url: v.to_string(),
+                                    what: format!("<{tag} {k}>"),
+                                });
+                            }
+                        }
+                    }
+                }
+                if let Some(style) = attr_str(attrs, "style").filter(|s| !s.is_empty()) {
+                    self.scan.resources.push(Resource::Css {
+                        line,
+                        css: style.to_string(),
+                        what: format!("<{tag} style>"),
+                    });
+                }
+                self.res_style = tag == "style";
+                let has_src = attr_str(attrs, "src").is_some_and(|s| !s.is_empty());
+                let type_ok = match attr(attrs, "type") {
+                    None | Some(None) => true,
+                    Some(Some(t)) => matches!(t.as_ref(), "" | "text/javascript" | "module"),
+                };
+                self.res_script = tag == "script" && !has_src && type_ok;
+                return;
+            }
+            if let Some(style) = attr_str(attrs, "style").filter(|s| !s.is_empty()) {
+                self.scan.resources.push(Resource::Css {
+                    line,
+                    css: style.to_string(),
+                    what: format!("<{tag} style>"),
+                });
+            }
+        }
+        self.res_style = tag == "style";
+        self.res_script = tag == "script";
+    }
+
+    fn end_tag(&mut self, tag: Cow<'s, str>, line: u32) {
+        if (tag == "pre" || tag == "code") && self.in_code > 0 {
+            self.in_code -= 1;
+        }
+        if tag == "script" {
+            self.in_script = false;
+        }
+        self.res_style = false;
+        self.res_script = false;
+        if VOID.contains(&tag.as_ref()) {
+            return;
+        }
+        match self.stack.last() {
+            None => self.scan.problems.push(Problem::NothingOpen {
+                line,
+                tag: tag.into_owned(),
+            }),
+            Some((top, top_line)) if *top != tag => {
+                self.scan.problems.push(Problem::Mismatch {
+                    line,
+                    tag: tag.to_string(),
+                    top: top.to_string(),
+                    top_line: *top_line,
+                });
+                if let Some(at) = self.stack.iter().rposition(|(t, _)| *t == tag) {
+                    self.stack.truncate(at);
+                }
+            }
+            Some(_) => {
+                self.stack.pop();
+            }
+        }
+    }
+
+    fn run(mut self) -> Option<Scan> {
+        let b = self.bytes;
+        let n = b.len();
+        let mut i = 0;
+        // the element whose raw text is being read (script, style, title, ...), and whether its
+        // character references are decoded
+        let mut cdata: Option<(Cow<'s, str>, bool)> = None;
+        let mut attrs: Attrs<'s> = Vec::new();
+        let src: &'s str = self.src;
+        while i < n {
+            if let Some((elem, escapable)) = cdata.take() {
+                // up to `</elem` followed by [\t\n\r\f />], case-insensitively
+                let mut j = i;
+                let found = loop {
+                    let Some(at) = self.src[j..].find("</") else {
+                        break None;
+                    };
+                    let at = j + at;
+                    let after = at + 2 + elem.len();
+                    if after < n
+                        && self.src.is_char_boundary(after)
+                        && self.src[at + 2..after].eq_ignore_ascii_case(&elem)
+                        && (is_tag_space(b[after]) || b[after] == b'/' || b[after] == b'>')
+                    {
+                        break Some(at);
+                    }
+                    j = at + 2;
+                };
+                let j = found?;
+                if elem != "script" && elem != "style" && self.src[i..j].contains('<') {
+                    return None;
+                }
+                let line = self.line_at(i);
+                let raw = &self.src[i..j];
+                self.data(raw, line, escapable);
+                i = j;
+                // the end tag itself is read below
+            }
+            let j = match self.src[i..].find('<') {
+                Some(at) => i + at,
+                None => n,
+            };
+            if i < j {
+                let line = self.line_at(i);
+                let raw = &self.src[i..j];
+                self.data(raw, line, true);
+            }
+            i = j;
+            if i >= n {
+                break;
+            }
+            let line = self.line_at(i);
+            let rest = &b[i..];
+            if rest.len() > 1 && rest[1].is_ascii_alphabetic() {
+                let (tag, end, selfclosing) = self.tag(i + 1, &mut attrs)?;
+                if tag == "plaintext" {
+                    return None;
+                }
+                if has_awkward(&self.src[i..end]) {
+                    // outside quoted values this matters; inside them it would not, but such
+                    // pages are rare enough to leave to HTMLParser
+                    return None;
+                }
+                if tag == "link" {
+                    if let Some(rel) = attr_str(&attrs, "rel") {
+                        if !rel.is_ascii() {
+                            return None;
+                        }
+                    }
+                }
+                let enters = !selfclosing
+                    && (CDATA_ELEMENTS.contains(&tag.as_ref())
+                        || RCDATA_ELEMENTS.contains(&tag.as_ref()));
+                let escapable = RCDATA_ELEMENTS.contains(&tag.as_ref());
+                let name = tag.clone();
+                self.start_tag(tag, &attrs, line, selfclosing);
+                if enters {
+                    cdata = Some((name, escapable));
+                }
+                i = end;
+            } else if rest.starts_with(b"</") {
+                // `</` name [\t\n\r\f ]* `>`, the name of HTML's usual characters
+                let mut k = i + 2;
+                if k >= n || !b[k].is_ascii_alphabetic() {
+                    return None;
+                }
+                while k < n
+                    && (b[k].is_ascii_alphanumeric() || matches!(b[k], b'-' | b'.' | b':' | b'_'))
+                {
+                    k += 1;
+                }
+                let tag = lower(&src[i + 2..k]);
+                while k < n && is_tag_space(b[k]) {
+                    k += 1;
+                }
+                if k >= n || b[k] != b'>' {
+                    return None;
+                }
+                self.end_tag(tag, line);
+                i = k + 1;
+            } else if rest.starts_with(b"<!--") {
+                let body_start = i + 4;
+                let close = self.src[body_start..].find("-->")? + body_start;
+                // `--!>` closes a comment in some versions, and `<!-->`, `<!--->` abruptly
+                if self.src[body_start..close].contains("--!>")
+                    || self.src[body_start..].starts_with('>')
+                    || self.src[body_start..].starts_with("->")
+                {
+                    return None;
+                }
+                i = close + 3;
+            } else if rest.len() >= 9 && rest[..9].eq_ignore_ascii_case(b"<!doctype") {
+                let gt = self.src[i + 9..].find('>')? + i + 9;
+                i = gt + 1;
+            } else if rest.len() > 1 && !matches!(rest[1], b'!' | b'?' | b'/') {
+                // a lone '<' is text
+                self.data("<", line, false);
+                i += 1;
+            } else {
+                return None;
+            }
+        }
+        if cdata.is_some() {
+            return None;
+        }
+        for (tag, line) in std::mem::take(&mut self.stack) {
+            self.scan.problems.push(Problem::NeverClosed {
+                line,
+                tag: tag.into_owned(),
+            });
+        }
+        Some(self.scan)
+    }
+}
+
+/// Scan a page (whose line ends are `\n`). `unescape` decodes the character references of text
+/// and `unescape_attr` those of attribute values; `None` means the page should be parsed by
+/// HTMLParser instead.
+pub fn scan<U: FnMut(&str) -> String, A: FnMut(&str) -> String>(
+    src: &str,
+    resources: bool,
+    unescape: U,
+    unescape_attr: A,
+) -> Option<Scan> {
+    if src.contains('\r') {
+        return None;
+    }
+    Scanner {
+        src,
+        bytes: src.as_bytes(),
+        line: 1,
+        pos_line_at: 0,
+        unescape,
+        unescape_attr,
+        resources,
+        scan: Scan::default(),
+        stack: Vec::new(),
+        seen_ids: Default::default(),
+        in_script: false,
+        in_code: 0,
+        res_style: false,
+        res_script: false,
+    }
+    .run()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn s(src: &str) -> Option<Scan> {
+        scan(
+            src,
+            true,
+            |t| t.replace("&amp;", "&"),
+            |t| t.replace("&amp;", "&"),
+        )
+    }
+
+    #[test]
+    fn ids_links_and_lines() {
+        let sc = s("<!DOCTYPE html>\n<a href=\"#main\">x</a>\n<p id=a>y<img src='i.png'/></p>\n<p id=\"a\"></p>").unwrap();
+        assert_eq!(sc.ids, vec!["a", "a"]);
+        assert_eq!(
+            sc.links,
+            vec![("#main".to_string(), 2), ("i.png".to_string(), 3)]
+        );
+        assert_eq!(
+            sc.problems,
+            vec![Problem::DuplicateId {
+                line: 4,
+                id: "a".into()
+            }]
+        );
+        assert_eq!(sc.text, "\nx\ny\n");
+    }
+
+    #[test]
+    fn nesting_problems() {
+        let sc = s("<div><span></div>\n</p><b>").unwrap();
+        assert_eq!(
+            sc.problems,
+            vec![
+                Problem::Mismatch {
+                    line: 1,
+                    tag: "div".into(),
+                    top: "span".into(),
+                    top_line: 1
+                },
+                Problem::NothingOpen {
+                    line: 2,
+                    tag: "p".into()
+                },
+                Problem::NeverClosed {
+                    line: 2,
+                    tag: "b".into()
+                },
+            ]
+        );
+    }
+
+    #[test]
+    fn script_text_is_raw_and_not_text() {
+        let sc = s("<script>if (a<b) x = '<p>';</script><code>{{c}}</code>{%").unwrap();
+        assert_eq!(sc.text, "{%");
+        assert_eq!(
+            sc.resources,
+            vec![Resource::Script {
+                line: 1,
+                text: "if (a<b) x = '<p>';".into()
+            }]
+        );
+    }
+
+    #[test]
+    fn gives_up_on_unusual_markup() {
+        assert_eq!(s("<?xml?>"), None);
+        assert_eq!(s("<![CDATA[x]]>"), None);
+        assert_eq!(s("<a href=\"x"), None);
+        assert_eq!(s("<script>never closed"), None);
+    }
+}

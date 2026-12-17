@@ -1,0 +1,9 @@
+//! Hot inner loops of the Python tooling, exposed through `topology_by_example._query`.
+//!
+//! Each kernel reproduces a Python reference implementation exactly (same results, same order),
+//! and the Python test suite compares the two on the real content.
+
+pub mod htmlscan;
+pub mod leanhl;
+pub mod md;
+pub mod propagate;

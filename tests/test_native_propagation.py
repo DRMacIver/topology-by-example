@@ -1,0 +1,154 @@
+"""The Rust propagation kernel (``_query.ClauseSet``) against its Python reference implementation
+(``content._unit_propagate`` and ``content._preferred_derivations``): the same derived values, in
+the same order, with the same derivations, and the same violations."""
+
+from __future__ import annotations
+
+import random
+from pathlib import Path
+
+import pytest
+
+from topology_by_example import content as content_mod
+from topology_by_example.content import (
+    CONTENT_DIR,
+    STATUSES,
+    Derivation,
+    _native_clause_set,
+    _occurrences,
+    _preferred_derivations,
+    _unit_propagate,
+    literal_str,
+    load_content,
+    space_row,
+    validate_content,
+)
+
+FIXTURE = Path(__file__).parent / "fixtures" / "content"
+
+
+def _reference(facts, clauses, secondary, order, deferred, subj_of):
+    occurs = _occurrences(clauses)
+    known, problems = _unit_propagate(facts, clauses, occurs, subj_of=subj_of)
+    best = _preferred_derivations(facts, clauses, known, secondary, order, deferred, occurs, subj_of=subj_of)
+    return [(k, best.get(k, d)) for k, d in known.items()], problems
+
+
+def _native(facts, clauses, secondary, order, deferred, subj_of, roles):
+    cs, keys, key_index = _native_clause_set(clauses, roles, secondary, order, deferred)
+    fk, fv, fs = [], [], []
+    for k, d in facts.items():
+        if k in key_index:
+            fk.append(key_index[k])
+            fv.append(d.value)
+            fs.append(content_mod.STATUS_RANK.get(d.status, -1))
+    names = [subj_of[r] for r in roles]
+    rank = {n: i for i, n in enumerate(sorted(names))}
+    derived, violations = cs.propagate(fk, fv, fs, [rank[n] for n in names])
+    out = list(facts.items())
+    for ki, v, st, j in derived:
+        s, p = keys[ki]
+        tid, _, lits = clauses[j]
+        out.append(((s, p), Derivation(v, STATUSES[st], tid,
+                                       tuple((subj_of[a], b, not w) for a, b, w in lits if (a, b, w) != (s, p, v)))))
+    problems = []
+    for j in violations:
+        tid, _, lits = clauses[j]
+        msg = f"{tid} is violated by " + ", ".join(f"{subj_of[a]}:{literal_str((b, not w))}" for a, b, w in lits)
+        if msg not in problems:
+            problems.append(msg)
+    return out, problems
+
+
+def _random_case(rng: random.Random):
+    """Small clause sets over few roles, properties and theorems, so that derivations tie often."""
+    roles = ["_r", "_a0", "_a1"][: rng.randint(1, 3)]
+    # subjects whose names sort in a random order relative to the roles
+    subj_of = {r: rng.choice("xyz") + str(i) for i, r in enumerate(roles)}
+    props = [f"p{i}" for i in range(rng.randint(2, 7))]
+    tids = [f"t{i}" for i in range(rng.randint(1, 6))]
+    statuses = list(STATUSES) + (["expected"] if rng.random() < 0.1 else [])
+    clauses = []
+    for _ in range(rng.randint(1, 25)):
+        n = rng.choice([1, 2, 2, 3, 3, 3, 4])
+        lits = tuple((rng.choice(roles), rng.choice(props), rng.random() < 0.5) for _ in range(n))
+        clauses.append((rng.choice(tids), rng.choice(statuses), lits))
+        if rng.random() < 0.2:
+            # the same clause again, perhaps with another status: only the clause order breaks the tie
+            clauses.append((clauses[-1][0], rng.choice(statuses), lits))
+    facts = {}
+    for _ in range(rng.randint(0, 5)):
+        k = (rng.choice(roles), rng.choice(props))
+        facts[k] = Derivation(rng.random() < 0.5, rng.choice(statuses))
+    secondary = frozenset(p for p in props if rng.random() < 0.3)
+    order = tuple(rng.sample(props, rng.randint(0, len(props))))
+    deferred = frozenset(t for t in tids if rng.random() < 0.3)
+    return facts, clauses, secondary, order, deferred, subj_of, roles
+
+
+def _outcome(f, *args):
+    try:
+        return f(*args)
+    except KeyError:
+        return "KeyError"
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_random_clause_sets_agree(seed):
+    rng = random.Random(seed)
+    for _ in range(500):
+        facts, clauses, secondary, order, deferred, subj_of, roles = _random_case(rng)
+        expected = _outcome(_reference, facts, clauses, secondary, order, deferred, subj_of)
+        got = _outcome(_native, facts, clauses, secondary, order, deferred, subj_of, roles)
+        assert got == expected, (facts, clauses, secondary, order, deferred, subj_of)
+
+
+def test_clause_sets_pickle():
+    import pickle
+
+    clauses = [("t", "lean", (("_r", "a", False), ("_r", "b", True)))]
+    cs, keys, _ = _native_clause_set(clauses, ("_r",), frozenset(), (), frozenset())
+    again = pickle.loads(pickle.dumps(cs))
+    assert again.propagate([0], [True], [2], [0]) == cs.propagate([0], [True], [2], [0]) == ([(1, True, 2, 0)], [])
+
+
+@pytest.fixture
+def shadow(monkeypatch):
+    """Compute every row both ways and require the same result (values in the same order)."""
+    original = content_mod._combine
+    calls = []
+
+    def both(*args, **kwargs):
+        native = original(*args, **kwargs)
+        monkeypatch.setattr(content_mod, "NATIVE_PROPAGATION", False)
+        try:
+            ref = original(*args, **kwargs)
+        finally:
+            monkeypatch.setattr(content_mod, "NATIVE_PROPAGATION", True)
+        assert list(native.derivations.items()) == list(ref.derivations.items()), native.subject
+        assert native.contradictions == ref.contradictions, native.subject
+        calls.append(native.subject)
+        return native
+
+    monkeypatch.setattr(content_mod, "_combine", both)
+    return calls
+
+
+def test_toy_rows_agree(shadow):
+    c = load_content(FIXTURE)
+    for sid in c.spaces:
+        space_row(c, sid)
+        for axiom in c.axioms:
+            space_row(c, sid, (axiom,))
+            space_row(c, sid, ("~" + axiom,))
+    assert shadow
+
+
+@pytest.mark.integration
+def test_real_content_rows_agree(shadow):
+    c = load_content(CONTENT_DIR)
+    validate_content(c)
+    for sid in c.spaces:
+        space_row(c, sid)
+        space_row(c, sid, ("ch",))
+    assert len(shadow) > 1000
