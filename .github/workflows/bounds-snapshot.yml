@@ -1,15 +1,16 @@
-# Capture a fresh exact-#SAT combinatorial bounds snapshot (Python 3.13 + pyganak).
-#
-# Does not require a ruleset bypass on `main`: uploads the updated
-# `data/bounds-history/snapshots.yaml` as a workflow artifact and opens/updates a
-# pull request on `bot/bounds-snapshot` when repository settings allow GitHub
-# Actions to create pull requests.
+# Capture a fresh exact-#SAT combinatorial bounds snapshot (Python 3.13 + pyganak)
+# and push it directly to `main`.
 
 name: Bounds snapshot
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "data/open-problems/solutions/**"
   schedule:
-    # Nightly at 04:17 UTC (skips cleanly if content/ and solutions/ are unchanged since latest snapshot)
+    # Nightly safety net at 04:17 UTC (skips cleanly if nothing changed since latest snapshot)
     - cron: "17 4 * * *"
   workflow_dispatch:
     inputs:
@@ -24,11 +25,11 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  actions: write
 
 concurrency:
   group: bounds-snapshot
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   snapshot:
@@ -92,15 +93,7 @@ jobs:
             --with pyyaml --with python-sat --with jinja2 --with markdown --with latex2mathml \
             python tools/scoring.py check
 
-      - name: Upload updated snapshots.yaml artifact
-        if: steps.check.outputs.run == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: bounds-snapshots
-          path: data/bounds-history/snapshots.yaml
-          retention-days: 30
-
-      - name: Push branch and open/update PR (best effort)
+      - name: Commit and push updated snapshots.yaml to main
         if: steps.check.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -109,22 +102,21 @@ jobs:
             echo "No diff in data/bounds-history/snapshots.yaml."
             exit 0
           fi
-          branch="bot/bounds-snapshot"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$branch"
-          git add data/bounds-history/snapshots.yaml
           ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          git add data/bounds-history/snapshots.yaml
           git commit -m "Update combinatorial bounds snapshot ($ts)"
-          git push --force-with-lease origin "$branch"
-          existing=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number' || true)
-          if [ -n "$existing" ]; then
-            echo "Updated existing PR #$existing on $branch."
-          else
-            gh pr create \
-              --base main \
-              --head "$branch" \
-              --title "Update combinatorial bounds snapshot (${ts:0:10})" \
-              --body "Automated exact-#SAT bounds snapshot captured at \`$ts\` (commit \`$(git rev-parse --short HEAD~1)\`)." \
-              || echo "PR creation not enabled for GITHUB_TOKEN; updated snapshots.yaml is available in the workflow artifact and on branch $branch."
-          fi
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              # GITHUB_TOKEN pushes do not auto-trigger push workflows; dispatch Pages so the live site refreshes.
+              gh workflow run pages.yml --ref main || true
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying after rebase..."
+            sleep 3
+          done
+          echo "Failed to push bounds snapshot to main after 3 attempts." >&2
+          exit 1
