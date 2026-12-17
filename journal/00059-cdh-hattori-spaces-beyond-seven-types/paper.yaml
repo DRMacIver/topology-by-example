@@ -1,0 +1,80 @@
+id: TBE-J-00059
+slug: cdh-hattori-spaces-beyond-seven-types
+title: "Countably Dense Homogeneous Hattori Spaces Beyond the Seven Classical Types"
+short_title: "CDH Hattori spaces beyond the seven types"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "General Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+  - "Claude Fable 5.2"
+  - "Claude Opus"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster (building on earlier formalisation by Claude Fable 5.2 and Claude Opus, contributed by Lucas Wiman)"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the proof and Lean 4 formalisation"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Contributed the underlying split Cantor space and Hausdorff-gap formalisation"
+open_problems:
+  - TBE-OP-0607
+  - TBE-OP-1364
+  - TBE-OP-1792
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0607.disproved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0607.disproved1364
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0607.disproved1792
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0607.line_cdh
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0607.compact_cdh
+abstract: >-
+  For a subset $A \subseteq \mathbb{R}$, the Hattori space $H(A)$ is the real line
+  endowed with Euclidean neighbourhoods at points of $A$ and Sorgenfrey half-open
+  intervals $[x, y)$ at points of $\mathbb{R} \setminus A$; its ordered
+  compactification $K(A)$ splits every point of $\mathbb{R} \setminus A$ into a
+  lexicographic pair and adjoins endpoints $-\infty$ and $+\infty$. Chatyrko and
+  Karassev (2021) asked whether every countably dense homogeneous (CDH) Hattori
+  space is homeomorphic to one of the seven spaces $\mathbb{R}$, $\mathbb{P}$,
+  $S$, $\mathbb{R} \oplus S$, $\mathbb{R} \oplus \mathbb{P}$, $S \oplus \mathbb{P}$,
+  or $\mathbb{R} \oplus S \oplus \mathbb{P}$ (Question 2.13), conjectured that a
+  CDH Hattori space with $|A| = \mathfrak{c}$ and uncountable dense complement
+  $\mathbb{R} \setminus A$ must be homeomorphic to $S \oplus \mathbb{P}$
+  (Conjecture 2.22), and asked whether the Cantor set $2^{\mathbb{N}}$ is the only
+  CDH compactification of the form $K(A)$ (Question 3.5). We settle all three in
+  $\mathsf{ZFC}$ by constructing a single subset $A \subseteq \mathbb{R}$ for
+  which both $H(A)$ and $K(A)$ are CDH, $K(A)$ is nonmetrizable, every nonempty
+  open subset of $H(A)$ contains uncountably many points of $\mathbb{R} \setminus A$
+  (ruling out any nonempty second-countable open subspace), and $A$ contains a
+  homeomorphic copy of the Cantor set inside $H(A)$ (ruling out the Sorgenfrey
+  line $S$ and giving $|A| = \mathfrak{c}$). The construction starts from an
+  uncountable tail-saturated $\lambda'$-set $Y \subseteq 2^{\mathbb{N}}$ without
+  eventually constant sequences (built from a Hausdorff gap), identifies the split
+  Cantor space $X(Y)$ of Hernández-Gutiérrez, Hrušák, and van Mill (2014) with
+  $K(A)$ via binary evaluation, and refines the back-and-forth fan-swap matching
+  argument so that every stage and its coordinatewise limit preserve the
+  right-hand section corresponding to $H(A)$.
+novelty_note: >-
+  This article settles Question 2.13 (TBE-OP-0607), Conjecture 2.22 (TBE-OP-1364),
+  and Question 3.5 (TBE-OP-1792) of V. A. Chatyrko and A. Karassev, *Countable
+  dense homogeneity and Hattori spaces*, Questions and Answers in General Topology
+  39(2) (2021), 73–87. The compact nonmetrizable CDH split Cantor space $X(Y)$
+  over an uncountable tail-saturated $\lambda'$-set $Y \subseteq 2^{\mathbb{N}}$
+  is due to R. Hernández-Gutiérrez, M. Hrušák, and J. van Mill, *Countable dense
+  homogeneity and $\lambda$-sets*, Fundamenta Mathematicae 226 (2014), 157–172
+  (arXiv:1809.06819), Theorems 5.5 and 5.7, using the $\mathsf{ZFC}$ existence of
+  an uncountable $\lambda'$-set via a Hausdorff gap (Hausdorff, 1936; Miller,
+  1984). Identifying $X(Y)$ with $K(A)$ via binary evaluation immediately yields
+  the negative answer to Question 3.5 (TBE-OP-1792); the section-preserving
+  refinement of the back-and-forth fan-swap argument establishes countable dense
+  homogeneity of the Hattori line $H(A)$ itself and settles Question 2.13 and
+  Conjecture 2.22. Literature searches through 2026 located no published solution
+  to Question 2.13 or Conjecture 2.22; we make no priority claim and present the
+  complete, self-contained $\mathsf{ZFC}$ proof.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00059-v1.0.0.pdf"

@@ -1,0 +1,276 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\cut}{\operatorname{cut}}
+\newcommand{\id}{\operatorname{id}}
+
+\title[Nonminimal Component Quotient of a Countably Compact Minimal Group]{A Countably Compact Minimal Group Whose Quotient by the Identity Component Fails Minimality}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ a non-abelian countably compact minimal Hausdorff topological group $W$ whose connected component of the identity $c(W)$ is compact, yet whose quotient $W / c(W)$ is not minimal. This answers in the negative Question~5.10 of Dikranjan, He, and Peng (2024), showing that commutativity cannot be omitted from the theorem that $G / c(G)$ is minimal for every countably compact minimal abelian group $G$. The group $W$ is the topological semidirect product $A \rtimes B$, where $B$ is the countable-support subgroup (the $\Sigma$-product) of the Boolean cube $F^{\R}$ with $F = \{1, -1\}$ discrete, and $B$ acts on the compact connected torus $A = (\T^{F})^{\R}$ by interchanging the two circle coordinates at each index in the support. Every sequence in $W$ lies inside a compact image of $A \times F^{\R}$ obtained by truncating to the countable union of supports, yielding countable compactness; in any coarser Hausdorff group topology on $W$, conjugation of a single fixed element of $A$ recovers every coordinate of $B$ continuously, forcing minimality of $W$; the identity component of $W$ is $A$; and the quotient $B$ fails minimality because it is dense in $F^{\R}$ while meeting the nontrivial closed diagonal subgroup trivially.
+\end{abstract}
+\JournalMasthead{TBE-J-00057}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0681}. Article page: \url{https://topologybyexample.com/journal/00057/}. CC BY 4.0.}
+
+\section{Introduction}
+
+A Hausdorff topological group $(G, \tau)$ is \emph{minimal}, a notion introduced independently by Stephenson~\cite{Stephenson1971} and Do\"{\i}tchinov~\cite{Doitchinov1972}, if $\tau$ admits no strictly coarser Hausdorff group topology; equivalently, every continuous bijective homomorphism from $G$ onto a Hausdorff topological group is a topological isomorphism. A comprehensive account of the abelian theory appears in the monograph of Dikranjan, Prodanov, and Stoyanov~\cite{DPS1990}, anchored by the Prodanov--Stoyanov theorem~\cite{PS1984} that every minimal abelian group is precompact, while the broader non-abelian theory is surveyed by Dikranjan and Megrelishvili~\cite{DM2014}.
+
+Unlike compactness, minimality is not preserved in general by arbitrary Hausdorff quotients: a minimal group whose Hausdorff quotients are all minimal is called \emph{totally minimal}. Nevertheless, for the canonical quotient $G / c(G)$ by the connected component $c(G)$ of the identity (which is always a closed normal subgroup of $G$), commutativity together with countable compactness forces minimality. Specifically, for every countably compact minimal abelian group $G$, the quotient $G / c(G)$ is minimal (see Dikranjan, He, and Peng~\cite[Theorem~5.9(a)]{DHP2024} and the references therein).
+
+In their survey \emph{Open questions on products of minimal groups}, D.\ Dikranjan, W.\ He, and D.\ Peng~\cite[Question~5.10, p.~98]{DHP2024} asked whether the hypothesis of commutativity can be dropped (\TbeOp{0681}): if $G$ is a (not necessarily abelian) countably compact minimal Hausdorff topological group, must the quotient $G / c(G)$ be minimal?
+
+In this paper we answer this question in the negative in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+There exists in $\ZFC$ a countably compact minimal Hausdorff topological group $W$ whose connected component of the identity $c(W)$ is compact, such that the quotient topological group $W / c(W)$ is not minimal.
+\end{theorem}
+
+The construction is elementary and completely explicit. We take $B$ to be the $\Sigma$-product of the discrete two-element group $F = \{1, -1\}$ indexed by $\R$, and let $B$ act on the compact connected torus $A = (\T^{F})^{\R}$ by swapping the two circle coordinates at each real index in the support. The resulting semidirect product $W = A \rtimes B$ with the product topology has identity component $A$ and quotient $W / c(W) \cong B$. Countable compactness follows because the supports of any sequence in $B$ have countable union; minimality of $W$ is enforced by conjugating a single fixed element of the compact normal subgroup $A$, which continuously reads off the $B$-coordinate in any coarser Hausdorff group topology; and non-minimality of $B$ follows from the standard essentiality criterion applied to the dense inclusion $B \hookrightarrow F^{\R}$ and the nontrivial closed diagonal subgroup of $F^{\R}$.
+
+\begin{remark}[Literature status]
+\Cref{thm:main} settles Question~5.10 of Dikranjan, He, and Peng~\cite[p.~98]{DHP2024} (\TbeOp{0681}) in $\ZFC$. Literature searches through 2026 across~\cite{DHP2024} and related work on minimal and countably compact topological groups~\cite{DPS1990,DM2014} located no prior published resolution of Question~5.10. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{The semidirect product construction}
+
+Let $F = \{1, -1\}$ denote the multiplicative group of order $2$ equipped with the discrete topology, and let $K = F^{\R}$ denote the Cartesian product of $\R$-many copies of $F$ equipped with the product topology. By Tychonoff's theorem, $K$ is a compact Hausdorff abelian topological group. For any $b \in K$, its \emph{support} is the set
+\[
+  \supp(b) = \{i \in \R : b(i) \neq 1\}.
+\]
+The \emph{$\Sigma$-product} (or \emph{countable-support subgroup}) of $F^{\R}$ is the subgroup
+\[
+  B = \{b \in F^{\R} : \supp(b) \text{ is countable}\} \le K,
+\]
+equipped with the subspace topology inherited from $K$. Since $B$ is a subgroup of the Hausdorff topological group $K$, $B$ is a Hausdorff abelian topological group.
+
+Let $\T = \{z \in \mathbb{C} : |z| = 1\}$ be the circle group with its usual Euclidean topology, and define
+\[
+  A = (\T^{F})^{\R},
+\]
+the group of all functions $f : \R \to \T^{F}$ under pointwise multiplication, equipped with the product topology (where $\T^{F}$ carries the product topology). We write $f(i, j)$ for $(f(i))(j)$ whenever $f \in A$, $i \in \R$, and $j \in F$. Because $\T$ is compact, connected, and Hausdorff, $A$ is a compact, connected, Hausdorff abelian topological group.
+
+For each $b \in B$, define a map $\alpha_b : A \to A$ by
+\[
+  (\alpha_b(f))(i, j) = f(i, j \cdot b(i)) \qquad (f \in A,\ i \in \R,\ j \in F).
+\]
+Geometrically, at each coordinate $i \in \supp(b)$ the map $\alpha_b$ swaps the two circle coordinates $f(i, 1)$ and $f(i, -1)$, while at each $i \notin \supp(b)$ it leaves them unchanged.
+
+\begin{lemma}\label{lem:action}
+The assignment $b \mapsto \alpha_b$ is a group homomorphism $\alpha : B \to \Aut(A)$, and the action map
+\[
+  B \times A \longrightarrow A, \qquad (b, f) \longmapsto \alpha_b(f),
+\]
+is continuous.
+\end{lemma}
+
+\begin{proof}
+For every $b \in B$ and $f_1, f_2 \in A$, multiplication in $A$ is pointwise, so
+\[
+  (\alpha_b(f_1 f_2))(i, j) = f_1(i, j b(i)) f_2(i, j b(i)) = (\alpha_b(f_1) \alpha_b(f_2))(i, j).
+\]
+Moreover $\alpha_1 = \id_A$, and for any $b_1, b_2 \in B$,
+\begin{align*}
+  (\alpha_{b_1 b_2}(f))(i, j)
+  &= f\bigl(i, j (b_1(i) b_2(i))\bigr)
+   = f\bigl(i, (j b_1(i)) b_2(i)\bigr) \\
+  &= (\alpha_{b_2}(f))(i, j b_1(i))
+   = (\alpha_{b_1}(\alpha_{b_2}(f)))(i, j).
+\end{align*}
+Hence each $\alpha_b$ is an automorphism of $A$ with inverse $\alpha_{b^{-1}}$, and $\alpha : B \to \Aut(A)$ is a group homomorphism.
+
+To verify continuity of $(b, f) \mapsto \alpha_b(f)$, by the universal property of the product topology on $A = (\T^{F})^{\R}$ it suffices to show that for every fixed $i \in \R$ and $j \in F$, the coordinate map $(b, f) \mapsto f(i, j b(i))$ is continuous from $B \times A$ to $\T$. This map is the composition of
+\[
+  B \times A \longrightarrow F \times A, \qquad (b, f) \longmapsto (b(i), f),
+\]
+with
+\[
+  u_{i,j} : F \times A \longrightarrow \T, \qquad (d, f) \longmapsto f(i, j d).
+\]
+The first map is continuous because evaluation $b \mapsto b(i)$ is continuous on $B \subseteq F^{\R}$. The map $u_{i,j}$ is continuous because $F$ is discrete and for each fixed $d \in F$ the evaluation $f \mapsto f(i, j d)$ is continuous on $A$.
+\end{proof}
+
+We now form the semidirect product $W = A \rtimes_{\alpha} B$. Its underlying set is $A \times B$, with group multiplication, identity, and inversion given by
+\[
+  (f_1, b_1) \cdot (f_2, b_2) = (f_1 \cdot \alpha_{b_1}(f_2),\, b_1 b_2),
+  \qquad
+  1_W = (1_A, 1_B),
+  \qquad
+  (f, b)^{-1} = (\alpha_{b^{-1}}(f^{-1}),\, b^{-1}).
+\]
+We equip $W$ with the product topology $\tau$ of $A \times B$. Let $\pi_A : W \to A$ and $\pi_B : W \to B$ denote the coordinate projections, and let
+\[
+  \iota_A : A \longrightarrow W, \quad f \longmapsto (f, 1_B),
+  \qquad\text{and}\qquad
+  \iota_B : B \longrightarrow W, \quad b \longmapsto (1_A, b),
+\]
+be the canonical inclusions.
+
+\begin{proposition}\label{prop:top-group}
+Equipped with the product topology $\tau$ on $A \times B$, the semidirect product $W = A \rtimes_{\alpha} B$ is a Hausdorff topological group. The inclusions $\iota_A : A \to W$ and $\iota_B : B \to W$ are continuous group homomorphisms, and $q = \pi_B : W \to B$ is a continuous, open, surjective group homomorphism.
+\end{proposition}
+
+\begin{proof}
+Since $A$ and $B$ are Hausdorff, $W = A \times B$ is Hausdorff. By the universal property of the product topology on $A \times B$, continuity of multiplication $W \times W \to W$ and inversion $W \to W$ follows directly from \cref{lem:action}, continuity of multiplication and inversion in $A$ and $B$, and continuity of $\pi_A$ and $\pi_B$. Both $\iota_A$ and $\iota_B$ are clearly continuous group homomorphisms. Finally, $q = \pi_B$ is a group homomorphism with $q(\iota_B(b)) = b$ for all $b \in B$, hence surjective; as the second coordinate projection of the product space $A \times B$, it is continuous and open.
+\end{proof}
+
+\section{Countable compactness and the identity component}
+
+Recall that a topological space $X$ is \emph{countably compact} if every countable open cover of $X$ has a finite subcover, or equivalently if every sequence in $X$ has a cluster point in $X$. Indeed, if $(U_n)_{n \in \N}$ were a countable open cover with no finite subcover, choosing $x_n \in X \setminus \bigcup_{k < n} U_k$ would produce a sequence with a cluster point $x \in U_m$ for some $m$, which is impossible since $U_m$ contains no $x_n$ with $n > m$ (and hence only finitely many terms of the sequence).
+
+\begin{proposition}\label{prop:cc}
+The topological group $W$ is countably compact.
+\end{proposition}
+
+\begin{proof}
+Let $(w_n)_{n \in \N}$ be an arbitrary sequence in $W$, and write $w_n = (f_n, b_n)$ with $f_n \in A$ and $b_n \in B$. For each $n \in \N$ the support $\supp(b_n) \subseteq \R$ is countable, so the union
+\[
+  S = \bigcup_{n \in \N} \supp(b_n)
+\]
+is a countable subset of $\R$. Define the truncation map $\cut_S : F^{\R} \to B$ by
+\[
+  (\cut_S(x))(i) = \begin{cases} x(i) & \text{if } i \in S, \\ 1 & \text{if } i \notin S. \end{cases}
+\]
+For every $x \in F^{\R}$ we have $\supp(\cut_S(x)) \subseteq S$, which is countable, so $\cut_S(x) \in B$. Each coordinate map $x \mapsto (\cut_S(x))(i)$ is either the $i$-th coordinate projection (if $i \in S$) or the constant map $1$ (if $i \notin S$), hence continuous. By the universal property of the product topology on $F^{\R}$ and the subspace topology on $B \subseteq F^{\R}$, the map $\cut_S : F^{\R} \to B$ is continuous.
+
+Consequently, the map
+\[
+  g : A \times F^{\R} \longrightarrow W, \qquad (f, x) \longmapsto (f, \cut_S(x)),
+\]
+is continuous. Because $A$ and $F^{\R}$ are compact, the image $g(A \times F^{\R})$ is a compact subspace of $W$. For every $n \in \N$ we have $\supp(b_n) \subseteq S$, so $\cut_S(b_n) = b_n$ and therefore $w_n = g(f_n, b_n) \in g(A \times F^{\R})$. Since every sequence in a compact space has a cluster point in that space, $(w_n)_{n \in \N}$ has a cluster point in $g(A \times F^{\R}) \subseteq W$. Thus $W$ is countably compact.
+\end{proof}
+
+\begin{proposition}\label{prop:component}
+The connected component $c(W)$ of the identity in $W$ is the compact normal subgroup $\iota_A(A) = \ker(q)$. In particular, the quotient topological group $W / c(W)$ is topologically isomorphic to $B$.
+\end{proposition}
+
+\begin{proof}
+We show that for every $w \in W$, we have $q(w) = 1_B$ if and only if $w \in c(W)$, i.e., there exists a connected subset $C \subseteq W$ containing both $1_W$ and $w$.
+
+Suppose first that $q(w) = 1_B$. Then $w = (\pi_A(w), 1_B) = \iota_A(\pi_A(w)) \in \iota_A(A)$. Since $A$ is connected and $\iota_A$ is continuous, $C = \iota_A(A)$ is a connected subset of $W$ containing $1_W = \iota_A(1_A)$ and $w$, so $w \in c(W)$.
+
+Conversely, suppose $C \subseteq W$ is a connected subset with $1_W, w \in C$. Then $q(C)$ is a connected subset of $B \subseteq F^{\R}$. For each $i \in \R$, the image of $q(C)$ under the continuous projection $b \mapsto b(i)$ is a connected subset of the discrete space $F$, hence a singleton. Therefore any two elements of $q(C)$ agree at every coordinate $i \in \R$, so $q(C)$ is a singleton. Since both $1_B = q(1_W)$ and $q(w)$ belong to $q(C)$, we conclude that $q(w) = 1_B$.
+
+Thus $c(W) = \ker(q) = \iota_A(A)$, which is compact as the continuous image of the compact group $A$. By \cref{prop:top-group}, $q : W \to B$ is a continuous, open, surjective group homomorphism with kernel $c(W)$, so $W / c(W) \cong B$ as topological groups.
+\end{proof}
+
+\section{Minimality of \texorpdfstring{$W$}{W} and non-minimality of \texorpdfstring{$B$}{B}}
+
+We now prove that $W$ is minimal while its component quotient $B$ is not.
+
+\begin{proposition}\label{prop:W-minimal}
+The topological group $W$ is minimal.
+\end{proposition}
+
+\begin{proof}
+Let $\tau'$ be any Hausdorff group topology on $W$ that is coarser than the product topology $\tau$ (that is, $\tau' \subseteq \tau$). We must prove that $\tau' = \tau$, which is equivalent to showing that the identity map $(W, \tau') \to (W, \tau)$ is continuous. By the universal property of the product topology $\tau$ on $A \times B$, it suffices to show that both projections $\pi_A : (W, \tau') \to A$ and $\pi_B : (W, \tau') \to B$ are continuous.
+
+Since $\tau' \subseteq \tau$ and $\iota_A : A \to (W, \tau)$, $\iota_B : B \to (W, \tau)$ are continuous, the maps $\iota_A : A \to (W, \tau')$ and $\iota_B : B \to (W, \tau')$ remain continuous. Moreover, $\iota_A$ is injective, $A$ is compact, and $(W, \tau')$ is Hausdorff; hence $\iota_A : A \to (W, \tau')$ is a closed topological embedding.
+
+Define $\psi : F \to \T$ by
+\[
+  \psi(1) = -1, \qquad \psi(-1) = 1,
+\]
+and let $m \in A$ be the fixed element given by $m(i, j) = \psi(j)$ for all $i \in \R$ and $j \in F$. For any $w = (f, b) \in W$, we have $w = \iota_A(f) \cdot \iota_B(b)$ and $\iota_B(b) \cdot \iota_A(m) \cdot \iota_B(b)^{-1} = \iota_A(\alpha_b(m))$. Because $A$ is abelian, it follows that
+\begin{align*}
+  w \cdot \iota_A(m) \cdot w^{-1}
+  &= \iota_A(f) \cdot \bigl(\iota_B(b) \cdot \iota_A(m) \cdot \iota_B(b)^{-1}\bigr) \cdot \iota_A(f)^{-1} \\
+  &= \iota_A(f \cdot \alpha_b(m) \cdot f^{-1})
+   = \iota_A(\alpha_b(m)).
+\end{align*}
+Since $(W, \tau')$ is a topological group, the conjugation map $w \mapsto w \cdot \iota_A(m) \cdot w^{-1} = \iota_A(\alpha_{\pi_B(w)}(m))$ is continuous from $(W, \tau')$ to $(W, \tau')$. Because $\iota_A : A \to (W, \tau')$ is a topological embedding, the map
+\[
+  \Phi : (W, \tau') \longrightarrow A, \qquad w \longmapsto \alpha_{\pi_B(w)}(m),
+\]
+is continuous.
+
+Now define the readout map $r : F \to \T^{F}$ by $(r(d))(j) = \psi(j d)$ for $d, j \in F$. The map $r$ is injective: if $r(d_1) = r(d_2)$ with $d_1 \neq d_2$, then evaluating at $j = d_1^{-1}$ yields $\psi(1) = \psi(d_1^{-1} d_2)$, i.e., $-1 = 1$, a contradiction. Since $F$ is finite (hence compact and discrete) and $\T^{F}$ is Hausdorff, $r : F \to \T^{F}$ is a topological embedding.
+
+For every $i \in \R$ and $w \in W$, the $i$-th coordinate of $\Phi(w) \in (\T^{F})^{\R}$ satisfies
+\[
+  (\Phi(w))(i) = \bigl(j \longmapsto \psi(j \cdot (\pi_B(w))(i))\bigr) = r\bigl((\pi_B(w))(i)\bigr).
+\]
+Since $\Phi : (W, \tau') \to A$ and evaluation at $i$ are continuous, the map $w \mapsto r((\pi_B(w))(i))$ is continuous from $(W, \tau')$ to $\T^{F}$. Because $r$ is a topological embedding, $w \mapsto (\pi_B(w))(i)$ is continuous from $(W, \tau')$ to $F$ for every $i \in \R$. By the universal property of the product topology on $F^{\R}$ and the subspace topology on $B \subseteq F^{\R}$, the projection $\pi_B : (W, \tau') \to B$ is continuous.
+
+Finally, for every $w \in W$, the identity $w = \iota_A(\pi_A(w)) \cdot \iota_B(\pi_B(w))$ gives
+\[
+  \iota_A(\pi_A(w)) = w \cdot \bigl(\iota_B(\pi_B(w))\bigr)^{-1}.
+\]
+Because $\pi_B : (W, \tau') \to B$ and $\iota_B : B \to (W, \tau')$ are continuous and $(W, \tau')$ is a topological group, the right-hand side is continuous from $(W, \tau')$ to $(W, \tau')$. Using once more that $\iota_A : A \to (W, \tau')$ is a topological embedding, we conclude that $\pi_A : (W, \tau') \to A$ is continuous. Therefore $\tau' = \tau$, so $W$ is minimal.
+\end{proof}
+
+To show that $B$ is not minimal, we record the standard essentiality obstruction to minimality (cf.\ Stephenson~\cite{Stephenson1971} and Banaschewski~\cite{Banaschewski1974}).
+
+\begin{lemma}\label{lem:non-minimal}
+Let $D$ be a dense topological subgroup of a Hausdorff topological group $K$. If there exists a nontrivial closed normal subgroup $N \trianglelefteq K$ such that $D \cap N = \{1_K\}$, then $D$ is not minimal.
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that $D$ is minimal. Let $p : K \to K/N$ be the canonical quotient homomorphism. Since $N$ is a closed normal subgroup of $K$, the quotient group $K/N$ is a Hausdorff topological group. Because $D \cap N = \{1_K\}$, the restriction $p|_D : D \to K/N$ is a continuous injective homomorphism. Pulling back the topology of $K/N$ along $p|_D$ defines a Hausdorff group topology $\tau'$ on $D$ that is coarser than the subspace topology $\tau$ of $D$. By minimality of $D$ we have $\tau' = \tau$, so $p|_D : D \to K/N$ is a topological embedding.
+
+Choose a nonidentity element $a \in N \setminus \{1_K\}$. Since $K$ is Hausdorff, there exist disjoint open neighbourhoods $U$ of $1_K$ and $V$ of $a$ in $K$. Because $U \cap D$ is a neighbourhood of $1_D$ in $D$ and $p|_D$ is an embedding, there exists a neighbourhood $M$ of $1_{K/N}$ in $K/N$ such that $D \cap p^{-1}(M) \subseteq U$. Since $p$ is continuous and $p(a) = 1_{K/N}$, the set $p^{-1}(M)$ is a neighbourhood of $a$ in $K$, and hence $p^{-1}(M) \cap V$ is a neighbourhood of $a$ in $K$. Because $D$ is dense in $K$, there exists $d \in D \cap p^{-1}(M) \cap V$. Then $d \in D \cap p^{-1}(M) \subseteq U$, contradicting $U \cap V = \emptyset$.
+\end{proof}
+
+\begin{proposition}\label{prop:B-not-minimal}
+The $\Sigma$-product $B$ is not minimal.
+\end{proposition}
+
+\begin{proof}
+We first verify that $B$ is dense in $K = F^{\R}$. Let $x \in F^{\R}$ and let $U$ be an open neighbourhood of $x$ in $F^{\R}$. By definition of the product topology, there exists a finite subset $J \subseteq \R$ such that every $y \in F^{\R}$ agreeing with $x$ on $J$ belongs to $U$. Define $b \in F^{\R}$ by $b(i) = x(i)$ for $i \in J$ and $b(i) = 1$ for $i \notin J$. Then $\supp(b) \subseteq J$ is finite, hence countable, so $b \in B \cap U$. Thus $B$ is dense in $F^{\R}$.
+
+Next, let $\delta : F \to F^{\R}$ be the diagonal homomorphism given by $(\delta(d))(i) = d$ for all $i \in \R$, and set $\Delta = \delta(F) \le F^{\R}$. Since $F$ is finite (hence compact), $\delta$ is continuous, and $F^{\R}$ is Hausdorff and abelian, $\Delta$ is a compact---hence closed---normal subgroup of $F^{\R}$. Moreover $\Delta \neq \{1_K\}$ because $(\delta(-1))(0) = -1 \neq 1$.
+
+Finally, $B \cap \Delta = \{1_K\}$: if $b = \delta(d) \in B$ with $d \neq 1$, then $\supp(b) = \R$, contradicting that $\R$ is uncountable while $\supp(b)$ is countable. Applying \cref{lem:non-minimal} to $B \le F^{\R}$ and $N = \Delta$ shows that $B$ is not minimal.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{prop:top-group,prop:cc,prop:W-minimal}, $W = A \rtimes_{\alpha} B$ is a countably compact minimal Hausdorff topological group. By \cref{prop:component}, its identity component $c(W) = \iota_A(A)$ is compact and $W / c(W)$ is topologically isomorphic to $B$, which is not minimal by \cref{prop:B-not-minimal}.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Banaschewski1974}
+B.~Banaschewski,
+\emph{Minimal topological algebras},
+Math.\ Ann.\ \textbf{211} (1974), 107--114.
+
+\bibitem{DHP2024}
+D.~Dikranjan, W.~He, and D.~Peng,
+\emph{Open questions on products of minimal groups},
+Questions Answers Gen.\ Topology \textbf{42} (2024), no.~2, 75--112.
+
+\bibitem{DM2014}
+D.~Dikranjan and M.~Megrelishvili,
+\emph{Minimality conditions in topological groups},
+in: \emph{Recent Progress in General Topology III} (K.~P.~Hart, J.~van Mill, and P.~Simon, eds.),
+Atlantis Press, Paris, 2014, pp.~229--327.
+
+\bibitem{DPS1990}
+D.~N.~Dikranjan, I.~R.~Prodanov, and L.~N.~Stoyanov,
+\emph{Topological Groups: Characters, Dualities, and Minimal Group Topologies},
+Pure and Applied Mathematics, vol.~130, Marcel Dekker, New York, 1990.
+
+\bibitem{Doitchinov1972}
+D.~Do\"{\i}tchinov,
+\emph{Produits de groupes topologiques minimaux},
+Bull.\ Sci.\ Math.\ (2) \textbf{96} (1972), 59--64.
+
+\bibitem{PS1984}
+I.~Prodanov and L.~Stoyanov,
+\emph{Every minimal abelian group is precompact},
+C.\ R.\ Acad.\ Bulgare Sci.\ \textbf{37} (1984), no.~1, 23--26.
+
+\bibitem{Stephenson1971}
+R.~M.~Stephenson, Jr.,
+\emph{Minimal topological groups},
+Math.\ Ann.\ \textbf{192} (1971), 193--195.
+
+\end{thebibliography}
+
+\end{document}

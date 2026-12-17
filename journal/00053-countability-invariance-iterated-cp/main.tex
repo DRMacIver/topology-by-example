@@ -1,0 +1,435 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Cb}[1]{C_b(#1)}
+\newcommand{\Bad}{\operatorname{Bad}}
+\newcommand{\Wit}{W}
+\newcommand{\Ctrl}{\operatorname{Ctrl}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Uset}{\mathcal{U}}
+\newcommand{\ultra}{\mathfrak{p}}
+
+\title[Countability and Cardinality from $\Cp{\Cp{X}}$]{Countability and Infinite Cardinality Are Preserved by Homeomorphisms of \texorpdfstring{$\Cp{\Cp{X}}$}{Cp(Cp(X))}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that if $X$ and $Y$ are Tychonoff spaces whose iterated pointwise function spaces $\Cp{\Cp{X}}$ and $\Cp{\Cp{Y}}$ are homeomorphic, then $\card{X} \le \max(\card{Y}, \aleph_0)$ and $X$ is finite if and only if $Y$ is finite. Consequently, a homeomorphism between $\Cp{\Cp{X}}$ and $\Cp{\Cp{Y}}$ preserves countability and preserves every infinite cardinality $\kappa \ge \aleph_0$. The argument stratifies a homeomorphism $e : \Cp{B} \to \Cp{A}$ by the least cardinality of a finite coordinate witness at tolerance $1/(m+1)$, following the finite-coordinate method of Okunev and Krupski. Each stratum of $A = \Cp{X}$ inherits the character bound $\chi(\Cp{Y}) \le \max(\card{Y}, \aleph_0)$, and the Baire category theorem in the uniform metric space $\Cb{X}$ of bounded continuous functions forces one stratum to detect every single-coordinate perturbation of $X$, yielding $\card{X} \le \max(\card{Y}, \aleph_0)$. To distinguish finite from infinite spaces, the same finite-witness framework yields an ultrafilter proof that $\sigma$-compactness transfers between $\Cp{X}$ and $\Cp{Y}$, combined with a Baire-category proof of Velichko's theorem that $\Cp{Y}$ is $\sigma$-compact only when $Y$ is finite. This answers affirmatively Open Problem~4.6.7 (countability case) of Tkachuk~(2011) and Open Problem~4.5.11 (infinite cardinality case) of Tkachuk~(2016), both attributed to Arhangel'skii.
+\end{abstract}
+\JournalMasthead{TBE-J-00053}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0843} and \TbeOp{1475}. Article page: \url{https://topologybyexample.com/journal/00053/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a topological space $X$, let $\Cp{X}$ denote the space of all continuous real-valued functions $f : X \to \R$, equipped with the topology of pointwise convergence --- that is, the subspace topology inherited from the product space $\R^X$. Whenever $X$ is Tychonoff (completely regular and Hausdorff), $\Cp{X}$ is again Tychonoff as a subspace of a product of copies of $\R$, and one may form the iterated pointwise function space $\Cp{\Cp{X}}$.
+
+Two Tychonoff spaces $A$ and $B$ are called \emph{$t$-equivalent} if $\Cp{A}$ and $\Cp{B}$ are homeomorphic. A fundamental question of $C_p$-theory, posed and developed systematically by A.\ V.\ Arhangel'skii~\cite{Arhangelskii1992}, is which topological and cardinal invariants of a space are preserved by $t$-equivalence, and more generally by homeomorphisms of iterated function spaces $\Cp{\Cp{X}} \cong \Cp{\Cp{Y}}$. At the first level, the character of $\Cp{X}$ at every point equals $\max(\card{X}, \aleph_0)$ for nonempty $X$ (and $X$ is finite if and only if $\Cp{X}$ is $\sigma$-compact~\cite{Velichko1981}), so $t$-equivalence immediately preserves countability and every infinite cardinality. At the second level, however, $\card{\Cp{X}}$ can be vastly larger than $\card{X}$ --- for example, $\card{\Cp{\N}} = \cont$ --- so the character of $\Cp{\Cp{X}}$ does not directly recover $\card{X}$. Arhangel'skii therefore asked whether a homeomorphism $\Cp{\Cp{X}} \cong \Cp{\Cp{Y}}$ still preserves countability and cardinality; see Tkachuk~\cite[Vol.~1, Open Problem~4.6.7, p.~457]{Tkachuk2011} (\TbeOp{0843}) and~\cite[Vol.~4, Open Problem~4.5.11, p.~659]{Tkachuk2016} (\TbeOp{1475}).
+
+In this paper we answer both questions in the affirmative in $\ZFC$.
+
+\begin{theorem}\label{thm:countability}
+Let $X$ and $Y$ be Tychonoff spaces such that $\Cp{\Cp{X}}$ is homeomorphic to $\Cp{\Cp{Y}}$. If $Y$ is countable, then $X$ is countable.
+\end{theorem}
+
+\begin{theorem}\label{thm:cardinality}
+Let $X$ and $Y$ be Tychonoff spaces such that $\Cp{\Cp{X}}$ is homeomorphic to $\Cp{\Cp{Y}}$. If $\kappa$ is an infinite cardinal and $\card{Y} = \kappa$, then $\card{X} = \kappa$.
+\end{theorem}
+
+Both theorems follow directly from two structural results established below: first, for every infinite cardinal $\kappa \ge \aleph_0$, if $\Cp{\Cp{X}} \cong \Cp{\Cp{Y}}$ and $\card{Y} \le \kappa$, then $\card{X} \le \kappa$ (\Cref{thm:mk-le}); second, if $\Cp{\Cp{X}} \cong \Cp{\Cp{Y}}$ and $X$ is finite, then $Y$ is finite (\Cref{thm:finite-homeo}).
+
+Our proof treats a homeomorphism $\Cp{\Cp{X}} \cong \Cp{\Cp{Y}}$ as a $t$-equivalence between the Tychonoff spaces $A = \Cp{X}$ and $B = \Cp{Y}$, without assuming that the homeomorphism preserves zero or any algebraic structure. Following the finite-coordinate method of Okunev~\cite{Okunev1989,Okunev2011} as refined by Krupski~\cite{Krupski2013}, we stratify $A$ into countably many pieces according to the least cardinality of a finite witness set in $B$ at tolerance $1/(m+1)$ (\Cref{sec:witnesses,sec:character}). A finite induction on the number of remaining coordinates shows that every stratum has subspace character at most $\chi(B) \le \max(\card{Y}, \aleph_0)$. In \Cref{sec:baire}, we pull this countable cover of $\Cp{X}$ back to the complete metric space $\Cb{X}$ of bounded continuous functions under the uniform metric; the Baire category theorem produces a stratum whose closure in $\R^X$ contains all single-coordinate perturbations of a fixed size at one of its points, forcing $\card{X} \le \max(\card{Y}, \aleph_0)$. Finally, in \Cref{sec:sigma}, the same finite-witness framework yields a short, self-contained ultrafilter proof of Okunev's theorem~\cite{Okunev1989} that $\sigma$-compactness transfers under $t$-equivalence, which together with a Baire-category proof of Velichko's theorem~\cite{Velichko1981} separates finite from infinite spaces and completes the proof of \Cref{thm:cardinality}.
+
+\begin{remark}[Literature status]
+The questions settled by \Cref{thm:countability,thm:cardinality} are attributed to A.\ V.\ Arhangel'skii and recorded as Open Problem~4.6.7 (countability case) in Tkachuk~\cite[p.~457]{Tkachuk2011} and Open Problem~4.5.11 (infinite cardinality case) in Tkachuk~\cite[p.~659]{Tkachuk2016}. The finite-witness stratification is modelled on Okunev's method for $t$-equivalence~\cite{Okunev1989,Okunev2011} as presented in Krupski~\cite[Section~2]{Krupski2013}, and the separation of finite and infinite spaces builds on Okunev's preservation of $\sigma$-compactness~\cite{Okunev1989} and Velichko's characterization of $\sigma$-compact $\Cp{X}$~\cite{Velichko1981}. Literature searches through 2026 located no published solution to these iterated $\Cp{\Cp{X}}$ homeomorphism problems; we make no priority claim and present the argument below as a complete, self-contained proof.
+\end{remark}
+
+\section{Finite Witnesses for Homeomorphisms of Pointwise Function Spaces}\label{sec:witnesses}
+
+Throughout this section, let $A$ and $B$ be topological spaces and let $e : \Cp{B} \to \Cp{A}$ be a homeomorphism. Denote by $0_B \in \Cp{B}$ the identically zero function on $B$. We do not assume that $e(0_B)$ is the zero function on $A$.
+
+\begin{definition}\label{def:witness}
+For a subset $R \subseteq B$ and $\delta > 0$, set
+\[
+  \Uset(R, \delta) \;=\; \bigl\{g \in \Cp{B} : |g(y)| < \delta \text{ for all } y \in R\bigr\}.
+\]
+For $g \in \Cp{B}$, set
+\[
+  \Bad_e(g) \;=\; \bigl\{a \in A : \bigl|(e(g))(a) - (e(0_B))(a)\bigr| > 1\bigr\}.
+\]
+Given $\delta > 0$, $a \in A$, and $R \subseteq B$, we say that $R$ is a \emph{$\delta$-witness} for $a$ (with respect to $e$), and write $\Wit_e(\delta, a, R)$, if $a \notin \Bad_e(g)$ for every $g \in \Uset(R, \delta)$ --- equivalently,
+\[
+  \bigl|(e(g))(a) - (e(0_B))(a)\bigr| \le 1 \qquad \text{for all } g \in \Uset(R, \delta).
+\]
+\end{definition}
+
+Several immediate properties follow directly from \Cref{def:witness}:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Monotonicity:} If $R \subseteq S \subseteq B$ and $\Wit_e(\delta, a, R)$ holds, then $\Wit_e(\delta, a, S)$ holds, because $\Uset(S, \delta) \subseteq \Uset(R, \delta)$.
+  \item \emph{Openness of $\Bad_e(g)$:} For every $g \in \Cp{B}$, the functions $e(g)$ and $e(0_B)$ are continuous on $A$, so $\Bad_e(g)$ is an open subset of $A$.
+  \item \emph{Openness of $\Uset(R, \delta)$:} For every finite set $R \subseteq B$ and every $\delta > 0$, the set $\Uset(R, \delta) = \bigcap_{y \in R} \{g \in \Cp{B} : |g(y)| < \delta\}$ is an open neighbourhood of $0_B$ in $\Cp{B}$.
+\end{enumerate}
+
+We also record the standard finite-agreement property of the pointwise topology.
+
+\begin{lemma}\label{lem:finite-agreement}
+Let $Z$ be a topological space, $U \subseteq \Cp{Z}$ an open set, and $f \in U$. Then there exists a finite set $D \subseteq Z$ such that every $g \in \Cp{Z}$ agreeing with $f$ on $D$ belongs to $U$.
+\end{lemma}
+
+\begin{proof}
+Since $U$ is open in the subspace topology inherited from $\R^Z$ and $f \in U$, there exist a finite set $D \subseteq Z$ and open subsets $u_y \subseteq \R$ ($y \in D$) with $f(y) \in u_y$ such that every $g \in \Cp{Z}$ with $g(y) \in u_y$ for all $y \in D$ lies in $U$. In particular, any $g \in \Cp{Z}$ with $g(y) = f(y)$ for all $y \in D$ belongs to $U$.
+\end{proof}
+
+\begin{lemma}\label{lem:has-witness}
+For every $a \in A$, there exist $m \in \N$ and a finite set $D \subseteq B$ such that $\Wit_e\bigl(\frac{1}{m+1}, a, D\bigr)$ holds.
+\end{lemma}
+
+\begin{proof}
+Consider the set
+\[
+  U \;=\; \bigl\{g \in \Cp{B} : \bigl|(e(g))(a) - (e(0_B))(a)\bigr| < 1\bigr\}.
+\]
+Since $e : \Cp{B} \to \Cp{A}$ and the point evaluation $h \mapsto h(a)$ on $\Cp{A}$ are continuous, $U$ is an open neighbourhood of $0_B$ in $\Cp{B}$. Hence there exist a finite set $D \subseteq B$ and open neighbourhoods $u_y \subseteq \R$ of $0$ for $y \in D$ such that every $g \in \Cp{B}$ satisfying $g(y) \in u_y$ for all $y \in D$ belongs to $U$. Because $D$ is finite, $\bigcap_{y \in D} u_y$ is an open neighbourhood of $0$ in $\R$, so there exists $m \in \N$ such that $\bigl(-\frac{1}{m+1}, \frac{1}{m+1}\bigr) \subseteq \bigcap_{y \in D} u_y$. Every $g \in \Uset\bigl(D, \frac{1}{m+1}\bigr)$ then lies in $U$, whence $a \notin \Bad_e(g)$.
+\end{proof}
+
+Next we record an elementary cutoff lemma for Tychonoff spaces and use it to derive the two main perturbations of the finite-witness calculus.
+
+\begin{lemma}\label{lem:cutoff}
+Let $Z$ be a Tychonoff space, $D \subseteq Z$ a finite set, and $U \subseteq Z$ an open set with $D \subseteq U$. Then there exists a continuous function $v : Z \to \I$ such that $v(x) = 0$ for all $x \in D$ and $v(x) = 1$ for all $x \in Z \setminus U$.
+\end{lemma}
+
+\begin{proof}
+For each $d \in D$, since $Z$ is Tychonoff and $U$ is an open neighbourhood of $d$, there exists a continuous function $f_d : Z \to \I$ with $f_d(d) = 0$ and $f_d(x) = 1$ for all $x \in Z \setminus U$. Setting $v(x) = \prod_{d \in D} f_d(x)$ (with the empty product equal to $1$ if $D = \emptyset$) yields a continuous function $v : Z \to \I$ with the required values.
+\end{proof}
+
+\begin{lemma}[Finite control]\label{lem:finite-control}
+Suppose $A$ is Tychonoff, $\delta > 0$, and $R \subseteq B$ is finite. Then there exists a finite set $D \subseteq A$ such that for every open set $U \subseteq A$ containing $D$, there exists $g \in \Uset(R, \delta)$ with $A \setminus U \subseteq \Bad_e(g)$.
+\end{lemma}
+
+\begin{proof}
+Because $R$ is finite, $\Uset(R, \delta)$ is an open neighbourhood of $0_B$ in $\Cp{B}$. Since $e$ is a homeomorphism, $e(\Uset(R, \delta))$ is an open neighbourhood of $e(0_B)$ in $\Cp{A}$. Applying \Cref{lem:finite-agreement} produces a finite set $D \subseteq A$ such that every $h \in \Cp{A}$ agreeing with $e(0_B)$ on $D$ belongs to $e(\Uset(R, \delta))$.
+
+Now let $U \subseteq A$ be an open set with $D \subseteq U$. By \Cref{lem:cutoff}, choose a continuous function $v : A \to \I$ with $v = 0$ on $D$ and $v = 1$ on $A \setminus U$, and define $h \in \Cp{A}$ by $h(x) = (e(0_B))(x) + 2v(x)$. Since $h$ agrees with $e(0_B)$ on $D$, there exists $g \in \Uset(R, \delta)$ with $e(g) = h$. For every $b \in A \setminus U$, we have
+\[
+  \bigl|(e(g))(b) - (e(0_B))(b)\bigr| \;=\; |2v(b)| \;=\; 2 \;>\; 1,
+\]
+so $b \in \Bad_e(g)$.
+\end{proof}
+
+\begin{lemma}[Forcing extra coordinates]\label{lem:force-extra}
+Suppose $B$ is Tychonoff, $\delta > 0$, $a \in A$, and $R \subseteq B$ is finite. If $\Wit_e(\delta, a, R)$ fails, then there exists a finite set $J \subseteq B$ disjoint from $R$ such that for every open set $W \subseteq B$ containing $J$, there exists $g \in \Cp{B}$ satisfying $a \in \Bad_e(g)$ and $|g(b)| < \delta$ for all $b \in B \setminus W$.
+\end{lemma}
+
+\begin{proof}
+Since $\Wit_e(\delta, a, R)$ fails, there exists $f \in \Uset(R, \delta)$ such that $a \in \Bad_e(f)$. The set $\{g \in \Cp{B} : a \in \Bad_e(g)\}$ is an open neighbourhood of $f$ in $\Cp{B}$, so by \Cref{lem:finite-agreement} there exists a finite set $D \subseteq B$ such that every $g \in \Cp{B}$ agreeing with $f$ on $D$ satisfies $a \in \Bad_e(g)$.
+
+Put $J = D \setminus R$; then $J$ is finite and disjoint from $R$. Let $W \subseteq B$ be an open set with $J \subseteq W$, and define
+\[
+  U \;=\; W \cup \{z \in B : |f(z)| < \delta\}.
+\]
+Then $U$ is open in $B$. Moreover, $D \subseteq U$: if $z \in D \cap R$ then $|f(z)| < \delta$ because $f \in \Uset(R, \delta)$, while if $z \in D \setminus R = J$ then $z \in W$. By \Cref{lem:cutoff}, there is a continuous function $v : B \to \I$ with $v = 0$ on $D$ and $v = 1$ on $B \setminus U$. Define $g \in \Cp{B}$ by $g(x) = f(x)(1 - v(x))$. Since $g$ agrees with $f$ on $D$, we have $a \in \Bad_e(g)$. Finally, let $b \in B \setminus W$. If $|f(b)| < \delta$, then $|g(b)| = |f(b)|(1 - v(b)) \le |f(b)| < \delta$. If $|f(b)| \ge \delta$, then $b \notin U$, so $v(b) = 1$ and $g(b) = 0$, whence $|g(b)| = 0 < \delta$.
+\end{proof}
+
+\section{Character Bounds on Minimal-Witness Strata}\label{sec:character}
+
+For a subset $S$ of a topological space $A$ and a cardinal $\kappa$, we write $\chi(S) \le \kappa$ to mean that the subspace $S$ has character at most $\kappa$: for every $a \in S$, there exists a family $\{V_i : i \in I\}$ of open neighbourhoods of $a$ in $A$ with $\card{I} \le \kappa$ such that for every open neighbourhood $O$ of $a$ in $A$, there is $i \in I$ satisfying $V_i \cap S \subseteq O$. When $S = A$, this is the usual character bound $\chi(A) \le \kappa$.
+
+To transfer a character bound from $B$ to minimal-witness strata of $A$, we introduce an inductive control property allowing $t$ extra coordinates.
+
+\begin{definition}\label{def:controls}
+Let $e : \Cp{B} \to \Cp{A}$ be a homeomorphism, $\delta > 0$, $a \in A$, $\kappa$ a cardinal, $R \subseteq B$ a finite set, and $t \in \N$. We write $\Ctrl_e(\delta, a, \kappa, R, t)$ if there exists a family $\{V_i : i \in I\}$ of open neighbourhoods of $a$ in $A$ with $\card{I} \le \kappa$ such that for every open neighbourhood $O$ of $a$ in $A$, there exist $i \in I$ and an open set $U \subseteq B$ with $R \subseteq U$ satisfying:
+\[
+  \forall b \in V_i,\ \forall L \subseteq B \text{ finite with } \card{L} \le t,\qquad \Wit_e(\delta, b, U \cup L) \implies b \in O.
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:controls-zero}
+Suppose $A$ is Tychonoff, $\kappa \ge \aleph_0$, $\delta > 0$, $a \in A$, and $R \subseteq B$ is finite. Then $\Ctrl_e(\delta, a, \kappa, R, 0)$ holds.
+\end{lemma}
+
+\begin{proof}
+By \Cref{lem:finite-control}, there is a finite set $D \subseteq A$ such that for every open $U' \subseteq A$ with $D \subseteq U'$, there exists $g \in \Uset(R, \delta)$ with $A \setminus U' \subseteq \Bad_e(g)$. Since $A$ is Tychonoff, $D \setminus \{a\}$ is finite and hence closed, so $A \setminus (D \setminus \{a\})$ is an open neighbourhood of $a$. By regularity of $A$, there exists a closed neighbourhood $K$ of $a$ with $K \cap (D \setminus \{a\}) = \emptyset$. Set $V = \Int(K)$; then $V$ is an open neighbourhood of $a$.
+
+We verify $\Ctrl_e(\delta, a, \kappa, R, 0)$ using the singleton family $\{V\}$ (whose index set has cardinality $1 \le \kappa$). Let $O$ be any open neighbourhood of $a$ in $A$, and put $U' = (A \setminus K) \cup O$. Then $U'$ is open in $A$ and $D \subseteq U'$ (since $a \in O$, while every $x \in D \setminus \{a\}$ lies in $A \setminus K$). Choose $g \in \Uset(R, \delta)$ with $A \setminus U' \subseteq \Bad_e(g)$, and set $U = \{y \in B : |g(y)| < \delta\}$. Then $U$ is open in $B$ and $R \subseteq U$ because $g \in \Uset(R, \delta)$.
+
+Now let $b \in V$ and let $L \subseteq B$ be finite with $\card{L} \le 0$, so $L = \emptyset$, and suppose $\Wit_e(\delta, b, U)$ holds. By definition of $U$, we have $g \in \Uset(U, \delta)$, so $\Wit_e(\delta, b, U)$ gives $b \notin \Bad_e(g)$. Consequently $b \in U' = (A \setminus K) \cup O$. Since $b \in V = \Int(K) \subseteq K$, we must have $b \in O$.
+\end{proof}
+
+\begin{lemma}\label{lem:controls-succ}
+Suppose $B$ is Tychonoff, $\kappa \ge \aleph_0$, $\delta > 0$, $a \in A$, $\chi(B) \le \kappa$, $R \subseteq B$ is finite, and $t \in \N$. If $\Wit_e(\delta, a, R)$ fails and $\Ctrl_e(\delta, a, \kappa, R \cup \{y\}, t)$ holds for every $y \in B \setminus R$, then $\Ctrl_e(\delta, a, \kappa, R, t + 1)$ holds.
+\end{lemma}
+
+\begin{proof}
+Since $\Wit_e(\delta, a, R)$ fails, \Cref{lem:force-extra} yields a finite set $J \subseteq B$ disjoint from $R$ such that for every open set $W \subseteq B$ with $J \subseteq W$, there exists $g \in \Cp{B}$ with $a \in \Bad_e(g)$ and $|g(b)| < \delta$ for all $b \in B \setminus W$.
+
+For each $j \in J$, since $j \notin R$, the hypothesis $\Ctrl_e(\delta, a, \kappa, R \cup \{j\}, t)$ provides a family $\{V_{j, i} : i \in I_j\}$ of open neighbourhoods of $a$ in $A$ with $\card{I_j} \le \kappa$. Also, since $\chi(B) \le \kappa$, each $j \in J$ has a local open neighbourhood base $\{W_{j, p} : p \in P_j\}$ in $B$ with $\card{P_j} \le \kappa$. Define the product index sets
+\[
+  \Phi \;=\; \prod_{j \in J} I_j \qquad\text{and}\qquad \Psi \;=\; \prod_{j \in J} P_j.
+\]
+Because $J$ is finite and $\kappa \ge \aleph_0$, we have $\card{\Phi} \le \kappa^{\card{J}} \le \kappa$ and $\card{\Psi} \le \kappa^{\card{J}} \le \kappa$, so $\card{\Phi \times \Psi} \le \kappa \cdot \kappa = \kappa$.
+
+For each $p \in \Psi$, the open set $U_p = \bigcup_{j \in J} W_{j, p(j)}$ contains $J$, so we may choose a function $g_p \in \Cp{B}$ such that $a \in \Bad_e(g_p)$ and $|g_p(b)| < \delta$ for all $b \in B \setminus U_p$. For each $(i, p) \in \Phi \times \Psi$, define
+\[
+  \widetilde{V}_{i, p} \;=\; \Bad_e(g_p) \cap \bigcap_{j \in J} V_{j, i(j)}.
+\]
+Since $J$ is finite, each $\widetilde{V}_{i, p}$ is an open neighbourhood of $a$ in $A$.
+
+We verify that the family $\{\widetilde{V}_{i, p} : (i, p) \in \Phi \times \Psi\}$ witnesses $\Ctrl_e(\delta, a, \kappa, R, t + 1)$. Let $O$ be an open neighbourhood of $a$ in $A$. For each $j \in J$, by $\Ctrl_e(\delta, a, \kappa, R \cup \{j\}, t)$, there exist $i(j) \in I_j$ and an open set $N_j \subseteq B$ with $R \cup \{j\} \subseteq N_j$ such that for all $b \in V_{j, i(j)}$ and all finite $L' \subseteq B$ with $\card{L'} \le t$, $\Wit_e(\delta, b, N_j \cup L')$ implies $b \in O$.
+
+For each $j \in J$, since $B$ is Tychonoff, $R$ is finite, and $j \notin R$, the set $N_j \setminus R$ is an open neighbourhood of $j$ in $B$. By regularity of $B$, there is an open neighbourhood $G_j$ of $j$ with $\cl{G_j} \subseteq N_j \setminus R$. Because $\{W_{j, p} : p \in P_j\}$ is a local base at $j$, we may choose $p(j) \in P_j$ such that $W_{j, p(j)} \subseteq G_j$. Then
+\[
+  W_{j, p(j)} \subseteq N_j \qquad\text{and}\qquad \cl{W_{j, p(j)}} \cap R = \emptyset
+\]
+for every $j \in J$. Put $i = (i(j))_{j \in J} \in \Phi$, $p = (p(j))_{j \in J} \in \Psi$, and
+\[
+  T \;=\; \bigcap_{j \in J} \bigl(N_j \setminus \cl{W_{j, p(j)}}\bigr).
+\]
+Since $J$ is finite, $T$ is open in $B$, and $R \subseteq T$ because $R \subseteq N_j$ and $R \cap \cl{W_{j, p(j)}} = \emptyset$ for every $j \in J$.
+
+Now let $b \in \widetilde{V}_{i, p}$ and let $L \subseteq B$ be finite with $\card{L} \le t + 1$, and assume $\Wit_e(\delta, b, T \cup L)$ holds. We claim that $L \cap U_p \neq \emptyset$. Suppose to the contrary that $L \cap U_p = \emptyset$. Note that $T \cap U_p = \emptyset$ as well: if $x \in U_p$, then $x \in W_{j, p(j)} \subseteq \cl{W_{j, p(j)}}$ for some $j \in J$, whence $x \notin T$. Thus $T \cup L \subseteq B \setminus U_p$. By choice of $g_p$, we have $|g_p(x)| < \delta$ for all $x \in T \cup L$, meaning $g_p \in \Uset(T \cup L, \delta)$. By $\Wit_e(\delta, b, T \cup L)$, it follows that $b \notin \Bad_e(g_p)$, contradicting $b \in \widetilde{V}_{i, p} \subseteq \Bad_e(g_p)$.
+
+Therefore there exist $x \in L$ and $j \in J$ such that $x \in W_{j, p(j)}$. Set $L' = L \setminus \{x\}$; then $L'$ is finite with $\card{L'} = \card{L} - 1 \le t$. Moreover, $T \subseteq N_j$ and $x \in W_{j, p(j)} \subseteq N_j$, so $T \cup L \subseteq N_j \cup L'$. By monotonicity of $\Wit_e$, we obtain $\Wit_e(\delta, b, N_j \cup L')$. Since $b \in \widetilde{V}_{i, p} \subseteq V_{j, i(j)}$, the choice of $i(j)$ and $N_j$ implies $b \in O$.
+\end{proof}
+
+We now define the minimal-witness strata of $A$.
+
+\begin{definition}\label{def:stratum}
+For a homeomorphism $e : \Cp{B} \to \Cp{A}$, $\delta > 0$, and $n \in \N$, define the \emph{$(\delta, n)$-stratum}
+\[
+\begin{aligned}
+  S_e(\delta, n) \;=\; \bigl\{a \in A :\ &\exists F \subseteq B \text{ finite with } \card{F} = n \text{ and } \Wit_e(\delta, a, F), \\
+  &\text{and } \neg\Wit_e(\delta, a, R) \text{ for every finite } R \subseteq B \text{ with } \card{R} < n\bigr\}.
+\end{aligned}
+\]
+\end{definition}
+
+By \Cref{lem:has-witness}, every $a \in A$ has a finite $\frac{1}{m+1}$-witness for some $m \in \N$. Taking $n \in \N$ to be the least cardinality of a finite $\frac{1}{m+1}$-witness for $a$, we see that
+\begin{equation}\label{eq:stratum-cover}
+  A \;=\; \bigcup_{m, n \in \N} S_e\Bigl(\frac{1}{m+1}, n\Bigr).
+\end{equation}
+
+\begin{proposition}\label{prop:character-stratum}
+Let $A$ and $B$ be Tychonoff spaces, $e : \Cp{B} \to \Cp{A}$ a homeomorphism, $\kappa \ge \aleph_0$, and $\delta > 0$. If $\chi(B) \le \kappa$, then $\chi(S_e(\delta, n)) \le \kappa$ for every $n \in \N$.
+\end{proposition}
+
+\begin{proof}
+Fix $n \in \N$ and $a \in S_e(\delta, n)$. We show by induction on $t \in \{0, 1, \dots, n\}$ that $\Ctrl_e(\delta, a, \kappa, R, t)$ holds for every finite set $R \subseteq B$ with $\card{R} + t = n$.
+
+For $t = 0$, this is \Cref{lem:controls-zero}. For the inductive step, suppose the claim holds for $t$ and let $R \subseteq B$ be finite with $\card{R} + (t + 1) = n$. Then $\card{R} < n$, so $\Wit_e(\delta, a, R)$ fails because $a \in S_e(\delta, n)$. For every $y \in B \setminus R$, the finite set $R \cup \{y\}$ satisfies $\card{R \cup \{y\}} + t = n$, so $\Ctrl_e(\delta, a, \kappa, R \cup \{y\}, t)$ holds by the induction hypothesis. \Cref{lem:controls-succ} therefore yields $\Ctrl_e(\delta, a, \kappa, R, t + 1)$.
+
+Applying the result at $t = n$ with $R = \emptyset$ gives $\Ctrl_e(\delta, a, \kappa, \emptyset, n)$, which provides a family $\{V_i : i \in I\}$ of open neighbourhoods of $a$ in $A$ with $\card{I} \le \kappa$. Given any open neighbourhood $O$ of $a$ in $A$, there exist $i \in I$ and an open set $U \subseteq B$ such that every $b \in V_i$ admitting a finite set $L \subseteq B$ with $\card{L} \le n$ and $\Wit_e(\delta, b, U \cup L)$ lies in $O$. For any $b \in V_i \cap S_e(\delta, n)$, there exists a finite set $F \subseteq B$ with $\card{F} = n$ and $\Wit_e(\delta, b, F)$; by monotonicity, $\Wit_e(\delta, b, U \cup F)$ holds, and hence $b \in O$. Thus $V_i \cap S_e(\delta, n) \subseteq O$, proving $\chi(S_e(\delta, n)) \le \kappa$.
+\end{proof}
+
+We also record the elementary upper bound on the character of a pointwise function space.
+
+\begin{lemma}\label{lem:character-cp}
+For any topological space $Y$ and any cardinal $\kappa \ge \aleph_0$ with $\card{Y} \le \kappa$, we have $\chi(\Cp{Y}) \le \kappa$.
+\end{lemma}
+
+\begin{proof}
+For each finite subset $s \subseteq Y \times \Q \times \Q$, let
+\[
+  B(s) \;=\; \bigl\{g \in \Cp{Y} : p < g(y) < q \text{ for all } (y, p, q) \in s\bigr\}.
+\]
+Each $B(s)$ is open in $\Cp{Y}$, and the family $\{B(s) : s \subseteq Y \times \Q \times \Q \text{ finite}\}$ forms a base for $\Cp{Y}$. Since $\card{Y} \le \kappa$ and $\kappa \ge \aleph_0$, we have $\card{Y \times \Q \times \Q} \le \kappa$, and hence the set of all finite subsets of $Y \times \Q \times \Q$ has cardinality at most $\kappa$. In particular, every point of $\Cp{Y}$ has a local neighbourhood base of size at most $\kappa$.
+\end{proof}
+
+\section{Baire Category on Bounded Functions and the Cardinality Bound}\label{sec:baire}
+
+For a topological space $X$, let $\Cb{X}$ denote the space of bounded continuous real-valued functions on $X$, equipped with the uniform metric
+\[
+  d_\infty(f, g) \;=\; \sup_{x \in X} |f(x) - g(x)|.
+\]
+Then $(\Cb{X}, d_\infty)$ is a nonempty complete metric space (containing the identically zero function) and therefore a Baire space: if $\Cb{X}$ is covered by countably many closed sets, at least one of them has nonempty interior. Moreover, the natural inclusion $\iota : \Cb{X} \to \Cp{X}$ and the inclusion $\Cp{X} \hookrightarrow \R^X$ are continuous.
+
+For a function $f : X \to \R$, a point $x \in X$, and $r \in \R$, denote by $f_x^r : X \to \R$ the single-coordinate perturbation defined by
+\[
+  f_x^r(y) \;=\; \begin{cases}
+    f(x) + r & \text{if } y = x, \\
+    f(y) & \text{if } y \neq x.
+  \end{cases}
+\]
+
+\begin{lemma}\label{lem:bump}
+Let $X$ be a Tychonoff space, $a \in \Cb{X}$, $x \in X$, $F \subseteq X$ a finite set, and $r > 0$. Then there exists $b \in \Cb{X}$ such that $d_\infty(b, a) \le r$ and $b(y) = a_x^r(y)$ for all $y \in F$.
+\end{lemma}
+
+\begin{proof}
+Since $X$ is Tychonoff, $F \setminus \{x\}$ is finite and hence closed, and $x \notin F \setminus \{x\}$. There therefore exists a continuous function $v : X \to \I$ with $v(x) = 0$ and $v(y) = 1$ for all $y \in F \setminus \{x\}$. Define $b : X \to \R$ by $b(y) = a(y) + r(1 - v(y))$. Then $b$ is continuous, and for every $y \in X$ we have
+\[
+  |b(y) - a(y)| \;=\; r(1 - v(y)) \;\le\; r.
+\]
+Since $a$ is bounded, $b$ is also bounded, so $b \in \Cb{X}$ and $d_\infty(b, a) \le r$. Finally, $b(x) = a(x) + r = a_x^r(x)$ and $b(y) = a(y) = a_x^r(y)$ for all $y \in F \setminus \{x\}$.
+\end{proof}
+
+\begin{lemma}[Spike lemma]\label{lem:spikes}
+Let $X$ be a Tychonoff space and let $\{S_i : i \in I\}$ be a countable cover of $\Cp{X}$. Then there exist $i \in I$, $a \in S_i$, and $r > 0$ such that for every $x \in X$, the perturbation $a_x^r$ belongs to the closure of $S_i$ in $\R^X$.
+\end{lemma}
+
+\begin{proof}
+Since $\Cb{X} = \bigcup_{i \in I} \iota^{-1}(S_i)$, the closures $\cl{\iota^{-1}(S_i)}^{d_\infty}$ in $(\Cb{X}, d_\infty)$ form a countable closed cover of the nonempty complete metric space $(\Cb{X}, d_\infty)$. By the Baire category theorem, there exists $i \in I$ such that the interior
+\[
+  E \;=\; \Int_{d_\infty}\bigl(\cl{\iota^{-1}(S_i)}^{d_\infty}\bigr)
+\]
+is nonempty. Because $E$ is a nonempty open subset of $\cl{\iota^{-1}(S_i)}^{d_\infty}$, it meets $\iota^{-1}(S_i)$ at some point $a_0 \in E \cap \iota^{-1}(S_i)$. Choose $\varepsilon > 0$ such that the open $d_\infty$-ball $B_{d_\infty}(a_0, \varepsilon)$ is contained in $E$, and set $a = \iota(a_0) \in S_i$ and $r = \varepsilon / 2 > 0$.
+
+Fix $x \in X$, and let $O$ be any open neighbourhood of $a_x^r$ in $\R^X$. By definition of the product topology on $\R^X$, there exist a finite set $F \subseteq X$ and open sets $u_y \subseteq \R$ ($y \in F$) with $a_x^r(y) \in u_y$ for all $y \in F$ such that every $f \in \R^X$ satisfying $f(y) \in u_y$ for all $y \in F$ lies in $O$. By \Cref{lem:bump}, there exists $b \in \Cb{X}$ with $d_\infty(b, a_0) \le r < \varepsilon$ and $b(y) = a_x^r(y) \in u_y$ for all $y \in F$. Thus $b \in B_{d_\infty}(a_0, \varepsilon) \subseteq \cl{\iota^{-1}(S_i)}^{d_\infty}$ and $b \in O$. Because the map $\Cb{X} \to \R^X$ is continuous, $b$ lies in the closure of $S_i$ in $\R^X$. Since $O$ is an open neighbourhood of $b$ in $\R^X$, we have $O \cap S_i \neq \emptyset$. Hence $a_x^r \in \cl{S_i}^{\R^X}$.
+\end{proof}
+
+\begin{proposition}\label{prop:mk-le-cover}
+Let $X$ be a Tychonoff space, $\kappa \ge \aleph_0$ a cardinal, and $\{S_i : i \in I\}$ a countable cover of $\Cp{X}$. If $\chi(S_i) \le \kappa$ for every $i \in I$, then $\card{X} \le \kappa$.
+\end{proposition}
+
+\begin{proof}
+By \Cref{lem:spikes}, choose $i \in I$, $a \in S_i$, and $r > 0$ such that $a_x^r \in \cl{S_i}^{\R^X}$ for every $x \in X$. Since $\chi(S_i) \le \kappa$, there exists a family $\{V_j : j \in J\}$ of open neighbourhoods of $a$ in $\Cp{X}$ with $\card{J} \le \kappa$ such that for every open neighbourhood $O$ of $a$ in $\Cp{X}$, there is $j \in J$ with $V_j \cap S_i \subseteq O$.
+
+For each $j \in J$, write $V_j = W_j \cap \Cp{X}$ where $W_j$ is open in $\R^X$. Since $a \in W_j$, there exist a finite set $F_j \subseteq X$ and open sets $u_{j, y} \subseteq \R$ ($y \in F_j$) with $a(y) \in u_{j, y}$ for all $y \in F_j$ such that every $f \in \R^X$ satisfying $f(y) \in u_{j, y}$ for all $y \in F_j$ belongs to $W_j$.
+
+We claim that $X = \bigcup_{j \in J} F_j$. Fix $x \in X$. The set $O_x = \{f \in \Cp{X} : f(x) < a(x) + r/2\}$ is an open neighbourhood of $a$ in $\Cp{X}$, so there exists $j \in J$ with $V_j \cap S_i \subseteq O_x$. Suppose for a contradiction that $x \notin F_j$. Then for every $y \in F_j$ we have $a_x^r(y) = a(y) \in u_{j, y}$, whence $a_x^r \in W_j$. Also $a_x^r(x) = a(x) + r > a(x) + r/2$. Thus
+\[
+  W_j \cap \{f \in \R^X : f(x) > a(x) + r/2\}
+\]
+is an open neighbourhood of $a_x^r$ in $\R^X$. Since $a_x^r \in \cl{S_i}^{\R^X}$, this neighbourhood meets $S_i$ at some $b \in S_i$. Then $b \in W_j \cap \Cp{X} = V_j$, so $b \in V_j \cap S_i \subseteq O_x$, giving $b(x) < a(x) + r/2$, a contradiction.
+
+Hence $X = \bigcup_{j \in J} F_j$. Since $\card{J} \le \kappa$, each $F_j$ is finite, and $\kappa \ge \aleph_0$, we conclude that $\card{X} \le \kappa \cdot \aleph_0 = \kappa$.
+\end{proof}
+
+\begin{theorem}\label{thm:mk-le}
+Let $X$ and $Y$ be Tychonoff spaces and $\kappa \ge \aleph_0$ a cardinal. If $\Cp{\Cp{X}}$ is homeomorphic to $\Cp{\Cp{Y}}$ and $\card{Y} \le \kappa$, then $\card{X} \le \kappa$.
+\end{theorem}
+
+\begin{proof}
+Let $e : \Cp{\Cp{Y}} \to \Cp{\Cp{X}}$ be the inverse of a homeomorphism $\Cp{\Cp{X}} \to \Cp{\Cp{Y}}$. Both $\Cp{X}$ and $\Cp{Y}$ are Tychonoff, and by \Cref{lem:character-cp} we have $\chi(\Cp{Y}) \le \kappa$. By \Cref{prop:character-stratum}, every stratum $S_e\bigl(\frac{1}{m+1}, n\bigr) \subseteq \Cp{X}$ ($m, n \in \N$) satisfies $\chi\bigl(S_e\bigl(\frac{1}{m+1}, n\bigr)\bigr) \le \kappa$. By~\eqref{eq:stratum-cover}, these countably many strata cover $\Cp{X}$, so \Cref{prop:mk-le-cover} yields $\card{X} \le \kappa$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:countability}]
+Apply \Cref{thm:mk-le} with $\kappa = \aleph_0$.
+\end{proof}
+
+\section{Separating Finite and Infinite Spaces via \texorpdfstring{$\sigma$-Compactness}{sigma-Compactness}}\label{sec:sigma}
+
+To deduce \Cref{thm:cardinality} from \Cref{thm:mk-le}, we must rule out the possibility that $\Cp{\Cp{X}} \cong \Cp{\Cp{Y}}$ with one of $X, Y$ finite and the other infinite. We prove this by combining a self-contained ultrafilter proof of Okunev's theorem on $\sigma$-compactness under $t$-equivalence with a Baire-category proof of Velichko's theorem.
+
+\begin{lemma}\label{lem:has-limit}
+Let $A$ be a topological space, $D \subseteq A$ a finite set, and $\ultra$ an ultrafilter on $A$. If every open set $U \subseteq A$ containing $D$ belongs to $\ultra$, then $\ultra$ converges to some point $a \in A$.
+\end{lemma}
+
+\begin{proof}
+Suppose for a contradiction that $\ultra$ does not converge to any point of $D$. Then for each $d \in D$, there exists an open neighbourhood $U_d$ of $d$ in $A$ such that $U_d \notin \ultra$. Because $\ultra$ is an ultrafilter, $A \setminus U_d \in \ultra$ for every $d \in D$. Since $D$ is finite,
+\[
+  A \setminus \bigcup_{d \in D} U_d \;=\; \bigcap_{d \in D} (A \setminus U_d) \;\in\; \ultra.
+\]
+On the other hand, $\bigcup_{d \in D} U_d$ is an open set containing $D$, so $\bigcup_{d \in D} U_d \in \ultra$ by hypothesis, a contradiction.
+\end{proof}
+
+For a tuple $z = (z_1, \dots, z_n) \in B^n$, write $\ran(z) = \{z_1, \dots, z_n\} \subseteq B$.
+
+\begin{lemma}\label{lem:compact-supported}
+Let $A$ and $B$ be topological spaces with $A$ Tychonoff and $B$ nonempty, let $e : \Cp{B} \to \Cp{A}$ be a homeomorphism, let $\delta > 0$, $n \in \N$, and let $K \subseteq B^n$ be compact. Then the set
+\[
+  M_e(\delta, K) \;=\; \bigl\{a \in A : \exists z \in K \text{ such that } \Wit_e(\delta, a, \ran(z))\bigr\}
+\]
+is compact in $A$.
+\end{lemma}
+
+\begin{proof}
+We use the ultrafilter characterization of compactness. Let $\ultra$ be an ultrafilter on $A$ such that $M_e(\delta, K) \in \ultra$. For each $a \in M_e(\delta, K)$, choose $w(a) \in K$ satisfying $\Wit_e(\delta, a, \ran(w(a)))$; extend $w : A \to B^n$ arbitrarily to $A \setminus M_e(\delta, K)$ (which is possible since $B$ is nonempty, and $B^0$ is a singleton). The pushforward ultrafilter $w_*(\ultra)$ on $B^n$ contains $K$. Since $K$ is compact, $w_*(\ultra)$ converges to some $z = (z_1, \dots, z_n) \in K$; equivalently, $w_j \to z_j$ along $\ultra$ for every $j \in \{1, \dots, n\}$.
+
+We first show that for every $g \in \Uset(\ran(z), \delta)$,
+\begin{equation}\label{eq:not-bad-in-ultra}
+  \bigl\{b \in A : b \notin \Bad_e(g)\bigr\} \;\in\; \ultra.
+\end{equation}
+Indeed, for each $j \in \{1, \dots, n\}$, we have $|g(z_j)| < \delta$, so $\{y \in B : |g(y)| < \delta\}$ is an open neighbourhood of $z_j$ in $B$. Since $w_j \to z_j$ along $\ultra$, the set $\{b \in A : |g(w_j(b))| < \delta\}$ belongs to $\ultra$ for each $j$. Intersecting these finitely many sets with $M_e(\delta, K) \in \ultra$ yields a set $E \in \ultra$ such that every $b \in E$ lies in $M_e(\delta, K)$ and satisfies $g \in \Uset(\ran(w(b)), \delta)$, whence $b \notin \Bad_e(g)$ by $\Wit_e(\delta, b, \ran(w(b)))$. This establishes~\eqref{eq:not-bad-in-ultra}.
+
+Now apply \Cref{lem:finite-control} to the finite set $\ran(z) \subseteq B$ to obtain a finite set $D \subseteq A$ such that for every open set $U \subseteq A$ with $D \subseteq U$, there exists $g \in \Uset(\ran(z), \delta)$ with $A \setminus U \subseteq \Bad_e(g)$. For any such open $U$, the corresponding $g$ satisfies $\{b \in A : b \notin \Bad_e(g)\} \subseteq U$, so $U \in \ultra$ by~\eqref{eq:not-bad-in-ultra}. By \Cref{lem:has-limit}, $\ultra$ converges to some point $a \in A$.
+
+It remains to verify that $a \in M_e(\delta, K)$, for which it suffices to check $\Wit_e(\delta, a, \ran(z))$. Suppose for a contradiction that there exists $g \in \Uset(\ran(z), \delta)$ with $a \in \Bad_e(g)$. Since $\Bad_e(g)$ is an open neighbourhood of $a$ and $\ultra$ converges to $a$, we have $\Bad_e(g) \in \ultra$, contradicting~\eqref{eq:not-bad-in-ultra}. Thus $\Wit_e(\delta, a, \ran(z))$ holds, so $a \in M_e(\delta, K)$.
+\end{proof}
+
+\begin{proposition}[Okunev~\cite{Okunev1989}]\label{prop:sigma-homeo}
+Let $A$ and $B$ be topological spaces with $A$ Tychonoff and $B$ nonempty and $\sigma$-compact. If $\Cp{B}$ is homeomorphic to $\Cp{A}$, then $A$ is $\sigma$-compact.
+\end{proposition}
+
+\begin{proof}
+Since $B$ is $\sigma$-compact, every finite power $B^n$ ($n \in \N$) is $\sigma$-compact; write $B^n = \bigcup_{k \in \N} K_{n, k}$ with each $K_{n, k} \subseteq B^n$ compact. Let $e : \Cp{B} \to \Cp{A}$ be a homeomorphism. By \Cref{lem:compact-supported}, each set $M_e\bigl(\frac{1}{m+1}, K_{n, k}\bigr)$ ($m, n, k \in \N$) is compact in $A$. By \Cref{lem:has-witness}, every $a \in A$ admits $m \in \N$ and a finite set $F \subseteq B$ such that $\Wit_e\bigl(\frac{1}{m+1}, a, F\bigr)$ holds. Enumerating $F$ as a tuple $z \in B^{\card{F}}$ and choosing $k \in \N$ with $z \in K_{\card{F}, k}$, we obtain $a \in M_e\bigl(\frac{1}{m+1}, K_{\card{F}, k}\bigr)$. Therefore
+\[
+  A \;=\; \bigcup_{m, n, k \in \N} M_e\Bigl(\frac{1}{m+1}, K_{n, k}\Bigr)
+\]
+is a countable union of compact subsets.
+\end{proof}
+
+\begin{proposition}[Velichko~\cite{Velichko1981}]\label{prop:finite-sigma}
+Let $Y$ be a Tychonoff space. If $\Cp{Y}$ is $\sigma$-compact, then $Y$ is finite.
+\end{proposition}
+
+\begin{proof}
+Write $\Cp{Y} = \bigcup_{n \in \N} K_n$ where each $K_n$ is compact in $\Cp{Y}$. By \Cref{lem:spikes}, there exist $i \in \N$, $a \in K_i$, and $r > 0$ such that $a_y^r \in \cl{K_i}^{\R^Y}$ for every $y \in Y$. Since the inclusion $\Cp{Y} \hookrightarrow \R^Y$ is continuous and $\R^Y$ is Hausdorff, $K_i$ is compact and hence closed in $\R^Y$. Consequently, $a_y^r \in K_i \subseteq \Cp{Y}$ for every $y \in Y$.
+
+It follows that $Y$ is discrete: for each $y \in Y$, setting $b = a_y^r \in \Cp{Y}$, we have
+\[
+  \{y\} \;=\; \{z \in Y : a(z) + r/2 < b(z)\},
+\]
+which is open in $Y$ because $a$ and $b$ are continuous.
+
+Suppose for a contradiction that $Y$ is infinite, and choose an injection $n \mapsto y_n$ from $\N$ into $Y$. For each $n \in \N$, the image of the compact set $K_n$ under the continuous evaluation map $f \mapsto f(y_n)$ is a compact, hence bounded, subset of $\R$; choose $B_n \in \R$ such that $f(y_n) \le B_n$ for all $f \in K_n$. Since $Y$ is discrete, the function $f : Y \to \R$ defined by $f(y_n) = B_n + 1$ for $n \in \N$ and $f(y) = 0$ for $y \notin \{y_n : n \in \N\}$ is continuous, so $f \in \Cp{Y}$. Choosing $n \in \N$ with $f \in K_n$ gives $B_n + 1 = f(y_n) \le B_n$, a contradiction. Thus $Y$ is finite.
+\end{proof}
+
+\begin{theorem}\label{thm:finite-homeo}
+Let $X$ and $Y$ be Tychonoff spaces such that $\Cp{\Cp{X}}$ is homeomorphic to $\Cp{\Cp{Y}}$. If $X$ is finite, then $Y$ is finite.
+\end{theorem}
+
+\begin{proof}
+Since $X$ is a finite Tychonoff space, $X$ is discrete, so every function $X \to \R$ is continuous and $\Cp{X} = \R^X$ is homeomorphic to $\R^{\card{X}}$, which is nonempty and $\sigma$-compact. Applying \Cref{prop:sigma-homeo} to $B = \Cp{X}$ and $A = \Cp{Y}$ shows that $\Cp{Y}$ is $\sigma$-compact, and \Cref{prop:finite-sigma} then implies that $Y$ is finite.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:cardinality}]
+Let $e : \Cp{\Cp{X}} \to \Cp{\Cp{Y}}$ be a homeomorphism and suppose $\card{Y} = \kappa \ge \aleph_0$. Since $Y$ is infinite, \Cref{thm:finite-homeo} implies that $X$ is also infinite, so $\card{X} \ge \aleph_0$. Applying \Cref{thm:mk-le} to $e$ with $\kappa$ gives $\card{X} \le \kappa$, and applying \Cref{thm:mk-le} to $e^{-1}$ with the infinite cardinal $\card{X}$ gives $\kappa = \card{Y} \le \card{X}$. Therefore $\card{X} = \kappa$.
+\end{proof}
+
+\begin{remark}[Finite spaces]
+For completeness, note that if $X$ and $Y$ are both finite Tychonoff (hence discrete) spaces with $\Cp{\Cp{X}} \cong \Cp{\Cp{Y}}$, then $\Cp{X} \cong \R^{\card{X}}$ and $\Cp{Y} \cong \R^{\card{Y}}$ are $t$-equivalent Euclidean spaces. By invariance of covering dimension under $t$-equivalence of Euclidean spaces (see~\cite{Arhangelskii1992,Tkachuk2016}), it follows that $\card{X} = \card{Y}$ in the finite case as well.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{Arhangelskii1992}
+A.\ V.\ Arhangel'skii,
+\emph{Topological Function Spaces},
+Mathematics and its Applications, vol.~78, Kluwer Academic Publishers, Dordrecht, 1992.
+
+\bibitem{Krupski2013}
+M.\ Krupski,
+\emph{On the $t$-equivalence relation},
+Topology Appl.\ \textbf{160} (2013), no.~2, 368--373, arXiv:1207.6699.
+
+\bibitem{Okunev1989}
+O.\ G.\ Okunev,
+\emph{Weak topology of a dual space and a $t$-equivalence relation},
+Mat.\ Zametki \textbf{46} (1989), no.~1, 53--59 (Russian);
+English transl., Math.\ Notes \textbf{46} (1989), no.~1--2, 534--536.
+
+\bibitem{Okunev2011}
+O.\ G.\ Okunev,
+\emph{A relation between spaces implied by their $t$-equivalence},
+Topology Appl.\ \textbf{158} (2011), no.~16, 2158--2164.
+
+\bibitem{Tkachuk2011}
+V.\ V.\ Tkachuk,
+\emph{A $C_p$-Theory Problem Book: Topological and Function Spaces},
+Problem Books in Mathematics, Springer, New York, 2011.
+
+\bibitem{Tkachuk2016}
+V.\ V.\ Tkachuk,
+\emph{A $C_p$-Theory Problem Book: Functional Equivalencies},
+Problem Books in Mathematics, Springer, Cham, 2016.
+
+\bibitem{Velichko1981}
+N.\ V.\ Velichko,
+\emph{Weak topology of spaces of continuous functions},
+Mat.\ Zametki \textbf{30} (1981), no.~5, 703--712 (Russian);
+English transl., Math.\ Notes \textbf{30} (1981), no.~5, 849--854.
+
+\end{thebibliography}
+
+\end{document}

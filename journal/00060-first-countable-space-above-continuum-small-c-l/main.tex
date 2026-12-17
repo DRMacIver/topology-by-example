@@ -1,0 +1,514 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\pref}{\operatorname{pref}}
+\newcommand{\Pref}{\mathrm{Pref}}
+\newcommand{\Code}{\mathrm{Code}}
+\newcommand{\Node}{\mathrm{Node}}
+\newcommand{\Near}{\operatorname{Near}}
+\newcommand{\High}{\operatorname{High}}
+\newcommand{\Real}{\operatorname{Real}}
+\newcommand{\Comp}{\operatorname{Comp}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\ins}{\operatorname{ins}}
+\newcommand{\decode}{\operatorname{dec}}
+\newcommand{\lvl}{\operatorname{lvl}}
+\newcommand{\inten}{\operatorname{int}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\test}{\operatorname{test}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title[First-Countable Spaces with Small Cellularity and Lindel\"of Degree]{A First-Countable Hausdorff Space Above the Continuum with Small Cellularity and Lindel\"of Degree}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, directed by David R. MacIver}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+For any first-countable Hausdorff space $X$, both Arhangel'skii's inequality $|X| \le 2^{L(X)\chi(X)}$ and the Hajnal--Juh\'asz inequality $|X| \le 2^{c(X)\chi(X)}$ force $|X| \le \cont$ whenever either $L(X) = \aleph_0$ or $c(X) = \aleph_0$, while both bounds permit $|X| > \cont$ once $c(X)$ and $L(X)$ reach the continuum. We prove that under the cardinal-arithmetic hypothesis that $\cont$ is regular, $2^\mu \le \cont$ for all cardinals $\mu < \cont$, and $2^{\cont} = \cont^+$---in particular under $\CH + 2^{\aleph_1} = \aleph_2$, and hence under $\GCH$---there exists an infinite first-countable Hausdorff space $X$ satisfying
+\[
+  c(X) \;=\; L(X) \;=\; \cont \;<\; d(X) \;=\; w(X) \;=\; |X| \;=\; \cont^+.
+\]
+The proof proceeds in three self-contained stages: a transfinite avoidance construction of a family $\mathcal{B} \subseteq 2^{\cont}$ of size $\cont^+$ with simultaneous high splits in every finite power; a conversion of $\mathcal{B}$ and its countably generated accumulation nodes into a preordered system of neighbourhood conditions whose finite powers satisfy the $\cont^+$-chain condition while capturing every subfamily of $\mathcal{B}$ of size greater than $\cont$; and a general layered-space construction turning such a test scheme into a first-countable Hausdorff space of cardinality $\cont^+$ with cellularity and Lindel\"of degree at most $\cont$.
+\end{abstract}
+\JournalMasthead{TBE-J-00060}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, directed by David R.\ MacIver. Establishes the consistent positive side of \TbeOp{11191}. Article page: \url{https://topologybyexample.com/journal/00060/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Throughout this paper, all topological spaces are assumed to be infinite and Hausdorff, and the standard cardinal functions---cellularity $c(X)$, density $d(X)$, weight $w(X)$, Lindel\"of degree $L(X)$, and character $\chi(X)$---are taken to be at least $\aleph_0$, following the conventions of Juh\'asz~\cite{Juhasz1980} and Hodel~\cite{Hodel1984}. Recall that $X$ is \emph{first-countable} if $\chi(X) = \aleph_0$, i.e., every point of $X$ admits a countable neighbourhood base.
+
+Three classical inequalities govern the cardinality of a Hausdorff space $X$ in terms of its character and a single global invariant:
+\begin{align*}
+  |X| &\;\le\; 2^{L(X)\chi(X)} && \text{(Arhangel'skii~\cite{Arhangelskii1969}),} \\
+  |X| &\;\le\; 2^{c(X)\chi(X)} && \text{(Hajnal--Juh\'asz~\cite{HajnalJuhasz1967}),} \\
+  |X| &\;\le\; d(X)^{\chi(X)} && \text{(Posp\'i\v{s}il~\cite{Pospisil1937}).}
+\end{align*}
+When $X$ is first-countable ($\chi(X) = \aleph_0$), Arhangel'skii's bound and the Hajnal--Juh\'asz bound both collapse to $|X| \le 2^{\aleph_0} = \cont$ whenever \emph{either} $L(X) = \aleph_0$ or $c(X) = \aleph_0$. Once both $c(X)$ and $L(X)$ are allowed to reach the continuum $\cont$, both upper bounds rise to $2^{\cont}$, opening the possibility of a first-countable Hausdorff space of cardinality strictly greater than $\cont$. By Posp\'i\v{s}il's inequality, any first-countable Hausdorff space of cardinality $\cont^+$ necessarily satisfies $d(X) > \cont$ (since $\cont^{\aleph_0} = \cont$), and hence automatically has $d(X) = w(X) = |X| = \cont^+$.
+
+Achieving $L(X) = \cont$ alone with $\chi(X) = \aleph_0$ and $|X| > \cont$ is elementary in $\ZFC$: on the binary tree $2^\kappa$ of least height $\kappa$ with $2^\kappa > \cont$, isolating all full branches and adjoining all countably generated accumulation nodes gives a first-countable Hausdorff space of size $2^\kappa$ and Lindel\"of degree $\cont$, but its cellularity is $2^\kappa > \cont$. Controlling $c(X) \le \cont$ and $L(X) \le \cont$ \emph{simultaneously} above the continuum is considerably more delicate. Our main result constructs such a space directly from cardinal arithmetic at and below $\cont$, without forcing.
+
+\begin{theorem}\label{thm:main}
+Assume that the continuum satisfies the cardinal-arithmetic hypothesis
+\begin{equation}\label{eq:arith}
+  \cont \text{ is regular}, \qquad 2^\mu \le \cont \text{ for all cardinals } \mu < \cont, \qquad \text{and} \qquad 2^{\cont} = \cont^+.
+\end{equation}
+Then there exists an infinite first-countable Hausdorff space $X$ such that
+\[
+  c(X) \;=\; L(X) \;=\; \cont \;<\; d(X) \;=\; w(X) \;=\; |X| \;=\; \cont^+.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:gch}
+Under $\CH + 2^{\aleph_1} = \aleph_2$---and in particular under $\GCH$---there exists an infinite first-countable Hausdorff space $X$ with
+\[
+  c(X) \;=\; L(X) \;=\; \cont \;<\; d(X) \;=\; w(X) \;=\; |X| \;=\; \cont^+.
+\]
+\end{corollary}
+
+\begin{proof}
+Under $\CH$, we have $\cont = \aleph_1$, which is regular, and every cardinal $\mu < \aleph_1$ satisfies $2^\mu \le 2^{\aleph_0} = \cont$. Together with $2^{\aleph_1} = \aleph_2 = \cont^+$, this verifies~\eqref{eq:arith}, so \cref{thm:main} applies.
+\end{proof}
+
+\begin{remark}[Literature status and open question]\label{rem:lit}
+\Cref{thm:main,cor:gch} establish the consistent positive side of \TbeOp{11191}. The closest published result located in literature searches through 2026 is due to I.\ Juh\'asz, L.\ Soukup, and Z.\ Szentmikl\'ossy~\cite{JSS2002}, who constructed by $\omega_1$-closed, $\omega_2$-c.c.\ forcing over a model of $\CH$ a zero-dimensional first-countable Hausdorff space of size $\cont^+$ that is \emph{hereditarily} $\cont$-Lindel\"of (and therefore also satisfies $c(X) \le hL(X) \le \cont$), and asked whether a $\ZFC$ example exists. By contrast, \cref{thm:main} requires no forcing---only the cardinal arithmetic~\eqref{eq:arith}---to achieve ordinary cellularity and Lindel\"of degree equal to $\cont$ in a Hausdorff space. The unconditional $\ZFC$ question (\TbeOp{11191})---whether there exists in $\ZFC$ an infinite first-countable Hausdorff space $X$ with $c(X) = L(X) = \cont < d(X) = w(X) = |X|$---remains open. No priority claim is made beyond the checked references.
+\end{remark}
+
+\subsection*{Organisation of the proof}
+The construction separates cleanly into four modular steps:
+\begin{enumerate}[label=\arabic*.]
+  \item In \cref{sec:branches}, assuming~\eqref{eq:arith}, we equip the ordinal $\cont$ with an unbounded $\N$-colouring and construct a family $\mathcal{B} \subseteq 2^{\cont}$ of size $\cont^+$ with \emph{simultaneous high splits} in every finite power (\cref{thm:branch-family}).
+  \item In \cref{sec:nodes}, we show in $\ZFC$ that every infinite set of branches in $2^I$ accumulates at a countably generated node (\cref{lem:accum-node}), and that under~\eqref{eq:arith} there are at most $\cont$ such nodes (\cref{lem:node-count}).
+  \item In \cref{sec:scheme}, we abstract the required properties into a \emph{layered test scheme} (\cref{def:scheme}) and build one for $(\kappa, \mu) = (\cont, \cont^+)$ from $\mathcal{B}$ and its approached nodes using a pattern-extraction argument (\cref{thm:branch-scheme}).
+  \item In \cref{sec:space}, we construct a first-countable Hausdorff space $Y(\mathcal{T})$ from any test scheme $\mathcal{T}$ (\cref{thm:layered-space}), deduce $d(Y) = w(Y) = |Y| = \cont^+$ via Posp\'i\v{s}il's inequality, and adjoin a discrete summand of size $\cont$ to prove \cref{thm:main}.
+\end{enumerate}
+
+\section{Branch families with simultaneous high splits}\label{sec:branches}
+
+Throughout this section we assume~\eqref{eq:arith} and identify each cardinal with its initial ordinal. Write $I = \cont$, viewed as a well-ordered set of cardinality $\cont$ in which every closed initial segment $[0, i] = \{j \in I : j \le i\}$ has cardinality strictly less than $\cont$. Elements of $2^I = \{0, 1\}^I$ are called \emph{branches}.
+
+For $i \in I$ and $x, y \in 2^I$, write $x \equiv_i y$ if $x(j) = y(j)$ for all $j \le i$. Define the set of \emph{prefixes}
+\[
+  \Pref \;=\; \bigl\{(i, u) : i \in I,\; u : [0, i] \to \{0, 1\}\bigr\},
+\]
+and for $i \in I$ and $x \in 2^I$ put $\pref_i(x) = (i, x\mathord{\upharpoonright}[0, i]) \in \Pref$. Clearly $\pref_i(x) = \pref_i(y)$ if and only if $x \equiv_i y$.
+
+\begin{lemma}\label{lem:pref-count}
+Under~\eqref{eq:arith}, $|\Pref| \le \cont$.
+\end{lemma}
+
+\begin{proof}
+For each $i \in I$, we have $|[0, i]| < \cont$, so~\eqref{eq:arith} gives $|\{0, 1\}^{[0, i]}| = 2^{|[0, i]|} \le \cont$. Summing over $i \in I$ yields $|\Pref| \le |I| \cdot \cont = \cont \cdot \cont = \cont$.
+\end{proof}
+
+We introduce a nowhere-density notion for the bounded-prefix topology on $2^I$ and its finite powers.
+
+\begin{definition}\label{def:avoid-thin}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item A subset $S \subseteq 2^I$ is \emph{avoidable} if for every $i \in I$ and $x \in 2^I$, there exist $j \in I$ with $i \le j$ and $y \in 2^I$ with $y \equiv_i x$ such that no $z \in 2^I$ satisfying $z \equiv_j y$ belongs to $S$.
+  \item For $n \in \N$, a subset $S \subseteq (2^I)^n$ is \emph{thin} if for every $i \in I$ and $x \in (2^I)^n$, there exist $j \in I$ with $i \le j$ and $y \in (2^I)^n$ with $y_t \equiv_i x_t$ for all $t < n$ such that no $z \in (2^I)^n$ satisfying $z_t \equiv_j y_t$ for all $t < n$ belongs to $S$.
+\end{enumerate}
+\end{definition}
+
+A \emph{code} is a subset $D \subseteq \bigsqcup_{n \in \N} \Pref^n$; write $\Code = \pow{\bigsqcup_{n \in \N} \Pref^n}$. By \cref{lem:pref-count}, $|\bigsqcup_{n \in \N} \Pref^n| \le \aleph_0 \cdot \cont = \cont$, so~\eqref{eq:arith} gives
+\begin{equation}\label{eq:code-count}
+  |\Code| \;\le\; 2^{\cont} \;=\; \cont^+.
+\end{equation}
+Given $D \in \Code$ and $n \in \N$, we say that a tuple $x = (x_0, \dots, x_{n-1}) \in (2^I)^n$ \emph{passes} $D$ if
+\[
+  \bigl(n,\; (\pref_i(x_0), \dots, \pref_i(x_{n-1}))\bigr) \in D \qquad \text{for every } i \in I.
+\]
+For any set $S \subseteq (2^I)^n$, its \emph{record} is the code
+\[
+  \rec(S) \;=\; \bigl\{\bigl(n,\; (\pref_i(x_0), \dots, \pref_i(x_{n-1}))\bigr) : x \in S,\; i \in I\bigr\} \in \Code.
+\]
+Every $x \in S$ trivially passes $\rec(S)$. For $n \in \N$, $t \in \{0, \dots, n\}$, $b \in 2^I$, and $x = (x_0, \dots, x_{n-1}) \in (2^I)^n$, let $\ins_t(b, x) \in (2^I)^{n+1}$ denote the $(n+1)$-tuple obtained by inserting $b$ at position $t$:
+\[
+  \ins_t(b, x)_k \;=\; \begin{cases}
+    x_k & \text{if } k < t, \\
+    b & \text{if } k = t, \\
+    x_{k-1} & \text{if } k > t.
+  \end{cases}
+\]
+For $D \in \Code$, $t \in \{0, \dots, n\}$, $x \in (2^I)^n$, and $p = (i_p, u_p) \in \Pref$, define the \emph{fiber}
+\[
+  F(D, t, x) \;=\; \bigl\{b \in 2^I : \ins_t(b, x) \text{ passes } D\bigr\}
+\]
+and the \emph{derivative}
+\[
+  \partial(D, t, p) \;=\; \bigl\{x \in (2^I)^n : \forall b \in 2^I,\; \pref_{i_p}(b) = p \implies b \in F(D, t, x)\bigr\}.
+\]
+
+\begin{lemma}\label{lem:thin-ops}
+Let $n \in \N$, $D \in \Code$, $t \in \{0, \dots, n\}$, and $p = (i_p, u_p) \in \Pref$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $S \subseteq (2^I)^{n+1}$ is thin, then $S^* = \{x \in (2^I)^{n+1} : x \text{ passes } \rec(S)\}$ is thin.
+  \item If $x \in (2^I)^n$ satisfies $x \notin \partial(D, t, q)$ for all $q \in \Pref$, then $F(D, t, x)$ is avoidable.
+  \item If $\{x \in (2^I)^{n+1} : x \text{ passes } D\}$ is thin, then $\partial(D, t, p) \subseteq (2^I)^n$ is thin.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Given $i \in I$ and $x \in (2^I)^{n+1}$, thinness of $S$ yields $j \ge i$ and $y \in (2^I)^{n+1}$ with $y_k \equiv_i x_k$ for all $k \le n$ such that no $z$ agreeing with $y$ through $j$ lies in $S$. Suppose $z \in (2^I)^{n+1}$ satisfies $z_k \equiv_j y_k$ for all $k \le n$ and $z \in S^*$. Since $z$ passes $\rec(S)$, there exist $u \in S$ and $k \in I$ with $\pref_j(z_r) = \pref_k(u_r)$ for all $r \le n$. Inspecting the first coordinate at $r = 0$ (which exists because $n + 1 \ge 1$) gives $j = k$, so $u_r \equiv_j z_r \equiv_j y_r$ for all $r \le n$, contradicting $u \in S$.
+
+(ii) Given $i \in I$ and $a \in 2^I$, put $q = \pref_i(a) \in \Pref$. Since $x \notin \partial(D, t, q)$, there exists $b \in 2^I$ with $\pref_i(b) = q$ (so $b \equiv_i a$) and $b \notin F(D, t, x)$. Hence there is $j \in I$ such that $(n+1, (\pref_j(\ins_t(b, x)_r))_{r \le n}) \notin D$. Set $k = \max(i, j)$. For any $c \in 2^I$ with $c \equiv_k b$, we have $c \equiv_j b$, so $\ins_t(c, x)$ and $\ins_t(b, x)$ have identical $j$-prefix tuples; therefore $c \notin F(D, t, x)$.
+
+(iii) Extend $p = (i_p, u_p)$ to a branch $b \in 2^I$ by setting $b(r) = u_p(r)$ for $r \le i_p$ and $b(r) = 0$ otherwise, so $\pref_{i_p}(b) = p$. Given $i \in I$ and $x \in (2^I)^n$, apply thinness of $\{w \in (2^I)^{n+1} : w \text{ passes } D\}$ at $\max(i, i_p)$ and $\ins_t(b, x)$ to obtain $j \ge \max(i, i_p)$ and $y \in (2^I)^{n+1}$ agreeing with $\ins_t(b, x)$ through $\max(i, i_p)$ such that no tuple agreeing with $y$ through $j$ passes $D$. Let $\bar{y} \in (2^I)^n$ be obtained from $y$ by deleting slot $t$. Then $\bar{y}_r \equiv_i x_r$ for all $r < n$. If $z \in (2^I)^n$ satisfies $z_r \equiv_j \bar{y}_r$ for all $r < n$ and $z \in \partial(D, t, p)$, then since $y_t \equiv_{i_p} b$ gives $\pref_{i_p}(y_t) = p$, we obtain $y_t \in F(D, t, z)$, so $\ins_t(y_t, z)$ passes $D$ while agreeing with $y$ through $j$, a contradiction.
+\end{proof}
+
+Next we show that regularity of $\cont$ lets a single branch avoid any $\cont$-sized family of avoidable sets.
+
+\begin{lemma}\label{lem:avoid-family}
+Under~\eqref{eq:arith}, for every family $\{S_\xi : \xi < \cont\}$ of avoidable subsets of $2^I$, there exists $b \in 2^I$ such that $b \notin S_\xi$ for all $\xi < \cont$.
+\end{lemma}
+
+\begin{proof}
+Call a family $\{(i_\eta, y_\eta) : \eta < \xi\}$ in $I \times 2^I$ \emph{coherent} if whenever $\eta < \zeta < \xi$, we have $i_\eta \le i_\zeta$ and $y_\zeta \equiv_{i_\eta} y_\eta$. Any coherent family stitches to a branch $\tilde{b} \in 2^I$ satisfying $\tilde{b} \equiv_{i_\eta} y_\eta$ for all $\eta < \xi$: for each $k \in I$, if some $\eta < \xi$ has $k \le i_\eta$, set $\tilde{b}(k) = y_\eta(k)$ (independent of $\eta$ by coherence), and otherwise set $\tilde{b}(k) = 0$.
+
+By transfinite recursion on $\xi < \cont$, we construct a coherent sequence $\{(i_\xi, y_\xi) : \xi < \cont\}$ in $I \times 2^I$ such that for every $\xi < \cont$, no $z \in 2^I$ with $z \equiv_{i_\xi} y_\xi$ belongs to $S_\xi$. At stage $\xi < \cont$, since $\cont$ is regular and $|\xi| < \cont$, the set $\{i_\eta : \eta < \xi\}$ is bounded above in $I$ by some $k \in I$ (taking $k = 0$ if $\xi = 0$). Let $\tilde{b} \in 2^I$ be obtained by stitching $\{(i_\eta, y_\eta) : \eta < \xi\}$. Applying avoidability of $S_\xi$ at $(k, \tilde{b})$ gives $(i_\xi, y_\xi) \in I \times 2^I$ with $k \le i_\xi$ and $y_\xi \equiv_k \tilde{b}$ such that no $z \equiv_{i_\xi} y_\xi$ lies in $S_\xi$. For every $\eta < \xi$, we have $i_\eta \le k \le i_\xi$ and $y_\xi \equiv_{i_\eta} \tilde{b} \equiv_{i_\eta} y_\eta$, maintaining coherence.
+
+Finally, stitch the full coherent sequence $\{(i_\xi, y_\xi) : \xi < \cont\}$ to obtain $b \in 2^I$. For each $\xi < \cont$ we have $b \equiv_{i_\xi} y_\xi$, and therefore $b \notin S_\xi$.
+\end{proof}
+
+Observe also that every singleton $\{y\} \subseteq 2^I$ is avoidable: since $I = \cont$ has no maximum element, given $(i, x)$ we may pick $j > i$ and define $x'$ to agree with $x$ except that $x'(j) = 1 - y(j)$; then $x' \equiv_i x$ and no $z \equiv_j x'$ equals $y$.
+
+\begin{proposition}\label{prop:avoid-seq}
+Under~\eqref{eq:arith}, there exist a surjection $\alpha \mapsto D_\alpha$ from $\cont^+$ onto $\Code$ and an injective sequence $\langle b_\alpha : \alpha < \cont^+ \rangle$ in $2^I$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item For every $\alpha < \cont^+$, every $\beta < \alpha$, every $n \in \N$, every $t \in \{0, \dots, n\}$, and every $\gamma = (\gamma_0, \dots, \gamma_{n-1}) \in \alpha^n$, if $F(D_\beta, t, (b_{\gamma_0}, \dots, b_{\gamma_{n-1}}))$ is avoidable, then $b_\alpha \notin F(D_\beta, t, (b_{\gamma_0}, \dots, b_{\gamma_{n-1}}))$.
+  \item For every $n \in \N$ and every thin set $E \subseteq (2^I)^n$, there exists a set $\mathrm{Bad} \subseteq \cont^+$ with $|\mathrm{Bad}| \le \cont$ such that for every injective tuple $\gamma : \{0, \dots, n-1\} \to \cont^+ \setminus \mathrm{Bad}$, the branch tuple $(b_{\gamma_0}, \dots, b_{\gamma_{n-1}})$ does not belong to $E$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:code-count}, there is a surjection $\alpha \mapsto D_\alpha$ from $\cont^+$ onto $\Code$. Construct $\langle b_\alpha : \alpha < \cont^+ \rangle$ by transfinite recursion. At stage $\alpha < \cont^+$, since $|\alpha| \le \cont$, the collection of all singletons $\{b_\gamma\}$ ($\gamma < \alpha$) together with all avoidable fibers $F(D_\beta, t, (b_{\gamma_0}, \dots, b_{\gamma_{n-1}}))$ for $\beta < \alpha$, $n \in \N$, $t \le n$, and $\gamma \in \alpha^n$ has cardinality at most $\cont + \cont \cdot \aleph_0 \cdot \cont = \cont$. By \cref{lem:avoid-family} (padding with $\emptyset$ if needed), there exists $b_\alpha \in 2^I$ avoiding all of them. Avoiding $\{b_\gamma\}$ for all $\gamma < \alpha$ ensures injectivity, and avoiding the fibers gives~(i).
+
+We prove~(ii) by induction on $n \in \N$. For $n = 0$, if $E \subseteq (2^I)^0$ is thin, then applying thinness to the unique empty tuple shows $E = \emptyset$, so $\mathrm{Bad} = \emptyset$ works.
+
+For the inductive step from $n$ to $n+1$, let $E \subseteq (2^I)^{n+1}$ be thin and put $D = \rec(E) \in \Code$. Pick $\alpha_0 < \cont^+$ with $D_{\alpha_0} = D$. By \cref{lem:thin-ops}(i) and~(iii), for every $t \in \{0, \dots, n\}$ and every $p \in \Pref$, the derivative $\partial(D, t, p) \subseteq (2^I)^n$ is thin. By the induction hypothesis, there is a set $\mathrm{Bad}_{t, p} \subseteq \cont^+$ with $|\mathrm{Bad}_{t, p}| \le \cont$ such that no injective tuple into $\cont^+ \setminus \mathrm{Bad}_{t, p}$ lands in $\partial(D, t, p)$. Set
+\[
+  \mathrm{Bad} \;=\; [0, \alpha_0] \;\cup\; \bigcup_{t=0}^n \bigcup_{p \in \Pref} \mathrm{Bad}_{t, p}.
+\]
+Since $|\alpha_0 + 1| \le \cont$ and $|\Pref| \le \cont$ (\cref{lem:pref-count}), we have $|\mathrm{Bad}| \le \cont$. Now let $\gamma : \{0, \dots, n\} \to \cont^+ \setminus \mathrm{Bad}$ be injective, and suppose for contradiction that $w = (b_{\gamma_0}, \dots, b_{\gamma_n}) \in E$. Choose $t \in \{0, \dots, n\}$ maximising $\gamma_t$. Since $\gamma_t \notin [0, \alpha_0]$ and $\gamma$ is injective, we have $\alpha_0 < \gamma_t$ and $\gamma_k < \gamma_t$ for every $k \ne t$. Let $\bar{\gamma} \in (\gamma_t)^n$ be obtained from $\gamma$ by omitting slot $t$, and put $\bar{w} = (b_{\bar{\gamma}_0}, \dots, b_{\bar{\gamma}_{n-1}})$. For every $p \in \Pref$, $\bar{\gamma}$ is injective and avoids $\mathrm{Bad}_{t, p}$, so $\bar{w} \notin \partial(D, t, p)$. By \cref{lem:thin-ops}(ii), the fiber $F(D, t, \bar{w})$ is avoidable. By~(i) applied at stage $\gamma_t$ with $\beta = \alpha_0 < \gamma_t$, we have $b_{\gamma_t} \notin F(D, t, \bar{w})$. Yet $\ins_t(b_{\gamma_t}, \bar{w}) = w \in E$ passes $\rec(E) = D$, so $b_{\gamma_t} \in F(D, t, \bar{w})$, a contradiction.
+\end{proof}
+
+We now introduce the level colouring and the high-split property. Say that a map $\col : I \to \N$ is \emph{unbounded} if for every $i \in I$ and $N \in \N$, there exists $j \in I$ with $j > i$ and $\col(j) \ge N$. Such a map exists because $|I \times \N| = |I|$: fixing a bijection $e : I \times \N \to I$ and setting $\col(j) = \pi_2(e^{-1}(j))$, for any $i \in I$ and $N \in \N$ the injection $k \mapsto e(k, N)$ cannot map $I$ into $[0, i]$ (as $|[0, i]| < |I|$), so some $k \in I$ gives $j = e(k, N) > i$ with $\col(j) = N$.
+
+Given $\col : I \to \N$, $N \in \N$, and branches $x, y \in 2^I$, we write $\High_{\col, N}(x, y)$ (or simply $\High_N(x, y)$ when $\col$ is fixed) if either $x = y$, or the least coordinate $i \in I$ where $x(i) \ne y(i)$ satisfies $\col(i) \ge N$.
+
+\begin{lemma}\label{lem:thin-no-pair}
+Let $\col : I \to \N$ be unbounded, $n \in \N$, and $N \in \N$. If $E \subseteq (2^I)^{n+1}$ contains no two distinct tuples $x, y \in E$ satisfying $\High_N(x_t, y_t)$ for all $t \le n$, then $E$ is thin.
+\end{lemma}
+
+\begin{proof}
+Given $i \in I$ and $x \in (2^I)^{n+1}$, choose $j > i$ with $\col(j) \ge N$. For each $v \in \{0, 1\}$, define $b^v \in (2^I)^{n+1}$ by setting $b^v_t(k) = v$ if $k = j$ and $b^v_t(k) = x_t(k)$ if $k \ne j$. Then $b^v_t \equiv_i x_t$ for every $t \le n$. If both $j$-cones around $b^0$ and $b^1$ met $E$, say at $y \in E$ (agreeing with $b^0$ through $j$) and $z \in E$ (agreeing with $b^1$ through $j$), then for every $t \le n$ the branches $y_t$ and $z_t$ would agree strictly below $j$ and satisfy $y_t(j) = 0 \ne 1 = z_t(j)$. In particular $y \ne z$ (as $n+1 \ge 1$) and the first splitting coordinate of $y_t$ and $z_t$ is $j$ with $\col(j) \ge N$, so $\High_N(y_t, z_t)$ holds for all $t \le n$, contradicting our hypothesis on $E$. Thus for at least one $v \in \{0, 1\}$, no tuple agreeing with $b^v$ through $j$ belongs to $E$.
+\end{proof}
+
+\begin{theorem}\label{thm:branch-family}
+Under~\eqref{eq:arith}, there exist an unbounded colouring $\col : I \to \N$ and a subset $\mathcal{B} \subseteq 2^I$ of cardinality $\cont^+$ such that for every finite set $J$, every subset $E \subseteq \mathcal{B}^J$ with $|E| > \cont$, and every $N \in \N$, there exist distinct $x, y \in E$ satisfying $\High_{\col, N}(x_j, y_j)$ for all $j \in J$.
+\end{theorem}
+
+\begin{proof}
+Fix an unbounded colouring $\col : I \to \N$ and a sequence $\langle b_\alpha : \alpha < \cont^+ \rangle$ as in \cref{prop:avoid-seq}, and put $\mathcal{B} = \{b_\alpha : \alpha < \cont^+\}$. Since $\alpha \mapsto b_\alpha$ is injective, $|\mathcal{B}| = \cont^+$.
+
+We prove by induction on $n \in \N$ that for every set $A$ with $|A| > \cont$, every map $f : A \to (\cont^+)^n$, and every $N \in \N$, there exist distinct $a, a' \in A$ such that $\High_N(b_{f(a)_t}, b_{f(a')_t})$ for all $t < n$. Identifying a finite set $J$ with $\{0, \dots, n-1\}$ and taking $A = E$ with $f(x)_t$ the unique index $\alpha$ such that $b_\alpha = x_t$ then yields the theorem.
+
+For $n = 0$, since $|A| > \cont \ge 2$, any two distinct $a, a' \in A$ satisfy the requirement vacuously.
+
+For the inductive step from $n$ to $n+1$, let $|A| > \cont$ and $f : A \to (\cont^+)^{n+1}$.
+\begin{itemize}
+  \item \emph{Case 1:} There exist $i \le n$ and $\gamma < \cont^+$ such that $A' = \{a \in A : f(a)_i = \gamma\}$ has $|A'| > \cont$. Applying the induction hypothesis to $A'$ with slot $i$ omitted yields distinct $a, a' \in A'$ with $\High_N(b_{f(a)_t}, b_{f(a')_t})$ for all $t \ne i$; at $t = i$ we have $b_{f(a)_i} = b_\gamma = b_{f(a')_i}$, so $\High_N$ holds there as well.
+  \item \emph{Case 2:} There exist distinct $i, j \le n$ such that $A' = \{a \in A : f(a)_i = f(a)_j\}$ has $|A'| > \cont$. Applying the induction hypothesis to $A'$ with slot $i$ omitted yields distinct $a, a' \in A'$ with $\High_N(b_{f(a)_t}, b_{f(a')_t})$ for all $t \ne i$; at $t = i$, the pair $(b_{f(a)_i}, b_{f(a')_i})$ equals $(b_{f(a)_j}, b_{f(a')_j})$, so $\High_N$ holds there too.
+  \item \emph{Case 3:} Neither Case~1 nor Case~2 occurs. Suppose for contradiction that no distinct $a, a' \in A$ satisfy $\High_N(b_{f(a)_t}, b_{f(a')_t})$ for all $t \le n$. Define $g : A \to (2^I)^{n+1}$ by $g(a)_t = b_{f(a)_t}$. Then $E' = g(A) \subseteq (2^I)^{n+1}$ has no two distinct tuples with $\High_N$ in every slot, so $E'$ is thin by \cref{lem:thin-no-pair}. By \cref{prop:avoid-seq}(ii), there is $\mathrm{Bad} \subseteq \cont^+$ with $|\mathrm{Bad}| \le \cont$ such that no injective tuple into $\cont^+ \setminus \mathrm{Bad}$ maps under $b$ into $E'$. However, because Cases~1 and~2 fail, the set of $a \in A$ for which either $f(a)_t \in \mathrm{Bad}$ for some $t \le n$, or $f(a)_i = f(a)_j$ for some $i \ne j$, is a union of at most $(n+1) \cdot |\mathrm{Bad}| + (n+1)^2 \le \cont$ subsets of $A$ each of cardinality at most $\cont$, and therefore has cardinality at most $\cont < |A|$. Hence there exists $a \in A$ such that $f(a)$ is injective and avoids $\mathrm{Bad}$, contradicting $g(a) \in E'$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Countably generated accumulation nodes}\label{sec:nodes}
+
+Let $(I, <)$ be any well-ordered set. A \emph{countably generated node} (or simply \emph{node}) on $I$ is a pair $s = (\dom(s), s)$ where $\dom(s) \subseteq I$ is a nonempty initial segment of the form
+\[
+  \dom(s) \;=\; \bigl\{i \in I : \exists n \in \N,\; i \le c_n\bigr\}
+\]
+for some sequence $(c_n)_{n \in \N}$ in $I$, and $s : \dom(s) \to \{0, 1\}$ is a binary function (equivalently, a function $I \to \{0, 1\}$ padded by $0$ outside $\dom(s)$). Write $\Node(I)$ for the set of all countably generated nodes on $I$, and fix once and for all a generating sequence $(c_n(s))_{n \in \N}$ for each $s \in \Node(I)$.
+
+Given $s \in \Node(I)$, $i \in I$, and a branch $b \in 2^I$, we say that $b$ is \emph{$i$-near} $s$, written $\Near(s, i, b)$, if
+\[
+  \bigl(\forall j \le i,\; b(j) = s(j)\bigr) \quad \text{and} \quad \bigl(\exists j \in \dom(s),\; b(j) \ne s(j)\bigr).
+\]
+Notice the crucial second clause: a branch that is $i$-near $s$ agrees with $s$ through $i$, yet fails to extend $s$ on the whole of $\dom(s)$.
+
+\begin{lemma}\label{lem:accum-node}
+Let $(I, <)$ be a well-ordered set. For every infinite subset $S \subseteq 2^I$, there exists a node $s \in \Node(I)$ such that for every $i \in \dom(s)$, there is $b \in S$ with $\Near(s, i, b)$.
+\end{lemma}
+
+\begin{proof}
+We define inductively a decreasing sequence $S = T_0 \supseteq T_1 \supseteq T_2 \supseteq \cdots$ of infinite subsets of $2^I$ and coordinates $c_0, c_1, c_2, \dots \in I$. Given an infinite $T_n \subseteq 2^I$, since $|T_n| \ge 2$, the set $\{i \in I : \exists x, y \in T_n,\; x(i) \ne y(i)\}$ is nonempty; let $c_n \in I$ be its least element. By the pigeonhole principle, there exists $v_n \in \{0, 1\}$ such that $T_{n+1} = \{b \in T_n : b(c_n) = v_n\}$ is infinite.
+
+By minimality of $c_n$ and the definition of $T_{n+1}$, all branches in $T_{n+1}$ agree on $[0, c_n]$. Since $T_0 \supseteq T_1 \supseteq \cdots$ is decreasing, for every $i$ in the initial segment $D = \{i \in I : \exists n \in \N,\; i \le c_n\}$ there is a unique bit $s(i) \in \{0, 1\}$ such that $b(i) = s(i)$ whenever $i \le c_n$ and $b \in T_{n+1}$. This defines a node $s = (D, s) \in \Node(I)$.
+
+Now let $i \in \dom(s)$, and pick $n \in \N$ with $i \le c_n$. By definition of $c_{n+1}$, there exist $x, y \in T_{n+1} \subseteq S$ such that $x(c_{n+1}) \ne y(c_{n+1})$. Both $x$ and $y$ belong to $T_{n+1}$, so both agree with $s$ on $[0, c_n] \supseteq [0, i]$. Since $c_{n+1} \in \dom(s)$ and $x(c_{n+1}) \ne y(c_{n+1})$, at least one of $x, y$ differs from $s$ at $c_{n+1}$, and is therefore $i$-near $s$.
+\end{proof}
+
+\begin{lemma}\label{lem:node-count}
+For $I = \cont$ under~\eqref{eq:arith}, we have $|\Node(I)| \le \cont$.
+\end{lemma}
+
+\begin{proof}
+Map each $s \in \Node(I)$ to the sequence $n \mapsto (c_n(s), s\mathord{\upharpoonright}[0, c_n(s)]) \in \Pref^{\N}$. This map is injective because the sequence $(c_n(s))_{n \in \N}$ determines $\dom(s)$ and the restrictions determine $s$ on $\dom(s)$. By \cref{lem:pref-count}, $|\Node(I)| \le |\Pref|^{\aleph_0} \le \cont^{\aleph_0} = \cont$.
+\end{proof}
+
+\section{Ordered test schemes from branch families}\label{sec:scheme}
+
+To separate the combinatorics of branches from the construction of the topological space, we isolate the exact interface needed in \cref{sec:space}.
+
+\begin{definition}\label{def:scheme}
+Let $\aleph_0 \le \kappa \le \mu$ be infinite cardinals. A \emph{layered test scheme} $\mathcal{T} = (A, S, P, \le, \bot, \test)$ with parameters $(\kappa, \mu)$ consists of:
+\begin{itemize}
+  \item a set $A$ of \emph{ordinary labels} with $|A| = \mu$, and a set $S$ of \emph{special labels} with $|S| \le \kappa$;
+  \item a preordered set $(P, \le)$ of \emph{conditions} with a least element $\bot$ (so $\bot \le p$ for all $p \in P$) and $|P| \le \mu$;
+  \item a map $\test : (A \sqcup S) \times \N \to P$,
+\end{itemize}
+satisfying the following four axioms:
+\begin{enumerate}[label=(T\arabic*)]
+  \item \emph{Monotonicity:} for every $x \in A \sqcup S$ and $m \le n$, $\test(x, m) \le \test(x, n)$.
+  \item \emph{Separation:} for distinct $x, y \in A \sqcup S$, there exists $n \in \N$ such that $\test(x, n)$ and $\test(y, n)$ have no common upper bound in $P$.
+  \item \emph{Capture:} for every subset $E \subseteq A$ with $|E| > \kappa$, there exists $s \in S$ such that for every $n \in \N$, there exist $a \in E$ and $m \in \N$ with $\test(s, n) \le \test(a, m)$.
+  \item \emph{Finite-power merging:} for every finite set $J$ and every subset $E \subseteq P^J$ with $|E| > \kappa$, there exist distinct $x, y \in E$ such that for every $j \in J$, $x_j$ and $y_j$ have a common upper bound in $P$.
+\end{enumerate}
+\end{definition}
+
+Now assume~\eqref{eq:arith}, let $I = \cont$, and fix $\col : I \to \N$ and $\mathcal{B} \subseteq 2^I$ of size $\cont^+$ given by \cref{thm:branch-family}. We construct a layered test scheme with parameters $(\cont, \cont^+)$.
+
+Set $A = \mathcal{B}$ (so $|A| = \cont^+$) and define the set of \emph{approached nodes}
+\[
+  S \;=\; \bigl\{s \in \Node(I) : \forall i \in \dom(s),\; \exists b \in \mathcal{B},\; \Near(s, i, b)\bigr\}.
+\]
+By \cref{lem:node-count}, $|S| \le |\Node(I)| \le \cont$. Write $L = A \sqcup S$ for the set of labels, and call a pair $d = (x, n) \in L \times \N$ a \emph{demand}. For each $s \in S$ and $n \in \N$, put $M(s, n) = \max_{k \le n} c_k(s) \in \dom(s)$.
+
+For two functions $b, c : I \to \{0, 1\}$, we say that $j \in I$ is the \emph{first split} of $b$ and $c$ if $b(l) = c(l)$ for all $l < j$ and $b(j) \ne c(j)$. Define the \emph{realization set} $\Real(d) \subseteq \mathcal{B} \times \N$ of a demand $d = (x, n) \in L \times \N$ as follows:
+\begin{itemize}
+  \item If $x = b \in A$, then $\Real(b, n) = \{(b, m) : m \ge n\}$.
+  \item If $x = s \in S$, then $(b, m) \in \Real(s, n)$ if and only if $m \ge n$, $b(i) = s(i)$ for all $i \le M(s, n)$, and there exists $j \in \dom(s)$ which is the first split of $b$ and $s$ (padding $s$ by $0$ outside $\dom(s)$) such that $\col(j) < m$.
+\end{itemize}
+Two demands $d, e \in L \times \N$ are \emph{compatible}, written $\Comp(d, e)$, if there exist $(b, m) \in \Real(d)$ and $(c, k) \in \Real(e)$ such that $\High_{\max(m, k)}(b, c)$.
+
+\begin{lemma}\label{lem:demands}
+The realization sets and compatibility relation satisfy:
+\begin{enumerate}[label=(\roman*)]
+  \item For every $x \in L$ and $m \le n$, $\Real(x, n) \subseteq \Real(x, m)$.
+  \item For every $d \in L \times \N$, $\Real(d) \ne \emptyset$; hence $\Comp$ is reflexive and symmetric.
+  \item For $b, c \in A$ and $m, n \in \N$, $\Comp((b, m), (c, n)) \iff \High_{\max(m, n)}(b, c)$.
+  \item For distinct $x, y \in L$, there exists $n \in \N$ such that $\neg\Comp((x, n), (y, n))$.
+  \item For every $E \subseteq A$ with $|E| > \cont$, there exists $s \in S$ such that for every $n \in \N$, there exist $b \in E$ and $m \in \N$ with $\Real(b, m) \subseteq \Real(s, n)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Immediate from $M(s, m) \le M(s, n)$ when $m \le n$.
+
+(ii) For $b \in A$, $(b, n) \in \Real(b, n)$. For $s \in S$, since $M(s, n) \in \dom(s)$, there exists $b \in \mathcal{B}$ with $\Near(s, M(s, n), b)$. Because $b$ disagrees with $s$ at some coordinate of $\dom(s)$, let $j \in \dom(s)$ be the least coordinate where $b(j) \ne s(j)$. Setting $m = \max(n, \col(j) + 1)$, we have $(b, m) \in \Real(s, n)$. Thus $\Real(d) \ne \emptyset$, and taking the same realization twice gives $\Comp(d, d)$ since $\High_m(b, b)$ holds trivially. Symmetry of $\Comp$ is immediate from symmetry of $\High$.
+
+(iii) If $(b, k) \in \Real(b, m)$ and $(c, l) \in \Real(c, n)$ satisfy $\High_{\max(k, l)}(b, c)$, then $k \ge m$ and $l \ge n$ imply $\max(k, l) \ge \max(m, n)$, whence $\High_{\max(m, n)}(b, c)$. Conversely, if $\High_{\max(m, n)}(b, c)$ holds, take $(b, m) \in \Real(b, m)$ and $(c, n) \in \Real(c, n)$.
+
+(iv) Extend the domain notation by setting $\dom(b) = I$ for $b \in A$, and identify each $x \in L$ with its binary function on $\dom(x)$. Note first that for any $x \in L$ and $i \in \dom(x)$, there exists $n_0 \in \N$ such that for all $n \ge n_0$ and all $(b, m) \in \Real(x, n)$, $b$ agrees with $x$ on $[0, i]$: take $n_0 = 0$ if $x \in A$, and take $n_0$ with $i \le c_{n_0}(s)$ if $x = s \in S$.
+
+\emph{Case 1:} There exists $i \in \dom(x) \cap \dom(y)$ with $x(i) \ne y(i)$. Let $j \in \dom(x) \cap \dom(y)$ be the least coordinate where $x(j) \ne y(j)$. Choose $m_1, m_2 \in \N$ so that realizations of $(x, m_1)$ and $(y, m_2)$ agree with $x$ and $y$, respectively, on $[0, j]$, and put $n = \max(\col(j) + 1, m_1, m_2)$. If $(b, k) \in \Real(x, n)$ and $(c, l) \in \Real(y, n)$, then $b$ agrees with $x$ on $[0, j]$ and $c$ agrees with $y$ on $[0, j]$, so $j$ is the first split of $b$ and $c$. Yet $\col(j) < n \le \max(k, l)$, violating $\High_{\max(k, l)}(b, c)$.
+
+\emph{Case 2:} $x$ and $y$ agree on $\dom(x) \cap \dom(y)$. Notice that every $s \in S$ has $\dom(s) \subsetneq I$: because $I = \cont$ has uncountable cofinality, the countable cofinal sequence $(c_n(s))_{n \in \N}$ of $\dom(s)$ is bounded in $I$, whereas every $b \in A$ has $\dom(b) = I$. Hence $\dom(x) = \dom(y)$ would force $x$ and $y$ to lie in the same summand of $L = A \sqcup S$ and agree on their common domain, contradicting $x \ne y$. Thus $\dom(x) \ne \dom(y)$; by symmetry assume $\dom(x) \subsetneq \dom(y)$. Then $x = s \in S$ is a node and there exists $i \in \dom(y) \setminus \dom(s)$. Choose $n \in \N$ so that every $(c, l) \in \Real(y, n)$ agrees with $y$ on $[0, i]$. Since $\dom(s)$ is an initial segment not containing $i$, every $r \in \dom(s)$ satisfies $r < i$, so every $(c, l) \in \Real(y, n)$ agrees with $s$ on all of $\dom(s)$. Now if $(b, k) \in \Real(s, n)$ and $(c, l) \in \Real(y, n)$, then by definition of $\Real(s, n)$ there is $j \in \dom(s)$ which is the first split of $b$ and $s$ with $\col(j) < k$. Because $c$ agrees with $s$ on $\dom(s)$, $j$ is also the first split of $b$ and $c$, yet $\col(j) < k \le \max(k, l)$, violating $\High_{\max(k, l)}(b, c)$.
+
+(v) Given $E \subseteq A = \mathcal{B}$ with $|E| > \cont$, $E$ is infinite, so \cref{lem:accum-node} provides $s \in \Node(I)$ such that for every $i \in \dom(s)$ there is $b \in E$ with $\Near(s, i, b)$. In particular $s \in S$. Given $n \in \N$, take $b \in E$ with $\Near(s, M(s, n), b)$, let $j \in \dom(s)$ be the first split of $b$ and $s$, and set $m = \max(n, \col(j) + 1)$. Then for every $l \ge m$ we have $l \ge n$ and $\col(j) < m \le l$, so $(b, l) \in \Real(s, n)$. Thus $\Real(b, m) \subseteq \Real(s, n)$.
+\end{proof}
+
+Now define the set $P$ of \emph{conditions} to consist of all finite subsets $p \subseteq L \times \N$ whose elements are pairwise compatible:
+\[
+  P \;=\; \bigl\{p \subseteq L \times \N : p \text{ is finite and } \forall d, e \in p,\; \Comp(d, e)\bigr\}.
+\]
+Preorder $P$ by
+\[
+  p \le q \quad :\iff \quad \forall d \in p,\; \exists e \in q,\; \Real(e) \subseteq \Real(d).
+\]
+This is clearly reflexive and transitive, with least element $\bot = \emptyset \in P$. Notice that if $p, q \in P$ satisfy $\Comp(d, e)$ for all $d \in p$ and $e \in q$, then $p \cup q \in P$ is a common upper bound of $p$ and $q$. Define $\test : L \times \N \to P$ by $\test(x, n) = \{(x, n)\}$ (which lies in $P$ by \cref{lem:demands}(ii)).
+
+\begin{theorem}\label{thm:branch-scheme}
+Under~\eqref{eq:arith}, $\mathcal{T} = (A, S, P, \le, \emptyset, \test)$ is a layered test scheme with parameters $(\cont, \cont^+)$.
+\end{theorem}
+
+\begin{proof}
+We already have $|A| = \cont^+$ and $|S| \le \cont$, so $|L \times \N| = \cont^+$ and $|P| \le |L \times \N|^{<\omega} = \cont^+$.
+
+Axiom~(T1) follows from \cref{lem:demands}(i). For~(T2), given distinct $x, y \in L$, \cref{lem:demands}(iv) yields $n \in \N$ with $\neg\Comp((x, n), (y, n))$. If $p \in P$ satisfied $\test(x, n) \le p$ and $\test(y, n) \le p$, there would be $d, e \in p$ with $\Real(d) \subseteq \Real(x, n)$ and $\Real(e) \subseteq \Real(y, n)$; then $\Comp(d, e)$ would imply $\Comp((x, n), (y, n))$, a contradiction. Axiom~(T3) follows immediately from \cref{lem:demands}(v).
+
+It remains to verify~(T4). Let $J$ be a finite set and let $E \subseteq P^J$ satisfy $|E| > \cont$. For each tuple $x = (x_j)_{j \in J} \in E$, collect the finite set $R_x \subseteq A$ of all branch labels appearing in $\bigcup_{j \in J} x_j$. Put $m = |R_x| \in \N$ and enumerate $R_x$ injectively as $z = (z_0, \dots, z_{m-1}) \in \mathcal{B}^m$. Because $z_0, \dots, z_{m-1}$ are pairwise distinct, there exists $t \in I$ such that the prefixes $u_r = z_r\mathord{\upharpoonright}[0, t]$ ($r < m$) are pairwise distinct (taking $t = 0$ if $m \le 1$). For each $j \in J$, replacing every branch label $z_r$ occurring in $x_j$ by its slot index $r \in \{0, \dots, m-1\}$ produces a finite subset $F_j \subseteq (\{0, \dots, m-1\} \sqcup S) \times \N$. Call the data
+\[
+  \pi \;=\; \bigl(m,\; t,\; (u_r)_{r < m},\; (F_j)_{j \in J}\bigr)
+\]
+a \emph{pattern} for $x$, realised by the slot tuple $z \in \mathcal{B}^m$. Writing $\decode_z(r, k) = (z_r, k)$ and $\decode_z(s, k) = (s, k)$, the tuple $x$ is uniquely recovered from $(\pi, z)$ via $x_j = \{\decode_z(\alpha) : \alpha \in F_j\}$ for every $j \in J$.
+
+Let us count the possible patterns. There are $\aleph_0$ choices for $m$, $|I| = \cont$ choices for $t$, at most $|\{0, 1\}^{[0, t]}|^m \le \cont$ choices for $(u_r)_{r < m}$ (by \cref{lem:pref-count}), and at most $(m + |S|) \cdot \aleph_0 \le \cont$ elements in $(\{0, \dots, m-1\} \sqcup S) \times \N$, hence at most $\cont$ choices for each finite set $F_j$ and (since $J$ is finite) at most $\cont$ choices for $(F_j)_{j \in J}$. Thus there are at most $\cont$ patterns in total.
+
+Since $|E| > \cont$, by the pigeonhole principle there is a single pattern $\pi = (m, t, (u_r)_{r < m}, (F_j)_{j \in J})$ shared by a subset $D \subseteq E$ with $|D| > \cont$. For each $x \in D$, choose a realising slot tuple $z(x) \in \mathcal{B}^m$. Because $(\pi, z(x))$ uniquely determines $x$, the map $x \mapsto z(x)$ is injective on $D$, so $\{z(x) : x \in D\} \subseteq \mathcal{B}^m$ has cardinality $|D| > \cont$. Let $N \in \N$ be the maximum level $k$ appearing in any demand $(\cdot, k) \in \bigcup_{j \in J} F_j$ (or $N = 0$ if empty). By \cref{thm:branch-family}, there exist distinct $x, y \in D$ whose slot tuples $z = z(x)$ and $w = z(y)$ satisfy $\High_N(z_r, w_r)$ for every $r < m$.
+
+We claim that for every $j \in J$, every $d \in x_j$ is compatible with every $e \in y_j$, whence $x_j \cup y_j \in P$ is a common upper bound of $x_j$ and $y_j$. Write $d = \decode_z(\alpha)$ and $e = \decode_w(\beta)$ with $\alpha, \beta \in F_j$.
+\begin{itemize}
+  \item If $\alpha = (s, k)$ is a node slot, then $d = (s, k) = \decode_w(\alpha) \in y_j$, so $d, e \in y_j$ are compatible because $y_j \in P$.
+  \item Similarly, if $\beta = (s, l)$ is a node slot, then $e = (s, l) = \decode_z(\beta) \in x_j$, so $d, e \in x_j$ are compatible.
+  \item Suppose $\alpha = (r, k)$ and $\beta = (r', l)$ are both branch slots, so $d = (z_r, k)$ and $e = (w_{r'}, l)$. By \cref{lem:demands}(iii), we need $\High_{\max(k, l)}(z_r, w_{r'})$.
+  \begin{itemize}
+    \item If $r = r'$, then $\max(k, l) \le N$, so $\High_N(z_r, w_r)$ gives $\High_{\max(k, l)}(z_r, w_r)$.
+    \item If $r \ne r'$, then $z_r\mathord{\upharpoonright}[0, t] = u_r \ne u_{r'} = z_{r'}\mathord{\upharpoonright}[0, t] = w_{r'}\mathord{\upharpoonright}[0, t]$. Consequently, the first split of $z_r$ and $w_{r'}$ occurs at some coordinate $a \le t$, and since $z_{r'}$ and $w_{r'}$ agree on $[0, t]$, $a$ is also the first split of $z_r$ and $z_{r'}$. Because $(z_r, k)$ and $(z_{r'}, l)$ both belong to $x_j \in P$, they are compatible, so $\High_{\max(k, l)}(z_r, z_{r'})$ holds, giving $\col(a) \ge \max(k, l)$, and hence $\High_{\max(k, l)}(z_r, w_{r'})$.
+  \end{itemize}
+\end{itemize}
+This verifies~(T4) and completes the proof.
+\end{proof}
+
+\section{The layered first-countable Hausdorff space}\label{sec:space}
+
+We now turn an arbitrary layered test scheme into a first-countable Hausdorff space with controlled cellularity and Lindel\"of degree.
+
+\begin{theorem}\label{thm:layered-space}
+Let $\mathcal{T} = (A, S, P, \le, \bot, \test)$ be a layered test scheme with parameters $\aleph_0 \le \kappa \le \mu$. Then there exists a first-countable Hausdorff space $Y = Y(\mathcal{T})$ such that
+\[
+  |Y| = \mu, \qquad \chi(Y) = \aleph_0, \qquad c(Y) \le \kappa, \qquad \text{and} \qquad L(Y) \le \kappa.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $|P^{<\omega}| \le \max(\aleph_0, |P|) \le \mu = |A|$, fix a surjection $\rho : A \to P^{<\omega}$, writing $\rho(a) = (\rho(a)_0, \dots, \rho(a)_{|\rho(a)|-1})$ for the finite sequence of conditions recorded by an ordinary label $a \in A$.
+
+Define the underlying point set
+\[
+  Y \;=\; \N^{<\omega} \times (A \sqcup S).
+\]
+For a point $x = (\tau, \ell) \in Y$, call $|\tau| \in \N$ the \emph{level} of $x$, written $\lvl(x) = |\tau|$. For $x = (\tau, \ell) \in Y$ and $n, i \in \N$, define the \emph{intensity} $\inten(x, n, i) \in \N$ and the \emph{condition} $\cond(x, n, i) \in P$ by
+\[
+  \inten(x, n, i) \;=\; \begin{cases}
+    \tau(i) & \text{if } i < |\tau|, \\
+    n & \text{if } i \ge |\tau|,
+  \end{cases}
+\]
+and
+\[
+  \cond(x, n, i) \;=\; \begin{cases}
+    \rho(a)_i & \text{if } i < |\tau|,\; \ell = a \in A, \text{ and } i < |\rho(a)|, \\
+    \bot & \text{if } i < |\tau| \text{ and either } \ell \in S \text{ or } i \ge |\rho(\ell)|, \\
+    \test(\ell, n) & \text{if } i \ge |\tau|.
+  \end{cases}
+\]
+Note that $\inten(x, n, \lvl(x)) = n$ and $\cond(x, n, \lvl(x)) = \test(\ell, n)$.
+
+For $x, y \in Y$ and $n, m \in \N$, write $(x, n) \preceq (y, m)$ if:
+\begin{enumerate}[label=(\alph*)]
+  \item $\lvl(x) \le \lvl(y)$;
+  \item $\inten(x, n, i) = \inten(y, m, i)$ for all $i < \lvl(x)$;
+  \item $n \le \inten(y, m, \lvl(x))$;
+  \item $\cond(x, n, i) \le \cond(y, m, i)$ for all $i \le \lvl(x)$.
+\end{enumerate}
+By~(T1), $(x, n) \preceq (x, m)$ whenever $n \le m$. Moreover, $\preceq$ is transitive: if $(x, n) \preceq (y, m) \preceq (z, k)$, then (a), (b), and~(d) are immediate from transitivity of $\le$ on $\N$ and $P$; for~(c), if $\lvl(x) = \lvl(y)$ then $n \le \inten(y, m, \lvl(x)) = m \le \inten(z, k, \lvl(y)) = \inten(z, k, \lvl(x))$, while if $\lvl(x) < \lvl(y)$ then $n \le \inten(y, m, \lvl(x)) = \inten(z, k, \lvl(x))$.
+
+For each $x \in Y$ and $n \in \N$, define
+\[
+  U(x, n) \;=\; \bigl\{y \in Y : \exists m \in \N,\; (x, n) \preceq (y, m)\bigr\}.
+\]
+We have $x \in U(x, n)$ (taking $m = n$), $U(x, m) \subseteq U(x, n)$ whenever $n \le m$, and if $y \in U(x, n)$ is witnessed by $(x, n) \preceq (y, m)$, then $U(y, m) \subseteq U(x, n)$ by transitivity of $\preceq$. Declare $V \subseteq Y$ to be open if for every $x \in V$ there exists $n \in \N$ with $U(x, n) \subseteq V$. This defines a topology on $Y$ in which $\{U(x, n) : n \in \N\}$ is a countable open neighbourhood base at $x$, so $\chi(Y) = \aleph_0$. Also $|Y| = |\N^{<\omega}| \cdot (|A| + |S|) = \aleph_0 \cdot (\mu + |S|) = \mu$.
+
+\medskip\noindent\emph{Hausdorff separation.} Let $x = (\tau_x, \ell_x)$ and $y = (\tau_y, \ell_y)$ be distinct points of $Y$.
+\begin{itemize}
+  \item If $|\tau_x| < |\tau_y|$, set $n = \tau_y(|\tau_x|) + 1$. If $z \in U(x, n) \cap U(y, n)$ is witnessed by $(x, n) \preceq (z, k)$ and $(y, n) \preceq (z, l)$, then $|\tau_x| < |\tau_y| \le |\tau_z|$, so
+  \[
+    n \;\le\; \inten(z, k, |\tau_x|) \;=\; \tau_z(|\tau_x|) \;=\; \inten(z, l, |\tau_x|) \;=\; \tau_y(|\tau_x|) \;<\; n,
+  \]
+  a contradiction. Thus $U(x, n) \cap U(y, n) = \emptyset$. The case $|\tau_y| < |\tau_x|$ is symmetric.
+  \item If $|\tau_x| = |\tau_y|$ and $\tau_x \ne \tau_y$, then $U(x, 0) \cap U(y, 0) = \emptyset$: any $z \in U(x, 0) \cap U(y, 0)$ satisfies $\tau_x(i) = \tau_z(i) = \tau_y(i)$ for all $i < |\tau_x|$.
+  \item If $\tau_x = \tau_y$ and $\ell_x \ne \ell_y$, choose $n \in \N$ by~(T2) such that $\test(\ell_x, n)$ and $\test(\ell_y, n)$ have no common upper bound in $P$. Suppose $z \in U(x, n) \cap U(y, n)$ is witnessed by $(x, n) \preceq (z, a)$ and $(y, n) \preceq (z, b)$, and put $c = \max(a, b)$. By transitivity with $(z, a) \preceq (z, c)$ and $(z, b) \preceq (z, c)$, we get $(x, n) \preceq (z, c)$ and $(y, n) \preceq (z, c)$. Evaluating condition~(d) at $i = |\tau_x|$ shows that $\cond(z, c, |\tau_x|)$ is a common upper bound of $\test(\ell_x, n)$ and $\test(\ell_y, n)$, contradicting the choice of $n$.
+\end{itemize}
+Hence $Y$ is Hausdorff.
+
+\medskip\noindent\emph{Cellularity $c(Y) \le \kappa$.} First note the \emph{next-layer property}: for any $\tau \in \N^{<\omega}$, $n \in \N$, and $f \in P^{|\tau|+1}$, choose $a \in A$ with $\rho(a) = (f(0), \dots, f(|\tau|))$ and put $y = (\tau^\frown n, a) \in Y$, where $\tau^\frown n$ appends $n$ to $\tau$. Then for every point $x = (\tau, \ell) \in Y$ satisfying $\cond(x, n, i) \le f(i)$ for all $i \le |\tau|$, we have $(x, n) \preceq (y, 0)$ (since $\lvl(y) = |\tau| + 1$, $\inten(y, 0, i) = \tau(i)$ for $i < |\tau|$, $\inten(y, 0, |\tau|) = n$, and $\cond(y, 0, i) = \rho(a)_i = f(i)$ for $i \le |\tau|$), so $y \in U(x, n)$.
+
+Now let $\mathcal{U}$ be a family of pairwise disjoint nonempty open subsets of $Y$. For each $V \in \mathcal{U}$, pick $x_V = (\tau_V, \ell_V) \in V$ and $n_V \in \N$ with $U(x_V, n_V) \subseteq V$. Partition $\mathcal{U}$ into the countably many subfamilies
+\[
+  \mathcal{U}_{\tau, n} \;=\; \bigl\{V \in \mathcal{U} : \tau_V = \tau \text{ and } n_V = n\bigr\} \qquad (\tau \in \N^{<\omega},\; n \in \N).
+\]
+Fix $\tau \in \N^{<\omega}$ and $n \in \N$, and associate to each $V \in \mathcal{U}_{\tau, n}$ the vector $v_V \in P^{|\tau|+1}$ given by $v_V(i) = \cond(x_V, n, i)$ ($0 \le i \le |\tau|$). If $V, W \in \mathcal{U}_{\tau, n}$ have a coordinatewise upper bound $f \in P^{|\tau|+1}$, then the next-layer property yields a point $y \in U(x_V, n) \cap U(x_W, n) \subseteq V \cap W$, forcing $V = W$. In particular, $V \mapsto v_V$ is injective on $\mathcal{U}_{\tau, n}$ and no two distinct vectors in $\{v_V : V \in \mathcal{U}_{\tau, n}\}$ have a coordinatewise upper bound in $P^{|\tau|+1}$. By~(T4), $|\mathcal{U}_{\tau, n}| \le \kappa$. Summing over the countable set $\N^{<\omega} \times \N$ gives $|\mathcal{U}| \le \aleph_0 \cdot \kappa = \kappa$. Thus $c(Y) \le \kappa$.
+
+\medskip\noindent\emph{Lindel\"of degree $L(Y) \le \kappa$.} Let $\mathcal{U}$ be an open cover of $Y$, and for each $p \in Y$ choose $V_p \in \mathcal{U}$ with $p \in V_p$. Set
+\[
+  \mathcal{V} \;=\; \bigl\{V_{(\tau, s)} : \tau \in \N^{<\omega},\; s \in S\bigr\}.
+\]
+Since $|\N^{<\omega} \times S| \le \aleph_0 \cdot \kappa = \kappa$, we have $|\mathcal{V}| \le \kappa$. For each $\tau \in \N^{<\omega}$, consider the set of ordinary labels left uncovered by $\mathcal{V}$ at layer $\tau$:
+\[
+  R_\tau \;=\; \Bigl\{a \in A : (\tau, a) \notin \bigcup_{s \in S} V_{(\tau, s)}\Bigr\}.
+\]
+We claim that $|R_\tau| \le \kappa$. Suppose for contradiction that $|R_\tau| > \kappa$. By~(T3), there exists $s \in S$ such that for every $n \in \N$, there exist $a \in R_\tau$ and $m \in \N$ with $\test(s, n) \le \test(a, m)$. Pick $n \in \N$ such that $U((\tau, s), n) \subseteq V_{(\tau, s)}$, and then pick $a \in R_\tau$ and $m \in \N$ with $\test(s, n) \le \test(a, m)$. Put $k = \max(n, m)$. We verify that $((\tau, s), n) \preceq ((\tau, a), k)$:
+\begin{itemize}
+  \item the levels are both $|\tau|$, and the intensities below $|\tau|$ both equal $\tau(i)$;
+  \item $n \le k = \inten((\tau, a), k, |\tau|)$;
+  \item for $i < |\tau|$, $\cond((\tau, s), n, i) = \bot \le \cond((\tau, a), k, i)$;
+  \item for $i = |\tau|$, $\cond((\tau, s), n, |\tau|) = \test(s, n) \le \test(a, m) \le \test(a, k) = \cond((\tau, a), k, |\tau|)$ by~(T1).
+\end{itemize}
+Thus $(\tau, a) \in U((\tau, s), n) \subseteq V_{(\tau, s)}$, contradicting $a \in R_\tau$. Therefore $|R_\tau| \le \kappa$ for every $\tau \in \N^{<\omega}$.
+
+Finally, let $\mathcal{W} = \{V_{(\tau, a)} : \tau \in \N^{<\omega},\; a \in R_\tau\}$. Then $|\mathcal{W}| \le \aleph_0 \cdot \kappa = \kappa$, so $\mathcal{V} \cup \mathcal{W} \subseteq \mathcal{U}$ is a subcover of $Y$ of cardinality at most $\kappa$. Hence $L(Y) \le \kappa$.
+\end{proof}
+
+We now assemble the proof of \cref{thm:main}.
+
+\begin{proof}[Proof of \cref{thm:main}]
+Assume~\eqref{eq:arith}. By \cref{thm:branch-scheme}, there exists a layered test scheme $\mathcal{T}$ with parameters $(\cont, \cont^+)$. Let $Y = Y(\mathcal{T})$ be the first-countable Hausdorff space furnished by \cref{thm:layered-space}, so that $|Y| = \cont^+$, $\chi(Y) = \aleph_0$, $c(Y) \le \cont$, and $L(Y) \le \cont$.
+
+We verify that $d(Y) = \cont^+$ via Posp\'i\v{s}il's inequality~\cite{Pospisil1937}: for any dense subset $D \subseteq Y$, fix a decreasing countable neighbourhood base $\{B_n(y) : n \in \N\}$ (with $B_{n+1}(y) \subseteq B_n(y)$) at each $y \in Y$ and choose a point $d_n(y) \in D \cap B_n(y)$ for each $n \in \N$. Because $Y$ is Hausdorff, the sequence $(d_n(y))_{n \in \N}$ converges uniquely to $y$, so $y \mapsto (d_n(y))_{n \in \N}$ injects $Y$ into $D^{\N}$, yielding $|Y| \le |D|^{\aleph_0}$. If $d(Y) \le \cont$, then $\cont^+ = |Y| \le \cont^{\aleph_0} = \cont$, a contradiction. Thus $\cont^+ \le d(Y) \le |Y| = \cont^+$, so $d(Y) = \cont^+$. Moreover, taking the union of countable neighbourhood bases over all points of $Y$ gives $w(Y) \le |Y| \cdot \chi(Y) = \cont^+$, while $d(Y) \le w(Y)$ always holds, so $w(Y) = \cont^+$.
+
+Finally, let $D(\cont)$ be a discrete space of cardinality $\cont$, and set $X = Y \sqcup D(\cont)$ equipped with the disjoint-union topology. Then $X$ is an infinite first-countable Hausdorff space, and its cardinal invariants are given by
+\begin{align*}
+  c(X) &\;=\; \max\bigl(c(Y),\, c(D(\cont))\bigr) \;=\; \max(c(Y), \cont) \;=\; \cont, \\
+  L(X) &\;=\; \max\bigl(L(Y),\, L(D(\cont))\bigr) \;=\; \max(L(Y), \cont) \;=\; \cont, \\
+  d(X) &\;=\; \max\bigl(d(Y),\, d(D(\cont))\bigr) \;=\; \max(\cont^+, \cont) \;=\; \cont^+, \\
+  w(X) &\;=\; \max\bigl(w(Y),\, w(D(\cont))\bigr) \;=\; \max(\cont^+, \cont) \;=\; \cont^+, \\
+  |X| &\;=\; |Y| + |D(\cont)| \;=\; \cont^+ + \cont \;=\; \cont^+. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Arhangelskii1969}
+A.~V. Arhangel'skii,
+\emph{On the cardinality of bicompacta satisfying the first axiom of countability},
+Dokl. Akad. Nauk SSSR \textbf{187} (1969), 967--970 (Russian);
+English transl. in Soviet Math. Dokl. \textbf{10} (1969), 951--955.
+
+\bibitem{HajnalJuhasz1967}
+A.~Hajnal and I.~Juh\'asz,
+\emph{Discrete subspaces of topological spaces},
+Indag. Math. \textbf{29} (1967), 343--356.
+
+\bibitem{Hodel1984}
+R.~E. Hodel,
+\emph{Cardinal functions I},
+in \emph{Handbook of Set-Theoretic Topology} (K.~Kunen and J.~E. Vaughan, eds.),
+North-Holland, Amsterdam, 1984, pp.~1--61.
+
+\bibitem{Juhasz1980}
+I.~Juh\'asz,
+\emph{Cardinal Functions in Topology---Ten Years Later},
+Mathematical Centre Tracts, Vol.~123,
+Mathematisch Centrum, Amsterdam, 1980.
+
+\bibitem{JSS2002}
+I.~Juh\'asz, L.~Soukup, and Z.~Szentmikl\'ossy,
+\emph{A consistent example of a hereditarily $\cont$-Lindel\"of first countable space of size $> \cont$},
+in \emph{Set Theory: The Hajnal Conference} (Piscataway, NJ, 1999),
+DIMACS Ser. Discrete Math. Theoret. Comput. Sci., Vol.~58,
+Amer. Math. Soc., Providence, RI, 2002, pp.~95--98.
+
+\bibitem{Pospisil1937}
+B.~Posp\'i\v{s}il,
+\emph{Sur la puissance d'un espace contenant une partie dense de puissance donn\'ee},
+\v{C}asopis P\v{e}st. Mat. Fys. \textbf{67} (1937), 89--96.
+
+\end{thebibliography}
+
+\end{document}

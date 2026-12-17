@@ -1,0 +1,209 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Hom}{\operatorname{Hom}}
+
+\title[An Abelian Group Not Minimizable Modulo Compact]{An Abelian Group Not Minimizable Modulo Compact}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that not every abelian group is minimizable modulo compact: there exists an abelian group $G$ that is not algebraically isomorphic to $H / K$ for any minimal abelian Hausdorff topological group $H$ and compact subgroup $K \le H$. Specifically, let $I = \pow{\T^{\N}}$ (of cardinality $2^{\cont}$) and let $G$ be the torsion subgroup of the product $\T^I$ of $|I|$ copies of the circle group $\T$. Because $G$ is divisible and has cardinality strictly greater than $|\T^{\N}| = \cont$, every point-separating subgroup $B$ of the abstract character group $\Hom(G, \T)$ is both uncountable and torsion-free, and therefore admits a surjective homomorphism $q : B \to \Q$. We show that this property obstructs minimizability modulo compact for any torsion abelian group $G$: if $G \cong H / K$ with $H$ minimal abelian Hausdorff and $K \le H$ compact, then by the Prodanov--Stoyanov theorem $H$ embeds densely into its compact completion $C$, the continuous characters of $C$ vanishing on $K$ yield a point-separating subgroup $B \le \Hom(G, \T)$ embedded in the Pontryagin dual $\widehat{C}$, and extending $q : B \to \Q$ to a homomorphism $p : \widehat{C} \to \Q$ produces a nontrivial closed annihilator $N = (\ker p)^\perp \le C$ that meets $H$ trivially, contradicting the minimality of $H$. This answers Question~2.3 of Dikranjan, He, and Peng (2024) in the negative.
+\end{abstract}
+\JournalMasthead{TBE-J-00058}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0887}. Article page: \url{https://topologybyexample.com/journal/00058/}. CC BY 4.0.}
+
+\section{Introduction}
+
+A Hausdorff topological group $(H, \tau)$ is called \emph{minimal} if it admits no strictly coarser Hausdorff group topology; equivalently, every continuous bijective group homomorphism from $H$ onto a Hausdorff topological group is a homeomorphism. Introduced by Stephenson~\cite{Stephenson1971} and Do\"itchinov~\cite{Doitchinov1972}, minimal topological groups form a natural generalisation of compact groups. In the abelian setting, their structure is governed by the celebrated Prodanov--Stoyanov theorem~\cite{ProdanovStoyanov1984}: every minimal abelian Hausdorff topological group is precompact, meaning that its completion is a compact Hausdorff abelian group (see also the monograph~\cite{DPS1990}).
+
+Not every abstract abelian group supports a minimal Hausdorff group topology---for instance, the additive group $\R$ admits none. In their survey \emph{Open questions on products of minimal groups}~\cite[Question~2.3, p.~83]{DHP2024}, D.~Dikranjan, W.~He, and D.~Peng asked whether every abelian group can at least be realised as a quotient of a minimal abelian group by a compact subgroup.
+
+\begin{definition}\label{def:mod-compact}
+An abstract abelian group $G$ is \emph{minimizable modulo compact} if there exist a minimal abelian Hausdorff topological group $H$, a compact subgroup $K \le H$, and a surjective group homomorphism $\pi : H \to G$ with $\ker \pi = K$ (equivalently, $G$ is algebraically isomorphic to $H / K$).
+\end{definition}
+
+Question~2.3 of~\cite{DHP2024} (\TbeOp{0887}) asks whether every abelian group is minimizable modulo compact. In this paper we answer this question in the negative in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+Let $\T = \{z \in \mathbb{C} : |z| = 1\}$ be the circle group, let $I = \pow{\T^{\N}}$, and let $G$ be the torsion subgroup of the direct product $\T^I$. Then $G$ is an abelian group that is not minimizable modulo compact.
+\end{theorem}
+
+The proof proceeds in three short steps. In \cref{sec:prelim} we recall the Prodanov--Stoyanov theorem, the standard closed-subgroup non-minimality criterion for dense subgroups, and the basic character-separation properties of compact Hausdorff abelian groups, together with an elementary lemma showing that every uncountable torsion-free abelian group maps onto $\Q$. In \cref{sec:obstruction} we prove a general obstruction (\cref{thm:obstruction}): a torsion abelian group $G$ cannot be minimizable modulo compact if every point-separating subgroup of its abstract character group $\Hom(G, \T)$ surjects onto $\Q$. Finally, in \cref{sec:counterexample} we verify that the torsion subgroup $G$ of $\T^I$ satisfies this hypothesis and deduce \cref{thm:main}.
+
+\begin{remark}[Literature status]
+\Cref{thm:main} settles in the negative Question~2.3 (\TbeOp{0887}) of Dikranjan, He, and Peng~\cite{DHP2024}. The argument rests on classical results in the theory of minimal abelian groups due to Stephenson~\cite{Stephenson1971}, Banaschewski~\cite{Banaschewski1974}, and Prodanov and Stoyanov~\cite{ProdanovStoyanov1984} (see~\cite{DPS1990}). The counterexample and character-extension obstruction were developed with GPT-6 and contributed by Evgenii Pavlov. Literature searches through 2026 located no prior published resolution of Question~2.3 of~\cite{DHP2024}; no priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout the paper, $\T = \{z \in \mathbb{C} : |z| = 1\}$ denotes the circle group with its standard compact Hausdorff topology (isomorphic as a topological group to $\R/\Z$). For an abstract abelian group $G$, we write $\Hom(G, \T)$ for the group of all group homomorphisms $G \to \T$ under pointwise multiplication. For a compact Hausdorff abelian group $C$, we write $\widehat{C}$ for the group of all continuous group homomorphisms $C \to \T$ under pointwise multiplication.
+
+We recall three classical facts concerning minimal and compact abelian topological groups.
+
+\begin{theorem}[Prodanov--Stoyanov~\cite{ProdanovStoyanov1984}]\label{thm:ps}
+Every minimal abelian Hausdorff topological group $H$ embeds as a dense topological subgroup of a compact Hausdorff abelian group $C$.
+\end{theorem}
+
+\begin{lemma}[Non-minimality criterion~\cite{Stephenson1971,Banaschewski1974}]\label{lem:nonmin}
+Let $i : H \to C$ be a continuous group homomorphism with dense image from a Hausdorff topological group $H$ into a Hausdorff topological group $C$. If $C$ contains a nontrivial closed normal subgroup $N$ such that $i^{-1}(N) = \{1_H\}$, then $H$ is not minimal.
+\end{lemma}
+
+\begin{proof}
+Let $\tau$ be the topology of $H$, let $q : C \to C/N$ be the quotient homomorphism onto the Hausdorff topological group $C/N$ (which is Hausdorff because $N$ is closed), and put $g = q \circ i : H \to C/N$. Since $i^{-1}(N) = \{1_H\}$, the homomorphism $g$ is injective. Let $\tau'$ be the coarsest topology on $H$ making $g$ continuous. Because $g$ is an injective group homomorphism into the Hausdorff topological group $C/N$, the topology $\tau'$ makes $H$ a Hausdorff topological group, and $\tau'$ is coarser than $\tau$ because $g = q \circ i$ is $\tau$-continuous.
+
+We show that $\tau' \neq \tau$. Since $N$ is nontrivial, pick $a \in N \setminus \{1_C\}$. Because $C$ is Hausdorff, there exist disjoint open sets $U, V \subseteq C$ with $1_C \in U$ and $a \in V$. Then $i^{-1}(U)$ is a $\tau$-neighbourhood of $1_H$. Suppose for contradiction that $\tau' = \tau$. Then there exists an open neighbourhood $W$ of $1_{C/N}$ in $C/N$ such that $g^{-1}(W) \subseteq i^{-1}(U)$. Since $a \in N$, we have $q(a) = 1_{C/N} \in W$, so $q^{-1}(W) \cap V$ is an open neighbourhood of $a$ in $C$. By density of $i(H)$ in $C$, there exists $h \in H$ with $i(h) \in q^{-1}(W) \cap V$. Then $g(h) = q(i(h)) \in W$, whence $h \in g^{-1}(W) \subseteq i^{-1}(U)$ and thus $i(h) \in U \cap V$, contradicting $U \cap V = \emptyset$. Therefore $\tau'$ is strictly coarser than $\tau$, so $H$ is not minimal.
+\end{proof}
+
+\begin{lemma}[Character separation on compact abelian groups]\label{lem:chars}
+Let $C$ be a compact Hausdorff abelian group with dual group $\widehat{C}$.
+\begin{enumerate}[label=(\roman*)]
+  \item For every $x \in C \setminus \{1_C\}$, there exists $c \in \widehat{C}$ with $c(x) \neq 1$.
+  \item For every closed subgroup $S \le C$ and every $x \in C \setminus S$, there exists $c \in \widehat{C}$ such that $c(s) = 1$ for all $s \in S$ and $c(x) \neq 1$.
+  \item If $M \le \widehat{C}$ is a subgroup such that $\bigcap_{c \in M} \ker c = \{1_C\}$, then $M = \widehat{C}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) is the Peter--Weyl / Pontryagin--van Kampen separation theorem for compact abelian groups (see~\cite{DPS1990}). Part~(ii) follows immediately from~(i) applied to the compact Hausdorff abelian quotient $C/S$ and the coset $xS \neq 1_{C/S}$, composing the resulting character with the quotient map $C \to C/S$. For~(iii), the complex linear span $\mathcal{A}$ of $M$ is a unital self-adjoint subalgebra of $C(C, \mathbb{C})$ (since $M$ is a subgroup of $\widehat{C}$ and $\overline{c} = c^{-1}$ for every $c \in \widehat{C}$). By hypothesis, $M$ separates points of $C$, so $\mathcal{A}$ is uniformly dense in $C(C, \mathbb{C})$ by the Stone--Weierstrass theorem. Let $\mu$ be the normalized Haar measure on $C$. If $c_0 \in \widehat{C} \setminus M$, then $c_0$ is orthogonal in $L^2(C, \mu)$ to every $c \in M$ (as $c_0 c^{-1}$ is a nontrivial character and hence $\int_C c_0 \overline{c}\, d\mu = 0$), so $\int_C c_0 \overline{f}\, d\mu = 0$ for all $f \in \mathcal{A}$. By uniform density of $\mathcal{A}$ in $C(C, \mathbb{C})$, this yields $1 = \int_C |c_0|^2\, d\mu = 0$, a contradiction. Thus $M = \widehat{C}$.
+\end{proof}
+
+We next record a purely algebraic lemma ensuring a surjective homomorphism onto the additive group $\Q$. Recall that an abelian group $D$ is \emph{divisible} if for every $d \in D$ and every nonzero $n \in \Z$ there exists $y \in D$ with $ny = d$. Every divisible abelian group $D$ is an injective $\Z$-module (by Baer's criterion, or directly by Zorn's lemma extending a homomorphism one element at a time): any homomorphism $f_0 : A \to D$ from a subgroup $A$ of an abelian group $E$ extends to a homomorphism $f : E \to D$.
+
+\begin{lemma}\label{lem:onto-rat}
+Let $M$ be an uncountable abelian group such that $\{x \in M : nx = 0\}$ is countable for every $n \in \Z \setminus \{0\}$ (in particular, this holds whenever $M$ is uncountable and torsion-free). Then there exists a surjective group homomorphism $f : M \to \Q$.
+\end{lemma}
+
+\begin{proof}
+Writing $M$ additively, apply Zorn's lemma to choose a maximal $\Z$-linearly independent subset $S \subseteq M$. We claim that $S$ is uncountable. Suppose for contradiction that $S$ is countable. Then the subgroup $\langle S \rangle \le M$ generated by $S$ is also countable. For every $x \in M$, either $x \in S$ (in which case $1 \cdot x \in \langle S \rangle$) or $x \notin S$, in which case maximality of $S$ yields a nontrivial $\Z$-linear relation $a x + \sum_{j=1}^k a_j s_j = 0$ with $s_j \in S$ and $a \in \Z \setminus \{0\}$, so that $ax \in \langle S \rangle$. Consequently,
+\[
+  M \;=\; \bigcup_{a \in \Z \setminus \{0\}} \bigcup_{y \in \langle S \rangle} \{x \in M : ax = y\}.
+\]
+For each fixed $a \in \Z \setminus \{0\}$ and $y \in \langle S \rangle$, if $x_0 \in M$ satisfies $ax_0 = y$, then $\{x \in M : ax = y\} = x_0 + \{z \in M : az = 0\}$, which is countable by hypothesis. Hence $M$ is a countable union of countable sets and is therefore countable, a contradiction.
+
+Thus $S$ is uncountable and in particular infinite. Choose an injective sequence $(v_k)_{k \in \N}$ in $S$ and a surjection $\alpha : \N \to \Q$. Since $(v_k)_{k \in \N}$ is $\Z$-linearly independent, the subgroup $A = \langle \{v_k : k \in \N\} \rangle \le M$ is free abelian on the basis $\{v_k : k \in \N\}$, so there is a unique group homomorphism $f_0 : A \to \Q$ satisfying $f_0(v_k) = \alpha(k)$ for all $k \in \N$. Because $\Q$ is divisible, $f_0$ extends to a group homomorphism $f : M \to \Q$. Since $f(v_k) = \alpha(k)$ for every $k \in \N$ and $\alpha$ is surjective, $f$ is surjective.
+\end{proof}
+
+\section{A character-extension obstruction to minimizability modulo compact}\label{sec:obstruction}
+
+We say that a subgroup $B \le \Hom(G, \T)$ \emph{separates points of $G$} if for every $g \in G \setminus \{1_G\}$ there exists $b \in B$ with $b(g) \neq 1$.
+
+\begin{theorem}\label{thm:obstruction}
+Let $G$ be a torsion abelian group (every element of $G$ has finite order). Suppose that for every subgroup $B \le \Hom(G, \T)$ separating points of $G$, there exists a surjective group homomorphism $q : B \to \Q$. Then $G$ is not minimizable modulo compact.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $G$ is minimizable modulo compact. Then there exist a minimal abelian Hausdorff topological group $H$, a compact subgroup $K \le H$, and a surjective group homomorphism $\pi : H \to G$ with $\ker \pi = K$.
+
+By \cref{thm:ps}, there exist a compact Hausdorff abelian group $C$ and a topological group embedding $i : H \hookrightarrow C$ with dense image $i(H)$ in $C$. Let $\Gamma = \widehat{C}$ be the group of continuous characters of $C$, and define
+\[
+  B \;=\; \bigl\{ b \in \Hom(G, \T) : \exists c \in \Gamma \text{ such that } c(i(h)) = b(\pi(h)) \text{ for all } h \in H \bigr\}.
+\]
+Clearly $1 \in B$, and if $c_1, c_2 \in \Gamma$ witness $b_1, b_2 \in B$, then $c_1 c_2$ witnesses $b_1 b_2$ and $c_1^{-1}$ witnesses $b_1^{-1}$; hence $B$ is a subgroup of $\Hom(G, \T)$.
+
+We first verify that $B$ separates points of $G$. Let $g \in G \setminus \{1_G\}$, and pick $h \in H$ with $\pi(h) = g$. Since $K$ is compact and $i$ is continuous, $i(K)$ is a compact, hence closed, subgroup of $C$. Moreover, $i(h) \notin i(K)$: if $i(h) = i(k)$ for some $k \in K$, injectivity of $i$ would give $h = k \in K = \ker \pi$, contradicting $g = \pi(h) \neq 1_G$. By \cref{lem:chars}(ii), there exists $c \in \Gamma$ such that $c(i(k)) = 1$ for all $k \in K$ and $c(i(h)) \neq 1$. Then $\ker \pi = K \le \ker(c \circ i)$, so the homomorphism $c \circ i : H \to \T$ factors through the surjection $\pi : H \to G$: there exists $b \in \Hom(G, \T)$ such that $b(\pi(x)) = c(i(x))$ for all $x \in H$. By definition $b \in B$, and $b(g) = b(\pi(h)) = c(i(h)) \neq 1$.
+
+By our hypothesis on $G$, there exists a surjective group homomorphism $q : B \to \Q$. For each $b \in B$, the witnessing character $c \in \Gamma$ satisfying $c \circ i = b \circ \pi$ is unique: if $c_1, c_2 \in \Gamma$ agree on $i(H)$, then $c_1 = c_2$ because $i(H)$ is dense in $C$ and $\T$ is Hausdorff. Write $\iota(b) \in \Gamma$ for this unique character. For $b_1, b_2 \in B$, the product $\iota(b_1)\iota(b_2)$ satisfies $(\iota(b_1)\iota(b_2))(i(x)) = (b_1 b_2)(\pi(x))$ for all $x \in H$, so $\iota(b_1 b_2) = \iota(b_1)\iota(b_2)$ by uniqueness; thus $\iota : B \to \Gamma$ is a group homomorphism. Furthermore, $\iota$ is injective: if $\iota(b_1) = \iota(b_2)$, then $b_1(\pi(x)) = \iota(b_1)(i(x)) = \iota(b_2)(i(x)) = b_2(\pi(x))$ for all $x \in H$, whence $b_1 = b_2$ because $\pi$ is surjective.
+
+Since $\Q$ is divisible and $\iota : B \to \Gamma$ is an injective group homomorphism, $q : B \to \Q$ extends along $\iota$ to a group homomorphism $p : \Gamma \to \Q$ satisfying $p \circ \iota = q$. Let $M = \ker p \le \Gamma$, and define its annihilator in $C$:
+\[
+  N \;=\; \bigcap_{c \in M} \ker c \;=\; \{x \in C : c(x) = 1 \text{ for all } c \in M\}.
+\]
+Each $\ker c$ is a closed subgroup of $C$, so $N$ is a closed subgroup of $C$ (and normal, as $C$ is abelian). We claim that $N \neq \{1_C\}$. Indeed, if $N = \{1_C\}$, then \cref{lem:chars}(iii) implies $M = \Gamma$. However, surjectivity of $q : B \to \Q$ yields $b \in B$ with $q(b) = 1$, and then $p(\iota(b)) = q(b) = 1 \neq 0$, so $\iota(b) \notin M$, a contradiction. Thus $N$ is nontrivial.
+
+Finally, we show that $i^{-1}(N) = \{1_H\}$. Let $h \in H$ satisfy $i(h) \in N$, and suppose for contradiction that $h \neq 1_H$. Then $i(h) \neq 1_C$ by injectivity of $i$, so \cref{lem:chars}(i) provides a continuous character $c \in \Gamma$ with $c(i(h)) \neq 1$. Because $G$ is torsion, there exists a positive integer $n \ge 1$ such that $\pi(h)^n = 1_G$. By surjectivity of $q : B \to \Q$, choose $b \in B$ with
+\[
+  q(b) \;=\; \frac{p(c)}{n}.
+\]
+Set $d = c \cdot \iota(b)^{-n} \in \Gamma$. Since $p : \Gamma \to \Q$ is a homomorphism (from the multiplicatively written group $\Gamma$ to the additively written group $\Q$), we compute
+\[
+  p(d) \;=\; p(c) - n \, p(\iota(b)) \;=\; p(c) - n \, q(b) \;=\; p(c) - n \cdot \frac{p(c)}{n} \;=\; 0.
+\]
+Hence $d \in \ker p = M$. Because $i(h) \in N$, it follows that $d(i(h)) = 1$. On the other hand,
+\[
+  \iota(b)(i(h))^n \;=\; b(\pi(h))^n \;=\; b\bigl(\pi(h)^n\bigr) \;=\; b(1_G) \;=\; 1,
+\]
+and therefore
+\[
+  1 \;=\; d(i(h)) \;=\; c(i(h)) \cdot \iota(b)(i(h))^{-n} \;=\; c(i(h)),
+\]
+contradicting $c(i(h)) \neq 1$.
+
+Thus $i^{-1}(N) = \{1_H\}$. Applying \cref{lem:nonmin} to the continuous dense homomorphism $i : H \to C$ and the nontrivial closed subgroup $N \le C$, we conclude that $H$ is not minimal, a contradiction.
+\end{proof}
+
+\section{The counterexample}\label{sec:counterexample}
+
+We now construct a torsion abelian group $G$ satisfying the hypothesis of \cref{thm:obstruction}, thereby proving \cref{thm:main}.
+
+Let $I = \pow{\T^{\N}}$ be the power set of $\T^{\N}$, let $L = \T^I$ be the direct product of $I$-many copies of the circle group $\T$, and let
+\[
+  G \;=\; \{x \in L : \exists n \in \N \setminus \{0\},\; x^n = 1_L\}
+\]
+be the torsion subgroup of $L$.
+
+\begin{lemma}\label{lem:G-props}
+The abelian group $G$ has the following properties:
+\begin{enumerate}[label=(\roman*)]
+  \item $G$ is a torsion group.
+  \item $G$ is divisible: for every $g \in G$ and every $n \in \Z \setminus \{0\}$, there exists $y \in G$ such that $y^n = g$.
+  \item There exists an injective map $v : I \to G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) holds by definition of $G$.
+
+For~(ii), let $g \in G$ and $n \in \Z \setminus \{0\}$. Because $\T \cong \R/\Z$ is divisible, the product $L = \T^I$ is divisible coordinatewise: for each $i \in I$, pick $y_i \in \T$ with $y_i^n = g_i$, and let $y = (y_i)_{i \in I} \in L$, so $y^n = g$. Since $g \in G$, there exists $m \in \N \setminus \{0\}$ with $g^m = 1_L$. Putting $k = m|n| \in \N \setminus \{0\}$, we obtain $y^k = (y^{|n|})^m = (g^{\pm 1})^m = 1_L$, so $y \in G$.
+
+For~(iii), for each $i \in I$ define $v(i) \in L = \T^I$ by
+\[
+  v(i)_j \;=\; \begin{cases} -1 & \text{if } j = i, \\ 1 & \text{if } j \neq i. \end{cases}
+\]
+Then $v(i)^2 = 1_L$, so $v(i) \in G$. If $i \neq j$, then $v(i)_i = -1 \neq 1 = v(j)_i$, so $v(i) \neq v(j)$. Hence $v : I \to G$ is injective.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{lem:G-props}(i) and \cref{thm:obstruction}, it suffices to show that every point-separating subgroup $B \le \Hom(G, \T)$ admits a surjective homomorphism $B \to \Q$. Fix such a subgroup $B$. By \cref{lem:onto-rat}, it is enough to check that $B$ is uncountable and torsion-free.
+
+\emph{Uncountability of $B$.} Suppose for contradiction that $B$ is countable. Since $1 \in B$, there exists a surjection $f : \N \to B$. Let $v : I \to G$ be the injection from \cref{lem:G-props}(iii), and define $\Phi : I \to \T^{\N}$ by
+\[
+  \Phi(i)(k) \;=\; f(k)\bigl(v(i)\bigr) \qquad (i \in I,\; k \in \N).
+\]
+We claim that $\Phi$ is injective. Suppose $i, j \in I$ satisfy $i \neq j$. Then $v(i) \neq v(j)$, so $v(i) v(j)^{-1} \neq 1_G$. Because $B$ separates points of $G$, there exists $b \in B$ such that $b(v(i) v(j)^{-1}) \neq 1$, i.e., $b(v(i)) \neq b(v(j))$. Choosing $k \in \N$ with $f(k) = b$ yields $\Phi(i)(k) = b(v(i)) \neq b(v(j)) = \Phi(j)(k)$, so $\Phi(i) \neq \Phi(j)$. Thus $\Phi : \pow{\T^{\N}} \to \T^{\N}$ is injective, contradicting Cantor's theorem. Therefore $B$ is uncountable.
+
+\emph{Torsion-freeness of $B$.} Let $b \in B$ and $n \in \Z \setminus \{0\}$ satisfy $b^n = 1$. For any $g \in G$, \cref{lem:G-props}(ii) provides $y \in G$ with $y^n = g$, whence
+\[
+  b(g) \;=\; b(y^n) \;=\; b(y)^n \;=\; (b^n)(y) \;=\; 1.
+\]
+Hence $b = 1$. Thus $B$ is torsion-free.
+
+By \cref{lem:onto-rat}, $B$ admits a surjective homomorphism $B \to \Q$. Applying \cref{thm:obstruction} shows that $G$ is not minimizable modulo compact.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Banaschewski1974}
+B.~Banaschewski, \emph{Minimal topological algebras}, Math. Ann. \textbf{211} (1974), 107--114.
+
+\bibitem{DHP2024}
+D.~Dikranjan, W.~He, and D.~Peng, \emph{Open questions on products of minimal groups}, Questions Answers Gen. Topology \textbf{42} (2024), no.~2, 75--112.
+
+\bibitem{DPS1990}
+D.~N.~Dikranjan, I.~R.~Prodanov, and L.~N.~Stoyanov, \emph{Topological Groups: Characters, Dualities, and Minimal Group Topologies}, Monographs and Textbooks in Pure and Applied Mathematics, vol.~130, Marcel Dekker, New York, 1990.
+
+\bibitem{Doitchinov1972}
+D.~Do\"itchinov, \emph{Produits de groupes topologiques minimaux}, Bull. Sci. Math. (2) \textbf{96} (1972), 59--64.
+
+\bibitem{ProdanovStoyanov1984}
+I.~Prodanov and L.~Stoyanov, \emph{Every minimal abelian group is precompact}, C. R. Acad. Bulgare Sci. \textbf{37} (1984), 23--26.
+
+\bibitem{Stephenson1971}
+R.~M.~Stephenson, Jr., \emph{Minimal topological groups}, Math. Ann. \textbf{192} (1971), 193--195.
+
+\end{thebibliography}
+
+\end{document}
