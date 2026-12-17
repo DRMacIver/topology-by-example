@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DoubleJonesConnected
+import TopologyByExample.Theorems.PathToArc
 public import Mathlib.Tactic.Linter.HaveILetI
 
 /-!

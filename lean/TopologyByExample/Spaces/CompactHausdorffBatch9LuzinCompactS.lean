@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 public import TopologyByExample.Theorems.LuzinSets
+import TopologyByExample.Operators.CountablePower
 import Mathlib.Tactic.TypeStar
 
 /-!

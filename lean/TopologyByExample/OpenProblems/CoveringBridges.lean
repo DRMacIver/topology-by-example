@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
-public import TopologyByExample.Theorems.Refinements
 
 /-!
 # Bridges from catalogue covering properties to the library

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorffCore
+public import TopologyByExample.Theorems.CompactHausdorffProperties
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # Hereditarily paracompact and completely normal compact Hausdorff spaces

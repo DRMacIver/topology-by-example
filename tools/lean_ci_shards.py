@@ -673,11 +673,11 @@ def _plan_remaining_waves(
             for wi in range(start_wave, max_waves):
                 if not rem:
                     break
-                # Fold tiny remaining tail directly into Merge instead of paying a sync barrier,
-                # while keeping Merge lake build fast (~12-15s).
+                # Fold tiny remaining tail directly into Merge whenever doing so adds less
+                # wall time than paying an entire extra wave sync barrier (~14s).
                 if len(rem) <= 14:
                     _, _, mw_cand = _sim_4cpu(rem | base_merge_set, deps, cpu)
-                    if mw_cand <= max(18.0, base_mw + 6.0):
+                    if mw_cand <= max(24.0, base_mw + SYNC_OVERHEAD_S - 2.0):
                         extra_merge = set(rem)
                         rem = set()
                         break

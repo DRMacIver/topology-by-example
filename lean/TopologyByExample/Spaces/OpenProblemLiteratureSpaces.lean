@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.DowVanMillEDDowker
+public import TopologyByExample.Spaces.DowVanMillEDDowker.Main
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
+public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.SparseTwin056
-public import TopologyByExample.Theorems.PolishSpacesCore
+public import TopologyByExample.Theorems.PolishSpacesProperties
+import TopologyByExample.Spaces.RudinPart02
 
 /-!
 # Canonical spaces integrated from flagship literature and frontier open problems

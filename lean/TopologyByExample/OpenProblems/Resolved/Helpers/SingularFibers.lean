@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Sigmoid
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
-public import TopologyByExample.Theorems.SparseTwin053
 public import TopologyByExample.Theorems.PolishSpacesAtlasBase
 
 /-!

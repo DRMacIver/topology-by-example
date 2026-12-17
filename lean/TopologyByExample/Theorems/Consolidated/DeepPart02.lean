@@ -8,6 +8,9 @@ module
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.PseudoArc
+public import TopologyByExample.Theorems.TinyBundle010
+import TopologyByExample.Spaces.OmegaOneTimesSuccessor
+import TopologyByExample.Theorems.Submetrizable
 import Aesop.Main
 import Mathlib.Tactic.TypeStar
 

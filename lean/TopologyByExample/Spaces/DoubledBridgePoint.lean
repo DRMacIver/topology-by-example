@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Separation.Connected
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
+public import TopologyByExample.Theorems.SparseTwin021
 
 /-!
 # The ultrafilter bridge tree with its base point doubled

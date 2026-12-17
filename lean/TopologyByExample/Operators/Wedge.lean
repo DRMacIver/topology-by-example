@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.WedgeAt
+public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.HasClosedPoint
 
 /-!

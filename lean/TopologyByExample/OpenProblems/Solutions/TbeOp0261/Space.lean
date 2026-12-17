@@ -5,6 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Separation.Regular
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.OpenProblems.Solutions.TbeOp0261.Defs
 
 /-!

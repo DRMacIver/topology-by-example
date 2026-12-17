@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.FullNormality

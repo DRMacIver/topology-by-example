@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.Spaces.SparseTwin006
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # Open Problems from *Open Problems in Topology II* (Chapters 1–17)

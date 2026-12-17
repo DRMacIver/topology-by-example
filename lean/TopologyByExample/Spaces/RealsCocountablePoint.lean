@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Theorems.Category
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.TinyBundle012
+import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.OrderIntervals
+import TopologyByExample.Theorems.TinyBundle012
 
 /-!
 # The real line with a cocountable point

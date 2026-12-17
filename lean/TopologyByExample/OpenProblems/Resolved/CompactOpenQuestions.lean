@@ -7,33 +7,17 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import TopologyByExample.OpenProblems.CompactOpenQuestions
-public import TopologyByExample.Spaces.BaloghSpaces
-public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
-public import TopologyByExample.Spaces.BingPart02
-import TopologyByExample.Spaces.CollapsedErdosInfinityHomeomorphisms
-import TopologyByExample.Spaces.CompleteErdosInfinityHomeomorphisms
-import TopologyByExample.Spaces.ErdosNormExtensionHomeomorphisms
-import TopologyByExample.Spaces.CompleteErdosHomeomorphisms
 public import TopologyByExample.Spaces.DeletedRatNiemytzkiHomeomorphisms
 public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.SeqCompactCorkscrewHomeomorphisms
 public import TopologyByExample.Spaces.TinyBundle018
-public import TopologyByExample.Spaces.TinyBundle016
-import TopologyByExample.Spaces.DuncanSpaceHomeomorphisms
-import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.CompactOpen
-public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
-public import TopologyByExample.Spaces.KnasterDeletedCorkscrewBouquet
-public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
-public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
-public import TopologyByExample.Spaces.KnasterOmegaOneBouquet
-public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
-public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
-public import TopologyByExample.Spaces.TinyBundle010
-public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Theorems.Consolidated.CompactOpen
+import TopologyByExample.Spaces.CollapsedErdosInfinityHomeomorphisms
+import TopologyByExample.Spaces.CompleteErdosHomeomorphisms
+import TopologyByExample.Spaces.DuncanSpaceHomeomorphisms
+import TopologyByExample.Spaces.ErdosNormExtensionHomeomorphisms
+import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.CompactOpen
 import TopologyByExample.Theorems.HomeomorphismGroupExamples3
-public import TopologyByExample.Theorems.TinyBundle036
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CompactOpenQuestions`

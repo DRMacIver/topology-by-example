@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Telophase
-public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.TinyBundle007
 import Mathlib.Tactic.TypeStar

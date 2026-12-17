@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer044
 import all TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
+import TopologyByExample.Forcing.Examples.RandomModel
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer045`

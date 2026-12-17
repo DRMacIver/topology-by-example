@@ -12,20 +12,16 @@ public import Mathlib.Topology.Algebra.Semigroup
 public import Mathlib.Topology.Baire.CompleteMetrizable
 import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Order.ScottTopology
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
 public import TopologyByExample.Spaces.ConcentricCircles
-public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Spaces.UncountableJohnstone
 public import TopologyByExample.Theorems.Consolidated.CoSober
-import TopologyByExample.Theorems.Consolidated.GeneralLayer013
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer038
-import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.TinyBundle031
-import TopologyByExample.Theorems.SparseTwin012
+import TopologyByExample.Theorems.SparseTwin089
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SpmAndArxivSurveys`

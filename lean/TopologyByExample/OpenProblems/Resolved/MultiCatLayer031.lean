@@ -8,9 +8,17 @@ module
 public import Mathlib.SetTheory.Cardinal.Free
 public import Mathlib.Topology.Algebra.GroupCompletion
 public import Mathlib.Topology.UniformSpace.Completion
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
-public import TopologyByExample.OpenProblems.RecentProgress2
-public import TopologyByExample.OpenProblems.RecentProgress3Part2
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
+public import Mathlib.Topology.Instances.CantorSet
+public import Mathlib.Topology.LocallyConstant.Basic
+import Mathlib.Algebra.Group.TypeTags.Finite
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.NoetherianSpace
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups2Part02
 public import TopologyByExample.OpenProblems.Resolved.Helpers.FreeBoolean
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer030

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.SpacesAdvanced
+public import TopologyByExample.Cardinals.Inequalities
 
 /-!
 # The Classic Six binary classification framework and ZFC / CH / GCH upper bounds

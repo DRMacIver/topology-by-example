@@ -9,26 +9,20 @@ import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Topology.Order.SuccPred
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
+public import TopologyByExample.Spaces.DowVanMillEDDowker
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer015
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer020
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer021
+public import TopologyByExample.Theorems.Consolidated.TreeLike
+public import TopologyByExample.Theorems.Consolidated.UniformlyPathConnected
+public import TopologyByExample.Theorems.SzentmiklossyFirstCountableLSpace
+import TopologyByExample.Theorems.SparseTwin088
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010
 public import TopologyByExample.OpenProblems.Resolved.Helpers.IllanesContinuum
 public import TopologyByExample.OpenProblems.Resolved.Helpers.JonesTContinuous
 public import TopologyByExample.OpenProblems.Resolved.Helpers.OcaTrivial
-import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
-public import TopologyByExample.Spaces.DowVanMillEDDowker
-public import TopologyByExample.Spaces.TinyBundle006
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer013
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer015
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer021
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer020
-public import TopologyByExample.Theorems.Consolidated.Sapirovskii
-public import TopologyByExample.Theorems.Consolidated.TreeLike
-public import TopologyByExample.Theorems.Consolidated.UniformlyPathConnected
-public import TopologyByExample.Theorems.SzentmiklossyFirstCountableLSpace
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings2`

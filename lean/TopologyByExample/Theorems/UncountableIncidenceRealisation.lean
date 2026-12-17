@@ -10,7 +10,6 @@ public import TopologyByExample.Theorems.IncidenceNeighbours
 public import TopologyByExample.Theorems.IncidenceRealisation
 public import TopologyByExample.Theorems.OmegaIncidenceFactor
 public import TopologyByExample.Theorems.SplitHomeomorphisms
-public import TopologyByExample.Theorems.UltrafilterIncidenceConvergence
 
 /-!
 # `TopologyByExample.Theorems.UncountableIncidenceRealisation`

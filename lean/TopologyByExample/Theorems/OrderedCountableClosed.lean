@@ -5,9 +5,11 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.Submetrizable
+import TopologyByExample.Theorems.CWComplexExclusionsBase
 
 /-!
 # Ordered spaces in which every countable subset is closed

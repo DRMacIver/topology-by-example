@@ -5,8 +5,11 @@ Authors: Lucas Wiman
 -/
 module
 
+public import Mathlib.Topology.Subpath
 public import TopologyByExample.Spaces.Presentation.Petals
 public import TopologyByExample.Spaces.SparseTwin042
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+import TopologyByExample.Spaces.CWManifoldLandmarks
 import Mathlib.Tactic.TypeStar
 
 /-!

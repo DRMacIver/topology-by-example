@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Topology.Separation.Connected
 public import TopologyByExample.Theorems.MillerConeBlowUp
 public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
 import Mathlib.Tactic.TypeStar
-import TopologyByExample.Spaces.SwingleProfiles
 
 /-!
 # Three Miller cone blow-ups under the continuum hypothesis

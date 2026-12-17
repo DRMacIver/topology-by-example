@@ -5,7 +5,18 @@ Authors: Deklan Webster, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.ContinuaAndDimension
+public import Mathlib.Topology.Algebra.Group.Quotient
+public import Mathlib.Topology.MetricSpace.Defs
+public import Mathlib.Topology.Metrizable.Basic
+public import Mathlib.Topology.Sets.VietorisTopology
+import Mathlib.Analysis.Normed.Group.Quotient
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.Instances.AddCircle.Real
+import Mathlib.Topology.MetricSpace.Closeds
+import TopologyByExample.Theorems.Consolidated.WeakDimension
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer064
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer067
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer070

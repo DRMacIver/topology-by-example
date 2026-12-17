@@ -31,6 +31,7 @@ import all TopologyByExample.Spaces.WilanskyUltrafilterSpace
 import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.CoordinateCardinalities
 import all TopologyByExample.Theorems.CoverGames
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle032`

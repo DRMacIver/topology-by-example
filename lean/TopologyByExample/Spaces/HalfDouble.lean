@@ -5,7 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.NonseparableRigidCW
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
 public import TopologyByExample.Theorems.PathToArc
 import Mathlib.Tactic.TypeStar

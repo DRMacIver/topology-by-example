@@ -8,14 +8,10 @@ module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.ProductMeasure
-public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Moves
-public import TopologyByExample.Spaces.SparseTwin013
-public import TopologyByExample.Spaces.SparseTwin043
-public import TopologyByExample.Theorems.DeLaVega.GdeltaDensity
+import Mathlib.Topology.PartitionOfUnity
 public import TopologyByExample.Theorems.DowkerAlephTwo.Space
-public import TopologyByExample.Theorems.TinyBundle033
 public import TopologyByExample.Theorems.SparseTwin049
-public import TopologyByExample.Theorems.SparseTwin089
+public import TopologyByExample.Theorems.TinyBundle033
 import Mathlib.Tactic.TypeStar
 
 /-!

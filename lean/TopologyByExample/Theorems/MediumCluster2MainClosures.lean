@@ -5,14 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ParaDirected
-
+public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.DeletedFortCube
 public import TopologyByExample.Spaces.HeDcpo
+public import TopologyByExample.Spaces.HewittStarDoubledCircle
 public import TopologyByExample.Spaces.HewittTelophase
+public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.PuncturedFedorchuk
+public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Theorems.MediumCluster1MainClosures
+public import TopologyByExample.Theorems.ParaDirected
+
 import Mathlib.Tactic.TypeStar
 
 /-!

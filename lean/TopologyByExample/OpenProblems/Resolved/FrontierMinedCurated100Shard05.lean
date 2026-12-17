@@ -10,43 +10,33 @@ public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.SetTheory.Cardinal.Rat
 public import Mathlib.Topology.Instances.Rat
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
-import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.GapTransfers
-public import TopologyByExample.Spaces.SparseTwin017
 public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.CantorBranchRefinement
-public import TopologyByExample.Spaces.SparseTwin026
 public import TopologyByExample.Spaces.FanCantorDeletion
-public import TopologyByExample.Spaces.KnasterKuratowskiFan
-public import TopologyByExample.Spaces.SparseTwin011
 public import TopologyByExample.Spaces.LexOmegaOneRatLowerSets
 public import TopologyByExample.Spaces.MadFamilyKCSpace
-public import TopologyByExample.Spaces.MadIdeal
 public import TopologyByExample.Spaces.MadFamilySpace
+public import TopologyByExample.Spaces.MadIdeal
 public import TopologyByExample.Spaces.OmegaOneOmegaTwoPSpace
-public import TopologyByExample.Spaces.RankExtensionOrdinalTrace
 public import TopologyByExample.Spaces.PositiveDispersionCantor
 public import TopologyByExample.Spaces.PuncturedBetaNat
+public import TopologyByExample.Spaces.RankExtensionOrdinalTrace
 public import TopologyByExample.Spaces.RigidTreeProperties
-public import TopologyByExample.Spaces.SparseTwin016
-public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
 public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
+public import TopologyByExample.Spaces.SparseTwin011
+public import TopologyByExample.Spaces.SparseTwin016
+public import TopologyByExample.Spaces.SparseTwin026
 public import TopologyByExample.Spaces.ThetaSpace
 public import TopologyByExample.Spaces.UltraLine
 public import TopologyByExample.Spaces.UpperVietorisFinite
-import TopologyByExample.Theorems.BelowMeasurable
-public import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.BiconnectedObstructions
-import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.TinyBundle024
 public import TopologyByExample.Theorems.ExtensionTransfers
-import TopologyByExample.Theorems.ParacompactRealcompactness
-public import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SierpinskiProductDispersion
+public import TopologyByExample.Theorems.TinyBundle024
 public import TopologyByExample.Theorems.UncountableRealPowerGDelta
 public import TopologyByExample.Theorems.UniformConeSequentialLimits
+import TopologyByExample.Operators.CocountableRefinement
+import TopologyByExample.Theorems.ParacompactRealcompactness
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard05`

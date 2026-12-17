@@ -14,12 +14,11 @@ import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Topology.ContinuousMap.Compact
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
-import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.RecentProgress3Part2`

@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.SpecializationContractions
+import TopologyByExample.Theorems.ConnectednessExtremes
 import Mathlib.Tactic.TypeStar
 
 /-!

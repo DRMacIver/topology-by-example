@@ -10,18 +10,14 @@ public import TopologyByExample.Spaces.BiconnectedGroups.Example
 public import TopologyByExample.Spaces.CountableDeletionApex
 public import TopologyByExample.Spaces.DiagonalSequenceLine
 public import TopologyByExample.Spaces.DiscreteErdosStars
-public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.LargeRigidTree
-public import TopologyByExample.Spaces.SparseTwin047
 public import TopologyByExample.Spaces.NonseparableRigidCW
-public import TopologyByExample.Spaces.RigidRationalSequence
 public import TopologyByExample.Spaces.PuncturedRigidSquareSum
+public import TopologyByExample.Spaces.RigidRationalSequence
 public import TopologyByExample.Spaces.RigidTreeExtensions
-public import TopologyByExample.Spaces.RigidTreeLayer
 public import TopologyByExample.Spaces.RigidTreeRefinement
-public import TopologyByExample.Spaces.RigidTreeWithApex
-import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Spaces.SparseTwin047
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard01`

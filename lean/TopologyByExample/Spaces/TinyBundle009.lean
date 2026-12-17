@@ -6,10 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.LexicographicHilbertCube
-public import TopologyByExample.Spaces.LongRay
+public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.SparseTwin007
 import TopologyByExample.Theorems.SparseTwin003
 

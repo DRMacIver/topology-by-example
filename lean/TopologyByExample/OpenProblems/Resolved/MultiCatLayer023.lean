@@ -7,6 +7,9 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer019
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer022
+public import Mathlib.Topology.Sets.VietorisTopology
+public import Mathlib.Topology.UnitInterval
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer023`

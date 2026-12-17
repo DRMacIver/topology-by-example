@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Spaces.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
 
 /-!
 # The character of Arens space

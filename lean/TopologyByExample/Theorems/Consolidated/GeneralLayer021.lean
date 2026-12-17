@@ -5,13 +5,15 @@ Authors: Evgenii Pavlov, Lucas Wiman, David R. MacIver
 -/
 module
 
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Algebra.ProperAction.Basic
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer030
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer035
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
+import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer021`

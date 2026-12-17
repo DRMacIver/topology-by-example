@@ -8,6 +8,11 @@ module
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer066
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer072
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer074
+public import Mathlib.Topology.UnitInterval
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.Instances.AddCircle.Real
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer075`

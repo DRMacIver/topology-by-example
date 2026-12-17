@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.SmallClasses
+import TopologyByExample.Spaces.UnitInterval
 import Mathlib.Tactic.TypeStar
 
 /-!

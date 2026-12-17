@@ -180,6 +180,7 @@ public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart03
 public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart02
 public import TopologyByExample.Slices.FiniteT0.BundlePart11
 import all TopologyByExample.Theorems.CompactHausdorffBatch12GruenhageKoszmider
+public import TopologyByExample.Spaces.NonseparableRigidCW
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard08`

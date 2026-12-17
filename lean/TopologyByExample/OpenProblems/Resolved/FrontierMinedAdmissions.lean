@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Cardinals.LargePowerBranchClassification
 public import TopologyByExample.OpenProblems.FrontierMined.Admissions
 

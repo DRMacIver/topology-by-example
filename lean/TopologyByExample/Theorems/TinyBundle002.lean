@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Complex.BranchLogRoot
-public import TopologyByExample.Spaces.CantorSet
+public import Mathlib.Topology.Instances.CantorSet
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.SparseTwin004
 public import TopologyByExample.Theorems.SparseTwin006

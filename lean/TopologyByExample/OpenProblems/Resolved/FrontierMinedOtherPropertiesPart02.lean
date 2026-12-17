@@ -5,66 +5,19 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Forcing.Layer011
 public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.WedgeAt
-public import TopologyByExample.Spaces.SparseTwin007
 public import TopologyByExample.Spaces.BernsteinConnectedSet
-public import TopologyByExample.Spaces.TinyBundle003
-public import TopologyByExample.Spaces.ButterflySpace
-public import TopologyByExample.Spaces.CofiniteReal
-public import TopologyByExample.Spaces.IrrationalCoordinateProperties
-public import TopologyByExample.Spaces.SparseTwin001
-public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
-public import TopologyByExample.Spaces.CompactUncountableStar
-public import TopologyByExample.Spaces.ConeLexicographicSquare
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.CountableBouquetOfCircles
-public import TopologyByExample.Spaces.SparseTwin034
 public import TopologyByExample.Spaces.DiscreteReals
-public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
-public import TopologyByExample.Spaces.Helly
-public import TopologyByExample.Spaces.LeftRay
-public import TopologyByExample.Spaces.LexicographicSquare
-public import TopologyByExample.Spaces.ModifiedTelophase
-public import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Spaces.TinyBundle004
-public import TopologyByExample.Spaces.SimpleProducts
-public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.TopologistsSineCurveChain
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.TinyBundle021
-public import TopologyByExample.Theorems.TinyBundle032
-public import TopologyByExample.Theorems.CompactHausdorffExamples
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Consolidated.Deep
 public import TopologyByExample.Theorems.Consolidated.DeepPart02
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
-public import TopologyByExample.Theorems.Consolidated.MooreLSpace
 public import TopologyByExample.Theorems.Consolidated.PerfectNormal
 public import TopologyByExample.Theorems.Consolidated.Sweep29
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part02
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.TinyBundle019
-public import TopologyByExample.Theorems.TinyBundle005
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.SparseTwin003
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
-public import TopologyByExample.Theorems.RightOrderOmegaOneTail
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.TinyBundle032
 public import TopologyByExample.Theorems.WedgeAndTailProperties
 
 /-!

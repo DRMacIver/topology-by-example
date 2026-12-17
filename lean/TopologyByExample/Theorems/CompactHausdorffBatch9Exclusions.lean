@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
 public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
 public import TopologyByExample.Theorems.CompactHausdorffBatch7Yakovlev
+public import TopologyByExample.Theorems.CompactHausdorffClasses
 import Mathlib.Tactic.Lemma
 
 /-!

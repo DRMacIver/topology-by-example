@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.BabelCubeBrouwer
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Topological strict refinement, single-set characterisation, and Babel cube complements

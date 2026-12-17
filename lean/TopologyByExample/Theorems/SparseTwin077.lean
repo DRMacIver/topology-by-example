@@ -5,7 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
+public import TopologyByExample.Theorems.Morita.Balogh.Cardinals
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.SparseTwin080
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin077`

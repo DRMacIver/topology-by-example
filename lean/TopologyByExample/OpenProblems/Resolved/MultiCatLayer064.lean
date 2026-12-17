@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin
-public import TopologyByExample.OpenProblems.QagtPartQ3
+public import TopologyByExample.OpenProblems.TkachukCpVol4
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer032
 public import TopologyByExample.OpenProblems.Resolved.CpTheoryAndFunctionSpacesPart02
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3216
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer049
@@ -16,12 +17,6 @@ public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer062
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch57To70
 import TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblems
 public import TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblemsPart02
-public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
-public import TopologyByExample.OpenProblems.TkachukCpVol4
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer032
-import TopologyByExample.Theorems.Consolidated.TbeOp0442
-public import TopologyByExample.Theorems.SparseTwin005
-public import TopologyByExample.Theorems.SparseTwin012
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer064`

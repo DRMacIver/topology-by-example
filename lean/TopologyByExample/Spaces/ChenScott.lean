@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Spaces.ChenTopology
 
 /-!

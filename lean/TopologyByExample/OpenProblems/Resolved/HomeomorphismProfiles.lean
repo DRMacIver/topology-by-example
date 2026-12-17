@@ -8,27 +8,21 @@ module
 import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 public import TopologyByExample.Spaces.ConeDihedral.Properties
-import TopologyByExample.Spaces.ContactExtras
-import TopologyByExample.Spaces.ContactLimits
 public import TopologyByExample.Spaces.CosetTopologyGroup.Space
-public import TopologyByExample.Spaces.NoncompactIncidence
-import TopologyByExample.Spaces.SparseTwin011
-import TopologyByExample.Theorems.CompactComponentSumRealisation
 public import TopologyByExample.Theorems.CompactOpenTranslates
-import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.IncidenceExtensionOrbits
-public import TopologyByExample.Theorems.UltrafilterIncidenceActions
-import TopologyByExample.Theorems.IncidenceNeighbours
-import TopologyByExample.Theorems.IncidenceRealisation
-import TopologyByExample.Theorems.UncountableIncidenceRealisation
 public import TopologyByExample.Theorems.LongCycles
-public import TopologyByExample.Theorems.SparseTwin041
 public import TopologyByExample.Theorems.SquareCompactOpen
 public import TopologyByExample.Theorems.TorsionLocalOrbits
-public import TopologyByExample.Theorems.TotallySeparatedInversion
-import TopologyByExample.Theorems.TreeIncidenceRealisation
+public import TopologyByExample.Theorems.UltrafilterIncidenceActions
 public import TopologyByExample.Theorems.UltrafilterIncidenceConvergence
+import TopologyByExample.Spaces.ContactExtras
+import TopologyByExample.Spaces.ContactLimits
+import TopologyByExample.Spaces.SparseTwin011
+import TopologyByExample.Theorems.CompactComponentSumRealisation
+import TopologyByExample.Theorems.HomeomorphismGroupExamples
+import TopologyByExample.Theorems.TreeIncidenceRealisation
+import TopologyByExample.Theorems.UncountableIncidenceRealisation
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfiles`

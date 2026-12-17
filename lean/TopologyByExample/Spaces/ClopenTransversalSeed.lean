@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Theorems.CompleteBiconnectedPart07
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 
 /-!
 # A Polish totally disconnected space with a compact clopen transversal

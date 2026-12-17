@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
+public import Mathlib.Order.CompletePartialOrder
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 import Mathlib.Tactic.TypeStar
 
 /-!

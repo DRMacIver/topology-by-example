@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.DiamondScatteredConstruction
+import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
+import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 import TopologyByExample.Theorems.TinyBundle012
 
 /-!

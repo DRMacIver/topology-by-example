@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Topology.Separation.Connected
 public import TopologyByExample.Spaces.CoCompact
 public import TopologyByExample.Spaces.CollapsedBernstein
-public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
-public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
 public import TopologyByExample.Spaces.CollapsedSpine
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRudin
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohnRudin
@@ -18,8 +17,9 @@ public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
 public import TopologyByExample.Spaces.KnasterDeletedCorkscrewBouquet
 public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
 public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
-public import TopologyByExample.Theorems.SwingleMillerMainClosures
 import Mathlib.Tactic.TypeStar
 
 /-!

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.TinyBundle021
+import TopologyByExample.Theorems.SequentialCube
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle022`

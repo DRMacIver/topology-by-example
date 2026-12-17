@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Theorems.CompactHausdorffClasses
+public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.TinyBundle023
 
 /-!

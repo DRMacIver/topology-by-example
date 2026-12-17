@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TinyBundle028
+import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 public import TopologyByExample.Theorems.PathToArc
+public import TopologyByExample.Theorems.SparseTwin003
+public import TopologyByExample.Theorems.TinyBundle028
+import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.TypeStar
 
 /-!

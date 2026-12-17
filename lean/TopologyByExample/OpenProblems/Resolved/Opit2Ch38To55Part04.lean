@@ -5,12 +5,11 @@ Authors: Deklan Webster, Lucas Wiman, Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Opit2Ch38To55
-public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part02
-public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part03
-public import TopologyByExample.Theorems.Consolidated.Bohr
+import Mathlib.Algebra.Order.Star.Real
 public import TopologyByExample.Theorems.Consolidated.BohrPart02
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer024
+public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part02
+public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part03
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part04`

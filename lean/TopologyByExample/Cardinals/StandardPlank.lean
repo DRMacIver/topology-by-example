@@ -8,9 +8,10 @@ module
 public import TopologyByExample.Cardinals.StandardCofinality
 public import TopologyByExample.Cardinals.StandardLoopCube
 public import TopologyByExample.Cardinals.StandardStoneSplit
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
 public import TopologyByExample.Spaces.OpenNatTychonoffPlank
+import TopologyByExample.Cardinals.StandardOrdinals
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # `TopologyByExample.Cardinals.StandardPlank`

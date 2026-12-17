@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Metrizable.Urysohn
+import Mathlib.Topology.WithTopology
 public import TopologyByExample.Spaces.CircleTwoOrigins
-public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.MysiorPlane

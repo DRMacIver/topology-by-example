@@ -5,8 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Topology.Sets.VietorisTopology
+public import Mathlib.Topology.UnitInterval
+import Mathlib.Topology.CompactOpen
+import Mathlib.Topology.Instances.AddCircle.Defs
 import TopologyByExample.OpenProblems.Resolved.Helpers.IllanesContinuum
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer018
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1Part03

@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.EMetricSpace.Paracompact
+public import Mathlib.Topology.Algebra.Group.Defs
+import Mathlib.Topology.Algebra.IsUniformGroup.Defs
+import Mathlib.Topology.Metrizable.Uniformity
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.SparseTwin003
 import Mathlib.Tactic.TypeStar
 
 /-!

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.TinyBundle066
+import TopologyByExample.Theorems.TinyBundle062
 import Mathlib.Tactic.TypeStar
 
 /-!

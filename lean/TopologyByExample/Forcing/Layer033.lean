@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Algebra.Ring.CharZero
 public import TopologyByExample.Forcing.Layer032
 
 /-!

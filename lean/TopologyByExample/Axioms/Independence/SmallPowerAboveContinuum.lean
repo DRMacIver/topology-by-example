@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
+public import TopologyByExample.Forcing.Bridge.Basic
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # A cardinal below the continuum with more than continuum many subsets

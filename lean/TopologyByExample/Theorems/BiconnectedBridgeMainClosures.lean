@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Theorems.FullNormalityTransfers
-public import TopologyByExample.Theorems.TinyBundle025
 public import TopologyByExample.Theorems.SparseTwin016
+public import TopologyByExample.Theorems.TinyBundle025
+import TopologyByExample.Theorems.CompactHausdorffCore
 import Mathlib.Tactic.TypeStar
 
 /-!

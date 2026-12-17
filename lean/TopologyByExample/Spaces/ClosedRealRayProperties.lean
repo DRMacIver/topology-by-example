@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.TinyBundle012
-public import TopologyByExample.Theorems.TinyBundle037
+import TopologyByExample.Theorems.TinyBundle028
 import Mathlib.Tactic.TypeStar
 
 /-!

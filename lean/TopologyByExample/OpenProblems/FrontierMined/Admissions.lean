@@ -5,28 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Cardinals.CoreCoverage
-public import TopologyByExample.Forcing.LargeCardinals.Supercompact
-public import TopologyByExample.Forcing.Layer037
-public import TopologyByExample.Cardinals.Basic
-public import TopologyByExample.Spaces.StoneCechRemainder
-public import TopologyByExample.Cardinals.TinyBundle005
-public import TopologyByExample.Operators.CorePowerTransfers
-public import TopologyByExample.Cardinals.StandardFanReduction
-public import TopologyByExample.Cardinals.StandardTightBounds
-public import TopologyByExample.Cardinals.TinyBundle002
 public import TopologyByExample.Cardinals.TinyBundle003
-public import TopologyByExample.Cardinals.TinyBundle001
-public import TopologyByExample.Spaces.TinyBundle012
-public import TopologyByExample.Spaces.TinyBundle019
-public import TopologyByExample.Spaces.TinyBundle016
-public import TopologyByExample.Spaces.TinyBundle013
-public import TopologyByExample.Spaces.TightNovak
-public import TopologyByExample.Theorems.BabelCubeBrouwer
+public import TopologyByExample.Forcing.Layer037
+public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Theorems.BabelCubeRefinement
-public import TopologyByExample.Spaces.BabelCube
-public import TopologyByExample.Theorems.FinitePosetRefinement.Components
 
 /-!
 # Newly admitted frontier questions

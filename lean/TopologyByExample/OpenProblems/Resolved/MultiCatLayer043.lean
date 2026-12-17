@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer041
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer042
+public import Mathlib.SetTheory.ZFC.Ordinal
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer043`

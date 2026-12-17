@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.GchRegularBounds
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart1
-public import TopologyByExample.Forcing.Internal.HTheta
 import Mathlib.Tactic.Lemma
 
 /-!

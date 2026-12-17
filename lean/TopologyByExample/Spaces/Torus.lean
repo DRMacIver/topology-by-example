@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.Circle
+public import Mathlib.Analysis.Complex.Circle
 
 /-!
 # The torus

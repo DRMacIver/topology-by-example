@@ -7,6 +7,14 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer018
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer019
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.SetTheory.Cardinal.Continuum
+public import Mathlib.Topology.Sets.VietorisTopology
+public import Mathlib.Topology.UnitInterval
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Topology.Instances.AddCircle.Defs
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer020`

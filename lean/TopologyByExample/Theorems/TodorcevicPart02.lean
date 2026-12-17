@@ -6,13 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.TinyBundle047
-public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.Submetrizable
+import TopologyByExample.Theorems.TinyBundle047
 import Aesop.Frontend.Tactic
 import Aesop.Main
 import Mathlib.Tactic.TypeStar

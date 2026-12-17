@@ -11,18 +11,12 @@ import Mathlib.Data.Fintype.Order
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
 import Mathlib.Topology.Algebra.SeparationQuotient.Basic
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer018
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer022
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.Resolved.Helpers.Dimension
 public import TopologyByExample.OpenProblems.Resolved.Helpers.FreeBoolean
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3236
-public import TopologyByExample.Theorems.Consolidated.FreeBoolean
-public import TopologyByExample.Theorems.Consolidated.FreeGroups
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer032
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer018
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer022
-public import TopologyByExample.Theorems.Consolidated.TbeOp3236
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups2Part02`

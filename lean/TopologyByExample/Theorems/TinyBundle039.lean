@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.SparseTwin041
+public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.TinyBundle027
 import Mathlib.Tactic.TypeStar
 

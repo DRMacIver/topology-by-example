@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.TinyBundle032
 
 /-!
 # A real line with an initial-interval topology on its positive half

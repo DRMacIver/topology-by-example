@@ -6,6 +6,7 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
+import TopologyByExample.Theorems.Disconnectedness
 import Mathlib.Tactic.TypeStar
 
 /-!

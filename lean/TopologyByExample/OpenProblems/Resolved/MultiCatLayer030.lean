@@ -5,7 +5,14 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
+public import Mathlib.Algebra.Group.Subgroup.Defs
+public import Mathlib.Topology.Algebra.Group.Defs
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.Topology.Separation.Hausdorff
+import Mathlib.Topology.Algebra.Nonarchimedean.Basic
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.Metrizable.Urysohn
+import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.OpenProblems.Resolved.Helpers.Dimension
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer029
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer034

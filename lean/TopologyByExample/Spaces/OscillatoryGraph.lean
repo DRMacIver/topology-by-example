@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.OscillatoryGraphTopology
+public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 import Aesop.Frontend.Attribute
 
 /-!

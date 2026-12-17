@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.HewittBernsteinTPD
+public import TopologyByExample.Spaces.SparseTwin037
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin040`

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Theorems.ConvergentFreeSequence
+import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 
 /-!
 # Reflecting Lindelöf covers off a small diagonal

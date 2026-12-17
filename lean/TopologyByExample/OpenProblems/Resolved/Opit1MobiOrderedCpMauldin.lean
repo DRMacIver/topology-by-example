@@ -15,11 +15,8 @@ public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer008
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer038
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer016
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer008
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit1MobiOrderedCpMauldin`

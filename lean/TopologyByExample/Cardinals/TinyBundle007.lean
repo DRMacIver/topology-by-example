@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.StandardLong
 public import TopologyByExample.Cardinals.TinyBundle006
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
+import TopologyByExample.Cardinals.StandardDominatingOne
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

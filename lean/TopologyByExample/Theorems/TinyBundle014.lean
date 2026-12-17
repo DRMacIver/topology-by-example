@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.TinyBundle007
+import TopologyByExample.Theorems.TinyBundle005
 import Mathlib.Tactic.TypeStar
 
 /-!

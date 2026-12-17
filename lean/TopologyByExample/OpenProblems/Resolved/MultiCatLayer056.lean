@@ -14,23 +14,18 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
+public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
+public import TopologyByExample.Theorems.SigmaCompactSubmetrizable
+public import TopologyByExample.Theorems.SparseTwin086
+public import TopologyByExample.Theorems.WellOrderLowerSet
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Spaces.DoubleUltrafilter
 import TopologyByExample.Spaces.SpikeSpace
-public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
-import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-public import TopologyByExample.Theorems.HereditaryCovering
 import TopologyByExample.Theorems.NoetherianDispersion
-import TopologyByExample.Theorems.PolishSpacesCore
 import TopologyByExample.Theorems.RigidEnvelopeProperties
-public import TopologyByExample.Theorems.SigmaCompactSubmetrizable
-import TopologyByExample.Theorems.SizeTwoGapResolutions
-import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin010
-public import TopologyByExample.Theorems.SparseTwin086
-import TopologyByExample.Theorems.TriageBatch4Theorems
+import TopologyByExample.Theorems.TinyBundle015
 import TopologyByExample.Theorems.TinyBundle067
-public import TopologyByExample.Theorems.WellOrderLowerSet
+import TopologyByExample.Theorems.TriageBatch4Theorems
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer056`

@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PrueferPart01
-public import Mathlib.Tactic.Positivity
 public import TopologyByExample.Theorems.BrownMonotoneEngulfing
+public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.SlitCompletion
-public import TopologyByExample.Theorems.SparseTwin003
 public import TopologyByExample.Theorems.SparseTwin004
+public import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.TypeStar
 
 /-!

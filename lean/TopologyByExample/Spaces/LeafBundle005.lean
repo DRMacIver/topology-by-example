@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PairDensity
-public import TopologyByExample.Theorems.TinyBundle062
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.TinyBundle031
+public import TopologyByExample.Theorems.TinyBundle062
 import Mathlib.Tactic.TypeStar
 
 /-!

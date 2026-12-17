@@ -5,7 +5,12 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Theorems.MultipleOriginArcs
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Analysis.Normed.Order.Lattice
+public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.LinesWithOrigins
 import Mathlib.Tactic.TypeStar
 
 /-!

@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CWWild
+public import Mathlib.Order.CompletePartialOrder
+public import TopologyByExample.Operators.WedgeAt
+public import TopologyByExample.Theorems.CWComplexProperties
+import TopologyByExample.Theorems.CWComplexExclusionsBase
 import Mathlib.Tactic.Lemma
 
 /-!

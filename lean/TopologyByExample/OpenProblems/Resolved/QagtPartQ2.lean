@@ -16,11 +16,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.MetricSpace.PiNat
 import Mathlib.Topology.UniformSpace.DiscreteUniformity
 public import TopologyByExample.OpenProblems.QagtPartQ2
-public import TopologyByExample.Spaces.SparseTwin034
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Theorems.SparseTwin005
-public import TopologyByExample.Theorems.PolishSpacesCore
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ2`

@@ -5,22 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.CircleTwoOrigins
-public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.DomainTheorySpaces
-public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
-public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.OpcSequentialFan
 public import TopologyByExample.Spaces.PrimeIdealTopology
-public import TopologyByExample.Spaces.SparseTwin022
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.ParticularPointTopologies
+public import TopologyByExample.Theorems.SparseTwin046
 public import TopologyByExample.Theorems.SparseTwin047
+import TopologyByExample.Spaces.DiscreteReals
+import TopologyByExample.Theorems.CofiniteTopology
 import Mathlib.Tactic.TypeStar
 
 /-!

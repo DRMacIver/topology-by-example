@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.LargePowerLayer
+public import TopologyByExample.Cardinals.LargePowerTree
+import TopologyByExample.Cardinals.ForcingBaseTwin006
 
 /-!
 # `TopologyByExample.Cardinals.LargePowerSingularMerge`

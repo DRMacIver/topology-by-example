@@ -6,8 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Resolved.SelectionAndReals
-public import TopologyByExample.OpenProblems.SelectionAndReals
-public import TopologyByExample.Theorems.Consolidated.TbeOp1003
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SelectionAndRealsPart03`

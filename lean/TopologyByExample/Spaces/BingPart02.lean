@@ -5,13 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Spaces.BingPart01
+public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.TodorcevicStrongS
+public import TopologyByExample.Spaces.WeakHilbert
+public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
-import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesDimDecomp
+public import TopologyByExample.Theorems.SizeTwoGapResolutions
+import TopologyByExample.Theorems.FullNormalityTransfers
 import Mathlib.Tactic.TypeStar
 
 /-!

@@ -7,14 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.MinimalAxioms
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.TinyBundle007
-public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.SparseTwin049
-public import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer005`

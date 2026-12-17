@@ -5,10 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ChCorson
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+import TopologyByExample.Theorems.CompactHausdorffTransfers
+import TopologyByExample.Theorems.FortSpaces
+import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # Batch 7 Parcel A: Šneider's theorem and CH ccc Corson compacta (`K^3`, `(K × K) / Δ × (ω + 1)`)

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Forcing.AxiomConsistency
+public import TopologyByExample.Forcing.Bridge.Basic
 
 /-!
 # Faithfulness and Relative Consistency of GCH

@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Theorems.CountableLocalOrder
 public import TopologyByExample.Theorems.TinyBundle018
 import Mathlib.Tactic.TypeStar

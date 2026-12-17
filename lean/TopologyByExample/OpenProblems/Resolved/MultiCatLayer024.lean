@@ -8,8 +8,8 @@ module
 public import TopologyByExample.OpenProblems.Resolved.Helpers.SingularFibers
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer073
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer075
+import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Theorems.Consolidated.SingularFibers
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer024`

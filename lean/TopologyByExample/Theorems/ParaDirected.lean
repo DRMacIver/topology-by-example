@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.SmythPowerdomain
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.SparseTwin037
+import TopologyByExample.Operators.SparseTwin002
 import Mathlib.Tactic.TypeStar
 
 /-!

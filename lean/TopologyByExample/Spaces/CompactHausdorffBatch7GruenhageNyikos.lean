@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+public import TopologyByExample.Theorems.CompactHausdorffProperties
+import TopologyByExample.Theorems.CompactHausdorffCore
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 

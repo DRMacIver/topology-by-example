@@ -5,7 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.SparseTwin088
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sapirovskii`

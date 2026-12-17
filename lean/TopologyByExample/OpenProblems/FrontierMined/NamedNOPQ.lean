@@ -6,13 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.OpcHewittCondensations
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Spaces.SparseTwin052
 
 /-!
 # Named spaces with initials NOPQ

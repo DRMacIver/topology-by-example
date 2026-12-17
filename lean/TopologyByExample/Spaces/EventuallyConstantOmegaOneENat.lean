@@ -6,9 +6,9 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Topology.Instances.ENat
+import Mathlib.Data.ENat.Lattice
+import Mathlib.Topology.Metrizable.Urysohn
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.SparseTwin062
 
 /-!
 # A countably compact Urysohn space that is not Baire

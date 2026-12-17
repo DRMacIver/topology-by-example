@@ -5,11 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
-public import TopologyByExample.Theorems.CardinalityBoundCoverage
+public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # Cardinalities of ordinal representatives

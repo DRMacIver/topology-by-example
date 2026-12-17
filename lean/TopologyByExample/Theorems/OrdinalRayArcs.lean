@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.LeftRay
+public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ClosedRayTopologies
-public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.SparseTwin014
 import Mathlib.Tactic.TypeStar
 
 /-!

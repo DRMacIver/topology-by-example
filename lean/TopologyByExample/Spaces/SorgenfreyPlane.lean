@@ -8,12 +8,8 @@ module
 public import Mathlib.Topology.Instances.Irrational
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SparseTwin013
 
 /-!

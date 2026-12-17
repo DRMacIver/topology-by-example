@@ -5,6 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
+public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
 import Mathlib.Tactic.TypeStar
 

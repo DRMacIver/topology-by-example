@@ -5,7 +5,13 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Covering.Quotient
+import Mathlib.Analysis.Convex.Contractible
+public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.SingularHomologyHurewicz
+import TopologyByExample.Theorems.CWComplexExclusionsBase
 import Mathlib.Tactic.TypeStar
 
 /-!

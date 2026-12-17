@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
 
 /-!

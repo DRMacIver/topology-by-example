@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Theorems.ArcExampleCoverage
+public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.ScatteredSobriety
 public import TopologyByExample.Theorems.TinyBundle019
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
-public import TopologyByExample.Theorems.TinyBundle022
+import TopologyByExample.Theorems.Indiscrete
+import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.TypeStar
 
 /-!

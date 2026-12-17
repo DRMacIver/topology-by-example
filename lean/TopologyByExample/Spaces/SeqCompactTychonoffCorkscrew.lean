@@ -5,7 +5,11 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.MillerCorkscrewAttachments
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.SparseTwin013
+import TopologyByExample.Spaces.TychonoffPlank
+import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.TypeStar
 
 /-!

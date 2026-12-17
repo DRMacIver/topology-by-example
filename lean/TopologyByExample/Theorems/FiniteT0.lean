@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.SparseTwin015
+import TopologyByExample.Theorems.HomeomorphismGroupCore
+import TopologyByExample.Theorems.Indiscrete
 import Mathlib.Tactic.TypeStar
 
 /-!

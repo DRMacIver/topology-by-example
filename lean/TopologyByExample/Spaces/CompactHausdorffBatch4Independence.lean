@@ -6,11 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
+public import TopologyByExample.Theorems.SparseTwin085
+import TopologyByExample.Spaces.CantorSet
 import Mathlib.Tactic.TypeStar
 
 /-!

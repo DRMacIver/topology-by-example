@@ -6,20 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Spaces.SparseTwin041
-public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Spaces.SparseTwin034
 public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
 public import TopologyByExample.Spaces.KnasterOmegaOneBouquet
-public import TopologyByExample.Spaces.LongLine
-public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MisraPart01
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Spaces.SparseTwin041
 
 /-!
 # Named spaces with initials JKLM

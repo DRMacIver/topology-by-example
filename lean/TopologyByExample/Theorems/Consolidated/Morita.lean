@@ -5,7 +5,6 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.ConjecturesBC
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Morita`

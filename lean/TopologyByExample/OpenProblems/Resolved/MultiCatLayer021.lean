@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer020
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1Part03
+import Mathlib.Analysis.CStarAlgebra.Classes
+public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer021`

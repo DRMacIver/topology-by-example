@@ -10,6 +10,7 @@ public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Theorems.TinyBundle011
+import TopologyByExample.Theorems.CompactnessVariants
 import Mathlib.Tactic.TypeStar
 
 /-!

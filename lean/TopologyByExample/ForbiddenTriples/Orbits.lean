@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Door
+import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
 # Permutations of cofinite spaces and open orbits

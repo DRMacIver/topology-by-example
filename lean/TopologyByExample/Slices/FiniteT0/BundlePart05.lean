@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CWWedgeBase
-public import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
 public import TopologyByExample.Slices.FiniteT0.BundlePart04
+public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
+public import TopologyByExample.Spaces.CWWedgeBase
+public import TopologyByExample.Theorems.SparseTwin031
+public import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
 import Mathlib.Tactic.TypeStar
 
 /-!

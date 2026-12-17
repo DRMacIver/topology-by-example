@@ -15,7 +15,6 @@ public import Mathlib.Topology.Compactness.NhdsKer
 public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.Sequences
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017`

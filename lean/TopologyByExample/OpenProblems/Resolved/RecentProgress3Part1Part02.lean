@@ -19,18 +19,16 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Algebra.Star.Unitary
 import Mathlib.Topology.Semicontinuity.Basic
-public import TopologyByExample.OpenProblems.RecentProgress3Part1
+import Mathlib.GroupTheory.SpecificGroups.Dihedral
+public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
+public import TopologyByExample.Theorems.Consolidated.AffineRotations
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer020
+public import TopologyByExample.Theorems.Sapirovskii.Basic
+import TopologyByExample.Theorems.Consolidated.GeneralLayer011
+import TopologyByExample.Theorems.Sapirovskii.Mapping
 public import TopologyByExample.OpenProblems.Resolved.Helpers.AffineRotations
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer011
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1
-public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
-public import TopologyByExample.Theorems.Consolidated.AffineRotations
-import TopologyByExample.Theorems.Consolidated.GeneralLayer013
-import TopologyByExample.Theorems.Consolidated.GeneralLayer011
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer020
-public import TopologyByExample.Theorems.Consolidated.Sapirovskii
-public import TopologyByExample.Theorems.Consolidated.TbeOp0322
-public import TopologyByExample.Theorems.Consolidated.WeakDimension
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1Part02`

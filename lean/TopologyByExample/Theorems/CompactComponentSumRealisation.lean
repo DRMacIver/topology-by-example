@@ -6,10 +6,11 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.CountableSpectrum
-public import TopologyByExample.Theorems.TinyBundle063
 public import TopologyByExample.Theorems.CompactComponentSums
 public import TopologyByExample.Theorems.IsolatedComponent
 public import TopologyByExample.Theorems.TinyBundle055
+public import TopologyByExample.Theorems.TinyBundle063
+import TopologyByExample.Theorems.HomeomorphismGroupExamples
 
 /-!
 # Separating open orbits by sums with compact components

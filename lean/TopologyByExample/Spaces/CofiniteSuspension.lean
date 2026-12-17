@@ -5,7 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.HomologyPairs
+public import TopologyByExample.Spaces.BouquetCore
+public import TopologyByExample.Spaces.CWManifoldBase
+public import TopologyByExample.Spaces.CWWedgeBase
+public import TopologyByExample.Spaces.RealProjectivePlane
+public import TopologyByExample.Theorems.CWComplexExclusionsBase
+public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.SpecializationContractions
+import TopologyByExample.Theorems.TinyBundle041
 import Mathlib.Tactic.TypeStar
 
 /-!

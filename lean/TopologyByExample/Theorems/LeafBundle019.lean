@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MillerBiconnectedSet
+public import TopologyByExample.Spaces.SparseTwin038
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 import Mathlib.Tactic.TypeStar
 

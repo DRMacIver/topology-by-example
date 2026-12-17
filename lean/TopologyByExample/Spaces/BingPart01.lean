@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.TinyBundle018
-public import TopologyByExample.Theorems.TinyBundle022
 import Mathlib.Tactic.TypeStar
 
 /-!

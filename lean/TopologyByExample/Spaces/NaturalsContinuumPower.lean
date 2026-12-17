@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Theorems.TinyBundle043
 
 /-!

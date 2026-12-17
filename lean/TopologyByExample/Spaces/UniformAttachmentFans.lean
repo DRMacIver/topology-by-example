@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniformAttachment
+import TopologyByExample.Spaces.DiscreteReals
 
 /-!
 # Attaching punctured fans along their upper bands

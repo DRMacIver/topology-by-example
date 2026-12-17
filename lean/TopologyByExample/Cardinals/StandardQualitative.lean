@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Cardinals.StandardCompact
 public import TopologyByExample.Cardinals.StandardLimits
 public import TopologyByExample.Cardinals.StandardOnePoint
-public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
-public import TopologyByExample.Spaces.OpcArensFort
+public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Theorems.CountableSpread
 import Mathlib.Tactic.TypeStar
 

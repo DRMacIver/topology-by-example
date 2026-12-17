@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.NovakNormalReduction
+import TopologyByExample.Spaces.TinyBundle019
 import Mathlib.Tactic.TypeStar
 
 /-!

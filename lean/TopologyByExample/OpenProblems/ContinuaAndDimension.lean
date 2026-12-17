@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Theorems.TinyBundle052
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
 # Open Problems in Continuum Theory, Vietoris Hyperspaces, and Classical Dimension Theory

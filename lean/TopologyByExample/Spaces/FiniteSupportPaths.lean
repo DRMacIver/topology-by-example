@@ -6,10 +6,11 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Theorems.ArcConnectedness
-import TopologyByExample.Theorems.HomotopyMoreCross
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import TopologyByExample.Theorems.HomotopyMoreCross
 import Mathlib.Tactic.TypeStar
 
 /-!

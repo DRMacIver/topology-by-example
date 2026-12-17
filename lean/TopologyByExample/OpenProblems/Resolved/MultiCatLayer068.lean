@@ -9,23 +9,21 @@ public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
-public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
-public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
-public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
-public import TopologyByExample.OpenProblems.RecentProgress2
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.ContinuousMap.Compact
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Complex.Circle
+import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Topology.Separation.Connected
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer011
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer065
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer066
 public import TopologyByExample.OpenProblems.Resolved.TopologicalGroups
-public import TopologyByExample.OpenProblems.TopologicalGroups
-public import TopologyByExample.Spaces.CantorSet
-import TopologyByExample.Theorems.Consolidated.TbeOp0326
-public import TopologyByExample.Theorems.Consolidated.TbeOp0473
-public import TopologyByExample.Theorems.Consolidated.TbeOp3236
-public import TopologyByExample.Theorems.TinyBundle037
-public import TopologyByExample.Theorems.SparseTwin004
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer068`

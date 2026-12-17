@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Examples.KappaCCPreservation
 public import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Examples.CountablyClosedPart1
+import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # Laver-Guided Countable-Support Iteration and Ultrapower Reflection for `PFA`

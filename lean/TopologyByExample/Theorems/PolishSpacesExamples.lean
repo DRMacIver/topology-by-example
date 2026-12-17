@@ -5,13 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Spaces.HalfOpenInterval
-public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.SparseTwin015
+import TopologyByExample.Spaces.CantorSet
 import Mathlib.Tactic.TypeStar
 
 /-!

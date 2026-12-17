@@ -7,9 +7,6 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.AxiomConsistency
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-public import TopologyByExample.Forcing.Internal.HTheta
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!

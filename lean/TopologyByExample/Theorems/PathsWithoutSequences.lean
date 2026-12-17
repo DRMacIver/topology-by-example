@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.CuratedHundredResolutions
-public import TopologyByExample.Theorems.SparseTwin016
+import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import Mathlib.Tactic.TypeStar
 
 /-!

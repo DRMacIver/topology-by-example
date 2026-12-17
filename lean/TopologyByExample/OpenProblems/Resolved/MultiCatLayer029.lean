@@ -8,13 +8,26 @@ module
 import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Topology.Compactification.StoneCech
 import Mathlib.Topology.Ultrafilter
-public import TopologyByExample.OpenProblems.QagtPartQ2
-public import TopologyByExample.OpenProblems.QagtPartQ3
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Algebra.Group.Subgroup.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.Separation.Regular
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Analysis.RCLike.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.AlexandrovDiscrete
+import Mathlib.Topology.Compactness.CountablyCompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.NoetherianSpace
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.Resolved.Helpers.Dimension
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer027
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer033
-public import TopologyByExample.OpenProblems.TkachukCpVol4
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer029`

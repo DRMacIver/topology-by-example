@@ -8,8 +8,6 @@ module
 public import Mathlib.Topology.MetricSpace.PiNat
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Theorems.Consolidated.GammaSets
-public import TopologyByExample.Theorems.TinyBundle007
-public import TopologyByExample.Theorems.TinyBundle006
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.GammaSets`

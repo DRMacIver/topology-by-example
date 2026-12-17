@@ -6,6 +6,15 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TopologicalGroups
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.SetTheory.Cardinal.Continuum
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+import Mathlib.Topology.MetricSpace.Perfect
+import Mathlib.Topology.NoetherianSpace
+import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TopologicalGroupsPart02`

@@ -14,6 +14,7 @@ public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
+import TopologyByExample.Spaces.FranklinRajagopalanPower
 import Mathlib.Tactic.TypeStar
 
 /-!

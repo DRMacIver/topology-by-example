@@ -5,12 +5,15 @@ Authors: Lucas Wiman, Deklan Webster, David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
-public import TopologyByExample.OpenProblems.Opit2Ch01To17
-public import TopologyByExample.OpenProblems.Opit2Ch38To55
-public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
-public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
-public import TopologyByExample.OpenProblems.RecentProgress3Part2
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.Quaternion
+public import Mathlib.SetTheory.ZFC.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.SetTheory.ZFC.Cardinal
+import Mathlib.Topology.Baire.BaireMeasurable
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.UniformSpace.Uniformizable
+public import TopologyByExample.Theorems.BanachCK.Miljutin
 public import TopologyByExample.OpenProblems.Resolved.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedOtherPropertiesPart03
 public import TopologyByExample.OpenProblems.Resolved.GeneralAndOrderedPart02
@@ -26,13 +29,6 @@ public import TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings1
 public import TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings2
 public import TopologyByExample.OpenProblems.Resolved.PorterWoodsMonkSetTheoryPart02
 public import TopologyByExample.OpenProblems.Resolved.SelectionAndReals
-public import TopologyByExample.OpenProblems.SelectionAndReals
-public import TopologyByExample.Theorems.BanachCK.Miljutin
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer035
-public import TopologyByExample.Theorems.Consolidated.PerfectNormal
-public import TopologyByExample.Theorems.Consolidated.PerfectNormalPart02
-public import TopologyByExample.Theorems.Consolidated.TreeLike
-public import TopologyByExample.Theorems.SparseTwin013
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer038`

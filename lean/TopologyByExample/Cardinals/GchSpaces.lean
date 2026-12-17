@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.PiLex
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Cardinals.SpacesGchFrontier
+public import TopologyByExample.Cardinals.SpacesGchSuccessors
 public import TopologyByExample.Crosswalk.AssertDecl
 import Mathlib.Tactic.TypeStar
 

@@ -7,11 +7,11 @@ module
 
 public import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Topology.Separation.NotNormal
+public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SparseTwin013
 import Mathlib.Tactic.TypeStar
 

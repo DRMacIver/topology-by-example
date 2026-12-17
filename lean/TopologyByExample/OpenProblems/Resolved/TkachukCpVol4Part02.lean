@@ -6,6 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TkachukCpVol4
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.Theorems.Consolidated.TbeOp0449
 
 /-!

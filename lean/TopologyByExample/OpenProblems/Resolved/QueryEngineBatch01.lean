@@ -24,6 +24,7 @@ import TopologyByExample.Theorems.LeafBundle025
 import TopologyByExample.Theorems.LeafBundle026
 import TopologyByExample.Theorems.OrderMore
 import TopologyByExample.Theorems.TinyBundle054
+import TopologyByExample.Spaces.IncidenceExamples
 
 /-!
 # Query-engine resolutions (batch 01): 12 curated frontier open problems

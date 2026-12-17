@@ -7,10 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.Topology.LocalAtTarget
-public import TopologyByExample.Spaces.DowVanMillEDDowker.Main
-public import TopologyByExample.Spaces.SigmaProductCantorCube
-public import TopologyByExample.Theorems.TinyBundle047
 public import TopologyByExample.Theorems.LuzinSets
+public import TopologyByExample.Theorems.TinyBundle047
 import Mathlib.Tactic.TypeStar
 
 /-!

@@ -8,12 +8,14 @@ module
 public import Mathlib.Algebra.Order.Group.End
 public import Mathlib.Data.List.GetD
 public import Mathlib.Topology.ClopenBox
-public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
-public import TopologyByExample.Spaces.OmegaOnePlusOne
-public import TopologyByExample.Spaces.TinyBundle006
+import Mathlib.Topology.UniformSpace.Uniformizable
+public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Theorems.Consolidated.TbeOp0149
 public import TopologyByExample.Theorems.Consolidated.TbeOp0322
 public import TopologyByExample.Theorems.SparseTwin085
+public import TopologyByExample.Theorems.Submetrizable
+public import TopologyByExample.Theorems.TinyBundle006
+import TopologyByExample.Operators.OnePoint
 import Mathlib.Tactic.TypeStar
 
 /-!

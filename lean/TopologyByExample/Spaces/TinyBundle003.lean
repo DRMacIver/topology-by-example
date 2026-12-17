@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.KannanHausdorff
-public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Theorems.MADLabelled
 public import TopologyByExample.Theorems.TinyBundle005

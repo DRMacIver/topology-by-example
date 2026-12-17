@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Layer037
+public import TopologyByExample.Forcing.Layer036
+public import TopologyByExample.Cardinals.ForcingBaseTwin006
 
 /-!
 # `TopologyByExample.Forcing.Layer038`

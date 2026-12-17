@@ -33,13 +33,12 @@ public import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import TopologyByExample.OpenProblems.Opit2Ch38To55
-public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWManifoldBase
 public import TopologyByExample.Spaces.Wallace.FullTopologyMain
-public import TopologyByExample.Spaces.SparseTwin011
 public import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
-import TopologyByExample.Theorems.Consolidated.Bohr
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
+import TopologyByExample.Theorems.Consolidated.Bohr
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55`

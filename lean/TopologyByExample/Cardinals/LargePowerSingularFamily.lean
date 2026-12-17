@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.ForcingBaseTwin006
+public import Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Binary branch families with small levels and simultaneous high splits

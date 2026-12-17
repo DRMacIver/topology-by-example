@@ -8,16 +8,11 @@ module
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
-public import TopologyByExample.Spaces.SparseTwin025
-import TopologyByExample.Spaces.LongLine
-public import TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Spaces.RealsContinuumPower
-import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer003
 public import TopologyByExample.Theorems.Consolidated.Sweep29
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.LinearHomeomorphisms
 
 /-!

@@ -5,7 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.SparseTwin062
+public import Mathlib.Topology.Connected.TotallyDisconnected
+import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Topology.Metrizable.Basic
+import Mathlib.Topology.NoetherianSpace
 
 /-!
 # A compact totally disconnected space that is not Baire

@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.TinyBundle007
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
+import TopologyByExample.Cardinals.StandardDominatingOne
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # The countably incomplete uniform ultrafilter on ω₁ × ℕ

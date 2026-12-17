@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Analysis.Normed.Group.AddCircle
 import Mathlib.Topology.MetricSpace.PiNat
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
-public import TopologyByExample.OpenProblems.ContinuaAndDimension
-public import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
-public import TopologyByExample.OpenProblems.RecentProgress2
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Topology.Compactness.Paracompact
+public import Mathlib.Topology.Sets.VietorisTopology
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Algebra.FilterBasis
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.MetricSpace.Closeds
+import Mathlib.Topology.ShrinkingLemma
+import Mathlib.Topology.UniformSpace.Uniformizable
+import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer014
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0696
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer069
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer070
 import TopologyByExample.OpenProblems.Resolved.RecentProgress2Part02
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1Part02
-public import TopologyByExample.OpenProblems.TopologicalGroups
-import TopologyByExample.Spaces.HalfOpenInterval
-import TopologyByExample.Theorems.Consolidated.GeneralLayer025
-import TopologyByExample.Theorems.Consolidated.TbeOp0473
-public import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer071`

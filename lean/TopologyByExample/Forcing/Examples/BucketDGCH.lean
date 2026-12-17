@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 public import TopologyByExample.Forcing.Examples.HigherSouslinGCH
 import TopologyByExample.Forcing.LargeCardinals.Supercompact
 import Mathlib.Tactic.Lemma

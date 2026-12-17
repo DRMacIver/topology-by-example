@@ -10,6 +10,7 @@ public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
 import all TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.Door
+public import TopologyByExample.Theorems.CantorBendixsonRank
 
 /-!
 # Closed discrete kernels for neighbourhood assignments

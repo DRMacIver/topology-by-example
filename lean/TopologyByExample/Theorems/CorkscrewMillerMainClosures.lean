@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.DispersionCardinality
+public import TopologyByExample.Spaces.MillerAttachmentSpaces
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Theorems.TinyBundle067
+import TopologyByExample.Spaces.FranklinRajagopalanPower
 import Mathlib.Tactic.TypeStar
 
 /-!

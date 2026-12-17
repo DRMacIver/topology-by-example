@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 

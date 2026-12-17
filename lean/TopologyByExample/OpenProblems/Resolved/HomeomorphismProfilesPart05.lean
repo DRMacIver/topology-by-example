@@ -15,8 +15,6 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.RingTheory.Adjoin.FG
 import Mathlib.RingTheory.Finiteness.Cardinality
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroupOperators
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart05`

@@ -12,17 +12,10 @@ import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.Topology.Piecewise
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.OpenProblems.Opit2Ch01To17
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007
-import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.IrregularLattice
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.TsabanDSpace
-import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer035
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer021
-public import TopologyByExample.Theorems.SparseTwin002
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch01To17`

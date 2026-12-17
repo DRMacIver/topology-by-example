@@ -21,18 +21,17 @@ import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Topology.UniformSpace.OfCompactT2
-public import TopologyByExample.Axioms.Independence.CH
+public import Mathlib.Analysis.Quaternion
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
+import Mathlib.Analysis.Normed.Module.DoubleDual
+import Mathlib.Analysis.Normed.Module.Normalize
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.OpenProblems.Opit2Ch38To55
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
+public import TopologyByExample.Theorems.Consolidated.TbeOp0879
+import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer005
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part02
-public import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer017
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer015
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
-public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
-public import TopologyByExample.Theorems.Consolidated.TbeOp0879
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part03`

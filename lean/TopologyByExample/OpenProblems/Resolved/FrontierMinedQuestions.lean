@@ -5,10 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.OpenProblems.FrontierMined.Questions
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
-import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.EllentuckCountableMetacompactness
 
 /-!

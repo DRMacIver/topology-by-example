@@ -11,14 +11,8 @@ public import Mathlib.Topology.Order.ScottTopology
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer002
 public import TopologyByExample.OpenProblems.Resolved.SpmAndArxivSurveys
-public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Theorems.Consolidated.CoSober
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer006
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer021
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer024
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SpmAndArxivSurveysPart02`

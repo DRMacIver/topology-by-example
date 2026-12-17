@@ -7,9 +7,11 @@ module
 
 import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Analysis.Normed.Module.WeakDual
+public import Mathlib.Order.CompletePartialOrder
+public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Cardinals.SpacesCore
-public import TopologyByExample.Theorems.Consolidated.Sapirovskii
-public import TopologyByExample.Theorems.DeLaVega.ClosingOff
+import TopologyByExample.Spaces.CantorSet
+import TopologyByExample.Theorems.Sapirovskii.Dyadic
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer001`

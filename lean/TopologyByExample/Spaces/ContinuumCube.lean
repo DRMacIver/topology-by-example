@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Theorems.TinyBundle007
 

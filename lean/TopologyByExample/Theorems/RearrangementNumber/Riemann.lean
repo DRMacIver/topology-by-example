@@ -5,7 +5,7 @@ Authors: Vinicius de Oliveira Rodrigues, David R. MacIver
 -/
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import TopologyByExample.Theorems.SparseTwin005
 

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.PointBlowUp
 public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Theorems.UniformConeTransfers
+import TopologyByExample.Theorems.SparseTwin003
 import Mathlib.Tactic.TypeStar
 
 /-!

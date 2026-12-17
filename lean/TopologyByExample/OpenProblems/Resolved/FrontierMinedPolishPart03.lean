@@ -10,11 +10,6 @@ public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Theorems.Consolidated.RigidPseudoArcTree
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part05
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.PolishSpacesAtlasBase
-public import TopologyByExample.Theorems.PolishSpacesClassic1
-public import TopologyByExample.Theorems.PolishSpacesClassic2
-public import TopologyByExample.Theorems.PolishSpacesOrderDim
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedPolishPart03`

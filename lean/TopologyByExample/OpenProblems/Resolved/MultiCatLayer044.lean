@@ -6,6 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer043
+public import Mathlib.SetTheory.ZFC.Basic
+import TopologyByExample.Forcing.Examples.RandomModel
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer044`

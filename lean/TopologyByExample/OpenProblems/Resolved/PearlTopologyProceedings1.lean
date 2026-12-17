@@ -16,14 +16,10 @@ import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.Separation.Regular
 import Mathlib.Topology.Sets.VietorisTopology
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
-public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.MarkedWordSpace
-public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.SparseTwin023
 public import TopologyByExample.Theorems.SparseTwin088
-public import TopologyByExample.Theorems.TinyBundle043
+import TopologyByExample.Theorems.DiscreteNaturalsPower
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings1`

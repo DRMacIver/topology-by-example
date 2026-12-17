@@ -22,19 +22,15 @@ import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Metrizable.Uniformity
 import Mathlib.Topology.Ultrafilter
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
+public import TopologyByExample.Spaces.SigmaProduct.Extent
+public import TopologyByExample.Theorems.Consolidated.FreeGroups
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer035
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer005
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
-import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.SigmaProduct.Extent
-public import TopologyByExample.Spaces.SparseTwin017
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.SparseTwin007
-public import TopologyByExample.Theorems.Consolidated.FreeGroups
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer035
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups2`

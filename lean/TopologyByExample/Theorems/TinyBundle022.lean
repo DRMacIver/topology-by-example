@@ -8,11 +8,8 @@ module
 public import Mathlib.Topology.LocallyConstant.Basic
 public import TopologyByExample.Spaces.NovakInvolution
 public import TopologyByExample.Spaces.StoneCechRemainder
-public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.SparseTwin059
+public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.TinyBundle016
 import Mathlib.Tactic.TypeStar
 

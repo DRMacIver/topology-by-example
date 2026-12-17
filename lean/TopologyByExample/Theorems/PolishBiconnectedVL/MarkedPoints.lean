@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import Mathlib.NumberTheory.Real.Irrational
-public import TopologyByExample.Theorems.SparseTwin004
 
 /-!
 # Section 1b: Marked points `D`, admissible pairs of graphs, and Lemma 2

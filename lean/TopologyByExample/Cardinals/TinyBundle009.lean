@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.StandardCofinality
 public import TopologyByExample.Cardinals.StandardStoneUniform
 public import TopologyByExample.Cardinals.TinyBundle008
-public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
+import TopologyByExample.Cardinals.StandardDominatingOne
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

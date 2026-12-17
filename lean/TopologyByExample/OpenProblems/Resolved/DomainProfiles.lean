@@ -6,11 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.DomainProfiles
-import TopologyByExample.Spaces.DomainTheorySpaces
-import TopologyByExample.Spaces.SparseTwin023
 import TopologyByExample.Spaces.SparseTwin056
-import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.DomainProfiles`

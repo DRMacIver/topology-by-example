@@ -13,7 +13,6 @@ public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-public import TopologyByExample.Spaces.OmegaOne
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart08`

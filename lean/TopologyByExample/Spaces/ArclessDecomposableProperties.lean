@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
-public import TopologyByExample.Theorems.HahnMazurkiewicz
 
 /-!
 # Properties of the arcless hereditarily decomposable continuum

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Prelude
-public import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!
 # Homeomorphism group properties

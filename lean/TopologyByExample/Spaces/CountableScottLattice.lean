@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TinyBundle029
+public import TopologyByExample.Spaces.SparseTwin013
+public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!
 # A nonsober countable Scott lattice

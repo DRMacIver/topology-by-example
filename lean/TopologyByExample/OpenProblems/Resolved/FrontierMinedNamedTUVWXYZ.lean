@@ -7,22 +7,11 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Irrational
 public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer001
-public import TopologyByExample.Spaces.CWCompactLandmarks
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-import TopologyByExample.Spaces.TopologistsSineCurveChain
-public import TopologyByExample.Spaces.TinyBundle005
-public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.Sweep29
-public import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.PolishSpacesCompactDim
-import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.ScatteredSobriety
-public import TopologyByExample.Theorems.SparseTwin091
 public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
 public import TopologyByExample.Theorems.UniversalDendriteNonRigid
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer001
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedTUVWXYZ`

@@ -6,6 +6,7 @@ Authors: David R. MacIver, Evgenii Pavlov
 module
 
 public import TopologyByExample.Theorems.BlockChain
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!
 # A nonseparable Noetherian topology from a chain of subgroups

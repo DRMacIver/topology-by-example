@@ -13,7 +13,12 @@ public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Analysis.Complex.Tietze
 public import TopologyByExample.OpenProblems.ContinuaAndDimension
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
+import TopologyByExample.Theorems.MillerGlobalSeparator
 public import TopologyByExample.OpenProblems.Resolved.Helpers.DimensionGap
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer008
@@ -21,10 +26,6 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010
 public import TopologyByExample.OpenProblems.Resolved.Helpers.KnasterHyperspace
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.Helpers.WijsmanBaire
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Theorems.Consolidated.DimensionGap
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ContinuaAndDimension`

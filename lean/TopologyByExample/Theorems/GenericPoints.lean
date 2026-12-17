@@ -6,9 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.PrimeIdealTopology
-public import TopologyByExample.Theorems.ClosedRayTopologies
+public import TopologyByExample.Spaces.SparseTwin005
+public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.SparseTwin085
+import TopologyByExample.Theorems.ConnectednessExtremes
 import Mathlib.Tactic.TypeStar
 
 /-!

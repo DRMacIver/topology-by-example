@@ -9,9 +9,9 @@ public import TopologyByExample.Slices.FiniteT0.BundlePart05
 public import TopologyByExample.Spaces.CWGraphProducts
 public import TopologyByExample.Spaces.CWKlein
 public import TopologyByExample.Spaces.CWWildTwins
+public import TopologyByExample.Theorems.CompactTests
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
-import TopologyByExample.Spaces.LeafBundle002
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle003`

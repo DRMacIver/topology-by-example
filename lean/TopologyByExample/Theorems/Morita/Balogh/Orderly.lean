@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.Balogh.Ctrl
+public import TopologyByExample.Theorems.SparseTwin077
 
 /-!
 # Balogh's construction: orderly sets

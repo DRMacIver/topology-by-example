@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DiscreteNaturalsPower
+public import Mathlib.Order.Lattice.Nat
+import Mathlib.Basic.Countable.Defs
 import Mathlib.Tactic.TypeStar
 
 /-!

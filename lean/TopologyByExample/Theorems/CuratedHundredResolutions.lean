@@ -5,9 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Spaces.LeftRay
+public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ClosedRayTopologies
-public import TopologyByExample.Theorems.SizeThreeGapResolutions
+public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.PolishSpacesProperties
+import TopologyByExample.Spaces.LexicographicSquare
 
 /-!
 # High-leverage resolutions for the curated 100-property frontier

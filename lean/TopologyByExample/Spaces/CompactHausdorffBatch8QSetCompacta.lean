@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
+public import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 

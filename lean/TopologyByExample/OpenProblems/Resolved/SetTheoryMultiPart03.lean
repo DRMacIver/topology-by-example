@@ -8,12 +8,8 @@ module
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.Independence.OCA
-public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Cardinals.GchConsistency
-public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Axioms.ProperForcingAxiom
+public import TopologyByExample.Cardinals.GchSpaces
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
@@ -25,9 +21,7 @@ public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.QagtPartQ3
 public import TopologyByExample.OpenProblems.SelectionAndReals
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.TinyBundle001
+public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoryMultiPart03`

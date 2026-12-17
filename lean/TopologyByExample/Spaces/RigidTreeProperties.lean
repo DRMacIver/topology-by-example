@@ -6,6 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 import Mathlib.Topology.Separation.Connected
+import Mathlib.Algebra.Order.Ring.Star
 public import TopologyByExample.Spaces.OrderedRigidity
 public import TopologyByExample.Spaces.RigidBranch
 public import TopologyByExample.Spaces.SparseTwin050
@@ -16,6 +17,7 @@ public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.OrderedCountableClosed
 public import TopologyByExample.Theorems.OrderedTreeProperties
 public import TopologyByExample.Theorems.SparseTwin043
+import TopologyByExample.Theorems.BranchP
 
 /-!
 # `TopologyByExample.Spaces.RigidTreeProperties`

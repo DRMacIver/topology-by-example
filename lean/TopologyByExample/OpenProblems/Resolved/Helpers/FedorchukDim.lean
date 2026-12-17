@@ -6,6 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
+import Mathlib.Topology.Homeomorph.Lemmas
 public import TopologyByExample.Theorems.Consolidated.FedorchukDim
 
 /-!

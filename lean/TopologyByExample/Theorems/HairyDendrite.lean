@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.RigidDendrite
+public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Combs of hairs on a rigid continuum
