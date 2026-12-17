@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,758 |
+| Unconditional witness | 6,782 |
 | Excluded in ZFC | 1,117 |
 | Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,099 |
-| Unresolved | 557 |
+| Unresolved | 533 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 557
+## Progress from 784 to 533
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -157,6 +157,23 @@ the PFA cases retain the stronger consistency assumption described in the README
    - Harvesting witnessed **18** more rows (`575 → 557`): Rows `2582, 2589, 2602, 2604, 3120,
      3127, 3137, 3153, 3156, 3157, 3162, 3164, 4377, 4379, 4418, 4419, 4424, 4426`. Full ledger
      replay passes: `6758 witnessed, 1529 excluded, 1099 open, 557 remaining` (`278 direct, 279 conditional, 0 cyclic`).
+10. **Large gated continuum (`card > 2^c`) and its derived spaces (`GatedBigCore`, `GatedBig`).**
+    - Formalised [GatedBigCore](../../../../lean/TopologyByExample/Spaces/GatedBigCore.lean)
+      (arbitrary-index auxiliary gated constraints with independent product gates over
+      `Aux = (ℕ → Set ℝ) × ℕ` and `J = (ℕ → Set ℝ) × ℝ`) and
+      [GatedBig](../../../../lean/TopologyByExample/Spaces/GatedBig.lean) (including a direct proof
+      of Marczewski's theorem `ccc_pi_I` for all Tychonoff cubes $[0,1]^\kappa$).
+    - Registered five base spaces:
+      [large-gated-continuum](../../../../content/spaces/large-gated-continuum/index.md),
+      [colimit-large-gated](../../../../content/spaces/colimit-large-gated/index.md),
+      [chain-large-gated](../../../../content/spaces/chain-large-gated/index.md),
+      [hairy-colimit-large-gated](../../../../content/spaces/hairy-colimit-large-gated/index.md), and
+      [chain-hairy-large-gated](../../../../content/spaces/chain-hairy-large-gated/index.md).
+    - `lake build --wfail TopologyByExample`, `lake lint`, `topology_by_example.catalogue` (60
+      claims, 0 failures), and `content check` all pass.
+    - Harvesting witnessed **24** more rows (`557 → 533`): Rows `42, 44, 50, 454, 456, 460, 462,
+      699, 701, 707, 881–884, 887–890, 2047–2048, 2083–2086`. Full ledger replay passes:
+      `6782 witnessed, 1529 excluded, 1099 open, 533 remaining` (`276 direct, 257 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 

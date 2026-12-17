@@ -232,6 +232,8 @@ public import TopologyByExample.Spaces.FuzzyTower
 public import TopologyByExample.Spaces.GatedAmbient
 public import TopologyByExample.Spaces.GatedBeta
 public import TopologyByExample.Spaces.GatedBetaFan
+public import TopologyByExample.Spaces.GatedBig
+public import TopologyByExample.Spaces.GatedBigCore
 public import TopologyByExample.Spaces.GatedContinuum
 public import TopologyByExample.Spaces.GatedControl
 public import TopologyByExample.Spaces.GatedData
