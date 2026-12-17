@@ -68,7 +68,7 @@ MERGE_SEED_EXACT = frozenset({
 
 DEFAULT_TIMINGS_PATH = Path(__file__).resolve().with_name("lean_ci_timings.json")
 EFF_CORES_PER_RUNNER = 2.95
-WAVE0_BUDGET_S = 36.0
+WAVE0_BUDGET_S = 22.0
 WAVE0_MAX_DUP_S = 16.0
 SYNC_OVERHEAD_S = 14.0
 MIN_SPEED_RATIO = 0.55
@@ -659,9 +659,9 @@ def _plan_remaining_waves(
         leftover = rem0 - wd
         return [(wn, wd)], leftover, {"mode": "single_tail", "budget_s": 0.0, "md1": 45.0, "md": 45.0}
 
-    # Compact, fast 6-combo auto-tune grid (~1.5s total on 2,350 modules).
+    # Compact, fast auto-tune grid (~2.5s total on 2,700 modules).
     best: tuple | None = None
-    for b_base in (56.0, 62.0, 68.0):
+    for b_base in (52.0, 56.0, 60.0, 64.0, 68.0):
         budget = round(b_base * avg_s, 1)
         for md1, md in ((25.0, 38.0), (35.0, 50.0)):
             rem = set(rem0)

@@ -144,6 +144,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          filter: blob:none
           sparse-checkout: |
             lean
             tools
@@ -300,6 +301,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          filter: blob:none
           sparse-checkout: |
             lean
             tools
@@ -565,7 +567,15 @@ jobs:
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 3 \
               && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
-            (cd lean && lake build --wfail --fail-fast $targets)
+            t0=$SECONDS
+            (cd lean && lake build --wfail --fail-fast $targets) 2>&1 | tee /tmp/w3-build.log
+            w3_wall=$((SECONDS - t0))
+            python3 tools/lean_ci_shards.py record-speed \
+              --plan /tmp/lean-shard-plan.json \
+              --shard "$shard" \
+              --wave 3 \
+              --log /tmp/w3-build.log \
+              --wall-s "$w3_wall"
             python3 tools/lean_ci_shards.py pack \
               --plan /tmp/lean-shard-plan.json \
               --shard "$shard" \
@@ -604,7 +614,7 @@ jobs:
           pattern: lean-out-w3-*
           path: /tmp/wave-3
 
-      - name: Wave 4 unpack, build & pack
+      - name: Wave 4 unpack, rebalance, build & pack
         id: w4
         if: steps.r0.outputs.is_silo != 'true' && steps.w3.outputs.has_next == 'true'
         env:
@@ -617,11 +627,25 @@ jobs:
             --dir /tmp/wave-3 \
             --build-dir lean/.lake/build \
             --skip-shard "w3-${{ matrix.worker }}"
+          python3 tools/lean_ci_shards.py rebalance \
+            --plan /tmp/lean-shard-plan.json \
+            --lean-dir lean \
+            --build-dir lean/.lake/build \
+            --after-wave 3 \
+            --out /tmp/lean-shard-plan.json
           shard="w4-${{ matrix.worker }}"
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 4 \
               && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
-            (cd lean && lake build --wfail --fail-fast $targets)
+            t0=$SECONDS
+            (cd lean && lake build --wfail --fail-fast $targets) 2>&1 | tee /tmp/w4-build.log
+            w4_wall=$((SECONDS - t0))
+            python3 tools/lean_ci_shards.py record-speed \
+              --plan /tmp/lean-shard-plan.json \
+              --shard "$shard" \
+              --wave 4 \
+              --log /tmp/w4-build.log \
+              --wall-s "$w4_wall"
             python3 tools/lean_ci_shards.py pack \
               --plan /tmp/lean-shard-plan.json \
               --shard "$shard" \
@@ -660,7 +684,7 @@ jobs:
           pattern: lean-out-w4-*
           path: /tmp/wave-4
 
-      - name: Wave 5 unpack, build & pack
+      - name: Wave 5 unpack, rebalance, build & pack
         id: w5
         if: steps.r0.outputs.is_silo != 'true' && steps.w4.outputs.has_next == 'true'
         env:
@@ -673,6 +697,12 @@ jobs:
             --dir /tmp/wave-4 \
             --build-dir lean/.lake/build \
             --skip-shard "w4-${{ matrix.worker }}"
+          python3 tools/lean_ci_shards.py rebalance \
+            --plan /tmp/lean-shard-plan.json \
+            --lean-dir lean \
+            --build-dir lean/.lake/build \
+            --after-wave 4 \
+            --out /tmp/lean-shard-plan.json
           shard="w5-${{ matrix.worker }}"
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 5 \
               && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
@@ -1142,7 +1172,7 @@ jobs:
           pattern: lean-out-w3-*
           path: /tmp/wave-3
 
-      - name: Unpack & lint wave 3
+      - name: Unpack & rebalance & lint wave 3
         id: m_w3
         if: env.COLD == 'true' && steps.m_w2.outputs.has_next == 'true'
         env:
@@ -1154,6 +1184,14 @@ jobs:
             --wave 3 \
             --dir /tmp/wave-3 \
             --build-dir lean/.lake/build
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 4; then
+            python3 tools/lean_ci_shards.py rebalance \
+              --plan /tmp/lean-shard-plan.json \
+              --lean-dir lean \
+              --build-dir lean/.lake/build \
+              --after-wave 3 \
+              --out /tmp/lean-shard-plan.json
+          fi
           python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 3 > /tmp/wave-3-lint.txt
           if [ -s /tmp/wave-3-lint.txt ]; then
             echo "Linting wave 3 ($(wc -l < /tmp/wave-3-lint.txt) modules)..."
@@ -1185,7 +1223,7 @@ jobs:
           pattern: lean-out-w4-*
           path: /tmp/wave-4
 
-      - name: Unpack & lint wave 4
+      - name: Unpack & rebalance & lint wave 4
         id: m_w4
         if: env.COLD == 'true' && steps.m_w3.outputs.has_next == 'true'
         env:
@@ -1197,6 +1235,14 @@ jobs:
             --wave 4 \
             --dir /tmp/wave-4 \
             --build-dir lean/.lake/build
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 5; then
+            python3 tools/lean_ci_shards.py rebalance \
+              --plan /tmp/lean-shard-plan.json \
+              --lean-dir lean \
+              --build-dir lean/.lake/build \
+              --after-wave 4 \
+              --out /tmp/lean-shard-plan.json
+          fi
           python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 4 > /tmp/wave-4-lint.txt
           if [ -s /tmp/wave-4-lint.txt ]; then
             echo "Linting wave 4 ($(wc -l < /tmp/wave-4-lint.txt) modules)..."
@@ -1424,9 +1470,10 @@ jobs:
         working-directory: lean
         run: lake build --wfail --fail-fast
 
-      # Run post-build checks across 2 balanced, non-thrashing buckets (~32-44s each):
-      # bucket A = catalogue (runs check_catalogue || study_inputs in parallel, ~32s)
-      # bucket B = awards + rank-export + merge-lint + compiled-claims (serial, ~42s)
+      # Run post-build checks across 3 balanced parallel buckets (~22-30s wall):
+      # bucket A = catalogue (~28s)
+      # bucket B = awards + rank-export fallback + compiled-claims fallback (~22s)
+      # bucket C = merge-lint (final wave + merge roots, ~12s on cold runs)
       - name: Check claims, awards, and rank data
         if: env.BUILD == 'true'
         run: |
@@ -1447,13 +1494,6 @@ jobs:
               echo "=== Running rank-export ==="
               (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
             fi
-            if [ "$COLD" = "true" ]; then
-              echo "=== Running merge lint (final wave + merge roots) ==="
-              python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge > /tmp/merge-lint.txt
-              if [ -s /tmp/merge-lint.txt ]; then
-                (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
-              fi
-            fi
             if [ ! -f /tmp/compiled-claims-done ]; then
               echo "=== Running compiled-claims ==="
               .venv/bin/pytest -n 1 tests/test_compiled_claims.py
@@ -1461,8 +1501,21 @@ jobs:
           ) > /tmp/check-worker-b.log 2>&1 &
           pid_b=$!
 
+          pid_c=""
+          if [ "$COLD" = "true" ]; then
+            (
+              set -euo pipefail
+              echo "=== Running merge lint (final wave + merge roots) ==="
+              python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge > /tmp/merge-lint.txt
+              if [ -s /tmp/merge-lint.txt ]; then
+                (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
+              fi
+            ) > /tmp/check-worker-c.log 2>&1 &
+            pid_c=$!
+          fi
+
           failed=0
-          for entry in "A:$pid_a:/tmp/check-worker-a.log" "B:$pid_b:/tmp/check-worker-b.log"; do
+          for entry in "A:$pid_a:/tmp/check-worker-a.log" "B:$pid_b:/tmp/check-worker-b.log" "C:$pid_c:/tmp/check-worker-c.log"; do
             label=${entry%%:*}
             rest=${entry#*:}
             pid=${rest%%:*}

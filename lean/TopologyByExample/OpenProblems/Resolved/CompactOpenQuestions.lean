@@ -237,7 +237,7 @@ theorem IsCantorSim.iff_of_iff {α₁ α₂ β : ℝ} (h₁ : IsCantorSim α₁ 
   have hI : t ∈ Icc (0 : ℝ) 1 := Ico_subset_Icc_self ht
   refine ⟨(h₁.2.2.2 t hI).trans (h₂.2.2.2 t hI).symm, ?_⟩
   rcases ht.1.eq_or_lt with h0 | h0
-  · subst h0; simp
+  · subst h0; simp only [mul_zero, zero_add]
   · exact (h₁.mem_endpoints_iff ⟨h0, ht.2⟩).trans (h₂.mem_endpoints_iff ⟨h0, ht.2⟩).symm
 
 /-- Two parameters over legs of the same kind. -/
@@ -619,12 +619,12 @@ def toFun (α β : ℝ) (p : Bool × KInner) : Bool × KInner :=
 def swap (p : Bool × KInner) : Bool × KInner := (!p.1, p.2)
 
 theorem toFun_true (z : KInner) : toFun α β (true, z) = (true, lam α β z) := by
-  simp [toFun]
+  simp only [toFun, ↓reduceIte]
 
 open scoped Classical in
 theorem toFun_false (z : KInner) : toFun α β (false, z) =
     if z ∈ vac α β then (true, z) else (false, rho α β z) := by
-  simp [toFun]
+  simp only [toFun, Bool.false_eq_true, ↓reduceIte]
 
 open scoped Classical in
 theorem toFun_swap_toFun_swap (H : Hotel α β) (p : Bool × KInner) :
@@ -635,7 +635,7 @@ theorem toFun_swap_toFun_swap (H : Hotel α β) (p : Bool × KInner) :
     simp only [swap, Bool.not_true, toFun_false]
     by_cases hw : w ∈ vac α β
     · rw [ite_eq_left hw]
-      simp [toFun_false, hw]
+      simp only [Bool.not_true, toFun_false, hw, ↓reduceIte]
     · rw [ite_eq_right hw]
       simp only [Bool.not_false, toFun_true]
       by_cases hi : w ∈ inner α β
@@ -675,7 +675,7 @@ def homeo (H : Hotel α β) : Bool × KInner ≃ₜ Bool × KInner where
   left_inv p := by
     have h := H.toFun_swap_toFun_swap (swap p)
     simp only [Function.comp_apply]
-    have hs : ∀ q, swap (swap q) = q := fun q ↦ by simp [swap]
+    have hs : ∀ q, swap (swap q) = q := fun q ↦ by simp only [swap, Bool.not_not, Prod.mk.eta]
     rw [hs] at h
     rw [h, hs]
   right_inv p := H.toFun_swap_toFun_swap p
@@ -714,13 +714,13 @@ omit [TopologicalSpace D] in
 theorem ext_emb (hab : a ≠ b) (p : Bool × KInner) : ext Θ a b (emb a b p) = emb a b (Θ p) := by
   obtain ⟨c, w⟩ := p
   cases c with
-  | true => simp [emb, ext]
-  | false => simp [emb, ext, hab.symm]
+  | true => simp only [ext, emb, cond_eq_ite, ↓reduceIte]
+  | false => simp only [ext, emb, cond_eq_ite, Bool.false_eq_true, ↓reduceIte, hab.symm]
 
 omit [TopologicalSpace D] in
 theorem ext_petal_of_ne {d : D} (ha : d ≠ a) (hb : d ≠ b) (z : KInner) :
     ext Θ a b (petal d z) = petal d z := by
-  simp [ext, ha, hb]
+  simp only [ext, ha, ↓reduceIte, hb]
 
 omit [TopologicalSpace D] in
 theorem ext_petal_eq (hab : a ≠ b) (d : D) (z : KInner) :
@@ -765,8 +765,8 @@ theorem continuous_ext (hab : a ≠ b) (hΘ : Continuous Θ)
   have hnear : ∀ d z, dist z.val kBase < ε → ext Θ a b (petal d z) = petal d z := by
     intro d z hz
     rcases ext_petal_eq (Θ := Θ) hab d z with ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨-, -, h⟩
-    · rw [h, hfix _ hz]; simp [emb]
-    · rw [h, hfix _ hz]; simp [emb]
+    · rw [h, hfix _ hz]; simp only [emb, cond_eq_ite, ↓reduceIte]
+    · rw [h, hfix _ hz]; simp only [emb, cond_eq_ite, Bool.false_eq_true, ↓reduceIte]
     · exact h
   refine continuous_def.2 fun U hU ↦ ⟨fun hap ↦ ?_, fun d hd ↦ ?_, fun d ↦ ?_⟩
   · obtain ⟨r, hr, hU1⟩ := hU.1 hap
@@ -1410,7 +1410,7 @@ theorem nhds_isCountablyGenerated {x : RadialInterval} (hx : x ≠ o) :
     rw [mul_div_cancel_right₀ _ hp, Complex.ofReal_re]
   have hi : IsEmbedding (lineMap p) :=
     IsEmbedding.of_comp (continuous_lineMap hp) hg (hgl ▸ IsEmbedding.id)
-  have hx1 : lineMap p 1 = x := by simp [lineMap, p]
+  have hx1 : lineMap p 1 = x := by simp only [lineMap, Complex.ofReal_one, one_mul, toRI_toC, p]
   have hn : range (lineMap p) ∈ 𝓝 x := mem_of_superset
     ((isOpen_image_lineMap hp isOpen_Ioi (lt_irrefl 0)).mem_nhds ⟨1, zero_lt_one, hx1⟩)
     (image_subset_range _ _)
@@ -1470,7 +1470,8 @@ theorem continuous_radial (G : ℂ → ℝ) :
         field_simp
       rw [this]
       ring
-    · simp
+    · simp only [Complex.ofReal_zero, zero_mul, abs_zero, div_zero, mul_zero, max_self, neg_zero,
+        add_zero]
     · have ht' : (t : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
       rw [abs_of_pos ht, max_eq_left ht.le, max_eq_right (by linarith)]
       have : (t : ℂ) * u / ((t * ‖u‖ : ℝ) : ℂ) = u / ‖u‖ := by
@@ -1517,7 +1518,7 @@ theorem exists_cover {K : Set RadialInterval} (hK : IsCompact K) :
   by_cases h0 : toC z = 0
   · refine mem_iUnion₂.mpr ⟨M, Finset.mem_insert_self _ _, mem_seg.mpr ⟨0, ?_, ?_⟩⟩
     · exact ⟨le_rfl, zero_le_one⟩
-    · simp [h0]
+    · simp only [Complex.ofReal_zero, zero_mul, h0]
   have hn : (‖toC z‖ : ℂ) ≠ 0 := by simpa using h0
   refine mem_iUnion₂.mpr ⟨M * (toC z / ‖toC z‖), Finset.mem_insert_of_mem
     (Finset.mem_image.mpr ⟨_, hD.mem_toFinset.mpr ⟨z, hz, h0, rfl⟩, rfl⟩),
@@ -1589,7 +1590,7 @@ theorem exists_subset_image {K : Set RadialInterval} (hK : IsCompact K)
       rintro rfl
       have : h₀ (toRI (2 * p)) = h₀ (toRI p) := by
         rw [← toRI_toC (h₀ (toRI p)), ← hce]
-        simp
+        simp only [Complex.ofReal_one, one_mul, toRI_toC]
       have := toRI.injective (h₀.injective this)
       exact hF0 p hp (by linear_combination this)
     have hc1' : c < 1 := lt_of_le_of_ne hc.2 hc1
@@ -2373,7 +2374,7 @@ theorem toPlane_slant {y : ℝ} (hy : 0 ≤ y) : (slant y).toPlane = (10 * y, y)
   toPlane_ofPlane hy
 
 theorem slant_zero : slant 0 = axisPt 0 := by
-  simp [slant, axisPt]
+  simp only [slant, mul_zero, axisPt]
 
 theorem slant_mem_disc {y r : ℝ} (hy : 0 < y) (hyr : 101 * y < 2 * r) :
     slant y ∈ disc 0 r := by
@@ -2684,8 +2685,8 @@ theorem fst_mem_Ioc {p : TopologistsSineCurve} (h : 0 < p.val.1) : p.val.1 ∈ I
 theorem val_eq_pt {p : TopologistsSineCurve} (h : 0 < p.val.1) : p.val = pt p.val.1⁻¹ := by
   have := (of_mem_graph (mem_graph_of_pos p.property h)).2
   ext
-  · simp [pt]
-  · simp [pt, this]
+  · simp only [pt, inv_inv]
+  · simp only [this, pt, inv_inv]
 
 theorem one_le_inv {p : TopologistsSineCurve} (h : 0 < p.val.1) : 1 ≤ p.val.1⁻¹ :=
   one_le_inv₀ h |>.2 (fst_mem_Ioc h).2
@@ -2697,11 +2698,11 @@ noncomputable def liftFun (hf : FixedOff φ A B) (hA : 1 ≤ A) (p : Topologists
 
 theorem val_liftFun_of_pos (hf : FixedOff φ A B) (hA : 1 ≤ A) {p : TopologistsSineCurve}
     (h : 0 < p.val.1) : (liftFun hf hA p).val = pt (φ p.val.1⁻¹) := by
-  simp [liftFun, h]
+  simp only [liftFun, h, ↓reduceDIte]
 
 theorem liftFun_of_not_pos (hf : FixedOff φ A B) (hA : 1 ≤ A) {p : TopologistsSineCurve}
     (h : ¬ 0 < p.val.1) : liftFun hf hA p = p := by
-  simp [liftFun, h]
+  simp only [liftFun, h, ↓reduceDIte]
 
 theorem liftFun_of_lt (hf : FixedOff φ A B) (hA : 1 ≤ A) (hB : 0 < B)
     {p : TopologistsSineCurve} (hp : p.val.1 < B⁻¹) : liftFun hf hA p = p := by
@@ -2749,7 +2750,7 @@ theorem liftFun_symm_liftFun (hf : FixedOff φ A B) (hA : 1 ≤ A) (p : Topologi
       exact inv_pos.2 (by linarith)
     refine Subtype.ext ?_
     rw [val_liftFun_of_pos hf.symm hA h2, hv, val_eq_pt h]
-    simp [pt]
+    simp only [pt, inv_inv, Homeomorph.symm_apply_apply]
   · rw [liftFun_of_not_pos hf hA h, liftFun_of_not_pos hf.symm hA h]
 
 /-- The homeomorphism of the sine curve induced by a homeomorphism of the parameter line fixing
@@ -2972,7 +2973,7 @@ theorem op6010 : ¬ CompactOpenQuestions.CompactOpenGroupTopologistsSineCurve :=
     have hgfz : (g (f (zero n))).val = pt (T + π / 2) := by
       change (liftFun hGfix hA2 (f (zero n))).val = _
       rw [val_liftFun_of_pos hGfix hA2 hfpos, hfz]
-      have : (pt (T + 19 / 20 * κ)).1⁻¹ = T + 19 / 20 * κ := by simp [pt]
+      have : (pt (T + 19 / 20 * κ)).1⁻¹ = T + 19 / 20 * κ := by simp only [pt, inv_inv]
       rw [this]
       congr 1
       rw [Homeomorph.symm_apply_eq, push_center]
@@ -3249,12 +3250,12 @@ def toFun (α β : ℝ) (p : Bool × Z) : Bool × Z :=
   if p.1 then (true, lam α β p.2) else if p.2 ∈ vac α β then (true, p.2) else (false, rho α β p.2)
 
 theorem toFun_true (z : Z) : toFun α β (true, z) = (true, lam α β z) := by
-  simp [toFun]
+  simp only [toFun, ↓reduceIte]
 
 open scoped Classical in
 theorem toFun_false (z : Z) : toFun α β (false, z) =
     if z ∈ vac α β then (true, z) else (false, rho α β z) := by
-  simp [toFun]
+  simp only [toFun, Bool.false_eq_true, ↓reduceIte]
 
 open scoped Classical in
 theorem toFun_swap_toFun_swap (H : Cyl α β) (p : Bool × Z) :
@@ -3265,7 +3266,7 @@ theorem toFun_swap_toFun_swap (H : Cyl α β) (p : Bool × Z) :
     simp only [swap, Bool.not_true, toFun_false]
     by_cases hw : w ∈ vac α β
     · rw [ite_eq_left hw]
-      simp [toFun_false, hw]
+      simp only [Bool.not_true, toFun_false, hw, ↓reduceIte]
     · rw [ite_eq_right hw]
       simp only [Bool.not_false, toFun_true]
       by_cases hi : w ∈ inner α β
@@ -3300,7 +3301,7 @@ def homeo (H : Cyl α β) : Bool × Z ≃ₜ Bool × Z where
   left_inv p := by
     have h := H.toFun_swap_toFun_swap (swap p)
     simp only [Function.comp_apply]
-    have hs : ∀ q, swap (swap q) = q := fun q ↦ by simp [swap]
+    have hs : ∀ q, swap (swap q) = q := fun q ↦ by simp only [swap, Bool.not_not, Prod.mk.eta]
     rw [hs] at h
     rw [h, hs]
   right_inv p := H.toFun_swap_toFun_swap p
@@ -3506,7 +3507,7 @@ theorem lift_symm_lift (s : PortHomeo) (v : BiconnectedBridgeTree B) :
   | child w x ih =>
     by_cases h : w = root
     · subst h
-      simp [lift, PortHomeo.ord_symm_ord]
+      simp only [lift, ↓reduceIte, PortHomeo.ord_symm_ord]
     · have h' : ¬ lift s.symm w = root := fun h' ↦ h ((lift_eq_root_iff _ _).1 h')
       simp only [lift, h, h', ite_false, ih]
 
@@ -3572,14 +3573,14 @@ omit [TopologicalSpace B] in
 theorem inSub_copy_root {V : Set Space} (hV : PortFree V) (x : Space) :
     InSub V (copy (root : BiconnectedBridgeTree B) x) ↔ x ∈ V := by
   rw [inSub_copy hV]
-  simp [InSub]
+  simp only [mem_range, not_exists, InSub, and_false, true_and, false_or]
 
 theorem isOpen_inSub {V : Set Space} (hV : IsOpen V) (hPF : PortFree V) :
     IsOpen {v : BiconnectedBridgeTree B | InSub V v} := by
   classical
   refine isOpen_iff.2 ⟨?_, fun w ↦ ?_⟩
   · have : base ⁻¹' {v : BiconnectedBridgeTree B | InSub V v} = ∅ := by
-      ext; simp [InSub]
+      ext; simp only [preimage_ofPred_eq, InSub, ofPred_false, mem_empty_iff_false]
     rw [this]; exact isOpen_empty
   · have hT : IsOpen (range topPt)ᶜ := by
       rw [← image_univ]; exact (BiconnectedBridge.isClosed_topPts univ).isOpen_compl
@@ -3650,7 +3651,7 @@ omit [TopologicalSpace B] in
 theorem copy_mem_level {S : Set Space} (hS : PortFree S) (w : BiconnectedBridgeTree B)
     (x : Space) : copy w x ∈ level S ↔ (x = neg ∧ w ∈ level S) ∨ (w = root ∧ x ∈ S) := by
   rcases bridge_cases x with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-  · simp [hS.1]
+  · simp only [copy_neg, true_and, hS.1, and_false, or_false]
   · simp only [copy_topPt, hS.2 n, and_false, or_false]
     constructor
     · rintro ⟨y, hy, -⟩; cases hy
@@ -3732,7 +3733,7 @@ theorem finite_bodies {K : Set (BiconnectedBridgeTree B)} (hK : IsCompact K) :
       rcases bridge_cases x with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
       · exact Or.inr rfl
       · obtain ⟨w', -, hw'⟩ := hT hx
-        simp at hw'
+        simp only [copy_topPt, reduceCtorEq] at hw'
       · obtain ⟨w', -, hw'⟩ := hT hx
         rw [copy_ord] at hw'
         simp only [BiconnectedBridgeTree.child.injEq] at hw'
