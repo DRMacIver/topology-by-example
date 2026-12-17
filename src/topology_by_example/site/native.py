@@ -93,10 +93,12 @@ def lean_data(site: Site, proofs: list[list[str | None]]) -> str:
         index = {id(d): k for k, d in enumerate(m.decls)}
         out_decls = []
         for d, proof in zip(m.decls, mproofs, strict=True):
+            # a certificate's page lists the declarations it does not show by name, kind and line
+            shown = not m.certificate_mode or m.is_endpoint(d)
             out_decls.append({
                 "kind": d.kind, "name": d.name, "anchor": d.anchor, "line": d.line,
-                "namespace": d.namespace, "opens": list(d.opens), "doc": d.doc,
-                "statement": d.statement, "proof": proof, "label": d.label,
+                "namespace": d.namespace, "opens": list(d.opens), "doc": d.doc if shown else None,
+                "statement": d.statement if shown else "", "proof": proof if shown else None, "label": d.label,
                 "heading": None if d.subject is None else str(site.decl_heading(m, d, ROOT_SENTINEL)),
             })
         modules.append({

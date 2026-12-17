@@ -297,72 +297,72 @@ def check_output(out: Path, scans: dict[str, PageScan], resources: bool = False)
 
 def _check_site(out: Path, pages: dict[Path, PageScan]) -> list[str]:
     problems: list[str] = []
-    # Each link target is normalised lexically (the output has no symbolic links of its own) and
-    # looked up on disk once: a 230-space site has some 100,000 links to a few thousand files.
-    kinds: dict[Path, str | None] = {}
+    # Paths are handled as strings (normalised lexically: the output has no symbolic links of its
+    # own) and each link target is looked up on disk once: a 230-space site has some 700,000
+    # links to a few thousand files.
+    by_str = {str(p): page for p, page in pages.items()}
+    kinds: dict[str, str | None] = {}
 
-    def kind(target: Path) -> str | None:
-        if target not in kinds:
-            kinds[target] = "dir" if target.is_dir() else ("file" if target.exists() else None)
-        return kinds[target]
+    def kind(target: str) -> str | None:
+        k = kinds.get(target, "")
+        if k == "":
+            k = kinds[target] = "dir" if os.path.isdir(target) else ("file" if os.path.exists(target) else None)
+        return k
 
-    other_ids: dict[Path, set[str]] = {}  # the ids of linked HTML files that are not among the pages
+    other_ids: dict[str, set[str]] = {}  # the ids of linked HTML files that are not among the pages
 
-    def ids_of(target: Path) -> set[str]:
-        tpage = pages.get(target)
+    def ids_of(target: str) -> set[str]:
+        tpage = by_str.get(target)
         if tpage is not None:
             return tpage.ids
         if target not in other_ids:
-            other_ids[target] = parse_page(target).ids
+            other_ids[target] = parse_page(Path(target)).ids
         return other_ids[target]
 
-    # How a link resolves depends only on the directory of the page and the link: None (not
-    # followed), or (target (None: the page itself), fragment, its kind on disk, the ids to find
-    # the fragment among, if it is checked).
-    resolved: dict[tuple[str, str], tuple[Path | None, str, str | None, set[str] | None] | None] = {}
-    targets: dict[tuple[str, str], tuple[Path, str | None]] = {}  # by directory and URL path
+    def html(target: str) -> bool:  # Path(target).suffix == ".html"
+        name = os.path.basename(target)
+        return name.endswith(".html") and name != ".html"
+
+    # How a link's path resolves depends only on the directory of the page and the path: (target,
+    # its kind on disk, whether a fragment is checked among its ids: an HTML file).
+    targets: dict[tuple[str, str], tuple[str, str | None, bool]] = {}
     for path, page in pages.items():
         rel = path.relative_to(out)
         problems += [f"{rel}: {x}" for x in page.problems]
-        parent = path.parent
-        here = str(parent)
+        spath = str(path)
+        here = os.path.dirname(spath)
+        own: tuple[str, str | None, bool] | None = None
         for href, line in page.links:
-            key = (here, href)
-            if key in resolved:
-                r = resolved[key]
-            else:
+            if ":" in href or "?" in href or href.startswith("//"):
                 parts = urlsplit(href)
                 if parts.scheme or href.startswith("//"):
-                    r = None
-                elif not parts.path:
-                    r = (None, parts.fragment, None, None)
-                else:
-                    tkey = (here, parts.path)
-                    if tkey in targets:
-                        target, k = targets[tkey]
-                    else:
-                        target = Path(os.path.normpath(parent / unquote(parts.path)))
-                        if target not in pages and kind(target) == "file":
-                            target = target.resolve()
-                        k = kind(target)
-                        targets[tkey] = target, k
-                    ids = ids_of(target) if k == "file" and parts.fragment and target.suffix == ".html" else None
-                    r = (target, parts.fragment, k, ids)
-                resolved[key] = r
-            if r is None:
-                continue
-            target, fragment, k, ids = r
-            if target is None:  # a link within the page
-                target, k = path, kind(path)
-                ids = ids_of(path) if k == "file" and fragment and path.suffix == ".html" else None
+                    continue
+                upath, fragment = parts.path, parts.fragment
+            else:
+                upath, _, fragment = href.partition("#")
+            if not upath:  # a link within the page
+                if own is None:
+                    k = kind(spath)
+                    own = (spath, k, k == "file" and html(spath))
+                target, k, checked = own
+            else:
+                tkey = (here, upath)
+                r = targets.get(tkey)
+                if r is None:
+                    target = os.path.normpath(os.path.join(here, unquote(upath)))
+                    if target not in by_str and kind(target) == "file":
+                        target = str(Path(target).resolve())
+                    k = kind(target)
+                    r = targets[tkey] = (target, k, k == "file" and html(target))
+                target, k, checked = r
             if k is None:
                 problems.append(f"{rel}:{line}: broken link {href!r}")
                 continue
             if k == "dir":
                 problems.append(f"{rel}:{line}: link {href!r} names a directory (use index.html)")
                 continue
-            if ids is not None and unquote(fragment) not in ids:
-                problems.append(f"{rel}:{line}: link {href!r}: no id {fragment!r} in {target.name}")
+            if fragment and checked and unquote(fragment) not in ids_of(target):
+                problems.append(f"{rel}:{line}: link {href!r}: no id {fragment!r} in {os.path.basename(target)}")
     return problems
 
 

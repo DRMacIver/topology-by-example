@@ -3807,6 +3807,7 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                                         f"theorems: {msg}")
 
     # slices
+    sparse_digest = None  # input_digest(c), for every sparse study
     for slid, s in c.slices.items():
         where = rel(s.path)
         for pid in s.ambient:
@@ -3825,8 +3826,10 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         if len(set(s.properties)) != len(s.properties):
             problems.append(f"{where}: repeated property")
         if s.sparse is not None:
-            from .sparse_studies import proof_problems
-            problems += [f"{where}: {p}" for p in proof_problems(c, s)]
+            from .sparse_studies import input_digest, proof_problems
+            if sparse_digest is None:
+                sparse_digest = input_digest(c)
+            problems += [f"{where}: {p}" for p in proof_problems(c, s, digest=sparse_digest)]
             for entry in s.sparse.conditional_recipes:
                 _axiom_refs(c, entry.axioms, where, problems)
                 if not consistency_covered(c, entry.axioms):

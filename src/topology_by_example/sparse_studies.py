@@ -361,11 +361,12 @@ def projection_laws(c):
                 yield cond.id, ([literal(p, sign)], v)
 
 
-def proof_problems(c, s, lean_dir: Path | None = None) -> list[str]:
-    """Check freshness and the proof interface, never trusting a manifest status string."""
+def proof_problems(c, s, lean_dir: Path | None = None, digest: str | None = None) -> list[str]:
+    """Check freshness and the proof interface, never trusting a manifest status string.
+    ``digest``: :func:`input_digest` of ``c``, when the caller has it (checking several studies)."""
     data = s.sparse.manifest
     problems = []
-    if input_digest(c) != data["input_sha256"]:
+    if (digest if digest is not None else input_digest(c)) != data["input_sha256"]:
         problems.append("sparse certificate has stale canonical mathematical inputs")
     try:
         validate_manifest(data, s.properties, s.ambient)

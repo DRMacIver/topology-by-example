@@ -18,6 +18,7 @@ import math
 import os
 import re
 import shutil
+import threading
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -743,7 +744,7 @@ class Site:
         state = dict(self.__dict__)
         for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
-                  "_native_lean_proofs", "_native_highlighter"):
+                  "_native_lean_proofs", "_native_highlighter", "_cleanup"):
             state.pop(k, None)
         return state
 
@@ -823,11 +824,15 @@ class Site:
         self._theorem_sets: dict[tuple[str, ...], tuple[str, ...]] = {}
         self._results: dict[str, dict[int, Any]] = {}
         self._sparse_status: dict[str, dict] = {}
+        all_digest = None  # input_digest(self.all), for every sparse study
         for sid, s in sorted(full.slices.items()):
             sparse_refutations = None
             if s.sparse is not None:
-                from ..sparse_studies import check_sparse, conditional_refutations, proof_problems, sparse_status
-                bad = proof_problems(self.all, s, self.lean_dir)
+                from ..sparse_studies import (check_sparse, conditional_refutations, input_digest, proof_problems,
+                                              sparse_status)
+                if all_digest is None:
+                    all_digest = input_digest(self.all)
+                bad = proof_problems(self.all, s, self.lean_dir, all_digest)
                 if bad:
                     raise SiteError(f"sparse study {sid}: " + "; ".join(bad))
                 report = check_sparse(full, s, lean_dir=self.lean_dir, prechecked_problems=bad)
@@ -5303,10 +5308,25 @@ class Site:
                     if m.id == "04-cardinal-functions":
                         shutil.copy2(m.pdf_src, mono_out / "cardinal-invariants.pdf")
         if final.exists():
-            shutil.rmtree(final)
-        out.rename(final)
+            # the previous output is moved aside and deleted while the build goes on (its check):
+            # :meth:`finish_cleanup` waits for that
+            previous = final.with_name(f".{final.name}.previous")
+            if previous.exists():
+                shutil.rmtree(previous)
+            final.rename(previous)
+            out.rename(final)
+            self._cleanup = threading.Thread(target=shutil.rmtree, args=(previous,), kwargs={"ignore_errors": True})
+            self._cleanup.start()
+        else:
+            out.rename(final)
         self._staging = None
         return written
+
+    def finish_cleanup(self) -> None:
+        """Wait for the previous output, which :meth:`write` replaced, to be deleted."""
+        t = self.__dict__.pop("_cleanup", None)
+        if t is not None:
+            t.join()
 
 
 SEARCH_INDEX = "static/search-index.js"
@@ -5479,7 +5499,10 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         site.discard_output()
         raise
     # every page was scanned as it was rendered: the check only resolves the links
-    check = check_output(site.out, site.scans, scan_resources)
+    try:
+        check = check_output(site.out, site.scans, scan_resources)
+    finally:
+        site.finish_cleanup()
     if check.problems:
         raise SiteError(f"{len(check.problems)} problem(s) in the built site:\n  " + "\n  ".join(check.problems[:50]))
     return BuildResult(site.out, pages, site, check.pages,
