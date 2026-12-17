@@ -711,8 +711,8 @@ row,witness,exclusion
 709,"wedge(wedge(circle, double-power-set-erdos-star), bridge-tree-plank)",
 710,"wedge(erdos-fan(product(rationals, discrete-supercontinuum)), bridge-tree-plank)",
 711,"wedge(double-power-set-erdos-star, bridge-tree-plank)",
-712,,
-713,,
+712,"wedge(discrete-large-erdos-split-dispersion-meagre, double-erdos-split-dispersion-meagre)",
+713,"wedge(discrete-large-erdos-split-dispersion-meagre, double-erdos-split-dispersion-baire)",
 714,"wedge(rational-grid, knaster-quotient(product(stone-cech-uncountable, rationals)))",
 715,"wedge(circle, knaster-quotient(stone-cech-uncountable))",
 716,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -721,8 +721,8 @@ row,witness,exclusion
 719,"wedge(arcless-dense-comb, knaster-quotient(stone-cech-uncountable))",
 720,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 721,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-722,,
-723,,
+722,"wedge(fortissimo-large-erdos-split-dispersion-meagre, double-erdos-split-dispersion-meagre)",
+723,"wedge(fortissimo-large-erdos-split-dispersion-meagre, double-erdos-split-dispersion-baire)",
 724,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 725,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 726,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -898,8 +898,8 @@ row,witness,exclusion
 896,"wedge(arcless-dense-comb, knaster-quotient(cantor-cube-two-to-c))",
 897,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 898,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-899,,
-900,,
+899,"wedge(measure-large-erdos-split-dispersion-meagre, double-erdos-split-dispersion-meagre)",
+900,"wedge(measure-large-erdos-split-dispersion-meagre, double-erdos-split-dispersion-baire)",
 901,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 902,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 903,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -2960,8 +2960,8 @@ row,witness,exclusion
 2958,"wedge(wedge(circle, power-set-erdos-star), bridge-tree-plank)",
 2959,"wedge(erdos-fan(product(rationals, discrete-power-set-reals)), bridge-tree-plank)",
 2960,"wedge(power-set-erdos-star, bridge-tree-plank)",
-2961,,
-2962,,
+2961,"wedge(discrete-omega-one-erdos-split-dispersion-meagre, double-erdos-split-dispersion-meagre)",
+2962,"wedge(discrete-omega-one-erdos-split-dispersion-meagre, double-erdos-split-dispersion-baire)",
 2963,"wedge(rational-grid, knaster-quotient(product(stone-cech-remainder, rationals)))",
 2964,"wedge(circle, knaster-quotient(stone-cech-remainder))",
 2965,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -2970,8 +2970,8 @@ row,witness,exclusion
 2968,"wedge(arcless-dense-comb, knaster-quotient(stone-cech-remainder))",
 2969,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 2970,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-2971,,
-2972,,
+2971,"wedge(fortissimo-omega-one-erdos-split-dispersion-meagre, double-erdos-split-dispersion-meagre)",
+2972,"wedge(fortissimo-omega-one-erdos-split-dispersion-meagre, double-erdos-split-dispersion-baire)",
 2973,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 2974,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 2975,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -3181,10 +3181,10 @@ row,witness,exclusion
 3179,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3180,"wedge(arcless-dense-comb, pathless-graph(stone-cech-naturals))",
 3181,"wedge(deleted-arcless-comb, pathless-graph(stone-cech-naturals))",
-3182,,
-3183,,
-3184,,
-3185,,
+3182,"wedge(measure-erdos-split-dispersion-meagre, double-erdos-split-dispersion-meagre)",
+3183,"wedge(measure-erdos-split-dispersion-meagre, double-erdos-split-dispersion-baire)",
+3184,double-erdos-split-dispersion-meagre,
+3185,double-erdos-split-dispersion-baire,
 3186,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3187,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 3188,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
@@ -7757,13 +7757,13 @@ row,witness,exclusion
 7755,"thin-rim-product(sum(cantor-cube-two-to-c, alexandroff-duplicate-cantor))",
 7756,knaster-quotient(stone-cech-uncountable),
 7757,,
-7758,,
+7758,discrete-large-erdos-split-dispersion-meagre,
 7759,,
-7760,,
+7760,fortissimo-large-erdos-split-dispersion-meagre,
 7761,,
-7762,,
+7762,discrete-large-erdos-split-dispersion-baire,
 7763,,
-7764,,
+7764,fortissimo-large-erdos-split-dispersion-baire,
 7765,"fan-test-bouquet(sum(single-ultrafilter, double-arrow-square))",
 7766,,
 7767,"decorated-fan-test-bouquet(sum(single-ultrafilter, double-arrow-square))",
@@ -7815,9 +7815,9 @@ row,witness,exclusion
 7813,"thin-rim-product(sum(cantor-cube-two-to-c, one-point-space))",
 7814,knaster-quotient(cantor-cube-two-to-c),
 7815,,
-7816,,
+7816,measure-large-erdos-split-dispersion-meagre,
 7817,,
-7818,,
+7818,measure-large-erdos-split-dispersion-baire,
 7819,,
 7820,,
 7821,,
@@ -7961,13 +7961,13 @@ row,witness,exclusion
 7959,"thin-rim-product(sum(alexandroff-duplicate-cantor, stone-cech-naturals))",
 7960,knaster-quotient(stone-cech-remainder),
 7961,,
-7962,,
+7962,discrete-omega-one-erdos-split-dispersion-meagre,
 7963,,
-7964,,
+7964,fortissimo-omega-one-erdos-split-dispersion-meagre,
 7965,,
-7966,,
+7966,discrete-omega-one-erdos-split-dispersion-baire,
 7967,,
-7968,,
+7968,fortissimo-omega-one-erdos-split-dispersion-baire,
 7969,"small-fan-test-bouquet(sum(single-ultrafilter, double-arrow-square))",
 7970,,
 7971,"decorated-small-fan-test-bouquet(sum(single-ultrafilter, double-arrow-square))",
@@ -8027,9 +8027,9 @@ row,witness,exclusion
 8025,thin-rim-product(stone-cech-naturals),
 8026,knaster-quotient(stone-cech-naturals),
 8027,,
-8028,,
+8028,measure-erdos-split-dispersion-meagre,
 8029,,
-8030,,
+8030,measure-erdos-split-dispersion-baire,
 8031,,
 8032,erdos-split-dispersion-meagre,
 8033,,

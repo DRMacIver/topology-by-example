@@ -404,6 +404,7 @@ public import TopologyByExample.Spaces.SeparableLevelsMatrix
 public import TopologyByExample.Spaces.SeparableLevelsRows
 public import TopologyByExample.Spaces.SeparableLevelsSpace
 public import TopologyByExample.Spaces.SeparableLevelsTails
+public import TopologyByExample.Spaces.SeqDispersionFamily
 public import TopologyByExample.Spaces.SequentialBernstein
 public import TopologyByExample.Spaces.SequentialBridgeTree
 public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
@@ -814,6 +815,7 @@ public import TopologyByExample.Theorems.Separation.Bundle04
 public import TopologyByExample.Theorems.Separation.Bundle05
 public import TopologyByExample.Theorems.Separation.Bundle06
 public import TopologyByExample.Theorems.SeparationVariants
+public import TopologyByExample.Theorems.SeqDiscreteTransfers
 public import TopologyByExample.Theorems.SequentialBridgeCylinder
 public import TopologyByExample.Theorems.SequentialCube
 public import TopologyByExample.Theorems.SequentialProduct

@@ -331,6 +331,31 @@ the PFA cases retain the stronger consistency assumption described in the README
       ~ct` family. Full ledger replay passes:
       `6943 witnessed, 1533 excluded, 1112 open, 355 remaining`
       (`245 direct, 110 conditional, 0 cyclic`).
+19. **Sequentially discrete product-dispersion family and double dispersion wedges (`SeqDiscreteTransfers`, `SeqDispersionFamily`).**
+    - Formalised [SeqDiscreteTransfers](../../../../lean/TopologyByExample/Theorems/SeqDiscreteTransfers.lean),
+      proving sequential-discreteness transfer iff theorems for products and closed-point wedges
+      (`prod_sequentiallyDiscreteSpace_iff`, `WedgeAt.sequentiallyDiscreteSpace_iff`,
+      `ClosedPointWedge.sequentiallyDiscreteSpace_iff`) and `baireSpace_prod_of_compactSpace_left`,
+      registered as [wedge-sequentially-discrete](../../../../content/theorems/wedge-sequentially-discrete.md)
+      and [product-sequentially-discrete](../../../../content/theorems/product-sequentially-discrete.md).
+    - Formalised [SeqDispersionFamily](../../../../lean/TopologyByExample/Spaces/SeqDispersionFamily.lean):
+      applied `NormDispersion.Space (X × B) (ν ∘ Prod.snd)` with `B ∈ {Erdos, CompleteErdos}` to
+      `MeasureAlgebraStoneSpace.Space`, `MeasureAlgebraTwoToC.Space`, `OnePointLindelof OmegaOne`,
+      `OnePointLindelof (Set (Set ℝ))`, `DiscreteSpace OmegaOne`, and `DiscreteSpace (Set (Set ℝ))`
+      (proving paracompactness on discrete bases via slicewise refinements off a closed neighbourhood
+      of $\infty$), and glued two copies of `DispersionMeagre` / `DispersionBaire` at a non-dispersion
+      point (`DoubleMeagre`, `DoubleBaire`), proving punctured connectedness for every totally
+      separated norm-dispersion space.
+    - Registered all 14 new spaces under `content/spaces/` (202 Lean claims verified via
+      `topology_by_example.catalogue`), passing `lake build --wfail TopologyByExample`, `runLinter`
+      on `SeqDiscreteTransfers`, `NormDispersion`, and `SeqDispersionFamily`, `content check`, and
+      `tools/check_no_wip_imports.py`.
+    - Harvesting witnessed **26** rows (`355 → 329`), clearing all 12 `C1_disp1_sd` rows
+      (`7758, 7760, 7762, 7764, 7816, 7818, 7962, 7964, 7966, 7968, 8028, 8030`) and all 14
+      sequentially discrete `F_conn_nonbiconn_nonsig` rows (`712, 713, 722, 723, 899, 900, 2961,
+      2962, 2971, 2972, 3182, 3183, 3184, 3185`). Full ledger replay passes:
+      `6969 witnessed, 1533 excluded, 1112 open, 329 remaining`
+      (`241 direct, 88 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 

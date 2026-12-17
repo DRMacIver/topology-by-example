@@ -600,7 +600,7 @@ theorem not_locallyConnectedSpace [TotallyDisconnectedSpace X]
   rw [connectedComponent_eq_singleton x] at hopen
   exact hnoiso x hopen
 
-theorem connectedSpace [Nonempty X]
+theorem connectedSpace
     (hno_small_clopen : ∀ C : Set X, IsClopen C → C.Nonempty →
       ∀ F : Set ℝ, IsSmallClosed F → ¬ (∀ x ∈ C, ν x ∈ F)) :
     ConnectedSpace (Space X ν) := by
@@ -628,7 +628,7 @@ theorem connectedSpace [Nonempty X]
       obtain ⟨F, hF, hsub⟩ := hU.compl.isOpen.2 hnone
       exact hno_small_clopen C hC_clopen ⟨x, hz⟩ F hF (fun y hy ↦ hsub y (not_not.mpr hy))
 
-theorem hasDispersionPoint [Nonempty X] [TotallyDisconnectedSpace X]
+theorem hasDispersionPoint [TotallyDisconnectedSpace X]
     (hno_small_clopen : ∀ C : Set X, IsClopen C → C.Nonempty →
       ∀ F : Set ℝ, IsSmallClosed F → ¬ (∀ x ∈ C, ν x ∈ F)) :
     HasDispersionPoint (Space X ν) := by
