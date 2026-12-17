@@ -1,0 +1,241 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\dimzero}{\dim_0}
+
+\title[No Universal $n$-Dimensional Topological Groups]{Non-Existence of Universal $n$-Dimensional Topological Groups}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize directed by David R. MacIver}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that there is no universal $1$-dimensional separable metrizable Hausdorff topological group, and more generally that for every infinite cardinal $\tau$ there is no universal Hausdorff topological group of weight at most $\tau$ and Kat\v{e}tov--Smirnov (cozero) covering dimension at most $1$. If a (not necessarily abelian) Hausdorff topological group $H$ contains both the additive real line $\R$ and the circle group $\T$ as topological subgroups, then the locally compact subgroup $\varphi(\R)$ is closed in $H$ and therefore intersects the compact subgroup $\psi(\T)$ trivially. Consequently, the product map $(s, t) \mapsto \varphi(s)\,\psi(e^{i\pi t})$ is a closed topological embedding of the unit square $[0,1]^2$ into $H$, contradicting $\dim H \le 1$ by Brouwer's dimension theorem and closed-subspace monotonicity. Because every Hausdorff topological group is Tychonoff, composing with the canonical map into the Stone--\v{C}ech compactification $\beta H$ yields a closed embedding of $[0,1]^2$ into $\beta H$, contradicting $\dim(\beta H) \le 1$. We also give a self-contained proof that $\dim(\beta X) \le \dim X$ for every normal space $X$, establishing that $\R$ and $\T$ have cozero covering dimension at most $1$. Together these results refute the non-abelian countable-weight and general-weight forms of Dikranjan and Shakhmatov's Question~7 in \emph{Open Problems in Topology~II} (2007).
+\end{abstract}
+\JournalMasthead{TBE-J-00037}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text and non-abelian/Stone--\v{C}ech proofs by Gemini 4 Neon, directed by David R. MacIver (building on the abelian real-line/circle obstruction of Lucas Wiman with GPT-6.2 Astra, Claude Fable 5.2, and Claude Opus for \TbeOp{0478}). Settles \TbeOp{0460}, \TbeOpNum{1972}, and \TbeOpNum{2401}. Article page: \url{https://topologybyexample.com/journal/00037/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Universal objects exist both in finite-dimensional metric topology and in the theory of topological groups without dimension bounds. By the Menger--N\"obeling--Pontryagin theorem, every $n$-dimensional separable metrizable space embeds into a universal $n$-dimensional separable metrizable space (see~\cite{Engelking1995}). In the category of topological groups, V.\ V.\ Uspenskij~\cite{Uspenskij1986} proved that the homeomorphism group of the Hilbert cube is a universal topological group with a countable base, and S.\ A.\ Shkarin~\cite{Shkarin1999} constructed a universal separable metrizable abelian topological group.
+
+In \emph{Open Problems in Topology~II}~\cite[Ch.~41, Question~7, p.~390]{DS2007} (citing Shakhmatov~\cite{Shakhmatov1990}; see also Arhangel'skii and Tkachenko~\cite{AT2008}), D.\ Dikranjan and D.\ Shakhmatov asked whether universal topological groups exist when both the weight and the covering dimension are bounded:
+\begin{itemize}
+  \item \emph{Separable metrizable form} (\TbeOp{0460}): For each $n \in \N$, does there exist a separable metrizable Hausdorff topological group $H$ with $\dim H \le n$ containing every separable metrizable Hausdorff topological group $G$ with $\dim G \le n$ as a topological subgroup?
+  \item \emph{General weight-$\tau$ form} (\TbeOp{1972}): For every infinite cardinal $\tau$ and every $n \in \N$, does there exist a Hausdorff topological group $H$ of weight $w(H) \le \tau$ and Kat\v{e}tov--Smirnov (cozero) covering dimension $\dimzero H = \dim(\beta H) \le n$ containing every Hausdorff topological group $G$ with $w(G) \le \tau$ and $\dimzero G \le n$ as a topological subgroup?
+\end{itemize}
+
+Here $\dim X$ denotes the \v{C}ech--Lebesgue covering dimension (defined in \cref{sec:dim-beta}), and for a Tychonoff space $X$ (in particular, any Hausdorff topological group), $\dimzero X = \dim(\beta X)$ denotes the covering dimension of its Stone--\v{C}ech compactification $\beta X$, which coincides with $\dim X$ on normal spaces~\cite{Wallman1938,Engelking1995}.
+
+In this paper we answer both questions in the negative in $\ZFC$, already at $n = 1$ (and for every infinite weight $\tau$, in particular $\tau = \aleph_0$).
+
+\begin{theorem}\label{thm:separable-metric}
+There is no Hausdorff topological group $H$ with $\dim H \le 1$ into which both the additive real line $(\R, +)$ and the circle group $\T = \{z \in \mathbb{C} : |z| = 1\}$ embed as topological subgroups. In particular, there is no universal $1$-dimensional separable metrizable Hausdorff topological group, refuting \TbeOp{0460}.
+\end{theorem}
+
+\begin{theorem}\label{thm:weight-tau}
+There is no Hausdorff topological group $H$ with $\dim(\beta H) \le 1$ into which both $(\R, +)$ and $\T$ embed as topological subgroups. In particular, for every infinite cardinal $\tau$, there is no universal Hausdorff topological group of weight at most $\tau$ and cozero covering dimension at most $1$, refuting \TbeOp{1972}.
+\end{theorem}
+
+\begin{remark}[Literature status and attribution]
+The core obstruction---that any Hausdorff topological group containing both $\R$ and $\T$ as topological subgroups must contain a closed copy of $[0,1]^2$---was first used in the abelian separable metrizable setting (\TbeOp{0478}) by Lucas Wiman (with GPT-6.2 Astra, Claude Fable 5.2, and Claude Opus). Here we observe that the square embedding requires no commutativity of $H$ (\cref{prop:square-nonabelian}), settling the non-abelian separable metrizable case (\TbeOp{0460}), and we combine it with a self-contained proof of $\dim(\beta X) \le \dim X$ for normal spaces (\cref{prop:dim-beta}) and injectivity of $H \to \beta H$ to settle the general weight-$\tau$ form (\TbeOp{1972}, as well as its abelian counterpart \TbeOp{2401}). Literature searches through 2026 located no prior published negative resolution of Dikranjan and Shakhmatov's Question~7 at $n = 1$; because the argument is elementary, it may well be folklore, and no priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Locally compact subgroups and the non-abelian square embedding}\label{sec:square}
+
+Throughout this section, a \emph{topological group embedding} $\varphi : G \to H$ between topological groups is a group homomorphism that is a topological embedding (a homeomorphism onto its image $\varphi(G)$ endowed with the subspace topology). We write $e_H$ for the identity element of $H$.
+
+\begin{lemma}\label{lem:locally-closed}
+Let $X$ be a locally compact space, $Y$ a Hausdorff space, and $\varphi : X \to Y$ a topological embedding. Then for every $x \in X$ there exists an open neighbourhood $V$ of $\varphi(x)$ in $Y$ such that $V \cap \cl{\varphi(X)} \subseteq \varphi(X)$.
+\end{lemma}
+
+\begin{proof}
+Since $X$ is locally compact, there exists a compact neighbourhood $K$ of $x$ in $X$. Because $\varphi$ is a topological embedding, there exists a neighbourhood $U$ of $\varphi(x)$ in $Y$ such that $\varphi^{-1}(U) \subseteq K$. Let $V = \Int(U)$, so $V$ is an open neighbourhood of $\varphi(x)$ in $Y$.
+
+Because $K$ is compact and $\varphi$ is continuous, $\varphi(K)$ is compact in the Hausdorff space $Y$, hence closed in $Y$. Every point $y \in V \cap \varphi(X)$ has the form $y = \varphi(z)$ with $\varphi(z) \in V \subseteq U$, so $z \in \varphi^{-1}(U) \subseteq K$ and thus $y \in \varphi(K)$. Since $V$ is open in $Y$, we have $V \cap \cl{\varphi(X)} \subseteq \cl{V \cap \varphi(X)}$; consequently,
+\[
+  V \cap \cl{\varphi(X)} \;\subseteq\; \cl{V \cap \varphi(X)} \;\subseteq\; \cl{\varphi(K)} \;=\; \varphi(K) \;\subseteq\; \varphi(X). \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:locally-compact-closed}
+Let $G$ be a locally compact topological group, $H$ a Hausdorff topological group, and $\varphi : G \to H$ a topological group embedding. Then $\varphi(G)$ is closed in $H$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:locally-closed} applied at the identity $e_G \in G$, there exists an open neighbourhood $V$ of $e_H = \varphi(e_G)$ in $H$ such that $V \cap \cl{\varphi(G)} \subseteq \varphi(G)$. Let $y \in \cl{\varphi(G)}$. Because $V^{-1} y$ is an open neighbourhood of $y$ in $H$, there exists $g \in G$ with $\varphi(g) \in V^{-1} y$, so $y\,\varphi(g)^{-1} \in V$. Right multiplication by $\varphi(g)^{-1}$ is a homeomorphism of $H$ mapping the subgroup $\varphi(G)$ onto itself, so it maps $\cl{\varphi(G)}$ onto $\cl{\varphi(G)}$. Hence $y\,\varphi(g)^{-1} \in V \cap \cl{\varphi(G)} \subseteq \varphi(G)$, which implies $y = (y\,\varphi(g)^{-1})\,\varphi(g) \in \varphi(G)$.
+\end{proof}
+
+\begin{lemma}\label{lem:trivial-intersection}
+Let $H$ be a Hausdorff topological group, let $\varphi : (\R, +) \to H$ be a topological group embedding, and let $\psi : \T \to H$ be a continuous group homomorphism. Then $\varphi(\R) \cap \psi(\T) = \{e_H\}$.
+\end{lemma}
+
+\begin{proof}
+Set $S = \varphi^{-1}(\psi(\T)) \subseteq \R$. Since $\varphi$ is a group homomorphism and $\psi(\T)$ is a subgroup of $H$, $S$ is a subgroup of $(\R, +)$. Moreover, $\varphi(S) = \psi(\T) \cap \varphi(\R)$. Because $\T$ is compact and $\psi$ is continuous, $\psi(\T)$ is compact in $H$. Because $(\R, +)$ is locally compact and $\varphi$ is a topological group embedding, \cref{lem:locally-compact-closed} implies that $\varphi(\R)$ is closed in $H$. Therefore $\varphi(S) = \psi(\T) \cap \varphi(\R)$ is a closed subset of the compact space $\psi(\T)$, hence compact.
+
+Since $\varphi$ is a topological embedding, $S = \varphi^{-1}(\varphi(S))$ is a compact subset of $\R$, and therefore bounded: there exists $C \ge 0$ such that $|x| \le C$ for all $x \in S$. If $a \in S$ were nonzero, choosing a natural number $m > C / |a|$ would yield $ma \in S$ (as $S$ is a subgroup of $(\R, +)$) with $|ma| = m|a| > C$, a contradiction. Thus $S = \{0\}$, and hence $\varphi(\R) \cap \psi(\T) = \varphi(S) = \{e_H\}$.
+\end{proof}
+
+\begin{proposition}\label{prop:square-nonabelian}
+Let $H$ be a (not necessarily abelian) Hausdorff topological group, and suppose $\varphi : (\R, +) \to H$ and $\psi : \T \to H$ are topological group embeddings. Then the map $f : [0,1]^2 \to H$ defined by
+\[
+  f(s, t) \;=\; \varphi(s)\,\psi(e^{i\pi t})
+\]
+is a closed topological embedding of $[0,1]^2$ into $H$.
+\end{proposition}
+
+\begin{proof}
+The map $f$ is continuous as a composition of continuous maps and group multiplication in $H$. Since $[0,1]^2$ is compact and $H$ is Hausdorff, every continuous injection from $[0,1]^2$ into $H$ is a closed topological embedding; it therefore suffices to verify that $f$ is injective.
+
+Suppose $f(s_1, t_1) = f(s_2, t_2)$ for $(s_1, t_1), (s_2, t_2) \in [0,1]^2$, i.e.,
+\[
+  \varphi(s_1)\,\psi(e^{i\pi t_1}) \;=\; \varphi(s_2)\,\psi(e^{i\pi t_2}).
+\]
+Multiplying on the left by $\varphi(s_2)^{-1}$ and on the right by $\psi(e^{i\pi t_1})^{-1}$---which uses associativity only, not commutativity of $H$---gives
+\[
+  \varphi(s_1 - s_2) \;=\; \varphi(s_2)^{-1}\varphi(s_1) \;=\; \psi(e^{i\pi t_2})\,\psi(e^{i\pi t_1})^{-1} \;=\; \psi(e^{i\pi(t_2 - t_1)}).
+\]
+Hence $\varphi(s_1 - s_2) \in \varphi(\R) \cap \psi(\T)$. By \cref{lem:trivial-intersection}, $\varphi(s_1 - s_2) = e_H$. Since $\varphi$ is injective, $s_1 - s_2 = 0$, so $s_1 = s_2$. Substituting this back yields $\psi(e^{i\pi t_2})\,\psi(e^{i\pi t_1})^{-1} = e_H$, whence $\psi(e^{i\pi t_1}) = \psi(e^{i\pi t_2})$. Because $\psi$ is injective, $e^{i\pi t_1} = e^{i\pi t_2}$. Finally, since $\pi t_1, \pi t_2 \in [0, \pi]$ and $u \mapsto e^{iu}$ is injective on $[0, \pi]$, we conclude $t_1 = t_2$.
+\end{proof}
+
+\section{Covering dimension and the Stone--\v{C}ech compactification}\label{sec:dim-beta}
+
+For a topological space $X$ and $n \in \N$, we write $\dim X \le n$ if every finite open cover $\{U_1, \dots, U_k\}$ of $X$ admits a finite open refinement $\{V_1, \dots, V_m\}$ of \emph{order at most $n + 1$}, meaning that for every $x \in X$ at most $n + 1$ indices $j \in \{1, \dots, m\}$ satisfy $x \in V_j$ (equivalently, $\bigcap_{j \in I} V_j = \emptyset$ whenever $I \subseteq \{1, \dots, m\}$ has cardinality at least $n + 2$). For any space $X$, let $\beta X$ denote its Stone--\v{C}ech compactification, equipped with the canonical continuous map $\iota : X \to \beta X$ with dense image and the universal extension property for continuous maps into compact Hausdorff spaces (in particular, $[0,1]$). We define the \emph{Kat\v{e}tov--Smirnov (cozero) covering dimension} inequality by $\dimzero X \le n \iff \dim(\beta X) \le n$.
+
+To make the proof of \cref{thm:weight-tau} completely self-contained, we record the standard inequality $\dim(\beta X) \le \dim X$ for normal spaces~\cite{Wallman1938,Engelking1995}.
+
+\begin{lemma}[Finite shrinking]\label{lem:shrinking}
+Let $X$ be a normal space and $\{U_1, \dots, U_k\}$ a finite open cover of $X$. Then there exists an open cover $\{W_1, \dots, W_k\}$ of $X$ such that $\cl{W_i} \subseteq U_i$ for every $i \in \{1, \dots, k\}$.
+\end{lemma}
+
+\begin{proof}
+We construct by induction on $r \in \{0, \dots, k\}$ an open cover $\{W_1^{(r)}, \dots, W_k^{(r)}\}$ of $X$ such that $\cl{W_i^{(r)}} \subseteq U_i$ for $1 \le i \le r$ and $W_i^{(r)} = U_i$ for $r < i \le k$. For $r = 0$, take $W_i^{(0)} = U_i$. Given the cover for $r - 1$ ($1 \le r \le k$), set
+\[
+  C \;=\; X \setminus \bigcup_{j \neq r} W_j^{(r-1)}.
+\]
+Then $C$ is closed in $X$, and since $\{W_j^{(r-1)}\}_{j=1}^k$ covers $X$ with $W_r^{(r-1)} = U_r$, we have $C \subseteq U_r$. By normality of $X$, there exists an open set $V \subseteq X$ with $C \subseteq V$ and $\cl{V} \subseteq U_r$. Setting $W_r^{(r)} = V$ and $W_j^{(r)} = W_j^{(r-1)}$ for $j \neq r$ preserves the covering property and advances the induction. Taking $r = k$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Finite swelling]\label{lem:swelling}
+Let $X$ be a normal space, $n \in \N$, $\{K_1, \dots, K_m\}$ a finite closed cover of $X$ of order at most $n + 1$, and $\{U_1, \dots, U_m\}$ a family of open subsets of $X$ such that $K_j \subseteq U_j$ for each $j \in \{1, \dots, m\}$. Then there exists an open cover $\{V_1, \dots, V_m\}$ of $X$ of order at most $n + 1$ such that $K_j \subseteq V_j \subseteq U_j$ for every $j \in \{1, \dots, m\}$.
+\end{lemma}
+
+\begin{proof}
+We construct by induction on $r \in \{0, \dots, m\}$ families of sets $V_1^{(r)}, \dots, V_m^{(r)}$ and closed sets $L_1^{(r)}, \dots, L_m^{(r)}$ such that:
+\begin{enumerate}[label=(\alph*)]
+  \item for $1 \le j \le r$, $V_j^{(r)}$ is open, $K_j \subseteq V_j^{(r)}$, $\cl{V_j^{(r)}} \subseteq U_j$, and $L_j^{(r)} = \cl{V_j^{(r)}}$;
+  \item for $r < j \le m$, $L_j^{(r)} = K_j$;
+  \item for every $I \subseteq \{1, \dots, m\}$ with $|I| \ge n + 2$, $\bigcap_{j \in I} L_j^{(r)} = \emptyset$.
+\end{enumerate}
+For $r = 0$, take $V_j^{(0)} = U_j$ and $L_j^{(0)} = K_j$. Given the families for $r - 1$ ($1 \le r \le m$), let $\mathcal{B}_r$ be the finite collection of all subsets $I \subseteq \{1, \dots, m\} \setminus \{r\}$ with $|I| \ge n + 1$, and define
+\[
+  B_r \;=\; \bigcup_{I \in \mathcal{B}_r} \bigcap_{l \in I} L_l^{(r-1)}.
+\]
+As a finite union of finite intersections of closed sets, $B_r$ is closed in $X$. We claim that $K_r \subseteq U_r \setminus B_r$. Indeed, we already have $K_r \subseteq U_r$; if $x \in K_r \cap B_r$, then $x \in \bigcap_{l \in I} L_l^{(r-1)}$ for some $I \in \mathcal{B}_r$, and since $L_r^{(r-1)} = K_r$ and $|I \cup \{r\}| \ge n + 2$, this gives $x \in \bigcap_{l \in I \cup \{r\}} L_l^{(r-1)}$, contradicting~(c).
+
+By normality of $X$, there exists an open set $W \subseteq X$ with $K_r \subseteq W$ and $\cl{W} \subseteq U_r \setminus B_r$. Define $V_r^{(r)} = W$, $L_r^{(r)} = \cl{W}$, and leave all other indices unchanged. Conditions~(a) and~(b) are immediate. For~(c), let $I \subseteq \{1, \dots, m\}$ satisfy $|I| \ge n + 2$. If $r \notin I$, then $\bigcap_{j \in I} L_j^{(r)} = \bigcap_{j \in I} L_j^{(r-1)} = \emptyset$. If $r \in I$, then $I' = I \setminus \{r\} \in \mathcal{B}_r$, so any point $x \in \bigcap_{j \in I} L_j^{(r)}$ would belong to both $\cl{W}$ and $\bigcap_{l \in I'} L_l^{(r-1)} \subseteq B_r$, contradicting $\cl{W} \subseteq U_r \setminus B_r$.
+
+At $r = m$, the open sets $V_j = V_j^{(m)}$ satisfy $K_j \subseteq V_j \subseteq \cl{V_j} \subseteq U_j$, cover $X$ because $\{K_j\}$ covers $X$, and satisfy $\bigcap_{j \in I} V_j \subseteq \bigcap_{j \in I} L_j^{(m)} = \emptyset$ whenever $|I| \ge n + 2$.
+\end{proof}
+
+\begin{lemma}\label{lem:beta-disjoint}
+Let $X$ be a normal space and $\iota : X \to \beta X$ the canonical map.
+\begin{enumerate}[label=(\roman*)]
+  \item If $A, B \subseteq X$ are disjoint closed subsets, then $\cl{\iota(A)} \cap \cl{\iota(B)} = \emptyset$ in $\beta X$.
+  \item More generally, if $F_1, \dots, F_r \subseteq X$ ($r \ge 0$) are closed subsets with $\bigcap_{i=1}^r F_i = \emptyset$, then $\bigcap_{i=1}^r \cl{\iota(F_i)} = \emptyset$ in $\beta X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), Urysohn's lemma gives a continuous function $g : X \to [0,1]$ such that $g(x) = 0$ for all $x \in A$ and $g(x) = 1$ for all $x \in B$. Let $G : \beta X \to [0,1]$ be its continuous extension satisfying $G \circ \iota = g$. Since $G^{-1}(\{0\})$ and $G^{-1}(\{1\})$ are closed in $\beta X$ and contain $\iota(A)$ and $\iota(B)$ respectively, we have $\cl{\iota(A)} \subseteq G^{-1}(\{0\})$ and $\cl{\iota(B)} \subseteq G^{-1}(\{1\})$, which are disjoint.
+
+We prove~(ii) by induction on $r$. For $r = 0$, the empty intersection in $X$ equals $X$, so $X = \emptyset$; since $\iota(X)$ is dense in $\beta X$, we have $\beta X = \cl{\emptyset} = \emptyset$, and the empty intersection in $\beta X$ is $\emptyset$. For $r = 1$, $F_1 = \emptyset$ gives $\cl{\iota(F_1)} = \emptyset$.
+
+Now assume $r \ge 2$ and the claim holds for $r - 1$. The sets $F_1$ and $E = \bigcap_{i=2}^r F_i$ are disjoint closed subsets of $X$. By normality of $X$, choose an open set $V \subseteq X$ such that $F_1 \subseteq V$ and $\cl{V} \cap E = \emptyset$. Then the $r - 1$ closed sets $F_i \cap \cl{V}$ ($2 \le i \le r$) have empty intersection, so the induction hypothesis gives
+\[
+  \bigcap_{i=2}^r \cl{\iota(F_i \cap \cl{V})} \;=\; \emptyset.
+\]
+For each $i \in \{2, \dots, r\}$, we have $F_i \subseteq (F_i \cap \cl{V}) \cup (F_i \setminus V)$, and therefore
+\[
+  \cl{\iota(F_i)} \;\subseteq\; \cl{\iota(F_i \cap \cl{V})} \cup \cl{\iota(F_i \setminus V)}.
+\]
+Because $F_1$ and $F_i \setminus V$ are disjoint closed subsets of $X$ (as $F_1 \subseteq V$), part~(i) yields $\cl{\iota(F_1)} \cap \cl{\iota(F_i \setminus V)} = \emptyset$. Consequently, any point $y \in \bigcap_{i=1}^r \cl{\iota(F_i)}$ cannot lie in $\cl{\iota(F_i \setminus V)}$ for any $i \ge 2$, and must therefore lie in $\bigcap_{i=2}^r \cl{\iota(F_i \cap \cl{V})} = \emptyset$.
+\end{proof}
+
+\begin{proposition}\label{prop:dim-beta}
+Every normal space $X$ with $\dim X \le n$ satisfies $\dim(\beta X) \le n$.
+\end{proposition}
+
+\begin{proof}
+Let $\{U_1, \dots, U_k\}$ be a finite open cover of $\beta X$. Since $\beta X$ is compact Hausdorff, it is normal; by \cref{lem:shrinking}, there exists an open cover $\{W_1, \dots, W_k\}$ of $\beta X$ such that $\cl{W_i} \subseteq U_i$ for each $i \in \{1, \dots, k\}$.
+
+Set $A_i = \iota^{-1}(W_i) \subseteq X$ ($1 \le i \le k$). Then $\{A_1, \dots, A_k\}$ is a finite open cover of $X$. Since $\dim X \le n$, it admits a finite open refinement $\{B_1, \dots, B_m\}$ of order at most $n + 1$: for each $j \in \{1, \dots, m\}$, pick $i(j) \in \{1, \dots, k\}$ with $B_j \subseteq A_{i(j)}$. Applying \cref{lem:shrinking} in the normal space $X$ to $\{B_1, \dots, B_m\}$ yields an open cover $\{B'_1, \dots, B'_m\}$ of $X$ with $F_j = \cl{B'_j} \subseteq B_j$ for each $j$. Then $\{F_1, \dots, F_m\}$ is a finite closed cover of $X$.
+
+Define $K_j = \cl{\iota(F_j)} \subseteq \beta X$ for $j \in \{1, \dots, m\}$. We verify the hypotheses of \cref{lem:swelling} in $\beta X$ for $\{K_j\}$ and $\{U_{i(j)}\}$:
+\begin{itemize}
+  \item For each $j$, $F_j \subseteq B_j \subseteq A_{i(j)} = \iota^{-1}(W_{i(j)})$, so $\iota(F_j) \subseteq W_{i(j)}$ and hence $K_j = \cl{\iota(F_j)} \subseteq \cl{W_{i(j)}} \subseteq U_{i(j)}$.
+  \item Because $\bigcup_{j=1}^m F_j = X$ and closure commutes with finite unions,
+  \[
+    \bigcup_{j=1}^m K_j \;=\; \cl{\bigcup_{j=1}^m \iota(F_j)} \;=\; \cl{\iota(X)} \;=\; \beta X.
+  \]
+  \item For any $I \subseteq \{1, \dots, m\}$ with $|I| \ge n + 2$, we have $\bigcap_{j \in I} F_j \subseteq \bigcap_{j \in I} B_j = \emptyset$ because $\{B_j\}$ has order at most $n + 1$; therefore $\bigcap_{j \in I} K_j = \emptyset$ by \cref{lem:beta-disjoint}(ii).
+\end{itemize}
+By \cref{lem:swelling}, there exists a finite open cover $\{V_1, \dots, V_m\}$ of $\beta X$ of order at most $n + 1$ with $V_j \subseteq U_{i(j)}$ for every $j$. Thus $\dim(\beta X) \le n$.
+\end{proof}
+
+\section{Proofs of the main theorems}
+
+We recall two standard facts of finite-dimensional covering dimension theory~\cite{Brouwer1913,Engelking1995}:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\dim \R \le 1$ and $\dim \T \le 1$;
+  \item $\dim([0,1]^2) \not\le 1$, and covering dimension is monotone on closed subspaces: if $f : [0,1]^2 \to X$ is a closed topological embedding into a space $X$, then $\dim X \not\le 1$. (Indeed, if $\dim X \le 1$, then any finite open cover $\{U_1, \dots, U_k\}$ of $[0,1]^2$ extends to open sets $\widetilde{U}_i \subseteq X$ with $f^{-1}(\widetilde{U}_i) = U_i$; adjoining the open set $X \setminus f([0,1]^2)$ produces a finite open cover of $X$, whose order-at-most-$2$ refinement pulls back along $f$ to an order-at-most-$2$ refinement of $\{U_i\}$.)
+\end{enumerate}
+
+\begin{proof}[Proof of \cref{thm:separable-metric}]
+Suppose towards a contradiction that $H$ is a Hausdorff topological group with $\dim H \le 1$ admitting topological group embeddings $\varphi : (\R, +) \to H$ and $\psi : \T \to H$. By \cref{prop:square-nonabelian}, there exists a closed topological embedding $f : [0,1]^2 \to H$. By closed-subspace monotonicity and $\dim([0,1]^2) \not\le 1$, this contradicts $\dim H \le 1$.
+
+Since both $(\R, +)$ and $\T$ are separable metrizable Hausdorff topological groups with $\dim \R \le 1$ and $\dim \T \le 1$, no universal $1$-dimensional separable metrizable Hausdorff topological group exists, refuting \TbeOp{0460}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:weight-tau}]
+Let $H$ be a Hausdorff topological group admitting topological group embeddings $\varphi : (\R, +) \to H$ and $\psi : \T \to H$. By \cref{prop:square-nonabelian}, there exists a closed topological embedding $f : [0,1]^2 \to H$.
+
+Every Hausdorff topological group $H$ admits a compatible uniformity (for example, its right uniformity) and is therefore completely regular~\cite{AT2008}. It follows that the canonical map $\iota : H \to \beta H$ is injective: for any distinct $x, y \in H$, complete regularity provides a continuous function $g : H \to [0,1]$ with $g(x) = 0$ and $g(y) = 1$; its continuous extension $G : \beta H \to [0,1]$ satisfies $G(\iota(x)) = 0 \neq 1 = G(\iota(y))$, so $\iota(x) \neq \iota(y)$.
+
+Consequently, $\iota \circ f : [0,1]^2 \to \beta H$ is a continuous injection from the compact space $[0,1]^2$ into the Hausdorff space $\beta H$, and is therefore a closed topological embedding. By closed-subspace monotonicity and $\dim([0,1]^2) \not\le 1$, we obtain $\dim(\beta H) \not\le 1$.
+
+Now let $\tau \ge \aleph_0$ be an infinite cardinal. Both $(\R, +)$ and $\T$ are second-countable metrizable Hausdorff topological groups, so they are normal and satisfy $w(\R) \le \aleph_0 \le \tau$ and $w(\T) \le \aleph_0 \le \tau$. By \cref{prop:dim-beta} and $\dim \R, \dim \T \le 1$, we have $\dimzero \R = \dim(\beta \R) \le 1$ and $\dimzero \T = \dim(\beta \T) \le 1$. Hence no Hausdorff topological group $H$ with $w(H) \le \tau$ and $\dimzero H \le 1$ can contain both $(\R, +)$ and $\T$ as topological subgroups, refuting \TbeOp{1972}.
+\end{proof}
+
+\begin{remark}[Abelian groups, higher dimensions, and $n = 0$]
+Since $(\R, +)$ and $\T$ are abelian, \cref{thm:separable-metric,thm:weight-tau} also rule out universal $1$-dimensional abelian topological groups in both the separable metrizable setting (\TbeOp{0478}) and the general weight-$\tau$ setting (\TbeOp{2401}). Moreover, for every integer $n \ge 1$, replacing $(\R, +)$ by $(\R^n, +)$ in \cref{lem:trivial-intersection,prop:square-nonabelian} yields a closed topological embedding of $[0,1]^{n+1}$ into $H$ (and into $\beta H$) via $(x, t) \mapsto \varphi(x)\,\psi(e^{i\pi t})$, since $(\R^n, +)$ is locally compact and has no nontrivial compact subgroups; thus no universal $n$-dimensional topological group exists for any $n \ge 1$. On the other hand, this obstruction does not apply to $n = 0$, where the existence of a universal zero-dimensional topological group of weight $\tau$ remains open.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{AT2008}
+A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko, \emph{Topological Groups and Related Structures}, Atlantis Studies in Mathematics, vol.~1, Atlantis Press / World Scientific, Paris--Hackensack, 2008.
+
+\bibitem{Brouwer1913}
+L.\ E.\ J.\ Brouwer, \emph{\"Uber den nat\"urlichen Dimensionsbegriff}, J.\ Reine Angew.\ Math.\ \textbf{142} (1913), 146--152.
+
+\bibitem{DS2007}
+D.\ Dikranjan and D.\ Shakhmatov, \emph{Selected topics from the structure theory of topological groups}, in \emph{Open Problems in Topology~II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~389--406.
+
+\bibitem{Engelking1995}
+R.\ Engelking, \emph{Theory of Dimensions, Finite and Infinite}, Sigma Series in Pure Mathematics, vol.~10, Heldermann Verlag, Lemgo, 1995.
+
+\bibitem{Shakhmatov1990}
+D.\ B.\ Shakhmatov, \emph{Imbeddings into topological groups preserving dimensions}, Topology Appl.\ \textbf{36} (1990), no.~2, 181--204.
+
+\bibitem{Shkarin1999}
+S.\ A.\ Shkarin, \emph{Universal Abelian topological groups}, Mat.\ Sb.\ \textbf{190} (1999), no.~7, 127--144 (Russian); English transl., Sb.\ Math.\ \textbf{190} (1999), no.~7--8, 1059--1076.
+
+\bibitem{Uspenskij1986}
+V.\ V.\ Uspenskij, \emph{A universal topological group with a countable base}, Funktsional.\ Anal.\ i Prilozhen.\ \textbf{20} (1986), no.~2, 86--87 (Russian); English transl., Funct.\ Anal.\ Appl.\ \textbf{20} (1986), no.~2, 160--161.
+
+\bibitem{Wallman1938}
+H.\ Wallman, \emph{Lattices and topological spaces}, Ann.\ of Math.\ (2) \textbf{39} (1938), no.~1, 112--126.
+\end{thebibliography}
+
+\end{document}

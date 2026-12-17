@@ -1,0 +1,62 @@
+id: TBE-J-00025
+slug: cp-vs-lp-homeomorphism
+title: "Homeomorphism of $C_p(X)$ Does Not Imply Homeomorphism of $L_p(X)$"
+short_title: "Homeomorphism of $C_p(X)$ vs. $L_p(X)$"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Opus 5.5"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 solution"
+open_problems:
+  - TBE-OP-0644
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0644.not_cp_homeo_implies_lp_homeo
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0644.cp_equivalent
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0644.first_hemicompact
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0644.second_not_hemicompact
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that homeomorphism of the pointwise function spaces
+  $C_p(X)$ and $C_p(Y)$ does not imply homeomorphism of their weak duals $L_p(X)$
+  and $L_p(Y)$, even for countable zero-dimensional Tychonoff spaces with a single
+  non-isolated point. For a set $B$, we construct a countable Tychonoff space
+  $X_B$ whose isolated points consist of growing finite square grids
+  $\{0,\dots,n\}^2$ together with a copy of $B$, and in which a neighbourhood of
+  the unique non-isolated point $\infty$ omits at most a uniformly bounded number
+  of points from each sufficiently late grid and only finitely many points of $B$.
+  Taking $X = X_\emptyset$ and $Y = X_{\mathbb{N}}$, a nonlinear coordinate
+  permutation driven by the minimax aggregate of each grid produces a
+  homeomorphism $\mathbb{R}^X \cong \mathbb{R}^Y$ mapping $C_p(X)$ onto $C_p(Y)$,
+  so $C_p(X)$ and $C_p(Y)$ are homeomorphic. On the other hand, a Baire category
+  argument on transversals of the grids yields a countable cofinal family of
+  compact subsets of $L_p(X)$, showing that $L_p(X)$ is hemicompact, whereas
+  scaled finite linear combinations of point evaluations along the extra
+  convergent sequence in $Y$ escape every countable family of compact subsets of
+  $L_p(Y)$, showing that $L_p(Y)$ is not hemicompact. Consequently $L_p(X)$ and
+  $L_p(Y)$ are not homeomorphic, answering in the negative an open problem of
+  Arhangel'skii and Choban (1989; Tkachuk 2016, Vol. 4, Open Problem 4.2.22).
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ Open Problem 4.2.22 of V. V. Tkachuk,
+  *A $C_p$-Theory Problem Book: Functional Equivalencies* (Vol. 4, Springer,
+  2016, p. 654; TBE-OP-0644), attributed there to A. V. Arhangel'skii and
+  M. M. Choban (1989). In related recent work, E. A. Reznichenko
+  (arXiv:2610.23020 and arXiv:2610.24615, October 2026) proved that for a
+  Tychonoff space $Z$, the weak dual $L_p(Z)$ is hemicompact if and only if $Z$
+  is countable and all compact subsets of $Z$ are finite; the present paper is
+  entirely self-contained and proves directly both hemicompactness of
+  $L_p(X_\emptyset)$ and non-hemicompactness of $L_p(X_{\mathbb{N}})$.
+  Literature searches through 2026 located no prior published resolution of
+  Open Problem 4.2.22; as always, no priority claim is made beyond the checked
+  references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00025-v1.0.0.pdf"

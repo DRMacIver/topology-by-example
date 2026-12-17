@@ -1,0 +1,353 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Lp}[1]{L_p(#1)}
+\newcommand{\indfn}{\mathbf{1}}
+
+\title[Homeomorphism of $C_p(X)$ vs.\ $L_p(X)$]{Homeomorphism of $C_p(X)$ Does Not Imply Homeomorphism of $L_p(X)$}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that homeomorphism of the pointwise function spaces $\Cp{X}$ and $\Cp{Y}$ does not imply homeomorphism of their continuous linear duals $\Lp{X}$ and $\Lp{Y}$, even for countable zero-dimensional Tychonoff spaces with a single non-isolated point. For a set $B$, we construct a countable Tychonoff space $X_B$ whose isolated points consist of growing finite square grids $\{0, \dots, n\}^2$ ($n \in \N$) together with a copy of $B$, and in which a neighbourhood of the unique non-isolated point $\infty$ omits at most a uniformly bounded number of points from each sufficiently late grid and only finitely many points of $B$. Setting $X = X_\emptyset$ and $Y = X_\N$, a nonlinear coordinate permutation controlled by the minimax aggregate of each grid yields a homeomorphism $\R^X \cong \R^Y$ mapping $\Cp{X}$ onto $\Cp{Y}$, so $\Cp{X}$ and $\Cp{Y}$ are homeomorphic. By contrast, a Baire category argument on transversals of the grids shows that $\Lp{X}$ is hemicompact, whereas scaled finite sums of evaluations along the extra convergent sequence in $Y$ witness that $\Lp{Y}$ is not hemicompact. Hence $\Lp{X}$ and $\Lp{Y}$ are not homeomorphic, answering in the negative Open Problem~4.2.22 of Tkachuk (2016; attributed to Arhangel'skii and Choban, 1989).
+\end{abstract}
+\JournalMasthead{TBE-J-00025}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster. Settles \TbeOp{0644}. Article page: \url{https://topologybyexample.com/journal/00025/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a Tychonoff space $X$, let $\Cp{X}$ denote the space of all continuous real-valued functions $f : X \to \R$ endowed with the topology of pointwise convergence, i.e., the subspace topology inherited from the product space $\R^X$. Two Tychonoff spaces $X$ and $Y$ are called \emph{$t$-equivalent} if $\Cp{X}$ and $\Cp{Y}$ are homeomorphic, and \emph{$at$-equivalent} if there exists a homeomorphism $\R^X \to \R^Y$ mapping $\Cp{X}$ onto $\Cp{Y}$. The \emph{weak dual} (or \emph{dual space}) $\Lp{X}$ is the space of all continuous linear functionals $L : \Cp{X} \to \R$, endowed with the topology of pointwise convergence on $\Cp{X}$ (the subspace topology inherited from $\R^{\Cp{X}}$, equivalently the weak$^*$ topology on the continuous dual of $\Cp{X}$); see~\cite{Arhangelskii1992,Tkachuk2016}.
+
+If $\Cp{X}$ and $\Cp{Y}$ are \emph{linearly} homeomorphic, then taking dual adjoints immediately yields a linear homeomorphism between $\Lp{X}$ and $\Lp{Y}$. A natural question, attributed to A.\ V.\ Arhangel'skii and M.\ M.\ Choban (1989) and recorded as Open Problem~4.2.22 in V.\ V.\ Tkachuk's monograph \emph{A $C_p$-Theory Problem Book: Functional Equivalencies}~\cite[p.~654]{Tkachuk2016} (\TbeOp{0644}), asks whether linearity is necessary:
+\begin{quote}
+\emph{Suppose $\Cp{X}$ and $\Cp{Y}$ are homeomorphic for Tychonoff spaces $X$ and $Y$. Must $\Lp{X}$ and $\Lp{Y}$ be homeomorphic?}
+\end{quote}
+(The converse problem---whether $\Lp{X} \cong \Lp{Y}$ implies $\Cp{X} \cong \Cp{Y}$, Open Problem~4.2.23 of~\cite[p.~654]{Tkachuk2016}, \TbeOp{0647}---remains open.)
+
+Recall that a topological space $Z$ is \emph{hemicompact} if there exists a sequence $(K_n)_{n \in \N}$ of compact subsets of $Z$ such that every compact subset $H \subseteq Z$ is contained in $K_n$ for some $n \in \N$. Hemicompactness is plainly preserved by homeomorphisms. In this paper we prove in $\ZFC$ that hemicompactness of $\Lp{X}$ is not preserved by $t$-equivalence (or even by $at$-equivalence), thereby settling Open Problem~4.2.22 in the negative.
+
+\begin{theorem}\label{thm:main}
+There exist countable zero-dimensional Tychonoff spaces $X$ and $Y$, each with a single non-isolated point, such that:
+\begin{enumerate}[label=(\roman*)]
+  \item there exists a homeomorphism $\R^X \to \R^Y$ mapping $\Cp{X}$ onto $\Cp{Y}$ (in particular, $\Cp{X}$ and $\Cp{Y}$ are homeomorphic);
+  \item $\Lp{X}$ is hemicompact; and
+  \item $\Lp{Y}$ is not hemicompact.
+\end{enumerate}
+Consequently, $\Lp{X}$ and $\Lp{Y}$ are not homeomorphic.
+\end{theorem}
+
+\begin{remark}[Literature context]
+Function spaces $\Cp{X}$ over countable Tychonoff spaces have been studied extensively in $C_p$-theory and infinite-dimensional topology; see, for instance, Dobrowolski, Marciszewski, and Mogilski~\cite{DMM1991} and Tkachuk~\cite{Tkachuk2016}. In recent work, E.\ A.\ Reznichenko~\cite{Reznichenko2026a,Reznichenko2026b} proved that for any Tychonoff space $Z$, the weak dual $\Lp{Z}$ is hemicompact if and only if $Z$ is countable and every compact subset of $Z$ is finite. Our spaces $X = X_\emptyset$ and $Y = X_\N$ fit this characterization directly ($X$ has only finite compact subsets, whereas $Y$ contains an infinite convergent sequence), while our proofs of~(ii) and~(iii) in Sections~\ref{sec:hemicompact} and~\ref{sec:not-hemicompact} are completely self-contained and require no external theorems. Literature searches through 2026 located no prior published resolution of Open Problem~4.2.22 of~\cite{Tkachuk2016}; no priority claim is made beyond the checked references.
+\end{remark}
+
+\section{The spaces \texorpdfstring{$X_B$}{X\_B}}\label{sec:spaces}
+
+Throughout, $\N = \{0, 1, 2, \dots\}$. For each $n \in \N$, let
+\[
+  G_n \;=\; \{0, 1, \dots, n\} \times \{0, 1, \dots, n\}
+\]
+be the finite $(n+1) \times (n+1)$ square grid at stage $n$.
+
+\begin{definition}\label{def:xb}
+Given a set $B$, let $X_B$ be the disjoint union
+\[
+  X_B \;=\; \{\infty\} \,\sqcup\, \bigsqcup_{n \in \N} \bigl(\{n\} \times G_n\bigr) \,\sqcup\, B.
+\]
+We write $(n, q)$ for an element of $\{n\} \times G_n$ and $e_b$ for the element corresponding to $b \in B$. Call a subset $S \subseteq X_B$ \emph{large} if:
+\begin{enumerate}[label=(\alph*)]
+  \item there exist $M, N \in \N$ such that for all $n \ge N$, the omitted set $\{q \in G_n : (n, q) \notin S\}$ has cardinality at most $M$; and
+  \item the omitted set $\{b \in B : e_b \notin S\}$ is finite.
+\end{enumerate}
+Endow $X_B$ with the family of open sets
+\[
+  \mathcal{T}_B \;=\; \bigl\{U \subseteq X_B : \infty \in U \implies U \text{ is large}\bigr\}.
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:xb-tychonoff}
+For every set $B$, $\mathcal{T}_B$ is a topology on $X_B$ under which $X_B$ is a zero-dimensional Tychonoff space (having a base of clopen sets) and $\infty$ is the unique non-isolated point of $X_B$. If $B$ is countable, then $X_B$ is countable.
+\end{proposition}
+
+\begin{proof}
+We first verify the topology axioms. The whole space $X_B$ is large (taking $M = 0$, $N = 0$, and empty omitted sets), and $\emptyset \in \mathcal{T}_B$ vacuously. Any superset of a large set is large, so $\mathcal{T}_B$ is closed under arbitrary unions. If $U, V \in \mathcal{T}_B$ contain $\infty$, then $U$ and $V$ are large with parameters $(M_1, N_1)$ and $(M_2, N_2)$ and finite omitted subsets $E_1, E_2 \subseteq B$; then for all $n \ge \max(N_1, N_2)$, $U \cap V$ omits at most $M_1 + M_2$ points of $G_n$ (the union of the two omitted sets), and $U \cap V$ omits only $E_1 \cup E_2$ from $B$. Hence $U \cap V$ is large, so $U \cap V \in \mathcal{T}_B$.
+
+Every $x \in X_B \setminus \{\infty\}$ is isolated since $\infty \notin \{x\}$, whereas $\infty$ is non-isolated because $\{\infty\}$ omits all $(n+1)^2$ points of $G_n$ for every $n \in \N$ and hence is not large. To see that $X_B$ is $T_1$, let $x \in X_B$ and consider $U = X_B \setminus \{x\}$:
+\begin{itemize}
+  \item if $x = \infty$, then $\infty \notin U$, so $U$ is open;
+  \item if $x = (k, q)$, then for all $n \ge k + 1$ the set $U$ contains all of $\{n\} \times G_n$ ($M = 0$) and all of $B$, so $U$ is large and hence open;
+  \item if $x = e_b$, then $U$ contains all of $\{n\} \times G_n$ for every $n \in \N$ ($M = 0$) and omits only $\{b\}$ from $B$, so $U$ is large and hence open.
+\end{itemize}
+
+To show that $X_B$ is zero-dimensional and completely regular (hence Tychonoff), let $x \in X_B$ and let $K \subseteq X_B$ be closed with $x \notin K$. If $x = \infty$, then $\infty \notin K$, so $K$ is also open and thus clopen; its indicator function $\indfn_K : X_B \to \R$ is continuous with $\indfn_K(\infty) = 0$ and $\indfn_K|_K \equiv 1$. If $x \neq \infty$, then $\{x\}$ is both closed (since $X_B$ is $T_1$) and open (since $x$ is isolated), so $A = X_B \setminus \{x\}$ is clopen with $x \notin A$ and $K \subseteq A$, and $\indfn_A$ is continuous with $\indfn_A(x) = 0$ and $\indfn_A|_K \equiv 1$. Finally, when $B$ is countable, $X_B$ is a countable union of finite sets together with $\{\infty\}$ and $B$, hence countable.
+\end{proof}
+
+\section{A nonlinear homeomorphism \texorpdfstring{$\Cp{X_\emptyset} \cong \Cp{X_\N}$}{C\_p(X\_empty) = C\_p(X\_N)}}\label{sec:homeo}
+
+For any set $B$, any function $f : X_B \to \R$, and any $n \in \N$, define the minimax block aggregate
+\[
+  s_n(f) \;=\; \min_{i \in \{0, \dots, n\}} \max_{j \in \{0, \dots, n\}} f\bigl(n, (i, j)\bigr).
+\]
+For fixed $n$, $f \mapsto s_n(f)$ is continuous on $\R^{X_B}$ (as a finite minimum of finite maxima of coordinate projections). Moreover, $s_n$ is shift-equivariant: if $g : X_D \to \R$ satisfies $g(n, q) = f(n, q) + r$ for all $q \in G_n$ and some $r \in \R$, then
+\begin{equation}\label{eq:score-shift}
+  s_n(g) \;=\; s_n(f) + r.
+\end{equation}
+
+\begin{lemma}[Grid convergence]\label{lem:score-conv}
+Let $f : X_B \to \R$ be continuous. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $\lim_{n \to \infty} s_n(f) = f(\infty)$; and
+  \item $b \mapsto f(e_b)$ converges to $f(\infty)$ along the cofinite filter on $B$ (that is, for every open neighbourhood $V$ of $f(\infty)$ in $\R$, the set $\{b \in B : f(e_b) \notin V\}$ is finite).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Observe first by the pigeonhole principle that if $F \subseteq G_n$ has $|F| \le n$, then the projection of $F$ onto either coordinate has cardinality at most $n < n + 1$, so there exist a row index $i \in \{0, \dots, n\}$ with $(\{i\} \times \{0, \dots, n\}) \cap F = \emptyset$ and a column index $j \in \{0, \dots, n\}$ with $(\{0, \dots, n\} \times \{j\}) \cap F = \emptyset$.
+
+For~(i), let $a < f(\infty)$. Since $f$ is continuous, $f^{-1}((a, \infty))$ is an open neighbourhood of $\infty$, hence large. Choose $M, N_0 \in \N$ such that for all $n \ge N_0$, the set $F_n = \{q \in G_n : f(n, q) \le a\}$ has $|F_n| \le M$. For every $n \ge \max(N_0, M)$, we have $|F_n| \le n$, so there exists a column $j \in \{0, \dots, n\}$ disjoint from $F_n$. Then for every row $i \in \{0, \dots, n\}$, $f(n, (i, j)) > a$, whence $\max_{j'} f(n, (i, j')) > a$, and therefore $s_n(f) > a$.
+
+Symmetrically, let $f(\infty) < a$. Then $f^{-1}((-\infty, a))$ is large, so there exist $M', N_0' \in \N$ such that for all $n \ge N_0'$, the set $F'_n = \{q \in G_n : f(n, q) \ge a\}$ has $|F'_n| \le M'$. For every $n \ge \max(N_0', M')$, $|F'_n| \le n$, so there exists a row $i \in \{0, \dots, n\}$ disjoint from $F'_n$. Then $f(n, (i, j)) < a$ for all $j \in \{0, \dots, n\}$, whence $\max_j f(n, (i, j)) < a$ and therefore $s_n(f) < a$. This proves~(i).
+
+For~(ii), if $V \subseteq \R$ is an open neighbourhood of $f(\infty)$, then $f^{-1}(V)$ is open and contains $\infty$, hence is large; condition~(b) of \cref{def:xb} immediately says that $\{b \in B : f(e_b) \notin V\}$ is finite.
+\end{proof}
+
+For any function $f : X_B \to \R$, combine the grid aggregates and extra coordinates into a single map $\Phi_B(f) : \N \sqcup B \to \R$ by setting
+\[
+  \Phi_B(f)(n) \;=\; s_n(f) \quad (n \in \N), \qquad \Phi_B(f)(b) \;=\; f(e_b) \quad (b \in B).
+\]
+By \cref{lem:score-conv}, whenever $f \in \Cp{X_B}$, $\Phi_B(f)$ converges to $f(\infty)$ along the cofinite filter on $\N \sqcup B$: for any open neighbourhood $V$ of $f(\infty)$, only finitely many $n \in \N$ have $s_n(f) \notin V$ and only finitely many $b \in B$ have $f(e_b) \notin V$.
+
+\begin{proposition}\label{prop:at-equiv}
+Let $B$ and $D$ be sets and let $\sigma : \N \sqcup D \to \N \sqcup B$ be a bijection. Define $T_\sigma : \R^{X_B} \to \R^{X_D}$ by
+\begin{align*}
+  (T_\sigma f)(\infty) &\;=\; f(\infty), \\
+  (T_\sigma f)(n, q) &\;=\; f(n, q) + \bigl(\Phi_B(f)(\sigma(n)) - s_n(f)\bigr) && (n \in \N,\; q \in G_n), \\
+  (T_\sigma f)(e_d) &\;=\; \Phi_B(f)(\sigma(d)) && (d \in D).
+\end{align*}
+Then $T_\sigma$ is a homeomorphism from $\R^{X_B}$ onto $\R^{X_D}$ with inverse $T_{\sigma^{-1}}$, and $T_\sigma$ maps $\Cp{X_B}$ onto $\Cp{X_D}$.
+\end{proposition}
+
+\begin{proof}
+We first compute $\Phi_D(T_\sigma f)$ for an arbitrary $f \in \R^{X_B}$. For $d \in D$, $\Phi_D(T_\sigma f)(d) = (T_\sigma f)(e_d) = \Phi_B(f)(\sigma(d))$. For $n \in \N$, shift-equivariance~\eqref{eq:score-shift} gives
+\[
+  s_n(T_\sigma f) \;=\; s_n(f) + \bigl(\Phi_B(f)(\sigma(n)) - s_n(f)\bigr) \;=\; \Phi_B(f)(\sigma(n)).
+\]
+Thus $\Phi_D(T_\sigma f) = \Phi_B(f) \circ \sigma$.
+
+It follows that $T_{\sigma^{-1}}(T_\sigma f) = f$: at $\infty$, both sides equal $f(\infty)$; at $e_b$ ($b \in B$),
+\[
+  \bigl(T_{\sigma^{-1}}(T_\sigma f)\bigr)(e_b) \;=\; \Phi_D(T_\sigma f)(\sigma^{-1}(b)) \;=\; \Phi_B(f)(\sigma(\sigma^{-1}(b))) \;=\; f(e_b);
+\]
+and at $(n, q)$ ($n \in \N$, $q \in G_n$),
+\begin{align*}
+  \bigl(T_{\sigma^{-1}}(T_\sigma f)\bigr)(n, q)
+  &\;=\; (T_\sigma f)(n, q) + \bigl(\Phi_D(T_\sigma f)(\sigma^{-1}(n)) - s_n(T_\sigma f)\bigr) \\
+  &\;=\; f(n, q) + \bigl(\Phi_B(f)(\sigma(n)) - s_n(f)\bigr) + \bigl(s_n(f) - \Phi_B(f)(\sigma(n))\bigr) \\
+  &\;=\; f(n, q).
+\end{align*}
+Symmetrically, $T_\sigma(T_{\sigma^{-1}} g) = g$ for all $g \in \R^{X_D}$.
+
+For each $x \in X_D$, the coordinate map $f \mapsto (T_\sigma f)(x)$ is built from coordinate evaluations and the continuous maps $s_n$, hence is continuous on $\R^{X_B}$. By the universal property of the product topology, $T_\sigma$ is continuous, and likewise $T_{\sigma^{-1}}$ is continuous. Thus $T_\sigma : \R^{X_B} \to \R^{X_D}$ is a homeomorphism.
+
+It remains to verify that $T_\sigma$ preserves continuity (then applying the same fact to $\sigma^{-1}$ shows that $T_\sigma(\Cp{X_B}) = \Cp{X_D}$). Let $f \in \Cp{X_B}$. Since $\Phi_B(f)$ converges to $f(\infty)$ along the cofinite filter on $\N \sqcup B$ and $\sigma$ is a bijection, $\Phi_B(f) \circ \sigma$ converges to $f(\infty)$ along the cofinite filter on $\N \sqcup D$. In particular, $d \mapsto \Phi_B(f)(\sigma(d))$ converges to $f(\infty)$ along the cofinite filter on $D$, and $\lim_{n \to \infty} \Phi_B(f)(\sigma(n)) = f(\infty)$.
+
+Decompose $T_\sigma f = g + r$, where $g, r : X_D \to \R$ are defined by
+\[
+  g(\infty) = f(\infty), \quad g(n, q) = f(n, q), \quad g(e_d) = \Phi_B(f)(\sigma(d)),
+\]
+and
+\[
+  r(\infty) = 0, \quad r(n, q) = u_n, \quad r(e_d) = 0,
+\]
+with $u_n = \Phi_B(f)(\sigma(n)) - s_n(f)$. We check that both $g$ and $r$ are continuous on $X_D$:
+\begin{itemize}
+  \item For any open $U \subseteq \R$ with $g(\infty) = f(\infty) \in U$, $f^{-1}(U)$ is large in $X_B$, so $g^{-1}(U)$ inherits the uniform omission bound on the grids $\{n\} \times G_n$ directly from $f^{-1}(U)$; meanwhile, $\{d \in D : g(e_d) \notin U\}$ is finite because $d \mapsto \Phi_B(f)(\sigma(d))$ converges to $f(\infty)$ along the cofinite filter on $D$. Thus $g^{-1}(U)$ is large and hence open in $X_D$.
+  \item By \cref{lem:score-conv}(i), $\lim_{n \to \infty} u_n = f(\infty) - f(\infty) = 0$. For any open $U \subseteq \R$ with $r(\infty) = 0 \in U$, there exists $N \in \N$ such that $u_n \in U$ for all $n \ge N$, so $r^{-1}(U)$ contains all of $\{n\} \times G_n$ for $n \ge N$ (omission bound $M = 0$) and all of $D$. Thus $r^{-1}(U)$ is large and hence open in $X_D$.
+\end{itemize}
+Therefore $T_\sigma f = g + r \in \Cp{X_D}$.
+\end{proof}
+
+\begin{corollary}\label{cor:cp-homeo}
+$X_\emptyset$ and $X_\N$ are $at$-equivalent; in particular, $\Cp{X_\emptyset}$ and $\Cp{X_\N}$ are homeomorphic.
+\end{corollary}
+
+\begin{proof}
+Choose any bijection $\sigma : \N \sqcup \N \to \N \sqcup \emptyset$ and apply \cref{prop:at-equiv}.
+\end{proof}
+
+\section{Hemicompactness of \texorpdfstring{$\Lp{X_\emptyset}$}{L\_p(X\_empty)}}\label{sec:hemicompact}
+
+Let $X = X_\emptyset$. For every isolated point $x \in X \setminus \{\infty\}$, the singleton $\{x\}$ is clopen in $X$, so its indicator function $\delta_x = \indfn_{\{x\}}$ belongs to $\Cp{X}$; set $\delta_\infty = 0 \in \Cp{X}$. Let $\indfn \in \Cp{X}$ denote the constant function $1$.
+
+\begin{lemma}[Transversal vanishing]\label{lem:transversal}
+Let $H \subseteq \Lp{X}$ be compact, and let $s = (s_n)_{n \in \N}$ be a sequence with $s_n \in G_n$ for each $n \in \N$. Then there exists $N \in \N$ such that
+\[
+  L\bigl(\delta_{(n, s_n)}\bigr) \;=\; 0 \qquad \text{for all } n \ge N \text{ and all } L \in H.
+\]
+\end{lemma}
+
+\begin{proof}
+For each $a = (a_n)_{n \in \N} \in \R^\N$, define $\iota_s(a) : X \to \R$ by
+\[
+  \iota_s(a)(\infty) \;=\; 0, \qquad
+  \iota_s(a)(n, q) \;=\; \begin{cases} a_n & \text{if } q = s_n, \\ 0 & \text{if } q \neq s_n. \end{cases}
+\]
+For any open $U \subseteq \R$ containing $0$, the preimage $\iota_s(a)^{-1}(U)$ omits at most the single point $(n, s_n)$ from each grid $G_n$ ($M = 1$, $N = 0$), so $\iota_s(a) \in \Cp{X}$. Moreover, each coordinate of $\iota_s(a)$ is either constant $0$ or the projection $a \mapsto a_n$, so $\iota_s : \R^\N \to \Cp{X}$ is continuous.
+
+For each $k \in \N$, define
+\[
+  A_k \;=\; \bigcap_{L \in H} \bigl\{a \in \R^\N : L(\iota_s(a)) \le k\bigr\}.
+\]
+For every $L \in H$, the composition $a \mapsto L(\iota_s(a))$ is continuous on $\R^\N$, so each $A_k$ is closed in $\R^\N$. Furthermore, $\bigcup_{k \in \N} A_k = \R^\N$: for any $a \in \R^\N$, the evaluation map $L \mapsto |L(\iota_s(a))|$ is continuous on the compact set $H$ and hence bounded above by some $k \in \N$, giving $a \in A_k$.
+
+Since $\R^\N$ is completely metrizable, it is a Baire space, so there exist $k \in \N$ and $a \in \Int(A_k)$. For $n \in \N$ and $r \in \R$, define $b^{(n, r)} \in \R^\N$ by
+\[
+  b^{(n, r)}_j \;=\; \begin{cases} a_n + r & \text{if } j = n, \\ a_j & \text{if } j \neq n. \end{cases}
+\]
+We claim that there exists $N \in \N$ such that $b^{(n, r)} \in A_k$ for all $n \ge N$ and all $r \in \R$. Suppose not. For each $n \in \N$, choose $r_n \in \R$ such that $b^{(n, r_n)} \notin A_k$ if such an $r_n$ exists, and set $r_n = 0$ otherwise. Then $b^{(n, r_n)} \to a$ in $\R^\N$ as $n \to \infty$, because for each fixed coordinate $j \in \N$ we have $b^{(n, r_n)}_j = a_j$ for all $n > j$. Since $a \in \Int(A_k)$, it follows that $b^{(n, r_n)} \in A_k$ for all sufficiently large $n$, which by choice of $r_n$ implies $b^{(n, r)} \in A_k$ for all $r \in \R$ and all sufficiently large $n$, proving the claim.
+
+Observe directly from the definitions that
+\[
+  \iota_s\bigl(b^{(n, r)}\bigr) \;=\; \iota_s(a) + r\,\delta_{(n, s_n)}
+\]
+in $\Cp{X}$. Now let $n \ge N$ and $L \in H$. Suppose towards a contradiction that $L(\delta_{(n, s_n)}) \neq 0$, and put
+\[
+  r \;=\; \frac{k + 1 - L(\iota_s(a))}{L(\delta_{(n, s_n)})}.
+\]
+Because $b^{(n, r)} \in A_k$ and $L$ is linear, we obtain
+\[
+  k \;\ge\; L\bigl(\iota_s(b^{(n, r)})\bigr) \;=\; L(\iota_s(a)) + r\,L\bigl(\delta_{(n, s_n)}\bigr) \;=\; k + 1,
+\]
+a contradiction. Thus $L(\delta_{(n, s_n)}) = 0$ for all $n \ge N$ and all $L \in H$.
+\end{proof}
+
+\begin{lemma}[Uniform block vanishing]\label{lem:block-vanishes}
+Let $H \subseteq \Lp{X}$ be compact. Then there exists $N \in \N$ such that
+\[
+  L\bigl(\delta_{(n, q)}\bigr) \;=\; 0 \qquad \text{for all } n \ge N,\; q \in G_n,\text{ and } L \in H.
+\]
+\end{lemma}
+
+\begin{proof}
+For each $n \in \N$, if there exist $q \in G_n$ and $L \in H$ with $L(\delta_{(n, q)}) \neq 0$, pick one such $q$ and set $s_n = q$; otherwise set $s_n = (0, 0) \in G_n$. By \cref{lem:transversal}, there exists $N \in \N$ such that $L(\delta_{(n, s_n)}) = 0$ for all $n \ge N$ and all $L \in H$. By construction of $s_n$, for every $n \ge N$ no $q \in G_n$ and $L \in H$ can satisfy $L(\delta_{(n, q)}) \neq 0$.
+\end{proof}
+
+\begin{lemma}[Finite-support representation]\label{lem:repr}
+Let $L \in \Lp{X}$ and let $F \subseteq X$ be a finite subset such that $L(\delta_x) = 0$ for all $x \in X \setminus F$. Then for every $f \in \Cp{X}$,
+\[
+  L(f) \;=\; f(\infty)\,L(\indfn) + \sum_{x \in F} \bigl(f(x) - f(\infty)\bigr)\,L(\delta_x).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $f \in \Cp{X}$. For every finite subset $E \subseteq X$, define $f_E \in \Cp{X}$ by
+\[
+  f_E(y) \;=\; f(\infty) + \sum_{x \in E} \bigl(f(x) - f(\infty)\bigr)\,\delta_x(y) \qquad (y \in X).
+\]
+As $E$ ranges over the directed set of finite subsets of $X$ ordered by inclusion, the net $(f_E)$ converges to $f$ in $\Cp{X}$: for each $y \in X$ and every finite $E \supseteq \{y\}$, all terms with $x \neq y$ vanish at $y$, so $f_E(y) = f(\infty) + (f(y) - f(\infty))\,\delta_y(y) = f(y)$ (checking both $y = \infty$ and $y \neq \infty$).
+
+By linearity of $L$,
+\[
+  L(f_E) \;=\; f(\infty)\,L(\indfn) + \sum_{x \in E} \bigl(f(x) - f(\infty)\bigr)\,L(\delta_x).
+\]
+Whenever $E \supseteq F$, every $x \in E \setminus F$ has $L(\delta_x) = 0$, so
+\[
+  L(f_E) \;=\; f(\infty)\,L(\indfn) + \sum_{x \in F} \bigl(f(x) - f(\infty)\bigr)\,L(\delta_x).
+\]
+Since $L : \Cp{X} \to \R$ is continuous and $f_E \to f$ in $\Cp{X}$, passing to the limit along $E$ yields the desired identity.
+\end{proof}
+
+\begin{proposition}\label{prop:first-hemicompact}
+$\Lp{X_\emptyset}$ is hemicompact.
+\end{proposition}
+
+\begin{proof}
+For each $n \in \N$, let $F_n = \bigcup_{k < n} (\{k\} \times G_k) \subseteq X$, a finite set, and consider the compact finite-dimensional cube $Q_n = [-n, n] \times [-n, n]^{F_n}$. Define $\Psi_n : Q_n \to \Lp{X}$ by sending $w = (w_0, (w_x)_{x \in F_n}) \in Q_n$ to the functional
+\[
+  \Psi_n(w)(f) \;=\; f(\infty)\,w_0 + \sum_{x \in F_n} \bigl(f(x) - f(\infty)\bigr)\,w_x \qquad (f \in \Cp{X}).
+\]
+Each $\Psi_n(w)$ is clearly linear and continuous on $\Cp{X}$ (being a finite linear combination of point evaluations). Moreover, for each fixed $f \in \Cp{X}$, the map $w \mapsto \Psi_n(w)(f)$ is continuous on $Q_n$, so $\Psi_n : Q_n \to \Lp{X}$ is continuous. Therefore $K_n = \Psi_n(Q_n)$ is a compact subset of $\Lp{X}$ for every $n \in \N$.
+
+Now let $H \subseteq \Lp{X}$ be any compact subset. By \cref{lem:block-vanishes}, there exists $m \in \N$ such that $L(\delta_{(k, q)}) = 0$ for all $k \ge m$, $q \in G_k$, and $L \in H$. Since $L(\delta_\infty) = L(0) = 0$ as well, we have $L(\delta_x) = 0$ for all $L \in H$ and all $x \in X \setminus F_m$.
+
+Because $H$ is compact, for each function $h$ in the finite set $\{\indfn\} \cup \{\delta_x : x \in F_m\}$, the continuous map $L \mapsto |L(h)|$ is bounded on $H$. Choose $n \ge m$ large enough that
+\[
+  |L(\indfn)| \;\le\; n \quad \text{and} \quad |L(\delta_x)| \;\le\; n \qquad \text{for all } x \in F_m \text{ and all } L \in H.
+\]
+For every $L \in H$, since $F_m \subseteq F_n$, we still have $L(\delta_x) = 0$ for all $x \in X \setminus F_n$, and $|L(\delta_x)| \le n$ for all $x \in F_n$ (being $0$ for $x \in F_n \setminus F_m$). Setting $w_0 = L(\indfn)$ and $w_x = L(\delta_x)$ for $x \in F_n$, we have $w = (w_0, (w_x)_{x \in F_n}) \in Q_n$, and \cref{lem:repr} gives $L = \Psi_n(w) \in K_n$. Thus $H \subseteq K_n$, proving that $\Lp{X}$ is hemicompact.
+\end{proof}
+
+\section{Non-hemicompactness of \texorpdfstring{$\Lp{X_\N}$}{L\_p(X\_N)} and proof of Theorem~\ref{thm:main}}\label{sec:not-hemicompact}
+
+Now set $Y = X_\N$. Each point $e_i$ ($i \in \N$) of the extra summand is isolated in $Y$, so its indicator function $\delta_{e_i} = \indfn_{\{e_i\}}$ belongs to $\Cp{Y}$. For $k, m \in \N$, define $P_{k, m} \in \Lp{Y}$ by
+\[
+  P_{k, m}(f) \;=\; \frac{1}{k + 1} \sum_{i = 0}^{m - 1} 2^{-i}\,f(e_i) \qquad (f \in \Cp{Y}).
+\]
+Each $P_{k, m}$ is a finite linear combination of point evaluations, hence belongs to $\Lp{Y}$; note that $P_{0, 0} = 0$, and for every $i < m$,
+\begin{equation}\label{eq:partial-spike}
+  P_{k, m}(\delta_{e_i}) \;=\; \frac{2^{-i}}{k + 1}.
+\end{equation}
+
+\begin{lemma}\label{lem:escape}
+For every compact subset $H \subseteq \Lp{Y}$ and every $k \in \N$, there exists $m \in \N$ such that $P_{k, m} \notin H$.
+\end{lemma}
+
+\begin{proof}
+We first note that no functional $L \in \Lp{Y}$ can satisfy $L(\delta_{e_i}) = \frac{2^{-i}}{k + 1}$ for all $i \in \N$. Indeed, suppose such an $L$ existed, and define $g_i = (k + 1)\,2^i\,\delta_{e_i} \in \Cp{Y}$ for $i \in \N$. For every $y \in Y$, we have $g_i(y) = 0$ for all sufficiently large $i$ (for all $i > j$ if $y = e_j$, and for all $i$ otherwise), so $g_i \to 0$ in $\Cp{Y}$. By continuity of $L$, $L(g_i) \to L(0) = 0$. Yet by linearity, $L(g_i) = (k + 1)\,2^i\,L(\delta_{e_i}) = 1$ for every $i \in \N$, a contradiction.
+
+Now suppose towards a contradiction that $P_{k, m} \in H$ for all $m \in \N$. For each $i \in \N$, the set
+\[
+  S_i \;=\; \Bigl\{L \in \Lp{Y} : L(\delta_{e_i}) = \frac{2^{-i}}{k + 1}\Bigr\}
+\]
+is closed in $\Lp{Y}$ because $L \mapsto L(\delta_{e_i})$ is continuous. For any finite subset $F \subseteq \N$, setting $m = 1 + \max(F \cup \{0\})$ yields $P_{k, m} \in H \cap \bigcap_{i \in F} S_i$ by~\eqref{eq:partial-spike}. By compactness of $H$, the intersection $H \cap \bigcap_{i \in \N} S_i$ is nonempty, giving $L \in \Lp{Y}$ with $L(\delta_{e_i}) = \frac{2^{-i}}{k + 1}$ for all $i \in \N$, contradicting the first paragraph.
+\end{proof}
+
+\begin{lemma}\label{lem:tends-zero}
+For every function $m : \N \to \N$, the sequence $(P_{k, m(k)})_{k \in \N}$ converges to $0$ in $\Lp{Y}$.
+\end{lemma}
+
+\begin{proof}
+Fix $f \in \Cp{Y}$. By \cref{lem:score-conv}(ii), $f(e_i) \to f(\infty)$ as $i \to \infty$, so there exists $M \ge 0$ such that $|f(e_i)| \le M$ for all $i \in \N$. Since $\sum_{i = 0}^{m(k) - 1} 2^{-i} \le 2$, we have
+\[
+  \bigl|P_{k, m(k)}(f)\bigr|
+  \;\le\; \frac{1}{k + 1} \sum_{i = 0}^{m(k) - 1} 2^{-i}\,|f(e_i)|
+  \;\le\; \frac{2M}{k + 1} \;\longrightarrow\; 0
+\]
+as $k \to \infty$. Because $f \in \Cp{Y}$ was arbitrary, $P_{k, m(k)} \to 0$ in $\Lp{Y}$.
+\end{proof}
+
+\begin{proposition}\label{prop:second-not-hemicompact}
+$\Lp{X_\N}$ is not hemicompact.
+\end{proposition}
+
+\begin{proof}
+Suppose towards a contradiction that $(H_k)_{k \in \N}$ is a sequence of compact subsets of $\Lp{Y}$ covering every compact subset of $\Lp{Y}$. By \cref{lem:escape}, for each $k \in \N$ we may choose $m(k) \in \N$ such that $P_{k, m(k)} \notin H_k$. By \cref{lem:tends-zero}, $P_{k, m(k)} \to 0$ in $\Lp{Y}$, so the set
+\[
+  K \;=\; \{0\} \cup \bigl\{P_{k, m(k)} : k \in \N\bigr\}
+\]
+is compact in $\Lp{Y}$ (any open cover of $K$ contains an open neighbourhood of $0$, which covers all but finitely many terms of the sequence). Hence $K \subseteq H_k$ for some $k \in \N$, contradicting $P_{k, m(k)} \notin H_k$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Take $X = X_\emptyset$ and $Y = X_\N$. By \cref{prop:xb-tychonoff}, both $X$ and $Y$ are countable zero-dimensional Tychonoff spaces with $\infty$ as their unique non-isolated point. Assertion~(i) is \cref{cor:cp-homeo}, assertion~(ii) is \cref{prop:first-hemicompact}, and assertion~(iii) is \cref{prop:second-not-hemicompact}. Finally, if $e : \Lp{X} \to \Lp{Y}$ were a homeomorphism and $(K_n)_{n \in \N}$ witnessed hemicompactness of $\Lp{X}$, then $(e(K_n))_{n \in \N}$ would witness hemicompactness of $\Lp{Y}$, contradicting~(iii). Thus $\Lp{X}$ and $\Lp{Y}$ are not homeomorphic.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Arhangelskii1992}
+A.\ V.\ Arhangel'skii, \emph{Topological Function Spaces}, Mathematics and its Applications (Soviet Series), vol.~78, Kluwer Academic Publishers, Dordrecht, 1992.
+
+\bibitem{DMM1991}
+T.\ Dobrowolski, W.\ Marciszewski, and J.\ Mogilski, \emph{On topological classification of function spaces $C_p(X)$ of low Borel complexity}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{328} (1991), no.~1, 307--324.
+
+\bibitem{Reznichenko2026a}
+E.\ A.\ Reznichenko, \emph{Hemicompactness and the $k_\omega$-property of free topological vector spaces}, preprint, October 2026, \href{https://arxiv.org/abs/2610.23020}{arXiv:2610.23020}.
+
+\bibitem{Reznichenko2026b}
+E.\ A.\ Reznichenko, \emph{Locally convex spaces with hemicompact weak$^*$ dual}, preprint, October 2026, \href{https://arxiv.org/abs/2610.24615}{arXiv:2610.24615}.
+
+\bibitem{Tkachuk2016}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Functional Equivalencies}, Problem Books in Mathematics, Springer, Cham, 2016.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,284 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\betaN}{\beta\N}
+\newcommand{\norm}[1]{\|#1\|_\infty}
+\newcommand{\indfn}[1]{\mathbf{1}_{#1}}
+
+\title[No $l$-Equivalence for $\beta\mathbb{N}$ and Convergent Sequences]{No $l$-Equivalence Between $\beta\mathbb{N}$ and Compacta with a Convergent Sequence}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by Claude Fable 5.2 (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We give a self-contained proof in $\ZFC$ that the Stone--\v{C}ech compactification $\betaN$ of the discrete natural numbers is not $l$-equivalent to any compact Hausdorff space $Y$ containing a nontrivial convergent sequence: there is no linear homeomorphism between the pointwise function spaces $\Cp{\betaN}$ and $\Cp{Y}$. Given any linear homeomorphism between $\Cp{\betaN}$ and $\Cp{Y}$, the closed graph theorem bounds both the map and its inverse in the supremum norms. Pulling back a sequence of disjointly supported continuous bump functions along the convergent sequence in $Y$ yields a uniformly bounded, point-finite biorthogonal system in $C(\betaN)$ whose functionals tend to zero pointwise. An uncountable almost disjoint family of infinite subsets of $\N$ shows that no such biorthogonal system exists, following Whitley's proof of Phillips's theorem that $c_0$ is not complemented in $\ell_\infty$. In particular, not every infinite compact Hausdorff space is $l$-equivalent to a compact Hausdorff space containing a nontrivial convergent sequence, refuting \TbeOp{0446}.
+\end{abstract}
+\JournalMasthead{TBE-J-00022}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by Claude Fable 5.2, independently reviewed by Claude Opus 5.5, contributed by Deklan Webster. Settles \TbeOp{0446}. Article page: \url{https://topologybyexample.com/journal/00022/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a topological space $X$, let $\Cp{X}$ denote the real vector space of all continuous real-valued functions $f : X \to \R$ endowed with the topology of pointwise convergence (as a subspace of the product $\R^X$). Two topological spaces $X$ and $Y$ are called \emph{$l$-equivalent} if there exists a linear homeomorphism between $\Cp{X}$ and $\Cp{Y}$, and \emph{$t$-equivalent} if $\Cp{X}$ and $\Cp{Y}$ are homeomorphic. A sequence $(s_n)_{n \in \N}$ in a topological space $Y$ is a \emph{nontrivial convergent sequence} if it is injective and converges to some point $y \in Y$.
+
+In his survey of problems in $C_p$-theory~\cite[Problem~25, p.~609]{Arhangelskii1990}, A.\ V.\ Arhangel'skii asked whether every infinite compact Hausdorff space is $t$-equivalent, or $l$-equivalent, to some compact Hausdorff space containing a nontrivial convergent sequence. The $l$-equivalence question is recorded in V.\ V.\ Tkachuk's problem book~\cite[Open Problem~4.4.12, p.~657]{Tkachuk2016} (\TbeOp{0446}), while the $t$-equivalence question (\TbeOp{2717}) remains open.
+
+Let $\betaN$ denote the Stone--\v{C}ech compactification of the discrete space $\N$. In this paper we give a complete, self-contained proof in $\ZFC$ of the following negative result.
+
+\begin{theorem}\label{thm:main}
+Let $Y$ be a compact Hausdorff space containing a nontrivial convergent sequence. Then $\betaN$ and $Y$ are not $l$-equivalent.
+\end{theorem}
+
+\begin{corollary}\label{cor:op0446}
+Not every infinite compact Hausdorff space is $l$-equivalent to a compact Hausdorff space containing a nontrivial convergent sequence. In particular, the statement catalogued as \TbeOp{0446} is false.
+\end{corollary}
+
+\begin{remark}[Literature context]
+No mathematical novelty is claimed for the underlying functional-analytic obstruction. As shown in \cref{lem:closed-graph}, any linear homeomorphism $\Cp{\betaN} \to \Cp{Y}$ is automatically a Banach-space isomorphism $C(\betaN) \to C(Y)$ for the supremum norms. In Banach space theory, $C(\betaN) \cong \ell_\infty$ is a Grothendieck space~\cite{Grothendieck1953} in which $c_0$ is not complemented~\cite{Phillips1940,Whitley1966}, whereas any compact Hausdorff space $Y$ with a nontrivial convergent sequence gives rise to a complemented copy of $c_0$ in $C(Y)$. In $C_p$-theory, Banakh, K\k{a}kol, and \'Sliwa~\cite{BKS2019} characterize the Josefson--Nissenzweig property for $\Cp{X}$ by the existence of a quotient linearly homeomorphic to $c_0$ with the product topology, and observe that $\Cp{\betaN}$ fails this property; further connections between finitely supported measures, convergent sequences, and the Grothendieck property are developed in~\cite{KSZ2020,MSZ2023}. The printed wording of Open Problem~4.4.12 in~\cite{Tkachuk2016} was not verified directly against a physical copy, and literature searches through 2026 located no published note explicitly stating this argument as an answer to that problem. Our aim is to record an elementary, self-contained proof adapting Whitley's almost disjoint family argument~\cite{Whitley1966}.
+\end{remark}
+
+\section{Bounded finitely additive set functions and biorthogonal systems in \texorpdfstring{$C(\betaN)$}{C(beta N)}}
+
+For a compact space $X$, we write $C(X)$ for the Banach space of continuous real-valued functions on $X$ equipped with the supremum norm $\norm{f} = \sup_{x \in X} |f(x)|$. We identify each $m \in \N$ with its image (the principal ultrafilter at $m$) in $\betaN$, so that $\N$ is a dense subset of $\betaN$.
+
+\begin{lemma}\label{lem:fin-measure}
+Let $\Theta : \pow{\N} \to \R$ and $M \ge 0$ satisfy:
+\begin{enumerate}[label=(\roman*)]
+  \item $|\Theta(A)| \le M$ for every $A \subseteq \N$;
+  \item $\Theta(A \cup B) = \Theta(A) + \Theta(B)$ whenever $A, B \subseteq \N$ are disjoint;
+  \item $\Theta(\{k\}) = 0$ for every $k \in \N$.
+\end{enumerate}
+Let $\{A_i : i \in I\}$ be an almost disjoint family of subsets of $\N$, meaning that $A_i \cap A_j$ is finite whenever $i \neq j$. Then the set $\{i \in I : \Theta(A_i) \neq 0\}$ is countable.
+\end{lemma}
+
+\begin{proof}
+Applying~(ii) to $A = B = \emptyset$ gives $\Theta(\emptyset) = \Theta(\emptyset) + \Theta(\emptyset)$, hence $\Theta(\emptyset) = 0$. By induction on the size of a finite set $F \subseteq \N$, conditions~(ii) and~(iii) imply $\Theta(F) = 0$.
+
+Next, suppose $A, B \subseteq \N$ have finite intersection $A \cap B$. Since $A$ and $B \setminus A$ are disjoint with union $A \cup B$, and $B \setminus A$ and $A \cap B$ are disjoint with union $B$, condition~(ii) and $\Theta(A \cap B) = 0$ give
+\[
+  \Theta(A \cup B) \;=\; \Theta(A) + \Theta(B \setminus A) \;=\; \Theta(A) + \Theta(B \setminus A) + \Theta(A \cap B) \;=\; \Theta(A) + \Theta(B).
+\]
+By induction on the cardinality of a finite subset $S \subseteq I$, it follows that
+\begin{equation}\label{eq:ad-additive}
+  \Theta\Bigl(\bigcup_{i \in S} A_i\Bigr) \;=\; \sum_{i \in S} \Theta(A_i),
+\end{equation}
+because when $a \notin S$, the intersection $A_a \cap \bigcup_{i \in S} A_i = \bigcup_{i \in S} (A_a \cap A_i)$ is a finite union of finite sets and therefore finite.
+
+We claim that for every $\varepsilon > 0$, the set $E_\varepsilon = \{i \in I : \Theta(A_i) \ge \varepsilon\}$ is finite. Suppose towards a contradiction that $E_\varepsilon$ is infinite. Choose a natural number $n > M / \varepsilon$ and a subset $S \subseteq E_\varepsilon$ of cardinality $n$. Using~\eqref{eq:ad-additive} and~(i), we obtain
+\[
+  n\varepsilon \;\le\; \sum_{i \in S} \Theta(A_i) \;=\; \Theta\Bigl(\bigcup_{i \in S} A_i\Bigr) \;\le\; M \;<\; n\varepsilon,
+\]
+a contradiction.
+
+Note that $-\Theta$ also satisfies~(i)--(iii) with the same bound $M$. Therefore, for each $j \in \N$, both $\{i \in I : \Theta(A_i) \ge 1/(j+1)\}$ and $\{i \in I : -\Theta(A_i) \ge 1/(j+1)\}$ are finite. Since
+\[
+  \{i \in I : \Theta(A_i) \neq 0\} \;\subseteq\; \bigcup_{j \in \N} \Bigl(\bigl\{i \in I : \Theta(A_i) \ge \tfrac{1}{j+1}\bigr\} \cup \bigl\{i \in I : -\Theta(A_i) \ge \tfrac{1}{j+1}\bigr\}\Bigr),
+\]
+a countable union of finite sets, $\{i \in I : \Theta(A_i) \neq 0\}$ is countable.
+\end{proof}
+
+\begin{lemma}\label{lem:ad-family}
+There exists an uncountable almost disjoint family $\{B_x : x \in \N^\N\}$ of infinite subsets of $\N$.
+\end{lemma}
+
+\begin{proof}
+The set $\bigcup_{n \in \N} \N^n$ of all finite sequences of natural numbers is countable, so there exists an injection $\mathrm{code} : \bigcup_{n \in \N} \N^n \to \N$. For each $x \in \N^\N$, let $x \restriction n = (x(0), \dots, x(n-1)) \in \N^n$ and define
+\[
+  B_x \;=\; \{\mathrm{code}(x \restriction n) : n \in \N\} \;\subseteq\; \N.
+\]
+Since distinct values of $n$ give finite sequences of distinct lengths and $\mathrm{code}$ is injective, each $B_x$ is infinite. If $x, y \in \N^\N$ are distinct, let $i \in \N$ be an index with $x(i) \neq y(i)$. Whenever $\mathrm{code}(x \restriction n) = \mathrm{code}(y \restriction m)$, injectivity of $\mathrm{code}$ forces $n = m$ and $x \restriction n = y \restriction n$, which implies $n \le i$. Hence $B_x \cap B_y \subseteq \{\mathrm{code}(x \restriction n) : n \le i\}$ is finite. Finally, the index set $\N^\N$ has cardinality $\cont > \aleph_0$, so the family is uncountable.
+\end{proof}
+
+\begin{lemma}\label{lem:beta-ext}
+Let $b : \N \to \R$ and $C \ge 0$ satisfy $|b(m)| \le C$ for all $m \in \N$. Then there exists a unique continuous function $G \in C(\betaN)$ such that $G(m) = b(m)$ for all $m \in \N$. Moreover, $\norm{G} \le C$.
+\end{lemma}
+
+\begin{proof}
+Viewing $b$ as a continuous map from the discrete space $\N$ into the compact Hausdorff space $[-C, C]$, the universal property of the Stone--\v{C}ech compactification $\betaN$ yields a continuous extension $G : \betaN \to [-C, C]$ satisfying $G(m) = b(m)$ for all $m \in \N$; in particular, $\norm{G} \le C$. If $G' \in C(\betaN)$ also agrees with $b$ on $\N$, then $G$ and $G'$ are continuous functions into the Hausdorff space $\R$ agreeing on the dense subset $\N \subseteq \betaN$, so $G = G'$.
+\end{proof}
+
+We now prove the combinatorial core of Phillips's theorem~\cite{Phillips1940} in the form of Whitley's argument~\cite{Whitley1966}.
+
+\begin{proposition}\label{prop:no-biorthogonal}
+There do not exist linear functionals $\lambda_n : C(\betaN) \to \R$ ($n \in \N$), continuous functions $u_k \in C(\betaN)$ ($k \in \N$), and constants $M, C \ge 0$ such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $|\lambda_n(g)| \le M \norm{g}$ for all $n \in \N$ and $g \in C(\betaN)$;
+  \item $\lim_{n \to \infty} \lambda_n(g) = 0$ for every $g \in C(\betaN)$;
+  \item $\lambda_n(u_k) = \delta_{kn}$ for all $n, k \in \N$;
+  \item for every $m \in \N$, the set $F_m = \{k \in \N : u_k(m) \neq 0\}$ is finite;
+  \item for every finite subset $K \subseteq \N$ and every $m \in \N$, $\bigl|\sum_{k \in K} u_k(m)\bigr| \le C$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose towards a contradiction that such $\lambda_n$, $u_k$, $M$, and $C$ exist. For each $A \subseteq \N$, define $b_A : \N \to \R$ by
+\[
+  b_A(m) \;=\; \sum_{k \in F_m \cap A} u_k(m).
+\]
+By~(4), $F_m \cap A$ is finite for every $m \in \N$, and by~(5), $|b_A(m)| \le C$ for every $m \in \N$. By \cref{lem:beta-ext}, there is a unique $G_A \in C(\betaN)$ extending $b_A$, and $\norm{G_A} \le C$.
+
+For each $n \in \N$, define $\Theta_n : \pow{\N} \to \R$ by
+\[
+  \Theta_n(A) \;=\; \lambda_n(G_A) - \indfn{A}(n),
+\]
+where $\indfn{A}(n) = 1$ if $n \in A$ and $\indfn{A}(n) = 0$ otherwise. We verify that each $\Theta_n$ satisfies the hypotheses of \cref{lem:fin-measure} with bound $MC + 1$:
+\begin{itemize}
+  \item \emph{Boundedness:} By~(1) and $\norm{G_A} \le C$,
+  \[
+    |\Theta_n(A)| \;\le\; |\lambda_n(G_A)| + |\indfn{A}(n)| \;\le\; M\norm{G_A} + 1 \;\le\; MC + 1.
+  \]
+  \item \emph{Additivity on disjoint sets:} If $A, B \subseteq \N$ are disjoint, then for every $m \in \N$,
+  \[
+    b_{A \cup B}(m) \;=\; \sum_{k \in F_m \cap (A \cup B)} u_k(m) \;=\; \sum_{k \in F_m \cap A} u_k(m) + \sum_{k \in F_m \cap B} u_k(m) \;=\; b_A(m) + b_B(m).
+  \]
+  Thus $G_{A \cup B}$ and $G_A + G_B$ are continuous functions on $\betaN$ agreeing on $\N$, so $G_{A \cup B} = G_A + G_B$ by \cref{lem:beta-ext}. By linearity of $\lambda_n$ and disjointness of $A$ and $B$,
+  \[
+    \Theta_n(A \cup B) \;=\; \lambda_n(G_A) + \lambda_n(G_B) - (\indfn{A}(n) + \indfn{B}(n)) \;=\; \Theta_n(A) + \Theta_n(B).
+  \]
+  \item \emph{Vanishing on singletons:} For any $k \in \N$ and $m \in \N$, we have $b_{\{k\}}(m) = u_k(m)$ (if $k \in F_m$ the sum has the single term $u_k(m)$; if $k \notin F_m$ the sum is $0 = u_k(m)$). By \cref{lem:beta-ext}, $G_{\{k\}} = u_k$. Condition~(3) then gives
+  \[
+    \Theta_n(\{k\}) \;=\; \lambda_n(u_k) - \indfn{\{k\}}(n) \;=\; \delta_{kn} - \delta_{kn} \;=\; 0.
+  \]
+\end{itemize}
+
+Let $\{B_x : x \in \N^\N\}$ be the uncountable almost disjoint family of infinite subsets of $\N$ from \cref{lem:ad-family}. By \cref{lem:fin-measure}, the set $\{x \in \N^\N : \Theta_n(B_x) \neq 0\}$ is countable for every $n \in \N$, so the countable union
+\[
+  \bigcup_{n \in \N} \{x \in \N^\N : \Theta_n(B_x) \neq 0\}
+\]
+is countable. Since $\N^\N$ is uncountable, we may choose $x \in \N^\N$ outside this union. Then $\Theta_n(B_x) = 0$ for every $n \in \N$, which means
+\[
+  \lambda_n(G_{B_x}) \;=\; \indfn{B_x}(n) \qquad \text{for all } n \in \N.
+\]
+In particular, $\lambda_n(G_{B_x}) = 1$ for every $n \in B_x$. Since $B_x$ is infinite, $\lambda_n(G_{B_x})$ does not converge to $0$ as $n \to \infty$, contradicting~(2).
+\end{proof}
+
+\section{Disjoint bump functions and linear maps of \texorpdfstring{$\Cp{X}$}{Cp(X)} spaces}
+
+We next assemble the three elementary topological and functional-analytic ingredients needed to transfer a nontrivial convergent sequence in $Y$ to a biorthogonal system in $C(\betaN)$.
+
+\begin{lemma}\label{lem:bumps}
+Let $Y$ be a compact Hausdorff space and let $(s_n)_{n \in \N}$ be an injective sequence in $Y$ converging to $y \in Y$ with $s_n \neq y$ for all $n \in \N$. Then there exists a sequence $(\psi_n)_{n \in \N}$ in $C(Y)$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $\psi_n(s_n) = 1$ and $\psi_n(y) = 0$ for all $n \in \N$;
+  \item $0 \le \psi_n(z) \le 1$ for all $n \in \N$ and $z \in Y$;
+  \item the nonvanishing sets $\{z \in Y : \psi_n(z) \neq 0\}$ ($n \in \N$) are pairwise disjoint.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\N \cup \{\infty\}$ be the one-point compactification of the discrete space $\N$. Define $e : \N \cup \{\infty\} \to Y$ by $e(n) = s_n$ for $n \in \N$ and $e(\infty) = y$. Because $s_n \to y$ in $Y$, the map $e$ is continuous; because $(s_n)$ is injective and $s_n \neq y$ for all $n$, $e$ is injective. Since $\N \cup \{\infty\}$ is compact and $Y$ is Hausdorff, $e$ is a closed topological embedding.
+
+Define $f_0 : \N \cup \{\infty\} \to \R$ by $f_0(n) = 4 \cdot 2^{-n}$ and $f_0(\infty) = 0$. Since $4 \cdot 2^{-n} \to 0$ as $n \to \infty$, $f_0$ is continuous. Because $Y$ is compact Hausdorff and hence normal, the Tietze extension theorem yields a continuous function $d : Y \to \R$ extending $f_0 \circ e^{-1}$, so that $d(s_n) = 4 \cdot 2^{-n}$ for all $n \in \N$ and $d(y) = 0$.
+
+Define the continuous tent function $\tau : \R \to [0, 1]$ by $\tau(t) = \max(0, 1 - |t|)$, and set
+\[
+  \psi_n(z) \;=\; \tau\bigl(2^n d(z) - 4\bigr) \qquad (n \in \N,\; z \in Y).
+\]
+Then each $\psi_n$ belongs to $C(Y)$ and satisfies $0 \le \psi_n(z) \le 1$ for all $z \in Y$. Moreover,
+\[
+  \psi_n(s_n) \;=\; \tau\bigl(2^n \cdot 4 \cdot 2^{-n} - 4\bigr) \;=\; \tau(0) \;=\; 1
+  \qquad\text{and}\qquad
+  \psi_n(y) \;=\; \tau(-4) \;=\; 0.
+\]
+To verify~(iii), suppose $n \neq m$ and $\psi_n(z) \neq 0$ and $\psi_m(z) \neq 0$ for some $z \in Y$. Without loss of generality $n < m$. Since $\tau(t) \neq 0$ implies $|t| < 1$, we have $|2^n d(z) - 4| < 1$ and $|2^m d(z) - 4| < 1$, whence $2^n d(z) > 3$ and $2^m d(z) < 5$. The first inequality forces $d(z) > 0$. Since $n + 1 \le m$, we have $2 \cdot 2^n = 2^{n+1} \le 2^m$, and multiplying by $d(z) > 0$ gives
+\[
+  6 \;<\; 2 \cdot 2^n d(z) \;\le\; 2^m d(z) \;<\; 5,
+\]
+a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:closed-graph}
+Let $X$ and $Y$ be compact spaces, and let $\varphi : \Cp{X} \to \Cp{Y}$ be a continuous linear map. Then there exists a constant $C \ge 0$ such that $\norm{\varphi(f)} \le C \norm{f}$ for all $f \in C(X)$.
+\end{lemma}
+
+\begin{proof}
+Under the supremum norms, $C(X)$ and $C(Y)$ are Banach spaces. By the closed graph theorem, to show that $\varphi : C(X) \to C(Y)$ is bounded it suffices to check that its graph is sequentially closed. Let $(v_n)_{n \in \N}$ be a sequence in $C(X)$, $f \in C(X)$, and $g \in C(Y)$ such that $\norm{v_n - f} \to 0$ and $\norm{\varphi(v_n) - g} \to 0$. Since uniform convergence implies pointwise convergence, $v_n \to f$ in $\Cp{X}$. Continuity of $\varphi : \Cp{X} \to \Cp{Y}$ then gives $\varphi(v_n)(y) \to \varphi(f)(y)$ for every $y \in Y$. On the other hand, $\norm{\varphi(v_n) - g} \to 0$ implies $\varphi(v_n)(y) \to g(y)$ for every $y \in Y$. By uniqueness of limits in $\R$, $\varphi(f)(y) = g(y)$ for all $y \in Y$, so $\varphi(f) = g$.
+\end{proof}
+
+\begin{lemma}\label{lem:finite-support}
+Let $X$ and $Y$ be topological spaces, let $\varphi : \Cp{X} \to \Cp{Y}$ be a continuous linear map, and let $y \in Y$. Then there exists a finite subset $F \subseteq X$ such that $\varphi(f)(y) = 0$ for every $f \in C(X)$ satisfying $f(x) = 0$ for all $x \in F$.
+\end{lemma}
+
+\begin{proof}
+The set $W = \{k \in \Cp{Y} : |k(y)| < 1\}$ is an open neighbourhood of the zero function $0$ in $\Cp{Y}$. Since $\varphi$ is continuous and linear, $\varphi(0) = 0$, so $\varphi^{-1}(W)$ is a neighbourhood of $0$ in $\Cp{X}$. By definition of the pointwise topology, there exist a finite set $F \subseteq X$ and $\delta > 0$ such that every $h \in C(X)$ with $|h(x)| < \delta$ for all $x \in F$ satisfies $|\varphi(h)(y)| < 1$.
+
+Now let $f \in C(X)$ vanish on $F$, and suppose towards a contradiction that $\varphi(f)(y) \neq 0$. Set $c = \varphi(f)(y)^{-1}$ and $h = c f$. Then $h(x) = 0$ for all $x \in F$, so $|h(x)| < \delta$ for all $x \in F$, whence $1 = |c\,\varphi(f)(y)| = |\varphi(h)(y)| < 1$, a contradiction.
+\end{proof}
+
+\section{Proof of the main theorem}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Suppose towards a contradiction that $Y$ is a compact Hausdorff space containing a nontrivial convergent sequence $(s_n^0)_{n \in \N}$ converging to $y \in Y$, and that $S : \Cp{\betaN} \to \Cp{Y}$ is a linear homeomorphism with inverse $T = S^{-1} : \Cp{Y} \to \Cp{\betaN}$.
+
+Since $(s_n^0)$ is injective, there is at most one index $n_0 \in \N$ with $s_{n_0}^0 = y$. Defining $s_n = s_{n + n_0 + 1}^0$ if such an $n_0$ exists, and $s_n = s_n^0$ otherwise, we obtain an injective sequence $(s_n)_{n \in \N}$ in $Y$ converging to $y$ with $s_n \neq y$ for all $n \in \N$.
+
+By \cref{lem:bumps}, there exist continuous functions $\psi_k \in C(Y)$ ($k \in \N$) such that $\psi_k(s_k) = 1$, $\psi_k(y) = 0$, $0 \le \psi_k \le 1$, and the sets $\{z \in Y : \psi_k(z) \neq 0\}$ are pairwise disjoint. By \cref{lem:closed-graph}, there exist constants $C_S, C_T \ge 0$ such that
+\[
+  \norm{S(g)} \;\le\; C_S \norm{g} \quad (g \in C(\betaN))
+  \qquad\text{and}\qquad
+  \norm{T(f)} \;\le\; C_T \norm{f} \quad (f \in C(Y)).
+\]
+
+Define linear functionals $\lambda_n : C(\betaN) \to \R$ and functions $u_k \in C(\betaN)$ by
+\[
+  \lambda_n(g) \;=\; S(g)(s_n) - S(g)(y)
+  \qquad\text{and}\qquad
+  u_k \;=\; T(\psi_k)
+  \qquad (n, k \in \N).
+\]
+We check that $(\lambda_n)$ and $(u_k)$ satisfy all five conditions of \cref{prop:no-biorthogonal} with constants $M = 2 C_S$ and $C = C_T$:
+\begin{enumerate}[label=(\arabic*)]
+  \item For all $n \in \N$ and $g \in C(\betaN)$,
+  \[
+    |\lambda_n(g)| \;=\; |S(g)(s_n) - S(g)(y)| \;\le\; |S(g)(s_n)| + |S(g)(y)| \;\le\; 2\norm{S(g)} \;\le\; 2C_S \norm{g}.
+  \]
+  \item For every $g \in C(\betaN)$, the function $S(g) \in C(Y)$ is continuous at $y$, and $s_n \to y$, so $\lambda_n(g) = S(g)(s_n) - S(g)(y) \to 0$ as $n \to \infty$.
+  \item For all $n, k \in \N$, since $S(u_k) = S(T(\psi_k)) = \psi_k$ and $\psi_k(y) = 0$, we have $\lambda_n(u_k) = \psi_k(s_n)$. If $k = n$, then $\psi_n(s_n) = 1$. If $k \neq n$, then $\psi_n(s_n) = 1 \neq 0$ and pairwise disjointness of the nonvanishing sets force $\psi_k(s_n) = 0$. Thus $\lambda_n(u_k) = \delta_{kn}$.
+  \item Fix $m \in \N$. Applying \cref{lem:finite-support} to $T : \Cp{Y} \to \Cp{\betaN}$ at the point $m \in \betaN$ yields a finite set $F \subseteq Y$ such that $T(f)(m) = 0$ whenever $f \in C(Y)$ vanishes on $F$. Consequently,
+  \[
+    \{k \in \N : u_k(m) \neq 0\} \;\subseteq\; \bigcup_{z \in F} \{k \in \N : \psi_k(z) \neq 0\}.
+  \]
+  By pairwise disjointness of the nonvanishing sets, each set $\{k \in \N : \psi_k(z) \neq 0\}$ contains at most one element. Since $F$ is finite, $\{k \in \N : u_k(m) \neq 0\}$ is finite.
+  \item Let $K \subseteq \N$ be finite. For each $z \in Y$, at most one $k \in K$ satisfies $\psi_k(z) \neq 0$, so $0 \le \sum_{k \in K} \psi_k(z) \le 1$, which implies $\norm{\sum_{k \in K} \psi_k} \le 1$. By linearity of $T$, for every $m \in \N$,
+  \[
+    \biggl|\sum_{k \in K} u_k(m)\biggr|
+    \;=\; \biggl|T\biggl(\sum_{k \in K} \psi_k\biggr)(m)\biggr|
+    \;\le\; \norm{T\biggl(\sum_{k \in K} \psi_k\biggr)}
+    \;\le\; C_T \norm{\sum_{k \in K} \psi_k}
+    \;\le\; C_T.
+  \]
+\end{enumerate}
+This contradicts \cref{prop:no-biorthogonal}, completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:op0446}]
+The Stone--\v{C}ech compactification $\betaN$ is an infinite compact Hausdorff (and hence Tychonoff) space. By \cref{thm:main}, $\betaN$ is not $l$-equivalent to any compact Hausdorff space containing a nontrivial convergent sequence.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Arhangelskii1990}
+A.\ V.\ Arhangel'skii, \emph{Problems in $C_p$-theory}, in \emph{Open Problems in Topology} (J.\ van Mill and G.\ M.\ Reed, eds.), North-Holland, Amsterdam, 1990, pp.~601--615.
+
+\bibitem{BKS2019}
+T.\ Banakh, J.\ K\k{a}kol, and W.\ \'Sliwa, \emph{Josefson--Nissenzweig property for $C_p$-spaces}, Rev.\ R.\ Acad.\ Cienc.\ Exactas F\'is.\ Nat.\ Ser.\ A Mat.\ RACSAM \textbf{113} (2019), no.~4, 3015--3030; \href{https://arxiv.org/abs/1809.07054}{arXiv:1809.07054}.
+
+\bibitem{Grothendieck1953}
+A.\ Grothendieck, \emph{Sur les applications lin\'eaires faiblement compactes d'espaces du type $C(K)$}, Canad.\ J.\ Math.\ \textbf{5} (1953), 129--173.
+
+\bibitem{KSZ2020}
+J.\ K\k{a}kol, D.\ Sobota, and L.\ Zdomskyy, \emph{The Josefson--Nissenzweig theorem, Grothendieck property, and finitely supported measures on compact spaces}, \href{https://arxiv.org/abs/2009.07552}{arXiv:2009.07552} (2020).
+
+\bibitem{MSZ2023}
+W.\ Marciszewski, D.\ Sobota, and L.\ Zdomskyy, \emph{On sequences of finitely supported measures related to the Josefson--Nissenzweig theorem}, \href{https://arxiv.org/abs/2303.03809}{arXiv:2303.03809} (2023).
+
+\bibitem{Phillips1940}
+R.\ S.\ Phillips, \emph{On linear transformations}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{48} (1940), no.~3, 516--541.
+
+\bibitem{Tkachuk2016}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Functional Equivalencies}, Problem Books in Mathematics, vol.~4, Springer, Cham, 2016.
+
+\bibitem{Whitley1966}
+R.\ Whitley, \emph{Projecting $m$ onto $c_0$}, Amer.\ Math.\ Monthly \textbf{73} (1966), no.~3, 285--286.
+\end{thebibliography}
+
+\end{document}

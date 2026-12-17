@@ -1,0 +1,62 @@
+id: TBE-J-00023
+slug: schroeder-bernstein-l-embeddings
+title: "Failure of the Schröder–Bernstein Property for Mutual $l$-Embeddings"
+short_title: "Failure of Schröder–Bernstein for mutual $l$-embeddings"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Opus 5.5"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 counterexample and proof"
+open_problems:
+  - TBE-OP-0449
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0449.not_mutualLEmbeddingImpliesLEquiv
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0449.rigid
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0449.Sky.embedding
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0449.operator_obstruction
+abstract: >-
+  We construct in $\mathsf{ZFC}$ two Tychonoff spaces $X$ and $Y$ such that each
+  admits an $l$-embedding into the other—a closed topological embedding accompanied
+  by a continuous linear extension operator between the pointwise function spaces
+  $C_p(X)$ and $C_p(Y)$—yet $X$ and $Y$ are not $l$-equivalent. This answers in
+  the negative the general Tychonoff case of Arhangel'skii's Schröder–Bernstein
+  problem for mutual $l$-embeddings (Tkachuk, *A $C_p$-Theory Problem Book*,
+  Vol. 4, Open Problem 4.4.6). Each space consists of two sequences of copies of
+  two rigid graphs over $[0,1]$ whose free-ultrafilter limits along each label
+  are identified in a common remainder $\mathbb{N}^* \times [0,1]$, with one
+  branch offset by a single extra initial sheet in $X$ and aligned in $Y$.
+  Simple shift retractions yield mutual $l$-embeddings. Conversely, any linear
+  homeomorphism between $C_p(X)$ and $C_p(Y)$ is represented by finitely
+  supported rows; continuous-selection and rigidity arguments isolate a label
+  where the two branches decouple into invertible operators on $\ell^\infty$.
+  Padding by zero on the extra sheet produces an injective non-surjective
+  operator whose difference from the bijective operator on the other branch is
+  compact, contradicting the Fredholm alternative.
+novelty_note: >-
+  This settles the general Tychonoff case of Open Problem 4.4.6 (TBE-OP-0449) in
+  V. V. Tkachuk, *A $C_p$-Theory Problem Book: Functional Equivalencies* (Vol. 4,
+  Springer, 2016, p. 656; attributed to A. V. Arhangel'skii, 1991), in
+  $\mathsf{ZFC}$. The paired-branch and index-shift architecture is inspired by
+  P. Koszmider, *A $C(K)$ Banach space which does not have the
+  Schroeder–Bernstein property*, Studia Mathematica 212 (2012), no. 2, 95–117
+  (arXiv:1106.2917), which resolved the Banach-space Schröder–Bernstein problem
+  (originally answered negatively in general by W. T. Gowers, Bull. London Math.
+  Soc. 28 (1996), 297–304) within the class of $C(K)$ spaces. Because our
+  constructed spaces are Tychonoff but neither compact nor metrizable, the
+  compact metrizable case of Open Problem 4.4.6 (TBE-OP-0307) remains open.
+  Literature searches through 2026 located no prior published resolution of the
+  general Tychonoff case of Open Problem 4.4.6; no priority claim is made beyond
+  the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00023-v1.0.0.pdf"

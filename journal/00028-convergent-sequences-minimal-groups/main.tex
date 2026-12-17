@@ -1,0 +1,434 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Rank}{\operatorname{Rank}}
+\newcommand{\common}{\operatorname{common}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\title[Convergent Sequences in Countably Compact Minimal Groups]{Convergent Sequences in Infinite Countably Compact Minimal Groups}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that every infinite precompact minimal Hausdorff topological group---that is, every infinite minimal Hausdorff topological group that embeds as a dense subgroup of a compact Hausdorff group---contains a nontrivial convergent sequence. Since every countably compact Hausdorff topological group is precompact, it follows that every infinite countably compact minimal Hausdorff topological group, and in particular every infinite countably compact totally minimal Hausdorff topological group, contains a nontrivial convergent sequence. This answers in the affirmative Problem~23 of Dikranjan and Shakhmatov (2007) and Question~9.1(i)--(ii) of Dikranjan and Megrelishvili (2014). Assuming towards a contradiction that a dense minimal subgroup $G$ of a compact Hausdorff group $K$ contains no nontrivial convergent sequence, essentiality of $G$ in $K$ forces every descending sequence of closed normal subgroups of $K$ with finite intersection to become finite, while $G$ meets every compact first-countable subspace of $K$ in a finite set. From these two obstructions we prove successively that every closed totally disconnected normal subgroup of $K$ is finite, that every closed abelian normal subgroup of $K$ is finite (via finite-orbit averaging of rational functionals on the Pontryagin dual), and---using a volume-packing bound on chains of closed connected normal subgroups inside finite-dimensional unitary representations from the Peter--Weyl theorem---that $K$ itself is first-countable, contradicting that $G$ is infinite.
+\end{abstract}
+\JournalMasthead{TBE-J-00028}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0242} and \TbeOp{1576}. Article page: \url{https://topologybyexample.com/journal/00028/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Every infinite compact Hausdorff topological group contains a nontrivial convergent sequence, a classical consequence of the Ivanovskii--Kuz'minov--Vilenkin theorem that compact groups are dyadic. For \emph{countably compact} Hausdorff topological groups, however, this fails: Hajnal and Juh\'asz~\cite{HJ1976} (under $\CH$) and van Douwen~\cite{vanDouwen1980} (under Martin's Axiom) constructed infinite countably compact Hausdorff groups with no nontrivial convergent sequences.
+
+A Hausdorff topological group $(G, \tau)$ is \emph{minimal} (Stephenson~\cite{Stephenson1971}) if $\tau$ admits no strictly coarser Hausdorff group topology, and \emph{totally minimal} if every continuous surjective homomorphism from $G$ onto a Hausdorff topological group is open (equivalently, every Hausdorff quotient of $G$ is minimal). In the abelian case, the Prodanov--Stoyanov theorem~\cite{PS1984} shows that every minimal abelian group is precompact, and Shakhmatov~\cite{Shakhmatov2009} proved that every infinite minimal abelian group contains a nontrivial convergent sequence. On the other hand, Shakhmatov~\cite{Shakhmatov2009} also constructed, for every uncountable regular cardinal $\kappa$, a non-abelian totally minimal group topology on the free group of rank $\kappa$ with no nontrivial convergent sequences.
+
+This left open the natural question of whether combining minimality with countable compactness forces the existence of nontrivial convergent sequences in the non-abelian case. Specifically, D.\ Dikranjan and D.\ Shakhmatov~\cite[Ch.~41, Problem~23, p.~393]{DS2007} (recalled in~\cite[p.~26]{DS2018}) asked whether every infinite countably compact minimal Hausdorff topological group must contain a nontrivial convergent sequence (\TbeOp{0242}), and D.\ Dikranjan and M.\ Megrelishvili~\cite[Ch.~6, Question~9.1(i)--(ii), p.~314]{DM2014} reiterated the question for both countably compact minimal and countably compact totally minimal groups (\TbeOp{1576}).
+
+In this paper we answer both questions affirmatively in $\ZFC$ by proving a more general theorem for all precompact minimal groups. Throughout, a \emph{nontrivial convergent sequence} in a space $X$ means an injective sequence $(x_n)_{n \in \N}$ in $X$ that converges to some point $x \in X$.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be an infinite minimal Hausdorff topological group that embeds as a dense topological subgroup of a compact Hausdorff group $K$. Then $G$ contains a nontrivial convergent sequence.
+\end{theorem}
+
+\begin{corollary}\label{cor:cc}
+Every infinite countably compact (more generally, pseudocompact) minimal Hausdorff topological group---and in particular every infinite countably compact totally minimal Hausdorff topological group---contains a nontrivial convergent sequence.
+\end{corollary}
+
+Combined with the Prodanov--Stoyanov theorem~\cite{PS1984}, \cref{thm:main} also recovers Shakhmatov's theorem~\cite{Shakhmatov2009} that every infinite minimal abelian group contains a nontrivial convergent sequence.
+
+\begin{remark}[Literature status]
+\Cref{cor:cc} settles Problem~23 of Dikranjan and Shakhmatov~\cite{DS2007} (\TbeOp{0242}) and Question~9.1(i)--(ii) of Dikranjan and Megrelishvili~\cite{DM2014} (\TbeOp{1576}) in $\ZFC$. Literature searches through 2026 located no prior published resolution of the general non-nilpotent countably compact or precompact minimal cases. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Minimality, essentiality, and descending chains}
+
+In this section we record the basic consequences of minimality and the assumed absence of nontrivial convergent sequences. We identify a topological subgroup $G$ of a compact Hausdorff group $K$ with its image under the embedding; when convenient we write $G \le K$ with the subspace topology.
+
+\begin{lemma}[Minimality implies essentiality~\cite{Stephenson1971,Banaschewski1974}]\label{lem:essential}
+Let $G$ be a dense minimal subgroup of a Hausdorff topological group $K$. Then $G$ is \emph{essential} in $K$: for every nontrivial closed normal subgroup $N \trianglelefteq K$, we have $G \cap N \neq \{1\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that $N \trianglelefteq K$ is a nontrivial closed normal subgroup with $G \cap N = \{1\}$. Let $q : K \to K/N$ be the quotient homomorphism; since $N$ is closed in $K$, the quotient group $K/N$ is Hausdorff. The restriction $q|_G : G \to K/N$ is a continuous injective homomorphism, so pulling back the topology of $K/N$ along $q|_G$ defines a coarser Hausdorff group topology $\tau'$ on $G$. By minimality of $G$, $\tau'$ coincides with the subspace topology $\tau$ on $G$, so $q|_G$ is a topological embedding.
+
+Pick $x \in N \setminus \{1\}$. Since $K$ is Hausdorff and regular, there is an open neighbourhood $U$ of $1$ in $K$ such that $x \notin \cl{U}$. Because $q|_G$ is an embedding, there exists an open neighbourhood $V$ of $1$ in $K$ such that $G \cap (V N) \subseteq U$. Since $V N$ is open in $K$ and $G$ is dense in $K$, we have $V N \subseteq \cl{G \cap V N} \subseteq \cl{U}$. In particular, $x \in N \subseteq V N \subseteq \cl{U}$, contradicting $x \notin \cl{U}$.
+\end{proof}
+
+\begin{lemma}[Extracting an injective sequence]\label{lem:extract-seq}
+Let $G$ be a Hausdorff topological group. If there exists a sequence $(x_n)_{n \in \N}$ in $G \setminus \{1\}$ converging to $1$, then $G$ contains a nontrivial convergent sequence.
+\end{lemma}
+
+\begin{proof}
+The range $R = \{x_n : n \in \N\}$ must be infinite: otherwise $R$ is finite, hence closed in the Hausdorff space $G$, so $1 = \lim_{n \to \infty} x_n \in R$, contradicting $x_n \neq 1$. Choose an injection $z : \N \to R$. For any neighbourhood $U$ of $1$ in $G$, the set $\{n \in \N : x_n \notin U\}$ is finite, so $R \setminus U$ is finite, and hence $\{k \in \N : z(k) \notin U\} = z^{-1}(R \setminus U)$ is finite. Thus $(z(k))_{k \in \N}$ is an injective sequence converging to $1$.
+\end{proof}
+
+\begin{lemma}[Small traces in first-countable compacta]\label{lem:small-trace}
+Let $G$ be a topological subgroup of a Hausdorff topological group $K$ such that $G$ contains no nontrivial convergent sequence. If $B$ is a compact first-countable space and $j : B \to K$ is a continuous injection, then $j(B) \cap G$ is finite.
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that $j(B) \cap G$ is infinite. Choose a sequence $(b_n)_{n \in \N}$ of pairwise distinct points in $B$ with $a_n = j(b_n) \in G$. Because $B$ is compact and first-countable, it is sequentially compact, so there exists a strictly increasing sequence $(u_n)_{n \in \N}$ of natural numbers such that $b_{u_n} \to b$ in $B$ for some $b \in B$. By continuity of $j$, we have $a_{u_n} \to j(b)$ in $K$, and hence
+\[
+  a_{u_n}^{-1} a_{u_{n+1}} \;\longrightarrow\; j(b)^{-1} j(b) \;=\; 1
+\]
+in $G$. Since $j$ is injective and the points $b_{u_n}$ are pairwise distinct, $a_{u_n}^{-1} a_{u_{n+1}} \neq 1$ for every $n \in \N$. By \cref{lem:extract-seq}, $G$ contains a nontrivial convergent sequence, a contradiction.
+\end{proof}
+
+We now derive the key descending-chain property on $K$.
+
+\begin{definition}\label{def:stops}
+We say that a topological group $K$ satisfies \emph{property $\mathsf{(DC)}$} if for every antitone sequence $S_0 \supseteq S_1 \supseteq \cdots$ of closed normal subgroups of $K$ whose intersection $\bigcap_{n=0}^{\infty} S_n$ is finite, there exists $n \in \N$ such that $S_n$ is finite.
+\end{definition}
+
+\begin{lemma}\label{lem:eventually-small}
+Let $K$ be a compact topological group, let $(S_n)_{n \in \N}$ be an antitone sequence of closed subgroups of $K$, and let $U \subseteq K$ be an open set containing $\bigcap_{n=0}^{\infty} S_n$. Then $S_n \subseteq U$ for all sufficiently large $n$.
+\end{lemma}
+
+\begin{proof}
+The closed sets $(K \setminus U) \cap S_n$ form an antitone sequence with empty intersection in the compact space $K$, so $(K \setminus U) \cap S_{n_0} = \emptyset$ for some $n_0$, whence $S_n \subseteq S_{n_0} \subseteq U$ for all $n \ge n_0$.
+\end{proof}
+
+\begin{proposition}[Descending-chain obstruction]\label{prop:stops}
+Let $G$ be a dense minimal subgroup of a compact Hausdorff group $K$. If $G$ contains no nontrivial convergent sequence, then $K$ satisfies property $\mathsf{(DC)}$.
+\end{proposition}
+
+\begin{proof}
+Suppose towards a contradiction that $(S_n)_{n \in \N}$ is an antitone sequence of infinite closed normal subgroups of $K$ whose intersection $S = \bigcap_{n=0}^{\infty} S_n$ is finite. Then $S \setminus \{1\}$ is finite and hence closed, so $U = K \setminus (S \setminus \{1\})$ is an open neighbourhood of $1$ in $K$. By continuity of $(x, y) \mapsto x y^{-1}$ and regularity of $K$, choose a closed neighbourhood $W$ of $1$ in $K$ such that $W W^{-1} \subseteq U$.
+
+Because $K$ is compact, it admits small conjugation-invariant neighbourhoods of $1$: the set $\{(g, x) \in K \times K : g x g^{-1} \in \Int W\}$ is open and contains $K \times \{1\}$, so by compactness of $K$ there is an open neighbourhood $T$ of $1$ with $g T g^{-1} \subseteq W$ for all $g \in K$. Put
+\[
+  V \;=\; \bigcap_{g \in K} g^{-1} W g \;=\; \{x \in K : \forall g \in K,\; g x g^{-1} \in W\}.
+\]
+Then $T \subseteq V \subseteq W$, so $V$ is a closed conjugation-invariant neighbourhood of $1$ in $K$ satisfying $V V^{-1} \subseteq U$. In particular, $S \cap V = \{1\}$ (if $x \in S \cap V$ and $x \neq 1$, then $x = x \cdot 1^{-1} \in V V^{-1} \subseteq U$, contradicting $x \in S \setminus \{1\}$).
+
+Let $R = V V^{-1}$; as the continuous image of the compact set $V \times V$, $R$ is closed in $K$. We claim that $S \subseteq \Int V \cup (K \setminus R)$. Indeed, if $x \in S \cap R$, then $x \in S \cap U = \{1\}$, so $x = 1 \in \Int V$. By \cref{lem:eventually-small}, there exists $n_0 \in \N$ such that $S_m \subseteq \Int V \cup (K \setminus R)$ for all $m \ge n_0$.
+
+For each $i \in \N$, define $T_i = S_{n_0 + i} \cap V$. If $x, y \in T_i$, then $x y^{-1} \in S_{n_0 + i} \cap R$, whence $x y^{-1} \in \Int V \subseteq V$, and therefore $x y^{-1} \in T_i$. Since $1 \in T_i$ and both $S_{n_0+i}$ and $V$ are closed and conjugation-invariant, each $T_i$ is a closed normal subgroup of $K$, and $(T_i)_{i \in \N}$ is antitone with
+\[
+  \bigcap_{i=0}^{\infty} T_i \;=\; S \cap V \;=\; \{1\}.
+\]
+Moreover, $T_i \neq \{1\}$ for every $i \in \N$: pick an open neighbourhood $O$ of $1$ in $K$ with $O^{-1} O \subseteq V$; since $K$ is compact, finitely many left translates $k_1 O, \dots, k_r O$ cover $K$. Because $S_{n_0 + i}$ is infinite, by the pigeonhole principle two distinct elements $x, y \in S_{n_0 + i}$ lie in the same translate $k_j O$, giving $1 \neq x^{-1} y \in S_{n_0 + i} \cap O^{-1} O \subseteq S_{n_0 + i} \cap V = T_i$.
+
+By \cref{lem:essential}, for each $i \in \N$ we may choose $g_i \in (G \cap T_i) \setminus \{1\}$. For any open neighbourhood $O'$ of $1$ in $K$, \cref{lem:eventually-small} applied to $(T_i)_{i \in \N}$ yields $T_i \subseteq O'$ for all sufficiently large $i$, so $g_i \to 1$ in $K$ and hence in $G$. By \cref{lem:extract-seq}, $G$ contains a nontrivial convergent sequence, a contradiction.
+\end{proof}
+
+\section{Independent families of maximal kernels and profinite normal subgroups}
+
+Throughout this section, $K$ is a compact Hausdorff topological group. For a subgroup $A \le K$ and a set $\mathcal{F}$ of subgroups of $K$, write
+\[
+  \common(A, \mathcal{F}) \;=\; A \cap \bigcap_{M \in \mathcal{F}} M.
+\]
+
+\begin{definition}\label{def:max-kernel}
+Let $A \trianglelefteq K$ be a closed normal subgroup.
+\begin{enumerate}[label=(\roman*)]
+  \item A closed normal subgroup $M \trianglelefteq K$ is a \emph{maximal $K$-invariant kernel in $A$} if $M < A$ and for every closed normal subgroup $L \trianglelefteq K$ with $L \le A$ and $L \not\le M$, we have $L M = A$ (equivalently, for every $x \in A$ there exists $y \in L$ with $x y^{-1} \in M$).
+  \item A family $\mathcal{F}$ of maximal $K$-invariant kernels in $A$ is \emph{independent} if for every $M \in \mathcal{F}$, we have $\common(A, \mathcal{F} \setminus \{M\}) \not\le M$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Finite subdirect reduction]\label{prop:finite-kernels}
+Suppose $K$ satisfies property $\mathsf{(DC)}$. Let $A \trianglelefteq K$ be a closed normal subgroup, and let $\mathcal{F}$ be a family of maximal $K$-invariant kernels in $A$ such that $\common(A, \mathcal{F})$ is finite. Then there exists a finite subfamily $\mathcal{E} \subseteq \mathcal{F}$ such that $\common(A, \mathcal{E})$ is finite.
+\end{proposition}
+
+\begin{proof}
+We first verify three properties of independent subfamilies of $\mathcal{F}$.
+
+\emph{Claim 1: The union of a chain of independent subfamilies of $\mathcal{F}$ is independent.}
+Let $\mathcal{C}$ be a chain (under inclusion) of independent subfamilies of $\mathcal{F}$, and let $M \in \bigcup \mathcal{C}$. Choose $J_0 \in \mathcal{C}$ with $M \in J_0$, and pick $x \in A \setminus M$. For each $J \in \mathcal{C}$, define
+\[
+  T_J \;=\; \{y \in \common(A, J \setminus \{M\}) : x y^{-1} \in M\}.
+\]
+Each $T_J$ is closed in $K$, and $J_1 \subseteq J_2$ implies $T_{J_2} \subseteq T_{J_1}$, so $\{T_J : J \in \mathcal{C}\}$ is a downward-directed family of closed subsets of the compact space $K$. Moreover, each $T_J$ is nonempty: let $R = \max(J_0, J)$ in the chain $\mathcal{C}$; since $R$ is independent and $M \in R$, we have $\common(A, R \setminus \{M\}) \not\le M$, so maximality of $M$ yields $y \in \common(A, R \setminus \{M\})$ with $x y^{-1} \in M$, whence $y \in T_R \subseteq T_J$. By compactness of $K$, there exists $y \in \bigcap_{J \in \mathcal{C}} T_J$. Then $y \in \common(A, (\bigcup \mathcal{C}) \setminus \{M\})$ and $x y^{-1} \in M$. If $\common(A, (\bigcup \mathcal{C}) \setminus \{M\}) \le M$, then $y \in M$ and hence $x = (x y^{-1}) y \in M$, contradicting $x \notin M$. Thus $\bigcup \mathcal{C}$ is independent.
+
+\emph{Claim 2: If $\mathcal{E} \subseteq \mathcal{F}$ is independent and $N \in \mathcal{F}$ satisfies $\common(A, \mathcal{E}) \not\le N$, then $\mathcal{E} \cup \{N\}$ is independent.}
+Note first that $N \notin \mathcal{E}$ (else $\common(A, \mathcal{E}) \le N$). For $M = N$, the condition $\common(A, (\mathcal{E} \cup \{N\}) \setminus \{N\}) = \common(A, \mathcal{E}) \not\le N$ holds by hypothesis. Now let $M \in \mathcal{E}$. Since $\mathcal{E}$ is independent, pick $x \in \common(A, \mathcal{E} \setminus \{M\}) \setminus M$. Because $\common(A, \mathcal{E}) \not\le N$ and $N$ is a maximal $K$-invariant kernel in $A$, there exists $y \in \common(A, \mathcal{E})$ such that $x y^{-1} \in N$. Then $x y^{-1} \in \common(A, (\mathcal{E} \cup \{N\}) \setminus \{M\})$. If $\common(A, (\mathcal{E} \cup \{N\}) \setminus \{M\}) \le M$, then $x y^{-1} \in M$, and since $y \in \common(A, \mathcal{E}) \le M$ we get $x = (x y^{-1}) y \in M$, a contradiction. Thus $\mathcal{E} \cup \{N\}$ is independent.
+
+\emph{Claim 3: Any independent subfamily $\mathcal{E} \subseteq \mathcal{F}$ with $\common(A, \mathcal{E})$ finite is itself finite.}
+Suppose towards a contradiction that $\mathcal{E}$ is infinite, and choose a sequence $(L_i)_{i \in \N}$ of pairwise distinct members of $\mathcal{E}$. For each $n \in \N$, set $\mathcal{E}_n = \mathcal{E} \setminus \{L_i : i \ge n\}$ and $S_n = \common(A, \mathcal{E}_n)$. Then $(S_n)_{n \in \N}$ is an antitone sequence of closed normal subgroups of $K$, and $\bigcap_{n=0}^{\infty} S_n \le \common(A, \mathcal{E})$ is finite (every $M \in \mathcal{E}$ belongs either to $\mathcal{E}_0$ or to $\mathcal{E}_{i+1}$ if $M = L_i$). By property $\mathsf{(DC)}$, there exists $n \in \N$ such that $S_n$ is finite. On the other hand, by independence of $\mathcal{E}$, for every $i \in \N$ we may pick $x_i \in \common(A, \mathcal{E} \setminus \{L_i\}) \setminus L_i$. The elements $x_i$ are pairwise distinct (if $i \neq j$, then $x_j \in L_i$ whereas $x_i \notin L_i$), and for every $i \ge n$ we have $\mathcal{E}_n \subseteq \mathcal{E} \setminus \{L_i\}$ and hence $x_i \in S_n$, contradicting that $S_n$ is finite.
+
+To complete the proof, apply Zorn's lemma (via Claim~1, starting from $\emptyset$) to obtain a maximal independent subfamily $\mathcal{E} \subseteq \mathcal{F}$. By Claim~2 and maximality of $\mathcal{E}$, we have $\common(A, \mathcal{E}) \le N$ for every $N \in \mathcal{F}$, so $\common(A, \mathcal{E}) \le \common(A, \mathcal{F})$ is finite. By Claim~3, $\mathcal{E}$ is finite.
+\end{proof}
+
+We now apply \cref{prop:finite-kernels} to show that under property $\mathsf{(DC)}$, $K$ has no infinite closed totally disconnected normal subgroups.
+
+\begin{lemma}\label{lem:separate-profinite}
+Let $C \trianglelefteq K$ be a closed totally disconnected normal subgroup of a compact Hausdorff group $K$. For every $x \in C \setminus \{1\}$, there exists a closed normal subgroup $N \trianglelefteq K$ such that $N \le C$, $[C : N] < \infty$, and $x \notin N$.
+\end{lemma}
+
+\begin{proof}
+Since $C$ is a compact Hausdorff totally disconnected topological group, van Dantzig's theorem yields an open subgroup $B \le C$ with $x \notin B$. Because $B$ is open in $C$, it is also closed in $C$, hence compact and closed in $K$. Let $N = \bigcap_{g \in K} g B g^{-1}$ be the normal core of $B$ in $K$. Then $N$ is a closed normal subgroup of $K$ with $N \le B \le C$ and $x \notin N$. Write $B = C \cap W$ for an open neighbourhood $W$ of $1$ in $K$. As in the proof of \cref{prop:stops}, compactness of $K$ gives a conjugation-invariant neighbourhood $V$ of $1$ in $K$ with $V \subseteq W$. Then $C \cap V \subseteq N$, so $N$ is open in $C$. By compactness of $C$, the index $[C : N]$ is finite.
+\end{proof}
+
+\begin{proposition}[Profinite normal subgroups are finite]\label{prop:profinite-finite}
+Suppose $K$ satisfies property $\mathsf{(DC)}$. Then every closed totally disconnected normal subgroup $C \trianglelefteq K$ is finite.
+\end{proposition}
+
+\begin{proof}
+For each $n \in \N$, let $\mathcal{F}_n$ be the family of all closed normal subgroups $N \trianglelefteq K$ with $N \le C$ and $1 \le [C : N] \le n$, and put $R_n = \common(C, \mathcal{F}_n)$. Then $(R_n)_{n \in \N}$ is an antitone sequence of closed normal subgroups of $K$, and by \cref{lem:separate-profinite} we have $\bigcap_{n=0}^{\infty} R_n = \{1\}$. By property $\mathsf{(DC)}$, there is a least integer $m \in \N$ such that $R_m$ is finite.
+
+If $m = 0$, then $\mathcal{F}_0 = \emptyset$ and $R_0 = C$ is finite. Suppose towards a contradiction that $m = n + 1$. Set $A = R_n$; by minimality of $m$, $A$ is infinite, while $R_{n+1}$ is finite. Consider the family
+\[
+  \mathcal{E} \;=\; \{A \cap N : N \in \mathcal{F}_{n+1},\; A \not\le N\}.
+\]
+We claim that every $M = A \cap N \in \mathcal{E}$ has finite index in $A$ and is a maximal $K$-invariant kernel in $A$. First, $[A : A \cap N] \le [C : N] < \infty$. Second, $M = A \cap N < A$ since $A \not\le N$. Let $L \trianglelefteq K$ be a closed normal subgroup with $L \le A$ and $L \not\le M$. Then $N < N L \le C$ (if $N L = N$, then $L \le A \cap N = M$), and $N L$ is closed in $K$ as the product of two compact subsets. Since $[C : N] = [C : N L]\,[N L : N]$ with $[N L : N] \ge 2$, we have $[C : N L] < [C : N] \le n + 1$, so $[C : N L] \le n$ and hence $N L \in \mathcal{F}_n$. Therefore $A = R_n \le N L$. For any $x \in A$, writing $x = u y$ with $u \in N$ and $y \in L$ gives $x y^{-1} = u \in A \cap N = M$, proving $L M = A$.
+
+Moreover, $\common(A, \mathcal{E}) \le R_{n+1}$ (for any $x \in \common(A, \mathcal{E})$ and $N \in \mathcal{F}_{n+1}$, either $A \le N$ so $x \in N$, or $A \cap N \in \mathcal{E}$ so $x \in A \cap N \le N$), hence $\common(A, \mathcal{E})$ is finite. By \cref{prop:finite-kernels}, there is a finite subfamily $\mathcal{D} \subseteq \mathcal{E}$ such that $\common(A, \mathcal{D})$ is finite. Because each $M \in \mathcal{D}$ has finite index in $A$ and $\mathcal{D}$ is finite, the intersection $\common(A, \mathcal{D}) = A \cap \bigcap \mathcal{D}$ has finite index in $A$. Since $\common(A, \mathcal{D})$ is finite, $A$ must be finite---a contradiction.
+\end{proof}
+
+\section{Abelian normal subgroups are finite}
+
+We next prove that if $G$ is a dense minimal subgroup of $K$ with no nontrivial convergent sequence, then every closed abelian normal subgroup of $K$ is finite. The key tool is finite-orbit averaging of rational functionals on the Pontryagin dual.
+
+\begin{lemma}[Finite-orbit averaging]\label{lem:averaging}
+Let a group $\Lambda$ act by group automorphisms on an abelian group $\Gamma$ such that every orbit $\Lambda \cdot x$ ($x \in \Gamma$) is finite.
+\begin{enumerate}[label=(\roman*)]
+  \item For any group homomorphism $\varphi : \Gamma \to (\Q, +)$, the map $\psi : \Gamma \to \Q$ defined by
+  \[
+    \psi(x) \;=\; \frac{1}{|\Lambda \cdot x|} \sum_{z \in \Lambda \cdot x} \varphi(z)
+  \]
+  is a $\Lambda$-invariant homomorphism from $\Gamma$ to $(\Q, +)$ that agrees with $\varphi$ on every $\Lambda$-fixed point.
+  \item For every element $\chi \in \Gamma$ of infinite order, there exist a homomorphism $\psi : \Gamma \to (\Q, +)$ with $\psi(\chi) = 1$ and a finite subset $J \subseteq \Lambda$ such that for every $g \in \Lambda$ there exists $t \in J$ with $\psi(g \cdot x) = \psi(t \cdot x)$ for all $x \in \Gamma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Observe first that if $f : X \to Y$ is a $\Lambda$-equivariant map between two finite $\Lambda$-orbits, then for any function $P : Y \to \Q$,
+\[
+  \frac{1}{|X|} \sum_{z \in X} P(f(z)) \;=\; \frac{1}{|Y|} \sum_{y \in Y} P(y).
+\]
+Indeed, since $\Lambda$ acts transitively on $Y$ and $f$ is equivariant, all fibres $f^{-1}(\{y\})$ ($y \in Y$) have the same cardinality $k > 0$ (multiplication by $g \in \Lambda$ gives a bijection from $f^{-1}(\{y_0\})$ onto $f^{-1}(\{g \cdot y_0\})$), so $|X| = k |Y|$ and $\sum_{z \in X} P(f(z)) = k \sum_{y \in Y} P(y)$.
+
+Now let $x, y \in \Gamma$. The orbit $S = \Lambda \cdot (x, y) \subseteq (\Lambda \cdot x) \times (\Lambda \cdot y)$ is finite, and the three maps $(u, v) \mapsto u v$, $(u, v) \mapsto u$, and $(u, v) \mapsto v$ are $\Lambda$-equivariant surjections from $S$ onto $\Lambda \cdot (xy)$, $\Lambda \cdot x$, and $\Lambda \cdot y$, respectively. Applying the fibre-averaging identity to each yields
+\[
+  \psi(xy) \;=\; \frac{1}{|S|} \sum_{(u, v) \in S} \varphi(uv) \;=\; \frac{1}{|S|} \sum_{(u, v) \in S} \bigl(\varphi(u) + \varphi(v)\bigr) \;=\; \psi(x) + \psi(y).
+\]
+Clearly $\Lambda \cdot (g \cdot x) = \Lambda \cdot x$ gives $\Lambda$-invariance, and $\Lambda \cdot x = \{x\}$ gives $\psi(x) = \varphi(x)$ for every fixed point $x$.
+
+(ii) Since $\chi$ has infinite order, $n \mapsto \chi^n$ is an injective homomorphism $\Z \hookrightarrow \Gamma$. Because $(\Q, +)$ is a divisible abelian group (an injective $\Z$-module), the inclusion $\Z \hookrightarrow \Q$ extends to a homomorphism $\varphi : \Gamma \to (\Q, +)$ with $\varphi(\chi) = 1$. Let $U = \Stab_{\Lambda}(\chi) \le \Lambda$. Every $U$-orbit in $\Gamma$ is contained in a $\Lambda$-orbit and hence is finite. Applying~(i) to the action of $U$ on $\Gamma$ gives a $U$-invariant homomorphism $\psi : \Gamma \to (\Q, +)$ with $\psi(\chi) = \varphi(\chi) = 1$.
+
+Because the orbit $\Lambda \cdot \chi$ is finite, we may pick a finite set $S \subseteq \Lambda$ of representatives such that $\Lambda \cdot \chi = \{s \cdot \chi : s \in S\}$, and set $J = \{s^{-1} : s \in S\}$. For any $g \in \Lambda$, choose $s \in S$ with $s \cdot \chi = g^{-1} \cdot \chi$. Then $g s \in U$, so for every $x \in \Gamma$,
+\[
+  \psi(g \cdot x) \;=\; \psi\bigl((g s) \cdot (s^{-1} \cdot x)\bigr) \;=\; \psi(s^{-1} \cdot x),
+\]
+with $t = s^{-1} \in J$.
+\end{proof}
+
+\begin{proposition}[Abelian normal subgroups are finite]\label{prop:abelian-finite}
+Let $G$ be a dense minimal subgroup of a compact Hausdorff group $K$ such that $G$ contains no nontrivial convergent sequence. Then every closed abelian normal subgroup $C \trianglelefteq K$ is finite.
+\end{proposition}
+
+\begin{proof}
+Suppose towards a contradiction that $C \trianglelefteq K$ is an infinite closed abelian normal subgroup, and let $A = C^{\circ}$ be the identity component of $C$. Then $A$ is a closed connected abelian normal subgroup of $K$ (conjugation by any $g \in K$ is a homeomorphism of $C$ fixing $1$, hence preserves $A$). If $A = \{1\}$, then $C$ is totally disconnected and hence finite by \cref{prop:stops,prop:profinite-finite}, a contradiction. Thus $A \neq \{1\}$.
+
+Let $\Gamma = \widehat{A} = \operatorname{Hom}_{\mathrm{cont}}(A, \T)$ be the Pontryagin dual of the compact Hausdorff abelian group $A$, where $\T = \{z \in \mathbb{C} : |z| = 1\}$ is the circle group. By Pontryagin duality, characters separate points of $A$, so there exists $\chi \in \Gamma$ with $\chi \neq 1$. Moreover, $\chi$ has infinite order in $\Gamma$: if $\chi^n = 1$ for some $n \ge 1$, then $\chi(A)$ would be a connected subset of the finite group of $n$-th roots of unity in $\T$ containing $1$, forcing $\chi(A) = \{1\}$.
+
+The group $K$ acts on $\Gamma$ by group automorphisms via $(g \cdot \gamma)(a) = \gamma(g^{-1} a g)$. For any $\gamma \in \Gamma$, the map $(g, a) \mapsto \gamma(g^{-1} a g)$ is continuous on $K \times A$; since $A$ is compact, the induced map $K \to \Gamma$, $g \mapsto g \cdot \gamma$, is continuous when $\Gamma$ carries the compact-open topology, which is discrete (as $A$ is compact). Hence every orbit $K \cdot \gamma$ is compact and discrete, and therefore finite.
+
+Apply \cref{lem:averaging}(ii) to the action of $K$ on $\Gamma$ and $\chi$ to obtain a homomorphism $\psi : \Gamma \to (\Q, +)$ with $\psi(\chi) = 1$ and a finite set $J \subseteq K$ such that for every $g \in K$ there exists $t \in J$ with $\psi(g \cdot \gamma) = \psi(t \cdot \gamma)$ for all $\gamma \in \Gamma$. For any $c, k \in \N$, define the $K$-invariant subgroup
+\[
+  L(c, k) \;=\; \{\gamma \in \Gamma : \forall g \in K,\; \exists z \in \Z,\; c\,\psi(g \cdot \gamma) = k z\}.
+\]
+For any subgroup $M \le \Gamma$, let $M^{\perp} = \{a \in A : \gamma(a) = 1 \text{ for all } \gamma \in M\}$ be its polar (annihilator), a closed subgroup of $A$.
+
+First consider $M = L(1, 0) = \{\gamma \in \Gamma : \forall g \in K,\; \psi(g \cdot \gamma) = 0\}$. Define $\kappa : \Gamma \to \Q^J$ by $\kappa(\gamma) = (\psi(t \cdot \gamma))_{t \in J}$. Since $J$ is finite and $\Q$ is countable, the image $I = \kappa(\Gamma) \subseteq \Q^J$ is countable. For each $i \in I$, pick a representative $r_i \in \Gamma$ with $\kappa(r_i) = i$, and consider the continuous map
+\[
+  \Phi : M^{\perp} \longrightarrow \T^I, \qquad \Phi(a) \;=\; \bigl(r_i(a)\bigr)_{i \in I}.
+\]
+We claim that $\Phi$ is injective. Suppose $\Phi(a) = \Phi(b)$ for $a, b \in M^{\perp}$. For any $\gamma \in \Gamma$, let $i = \kappa(\gamma)$. Then for every $g \in K$, choosing $t \in J$ with $\psi(g \cdot (\gamma r_i^{-1})) = \psi(t \cdot (\gamma r_i^{-1})) = \psi(t \cdot \gamma) - \psi(t \cdot r_i) = 0$ shows $\gamma r_i^{-1} \in M$. Since $a, b \in M^{\perp}$, we obtain $\gamma(a) = r_i(a) = r_i(b) = \gamma(b)$. Because $\Gamma$ separates points of $A$, it follows that $a = b$. As $M^{\perp}$ is compact and $\T^I$ is metrizable (a countable product of circles), $\Phi$ is a topological embedding, so $M^{\perp}$ is compact and metrizable, hence first-countable.
+
+By \cref{lem:small-trace}, the intersection $F = G \cap M^{\perp}$ is a finite subgroup of $A$. For each $a \in F \setminus \{1\}$, choose a character $e_a \in \Gamma$ with $e_a(a) \neq 1$. The set
+\[
+  T \;=\; \bigcup_{a \in F \setminus \{1\}} \psi(K \cdot e_a) \;\subseteq\; \Q
+\]
+is finite, so there exists a positive integer $c$ such that $c q \in \Z$ for every $q \in T$. Set $k = |F|\,c + 1 > c$ and $L = L(c, k)$. Then $L$ is a $K$-invariant subgroup of $\Gamma$, and $L \neq \Gamma$ because $\chi \notin L$: if $\chi \in L$, then $g = 1$ would give $c = c\,\psi(\chi) = k z$ for some $z \in \Z$, contradicting $0 < c < k$.
+
+Since $L$ is a proper subgroup of $\Gamma = \widehat{A}$, Pontryagin duality implies $L^{\perp} \neq \{1\}$ (equivalently, the dual of the nontrivial compact abelian group $A / L^{\perp}$ is $L$, or by the annihilator theorem a subgroup of $\widehat{A}$ separating points of $A$ must be all of $\widehat{A}$). Because $L$ is $K$-invariant, $L^{\perp}$ is a nontrivial closed normal subgroup of $K$. By \cref{lem:essential}, there exists $a \in (G \cap L^{\perp}) \setminus \{1\}$.
+
+Since $M \subseteq L$, we have $L^{\perp} \subseteq M^{\perp}$, so $a \in G \cap M^{\perp} = F$, and hence $a \in F \setminus \{1\}$. Consider the character $e_a^k \in \Gamma$. For every $g \in K$, we have $c\,\psi(g \cdot e_a) \in \Z$ by choice of $c$, and therefore
+\[
+  c\,\psi(g \cdot e_a^k) \;=\; k \cdot \bigl(c\,\psi(g \cdot e_a)\bigr) \;\in\; k\Z,
+\]
+showing $e_a^k \in L$. Since $a \in L^{\perp}$, it follows that $1 = e_a^k(a) = e_a(a^k)$. On the other hand, $a \in F$ implies $a^{|F|} = 1$, whence $a^k = a^{|F|c + 1} = a$, giving $e_a(a) = 1$, which contradicts the choice of $e_a$.
+\end{proof}
+
+\section{Finite-dimensional representations and the rank bound}
+
+We now bound the length of ascending chains of closed connected normal subgroups modulo the kernel of any finite-dimensional contractive representation of $K$.
+
+\begin{definition}[Connected-chain rank]\label{def:rank}
+For a compact Hausdorff group $K$, a natural number $n \in \N$, and a subgroup $N \le K$, we define $\Rank(n, N)$ recursively on $n$ by:
+\begin{itemize}
+  \item $\Rank(0, N)$ holds if every closed connected normal subgroup $A \trianglelefteq K$ satisfies $A \le N$;
+  \item $\Rank(n + 1, N)$ holds if for every closed connected normal subgroup $A \trianglelefteq K$ with $A \not\le N$, we have $\Rank(n, N A)$.
+\end{itemize}
+\end{definition}
+
+Note immediately by induction on $n$ that $\Rank(n, N)$ implies $\Rank(n + 1, N)$.
+
+\begin{proposition}[Packing bound for finite-dimensional representations]\label{prop:packing}
+Let $K$ be a compact Hausdorff topological group, let $D$ be a finite-dimensional unital real normed algebra (with submultiplicative norm) of real dimension $d = \dim_{\R} D$, and let $\rho : K \to D$ be a continuous unital multiplicative homomorphism ($\rho(1) = 1$) with $\|\rho(x)\| \le 1$ for all $x \in K$. Then $\Rank(5^d, \ker \rho)$ holds.
+\end{proposition}
+
+\begin{proof}
+For $t > 0$ and $x \in K$, define the rescaled map $\sigma_t : K \to D$ by
+\[
+  \sigma_t(x) \;=\; t^{-1}\bigl(\rho(x) - 1\bigr).
+\]
+Since $\|\rho(x)\| \le 1$, for all $x, y, z \in K$ we have the contraction inequality
+\begin{equation}\label{eq:shift}
+  \|\rho(xy) - \rho(xz)\| \;=\; \|\rho(x)(\rho(y) - \rho(z))\| \;\le\; \|\rho(y) - \rho(z)\|.
+\end{equation}
+
+\emph{Step 1 (One-step separation).} Let $M \le K$ be a closed subgroup with $\ker \rho \le M$, and let $A \le K$ be a connected subgroup with $A \not\le M$. We claim that for all sufficiently small $t > 0$, there exists $x \in \langle M, A \rangle$ such that $\|\sigma_t(x)\| \le 2$ and $\|\sigma_t(x) - \sigma_t(y)\| \ge 1$ for all $y \in M$.
+
+Indeed, pick $a \in A \setminus M$ and set $S = \rho(M) \subseteq D$. Then $S$ is compact and $1 = \rho(1) \in S$. Moreover, $\rho(a) \notin S$: if $\rho(a) = \rho(m)$ for some $m \in M$, then $m^{-1} a \in \ker \rho \le M$ and hence $a \in M$, a contradiction. Thus $r = \dist(\rho(a), S) > 0$. Let $t \in (0, r)$. Because $b \mapsto \dist(\rho(b), S)$ is continuous on the connected set $A$, takes the value $0$ at $1 \in A$, and takes the value $r > t$ at $a \in A$, the intermediate value theorem yields $b \in A$ with $\dist(\rho(b), S) = t$. By compactness of $S$, choose $m \in M$ with $\|\rho(b) - \rho(m)\| = t$, and put $x = m^{-1} b \in \langle M, A \rangle$. By~\eqref{eq:shift},
+\[
+  \|\rho(x) - 1\| \;=\; \|\rho(m^{-1} b) - \rho(m^{-1} m)\| \;\le\; \|\rho(b) - \rho(m)\| \;=\; t,
+\]
+so $\|\sigma_t(x)\| \le 1 \le 2$. Furthermore, for every $y \in M$, since $my \in M$ gives $\rho(my) \in S$, \eqref{eq:shift} yields
+\[
+  t \;=\; \dist(\rho(b), S) \;\le\; \|\rho(b) - \rho(my)\| \;=\; \|\rho(mx) - \rho(my)\| \;\le\; \|\rho(x) - \rho(y)\|,
+\]
+and dividing by $t$ gives $\|\sigma_t(x) - \sigma_t(y)\| \ge 1$.
+
+\emph{Step 2 (Inductive packing).} We show by induction on $n \in \N$ that if $M \le K$ is a closed subgroup with $\ker \rho \le M$ and $\neg \Rank(n, M)$, then for all sufficiently small $t > 0$ there exists a finite subset $s \subseteq D$ of cardinality $n + 1$ such that:
+\begin{enumerate}[label=(\alph*)]
+  \item $\|z\| \le 2$ for all $z \in s$;
+  \item $\|z - w\| \ge 1$ for all distinct $z, w \in s$; and
+  \item $\|z - \sigma_t(y)\| \ge 1$ for all $z \in s$ and all $y \in M$.
+\end{enumerate}
+For $n = 0$, $\neg \Rank(0, M)$ gives a closed connected normal subgroup $A \trianglelefteq K$ with $A \not\le M$, and Step~1 yields the singleton $s = \{\sigma_t(x)\}$. For $n + 1$, $\neg \Rank(n + 1, M)$ gives a closed connected normal subgroup $A \trianglelefteq K$ with $A \not\le M$ and $\neg \Rank(n, M A)$. Note that $M A$ is closed in $K$ (as the product of two compact sets) and contains $\ker \rho$. Applying Step~1 to $(M, A)$ and the induction hypothesis to $M A$ gives, for all sufficiently small $t > 0$, an element $x \in M A$ and a set $s \subseteq D$ of size $n + 1$ satisfying (a)--(c) with respect to $M A$. In particular, for every $z \in s$, $\|z - \sigma_t(x)\| \ge 1$ (since $x \in M A$), so $\sigma_t(x) \notin s$ and $s \cup \{\sigma_t(x)\}$ has cardinality $n + 2$ and satisfies (a)--(c) with respect to $M$.
+
+\emph{Step 3 (Volume bound).} Suppose towards a contradiction that $\neg \Rank(5^d, \ker \rho)$. By Step~2 applied to $M = \ker \rho$ (which is closed as $\rho^{-1}(\{1\})$), there exists a subset $s \subseteq D$ of cardinality $5^d + 1$ contained in the closed ball $\cl{B}(0, 2)$ such that $\|z - w\| \ge 1$ for all distinct $z, w \in s$. Then the open balls $B(z, 1/2)$ ($z \in s$) are pairwise disjoint and all contained in the open ball $B(0, 5/2)$. Equipping $D \cong \R^d$ with $d$-dimensional Lebesgue measure $\vol$ gives
+\[
+  (5^d + 1)\,\vol\bigl(B(0, 1/2)\bigr) \;=\; \sum_{z \in s} \vol\bigl(B(z, 1/2)\bigr) \;\le\; \vol\bigl(B(0, 5/2)\bigr) \;=\; 5^d\,\vol\bigl(B(0, 1/2)\bigr),
+\]
+contradicting $\vol(B(0, 1/2)) > 0$.
+\end{proof}
+
+Combining \cref{prop:packing} with the Peter--Weyl theorem yields a separating family of closed normal $G_\delta$ subgroups of finite rank.
+
+\begin{corollary}[Separating bounded-rank $G_\delta$ kernels]\label{cor:bounded-kernel}
+Let $K$ be a compact Hausdorff topological group. For every $x \in K \setminus \{1\}$, there exist a closed normal $G_\delta$ subgroup $N \trianglelefteq K$ and an integer $n \in \N$ such that $x \notin N$ and $\Rank(n, N)$ holds.
+\end{corollary}
+
+\begin{proof}
+By the Peter--Weyl theorem~\cite{PW1927} (applied to the left regular representation on $L^2(K, \mu)$ with Haar measure $\mu$: choosing $f \in C(K, \mathbb{C})$ with $f(1) = 1$ and $f(x) = 0$ gives $L_x f \neq f$; the compact self-adjoint commutant operator $T = A^* A$ built from the orbit operator $(A v)(y) = \langle L_y w, v \rangle$ for $w = L_x f - f$ satisfies $T w \neq 0$, and its spectral decomposition yields a nonzero eigenvalue whose finite-dimensional eigenspace $V$ is $K$-invariant and not fixed by $L_x$), there exist a finite-dimensional complex inner product space $V$ and a continuous unitary representation $\rho : K \to \End_{\mathbb{C}}(V)$ with $\rho(x) \neq 1$.
+
+Endow $D = \End_{\mathbb{C}}(V)$ with the operator norm; then $D$ is a finite-dimensional real normed algebra of real dimension $d = 2(\dim_{\mathbb{C}} V)^2$, and $\|\rho(g)\| \le 1$ for all $g \in K$. Set $N = \ker \rho = \rho^{-1}(\{1\})$. Then $N$ is a closed normal subgroup of $K$ with $x \notin N$, $N$ is $G_\delta$ (because $\{1\}$ is $G_\delta$ in the metrizable space $D$ and $\rho$ is continuous), and $\Rank(5^d, N)$ holds by \cref{prop:packing}.
+\end{proof}
+
+\section{Forcing first countability and proof of the main theorem}
+
+Call a closed normal $G_\delta$ subgroup of $K$ a \emph{metric kernel}. Notice that finite and countable intersections of metric kernels are again metric kernels.
+
+\begin{lemma}[Avoiding compact sets by metric kernels]\label{lem:metric-avoid}
+Let $K$ be a compact Hausdorff topological group.
+\begin{enumerate}[label=(\roman*)]
+  \item For every compact set $S \subseteq K \setminus \{1\}$, there exists a metric kernel $N \trianglelefteq K$ disjoint from $S$.
+  \item If $A \trianglelefteq K$ is a closed normal subgroup and $M$ is a maximal $K$-invariant kernel in $A$, then there exists a metric kernel $N \trianglelefteq K$ such that $A \cap N \le M$.
+  \item If $K$ satisfies property $\mathsf{(DC)}$, $A \trianglelefteq K$ is a closed normal subgroup, and $\mathcal{F}$ is a family of maximal $K$-invariant kernels in $A$ with $\common(A, \mathcal{F})$ finite, then there exists a metric kernel $N \trianglelefteq K$ with $A \cap N = \{1\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By \cref{cor:bounded-kernel}, the intersection of all metric kernels of $K$ is $\{1\}$, hence disjoint from $S$. By compactness of $S$, finitely many metric kernels already have intersection disjoint from $S$, and their intersection is a metric kernel.
+
+(ii) Pick $x \in A \setminus M$, and let $S = \{y \in K : x y^{-1} \in M\}$. Then $S$ is closed (hence compact) and $1 \notin S$. By~(i), choose a metric kernel $N$ disjoint from $S$. If $A \cap N \not\le M$, then maximality of $M$ yields $y \in A \cap N$ with $x y^{-1} \in M$, so $y \in S \cap N$, a contradiction. Thus $A \cap N \le M$.
+
+(iii) By \cref{prop:finite-kernels}, choose a finite subfamily $\mathcal{E} \subseteq \mathcal{F}$ with $\common(A, \mathcal{E})$ finite. For each $M \in \mathcal{E}$, apply~(ii) to obtain a metric kernel $D_M$ with $A \cap D_M \le M$. By~(i), choose a metric kernel $N_0$ disjoint from the finite set $\common(A, \mathcal{E}) \setminus \{1\}$. Then $N = N_0 \cap \bigcap_{M \in \mathcal{E}} D_M$ is a metric kernel; if $x \in (A \cap N) \setminus \{1\}$, then $x \in A \cap D_M \le M$ for all $M \in \mathcal{E}$, whence $x \in (\common(A, \mathcal{E}) \setminus \{1\}) \cap N_0$, a contradiction.
+\end{proof}
+
+For a closed normal subgroup $A \trianglelefteq K$ and a closed normal subgroup $N \trianglelefteq K$, define the centralizer of $A$ modulo $N$:
+\[
+  Z_A(N) \;=\; \{x \in A : \forall y \in A,\; y x y^{-1} x^{-1} \in N\}.
+\]
+Writing $q : K \to K/N$ for the quotient map, $Z_A(N) = A \cap q^{-1}\bigl(C_{K/N}(q(A))\bigr)$ is a closed normal subgroup of $K$ contained in $A$.
+
+\begin{lemma}[Extracting an infinite subgroup disjoint from a metric kernel]\label{lem:extract-metric}
+Let $K$ be a compact Hausdorff topological group satisfying property $\mathsf{(DC)}$ in which every closed abelian normal subgroup is finite. Then for every infinite closed normal subgroup $C \trianglelefteq K$, there exist an infinite closed normal subgroup $A \trianglelefteq K$ with $A \le C$ and a metric kernel $N \trianglelefteq K$ such that $A \cap N = \{1\}$.
+\end{lemma}
+
+\begin{proof}
+For each $m \in \N$, let $\mathcal{F}_m$ be the family of all closed normal subgroups $N \trianglelefteq K$ satisfying $\Rank(m, N)$, and put $R_m = \common(C, \mathcal{F}_m)$. Since $\Rank(m, N)$ implies $\Rank(m + 1, N)$, the sequence $(R_m)_{m \in \N}$ is antitone, and by \cref{cor:bounded-kernel} we have $\bigcap_{m=0}^{\infty} R_m = \{1\}$. By property $\mathsf{(DC)}$, there is a least integer $m \in \N$ such that $R_m$ is finite.
+
+We claim $m \ge 1$. Otherwise $R_0$ is finite. Since every $N \in \mathcal{F}_0$ contains the identity component $C^{\circ}$, we have $C^{\circ} \le R_0$. As $C^{\circ}$ is connected and finite, $C^{\circ} = \{1\}$, so $C$ is totally disconnected and hence finite by \cref{prop:profinite-finite}, contradicting that $C$ is infinite.
+
+Write $m = n + 1$ and put $A = (R_n)^{\circ}$, the identity component of $R_n$. Then $A$ is a closed connected normal subgroup of $K$ with $A \le R_n \le C$. Moreover, $A$ is infinite: if $A$ were finite, connectedness would force $A = \{1\}$, making $R_n$ totally disconnected and hence finite by \cref{prop:profinite-finite}, contradicting the minimality of $m = n + 1$.
+
+Now consider the family
+\[
+  \mathcal{E} \;=\; \{Z_A(N) : N \in \mathcal{F}_{n+1},\; A \not\le Z_A(N)\}.
+\]
+We claim that every $Z_A(N) \in \mathcal{E}$ is a maximal $K$-invariant kernel in $A$. Clearly $Z_A(N) < A$ and $Z_A(N) \trianglelefteq K$ is closed. Let $L \trianglelefteq K$ be a closed normal subgroup with $L \le A$ and $L \not\le Z_A(N)$. First, $L^{\circ} \not\le N$: for any $x \in L$, the continuous map $z \mapsto z x z^{-1} x^{-1}$ sends the connected set $A$ into $L$ and sends $1$ to $1$, hence maps $A$ into $L^{\circ}$; if $L^{\circ} \le N$, then every $x \in L$ would lie in $Z_A(N)$, contradicting $L \not\le Z_A(N)$. Because $L^{\circ} \trianglelefteq K$ is closed, connected, and not contained in $N$, the definition of $\Rank(n + 1, N)$ yields $\Rank(n, N L^{\circ})$, so $N L^{\circ} \in \mathcal{F}_n$. Hence $A \le R_n \le N L^{\circ}$. Given any $y \in A$, write $y = u x$ with $u \in N$ and $x \in L^{\circ} \le L$. Then $y x^{-1} = u \in A \cap N \le Z_A(N)$ (since $N$ is normal in $K$, $v u v^{-1} u^{-1} \in N$ for all $v \in A$). This proves $L \cdot Z_A(N) = A$, so $Z_A(N)$ is a maximal $K$-invariant kernel in $A$.
+
+Put $B = \common(A, \mathcal{E})$. Then $B$ is a closed normal subgroup of $K$. For any $x \in B$ and $z \in A$, we have $z x z^{-1} x^{-1} \in C$ and, for every $N \in \mathcal{F}_{n+1}$, $x \in Z_A(N)$ (either $A \le Z_A(N)$ or $Z_A(N) \in \mathcal{E}$), so $z x z^{-1} x^{-1} \in N$; hence $z x z^{-1} x^{-1} \in R_{n+1}$. Fixing $x \in B$, the continuous map $z \mapsto z x z^{-1} x^{-1}$ sends the connected set $A$ into the finite set $R_{n+1}$ and maps $1$ to $1$, so $z x z^{-1} x^{-1} = 1$ for all $z \in A$. In particular, $B$ is abelian, and therefore finite by hypothesis.
+
+Applying \cref{lem:metric-avoid}(iii) to $A$ and $\mathcal{E}$ yields a metric kernel $N \trianglelefteq K$ with $A \cap N = \{1\}$.
+\end{proof}
+
+\begin{proposition}[Forcing first countability]\label{prop:first-countable}
+Let $K$ be a compact Hausdorff topological group satisfying property $\mathsf{(DC)}$ in which every closed abelian normal subgroup is finite. Then $K$ is first-countable.
+\end{proposition}
+
+\begin{proof}
+We first show that $K$ admits a finite metric kernel. Suppose towards a contradiction that every metric kernel of $K$ is infinite. Recursively construct a sequence of metric kernels $(D_k)_{k \in \N}$ and infinite closed normal subgroups $(A_k)_{k \in \N}$ by setting $D_0 = K$, and given $D_k$, applying \cref{lem:extract-metric} to $D_k$ to obtain an infinite closed normal subgroup $A_k \le D_k$ and a metric kernel $N_k$ with $A_k \cap N_k = \{1\}$, then setting $D_{k+1} = D_k \cap N_k$.
+
+Let $C = \bigcap_{k=0}^{\infty} D_k$ (a closed normal subgroup of $K$) and let $Z = C_K(C)$ be the centralizer of $C$ in $K$; then $Z$ is also a closed normal subgroup of $K$. Put $S_k = D_k \cap Z$. The sequence $(S_k)_{k \in \N}$ is an antitone sequence of closed normal subgroups of $K$ whose intersection $\bigcap_{k=0}^{\infty} S_k = C \cap Z$ is a closed abelian normal subgroup of $K$, hence finite by hypothesis. By property $\mathsf{(DC)}$, there exists $k \in \N$ such that $S_k$ is finite. On the other hand, $C \le D_{k+1} \le N_k$, so $C \cap A_k \le N_k \cap A_k = \{1\}$. Because $C$ and $A_k$ are normal subgroups of $K$ with trivial intersection, they commute elementwise, whence $A_k \le Z$. Thus $A_k \le D_k \cap Z = S_k$, contradicting that $A_k$ is infinite.
+
+Now let $D \trianglelefteq K$ be a finite metric kernel. By \cref{lem:metric-avoid}(i), choose a metric kernel $M \trianglelefteq K$ disjoint from the finite set $D \setminus \{1\}$. Then $D \cap M = \{1\}$, so $\{1\}$ is a $G_\delta$ subset of $K$. By translation invariance, every singleton $\{x\}$ ($x \in K$) is a $G_\delta$ subset of the compact Hausdorff (hence regular) space $K$. Write $\{x\} = \bigcap_{n=0}^{\infty} U_n$ with $U_n$ open, and choose open neighbourhoods $V_n$ of $x$ with $\cl{V_{n+1}} \subseteq V_n \cap U_n$; by compactness of $K$, any open neighbourhood $O$ of $x$ contains $\cl{V_n}$ for some $n$, so $\{V_n : n \in \N\}$ is a countable neighbourhood basis at $x$. Thus $K$ is first-countable.
+\end{proof}
+
+We now assemble the proofs of \cref{thm:main} and \cref{cor:cc}.
+
+\begin{proof}[Proof of \cref{thm:main}]
+Suppose towards a contradiction that $G$ is an infinite minimal Hausdorff topological group embedded as a dense subgroup of a compact Hausdorff group $K$, and that $G$ contains no nontrivial convergent sequence. By \cref{prop:stops}, $K$ satisfies property $\mathsf{(DC)}$; by \cref{prop:abelian-finite}, every closed abelian normal subgroup of $K$ is finite; and by \cref{prop:first-countable}, $K$ is first-countable. Applying \cref{lem:small-trace} to the identity map $K \to K$ shows that $G = K \cap G$ is finite, contradicting that $G$ is infinite.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:cc}]
+By the theorem of Comfort and Ross~\cite{CR1966}, every pseudocompact---and in particular every countably compact---Hausdorff topological group $G$ is precompact (totally bounded), and hence embeds as a dense topological subgroup of a compact Hausdorff group (its Weil completion). Thus \cref{thm:main} yields a nontrivial convergent sequence in every infinite countably compact (or pseudocompact) minimal Hausdorff topological group, settling \TbeOp{0242}.
+
+Finally, every totally minimal Hausdorff topological group $(G, \tau)$ is minimal: if $\tau'$ is any Hausdorff group topology on $G$ coarser than $\tau$, then the identity map $(G, \tau) \to (G, \tau')$ is a continuous surjective homomorphism onto a Hausdorff topological group, hence open by total minimality, so $\tau' = \tau$. Therefore every infinite countably compact totally minimal Hausdorff topological group contains a nontrivial convergent sequence, settling \TbeOp{1576}.
+\end{proof}
+
+\begin{thebibliography}{10}
+\bibitem{Banaschewski1974}
+B.\ Banaschewski, \emph{Minimal topological algebras}, Math.\ Ann.\ \textbf{211} (1974), 107--114.
+
+\bibitem{CR1966}
+W.\ W.\ Comfort and K.\ A.\ Ross, \emph{Pseudocompactness and uniform continuity in topological groups}, Pacific J.\ Math.\ \textbf{16} (1966), no.~3, 483--496.
+
+\bibitem{DM2014}
+D.\ Dikranjan and M.\ Megrelishvili, \emph{Minimality conditions in topological groups}, in \emph{Recent Progress in General Topology~III} (K.\ P.\ Hart, J.\ van Mill, and P.\ Simon, eds.), Atlantis Press, Paris, 2014, pp.~229--327.
+
+\bibitem{DS2007}
+D.\ Dikranjan and D.\ Shakhmatov, \emph{Selected topics from the structure theory of topological groups}, in \emph{Open Problems in Topology~II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~389--406.
+
+\bibitem{DS2018}
+D.\ Dikranjan and D.\ Shakhmatov, \emph{Characterizing Lie groups by controlling their zero-dimensional subgroups}, Forum Math.\ \textbf{30} (2018), no.~2, 295--320; \href{https://arxiv.org/abs/1705.03425}{arXiv:1705.03425}.
+
+\bibitem{HJ1976}
+A.\ Hajnal and I.\ Juh\'asz, \emph{A separable normal topological group need not be Lindel\"of}, General Topology and Appl.\ \textbf{6} (1976), no.~2, 199--205.
+
+\bibitem{PW1927}
+F.\ Peter and H.\ Weyl, \emph{Die Vollst\"andigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe}, Math.\ Ann.\ \textbf{97} (1927), 737--755.
+
+\bibitem{PS1984}
+I.\ R.\ Prodanov and L.\ N.\ Stoyanov, \emph{Every minimal abelian group is precompact}, C.\ R.\ Acad.\ Bulgare Sci.\ \textbf{37} (1984), no.~1, 23--26.
+
+\bibitem{Shakhmatov2009}
+D.\ Shakhmatov, \emph{Convergent sequences in minimal groups}, Topology Appl.\ (2009); \href{https://arxiv.org/abs/0901.0175}{arXiv:0901.0175}.
+
+\bibitem{Stephenson1971}
+R.\ M.\ Stephenson, Jr., \emph{Minimal topological groups}, Math.\ Ann.\ \textbf{192} (1971), 193--195.
+
+\bibitem{vanDouwen1980}
+E.\ K.\ van Douwen, \emph{The product of two countably compact topological groups}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{262} (1980), no.~2, 417--427.
+\end{thebibliography}
+
+\end{document}

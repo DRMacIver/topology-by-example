@@ -1,0 +1,70 @@
+id: TBE-J-00045
+slug: chu-quasi-dual-non-density
+title: "Failure of Density of a Topological Group in Its Chu Quasi-Dual"
+short_title: "Failure of density in the Chu quasi-dual"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 solutions to Poguntke's density question and Wu's Bohr compactification question"
+open_problems:
+  - TBE-OP-0464
+  - TBE-OP-1151
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0464.not_poguntkeEvaluationDenseInChuQuasiDual
+  - TopologyByExample.OpenProblems.Solutions.TbeOp1151.not_wuBohrCompactificationOfChuQuasiDual
+abstract: >-
+  We construct in $\mathsf{ZFC}$ a discrete maximally almost periodic (MAP)
+  topological group $G$ for which the image of the canonical evaluation map
+  $\varepsilon : G \to G^{\times\times}$ fails to be dense in the Chu
+  quasi-dual $G^{\times\times}$ equipped with its compact-open topology, and
+  fails to induce a topological group isomorphism between the Bohr
+  compactifications $bG$ and $b(G^{\times\times})$. Taking $G$ to be the
+  discrete group of null-homotopic continuous self-maps of the unit
+  three-sphere $S^3$ under pointwise quaternion multiplication, we show that
+  every finite-dimensional unitary representation of $G$ has at most finitely
+  many exceptional points on $S^3$ at which arbitrarily small open
+  neighbourhoods fail to have abelian image, and kills all sufficiently small
+  maps supported inside an open set with abelian image via a local two-commutator
+  factorisation. Modifying the identity map of $S^3$ inside a small admissible
+  ball produces a null-homotopic map whose image under a given representation is
+  independent of the ball; assembling these values yields a continuous
+  quasi-representation $p \in G^{\times\times}$ whose restriction to the compact
+  family of two-dimensional point-evaluation representations recovers the
+  identity map of $S^3$. Because every null-homotopic self-map of $S^3$ sends
+  some point to its antipode and this condition is closed in the compact-open
+  topology on $C(S^3, S^3)$, $p$ lies outside the closure of $\varepsilon(G)$.
+  Furthermore, invariance of the alternating line in the tensor square of each
+  point-evaluation representation forces restriction to define a continuous
+  homomorphism from $G^{\times\times}$ to $C(S^3, S^3)$, and a continuous
+  circle character on the discrete abelian quotient $C(S^3, S^3)/G$ detects the
+  identity map while vanishing on $G$, obstructing any compatible isomorphism
+  $bG \cong b(G^{\times\times})$. This answers in the negative Questions 3 and 4
+  of Galindo, Hernández, and Wu (2007), attributed to Poguntke and Wu
+  respectively.
+novelty_note: >-
+  This settles in the negative Question 3 (TBE-OP-0464, attributed to D.
+  Poguntke) and Question 4 (TBE-OP-1151, attributed to T.-S. Wu) of J. Galindo,
+  S. Hernández, and T.-S. Wu, *Recent results and open questions relating Chu
+  duality and Bohr compactifications of locally compact groups*, in *Open
+  Problems in Topology II* (2007, Chapter 42, p. 413). The foundational theory
+  of Chu duality was developed by H. Chu (1966), H. Heyer (1970, 1973), and D.
+  Poguntke (1976), with later structural results for discrete and non-abelian
+  locally compact groups by S. Hernández and T.-S. Wu (2006), A. Thom (2013;
+  arXiv:1003.4093, who answered Question 5 on the discrete free group $F_2$),
+  and M. V. Ferrer and S. Hernández (2024; arXiv:2405.02627). Literature
+  searches through 2026 located no prior published resolution of Questions 3 and
+  4; as always, no priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00045-v1.0.0.pdf"

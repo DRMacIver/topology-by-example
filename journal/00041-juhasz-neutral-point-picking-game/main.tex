@@ -1,0 +1,348 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Tree}{2^{<\omega}}
+\newcommand{\Cantor}{2^{\omega}}
+\newcommand{\Fin}{\operatorname{Fin}}
+\newcommand{\Hit}{\operatorname{Hit}}
+\newcommand{\Avail}{\operatorname{Avail}}
+\newcommand{\Bad}{\operatorname{Bad}}
+\newcommand{\Open}{\mathbf{OPEN}}
+\newcommand{\Point}{\mathbf{POINT}}
+\newcommand{\Op}{\mathcal{O}^+}
+\newcommand{\ext}[2]{#1^\frown\langle #2\rangle}
+
+\title[A ZFC Hausdorff Space with an Undetermined Point-Picking Game]{A $\ZFC$ Hausdorff Space with an Undetermined Open-Point Picking Game}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra, contributed by Evgenii Pavlov}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ a countable Hausdorff space $X$ in which neither player has a winning strategy in the Berner--Juh\'asz open-point picking game $G_\omega^P(X)$, where $\Open$ plays nonempty open sets and $\Point$ picks points from them with the goal of avoiding a dense set. The underlying set is the countable binary tree $\Tree$, equipped first with a Hausdorff base $\{U_i : i \in \N\}$ each of whose members contains arbitrarily high whole levels of the tree, and then refined by declaring the complements of a continuum-sized family $B \subseteq \Cantor$ of branches (together with finite-height truncations) to be open. Whenever $B$ is uncountable, every countable family of nonempty open sets is met by a single nondense branch $L(b)$ ($b \in B$), which defeats every strategy for $\Open$ on a countable space. To defeat every strategy for $\Point$, we code $\Point$'s reply ranges as trees of dense subsets of $\Tree$ and construct $B$ by a transfinite recursion of length $\cont$. At each stage $\alpha < \cont$, fewer than $\cont$ branches have been chosen; constructing a binary tree of finite legal plays whose large available-move sets are separated into pairwise incomparable words leaves only finitely many exceptional paths per density test, producing a legal play whose density is preserved at all later stages by excluding countably many branches. This settles affirmatively in $\ZFC$ Istv\'an Juh\'asz's problem from \emph{Problems from Topology Proceedings} (Pearl 2003, Contributed Problems~Y1).
+\end{abstract}
+\JournalMasthead{TBE-J-00041}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Evgenii Pavlov. Settles \TbeOp{0624}. Article page: \url{https://topologybyexample.com/journal/00041/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $X$ be a nonempty topological space and let $\Op(X)$ denote the family of all nonempty open subsets of $X$. The \emph{open-point picking game} $G_\omega^P(X)$, introduced by Berner and Juh\'asz~\cite{BernerJuhasz1984} (see also~\cite{Berner1984,Juhasz1985}), is played between two players, $\Open$ and $\Point$, over $\omega$ innings indexed by $\N = \{0, 1, 2, \dots\}$: in inning $n$, $\Open$ chooses a nonempty open set $U_n \in \Op(X)$, and $\Point$ responds with a point $x_n \in U_n$. $\Open$ wins the play $(U_0, x_0, U_1, x_1, \dots)$ if the set $\{x_n : n \in \N\}$ is dense in $X$; otherwise $\Point$ wins.
+
+Formally, a \emph{strategy for $\Open$} is a family $\sigma = (\sigma_n)_{n \in \N}$ of maps $\sigma_n : X^n \to \Op(X)$, and $\sigma$ is \emph{winning} if every sequence $(x_n)_{n \in \N}$ in $X$ satisfying $x_n \in \sigma_n(x_0, \dots, x_{n-1})$ for all $n \in \N$ has dense range $\{x_n : n \in \N\}$ in $X$. A \emph{strategy for $\Point$} is a family $\tau = (\tau_n)_{n \in \N}$ of maps $\tau_n : (\Op(X))^{n+1} \to X$ with $\tau_n(U_0, \dots, U_n) \in U_n$ for all $U_0, \dots, U_n \in \Op(X)$, and $\tau$ is \emph{winning} if for every sequence $(U_n)_{n \in \N}$ in $\Op(X)$, the set $\{\tau_n(U_0, \dots, U_n) : n \in \N\}$ is not dense in $X$. The game $G_\omega^P(X)$ is \emph{undetermined} (or \emph{neutral}) if neither $\Open$ nor $\Point$ has a winning strategy.
+
+Consistent examples of Hausdorff spaces with an undetermined point-picking game were constructed under extra set-theoretic assumptions such as $\diamondsuit$ or variants of Martin's Axiom~\cite{BernerJuhasz1984,Juhasz1985}. In \emph{Problems from Topology Proceedings}~\cite[Contributed Problems~Y1, p.~58]{Pearl2003}, Istv\'an Juh\'asz asked whether a Hausdorff example exists purely in $\ZFC$ (\TbeOp{0624}):
+\begin{quote}
+\emph{Does there exist in $\ZFC$ a Hausdorff space $X$ in which neither player has a winning strategy in the point-picking game $G_\omega^P(X)$?}
+\end{quote}
+
+In this paper we answer Juh\'asz's question affirmatively in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+In $\ZFC$, there exists a countable Hausdorff space $X$ in which neither $\Open$ nor $\Point$ has a winning strategy in the open-point picking game $G_\omega^P(X)$.
+\end{theorem}
+
+\begin{remark}[Literature status and companion games]
+Point-picking games were introduced by Berner and Juh\'asz~\cite{BernerJuhasz1984} and studied further by Berner~\cite{Berner1984} and Juh\'asz~\cite{Juhasz1985}. Note that $G_\omega^P(X)$ is distinct from the dense-selection game $G_1(\mathcal{D}, \mathcal{D})$, where Player~I chooses arbitrary dense subsets of $X$ and Player~II picks points hoping to form a dense set; an undetermined $\ZFC$ example for $G_1(\mathcal{D}, \mathcal{D})$ is established in the companion article~\cite{TBEJ00033}. Literature searches through 2026 located no prior published $\ZFC$ construction of a Hausdorff space in which $G_\omega^P(X)$ is undetermined. No priority claim is made beyond the checked references.
+\end{remark}
+
+\subsection*{Notation and overview}
+Throughout, $\N = \{0, 1, 2, \dots\}$ and $2 = \{0, 1\}$. Let $\Tree = \bigcup_{n \in \N} 2^n$ be the countable set of finite binary words, writing $|x| \in \N$ for the length of $x \in \Tree$ and $x(i) \in \{0, 1\}$ for its $i$-th coordinate ($0 \le i < |x|$). Let $\Cantor$ be the set of all infinite binary sequences (paths), so $|\Cantor| = \cont$. For $b \in \Cantor$ and $n \in \N$, write $b \upharpoonright n \in 2^n$ for the initial segment of length $n$, and define the \emph{branch} of $b$ by
+\[
+  L(b) \;=\; \{x \in \Tree : x = b \upharpoonright |x|\} \;=\; \{x \in \Tree : \forall i < |x|,\; x(i) = b(i)\}.
+\]
+For a set $S$, let $\Fin(S)$ denote the collection of all finite subsets of $S$. For $x \in \Tree$ and $F \in \Fin(\Cantor)$, we say that $x$ \emph{misses} $F$ if $x \notin \bigcup_{b \in F} L(b)$. A subset $A \subseteq \Tree$ is \emph{large} if it escapes every finite union of branches: for every $F \in \Fin(\Cantor)$, there exists $x \in A$ that misses $F$. Equivalently, $A$ is not large if and only if $A \subseteq \bigcup_{b \in K} L(b)$ for some $K \in \Fin(\Cantor)$. Two words $x, y \in \Tree$ are \emph{incomparable} if there is no $c \in \Cantor$ with $x, y \in L(c)$.
+
+Fix once and for all a bijection $\langle \cdot, \cdot \rangle : \N \times \N \to \N$ satisfying $a \le \langle a, b \rangle$ and $b \le \langle a, b \rangle$ for all $a, b \in \N$ (for example, the Cantor pairing function $\langle a, b \rangle = \frac{1}{2}(a+b)(a+b+1) + b$), and let $\pi_1 : \N \to \N$ be its first coordinate projection, so $\pi_1(\langle a, b \rangle) = a$.
+
+In \cref{sec:topology}, we build a Hausdorff base $\{U_i : i \in \N\}$ on $\Tree$ whose members contain arbitrarily high whole levels, and study the refined Hausdorff topologies $\tau_B$ obtained by deleting finitely many branches from $B \subseteq \Cantor$ and truncating below finite heights. \Cref{sec:duality} reduces defeating $\Open$ and $\Point$ to two combinatorial properties: nondense transversals for countable families of nonempty open sets, and dense legal plays through arbitrary trees of dense subsets. \Cref{sec:tree} proves the simultaneous incomparable-word selection lemma and constructs a dense legal play against any tree of dense sets when fewer than $\cont$ branches have been chosen. Finally, \cref{sec:recursion} proves that a single play can be protected by excluding countably many branches and carries out the transfinite recursion of length $\cont$ to prove \cref{thm:main}.
+
+\section{A Hausdorff base with whole levels and branch-complement refinements}\label{sec:topology}
+
+We first construct a coarse Hausdorff topology on any countable level-stratified set whose basic open sets each contain whole levels of unbounded index.
+
+\begin{lemma}\label{lem:cells}
+Let $X$ be a countable set and let $\ell : X \to \N$ be a surjection. Then there exist a Hausdorff topology $\tau_0$ on $X$ and a countable base $\{U_i : i \in \N\}$ for $\tau_0$ such that for every $i, n \in \N$, there exists $k \ge n$ with
+\[
+  \{x \in X : \ell(x) = k\} \;\subseteq\; U_i.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $X$ is countable and nonempty (as $\ell$ is surjective), the set $X^{<\omega} = \bigcup_{n \in \N} X^n$ of finite sequences in $X$ is countable and nonempty; fix a surjection $e : \N \to X^{<\omega}$. For each $x \in X$, put $w(x) = e(\pi_1(\ell(x))) \in X^{<\omega}$, and define a sequence $\gamma(x) \in X^\omega$ by
+\[
+  \gamma(x)(j) \;=\;
+  \begin{cases}
+    w(x)(j) & \text{if } j < |w(x)|,\\
+    x & \text{if } j \ge |w(x)|.
+  \end{cases}
+\]
+For each $w \in X^{<\omega}$, define the cylinder
+\[
+  C(w) \;=\; \{x \in X : \forall j < |w|,\; \gamma(x)(j) = w(j)\},
+\]
+and set $U_i = C(e(i))$ for each $i \in \N$.
+
+Observe first that $\{U_i : i \in \N\} = \{C(w) : w \in X^{<\omega}\}$ is a base for a topology $\tau_0$ on $X$. For every $x \in X$ and $n \in \N$, we have $x \in C(\gamma(x) \upharpoonright n)$. In particular, taking $n = 0$ shows $\bigcup_{i \in \N} U_i = X$. Moreover, if $x \in U_i \cap U_j$, let $m = \max(|e(i)|, |e(j)|)$; then for any $y \in C(\gamma(x) \upharpoonright m)$ and any $r < |e(i)| \le m$, we have $\gamma(y)(r) = \gamma(x)(r) = e(i)(r)$, so $y \in U_i$, and similarly $y \in U_j$. Hence $x \in C(\gamma(x) \upharpoonright m) \subseteq U_i \cap U_j$.
+
+Next, $\tau_0$ is Hausdorff. Given distinct $x, y \in X$, set $m = \max(|w(x)|, |w(y)|)$. Then $\gamma(x)(m) = x$ and $\gamma(y)(m) = y$. The basic open sets $C(\gamma(x) \upharpoonright (m+1))$ and $C(\gamma(y) \upharpoonright (m+1))$ contain $x$ and $y$, respectively, and are disjoint: any $z$ in their intersection would satisfy $x = \gamma(x)(m) = \gamma(z)(m) = \gamma(y)(m) = y$, a contradiction.
+
+Finally, given $i, n \in \N$, put $k = \langle i, n \rangle$. Then $k \ge n$, and for every $x \in X$ with $\ell(x) = k$, we have $w(x) = e(\pi_1(\langle i, n \rangle)) = e(i)$, whence $\gamma(x)(j) = e(i)(j)$ for all $j < |e(i)|$, so $x \in C(e(i)) = U_i$.
+\end{proof}
+
+Applying \cref{lem:cells} to the countable set $\Tree$ with the surjective length map $\ell(x) = |x|$, fix once and for all a Hausdorff topology $\tau_0$ on $\Tree$ and a countable base $\{U_i : i \in \N\}$ for $\tau_0$ such that for every $i, n \in \N$, there exists $k \ge n$ with $2^k \subseteq U_i$.
+
+For any subset $V \subseteq \Tree$, any $F \in \Fin(\Cantor)$, and any $n \in \N$, define the \emph{patch}
+\[
+  P(V, F, n) \;=\; \{x \in V : |x| \ge n \text{ and } x \text{ misses } F\}.
+\]
+Given a subset $B \subseteq \Cantor$, define a collection $\tau_B$ of subsets of $\Tree$ by declaring $W \subseteq \Tree$ to be $\tau_B$-open if for every $x \in W$, there exist a $\tau_0$-open set $V \subseteq \Tree$, a finite set $F \in \Fin(B)$, and $n \in \N$ such that
+\[
+  x \;\in\; P(V, F, n) \;\subseteq\; W.
+\]
+It is immediate that $\tau_B$ is a topology on $\Tree$: $\Tree$ is $\tau_B$-open (take $V = \Tree$, $F = \emptyset$, $n = 0$); if $x \in P(V_1, F_1, n_1) \subseteq W_1$ and $x \in P(V_2, F_2, n_2) \subseteq W_2$, then $x \in P(V_1 \cap V_2, F_1 \cup F_2, \max(n_1, n_2)) \subseteq W_1 \cap W_2$; and arbitrary unions of $\tau_B$-open sets are $\tau_B$-open. Moreover, every $\tau_0$-open set $V$ is $\tau_B$-open (take $F = \emptyset$ and $n = 0$), so $\tau_B$ refines $\tau_0$ and $(\Tree, \tau_B)$ is Hausdorff. Notice also that every patch $P(U_i, F, n)$ with $F \in \Fin(B)$ is $\tau_B$-open, and every nonempty $\tau_B$-open set $W$ contains $P(U_i, F, n)$ for some $i, n \in \N$ and $F \in \Fin(B)$ (pick $x \in W$, then $x \in P(V, F, n) \subseteq W$ with $V$ $\tau_0$-open, and then $x \in U_i \subseteq V$).
+
+We record two elementary facts about avoiding finitely many branches.
+
+\begin{lemma}\label{lem:cutoff}
+\begin{enumerate}[label=(\roman*)]
+  \item If $b \in \Cantor$ and $F \in \Fin(\Cantor)$ with $b \notin F$, then there exists $n \in \N$ such that every $x \in L(b)$ with $|x| \ge n$ misses $F$.
+  \item If $K, F \in \Fin(\Cantor)$, then there exists $m \in \N$ such that every $x \in \bigcup_{b \in K} L(b)$ with $|x| \ge m$ that misses $K \cap F$ in fact misses $F$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For each $c \in F$, we have $b \neq c$, so there exists $j_c \in \N$ with $b(j_c) \neq c(j_c)$. Set $n = \max(\{0\} \cup \{j_c + 1 : c \in F\})$. If $x \in L(b)$ satisfies $|x| \ge n$, then for every $c \in F$ we have $j_c < n \le |x|$ and $x(j_c) = b(j_c) \neq c(j_c)$, so $x \notin L(c)$.
+
+(ii) For each $b \in K \setminus F$, apply~(i) to obtain $m_b \in \N$ such that every $x \in L(b)$ with $|x| \ge m_b$ misses $F$. Set $m = \max(\{0\} \cup \{m_b : b \in K \setminus F\})$. Given $x \in \bigcup_{b \in K} L(b)$ with $|x| \ge m$ that misses $K \cap F$, pick $b \in K$ with $x \in L(b)$. Since $x$ misses $K \cap F$, we must have $b \notin F$, so $b \in K \setminus F$ and $|x| \ge m \ge m_b$, whence $x$ misses $F$.
+\end{proof}
+
+\begin{lemma}\label{lem:meet}
+For any $i, n \in \N$, any $F \in \Fin(\Cantor)$, and any $b \in \Cantor \setminus F$, the intersection $L(b) \cap P(U_i, F, n)$ is nonempty.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:cutoff}(i), choose $m \in \N$ such that every $x \in L(b)$ with $|x| \ge m$ misses $F$. By the whole-level property of $U_i$, choose $k \ge \max(n, m)$ such that $2^k \subseteq U_i$. Then $x = b \upharpoonright k$ belongs to $L(b)$, lies in $2^k \subseteq U_i$, has $|x| = k \ge n$, and misses $F$ (as $|x| = k \ge m$). Thus $x \in L(b) \cap P(U_i, F, n)$.
+\end{proof}
+
+For any $R \subseteq \Cantor$ and $A \subseteq \Tree$, we write $\Hit(R, A)$ for the condition:
+\[
+  \forall i, n \in \N,\;\forall F \in \Fin(R),\quad A \cap P(U_i, F, n) \;\neq\; \emptyset.
+\]
+
+\begin{proposition}\label{prop:topology}
+Let $B \subseteq \Cantor$ be uncountable. Then in the Hausdorff space $(\Tree, \tau_B)$:
+\begin{enumerate}[label=(\roman*)]
+  \item a subset $A \subseteq \Tree$ is $\tau_B$-dense if and only if $\Hit(B, A)$ holds;
+  \item for every countable family $\mathcal{C}$ of nonempty $\tau_B$-open subsets of $\Tree$, there exists a $\tau_B$-nondense subset $L \subseteq \Tree$ that meets every member of $\mathcal{C}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Suppose $A$ is $\tau_B$-dense, and let $i, n \in \N$ and $F \in \Fin(B)$. Since $B$ is uncountable and $F$ is finite, there exists $b \in B \setminus F$; by \cref{lem:meet}, the $\tau_B$-open set $P(U_i, F, n)$ is nonempty, so $A \cap P(U_i, F, n) \neq \emptyset$. Conversely, suppose $\Hit(B, A)$ holds and let $W$ be a nonempty $\tau_B$-open set. Then $W$ contains $P(U_i, F, n)$ for some $i, n \in \N$ and $F \in \Fin(B)$, so $A \cap W \supseteq A \cap P(U_i, F, n) \neq \emptyset$.
+
+(ii) For each $W \in \mathcal{C}$, choose $i_W, n_W \in \N$ and $F_W \in \Fin(B)$ such that $P(U_{i_W}, F_W, n_W) \subseteq W$. Because $\mathcal{C}$ is countable, the union $\bigcup_{W \in \mathcal{C}} F_W$ is a countable subset of the uncountable set $B$, so there exists $b \in B \setminus \bigcup_{W \in \mathcal{C}} F_W$. Set $L = L(b)$. Then $L$ is not $\tau_B$-dense because $L \cap P(U_0, \{b\}, 0) = \emptyset$, whereas $P(U_0, \{b\}, 0)$ is $\tau_B$-open (since $b \in B$) and nonempty (by \cref{lem:meet} applied to any $b' \in B \setminus \{b\}$). On the other hand, for every $W \in \mathcal{C}$ we have $b \notin F_W$, so \cref{lem:meet} gives $L \cap W \supseteq L(b) \cap P(U_{i_W}, F_W, n_W) \neq \emptyset$.
+\end{proof}
+
+\section{Game-theoretic reductions for \texorpdfstring{$\Open$}{OPEN} and \texorpdfstring{$\Point$}{POINT}}\label{sec:duality}
+
+We now isolate two general criteria showing when $\Open$ and $\Point$, respectively, lack winning strategies in $G_\omega^P(X)$.
+
+\begin{proposition}\label{prop:no-open}
+Let $X$ be a nonempty countable topological space in which every countable family of nonempty open sets has a nondense transversal (that is, a nondense subset meeting every member of the family). Then $\Open$ has no winning strategy in $G_\omega^P(X)$.
+\end{proposition}
+
+\begin{proof}
+Suppose towards a contradiction that $\sigma = (\sigma_n)_{n \in \N}$ is a winning strategy for $\Open$. Since $X$ is countable, the set $\bigcup_{n \in \N} X^n$ of finite histories in $X$ is countable, so the collection of all possible moves of $\sigma$,
+\[
+  \mathcal{U} \;=\; \{\sigma_n(s) : n \in \N,\; s \in X^n\},
+\]
+is a countable family of nonempty open subsets of $X$. By hypothesis, there exists a nondense subset $L \subseteq X$ such that $L \cap W \neq \emptyset$ for every $W \in \mathcal{U}$. Define a sequence $(x_n)_{n \in \N}$ in $X$ recursively by picking, at inning $n$, any point
+\[
+  x_n \;\in\; L \cap \sigma_n(x_0, \dots, x_{n-1}).
+\]
+Then $(x_n)_{n \in \N}$ is a legal response to $\sigma$ with $\{x_n : n \in \N\} \subseteq L$. Because $\sigma$ is winning, $\{x_n : n \in \N\}$ is dense in $X$, forcing $L$ to be dense in $X$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:no-point}
+Let $X$ be a nonempty topological space. Suppose that for every assignment $D : X^{<\omega} \to \pow{X}$ such that $D(s)$ is dense in $X$ for all $s \in X^{<\omega}$, there exists a sequence $(x_n)_{n \in \N}$ in $X$ such that $x_n \in D(x_0, \dots, x_{n-1})$ for all $n \in \N$ and $\{x_n : n \in \N\}$ is dense in $X$. Then $\Point$ has no winning strategy in $G_\omega^P(X)$.
+\end{proposition}
+
+\begin{proof}
+Suppose towards a contradiction that $\tau = (\tau_n)_{n \in \N}$ is a winning strategy for $\Point$. For each $n \in \N$ and each $p = (W_0, \dots, W_{n-1}) \in (\Op(X))^n$, define the reply map $r_p : \Op(X) \to X$ by
+\[
+  r_p(W) \;=\; \tau_n(W_0, \dots, W_{n-1}, W).
+\]
+Because $\tau$ is a legal strategy, $r_p(W) \in W$ for every $W \in \Op(X)$, so the range $r_p(\Op(X))$ meets every nonempty open set and is therefore dense in $X$.
+
+We associate to every finite sequence $s \in X^{<\omega}$ a history of open moves $h(s) \in (\Op(X))^{|s|}$ by recursion on $|s|$: set $h(\emptyset) = \emptyset$; given $s \in X^n$ with $p = h(s)$ and $a \in X$, if $a \in r_p(\Op(X))$ choose $W(s, a) \in \Op(X)$ such that $r_p(W(s, a)) = a$, and otherwise set $W(s, a) = X$; then define $h(\ext{s}{a}) = \ext{p}{W(s, a)}$.
+
+Define $D : X^{<\omega} \to \pow{X}$ by $D(s) = r_{h(s)}(\Op(X))$. Since every $D(s)$ is dense in $X$, the hypothesis yields a sequence $(x_n)_{n \in \N}$ in $X$ such that $x_n \in D(x_0, \dots, x_{n-1})$ for all $n \in \N$ and $\{x_n : n \in \N\}$ is dense in $X$. For each $n \in \N$, let $s_n = (x_0, \dots, x_{n-1})$, $p_n = h(s_n)$, and $U_n = W(s_n, x_n) \in \Op(X)$. By induction on $n$, we have $p_n = (U_0, \dots, U_{n-1})$ for all $n \in \N$. Moreover, since $x_n \in D(s_n) = r_{p_n}(\Op(X))$, the definition of $W(s_n, x_n)$ gives
+\[
+  \tau_n(U_0, \dots, U_n) \;=\; r_{p_n}(U_n) \;=\; x_n
+\]
+for every $n \in \N$. Thus $(U_n)_{n \in \N}$ is a legal sequence of moves for $\Open$ against which $\Point$'s replies form the dense set $\{x_n : n \in \N\}$, contradicting that $\tau$ is winning.
+\end{proof}
+
+\section{Incomparable word selection and the tree of legal plays}\label{sec:tree}
+
+To apply \cref{prop:no-point} to $(\Tree, \tau_B)$, we need to find a legal play through any tree of dense subsets of $\Tree$. The key combinatorial ingredient is that finitely many large sets of words always admit pairwise incomparable representatives.
+
+\begin{lemma}\label{lem:incomparable}
+Let $\{A_i : i \in I\}$ be a finite family of large subsets of $\Tree$. Then there exist words $x_i \in A_i$ ($i \in I$) that are pairwise incomparable: for all distinct $i, j \in I$ and every $c \in \Cantor$, $x_i \in L(c)$ implies $x_j \notin L(c)$.
+\end{lemma}
+
+\begin{proof}
+For each word $x \in \Tree$, let $\tilde{x} \in \Cantor$ be its zero-padding, defined by $\tilde{x}(n) = x(n)$ for $n < |x|$ and $\tilde{x}(n) = 0$ for $n \ge |x|$. Note that if $x, y \in L(c)$ for some $c \in \Cantor$ and $|x| \le |y|$, then $x(i) = c(i) = y(i) = \tilde{y}(i)$ for all $i < |x|$, so $x \in L(\tilde{y})$.
+
+We first show that for any large set $A \subseteq \Tree$, there exists a branch $b_A \in \Cantor$ such that for every $F \in \Fin(\Cantor)$ and every finite set $E \in \Fin(\Tree)$ disjoint from $L(b_A)$, there exists $x \in A$ that misses $F$ and is incomparable with every $y \in E$.
+
+Indeed, since $A$ is large, for each $J \in \Fin(\Cantor)$ we may choose $f(J) \in A$ missing $J$. On the set $\Fin(\Cantor)$, the tails $\{J \in \Fin(\Cantor) : J_0 \subseteq J\}$ ($J_0 \in \Fin(\Cantor)$) form a proper filter base; extend it to an ultrafilter $\mathcal{U}$ on $\Fin(\Cantor)$. For each $n \in \N$, the set $\{J : \widetilde{f(J)}(n) = 1\}$ or its complement belongs to $\mathcal{U}$; let $b_A(n) \in \{0, 1\}$ be the unique bit such that $\{J : \widetilde{f(J)}(n) = b_A(n)\} \in \mathcal{U}$, defining $b_A \in \Cantor$.
+\begin{itemize}
+  \item For every $c \in \Cantor$, $\{J : c \in J\} \in \mathcal{U}$, and $c \in J$ implies $f(J) \notin L(c)$; hence $\{J : f(J) \notin L(c)\} \in \mathcal{U}$.
+  \item For every $y \in E$, we have $y \notin L(b_A)$. Consider the finite intersection of members of $\mathcal{U}$:
+  \[
+    \mathcal{M}_y \;=\; \bigl\{J \in \Fin(\Cantor) : f(J) \notin L(\tilde{y}) \text{ and } \forall i < |y|,\; \widetilde{f(J)}(i) = b_A(i)\bigr\} \;\in\; \mathcal{U}.
+  \]
+  We claim that for every $J \in \mathcal{M}_y$, the words $f(J)$ and $y$ are incomparable. Suppose towards a contradiction that $f(J), y \in L(c)$ for some $c \in \Cantor$. If $|f(J)| \le |y|$, then by our initial observation $f(J) \in L(\tilde{y})$, contradicting $J \in \mathcal{M}_y$. If $|y| \le |f(J)|$, then for every $i < |y|$ we have $y(i) = c(i) = f(J)(i) = \widetilde{f(J)}(i) = b_A(i)$, which means $y \in L(b_A)$, contradicting $y \notin L(b_A)$.
+\end{itemize}
+Intersecting $\{J : f(J) \notin L(c)\}$ over all $c \in F$ with $\mathcal{M}_y$ over all $y \in E$ yields a nonempty set in $\mathcal{U}$; picking any $J$ in this intersection gives $x = f(J) \in A$ missing $F$ and incomparable with every $y \in E$.
+
+Now, given the finite family $\{A_i : i \in I\}$, pick such a limit branch $b_i = b_{A_i} \in \Cantor$ for each $i \in I$, and set $F_0 = \{b_i : i \in I\} \in \Fin(\Cantor)$. By induction on subsets $S \subseteq I$, we choose words $\{x_j : j \in S\}$ with $x_j \in A_j$ missing $F_0$ and pairwise incomparable: for $S = \emptyset$ there is nothing to prove; given $\{x_j : j \in S\}$ and $i \in I \setminus S$, set $E = \{x_j : j \in S\}$. Since every $x_j \in E$ misses $F_0$ and $b_i \in F_0$, $E$ is disjoint from $L(b_i)$, so the property of $b_i$ yields $x_i \in A_i$ missing $F_0$ and incomparable with every $x_j \in E$. Taking $S = I$ completes the proof.
+\end{proof}
+
+We also need an ultrafilter compactness bound showing that a set of branches whose arbitrarily long initial segments are distinguished by a fixed finite set of labels must itself be finite.
+
+\begin{lemma}\label{lem:finite-bad}
+Let $S \subseteq \Cantor$ and $F \in \Fin(\Cantor)$. Suppose that for every $m \in \N$, there exist $k \ge m$ and a map $\lambda : S \to F$ such that whenever $a, b \in S$ satisfy $\lambda(a) = \lambda(b)$, we have $a \upharpoonright k = b \upharpoonright k$. Then $S$ is finite.
+\end{lemma}
+
+\begin{proof}
+For each $m \in \N$, choose $k_m \ge m$ and $\lambda_m : S \to F$ as in the hypothesis. Fix a free ultrafilter $\mathcal{U}$ on $\N$ (extending the cofinite filter). Because $F$ is finite, for each $a \in S$ there is a unique $g(a) \in F$ such that $\{m \in \N : \lambda_m(a) = g(a)\} \in \mathcal{U}$. We claim that $g : S \to F$ is injective. Suppose $a, b \in S$ satisfy $g(a) = g(b)$, and let $i \in \N$. Since $\{m \in \N : m > i\}$, $\{m \in \N : \lambda_m(a) = g(a)\}$, and $\{m \in \N : \lambda_m(b) = g(b)\}$ all belong to $\mathcal{U}$, their intersection contains some $m > i$. Then $\lambda_m(a) = g(a) = g(b) = \lambda_m(b)$, so $a \upharpoonright k_m = b \upharpoonright k_m$. Since $i < m \le k_m$, it follows that $a(i) = b(i)$. As $i \in \N$ was arbitrary, $a = b$. Since $F$ is finite and $g : S \to F$ is injective, $S$ is finite.
+\end{proof}
+
+We can now prove the main selection proposition for fewer than $\cont$ branches.
+
+\begin{proposition}\label{prop:select-play}
+Let $R \subseteq \Cantor$ satisfy $|R| < \cont$, and let $D : (\Tree)^{<\omega} \to \pow{\Tree}$ satisfy $\Hit(R, D(s))$ for every $s \in (\Tree)^{<\omega}$. Then there exists a sequence $(x_n)_{n \in \N}$ in $\Tree$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $x_n \in D(x_0, \dots, x_{n-1})$ for all $n \in \N$; and
+  \item $\Hit(R, \{x_n : n \in \N\})$ holds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Call a finite sequence $s = (w_0, \dots, w_{r-1}) \in (\Tree)^{<\omega}$ \emph{$D$-legal} if $w_j \in D(w_0, \dots, w_{j-1})$ for all $0 \le j < r$; if $s$ is $D$-legal and $x \in D(s)$, then $\ext{s}{x}$ is $D$-legal. Write $s \preceq t$ if $s$ is a prefix of $t$.
+
+Define a \emph{state} to be a pair $\mathfrak{s} = (h, O)$ where $h \in (\Tree)^{<\omega}$ is $D$-legal and $O \in \Fin(R)$ is a finite set of excluded branches. For a state $\mathfrak{s} = (h, O)$, a subset $V \subseteq \Tree$, and $n \in \N$, define the set of \emph{available moves}
+\[
+  \Avail(\mathfrak{s}, V, n) \;=\; \bigl\{x \in V : |x| \ge n,\; x \text{ misses } O,\; \text{and } \exists t \succeq h \text{ $D$-legal with } x \in D(t)\bigr\}.
+\]
+For every state $\mathfrak{s} = (h, O)$ and all $i, n \in \N$, the set $\Avail(\mathfrak{s}, U_i, n)$ is nonempty: $\Hit(R, D(h))$ gives $x \in D(h) \cap P(U_i, O, n)$, witnessing membership with $t = h$.
+
+Given a state $\mathfrak{s} = (h, O)$ and $x \in \Avail(\mathfrak{s}, V, n)$, we \emph{advance} $\mathfrak{s}$ using $x$ to a successor state $\mathfrak{s}' = (h', O')$ as follows: pick a $D$-legal extension $t \succeq h$ with $x \in D(t)$ and set $h' = \ext{t}{x}$; if $\Avail(\mathfrak{s}, V, n)$ is not large, choose a finite cover $K \in \Fin(\Cantor)$ with $\Avail(\mathfrak{s}, V, n) \subseteq \bigcup_{b \in K} L(b)$ and set $O' = O \cup (K \cap R)$, and otherwise set $O' = O$. Then $h'$ is $D$-legal, $h \preceq h'$ with $|h| < |h'|$, $x$ occurs as an entry of $h'$, $O \subseteq O' \in \Fin(R)$, and whenever $\Avail(\mathfrak{s}, V, n)$ is not large there exists $K \in \Fin(\Cantor)$ covering $\Avail(\mathfrak{s}, V, n)$ with $K \cap R \subseteq O'$.
+
+For each $n \in \N$, put $V_n = U_{\pi_1(n)}$. We construct by recursion on $n \in \N$ a binary tree of states $\mathfrak{s}_\sigma$ and words $w_\sigma \in \Tree$ indexed by $\sigma \in 2^n$:
+\begin{itemize}
+  \item At $n = 0$, set $\mathfrak{s}_\emptyset = (\emptyset, \emptyset)$.
+  \item Given $\{\mathfrak{s}_\sigma : \sigma \in 2^n\}$, put $A_\sigma = \Avail(\mathfrak{s}_\sigma, V_n, n)$ for each $\sigma \in 2^n$. Applying \cref{lem:incomparable} to the finite indexed family $(A_\sigma)_{\sigma \in 2^n,\, A_\sigma \text{ is large}}$, choose pairwise incomparable words $w_\sigma \in A_\sigma$ for all $\sigma \in 2^n$ with $A_\sigma$ large; for each remaining $\sigma \in 2^n$, choose an arbitrary $w_\sigma \in A_\sigma$. Advance each $\mathfrak{s}_\sigma$ using $w_\sigma$ to a successor state $\mathfrak{q}_\sigma$, and set $\mathfrak{s}_{\ext{\sigma}{0}} = \mathfrak{s}_{\ext{\sigma}{1}} = \mathfrak{q}_\sigma$.
+\end{itemize}
+
+For each $a \in \Cantor$ and $n \in \N$, write $\mathfrak{s}(a, n) = \mathfrak{s}_{a \upharpoonright n} = (h(a, n), O(a, n))$ and $f(a, n) = w_{a \upharpoonright n}$. Then for all $a \in \Cantor$ and $n \in \N$, $\mathfrak{s}(a, n+1)$ is the successor state of $\mathfrak{s}(a, n)$ obtained by advancing with $f(a, n) \in \Avail(\mathfrak{s}(a, n), V_n, n)$; in particular, for all $m \le k$, we have $h(a, m) \preceq h(a, k)$ and $O(a, m) \subseteq O(a, k)$. Moreover, whenever $a, b \in \Cantor$ and $n \in \N$ are such that both $\Avail(\mathfrak{s}(a, n), V_n, n)$ and $\Avail(\mathfrak{s}(b, n), V_n, n)$ are large, if $f(a, n)$ and $f(b, n)$ lie on a common branch $c \in \Cantor$, then $a \upharpoonright n = b \upharpoonright n$.
+
+For each $i, l \in \N$ and $F \in \Fin(R)$, define the set of exceptional paths
+\[
+  \Bad(i, F, l) \;=\; \bigl\{a \in \Cantor : \forall n \ge l,\; V_n = U_i \implies f(a, n) \text{ does not miss } F\bigr\}.
+\]
+
+\emph{Claim 1: If $a \in \Bad(i, F, l)$ and $V_n = U_i$, then $\Avail(\mathfrak{s}(a, n), V_n, n)$ is large.}
+Suppose towards a contradiction that $\Avail(\mathfrak{s}(a, n), V_n, n)$ is not large. By the advancement rule at step $n$, there is $K \in \Fin(\Cantor)$ covering $\Avail(\mathfrak{s}(a, n), V_n, n)$ such that $K \cap R \subseteq O(a, n+1)$. By \cref{lem:cutoff}(ii), choose $m \in \N$ such that every word $x \in \bigcup_{b \in K} L(b)$ with $|x| \ge m$ that misses $K \cap F$ misses $F$. Put
+\[
+  k \;=\; \bigl\langle i,\, \max(n+1, l, m) \bigr\rangle.
+\]
+Then $V_k = U_i$ and $k \ge \max(n+1, l, m)$. Since $k \ge n + 1$, we have $h(a, n) \preceq h(a, k)$ and $O(a, n) \subseteq O(a, n+1) \subseteq O(a, k)$. Because $f(a, k) \in \Avail(\mathfrak{s}(a, k), V_k, k)$, it follows that $f(a, k) \in V_k = U_i = V_n$, $|f(a, k)| \ge k \ge n$, $f(a, k)$ misses $O(a, k) \supseteq O(a, n)$, and $f(a, k) \in D(t)$ for some $D$-legal $t \succeq h(a, k) \succeq h(a, n)$; hence $f(a, k) \in \Avail(\mathfrak{s}(a, n), V_n, n) \subseteq \bigcup_{b \in K} L(b)$. Furthermore, $|f(a, k)| \ge k \ge m$, and since $F \subseteq R$, we have $K \cap F \subseteq K \cap R \subseteq O(a, n+1) \subseteq O(a, k)$, so $f(a, k)$ misses $K \cap F$. By our choice of $m$, $f(a, k)$ misses $F$, contradicting $a \in \Bad(i, F, l)$ (as $k \ge l$ and $V_k = U_i$).
+
+\emph{Claim 2: For all $i, l \in \N$ and $F \in \Fin(R)$, the set $\Bad(i, F, l)$ is finite.}
+We verify the hypothesis of \cref{lem:finite-bad} for $S = \Bad(i, F, l)$ and $F$. Given $m \in \N$, put $k = \langle i, \max(l, m) \rangle$, so $k \ge m$, $k \ge l$, and $V_k = U_i$. For each $a \in S$, $f(a, k)$ does not miss $F$, so we may choose $\lambda(a) \in F$ with $f(a, k) \in L(\lambda(a))$. If $a, b \in S$ satisfy $\lambda(a) = \lambda(b) = c$, then $f(a, k), f(b, k) \in L(c)$. By Claim~1, both $\Avail(\mathfrak{s}(a, k), V_k, k)$ and $\Avail(\mathfrak{s}(b, k), V_k, k)$ are large, so the separation property of the tree forces $a \upharpoonright k = b \upharpoonright k$. By \cref{lem:finite-bad}, $S$ is finite.
+
+\emph{Claim 3: There exists $a \in \Cantor$ outside $\bigcup_{i, l \in \N,\, F \in \Fin(R)} \Bad(i, F, l)$.}
+Since $|R| < \cont$, we have $|\Fin(R)| \le \max(\aleph_0, |R|) < \cont$. For each $F \in \Fin(R)$, Claim~2 implies that $\bigcup_{i, l \in \N} \Bad(i, F, l)$ is countable. Hence
+\[
+  \Bigl|\bigcup_{F \in \Fin(R)} \bigcup_{i, l \in \N} \Bad(i, F, l)\Bigr| \;\le\; |\Fin(R)| \cdot \aleph_0 \;<\; \cont \;=\; |\Cantor|,
+\]
+yielding a path $a \in \Cantor$ avoiding every $\Bad(i, F, l)$.
+
+Fix such a path $a \in \Cantor$, and write $h_n = h(a, n)$. Since $|h_0| = 0$ and $|h_n| < |h_{n+1}|$ for every $n$, we have $|h_n| \ge n$ for all $n \in \N$. Define the infinite sequence $(x_r)_{r \in \N}$ by letting $x_r$ be the $r$-th entry of $h_{r+1}$ (well-defined since $r < r + 1 \le |h_{r+1}|$). Because $h_m \preceq h_n$ whenever $m \le n$, for every $m$ and every $r < |h_m|$ the $r$-th entry of $h_m$ equals $x_r$. In particular:
+\begin{itemize}
+  \item for every $r \in \N$, $(x_0, \dots, x_{r-1})$ is the length-$r$ prefix of $h_{r+1}$, so $D$-legality of $h_{r+1}$ gives $x_r \in D(x_0, \dots, x_{r-1})$;
+  \item every entry of every $h_n$ belongs to $\{x_r : r \in \N\}$; in particular, $f(a, n) \in \{x_r : r \in \N\}$ for all $n \in \N$ (as $f(a, n)$ occurs in $h_{n+1}$).
+\end{itemize}
+Finally, to verify $\Hit(R, \{x_r : r \in \N\})$, let $i, l \in \N$ and $F \in \Fin(R)$. Since $a \notin \Bad(i, F, l)$, there exists $n \ge l$ with $V_n = U_i$ such that $f(a, n)$ misses $F$. Since $f(a, n) \in \Avail(\mathfrak{s}(a, n), V_n, n)$, we also have $f(a, n) \in U_i$ and $|f(a, n)| \ge n \ge l$, so $f(a, n) \in \{x_r : r \in \N\} \cap P(U_i, F, l)$.
+\end{proof}
+
+\section{Countable protection and the transfinite recursion}\label{sec:recursion}
+
+Once a legal play satisfies $\Hit(R, A)$ for the current set $R$ of selected branches, we can guarantee that it continues to satisfy $\Hit(B, A)$ for the final family $B \supseteq R$ by forbidding only countably many branches from ever entering $B$.
+
+\begin{lemma}\label{lem:protect}
+Let $R \subseteq \Cantor$ and $A \subseteq \Tree$ satisfy $\Hit(R, A)$. Then there exists a countable set $T \subseteq \Cantor$ disjoint from $R$ such that $\Hit(B, A)$ holds for every $B \subseteq \Cantor$ disjoint from $T$.
+\end{lemma}
+
+\begin{proof}
+For each $i, n \in \N$, put $S_{i,n} = \{x \in A \cap U_i : |x| \ge n\}$. If $S_{i,n}$ is not large, choose $K_{i,n} \in \Fin(\Cantor)$ with $S_{i,n} \subseteq \bigcup_{b \in K_{i,n}} L(b)$; otherwise set $K_{i,n} = \emptyset$. Define
+\[
+  T \;=\; \Bigl(\bigcup_{i, n \in \N} K_{i,n}\Bigr) \setminus R.
+\]
+Then $T$ is countable and disjoint from $R$. Now let $B \subseteq \Cantor$ be disjoint from $T$, and let $i, n \in \N$ and $F \in \Fin(B)$ be given.
+\begin{itemize}
+  \item If $S_{i,n}$ is large, then there exists $x \in S_{i,n}$ missing $F$, whence $x \in A \cap P(U_i, F, n)$.
+  \item Suppose instead that $S_{i,n}$ is not large. By \cref{lem:cutoff}(ii), choose $m \in \N$ such that every word $x \in \bigcup_{b \in K_{i,n}} L(b)$ with $|x| \ge m$ that misses $K_{i,n} \cap F$ misses $F$. Put $F' = F \cap R \in \Fin(R)$. By $\Hit(R, A)$, there exists $x \in A \cap P(U_i, F', \max(m, n))$. Then $x \in S_{i,n} \subseteq \bigcup_{b \in K_{i,n}} L(b)$ and $|x| \ge m$. For every $b \in K_{i,n} \cap F$, since $b \in F \subseteq B$ and $B \cap T = \emptyset$, we have $b \notin T$; by definition of $T$, this forces $b \in R$ and hence $b \in F'$, so $x \notin L(b)$. Thus $x$ misses $K_{i,n} \cap F$, and by the choice of $m$, $x$ misses $F$. Consequently $x \in A \cap P(U_i, F, n)$. \qedhere
+\end{itemize}
+\end{proof}
+
+We are now ready to assemble the transfinite recursion and prove \cref{thm:main}.
+
+\begin{proof}[Proof of \cref{thm:main}]
+Since $(\Tree)^{<\omega} \times \Tree$ is countable, the set of all functions $D : (\Tree)^{<\omega} \to \pow{\Tree}$ injects into $\pow{(\Tree)^{<\omega} \times \Tree}$ via $D \mapsto \{(s, x) : x \in D(s)\}$, and therefore has cardinality at most $2^{\aleph_0} = \cont$. Let $\{D_\alpha : \alpha < \cont\}$ be an enumeration of all functions $(\Tree)^{<\omega} \to \pow{\Tree}$, where $\cont$ is identified with the initial ordinal of cardinality $\cont$.
+
+By transfinite recursion on $\alpha < \cont$, we select a branch $b_\alpha \in \Cantor$ and a countable set $T_\alpha \subseteq \Cantor$ as follows. At stage $\alpha < \cont$, suppose $(b_\beta, T_\beta)$ has been defined for all $\beta < \alpha$, and put
+\[
+  R_\alpha \;=\; \{b_\beta : \beta < \alpha\} \qquad\text{and}\qquad M_\alpha \;=\; \bigcup_{\beta < \alpha} T_\beta.
+\]
+Since $|\alpha| < \cont$ and each $T_\beta$ is countable, we have $|R_\alpha| \le |\alpha| < \cont$ and $|M_\alpha| \le |\alpha| \cdot \aleph_0 < \cont$.
+\begin{itemize}
+  \item \emph{Case 1:} $\Hit(R_\alpha, D_\alpha(s))$ holds for every $s \in (\Tree)^{<\omega}$. By \cref{prop:select-play}, choose a sequence $(x^\alpha_n)_{n \in \N}$ in $\Tree$ such that $x^\alpha_n \in D_\alpha(x^\alpha_0, \dots, x^\alpha_{n-1})$ for all $n \in \N$ and $\Hit(R_\alpha, \{x^\alpha_n : n \in \N\})$ holds. By \cref{lem:protect}, choose a countable set $T_\alpha \subseteq \Cantor$ disjoint from $R_\alpha$ such that $\Hit(B', \{x^\alpha_n : n \in \N\})$ holds for every $B' \subseteq \Cantor$ disjoint from $T_\alpha$.
+  \item \emph{Case 2:} $\Hit(R_\alpha, D_\alpha(s))$ fails for some $s \in (\Tree)^{<\omega}$. Set $T_\alpha = \emptyset$.
+\end{itemize}
+In either case, $|R_\alpha \cup M_\alpha \cup T_\alpha| < \cont = |\Cantor|$, so we may choose a branch
+\[
+  b_\alpha \;\in\; \Cantor \setminus (R_\alpha \cup M_\alpha \cup T_\alpha).
+\]
+This completes the recursion. Set $B = \{b_\alpha : \alpha < \cont\} \subseteq \Cantor$.
+
+By construction, the branches $b_\alpha$ ($\alpha < \cont$) are pairwise distinct, so $|B| = \cont$; in particular, $B$ is uncountable. Moreover, for every $\alpha < \cont$, we have $R_\alpha \subseteq B$ and $B \cap T_\alpha = \emptyset$: indeed, for $\beta < \alpha$ we have $b_\beta \in R_\alpha$ and $R_\alpha \cap T_\alpha = \emptyset$; for $\beta = \alpha$ we chose $b_\alpha \notin T_\alpha$; and for $\beta > \alpha$ we have $T_\alpha \subseteq M_\beta$ and $b_\beta \notin M_\beta$.
+
+Consider the countable Hausdorff space $X = (\Tree, \tau_B)$.
+\begin{itemize}
+  \item \emph{$\Open$ has no winning strategy:} Since $B$ is uncountable, \cref{prop:topology}(ii) ensures that every countable family of nonempty $\tau_B$-open subsets of $\Tree$ has a $\tau_B$-nondense transversal. By \cref{prop:no-open}, $\Open$ has no winning strategy in $G_\omega^P(X)$.
+  \item \emph{$\Point$ has no winning strategy:} Let $D : (\Tree)^{<\omega} \to \pow{\Tree}$ be any assignment such that $D(s)$ is $\tau_B$-dense for every $s \in (\Tree)^{<\omega}$. Choose $\alpha < \cont$ such that $D = D_\alpha$. By \cref{prop:topology}(i), $\Hit(B, D_\alpha(s))$ holds for all $s \in (\Tree)^{<\omega}$. Since $R_\alpha \subseteq B$, it follows immediately that $\Hit(R_\alpha, D_\alpha(s))$ holds for all $s \in (\Tree)^{<\omega}$. Hence stage $\alpha$ fell into Case~1, producing a sequence $(x^\alpha_n)_{n \in \N}$ with $x^\alpha_n \in D_\alpha(x^\alpha_0, \dots, x^\alpha_{n-1})$ for all $n \in \N$ such that $\Hit(B', \{x^\alpha_n : n \in \N\})$ holds for every $B' \subseteq \Cantor$ disjoint from $T_\alpha$. Because $B \cap T_\alpha = \emptyset$, we obtain $\Hit(B, \{x^\alpha_n : n \in \N\})$, so $\{x^\alpha_n : n \in \N\}$ is $\tau_B$-dense by \cref{prop:topology}(i). By \cref{prop:no-point}, $\Point$ has no winning strategy in $G_\omega^P(X)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Berner1984}
+A.\ J.\ Berner, \emph{Types of strategies in point-picking games}, Topology Proc.\ \textbf{9} (1984), no.~2, 227--242.
+
+\bibitem{BernerJuhasz1984}
+A.\ J.\ Berner and I.\ Juh\'asz, \emph{Point-picking games and HFD's}, in \emph{Models and Sets} (Aachen, 1983), Lecture Notes in Math., vol.~1103, Springer, Berlin, 1984, pp.~53--66.
+
+\bibitem{Juhasz1985}
+I.\ Juh\'asz, \emph{On point-picking games}, Topology Proc.\ \textbf{10} (1985), 103--110.
+
+\bibitem{Pearl2003}
+E.\ Pearl (ed.), \emph{Problems from Topology Proceedings}, Topology Atlas, Toronto, 2003; \href{https://arxiv.org/abs/math/0312456}{arXiv:math/0312456}.
+
+\bibitem{TBEJ00033}
+Gemini 4 Neon, GPT-6, Claude Fable 5.2, Claude Opus, E.\ Pavlov, and L.\ Wiman, \emph{Undetermined Point-Picking Games $G_1(\mathcal{D}, \mathcal{D})$ in $\ZFC$}, Topology by Example Journal, Article \href{https://topologybyexample.com/journal/00033/}{\texttt{TBE-J-00033}}, v1.0.0, 2026.
+\end{thebibliography}
+
+\end{document}

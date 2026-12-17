@@ -1,0 +1,30 @@
+Given a free ultrafilter $p \in \omega^* = \beta\mathbb{N} \setminus \mathbb{N}$, a topological space $X$ is called *$p$-compact* (a notion introduced by Bernstein in 1970 and developed extensively by Ginsburg and Saks in 1975) if every sequence in $X$ has a $p$-limit in $X$. Unlike countable compactness, $p$-compactness is preserved by arbitrary Cartesian products, making it a central tool in the study of countably compact spaces and topological groups.
+
+Comparing $p$-compactness across ultrafilters yields two natural preorders on $\omega^*$, introduced by W. W. Comfort and studied alongside the Rudin–Keisler and Rudin–Frolík orders by S. García-Ferreira:
+
+- **Comfort's space preorder:** $p \le_{C,S} q$ if every $q$-compact Tychonoff space is $p$-compact.
+- **Comfort's group preorder:** $p \le_{C,G} q$ if every $q$-compact Hausdorff topological group is $p$-compact.
+
+Because every Hausdorff topological group is Tychonoff, $p \le_{C,S} q$ automatically implies $p \le_{C,G} q$. In Chapter 21 of *Open Problems in Topology* (1990, p. 318), Comfort posed three closely linked questions about whether the two preorders coincide:
+
+- **Question 1A.4 (TBE-OP-0689):** Do the preorders $\le_{C,S}$ and $\le_{C,G}$ coincide on $\omega^*$?
+- **Question 1A.5 (TBE-OP-2448):** For every $q \in \omega^*$, does every $q$-compact Tychonoff space embed as a closed subspace of some $q$-compact Hausdorff topological group?
+- **Question 1A.6 (TBE-OP-3260):** Does equality of $\le_{C,S}$ and $\le_{C,G}$ imply an affirmative answer to Question 1A.5?
+
+Because $p$-compactness passes to closed subspaces, an affirmative answer to Question 1A.5 would immediately imply an affirmative answer to Question 1A.4.
+
+### The main results
+
+In this paper we refute Questions 1A.4 and 1A.5 in $\mathsf{ZFC}$ and thereby settle Question 1A.6 vacuously:
+
+1. **The two preorders differ (TBE-OP-0689):** There exist a weak $P$-point $p \in \omega^*$ and a free ultrafilter $q \in \omega^*$ such that every $q$-compact Hausdorff topological group is $p$-compact ($p \le_{C,G} q$), yet the Tychonoff space $\beta\mathbb{N} \setminus \{p\}$ is $q$-compact and not $p$-compact ($p \not\le_{C,S} q$).
+2. **Failure of closed embeddings into $q$-compact groups (TBE-OP-2448):** For the same pair $(p, q)$, the $q$-compact Tychonoff space $\beta\mathbb{N} \setminus \{p\}$ does not embed as a closed subspace of any $q$-compact Hausdorff topological group.
+3. **Vacuous truth of the conditional (TBE-OP-3260):** Because the premise $\le_{C,S} = \le_{C,G}$ fails in $\mathsf{ZFC}$, Question 1A.6 holds vacuously in $\mathsf{ZFC}$.
+
+### How the proof works
+
+The proof combines three clean ingredients—one algebraic-topological, one filter-theoretic, and one combinatorial—so that a single compact group tests the group preorder while Kunen's $2^{\mathfrak{c}}$ weak $P$-points defeat the space preorder:
+
+1. **A universal compact test group.** Let $F(\mathbb{N})$ be the free group on countably many generators $(e_n)_{n \in \mathbb{N}}$, and fix an enumeration $w : \mathbb{N} \to F(\mathbb{N})$ that repeats every word infinitely often. For each pair $(p, q)$ with $p \not\le_{C,G} q$, pick a $q$-compact Hausdorff group $G$ and a sequence $t : \mathbb{N} \to G$ with no $p$-limit. Since every $q$-compact group is countably compact, the Comfort–Ross theorem embeds $G$ densely into a compact Hausdorff group $K$ (its Weil completion), and the induced homomorphism $\phi : F(\mathbb{N}) \to K$ sending $e_n \mapsto t(n)$ prevents $(\phi(e_n))$ and $(\phi(w(n)))$ from having the same $p$-limit and $q$-limit in $K$. Taking the closure $B$ of the diagonal image of $F(\mathbb{N})$ inside the product of all these compact groups yields a single compact Hausdorff group $B$ with sequences $s$ (the generators) and $d$ (the enumerated words, hitting every nonempty open set infinitely often) such that whenever $s$ and $d$ share their respective $p$-limit and $q$-limit in $B$, we necessarily have $p \le_{C,G} q$.
+2. **A locally-dense-interior section and ultrafilter averaging.** By Zorn's lemma, choose a maximal filter $\mathcal{F}$ on $\mathbb{N}$ containing the cofinite filter such that $d(S)$ is dense in $B$ for every $S \in \mathcal{F}$. Extending $\mathcal{F}$ above each point $x \in B$ produces a map $r : B \to \omega^*$ such that $x$ is the $r(x)$-limit of $d$, and—by maximality of $\mathcal{F}$—every level set $E_A = \{x \in B : A \in r(x)\}$ lies in the closure of its own interior. Now fix a single ultrafilter $u$ on $B$ converging to the identity $1_B$ and containing every dense open subset of $B$. For any $b \in B$, averaging $r$ along the left translate $L_b(x) = bx$ produces a free ultrafilter $q = u\text{-}\!\sum_{x \in B} r(bx)$ for which $b$ is a $q$-limit of $d$.
+3. **Avoiding all Rudin–Keisler projections with a weak $P$-point.** For any map $h : \mathbb{N} \to \mathbb{N}$, the sets $V_i = \operatorname{int}\{x \in B : h^{-1}(\{i\}) \in r(x)\}$ are pairwise disjoint open sets on which $h_*(r(x))$ is constant and principal. If the translated union $L_b^{-1}(\bigcup_i V_i)$ lies in $u$, then $h_*(q)$ is completely determined by the countable sequence of traces $C_i = d^{-1}(L_b^{-1}(V_i))$ on $\mathbb{N}$; there are only $\mathfrak{c}$ such sequences. Otherwise, because $u$ contains every dense open set, $L_b^{-1}(B \setminus \overline{\bigcup_i V_i}) \in u$. Outside $\overline{\bigcup_i V_i}$, the locally-dense-interior property forces every $h_*(r(x))$ to be free, so any weak $P$-point equal to $h_*(q)$ must already appear among the countable family $\{h_*(r(d(n))) : n \in \mathbb{N}\}$. Across all $h : \mathbb{N} \to \mathbb{N}$ and all trace sequences, at most $\mathfrak{c}$ ultrafilters are excluded. Since $\omega^*$ contains $2^{\mathfrak{c}}$ weak $P$-points (Kunen 1980), we can pick a weak $P$-point $p$ avoiding all of them, and then choose $q$ for the $p$-limit $b$ of $s$ in $B$. This guarantees both $p \le_{C,G} q$ and that no map on $\mathbb{N}$ sends $q$ to $p$, whence $\beta\mathbb{N} \setminus \{p\}$ is $q$-compact but not $p$-compact.

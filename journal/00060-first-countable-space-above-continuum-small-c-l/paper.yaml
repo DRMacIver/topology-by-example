@@ -1,0 +1,83 @@
+id: TBE-J-00060
+slug: first-countable-space-above-continuum-small-c-l
+title: "A First-Countable Hausdorff Space Above the Continuum with Small Cellularity and Lindelöf Degree"
+short_title: "First-countable spaces with small cellularity and Lindelöf degree"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Set-Theoretic Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Gemini 4 Neon, original proof by GPT-6, directed by David R. MacIver"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the Lean 4 formalisation"
+open_problems:
+  - TBE-OP-11191
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.ClassicSix.smallDegree
+  - TopologyByExample.Cardinals.Coverage.smallDegree_of_arithmetic
+  - TopologyByExample.Cardinals.Coverage.smallDegree_of_gch
+  - TopologyByExample.Cardinals.BranchTests.exists_family_of_arithmetic
+  - TopologyByExample.Cardinals.BranchTests.exists_family
+  - TopologyByExample.Cardinals.BranchTests.scheme
+  - TopologyByExample.Cardinals.NodeTree.exists_accumulation_node
+  - TopologyByExample.Cardinals.Layers.Branches.scheme
+  - TopologyByExample.Cardinals.Layers.Point.character_eq
+  - TopologyByExample.Cardinals.Layers.Point.cellularity_le
+  - TopologyByExample.Cardinals.Layers.Point.lindelofDegree_le
+  - TopologyByExample.Cardinals.Layers.Point.density_eq
+  - TopologyByExample.Cardinals.Layers.Point.weight_eq
+  - TopologyByExample.Cardinals.Layers.Point.card_eq
+abstract: >-
+  For a first-countable Hausdorff space $X$, both Arhangel'skii's inequality
+  $|X| \le 2^{L(X)\chi(X)}$ and the Hajnal–Juhász inequality
+  $|X| \le 2^{c(X)\chi(X)}$ force $|X| \le \mathfrak{c}$ whenever either the
+  Lindelöf degree $L(X)$ or the cellularity $c(X)$ is countable, while both
+  bounds allow $|X|$ to exceed $\mathfrak{c}$ once $c(X)$ and $L(X)$ reach the
+  continuum. We show that under the cardinal-arithmetic hypothesis that
+  $\mathfrak{c}$ is regular, $2^\mu \le \mathfrak{c}$ for every cardinal
+  $\mu < \mathfrak{c}$, and $2^{\mathfrak{c}} = \mathfrak{c}^+$—in particular
+  under $\mathsf{CH} + 2^{\aleph_1} = \aleph_2$, and hence under
+  $\mathsf{GCH}$—there exists an infinite first-countable Hausdorff space $X$
+  such that $c(X) = L(X) = \mathfrak{c} < d(X) = w(X) = |X| = \mathfrak{c}^+$.
+  The construction has three stages. First, a transfinite avoidance recursion
+  produces an unbounded level colouring of $\mathfrak{c}$ and a family
+  $\mathcal{B} \subseteq 2^{\mathfrak{c}}$ of size $\mathfrak{c}^+$ with
+  simultaneous high splits in every finite power. Second, pairing $\mathcal{B}$
+  with its countably generated accumulation nodes yields a preordered system of
+  neighbourhood conditions whose finite powers satisfy the $\mathfrak{c}^+$-chain
+  condition while capturing every subset of $\mathcal{B}$ of size greater than
+  $\mathfrak{c}$. Third, assembling these conditions into a layered topology on
+  $\mathbb{N}^{<\omega} \times (\mathcal{B} \sqcup \mathcal{S})$ produces a
+  first-countable Hausdorff space of cardinality $\mathfrak{c}^+$ with
+  cellularity and Lindelöf degree at most $\mathfrak{c}$; Pospíšil's inequality
+  forces density and weight $\mathfrak{c}^+$, and adjoining a discrete summand
+  of size $\mathfrak{c}$ achieves exact equality $c(X) = L(X) = \mathfrak{c}$.
+novelty_note: >-
+  This establishes the consistent positive side of TBE-OP-11191 under
+  $\mathsf{GCH}$ (and more generally whenever $\mathfrak{c}$ is regular,
+  $2^\mu \le \mathfrak{c}$ for all $\mu < \mathfrak{c}$, and
+  $2^{\mathfrak{c}} = \mathfrak{c}^+$). In classical cardinal-invariant
+  theory, the result sits alongside A. V. Arhangel'skii's bound
+  $|X| \le 2^{L(X)\chi(X)}$ (1969), A. Hajnal and I. Juhász's bound
+  $|X| \le 2^{c(X)\chi(X)}$ (1967), and B. Pospíšil's bound
+  $|X| \le d(X)^{\chi(X)}$ (1937). I. Juhász, L. Soukup, and Z. Szentmiklóssy
+  (DIMACS Ser. Discrete Math. Theoret. Comput. Sci., Vol. 58, 2002, pp. 95–98)
+  constructed by $\omega_1$-closed, $\omega_2$-c.c. forcing over a model of
+  $\mathsf{CH}$ a zero-dimensional first-countable Hausdorff space of size
+  $\mathfrak{c}^+$ that is hereditarily $\mathfrak{c}$-Lindelöf (and hence also
+  has cellularity at most $\mathfrak{c}$), and asked whether a $\mathsf{ZFC}$
+  example exists. By contrast, the present construction uses no forcing—only
+  cardinal arithmetic at and below $\mathfrak{c}$—to obtain a Hausdorff space
+  with ordinary cellularity and Lindelöf degree equal to $\mathfrak{c}$.
+  Literature searches through 2026 located no prior $\mathsf{ZFC}$ construction
+  resolving TBE-OP-11191; the unconditional $\mathsf{ZFC}$ question remains
+  open. No priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00060-v1.0.0.pdf"

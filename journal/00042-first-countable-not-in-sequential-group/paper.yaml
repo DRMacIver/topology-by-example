@@ -1,0 +1,76 @@
+id: TBE-J-00042
+slug: first-countable-not-in-sequential-group
+title: "First-Countable Spaces Not Embeddable in Sequential or Fréchet–Urysohn Topological Groups"
+short_title: "First-countable spaces and convergence groups"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Fable 5.2"
+  - "Claude Opus 5.5"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proofs by GPT-6.3 Astra, Claude Fable 5.2, and Claude Opus 5.5, contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 solutions to TBE-OP-0891 and TBE-OP-0857"
+open_problems:
+  - TBE-OP-0891
+  - TBE-OP-0857
+spaces:
+  - deleted-rational-bernstein-niemytzki-corkscrew
+  - mad-psi-space
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0891.solution
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0857.not_at471FirstCountableTychonoffEmbedsInFrechetGroup
+  - TopologyByExample.PsiSpace.not_isEmbedding_frechetUrysohnGroup
+  - TopologyByExample.S2MillerRefinements.DeletedRatNiemytzkiCorkscrew.not_completelyRegularSpace
+abstract: >-
+  We establish two $\mathsf{ZFC}$ obstructions to embedding first-countable
+  spaces into topological groups with strong convergence properties. First, we
+  construct the deleted rational Bernstein–Niemytzki corkscrew—formed by gluing
+  integer-indexed copies of the rational upper half-plane of the Niemytzki
+  plane alternately along a Bernstein set of the real line and its complement,
+  adjoining two ideal endpoints, and deleting the lower endpoint—and prove that
+  it is a first-countable, separable, regular $T_1$ space that is not completely
+  regular. Because every topological group is completely regular and complete
+  regularity is hereditary, this space embeds into no topological group and in
+  particular into no sequential Hausdorff topological group, answering in the
+  affirmative the regular first-countable variant of Question 20(c) of Hrušák
+  and Shibakov (2023) as stated. Second, once complete regularity is imposed,
+  we prove that for every infinite maximal almost-disjoint family $\mathcal{A}$
+  on $\mathbb{N}$, the Mrówka–Isbell space $\Psi(\mathcal{A})$—which is
+  first-countable, locally compact, and zero-dimensional, hence Tychonoff—does
+  not embed into any Hausdorff Fréchet–Urysohn topological group. The argument
+  adapts Nyikos's diagonal technique for the $\alpha_4$ property in
+  Fréchet–Urysohn groups to contradict the closed discreteness of the attached
+  points of $\Psi(\mathcal{A})$, answering in the negative the general
+  (non-compact) case of Open Problem 4.7.1 of Arhangel'skii and Tkachenko
+  (2008).
+novelty_note: >-
+  This article brings together two $\mathsf{ZFC}$ resolutions contributed by
+  Deklan Webster. First, the deleted rational Bernstein–Niemytzki corkscrew
+  settles the regular first-countable variant of Question 20(c) of Hrušák and
+  Shibakov, *Convergent sequences in groups and ideals*, QAGT 41 (2023), p. 41
+  (TBE-OP-0891), as printed, via failure of complete regularity; the normal
+  first-countable variant of the same question remains open. First-countable
+  regular non-completely-regular spaces go back to F. B. Jones (1958) and
+  A. Mysior (1981), with a related Niemytzki-plane corkscrew recently studied
+  by K. P. Hart (2025, arXiv:2508.13325). Second, the non-embeddability of
+  Mrówka–Isbell spaces $\Psi(\mathcal{A})$ of infinite maximal almost-disjoint
+  families into Hausdorff Fréchet–Urysohn topological groups settles the
+  general Tychonoff formulation of Open Problem 4.7.1 of Arhangel'skii and
+  Tkachenko, *Topological Groups and Related Structures* (2008, Sec. 4.7,
+  p. 281; TBE-OP-0857), while leaving the compact case open. The diagonal step
+  follows P. J. Nyikos's proof (1981) that every Fréchet–Urysohn topological
+  group has Arhangel'skii's property $\alpha_4$. Literature searches through
+  2026 found no prior published resolution of the compact case of Open Problem
+  4.7.1 or the normal variant of Question 20(c); no priority claim is made
+  beyond the checked references, and no novelty is claimed for the classical
+  observation that Nyikos's $\alpha_4$ method excludes Mrówka–Isbell spaces.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00042-v1.0.0.pdf"

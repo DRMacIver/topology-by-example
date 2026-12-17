@@ -30,7 +30,7 @@
 <section aria-labelledby="formalisation-h">
   <h2 id="formalisation-h">Related entries</h2>
   {% if paper.open_problems %}
-  <h3>Open problems</h3>
+  <h3>{{ site.journal_problems_heading(paper) }}</h3>
   <ul class="item-list">
   {% for pid in paper.open_problems %}
     {% set pe = site.journal_problem_entry(pid) %}
