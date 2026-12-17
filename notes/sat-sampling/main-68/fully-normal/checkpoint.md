@@ -463,6 +463,36 @@ the PFA cases retain the stronger consistency assumption described in the README
       `tools/check_no_wip_imports.py` all pass. Full ledger replay passes:
       `7002 witnessed, 1537 excluded, 1112 open, 292 remaining`
       (`219 direct, 73 conditional, 0 cyclic`).
+25. **Batch 7: pathless circle cone operator, compact chains, and Peng–Wu thin bridge products (`PathlessCircleCone`, `PathlessCircleConeChains`, `ThinProductPengWu`; `292 → 284`).**
+    - Formalised the unary operator [PathlessCircleCone](../../../../lean/TopologyByExample/Operators/PathlessCircleCone.lean),
+      collapsing $X \times \{\text{tip}\}$ inside $X \times \text{Pathless.continuum}$ to an apex
+      point, and registered [pathless-circle-cone](../../../../content/operators/pathless-circle-cone.md)
+      with 13 transfer theorems (`compact`, `separation`, `connected`, `paths`, `ccc`, `separable`,
+      `sequential`, `seq-compact`, `not-sequentially-discrete`, `perfectly-normal-reflection`,
+      `locally-connected-reflection`, `inherited`, `cardinality`), witnessing compact rows
+      `7625`, `7605`, and `7603`.
+    - Formalised [PathlessCircleConeChains](../../../../lean/TopologyByExample/Spaces/PathlessCircleConeChains.lean)
+      (`Franklin`, `Tower`, `Slalom`), applying `CompactChain` to the three pathless circle cones
+      and proving local compactness, $\sigma$-compactness, normality, ccc/separability, sequentiality /
+      non-countable-tightness, non-complete-normality, connectedness, non-local-connectedness,
+      total path-disconnectedness, and cardinality $\mathfrak{c}$, registered as
+      [chain-pathless-cone-franklin](../../../../content/spaces/chain-pathless-cone-franklin/index.md),
+      [chain-pathless-cone-tower](../../../../content/spaces/chain-pathless-cone-tower/index.md), and
+      [chain-pathless-cone-slalom](../../../../content/spaces/chain-pathless-cone-slalom/index.md)
+      (rows `5728`, `5626`, `5624`).
+    - Formalised [ThinProductPengWu](../../../../lean/TopologyByExample/Spaces/ThinProductPengWu.lean)
+      (`Meagre`, `Baire`), proving that products of countable-second-countable covers with regular
+      hereditarily Lindelöf spaces remain hereditarily Lindelöf and normal, and that products of
+      countably tight spaces with `PengWu.Space` remain countably tight (via ordinal-bounded
+      support closure), registered as
+      [thin-bridge-product-peng-wu](../../../../content/spaces/thin-bridge-product-peng-wu/index.md) and
+      [thin-rim-product-peng-wu](../../../../content/spaces/thin-rim-product-peng-wu/index.md)
+      (rows `8398`, `8400`).
+    - All 87 Lean claims across the 13 new transfer theorems and 5 new base spaces pass
+      `topology_by_example.catalogue`, `lake build --wfail TopologyByExample`, `runLinter` on all
+      three modules, `content check`, and `tools/check_no_wip_imports.py`. Full ledger replay passes:
+      `7010 witnessed, 1537 excluded, 1112 open, 284 remaining`
+      (`217 direct, 67 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 

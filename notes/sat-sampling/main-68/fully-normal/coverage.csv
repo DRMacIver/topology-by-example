@@ -5623,9 +5623,9 @@ row,witness,exclusion
 5621,"wedge(fuzzy-slalom-compactum, product(fuzzy-tower-compactum, punctured-pathless-circle-limit-power))",
 5622,"wedge(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), punctured-arcless-comb)",
 5623,"product(fuzzy-tower-compactum, punctured-pathless-circle-limit-power)",
-5624,,
+5624,chain-pathless-cone-slalom,
 5625,,
-5626,,
+5626,chain-pathless-cone-tower,
 5627,,
 5628,"wedge(rational-grid, knaster-quotient(product(product(cantor-set, compact-franklin-rajagopalan), sigma-product-cantor-cube-reals)))",
 5629,"wedge(circle, knaster-quotient(sum(slalom-compactum, product(cantor-set, compact-franklin-rajagopalan))))",
@@ -5727,7 +5727,7 @@ row,witness,exclusion
 5725,"product(fuzzy-franklin-compactum, punctured-pathless-circle-limit-power)",
 5726,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5727,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-5728,,
+5728,chain-pathless-cone-franklin,
 5729,,
 5730,"wedge(rational-grid, knaster-quotient(sum(rigid-tree-layer, sigma-product-cantor-cube-reals)))",
 5731,"wedge(circle, knaster-quotient(sum(rigid-tree-layer, sigma-product-cantor-cube-reals)))",
@@ -7602,9 +7602,9 @@ row,witness,exclusion
 7600,"wedge(fuzzy-slalom-compactum, product(fuzzy-tower-compactum, pathless-circle-limit-cube))",
 7601,"wedge(product(helly-space, uniform-cone(compact-franklin-rajagopalan)), pseudo-arc)",
 7602,"product(fuzzy-tower-compactum, pathless-circle-limit-cube)",
-7603,,
+7603,"pathless-circle-cone(product(compact-franklin-rajagopalan, slalom-compactum))",
 7604,,
-7605,,
+7605,pathless-circle-cone(compact-franklin-rajagopalan),
 7606,,
 7607,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7608,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
@@ -7624,7 +7624,7 @@ row,witness,exclusion
 7622,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7623,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7624,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-7625,,
+7625,pathless-circle-cone(franklin-compact),
 7626,"wedge(pathless-diagonal-quotient-product, arcless-hereditarily-decomposable-continuum)",
 7627,,
 7628,pathless-diagonal-quotient-product,
@@ -8397,9 +8397,9 @@ row,witness,exclusion
 8395,,lindelof-ccc-complete-normality
 8396,,lindelof-ccc-complete-normality
 8397,,lindelof-ccc-complete-normality
-8398,,
+8398,thin-bridge-product-peng-wu,
 8399,"wedge(moore-rational-fan, knaster-quotient(rigid-tree-layer))",
-8400,,
+8400,thin-rim-product-peng-wu,
 8401,"wedge(moore-rational-fan, wedge(erdos-star, knaster-quotient(rigid-tree-layer)))",
 8402,thin-bridge-tree,
 8403,knaster-quotient(rigid-tree-layer),

@@ -75,6 +75,7 @@ public import TopologyByExample.Operators.ErdosFan
 public import TopologyByExample.Operators.FenceEnvelope
 public import TopologyByExample.Operators.HairyColimit
 public import TopologyByExample.Operators.IliadisAbsolute
+public import TopologyByExample.Operators.PathlessCircleCone
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.SeparableProduct
 public import TopologyByExample.Operators.Sum
@@ -347,6 +348,7 @@ public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
 public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle13
 public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle14
 public import TopologyByExample.Spaces.PathlessChoice
+public import TopologyByExample.Spaces.PathlessCircleConeChains
 public import TopologyByExample.Spaces.PathlessConstruction
 public import TopologyByExample.Spaces.PathlessCube
 public import TopologyByExample.Spaces.PathlessJoint
@@ -440,6 +442,7 @@ public import TopologyByExample.Spaces.TallFortRigid
 public import TopologyByExample.Spaces.TameDispersion
 public import TopologyByExample.Spaces.TameDispersionGraph
 public import TopologyByExample.Spaces.ThinBridgeTree
+public import TopologyByExample.Spaces.ThinProductPengWu
 public import TopologyByExample.Spaces.ThinRim
 public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.TowerSeqGraph
