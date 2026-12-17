@@ -16,7 +16,7 @@
 <section aria-labelledby="abstract-h">
   <h2 id="abstract-h">Abstract</h2>
   <div class="prose">
-    <p>{{ site.journal_inline(paper.abstract, paper.id ~ " abstract") }}</p>
+    <p>{{ site.journal_inline(paper.abstract, paper.id ~ " abstract", root) }}</p>
   </div>
 </section>
 
@@ -63,7 +63,7 @@
 <section aria-labelledby="literature-h">
   <h2 id="literature-h">Literature and novelty note</h2>
   <div class="prose">
-    <p>{{ site.journal_inline(paper.novelty_note, paper.id ~ " novelty") }}</p>
+    <p>{{ site.journal_inline(paper.novelty_note, paper.id ~ " novelty", root) }}</p>
   </div>
 </section>
 {% endif %}

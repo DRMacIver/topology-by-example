@@ -1,0 +1,350 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Baire}{\N^{\N}}
+\newcommand{\low}{\mathrm{low}}
+\newcommand{\high}{\mathrm{high}}
+
+\title[$\sigma$-Compactness When $\Cp{X}$ Embeds into an Analytic Space]{$\sigma$-Compactness of $X$ When $\Cp{X}$ Embeds into an Analytic Space}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that if $X$ is a Tychonoff space whose pointwise function space $\Cp{X}$ embeds topologically into an analytic Tychonoff space (a continuous image of the Baire space $\Baire$), then $X$ is $\sigma$-compact. This answers in the affirmative Open Problem~4.1.1 of Tkachuk's \emph{A $C_p$-Theory Problem Book}, Vol.~2 (2014), attributed to Arhangel'skii and Calbrix, and simultaneously yields negative answers to Open Problems~4.1.2 and~4.1.3: neither $\Cp{\Baire}$ nor the iterated function space $\Cp{\Cp{\Baire}}$ embeds into any analytic Tychonoff space. Without assuming that $\Cp{X}$ is itself analytic or that evaluation functionals extend to the ambient space, we combine continuous host tests, a countable family of cutoffs on $X$, and a simultaneous oscillation lemma to construct a monotone family of pointwise bounds $B : \Baire \to \N^X$ cofinal for all continuous real-valued functions on $X$. Such a family forces every continuous image of $X$ in a second-countable metrizable space to be $\sigma$-compact via a $G_\delta$ criterion for cofinal monotone families of closed sets, after which a countable diagonal argument over a tree of compact subsets of $\R^{\N}$ lifts $\sigma$-compactness back to $X$.
+\end{abstract}
+\JournalMasthead{TBE-J-00016}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster. Settles \TbeOp{0306}, \TbeOpNum{0158}, and \TbeOpNum{1097}. Article page: \url{https://topologybyexample.com/journal/00016/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a Tychonoff space $X$, let $\Cp{X}$ denote the space of all continuous real-valued functions on $X$ endowed with the topology of pointwise convergence (the subspace topology inherited from $\R^X$). Following the standard terminology of $C_p$-theory~\cite{ArhangelskiiCalbrix1999,Tkachuk2014}, a Tychonoff space $Y$ is \emph{analytic} if there exists a continuous surjection $q : \Baire \to Y$ from the Baire space $\Baire$ (the countable product of $\N$ with the discrete topology, homeomorphic to the space of irrationals).
+
+A classical theorem of Christensen~\cite{Christensen1974} shows that for a separable metrizable space $X$, $\Cp{X}$ is analytic if and only if $X$ is $\sigma$-compact. Calbrix~\cite{Calbrix1985} proved that for any Tychonoff space $X$, analyticity of $\Cp{X}$ forces $X$ to be $\sigma$-compact (see also Talagrand~\cite{Talagrand1979} for the broader context of $K$-analytic function spaces). Later, Arhangel'skii and Calbrix~\cite{ArhangelskiiCalbrix1999} studied when $\Cp{X}$ is contained in an analytic or $K$-analytic subspace of $\R^X$, and Okunev~\cite{Okunev1993} characterized $\sigma$-compactness of cosmic spaces via their metrizable continuous images.
+
+In \emph{A $C_p$-Theory Problem Book}, Vol.~2~\cite[p.~540]{Tkachuk2014}, V.\ V.\ Tkachuk posed three consecutive open problems, attributed to A.\ V.\ Arhangel'skii and J.\ Calbrix, asking whether analyticity of $\Cp{X}$ can be weakened to a mere topological embedding into an arbitrary analytic Tychonoff space:
+\begin{itemize}
+  \item \emph{Open Problem~4.1.1} (\TbeOp{0306}): If $\Cp{X}$ embeds topologically into an analytic Tychonoff space, must $X$ be $\sigma$-compact?
+  \item \emph{Open Problem~4.1.2} (\TbeOp{0158}): Does $\Cp{\Baire}$ embed topologically into some analytic Tychonoff space?
+  \item \emph{Open Problem~4.1.3} (\TbeOp{1097}): Does the iterated function space $\Cp{\Cp{\Baire}}$ embed topologically into some analytic Tychonoff space?
+\end{itemize}
+When $Y$ is a subspace of $\R^X$ containing $\Cp{X}$, every point-evaluation functional is defined and continuous on $Y$; for an abstract topological embedding $e : \Cp{X} \to Y$ into an arbitrary analytic Tychonoff space $Y$, neither linear structure nor extended evaluation functionals are available.
+
+In this paper we settle all three problems in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a Tychonoff space. If $\Cp{X}$ admits a topological embedding into an analytic Tychonoff space $Y$, then $X$ is $\sigma$-compact.
+\end{theorem}
+
+\begin{corollary}\label{cor:irrationals}
+Neither $\Cp{\Baire}$ nor $\Cp{\Cp{\Baire}}$ admits a topological embedding into any analytic Tychonoff space.
+\end{corollary}
+
+\begin{remark}[Literature status]
+The second and third stages of our proof---deducing $\sigma$-compactness of metrizable continuous images from a monotone pointwise-bounding resolution (\cref{sec:metrizable}) and lifting $\sigma$-compactness from metrizable images to $X$ (\cref{sec:lifting})---follow the circle of ideas of Okunev~\cite[Theorem~1.5]{Okunev1993} and Ferrando, K\k{a}kol, and \'Sliwa~\cite[Theorems~13 and~15]{FKS2021}. The key step resolving Open Problem~4.1.1 is \cref{sec:resolution}, which constructs the monotone resolution directly from an arbitrary topological embedding into an analytic Tychonoff host without extending evaluation functionals. Literature searches through 2026 located no prior published resolution of Open Problems~4.1.1--4.1.3 of~\cite{Tkachuk2014}; no priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Separation, hereditary Lindel\"ofness, and host tests}\label{sec:prelim}
+
+Throughout, we equip $\Baire$ with the coordinatewise partial order: $a \le b$ means $a(k) \le b(k)$ for all $k \in \N$. Recall that a space $X$ is \emph{Tychonoff} (completely regular and $T_1$) if singletons are closed and for every closed set $K \subseteq X$ and point $x \in X \setminus K$ there exists a continuous function $f : X \to \R$ with $f(x) = 1$ and $f(y) = 0$ for all $y \in K$. We write $\mathbf{0} \in \Cp{X}$ for the identically zero function.
+
+\begin{lemma}[Parametrization of $\Cp{X}$]\label{lem:param}
+Let $Y$ be a topological space, $q : \Baire \to Y$ a continuous surjection, and $e : \Cp{X} \to Y$ a topological embedding. Then there exist a subspace $S \subseteq \Baire$ and a continuous surjection $r : S \to \Cp{X}$.
+\end{lemma}
+
+\begin{proof}
+Set $S = q^{-1}(e(\Cp{X})) \subseteq \Baire$. The restriction $q|_S : S \to e(\Cp{X})$ is a continuous surjection, and since $e$ is a topological embedding, $e : \Cp{X} \to e(\Cp{X})$ is a homeomorphism. Hence $r = e^{-1} \circ q|_S : S \to \Cp{X}$ is a continuous surjection.
+\end{proof}
+
+Because $\Baire$ is second-countable, any subspace $S \subseteq \Baire$ is second-countable.
+
+\begin{lemma}[Hereditary Lindel\"ofness]\label{lem:lindelof}
+Let $X$ be a Tychonoff space, $S$ a second-countable space, and $r : S \to \Cp{X}$ a continuous surjection. Then every subset of $X$ is Lindel\"of.
+\end{lemma}
+
+\begin{proof}
+Fix a countable basis $\mathcal{B}$ for $S$. For each $B \in \mathcal{B}$, define
+\[
+  N(B) \;=\; \{x \in X : r(z)(x) > 0 \text{ for all } z \in B\}.
+\]
+We show that $\{N(B) : B \in \mathcal{B}\}$ is a countable network for $X$. Let $x \in X$ and let $U \subseteq X$ be an open neighbourhood of $x$. Since $X$ is Tychonoff, there exists $g \in \Cp{X}$ with $g(x) = 1$ and $g(y) = 0$ for all $y \in X \setminus U$. Choose $z \in S$ with $r(z) = g$. Because $t \mapsto r(t)(x)$ is continuous on $S$ and $r(z)(x) = 1 > 0$, there exists $B \in \mathcal{B}$ with $z \in B$ such that $r(t)(x) > 0$ for all $t \in B$. Thus $x \in N(B)$. Moreover, if $y \in N(B)$, then $g(y) = r(z)(y) > 0$, whence $y \in U$. So $x \in N(B) \subseteq U$.
+
+Now let $A \subseteq X$ and let $\{U_\alpha\}_{\alpha \in \Lambda}$ be an open cover of $A$. Put
+\[
+  \mathcal{T} \;=\; \{B \in \mathcal{B} : \exists \alpha \in \Lambda,\; N(B) \subseteq U_\alpha\}.
+\]
+Then $\mathcal{T}$ is countable; for each $B \in \mathcal{T}$ choose $\alpha(B) \in \Lambda$ with $N(B) \subseteq U_{\alpha(B)}$. For every $x \in A$, choose $\alpha \in \Lambda$ with $x \in U_\alpha$ and then $B \in \mathcal{B}$ with $x \in N(B) \subseteq U_\alpha$; then $B \in \mathcal{T}$ and $x \in N(B) \subseteq U_{\alpha(B)}$. Thus $\{U_{\alpha(B)} : B \in \mathcal{T}\}$ is a countable subcover of $A$.
+\end{proof}
+
+\begin{lemma}[Countable separating family of cutoffs]\label{lem:cutoffs}
+Let $X$ be a Tychonoff space, $S$ a second-countable space, and $r : S \to \Cp{X}$ a continuous surjection. Then there exists a sequence of continuous functions $v_j : X \to \R$ ($j \in \N$) such that for every $x \in X$ and every finite subset $F \subseteq X$, there exists $j \in \N$ satisfying $v_j(x) \ge 1$ and $v_j(y) = 0$ for all $y \in F \setminus \{x\}$.
+\end{lemma}
+
+\begin{proof}
+Since $r$ is surjective and $\mathbf{0} \in \Cp{X}$, the space $S$ is nonempty. Being nonempty and second-countable, $S$ has a countable dense sequence $(s_j)_{j \in \N}$. Set $d_j = r(s_j) \in \Cp{X}$; then $\{d_j : j \in \N\}$ is dense in $\Cp{X}$. Define continuous functions $v_j : X \to \R$ by
+\[
+  v_j(y) \;=\; \max\bigl(4\,d_j(y) - 2,\; 0\bigr).
+\]
+Given $x \in X$ and a finite subset $F \subseteq X$, the finite set $F \setminus \{x\}$ is closed in the $T_1$ space $X$ and does not contain $x$. By complete regularity, there exists $g \in \Cp{X}$ with $g(x) = 1$ and $g(y) = 0$ for all $y \in F \setminus \{x\}$. The set
+\[
+  W \;=\; \bigl\{f \in \Cp{X} : f(x) > \tfrac{3}{4} \text{ and } f(y) < \tfrac{1}{2} \text{ for all } y \in F \setminus \{x\}\bigr\}
+\]
+is an open neighbourhood of $g$ in $\Cp{X}$, so by density there exists $j \in \N$ with $d_j \in W$. Then $4\,d_j(x) - 2 > 1$, so $v_j(x) \ge 1$, while for every $y \in F \setminus \{x\}$ we have $4\,d_j(y) - 2 < 0$, so $v_j(y) = 0$.
+\end{proof}
+
+\begin{lemma}[Host evaluation tests]\label{lem:eval-test}
+Let $X$ be a topological space, $Y$ a Tychonoff space, and $e : \Cp{X} \to Y$ a topological embedding. For every $x \in X$, there exist a continuous function $u_x : Y \to \R$ and a finite subset $F_x \subseteq X$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $u_x(e(f)) = 0$ for every $f \in \Cp{X}$ with $f(x) \ge 1$; and
+  \item $u_x(e(f)) > \tfrac{3}{4}$ for every $f \in \Cp{X}$ with $f(y) = 0$ for all $y \in F_x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The set $U = \{f \in \Cp{X} : f(x) < 1\}$ is open in $\Cp{X}$ and contains $\mathbf{0}$. Since $e$ is a topological embedding, there exists an open set $O \subseteq Y$ such that $e^{-1}(O) = U$. In particular $e(\mathbf{0}) \in O$. Because $Y$ is Tychonoff, there exists a continuous function $u_x : Y \to \R$ with $u_x(e(\mathbf{0})) = 1$ and $u_x(w) = 0$ for all $w \in Y \setminus O$.
+
+If $f \in \Cp{X}$ satisfies $f(x) \ge 1$, then $f \notin U = e^{-1}(O)$, so $e(f) \notin O$ and hence $u_x(e(f)) = 0$, proving~(i).
+
+For~(ii), the set $V = \{f \in \Cp{X} : u_x(e(f)) > \tfrac{3}{4}\}$ is open in $\Cp{X}$ and contains $\mathbf{0}$ (since $u_x(e(\mathbf{0})) = 1$). By definition of the pointwise convergence topology on $\Cp{X}$, there exist a finite subset $F_x \subseteq X$ and open neighbourhoods $W_y \subseteq \R$ of $0$ ($y \in F_x$) such that every $f \in \Cp{X}$ satisfying $f(y) \in W_y$ for all $y \in F_x$ lies in $V$. In particular, any $f \in \Cp{X}$ vanishing on $F_x$ satisfies $u_x(e(f)) > \tfrac{3}{4}$.
+\end{proof}
+
+\section{Constructing a monotone pointwise-bounding resolution}\label{sec:resolution}
+
+\begin{definition}\label{def:resolution}
+A topological space $X$ \emph{admits a monotone resolution} if there exists a map $B : \Baire \to \N^X$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $B$ is monotone: if $a \le b$ in $\Baire$, then $B(a)(x) \le B(b)(x)$ for all $x \in X$; and
+  \item $B$ dominates $\Cp{X}$: for every continuous $h : X \to \R$, there exists $a \in \Baire$ such that $h(x) \le B(a)(x)$ for all $x \in X$.
+\end{enumerate}
+\end{definition}
+
+We need two elementary lemmas before constructing a monotone resolution from an analytic host.
+
+\begin{lemma}[Simultaneous oscillation]\label{lem:oscillate}
+Let $X$ be a set, let $\{D_i : i \in I\}$ be a countable family of subsets of $X$, and let $h : X \to \R$ be any function. Then there exists a continuous function $g : \R \to \R$ such that for every $i \in I$ whose image $h(D_i)$ is unbounded above in $\R$, there exist $x, y \in D_i$ with $g(h(x)) = 0$ and $g(h(y)) = 1$.
+\end{lemma}
+
+\begin{proof}
+Let $J = \{i \in I : h(D_i) \text{ is unbounded above in } \R\}$. If $J = \emptyset$, take $g \equiv 0$. Otherwise, since $J$ is nonempty and countable, fix a surjection $\varphi : \N \to J$ and put $E_n = h(D_{\varphi(n)}) \subseteq \R$.
+
+Recursively define sequences $(a_n)_{n \in \N}$, $(p_n)_{n \in \N}$, and $(q_n)_{n \in \N}$ in $\R$ as follows. Set $a_0 = 0$. Given $a_n$, since $E_n$ is unbounded above, choose $p_n \in E_n$ with $p_n > \max(n, a_n)$, then choose $q_n \in E_n$ with $q_n > p_n$, and set $a_{n+1} = q_n$. By construction,
+\[
+  a_0 < p_0 < q_0 = a_1 < p_1 < q_1 = a_2 < \cdots,
+\]
+so the sets $P = \{p_n : n \in \N\}$ and $Q = \{q_n : n \in \N\}$ are disjoint. Moreover, both $P$ and $Q$ are closed in $\R$: for any $r \in \R$, choose $N \in \N$ with $r < N$; since $p_n \ge n$ and $q_n \ge n$ for all $n$, the open neighbourhood $(-\infty, N)$ of $r$ meets $P$ and $Q$ only in the finite subsets $\{p_n : n < N\}$ and $\{q_n : n < N\}$, so every limit point of $P$ (respectively $Q$) belongs to $P$ (respectively $Q$). Since $\R$ is normal, Urysohn's lemma yields a continuous function $g : \R \to \R$ with $g(p_n) = 0$ and $g(q_n) = 1$ for all $n \in \N$. Given $i \in J$, pick $n$ with $\varphi(n) = i$; since $p_n, q_n \in h(D_i)$, there exist $x, y \in D_i$ with $h(x) = p_n$ and $h(y) = q_n$, giving $g(h(x)) = 0$ and $g(h(y)) = 1$.
+\end{proof}
+
+Fix a countable basis $\mathcal{B}_0$ for $\Baire$. A \emph{test} is a finite subset $T \subseteq \mathcal{B}_0 \times \{\low, \high\}$. Since $\mathcal{B}_0$ is countable, the set $\mathcal{T}$ of all tests is countable. We say that a real number $r$ satisfies the mark $\low$ if $r < \tfrac{3}{4}$, and satisfies the mark $\high$ if $r > \tfrac{1}{4}$. A function $w : \Baire \to \R$ \emph{passes} a test $T$ if for every $(B, d) \in T$ and every $p \in B$, $w(p)$ satisfies the mark $d$. A test $T$ \emph{covers} $a \in \Baire$ if for every $p \in \Baire$ with $p \le a$, there exists $(B, d) \in T$ with $p \in B$.
+
+\begin{lemma}[Existence of compact-box tests]\label{lem:exists-test}
+For every continuous function $w : \Baire \to \R$ and every $a \in \Baire$, there exists a test $T \in \mathcal{T}$ that covers $a$ and is passed by $w$.
+\end{lemma}
+
+\begin{proof}
+The box $K_a = \{p \in \Baire : p \le a\} = \prod_{k \in \N} \{0, 1, \dots, a(k)\}$ is compact in $\Baire$ by Tychonoff's theorem. For each $p \in K_a$, either $w(p) < \tfrac{3}{4}$ or $w(p) > \tfrac{1}{4}$; let $d_p \in \{\low, \high\}$ be a mark satisfied by $w(p)$. By continuity of $w$, there exists a basic open set $B_p \in \mathcal{B}_0$ containing $p$ such that $w(t)$ satisfies the mark $d_p$ for all $t \in B_p$. Since $\{B_p : p \in K_a\}$ is an open cover of the compact set $K_a$, finitely many pairs $(B_{p_1}, d_{p_1}), \dots, (B_{p_m}, d_{p_m})$ suffice to cover $K_a$. Their set $T$ is a test covering $a$ and passed by $w$.
+\end{proof}
+
+\begin{proposition}\label{prop:resolution}
+Let $X$ be a Tychonoff space, let $Y$ be an analytic Tychonoff space with a continuous surjection $q : \Baire \to Y$, and let $e : \Cp{X} \to Y$ be a topological embedding. Then $X$ admits a monotone resolution.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:param,lem:cutoffs}, there exists a sequence of continuous functions $v_j : X \to \R$ ($j \in \N$) such that for every $x \in X$ and finite $F \subseteq X$, there is $j \in \N$ with $v_j(x) \ge 1$ and $v_j(y) = 0$ for all $y \in F \setminus \{x\}$. For each $x \in X$, let $u_x : Y \to \R$ and $F_x \subseteq X$ be given by \cref{lem:eval-test}.
+
+For each $j \in \N$ and $T \in \mathcal{T}$, define
+\[
+  D_{j, T} \;=\; \bigl\{x \in X : v_j(x) \ge 1,\; v_j(y) = 0 \text{ for all } y \in F_x \setminus \{x\},\text{ and } u_x \circ q \text{ passes } T\bigr\}.
+\]
+We establish two properties of the family $\{D_{j, T}\}$.
+
+\emph{Covering property.} For every $x \in X$ and every sequence $(p_j)_{j \in \N}$ in $\Baire$, there exist $j \in \N$ and $T \in \mathcal{T}$ such that $x \in D_{j, T}$ and $T$ covers $p_j$. Indeed, choose $j \in \N$ with $v_j(x) \ge 1$ and $v_j(y) = 0$ for all $y \in F_x \setminus \{x\}$. Since $u_x \circ q : \Baire \to \R$ is continuous, \cref{lem:exists-test} yields a test $T \in \mathcal{T}$ covering $p_j$ and passed by $u_x \circ q$; then $x \in D_{j, T}$.
+
+\emph{Boundedness property.} For every continuous $h : X \to \R$ and every $j \in \N$, there exists $p \in \Baire$ such that for every $T \in \mathcal{T}$ covering $p$, the image $h(D_{j, T})$ is bounded above in $\R$. Indeed, apply \cref{lem:oscillate} to the countable family $\{D_{j, T} : T \in \mathcal{T}\}$ and $h$ to obtain a continuous $g : \R \to \R$. Define $f \in \Cp{X}$ by $f(z) = v_j(z)\,g(h(z))$. Since $q : \Baire \to Y$ is surjective, pick $p \in \Baire$ with $q(p) = e(f)$. Suppose towards a contradiction that some $T \in \mathcal{T}$ covers $p$ while $h(D_{j, T})$ is unbounded above. By choice of $g$, there exist $x, y \in D_{j, T}$ with $g(h(x)) = 0$ and $g(h(y)) = 1$.
+\begin{itemize}
+  \item For every $z \in F_x$, either $z = x$ (so $g(h(z)) = 0$) or $z \ne x$ (so $v_j(z) = 0$ because $x \in D_{j, T}$); in both cases $f(z) = 0$. By \cref{lem:eval-test}(ii), $u_x(q(p)) = u_x(e(f)) > \tfrac{3}{4}$.
+  \item For $y$, we have $f(y) = v_j(y)\,g(h(y)) = v_j(y) \ge 1$, so \cref{lem:eval-test}(i) gives $u_y(q(p)) = u_y(e(f)) = 0$.
+\end{itemize}
+Because $T$ covers $p$ (and $p \le p$), there exists $(B, d) \in T$ with $p \in B$. Since both $u_x \circ q$ and $u_y \circ q$ pass $T$, both $u_x(q(p)) > \tfrac{3}{4}$ and $u_y(q(p)) = 0$ must satisfy the same mark $d \in \{\low, \high\}$. If $d = \low$ this contradicts $u_x(q(p)) > \tfrac{3}{4}$, while if $d = \high$ it contradicts $u_y(q(p)) = 0$.
+
+\emph{Assembly of $B$.} Since $\N \times \N$ and $\N \times \mathcal{T}$ are countable, fix injections $c_1 : \N \times \N \hookrightarrow \N$ and $c_2 : \N \times \mathcal{T} \hookrightarrow \N$ with disjoint images. Given $a \in \Baire$, define $p^a_j \in \Baire$ by $p^a_j(k) = a(c_1(j, k))$ and $n^a_{j, T} = a(c_2(j, T)) \in \N$. For each $a \in \Baire$ and $x \in X$, define
+\[
+  B(a)(x) \;=\; \min\bigl\{n^a_{j, T} : j \in \N,\; T \in \mathcal{T},\; x \in D_{j, T},\text{ and } T \text{ covers } p^a_j\bigr\}.
+\]
+By the covering property, the set of indices on the right is nonempty, so $B(a)(x) \in \N$ is well-defined.
+
+To check monotonicity, suppose $a \le b$ in $\Baire$. Then $p^a_j \le p^b_j$ and $n^a_{j, T} \le n^b_{j, T}$ for all $j, T$. Whenever $T$ covers $p^b_j$, it also covers $p^a_j$ (as $p \le p^a_j \implies p \le p^b_j$). Thus every pair $(j, T)$ competing in the minimum for $B(b)(x)$ also competes in the minimum for $B(a)(x)$, with value $n^a_{j, T} \le n^b_{j, T}$; hence $B(a)(x) \le B(b)(x)$.
+
+To check dominance, let $h : X \to \R$ be continuous. For each $j \in \N$, use the boundedness property to pick $p_j \in \Baire$ such that $h(D_{j, T})$ is bounded above whenever $T$ covers $p_j$. For each $j \in \N$ and $T \in \mathcal{T}$, if $T$ covers $p_j$ choose $n_{j, T} \in \N$ with $h(x) \le n_{j, T}$ for all $x \in D_{j, T}$; otherwise set $n_{j, T} = 0$. Since $c_1$ and $c_2$ are injective with disjoint images, there exists $a \in \Baire$ such that $p^a_j = p_j$ and $n^a_{j, T} = n_{j, T}$ for all $j, T$. For every $x \in X$, the minimum $B(a)(x)$ is attained at some $(j, T)$ with $x \in D_{j, T}$ and $T$ covering $p^a_j = p_j$, so $h(x) \le n_{j, T} = n^a_{j, T} = B(a)(x)$.
+\end{proof}
+
+\section{\texorpdfstring{$\sigma$-Compactness}{Sigma-Compactness} of metrizable continuous images}\label{sec:metrizable}
+
+For $n \in \N$ and $p \in \Baire$, write $p|_n = (p(0), \dots, p(n-1)) \in \N^n$ for the length-$n$ initial segment of $p$; for $s \in \N^n$ and $k \in \N$, write $s^\frown k \in \N^{n+1}$ for the tuple obtained by appending $k$ to $s$.
+
+\begin{lemma}[Cofinal monotone closed families yield $G_\delta$ sets]\label{lem:gdelta}
+Let $(M, d)$ be a metric space, let $R \subseteq M$, and let $\{C_a : a \in \Baire\}$ be a family of closed subsets of $M$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $C_a \subseteq R$ for every $a \in \Baire$;
+  \item $C_a \subseteq C_b$ whenever $a \le b$ in $\Baire$; and
+  \item for every closed subset $D \subseteq M$ with $D \subseteq R$, there exists $a \in \Baire$ with $D \subseteq C_a$.
+\end{enumerate}
+Then $R$ is a $G_\delta$ subset of $M$.
+\end{lemma}
+
+\begin{proof}
+For each $n \in \N$ and $s \in \N^n$, define
+\begin{align*}
+  G(s) &\;=\; \bigl\{x \in M : \exists V \subseteq M \text{ open with } x \in V \text{ such that } \forall D \subseteq R \cap V \text{ closed in } M,\\
+       &\qquad\qquad\qquad \exists p \in \Baire \text{ with } p|_n = s \text{ and } D \subseteq C_p\bigr\},\\
+  N(s) &\;=\; \bigcup_{k \in \N} G(s^\frown k).
+\end{align*}
+Clearly $G(s)$ is open in $M$ (if $V$ witnesses $x \in G(s)$, then $V \subseteq G(s)$), and hence $N(s)$ is open in $M$.
+
+\emph{Step 1: For every $x \in R$, $n \in \N$, and $s \in \N^n$, if $x \in G(s)$ then $x \in N(s)$.}
+Let $V$ be an open neighbourhood of $x$ witnessing $x \in G(s)$, and suppose towards a contradiction that $x \notin N(s)$. Then for every $k \in \N$, $x \notin G(s^\frown k)$. Applying this to the open neighbourhood $V \cap B(x, 1/(k+1))$ of $x$, we obtain a closed subset $K_k \subseteq R \cap V \cap B(x, 1/(k+1))$ such that $K_k \not\subseteq C_p$ for every $p \in \Baire$ with $p|_{n+1} = s^\frown k$.
+
+Set $K = \{x\} \cup \bigcup_{k \in \N} K_k$. We claim that $K$ is closed in $M$. Let $y \in \cl{K}$. If $y = x$, then $y \in K$. Otherwise $r = d(y, x)/2 > 0$; choose $N \in \N$ with $1/(N+1) < r$. Then the open ball $B(y, r)$ avoids $x$ and every $K_k$ with $k \ge N$ (since $z \in K_k$ implies $d(z, x) < 1/(k+1) \le 1/(N+1) < r$, so $d(z, y) \ge d(y, x) - d(z, x) > r$). Consequently $y \in \cl{\bigcup_{k < N} K_k} = \bigcup_{k < N} K_k \subseteq K$.
+
+Because $K$ is closed and $K \subseteq R \cap V$, the choice of $V$ yields $p \in \Baire$ with $p|_n = s$ and $K \subseteq C_p$. Setting $k = p(n)$, we have $p|_{n+1} = s^\frown k$ and $K_k \subseteq K \subseteq C_p$, contradicting the choice of $K_k$.
+
+\emph{Step 2: Characterization of $R$.} We claim that
+\[
+  R \;=\; \cl{R} \;\cap\; \bigcap_{n \in \N} \bigcap_{s \in \N^n} \bigl((M \setminus G(s)) \cup N(s)\bigr).
+\]
+The inclusion $\subseteq$ is immediate from $R \subseteq \cl{R}$ and Step~1. Conversely, let $x$ lie in the right-hand side. For $n = 0$ and the empty tuple $\emptyset$, taking $V = M$ and using~(iii) shows that $x \in G(\emptyset)$. Since $x \in (M \setminus G(s)) \cup N(s)$ for all $n$ and $s \in \N^n$, we can recursively construct a sequence $(p_n)_{n \in \N}$ in $\Baire$ such that $x \in G(p_n|_n)$ and $p_{n+1}|_n = p_n|_n$ for every $n \in \N$.
+
+For each $n \in \N$, let $V_n$ be an open neighbourhood of $x$ witnessing $x \in G(p_n|_n)$. Since $x \in \cl{R}$, pick $y_n \in R \cap V_n \cap B(x, 1/(n+1))$. Because $\{y_n\}$ is closed in $M$ and $\{y_n\} \subseteq R \cap V_n$, there exists $a_n \in \Baire$ with $a_n|_n = p_n|_n$ and $y_n \in C_{a_n}$.
+
+We now bound $(a_n)_{n \in \N}$ in $\Baire$. For any coordinate $k \in \N$ and any $n > k$, induction on $n$ using $p_{m+1}|_m = p_m|_m$ gives $p_n(k) = p_{k+1}(k)$, and hence $a_n(k) = p_n(k) = p_{k+1}(k)$. Therefore
+\[
+  b(k) \;=\; \max\bigl(\{a_n(k) : n \le k\} \cup \{p_{k+1}(k)\}\bigr)
+\]
+defines $b \in \Baire$ satisfying $a_n \le b$ for all $n \in \N$. By~(ii), $y_n \in C_{a_n} \subseteq C_b$ for all $n \in \N$. Since $d(x, y_n) < 1/(n+1)$ for all $n$ and $C_b$ is closed in $M$, we conclude that $x \in C_b \subseteq R$.
+
+\emph{Step 3: $R$ is $G_\delta$.} In a metric space every closed set is $G_\delta$, so $\cl{R}$ and each $M \setminus G(s)$ are $G_\delta$. Each $N(s)$ is open, hence $G_\delta$, and the union of two $G_\delta$ sets is $G_\delta$. Since $\bigcup_{n \in \N} \N^n$ is countable, the identity in Step~2 expresses $R$ as a countable intersection of $G_\delta$ sets, so $R$ is $G_\delta$.
+\end{proof}
+
+\begin{proposition}\label{prop:sigma-image}
+Suppose a topological space $X$ admits a monotone resolution. Then for every second-countable metrizable space $M$ and every continuous map $f : X \to M$, the image $f(X)$ is $\sigma$-compact.
+\end{proposition}
+
+\begin{proof}
+We first prove the result when $M$ is a compact metric space with metric $d$. Let $B : \Baire \to \N^X$ be a monotone resolution for $X$, and set $R = M \setminus f(X)$. For each $a \in \Baire$, define
+\[
+  C_a \;=\; \bigl\{y \in M : \forall x \in X,\; d(f(x), y)\,B(a)(x) \ge 1\bigr\}.
+\]
+Each $C_a$ is an intersection of closed subsets of $M$ and hence closed. If $y = f(x)$ for some $x \in X$, then $d(f(x), y)\,B(a)(x) = 0 < 1$, so $C_a \subseteq R$. If $a \le b$ in $\Baire$, then $B(a)(x) \le B(b)(x)$ for all $x \in X$, whence $C_a \subseteq C_b$.
+
+To check cofinality, let $D \subseteq R$ be closed in $M$. If $D = \emptyset$, then $D \subseteq C_a$ for any $a \in \Baire$. Suppose $D \ne \emptyset$. For every $x \in X$, we have $f(x) \notin D = \cl{D}$, so $\dist(f(x), D) = \inf_{y \in D} d(f(x), y) > 0$. Thus $h(x) = 1 / \dist(f(x), D)$ defines a continuous function $h : X \to \R$. Choose $a \in \Baire$ such that $h(x) \le B(a)(x)$ for all $x \in X$. Then for every $y \in D$ and every $x \in X$,
+\[
+  d(f(x), y)\,B(a)(x) \;\ge\; \dist(f(x), D)\,h(x) \;=\; 1,
+\]
+so $D \subseteq C_a$. By \cref{lem:gdelta}, $R = M \setminus f(X)$ is a $G_\delta$ subset of $M$. Writing $R = \bigcap_{n \in \N} U_n$ with each $U_n$ open in $M$, we obtain $f(X) = \bigcup_{n \in \N} (M \setminus U_n)$, a countable union of closed (hence compact) subsets of $M$. Thus $f(X)$ is $\sigma$-compact.
+
+Now let $M$ be an arbitrary second-countable metrizable space. By replacing a compatible metric $d$ on $M$ with $\min(d, 1)$ and choosing a countable dense sequence $(m_k)_{k \in \N}$ in $M$ (if $M = \emptyset$, the claim is trivial), the map $\iota : M \to [0, 1]^{\N}$ defined by $\iota(y) = (d(y, m_k))_{k \in \N}$ is a topological embedding into the compact metrizable Hilbert cube $[0, 1]^{\N}$. By the compact case applied to $\iota \circ f$, the image $\iota(f(X))$ is $\sigma$-compact; since $\iota$ is a homeomorphism onto its image, $f(X)$ is $\sigma$-compact.
+\end{proof}
+
+\section{Lifting \texorpdfstring{$\sigma$-compactness to $X$}{sigma-compactness to X}}\label{sec:lifting}
+
+Let $X$ be a topological space. Call a subset $A \subseteq X$ \emph{small} if $A \subseteq T$ for some $\sigma$-compact subset $T \subseteq X$. Clearly every subset of a small set is small, and any countable union of small sets is small.
+
+\begin{lemma}[Non-compact kernel]\label{lem:kernel}
+Suppose every subset of $X$ is Lindel\"of, and let $A \subseteq X$ be a subset that is not small. Then there exists a closed non-compact subset $K \subseteq X$ such that for every $x \in K$ and every open neighbourhood $U$ of $x$, the intersection $A \cap U$ is not small.
+\end{lemma}
+
+\begin{proof}
+Let $W$ be the union of all open sets $U \subseteq X$ for which $A \cap U$ is small, and set $K = X \setminus W$. Then $K$ is closed, and by definition of $W$, no open neighbourhood $U$ of a point $x \in K$ can have $A \cap U$ small. Since $W$ is Lindel\"of, $W$ is covered by countably many open sets $U_n$ with $A \cap U_n$ small; hence $A \cap W \subseteq \bigcup_{n \in \N} (A \cap U_n)$ is small. If $K$ were compact, then $K$ would be small and therefore $A \subseteq (A \cap W) \cup K$ would be small, contradicting our hypothesis. Thus $K$ is not compact.
+\end{proof}
+
+\begin{lemma}[Avoidable countable cover]\label{lem:cover}
+Let $X$ be a Tychonoff space such that every subset of $X$ is Lindel\"of, and let $A \subseteq X$ be a subset that is not small. Then there exists a sequence $(g_i)_{i \in \N}$ in $\Cp{X}$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $x \in X$, there exists $i \in \N$ with $g_i(x) > \tfrac{1}{2}$; and
+  \item for every finite subset $F \subseteq \N$, the set $A \cap \{x \in X : g_i(x) \le \tfrac{1}{2} \text{ for all } i \in F\}$ is not small.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $K \subseteq X$ be the closed non-compact set from \cref{lem:kernel}. Choose an open cover $\{U_\alpha\}_{\alpha \in \Lambda}$ of $K$ having no finite subcover (in particular, $K \ne \emptyset$; fix $\alpha_0 \in \Lambda$). For each $x \in X$, pick $\alpha(x) \in \Lambda$ with $x \in U_{\alpha(x)} \cup (X \setminus K)$ (taking $\alpha(x) = \alpha_0$ when $x \notin K$). Since $X$ is Tychonoff and $K \setminus U_{\alpha(x)}$ is closed and does not contain $x$, choose $f_x \in \Cp{X}$ with $f_x(x) = 1$ and $f_x(y) = 0$ for all $y \in K \setminus U_{\alpha(x)}$.
+
+The open sets $V_x = \{y \in X : f_x(y) > \tfrac{1}{2}\}$ ($x \in X$) cover $X$. Since $X$ is Lindel\"of and nonempty, there is a sequence $(d_i)_{i \in \N}$ in $X$ such that $X = \bigcup_{i \in \N} V_{d_i}$. Set $g_i = f_{d_i}$. Property~(i) holds immediately.
+
+For~(ii), let $F \subseteq \N$ be finite. Since $\{U_{\alpha(d_i)} : i \in F\}$ does not cover $K$, there exists $x \in K \setminus \bigcup_{i \in F} U_{\alpha(d_i)}$. For each $i \in F$, we have $x \in K \setminus U_{\alpha(d_i)}$, so $g_i(x) = f_{d_i}(x) = 0 < \tfrac{1}{2}$. Thus
+\[
+  W \;=\; \bigcap_{i \in F} \{z \in X : g_i(z) < \tfrac{1}{2}\}
+\]
+is an open neighbourhood of $x$. By \cref{lem:kernel}, $A \cap W$ is not small; since $A \cap W \subseteq A \cap \{z \in X : g_i(z) \le \tfrac{1}{2} \text{ for all } i \in F\}$, the larger set is not small either.
+\end{proof}
+
+\begin{proposition}\label{prop:lift}
+Let $X$ be a Tychonoff space such that every subset of $X$ is Lindel\"of, $X$ admits a monotone resolution, and there exists a continuous injection $r : X \to \R^{\N}$. Then $X$ is $\sigma$-compact.
+\end{proposition}
+
+\begin{proof}
+Suppose towards a contradiction that $X$ is not $\sigma$-compact; equivalently, $X$ is not small. Call a subset $P \subseteq \R^{\N}$ a \emph{node} if $P$ is compact, $P \subseteq r(X)$, and $r^{-1}(P)$ is not small. Note that every node $P$ is nonempty (since $\emptyset$ is small).
+
+\emph{Existence of a root node.} Since $\R^{\N}$ is second-countable and metrizable, \cref{prop:sigma-image} yields compact sets $K_n \subseteq \R^{\N}$ ($n \in \N$) with $r(X) = \bigcup_{n \in \N} K_n$. Then $X = \bigcup_{n \in \N} r^{-1}(K_n)$. Since $X$ is not small, some $r^{-1}(K_n)$ is not small, so $K_0 = K_n$ is a node.
+
+\emph{Branching step.} We claim that for every node $P$, there exists a sequence $g^P = (g^P_i)_{i \in \N}$ in $\Cp{X}$ such that:
+\begin{enumerate}[label=(\alph*)]
+  \item for every $x \in X$, there exists $i \in \N$ with $g^P_i(x) > \tfrac{1}{2}$; and
+  \item for every finite subset $F \subseteq \N$, there exists a node $\operatorname{child}(P, F) \subseteq P$ such that every $x \in X$ with $r(x) \in \operatorname{child}(P, F)$ satisfies $g^P_i(x) \le \tfrac{1}{2}$ for all $i \in F$.
+\end{enumerate}
+Indeed, apply \cref{lem:cover} to the non-small set $A = r^{-1}(P)$ to obtain $g^P = (g^P_i)_{i \in \N}$ satisfying~(a) and the non-smallness condition of \cref{lem:cover}(ii). Define the continuous map $v : X \to \R^{\N} \times \R^{\N}$ by $v(x) = (r(x), (g^P_i(x))_{i \in \N})$. Since $\R^{\N} \times \R^{\N}$ is second-countable and metrizable, \cref{prop:sigma-image} gives compact sets $L_n \subseteq \R^{\N} \times \R^{\N}$ ($n \in \N$) with $v(X) = \bigcup_{n \in \N} L_n$.
+
+Given a finite subset $F \subseteq \N$, the set
+\[
+  Z \;=\; \bigl\{(u, w) \in \R^{\N} \times \R^{\N} : u \in P \text{ and } w(i) \le \tfrac{1}{2} \text{ for all } i \in F\bigr\}
+\]
+is closed in $\R^{\N} \times \R^{\N}$ (as $P$ is compact in the Hausdorff space $\R^{\N}$). Let $\pi_1 : \R^{\N} \times \R^{\N} \to \R^{\N}$ be the first projection, and set $U_n = \pi_1(L_n \cap Z)$. Each $U_n$ is compact and satisfies $U_n \subseteq P \subseteq r(X)$. Moreover, if $x \in r^{-1}(P)$ satisfies $g^P_i(x) \le \tfrac{1}{2}$ for all $i \in F$, then $v(x) \in L_n \cap Z$ for some $n$, so $r(x) = \pi_1(v(x)) \in U_n$. Since $r^{-1}(P) \cap \{x \in X : g^P_i(x) \le \tfrac{1}{2} \text{ for all } i \in F\}$ is not small, there exists $n \in \N$ such that $r^{-1}(U_n)$ is not small. Set $\operatorname{child}(P, F) = U_n$; this is a node contained in $P$. Finally, if $x \in X$ satisfies $r(x) \in U_n$, pick $z \in L_n \cap Z$ with $\pi_1(z) = r(x)$. Since $L_n \subseteq v(X)$, we have $z = v(y)$ for some $y \in X$; then $r(y) = \pi_1(v(y)) = \pi_1(z) = r(x)$, so $y = x$ by injectivity of $r$, and therefore $g^P_i(x) \le \tfrac{1}{2}$ for all $i \in F$.
+
+\emph{Countable diagonalization.} Let $\mathcal{S}$ be the countable set of all finite sequences $s = (F_0, \dots, F_{m-1})$ of finite subsets of $\N$. Recursively assign a node $P(s)$ to each $s \in \mathcal{S}$ by $P(\emptyset) = K_0$ and $P(s^\frown F) = \operatorname{child}(P(s), F)$. Define the continuous map $\Phi : X \to \R^{\mathcal{S} \times \N}$ by
+\[
+  \Phi(x)(s, i) \;=\; g^{P(s)}_i(x).
+\]
+Because $\mathcal{S} \times \N$ is countable, $\R^{\mathcal{S} \times \N}$ is second-countable and metrizable, so \cref{prop:sigma-image} yields compact sets $M_n \subseteq \R^{\mathcal{S} \times \N}$ ($n \in \N$) with $\Phi(X) = \bigcup_{n \in \N} M_n$.
+
+For each $n \in \N$ and $s \in \mathcal{S}$, the open sets $\{w \in \R^{\mathcal{S} \times \N} : w(s, i) > \tfrac{1}{2}\}$ ($i \in \N$) cover $\Phi(X)$ by~(a) and hence cover the compact set $M_n$. Choose a finite subset $F(n, s) \subseteq \N$ such that whenever $\Phi(x) \in M_n$, there exists $i \in F(n, s)$ with $g^{P(s)}_i(x) > \tfrac{1}{2}$.
+
+Define a sequence $(s_n)_{n \in \N}$ in $\mathcal{S}$ recursively by $s_0 = \emptyset$ and $s_{n+1} = s_n^\frown F(n, s_n)$, and set $T_n = P(s_n)$. Then $T_0 \supseteq T_1 \supseteq T_2 \supseteq \cdots$ is a decreasing sequence of nonempty compact (hence closed) subsets of the Hausdorff space $\R^{\N}$. By Cantor's intersection theorem, there exists $z \in \bigcap_{n \in \N} T_n$. Since $z \in T_0 = K_0 \subseteq r(X)$, write $z = r(x)$ for some $x \in X$. Because $\Phi(x) \in \Phi(X) = \bigcup_{n \in \N} M_n$, pick $n \in \N$ with $\Phi(x) \in M_n$. By choice of $F(n, s_n)$, there exists $i \in F(n, s_n)$ with $g^{P(s_n)}_i(x) > \tfrac{1}{2}$. On the other hand, $r(x) = z \in T_{n+1} = \operatorname{child}(P(s_n), F(n, s_n))$, so~(b) gives $g^{P(s_n)}_i(x) \le \tfrac{1}{2}$, a contradiction.
+\end{proof}
+
+\section{Proofs of the main theorem and corollary}\label{sec:main}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $q : \Baire \to Y$ be a continuous surjection and $e : \Cp{X} \to Y$ a topological embedding. By \cref{lem:param}, there exist a subspace $S \subseteq \Baire$ (hence second-countable) and a continuous surjection $r_0 : S \to \Cp{X}$. By \cref{lem:lindelof}, every subset of $X$ is Lindel\"of. By \cref{lem:cutoffs}, there exists a sequence of continuous functions $v_j : X \to \R$ ($j \in \N$) separating each point from every finite set. Define $r : X \to \R^{\N}$ by $r(x) = (v_j(x))_{j \in \N}$; then $r$ is continuous, and it is injective because for any $x \ne y$ in $X$ there is $j \in \N$ with $v_j(x) \ge 1$ and $v_j(y) = 0$. Finally, $X$ admits a monotone resolution by \cref{prop:resolution}. Therefore $X$ is $\sigma$-compact by \cref{prop:lift}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:irrationals}]
+Both $\Baire$ and $\Cp{\Baire}$ are Tychonoff spaces (each is a subspace of a product of Tychonoff spaces).
+
+For $\Cp{\Baire}$: if $\Cp{\Baire}$ embedded into an analytic Tychonoff space, then \cref{thm:main} would imply that $\Baire$ is $\sigma$-compact. Write $\Baire = \bigcup_{n \in \N} K_n$ with each $K_n$ compact. For every $n \in \N$, the image of $K_n$ under the $n$-th coordinate projection $\pi_n : \Baire \to \N$ is a compact subset of the discrete space $\N$, hence finite; choose $a(n) \in \N \setminus \pi_n(K_n)$. Then $a \in \Baire$ lies in no $K_n$, a contradiction.
+
+For $\Cp{\Cp{\Baire}}$: if $\Cp{\Cp{\Baire}}$ embedded into an analytic Tychonoff space, then \cref{thm:main} would imply that $\Cp{\Baire}$ is $\sigma$-compact. For each $n \in \N$, let $\mathbf{n} \in \Baire$ denote the constant sequence with value $n$. Define $\Psi : \Cp{\Baire} \to \R^{\N}$ by $\Psi(g)(n) = g(\mathbf{n})$. Each coordinate $g \mapsto g(\mathbf{n})$ is continuous on $\Cp{\Baire}$, so $\Psi$ is continuous. Moreover, $\Psi$ is surjective: given any $a \in \R^{\N}$, the function $g(p) = a(p(0))$ is continuous on $\Baire$ (since $p \mapsto p(0)$ is continuous into the discrete space $\N$) and satisfies $\Psi(g)(n) = g(\mathbf{n}) = a(n)$. Since the continuous image of a $\sigma$-compact space is $\sigma$-compact, $\R^{\N} = \Psi(\Cp{\Baire})$ would be $\sigma$-compact. However, if $\R^{\N} = \bigcup_{n \in \N} L_n$ with each $L_n$ compact, then each projection $\pi_n(L_n) \subseteq \R$ is compact and hence bounded above by some $M_n \in \R$, so the sequence $(M_n + 1)_{n \in \N} \in \R^{\N}$ lies in no $L_n$, a contradiction.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ArhangelskiiCalbrix1999}
+A.\ V.\ Arhangel'skii and J.\ Calbrix, \emph{A characterization of $\sigma$-compactness of a cosmic space $X$ by means of subspaces of $\R^X$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{127} (1999), no.~8, 2497--2504.
+
+\bibitem{Calbrix1985}
+J.\ Calbrix, \emph{Espaces $K_\sigma$ et espaces des applications continues}, Bull.\ Soc.\ Math.\ France \textbf{113} (1985), no.~2, 183--203.
+
+\bibitem{Christensen1974}
+J.\ P.\ R.\ Christensen, \emph{Topology and Borel Structure: Descriptive Topology and Set Theory with Applications to Functional Analysis and Measure Theory}, North-Holland Mathematics Studies, vol.~10, North-Holland, Amsterdam, 1974.
+
+\bibitem{FKS2021}
+J.\ C.\ Ferrando, J.\ K\k{a}kol, and W.\ \'Sliwa, \emph{Bounded resolutions for spaces $\Cp{X}$ and a characterization in terms of $X$}, Rev.\ R.\ Acad.\ Cienc.\ Exactas F\'is.\ Nat.\ Ser.\ A Mat.\ (RACSAM) \textbf{115} (2021), article~90.
+
+\bibitem{Okunev1993}
+O.\ G.\ Okunev, \emph{On analyticity in cosmic spaces}, Comment.\ Math.\ Univ.\ Carolin.\ \textbf{34} (1993), no.~1, 185--190.
+
+\bibitem{Talagrand1979}
+M.\ Talagrand, \emph{Espaces de Banach faiblement $K$-analytiques}, Ann.\ of Math.\ (2) \textbf{110} (1979), no.~3, 407--438.
+
+\bibitem{Tkachuk2014}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Special Features of Function Spaces}, Problem Books in Mathematics, Springer, Cham, 2014.
+\end{thebibliography}
+
+\end{document}

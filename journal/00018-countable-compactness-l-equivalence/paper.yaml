@@ -1,0 +1,68 @@
+id: TBE-J-00018
+slug: countable-compactness-l-equivalence
+title: "Non-Invariance of Countable Compactness Under $l$-Equivalence"
+short_title: "Countable compactness is not $l$-invariant"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the Lean 4 solution"
+open_problems:
+  - TBE-OP-0159
+  - TBE-OP-1079
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.Averages.not_lInvariant
+  - TopologyByExample.OpenProblems.Solutions.Averages.not_boundedInvariant
+  - TopologyByExample.OpenProblems.Solutions.AverageTransfer.Data.counterexample
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that countable compactness of Tychonoff spaces is
+  not preserved by $l$-equivalence: there exist Tychonoff spaces $X$ and $Y$
+  whose pointwise function spaces $C_p(X)$ and $C_p(Y)$ are linearly
+  homeomorphic, such that $X$ is countably compact while $Y$ is not. Moreover,
+  the same linear homeomorphism restricts to a linear homeomorphism between the
+  bounded function spaces $C_p^*(X)$ and $C_p^*(Y)$ (scaling uniform bounds by
+  at most a factor of $3$ in each direction). Starting from a countably compact
+  subspace $Z$ of $\beta(\mathbb{N} \times \mathbb{N}) \times \{0,1\}^{\mathcal{I}}$
+  indexed by the ideal $\mathcal{I}$ of subsets of
+  $\{(n, j) : 0 \le j \le n\}$ of vanishing row density, we adjoin a countable
+  discrete sum $L = \mathbb{N} \times \beta\mathbb{N}$ of copies of
+  $\beta\mathbb{N}$ to form a non-countably-compact Tychonoff space $W \supset Z$.
+  Extending functions from $Z$ to $W$ by averaging over $n + 1$ sample points at
+  level $n$ yields a pointwise-continuous linear extension operator
+  $E : C_p(Z) \to C_p(W)$ of uniform norm $1$ for which continuous functions on
+  $W$ vanishing on $Z$ correspond exactly to continuous functions on $L$
+  vanishing at infinity. Passing to $X = Z \oplus L^+$ and
+  $Y = W \oplus \{\star\}$, where $L^+$ is the one-point compactification of $L$,
+  produces the desired linear homeomorphisms, answering in the negative a classic
+  open problem of Arhangel'skii (1988; Tkachuk 2016, Open Problem 4.4.1) and the
+  bounded-function variant of Baars, van Mill, and Tkachuk (Tkachuk 2023,
+  Problem 99).
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ the classic question of whether countable
+  compactness is an $l$-invariant, posed by A. V. Arhangel'skii (1988, *Some
+  results and problems in $C_p(X)$-theory*) and recorded as Open Problem 4.4.1
+  in V. V. Tkachuk, *A $C_p$-Theory Problem Book: Functional Equivalencies*
+  (Springer, 2016, p. 656; TBE-OP-0159) and Question 1 in H. D. Ramírez
+  Hernández and O. Okunev (2013, *Topology Proceedings* 41, 1–8), as well as
+  the bounded-function version for $C_p^*(X)$ due to J. Baars, J. van Mill, and
+  V. V. Tkachuk, recorded as Problem 99 in V. V. Tkachuk, *$C_p$-theory in 2022*
+  (*Questions and Answers in General Topology* 41(2), 2023; TBE-OP-1079).
+  The construction was directly inspired by the contrast with ZhouXiang Huang's
+  proof that countable compactness is $A$-invariant (arXiv:2610.12131v1, October
+  2026), which exploits bounded support length in free abelian topological
+  groups: here the extension operator uses averages of arbitrarily large finite
+  support size $n + 1$ at level $n$. Literature searches through 2026 located no
+  prior published counterexample to $l$-invariance of countable compactness; as
+  always, no priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00018-v1.0.0.pdf"

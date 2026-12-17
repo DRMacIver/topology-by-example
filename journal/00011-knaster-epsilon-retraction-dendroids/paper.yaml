@@ -1,0 +1,75 @@
+id: TBE-J-00011
+slug: knaster-epsilon-retraction-dendroids
+title: "Knaster's $\\varepsilon$-Retraction Problem for Dendroids"
+short_title: "Knaster's $\\varepsilon$-retraction problem for dendroids"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Continua & Dimension Theory"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 proofs of the ε-retraction theorem and its consequences"
+open_problems:
+  - TBE-OP-0058
+  - TBE-OP-0718
+  - TBE-OP-1652
+  - TBE-OP-2020
+  - TBE-OP-2071
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0058.knaster
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0718.knaster
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0718.encyclopedia
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0718.aar
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0718.inverseLimit
+abstract: >-
+  We give a complete, self-contained proof in $\mathsf{ZFC}$ of Knaster's
+  $\varepsilon$-retraction problem for dendroids and its principal structural
+  consequences, following the internal tree-approximation method of Robert
+  Cauty (2007). For every metric dendroid $(X, d)$, every finite subset
+  $A \subseteq X$, and every $\varepsilon > 0$, there exist a finite tree
+  $T \subseteq X$ containing $A$ and a continuous retraction $r : X \to T$
+  whose fibres all have diameter strictly less than $\varepsilon$ (and hence
+  moving every point by strictly less than $\varepsilon$). The proof proceeds
+  in three stages: constructing an arbitrarily fine finite closed cover of
+  order at most two whose interiors cover $X$ via compact induction and
+  periodic interval selections; constructing a locally constant, color- and
+  adjacency-preserving finite retraction of the compact zero-dimensional
+  component contact graph to obtain a fine finite closed cover with compatible
+  connected cores; and extending the identity on a finite rooted arc hull to a
+  constrained retraction using hereditary unicoherence and Tietze extension.
+  As consequences, we prove that every metric dendroid admits
+  $\varepsilon$-retractions onto nondegenerate finite trees with local real
+  charts away from finitely many vertices, that every metric dendroid is an
+  approximative absolute retract (AAR), and that every dendroid is
+  homeomorphic to the inverse limit of a sequence of nested finite trees with
+  continuous retractions as bonding maps.
+novelty_note: >-
+  This settles five catalogued open problems on dendroids in $\mathsf{ZFC}$:
+  Knaster's small-fibre $\varepsilon$-retraction problem (TBE-OP-0058;
+  Martínez-de-la-Vega and Martínez-Montejano, *Open Problems in Topology II*,
+  2007, Ch. 35, Problem 1, p. 319), its displacement formulation (TBE-OP-0718;
+  Prajs, p. 185, and J. J. Charatonik, *On an old problem of Knaster*, p. 195,
+  in *Problems from Topology Proceedings*, 2003), the local-chart finite-tree
+  formulation (TBE-OP-2020; Oversteegen, *Encyclopedia of General Topology*,
+  2004, Section f-1, Problem 8, p. 289), the Charatonik–Prajs approximative
+  absolute retract problem (TBE-OP-1652; Charatonik 2003, p. 195), and the
+  Charatonik–Prajs inverse-limit retraction problem (TBE-OP-2071; Charatonik
+  2003, p. 195). The core proof method—regrouping components of an order-two
+  closed cover via a finite graph retraction on the compact contact graph and
+  extending onto a finite tree—follows Robert Cauty's unpublished 2007 preprint
+  *Sur l'approximation interne des dendroïdes par des arbres* (Theorem 1 and
+  §2, Lemma 1); the nested inverse-limit consequence was also announced by
+  R. Cauty, W. J. Charatonik, and J. Smith (*Approximation of dendroids by
+  trees*, *Analysis and Topology*, Lviv, 2008). Literature searches through
+  2026 located no peer-reviewed journal publication of Cauty's 2007 preprint.
+  No priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00011-v1.0.0.pdf"

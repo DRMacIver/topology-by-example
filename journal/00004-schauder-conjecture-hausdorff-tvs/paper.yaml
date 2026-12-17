@@ -1,0 +1,75 @@
+id: TBE-J-00004
+slug: schauder-conjecture-hausdorff-tvs
+title: "Schauder's Conjecture for General Hausdorff Topological Vector Spaces"
+short_title: "Schauder's conjecture for Hausdorff topological vector spaces"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Functional Analysis & Fixed-Point Theory"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Opus 5.5"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the solution and Lean 4 formalisation"
+open_problems:
+  - TBE-OP-0049
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Schauder.schauder
+  - TopologyByExample.OpenProblems.Schauder.schauder_of_squareVanishing
+  - TopologyByExample.OpenProblems.Schauder.squareVanishing
+  - TopologyByExample.OpenProblems.Schauder.fixedPoint_of_chainApproximation
+  - TopologyByExample.OpenProblems.Schauder.chainApproximation_of_localFiniteRank
+  - TopologyByExample.OpenProblems.Schauder.localFiniteRank_of_localVanishing
+  - TopologyByExample.OpenProblems.Schauder.localVanishing_of_squareVanishing
+  - TopologyByExample.OpenProblems.Schauder.Tate.Complex.exists_splits
+abstract: >-
+  We prove Schauder's fixed-point conjecture for arbitrary Hausdorff real
+  topological vector spaces: every continuous self-map of a nonempty compact
+  convex subset $C$ of a Hausdorff real topological vector space $E$, with no
+  local convexity or metrizability assumption on $E$, has a fixed point.
+  Following the controlled chain-map and Lefschetz-trace strategy of Robert
+  Cauty's theory of algebraic absolute neighbourhood retracts, we work directly
+  on $C$ with singular chains over the two-element field $\mathbb{F}_2$ and
+  bypass Cauty's algebraic retract theorem. Using the symmetric midpoint
+  operation $m(x,y) = \frac{1}{2}(x+y)$, we reduce local high-degree homology
+  vanishing on $C$ to a degree bound for continuous symmetric maps on finite
+  unions of squares. That degree bound is proved via a bounded external-square
+  splitting theorem for mod-two pair cochains with the transposition
+  differential, combined with an explicit mod-two higher diagonal on ordered
+  simplices that detects bounded cocycles. Together with local contractibility
+  of $C$ along straight segments, this yields local finite total rank on
+  singular homology, hence controlled finite-rank chain approximations for
+  every neighbourhood of the diagonal, from which a finite-rank trace argument
+  forces a fixed point.
+novelty_note: >-
+  Schauder's conjecture (Problem 54 in the Scottish Book, 1935; recorded for
+  arbitrary Hausdorff topological vector spaces in the Encyclopedia of General
+  Topology, Section h-9, p. 388, as TBE-OP-0049) has a long and scrutinized
+  literature. After Schauder (1930) proved the normed case and Tychonoff (1935)
+  the locally convex case, Robert Cauty published a claimed proof in
+  Fundamenta Mathematicae (2001), further analysed by Tadeusz Dobrowolski
+  (2003); in his 2010 preprint arXiv:1010.2401 (§1), Cauty reported an error in
+  Lemma 3 of his 2001 paper and outlined an alternative route through his 2005
+  Serdica Mathematical Journal theory of algebraic absolute neighbourhood
+  retracts. A subsequent claimed proof by M. Ennassik and M. A. Taoudi
+  (Journal of Fixed Point Theory and Applications, 2021) has also drawn
+  critical scrutiny regarding gaps in its auxiliary lemmas. The present proof
+  follows Cauty's 2005 strategy of controlled chain maps and Lefschetz traces,
+  but obtains the local mod-two homology degree bound directly on the compact
+  convex set via midpoint symmetry, an explicit mod-two higher diagonal, and a
+  bounded external-square splitting on finite unions of squares, without
+  invoking Cauty's algebraic retract theorem. The original proof and Lean 4
+  formalisation were produced by GPT-6.3 Astra and Claude Opus 5.5 under the
+  direction of Deklan Webster (with Claude Opus 5.5 suggesting during review
+  that the argument be applied directly to the original convex set), and the
+  present exposition was written by Gemini 4 Neon. No priority is claimed
+  beyond the checked literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00004-v1.0.0.pdf"
