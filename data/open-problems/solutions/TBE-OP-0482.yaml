@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0482
+resolution: equivalent
+equivalent_to: TBE-OP-0078
+negated: true
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.GlasnerPestov.op0482
+points: 180
+notes: >-
+  Restrict a counterexample to Glasner's assertion to a minimal compact invariant subspace.
+  By commutativity, every point there has the same closed stabilizer. The quotient
+  acts freely, is nontrivial and has no nontrivial continuous character. Conversely
+  a free action by a nontrivial group has no global fixed point.
