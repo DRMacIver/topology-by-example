@@ -87,7 +87,7 @@ constructible from the original library all along.
 These restrictions overlap. Finite sums account for most of the gain
 and cannot by themselves solve the connected cases.
 
-## Candidates to investigate before proposing open problems
+## Initial candidates at `b885b5d1d`
 
 All consistent pairs have witnesses in this pool. There are 605 minimal
 triple gaps hitting 9,785 unresolved rows between them. The following
@@ -109,6 +109,33 @@ and a σ-locally finite base are equivalent here, so the three equal counts
 for this question in the gap file describe the same rows. These are search
 leads only. Their literature status has not been checked.
 
+## Finite faces at `7c4a1f3f7`
+
+The [ultrafilter space of finite faces](../../../../content/spaces/ultrafilter-faces/index.md)
+answers the first, second and fifth questions negatively. The vertices
+detect regular openness and the two-element faces force connectedness
+in each basic neighbourhood. The added point lies in the closure of the
+faces but is inaccessible by sequences of faces. Thus the space fails
+sequentiality and hence the Fréchet–Urysohn property. The faces have
+clopen inverse image under every path, so the space is connected but
+fails path connectedness and therefore local path connectedness.
+Choosing a face of least size in any subspace containing one proves
+scatteredness.
+
+All 68 signs follow from the nine recorded properties. Running the same
+search gave 311 complete rows initially, 708 after bounded closure and
+partners, 3,631 after sums and **3,754** after extensions. All previous
+witnessed rows remain covered. Each of the 60 additional rows has a
+recipe using the new space. Three are connected. Of the 2,276 candidates
+containing the highest-ranked triple, 13 now have complete witnesses,
+including one connected example.
+
+This leaves 13,791 of 17,545 rows unresolved. Four minimal triple gaps
+disappeared, corresponding to the three questions above and the failure
+of sequentiality with semiregularity and local connectedness. The 601
+remaining gaps cover 8,522 unresolved rows. The largest asks for a
+locally connected semiregular space failing coherence (1,587 candidates).
+
 ## Method and scope
 
 The [script](../../../../tools/countable_t0.py) uses the unconditional
@@ -118,7 +145,8 @@ on the 68 main variables, existentially quantifying the others. The
 witness pool starts with named spaces, proved existence statements and
 unconditional study recipes. The study search takes two balanced rounds
 from named countable T₀ spaces, capped at 5,000 retained profiles. The
-final run evaluated 29,869 constructions in these rounds. The extra
+initial run evaluated 29,869 constructions in these rounds and the
+finite faces run evaluated 29,950. The extra
 unary and product searches also use unnamed witnesses.
 
 For finite sums of nonempty spaces the connectedness signs are negative.
