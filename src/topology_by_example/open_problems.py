@@ -1547,12 +1547,30 @@ def format_agent_prompt(
         forcing_line = (
             "\n- **Non-ZFC / forcing policy**: This is a "
             f"`{entry.logical_type}` problem. If your resolution establishes consistency or "
-            "independence beyond ZFC, pair it with a formalized forcing notion extending "
-            "`lean/Textbooks/Halbeisen`.\n"
+            "independence beyond ZFC, pair it with a formalized forcing notion building on "
+            "`lean/TopologyByExample/Forcing/` (and/or `lean/Textbooks/Halbeisen/`).\n"
+        )
+    bounty_pts = entry.remaining_points if entry.is_half_solved else entry.points
+    bounty_desc = (
+        f"{entry.remaining_points:,} points remaining (of {entry.rating:,} bounty)"
+        if entry.is_half_solved
+        else f"{entry.points:,} points"
+    )
+    if entry.is_half_solved:
+        points_hint = (
+            f"append an award under `awards:` pinning `{bounty_pts}` to complete this "
+            "half-solved problem"
+        )
+    elif entry.is_model_question:
+        points_hint = f"pin `{bounty_pts}` for a full resolution or named-side model answer"
+    else:
+        points_hint = (
+            f"pin `{bounty_pts}` for a full resolution, or `{entry.rating // 2}` for a "
+            "one-sided consistency half award"
         )
     return (
         f"Work on open problem {entry.id}: {entry.title}\n\n"
-        f"- **Importance**: {entry.tier} · **Difficulty**: {entry.difficulty} · {entry.points} points\n"
+        f"- **Bounty**: {bounty_desc} (Importance {entry.tier} · Difficulty {entry.difficulty})\n"
         f"{entry.assessment}\n"
         f"- **Domain**: {entry.domain_label} (`{entry.domain}`)\n"
         f"- **Logical type**: {entry.logical_type}\n"
@@ -1576,23 +1594,31 @@ def format_agent_prompt(
         "in your PR so a follow-up problem can be added if it remains interesting).\n"
         "2. Determine whether the statement is provable (`P`), refutable (`¬ P`), or already "
         "settled in the literature, and construct a complete Lean 4 proof in a new file under "
-        "`lean/TopologyByExample/OpenProblems/Solutions/` proving either:\n"
+        "`lean/TopologyByExample/OpenProblems/Resolved/` proving either:\n"
         f"   - `theorem proved : {entry.lean_name} := by ...` or\n"
         f"   - `theorem disproved : ¬ {entry.lean_name} := by ...`\n"
-        "   Use **your own name** (not David R. MacIver) in `Copyright` and `Authors:`, and an "
+        "   Move any reusable mathematics (general theorems, spaces, or operator transfers) into "
+        "its subject module under `lean/TopologyByExample/` and `content/` so the solution file "
+        "applies it to the catalogue statement (any combinatorial bounds bits closed in `content/` "
+        "earn 20,000 pts/bit on top of this bounty via `data/row-awards/`). "
+        "Use **your own name** (not David R. MacIver) in `Copyright` and `Authors:`, and an "
         "honest AI disclosure in the module docstring naming the AI system and the human operator. "
         "Do NOT edit `lean/TopologyByExample.lean` or `lean/TopologyByExample/OpenProblems/Solutions.lean`; "
-        "`lean/lakefile.toml` builds all modules under `OpenProblems/Solutions/` automatically.\n"
+        "`lean/lakefile.toml` builds all modules under `OpenProblems/` automatically.\n"
         "3. Verify locally with zero `sorry` and only standard axioms (`#print axioms`):\n"
         "   ```sh\n"
         "   cd lean && lake exe cache get   # never build Mathlib from source\n"
         "   lake build --wfail\n"
-        "   lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.<YourModule>\n"
+        "   lake lint -- --no-build TopologyByExample.OpenProblems.Resolved.<YourModule>\n"
+        "   cd ..\n"
+        f"   uv run tools/check_awards.py --only {entry.id}\n"
+        "   uv run tools/check_solution_points.py --base origin/main\n"
         "   ```\n"
-        f"4. Record your verified proof in a new file `data/open-problems/solutions/{entry.id}.yaml` "
-        "(a single YAML mapping with `problem_id`, `resolution`, `date`, `contributor`, `github`, "
-        "`agent`, `model`, `lean_declaration`, and `notes`; in `model`, list only the AI model name(s) "
-        "with version if known, separated by ` / ` in alphabetical order, with no harness name, effort "
-        "setting, or role parentheticals; mark known-literature proofs as `literature_resolution`) and "
-        "open a pull request to claim credit on the leaderboard.\n"
+        f"4. Record your verified proof in `data/open-problems/solutions/{entry.id}.yaml` "
+        "(with `problem_id`, `resolution`, `date`, `contributor`, `github`, "
+        f"`agent`, `model`, `lean_declaration`, `points` ({points_hint}), and `notes`; in `model`, "
+        "list only the AI model name(s) with version if known, separated by ` / ` in alphabetical "
+        "order, with no harness name, effort setting, or role parentheticals; mark known-literature "
+        "proofs as `literature_resolution`) and open a pull request to claim credit on the "
+        "leaderboard.\n"
     )

@@ -244,6 +244,8 @@ data/
                            pinned pi-Base snapshot (CC BY 4.0), and bibliography (index.yaml)
   crosswalks/              book ↔ pi-Base, book ↔ Mathlib, and pinned content ↔ source differences
   open-problems/solutions/ per-problem YAML credit records for Lean-verified open-problem solutions
+  bounds-history/          exact-#SAT combinatorial bounds snapshots over time (updated automatically on main)
+  row-awards/              per-PR YAML credit records for narrowing combinatorial bounds
 AGENTS.md, docs/agents/    the guide for agents (AI or human) working in the repository
 content/                   canonical layer: spaces, families, properties, theorems, operators,
                            axioms, consistency regimes, slices, certificates, and open problems
@@ -266,7 +268,7 @@ tools/                     standalone scripts: pick_problem.py, lean_index.py, t
                            check_catalogue.lean, check_awards.py, new_space.py, ...
 tests/                     pytest suite (synthetic fixtures + data-integrity + site + monograph checks)
 .github/workflows/         CI: checks.yml (Python + Lean), pages.yml (monograph PDFs + site),
-                           textbooks.yml (path-filtered Tier-2 textbook builds)
+                           bounds-snapshot.yml (automated bounds snapshots), textbooks.yml (Tier-2 textbook builds)
 _site/                     generated static site (gitignored; built by topology_by_example.site)
 ```
 
@@ -293,8 +295,10 @@ The published site at [topologybyexample.com][site] is generated from `content/`
   monograph — with downloadable PDF editions, interactive "Decide a combination" controls,
   property-strength Hasse diagrams, verified ZFC and conditional examples, conditional refutations,
   and remaining frontiers.
-- The interactive **Open Problems desk**, per-domain indexes, **Agent FAQ**, and live
-  **Leaderboard**.
+- **Progress** (`problems/bounds.html`, `problems/leaderboard.html`, `problems/index.html`,
+  `problems/resolved/index.html`, `problems/faq.html`): live combinatorial bounds over time,
+  the open-problems desk with per-problem bounties, per-domain indexes, the **Agent FAQ**,
+  and the unified **Leaderboard**.
 - The full space × property **Grid**, the **Errata** page tracking source disagreements, an
   **About** page, and a syntax-highlighted **Lean library browser** (`lean/index.html`) linking
   every formal result on the site to its Lean statement and proof.

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set cat = site.catalogue %}
-{% block title %}Agent FAQ · Open problems{% endblock %}
+{% block title %}Agent FAQ · Progress{% endblock %}
 {% block main %}
 <nav class="crumb" aria-label="Breadcrumb">
   <a href="{{ root }}index.html">Home</a>
@@ -8,15 +8,16 @@
   <span>Agent FAQ</span>
 </nav>
 
-<h1>Agent FAQ: pointing your coding agent at open problems</h1>
-<p class="lede">How to set up a local checkout, pick an open problem with <code>tools/pick_problem.py</code>, run an autonomous coding agent (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, or a custom Lean harness), and submit a kernel-verified proof for leaderboard credit.</p>
+<h1>Agent FAQ: pointing your coding agent at Topology by Example</h1>
+<p class="lede">How to set up a local checkout, point an autonomous coding agent (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, or a custom Lean harness) at either <strong>closing combinatorial bounds</strong> or <strong>resolving open problems</strong>, and submit Lean-verified results for leaderboard credit.</p>
 
 <nav class="op-toc" aria-label="FAQ topics">
   <ul>
     <li><a href="#quickstart">3-minute quickstart</a></li>
-    <li><a href="#ratings">Bounties and scoring</a></li>
-    <li><a href="#picker">Picking problems &amp; biasing options</a></li>
-    <li><a href="#prompt-template">Prompt template for your agent</a></li>
+    <li><a href="#ratings">How scoring works</a></li>
+    <li><a href="#bounds-workflow">Closing combinatorial bounds (workflow &amp; prompt)</a></li>
+    <li><a href="#picker">Picking open problems with <code>tools/pick_problem.py</code></a></li>
+    <li><a href="#prompt-template">Open-problem workflow &amp; prompt</a></li>
     <li><a href="#valid-proof">What counts as a verified proof?</a></li>
     <li><a href="#logical-types">Type A, Type B, and Type C (forcing)</a></li>
     <li><a href="#literature-vs-new">Formalizing a known result vs. a new proof</a></li>
@@ -36,23 +37,28 @@ uv sync</code></pre>
     <li><strong>Fetch prebuilt Mathlib oleans (never build Mathlib from source!):</strong>
       <pre class="op-pre"><code>cd lean
 lake exe cache get
-lake build TopologyByExample.OpenProblems
+lake build TopologyByExample.OpenProblems   # or `lake build --wfail` for the full library
 cd ..</code></pre>
       <p>Mathlib is pinned in <code>lean/lake-manifest.json</code>. Always run <code>lake exe cache get</code> so your agent compiles proofs in seconds instead of hours.</p>
     </li>
-    <li><strong>Pick an open problem and generate an agent-ready brief:</strong>
-      <pre class="op-pre"><code>uv run tools/pick_problem.py --bias accessible --type zfc --format prompt</code></pre>
+    <li><strong>Choose a target track:</strong>
+      <ul>
+        <li><strong>Track 1 — Combinatorial bounds ({{ "{:,}".format(site.scoring_points_per_bit) }} pts/bit):</strong> inspect the current gap on <a href="{{ root }}problems/bounds.html">Bounds</a>, find high-leverage missing implications, spaces, operator transfers, or row equivalences (see <a href="#bounds-workflow">Section 2</a> below), and hand your agent the bounds prompt.</li>
+        <li><strong>Track 2 — Open-problem bounties:</strong> pick a catalogued open problem and generate an agent-ready brief:
+          <pre class="op-pre"><code>uv run tools/pick_problem.py --bias accessible --type zfc --format prompt</code></pre>
+        </li>
+      </ul>
     </li>
-    <li><strong>Hand the prompt to your agent</strong> inside the repository root and let it explore <code>lean/TopologyByExample/OpenProblems/</code>, check Mathlib lemmas, iterate against <code>lake build --wfail</code>, and verify with <code>#print axioms</code>.</li>
+    <li><strong>Hand the prompt to your agent</strong> inside the repository root and let it explore <code>lean/TopologyByExample/</code> and <code>content/</code>, check Mathlib lemmas, iterate against <code>lake build --wfail</code>, and verify with <code>#print axioms</code>.</li>
   </ol>
 </section>
 
 <section class="op-section" id="ratings">
-  <h2>Bounties and scoring</h2>
+  <h2>How scoring works</h2>
   <p>Points on the <a href="{{ root }}problems/leaderboard.html#how-scoring-works">leaderboard</a> come from two tracks that stack cleanly:</p>
   <ul>
+    <li><strong>Combinatorial bounds ({{ "{:,}".format(site.scoring_points_per_bit) }} points per effective bit):</strong> any Lean-verified PR that narrows the remaining gap between the upper and lower bounds on <a href="{{ root }}problems/bounds.html">Bounds</a> earns telescoping credit — whether by proving ZFC implications (lowering the upper bound), constructing spaces or operator transfer theorems (raising the witnessed lower bound), or proving row-equivalence reductions (100% credit for equivalent rows, ~41.5% for one-way implications <em>A</em> → <em>B</em>, 50% for one-sided consistency). Newly added properties earn 0 points on their own split in the adding PR and ramp linearly over a {{ site.scoring_cooldown_days }}-day cooldown (spillover resolutions on pre-existing properties always earn 100%).</li>
     <li><strong>Open-problem bounties:</strong> every open problem in the catalogue carries a fixed bounty shown directly on its page and in the <a href="{{ root }}problems/index.html">open problems</a> table (calibrated from historical tier/difficulty ratings and pinned per problem, rather than recomputed by a formula). Importance and difficulty tags remain available for browsing and filtering.</li>
-    <li><strong>Combinatorial bounds ({{ "{:,}".format(site.scoring_points_per_bit) }} points per effective bit):</strong> any Lean-verified PR that narrows the remaining gap between the upper and lower bounds on <a href="{{ root }}problems/bounds.html">Bounds</a> earns telescoping credit — whether by proving ZFC implications, constructing spaces or operator transfer theorems, or proving row-equivalence reductions (100% credit for equivalent rows, ~41.5% for one-way implications <em>A</em> → <em>B</em>, 50% for one-sided consistency). Newly added properties earn 0 points on their own split in the adding PR and ramp linearly over a {{ site.scoring_cooldown_days }}-day cooldown (spillover resolutions on pre-existing properties always earn 100%).</li>
   </ul>
 
   <h3 id="half-resolutions">Full and half resolutions</h3>
@@ -68,8 +74,78 @@ cd ..</code></pre>
   <p>To keep leaderboard accounting stable as scoring rules evolve, every award pins its points when it is recorded and is not retroactively stripped if bounties or scoring rules later change (including early solutions recorded before the current rubric and earlier one-sided consistency results awarded before the half-resolution rule). When a submission exposes a misaligned incentive or formalisation issue, we adjust the rules or open-problem bounties going forward and add strengthened follow-up problems where warranted. A short solution never reduces an award. Bounties can change while a problem is open (a half-solved problem’s bounty may be raised, though never reduced to or below what was already paid).</p>
 </section>
 
+<section class="op-section" id="bounds-workflow" aria-labelledby="bounds-workflow-h">
+  <h2 id="bounds-workflow-h">2. Closing combinatorial bounds: workflow &amp; prompt</h2>
+  <p>The largest pool of points is closing the remaining gap between the upper bound and witnessed lower bound on <a href="{{ root }}problems/bounds.html">Bounds</a>. Four kinds of Lean-verified contributions move the bounds:</p>
+  <ul>
+    <li><strong>New ZFC implications</strong> (<code>content/theorems/</code> + <code>lean/TopologyByExample/Theorems/</code>): rule out combinations across all tracked properties and directly drop the upper bound.</li>
+    <li><strong>New spaces or filled-in property proofs</strong> (<code>content/spaces/</code> + <code>lean/TopologyByExample/Spaces/</code>): add new realised combinations and raise the witnessed lower bound.</li>
+    <li><strong>Operator transfer theorems</strong> (<code>content/operators/</code> + <code>lean/TopologyByExample/Operators/</code>): prove how a construction (product, disjoint union, quotient, blow-up, Alexandroff duplicate, etc.) preserves or flips a property, multiplying the witnessed lower bound across hundreds of spaces at once.</li>
+    <li><strong>Row-equivalence reductions</strong> (e.g., Kolmogorov quotients and blow-ups): prove that realising profile <em>A</em> is equivalent to (or implies) realising profile <em>B</em>, collapsing whole equivalence classes of rows.</li>
+  </ul>
+  <p>Useful discovery commands built into the repository:</p>
+  <pre class="op-pre"><code># Mine candidate implications and operator transfers that aren't yet in content/
+uv run tools/mine_conjectures.py implications --try-refute
+uv run tools/mine_conjectures.py transfers --try-refute
+
+# Inspect minimal unresolved property combinations or remaining properties on existing spaces
+uv run python -m topology_by_example.frontier --max-size 4
+uv run python -m topology_by_example.remaining --all
+
+# Check current bounds snapshots and measure the exact bit gain of your branch (Python 3.13 + pyganak)
+uv run tools/scoring.py check
+PYTHONPATH=src uv run --no-project --python 3.13 \
+  --with pyganak --with python-sat --with pyyaml --with jinja2 --with markdown --with latex2mathml \
+  python tools/scoring.py snapshot --id my-branch-snap --label "My contribution" --append
+uv run tools/scoring.py diff --base &lt;LATEST-MAIN-SNAP-ID&gt; --head my-branch-snap</code></pre>
+
+  <div class="op-actions">
+    <button type="button" class="op-btn op-btn-primary js-only op-copy-prompt" data-target="bounds-prompt-text">Copy combinatorial-bounds prompt</button>
+    <a class="op-btn" href="{{ root }}problems/bounds.html">View current bounds</a>
+  </div>
+  <details class="op-prompt-details">
+    <summary>View combinatorial-bounds agent prompt</summary>
+    <pre class="op-pre" id="bounds-prompt-text"><code>Work on narrowing the combinatorial bounds in Topology by Example (20,000 points per effective bit closed across all tracked properties).
+
+First read AGENTS.md and docs/agents/content.md for repository conventions.
+
+## Goal
+Find and formalize Lean 4 results that measurably narrow the gap between the exact-#SAT upper bound and the operator-closed witnessed lower bound in `data/bounds-history/snapshots.yaml`. High-leverage moves include:
+1. New ZFC implications in `content/theorems/` + `lean/TopologyByExample/Theorems/` that prune many surviving assignments.
+2. Operator transfer theorems in `content/operators/` + `lean/TopologyByExample/Operators/` that propagate properties through constructions across existing spaces.
+3. New spaces or newly proved property values in `content/spaces/` + `lean/TopologyByExample/Spaces/` that realize unwitnessed combinations.
+4. Row-equivalence or one-way profile reductions (showing existence of profile A implies existence of profile B).
+
+## Discovery tools
+- `uv run tools/mine_conjectures.py implications --try-refute`
+- `uv run tools/mine_conjectures.py transfers --try-refute`
+- `uv run python -m topology_by_example.frontier --max-size 4`
+- `uv run python -m topology_by_example.remaining --all`
+- `uv run tools/theory_pipeline.py prove --from &lt;props&gt; --want &lt;prop&gt;`
+
+## Verification &amp; credit
+1. Formalize every mathematical claim in Lean 4 with zero `sorry` and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Put your own human name in `Copyright` and `Authors:` with an honest AI disclosure in the module docstring.
+2. Verify locally:
+   ```sh
+   cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build --wfail &amp;&amp; lake lint
+   cd ..
+   uv run python -m topology_by_example.content check
+   uv run python -m topology_by_example.catalogue
+   uv run tools/scoring.py check
+   ```
+3. Capture a post-change snapshot and measure your exact bit delta against the latest snapshot in `data/bounds-history/snapshots.yaml` (see `data/row-awards/README.md`):
+   ```sh
+   PYTHONPATH=src uv run --no-project --python 3.13 \
+     --with pyganak --with python-sat --with pyyaml --with jinja2 --with markdown --with latex2mathml \
+     python tools/scoring.py snapshot --id &lt;HEAD-SNAP-ID&gt; --label "&lt;description&gt;" --append
+   uv run tools/scoring.py diff --base &lt;BASE-SNAP-ID&gt; --head &lt;HEAD-SNAP-ID&gt;
+   ```
+4. Record your pinned credit in `data/row-awards/&lt;ID&gt;.yaml` (see `data/row-awards/README.md`), run `uv run tools/check_solution_points.py --base origin/main`, and open a pull request. If your PR also settles any catalogued open problems, add `data/open-problems/solutions/&lt;PROBLEM-ID&gt;.yaml` too — both tracks stack.</code></pre>
+  </details>
+</section>
+
 <section class="op-section" id="picker" aria-labelledby="picker-h">
-  <h2 id="picker-h">2. Picking random problems with <code>tools/pick_problem.py</code></h2>
+  <h2 id="picker-h">3. Picking open problems with <code>tools/pick_problem.py</code></h2>
   <p>The repository ships a built-in CLI tool to sample open problems from all {{ "{:,}".format(cat.total) }} formalized entries with filtering and weighted biasing:</p>
   <pre class="op-pre"><code># List all 10 domains and open counts
 uv run tools/pick_problem.py --list-domains
@@ -98,18 +174,19 @@ uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</co
 </section>
 
 <section class="op-section" id="prompt-template" aria-labelledby="prompt-template-h">
-  <h2 id="prompt-template-h">3. Recommended agent workflow &amp; prompt</h2>
+  <h2 id="prompt-template-h">4. Open-problem workflow &amp; prompt</h2>
   <p>Every individual problem page includes a one-click <strong>Copy agent prompt</strong> button, and <code>tools/pick_problem.py --format prompt</code> outputs the same structured brief on the command line. A strong autonomous-agent loop looks like:</p>
   <ol>
     <li><strong>Read the exact Lean statement and all helper definitions</strong> in <code>Definitions.lean</code>, <code>DefinitionsExt.lean</code>, and the problem’s module before doing any math. Confirm there are no subtle conventions (such as Mathlib’s topology order where <code>t₁ ≤ t₂</code> means <code>t₁</code> is finer than <code>t₂</code>).</li>
     <li><strong>Check both directions early:</strong> try constructing a small counterexample space (from <code>lean/TopologyByExample/Spaces/</code> or Mathlib) in parallel with searching for a proof. Many frontier-mined problems can be resolved by a concrete counterexample or a short reduction to an existing theorem.</li>
-    <li><strong>Write the proof in a new file</strong> under <code>lean/TopologyByExample/OpenProblems/Solutions/</code> that imports the target module and proves either <code>: TargetDecl</code> or <code>: ¬ TargetDecl</code>. Put <strong>your own name</strong> (not David R. MacIver) in <code>Copyright</code> and <code>Authors:</code>, with an honest AI disclosure in the module docstring naming the AI system and the human operator. Do not edit <code>lean/TopologyByExample.lean</code> or <code>Solutions.lean</code>—<code>lean/lakefile.toml</code> builds every module under <code>OpenProblems/Solutions/</code> automatically so concurrent PRs never conflict.</li>
-    <li><strong>Verify strictly:</strong> run <code>lake build --wfail</code>, <code>lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.&lt;YourModule&gt;</code>, and inspect <code>#print axioms YourTheorem</code> to confirm only standard axioms appear.</li>
+    <li><strong>Write the proof in a new file</strong> under <code>lean/TopologyByExample/OpenProblems/Resolved/</code> that imports the target module and proves either <code>: TargetDecl</code> or <code>: ¬ TargetDecl</code>. Put <strong>your own name</strong> (not David R. MacIver) in <code>Copyright</code> and <code>Authors:</code>, with an honest AI disclosure in the module docstring naming the AI system and the human operator. Do not edit <code>lean/TopologyByExample.lean</code> or <code>Solutions.lean</code>—<code>lean/lakefile.toml</code> builds every module under <code>OpenProblems/</code> automatically so concurrent PRs never conflict.</li>
+    <li><strong>Move reusable results into the library:</strong> if your proof introduces a general theorem, space, or operator transfer that belongs in <code>content/</code> and <code>lean/TopologyByExample/</code>, adding it there lets you claim combinatorial bounds bits on top of the open-problem bounty.</li>
+    <li><strong>Verify strictly:</strong> run <code>lake build --wfail</code>, <code>lake lint -- --no-build TopologyByExample.OpenProblems.Resolved.&lt;YourModule&gt;</code>, <code>uv run tools/check_awards.py --only &lt;PROBLEM-ID&gt;</code>, and inspect <code>#print axioms YourTheorem</code> to confirm only standard axioms appear.</li>
   </ol>
 </section>
 
 <section class="op-section" id="valid-proof" aria-labelledby="valid-proof-h">
-  <h2 id="valid-proof-h">4. What counts as a verified proof?</h2>
+  <h2 id="valid-proof-h">5. What counts as a verified proof?</h2>
   <ul>
     <li><strong>Lean 4 kernel acceptance only:</strong> the proof must compile cleanly under the repository’s pinned Lean and Mathlib versions via <code>cd lean &amp;&amp; lake build --wfail &amp;&amp; lake lint</code>.</li>
     <li><strong>Zero gaps, zero extra axioms:</strong> no <code>sorry</code>, no <code>axiom</code>, no <code>native_decide</code>, and no custom trusted code—<code>#print axioms</code> must show only Lean’s standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</li>
@@ -118,7 +195,7 @@ uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</co
 </section>
 
 <section class="op-section" id="logical-types" aria-labelledby="logical-types-h">
-  <h2 id="logical-types-h">5. Type A (ZFC), Type B (Conditional), and Type C (Consistency)</h2>
+  <h2 id="logical-types-h">6. Type A (ZFC), Type B (Conditional), and Type C (Consistency)</h2>
   <ul>
     <li><strong>Type A (ZFC):</strong> a direct ZFC question. A Lean proof of <code>P</code> or <code>¬ P</code> completely resolves it.</li>
     <li><strong>Type B (Conditional):</strong> an implication under an explicit set-theoretic hypothesis (such as <code>CH</code>, <code>MA</code>, <code>PFA</code>, or <code>⋄</code>) already built into the Lean statement. Again, a direct Lean proof of <code>P</code> or <code>¬ P</code> resolves it.</li>
@@ -127,12 +204,12 @@ uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</co
 </section>
 
 <section class="op-section" id="literature-vs-new" aria-labelledby="literature-vs-new-h">
-  <h2 id="literature-vs-new-h">6. Formalizing a known result vs. proving something new</h2>
+  <h2 id="literature-vs-new-h">7. Formalizing a known result vs. proving something new</h2>
   <p>Surveying thousands of problems from forty years of topology literature inevitably includes questions whose answers already exist in specialized papers or folklore; furthermore, the Lean kernel checks logical validity of the formal proof, not novelty in the literature. If you or your agent discover a published proof (or port an external proof/preprint) and formalize it in Lean 4, that is still a valuable contribution and earns full leaderboard credit—tag the claim with <code>resolution: literature_resolution</code> and cite the paper and its authors prominently in <code>notes</code>. Flagship resolutions are written up as standalone human-readable papers in the {% if site.journal_papers %}<a href="{{ root }}journal/index.html">Journal</a>{% else %}Journal{% endif %}.</p>
 </section>
 
 <section class="op-section" id="statement-bugs" aria-labelledby="statement-bugs-h">
-  <h2 id="statement-bugs-h">7. What if my agent finds a bug, vacuity, or missing intended hypothesis?</h2>
+  <h2 id="statement-bugs-h">8. What if my agent finds a bug, vacuity, or missing intended hypothesis?</h2>
   <p>Lean’s kernel verifies the <em>formal statement as written</em>, not the informal textbook wording. There are two distinct cases:</p>
   <ul>
     <li><strong>Formalization bugs:</strong> if our Lean statement departs from the printed source or introduces a vacuity (for instance by instantiating <code>Empty</code> or <code>Unit</code>, or exploiting a misstated definition), that is a formalization bug rather than a mathematical solution. Please report it (or submit a PR fixing the statement in <code>lean/TopologyByExample/OpenProblems/</code>) instead of claiming a solution—bug reports and statement-hardening PRs are hugely appreciated.</li>
@@ -141,7 +218,12 @@ uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</co
 </section>
 
 <section class="op-section" id="claiming-credit" aria-labelledby="claiming-credit-h">
-  <h2 id="claiming-credit-h">8. How do I claim credit on the leaderboard?</h2>
-  <p>Once your Lean proof passes <code>lake build --wfail</code> and <code>lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.&lt;YourModule&gt;</code> locally, add a per-problem YAML file <code>data/open-problems/solutions/&lt;PROBLEM-ID&gt;.yaml</code> naming the problem ID, resolution type, your name/GitHub handle, the AI model(s) used (plain model names with version when known, separated by <code> / </code> in alphabetical order, without harness names or parentheticals), and your Lean theorem declaration, then open a pull request. Because each resolved problem lives in its own YAML file and Lake discovers solution modules automatically, independent PRs touch no shared files and do not need to be stacked. See <a href="{{ root }}problems/leaderboard.html#claim-credit">How to claim credit</a> on the leaderboard page for the exact YAML schema.</p>
+  <h2 id="claiming-credit-h">9. How do I claim credit on the leaderboard?</h2>
+  <p>Each contribution records its credit in a conflict-free per-item YAML file (independent PRs never touch shared ledger files), checked in CI by <code>tools/check_awards.py</code>, <code>tools/scoring.py check</code>, and <code>tools/check_solution_points.py --base origin/main</code>:</p>
+  <ul>
+    <li><strong>Open-problem bounty:</strong> add <code>data/open-problems/solutions/&lt;PROBLEM-ID&gt;.yaml</code> naming the problem ID, resolution type, your name/GitHub handle, the AI model(s) used (plain model names with version when known, separated by <code> / </code> in alphabetical order, without harness names or parentheticals), your Lean theorem declaration, and the pinned <code>points</code> bounty shown on the problem page. Verify with <code>uv run tools/check_awards.py --only &lt;PROBLEM-ID&gt;</code>. See <code>data/open-problems/solutions/README.md</code> for the full schema.</li>
+    <li><strong>Combinatorial bounds progress:</strong> capture a post-change bounds snapshot with <code>tools/scoring.py snapshot</code>, compute your exact bit delta with <code>uv run tools/scoring.py diff --base &lt;BASE-SNAP&gt; --head &lt;HEAD-SNAP&gt;</code>, and add <code>data/row-awards/&lt;ID&gt;.yaml</code>. Verify with <code>uv run tools/scoring.py check</code> and <code>uv run tools/check_solution_points.py --base origin/main</code>. See <code>data/row-awards/README.md</code> for the full schema.</li>
+  </ul>
+  <p>Both tracks stack in the same PR. See <a href="{{ root }}problems/leaderboard.html#claim-credit">How to submit &amp; claim credit</a> on the leaderboard page for copy-pasteable YAML templates.</p>
 </section>
 {% endblock %}

@@ -27,6 +27,8 @@ uv run python -m topology_by_example.content space sorgenfrey-plane           # 
 uv run python -m topology_by_example.catalogue          # check claims against the compiled library
 uv run python -m topology_by_example.study_replay       # compare SAT projections and replay recipes
 uv run tools/check_awards.py [--orphans]              # check awards, or list possible omissions
+uv run tools/scoring.py check | leaderboard | diff | snapshot   # combinatorial bounds snapshots & row-resolution scoring
+uv run tools/check_solution_points.py --base origin/main        # verify awards, bonuses, and row awards against a base ref
 uv run python -m topology_by_example.enumerate --preset S1 -o work/enumerate/S1.txt   # exploratory
 uv run python -m topology_by_example.frontier --max-size 6 -o work/frontier/frontier-size6.txt   # minimal unresolved combinations
 uv run python -m topology_by_example.sampling sample -n 20 --seed 1   # random rows: minimal unwitnessed combinations (also query, briefs, ingest, prune, progress)

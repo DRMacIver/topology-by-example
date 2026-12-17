@@ -4248,16 +4248,16 @@ class Site:
                         "a": [paper.id, paper.short_title, paper.slug, paper.domain,
                               *paper.open_problems, *(c.name for c in paper.contributors)]})
         if self.catalogue is not None:
-            out.append({"k": "Open problems", "n": "Open problems leaderboard",
-                        "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "standings"]})
-            out.append({"k": "Open problems", "n": "Combinatorial bounds & obstruction bounties",
+            out.append({"k": "Progress", "n": "Leaderboard",
+                        "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "standings", "points"]})
+            out.append({"k": "Progress", "n": "Combinatorial bounds",
                         "h": "problems/bounds.html",
                         "a": ["bounds", "bounties", "progress", "obstructions", "row scoring", "dag"]})
-            out.append({"k": "Open problems", "n": "Verified resolutions log",
+            out.append({"k": "Progress", "n": "Verified resolutions log",
                         "h": "problems/resolved/index.html",
                         "a": ["resolved", "resolutions", "solved", "log", "proofs"]})
-            out.append({"k": "Open problems", "n": "Agent FAQ: proving open problems",
-                        "h": "problems/faq.html", "a": ["faq", "agent", "how to prove", "pick problem"]})
+            out.append({"k": "Progress", "n": "Agent FAQ: contributing proofs & closing bounds",
+                        "h": "problems/faq.html", "a": ["faq", "agent", "how to prove", "pick problem", "bounds"]})
             for dom, label, _, _, _, _ in self.catalogue_domains():
                 out.append({"k": "Open problems domain", "n": notation_text(label),
                             "h": f"problems/domain/{dom}.html", "a": [dom]})

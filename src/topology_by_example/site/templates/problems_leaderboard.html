@@ -206,12 +206,12 @@
     <li><strong>Choose a target:</strong> pick an <a href="{{ root }}problems/index.html">open problem</a> (or run <code>uv run tools/pick_problem.py</code>), or prove new general implications, space profiles, or operator transfer theorems in <code>content/</code> and <code>lean/</code> to close combinatorial bounds bits directly.</li>
     <li><strong>Formalise in Lean 4 with zero <code>sorry</code>:</strong>
       <ul>
-        <li>For an open problem, add a new module under <code>lean/TopologyByExample/OpenProblems/Solutions/</code> proving <code>P</code> or <code>¬ P</code> without modifying the target statement (Lake discovers modules there automatically; do not edit <code>TopologyByExample.lean</code> or <code>Solutions.lean</code>). For consistency/independence results (<code>Type C</code>), build on <code>lean/TopologyByExample/Forcing/</code> (and/or <code>lean/Textbooks/Halbeisen/</code>).</li>
+        <li>For an open problem, add a new module under <code>lean/TopologyByExample/OpenProblems/Resolved/</code> proving <code>P</code> or <code>¬ P</code> without modifying the target statement (Lake discovers modules under <code>OpenProblems/</code> automatically; do not edit <code>TopologyByExample.lean</code> or <code>Solutions.lean</code>). For consistency/independence results (<code>Type C</code>), build on <code>lean/TopologyByExample/Forcing/</code> (and/or <code>lean/Textbooks/Halbeisen/</code>).</li>
         <li>For general theorems, spaces, or operator transfers, add the Lean proof under <code>lean/TopologyByExample/</code> and link it in <code>content/</code>.</li>
         <li>Put your own name in <code>Copyright</code> and <code>Authors:</code> and include an honest AI disclosure in the module docstring.</li>
       </ul>
     </li>
-    <li><strong>Verify locally:</strong> run <code>cd lean &amp;&amp; lake build --wfail &amp;&amp; lake lint</code> and check <code>#print axioms</code> (only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</li>
+    <li><strong>Verify locally:</strong> run <code>cd lean &amp;&amp; lake build --wfail &amp;&amp; lake lint</code>, check <code>#print axioms</code> (only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), and run <code>uv run tools/check_awards.py</code>, <code>uv run tools/scoring.py check</code>, and <code>uv run tools/check_solution_points.py --base origin/main</code>.</li>
     <li><strong>Record your claim in a per-item YAML file</strong> (conflict-free across concurrent PRs) and open a pull request:
       <ul>
         <li><strong>Open-problem bounty:</strong> add <code>data/open-problems/solutions/&lt;PROBLEM-ID&gt;.yaml</code> (see <code>data/open-problems/solutions/README.md</code>):
@@ -223,11 +223,11 @@ contributor: "Your Name"
 github: "your-handle"
 agent: "Claude Code"         # optional harness (or "Human only" if no AI was used)
 model: "Claude Opus"         # model name(s) only, alphabetical separated by " / "
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.TbeOp4633.disproved"
 points: 120                  # the bounty shown on the problem page, pinned permanently
 notes: "Brief summary of the proof or formalization (cite published source if literature_resolution)."</code></pre>
         </li>
-        <li><strong>Combinatorial bounds progress:</strong> compute the exact bit delta with <code>uv run tools/scoring.py diff --base &lt;BASE-SNAP&gt; --head &lt;HEAD-SNAP&gt;</code> and add a per-PR file under <code>data/row-awards/&lt;ID&gt;.yaml</code>.</li>
+        <li><strong>Combinatorial bounds progress:</strong> capture a post-change snapshot, compute the exact bit delta with <code>uv run tools/scoring.py diff --base &lt;BASE-SNAP&gt; --head &lt;HEAD-SNAP&gt;</code>, and add a per-PR file under <code>data/row-awards/&lt;ID&gt;.yaml</code> (see <code>data/row-awards/README.md</code>).</li>
       </ul>
     </li>
   </ol>

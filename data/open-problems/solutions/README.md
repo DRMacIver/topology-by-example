@@ -43,35 +43,43 @@ Every problem is a plain statement `P` (its catalogue Lean `Prop`); the catalogu
   answer with an ordinary problem's two halves). Such questions are usually follow-ups
   (`follow_up_to`) of a plain statement `Q` that is scored in the ordinary way.
 
-## Points
+## Points (bounties)
 
-The [rating rubric](../../../notes/open-problems-survey/README.md#rating-an-open-problem)
-explains how importance and difficulty determine a problem's rating. Leave ratings out of
-solution submissions. Every award pins its points in `points` when it is made, and never
-changes afterwards, whatever happens to the rating:
+Every open problem in `notes/open-problems-survey/catalogue.json` carries a fixed
+per-problem `bounty` (calibrated from historical tier/difficulty ratings and pinned
+per problem rather than recomputed by a formula; importance and difficulty tags
+remain in the catalogue for browsing and filtering — see
+[`notes/open-problems-survey/README.md`](../../../notes/open-problems-survey/README.md#bounties-and-ratings)).
+Leave bounties and ratings out of solution submissions. Every award pins its points
+in `points` when it is made, and never changes afterwards, whatever happens to the
+problem's bounty later:
 
-* a full resolution with nothing paid before pins the problem's rating;
-* a half award pins half the rating, rounded down (`rating // 2`: the D1 ratings 5, 15, 45 and
-  135 are odd, and their halves round down);
+* a full resolution with nothing paid before pins the problem's bounty;
+* a half award pins half the bounty, rounded down (`bounty // 2`: odd bounties such
+  as 5, 15, 45 and 135 round down);
 * the award that completes a problem (the other direction's consistency, or a ZFC proof or
-  refutation, or an equivalence) pins the problem's rating at that time minus the total already
+  refutation, or an equivalence) pins the problem's bounty at that time minus the total already
   paid on it;
-* an equivalence pins the merged problem's rating minus anything already paid on it (normally
+* an equivalence pins the merged problem's bounty minus anything already paid on it (normally
   nothing);
-* an award on a model question's named side pins the full rating.
+* an award on a model question's named side pins the full bounty.
 
-The rating is the catalogue's as it stands before the change that makes the award. A
-half-solved problem may be re-rated upward, but loading the catalogue fails if its rating falls
+The bounty is the catalogue's as it stands before the change that makes the award. A
+half-solved problem's bounty may be raised, but loading the catalogue fails if its bounty falls
 to or below what was already paid, so the remainder stays positive. With `points_waived: true`
 an award counts for the problem's state but adds 0 points to every leaderboard total; its page
 shows the points as waived. Solutions recorded before awards were pinned keep their original
 points through the catalogue's `legacy_points` and need no `points` key.
 
-On pull requests CI runs `tools/check_solution_points.py --base <base>`, which fails if an
-existing award or bonus changes value or a new award's pin differs from what the rules above
-give with the base catalogue's ratings, `model_question` fields and the base's rating formula (so re-rating a problem, or
-changing the weights, in the change that pays it gains nothing). Both leaderboards use the same
-awards.
+Open-problem bounties stack cleanly with combinatorial bounds awards (`data/row-awards/`,
+20,000 points per effective bit closed across all tracked properties — see
+[`data/row-awards/README.md`](../../row-awards/README.md)).
+
+On pull requests CI runs `tools/check_solution_points.py --base <base>` and
+`tools/scoring.py check`, which fail if an existing award, bonus, or row award changes
+value or if a new award's pin differs from what the rules above give against the base
+catalogue (so editing a problem's bounty in the change that claims it gains nothing).
+Both leaderboards use the same awards.
 
 ### Bonus ledger
 
@@ -114,10 +122,11 @@ note: >-                           # mandatory: why the bonus exists
    cd lean
    lake exe cache get
    lake build --wfail
-   lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.<YourModule>
+   lake lint -- --no-build TopologyByExample.OpenProblems.Resolved.<YourModule>
    ```
 3. Add or extend `data/open-problems/solutions/<PROBLEM-ID>.yaml`, then run
-   `uv run tools/check_awards.py` from the repository root. It checks that the
+   `uv run tools/check_awards.py` and `uv run tools/check_solution_points.py --base origin/main`
+   from the repository root. `check_awards.py` checks that the
    compiled theorem proves the recorded side of the catalogue statement. Use
    `--only TBE-OP-4633` to focus on one record. CI checks the whole ledger.
 
@@ -131,11 +140,11 @@ contributor: "Your Name"
 github: "your-github-handle"     # optional
 agent: "Claude Code"             # optional harness (e.g. "Claude Code", "Codex", "Antigravity", "Human only")
 model: "Claude Opus 5.5"         # model name(s) only; see formatting rules below
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"   # type ¬ P
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.TbeOp4633.disproved"   # type ¬ P
 forcing_declaration: ""          # optional; required for `independent`
 pr_url: "https://github.com/..." # optional
 notes: "Short description of the proof or formalization."
-points: 120                      # the award, pinned when made; see "Points"
+points: 120                      # the bounty, pinned when made; see "Points (bounties)"
 points_waived: false             # optional
 ```
 
@@ -154,10 +163,10 @@ side: consistent_not                # consistent: P is consistent; consistent_no
 date: "2026-12-13"
 contributor: "Your Name"
 model: "Claude Opus 5.5"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.TsabanDSpace.not_vanDouwen_of_ch"   # H → ¬ P
-forcing_declaration: "TopologyByExample.OpenProblems.Solutions.TsabanDSpace.chConsistent"      # ConsistentWithZFC H
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.TsabanDSpace.not_vanDouwen_of_ch"   # H → ¬ P
+forcing_declaration: "TopologyByExample.OpenProblems.Resolved.TsabanDSpace.chConsistent"      # ConsistentWithZFC H
 notes: "..."
-points: 270                         # half the rating, rounded down
+points: 270                         # half the bounty, rounded down
 ```
 
 Several awards on one problem (a later award appended; earlier ones never change):
@@ -190,8 +199,8 @@ negated: true                    # the declaration is P ↔ ¬ Q (default false:
 date: "2026-12-14"
 contributor: "Your Name"
 model: "Claude Opus 5.5"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp5678.iff_not"
-points: 60                       # the merged problem's rating
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.TbeOp5678.iff_not"
+points: 60                       # the merged problem's bounty
 ```
 
 The filename stem must match `problem_id` exactly (`TBE-OP-4633.yaml` ↔ `problem_id: TBE-OP-4633`).

@@ -125,15 +125,20 @@ conventions for disclosure and is transparent wherever a convention is unclear.
     first.
   - **pi-Base:** unedited AI output is closed without review. A human who understands the
     change must vouch for it (see `data/sources/pi-base/README.md`).
-- **Open-problems leaderboard credit (`data/open-problems/solutions/<PROBLEM-ID>.yaml`)**: whenever work in
-  this repository (external contributor PRs, or in-house monographs/constructions/theorems) resolves an open
-  problem listed in `notes/open-problems-survey/catalogue.json`, add a per-problem YAML file
+- **Leaderboard credit (`data/open-problems/solutions/<PROBLEM-ID>.yaml` and `data/row-awards/<ID>.yaml`)**:
+  points come from two stacking tracks: (1) **combinatorial bounds** (20,000 points per effective bit closed
+  across all tracked properties, measured via `tools/scoring.py diff` against `data/bounds-history/snapshots.yaml`
+  and pinned in `data/row-awards/<ID>.yaml`; see `data/row-awards/README.md`), and (2) **open-problem bounties**,
+  pinned per problem in `notes/open-problems-survey/catalogue.json` (decoupled from importance/difficulty tags).
+  Whenever work in this repository (external contributor PRs, or in-house monographs/constructions/theorems)
+  resolves an open problem listed in `notes/open-problems-survey/catalogue.json`, add a per-problem YAML file
   `data/open-problems/solutions/<PROBLEM-ID>.yaml` (see `data/open-problems/solutions/README.md`), pinning
-  its award in `points` (never edit an existing award; `tools/check_solution_points.py` guards this). A problem
+  its award in `points` (never edit an existing award, bonus, or row award; `tools/check_solution_points.py`
+  and `tools/scoring.py check` guard this in CI). A problem
   is resolved only by a ZFC proof or refutation of `P` or by independence; showing one direction consistent
-  (`ConsistentWithZFC`, or `H → P` with a certificate for `H`) is a half award (half the rating, rounded down)
-  that leaves it open, whatever completes it pays the current rating minus what was paid, and an equivalence
-  `P ↔ Q` with another open problem closes the lower-rated one; one file may hold several awards (`awards:`).
+  (`ConsistentWithZFC`, or `H → P` with a certificate for `H`) is a half award (half the bounty, rounded down)
+  that leaves it open, whatever completes it pays the current bounty minus what was paid, and an equivalence
+  `P ↔ Q` with another open problem closes the lower-bounty one; one file may hold several awards (`awards:`).
   A model question (catalogue `model_question: consistent_not` or `consistent`, e.g. "does A imply Q?" stated
   as `A → Q`, answered by a certified countermodel) is closed in full by its named side alone; the opposite
   side and equivalences are rejected. Owner-issued bonuses live in `data/open-problems/bonuses/`.
@@ -187,7 +192,8 @@ lean/                      the Lean library TopologyByExample on pinned Mathlib 
 src/topology_by_example/   Python package: loaders, validation, deduction, content, slices, site, tools
 tools/                     standalone scripts (uv run tools/<script>.py)
 tests/                     pytest: synthetic fixtures and data-integrity checks
-.github/workflows/         CI: checks.yml (tests, checks, Lean build and lint), pages.yml (the site)
+.github/workflows/         CI: checks.yml (tests, checks, Lean build and lint), pages.yml (the site),
+                           bounds-snapshot.yml (automated exact-#SAT snapshots pushed to main)
 references/, work/         gitignored: reference copies; scratch work and agents' notebooks
 ```
 
@@ -206,7 +212,8 @@ uv run python -m topology_by_example.study_replay       # compare SAT projection
 uv run tools/check_awards.py [--orphans]              # check awards, or list possible omissions
 uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold a staged space; then --check, --promote
 uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site; Lean-verified results only
-uv run tools/check_solution_points.py --base <ref>     # awards and bonuses pinned correctly against a base (CI on PRs)
+uv run tools/scoring.py check                          # validate bounds snapshots, bounties, and row awards
+uv run tools/check_solution_points.py --base <ref>     # awards, bonuses, and row awards pinned correctly against a base (CI on PRs)
 (cd lean && lake exe cache get && lake build --wfail)  # build the Lean library (never Mathlib from source)
 uv run tools/lean_cache.py seed                        # new worktree: clone a warm lean/.lake from the closest checkout
 uv run tools/lean_cache.py build [lake args]           # lake build --wfail sharing built modules between worktrees
@@ -259,11 +266,11 @@ Details, the worker's conditions and the hand-back format: [`docs/agents/working
 
 ## Git
 
-- `main` is protected by a repository ruleset: no one pushes to it directly, admins included. Work lands by
-  pushing a branch, opening a pull request (`gh pr create`) and merging it with `gh pr merge --auto`
-  (using `--merge` to preserve commit ancestry for stacked PRs, or `--squash` / `--rebase`),
-  which merges once the two Checks jobs ("Python (tests, content, generated Lean up to date)" and
-  "Lean (lake build --wfail, lake lint)") pass.
+- Work normally lands on `main` via a branch and pull request (`gh pr create` + `gh pr merge --auto`, using
+  `--merge` to preserve commit ancestry for stacked PRs, or `--squash` / `--rebase`) so the Checks jobs
+  ("Python (tests, content, generated Lean up to date)" and "Lean (lake build --wfail, lake lint)") run on the
+  PR. Note that the repository ruleset on `main` is disabled so automated workflows (such as
+  `.github/workflows/bounds-snapshot.yml`) and explicitly requested direct fixes can push to `main` directly.
 - Commit each coherent unit of work to the working branch as it lands (a checkpoint), without asking, unless the
   session's instructions say otherwise. Commit with explicit paths, or check `git diff --cached --stat` first,
   so that nothing another agent staged is swept in.
