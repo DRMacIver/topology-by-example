@@ -970,4 +970,19 @@ def model7bNotSplittingAleph1AndNotPowerAleph1ConsistentWithZFC :
         fun hs => hNotS1 (satisfies_splittingNumberEqAleph1Sentence_iff.mp hs),
         fun hs => hNotPow1 (satisfies_powerAleph1EqContinuumSentence_iff.mp hs)⟩)
 
+/-- **Model 9 (`L[Random(ω₂)]`)**: `𝔰 = ℵ₁` and `2^{ℵ₁} = 𝔠` hold together in a countable
+transitive model of ZFC. -/
+def model9SplittingAleph1AndPowerAleph1ConsistentWithZFC :
+    ConsistentWithZFC
+      (splittingNumber = Cardinal.aleph 1 ∧
+        (2 : Cardinal.{0}) ^ Cardinal.aleph 1 = Cardinal.continuum.{0}) :=
+  splittingNumberEqAleph1IndependentOfZFC.toConsistentWithZFC.and
+    powerAleph1EqContinuumIndependentOfZFC.toConsistentWithZFC
+    (by
+      obtain ⟨M, -, -, -, -, -, hPow, -, -, hS1, -⟩ :=
+        exists_ctm_model9_random_aleph2.{0}
+      exact ⟨M,
+        satisfies_splittingNumberEqAleph1Sentence_iff.mpr hS1,
+        satisfies_powerAleph1EqContinuumSentence_iff.mpr hPow⟩)
+
 end TopologyByExample.Forcing

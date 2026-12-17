@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0369
+resolution: literature_resolution
+side: consistent
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_0369"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+notes: "Surfaced automatically by the Topological Space Query Engine; consistent under ch (witnessed by `franklin-rajagopalan-space`)."
+points: 90
