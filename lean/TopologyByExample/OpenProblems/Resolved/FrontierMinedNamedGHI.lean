@@ -21,7 +21,7 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 import TopologyByExample.Theorems.Consolidated.GeneralLayer029
 public import TopologyByExample.Theorems.Consolidated.Sweep29
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
+public import TopologyByExample.Theorems.HewittCondensationObstructions
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.PolishSpacesAtlasBase
 public import TopologyByExample.Theorems.PolishSpacesDimDecomp

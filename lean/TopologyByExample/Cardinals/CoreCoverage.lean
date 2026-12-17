@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.BranchSums
+public import TopologyByExample.Cardinals.GchSpaces
 public import TopologyByExample.Cardinals.LargePowerMarkedVec
 public import TopologyByExample.Cardinals.LargePowerTree
 public import TopologyByExample.Cardinals.RankedCubeWitness
