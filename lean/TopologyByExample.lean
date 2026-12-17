@@ -293,6 +293,7 @@ public import TopologyByExample.Spaces.GroupsAndActions.Bundle06
 public import TopologyByExample.Spaces.GroupsAndActions.Bundle07
 public import TopologyByExample.Spaces.GroupsAndActions.Bundle08
 public import TopologyByExample.Spaces.HairyColimitSpaces
+public import TopologyByExample.Spaces.HairyGatedCompact
 public import TopologyByExample.Spaces.HalfOpenLexCube
 public import TopologyByExample.Spaces.HighDimDispersionPartition
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
@@ -412,6 +413,7 @@ public import TopologyByExample.Spaces.SetTheoretic.Bundle08
 public import TopologyByExample.Spaces.SetTheoretic.Bundle09
 public import TopologyByExample.Spaces.SetTheoretic.Bundle10
 public import TopologyByExample.Spaces.SetTheoretic.Bundle11
+public import TopologyByExample.Spaces.SheetQuotient
 public import TopologyByExample.Spaces.SheetWedge
 public import TopologyByExample.Spaces.SigmaProduct.Bundle01
 public import TopologyByExample.Spaces.SineContinuumNetwork
@@ -421,6 +423,7 @@ public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SpecialWalkTree.Bundle01
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
+public import TopologyByExample.Spaces.TallFortRigid
 public import TopologyByExample.Spaces.ThinBridgeTree
 public import TopologyByExample.Spaces.ThinRim
 public import TopologyByExample.Spaces.Torus
@@ -833,6 +836,7 @@ public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.T1BiconnectedBingMainClosures
 public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.ThinProduct
+public import TopologyByExample.Theorems.ThinProductSigma
 public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
 public import TopologyByExample.Theorems.UniformBridgeProfile
 public import TopologyByExample.Theorems.UniformConeMetric

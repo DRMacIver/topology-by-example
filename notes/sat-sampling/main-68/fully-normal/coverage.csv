@@ -2000,7 +2000,7 @@ row,witness,exclusion
 1998,"sum(product(lexicographic-interval-cantor, connected-lexicographic-cube-kappa), compactification-discrete-supercontinuum)",
 1999,"sum(tychonoff-cube-two-to-c, long-circle)",
 2000,"sum(lex-cube-wedge-large, gated-continuum)",
-2001,,
+2001,"sum(hairy-gated-compact, hairy-big-gated-compact)",
 2002,"product(compact-double-power-star, sum(circle, closed-long-ray))",
 2003,"sum(connected-lexicographic-cube-kappa, wedge(pathless-circle-limit-cube, lex-cube-wedge-large))",
 2004,"sum(tychonoff-cube-two-to-c, connected-eberlein-comb)",
@@ -2060,7 +2060,7 @@ row,witness,exclusion
 2058,"wedge(wedge(wedge(connected-lexicographic-cube-kappa, arcless-hereditarily-decomposable-continuum), product(lexicographic-hilbert-cube, lexicographic-hilbert-cube)), lex-cube-wedge-large)",
 2059,"wedge(tychonoff-cube-two-to-c, closed-long-ray)",
 2060,"wedge(lex-cube-wedge-large, gated-continuum)",
-2061,,
+2061,hairy-big-gated-compact,
 2062,"product(compact-double-power-star, closed-long-ray)",
 2063,"wedge(wedge(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), connected-lexicographic-cube-kappa), lex-cube-wedge-large)",
 2064,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -4334,7 +4334,7 @@ row,witness,exclusion
 4332,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 4333,"sum(stone-cech-remainder, pseudo-arc)",
 4334,"product(gated-continuum, product(finite-discrete, lexicographic-hilbert-cube))",
-4335,,
+4335,"sum(hairy-gated-compact, hairy-gated-compact)",
 4336,"sum(closed-long-ray-c-plus, helly-space)",
 4337,"sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), connected-lexicographic-cube-kappa)",
 4338,"sum(fuzzy-tower-compactum, compact-supercontinuum-star)",
@@ -4396,7 +4396,7 @@ row,witness,exclusion
 4394,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 4395,"wedge(wedge(connected-lexicographic-cube-kappa, arcless-hereditarily-decomposable-continuum), product(lexicographic-hilbert-cube, lexicographic-hilbert-cube))",
 4396,"product(gated-continuum, lexicographic-hilbert-cube)",
-4397,,
+4397,hairy-gated-compact,
 4398,"wedge(closed-long-ray-c-plus, helly-space)",
 4399,"wedge(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), connected-lexicographic-cube-kappa)",
 4400,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -5577,11 +5577,11 @@ row,witness,exclusion
 5575,"wedge(circle, knaster-bouquet(double-arrow-square))",
 5576,"wedge(erdos-fan(rationals-times-discrete-reals), pathless-graph(double-arrow-square))",
 5577,"wedge(arcless-dense-comb, knaster-bouquet(double-arrow-square))",
-5578,,
+5578,"wedge(sheet-quotient-alexandroff-duplicate-cantor, dense-segment-fan)",
 5579,"wedge(knaster-quotient(alexandroff-duplicate-cantor), circle)",
 5580,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5581,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
-5582,,
+5582,"wedge(sheet-quotient-alexandroff-duplicate-cantor, arcless-dense-comb)",
 5583,"wedge(knaster-quotient(alexandroff-duplicate-cantor), arcless-dense-comb)",
 5584,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 5585,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
@@ -7803,7 +7803,7 @@ row,witness,exclusion
 7801,"sharp-uniform-metric-bridge-bouquet(sum(double-arrow-square, discrete-supercontinuum))",
 7802,"decorated-sharp-uniform-metric-bridge-bouquet(sum(double-arrow-square, discrete-supercontinuum))",
 7803,"sharp-countable-metric-bridge-bouquet(sum(double-arrow-square, discrete-supercontinuum))",
-7804,,
+7804,sheet-mixed-wedge-double-powerset-reals,
 7805,"decorated-sharp-countable-metric-bridge-bouquet(sum(double-arrow-square, discrete-supercontinuum))",
 7806,"knaster-bouquet(sum(discrete-supercontinuum, product(cantor-set, michael-line)))",
 7807,,
@@ -7822,9 +7822,9 @@ row,witness,exclusion
 7820,,
 7821,,
 7822,,
-7823,,
+7823,thin-bridge-product-sigma-double-powerset-reals,
 7824,"knaster-quotient(sum(rigid-tree-layer, sigma-product-cantor-cube-double-powerset-reals))",
-7825,,
+7825,thin-rim-product-sigma-double-powerset-reals,
 7826,"wedge(erdos-star, knaster-quotient(sum(rigid-tree-layer, sigma-product-cantor-cube-double-powerset-reals)))",
 7827,,
 7828,"wedge(marked-rational-fan, finite-label-fan-double-powerset-reals)",
@@ -7915,7 +7915,7 @@ row,witness,exclusion
 7913,"sharp-countable-metric-bridge-bouquet(sum(alexandroff-duplicate-cantor, discrete-supercontinuum))",
 7914,,
 7915,"sharp-countable-metric-bridge-bouquet(sum(double-arrow, discrete-supercontinuum))",
-7916,,
+7916,sheet-perfect-wedge-double-powerset-reals,
 7917,"decorated-sharp-countable-metric-bridge-bouquet(sum(alexandroff-duplicate-cantor, discrete-supercontinuum))",
 7918,"knaster-bouquet(sum(discrete-supercontinuum, michael-line))",
 7919,"decorated-sharp-countable-metric-bridge-bouquet(sum(double-arrow, discrete-supercontinuum))",
@@ -8007,7 +8007,7 @@ row,witness,exclusion
 8005,"sharp-uniform-metric-bridge-bouquet(sum(double-arrow-square, discrete-power-set-reals))",
 8006,"decorated-sharp-uniform-metric-bridge-bouquet(sum(double-arrow-square, discrete-power-set-reals))",
 8007,"sharp-countable-metric-bridge-bouquet(sum(double-arrow-square, discrete-power-set-reals))",
-8008,,
+8008,sheet-mixed-wedge-powerset-reals,
 8009,"decorated-sharp-countable-metric-bridge-bouquet(sum(double-arrow-square, discrete-power-set-reals))",
 8010,"knaster-bouquet(sum(product(cantor-set, michael-line), discrete-power-set-reals))",
 8011,,
@@ -8040,9 +8040,9 @@ row,witness,exclusion
 8038,,
 8039,,pfa-lindelof-countable-tightness-weight
 8040,,pfa-lindelof-countable-tightness-weight
-8041,,
+8041,thin-bridge-product-sigma-powerset-reals,
 8042,"knaster-quotient(sum(sigma-product-cantor-cube-powerset-reals, rigid-tree-layer))",
-8043,,
+8043,thin-rim-product-sigma-powerset-reals,
 8044,"wedge(erdos-star, knaster-quotient(sum(sigma-product-cantor-cube-powerset-reals, rigid-tree-layer)))",
 8045,,
 8046,"wedge(marked-rational-fan, finite-label-fan-powerset-reals)",
@@ -8137,7 +8137,7 @@ row,witness,exclusion
 8135,"sharp-countable-metric-bridge-bouquet(sum(alexandroff-duplicate-cantor, discrete-power-set-reals))",
 8136,,
 8137,"sharp-countable-metric-bridge-bouquet(sum(double-arrow, discrete-power-set-reals))",
-8138,,
+8138,sheet-perfect-wedge-powerset-reals,
 8139,"decorated-sharp-countable-metric-bridge-bouquet(sum(alexandroff-duplicate-cantor, discrete-power-set-reals))",
 8140,"knaster-bouquet(sum(discrete-power-set-reals, michael-line))",
 8141,"decorated-sharp-countable-metric-bridge-bouquet(sum(double-arrow, discrete-power-set-reals))",
@@ -8217,9 +8217,9 @@ row,witness,exclusion
 8215,,
 8216,,
 8217,sharp-countable-metric-bridge-bouquet(double-arrow-square),
-8218,,
+8218,sheet-mixed-wedge-reals,
 8219,,
-8220,,
+8220,sheet-quotient-alexandroff-duplicate-cantor,
 8221,decorated-sharp-countable-metric-bridge-bouquet(double-arrow-square),
 8222,knaster-bouquet(double-arrow-square),
 8223,,
@@ -8244,9 +8244,9 @@ row,witness,exclusion
 8242,,
 8243,,
 8244,,
-8245,,
+8245,thin-bridge-product-sigma-reals,
 8246,"knaster-quotient(sum(rigid-tree-layer, sigma-product-cantor-cube-reals))",
-8247,,
+8247,thin-rim-product-sigma-reals,
 8248,"wedge(erdos-star, knaster-quotient(sum(rigid-tree-layer, sigma-product-cantor-cube-reals)))",
 8249,thin-bridge-product(double-arrow-square),
 8250,"knaster-quotient(product(franklin-compact, rigid-tree-layer))",
@@ -8281,7 +8281,7 @@ row,witness,exclusion
 8279,,
 8280,,
 8281,,
-8282,,
+8282,sheet-quotient-double-arrow-square,
 8283,,
 8284,knaster-quotient(double-arrow-square),
 8285,uniform-bridge-bouquet(alexandroff-duplicate-cantor),
@@ -8362,7 +8362,7 @@ row,witness,exclusion
 8360,sharp-countable-metric-bridge-bouquet(alexandroff-duplicate-cantor),
 8361,,
 8362,sharp-countable-metric-bridge-bouquet(double-arrow),
-8363,,
+8363,sheet-perfect-wedge-reals,
 8364,decorated-sharp-countable-metric-bridge-bouquet(alexandroff-duplicate-cantor),
 8365,knaster-bouquet(michael-line),
 8366,decorated-sharp-countable-metric-bridge-bouquet(double-arrow),
@@ -8445,7 +8445,7 @@ row,witness,exclusion
 8443,,TBE-OP-2949
 8444,,TBE-OP-2949
 8445,,
-8446,,
+8446,sheet-quotient-double-arrow,
 8447,,
 8448,knaster-quotient(double-arrow),
 8449,"wedge(product(l1-supercontinuum, finite-support-sequences), uniform-cone(finite-support-ordinal-power))",
@@ -9727,7 +9727,7 @@ row,witness,exclusion
 9725,"sum(appert-space, large-rigid-tree-2-to-2-to-c)",
 9726,"sum(discrete-supercontinuum, fortissimo-two-to-c)",
 9727,"sum(sum(discrete-supercontinuum, appert-space), rigid-tree-root-layer)",
-9728,,
+9728,fortissimo-rigid-branches-double-powerset-reals,
 9729,"sum(sum(fortissimo-two-to-c, rigid-tree-layer), comb-fort-three)",
 9730,"sum(comb-fort-three, fortissimo-uncountable)",
 9731,,extremally-disconnected-complete-normality
@@ -9750,7 +9750,7 @@ row,witness,exclusion
 9748,,TBE-OP-5151
 9749,"sum(discrete-supercontinuum, appert-space)",
 9750,"sum(discrete-supercontinuum, single-ultrafilter)",
-9751,,
+9751,comb-fort-rigid-branches-supercontinuum,
 9752,,regular-lindelof-extremally-disconnected-countably-tight-countable-spread
 9753,"sum(rigid-tree-layer, comb-fort-three)",
 9754,,regular-lindelof-extremally-disconnected-countably-tight-countable-spread
@@ -9810,7 +9810,7 @@ row,witness,exclusion
 9808,"sum(appert-space, large-rigid-tree-2-to-c)",
 9809,"sum(fortissimo-two-to-c, discrete-reals)",
 9810,"sum(sum(appert-space, discrete-power-set-reals), rigid-tree-root-layer)",
-9811,,
+9811,fortissimo-rigid-branches-powerset-reals,
 9812,"sum(fortissimo-two-to-c, rigid-tree-layer)",
 9813,,extremally-disconnected-complete-normality
 9814,,extremally-disconnected-complete-normality
@@ -9832,7 +9832,7 @@ row,witness,exclusion
 9830,,TBE-OP-5151
 9831,"sum(appert-space, discrete-power-set-reals)",
 9832,"sum(discrete-power-set-reals, single-ultrafilter)",
-9833,,
+9833,comb-fort-rigid-branches-2c,
 9834,,regular-lindelof-extremally-disconnected-countably-tight-countable-spread
 9835,"sum(rigid-tree-layer, comb-fort-two)",
 9836,,regular-lindelof-extremally-disconnected-countably-tight-countable-spread
@@ -9899,7 +9899,7 @@ row,witness,exclusion
 9897,"sum(appert-space, large-rigid-tree-continuum)",
 9898,"sum(fortissimo-uncountable, discrete-reals)",
 9899,"sum(appert-space, rigid-tree-root-layer)",
-9900,,
+9900,fortissimo-rigid-branches-reals,
 9901,"sum(fortissimo-uncountable, rigid-tree-layer)",
 9902,,extremally-disconnected-complete-normality
 9903,,extremally-disconnected-complete-normality

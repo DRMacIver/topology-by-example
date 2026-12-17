@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,821 |
+| Unconditional witness | 6,847 |
 | Excluded in ZFC | 1,117 |
 | Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,112 |
-| Unresolved | 481 |
+| Unresolved | 455 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 481
+## Progress from 784 to 455
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -216,6 +216,32 @@ the PFA cases retain the stronger consistency assumption described in the README
     - `lake build --wfail TopologyByExample`, `lake lint` on all three modules, `content check`,
       and full ledger replay pass: `6821 witnessed, 1529 excluded, 1112 open, 481 remaining`
       (`268 direct, 213 conditional, 0 cyclic`).
+12. **Batch 5A: compact hairy gated continua, tall/Fortissimo rigid branch spaces, thin products over $\sigma$-products, and rationally tilted sheet quotients/wedges (`481 → 455`).**
+    - Formalised [HairyGatedCompact](../../../../lean/TopologyByExample/Spaces/HairyGatedCompact.lean):
+      compact single-step hairy extensions `Hairy Gated.Space Gated.Space baseG` (`card = 2^𝔠`) and
+      `GatedBig.HairyBigCompact` (`card > 2^𝔠`), registered as `hairy-gated-compact` and
+      `hairy-big-gated-compact` (witnessing rows `2001, 2061, 4335, 4397`).
+    - Formalised [TallFortRigid](../../../../lean/TopologyByExample/Spaces/TallFortRigid.lean):
+      generalised ideal-controlled rigid-tree branch spaces, instantiated on `TallFamily.nat.lift.lift`
+      (`2^𝔠`) and `TallFamily.nat.lift.lift.lift` (`> 2^𝔠`), and on Fortissimo countable-ideal
+      spaces over `ℝ`, `Set ℝ`, `Set (Set ℝ)` (`¬CountablyTight`, `¬ExtremallyDisconnected`),
+      registered as 5 spaces witnessing rows `9728, 9751, 9811, 9833, 9900`.
+    - Formalised [ThinProductSigma](../../../../lean/TopologyByExample/Theorems/ThinProductSigma.lean):
+      proved countable tightness of `Y × SigmaProduct ι` for every countably tight space `Y` via an
+      `ω`-step finite-support closure recursion, lifted `ThinProduct.Plain` and `ThinProduct.Rim` to
+      $\sigma$-compact labels, and registered 6 spaces (`PlainSigma` on `SigmaProduct κ` and
+      `RimSigma` on `SigmaProduct κ ⊕ Unit` for `κ ∈ {ℝ, Set ℝ, Set (Set ℝ)}`), witnessing rows
+      `7823, 7825, 8041, 8043, 8245, 8247`.
+    - Formalised [SheetQuotient](../../../../lean/TopologyByExample/Spaces/SheetQuotient.lean):
+      collapsed `X × {base}` in `X × KnasterKuratowskiSheets.Sheets` (`DoubleArrow`, `DoubleArrow²`,
+      `AlexandroffDuplicate Cantor`), constructed metrizable hedgehog wedges `SheetHedgehog κ`,
+      and wedged them at the dispersion point with `DoubleArrowSqSpace` (`SheetMixedWedge κ`) and
+      `DoubleArrowSpace` (`SheetPerfectWedge κ`), registered as 12 spaces witnessing rows
+      `5578, 5582, 7804, 7916, 8008, 8138, 8218, 8220, 8282, 8363, 8446`.
+    - All 324 Lean claims across the 25 new spaces verified via `topology_by_example.catalogue`,
+      `lake build --wfail TopologyByExample`, `runLinter` on all 4 new modules, `content check`,
+      and full ledger replay pass: `6847 witnessed, 1529 excluded, 1112 open, 455 remaining`
+      (`253 direct, 202 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 
