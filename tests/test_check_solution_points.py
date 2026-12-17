@@ -183,3 +183,59 @@ def test_a_record_merged_unpinned_is_noted_but_a_new_one_must_pin():
     # A record new in this change must pin its award.
     errors, _ = tool.check({}, cat, {"P1": _rec("P1")}, cat)
     assert len(errors) == 1
+
+
+def test_row_awards_are_immutable_and_new_ones_validated():
+    cat = _catalogue()
+    snaps = {"s0", "s1", "s2"}
+    ra0 = {
+        "id": "baseline-0",
+        "contributor": "Ada",
+        "model": "M",
+        "base_snapshot": "s0",
+        "head_snapshot": "s1",
+        "delta_bits_mature": 0.5,
+        "delta_bits_cooldown": 0.0,
+        "points": 0,
+        "waived": True,
+    }
+    ra1 = {
+        "id": "pr-42",
+        "contributor": "Grace",
+        "model": "M",
+        "base_snapshot": "s1",
+        "head_snapshot": "s2",
+        "delta_bits_mature": 0.25,
+        "delta_bits_cooldown": 0.0,
+        "points": 750,
+        "waived": False,
+    }
+    # Existing unchanged + valid new row award passes and reports the new row award prominently.
+    errors, notes = tool.check(
+        {}, cat, {}, cat,
+        base_row_awards={"baseline-0": ra0},
+        row_awards={"baseline-0": dict(ra0), "pr-42": ra1},
+        snapshot_ids=snaps,
+    )
+    assert errors == []
+    assert any(n.startswith("NEW ROW AWARD pr-42: 750 points to Grace") for n in notes)
+
+    # Editing an existing row award's points or waived flag fails.
+    errors, _ = tool.check(
+        {}, cat, {}, cat,
+        base_row_awards={"baseline-0": ra0},
+        row_awards={"baseline-0": {**ra0, "points": 100, "waived": False}},
+        snapshot_ids=snaps,
+    )
+    assert len(errors) == 2
+
+    # Waived new row award with non-zero points, unknown snapshot, or identical snapshots fail.
+    bad_new = {
+        "bad-waived": {**ra0, "id": "bad-waived", "points": 10},
+        "bad-snap": {**ra1, "id": "bad-snap", "head_snapshot": "missing"},
+        "same-snap": {**ra1, "id": "same-snap", "head_snapshot": "s1"},
+    }
+    errors, _ = tool.check({}, cat, {}, cat, row_awards=bad_new, snapshot_ids=snaps)
+    assert any("bad-waived" in e for e in errors)
+    assert any("unknown head_snapshot" in e for e in errors)
+    assert any("two distinct snapshots" in e for e in errors)

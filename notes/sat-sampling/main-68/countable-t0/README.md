@@ -87,7 +87,7 @@ constructible from the original library all along.
 These restrictions overlap. Finite sums account for most of the gain
 and cannot by themselves solve the connected cases.
 
-## Candidates to investigate before proposing open problems
+## Initial candidates at `b885b5d1d`
 
 All consistent pairs have witnesses in this pool. There are 605 minimal
 triple gaps hitting 9,785 unresolved rows between them. The following
@@ -109,6 +109,96 @@ and a σ-locally finite base are equivalent here, so the three equal counts
 for this question in the gap file describe the same rows. These are search
 leads only. Their literature status has not been checked.
 
+## Finite faces at `7c4a1f3f7`
+
+The [ultrafilter space of finite faces](../../../../content/spaces/ultrafilter-faces/index.md)
+answers the first, second and fifth questions negatively. The vertices
+detect regular openness and the two-element faces force connectedness
+in each basic neighbourhood. The added point lies in the closure of the
+faces but is inaccessible by sequences of faces. Thus the space fails
+sequentiality and hence the Fréchet–Urysohn property. The faces have
+clopen inverse image under every path, so the space is connected but
+fails path connectedness and therefore local path connectedness.
+Choosing a face of least size in any subspace containing one proves
+scatteredness.
+
+All 68 signs follow from the nine recorded properties. Running the same
+search gave 311 complete rows initially, 708 after bounded closure and
+partners, 3,631 after sums and **3,754** after extensions. All previous
+witnessed rows remain covered. Each of the 60 additional rows has a
+recipe using the new space. Three are connected. Of the 2,276 candidates
+containing the highest-ranked triple, 13 now have complete witnesses,
+including one connected example.
+
+This leaves 13,791 of 17,545 rows unresolved. Four minimal triple gaps
+disappeared, corresponding to the three questions above and the failure
+of sequentiality with semiregularity and local connectedness. The 601
+remaining gaps cover 8,522 unresolved rows. The largest asks for a
+locally connected semiregular space failing coherence (1,587 candidates).
+
+## Obstruction pass at `2af8d9383`
+
+The inventory at `9419b83ea` had 218 minimal missing triples supported by
+more than 100 rows. Grouping by the exact set of supporting main rows
+gave 81 groups. The search prioritised short proofs and set aside cases
+where an example looked plausible. All the implications below hold
+without the ambient T₀ assumption.
+
+The counts are successive differences, in the order shown. For each
+step add the indicated rule to the previous SAT theory and project again
+onto the 68 main properties with countability and T₀ fixed.
+
+| Added implication | Further rows excluded | Remaining |
+| --- | ---: | ---: |
+| Starting theory |  | 17,545 |
+| [Countable completely normal locally compact spaces are first countable](../../../../content/theorems/countable-completely-normal-locally-compact-implies-first-countable.md) | 320 | 17,225 |
+| [Countable completely normal locally connected spaces are C-spaces](../../../../content/theorems/countable-completely-normal-locally-connected-implies-c-space.md) | 776 | 16,449 |
+| [Countable totally disconnected weakly locally compact spaces are scattered](../../../../content/theorems/countable-totally-disconnected-weakly-locally-compact-implies-scattered.md) | 156 | 16,293 |
+| [Countable extremally disconnected weakly locally compact spaces are locally connected](../../../../content/theorems/countable-extremally-disconnected-weakly-locally-compact-implies-locally-connected.md) | 186 | 16,107 |
+| [Countable extremally disconnected pseudocompact spaces are locally connected](../../../../content/theorems/countable-extremally-disconnected-pseudocompact-implies-locally-connected.md) | 108 | 15,999 |
+| [Nonempty Baire hyperconnected countable-dimensional spaces have a generic point](../../../../content/theorems/baire-hyperconnected-countable-dimensional-dense-singleton.md) | 107 | 15,892 |
+
+The second step excludes 738 rows failing local compactness and 38
+locally compact first countable rows failing local path connectedness.
+The last step uses an existing proof previously recorded as a general
+theorem. Making its conclusion available to deduction eliminates the
+hyperconnected second-category cases failing local path connectedness.
+
+Comparing the two inventories by the full tuple of 68 signs gives
+**1,653 exclusions**. All 3,754 witnessed rows remain witnessed.
+Of the original 218 triples, 29 have no surviving rows and another
+16 now have at most 100. Six smaller gaps also disappeared. This leaves
+12,138 unwitnessed rows, of which 6,869 meet at least one of the 566
+remaining minimal triple gaps. The closure search made 30,041 evaluations
+in its two bounded rounds.
+
+Two questions worth revisiting are whether a countable locally compact
+sequential T₀ space must be Fréchet–Urysohn (866 candidates for failure)
+and whether a countable semiregular biconnected T₀ space must be
+completely normal (342 candidates). The arguments above do not settle
+these questions. Neither has been checked against the literature here.
+
+## Sequential Noetherian example at `ea523f6b4`
+
+The first question above has a negative answer, even for T₁ spaces in
+which every subset is compact. In the [space with almost disjoint blocks
+and binary branches](../../../../content/spaces/branch-mad/index.md)
+the naturals are dense. Maximal almost disjointness prevents a sequence
+of naturals from converging to the extra point. Attaching branches to
+the blocks gives intermediate limits from which the extra point can
+be reached by a second sequence. The [sequentiality proof](../../../../content/spaces/branch-mad/sequential.md)
+also treats arbitrary sequentially closed subsets.
+
+All 68 main properties follow from the six recorded facts. The same
+search on 15,892 candidates gave 313 complete rows initially, 719 after
+bounded closure and partners (30,018 evaluations in the two rounds),
+3,891 after sums and **4,028** after extensions. All 3,754 previous rows
+remain witnessed. Every one of the 274 additional recipes uses the new
+space. Of the 866 candidates for the target triple, 226 now have
+witnesses, including 20 connected examples. That leaves 640 candidates
+for this triple and 11,864 unresolved rows overall. The 565 remaining
+minimal triple gaps cover 6,375 of those rows.
+
 ## Method and scope
 
 The [script](../../../../tools/countable_t0.py) uses the unconditional
@@ -118,7 +208,8 @@ on the 68 main variables, existentially quantifying the others. The
 witness pool starts with named spaces, proved existence statements and
 unconditional study recipes. The study search takes two balanced rounds
 from named countable T₀ spaces, capped at 5,000 retained profiles. The
-final run evaluated 29,869 constructions in these rounds. The extra
+initial run evaluated 29,869 constructions in these rounds and the
+finite faces run evaluated 29,950. The extra
 unary and product searches also use unnamed witnesses.
 
 For finite sums of nonempty spaces the connectedness signs are negative.

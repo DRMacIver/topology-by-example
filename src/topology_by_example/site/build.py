@@ -178,9 +178,13 @@ NAV_GROUPS = (
     ("Explore", (("grid.html", "The grid", None), ("implications/index.html", "Implications", None),
                  ("find.html", "Find & query", None),
                  ("query-guide/index.html", "Query handbook", None))),
+    ("Progress", (("problems/bounds.html", "Bounds", "bounds"),
+                  ("problems/leaderboard.html", "Leaderboard", "leaderboard"),
+                  ("problems/index.html", "Open problems", "problem"),
+                  ("problems/resolved/index.html", "Resolved log", "resolved"),
+                  ("problems/faq.html", "Agent FAQ", "faq"))),
     ("Research", (("journal/index.html", "Journal", "journal"),
                   ("monographs/index.html", "Monographs", "slice"),
-                  ("problems/index.html", "Open problems", "problem"),
                   ("axioms/index.html", "Axioms beyond ZFC", "axiom"), ("lean/index.html", "The Lean library", None))),
     ("About", (("about.html", "About this site", None), ("bibliography.html", "Bibliography", "bibliography"),
                ("errata.html", "Errata", None))),
@@ -698,6 +702,29 @@ class Site:
             load_open_problems_catalogue(cat_path, sol_path, self.repo_root)
             if cat_path is not None else None
         )
+        from ..scoring import (
+            DEFAULT_BOUNTIES_REL,
+            DEFAULT_CATALOGUE_BOUNTIES_REL,
+            DEFAULT_ROW_AWARDS_REL,
+            DEFAULT_SNAPSHOTS_REL,
+            load_bounties,
+            load_bounds_history,
+            load_catalogue_bounties,
+            load_row_awards,
+            resolve_all_bounties,
+        )
+        if self.catalogue is not None:
+            self.bounds_history = load_bounds_history(self.repo_root / DEFAULT_SNAPSHOTS_REL)
+            standalone_b = load_bounties(self.repo_root / DEFAULT_BOUNTIES_REL)
+            b_since, cat_b = load_catalogue_bounties(self.repo_root / DEFAULT_CATALOGUE_BOUNTIES_REL)
+            self.bounties = resolve_all_bounties(
+                self.catalogue, standalone_b, cat_b, bounty_since=b_since
+            )
+            self.row_awards = load_row_awards(self.repo_root / DEFAULT_ROW_AWARDS_REL)
+        else:
+            self.bounds_history = []
+            self.bounties = []
+            self.row_awards = []
         self.mathlib_decls = {}
         if sources.refs is not None and sources.refs.mathlib_crosswalk is not None:
             from ..content import mathlib_declarations
@@ -3973,12 +4000,30 @@ class Site:
                 "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices,
                 "problem": self.c.open_problems, "family": self.c.families}[kind]
 
+    @staticmethod
+    def nav_is_here(item: dict[str, Any], page_path: str) -> bool:
+        """True when ``page_path`` belongs to sidebar item ``item``."""
+        path = item["path"]
+        kind = item.get("kind")
+        if kind in ("bounds", "leaderboard", "faq"):
+            return page_path == path
+        if kind == "resolved":
+            return page_path.startswith("problems/resolved/")
+        if kind == "problem":
+            if not page_path.startswith("problems/"):
+                return False
+            if page_path in ("problems/bounds.html", "problems/leaderboard.html", "problems/faq.html"):
+                return False
+            return not page_path.startswith("problems/resolved/")
+        return page_path.split("/")[0] == item["section"]
+
     @functools.cached_property
     def nav_groups(self) -> list[tuple[str, list[dict]]]:
         """The sidebar (``NAV_GROUPS``): per group, its destinations, each with its page, label,
         section (the first component of the pages that belong to it), count and, for the studies,
         each study as a child (page, name)."""
         out = []
+        catalogue_only = {"bounds", "leaderboard", "resolved", "faq"}
         for heading, items in NAV_GROUPS:
             xs = []
             for path, label, kind in items:
@@ -3988,6 +4033,8 @@ class Site:
                     continue
                 if kind == "journal" and not self.journal_papers:
                     continue
+                if kind in catalogue_only and self.catalogue is None:
+                    continue
                 if kind == "journal":
                     children = [(p.page_href, f"{p.id}: {p.short_title}") for p in self.journal_papers_newest_first]
                 elif kind == "slice":
@@ -3996,12 +4043,6 @@ class Site:
                     else:
                         children = [(self.href("slice", s), self.name("slice", s))
                                     for s in self.study_order(self.c.slices)]
-                elif kind == "problem" and self.catalogue is not None:
-                    children = [
-                        ("problems/leaderboard.html", "Leaderboard"),
-                        ("problems/resolved/index.html", "Resolved log"),
-                        ("problems/faq.html", "Agent FAQ"),
-                    ]
                 elif path == "query-guide/index.html":
                     children = [
                         ("query-guide/tutorial.html", "1. Tutorial"),
@@ -4011,15 +4052,26 @@ class Site:
                     ]
                 else:
                     children = []
-                count = (len(self.journal_papers) if kind == "journal" else
-                         (len(self.monographs) if self.monographs else len(self.c.slices))
-                         if kind == "slice" else
-                         (self.catalogue.open_count if kind == "problem" and self.catalogue is not None
-                          else (len(self.src.bibliography) if kind == "bibliography" and self.src.bibliography
-                                else (len(self._table(kind)) if kind and kind != "bibliography" else None))))
-                xs.append({"path": path, "label": label, "section": path.split("/")[0],
+                if kind == "journal":
+                    count = len(self.journal_papers)
+                elif kind == "slice":
+                    count = len(self.monographs) if self.monographs else len(self.c.slices)
+                elif kind == "problem":
+                    count = self.catalogue.open_count if self.catalogue is not None else len(self._table(kind))
+                elif kind == "resolved":
+                    count = self.catalogue.solved_count if self.catalogue is not None else None
+                elif kind in ("bounds", "leaderboard", "faq"):
+                    count = None
+                elif kind == "bibliography":
+                    count = len(self.src.bibliography) if self.src.bibliography else None
+                elif kind:
+                    count = len(self._table(kind))
+                else:
+                    count = None
+                xs.append({"path": path, "label": label, "kind": kind, "section": path.split("/")[0],
                            "count": count, "children": children})
-            out.append((heading, xs))
+            if xs:
+                out.append((heading, xs))
         return out
 
     @functools.cached_property
@@ -4198,6 +4250,9 @@ class Site:
         if self.catalogue is not None:
             out.append({"k": "Open problems", "n": "Open problems leaderboard",
                         "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "standings"]})
+            out.append({"k": "Open problems", "n": "Combinatorial bounds & obstruction bounties",
+                        "h": "problems/bounds.html",
+                        "a": ["bounds", "bounties", "progress", "obstructions", "row scoring", "dag"]})
             out.append({"k": "Open problems", "n": "Verified resolutions log",
                         "h": "problems/resolved/index.html",
                         "a": ["resolved", "resolutions", "solved", "log", "proofs"]})
@@ -4307,6 +4362,208 @@ class Site:
     difficulty_descriptions = DIFFICULTY_DESCRIPTIONS
     tier_descriptions = TIER_DESCRIPTIONS
     problem_points = staticmethod(problem_points)
+
+    @property
+    def latest_bounds_snapshot(self):
+        return self.bounds_history[-1] if self.bounds_history else None
+
+    @functools.cached_property
+    def bounty_by_id(self):
+        return {b.id: b for b in self.bounties}
+
+    @property
+    def open_bounties(self):
+        return [b for b in self.bounties if b.status in ("open", "half_claimed")]
+
+    @property
+    def featured_bounties(self):
+        """Standalone study-sink bounties plus all open/half-claimed Tier S & Tier A bounties."""
+        return [
+            b
+            for b in self.open_bounties
+            if b.is_standalone or b.tier in ("S", "A")
+        ]
+
+    @property
+    def bounty_summary_by_study(self):
+        """Aggregate open/half-claimed bounties by study slice (plus main-68 / other)."""
+        groups: dict[str, dict[str, Any]] = {}
+        for b in self.open_bounties:
+            valid_study = b.study if (b.study and b.study in self.c.slices) else None
+            key = valid_study if valid_study else ("__main__" if b.in_main else "__other__")
+            g = groups.setdefault(
+                key,
+                {
+                    "key": key,
+                    "study": valid_study,
+                    "priority": b.priority_study if valid_study else False,
+                    "count": 0,
+                    "points": 0,
+                    "tier_sa": 0,
+                    "standalone": 0,
+                    "bounties": [],
+                },
+            )
+            g["count"] += 1
+            g["points"] += b.remaining_points
+            if b.tier in ("S", "A"):
+                g["tier_sa"] += 1
+            if b.is_standalone:
+                g["standalone"] += 1
+            g["bounties"].append(b)
+        return sorted(groups.values(), key=lambda g: (-g["points"], -g["count"], g["key"]))
+
+    @property
+    def total_open_bounty_points(self) -> int:
+        return sum(b.remaining_points for b in self.open_bounties)
+
+    @property
+    def scoring_points_per_bit(self) -> int:
+        from ..scoring import POINTS_PER_BIT
+        return POINTS_PER_BIT
+
+    @property
+    def scoring_cooldown_days(self) -> int:
+        from ..scoring import NEW_PROPERTY_COOLDOWN_DAYS
+        return NEW_PROPERTY_COOLDOWN_DAYS
+
+    def unified_leaderboard(self):
+        from ..scoring import compute_unified_leaderboard
+        return compute_unified_leaderboard(self.catalogue, self.row_awards, self.bounties)
+
+    def bounties_for_study(self, sid: str):
+        return [b for b in self.bounties if b.study == sid and b.status in ("open", "half_claimed")]
+
+    @property
+    def open_problem_bounty_pool(self) -> int:
+        if self.catalogue is None:
+            return 0
+        return sum(p.remaining_points for p in self.catalogue.problems if not p.is_solved)
+
+    def study_progress_rows(self) -> list[dict[str, Any]]:
+        """Per-study combinatorial bounds summary for the Bounds page."""
+        latest = self.latest_bounds_snapshot
+        if latest is None:
+            return []
+        out: list[dict[str, Any]] = []
+        for sid in self.study_order(self.c.slices):
+            sb = latest.studies.get(sid)
+            if sb is None:
+                continue
+            pct = (
+                100.0
+                if sb.log2_u_zfc_eff <= 0
+                else min(100.0, max(0.0, 100.0 * sb.log2_l_zfc / sb.log2_u_zfc_eff))
+            )
+            out.append(
+                {
+                    "sid": sid,
+                    "sb": sb,
+                    "progress_pct": round(pct, 1),
+                }
+            )
+        return out
+
+    @staticmethod
+    def compact_num(n: float | int) -> Markup:
+        val = float(n)
+        if val >= 1e12:
+            mant, exp = f"{val:.2e}".split("e")
+            return Markup(f"{mant} × 10<sup>{int(exp)}</sup>")
+        if val >= 1e9:
+            return Markup(f"{val / 1e9:.2f}B")
+        if val >= 1e6:
+            return Markup(f"{val / 1e6:.2f}M")
+        if val >= 1e4:
+            return Markup(f"{val:,.0f}")
+        return Markup(f"{int(round(val)):,}")
+
+    @staticmethod
+    def _compact_plain(n: float | int) -> str:
+        val = float(n)
+        if val >= 1e12:
+            mant, exp = f"{val:.2e}".split("e")
+            return f"{mant} × 10^{int(exp)}"
+        if val >= 1e9:
+            return f"{val / 1e9:.2f}B"
+        if val >= 1e6:
+            return f"{val / 1e6:.2f}M"
+        if val >= 1e4:
+            return f"{val:,.0f}"
+        return f"{int(round(val)):,}"
+
+    def bounds_svg(self, scope: str = "all", title: str | None = None) -> Markup:
+        from ..scoring import render_bounds_svg
+        snaps_sb: list[tuple[Any, Any]] = []
+        for snap in self.bounds_history:
+            if scope == "main":
+                sb = snap.main
+            elif scope == "all":
+                sb = snap.all_props
+            else:
+                sb = snap.studies.get(scope)
+            if sb is not None:
+                snaps_sb.append((snap, sb))
+        if not snaps_sb:
+            return Markup("")
+        pts = [(snap.date, f"{snap.date} ({snap.label})", sb) for snap, sb in snaps_sb]
+        chart_title = title or (
+            "All tracked properties — combinatorial bounds over time"
+            if scope == "all"
+            else ("Core property subset (main) — combinatorial bounds over time" if scope == "main"
+                  else f"{self.plain('slice', scope)} — bounds over time")
+        )
+        h = 330 if scope in ("main", "all") else 260
+        svg_html = render_bounds_svg(pts, title=chart_title, width=820, height=h)
+        if len(snaps_sb) < 2:
+            return Markup(svg_html)
+
+        target_n_props = max(sb.n_props for _, sb in snaps_sb)
+        js_points = []
+        for snap, sb in snaps_sb:
+            pad = max(0, target_n_props - sb.n_props)
+            js_points.append(
+                {
+                    "ts": snap.effective_timestamp,
+                    "label": snap.label,
+                    "n": sb.n_props,
+                    "pad": pad,
+                    "uZfc": round(sb.log2_u_zfc + pad, 4),
+                    "uEff": round(sb.log2_u_zfc_eff + pad, 4),
+                    "uCons": round(sb.log2_u_cons_eff + pad, 4),
+                    "lZfc": round(sb.log2_l_zfc, 4),
+                    "uRaw": self._compact_plain(sb.u_zfc_eff),
+                    "lRaw": self._compact_plain(sb.l_zfc_eff),
+                    "gap": round(max(0.0, (sb.log2_u_zfc_eff + pad) - sb.log2_l_zfc), 4),
+                }
+            )
+        payload = {
+            "title": chart_title,
+            "width": 820,
+            "height": h,
+            "targetN": target_n_props,
+            "points": js_points,
+        }
+        json_str = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
+        return Markup(
+            '<div class="bounds-interactive" data-bounds-chart>'
+            '<div class="bounds-toolbar" hidden>'
+            '<div class="bounds-presets" role="group" aria-label="Time range">'
+            '<button type="button" data-range="all" class="is-active">All</button>'
+            '<button type="button" data-range="7d">7d</button>'
+            '<button type="button" data-range="48h">48h</button>'
+            '<button type="button" data-range="24h">24h</button>'
+            '</div>'
+            '<span class="bounds-range-label">Drag on chart to zoom · UTC</span>'
+            '<button type="button" class="bounds-reset" hidden>Reset zoom</button>'
+            '</div>'
+            '<div class="bounds-stage">'
+            f'{svg_html}'
+            '<div class="bounds-tooltip" hidden></div>'
+            '</div>'
+            f'<script type="application/json" class="bounds-chart-data">{json_str}</script>'
+            '</div>'
+        )
 
     def catalogue_domains(self) -> list[tuple[str, str, int, int, int, int]]:
         """Each domain in ``self.catalogue`` as ``(slug, label, total, open, solved, tier_s)``,
@@ -5350,6 +5607,7 @@ class Site:
                                   functools.partial(dict, mono=mono)))
         if self.catalogue is not None:
             specs.append(("problems/leaderboard.html", "problems_leaderboard.html", dict))
+            specs.append(("problems/bounds.html", "problems_bounds.html", dict))
             specs.append(("problems/faq.html", "problems_faq.html", dict))
             res_pages = self.resolved_log_pages()
             total_res_pages = len(res_pages)

@@ -1,0 +1,17 @@
+id: 2026-12-17-baseline-setup
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+scope: all
+base_snapshot: 2026-12-16-fec2b85
+head_snapshot: 2026-12-17-kolmogorov-blowups
+delta_bits_mature: 0.0
+delta_bits_cooldown: 0.0
+points: 0
+waived: true
+commit: d96386651
+notes: >-
+  Initial profile-DAG, symbolic Kolmogorov blow-up reductions, and multi-
+  operator closure baseline setup. Points intentionally waived (0 points) for
+  the initial infrastructure calibration work.

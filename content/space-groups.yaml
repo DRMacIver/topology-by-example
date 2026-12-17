@@ -153,9 +153,9 @@
   spaces: [three-colour-graph, stationary-limits, evaluation-levels, evaluation-power, evaluation-glue, hofmann-lawson-space, johnstone-dcpo,
            chen-dcpo, diagonal-sequence-line-times-chen, gap-grid, gap-grid-times-l1, nat-top-scott, omega-one-succ-scott,
            finite-support-scott, sierpinski-levels, power-nat-scott, sierpinski-continuum-power, real-scott, unit-interval-scott, two-chains-top-scott, two-chain-scott-circles, descending-circles, point-star-real-projective-plane, five-sheet-presentation, star-five-sheet-presentation, cocountable-copies-five-sheet-presentation, projective-plane-star-plus-figure-eight, cocountable-copies-circle, cocountable-copies-real-projective-plane,
-           two-omega-one-top-scott, omega-one-top-noetherian, nat-upper-alexandrov, binary-prefix, nat-upper-closed-extension,
+           two-omega-one-top-scott, omega-one-top-noetherian, nat-upper-alexandrov, binary-prefix, ultrafilter-faces, nat-upper-closed-extension,
            nat-two-tops-alexandrov, omega-one-two-copies-alexandrov, non-coherent-alexandrov,
-           almost-disjoint-noetherian-nat, selector-topology, spec-reals, figure-eight-spectrum, khalimsky-omega-one,
+           almost-disjoint-noetherian-nat, branch-mad, selector-topology, spec-reals, figure-eight-spectrum, khalimsky-omega-one,
            khalimsky-sequence-interval, rationals-sierpinski-wedge, real-line-sierpinski-wedge, sierpinski-circle, mixed-ray, cantor-two-origins,
            circle-doubled-sequence, open-extension-cofinite-naturals, cofinite-point-open-extension-cofinite-naturals, pseudocircle-cofinite-extension, cofinite-suspension, double-cofinite-suspension, cofinite-signs, cofinite-earring, cofinite-nat-chain, cofinite-real-chain,
            cofinite-with-discrete-tail]

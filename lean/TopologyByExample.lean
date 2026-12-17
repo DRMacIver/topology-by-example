@@ -208,6 +208,8 @@ public import TopologyByExample.Operators.GapTransfers
 public import TopologyByExample.Operators.HairyColimit
 public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.IliadisAbsolute
+public import TopologyByExample.Operators.IndiscreteBlowUps
+public import TopologyByExample.Operators.KolmogorovQuotient
 public import TopologyByExample.Operators.LeafBundle001
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.PathlessCircleCone
@@ -323,6 +325,7 @@ public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.BoundedHedgehog
 public import TopologyByExample.Spaces.BoxRealPower
+public import TopologyByExample.Spaces.BranchMAD
 public import TopologyByExample.Spaces.BranchSpace
 public import TopologyByExample.Spaces.BranchingChains
 public import TopologyByExample.Spaces.ButterflySpace
@@ -1135,6 +1138,7 @@ public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UltrafilterCubeExtension
 public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
+public import TopologyByExample.Spaces.UltrafilterFaces
 public import TopologyByExample.Spaces.UltrafilterGraph
 public import TopologyByExample.Spaces.UltrafilterLayers
 public import TopologyByExample.Spaces.UltrafilterLimitFan
@@ -1468,6 +1472,7 @@ public import TopologyByExample.Theorems.CorsonPerfectlyNormal
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableClopenSeparation
 public import TopologyByExample.Theorems.CountableClosed
+public import TopologyByExample.Theorems.CountableCompactScattered
 public import TopologyByExample.Theorems.CountableDeletionTransfer
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableKernels
@@ -1685,6 +1690,7 @@ public import TopologyByExample.Theorems.LiphamBouquet
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LiphamZfcHarvest
+public import TopologyByExample.Theorems.LocalExtremal
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalOrderCover
 public import TopologyByExample.Theorems.LocalOrderHomology
@@ -1764,6 +1770,7 @@ public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.NonRealcompactMeasurable
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NormalDimension
+public import TopologyByExample.Theorems.NormalLocalBase
 public import TopologyByExample.Theorems.NormalParacompactScattered
 public import TopologyByExample.Theorems.NotT1BiconnectedNoDispersion
 public import TopologyByExample.Theorems.NumberOfOpenSets.CountablePower
@@ -1842,11 +1849,13 @@ public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 public import TopologyByExample.Theorems.PortAdjunctionCover
 public import TopologyByExample.Theorems.PortProduct
+public import TopologyByExample.Theorems.PrefixEscape
 public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
 public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
 public import TopologyByExample.Theorems.ProximalCovers
 public import TopologyByExample.Theorems.PrueferPart02
+public import TopologyByExample.Theorems.PseudoExtremal
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PseudocompactBaire
 public import TopologyByExample.Theorems.PunctiformActions

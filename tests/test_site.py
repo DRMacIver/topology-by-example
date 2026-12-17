@@ -1487,7 +1487,7 @@ def test_every_page_has_the_site_menu_and_landmarks(built, tmp_path):
     study = (built.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     nav = re.search(r'<nav id="site-nav".*?</nav>', study, re.S).group(0)
     assert 'href="../monographs/toy.html" aria-current="page"' in nav  # the study itself, under Studies
-    for heading in ("Catalogue", "Explore", "Research", "About"):
+    for heading in ("Catalogue", "Explore", "Progress", "Research", "About"):
         assert f'<p class="nav-heading" id="nav-{heading.lower()}">{heading}</p>' in nav
     # a page without the menu is reported by the checker
     (tmp_path / "bare.html").write_text('<html><body><main id="main"><p>x</p></main></body></html>')

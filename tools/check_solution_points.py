@@ -59,6 +59,8 @@ from topology_by_example.open_problems import (  # noqa: E402
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SOLUTIONS = "data/open-problems/solutions"
 BONUSES = "data/open-problems/bonuses"
+ROW_AWARDS = "data/row-awards"
+SNAPSHOTS = "data/bounds-history/snapshots.yaml"
 CATALOGUE = "notes/open-problems-survey/catalogue.json"
 FORMULA_SOURCE = "src/topology_by_example/open_problems.py"
 
@@ -141,10 +143,12 @@ def _entry(pid: str, catalogue: Mapping[str, Any]) -> Mapping[str, Any] | None:
 
 
 def rating(pid: str, catalogue: Mapping[str, Any], formula: Formula = problem_points) -> int | None:
-    """The award formula for ``pid`` in ``catalogue`` (``None`` if it has no such problem)."""
+    """The fixed bounty (or fallback formula) for ``pid`` in ``catalogue`` (``None`` if absent)."""
     p = _entry(pid, catalogue)
     if p is None:
         return None
+    if p.get("bounty") is not None:
+        return int(p["bounty"])
     return formula(str(p.get("tier") or "B").strip(), p.get("difficulty", "unknown"))
 
 
@@ -165,11 +169,15 @@ def check(
     *,
     base_bonuses: Mapping[str, Mapping[str, Any]] | None = None,
     bonuses: Mapping[str, Mapping[str, Any]] | None = None,
+    base_row_awards: Mapping[str, Mapping[str, Any]] | None = None,
+    row_awards: Mapping[str, Mapping[str, Any]] | None = None,
+    snapshot_ids: set[str] | frozenset[str] | None = None,
     formula: Formula = problem_points,
 ) -> tuple[list[str], list[str]]:
-    """Return (errors, notes) for records and bonuses keyed by file stem."""
+    """Return (errors, notes) for records, bonuses, and row awards keyed by file stem."""
     errors, notes = [], []
     base_bonuses, bonuses = base_bonuses or {}, bonuses or {}
+    base_row_awards, row_awards = base_row_awards or {}, row_awards or {}
 
     def base_rating(pid: str) -> int | None:
         return rating(pid, base_catalogue, formula)
@@ -277,6 +285,53 @@ def check(
             if value != expected:
                 errors.append(f"{label}: new award pins {value} points; as {kind} the base catalogue rates it "
                               f"{expected}")
+    # Row awards: existing records are immutable; new ones are validated and reported.
+    for stem in sorted(set(base_row_awards) - set(row_awards)):
+        notes.append(f"row-award {stem}: removed since the base")
+    for stem, ra in sorted(row_awards.items()):
+        if stem in base_row_awards:
+            prev = base_row_awards[stem]
+            for fld in ("points", "waived", "base_snapshot", "head_snapshot",
+                        "delta_bits_mature", "delta_bits_cooldown"):
+                if ra.get(fld) != prev.get(fld):
+                    errors.append(
+                        f"row-award {stem}: pinned field {fld!r} changed from {prev.get(fld)!r} to {ra.get(fld)!r}"
+                    )
+            if _credit(ra) != _credit(prev):
+                (old_c, old_m), (new_c, new_m) = _credit(prev), _credit(ra)
+                notes.append(
+                    f"row-award {stem}: credit changed from {old_c} ({old_m}) to {new_c} ({new_m})"
+                )
+            continue
+        waived = bool(ra.get("waived", False))
+        pts = ra.get("points")
+        if waived:
+            if pts not in (None, 0):
+                errors.append(f"row-award {stem}: a waived row award must pin 0 points (got {pts!r})")
+        else:
+            if not isinstance(pts, int) or isinstance(pts, bool) or pts < 0:
+                errors.append(f"row-award {stem}: new row award must pin a non-negative integer points (got {pts!r})")
+            if not str(ra.get("contributor") or "").strip():
+                errors.append(f"row-award {stem}: new row award requires a contributor")
+        base_s = str(ra.get("base_snapshot") or "").strip()
+        head_s = str(ra.get("head_snapshot") or "").strip()
+        if snapshot_ids is not None:
+            if base_s and base_s not in snapshot_ids:
+                errors.append(f"row-award {stem}: unknown base_snapshot {base_s!r}")
+            if head_s and head_s not in snapshot_ids:
+                errors.append(f"row-award {stem}: unknown head_snapshot {head_s!r}")
+        if not waived and (not base_s or not head_s or base_s == head_s):
+            errors.append(
+                f"row-award {stem}: non-waived row award must reference two distinct snapshots "
+                f"(base_snapshot={base_s!r}, head_snapshot={head_s!r})"
+            )
+        notes.append(
+            f"NEW ROW AWARD {stem}: {pts or 0} points"
+            f"{' (waived)' if waived else ''} to {ra.get('contributor') or '-'} "
+            f"({ra.get('model') or ra.get('agent') or 'no model'}) "
+            f"[{base_s or '-'} -> {head_s or '-'}]"
+        )
+
     for (pid, contributor, model), left in sorted(cover.items()):
         if left:
             notes.append(f"{pid}: {left} bonus point(s) to {contributor} ({model}) reduce no existing award")
@@ -321,45 +376,91 @@ def _read_yaml_dir(ref: str, directory: str) -> dict[str, dict[str, Any]]:
     return records
 
 
-def load_base(ref: str) -> tuple[dict[str, dict[str, Any]], dict[str, Any], dict[str, dict[str, Any]], str | None]:
+def load_base(ref: str) -> tuple[
+    dict[str, dict[str, Any]],
+    dict[str, Any],
+    dict[str, dict[str, Any]],
+    dict[str, dict[str, Any]],
+    str | None,
+]:
     catalogue = json.loads(_git("show", f"{ref}:{CATALOGUE}"))
     try:
         source = _git("show", f"{ref}:{FORMULA_SOURCE}")
     except subprocess.CalledProcessError:
         source = None
-    return _read_yaml_dir(ref, SOLUTIONS), catalogue, _read_yaml_dir(ref, BONUSES), source
+    return (
+        _read_yaml_dir(ref, SOLUTIONS),
+        catalogue,
+        _read_yaml_dir(ref, BONUSES),
+        _read_yaml_dir(ref, ROW_AWARDS),
+        source,
+    )
 
 
 def _read_local(directory: str) -> dict[str, dict[str, Any]]:
+    d = REPO_ROOT / directory
+    if not d.exists():
+        return {}
     return {
         p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) or {}
-        for p in sorted((REPO_ROOT / directory).glob("*.yaml"))
+        for p in sorted(d.glob("*.yaml"))
     }
 
 
-def load_working_tree() -> tuple[dict[str, dict[str, Any]], dict[str, Any], dict[str, dict[str, Any]]]:
+def _read_local_snapshot_ids() -> set[str]:
+    p = REPO_ROOT / SNAPSHOTS
+    if not p.exists():
+        return set()
+    raw = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    snaps = raw.get("snapshots", []) if isinstance(raw, dict) else raw
+    return {str(s["id"]) for s in snaps if isinstance(s, dict) and s.get("id")}
+
+
+def load_working_tree() -> tuple[
+    dict[str, dict[str, Any]],
+    dict[str, Any],
+    dict[str, dict[str, Any]],
+    dict[str, dict[str, Any]],
+    set[str],
+]:
     catalogue = json.loads((REPO_ROOT / CATALOGUE).read_text(encoding="utf-8"))
-    return _read_local(SOLUTIONS), catalogue, _read_local(BONUSES)
+    return (
+        _read_local(SOLUTIONS),
+        catalogue,
+        _read_local(BONUSES),
+        _read_local(ROW_AWARDS),
+        _read_local_snapshot_ids(),
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--base", required=True, help="git ref to compare against (e.g. the PR base)")
     args = ap.parse_args(argv)
-    base_records, base_catalogue, base_bonuses, source = load_base(args.base)
-    records, catalogue, bonuses = load_working_tree()
+    base_records, base_catalogue, base_bonuses, base_row_awards, source = load_base(args.base)
+    records, catalogue, bonuses, row_awards, snapshot_ids = load_working_tree()
     formula, origin = base_formula(source)
     print(f"Rating formula: {origin}.")
-    errors, notes = check(base_records, base_catalogue, records, catalogue,
-                          base_bonuses=base_bonuses, bonuses=bonuses, formula=formula)
+    errors, notes = check(
+        base_records,
+        base_catalogue,
+        records,
+        catalogue,
+        base_bonuses=base_bonuses,
+        bonuses=bonuses,
+        base_row_awards=base_row_awards,
+        row_awards=row_awards,
+        snapshot_ids=snapshot_ids,
+        formula=formula,
+    )
     for line in notes:
         print(f"note: {line}")
     for line in errors:
         print(f"error: {line}")
     if errors:
-        print(f"{len(errors)} solution award(s) or bonus(es) not pinned correctly against {args.base}.")
+        print(f"{len(errors)} solution award(s), bonus(es), or row award(s) not pinned correctly against {args.base}.")
         return 1
-    print(f"All solution awards and bonuses are pinned consistently with {args.base}.")
+    print(f"All solution awards, bonuses, and row awards are pinned consistently with {args.base}.")
     return 0
 
 

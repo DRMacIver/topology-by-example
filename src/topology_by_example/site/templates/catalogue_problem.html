@@ -21,7 +21,7 @@
     <span class="op-pill op-pill-status op-status-{{ p.status }}">{{ p.status_label }}</span>
     <span class="op-pill op-pill-tier op-tier-{{ p.tier|lower }}">Importance {{ p.tier }}</span>
     <span class="op-pill">Difficulty {{ p.difficulty if p.difficulty != "unknown" else "unrated" }}</span>
-    <a class="op-pill" href="{{ root }}problems/faq.html#ratings">{% if p.points_waived %}Points waived{% elif p.is_half_solved %}{{ p.points }} points remaining (rated {{ p.rating }}){% else %}{{ p.points }} points{% if p.is_solved and p.legacy_points is not none %} (original award){% endif %}{% endif %}</a>
+    <a class="op-pill op-pill-bounty" href="{{ root }}problems/faq.html#ratings">{% if p.points_waived %}Points waived{% elif p.is_half_solved %}{{ "{:,}".format(p.points) }} points remaining (bounty {{ "{:,}".format(p.rating) }}){% else %}Bounty: {{ "{:,}".format(p.points) }} points{% if p.is_solved and p.legacy_points is not none %} (original award){% endif %}{% endif %}</a>
     <span class="op-pill op-pill-type">{{ p.logical_type }}</span>
     <span class="op-pill op-pill-prov">{{ p.provenance_label }}</span>
   </div>
