@@ -112,11 +112,11 @@ theorem not_completelyNormalSpace :
     have ho : IsOpen ((fun p : TopologyByExample.SierpinskiCube ↦ p 1) ⁻¹' {True}) :=
       isOpen_singleton_true.preimage (continuous_apply 1)
     have hb_mem : b ∈ (fun p : TopologyByExample.SierpinskiCube ↦ p 1) ⁻¹' {True} := by
-      simp [b]
+      simp only [Fin.isValue, preimage_singleton_true, mem_ofPred_eq, b]
     obtain ⟨y, hy, hya⟩ := mem_closure_iff.mp hxa _ ho hb_mem
     rw [mem_singleton_iff] at hya
     subst hya
-    simp [a] at hy
+    simp only [Fin.isValue, preimage_singleton_true, mem_ofPred_eq, one_ne_zero, a] at hy
   have h2 : Disjoint ({a} : Set TopologyByExample.SierpinskiCube) (closure {b}) := by
     refine disjoint_right.mpr fun x hxb hxa ↦ ?_
     rw [mem_singleton_iff] at hxa
@@ -124,11 +124,11 @@ theorem not_completelyNormalSpace :
     have ho : IsOpen ((fun p : TopologyByExample.SierpinskiCube ↦ p 0) ⁻¹' {True}) :=
       isOpen_singleton_true.preimage (continuous_apply 0)
     have ha_mem : a ∈ (fun p : TopologyByExample.SierpinskiCube ↦ p 0) ⁻¹' {True} := by
-      simp [a]
+      simp only [Fin.isValue, preimage_singleton_true, mem_ofPred_eq, a]
     obtain ⟨y, hy, hyb⟩ := mem_closure_iff.mp hxb _ ho ha_mem
     rw [mem_singleton_iff] at hyb
     subst hyb
-    simp [b] at hy
+    simp only [Fin.isValue, preimage_singleton_true, mem_ofPred_eq, zero_ne_one, b] at hy
   have hdisj := hcn.completely_normal h1 h2
   obtain ⟨U, hU, V, hV, hUV⟩ := Filter.disjoint_iff.mp hdisj
   obtain ⟨U', hU'o, haU', hU'sub⟩ := mem_nhdsSet_iff_exists.mp hU
@@ -218,9 +218,9 @@ theorem ultraconnectedSpace : UltraconnectedSpace TopologyByExample.RightOrderIn
 theorem completelyNormalSpace : CompletelyNormalSpace TopologyByExample.RightOrderIntegers := by
   refine ⟨fun A B hAB hBA ↦ ?_⟩
   rcases A.eq_empty_or_nonempty with rfl | ⟨a, haA⟩
-  · simp [nhdsSet_empty]
+  · simp only [nhdsSet_empty, disjoint_bot_left]
   rcases B.eq_empty_or_nonempty with rfl | ⟨b, hbB⟩
-  · simp [nhdsSet_empty]
+  · simp only [nhdsSet_empty, disjoint_bot_right]
   exfalso
   rcases le_total (Topology.WithUpper.ofUpper a) (Topology.WithUpper.ofUpper b) with hab | hba
   · have ha_clB : a ∈ closure B := by
@@ -289,7 +289,8 @@ theorem coherentSpace : CoherentSpace TopologyByExample.RightOrderIntegers := by
         (fun _ ↦ isClosed_Iic.isOpen_compl) hcov
       rcases F.eq_empty_or_nonempty with rfl | hFne
       · obtain ⟨x, hxK⟩ := hKne
-        simpa using hF hxK
+        simpa only [Finset.notMem_empty, compl_Iic, iUnion_of_empty, iUnion_empty,
+            mem_empty_iff_false] using hF hxK
       · let m : ℤ := F.min' hFne
         have hmF : m ∈ F := Finset.min'_mem F hFne
         obtain ⟨x, hxK⟩ := hKne
@@ -563,7 +564,8 @@ open TopologyByExample.CrossFan
 
 private theorem isOpen_singleton_pt (i : ℕ) (j : ℕ → ℕ) :
     IsOpen ({pt i j} : Set TopologyByExample.CrossFan) := by
-  simp [isOpen_iff]
+  simp only [isOpen_iff, mem_singleton_iff, reduceCtorEq, pt.injEq, not_and, IsEmpty.forall_iff,
+      and_self]
 
 private theorem card_nat_arrow_nat : Cardinal.mk (ℕ → ℕ) = Cardinal.continuum := by
   simp only [Cardinal.mk_arrow, Cardinal.mk_nat, Cardinal.lift_aleph0]
@@ -596,7 +598,10 @@ theorem cardinality_c : Cardinal.mk TopologyByExample.CrossFan = Cardinal.contin
       · cases h; rfl
     calc Cardinal.mk TopologyByExample.CrossFan ≤
           Cardinal.mk (Option (Option (ℕ × (ℕ → ℕ)))) := Cardinal.mk_le_of_injective hf
-      _ = 1 + (1 + Cardinal.aleph0 * Cardinal.mk (ℕ → ℕ)) := by simp [add_comm]
+      _ = 1 + (1 + Cardinal.aleph0 * Cardinal.mk (ℕ → ℕ)) := by simp only [Cardinal.mk_option,
+          Cardinal.mk_prod, Cardinal.lift_eq_id, Cardinal.mk_eq_aleph0, id_eq, Cardinal.mk_pi,
+          Cardinal.prod_const, Cardinal.aleph0_power_aleph0, Cardinal.aleph0_mul_continuum,
+          add_comm]
       _ = 1 + (1 + Cardinal.aleph0 * Cardinal.continuum) := by rw [card_nat_arrow_nat]
       _ = 1 + (1 + Cardinal.continuum) := by
         rw [Cardinal.mul_eq_right Cardinal.aleph0_le_continuum Cardinal.aleph0_le_continuum
@@ -1125,7 +1130,7 @@ theorem doubleJones_firstCountableTopology {Y : Type*} [TopologicalSpace Y]
         have hmem_fin : n ∈ hFfin.toFinset := hFfin.mem_toFinset.mpr hnF
         have hsup := Finset.le_sup
           (f := fun n ↦ if hn : n ∈ F then (hpre n hn).choose else 0) hmem_fin
-        simpa [hnF] using hsup
+        simpa only [ge_iff_le, hnF, ↓reduceDIte] using hsup
       exact hnot ((hpre n hnF).choose_spec (hB.antitone hle (interior_subset hw)))
     exact hbas.isCountablyGenerated
 
@@ -1277,7 +1282,8 @@ private theorem card_niemytzki : Cardinal.mk Niemytzki = Cardinal.continuum := b
   apply le_antisymm
   · calc Cardinal.mk Niemytzki ≤ Cardinal.mk (ℝ × ℝ) :=
         Cardinal.mk_le_of_injective Niemytzki.toPlane_injective
-      _ = Cardinal.continuum * Cardinal.continuum := by simp [Cardinal.mk_real]
+      _ = Cardinal.continuum * Cardinal.continuum := by simp only [Cardinal.mk_prod,
+          Cardinal.lift_eq_id, Cardinal.mk_real, id_eq, Cardinal.continuum_mul_self]
       _ = Cardinal.continuum := Cardinal.mul_eq_self Cardinal.aleph0_le_continuum
   · rw [← Cardinal.mk_real]
     exact Cardinal.mk_le_of_injective axisPt_injective
@@ -1304,7 +1310,8 @@ theorem card_space : Cardinal.mk Space = Cardinal.continuum := by
     calc Cardinal.mk Space ≤ Cardinal.mk (Option (Option (ℤ × Niemytzki))) :=
           Cardinal.mk_le_of_injective hf
       _ = 1 + (1 + Cardinal.aleph0 * Cardinal.mk Niemytzki) := by
-          simp [add_comm]
+          simp only [Cardinal.mk_option, Cardinal.mk_prod, Cardinal.lift_eq_id,
+              Cardinal.mk_eq_aleph0, id_eq, add_comm]
       _ = 1 + (1 + Cardinal.aleph0 * Cardinal.continuum) := by rw [card_niemytzki]
       _ = 1 + (1 + Cardinal.continuum) := by
           rw [Cardinal.mul_eq_right Cardinal.aleph0_le_continuum Cardinal.aleph0_le_continuum
@@ -1355,12 +1362,12 @@ private theorem unboundedFun_chart (j : ℤ) (w : Niemytzki) :
   by_cases hw0 : w.toPlane.2 = 0
   · have hmax : max (0 : ℝ) (1 - 2 * |w.toPlane.2 - 1|) = 0 := by
       rw [hw0]; norm_num
-    simp [hmax]
+    simp only [hmax, mul_zero, ite_self]
   · have hwH : w ∉ gluing.H := by
       rintro ⟨x, -, rfl⟩; exact hw0 (by simp [Niemytzki.toPlane_axisPt])
     have hwK : w ∉ gluing.K := by
       rintro ⟨x, -, rfl⟩; exact hw0 (by simp [Niemytzki.toPlane_axisPt])
-    simp [DoubleJones.Data.slot, hwH, hwK]
+    simp only [DoubleJones.Data.slot, hwH, ↓reduceIte, hwK]
 
 private theorem continuous_unboundedFun : Continuous unboundedFun := by
   refine continuous_def.mpr fun U hU ↦
@@ -1387,11 +1394,11 @@ private theorem continuous_unboundedFun : Continuous unboundedFun := by
   · change unboundedFun (gluing.chart j w) ∈ U
     rw [unboundedFun_chart]
     have hj' : j ≠ 0 := by omega
-    simpa [hj'] using (show (0 : ℝ) ∈ U from h0)
+    simpa only [hj', ↓reduceIte] using (show (0 : ℝ) ∈ U from h0)
   · change unboundedFun (gluing.chart j w) ∈ U
     rw [unboundedFun_chart]
     have hj' : j ≠ 0 := by omega
-    simpa [hj'] using (show (0 : ℝ) ∈ U from h0)
+    simpa only [hj', ↓reduceIte] using (show (0 : ℝ) ∈ U from h0)
 
 theorem not_pseudocompactSpace : ¬ PseudocompactSpace Space := by
   intro hpc
@@ -1401,7 +1408,8 @@ theorem not_pseudocompactSpace : ¬ PseudocompactSpace Space := by
   have hw : w.toPlane = ((n : ℝ), 1) := Niemytzki.toPlane_ofPlane zero_le_one
   have hval : unboundedFun (gluing.chart 0 w) = (n : ℝ) := by
     rw [unboundedFun_chart]
-    simp [hw, abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]
+    simp only [↓reduceIte, hw, abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n), sub_self, abs_zero,
+        mul_zero, sub_zero, zero_le_one, sup_of_le_right, mul_one]
   have hle : (n : ℝ) ≤ M := hM ⟨gluing.chart 0 w, hval⟩
   linarith
 
@@ -1417,7 +1425,8 @@ theorem deleted_not_pseudocompactSpace : ¬ PseudocompactSpace Deleted := by
   have hval : f x = (n : ℝ) := by
     change unboundedFun (gluing.chart 0 w) = (n : ℝ)
     rw [unboundedFun_chart]
-    simp [hw, abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]
+    simp only [↓reduceIte, hw, abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n), sub_self, abs_zero,
+        mul_zero, sub_zero, zero_le_one, sup_of_le_right, mul_one]
   have hle : (n : ℝ) ≤ M := hM ⟨x, hval⟩
   linarith
 
@@ -1509,9 +1518,9 @@ private theorem not_isMeagre_of_isOpenEmbedding {α β : Type*} [TopologicalSpac
       exact mem_sUnion.mpr ⟨f ⁻¹' s, ⟨s, hsS, rfl⟩, hxs⟩
   have hco : (univ : Set α) ∈ residual α := Filter.univ_mem
   have hmeag : (univ : Set α)ᶜ ∈ residual α := by
-    simpa [IsMeagre] using hmα
+    simpa only [compl_univ, IsMeagre] using hmα
   have hemp : (∅ : Set α) ∈ residual α := by
-    simpa using Filter.inter_mem hco hmeag
+    simpa only [compl_univ, subset_univ, inf_of_le_right] using Filter.inter_mem hco hmeag
   have hne : (∅ : Set α).Nonempty := (dense_of_mem_residual hemp).nonempty
   exact hne.ne_empty rfl
 
@@ -1602,7 +1611,8 @@ open TopologyByExample.S2MillerRefinements
 private theorem card_ratNiemytzki_le : Cardinal.mk RatNiemytzki ≤ Cardinal.continuum := by
   calc Cardinal.mk RatNiemytzki ≤ Cardinal.mk Niemytzki := Cardinal.mk_subtype_le _
     _ ≤ Cardinal.mk (ℝ × ℝ) := Cardinal.mk_le_of_injective Niemytzki.toPlane_injective
-    _ = Cardinal.continuum * Cardinal.continuum := by simp [Cardinal.mk_real]
+    _ = Cardinal.continuum * Cardinal.continuum := by simp only [Cardinal.mk_prod,
+        Cardinal.lift_eq_id, Cardinal.mk_real, id_eq, Cardinal.continuum_mul_self]
     _ = Cardinal.continuum := Cardinal.mul_eq_self Cardinal.aleph0_le_continuum
 
 private theorem card_ratNiemytzkiCorkscrew_le :
@@ -1626,7 +1636,8 @@ private theorem card_ratNiemytzkiCorkscrew_le :
     Cardinal.one_le_aleph0.trans Cardinal.aleph0_le_continuum
   calc Cardinal.mk RatNiemytzkiCorkscrew ≤
         Cardinal.mk (Option (Option (ℤ × RatNiemytzki))) := Cardinal.mk_le_of_injective hf
-    _ = 1 + (1 + Cardinal.aleph0 * Cardinal.mk RatNiemytzki) := by simp [add_comm]
+    _ = 1 + (1 + Cardinal.aleph0 * Cardinal.mk RatNiemytzki) := by simp only [Cardinal.mk_option,
+        Cardinal.mk_prod, Cardinal.lift_eq_id, Cardinal.mk_eq_aleph0, id_eq, add_comm]
     _ ≤ 1 + (1 + Cardinal.aleph0 * Cardinal.continuum) := by
         gcongr
         exact card_ratNiemytzki_le
@@ -1645,7 +1656,7 @@ private theorem not_countablyParacompactSpace_ratNiemytzki :
     ¬ CountablyParacompactSpace RatNiemytzki := by
   let A : Set RatNiemytzki := range RatNiemytzki.axisPt
   have hAc : IsClosed A := by
-    simpa [A, image_univ] using RatNiemytzki.isClosed_axisPt_image univ
+    simpa only [image_univ] using RatNiemytzki.isClosed_axisPt_image univ
   have hAd : DiscreteTopology A := by
     rw [discreteTopology_iff_isOpen_singleton]
     rintro ⟨p, x, rfl⟩
@@ -1964,14 +1975,16 @@ theorem millerConeBlowUp_card_le (hD : Cardinal.mk D ≤ 2 ^ Cardinal.continuum)
       calc Cardinal.mk MillerBiconnectedSet ≤ Cardinal.mk MillerPlane.carrier :=
             Cardinal.mk_subtype_le _
         _ ≤ Cardinal.mk (ℝ × ℝ) := Cardinal.mk_subtype_le _
-        _ = Cardinal.continuum * Cardinal.continuum := by simp [Cardinal.mk_real]
+        _ = Cardinal.continuum * Cardinal.continuum := by simp only [Cardinal.mk_prod,
+            Cardinal.lift_eq_id, Cardinal.mk_real, id_eq, Cardinal.continuum_mul_self]
         _ = Cardinal.continuum := Cardinal.mul_eq_self Cardinal.aleph0_le_continuum
     exact hMc.trans (Cardinal.cantor Cardinal.continuum).le
   have hinf : Cardinal.aleph0 ≤ (2 : Cardinal.{0}) ^ Cardinal.continuum :=
     Cardinal.aleph0_le_continuum.trans (Cardinal.cantor Cardinal.continuum).le
   calc Cardinal.mk (MillerConeBlowUp hCH D) ≤ Cardinal.mk (MillerBiconnectedSet ⊕ D) :=
         Cardinal.mk_le_of_injective hf
-    _ = Cardinal.mk MillerBiconnectedSet + Cardinal.mk D := by simp [Cardinal.mk_sum]
+    _ = Cardinal.mk MillerBiconnectedSet + Cardinal.mk D := by simp only [Cardinal.mk_sum,
+        Cardinal.lift_eq_id, id_eq]
     _ ≤ 2 ^ Cardinal.continuum + 2 ^ Cardinal.continuum := add_le_add hM hD
     _ = 2 ^ Cardinal.continuum := Cardinal.add_eq_self hinf
 
@@ -1995,20 +2008,22 @@ private theorem not_countablyTightSpace_naturalsContinuumPower :
     let g : NaturalsContinuumPower := fun x ↦ if x ∈ I then 0 else 1
     refine ⟨g, hIU fun x hx ↦ ?_, ?_⟩
     · have hxI : x ∈ I := Finset.mem_coe.mp hx
-      have hx' : g x = zeroFn x := by simp [g, zeroFn, hxI]
+      have hx' : g x = zeroFn x := by simp only [hxI, ↓reduceIte, g, zeroFn]
       rw [hx']
       exact (hu x hxI).2
     · change {x : unitInterval | g x = 0}.Finite
       refine I.finite_toSet.subset fun x hx ↦ ?_
       by_contra hxI
-      simp [g, hxI] at hx
+      simp only [ite_eq_left_iff, one_ne_zero, imp_false, Decidable.not_not,
+          SetLike.setOfPred_mem_eq, hxI, g] at hx
   obtain ⟨C, hCA, hCc, h0C⟩ := hct.out A zeroFn hcl
   let S : Set unitInterval := ⋃ f ∈ C, {x : unitInterval | f x = 0}
   have hSc : S.Countable := hCc.biUnion fun f hf ↦ (hCA hf).countable
   have hI_unc : ¬ (univ : Set unitInterval).Countable := by
     intro hc
     have hle : Cardinal.mk unitInterval ≤ Cardinal.aleph0 := by
-      simpa using Cardinal.le_aleph0_iff_set_countable.mpr hc
+      simpa only [Cardinal.mk_unitInterval,
+          Cardinal.mk_univ] using Cardinal.le_aleph0_iff_set_countable.mpr hc
     have hcard : Cardinal.mk unitInterval = Cardinal.continuum :=
       Cardinal.mk_Icc_real zero_lt_one
     rw [hcard] at hle
@@ -2080,7 +2095,9 @@ private theorem card_sum_le_two_to_c {Y : Type} (hY : Cardinal.mk Y ≤ 2 ^ Card
   have hinf : Cardinal.aleph0 ≤ (2 : Cardinal.{0}) ^ Cardinal.continuum :=
     Cardinal.aleph0_le_continuum.trans (Cardinal.cantor Cardinal.continuum).le
   calc Cardinal.mk (NaturalsContinuumPower ⊕ Y) =
-        Cardinal.mk NaturalsContinuumPower + Cardinal.mk Y := by simp [Cardinal.mk_sum]
+        Cardinal.mk NaturalsContinuumPower + Cardinal.mk Y := by simp only [Cardinal.mk_sum,
+            Cardinal.lift_eq_id, Cardinal.mk_pi, Cardinal.mk_eq_aleph0, Cardinal.prod_const, id_eq,
+            Cardinal.mk_unitInterval]
     _ ≤ 2 ^ Cardinal.continuum + 2 ^ Cardinal.continuum := by
         rw [card_naturalsContinuumPower]; exact add_le_add le_rfl hY
     _ = 2 ^ Cardinal.continuum := Cardinal.add_eq_self hinf
@@ -2094,7 +2111,8 @@ theorem sorgenfrey_card_le :
   refine millerConeBlowUp_card_le (card_sum_le_two_to_c ?_)
   have hS : Cardinal.mk (SorgenfreyLine × SorgenfreyLine) = Cardinal.continuum := by
     change Cardinal.mk (ℝ × ℝ) = Cardinal.continuum
-    simp [Cardinal.mk_real, Cardinal.mul_eq_self Cardinal.aleph0_le_continuum]
+    simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, Cardinal.mk_real, id_eq,
+        Cardinal.mul_eq_self Cardinal.aleph0_le_continuum]
   rw [hS]
   exact (Cardinal.cantor Cardinal.continuum).le
 
@@ -2150,12 +2168,15 @@ private theorem card_sorgenfreyCorkscrew_le :
     Cardinal.one_le_aleph0.trans Cardinal.aleph0_le_continuum
   have hS : Cardinal.mk (SorgenfreyLine × SorgenfreyLine) = Cardinal.continuum := by
     change Cardinal.mk (ℝ × ℝ) = Cardinal.continuum
-    simp [Cardinal.mk_real, Cardinal.mul_eq_self Cardinal.aleph0_le_continuum]
+    simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, Cardinal.mk_real, id_eq,
+        Cardinal.mul_eq_self Cardinal.aleph0_le_continuum]
   calc Cardinal.mk (SorgenfreyCorkscrew hch) ≤
         Cardinal.mk (Option (Option (ℤ × (SorgenfreyLine × SorgenfreyLine)))) :=
       Cardinal.mk_le_of_injective hf
     _ = 1 + (1 + Cardinal.aleph0 * Cardinal.mk (SorgenfreyLine × SorgenfreyLine)) := by
-        simp [add_comm]
+        simp only [Cardinal.mk_option, Cardinal.mk_prod, Cardinal.lift_eq_id,
+            Cardinal.mk_eq_aleph0, id_eq, Cardinal.mul_mk_eq_max, max_self, Cardinal.aleph0_le_mk,
+            Cardinal.aleph0_mul_eq, Cardinal.add_one_of_aleph0_le, add_comm]
     _ = 1 + (1 + Cardinal.aleph0 * Cardinal.continuum) := by rw [hS]
     _ = 1 + (1 + Cardinal.continuum) := by
         rw [Cardinal.mul_eq_right Cardinal.aleph0_le_continuum Cardinal.aleph0_le_continuum
@@ -2342,7 +2363,8 @@ private theorem card_single : Cardinal.mk (CHScattered.Single h) = Cardinal.cont
     have hbase : Cardinal.mk (CHScattered.Space h) = Cardinal.continuum := by
       have he : CHScattered.Space h ≃ ℝ × ℝ := CHScattered.planeEquiv h
       rw [Cardinal.mk_congr he]
-      simp [Cardinal.mk_real, Cardinal.mul_eq_self Cardinal.aleph0_le_continuum]
+      simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, Cardinal.mk_real, id_eq,
+          Cardinal.mul_eq_self Cardinal.aleph0_le_continuum]
     rw [← hbase]
     exact Cardinal.mk_le_of_surjective hsurj
   · let f : ℝ → CHScattered.Single h := fun y ↦
@@ -2351,16 +2373,16 @@ private theorem card_single : Cardinal.mk (CHScattered.Single h) = Cardinal.cont
       intro y1 y2 hy
       have h1 : (CHScattered.planeEquiv h).symm (1, y1) ∉ CHScattered.line h 0 := by
         change (CHScattered.planeEquiv h ((CHScattered.planeEquiv h).symm (1, y1))).1 ≠ 0
-        simp
+        simp only [Equiv.apply_symm_apply, ne_eq, one_ne_zero, not_false_eq_true]
       have h2 : (CHScattered.planeEquiv h).symm (1, y2) ∉ CHScattered.line h 0 := by
         change (CHScattered.planeEquiv h ((CHScattered.planeEquiv h).symm (1, y2))).1 ≠ 0
-        simp
+        simp only [Equiv.apply_symm_apply, ne_eq, one_ne_zero, not_false_eq_true]
       have he1 : f y1 = .of ⟨_, h1⟩ := collapseOneMap_eq_of_iff.mpr rfl
       have he2 : f y2 = .of ⟨_, h2⟩ := collapseOneMap_eq_of_iff.mpr rfl
       rw [he1, he2] at hy
       have hval := congrArg (fun z : Subtype _ ↦ (CHScattered.planeEquiv h z.val).2)
         (CollapseOne.of.inj hy)
-      simpa using hval
+      simpa only [Equiv.apply_symm_apply] using hval
     rw [← Cardinal.mk_real]
     exact Cardinal.mk_le_of_injective hf
 
@@ -2371,7 +2393,8 @@ private theorem card_double : Cardinal.mk (CHScattered.Double h) = Cardinal.cont
     have hbase : Cardinal.mk (CHScattered.Space h) = Cardinal.continuum := by
       have he : CHScattered.Space h ≃ ℝ × ℝ := CHScattered.planeEquiv h
       rw [Cardinal.mk_congr he]
-      simp [Cardinal.mk_real, Cardinal.mul_eq_self Cardinal.aleph0_le_continuum]
+      simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, Cardinal.mk_real, id_eq,
+          Cardinal.mul_eq_self Cardinal.aleph0_le_continuum]
     rw [← hbase]
     exact Cardinal.mk_le_of_surjective hsurj
   · let f : ℝ → CHScattered.Double h := fun y ↦
@@ -2381,22 +2404,22 @@ private theorem card_double : Cardinal.mk (CHScattered.Double h) = Cardinal.cont
       intro y1 y2 hy
       have h10 : (CHScattered.planeEquiv h).symm (2, y1) ∉ CHScattered.line h 0 := by
         change (CHScattered.planeEquiv h ((CHScattered.planeEquiv h).symm (2, y1))).1 ≠ 0
-        simp
+        simp only [Equiv.apply_symm_apply, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true]
       have h11 : (CHScattered.planeEquiv h).symm (2, y1) ∉ CHScattered.line h 1 := by
         change (CHScattered.planeEquiv h ((CHScattered.planeEquiv h).symm (2, y1))).1 ≠ 1
-        simp
+        simp only [Equiv.apply_symm_apply, ne_eq, OfNat.ofNat_ne_one, not_false_eq_true]
       have h20 : (CHScattered.planeEquiv h).symm (2, y2) ∉ CHScattered.line h 0 := by
         change (CHScattered.planeEquiv h ((CHScattered.planeEquiv h).symm (2, y2))).1 ≠ 0
-        simp
+        simp only [Equiv.apply_symm_apply, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true]
       have h21 : (CHScattered.planeEquiv h).symm (2, y2) ∉ CHScattered.line h 1 := by
         change (CHScattered.planeEquiv h ((CHScattered.planeEquiv h).symm (2, y2))).1 ≠ 1
-        simp
+        simp only [Equiv.apply_symm_apply, ne_eq, OfNat.ofNat_ne_one, not_false_eq_true]
       have he1 : f y1 = .of ⟨_, h10, h11⟩ := collapseTwoMap_eq_of_iff.mpr rfl
       have he2 : f y2 = .of ⟨_, h20, h21⟩ := collapseTwoMap_eq_of_iff.mpr rfl
       rw [he1, he2] at hy
       have hval := congrArg (fun z : Subtype _ ↦ (CHScattered.planeEquiv h z.val).2)
         (CollapseTwo.of.inj hy)
-      simpa using hval
+      simpa only [Equiv.apply_symm_apply] using hval
     rw [← Cardinal.mk_real]
     exact Cardinal.mk_le_of_injective hf
 

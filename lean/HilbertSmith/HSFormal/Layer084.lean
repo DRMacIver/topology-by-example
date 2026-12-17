@@ -474,7 +474,8 @@ lemma star_sndX_ΨF (r : ℤ) :
       J.star (T.i₁.f (N + 1 + 1 - r)) ≫
         (X₁.D.XIsoOfEq (by omega : N + 1 + 1 - r = N + 1 - (r - 1))).hom ≫
           relTop X₁.δφ (r - 1) ≫ inlX T.i₁ (r - 1) r (down_rel_pred r) := by
-  simp [ΨF]
+  simp only [homotopyCofiber_X, ΨF, comp_add, Linear.comp_units_smul, cone.star_sndX_inrX_assoc,
+      cone.star_sndX_inlX_assoc, zero_comp, smul_zero, add_zero]
 
 @[reassoc (attr := simp)]
 lemma star_fstX_ΨF (r k : ℤ) (hk : (ComplexShape.down ℤ).Rel (N + 1 + 1 - r) k) :
@@ -485,7 +486,8 @@ lemma star_fstX_ΨF (r k : ℤ) (hk : (ComplexShape.down ℤ).Rel (N + 1 + 1 - r
           (P.C.XIsoOfEq (by omega : N + 1 - r = N - (r - 1))).hom ≫ P.φ.f (r - 1) ≫
             X₁.j.f (r - 1) ≫ inlX T.i₁ (r - 1) r (down_rel_pred r))) := by
   obtain rfl : k = N + 1 - r := by simp at hk; omega
-  simp [ΨF]
+  simp only [homotopyCofiber_X, ΨF, comp_add, Linear.comp_units_smul, cone.star_fstX_inrX_assoc,
+      zero_comp, add_zero, cone.star_fstX_inlX_assoc, zero_add, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 omit [HasBinaryBiproducts V] in
 @[reassoc (attr := simp)]
@@ -705,7 +707,8 @@ def cylinder (X : PairData P) : TriadOn X X where
   symm := by
     rw [IsSymmHomotopy, transposeHomotopy_hom]
     funext r r'
-    simp [Homotopy.ofEq, transposeHomFamily]
+    simp only [dualComplex_X, transposeHomFamily, Homotopy.ofEq, Pi.zero_apply,
+        StrictInvolution.star_zero, bidual_hom_f, Linear.comp_units_smul, zero_comp, smul_zero]
 
 /-- The Kar idempotent of `Cone(p_D)` is null-homotopic. -/
 def coneIdemContraction (X : PairData P) :
@@ -742,7 +745,8 @@ def zero (P : SymPoincare J N) : PairData P where
   symm := by
     rw [IsSymmHomotopy, transposeHomotopy_hom]
     funext r r'
-    simp [Homotopy.ofEq, transposeHomFamily]
+    simp only [dualComplex_X, transposeHomFamily, Homotopy.ofEq, Pi.zero_apply,
+        StrictInvolution.star_zero, bidual_hom_f, Linear.comp_units_smul, zero_comp, smul_zero]
 
 omit [HasBinaryBiproducts V] in
 @[simp]
@@ -768,7 +772,8 @@ omit [HasBinaryBiproducts V] in
 lemma triadCycle_zero_f (h : X₀.j ≫ i = (PairData.zero P).j ≫ 0) (r : ℤ) :
     (triadCycle X₀ (PairData.zero P) i 0 h).f r =
       J.star (i.f (N + 1 - r)) ≫ relTop X₀.δφ r ≫ i.f r := by
-  simp [triadCycle_f]
+  simp only [dualComplex_X, triadCycle_f, PairData.zero_D, zero_f, StrictInvolution.star_zero,
+      PairData.zero_j, PairData.zero_δφ, comp_zero, sub_zero]
 
 omit [HasBinaryBiproducts V] in
 /-- **An `(N+2)`-dimensional pair whose boundary is the pair `W`** ("relative pair", the input
@@ -901,7 +906,9 @@ lemma relTop_ofClosed (Q : SymPoincare J (N + 1)) (r : ℤ) :
 lemma relDuality_ofClosed (Q : SymPoincare J (N + 1)) :
     relDuality (ofClosed Q).δφ = dualHom J (N + 1) (inr (0 : Q.C ⟶ Q.C)) ≫ Q.φ := by
   ext r
-  simp [relDuality_f]
+  simp only [ofClosed_D, ofClosed_j, dualComplex_X, homotopyCofiber_X, relDuality_f,
+      relTop_ofClosed, SymPoincare.zero_φ, zero_f, comp_zero, smul_zero, add_zero, comp_f,
+      dualHom_f, inr_f]
 
 /-- A closed Poincaré complex is a Poincaré pair with empty boundary. -/
 theorem isPoincare_ofClosed (Q : SymPoincare J (N + 1)) : (ofClosed Q).IsPoincare := by
@@ -958,7 +965,11 @@ lemma ofPair_top (Y : SymPair J (N + 1)) (r : ℤ) : (ofPair Y).top r = relTop Y
 lemma Ψ_ofPair (Y : SymPair J (N + 1)) :
     (ofPair Y).Ψ = relDuality Y.δφ ≫ inr (0 : Y.bd.C ⟶ Y.D) := by
   ext r
-  simp [ΨF]
+  simp only [PairData.ofClosed_D, ofPair_E, ofPair_i₀, dualComplex_X, homotopyCofiber_X,
+      PairData.zero_D, ofPair_i₁, Ψ_f, ΨF, ofPair_top, zero_f, StrictInvolution.star_zero,
+      PairData.zero_j, PairData.zero_δφ, zero_comp, add_zero, PairData.ofClosed_j,
+      PairData.relTop_ofClosed, SymPoincare.zero_φ, comp_zero, smul_zero, Linear.comp_units_smul,
+      comp_f, relDuality_f, inr_f, add_comp, assoc, Linear.units_smul_comp]
 
 lemma ofPair_isPoincareTop (Y : SymPair J (N + 1)) : (ofPair Y).IsPoincareTop := by
   rw [IsPoincareTop, Ψ_ofPair]
@@ -1016,7 +1027,9 @@ omit [IsAdditiveSub U] in
 lemma relDuality_mapRel_liftδφ :
     relDuality ((subInvIncl J U).mapRel (X.liftδφ hC hD)) = relDuality X.δφ := by
   ext r
-  simp [relDuality_f, relTop, liftδφ_hom]
+  simp only [dualComplex_X, homotopyCofiber_X, Functor.mapHomologicalComplex_obj_X,
+      ObjectProperty.ι_obj, relDuality_f, relTop, InvFunctor.mapRel_hom, ObjectProperty.ι_map,
+      liftδφ_hom, InvFunctor.mapDual_f, Functor.mapHomologicalComplex_map_f]
   rfl
 
 /-- The lifted idempotent of the top. -/
@@ -1090,7 +1103,10 @@ def lift : SymPair (subInv J U) N where
     funext r r'
     apply ObjectProperty.hom_ext
     have h' := congrFun (congrFun h r) r'
-    simp [transposeHomFamily, liftδφ_hom] at h' ⊢
+    simp only [dualComplex_X, transposeHomFamily, bidual_hom_f, Linear.comp_units_smul,
+        subInvolution_star, liftδφ_hom, ObjectProperty.units_smul_hom,
+        ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.homMk_hom,
+        CategoryTheory.ObjectProperty.eqToHom_hom] at h' ⊢
     exact h'
   poincare := X.lift_poincare hC hD
 
@@ -1144,7 +1160,10 @@ def neg (X : PairData P) : PairData P.neg where
     have := X.symm
     rw [IsSymmHomotopy, transposeHomotopy_hom] at this ⊢
     funext r r'
-    simpa [transposeHomFamily] using congrFun (congrFun this r) r'
+    simpa only [dualComplex_X, transposeHomFamily, SymPoincare.neg_C, SymPoincare.neg_φ,
+        Int.reduceNeg, homotopyCongr_hom, Homotopy.smul_hom, neg_smul, one_smul,
+        StrictInvolution.star_neg, bidual_hom_f, Linear.comp_units_smul, neg_comp, smul_neg,
+        neg_inj] using congrFun (congrFun this r) r'
 
 @[simp] lemma neg_D (X : PairData P) : X.neg.D = X.D := rfl
 @[simp] lemma neg_pD (X : PairData P) : X.neg.pD = X.pD := rfl
@@ -1152,7 +1171,8 @@ def neg (X : PairData P) : PairData P.neg where
 
 @[simp]
 lemma relTop_neg (X : PairData P) (r : ℤ) : relTop X.neg.δφ r = -relTop X.δφ r := by
-  simp [relTop, neg]
+  simp only [neg, Int.reduceNeg, SymPoincare.neg_C, SymPoincare.neg_φ, relTop, homotopyCongr_hom,
+      Homotopy.smul_hom, dualComplex_X, neg_smul, one_smul, comp_neg]
 
 variable [HasBinaryBiproducts V]
 
@@ -1188,7 +1208,9 @@ def neg : TriadOn X₀.neg X₁.neg where
     have := T.symm
     rw [IsSymmHomotopy, transposeHomotopy_hom] at this ⊢
     funext r r'
-    simpa [transposeHomFamily] using congrFun (congrFun this r) r'
+    simpa only [dualComplex_X, transposeHomFamily, Int.reduceNeg, homotopyCongr_hom,
+        Homotopy.smul_hom, neg_smul, one_smul, StrictInvolution.star_neg, bidual_hom_f,
+        Linear.comp_units_smul, neg_comp, smul_neg, neg_inj] using congrFun (congrFun this r) r'
 
 @[simp] lemma neg_E : T.neg.E = T.E := rfl
 @[simp] lemma neg_pE : T.neg.pE = T.pE := rfl
@@ -1197,13 +1219,16 @@ def neg : TriadOn X₀.neg X₁.neg where
 
 @[simp]
 lemma neg_top (r : ℤ) : T.neg.top r = -T.top r := by
-  simp [top, hTop, neg]
+  simp only [neg, Int.reduceNeg, top, hTop, homotopyCongr_hom, Homotopy.smul_hom, dualComplex_X,
+      neg_smul, one_smul, comp_neg]
 
 variable [HasBinaryBiproducts V]
 
 lemma Ψ_neg : T.neg.Ψ = -T.Ψ := by
   ext r
-  simp [ΨF]
+  simp only [PairData.neg_D, neg_E, neg_i₀, dualComplex_X, homotopyCofiber_X, neg_i₁, Ψ_f, ΨF,
+      neg_top, neg_comp, SymPoincare.neg_C, PairData.neg_j, SymPoincare.neg_φ, PairData.relTop_neg,
+      comp_neg, comp_add, smul_neg, neg_f_apply, Linear.comp_units_smul, neg_add_rev]
   abel
 
 lemma neg_isPoincare {T : TriadOn X₀ X₁} (h : T.IsPoincare) : T.neg.IsPoincare :=
@@ -1239,7 +1264,9 @@ def swap : TriadOn X₁ X₀ where
     have := T.symm
     rw [IsSymmHomotopy, transposeHomotopy_hom] at this ⊢
     funext r r'
-    simpa [transposeHomFamily] using congrFun (congrFun this r) r'
+    simpa only [dualComplex_X, transposeHomFamily, Int.reduceNeg, homotopyCongr_hom,
+        Homotopy.smul_hom, neg_smul, one_smul, StrictInvolution.star_neg, bidual_hom_f,
+        Linear.comp_units_smul, neg_comp, smul_neg, neg_inj] using congrFun (congrFun this r) r'
 
 @[simp] lemma swap_E : T.swap.E = T.E := rfl
 @[simp] lemma swap_pE : T.swap.pE = T.pE := rfl
@@ -1248,7 +1275,8 @@ def swap : TriadOn X₁ X₀ where
 
 @[simp]
 lemma swap_top (r : ℤ) : T.swap.top r = -T.top r := by
-  simp [top, hTop, swap]
+  simp only [swap, Int.reduceNeg, top, hTop, homotopyCongr_hom, Homotopy.smul_hom, dualComplex_X,
+      neg_smul, one_smul, comp_neg]
 
 /-- The top structure is strictly symmetric in dimension `N + 2`. -/
 lemma top_transpose (r : ℤ) : (r * (N + 1 + 1 - r)).negOnePow •
@@ -1285,7 +1313,11 @@ lemma Ψ_swap : T.swap.Ψ = -transposeHom J (N + 1 + 1) T.Ψ := by
       erw [eqToHom_fstX (j := T.i₀) (sub_sub_cancel (N + 1 + 1) r) _
         (down_rel_sub (N + 1) (N + 1 + 1 - r)) (down_rel_pred r)]
       rw [T.star_ΨF_comp_fstX_assoc]
-      simp [J.star_add, J.star_comp]
+      simp only [XIsoOfEq_rfl, Iso.refl_hom, swap_E, swap_i₁, homotopyCofiber_X, swap_i₀, add_comp,
+          Linear.units_smul_comp, assoc, inrX_fstX, comp_zero, smul_zero, inlX_fstX, comp_id,
+          zero_add, Linear.comp_units_smul, id_comp, comp_add, J.star_add,
+          StrictInvolution.star_units_smul, J.star_comp, BoundaryConstruction.star_XIsoOfEq_hom,
+          StrictInvolution.star_star, cone.star_fstX_inrX_assoc, zero_comp]
       rw [cone.star_fstX_inlX'_assoc (J := J) T.i₁,
         star_φ_f_eq P.symm (N + 1 + 1 - r - 1) (r - 1) (by omega)]
       rw [← star_f_XIsoOfEq_assoc]
@@ -1298,7 +1330,11 @@ lemma Ψ_swap : T.swap.Ψ = -transposeHom J (N + 1 + 1) T.Ψ := by
         Linear.comp_units_smul, assoc, star_fstX_ΨF_assoc]
       erw [eqToHom_sndX (j := T.i₀) (sub_sub_cancel (N + 1 + 1) r)]
       rw [T.star_ΨF_comp_sndX_assoc]
-      simp [J.star_add, J.star_comp]
+      simp only [swap_E, XIsoOfEq_rfl, Iso.refl_hom, swap_i₁, homotopyCofiber_X, swap_i₀, add_comp,
+          Linear.units_smul_comp, assoc, inrX_sndX, comp_id, inlX_sndX, comp_zero, smul_zero,
+          add_zero, Linear.comp_units_smul, id_comp, J.star_add, J.star_comp,
+          BoundaryConstruction.star_XIsoOfEq_hom, StrictInvolution.star_star, sub_sub_cancel,
+          eqToHom_naturality, comp_add, cone.star_fstX_inrX_assoc, zero_comp, zero_add]
       rw [cone.star_fstX_inlX'_assoc (J := J) T.i₁, relTop_eq_hTop,
         star_hTop X₁.δφ X₁.symm (N + 1 + 1 - r - 1) r (by omega)]
       simp only [Linear.units_smul_comp, Linear.comp_units_smul, smul_smul, assoc, XIsoOfEq,
@@ -1312,7 +1348,12 @@ lemma Ψ_swap : T.swap.Ψ = -transposeHom J (N + 1 + 1) T.Ψ := by
       erw [eqToHom_fstX (j := T.i₀) (sub_sub_cancel (N + 1 + 1) r) _
         (down_rel_sub (N + 1) (N + 1 + 1 - r)) (down_rel_pred r)]
       rw [T.star_ΨF_comp_fstX_assoc]
-      simp [J.star_add, J.star_comp]
+      simp only [swap_E, swap_i₁, homotopyCofiber_X, swap_top, neg_comp, add_comp, assoc,
+          inrX_fstX, comp_zero, neg_zero, inlX_fstX, comp_id, zero_add, swap_i₀, XIsoOfEq_rfl,
+          Iso.refl_hom, comp_add, Linear.comp_units_smul, id_comp, J.star_add,
+          StrictInvolution.star_units_smul, J.star_comp, BoundaryConstruction.star_XIsoOfEq_hom,
+          StrictInvolution.star_star, Linear.units_smul_comp, cone.star_sndX_inrX_assoc,
+          cone.star_sndX_inlX_assoc, zero_comp, smul_zero, add_zero]
       rw [relTop_eq_hTop, star_hTop X₀.δφ X₀.symm (N + 1 + 1 - r) (r - 1) (by omega)]
       simp only [Linear.units_smul_comp, Linear.comp_units_smul, smul_smul, assoc, XIsoOfEq,
         eqToIso.hom, eqToHom_trans, eqToHom_refl, comp_id]
@@ -1324,7 +1365,11 @@ lemma Ψ_swap : T.swap.Ψ = -transposeHom J (N + 1 + 1) T.Ψ := by
         Linear.comp_units_smul, assoc, star_sndX_ΨF_assoc]
       erw [eqToHom_sndX (j := T.i₀) (sub_sub_cancel (N + 1 + 1) r)]
       rw [T.star_ΨF_comp_sndX_assoc]
-      simp [J.star_add, J.star_comp]
+      simp only [swap_E, swap_i₁, homotopyCofiber_X, swap_top, neg_comp, add_comp, assoc,
+          inrX_sndX, comp_id, inlX_sndX, comp_zero, add_zero, swap_i₀, J.star_add, J.star_comp,
+          BoundaryConstruction.star_XIsoOfEq_hom, StrictInvolution.star_star, sub_sub_cancel,
+          eqToHom_naturality, comp_add, cone.star_sndX_inrX_assoc, cone.star_sndX_inlX_assoc,
+          zero_comp, neg_inj]
       exact (T.top_transpose r).symm
 
 /-- The swap of a triad with Poincaré top has Poincaré top (`Ψ(T.swap) = -TΨ(T)`). -/
@@ -1361,7 +1406,8 @@ def map (X : PairData P) : PairData (P.map Φ) where
   D := Φ.mapC X.D
   pD := Φ.mapH X.pD
   pD_idem := by rw [← Functor.map_comp, X.pD_idem]
-  support r hr := by simp [X.support r hr]
+  support r hr := by simp only [Functor.mapHomologicalComplex_obj_X,
+      Functor.mapHomologicalComplex_map_f, X.support r hr, Functor.map_zero]
   j := Φ.mapH X.j
   j_kar := by simp only [← Functor.map_comp, X.j_kar]
   δφ := Φ.mapRel X.δφ
@@ -1394,7 +1440,11 @@ lemma map_triadCycle :
     (Φ.mapDualIso (N + 1) T.E).inv ≫ Φ.mapH (triadCycle X₀ X₁ T.i₀ T.i₁ T.comm) =
       triadCycle (X₀.map Φ) (X₁.map Φ) (Φ.mapH T.i₀) (Φ.mapH T.i₁) (T.map_comm Φ) := by
   ext r
-  simp [triadCycle_f, InvFunctor.relTop_mapRel, Φ.map_star]
+  simp only [dualComplex_X, Functor.mapHomologicalComplex_obj_X, comp_f,
+      InvFunctor.mapDualIso_inv_f, Functor.mapHomologicalComplex_map_f, triadCycle_f,
+      Functor.map_sub, Functor.map_comp, Φ.map_star, comp_sub, id_comp, PairData.map_D,
+      SymPoincare.map_C, PairData.map_j, SymPoincare.map_φ, PairData.map_δφ,
+      InvFunctor.relTop_mapRel]
 
 /-- The image of a triad under a duality-preserving functor. -/
 @[implicit_reducible]
@@ -1402,7 +1452,8 @@ def map : TriadOn (X₀.map Φ) (X₁.map Φ) where
   E := Φ.mapC T.E
   pE := Φ.mapH T.pE
   pE_idem := by rw [← Functor.map_comp, T.pE_idem]
-  support r hr := by simp [T.support r hr]
+  support r hr := by simp only [Functor.mapHomologicalComplex_obj_X,
+      Functor.mapHomologicalComplex_map_f, T.support r hr, Functor.map_zero]
   i₀ := Φ.mapH T.i₀
   i₀_kar := by simp only [PairData.map_pD, ← Functor.map_comp, T.i₀_kar]
   i₁ := Φ.mapH T.i₁
@@ -1418,7 +1469,8 @@ def map : TriadOn (X₀.map Φ) (X₁.map Φ) where
   symm := by
     have e : ((Φ.F.mapHomotopy T.δφ).compLeft (Φ.mapDualIso (N + 1) T.E).inv).hom =
         fun r r' ↦ Φ.F.map (T.δφ.hom r r') := by
-      funext r r'; simp
+      funext r r'; simp only [dualComplex_X, Functor.mapHomologicalComplex_obj_X,
+          Homotopy.compLeft_hom, InvFunctor.mapDualIso_inv_f, Functor.mapHomotopy_hom, id_comp]
     have hs := T.symm
     rw [IsSymmHomotopy, transposeHomotopy_hom] at hs ⊢
     change transposeHomFamily J' (N + 1)
@@ -1440,12 +1492,14 @@ lemma map_pE : (T.map Φ).pE = Φ.mapH T.pE := rfl
 
 omit [HasBinaryBiproducts V] [HasBinaryBiproducts W] in
 lemma map_δφ_hom (r r' : ℤ) : (T.map Φ).δφ.hom r r' = Φ.F.map (T.δφ.hom r r') := by
-  simp [map]
+  simp only [map, dualComplex_X, Functor.mapHomologicalComplex_obj_X, homotopyCongr_hom,
+      Homotopy.compLeft_hom, InvFunctor.mapDualIso_inv_f, Functor.mapHomotopy_hom, id_comp]
 
 omit [HasBinaryBiproducts V] [HasBinaryBiproducts W] in
 @[simp]
 lemma map_top (r : ℤ) : (T.map Φ).top r = Φ.F.map (T.top r) := by
-  simp [top, hTop, map_δφ_hom, XIsoOfEq, eqToHom_map]
+  simp only [top, hTop, XIsoOfEq, eqToIso.hom, map_i₀, map_i₁, map_δφ_hom, dualComplex_X,
+      Functor.map_comp, eqToHom_map]
 
 /-- **Naturality of `Ψ`**: under the cone comparison isomorphisms, `Ψ(F T) = F Ψ(T)`. -/
 lemma dualHom_coneComparison_comp_Ψ :

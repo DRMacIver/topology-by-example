@@ -163,7 +163,8 @@ theorem circleProd_eulerCharacteristicZero (Y : Type) [TopologicalSpace Y]
         (-1 : ℤ) ^ k * (Module.finrank ℚ (SingularHomology ℚ Y k) : ℤ) := by
       intro k
       induction k with
-      | zero => simp [hfr0]
+      | zero => simp only [zero_add, Finset.range_one, Int.reduceNeg, Finset.sum_singleton,
+          pow_zero, hfr0, one_mul]
       | succ k ih =>
         rw [Finset.sum_range_succ, ih, hfrSucc k]
         push_cast
@@ -172,7 +173,7 @@ theorem circleProd_eulerCharacteristicZero (Y : Type) [TopologicalSpace Y]
     rw [htelescope N]
     have : Subsingleton (SingularHomology ℚ Y N) := hvan N le_rfl
     rw [Module.finrank_zero_of_subsingleton]
-    simp
+    simp only [Int.reduceNeg, CharP.cast_eq_zero, mul_zero]
 
 /-- If `Y` is path-connected and has Euler characteristic zero, then `Circle × Y` has Euler
 characteristic zero. -/
@@ -325,7 +326,8 @@ def intervalMidHomeo (r : Ioo (0 : ℝ) 1) : I ≃ₜ I := by
 
 @[simp]
 lemma intervalMidHomeo_zero (r : Ioo (0 : ℝ) 1) : intervalMidHomeo r 0 = 0 := by
-  ext; simp [intervalMidHomeo]
+  ext; simp only [intervalMidHomeo, one_div, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+      Icc.coe_zero, inv_nonneg, Nat.ofNat_nonneg, ↓reduceIte, mul_zero, Icc.mk_zero]
 
 @[simp]
 lemma intervalMidHomeo_one (r : Ioo (0 : ℝ) 1) : intervalMidHomeo r 1 = 1 := by
@@ -496,7 +498,8 @@ theorem unitInterval_sq_finitelyManyOrbits : FinitelyManyOrbitsSpace (I × I) :=
           ((intervalMidHomeo ⟨y.val, hy⟩).prodCongr (Homeomorph.refl I)).trans
             (Homeomorph.prodComm I I), ?_⟩
         ext
-        · simp
+        · simp only [Homeomorph.trans_apply, Homeomorph.coe_prodCongr, Homeomorph.refl_apply,
+            Prod.map_apply, id_eq, Homeomorph.coe_prodComm, Prod.swap_prod_mk, Icc.coe_zero]
         · change (intervalMidHomeo ⟨y.val, hy⟩ half).val = y.val
           rw [intervalMidHomeo_half]
   · by_cases hx1 : x = 1
@@ -516,7 +519,9 @@ theorem unitInterval_sq_finitelyManyOrbits : FinitelyManyOrbitsSpace (I × I) :=
             (((intervalMidHomeo ⟨y.val, hy⟩).prodCongr (Homeomorph.refl I)).trans
               (Homeomorph.prodComm I I)).trans (flipUnitInterval.prodCongr (Homeomorph.refl I)), ?_⟩
           ext
-          · simp
+          · simp only [Homeomorph.trans_apply, Homeomorph.coe_prodCongr, Homeomorph.refl_apply,
+              Prod.map_apply, id_eq, Homeomorph.coe_prodComm, Prod.swap_prod_mk,
+              flipUnitInterval_zero, Icc.coe_one]
           · change (intervalMidHomeo ⟨y.val, hy⟩ half).val = y.val
             rw [intervalMidHomeo_half]
     · have hx : x.val ∈ Ioo (0 : ℝ) 1 :=
@@ -529,14 +534,15 @@ theorem unitInterval_sq_finitelyManyOrbits : FinitelyManyOrbitsSpace (I × I) :=
         ext
         · change (intervalMidHomeo ⟨x.val, hx⟩ half).val = x.val
           rw [intervalMidHomeo_half]
-        · simp
+        · simp only [Homeomorph.coe_prodCongr, Homeomorph.refl_apply, Prod.map_apply, id_eq,
+            Icc.coe_zero]
       · by_cases hy1 : y = 1
         · subst hy1
           refine ⟨(half, 0), by simp, (intervalMidHomeo ⟨x.val, hx⟩).prodCongr flipUnitInterval, ?_⟩
           ext
           · change (intervalMidHomeo ⟨x.val, hx⟩ half).val = x.val
             rw [intervalMidHomeo_half]
-          · simp
+          · simp only [Homeomorph.coe_prodCongr, Prod.map_apply, flipUnitInterval_zero, Icc.coe_one]
         · have hy : y.val ∈ Ioo (0 : ℝ) 1 :=
             ⟨lt_of_le_of_ne y.property.1 (fun h ↦ hy0 (Subtype.ext h.symm)),
              lt_of_le_of_ne y.property.2 (fun h ↦ hy1 (Subtype.ext h))⟩
@@ -611,18 +617,20 @@ theorem circle_prod_unitInterval_finitelyManyOrbits : FinitelyManyOrbitsSpace (C
   by_cases ht0 : t = 0
   · subst ht0
     refine ⟨(1, 0), by simp, (Homeomorph.mulLeft z).prodCongr (Homeomorph.refl I), ?_⟩
-    simp
+    simp only [Homeomorph.coe_prodCongr, Homeomorph.coe_mulLeft, Homeomorph.refl_apply,
+        Prod.map_apply, mul_one, id_eq]
   · by_cases ht1 : t = 1
     · subst ht1
       refine ⟨(1, 0), by simp, (Homeomorph.mulLeft z).prodCongr flipUnitInterval, ?_⟩
-      simp
+      simp only [Homeomorph.coe_prodCongr, Homeomorph.coe_mulLeft, Prod.map_apply, mul_one,
+          flipUnitInterval_zero]
     · have ht : t.val ∈ Ioo (0 : ℝ) 1 :=
         ⟨lt_of_le_of_ne t.property.1 (fun h ↦ ht0 (Subtype.ext h.symm)),
          lt_of_le_of_ne t.property.2 (fun h ↦ ht1 (Subtype.ext h))⟩
       refine ⟨(1, half), by simp,
         (Homeomorph.mulLeft z).prodCongr (intervalMidHomeo ⟨t.val, ht⟩), ?_⟩
       apply Prod.ext
-      · simp
+      · simp only [Homeomorph.coe_prodCongr, Homeomorph.coe_mulLeft, Prod.map_apply, mul_one]
       · apply Subtype.ext
         change (intervalMidHomeo ⟨t.val, ht⟩ half).val = t.val
         rw [intervalMidHomeo_half]
@@ -688,7 +696,7 @@ def cwStickHomeomorphOfHomeomorph {Y : Type u} [TopologicalSpace Y] (φ : X ≃�
   invFun := WedgeAt.paste (WedgeAt.inl ∘ φ.symm) WedgeAt.inr
   left_inv z := by
     cases z with
-    | glue => simp [WedgeAt.paste]
+    | glue => simp only [WedgeAt.paste, comp_apply, WedgeAt.inl_base, Homeomorph.symm_apply_apply]
     | left x =>
       have hne : φ x.val ≠ φ x₀ := fun h ↦ x.property (φ.injective h)
       simp only [WedgeAt.paste, comp_apply, WedgeAt.inl_of_ne hne, φ.symm_apply_apply]
@@ -697,7 +705,7 @@ def cwStickHomeomorphOfHomeomorph {Y : Type u} [TopologicalSpace Y] (φ : X ≃�
       simp only [WedgeAt.paste, WedgeAt.inr_of_ne t.property]
   right_inv z := by
     cases z with
-    | glue => simp [WedgeAt.paste]
+    | glue => simp only [WedgeAt.paste, comp_apply, Homeomorph.symm_apply_apply, WedgeAt.inl_base]
     | left y =>
       have hne : φ.symm y.val ≠ x₀ := fun h ↦ y.property (by rw [← φ.apply_symm_apply y.val, h])
       simp only [WedgeAt.paste, comp_apply, WedgeAt.inl_of_ne hne, φ.apply_symm_apply]
@@ -768,7 +776,8 @@ private def cwStickTipMap (X : Type u) (x₀ : X) : PartialEquiv (Fin 0 → ℝ)
     map_source' := fun _ _ ↦ rfl
     map_target' := fun _ _ ↦ by
       rw [Metric.mem_ball, dist_zero_right]
-      have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp [Pi.norm_def]
+      have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+          Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
       linarith
     left_inv' := fun v _ ↦ by ext i; exact i.elim0
     right_inv' := fun _ hx ↦ hx.symm }
@@ -781,7 +790,8 @@ private def cwStickStickMap (X : Type u) (x₀ : X) : PartialEquiv (Fin 1 → �
     target := WedgeAt.inr '' {t : I | 0 < (t : ℝ) ∧ (t : ℝ) < 1}
     map_source' := fun v hv ↦ by
       have h1 : |v 0| < 1 := by
-        simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
+        simpa only [Fin.isValue,
+            Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
       rcases abs_lt.mp h1 with ⟨hl, hr⟩
       refine ⟨unitIntervalCell1 v, ?_, rfl⟩
       change 0 < (unitIntervalCell1 v : ℝ) ∧ (unitIntervalCell1 v : ℝ) < 1
@@ -1009,7 +1019,8 @@ theorem cwStick_cwComplexSpace_of_zeroCell [T2Space X]
       | 0, Sum.inr _ =>
         refine ⟨fun _ ↦ ∅, fun v hv ↦ ?_⟩
         rw [Metric.mem_sphere, dist_zero_right] at hv
-        have : ‖v‖ = 0 := by simp [Pi.norm_def]
+        have : ‖v‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+            Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
         linarith
       | 1, Sum.inl i => exact hmaps_lift 1 i
       | 1, Sum.inr _ =>
@@ -1061,7 +1072,8 @@ theorem cwStick_cwComplexSpace_of_zeroCell [T2Space X]
           change WedgeAt.inr ⁻¹' A =
             WedgeAt.inr ⁻¹' (A ∩ cwStickStickMap X x₀ '' Metric.closedBall 0 1)
           rw [cwStickStickMap_image_closedBall]
-          ext t; simp
+          ext t; simp only [mem_preimage, preimage_inter, preimage_range, subset_univ,
+              inf_of_le_left]
         rw [hEq]
         exact (hA 1 (Sum.inr PUnit.unit)).preimage WedgeAt.continuous_inr)
     (union' := by
@@ -1136,7 +1148,7 @@ def cwStickRetractHomotopy [T1Space X] :
     have h1 : ContinuousOn F S₁ := by
       refine continuous_snd.continuousOn.congr ?_
       rintro ⟨t, _⟩ ⟨_, x, rfl⟩
-      simp [F]
+      simp only [WedgeAt.paste_inl, F]
     have h2 : ContinuousOn F S₂ := by
       have hc : Continuous (fun p : I × CWStick X x₀ ↦
           WedgeAt.inr (X := X) (x₀ := x₀) (y₀ := (0 : I)) (p.1 * WedgeAt.retractRight p.2)) :=
@@ -1153,17 +1165,23 @@ def cwStickRetractHomotopy [T1Space X] :
     exact h1.union_of_isClosed h2 hS₁ hS₂
   map_zero_left z := by
     cases z with
-    | glue => simp [WedgeAt.paste, WedgeAt.retractLeft]
-    | left x => simp [WedgeAt.paste, WedgeAt.retractLeft, WedgeAt.inl_of_ne x.property]
-    | right s => simp [WedgeAt.paste, WedgeAt.retractLeft]
+    | glue => simp only [WedgeAt.paste, WedgeAt.inl_base, ContinuousMap.comp_apply,
+        ContinuousMap.coe_mk, WedgeAt.retractLeft]
+    | left x => simp only [WedgeAt.paste, ne_eq, WedgeAt.inl_of_ne x.property, Subtype.coe_eta,
+        ContinuousMap.comp_apply, ContinuousMap.coe_mk, WedgeAt.retractLeft]
+    | right s => simp only [WedgeAt.paste, ne_eq, zero_mul, WedgeAt.inr_base,
+        ContinuousMap.comp_apply, ContinuousMap.coe_mk, WedgeAt.retractLeft, WedgeAt.inl_base]
   map_one_left z := by
     cases z with
-    | glue => simp [WedgeAt.paste]
-    | left x => simp [WedgeAt.paste, WedgeAt.inl_of_ne x.property]
-    | right s => simp [WedgeAt.paste, WedgeAt.inr_of_ne s.property]
+    | glue => simp only [WedgeAt.paste, WedgeAt.inl_base, ContinuousMap.id_apply]
+    | left x => simp only [WedgeAt.paste, ne_eq, WedgeAt.inl_of_ne x.property, Subtype.coe_eta,
+        ContinuousMap.id_apply]
+    | right s => simp only [WedgeAt.paste, ne_eq, one_mul, WedgeAt.inr_of_ne s.property,
+        Subtype.coe_eta, ContinuousMap.id_apply]
   prop' t z hz := by
     obtain ⟨x, rfl⟩ := hz
-    simp
+    simp only [ContinuousMap.coe_mk, WedgeAt.paste_inl, ContinuousMap.comp_apply,
+        WedgeAt.retractLeft_inl]
 
 /-- `CWStick X x₀` is homotopy equivalent to `X` (contracting the stick onto `x₀`). -/
 def cwStickHomotopyEquiv [T1Space X] :
@@ -1483,7 +1501,7 @@ private lemma cwStick_pi_right_trivial [T1Space X] [hA : AsphericalSpace X] {m :
         ((hcollar_cont.comp (continuous_const.prodMk continuous_id)).mul continuous_const))
       (continuous_cubeRad m) continuous_const fun u hu ↦ ?_
     rw [hf₁_outer u hu.ge, hs_eq, WedgeAt.retractLeft_inr, WedgeAt.inl_base, hu, collarParam_half]
-    simp
+    simp only [unitInterval.symm_one, ne_eq, zero_mul, WedgeAt.inr_base]
   let f₂ : GenLoop (Fin (m + 1)) (CWStick X x₀) (WedgeAt.right s) :=
     ⟨⟨f₂Fun, hf₂_cont⟩, fun u hu ↦ by
       have hr1 : cubeRad u = 1 := cubeRad_eq_one_of_mem_boundary hu
@@ -1538,7 +1556,8 @@ private lemma cwStick_pi_right_trivial [T1Space X] [hA : AsphericalSpace X] {m :
       (WedgeAt.continuous_inr.comp
         ((hcollar_cont.comp (continuous_const.prodMk continuous_id)).mul continuous_const))
       (continuous_cubeRad m) continuous_const fun u hu ↦ by
-        rw [hu, collarParam_half]; simp
+        rw [hu, collarParam_half]; simp only [unitInterval.symm_one, ne_eq, zero_mul,
+            WedgeAt.inr_base]
   let f₃ : GenLoop (Fin (m + 1)) (CWStick X x₀) (WedgeAt.right s) :=
     ⟨⟨f₃Fun, hf₃_cont⟩, fun u hu ↦ by
       have hr1 : cubeRad u = 1 := cubeRad_eq_one_of_mem_boundary hu
@@ -2068,7 +2087,8 @@ theorem cwStick_homeo_fixes_glue_of_noCutPoints [T1Space X] [PreconnectedSpace X
     · intro hnot hconn
       apply hnot
       have himg' : h.symm '' ({h z}ᶜ : Set (CWStick X x₀)) = ({z}ᶜ : Set (CWStick X x₀)) := by
-        rw [← himg]; ext a; simp
+        rw [← himg]; ext a; simp only [mem_image, mem_compl_iff, mem_singleton_iff,
+            exists_exists_and_eq_and, Homeomorph.symm_apply_apply, exists_eq_right]
       exact himg' ▸ hconn.image h.symm h.symm.continuous.continuousOn
   have hgC : h WedgeAt.glue ∈ C := (hCinv WedgeAt.glue).mpr
     (by rw [hCeq]; exact ⟨0, show ((0 : I) : ℝ) < 1 from zero_lt_one, WedgeAt.inr_base⟩)
@@ -2206,7 +2226,7 @@ theorem cwStick_not_stronglyLocallyHomogeneous [T1Space X] [PreconnectedSpace X]
   intro hslh
   obtain ⟨U, hUo, hgU, _, htrans⟩ := hslh.out WedgeAt.glue Set.univ isOpen_univ trivial
   have hpre : IsOpen (WedgeAt.inr ⁻¹' U) := hUo.preimage WedgeAt.continuous_inr
-  have h0U : (0 : I) ∈ WedgeAt.inr ⁻¹' U := by simpa using hgU
+  have h0U : (0 : I) ∈ WedgeAt.inr ⁻¹' U := by simpa only [mem_preimage, WedgeAt.inr_base] using hgU
   rw [Metric.isOpen_iff] at hpre
   obtain ⟨ε, hε, hball⟩ := hpre 0 h0U
   let s : I := ⟨min (ε / 2) (1 / 2), le_min (by linarith) (by norm_num),
@@ -2230,8 +2250,8 @@ def cwStickSlideRight (φ : I ≃ₜ I) (h0 : φ 0 = 0) : CWStick X x₀ ≃ₜ 
   invFun := WedgeAt.paste WedgeAt.inl (WedgeAt.inr ∘ φ.symm)
   left_inv z := by
     cases z with
-    | glue => simp [WedgeAt.paste]
-    | left x => simp [WedgeAt.paste, WedgeAt.inl_of_ne x.property]
+    | glue => simp only [WedgeAt.paste, WedgeAt.inl_base]
+    | left x => simp only [WedgeAt.paste, ne_eq, WedgeAt.inl_of_ne x.property, Subtype.coe_eta]
     | right s =>
       have hne : φ s.val ≠ 0 := fun h ↦ s.property (φ.injective (h.trans h0.symm))
       simp only [WedgeAt.paste, comp_apply, WedgeAt.inr_of_ne hne, φ.symm_apply_apply]
@@ -2239,8 +2259,8 @@ def cwStickSlideRight (φ : I ≃ₜ I) (h0 : φ 0 = 0) : CWStick X x₀ ≃ₜ 
   right_inv z := by
     have h0' : φ.symm 0 = 0 := φ.symm_apply_eq.mpr h0.symm
     cases z with
-    | glue => simp [WedgeAt.paste]
-    | left x => simp [WedgeAt.paste, WedgeAt.inl_of_ne x.property]
+    | glue => simp only [WedgeAt.paste, WedgeAt.inl_base]
+    | left x => simp only [WedgeAt.paste, ne_eq, WedgeAt.inl_of_ne x.property, Subtype.coe_eta]
     | right s =>
       have hne : φ.symm s.val ≠ 0 := fun h ↦ s.property (φ.symm.injective (h.trans h0'.symm))
       simp only [WedgeAt.paste, comp_apply, WedgeAt.inr_of_ne hne, φ.apply_symm_apply]
@@ -2283,8 +2303,8 @@ private lemma slh_stabilizer_transitive_compl [T1Space X] [hSLH : StronglyLocall
     obtain ⟨g, hgy, hgsupp⟩ := htrans y hyU z hzU
     have hx₀U : x₀ ∉ U := fun h ↦ hUsub h rfl
     refine ⟨hUsub hzU, f.trans g, ?_, ?_⟩
-    · simp [hf0, hgsupp x₀ hx₀U]
-    · simp [hfa, hgy]
+    · simp only [Homeomorph.trans_apply, hf0, hgsupp x₀ hx₀U]
+    · simp only [Homeomorph.trans_apply, hfa, hgy]
   have hO'_open : IsOpen (({x₀}ᶜ : Set X) \ O) := by
     rw [isOpen_iff_mem_nhds]
     rintro y ⟨hyne, hynO⟩
@@ -2314,21 +2334,21 @@ def cwStickSlideLeft (f : X ≃ₜ X) (hf0 : f x₀ = x₀) : CWStick X x₀ ≃
   left_inv z := by
     have hf0' : f.symm x₀ = x₀ := f.symm_apply_eq.mpr hf0.symm
     cases z with
-    | glue => simp [WedgeAt.paste, hf0, hf0']
+    | glue => simp only [WedgeAt.paste, comp_apply, hf0, WedgeAt.inl_base, hf0']
     | left x =>
       have hne : f x.val ≠ x₀ := fun h ↦ x.property (f.injective (h.trans hf0.symm))
       simp only [WedgeAt.paste, Function.comp_apply, WedgeAt.inl_of_ne hne, f.symm_apply_apply]
       exact WedgeAt.inl_of_ne x.property
-    | right s => simp [WedgeAt.paste, WedgeAt.inr_of_ne s.property]
+    | right s => simp only [WedgeAt.paste, ne_eq, WedgeAt.inr_of_ne s.property, Subtype.coe_eta]
   right_inv z := by
     have hf0' : f.symm x₀ = x₀ := f.symm_apply_eq.mpr hf0.symm
     cases z with
-    | glue => simp [WedgeAt.paste, hf0, hf0']
+    | glue => simp only [WedgeAt.paste, comp_apply, hf0', WedgeAt.inl_base, hf0]
     | left x =>
       have hne : f.symm x.val ≠ x₀ := fun h ↦ x.property (f.symm.injective (h.trans hf0'.symm))
       simp only [WedgeAt.paste, Function.comp_apply, WedgeAt.inl_of_ne hne, f.apply_symm_apply]
       exact WedgeAt.inl_of_ne x.property
-    | right s => simp [WedgeAt.paste, WedgeAt.inr_of_ne s.property]
+    | right s => simp only [WedgeAt.paste, ne_eq, WedgeAt.inr_of_ne s.property, Subtype.coe_eta]
   continuous_toFun :=
     WedgeAt.continuous_paste (WedgeAt.continuous_inl.comp f.continuous) WedgeAt.continuous_inr
       (by simp [hf0])
@@ -2475,12 +2495,14 @@ private lemma euclSphere_compl_singleton_isPreconnected (k : ℕ) (p₀ : EuclSp
           hraw_sphere
       source' := by
         apply Subtype.ext
-        have h0 : raw 0 = -p₀.val := by simp [raw]
+        have h0 : raw 0 = -p₀.val := by simp only [smul_neg, Icc.coe_zero, sub_zero, one_smul,
+            zero_smul, add_zero, raw]
         change ‖raw 0‖⁻¹ • raw 0 = -p₀.val
         rw [h0, norm_neg, hp_norm, inv_one, one_smul]
       target' := by
         apply Subtype.ext
-        have h1 : raw 1 = x.val := by simp [raw]
+        have h1 : raw 1 = x.val := by simp only [smul_neg, Icc.coe_one, sub_self, zero_smul,
+            neg_zero, one_smul, zero_add, raw]
         change ‖raw 1‖⁻¹ • raw 1 = x.val
         rw [h1, hx_norm, inv_one, one_smul] }
   refine ⟨γ, fun t hEq ↦ ?_⟩
@@ -2539,7 +2561,9 @@ private lemma euclSphere3_compl_antipodal_isPreconnected :
         rw [PiLp.norm_sq_eq_of_L2, Fin.sum_univ_four]
         have hy2 : ‖y.val‖ ^ 2 = 1 := by rw [hy]; norm_num
         rw [PiLp.norm_sq_eq_of_L2, Fin.sum_univ_three] at hy2
-        simpa using hy2
+        simpa only [Nat.reduceAdd, Fin.isValue, Matrix.cons_val_zero, Real.norm_eq_abs, sq_abs,
+            Matrix.cons_val_one, Matrix.cons_val, norm_zero, ne_eq, OfNat.ofNat_ne_zero,
+            not_false_eq_true, zero_pow, add_zero] using hy2
       nlinarith [norm_nonneg (!₂[y.val 0, y.val 1, y.val 2, 0] : EuclideanSpace ℝ (Fin 4))]⟩
   have heqIncl_cont : Continuous eqIncl :=
     ((PiLp.continuous_toLp 2 _).comp (continuous_pi fun i : Fin 4 ↦ by
@@ -2554,7 +2578,9 @@ private lemma euclSphere3_compl_antipodal_isPreconnected :
   let e0 : EuclSphere 2 := ⟨!₂[1, 0, 0], by
     rw [mem_sphere_zero_iff_norm]
     have hsq : ‖(!₂[1, 0, 0] : EuclideanSpace ℝ (Fin 3))‖ ^ 2 = 1 := by
-      rw [PiLp.norm_sq_eq_of_L2, Fin.sum_univ_three]; simp
+      rw [PiLp.norm_sq_eq_of_L2, Fin.sum_univ_three]; simp only [Fin.isValue, Matrix.cons_val_zero,
+          norm_one, one_pow, Matrix.cons_val_one, norm_zero, ne_eq, OfNat.ofNat_ne_zero,
+          not_false_eq_true, zero_pow, add_zero, Matrix.cons_val]
     nlinarith [norm_nonneg (!₂[1, 0, 0] : EuclideanSpace ℝ (Fin 3))]⟩
   suffices hpc : IsPathConnected S from hpc.isConnected.isPreconnected
   have : PathConnectedSpace (EuclSphere 2) := euclSphere_pathConnected 1
@@ -2564,7 +2590,7 @@ private lemma euclSphere3_compl_antipodal_isPreconnected :
     have hx2 : x.val 0 ^ 2 + x.val 1 ^ 2 + x.val 2 ^ 2 + x.val 3 ^ 2 = 1 := by
       have hsq : ‖x.val‖ ^ 2 = 1 := by rw [mem_sphere_zero_iff_norm.mp x.property]; norm_num
       rw [PiLp.norm_sq_eq_of_L2, Fin.sum_univ_four] at hsq
-      simpa [Real.norm_eq_abs, sq_abs] using hsq
+      simpa only [Nat.reduceAdd, Fin.isValue, Real.norm_eq_abs, sq_abs] using hsq
     by_contra hle
     push Not at hle
     have h0 : x.val 0 = 0 ∧ x.val 1 = 0 ∧ x.val 2 = 0 := by
@@ -2580,7 +2606,8 @@ private lemma euclSphere3_compl_antipodal_isPreconnected :
     have c0 := congrArg (fun w : EuclideanSpace ℝ (Fin 3) ↦ w 0) h0
     have c1 := congrArg (fun w : EuclideanSpace ℝ (Fin 3) ↦ w 1) h0
     have c2 := congrArg (fun w : EuclideanSpace ℝ (Fin 3) ↦ w 2) h0
-    simp [v3] at c0 c1 c2
+    simp only [Fin.isValue, Nat.reduceAdd, Matrix.cons_val_zero, PiLp.zero_apply,
+        Matrix.cons_val_one, Matrix.cons_val, v3] at c0 c1 c2
     nlinarith
   let yx : EuclSphere 2 := ⟨‖v3‖⁻¹ • v3, by
     rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
@@ -2595,7 +2622,8 @@ private lemma euclSphere3_compl_antipodal_isPreconnected :
     have c0 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 0) h0
     have c1 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 1) h0
     have c2 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 2) h0
-    simp [raw] at c0 c1 c2
+    simp only [Fin.isValue, Nat.reduceAdd, Matrix.cons_val_zero, PiLp.zero_apply,
+        Matrix.cons_val_one, Matrix.cons_val, raw] at c0 c1 c2
     nlinarith
   have hraw_cont : Continuous raw :=
     (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i : Fin 4 ↦ by
@@ -2607,7 +2635,9 @@ private lemma euclSphere3_compl_antipodal_isPreconnected :
   have hnorm0 : ‖raw 0‖ = ‖v3‖ := by
     have hsq : ‖raw 0‖ ^ 2 = ‖v3‖ ^ 2 := by
       rw [PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2, Fin.sum_univ_four, Fin.sum_univ_three]
-      simp [raw, v3]
+      simp only [Nat.reduceAdd, Fin.isValue, Icc.coe_zero, zero_mul, Matrix.cons_val_zero,
+          Real.norm_eq_abs, sq_abs, Matrix.cons_val_one, Matrix.cons_val, norm_zero, ne_eq,
+          OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero, raw, v3]
     nlinarith [norm_nonneg (raw 0), norm_nonneg v3]
   have hraw_sphere : ∀ t : I, ‖raw t‖⁻¹ • raw t ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
     fun t ↦ by
@@ -2633,22 +2663,42 @@ private lemma euclSphere3_compl_antipodal_isPreconnected :
     constructor
     · intro h
       have c0 : ‖raw t‖⁻¹ * x.val 0 = 0 := by
-        simpa [γ₂, raw] using congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 0) h
+        simpa only [Nat.reduceAdd, Fin.isValue, mul_eq_zero, inv_eq_zero, norm_eq_zero,
+            WithLp.toLp_eq_zero, Matrix.cons_eq_zero_iff, Icc.coe_eq_zero, Matrix.zero_empty,
+            and_true, Path.coe_mk', ContinuousMap.coe_mk, PiLp.smul_apply, Matrix.cons_val_zero,
+            smul_eq_mul, raw, γ₂] using congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 0) h
       have c1 : ‖raw t‖⁻¹ * x.val 1 = 0 := by
-        simpa [γ₂, raw] using congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 1) h
+        simpa only [Nat.reduceAdd, Fin.isValue, mul_eq_zero, inv_eq_zero, norm_eq_zero,
+            WithLp.toLp_eq_zero, Matrix.cons_eq_zero_iff, Icc.coe_eq_zero, Matrix.zero_empty,
+            and_true, Path.coe_mk', ContinuousMap.coe_mk, PiLp.smul_apply, Matrix.cons_val_one,
+            Matrix.cons_val_zero, smul_eq_mul, raw,
+            γ₂] using congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 1) h
       have c2 : ‖raw t‖⁻¹ * x.val 2 = 0 := by
-        simpa [γ₂, raw] using congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 2) h
+        simpa only [Nat.reduceAdd, Fin.isValue, mul_eq_zero, inv_eq_zero, norm_eq_zero,
+            WithLp.toLp_eq_zero, Matrix.cons_eq_zero_iff, Icc.coe_eq_zero, Matrix.zero_empty,
+            and_true, Path.coe_mk', ContinuousMap.coe_mk, PiLp.smul_apply, Matrix.cons_val,
+            smul_eq_mul, raw, γ₂] using congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 2) h
       have h0 := (mul_eq_zero.mp c0).resolve_left hinv
       have h1 := (mul_eq_zero.mp c1).resolve_left hinv
       have h2 := (mul_eq_zero.mp c2).resolve_left hinv
       nlinarith
     · intro h
       have c0 : ‖raw t‖⁻¹ * x.val 0 = 0 := by
-        simpa [γ₂, raw] using congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 0) h
+        simpa only [Nat.reduceAdd, Fin.isValue, mul_eq_zero, inv_eq_zero, norm_eq_zero,
+            WithLp.toLp_eq_zero, Matrix.cons_eq_zero_iff, Icc.coe_eq_zero, Matrix.zero_empty,
+            and_true, Path.coe_mk', ContinuousMap.coe_mk, PiLp.smul_apply, Matrix.cons_val_zero,
+            smul_eq_mul, raw, γ₂] using congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 0) h
       have c1 : ‖raw t‖⁻¹ * x.val 1 = 0 := by
-        simpa [γ₂, raw] using congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 1) h
+        simpa only [Nat.reduceAdd, Fin.isValue, mul_eq_zero, inv_eq_zero, norm_eq_zero,
+            WithLp.toLp_eq_zero, Matrix.cons_eq_zero_iff, Icc.coe_eq_zero, Matrix.zero_empty,
+            and_true, Path.coe_mk', ContinuousMap.coe_mk, PiLp.smul_apply, Matrix.cons_val_one,
+            Matrix.cons_val_zero, smul_eq_mul, raw,
+            γ₂] using congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 1) h
       have c2 : ‖raw t‖⁻¹ * x.val 2 = 0 := by
-        simpa [γ₂, raw] using congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 2) h
+        simpa only [Nat.reduceAdd, Fin.isValue, mul_eq_zero, inv_eq_zero, norm_eq_zero,
+            WithLp.toLp_eq_zero, Matrix.cons_eq_zero_iff, Icc.coe_eq_zero, Matrix.zero_empty,
+            and_true, Path.coe_mk', ContinuousMap.coe_mk, PiLp.smul_apply, Matrix.cons_val,
+            smul_eq_mul, raw, γ₂] using congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 2) h
       have h0 := (mul_eq_zero.mp c0).resolve_left hinv
       have h1 := (mul_eq_zero.mp c1).resolve_left hinv
       have h2 := (mul_eq_zero.mp c2).resolve_left hinv
@@ -2662,7 +2712,9 @@ theorem realProjectiveThreeSpace_compl_singleton_isPreconnected :
   let n0 : EuclSphere 3 := ⟨!₂[0, 0, 0, 1], by
     rw [mem_sphere_zero_iff_norm]
     have hsq : ‖(!₂[0, 0, 0, 1] : EuclideanSpace ℝ (Fin 4))‖ ^ 2 = 1 := by
-      rw [PiLp.norm_sq_eq_of_L2, Fin.sum_univ_four]; simp
+      rw [PiLp.norm_sq_eq_of_L2, Fin.sum_univ_four]; simp only [Fin.isValue, Matrix.cons_val_zero,
+          norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, Matrix.cons_val_one,
+          add_zero, Matrix.cons_val, norm_one, one_pow, zero_add]
     nlinarith [norm_nonneg (!₂[0, 0, 0, 1] : EuclideanSpace ℝ (Fin 4))]⟩
   have himg : qRP3 '' S = ({qRP3 n0}ᶜ : Set RealProjectiveThreeSpace) := by
     ext y

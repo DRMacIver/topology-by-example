@@ -176,11 +176,11 @@ theorem isCompact_invSucc : IsCompact (insert 0 (range fun n : ℕ ↦ 1 / ((n :
   tendsto_inv_succ.isCompact_insert_range
 
 theorem acc_even (m : ℕ) : acc (2 * m) = 1 + 1 / ((m : ℝ) + 1) := by
-  simp [acc, Nat.mul_div_cancel_left m two_pos]
+  simp only [acc, even_two, Even.mul_right, ↓reduceIte, Nat.mul_div_cancel_left m two_pos, one_div]
 
 theorem acc_odd (m : ℕ) : acc (2 * m + 1) = -1 - 1 / ((m : ℝ) + 1) := by
   have h : (2 * m + 1) / 2 = m := by omega
-  simp [acc, h, Nat.not_even_bit1]
+  simp only [acc, Nat.not_even_bit1, ↓reduceIte, h, one_div]
 
 theorem W_eq : W = (fun x ↦ 1 + x) '' insert 0 (range fun n : ℕ ↦ 1 / ((n : ℝ) + 1)) ∪
     (fun x ↦ -1 - x) '' insert 0 (range fun n : ℕ ↦ 1 / ((n : ℝ) + 1)) := by
@@ -229,7 +229,7 @@ theorem isClosed_Sset : IsClosed Sset := by
     exact ⟨hq.1, sub_ne_zero.1 hq.2⟩
   have : Sset = {p : ℝ × ℝ | p.1 ∈ Icc (0 : ℝ) 2 ∧ p.2 ∈ Icc (-1 : ℝ) 1} ∩
       {p : ℝ × ℝ | p.1 ∈ Ioo (0 : ℝ) 2 → p.2 = sigma p.1} := by
-    ext q; simp [Sset, and_assoc]
+    ext q; simp only [Sset, mem_Icc, mem_Ioo, and_imp, and_assoc, mem_ofPred_eq, mem_inter_iff]
   rw [this]
   exact h1.inter h2
 
@@ -396,10 +396,10 @@ namespace Uac
 /-! ### Accordion indices and bridge parameters -/
 
 theorem acc_of_even {k : ℕ} (hk : Even k) : acc k = 1 + 1 / ((k / 2 : ℕ) + 1 : ℝ) := by
-  simp [acc, hk]
+  simp only [acc, hk, ↓reduceIte, one_div]
 
 theorem acc_of_odd {k : ℕ} (hk : ¬Even k) : acc k = -1 - 1 / ((k / 2 : ℕ) + 1 : ℝ) := by
-  simp [acc, hk]
+  simp only [acc, hk, ↓reduceIte, one_div]
 
 theorem inv_pos' (k : ℕ) : 0 < 1 / ((k / 2 : ℕ) + 1 : ℝ) := by positivity
 
@@ -460,7 +460,7 @@ theorem eventually_abs_acc_lt {ε : ℝ} (hε : 0 < ε) : ∃ K, ∀ k ≥ K, |a
 theorem sk_of_even {k : ℕ} (hk : Even k) : sk k = k + 1 := by
   have h : 2 * (k / 2) = k := Nat.two_mul_div_two_of_even hk
   have h' : (2 * ((k / 2 : ℕ) : ℝ)) = k := by exact_mod_cast h
-  simp [sk, hk, h']
+  simp only [sk, hk, ↓reduceIte, h']
 
 theorem sk_of_odd {k : ℕ} (hk : ¬Even k) : sk k = -(k + 2) := by
   have h : 2 * (k / 2) + 1 = k := Nat.two_mul_div_two_add_one_of_odd (Nat.not_even_iff_odd.1 hk)
@@ -538,8 +538,8 @@ theorem wMinus_lt_neg_one (k : ℕ) : wMinus k < -1 := by
 theorem wPlus_wMinus (k : ℕ) :
     (wPlus k = acc k ∧ wMinus k = acc (k + 1)) ∨ (wPlus k = acc (k + 1) ∧ wMinus k = acc k) := by
   by_cases hk : Even k
-  · left; simp [wPlus, wMinus, hk]
-  · right; simp [wPlus, wMinus, hk]
+  · left; simp only [wPlus, hk, ↓reduceIte, wMinus, and_self]
+  · right; simp only [wPlus, hk, ↓reduceIte, wMinus, and_self]
 
 /-! ### Pages -/
 
@@ -574,7 +574,7 @@ theorem fst_mem_Ioo_of_mem_line {q : E4} {w : ℝ} (h : q ∈ line w) : q.1 ∈ 
   obtain ⟨s, rfl⟩ := h; exact alpha_mem_Ioo s
 
 theorem b_eq_sigma_of_mem_line {q : E4} {w : ℝ} (h : q ∈ line w) : q.2.1 = sigma q.1 := by
-  obtain ⟨s, rfl⟩ := h; simp [sigma_alpha]
+  obtain ⟨s, rfl⟩ := h; simp only [pt_b, pt_fst, sigma_alpha]
 
 theorem d_eq_zero_of_mem_line {q : E4} {w : ℝ} (h : q ∈ line w) : q.2.2.2 = 0 := by
   obtain ⟨s, rfl⟩ := h; rfl
@@ -617,7 +617,7 @@ theorem fst_of_mem_bridge {q : E4} {k : ℕ} (h : q ∈ bridge k) : q.1 = alpha 
   obtain ⟨θ, -, rfl⟩ := h; rfl
 
 theorem b_of_mem_bridge {q : E4} {k : ℕ} (h : q ∈ bridge k) : q.2.1 = 1 := by
-  obtain ⟨θ, -, rfl⟩ := h; simp [bridgePt, cos_pi_sk]
+  obtain ⟨θ, -, rfl⟩ := h; simp only [bridgePt, cos_pi_sk, neg_neg]
 
 theorem b_eq_sigma_of_mem_bridge {q : E4} {k : ℕ} (h : q ∈ bridge k) : q.2.1 = sigma q.1 := by
   rw [b_of_mem_bridge h, fst_of_mem_bridge h, sigma_alpha, cos_pi_sk]; norm_num
@@ -796,21 +796,21 @@ theorem eq_of_mem_fiveOd_b {q : E4} (h : q ∈ fiveOd) (hb : q.2.1 = -1) :
   · obtain ⟨h1, -, h3, h4⟩ := h
     simp only at h1 h3 h4
     rw [gA_of_le (by norm_num)] at h3
-    left; simp [h1, h3, h4]
+    left; simp only [h1, h3, mul_one, h4]
   · obtain ⟨h3, h4, ⟨h1, -⟩ | ⟨h2, -⟩⟩ := h
-    · simp only at h1 h3 h4; right; left; simp [h1, h3, h4]
+    · simp only at h1 h3 h4; right; left; simp only [h1, h3, h4]
     · norm_num at h2
   · obtain ⟨h1, -, h3, h4⟩ := h
     simp only at h1 h3 h4
     rw [gA_of_le (by norm_num)] at h3
-    right; right; left; simp [h1, h3, h4]
+    right; right; left; simp only [h1, h3, mul_one, h4]
   · obtain ⟨h3, h4, ⟨h1, -⟩ | ⟨h2, -⟩⟩ := h
-    · simp only at h1 h3 h4; right; right; right; left; simp [h1, h3, h4]
+    · simp only at h1 h3 h4; right; right; right; left; simp only [h1, h3, h4]
     · norm_num at h2
   · obtain ⟨h1, -, h3, h4⟩ := h
     simp only at h1 h3 h4
     rw [gA_of_le (by norm_num)] at h3
-    right; right; right; right; simp [h1, h3, h4]
+    right; right; right; right; simp only [h1, h3, mul_one, h4]
 
 theorem psi_alpha_zero : psi (alpha 0) = 1 := by norm_num [alpha, psi]
 
@@ -916,20 +916,21 @@ theorem tendsto_brE : Tendsto brE atTop (𝓝 (2, 1, -1)) := by
       fun m : ℕ ↦ 2 - (1 / 2) * (1 / ((m : ℝ) + 1)) := by
     funext m; rw [alpha_sk_of_even (even_two_mul' m)]; push_cast; field_simp
   have h2 : (fun m : ℕ ↦ wPlus (2 * m)) = fun m : ℕ ↦ 1 + 1 / ((m : ℝ) + 1) := by
-    funext m; simp [wPlus, even_two_mul' m, acc_even]
+    funext m; simp only [wPlus, even_two_mul' m, ↓reduceIte, acc_even, one_div]
   have h3 : (fun m : ℕ ↦ wMinus (2 * m)) = fun m : ℕ ↦ -1 - 1 / ((m : ℝ) + 1) := by
-    funext m; simp [wMinus, even_two_mul' m, acc_odd]
+    funext m; simp only [wMinus, even_two_mul' m, ↓reduceIte, acc_odd, one_div]
   refine Tendsto.prodMk_nhds ?_ (Tendsto.prodMk_nhds ?_ ?_)
   · rw [h1]
     simpa using (tendsto_const_nhds (x := (2 : ℝ))).sub (tendsto_inv_succ.const_mul (1 / 2 : ℝ))
-  · rw [h2]; simpa using tendsto_inv_succ.const_add (1 : ℝ)
-  · rw [h3]; simpa using (tendsto_const_nhds (x := (-1 : ℝ))).sub tendsto_inv_succ
+  · rw [h2]; simpa only [one_div, add_zero] using tendsto_inv_succ.const_add (1 : ℝ)
+  · rw [h3]; simpa only [one_div,
+      sub_zero] using (tendsto_const_nhds (x := (-1 : ℝ))).sub tendsto_inv_succ
 
 theorem tendsto_brO : Tendsto brO atTop (𝓝 (0, 1, -1)) := by
   have hs : Tendsto (fun m : ℕ ↦ 1 / ((m : ℝ) + 1 + 1)) atTop (𝓝 0) := by
     have := tendsto_inv_succ.comp (tendsto_add_atTop_nat 1)
     refine this.congr fun m ↦ ?_
-    simp
+    simp only [one_div, Function.comp_apply, Nat.cast_add, Nat.cast_one]
   have h1 : (fun m : ℕ ↦ alpha (sk (2 * m + 1))) =
       fun m : ℕ ↦ (1 / 2) * (1 / ((m : ℝ) + 1 + 1)) := by
     funext m; rw [alpha_sk_of_odd (not_even_two_mul_add_one m)]; push_cast; field_simp; ring
@@ -938,11 +939,12 @@ theorem tendsto_brO : Tendsto brO atTop (𝓝 (0, 1, -1)) := by
     have : 2 * m + 1 + 1 = 2 * (m + 1) := by ring
     simp only [wPlus, not_even_two_mul_add_one m, ↓reduceIte, this, acc_even]; push_cast; ring
   have h3 : (fun m : ℕ ↦ wMinus (2 * m + 1)) = fun m : ℕ ↦ -1 - 1 / ((m : ℝ) + 1) := by
-    funext m; simp [wMinus, not_even_two_mul_add_one m, acc_odd]
+    funext m; simp only [wMinus, not_even_two_mul_add_one m, ↓reduceIte, acc_odd, one_div]
   refine Tendsto.prodMk_nhds ?_ (Tendsto.prodMk_nhds ?_ ?_)
-  · rw [h1]; simpa using hs.const_mul (1 / 2 : ℝ)
-  · rw [h2]; simpa using hs.const_add (1 : ℝ)
-  · rw [h3]; simpa using (tendsto_const_nhds (x := (-1 : ℝ))).sub tendsto_inv_succ
+  · rw [h1]; simpa only [one_div, mul_zero] using hs.const_mul (1 / 2 : ℝ)
+  · rw [h2]; simpa only [one_div, add_zero] using hs.const_add (1 : ℝ)
+  · rw [h3]; simpa only [one_div,
+      sub_zero] using (tendsto_const_nhds (x := (-1 : ℝ))).sub tendsto_inv_succ
 
 /-- The parameter set of all bridges, with the two degenerate limits. -/
 noncomputable def brSet : Set (ℝ × ℝ × ℝ) :=
@@ -1136,15 +1138,15 @@ private theorem continuousOn_sh : ContinuousOn sh {w | w ≠ 0} := by
   rcases lt_or_gt_of_ne (show w ≠ 0 from hw) with h | h
   · have he : (fun v : ℝ ↦ 2 + 1 / v) =ᶠ[𝓝 w] sh := by
       filter_upwards [Iio_mem_nhds h] with v hv
-      simp [sh, not_lt.2 (le_of_lt (show v < 0 from hv))]
+      simp only [one_div, sh, not_lt.2 (le_of_lt (show v < 0 from hv)), ↓reduceIte]
     exact (continuousAt_const.add (continuousAt_const.div continuousAt_id h.ne)).congr he
   · have he : (fun v : ℝ ↦ -v) =ᶠ[𝓝 w] sh := by
       filter_upwards [Ioi_mem_nhds h] with v hv
-      simp [sh, show (0 : ℝ) < v from hv]
+      simp only [sh, show (0 : ℝ) < v from hv, ↓reduceIte]
     exact continuousAt_id.neg.congr he
 
 /-- The shift sends the page `1` to the page `-1`. -/
-theorem sh_one : sh 1 = -1 := by simp [sh]
+theorem sh_one : sh 1 = -1 := by simp only [sh, zero_lt_one, ↓reduceIte]
 
 /-- The shift sends the page `-1` to the page `1`. -/
 theorem sh_neg_one : sh (-1) = 1 := by norm_num [sh]
@@ -1239,7 +1241,7 @@ private theorem continuous_hcorr : Continuous hcorr := by
   unfold hcorr; fun_prop
 
 /-- `alpha 0 = 1`. -/
-theorem alpha_zero : alpha 0 = 1 := by simp [alpha]
+theorem alpha_zero : alpha 0 = 1 := by simp only [alpha, abs_zero, add_zero, div_one]
 
 private theorem alpha_three : alpha 3 = 7 / 4 := by norm_num [alpha]
 
@@ -1259,7 +1261,7 @@ private theorem hcorr_two : hcorr 2 = 0 := by
 
 private theorem Fmap_of_psi_eq_zero {a b v : ℝ} (h : psi a = 0) :
     Fmap ((a, b), v) = (a, b, 0, 0) := by
-  simp [Fmap, h]
+  simp only [Fmap, h, zero_mul]
 
 /-- The first coordinate of the stretching on the pages. -/
 theorem fhat1_alpha (s : ℝ) : fhat1 (alpha s) = alpha (fS s) := by
@@ -1267,10 +1269,11 @@ theorem fhat1_alpha (s : ℝ) : fhat1 (alpha s) = alpha (fS s) := by
   · have ha : alpha s ≤ 1 := by
       rw [alpha_of_nonpos hs, div_le_one (by linarith)]; linarith
     have hM : clampM (alpha s) = 1 := by
-      simp [clampM, ha, show alpha s ≤ 3 / 2 by linarith]
+      simp only [clampM, show alpha s ≤ 3 / 2 by linarith, inf_of_le_left, ha, sup_of_le_left]
     have hN : clampN (alpha s) = 3 / 2 := by
       simp [clampN, show alpha s ≤ 3 / 2 by linarith]; norm_num
-    simp [fhat1, sM, hM, hN, fS, hs, ha, alpha_zero]
+    simp only [fhat1, ha, inf_of_le_left, sM, hM, sub_self, zero_div, mul_zero, alpha_zero,
+        add_zero, hN, fS, hs, ↓reduceIte, add_eq_left]
     norm_num
   rcases le_or_gt s 1 with hs1 | hs1
   · have h1 : 1 ≤ alpha s := by
@@ -1281,7 +1284,8 @@ theorem fhat1_alpha (s : ℝ) : fhat1 (alpha s) = alpha (fS s) := by
       rw [alpha_of_nonneg hs.le]
       have : 1 / 2 ≤ 1 / (1 + s) := one_div_le_one_div_of_le (by linarith) (by linarith)
       linarith
-    have hM : clampM (alpha s) = alpha s := by simp [clampM, h1, h2]
+    have hM : clampM (alpha s) = alpha s := by simp only [clampM, h2, inf_of_le_left, h1,
+        sup_of_le_right]
     have hN : clampN (alpha s) = 3 / 2 := by simp [clampN, h2]; norm_num
     have hs' : sM (alpha s) = s := by
       rw [sM, hM, alpha_of_nonneg hs.le]
@@ -1295,7 +1299,8 @@ theorem fhat1_alpha (s : ℝ) : fhat1 (alpha s) = alpha (fS s) := by
       linarith
     have h3 : alpha s ≤ 2 := (alpha_lt_two s).le
     have hM : clampM (alpha s) = 3 / 2 := by norm_num [clampM, h2]
-    have hN : clampN (alpha s) = alpha s := by simp [clampN, h2, h3]
+    have hN : clampN (alpha s) = alpha s := by simp only [clampN, h2, sup_of_le_left, h3,
+        inf_of_le_left]
     have hs' : sM (alpha s) = 1 := by rw [sM, hM]; norm_num
     rw [fhat1, hs', hN, min_eq_right (show (1 : ℝ) ≤ alpha s by linarith), fS,
       ite_eq_right (not_le.2 hs),
@@ -1321,8 +1326,9 @@ theorem height_alpha (s : ℝ) :
   · have ha : alpha s ≤ 1 := by
       rw [alpha_of_nonpos hs, div_le_one (by linarith)]; linarith
     have hM : clampM (alpha s) = 1 := by
-      simp [clampM, ha, show alpha s ≤ 3 / 2 by linarith]
-    simp [hcorr, sM, hM, fS, hs]
+      simp only [clampM, show alpha s ≤ 3 / 2 by linarith, inf_of_le_left, ha, sup_of_le_left]
+    simp only [hcorr, sM, hM, sub_self, zero_div, mul_zero, cos_zero, add_zero, fS, hs, ↓reduceIte,
+        mul_neg, cos_neg]
   rcases le_or_gt s 1 with hs1 | hs1
   · have h1 : 1 ≤ alpha s := by
       rw [alpha_of_nonneg hs.le]
@@ -1332,7 +1338,8 @@ theorem height_alpha (s : ℝ) :
       rw [alpha_of_nonneg hs.le]
       have : 1 / 2 ≤ 1 / (1 + s) := one_div_le_one_div_of_le (by linarith) (by linarith)
       linarith
-    have hM : clampM (alpha s) = alpha s := by simp [clampM, h1, h2]
+    have hM : clampM (alpha s) = alpha s := by simp only [clampM, h2, inf_of_le_left, h1,
+        sup_of_le_right]
     have hs' : sM (alpha s) = s := by
       rw [sM, hM, alpha_of_nonneg hs.le]
       have : (1 + s) ≠ 0 := by linarith
@@ -1664,7 +1671,7 @@ theorem continuous_liftA {g : ℝ → E4} (hg : Continuous g) (R : ℝ)
   · have hU : Ioo (0 : ℝ) 2 ∈ 𝓝 a := isOpen_Ioo.mem_nhds ha
     have heq : (fun a ↦ g (sInv a)) =ᶠ[𝓝 a] liftA g := by
       filter_upwards [hU] with b hb
-      simp [liftA, hb]
+      simp only [liftA, hb, ↓reduceIte]
     exact ContinuousAt.congr
       (hg.continuousAt.comp ((continuousOn_sInv a ha).continuousAt hU)) heq
   · have hR' : ∀ b, b ∉ Icc (alpha (-|R|)) (alpha |R|) → liftA g b = 0 := by
@@ -1695,7 +1702,7 @@ theorem norm_liftA_le {g : ℝ → E4} {r : ℝ} (hr : 0 ≤ r) (hg : ∀ s, ‖
     ‖liftA g a‖ ≤ r := by
   unfold liftA; split_ifs
   · exact hg _
-  · simpa using hr
+  · simpa only [norm_zero] using hr
 
 /-- `liftA` of `0`. -/
 theorem liftA_zero (a : ℝ) : liftA (fun _ ↦ 0) a = 0 := by
@@ -1915,7 +1922,8 @@ theorem continuous_tour : Continuous tour := by
 
 /-- The arm parametrisation starts at `O`. -/
 theorem armV_zero (m e : E4) : armV m e 0 = 0 := by
-  simp [armV, clamp01]
+  simp only [armV, clamp01, mul_zero, zero_le_one, inf_of_le_right, max_self, zero_smul, zero_sub,
+      neg_le_self_iff, Left.neg_nonpos_iff, sup_of_le_left, add_zero]
 
 /-- The arm parametrisation ends at the end point of the arm. -/
 theorem arm_one (m e : E4) : ptO + armV m e 1 = e := by
@@ -1963,7 +1971,7 @@ theorem arm_surj {m e x : E4} (hx : x ∈ segment ℝ e m ∪ segment ℝ m ptO)
       rw [clamp01, min_eq_right (by linarith), max_eq_right (by linarith)]; ring
     have e2 : clamp01 (2 * (θ / 2) - 1) = 0 := by
       rw [clamp01, min_eq_right (by linarith), max_eq_left (by linarith)]
-    simp [armV, e1, e2]
+    simp only [armV, e1, e2, zero_smul, add_zero]
 
 /-- The tent vanishes at distance at least `1` from its centre. -/
 theorem tri_of_le {c t : ℝ} (h : 1 ≤ |t - c|) : tri c t = 0 :=
@@ -1998,7 +2006,7 @@ theorem tour_eq_Q {t : ℝ} (h : t ≤ 1 ∨ 9 ≤ t) :
     linarith))
   have h8 : tri 8 t = 0 := tri_of_le (one_le_abs_sub (by rcases h with h | h <;> [left; right] <;>
     linarith))
-  simp [tour, h2, h4, h6, h8, armV_zero]
+  simp only [tour, h2, armV_zero, add_zero, h4, h6, h8]
 
 /-- On `[1, 3]` the tour runs out and back along the arm to `A`. -/
 theorem tour_eq_A {t : ℝ} (h1 : 1 ≤ t) (h3 : t ≤ 3) :
@@ -2269,15 +2277,15 @@ theorem pz0_wN {n : ℕ} (hn : 1 ≤ n) :
   rw [pz0, ite_eq_right this, ite_eq_right (not_lt.2 (wN_neg n).le), nIdx_wN]
 
 /-- `pz0 1 = 1`. -/
-theorem pz0_one : pz0 1 = 1 := by simp [pz0]
+theorem pz0_one : pz0 1 = 1 := by simp only [pz0, abs_one, Std.le_refl, ↓reduceIte]
 
 /-- `pz0 (-1) = -1`. -/
-theorem pz0_neg_one : pz0 (-1) = -1 := by simp [pz0]
+theorem pz0_neg_one : pz0 (-1) = -1 := by simp only [pz0, abs_neg, abs_one, Std.le_refl, ↓reduceIte]
 
 /-- On positive pages, `pz0` is within `|w| - 1` of `1`. -/
 theorem pz0_bound_pos {w : ℝ} (hw : w ∈ W) (hpos : 0 < w) : |pz0 w - 1| ≤ |w| - 1 := by
   rcases W_cases hw with rfl | rfl | ⟨n, hn, rfl | rfl⟩
-  · simp [pz0_one]
+  · simp only [pz0_one, sub_self, abs_zero, abs_one, Std.le_refl]
   · norm_num at hpos
   · rw [pz0_wP hn, abs_wP, add_sub_cancel_left, add_sub_cancel_left]
     have h1 : (n : ℝ) ≤ ((2 * ((n + 1) / 2) : ℕ) : ℝ) := by exact_mod_cast (by omega)
@@ -2291,7 +2299,8 @@ theorem pz0_bound_neg {w : ℝ} (hw : w ∈ W) (hneg : w < 0) :
     |pz0 w + 1| ≤ 2 * (|w| - 1) := by
   rcases W_cases hw with rfl | rfl | ⟨n, hn, rfl | rfl⟩
   · norm_num at hneg
-  · simp [pz0_neg_one]
+  · simp only [pz0_neg_one, neg_add_cancel, abs_zero, abs_neg, abs_one, sub_self, mul_zero,
+      Std.le_refl]
   · exact absurd hneg (not_lt.2 (wP_pos n).le)
   · rw [pz0_wN hn, abs_wN, add_sub_cancel_left]
     have hk : (1 : ℝ) ≤ ((max 1 (2 * (n / 2)) : ℕ) : ℝ) := by exact_mod_cast le_max_left _ _
@@ -2533,9 +2542,10 @@ theorem Gz_eq_iff {x y : (ℝ × ℝ) × ℝ} (hx : x ∈ Kset) (hy : y ∈ Kset
   constructor
   · rintro ⟨rfl, rfl, hc, hd⟩
     by_cases h0 : a = 0
-    · subst h0; right; left; simpa using hc
+    · subst h0; right; left; simpa only [and_self, true_and, zero_div, sub_zero, one_mul] using hc
     by_cases h2 : a = 2
-    · subst h2; right; right; simpa using hd
+    · subst h2; right; right; simpa only [and_self, true_and, ne_eq, OfNat.ofNat_ne_zero,
+        not_false_eq_true, div_self, one_mul] using hd
     left
     have ha := hx.1.1
     have hc' : pz w = pz w' :=
@@ -2585,7 +2595,7 @@ instance : Nontrivial ZSpace := by
   refine ⟨⟨GzK ⟨((0, -1), 1), mem_Sset_zero (by norm_num), one_mem_W⟩,
     GzK ⟨((0, 1), 1), mem_Sset_zero (by norm_num), one_mem_W⟩, fun h ↦ ?_⟩⟩
   have := congrArg (fun z : ZSpace ↦ z.val.2.1) h
-  simp [GzK, Gz] at this
+  simp only [GzK, Gz, zero_div, sub_zero, one_mul, zero_mul] at this
   linarith
 
 end TopologyByExample.OpenProblems.Solutions.SobolewskiContinuum
@@ -2635,7 +2645,8 @@ theorem stage_subset_Xset (n : ℕ) : stage n ⊆ Xset := by
 
 theorem stage_zero : stage 0 = fiveOd ∪ segI ∪ segI' ∪ line 1 ∪ line (-1) ∪ line 2 := by
   ext q
-  simp [stage, acc_zero]
+  simp only [stage, nonpos_iff_eq_zero, iUnion_iUnion_eq_left, acc_zero, not_lt_zero,
+      iUnion_of_empty, iUnion_empty, empty_subset, sup_of_le_left, mem_union]
 
 theorem exists_le_succ' {P : ℕ → Prop} {n : ℕ} :
     (∃ i ≤ n + 1, P i) ↔ (∃ i ≤ n, P i) ∨ P (n + 1) := by
@@ -2723,7 +2734,7 @@ theorem isClosed_stage (n : ℕ) : IsClosed (stage n) := by
 
 theorem armP_ptO (m : ℝ) : ArmP m ptO := by
   refine ⟨rfl, ⟨le_rfl, by norm_num [ptO]⟩, ?_, rfl⟩
-  simp [ptO, gA]
+  simp only [ptO, gA, neg_add_cancel, zero_le_one, inf_of_le_right, mul_zero]
 
 theorem armH_ptO {e lo hi : ℝ} (hlo : lo ≤ 1) (hhi : 1 ≤ hi) : ArmH e lo hi ptO :=
   ⟨rfl, rfl, Or.inr ⟨rfl, hlo, hhi⟩⟩
@@ -3018,23 +3029,25 @@ namespace TopologyByExample.OpenProblems.Solutions.SobolewskiContinuum.Fpf
 /-! ### Values of the bridge data -/
 
 private theorem sk_even (m : ℕ) : sk (2 * m) = 2 * (m : ℝ) + 1 := by
-  simp [sk, Nat.mul_div_cancel_left m two_pos]
+  simp only [sk, even_two, Even.mul_right, ↓reduceIte, Nat.mul_div_cancel_left m two_pos]
 
 private theorem sk_odd (m : ℕ) : sk (2 * m + 1) = -(2 * (m : ℝ) + 3) := by
   have h : (2 * m + 1) / 2 = m := by omega
-  simp [sk, h, Nat.not_even_bit1]
+  simp only [sk, Nat.not_even_bit1, ↓reduceIte, h, neg_add_rev]
 
-private theorem wPlus_even (m : ℕ) : wPlus (2 * m) = acc (2 * m) := by simp [wPlus]
+private theorem wPlus_even (m : ℕ) : wPlus (2 * m) = acc (2 * m) := by simp only [wPlus, even_two,
+    Even.mul_right, ↓reduceIte]
 
-private theorem wMinus_even (m : ℕ) : wMinus (2 * m) = acc (2 * m + 1) := by simp [wMinus]
+private theorem wMinus_even (m : ℕ) : wMinus (2 * m) = acc (2 * m + 1) := by simp only [wMinus,
+    even_two, Even.mul_right, ↓reduceIte]
 
 private theorem wPlus_odd (m : ℕ) : wPlus (2 * m + 1) = acc (2 * m + 2) := by
-  simp [wPlus, Nat.not_even_bit1]
+  simp only [wPlus, Nat.not_even_bit1, ↓reduceIte]
 
 private theorem wMinus_odd (m : ℕ) : wMinus (2 * m + 1) = acc (2 * m + 1) := by
-  simp [wMinus, Nat.not_even_bit1]
+  simp only [wMinus, Nat.not_even_bit1, ↓reduceIte]
 
-private theorem fS_of_nonpos {s : ℝ} (hs : s ≤ 0) : fS s = s := by simp [fS, hs]
+private theorem fS_of_nonpos {s : ℝ} (hs : s ≤ 0) : fS s = s := by simp only [fS, hs, ↓reduceIte]
 
 private theorem fS_of_one_le {s : ℝ} (hs : 1 ≤ s) : fS s = s + 2 := by
   rcases eq_or_lt_of_le hs with rfl | hs
@@ -3192,13 +3205,14 @@ noncomputable def GBo (y : E4) : E4 :=
     (π - Real.arccos ((y.2.2.1 / psi y.1 - (pO (xO y.1) + qO (xO y.1)) / 2) /
       ((pO (xO y.1) - qO (xO y.1)) / 2)))
 
-private theorem Bo_zero (θ θ' : ℝ) : Bo 0 θ = Bo 0 θ' := by simp [Bo, aO, psi]
+private theorem Bo_zero (θ θ' : ℝ) : Bo 0 θ = Bo 0 θ' := by simp only [Bo, aO, zero_mul, zero_div,
+    psi, sub_zero]
 
 private theorem Be_zero (θ : ℝ) : Be 0 θ = ((2 : ℝ), (1 : ℝ), (0 : ℝ), (0 : ℝ)) := by
-  simp [Be, psi]
+  simp only [Be, zero_div, sub_zero, psi, sub_self, mul_zero, add_zero, one_mul, zero_mul]
 
 private theorem Bo_zero' (θ : ℝ) : Bo 0 θ = ((0 : ℝ), (1 : ℝ), (0 : ℝ), (0 : ℝ)) := by
-  simp [Bo, aO, psi]
+  simp only [Bo, aO, zero_mul, zero_div, psi, sub_zero]
 
 private theorem GBe_Be {x θ : ℝ} (hx : x ∈ Xs) (hθ : θ ∈ Icc 0 π) :
     GBe (Be x θ) = Bo x (π - θ) := by
@@ -3229,7 +3243,9 @@ private theorem GBo_Bo {x θ : ℝ} (hx : x ∈ Xs) (hθ : θ ∈ Icc 0 π) :
   obtain ⟨h0, -⟩ := mem_Xs_bounds hx
   simp only [GBo, Bo, xO_aO h0]
   rcases eq_or_lt_of_le h0 with rfl | hpos
-  · simp [Be, psi, inv1]
+  · simp only [Be, inv1, abs_zero, add_zero, ne_eq, one_ne_zero, not_false_eq_true, div_self,
+      mul_one, zero_div, sub_zero, psi, sub_self, mul_zero, cos_pi_sub, mul_neg, one_mul, zero_mul,
+      neg_zero, sin_pi_sub]
   have hψ : psi (aO x) ≠ 0 := (psi_pos ⟨(aO_bounds hpos).1, by linarith [(aO_bounds hpos).2]⟩).ne'
   have hd : (pO x - qO x) / 2 ≠ 0 := by
     rw [pO, qO, inv1_of_nonneg h0]
@@ -3283,7 +3299,7 @@ theorem GBe_mem_ne {y : E4} (hy : y ∈ pieceBe) : GBe y ∈ Xset ∧ GBe y ≠ 
     simp only [Bo, Be] at h1
     obtain ⟨h0, hle⟩ := mem_Xs_bounds hx
     rcases eq_or_lt_of_le h0 with rfl | hpos
-    · simp [aO] at h1
+    · simp only [aO, zero_mul, zero_div, sub_zero, OfNat.zero_ne_ofNat] at h1
     · linarith [(aO_bounds hpos).2]
 
 /-- The self-map on the odd bridges: images in the continuum, no fixed point. -/
@@ -3301,7 +3317,7 @@ theorem GBo_mem_ne {y : E4} (hy : y ∈ pieceBo) : GBo y ∈ Xset ∧ GBo y ≠ 
     have : x * inv1 x ≤ 1 := by
       rw [inv1_of_nonneg h0, mul_one_div, div_le_one (by linarith)]; linarith
     rcases eq_or_lt_of_le h0 with rfl | hpos
-    · simp [aO] at h1
+    · simp only [zero_mul, zero_div, sub_zero, aO, OfNat.ofNat_ne_zero] at h1
     · linarith [(aO_bounds hpos).2]
 
 /-- On the points shared by an even bridge and a page, `GBe` agrees with `G1`. -/
@@ -3654,7 +3670,7 @@ theorem continuous_cP : Continuous cP := by
 /-- The 5-od correction vanishes outside `[-1/4, 1/4]`. -/
 theorem cP_of_le {s : ℝ} (h : 1 / 4 ≤ |s|) : cP s = 0 := by
   rw [cP, stall_of_le (by norm_num) (by rwa [sub_zero]), tour_clampT (by linarith)]
-  simp
+  simp only [sub_self, add_zero]
 
 /-! ### The correction and the map -/
 
@@ -3675,14 +3691,14 @@ theorem corrS_one : corrS 1 = fun _ ↦ 0 := by
   funext s
   have h1 : (1 : ℝ) ∉ range acc := by rintro ⟨k, hk⟩; exact acc_ne_one k hk
   have h2 : (1 : ℝ) ≠ acc 0 := by rw [acc_zero]; norm_num
-  simp [corrS, h1, h2]
+  simp only [corrS, h1, ↓reduceIte, h2, add_zero]
 
 /-- The page `-1` is unchanged. -/
 theorem corrS_neg_one : corrS (-1) = fun _ ↦ 0 := by
   funext s
   have h1 : (-1 : ℝ) ∉ range acc := by rintro ⟨k, hk⟩; exact acc_ne_neg_one k hk
   have h2 : (-1 : ℝ) ≠ acc 0 := by rw [acc_zero]; norm_num
-  simp [corrS, h1, h2]
+  simp only [corrS, h1, ↓reduceIte, h2, add_zero]
 
 /-- The map from the parameter space onto `X`. -/
 noncomputable def Phi (x : (ℝ × ℝ) × ℝ) : E4 := Fmap x + liftA (corrS x.2) x.1.1
@@ -3691,7 +3707,7 @@ noncomputable def Phi (x : (ℝ × ℝ) × ℝ) : E4 := Fmap x + liftA (corrS x.
 theorem Phi_of_boundary {x : (ℝ × ℝ) × ℝ} (h : x.1.1 = 0 ∨ x.1.1 = 2) : Phi x = Fmap x := by
   have : x.1.1 ∉ Ioo (0 : ℝ) 2 := by
     rintro ⟨h0, h2⟩; rcases h with h | h <;> rw [h] at h0 h2 <;> linarith
-  simp [Phi, liftA, this]
+  simp only [Phi, liftA, this, ↓reduceIte, add_zero]
 
 /-- On a page, `Phi` is the page point plus the correction. -/
 theorem Phi_page {x : (ℝ × ℝ) × ℝ} (hx : x ∈ Kset) (ha : x.1.1 ∈ Ioo (0 : ℝ) 2) :
@@ -3789,10 +3805,10 @@ theorem Phi_image : Phi '' Kset = Xset := by
   rcases hy with ((((⟨b, hb, rfl⟩ | ⟨b, hb, rfl⟩) | hy) | hy) | hy)
   · refine ⟨((0, b), 1), ⟨⟨⟨le_rfl, by norm_num⟩, hb, fun h ↦ (lt_irrefl _ h.1).elim⟩,
       mem_insert _ _⟩, ?_⟩
-    rw [Phi_of_boundary (Or.inl rfl)]; simp [Fmap, psi]
+    rw [Phi_of_boundary (Or.inl rfl)]; simp only [Fmap, psi, sub_zero, zero_mul, mul_one]
   · refine ⟨((2, b), 1), ⟨⟨⟨by norm_num, le_rfl⟩, hb, fun h ↦ (lt_irrefl _ h.2).elim⟩,
       mem_insert _ _⟩, ?_⟩
-    rw [Phi_of_boundary (Or.inr rfl)]; simp [Fmap, psi]
+    rw [Phi_of_boundary (Or.inr rfl)]; simp only [Fmap, psi, sub_self, mul_zero, mul_one]
   · obtain ⟨w, hw, s', rfl⟩ := mem_iUnion₂.1 hy
     rcases hw with rfl | rfl | ⟨k, rfl⟩
     · exact exists_page (mem_insert _ _) (s := s') (by rw [corrS_one, add_zero])
@@ -3962,9 +3978,9 @@ theorem PhiK_eq_of_GzK_eq {x y : Kset} (h : GzK x = GzK y) : PhiK x = PhiK y := 
   rcases h' with h' | ⟨h1, h0, -⟩ | ⟨h1, h0, -⟩
   · rw [Subtype.ext h']
   · rw [Phi_of_boundary (Or.inl h0), Phi_of_boundary (Or.inl (by rw [← h1, h0]))]
-    simp [Fmap, ← h1, h0, psi]
+    simp only [Fmap, h0, psi, sub_zero, zero_mul, ← h1]
   · rw [Phi_of_boundary (Or.inr h0), Phi_of_boundary (Or.inr (by rw [← h1, h0]))]
-    simp [Fmap, ← h1, h0, psi]
+    simp only [Fmap, h0, psi, sub_self, mul_zero, zero_mul, ← h1]
 
 /-- The map from the booklet onto `X`. -/
 noncomputable def zToX (z : ZSpace) : SobX := PhiK (Function.surjInv surjective_GzK z)

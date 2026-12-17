@@ -213,7 +213,7 @@ private theorem isClosed_agree (α : StageOrd) (p : Ambient) :
     IsClosed {x : Ambient | Agree α x p} := by
   have hEq : {x : Ambient | Agree α x p} = proj α ⁻¹' {proj α p} := by
     ext x
-    simp [agree_iff_proj_eq]
+    simp only [agree_iff_proj_eq, mem_ofPred_eq, mem_preimage, mem_singleton_iff]
   rw [hEq]
   exact isClosed_singleton.preimage (continuous_proj α)
 
@@ -244,7 +244,8 @@ private theorem isClopenBelow_biUnion_finset {α : StageOrd} {ι : Type*} (F : F
     IsClopenBelow α (⋃ i ∈ F, S i) := by
   classical
   induction F using Finset.induction_on with
-  | empty => simpa using isClopenBelow_empty α
+  | empty => simpa only [Finset.notMem_empty, iUnion_of_empty,
+      iUnion_empty] using isClopenBelow_empty α
   | insert a s has ih =>
     rw [Finset.set_biUnion_insert]
     exact isClopenBelow_union (hS a (Finset.mem_insert_self a s))
@@ -273,8 +274,8 @@ private theorem satBelow_sliceVal {α : StageOrd} (c : Cantor) {S : Set Ambient}
   apply hS
   intro ξ hξ
   rcases eq_or_lt_of_le (Order.le_of_lt_succ hξ) with rfl | hlt
-  · simp
-  · simp [Function.update_of_ne (ne_of_lt hlt), hxy ξ hlt]
+  · simp only [update_self]
+  · simp only [Function.update_of_ne (ne_of_lt hlt), hxy ξ hlt]
 
 private theorem isClopenBelow_sliceVal {α : StageOrd} (c : Cantor) {S : Set Ambient}
     (hS : IsClopenBelow (Order.succ α) S) : IsClopenBelow α (sliceVal α c S) :=
@@ -329,7 +330,8 @@ private def cylSpec (F : Finset (StageOrd × ℕ × Bool)) : Set Ambient :=
 
 private theorem isClopen_cylSpec (F : Finset (StageOrd × ℕ × Bool)) : IsClopen (cylSpec F) := by
   have hEq : cylSpec F = ⋂ p ∈ F, (fun y : Ambient ↦ y p.1 p.2.1) ⁻¹' {p.2.2} := by
-    ext y; simp [cylSpec]
+    ext y; simp only [cylSpec, Prod.forall, Bool.forall_bool, mem_ofPred_eq, mem_iInter,
+        mem_preimage, mem_singleton_iff]
   rw [hEq]
   exact F.finite_toSet.isClopen_biInter fun p _ ↦
     (isClopen_discrete _).preimage ((continuous_apply p.2.1).comp (continuous_apply p.1))
@@ -379,7 +381,7 @@ private theorem exists_clopen_cyl_below {α : StageOrd} {x : Ambient} {U : Set A
       if h : p.val.1 < α then {(⟨p.val.1, h⟩, p.val.2)} else ∅
   refine ⟨F, fun y hy ↦ ?_⟩
   let z : Ambient := fun ξ ↦ if ξ < α then y ξ else x ξ
-  have hzy : Agree α z y := fun ξ hξ ↦ by simp [z, hξ]
+  have hzy : Agree α z y := fun ξ hξ ↦ by simp only [hξ, ↓reduceIte, z]
   rw [← hUsat hzy]
   apply hF₀
   intro p hp
@@ -393,7 +395,8 @@ private theorem isClopen_cyl {α : StageOrd} (F : Finset (Iio α × ℕ)) (x : A
     IsClopen {y : Ambient | ∀ p ∈ F, y p.1.val p.2 = x p.1.val p.2} := by
   have hEq : {y : Ambient | ∀ p ∈ F, y p.1.val p.2 = x p.1.val p.2} =
       ⋂ p ∈ F, (fun y : Ambient ↦ y p.1.val p.2) ⁻¹' {x p.1.val p.2} := by
-    ext y; simp
+    ext y; simp only [Prod.forall, Subtype.forall, mem_Iio, mem_ofPred_eq, mem_iInter,
+        mem_preimage, mem_singleton_iff]
   rw [hEq]
   exact F.finite_toSet.isClopen_biInter fun p _ ↦
     (isClopen_discrete _).preimage ((continuous_apply p.2).comp (continuous_apply p.1.val))
@@ -513,7 +516,8 @@ private theorem isClopen_cylBase (α : StageOrd) (hα : ⊥ < α) (p : Ambient) 
       ⋂ i ∈ Finset.range m,
         (fun y : Ambient ↦ y (enumCoords α hα i).1.val (enumCoords α hα i).2) ⁻¹'
           {p (enumCoords α hα i).1.val (enumCoords α hα i).2} := by
-    ext y; simp [cylBase]
+    ext y; simp only [cylBase, mem_ofPred_eq, Finset.mem_range, mem_iInter, mem_preimage,
+        mem_singleton_iff]
   rw [hEq]
   exact (Finset.range m).finite_toSet.isClopen_biInter fun i _ ↦
     (isClopen_discrete _).preimage
@@ -600,7 +604,8 @@ private theorem IsContentBelow.biUnion_finset_le {α : StageOrd} {Y : Set Ambien
     ν (⋃ i ∈ F, C i) ≤ ∑ i ∈ F, ν (C i) := by
   classical
   induction F using Finset.induction_on with
-  | empty => simp [hν.empty]
+  | empty => simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, hν.empty,
+      Finset.sum_empty, Std.le_refl]
   | insert a s has ih =>
     rw [Finset.set_biUnion_insert, Finset.sum_insert has]
     have h1 := hν.union_le (hC a (Finset.mem_insert_self a s))
@@ -615,7 +620,8 @@ private theorem IsContentBelow.biUnion_finset_eq {α : StageOrd} {Y : Set Ambien
     ν (⋃ i ∈ F, C i) = ∑ i ∈ F, ν (C i) := by
   classical
   induction F using Finset.induction_on with
-  | empty => simp [hν.empty]
+  | empty => simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, hν.empty,
+      Finset.sum_empty]
   | insert a s has ih =>
     rw [Finset.set_biUnion_insert, Finset.sum_insert has]
     have hdisj_a : Disjoint (C a) (⋃ i ∈ s, C i) := by
@@ -657,7 +663,7 @@ private theorem outerMeasure_nonempty {α : StageOrd} {Y : Set Ambient} {ν : Se
   have hsum : Summable (fun n ↦ ν (C n)) := by
     refine summable_of_ne_finset_zero (s := {0}) fun n hn ↦ ?_
     simp only [Finset.mem_singleton] at hn
-    simp [C, hn, hν.empty]
+    simp only [hn, ↓reduceIte, hν.empty, C]
   exact ⟨∑' n, ν (C n), C, hC, hcov, hsum, rfl⟩
 
 private theorem outerMeasure_nonneg {α : StageOrd} {Y : Set Ambient} {ν : Set Ambient → ℝ}
@@ -690,11 +696,11 @@ private theorem outerMeasure_clopen {α : StageOrd} {Y : Set Ambient} {ν : Set 
     have hsum : Summable (fun n ↦ ν (D n)) := by
       refine summable_of_ne_finset_zero (s := {0}) fun n hn ↦ ?_
       simp only [Finset.mem_singleton] at hn
-      simp [D, hn, hν.empty]
+      simp only [hn, ↓reduceIte, hν.empty, D]
     have hval : ∑' n, ν (D n) = ν C := by
       rw [tsum_eq_single 0]
-      · simp [D]
-      · intro n hn; simp [D, hn, hν.empty]
+      · simp only [↓reduceIte, D]
+      · intro n hn; simp only [hn, ↓reduceIte, hν.empty, D]
     exact (outerMeasure_le_tsum hν hD hcov hsum).trans_eq hval
   · refine le_csInf (outerMeasure_nonempty hν C) ?_
     rintro _ ⟨D, hD, hcov, hsum, rfl⟩
@@ -795,16 +801,21 @@ private theorem outerMeasure_union_le {α : StageOrd} {Y : Set Ambient} {ν : Se
   have hsum : Summable (fun k ↦ outerMeasure α ν (U k)) := by
     refine summable_of_ne_finset_zero (s := {0, 1}) fun k hk ↦ ?_
     match k with
-    | 0 => simp at hk
-    | 1 => simp at hk
+    | 0 => simp only [Finset.mem_insert, Finset.mem_singleton, zero_ne_one, or_false,
+        not_true_eq_false] at hk
+    | 1 => simp only [Finset.mem_insert, one_ne_zero, Finset.mem_singleton, or_true,
+        not_true_eq_false] at hk
     | _ + 2 => exact outerMeasure_empty hν
   have hval : ∑' k, outerMeasure α ν (U k) = outerMeasure α ν S + outerMeasure α ν T := by
     rw [tsum_eq_sum (s := {0, 1})]
-    · simp [U]
+    · simp only [Finset.mem_singleton, zero_ne_one, not_false_eq_true, Finset.sum_insert,
+        Finset.sum_singleton, U]
     · intro k hk
       match k with
-      | 0 => simp at hk
-      | 1 => simp at hk
+      | 0 => simp only [Finset.mem_insert, Finset.mem_singleton, zero_ne_one, or_false,
+          not_true_eq_false] at hk
+      | 1 => simp only [Finset.mem_insert, one_ne_zero, Finset.mem_singleton, or_true,
+          not_true_eq_false] at hk
       | _ + 2 => exact outerMeasure_empty hν
   rw [hEq, ← hval]
   exact outerMeasure_iUnion_le hν U hsum
@@ -822,13 +833,13 @@ private theorem outerMeasure_iUnion_eq_zero {α : StageOrd} {Y : Set Ambient} {�
       exact mem_iUnion.2 ⟨n, hxi⟩
     apply le_antisymm _ (outerMeasure_nonneg hν _)
     have hsum : Summable (fun n : ℕ ↦ outerMeasure α ν (S (e n))) := by
-      simp [hS]
+      simp only [hS, summable_zero]
     calc outerMeasure α ν (⋃ i, S i)
         ≤ outerMeasure α ν (⋃ n : ℕ, S (e n)) := outerMeasure_mono hν hsub
       _ ≤ ∑' n : ℕ, outerMeasure α ν (S (e n)) := outerMeasure_iUnion_le hν _ hsum
-      _ = 0 := by simp [hS]
+      _ = 0 := by simp only [hS, tsum_zero]
   · have : IsEmpty ι := not_nonempty_iff.1 hne
-    simp [outerMeasure_empty hν]
+    simp only [iUnion_of_empty, outerMeasure_empty hν]
 
 /-- Every clopen set below `α` is Carathéodory-measurable for `outerMeasure α ν`. -/
 private theorem outerMeasure_caratheodory_clopen {α : StageOrd} {Y : Set Ambient}
@@ -1148,15 +1159,16 @@ private theorem isContentBelow_trivialContent : IsContentBelow ⊥ Set.univ triv
   nonneg C _ := by
     dsimp only [trivialContent]
     split_ifs <;> norm_num
-  empty := by simp [trivialContent]
+  empty := by simp only [trivialContent, Set.not_nonempty_empty, ↓reduceIte]
   univ := by
     have hne : (Set.univ : Set Ambient).Nonempty := ⟨fun _ _ ↦ false, trivial⟩
-    simp [trivialContent, hne]
+    simp only [trivialContent, hne, ↓reduceIte]
   add_disjoint C₁ C₂ hC₁ hC₂ hdisj := by
     rcases isClopenBelow_bot_eq_empty_or_univ hC₁ with rfl | rfl
-    · rw [empty_union]; simp [trivialContent]
+    · rw [empty_union]; simp only [trivialContent, Set.not_nonempty_empty, ↓reduceIte, zero_add]
     · rcases isClopenBelow_bot_eq_empty_or_univ hC₂ with rfl | rfl
-      · simp [trivialContent]
+      · simp only [trivialContent, subset_univ, sup_of_le_left, univ_nonempty, ↓reduceIte,
+          Set.not_nonempty_empty, add_zero]
       · exact False.elim (disjoint_left.1 hdisj (mem_univ (fun _ _ ↦ false : Ambient)) trivial)
   support C _ := by
     rw [inter_univ]
@@ -1240,7 +1252,8 @@ private theorem coinCount_succ {N : ℕ} {C : Set Ambient} (hN : DependsOnFirst 
   have hS₁ : coinCount (N + 1) C = S₁.card := by unfold coinCount; convert rfl
   have hS₂ : coinCount N C = S₂.card := by unfold coinCount; convert rfl
   rw [hS₁, hS₂, hcard, Finset.card_product]
-  simp [mul_comm]
+  simp only [Fintype.univ_bool, Finset.mem_singleton, Bool.true_eq_false, not_false_eq_true,
+      Finset.card_insert_of_notMem, Finset.card_singleton, Nat.reduceAdd, mul_comm]
 
 private theorem coinRatio_eq_of_le {N M : ℕ} {C : Set Ambient} (hN : DependsOnFirst N C)
     (hNM : N ≤ M) : coinRatio M C = coinRatio N C := by
@@ -1279,11 +1292,14 @@ private theorem isContentBelow_fairCoinContent :
   empty := by
     have h0 : DependsOnFirst 0 ∅ := fun _ _ _ ↦ Iff.rfl
     rw [fairCoinContent_eq h0]
-    simp [coinRatio, coinCount]
+    simp only [coinRatio, coinCount, Finset.univ_unique, mem_empty_iff_false, Finset.filter_false,
+        Finset.card_empty, CharP.cast_eq_zero, pow_zero, div_one]
   univ := by
     have h0 : DependsOnFirst 0 Set.univ := fun _ _ _ ↦ Iff.rfl
     rw [fairCoinContent_eq h0]
-    simp [coinRatio, coinCount]
+    simp only [coinRatio, coinCount, Finset.univ_unique, mem_univ, Finset.filter_true,
+        Finset.card_singleton, Nat.cast_one, pow_zero, ne_eq, one_ne_zero, not_false_eq_true,
+        div_self]
   add_disjoint C₁ C₂ hC₁ hC₂ hdisj := by
     classical
     obtain ⟨N₁, hN₁⟩ := exists_dependsOnFirst hC₁
@@ -1305,7 +1321,8 @@ private theorem isContentBelow_fairCoinContent :
       intro w hw1 hw2
       exact disjoint_left.1 hdisj (Finset.mem_filter.1 hw1).2 (Finset.mem_filter.1 hw2).2
     have hun : (Finset.univ.filter fun w : Fin N → Bool ↦ padFin N w ∈ C₁ ∪ C₂) = f1 ∪ f2 := by
-      ext w; simp [f1, f2]
+      ext w; simp only [mem_union, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union,
+          f1, f2]
     have hc1 : coinCount N C₁ = f1.card := by unfold coinCount; convert rfl
     have hc2 : coinCount N C₂ = f2.card := by unfold coinCount; convert rfl
     have hc12 : coinCount N (C₁ ∪ C₂) = (f1 ∪ f2).card := by
@@ -1371,16 +1388,16 @@ private theorem outerMeasure_cantorFiber_eq_zero (c : Cantor) :
         constructor
         · intro hw
           funext i
-          simpa [padFin, i.isLt] using hw i.val i.isLt
+          simpa only [padFin, ↓reduceIte, i.isLt, ↓reduceDIte, Fin.eta] using hw i.val i.isLt
         · rintro rfl i hi
-          simp [padFin, hi]
+          simp only [padFin, ↓reduceIte, hi, ↓reduceDIte]
       rw [hf, Finset.card_singleton]
     calc outerMeasure (Order.succ ⊥) fairCoinContent {x : Ambient | x ⊥ = c}
         ≤ outerMeasure (Order.succ ⊥) fairCoinContent C :=
           outerMeasure_mono isContentBelow_fairCoinContent hsub
       _ = fairCoinContent C := outerMeasure_clopen isContentBelow_fairCoinContent hCcl
       _ = coinRatio N C := fairCoinContent_eq hdep
-      _ = (1 / 2 : ℝ) ^ N := by simp [coinRatio, hcnt, one_div]
+      _ = (1 / 2 : ℝ) ^ N := by simp only [coinRatio, hcnt, Nat.cast_one, one_div, inv_pow]
   by_contra hnot
   have hpos : 0 < outerMeasure (Order.succ ⊥) fairCoinContent {x : Ambient | x ⊥ = c} :=
     lt_of_not_ge hnot
@@ -1417,7 +1434,9 @@ private theorem exists_mfData (h : Diamond) : Nonempty MFData := by
   have hCH : 𝔠 = ℵ₁ := Diamond.continuum_hypothesis ⟨d⟩
   have hmkO : #StageOrd = ℵ₁ := cardinal_stageOrd
   have hmkC : #Cantor = ℵ₁ := by
-    calc #Cantor = 2 ^ ℵ₀ := by simp [Cantor]
+    calc #Cantor = 2 ^ ℵ₀ := by simp only [Cantor, Cardinal.mk_pi, Cardinal.mk_fintype,
+        Fintype.card_bool, Nat.cast_ofNat, Cardinal.prod_const, Cardinal.lift_eq_id, id_eq,
+        Cardinal.mk_eq_aleph0, Cardinal.two_power_aleph0]
       _ = 𝔠 := Cardinal.two_power_aleph0
       _ = ℵ₁ := hCH
   have h1ne : (ℵ₁ : Cardinal.{0}) ≠ 0 :=
@@ -1569,7 +1588,7 @@ private theorem exists_stage_decode_pair (D : MFData)
           have hηeq : η' = η := congrArg (fun t ↦ t.2.1) hinj
           have hξeq : ξ' = ξ := congrArg (fun t ↦ t.2.2.1) hinj
           have hveq : x₀ η' ξ' = y ξ := congrArg (fun t ↦ t.2.2.2) hinj
-          simpa [hηeq, hξeq] using hveq.symm
+          simpa only [Bool.false_eq_true, ↓reduceIte, hηeq, hξeq] using hveq.symm
         | true => exact (Bool.false_ne_true (congrArg Prod.fst hinj)).elim
       · have hinj := D.code.injective heq
         cases b with
@@ -1578,7 +1597,7 @@ private theorem exists_stage_decode_pair (D : MFData)
           have hηeq : η' = η := congrArg (fun t ↦ t.2.1) hinj
           have hξeq : ξ' = ξ := congrArg (fun t ↦ t.2.2.1) hinj
           have hveq : x₁ η' ξ' = y ξ := congrArg (fun t ↦ t.2.2.2) hinj
-          simpa [hηeq, hξeq] using hveq.symm
+          simpa only [↓reduceIte, hηeq, hξeq] using hveq.symm
     · rintro ⟨η, hη, hagree⟩
       refine ⟨η, hη, fun ξ ↦ ⟨?_, ?_⟩⟩
       · rw [hlamg, hagree ξ.val ξ.property]
@@ -1596,7 +1615,7 @@ private theorem exists_stage_decode_pair (D : MFData)
             have hηeq : η' = η := congrArg (fun t ↦ t.2.1) hinj
             have hξeq : ξ' = ξ.val := congrArg (fun t ↦ t.2.2.1) hinj
             have hveq : x₀ η' ξ' = v := congrArg (fun t ↦ t.2.2.2) hinj
-            simpa [hηeq, hξeq] using hveq.symm
+            simpa only [Bool.false_eq_true, ↓reduceIte, hηeq, hξeq] using hveq.symm
           | true => exact (Bool.false_ne_true (congrArg Prod.fst hinj)).elim
         · have hinj := D.code.injective heq
           cases b with
@@ -1605,7 +1624,7 @@ private theorem exists_stage_decode_pair (D : MFData)
             have hηeq : η' = η := congrArg (fun t ↦ t.2.1) hinj
             have hξeq : ξ' = ξ.val := congrArg (fun t ↦ t.2.2.1) hinj
             have hveq : x₁ η' ξ' = v := congrArg (fun t ↦ t.2.2.2) hinj
-            simpa [hηeq, hξeq] using hveq.symm
+            simpa only [↓reduceIte, hηeq, hξeq] using hveq.symm
   exact ⟨lam, hlamK, hlamlim, hdec false, hdec true⟩
 
 /-- Diamond guessing for a single nonempty countable subset of `Ambient` above a bound `μ`. -/
@@ -1698,7 +1717,8 @@ private theorem isContentBelow_succ_kunen {γ : StageOrd} {Yγ Cγ : Set Ambient
     have h3 := outerMeasure_nonneg hνγ (sliceVal γ (constCantor true) B ∩ Cγ)
     linarith
   empty := by
-    simp [succNu_kunen, sliceVal_empty, outerMeasure_empty hνγ]
+    simp only [succNu_kunen, sliceVal_empty, empty_sdiff, outerMeasure_empty hνγ, one_div,
+        empty_subset, inf_of_le_left, mul_zero, add_zero]
   univ := by
     dsimp only [succNu_kunen]
     rw [sliceVal_univ, sliceVal_univ]
@@ -1856,8 +1876,8 @@ private theorem satBelow_fedPreimage {γ : StageOrd} {pγ : Ambient} {gγ : Ambi
     apply hWsat
     intro ξ hξ
     rcases eq_or_lt_of_le (Order.le_of_lt_succ hξ) with rfl | hlt
-    · simp [hg_sat x y hxy]
-    · simp [Function.update_of_ne (ne_of_lt hlt), hxy ξ hlt]
+    · simp only [hg_sat x y hxy, update_self]
+    · simp only [Function.update_of_ne (ne_of_lt hlt), hxy ξ hlt]
   exact and_congr h1 h2
 
 private theorem succNu_fed_extends {γ : StageOrd} {Yγ : Set Ambient} {νγ : Set Ambient → ℝ}
@@ -1897,7 +1917,8 @@ private theorem isContentBelow_succ_fed {γ : StageOrd} {Yγ : Set Ambient} {ν�
     IsContentBelow (Order.succ γ) (succY_fed γ Yγ pγ gγ) (succNu_fed γ νγ pγ gγ) where
   nonneg W _ := outerMeasure_nonneg hνγ _
   empty := by
-    have hEq : fedPreimage γ pγ gγ ∅ = ∅ := by ext x; simp [fedPreimage]
+    have hEq : fedPreimage γ pγ gγ ∅ = ∅ := by ext x; simp only [fedPreimage, mem_empty_iff_false,
+        and_false, ofPred_false]
     dsimp only [succNu_fed]
     rw [hEq, outerMeasure_empty hνγ]
   univ := by
@@ -1952,7 +1973,7 @@ private theorem isContentBelow_succ_fed {γ : StageOrd} {Yγ : Set Ambient} {ν�
         have hpU_lt : pγ ∈ U_lt := (hU_lt_sat (agree_symm hwAg)).2 (fun _ _ ↦ rfl)
         have hV_eq_o : IsOpen V_eq := by
           have hEq : V_eq = ⋂ n ∈ F_eq, (fun v : Cantor ↦ v n) ⁻¹' {w γ n} := by
-            ext v; simp [V_eq]
+            ext v; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, V_eq]
           rw [hEq]
           exact isOpen_biInter_finset fun n _ ↦ (isOpen_discrete _).preimage (continuous_apply n)
         obtain ⟨_, hkV, ⟨k, rfl⟩⟩ := dense_range_denseCantor.inter_open_nonempty V_eq hV_eq_o
@@ -1992,7 +2013,7 @@ private theorem isContentBelow_succ_fed {γ : StageOrd} {Yγ : Set Ambient} {ν�
           have hpU_lt : pγ ∈ U_lt := (hU_lt_sat (agree_symm hwAg)).2 (fun _ _ ↦ rfl)
           have hV_eq_o : IsOpen V_eq := by
             have hEq : V_eq = ⋂ n ∈ F_eq, (fun v : Cantor ↦ v n) ⁻¹' {w γ n} := by
-              ext v; simp [V_eq]
+              ext v; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, V_eq]
             rw [hEq]
             exact isOpen_biInter_finset fun n _ ↦ (isOpen_discrete _).preimage (continuous_apply n)
           obtain ⟨_, hkV, ⟨k, rfl⟩⟩ := dense_range_denseCantor.inter_open_nonempty V_eq hV_eq_o
@@ -2422,18 +2443,18 @@ private theorem stageNu_eq_pair (D : MFData) (α : StageOrd) :
   rfl
 
 private theorem stageY_bot (D : MFData) : stageY D ⊥ = Set.univ := by
-  rw [stageY_eq_pair]; simp [stagePair]
+  rw [stageY_eq_pair]; simp only [stagePair, ↓reduceIte]
 
 private theorem stageNu_bot (D : MFData) : stageNu D ⊥ = trivialContent := by
-  rw [stageNu_eq_pair]; simp [stagePair]
+  rw [stageNu_eq_pair]; simp only [stagePair, ↓reduceIte]
 
 private theorem stageY_succ_bot (D : MFData) : stageY D (Order.succ ⊥) = Set.univ := by
   have h0 : Order.succ (⊥ : StageOrd) ≠ ⊥ := (Order.lt_succ ⊥).ne_bot
-  rw [stageY_eq_pair]; simp [stagePair, h0]
+  rw [stageY_eq_pair]; simp only [stagePair, h0, ↓reduceIte]
 
 private theorem stageNu_succ_bot (D : MFData) : stageNu D (Order.succ ⊥) = fairCoinContent := by
   have h0 : Order.succ (⊥ : StageOrd) ≠ ⊥ := (Order.lt_succ ⊥).ne_bot
-  rw [stageNu_eq_pair]; simp [stagePair, h0]
+  rw [stageNu_eq_pair]; simp only [stagePair, h0, ↓reduceIte]
 
 private theorem stageY_succ_kunen (D : MFData) {γ : StageOrd} (hγ : ⊥ < γ)
     (hpar : stageParity γ = false) :
@@ -2447,7 +2468,7 @@ private theorem stageY_succ_kunen (D : MFData) {γ : StageOrd} (hγ : ⊥ < γ)
   rw [ite_eq_right_iff.2 (fun h ↦ False.elim (h0 h)),
     ite_eq_right_iff.2 (fun h ↦ False.elim (h1 h)),
     dite_eq_left_of_eq_true (eq_true hsucc)]
-  rw [hδ, hpar]; simp
+  rw [hδ, hpar]; simp only [↓reduceIte]
 
 private theorem stageNu_succ_kunen (D : MFData) {γ : StageOrd} (hγ : ⊥ < γ)
     (hpar : stageParity γ = false) :
@@ -2461,7 +2482,7 @@ private theorem stageNu_succ_kunen (D : MFData) {γ : StageOrd} (hγ : ⊥ < γ)
   rw [ite_eq_right_iff.2 (fun h ↦ False.elim (h0 h)),
     ite_eq_right_iff.2 (fun h ↦ False.elim (h1 h)),
     dite_eq_left_of_eq_true (eq_true hsucc)]
-  rw [hδ, hpar]; simp
+  rw [hδ, hpar]; simp only [↓reduceIte]
 
 private theorem stageY_succ_fed (D : MFData) {γ : StageOrd} (hpar : stageParity γ = true) :
     stageY D (Order.succ γ) = succY_fed γ (stageY D γ) (stageP D γ) (stageG D γ) := by
@@ -2475,7 +2496,7 @@ private theorem stageY_succ_fed (D : MFData) {γ : StageOrd} (hpar : stageParity
   rw [ite_eq_right_iff.2 (fun h ↦ False.elim (h0 h)),
     ite_eq_right_iff.2 (fun h ↦ False.elim (h1 h)),
     dite_eq_left_of_eq_true (eq_true hsucc)]
-  rw [hδ, hpar]; simp
+  rw [hδ, hpar]; simp only [Bool.true_eq_false, ↓reduceIte]
 
 private theorem stageNu_succ_fed (D : MFData) {γ : StageOrd} (hpar : stageParity γ = true) :
     stageNu D (Order.succ γ) = succNu_fed γ (stageNu D γ) (stageP D γ) (stageG D γ) := by
@@ -2489,7 +2510,7 @@ private theorem stageNu_succ_fed (D : MFData) {γ : StageOrd} (hpar : stageParit
   rw [ite_eq_right_iff.2 (fun h ↦ False.elim (h0 h)),
     ite_eq_right_iff.2 (fun h ↦ False.elim (h1 h)),
     dite_eq_left_of_eq_true (eq_true hsucc)]
-  rw [hδ, hpar]; simp
+  rw [hδ, hpar]; simp only [Bool.true_eq_false, ↓reduceIte]
 
 private theorem stageY_limit (D : MFData) {lam : StageOrd} (hlim : IsSuccLimit lam) :
     stageY D lam = ⋂ β : Iio lam, stageY D β.val := by
@@ -2561,7 +2582,7 @@ private theorem stageG_eq_pos (D : MFData) {α : StageOrd} (hα : ⊥ < α) :
 private theorem stageG_bot (D : MFData) : stageG D ⊥ = fun _ ↦ denseCantor 0 := by
   dsimp only [stageG, stage]
   rw [WellFounded.fix_eq]
-  simp
+  simp only [lt_self_iff_false, ↓reduceDIte]
 
 /-! ### Master transfinite invariant -/
 
@@ -3341,7 +3362,7 @@ private theorem fiber_stage_closure (D : MFData) {C : Set (XSet D)} {b : Bool}
     have hpU_lt : stageP D α₀ ∈ U_lt := (hU_lt_sat (agree_symm hwα₀)).2 (fun _ _ ↦ rfl)
     have hV_eq_o : IsOpen V_eq := by
       have hEq : V_eq = ⋂ n ∈ F_eq, (fun v : Cantor ↦ v n) ⁻¹' {w α₀ n} := by
-        ext v; simp [V_eq]
+        ext v; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, V_eq]
       rw [hEq]
       exact isOpen_biInter_finset fun n _ ↦ (isOpen_discrete _).preimage (continuous_apply n)
     obtain ⟨_, hkV, ⟨k, rfl⟩⟩ := dense_range_denseCantor.inter_open_nonempty V_eq hV_eq_o
@@ -3439,7 +3460,7 @@ private theorem fiber_stage_closure (D : MFData) {C : Set (XSet D)} {b : Bool}
         let V_eq : Set Cantor := {v : Cantor | ∀ n ∈ F_eq, v n = w γ n}
         have hV_eq_o : IsOpen V_eq := by
           have hEq : V_eq = ⋂ n ∈ F_eq, (fun v : Cantor ↦ v n) ⁻¹' {w γ n} := by
-            ext v; simp [V_eq]
+            ext v; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, V_eq]
           rw [hEq]
           exact isOpen_biInter_finset fun n _ ↦ (isOpen_discrete _).preimage (continuous_apply n)
         by_cases hwp : Agree γ w (stageP D γ)
@@ -3534,7 +3555,8 @@ private theorem fiber_subset_closure_of_decode (D : MFData)
   let C_cyl : Set Ambient := {z : Ambient | ∀ q ∈ F₀, z q.1 q.2 = x.val q.1 q.2}
   have hCo : IsOpen C_cyl := by
     have hEq : C_cyl = ⋂ q ∈ F₀, (fun z : Ambient ↦ z q.1 q.2) ⁻¹' {x.val q.1 q.2} := by
-      ext z; simp [C_cyl]
+      ext z; simp only [Prod.forall, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff,
+          C_cyl]
     rw [hEq]
     exact isOpen_biInter_finset fun q _ ↦
       (isOpen_discrete _).preimage ((continuous_apply q.2).comp (continuous_apply q.1))
@@ -3607,7 +3629,7 @@ private def branchRec (D : MFData) (lam : StageOrd) (y : Ambient)
 
 private theorem branchRec_bot (D : MFData) (lam : StageOrd) (y : Ambient)
     (s : StageOrd → Bool) : branchRec D lam y s ⊥ = ⟨lam, y⟩ := by
-  unfold branchRec; rw [wellFounded_lt.fix_eq]; simp
+  unfold branchRec; rw [wellFounded_lt.fix_eq]; simp only [↓reduceDIte]
 
 private theorem branchRec_limit (D : MFData) (lam : StageOrd) (y : Ambient)
     (s : StageOrd → Bool) {ξ : StageOrd} (hlim : IsSuccLimit ξ) :
@@ -3886,7 +3908,8 @@ private theorem ccc_XSet (D : MFData) :
     let C : Set Ambient := {y : Ambient | ∀ p ∈ F, y p.1 p.2 = x.val p.1 p.2}
     have hCcl : IsClopenBelow β C := by
       have hEq : C = ⋂ p ∈ F, (fun y : Ambient ↦ y p.1 p.2) ⁻¹' {x.val p.1 p.2} := by
-        ext y; simp [C]
+        ext y; simp only [Prod.forall, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff,
+            C]
       refine ⟨hEq ▸ F.finite_toSet.isClopen_biInter fun p _ ↦
         (isClopen_discrete _).preimage ((continuous_apply p.2).comp (continuous_apply p.1)), ?_⟩
       intro y₁ y₂ hy
@@ -3923,7 +3946,8 @@ private theorem ccc_XSet (D : MFData) :
         stageNu D μ (⋃ s ∈ F, C s) = ∑ s ∈ F, stageNu D μ (C s) := by
       intro F
       induction F using Finset.induction_on with
-      | empty => intro _; simp [(stageInv_all D μ).nu_content.empty]
+      | empty => intro _; simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
+          (stageInv_all D μ).nu_content.empty, Finset.sum_empty]
       | insert a s has ih =>
         intro hFT
         have haT : a ∈ T := hFT (Finset.mem_insert_self a s)
@@ -3967,7 +3991,7 @@ private theorem ccc_XSet (D : MFData) :
     have hsum2 : ((n + 2 : ℕ) : ℝ) * (1 / ((n : ℝ) + 1)) ≤ ∑ s ∈ T, w s := by
       calc ((n + 2 : ℕ) : ℝ) * (1 / ((n : ℝ) + 1))
           = (T.card : ℝ) * (1 / ((n : ℝ) + 1)) := by rw [hTcard]
-        _ = ∑ _s ∈ T, (1 / ((n : ℝ) + 1)) := by simp
+        _ = ∑ _s ∈ T, (1 / ((n : ℝ) + 1)) := by simp only [one_div, Finset.sum_const, nsmul_eq_mul]
         _ ≤ ∑ s ∈ T, w s := Finset.sum_le_sum fun s hs ↦ hTsub hs
     have hgt : (1 : ℝ) < ((n + 2 : ℕ) : ℝ) * (1 / ((n : ℝ) + 1)) := by
       have hpos : (0 : ℝ) < (n : ℝ) + 1 := by positivity
@@ -4015,7 +4039,8 @@ private theorem not_separableSpace_XSet (D : MFData) : ¬ SeparableSpace (XSet D
   obtain ⟨x, hxX, hxy'⟩ := XSet_surj D (Order.succ α) hy'X
   let U : Set (XSet D) := {z : XSet D | z.val α 0 = true}
   have hUo : IsOpen U := by
-    have hEq : U = (fun z : XSet D ↦ z.val α 0) ⁻¹' {true} := by ext z; simp [U]
+    have hEq : U = (fun z : XSet D ↦ z.val α 0) ⁻¹' {true} := by ext z; simp only [mem_ofPred_eq,
+        mem_preimage, mem_singleton_iff, U]
     rw [hEq]
     exact (isOpen_discrete _).preimage
       ((continuous_apply (0 : ℕ) : Continuous fun c : Cantor ↦ c 0).comp
@@ -4023,7 +4048,7 @@ private theorem not_separableSpace_XSet (D : MFData) : ¬ SeparableSpace (XSet D
   have hxU : (⟨x, hxX⟩ : XSet D) ∈ U := by
     change x α 0 = true
     rw [hxy' α (Order.lt_succ α)]
-    simp [y', constCantor]
+    simp only [update_self, constCantor, y']
   obtain ⟨d, hdU, hdE⟩ := hEdense.inter_open_nonempty U hUo ⟨⟨x, hxX⟩, hxU⟩
   have hdS : d.val ∈ stageY D (Order.succ α) := XSet_subset_stageY D (Order.succ α) d.property
   rw [stageY_succ_kunen D hαpos hαpar] at hdS
@@ -4070,7 +4095,9 @@ private theorem countablyTightSpace_XSet (D : MFData) :
       calc Cardinal.sum (fun β : StageOrd ↦ #(BType β))
           ≤ Cardinal.sum (fun _ : StageOrd ↦ (ℵ₀ : Cardinal.{0})) :=
             Cardinal.sum_le_sum _ _ fun β ↦ Cardinal.mk_le_aleph0_iff.2 (hBcnt β)
-        _ = #StageOrd * ℵ₀ := by simp
+        _ = #StageOrd * ℵ₀ := by simp only [Cardinal.sum_const, Cardinal.lift_eq_id,
+            Cardinal.mk_toType, CharP.cast_eq_zero, zero_add, Ordinal.card_omega, id_eq,
+            Cardinal.aleph0_le_aleph, Cardinal.mul_aleph0_eq]
         _ = ℵ₁ * ℵ₀ := by rw [cardinal_stageOrd]
         _ ≤ ℵ₁ * ℵ₁ := mul_le_mul_right Cardinal.aleph0_lt_aleph_one.le _
         _ = ℵ₁ := Cardinal.mul_eq_self Cardinal.aleph0_lt_aleph_one.le
@@ -4139,7 +4166,8 @@ private theorem countablyTightSpace_XSet (D : MFData) :
           (fun v : Iio β → Cantor ↦ v ⟨q.val.1.val, Order.lt_succ_of_le
             (Finset.le_sup (f := fun p : Iio lam × ℕ ↦ p.1.val) q.property)⟩ q.val.2) ⁻¹'
             {x.val q.val.1.val q.val.2} := by
-        ext v; simp [V]
+        ext v; simp only [Subtype.forall, Prod.forall, mem_Iio, mem_ofPred_eq, mem_iInter,
+            mem_preimage, mem_singleton_iff, V]
       rw [hEq]
       exact isOpen_iInter_of_finite fun q ↦
         (isOpen_discrete _).preimage ((continuous_apply q.val.2).comp (continuous_apply _))
@@ -4823,7 +4851,7 @@ theorem not_completelyNormalSpace {h : Diamond} : ¬ CompletelyNormalSpace (Spac
     have hY'cnt : Countable Y' := Set.countable_univ_iff.1 ((eq_univ_iff_forall.2 hall) ▸ hCc)
     have hcov : (Set.univ : Set (ConnectedFedorchuk.Space h)) =
         insert (fedBasePt h) {y : ConnectedFedorchuk.Space h | y ≠ fedBasePt h} := by
-      ext y; simp [em]
+      ext y; simp only [mem_univ, ne_eq, mem_insert_iff, mem_ofPred_eq, em]
     have hcntY : Countable (ConnectedFedorchuk.Space h) :=
       Set.countable_univ_iff.1 (hcov ▸ (Set.countable_coe_iff.1 hY'cnt).insert (fedBasePt h))
     exact ConnectedFedorchuk.not_countable (h := h) hcntY

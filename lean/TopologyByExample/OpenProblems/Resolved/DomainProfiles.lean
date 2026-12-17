@@ -93,7 +93,7 @@ def instTop (X : Type) [TopologicalSpace X] : TopologicalSpace (ClosedExtension 
   isOpen_univ := Or.inl rfl
   isOpen_inter U V hU hV := by
     rcases hU with rfl | ⟨hUb, hUo⟩
-    · simpa using hV
+    · simpa only [subset_univ, inf_of_le_right] using hV
     · rcases hV with rfl | ⟨hVb, hVo⟩
       · simpa using Or.inr ⟨hUb, hUo⟩
       · exact Or.inr ⟨fun h ↦ hUb h.1, hUo.inter hVo⟩
@@ -350,7 +350,7 @@ private lemma baireSpace_ce_iff [Nonempty X] :
     have hinter := hB.baire_property _ hopen hdense
     have hpre := dense_ce_iff.mp hinter
     have heq : (coe : X → ClosedExtension X) ⁻¹' ⋂ n, coe '' f n = ⋂ n, f n := by
-      simp [preimage_iInter, preimage_coe_image]
+      simp only [preimage_iInter, preimage_coe_image]
     rwa [heq] at hpre
   · intro hB
     refine ⟨fun f hf_open hf_dense ↦ ?_⟩
@@ -377,7 +377,8 @@ private lemma tdSpace_ce_iff : TDSpace (ClosedExtension X) ↔ TDSpace X := by
         rw [← isOpen_compl_iff]
         have heq : ({(bot : ClosedExtension X)} : Set (ClosedExtension X))ᶜ = coe '' univ := by
           ext w; cases w with
-          | bot => simp
+          | bot => simp only [mem_compl_iff, mem_singleton_iff, not_true_eq_false, image_univ,
+              mem_range, reduceCtorEq, exists_false]
           | coe y => exact ⟨fun _ ↦ ⟨y, trivial, rfl⟩, fun _ h ↦ by cases h⟩
         rw [heq]
         exact isOpen_coe_image isOpen_univ
@@ -389,7 +390,8 @@ private lemma tdSpace_ce_iff : TDSpace (ClosedExtension X) ↔ TDSpace X := by
         have heq : (insert (bot : ClosedExtension X) (coe '' F))ᶜ = coe '' Fᶜ := by
           ext w
           cases w with
-          | bot => simp
+          | bot => simp only [mem_compl_iff, mem_insert_iff, mem_image, reduceCtorEq, and_false,
+              exists_false, or_false, not_true_eq_false]
           | coe y =>
             simp only [mem_compl_iff, mem_insert_iff, reduceCtorEq, false_or, mem_image]
             constructor
@@ -400,10 +402,12 @@ private lemma tdSpace_ce_iff : TDSpace (ClosedExtension X) ↔ TDSpace X := by
         exact isOpen_coe_image hFc.isOpen_compl
       · ext w
         cases w with
-        | bot => simp
+        | bot => simp only [mem_singleton_iff, reduceCtorEq, mem_inter_iff, mem_image, and_false,
+            exists_false, mem_insert_iff, or_false, and_true]
         | coe y =>
           have hy : y = x ↔ y ∈ U ∧ y ∈ F := by
-            simpa [Set.ext_iff] using congrFun (congrArg Membership.mem hEq) y
+            simpa only [mem_singleton_iff, mem_inter_iff,
+                eq_iff_iff] using congrFun (congrArg Membership.mem hEq) y
           constructor
           · intro h
             cases coe_injective h
@@ -517,13 +521,13 @@ private lemma coherentSpace_ce_iff : CoherentSpace (ClosedExtension X) ↔ Coher
     have hnot : (bot : ClosedExtension X) ∉ (coe '' K₁) ∩ (coe '' K₂) :=
       fun h ↦ bot_notMem_coe_image _ h.1
     have hpre := (isCompact_ce_of_notMem hnot).mp hinter
-    simpa [preimage_inter, preimage_coe_image] using hpre
+    simpa only [preimage_inter, preimage_coe_image] using hpre
   · intro hC
     refine ⟨fun K₁ K₂ hK1c hK1s hK2c hK2s ↦ ?_⟩
     rcases isSaturated_ce_iff.mp hK1s with rfl | ⟨hn1, hs1⟩
-    · simpa using hK2c
+    · simpa only [subset_univ, inf_of_le_right] using hK2c
     · rcases isSaturated_ce_iff.mp hK2s with rfl | ⟨hn2, hs2⟩
-      · simpa using hK1c
+      · simpa only [subset_univ, inf_of_le_left] using hK1c
       · have hc1 := (isCompact_ce_of_notMem hn1).mp hK1c
         have hc2 := (isCompact_ce_of_notMem hn2).mp hK2c
         have hnot : (bot : ClosedExtension X) ∉ K₁ ∩ K₂ := fun h ↦ hn1 h.1
@@ -605,7 +609,8 @@ private lemma soberSpace_ce_iff [T0Space X] : SoberSpace (ClosedExtension X) ↔
         have heq : F'ᶜ = coe '' Fᶜ := by
           ext z
           cases z with
-          | bot => simp [F']
+          | bot => simp only [mem_compl_iff, mem_insert_iff, mem_image, reduceCtorEq, and_false,
+              exists_false, or_false, not_true_eq_false, F']
           | coe x =>
             simp only [F', mem_compl_iff, mem_insert_iff, reduceCtorEq, false_or, mem_image]
             constructor
@@ -695,7 +700,7 @@ private lemma soberSpace_ce_iff [T0Space X] : SoberSpace (ClosedExtension X) ↔
           exact hFcl.closure_subset_iff.mpr (singleton_subset_iff.mpr ha) hmem
         | coe y =>
           have h1 : SpecLE y x ↔ y ∈ F₀ := by
-            simpa [SpecLE, Set.ext_iff] using congrFun (congrArg Membership.mem hx') y
+            simpa only [SpecLE, eq_iff_iff] using congrFun (congrArg Membership.mem hx') y
           change SpecLE (coe y) (coe x) ↔ y ∈ F₀
           rw [← h1, specLE_ce_iff]
           constructor
@@ -725,7 +730,8 @@ private lemma soberSpace_ce_iff [T0Space X] : SoberSpace (ClosedExtension X) ↔
           rw [← isOpen_compl_iff]
           have heq : ({(bot : ClosedExtension X)} : Set (ClosedExtension X))ᶜ = coe '' univ := by
             ext w; cases w with
-            | bot => simp
+            | bot => simp only [mem_compl_iff, mem_singleton_iff, not_true_eq_false, image_univ,
+                mem_range, reduceCtorEq, exists_false]
             | coe y => exact ⟨fun _ ↦ ⟨y, trivial, rfl⟩, fun _ h ↦ by cases h⟩
           rw [heq]; exact isOpen_coe_image isOpen_univ
         rw [hFeq, hcl.closure_eq]⟩
@@ -907,7 +913,7 @@ private lemma scottTopology_ce_iff [T0Space X] :
       (bot ∉ coe '' U ∧ IsOpen (coe ⁻¹' (coe '' U)))) ↔ _ at h
     have hnot : (bot : ClosedExtension X) ∉ coe '' U := bot_notMem_coe_image U
     have hne : (coe '' U : Set (ClosedExtension X)) ≠ univ := fun heq ↦ hnot (heq ▸ trivial)
-    simpa [hne, hnot, preimage_coe_image] using h
+    simpa only [hne, hnot, not_false_eq_true, preimage_coe_image, true_and, false_or] using h
   · intro hSc
     refine ⟨fun W ↦ ?_⟩
     rw [hsc_iff]
@@ -939,22 +945,22 @@ private lemma t0Space_sum [T0Space X] [T0Space Y] : T0Space (X ⊕ Y) := by
       rw [inseparable_iff_forall_isOpen]
       intro U hUo
       have h := hab.mem_open_iff (isOpenMap_inl _ hUo)
-      simpa using h
+      simpa only [mem_image, Sum.inl.injEq, exists_eq_right] using h
     | inr y₂ =>
       have h := (hab.mem_open_iff (isOpenMap_inl _ isOpen_univ)).mp ⟨x₁, trivial, rfl⟩
-      simp at h
+      simp only [image_univ, mem_range, reduceCtorEq, exists_false] at h
   | inr y₁ =>
     cases b with
     | inl x₂ =>
       have h := (hab.mem_open_iff (isOpenMap_inr _ isOpen_univ)).mp ⟨y₁, trivial, rfl⟩
-      simp at h
+      simp only [image_univ, mem_range, reduceCtorEq, exists_false] at h
     | inr y₂ =>
       congr 1
       apply Inseparable.eq
       rw [inseparable_iff_forall_isOpen]
       intro V hVo
       have h := hab.mem_open_iff (isOpenMap_inr _ hVo)
-      simpa using h
+      simpa only [mem_image, Sum.inr.injEq, exists_eq_right] using h
 
 private lemma specLE_sum_iff {a b : X ⊕ Y} :
     SpecLE a b ↔ (∃ x₁ x₂, a = Sum.inl x₁ ∧ b = Sum.inl x₂ ∧ SpecLE x₁ x₂) ∨
@@ -977,7 +983,7 @@ private lemma specLE_sum_iff {a b : X ⊕ Y} :
       constructor
       · intro h
         have := h (Sum.inl '' univ) (isOpenMap_inl _ isOpen_univ) ⟨x₁, trivial, rfl⟩
-        simp at this
+        simp only [image_univ, mem_range, reduceCtorEq, exists_false] at this
       · rintro (⟨_, _, _, h, _⟩ | ⟨_, _, h, _, _⟩) <;> cases h
   | inr y₁ =>
     cases b with
@@ -985,7 +991,7 @@ private lemma specLE_sum_iff {a b : X ⊕ Y} :
       constructor
       · intro h
         have := h (Sum.inr '' univ) (isOpenMap_inr _ isOpen_univ) ⟨y₁, trivial, rfl⟩
-        simp at this
+        simp only [image_univ, mem_range, reduceCtorEq, exists_false] at this
       · rintro (⟨_, _, h, _, _⟩ | ⟨_, _, _, h, _⟩) <;> cases h
     | inr y₂ =>
       constructor
@@ -1037,9 +1043,9 @@ private lemma tdSpace_sum_iff : TDSpace (X ⊕ Y) ↔ TDSpace X ∧ TDSpace Y :=
   · intro hTD
     refine ⟨⟨fun x ↦ ?_⟩, ⟨fun y ↦ ?_⟩⟩
     · have := (hTD.isLocallyClosed_singleton (Sum.inl x)).preimage continuous_inl
-      convert this using 1; ext a; simp
+      convert this using 1; ext a; simp only [mem_singleton_iff, mem_preimage, Sum.inl.injEq]
     · have := (hTD.isLocallyClosed_singleton (Sum.inr y)).preimage continuous_inr
-      convert this using 1; ext b; simp
+      convert this using 1; ext b; simp only [mem_singleton_iff, mem_preimage, Sum.inr.injEq]
   · rintro ⟨hX, hY⟩
     refine ⟨fun z ↦ ?_⟩
     cases z with
@@ -1050,19 +1056,25 @@ private lemma tdSpace_sum_iff : TDSpace (X ⊕ Y) ↔ TDSpace X ∧ TDSpace Y :=
       cases w with
       | inl a =>
         have ha : a = x ↔ a ∈ U ∧ a ∈ F := by
-          simpa [Set.ext_iff] using congrFun (congrArg Membership.mem hEq) a
-        simpa using ha
-      | inr _ => simp
+          simpa only [mem_singleton_iff, mem_inter_iff,
+              eq_iff_iff] using congrFun (congrArg Membership.mem hEq) a
+        simpa only [mem_singleton_iff, Sum.inl.injEq, mem_inter_iff, mem_image,
+            exists_eq_right] using ha
+      | inr _ => simp only [mem_singleton_iff, reduceCtorEq, mem_inter_iff, mem_image, and_false,
+          exists_false, and_self]
     | inr y =>
       obtain ⟨U, F, hUo, hFc, hEq⟩ := hY.isLocallyClosed_singleton y
       refine ⟨Sum.inr '' U, Sum.inr '' F, isOpenMap_inr _ hUo, isClosedMap_inr _ hFc, ?_⟩
       ext w
       cases w with
-      | inl _ => simp
+      | inl _ => simp only [mem_singleton_iff, reduceCtorEq, mem_inter_iff, mem_image, and_false,
+          exists_false, and_self]
       | inr b =>
         have hb : b = y ↔ b ∈ U ∧ b ∈ F := by
-          simpa [Set.ext_iff] using congrFun (congrArg Membership.mem hEq) b
-        simpa using hb
+          simpa only [mem_singleton_iff, mem_inter_iff,
+              eq_iff_iff] using congrFun (congrArg Membership.mem hEq) b
+        simpa only [mem_singleton_iff, Sum.inr.injEq, mem_inter_iff, mem_image,
+            exists_eq_right] using hb
 
 private lemma dSpace_sum_iff [T0Space X] [T0Space Y] : DSpace (X ⊕ Y) ↔ DSpace X ∧ DSpace Y := by
   have : T0Space (X ⊕ Y) := t0Space_sum
@@ -1080,7 +1092,8 @@ private lemma dSpace_sum_iff [T0Space X] [T0Space Y] : DSpace (X ⊕ Y) ↔ DSpa
       | inr y =>
         obtain ⟨a, ha⟩ := hDne
         have := hsLUB.1 (Sum.inl a) ⟨a, ha, rfl⟩
-        simp [specLE_sum_iff] at this
+        simp only [specLE_sum_iff, Sum.inl.injEq, reduceCtorEq, false_and, and_false, exists_false,
+            Sum.inr.injEq, or_self] at this
       | inl s₀ =>
         refine ⟨s₀, ⟨fun d hd ↦ by simpa [specLE_sum_iff] using hsLUB.1 (Sum.inl d) ⟨d, hd, rfl⟩,
           fun u hu ↦ by
@@ -1103,7 +1116,8 @@ private lemma dSpace_sum_iff [T0Space X] [T0Space Y] : DSpace (X ⊕ Y) ↔ DSpa
       | inl x =>
         obtain ⟨a, ha⟩ := hDne
         have := hsLUB.1 (Sum.inr a) ⟨a, ha, rfl⟩
-        simp [specLE_sum_iff] at this
+        simp only [specLE_sum_iff, reduceCtorEq, Sum.inl.injEq, false_and, exists_false,
+            Sum.inr.injEq, and_false, or_self] at this
       | inr s₀ =>
         refine ⟨s₀, ⟨fun d hd ↦ by simpa [specLE_sum_iff] using hsLUB.1 (Sum.inr d) ⟨d, hd, rfl⟩,
           fun u hu ↦ by
@@ -1122,27 +1136,29 @@ private lemma dSpace_sum_iff [T0Space X] [T0Space Y] : DSpace (X ⊕ Y) ↔ DSpa
       have hsub : D = Sum.inl '' (Sum.inl ⁻¹' D) := by
         ext w
         cases w with
-        | inl a => simp
+        | inl a => simp only [mem_image, mem_preimage, Sum.inl.injEq, exists_eq_right]
         | inr b =>
           simp only [mem_image, mem_preimage, reduceCtorEq, and_false, exists_false, iff_false]
           intro hb
           obtain ⟨c, _, hx0c, hbc⟩ := hDdir (Sum.inl x₀) hz₀ (Sum.inr b) hb
           rcases specLE_sum_iff.mp hx0c with ⟨_, _, _, rfl, _⟩ | ⟨_, _, h, _, _⟩
-          · simp [specLE_sum_iff] at hbc
-          · simp at h
+          · simp only [specLE_sum_iff, reduceCtorEq, Sum.inl.injEq, false_and, exists_false,
+              Sum.inr.injEq, and_false, or_self] at hbc
+          · simp only [reduceCtorEq] at h
       have hdir₀ : DirectedOn SpecLE (Sum.inl ⁻¹' D) := fun a ha b hb ↦ by
         obtain ⟨c, hcD, hac, hbc⟩ := hDdir (Sum.inl a) ha (Sum.inl b) hb
         rcases specLE_sum_iff.mp hac with ⟨_, c₀, h1, rfl, h⟩ | ⟨_, _, h, _, _⟩
         · cases Sum.inl_injective h1
           exact ⟨c₀, hcD, h, by simpa [specLE_sum_iff] using hbc⟩
-        · simp at h
+        · simp only [reduceCtorEq] at h
       obtain ⟨s, hsLUB, hsCl⟩ := hX.exists_lub_and_mem_closure (Sum.inl ⁻¹' D) ⟨x₀, hz₀⟩ hdir₀
       refine ⟨Sum.inl s, ⟨fun d hd ↦ ?_, fun u hu ↦ ?_⟩, ?_⟩
       · rw [hsub] at hd; obtain ⟨a, ha, rfl⟩ := hd
         exact specLE_sum_iff.mpr (Or.inl ⟨a, s, rfl, rfl, hsLUB.1 a ha⟩)
       · cases u with
         | inr y =>
-          have := hu (Sum.inl x₀) hz₀; simp [specLE_sum_iff] at this
+          have := hu (Sum.inl x₀) hz₀; simp only [specLE_sum_iff, Sum.inl.injEq, reduceCtorEq,
+              false_and, and_false, exists_false, Sum.inr.injEq, or_self] at this
         | inl u₀ =>
           exact specLE_sum_iff.mpr (Or.inl ⟨s, u₀, rfl, rfl,
             hsLUB.2 u₀ fun a ha ↦ by simpa [specLE_sum_iff] using hu (Sum.inl a) ha⟩)
@@ -1154,18 +1170,19 @@ private lemma dSpace_sum_iff [T0Space X] [T0Space Y] : DSpace (X ⊕ Y) ↔ DSpa
       have hsub : D = Sum.inr '' (Sum.inr ⁻¹' D) := by
         ext w
         cases w with
-        | inr b => simp
+        | inr b => simp only [mem_image, mem_preimage, Sum.inr.injEq, exists_eq_right]
         | inl a =>
           simp only [mem_image, mem_preimage, reduceCtorEq, and_false, exists_false, iff_false]
           intro ha
           obtain ⟨c, _, hy0c, hac⟩ := hDdir (Sum.inr y₀) hz₀ (Sum.inl a) ha
           rcases specLE_sum_iff.mp hy0c with ⟨_, _, h, _, _⟩ | ⟨_, _, _, rfl, _⟩
-          · simp at h
-          · simp [specLE_sum_iff] at hac
+          · simp only [reduceCtorEq] at h
+          · simp only [specLE_sum_iff, Sum.inl.injEq, reduceCtorEq, false_and, and_false,
+              exists_false, Sum.inr.injEq, or_self] at hac
       have hdir₀ : DirectedOn SpecLE (Sum.inr ⁻¹' D) := fun a ha b hb ↦ by
         obtain ⟨c, hcD, hac, hbc⟩ := hDdir (Sum.inr a) ha (Sum.inr b) hb
         rcases specLE_sum_iff.mp hac with ⟨_, _, h, _, _⟩ | ⟨_, c₀, h1, rfl, h⟩
-        · simp at h
+        · simp only [reduceCtorEq] at h
         · cases Sum.inr_injective h1
           exact ⟨c₀, hcD, h, by simpa [specLE_sum_iff] using hbc⟩
       obtain ⟨s, hsLUB, hsCl⟩ := hY.exists_lub_and_mem_closure (Sum.inr ⁻¹' D) ⟨y₀, hz₀⟩ hdir₀
@@ -1174,7 +1191,8 @@ private lemma dSpace_sum_iff [T0Space X] [T0Space Y] : DSpace (X ⊕ Y) ↔ DSpa
         exact specLE_sum_iff.mpr (Or.inr ⟨b, s, rfl, rfl, hsLUB.1 b hb⟩)
       · cases u with
         | inl x =>
-          have := hu (Sum.inr y₀) hz₀; simp [specLE_sum_iff] at this
+          have := hu (Sum.inr y₀) hz₀; simp only [specLE_sum_iff, reduceCtorEq, Sum.inl.injEq,
+              false_and, exists_false, Sum.inr.injEq, and_false, or_self] at this
         | inr u₀ =>
           exact specLE_sum_iff.mpr (Or.inr ⟨s, u₀, rfl, rfl,
             hsLUB.2 u₀ fun b hb ↦ by simpa [specLE_sum_iff] using hu (Sum.inr b) hb⟩)
@@ -1196,7 +1214,7 @@ private lemma coherentSpace_sum_iff :
         (isSaturated_sum_iff.mpr ⟨by simpa [preimage_image_eq _ Sum.inl_injective] using hs2,
           by simpa using isOpen_empty.isSaturated⟩)
       have h1 := (isCompact_sum_iff.mp hinter).1
-      simpa [preimage_inter, preimage_image_eq _ Sum.inl_injective] using h1
+      simpa only [preimage_inter, preimage_image_eq _ Sum.inl_injective] using h1
     · have hinter := hC.isCompact_inter (Sum.inr '' K₁) (Sum.inr '' K₂)
         (hc1.image continuous_inr)
         (isSaturated_sum_iff.mpr ⟨by simpa using isOpen_empty.isSaturated,
@@ -1205,7 +1223,7 @@ private lemma coherentSpace_sum_iff :
         (isSaturated_sum_iff.mpr ⟨by simpa using isOpen_empty.isSaturated,
           by simpa [preimage_image_eq _ Sum.inr_injective] using hs2⟩)
       have h2 := (isCompact_sum_iff.mp hinter).2
-      simpa [preimage_inter, preimage_image_eq _ Sum.inr_injective] using h2
+      simpa only [preimage_inter, preimage_image_eq _ Sum.inr_injective] using h2
   · rintro ⟨hX, hY⟩
     refine ⟨fun K₁ K₂ hc1 hs1 hc2 hs2 ↦ isCompact_sum_iff.mpr ⟨?_, ?_⟩⟩
     · exact hX.isCompact_inter _ _ (isCompact_sum_iff.mp hc1).1 (isSaturated_sum_iff.mp hs1).1
@@ -1297,7 +1315,7 @@ private lemma soberSpace_sum_iff [T0Space X] [T0Space Y] :
       cases z with
       | inr y =>
         have hmem : (Sum.inr y : X ⊕ Y) ∈ Sum.inl '' F := hz' ▸ subset_closure rfl
-        simp at hmem
+        simp only [mem_image, reduceCtorEq, and_false, exists_false] at hmem
       | inl x =>
         refine ⟨x, ?_⟩
         change closure ({x} : Set X) = F
@@ -1305,7 +1323,7 @@ private lemma soberSpace_sum_iff [T0Space X] [T0Space Y] :
         have := congrFun (congrArg Membership.mem hz') (Sum.inl a)
         change SpecLE a x ↔ a ∈ F
         have h1 : SpecLE (Sum.inl a : X ⊕ Y) (Sum.inl x) ↔ (Sum.inl a : X ⊕ Y) ∈ Sum.inl '' F := by
-          simpa [SpecLE] using this
+          simpa only [SpecLE, mem_image, Sum.inl.injEq, exists_eq_right, eq_iff_iff] using this
         simpa [specLE_sum_iff] using h1⟩
     have : QuasiSober Y := ⟨fun {F} hFirr hFcl ↦ by
       have hF'cl : IsClosed (Sum.inr '' F : Set (X ⊕ Y)) := isClosedMap_inr (X := X) F hFcl
@@ -1316,7 +1334,7 @@ private lemma soberSpace_sum_iff [T0Space X] [T0Space Y] :
       cases z with
       | inl x =>
         have hmem : (Sum.inl x : X ⊕ Y) ∈ Sum.inr '' F := hz' ▸ subset_closure rfl
-        simp at hmem
+        simp only [mem_image, reduceCtorEq, and_false, exists_false] at hmem
       | inr y =>
         refine ⟨y, ?_⟩
         change closure ({y} : Set Y) = F
@@ -1324,7 +1342,7 @@ private lemma soberSpace_sum_iff [T0Space X] [T0Space Y] :
         have := congrFun (congrArg Membership.mem hz') (Sum.inr b)
         change SpecLE b y ↔ b ∈ F
         have h1 : SpecLE (Sum.inr b : X ⊕ Y) (Sum.inr y) ↔ (Sum.inr b : X ⊕ Y) ∈ Sum.inr '' F := by
-          simpa [SpecLE] using this
+          simpa only [SpecLE, mem_image, Sum.inr.injEq, exists_eq_right, eq_iff_iff] using this
         simpa [specLE_sum_iff] using h1⟩
     exact ⟨{}, {}⟩
   · rintro ⟨hX, hY⟩
@@ -1338,7 +1356,7 @@ private lemma soberSpace_sum_iff [T0Space X] [T0Space Y] :
             (isOpenMap_inl _ isOpen_univ) (isOpenMap_inr _ isOpen_univ)
             ⟨Sum.inl a, ha, a, trivial, rfl⟩ ⟨Sum.inr b, hb, b, trivial, rfl⟩
           rcases hz1 with ⟨_, _, rfl⟩
-          simp at hz2
+          simp only [image_univ, mem_range, reduceCtorEq, exists_false] at hz2
         have hF0cl : IsClosed (Sum.inl ⁻¹' F) := hFcl.preimage continuous_inl
         have hF0irr : IsIrreducible (Sum.inl ⁻¹' F) := by
           refine ⟨h1, fun U V hUo hVo ⟨a, haF, haU⟩ ⟨b, hbF, hbV⟩ ↦ ?_⟩
@@ -1355,12 +1373,15 @@ private lemma soberSpace_sum_iff [T0Space X] [T0Space Y] :
         cases z with
         | inl a =>
           have ha : SpecLE a x ↔ a ∈ Sum.inl ⁻¹' F := by
-            simpa [SpecLE, Set.ext_iff] using congrFun (congrArg Membership.mem hx') a
+            simpa only [SpecLE, mem_preimage,
+                eq_iff_iff] using congrFun (congrArg Membership.mem hx') a
           change SpecLE (Sum.inl a) (Sum.inl x) ↔ a ∈ Sum.inl ⁻¹' F
-          rw [← ha, specLE_sum_iff]; simp
+          rw [← ha, specLE_sum_iff]; simp only [Sum.inl.injEq, exists_and_left, ↓existsAndEq,
+              true_and, exists_eq_left', reduceCtorEq, false_and, and_self, exists_false, or_false]
         | inr b =>
           change SpecLE (Sum.inr b) (Sum.inl x) ↔ b ∈ Sum.inr ⁻¹' F
-          rw [h2empty, specLE_sum_iff]; simp
+          rw [h2empty, specLE_sum_iff]; simp only [reduceCtorEq, Sum.inl.injEq, false_and,
+              exists_false, Sum.inr.injEq, and_false, or_self, mem_empty_iff_false]
       · rw [Set.not_nonempty_iff_eq_empty] at h1
         have h2 : (Sum.inr ⁻¹' F).Nonempty := by
           obtain ⟨z, hz⟩ := hFirr.1
@@ -1385,10 +1406,12 @@ private lemma soberSpace_sum_iff [T0Space X] [T0Space Y] :
         cases z with
         | inl a =>
           change SpecLE (Sum.inl a) (Sum.inr y) ↔ a ∈ Sum.inl ⁻¹' F
-          rw [h1, specLE_sum_iff]; simp
+          rw [h1, specLE_sum_iff]; simp only [Sum.inl.injEq, reduceCtorEq, false_and, and_false,
+              exists_false, Sum.inr.injEq, or_self, mem_empty_iff_false]
         | inr b =>
           have hb : SpecLE b y ↔ b ∈ Sum.inr ⁻¹' F := by
-            simpa [SpecLE, Set.ext_iff] using congrFun (congrArg Membership.mem hy') b
+            simpa only [SpecLE, mem_preimage,
+                eq_iff_iff] using congrFun (congrArg Membership.mem hy') b
           change SpecLE (Sum.inr b) (Sum.inr y) ↔ b ∈ Sum.inr ⁻¹' F
           rw [← hb, specLE_sum_iff]; simp⟩
     exact {}
@@ -1410,7 +1433,7 @@ private lemma coreCompact_sum_iff :
       refine ⟨(fun W' ↦ Sum.inl ⁻¹' W') '' ℱ', ?_, hℱ'fin.image _, fun a ha ↦ ?_⟩
       · rintro _ ⟨W', hW', rfl⟩
         obtain ⟨W, hW𝒰, rfl⟩ := hℱ'sub hW'
-        simpa [preimage_image_eq _ Sum.inl_injective] using hW𝒰
+        simpa only [preimage_image_eq _ Sum.inl_injective] using hW𝒰
       · obtain ⟨W', hW', haW'⟩ := mem_sUnion.mp (hℱ'cov ha)
         exact mem_sUnion.mpr ⟨Sum.inl ⁻¹' W', ⟨W', hW', rfl⟩, haW'⟩
     · obtain ⟨V, hVo, hyV, hVU, hwb⟩ := hCC.exists_wayBelowOpen (Sum.inr '' U)
@@ -1425,7 +1448,7 @@ private lemma coreCompact_sum_iff :
       refine ⟨(fun W' ↦ Sum.inr ⁻¹' W') '' ℱ', ?_, hℱ'fin.image _, fun b hb ↦ ?_⟩
       · rintro _ ⟨W', hW', rfl⟩
         obtain ⟨W, hW𝒰, rfl⟩ := hℱ'sub hW'
-        simpa [preimage_image_eq _ Sum.inr_injective] using hW𝒰
+        simpa only [preimage_image_eq _ Sum.inr_injective] using hW𝒰
       · obtain ⟨W', hW', hbW'⟩ := mem_sUnion.mp (hℱ'cov hb)
         exact mem_sUnion.mpr ⟨Sum.inr ⁻¹' W', ⟨W', hW', rfl⟩, hbW'⟩
   · rintro ⟨hX, hY⟩
@@ -1529,7 +1552,8 @@ private lemma scottTopology_sum_iff :
             cases u with
             | inr _ =>
               obtain ⟨d, hd⟩ := hDne
-              have := hu (Sum.inl d) ⟨d, hd, rfl⟩; simp [specLE_sum_iff] at this
+              have := hu (Sum.inl d) ⟨d, hd, rfl⟩; simp only [specLE_sum_iff, Sum.inl.injEq,
+                  reduceCtorEq, false_and, and_false, exists_false, Sum.inr.injEq, or_self] at this
             | inl u₀ =>
               exact specLE_sum_iff.mpr (Or.inl ⟨s, u₀, rfl, rfl,
                 hsLUB.2 u₀ fun d hd ↦ by simpa [specLE_sum_iff] using hu (Sum.inl d) ⟨d, hd, rfl⟩⟩)⟩
@@ -1548,7 +1572,8 @@ private lemma scottTopology_sum_iff :
             cases u with
             | inl _ =>
               obtain ⟨d, hd⟩ := hDne
-              have := hu (Sum.inr d) ⟨d, hd, rfl⟩; simp [specLE_sum_iff] at this
+              have := hu (Sum.inr d) ⟨d, hd, rfl⟩; simp only [specLE_sum_iff, reduceCtorEq,
+                  Sum.inl.injEq, false_and, exists_false, Sum.inr.injEq, and_false, or_self] at this
             | inr u₀ =>
               exact specLE_sum_iff.mpr (Or.inr ⟨s, u₀, rfl, rfl,
                 hsLUB.2 u₀ fun d hd ↦ by simpa [specLE_sum_iff] using hu (Sum.inr d) ⟨d, hd, rfl⟩⟩)⟩
@@ -1561,24 +1586,26 @@ private lemma scottTopology_sum_iff :
         have hsub : D = Sum.inl '' (Sum.inl ⁻¹' D) := by
           ext w
           cases w with
-          | inl a => simp
+          | inl a => simp only [mem_image, mem_preimage, Sum.inl.injEq, exists_eq_right]
           | inr b =>
             simp only [mem_image, mem_preimage, reduceCtorEq, and_false, exists_false, iff_false]
             intro hb
             obtain ⟨c, _, h1, h2⟩ := hDdir (Sum.inl x₀) hz₀ (Sum.inr b) hb
             rcases specLE_sum_iff.mp h1 with ⟨_, _, _, rfl, _⟩ | ⟨_, _, h, _, _⟩
-            · simp [specLE_sum_iff] at h2
-            · simp at h
+            · simp only [specLE_sum_iff, reduceCtorEq, Sum.inl.injEq, false_and, exists_false,
+                Sum.inr.injEq, and_false, or_self] at h2
+            · simp only [reduceCtorEq] at h
         cases s with
         | inr y =>
-          have := hsLUB.1 (Sum.inl x₀) hz₀; simp [specLE_sum_iff] at this
+          have := hsLUB.1 (Sum.inl x₀) hz₀; simp only [specLE_sum_iff, Sum.inl.injEq, reduceCtorEq,
+              false_and, and_false, exists_false, Sum.inr.injEq, or_self] at this
         | inl s₀ =>
           have hdir₀ : DirectedOn SpecLE (Sum.inl ⁻¹' D) := fun a ha b hb ↦ by
             obtain ⟨c, hcD, hac, hbc⟩ := hDdir (Sum.inl a) ha (Sum.inl b) hb
             rcases specLE_sum_iff.mp hac with ⟨_, c₀, h1, rfl, h⟩ | ⟨_, _, h, _, _⟩
             · cases Sum.inl_injective h1
               exact ⟨c₀, hcD, h, by simpa [specLE_sum_iff] using hbc⟩
-            · simp at h
+            · simp only [reduceCtorEq] at h
           have hlub₀ : IsSpecLUB (Sum.inl ⁻¹' D) s₀ :=
             ⟨fun d hd ↦ by simpa [specLE_sum_iff] using hsLUB.1 (Sum.inl d) hd,
              fun u hu ↦ by
@@ -1592,22 +1619,24 @@ private lemma scottTopology_sum_iff :
         have hsub : D = Sum.inr '' (Sum.inr ⁻¹' D) := by
           ext w
           cases w with
-          | inr b => simp
+          | inr b => simp only [mem_image, mem_preimage, Sum.inr.injEq, exists_eq_right]
           | inl a =>
             simp only [mem_image, mem_preimage, reduceCtorEq, and_false, exists_false, iff_false]
             intro ha
             obtain ⟨c, _, h1, h2⟩ := hDdir (Sum.inr y₀) hz₀ (Sum.inl a) ha
             rcases specLE_sum_iff.mp h1 with ⟨_, _, h, _, _⟩ | ⟨_, _, _, rfl, _⟩
-            · simp at h
-            · simp [specLE_sum_iff] at h2
+            · simp only [reduceCtorEq] at h
+            · simp only [specLE_sum_iff, Sum.inl.injEq, reduceCtorEq, false_and, and_false,
+                exists_false, Sum.inr.injEq, or_self] at h2
         cases s with
         | inl x =>
-          have := hsLUB.1 (Sum.inr y₀) hz₀; simp [specLE_sum_iff] at this
+          have := hsLUB.1 (Sum.inr y₀) hz₀; simp only [specLE_sum_iff, reduceCtorEq, Sum.inl.injEq,
+              false_and, exists_false, Sum.inr.injEq, and_false, or_self] at this
         | inr s₀ =>
           have hdir₀ : DirectedOn SpecLE (Sum.inr ⁻¹' D) := fun a ha b hb ↦ by
             obtain ⟨c, hcD, hac, hbc⟩ := hDdir (Sum.inr a) ha (Sum.inr b) hb
             rcases specLE_sum_iff.mp hac with ⟨_, _, h, _, _⟩ | ⟨_, c₀, h1, rfl, h⟩
-            · simp at h
+            · simp only [reduceCtorEq] at h
             · cases Sum.inr_injective h1
               exact ⟨c₀, hcD, h, by simpa [specLE_sum_iff] using hbc⟩
           have hlub₀ : IsSpecLUB (Sum.inr ⁻¹' D) s₀ :=
@@ -1626,12 +1655,14 @@ private lemma scottTopology_sum_iff :
       rw [isOpen_sum_iff, hsc_iff] at this
       have hemp : IsScottOpenSpec (∅ : Set Y) :=
         ⟨isOpen_empty.isSaturated, fun _ _ _ _ _ h ↦ h.elim⟩
-      simpa [preimage_image_eq _ Sum.inl_injective, hemp] using this
+      simpa only [preimage_image_eq _ Sum.inl_injective, preimage_inr_image_inl, isOpen_empty,
+          and_true, hemp] using this
     · have := hSc.isOpen_iff_isScottOpenSpec (Sum.inr '' V)
       rw [isOpen_sum_iff, hsc_iff] at this
       have hemp : IsScottOpenSpec (∅ : Set X) :=
         ⟨isOpen_empty.isSaturated, fun _ _ _ _ _ h ↦ h.elim⟩
-      simpa [preimage_image_eq _ Sum.inr_injective, hemp] using this
+      simpa only [preimage_inl_image_inr, isOpen_empty, preimage_image_eq _ Sum.inr_injective,
+          true_and, hemp] using this
   · rintro ⟨hX, hY⟩
     refine ⟨fun W ↦ ?_⟩
     rw [isOpen_sum_iff, hsc_iff, hX.isOpen_iff_isScottOpenSpec, hY.isOpen_iff_isScottOpenSpec]
@@ -1686,7 +1717,7 @@ private lemma baireSpace_sum_iff : BaireSpace (X ⊕ Y) ↔ BaireSpace X ∧ Bai
 
 private lemma compactSpace_sum_iff : CompactSpace (X ⊕ Y) ↔ CompactSpace X ∧ CompactSpace Y := by
   simp only [← isCompact_univ_iff]
-  simpa using (isCompact_sum_iff (K := (univ : Set (X ⊕ Y))))
+  simpa only [preimage_univ] using (isCompact_sum_iff (K := (univ : Set (X ⊕ Y))))
 
 private lemma firstCountable_sum_iff :
     FirstCountableTopology (X ⊕ Y) ↔ FirstCountableTopology X ∧ FirstCountableTopology Y := by
@@ -1724,8 +1755,10 @@ private lemma dSpace_nat : DSpace ℕ := by
     constructor
     · intro hm
       obtain ⟨k, _, h1, h2⟩ := hDdir n₀ hn₀ m hm
-      have h1' : n₀ = k := by simpa [SpecLE] using h1
-      have h2' : m = k := by simpa [SpecLE] using h2
+      have h1' : n₀ = k := by simpa only [SpecLE, isClosed_discrete, IsClosed.closure_eq,
+          mem_singleton_iff] using h1
+      have h2' : m = k := by simpa only [SpecLE, isClosed_discrete, IsClosed.closure_eq,
+          mem_singleton_iff] using h2
       exact h2'.trans h1'.symm
     · intro h; exact h ▸ hn₀
   exact ⟨n₀, ⟨fun d hd ↦ by rw [hDeq] at hd; exact (mem_singleton_iff.mp hd) ▸ specLE_refl n₀,
@@ -1771,7 +1804,8 @@ private lemma soberSpace_nat : SoberSpace ℕ := by
     ext m
     constructor
     · intro hm
-      have : m = n₀ := by simpa using hm
+      have : m = n₀ := by simpa only [isClosed_discrete, IsClosed.closure_eq,
+          mem_singleton_iff] using hm
       exact this ▸ hn₀
     · intro hm
       by_contra hne
@@ -1790,7 +1824,8 @@ private lemma coreCompact_nat : CoreCompactSpace ℕ :=
 
 private lemma scottTopology_nat : ScottTopologySpace ℕ :=
   ⟨fun U ↦ ⟨fun _ ↦ ⟨(isOpen_discrete U).isSaturated, fun D ⟨d, hd⟩ _ s hsLUB hsU ↦ by
-      have hds : d = s := by simpa [SpecLE] using hsLUB.1 d hd
+      have hds : d = s := by simpa only [SpecLE, isClosed_discrete, IsClosed.closure_eq,
+          mem_singleton_iff] using hsLUB.1 d hd
       exact ⟨d, hd, hds.symm ▸ hsU⟩⟩,
     fun _ ↦ isOpen_discrete U⟩⟩
 
@@ -1908,10 +1943,11 @@ private lemma isCompact_ray (n : ℕ) : IsCompact (ray n) := by
 private lemma coherentSpace_ns : CoherentSpace NatScott := by
   refine ⟨fun K₁ K₂ _ hs1 _ hs2 ↦ ?_⟩
   rcases isSaturated_iff.mp hs1 with rfl | ⟨m, rfl⟩
-  · simp
+  · simp only [empty_subset, inf_of_le_left, finite_empty, Finite.isCompact]
   · rcases isSaturated_iff.mp hs2 with rfl | ⟨n, rfl⟩
-    · simp
-    · have heq : ray m ∩ ray n = ray (max m n) := by ext k; simp [ray]
+    · simp only [empty_subset, inf_of_le_right, finite_empty, Finite.isCompact]
+    · have heq : ray m ∩ ray n = ray (max m n) := by ext k; simp only [ray, mem_inter_iff,
+        mem_ofPred_eq, sup_le_iff]
       rw [heq]
       exact isCompact_ray (max m n)
 
@@ -2047,7 +2083,8 @@ private lemma isOpen_preimage_coe {U : Set (TopExt X)} (hU : IsOpen U) :
 
 private lemma isOpen_singleton_top : IsOpen ({(top : TopExt X)} : Set (TopExt X)) :=
   Or.inr ⟨rfl, by
-    have : (coe : X → TopExt X) ⁻¹' {top} = ∅ := by ext x; simp
+    have : (coe : X → TopExt X) ⁻¹' {top} = ∅ := by ext x; simp only [mem_preimage,
+        mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
     rw [this]; exact isOpen_empty⟩
 
 private lemma isClosedEmbedding_coe : IsClosedEmbedding (coe : X → TopExt X) := by
@@ -2215,7 +2252,8 @@ private lemma tdSpace_te_iff : TDSpace (TopExt X) ↔ TDSpace X := by
       | top => exact ⟨(by intro h; cases h), (by rintro ⟨_, _, _, h⟩; cases h)⟩
       | coe y =>
         have hy : y = x ↔ y ∈ U ∧ y ∈ F := by
-          simpa [Set.ext_iff] using congrFun (congrArg Membership.mem hEq) y
+          simpa only [mem_singleton_iff, mem_inter_iff,
+              eq_iff_iff] using congrFun (congrArg Membership.mem hEq) y
         constructor
         · intro h
           cases coe_injective h
@@ -2230,7 +2268,7 @@ private lemma tdSpace_te_iff : TDSpace (TopExt X) ↔ TDSpace X := by
 
 private lemma compactSpace_te_iff : CompactSpace (TopExt X) ↔ CompactSpace X := by
   simp only [← isCompact_univ_iff]
-  simpa using (isCompact_te_iff (K := (univ : Set (TopExt X))))
+  simpa only [preimage_univ] using (isCompact_te_iff (K := (univ : Set (TopExt X))))
 
 private lemma locallyCompact_te_iff : LocallyCompactSpace (TopExt X) ↔ LocallyCompactSpace X := by
   constructor
@@ -2349,9 +2387,9 @@ private lemma coherentSpace_te_iff : CoherentSpace (TopExt X) ↔ CoherentSpace 
   · intro hC
     refine ⟨fun K₁ K₂ hc1 hs1 hc2 hs2 ↦ ?_⟩
     rcases isSaturated_te_iff.mp hs1 with rfl | ⟨_, hsat1⟩
-    · simp
+    · simp only [empty_subset, inf_of_le_left, finite_empty, Finite.isCompact]
     · rcases isSaturated_te_iff.mp hs2 with rfl | ⟨_, hsat2⟩
-      · simp
+      · simp only [empty_subset, inf_of_le_right, finite_empty, Finite.isCompact]
       · exact isCompact_te_iff.mpr (hC.isCompact_inter _ _ (isCompact_te_iff.mp hc1) hsat1
           (isCompact_te_iff.mp hc2) hsat2)
 

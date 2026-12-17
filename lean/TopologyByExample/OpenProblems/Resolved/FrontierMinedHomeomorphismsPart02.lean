@@ -286,7 +286,8 @@ private theorem decodeTriAux_spec' (k n : ℕ) :
 
 private theorem branchOf_stemEdge' (n : ℕ) : branchOf (stemEdge n) = Nat.pair 0 n := by
   have hsub : stemEdge n - 1 = tri (Nat.pair 0 n) := by
-    unfold stemEdge childEdge; simp
+    unfold stemEdge childEdge; simp only [Fin.coe_ofNat_eq_mod, Nat.zero_mod, add_zero,
+        add_tsub_cancel_left]
   unfold branchOf
   rw [hsub]
   obtain ⟨h1, h2⟩ := decodeTriAux_spec' 0 (tri (Nat.pair 0 n))
@@ -314,7 +315,7 @@ private theorem stemEdge_injective' : Injective stemEdge := by
   have h1 : branchOf (stemEdge m) = branchOf (stemEdge n) := congrArg branchOf h
   rw [branchOf_stemEdge', branchOf_stemEdge'] at h1
   have h2 := congrArg (fun k ↦ (Nat.unpair k).2) h1
-  simpa [Nat.unpair_pair] using h2
+  simpa only [Nat.unpair_pair] using h2
 
 private theorem isPreconnected_compl_pair_RS : IsPreconnected ({ptA, ptB}ᶜ : Set RS) := by
   have _ : PreconnectedSpace RS := RigidSquare.preconnectedSpace
@@ -391,7 +392,8 @@ private theorem isPreconnected_compl_pair_RS : IsPreconnected ({ptA, ptB}ᶜ : S
       rintro z ⟨hzpos, hzV⟩
       change (0 : ℝ) < (z.val.2 (stemEdge m) : ℝ) at hzpos
       refine ⟨?_, hzV⟩
-      have hz2_ne : z.val.2 ≠ 0 := fun h0 ↦ by rw [h0] at hzpos; simp at hzpos
+      have hz2_ne : z.val.2 ≠ 0 := fun h0 ↦ by rw [h0] at hzpos; simp only [Pi.zero_apply,
+          Icc.coe_zero, lt_self_iff_false] at hzpos
       obtain ⟨k, hzk1, hzk2⟩ := z.property.resolve_left hz2_ne
       rcases hzk2 with h0 | ⟨_, hpos_k, hd⟩
       · exact (hz2_ne h0).elim
@@ -531,7 +533,7 @@ private theorem mk_eq_iff {m n : ℤ} {r₁ r₂ : RS} :
   change Quotient.mk chainSetoid (m, r₁) = Quotient.mk chainSetoid (n, r₂) ↔ _
   rw [Quotient.eq]
   change ChainRel (m, r₁) (n, r₂) ↔ _
-  simp [ChainRel, Prod.ext_iff]
+  simp only [ChainRel, Prod.ext_iff]
 
 private theorem gluePt_eq_succ (n : ℤ) : gluePt n = mk (n + 1) ptA :=
   mk_eq_iff.2 (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩))
@@ -564,7 +566,8 @@ private theorem isOpen_iff_slices {W : Set Chain} :
     have heq : Quotient.mk chainSetoid ⁻¹' W =
         ⋃ n : ℤ, ({n} : Set ℤ) ×ˢ {r : RS | mk n r ∈ W} := by
       ext ⟨m, r⟩
-      simp [mk]
+      simp only [mem_preimage, mk, mem_iUnion, mem_prod, mem_singleton_iff, mem_ofPred_eq,
+          exists_eq_left']
     change IsOpen (Quotient.mk chainSetoid ⁻¹' W)
     rw [heq]
     exact isOpen_iUnion fun n ↦ (isOpen_discrete {n}).prod (hS n)
@@ -1363,7 +1366,7 @@ theorem eq_shift (h : Chain ≃ₜ Chain) : ∃ k : ℤ, h = shift k := by
   have hnat : ∀ m : ℕ, perm (m : ℤ) = (m : ℤ) + k := by
     intro m
     induction m with
-    | zero => simp [k]
+    | zero => simp only [CharP.cast_eq_zero, zero_add, k]
     | succ m ih =>
       have := hsucc (m : ℤ)
       push_cast at this ⊢
@@ -1371,7 +1374,7 @@ theorem eq_shift (h : Chain ≃ₜ Chain) : ∃ k : ℤ, h = shift k := by
   have hneg : ∀ m : ℕ, perm (-(m : ℤ)) = -(m : ℤ) + k := by
     intro m
     induction m with
-    | zero => simp [k]
+    | zero => simp only [CharP.cast_eq_zero, neg_zero, zero_add, k]
     | succ m ih =>
       have := hsucc (-(m + 1 : ℤ))
       have heq : -(m + 1 : ℤ) + 1 = -(m : ℤ) := by omega
@@ -1384,7 +1387,7 @@ theorem eq_shift (h : Chain ≃ₜ Chain) : ∃ k : ℤ, h = shift k := by
     | negSucc m =>
       have h1 := hneg (m + 1)
       change perm (-((m + 1 : ℕ) : ℤ)) = -((m + 1 : ℕ) : ℤ) + k at h1
-      simpa [Int.negSucc_eq] using h1
+      simpa only [Int.negSucc_eq, neg_add_rev, Int.reduceNeg, Nat.cast_add, Nat.cast_one] using h1
   refine ⟨k, ?_⟩
   ext x
   induction x using Quotient.inductionOn with
@@ -1464,7 +1467,7 @@ def InIdeal (A : Set CoIdealGrid) : Prop :=
   {i : ℕ | {j : ℕ | (⟨i, j⟩ : CoIdealGrid) ∈ A}.Infinite}.Finite
 
 private theorem inIdeal_empty : InIdeal (∅ : Set CoIdealGrid) := by
-  simp [InIdeal]
+  simp only [InIdeal, mem_empty_iff_false, ofPred_false, finite_empty, Set.Finite.not_infinite]
 
 private theorem inIdeal_subset {A B : Set CoIdealGrid} (hAB : A ⊆ B) (hB : InIdeal B) :
     InIdeal A :=
@@ -1506,10 +1509,11 @@ private theorem inIdeal_iUnion_finite {ι : Type*} [Finite ι] {f : ι → Set C
     (hf : ∀ i, InIdeal (f i)) : InIdeal (⋃ i, f i) := by
   classical
   have : Fintype ι := Fintype.ofFinite ι
-  have hsub : (⋃ i, f i) = ⋃ i ∈ (Finset.univ : Finset ι), f i := by simp
+  have hsub : (⋃ i, f i) = ⋃ i ∈ (Finset.univ : Finset ι), f i := by simp only [Finset.mem_univ,
+      iUnion_true]
   rw [hsub]
   induction (Finset.univ : Finset ι) using Finset.induction_on with
-  | empty => simp [inIdeal_empty]
+  | empty => simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, inIdeal_empty]
   | insert a s _ ih =>
     rw [Finset.set_biUnion_insert]
     exact inIdeal_union (hf a) ih
@@ -1586,7 +1590,7 @@ private theorem inIdeal_preimage_swap (a b : CoIdealGrid) {A : Set CoIdealGrid}
       · exact Or.inr (Or.inr hxb)
       · left
         have heq : Equiv.swap a b x = x := Equiv.swap_apply_of_ne_of_ne hxa hxb
-        simpa [mem_preimage, heq] using hx
+        simpa only [mem_preimage, heq] using hx
   exact inIdeal_subset hsub (inIdeal_union hA (inIdeal_of_finite ((finite_singleton b).insert a)))
 
 /-- Swapping any two points is an autohomeomorphism of `CoIdealGrid`. -/
@@ -1640,7 +1644,7 @@ private theorem exists_infinite_inIdeal_subset {K : Set CoIdealGrid} (hK : K.Inf
     refine ⟨K, Subset.rfl, hK, ?_⟩
     have hemp : {i : ℕ | {j : ℕ | (⟨i, j⟩ : CoIdealGrid) ∈ K}.Infinite} = ∅ := by
       ext i
-      simp [hcol i]
+      simp only [mem_ofPred_eq, hcol i, Set.Finite.not_infinite, mem_empty_iff_false]
     change {i : ℕ | {j : ℕ | (⟨i, j⟩ : CoIdealGrid) ∈ K}.Infinite}.Finite
     rw [hemp]
     exact finite_empty
@@ -1736,7 +1740,7 @@ theorem not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup CoIdealGrid := by
   have hFfin : F.Finite := finite_iUnion hKf_fin
   have hBid : InIdeal B := inIdeal_iUnion_finite fun s ↦ by
     by_cases hUe : Uf s = ∅
-    · simp [hUe, inIdeal_empty]
+    · simp only [hUe, ↓reduceIte, inIdeal_empty]
     · simp only [hUe, ↓reduceIte]
       exact (hUf s).resolve_left hUe
   obtain ⟨y, hycol, hyF⟩ := (hcol0_inf.sdiff hFfin).nonempty
@@ -1783,7 +1787,8 @@ theorem not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup CoIdealGrid := by
       have hU_ne : Uf s' ≠ ∅ := by
         intro hemp
         have := hhrefl hxK
-        simp [hemp] at this
+        simp only [hemp, Homeomorph.toContinuousMap_refl, ContinuousMap.id_apply,
+            mem_empty_iff_false] at this
       by_contra hzU
       exact hzB (mem_iUnion.2 ⟨s', by simp [hU_ne, hzU]⟩)
     · change h x ∈ Uf s'
@@ -2122,7 +2127,7 @@ private theorem fwd_bwd (n : ℕ) {x : ℝ} (hx : inBase x) : fwdBase n (bwdBase
         have h0 : ((n + 1 : ℕ) : ℝ) + 1 + 1 / 2 =
             ((n + 1 : ℕ) : ℝ) + 1 + 1 / (((0 : ℕ) : ℝ) + 2) := by norm_num
         rw [h0, fwdBase_succ]
-        simp
+        simp only [↓reduceIte, one_div]
       · by_cases hkl : k < n
         · simp only [hkn, hkl, ↓reduceIte, fwdBase_zero]
         · simp only [hkn, hkl, ↓reduceIte, fwdBase_zero]
@@ -2148,7 +2153,7 @@ private def liftMap (g : ℝ → ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
 private theorem liftMap_inCone {g : ℝ → ℝ} (hg : ∀ x, inBase x → inBase (g x))
     {p : ℝ × ℝ} (hp : inCone p) : inCone (liftMap g p) := by
   rcases hp with rfl | ⟨ht0, ht1, hb⟩
-  · left; simp [liftMap]
+  · left; simp only [liftMap, ↓reduceIte]
   · right
     have htne : p.2 ≠ 0 := ht0.ne'
     simp only [liftMap, htne, ↓reduceIte]
@@ -2181,7 +2186,7 @@ private theorem continuous_lift_of_local {g : ℝ → ℝ} (hg : ∀ x, inBase x
     have ht_B : |t'| < ε / (B + 1) := lt_of_lt_of_le hd2 (min_le_left _ _)
     rcases hp' with h0' | ⟨ht'0, _, hb'⟩
     · rcases Prod.mk.inj h0' with ⟨rfl, rfl⟩
-      simpa [liftMap]
+      simpa only [liftMap, ↓reduceIte, dist_self, gt_iff_lt]
     · have ht'ne : t' ≠ 0 := ht'0.ne'
       change dist (liftMap g (u', t')) (liftMap g (0, 0)) < ε
       simp only [liftMap, ht'ne, ↓reduceIte, Prod.dist_eq, Real.dist_eq, sub_zero, max_lt_iff]
@@ -2313,7 +2318,7 @@ private theorem continuous_lift_of_local {g : ℝ → ℝ} (hg : ∀ x, inBase x
       lt_of_lt_of_le hdt ((min_le_left _ _).trans (min_le_right _ _))
     have hdist_δ₂ : dist (u', t') (u, t) < δ₂ :=
       lt_of_lt_of_le hdist ((min_le_right _ _).trans (min_le_left _ _))
-    have hdiv' : |u' / t' - u / t| < δ₁ := by simpa [Real.dist_eq] using hdiv hdist_δ₂
+    have hdiv' : |u' / t' - u / t| < δ₁ := by simpa only [Real.dist_eq] using hdiv hdist_δ₂
     rcases hp' with h0' | ⟨_, ht'1, hb'⟩
     · rcases Prod.mk.inj h0' with ⟨rfl, rfl⟩; linarith
     · have hg' : |g (u' / t') - g (u / t)| < ε / (2 * (t + 1)) := hg₁ _ hb' hdiv'
@@ -2367,7 +2372,7 @@ private theorem fwdBase_local (n : ℕ) :
     · by_cases hi0 : i = 0
       · subst hi0; simp only [Nat.cast_zero, zero_add]; rw [fwdBase_zero]
         split_ifs
-        · simpa using hle
+        · simpa only [one_div, Nat.cast_add, Nat.cast_ofNat, CharP.cast_eq_zero, zero_add] using hle
         · have : 1 / (((k + 1 : ℕ) : ℝ) + 2) ≤ 1 := by
             rw [div_le_one (by positivity)]; linarith [Nat.cast_nonneg (α := ℝ) (k + 1)]
           have hn0 : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
@@ -2475,7 +2480,7 @@ private theorem bwdBase_local (n : ℕ) :
       · subst hi0; simp only [Nat.cast_zero, zero_add]; rw [bwdBase_zero]
         split_ifs
         · push_cast; linarith
-        · simpa using hle
+        · simpa only [one_div, Nat.cast_add, Nat.cast_ofNat, CharP.cast_eq_zero, zero_add] using hle
         · have : 1 / (((k - 1 : ℕ) : ℝ) + 2) ≤ 1 := by
             rw [div_le_one (by positivity)]; linarith [Nat.cast_nonneg (α := ℝ) (k - 1)]
           have hn0 : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
@@ -2563,13 +2568,13 @@ private def shift (n : ℕ) : Sp ≃ₜ Sp where
   left_inv := fun ⟨⟨u, t⟩, hp⟩ ↦ by
     apply Subtype.ext
     rcases hp with h0 | ⟨ht0, _, hb⟩
-    · rcases Prod.mk.inj h0 with ⟨rfl, rfl⟩; simp [liftMap]
+    · rcases Prod.mk.inj h0 with ⟨rfl, rfl⟩; simp only [liftMap, ↓reduceIte]
     · simp only [liftMap, ht0.ne', ↓reduceIte]
       rw [mul_div_cancel_left₀ _ ht0.ne', bwd_fwd n hb, mul_div_cancel₀ _ ht0.ne']
   right_inv := fun ⟨⟨u, t⟩, hp⟩ ↦ by
     apply Subtype.ext
     rcases hp with h0 | ⟨ht0, _, hb⟩
-    · rcases Prod.mk.inj h0 with ⟨rfl, rfl⟩; simp [liftMap]
+    · rcases Prod.mk.inj h0 with ⟨rfl, rfl⟩; simp only [liftMap, ↓reduceIte]
     · simp only [liftMap, ht0.ne', ↓reduceIte]
       rw [mul_div_cancel_left₀ _ ht0.ne', fwd_bwd n hb, mul_div_cancel₀ _ ht0.ne']
   continuous_toFun :=
@@ -2618,7 +2623,7 @@ private theorem exists_ball_subset_of_compact {K U : Set Sp} (hK : IsCompact K) 
   · refine ⟨1, zero_lt_one, fun p hp _ _ ↦ ?_⟩
     have := ht hp
     rw [Finset.not_nonempty_iff_eq_empty.1 hte] at this
-    simp at this
+    simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, mem_empty_iff_false] at this
 
 private theorem shift_tendsto :
     @Tendsto ℕ (Sp ≃ₜ Sp) shift atTop
@@ -2848,7 +2853,8 @@ private theorem parabPt_injective : Injective parabPt := fun m n h ↦ by
   have h2 : (1 : ℝ) = c * 1 := by simpa [Pi.smul_apply] using congrFun hc 2
   have hc1 : c = 1 := by linarith
   subst hc1
-  have h0 : (m : ℝ) = 1 * (n : ℝ) := by simpa [Pi.smul_apply] using congrFun hc 0
+  have h0 : (m : ℝ) = 1 * (n : ℝ) := by simpa only [one_mul, Nat.cast_inj, Fin.isValue,
+      Matrix.cons_val_zero, Pi.smul_apply, smul_eq_mul] using congrFun hc 0
   exact Nat.cast_injective (by linarith : (m : ℝ) = (n : ℝ))
 
 private theorem parabPt_not_collinear {m n k : ℕ} (hmn : m ≠ n) (hmk : m ≠ k) (hnk : n ≠ k)
@@ -2858,13 +2864,16 @@ private theorem parabPt_not_collinear {m n k : ℕ} (hmn : m ≠ n) (hmk : m ≠
   obtain ⟨a, ha, rfl⟩ := hL
   have hm' : a 0 * (m : ℝ) + a 1 * (m : ℝ) ^ 2 + a 2 = 0 := by
     have : dot3 a ![((m : ℝ)), (m : ℝ) ^ 2, 1] = 0 := hm
-    simpa [dot3] using this
+    simpa only [Fin.isValue, dot3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+        mul_one] using this
   have hn' : a 0 * (n : ℝ) + a 1 * (n : ℝ) ^ 2 + a 2 = 0 := by
     have : dot3 a ![((n : ℝ)), (n : ℝ) ^ 2, 1] = 0 := hn
-    simpa [dot3] using this
+    simpa only [Fin.isValue, dot3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+        mul_one] using this
   have hk' : a 0 * (k : ℝ) + a 1 * (k : ℝ) ^ 2 + a 2 = 0 := by
     have : dot3 a ![((k : ℝ)), (k : ℝ) ^ 2, 1] = 0 := hk
-    simpa [dot3] using this
+    simpa only [Fin.isValue, dot3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+        mul_one] using this
   have hmnr : (m : ℝ) - (n : ℝ) ≠ 0 := sub_ne_zero.2 (Nat.cast_injective.ne hmn)
   have hmkr : (m : ℝ) - (k : ℝ) ≠ 0 := sub_ne_zero.2 (Nat.cast_injective.ne hmk)
   have hnkr : (n : ℝ) - (k : ℝ) ≠ 0 := sub_ne_zero.2 (Nat.cast_injective.ne hnk)
@@ -2936,9 +2945,13 @@ theorem not_cdh : ¬CountableDenseHomogeneousSpace RP2 := by
   have hL0 : IsLine L0 := ⟨![0, 1, 0], fun h' ↦ by
     have := congrFun h' 1; norm_num at this, rfl⟩
   have hL' : IsLine (h '' L0) := isLine_image_homeo h hL0
-  have hp0L : p0 ∈ L0 := by change dot3 ![0, 1, 0] ![0, 0, 1] = 0; simp [dot3]
-  have hp1L : p1 ∈ L0 := by change dot3 ![0, 1, 0] ![1, 0, 1] = 0; simp [dot3]
-  have hp2L : p2 ∈ L0 := by change dot3 ![0, 1, 0] ![2, 0, 1] = 0; simp [dot3]
+  have hp0L : p0 ∈ L0 := by change dot3 ![0, 1, 0] ![0, 0, 1] = 0; simp only [dot3, Fin.isValue,
+      Matrix.cons_val_zero, mul_zero, Matrix.cons_val_one, add_zero, Matrix.cons_val, mul_one]
+  have hp1L : p1 ∈ L0 := by change dot3 ![0, 1, 0] ![1, 0, 1] = 0; simp only [dot3, Fin.isValue,
+      Matrix.cons_val_zero, mul_one, Matrix.cons_val_one, mul_zero, add_zero, Matrix.cons_val]
+  have hp2L : p2 ∈ L0 := by change dot3 ![0, 1, 0] ![2, 0, 1] = 0; simp only [dot3, Fin.isValue,
+      Matrix.cons_val_zero, zero_mul, Matrix.cons_val_one, mul_zero, add_zero, Matrix.cons_val,
+      mul_one]
   have hp0_mem : h p0 ∈ D2 := hh ▸ ⟨p0, mem_insert p0 _, rfl⟩
   have hp1_mem : h p1 ∈ D2 := hh ▸ ⟨p1, mem_insert_of_mem _ (mem_insert p1 _), rfl⟩
   have hp2_mem : h p2 ∈ D2 :=
@@ -2948,10 +2961,12 @@ theorem not_cdh : ¬CountableDenseHomogeneousSpace RP2 := by
   obtain ⟨k, hk⟩ := hp2_mem
   have haff_ne : ∀ x y : ℝ, x ≠ y → aff x 0 ≠ aff y 0 := fun x y hxy heq ↦ by
     obtain ⟨c, _, hc⟩ := mkPt_eq_iff.1 heq
-    have h2 : (1 : ℝ) = c * 1 := by simpa [Pi.smul_apply] using congrFun hc 2
+    have h2 : (1 : ℝ) = c * 1 := by simpa only [mul_one, Fin.isValue, Matrix.cons_val,
+        Pi.smul_apply, smul_eq_mul] using congrFun hc 2
     have hc1 : c = 1 := by linarith
     subst hc1
-    have h0 : x = 1 * y := by simpa [Pi.smul_apply] using congrFun hc 0
+    have h0 : x = 1 * y := by simpa only [one_mul, Fin.isValue, Matrix.cons_val_zero,
+        Pi.smul_apply, smul_eq_mul] using congrFun hc 0
     exact hxy (by linarith)
   have hmn : m ≠ n := fun h' ↦ haff_ne 0 1 (by norm_num) (h.injective (by rw [← hm, ← hn, h']))
   have hmk : m ≠ k := fun h' ↦ haff_ne 0 2 (by norm_num) (h.injective (by rw [← hm, ← hk, h']))
@@ -3078,7 +3093,7 @@ private theorem irred_subset_of_finite_union {Z : Set ProdRP2} (hZ : IsIrreducib
     exfalso
     obtain ⟨x, hx⟩ := hZ.nonempty
     have := hsub hx
-    simp at this
+    simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, mem_empty_iff_false] at this
   | @insert A T' _ ih =>
     have hsub' : Z ⊆ A ∪ ⋃ W ∈ T', W := by
       intro x hx
@@ -3163,10 +3178,12 @@ private theorem proper_irred_closed_subset_cylinder {W : Set ProdRP2}
           rw [hp]
           intro h
           obtain ⟨c, _, hc⟩ := mkPt_eq_iff.1 h
-          have h2 : (1 : ℝ) = c * 1 := by simpa [Pi.smul_apply] using congrFun hc 2
+          have h2 : (1 : ℝ) = c * 1 := by simpa only [mul_one, Fin.isValue, Matrix.cons_val,
+              Pi.smul_apply, smul_eq_mul] using congrFun hc 2
           have hc1 : c = 1 := by linarith
           subst hc1
-          have h0 : (0 : ℝ) = 1 * 1 := by simpa [Pi.smul_apply] using congrFun hc 0
+          have h0 : (0 : ℝ) = 1 * 1 := by simpa only [mul_one, zero_ne_one, Fin.isValue,
+              Matrix.cons_val_zero, Pi.smul_apply, smul_eq_mul] using congrFun hc 0
           norm_num at h0
         · exact ⟨aff 0 0, hp⟩
       obtain ⟨q, hpq⟩ := hexq
@@ -3223,10 +3240,12 @@ private theorem proper_irred_closed_subset_cylinder {W : Set ProdRP2}
           rw [hq]
           intro h
           obtain ⟨c, _, hc⟩ := mkPt_eq_iff.1 h
-          have h2 : (1 : ℝ) = c * 1 := by simpa [Pi.smul_apply] using congrFun hc 2
+          have h2 : (1 : ℝ) = c * 1 := by simpa only [mul_one, Fin.isValue, Matrix.cons_val,
+              Pi.smul_apply, smul_eq_mul] using congrFun hc 2
           have hc1 : c = 1 := by linarith
           subst hc1
-          have h0 : (0 : ℝ) = 1 * 1 := by simpa [Pi.smul_apply] using congrFun hc 0
+          have h0 : (0 : ℝ) = 1 * 1 := by simpa only [mul_one, zero_ne_one, Fin.isValue,
+              Matrix.cons_val_zero, Pi.smul_apply, smul_eq_mul] using congrFun hc 0
           norm_num at h0
         · exact ⟨aff 0 0, hq⟩
       obtain ⟨p, hqp⟩ := hexp
@@ -3393,13 +3412,13 @@ private theorem sameFactor_left {L₁ L₂ : Set RP2} (hL₁ : IsLine L₁) (hL�
     ext x
     have : (x, aff 0 0) ∈ L₃ ×ˢ (univ : Set RP2) ↔
         (x, aff 0 0) ∈ lineSet a ×ˢ (univ : Set RP2) := by rw [heq]
-    simpa using this
+    simpa only [mem_prod, mem_univ, and_true] using this
   · intro heq
     apply hL₃2
     ext x
     have : (x, aff 0 0) ∈ L₃ ×ˢ (univ : Set RP2) ↔
         (x, aff 0 0) ∈ lineSet b ×ˢ (univ : Set RP2) := by rw [heq]
-    simpa using this
+    simpa only [mem_prod, mem_univ, and_true] using this
   · rintro ⟨x, y⟩ ⟨⟨hx1, _⟩, ⟨hx2, _⟩⟩
     have hxp : x = p := mem_singleton_iff.1 (hp ▸ ⟨hx1, hx2⟩)
     exact ⟨hxp ▸ hpL₃, trivial⟩
@@ -3504,9 +3523,11 @@ private theorem homeo_splits_of_preserves_first (h : ProdRP2 ≃ₜ ProdRP2)
         have hsf' := sameFactor_image_homeo h.symm hsf
         rw [← hL₀img, ← himg] at hsf'
         have himg1 : h.symm '' (h '' (L₀ ×ˢ (univ : Set RP2))) = L₀ ×ˢ univ := by
-          ext x; simp [Set.image_image]
+          ext x; simp only [image_image, Homeomorph.symm_apply_apply, image_id', mem_prod,
+              mem_univ, and_true]
         have himg2 : h.symm '' (h '' ((univ : Set RP2) ×ˢ L)) = univ ×ˢ L := by
-          ext x; simp [Set.image_image]
+          ext x; simp only [image_image, Homeomorph.symm_apply_apply, image_id', mem_prod,
+              mem_univ, true_and]
         rw [himg1, himg2] at hsf'
         exact not_sameFactor_cross hL₀ hL hsf'
     · exact ⟨M, hM, himg⟩
@@ -3523,7 +3544,7 @@ private theorem homeo_splits_of_preserves_first (h : ProdRP2 ≃ₜ ProdRP2)
       ext x
       have : (x, aff 0 0) ∈ L₁ ×ˢ (univ : Set RP2) ↔
           (x, aff 0 0) ∈ L₂ ×ˢ (univ : Set RP2) := by rw [h12]
-      simpa using this
+      simpa only [mem_prod, mem_univ, and_true] using this
     obtain ⟨a, ha, rfl⟩ := hM₁
     obtain ⟨b, hb, rfl⟩ := hM₂
     obtain ⟨r, hr⟩ := lineSet_inter_eq_singleton ha hb hMne
@@ -3554,7 +3575,7 @@ private theorem homeo_splits_of_preserves_first (h : ProdRP2 ≃ₜ ProdRP2)
       ext x
       have : (aff 0 0, x) ∈ (univ : Set RP2) ×ˢ L₁ ↔
           (aff 0 0, x) ∈ (univ : Set RP2) ×ˢ L₂ := by rw [h12]
-      simpa using this
+      simpa only [mem_prod, mem_univ, true_and] using this
     obtain ⟨a, ha, rfl⟩ := hM₁
     obtain ⟨b, hb, rfl⟩ := hM₂
     obtain ⟨r, hr⟩ := lineSet_inter_eq_singleton ha hb hMne
@@ -3673,10 +3694,12 @@ theorem not_stronglyTwoHomogeneous : ¬StronglyTwoHomogeneousSpace ProdRP2 := by
   let b : RP2 := aff 1 0
   have hab : a ≠ b := fun h ↦ by
     obtain ⟨c, _, hc⟩ := mkPt_eq_iff.1 h
-    have h2' : (1 : ℝ) = c * 1 := by simpa [Pi.smul_apply] using congrFun hc 2
+    have h2' : (1 : ℝ) = c * 1 := by simpa only [mul_one, Fin.isValue, Matrix.cons_val,
+        Pi.smul_apply, smul_eq_mul] using congrFun hc 2
     have hc1 : c = 1 := by linarith
     subst hc1
-    have h0 : (0 : ℝ) = 1 * 1 := by simpa [Pi.smul_apply] using congrFun hc 0
+    have h0 : (0 : ℝ) = 1 * 1 := by simpa only [mul_one, zero_ne_one, Fin.isValue,
+        Matrix.cons_val_zero, Pi.smul_apply, smul_eq_mul] using congrFun hc 0
     norm_num at h0
   have hxne : ((a, a) : ProdRP2) ≠ (a, b) := fun h ↦ hab (congrArg Prod.snd h)
   have hyne : ((a, a) : ProdRP2) ≠ (b, b) := fun h ↦ hab (congrArg Prod.fst h)

@@ -335,10 +335,10 @@ noncomputable def copy (m : ℤ) (x : RigidSquare) : Point := by
   exact if hx : x = ptB then glue (m + 1) else (m, ⟨x, hx⟩)
 
 private theorem copy_ptA (m : ℤ) : copy m ptA = glue m := by
-  simp [copy, glue, ptA_ne_ptB]
+  simp only [copy, ptA_ne_ptB, ↓reduceDIte, ne_eq, glue]
 
 private theorem copy_ptB (m : ℤ) : copy m ptB = glue (m + 1) := by
-  simp [copy]
+  simp only [copy, ↓reduceDIte]
 
 private theorem copy_injective (m : ℤ) : Injective (copy m) := by
   intro x y hxy
@@ -628,8 +628,9 @@ def shift : Point ≃ₜ Point where
     have hpre : copy m ⁻¹' ((fun p : Point ↦ (p.1 - 1, p.2)) ⁻¹' U) = copy (m - 1) ⁻¹' U := by
       ext x
       by_cases hx : x = ptB
-      · simp [copy, glue, hx]
-      · simp [copy, hx]
+      · simp only [ne_eq, hx, mem_preimage, copy, ↓reduceDIte, glue, add_sub_cancel_right,
+          sub_add_cancel]
+      · simp only [ne_eq, mem_preimage, copy, hx, ↓reduceDIte]
     rw [hpre]; exact hU (m - 1)
 
 /-- `Point` does not have a torsion homeomorphism group: `shift` has infinite order. -/
@@ -642,11 +643,12 @@ theorem not_torsionHomeomorphismGroup : ¬TorsionHomeomorphismGroup Point := by
     | zero => rfl
     | succ k ih =>
       rw [Function.iterate_succ_apply', ih]
-      simp [shift, glue]
+      simp only [shift, ne_eq, glue, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, Nat.cast_add,
+          Nat.cast_one]
   have h1 := congrFun hpow (glue 0)
   rw [hiter n] at h1
   have h2 := congrArg Prod.fst h1
-  simp [glue] at h2
+  simp only [ne_eq, glue, id_eq, Int.natCast_eq_zero] at h2
   omega
 
 /-! ### Every homeomorphism is an integer shift (countability) -/
@@ -692,7 +694,9 @@ private theorem isOpen_rightHalf (m : ℤ) : IsOpen (rightHalf m) := by
           simp only [mem_preimage, copy_ptB, rightHalf, mem_sdiff, mem_ofPred_eq,
             mem_singleton_iff, glue, mem_compl_iff, ptA_ne_ptB.symm, not_false_eq_true, iff_true]
           exact ⟨by omega, fun h ↦ by have := congrArg Prod.fst h; omega⟩
-        · simp [copy, rightHalf, glue, hx]
+        · simp only [rightHalf, ne_eq, glue, preimage_sdiff, preimage_ofPred_eq, copy, mem_sdiff,
+            mem_ofPred_eq, hx, ↓reduceDIte, Std.le_refl, mem_preimage, mem_singleton_iff,
+            Prod.mk.injEq, Subtype.mk.injEq, true_and, mem_compl_iff]
       rw [hpre]
       have : T2Space RigidSquare := RigidAttachment.t2Space
       exact isClosed_singleton.isOpen_compl
@@ -716,7 +720,7 @@ private theorem not_isCompact_leftHalf (m : ℤ) : ¬IsCompact (leftHalf m) := b
     have h1 : m - ((m - p.1).toNat : ℤ) = p.1 := by omega
     refine ⟨by change m - ((m - p.1).toNat : ℤ) - 1 ≤ p.1; omega, fun heq ↦ ?_⟩
     have := congrArg Prod.fst heq
-    simp [glue] at this
+    simp only [ne_eq, glue, Int.ofNat_toNat] at this
     omega
   obtain ⟨t, ht⟩ := hc.elim_finite_subcover U hUo hcov
   let N : ℕ := t.sup id + 1
@@ -763,7 +767,7 @@ private theorem isCutIntoTwoNonCompact_glue (m : ℤ) : IsCutIntoTwoNonCompact (
       mem_compl_iff]
     constructor
     · rintro (h | ⟨_, h⟩) rfl
-      · simp [glue] at h
+      · simp only [ne_eq, glue, lt_self_iff_false] at h
       · exact h rfl
     · intro hp
       by_cases h : p.1 < m
@@ -809,7 +813,7 @@ private theorem isCutIntoTwoNonCompact_glue (m : ℤ) : IsCutIntoTwoNonCompact (
           by_contra hge
           exact h (Or.inr ⟨by omega, fun heq ↦ h (Or.inl heq)⟩)
         · rintro hlt (rfl | ⟨hle, _⟩)
-          · simp [glue] at hlt
+          · simp only [ne_eq, glue, lt_self_iff_false] at hlt
           · omega
       rw [← isOpen_compl_iff, this]; exact isOpen_leftHalf m
     have hsub : closure (rightHalf m) ⊆ insert (glue m) (rightHalf m) :=
@@ -845,7 +849,8 @@ private theorem isPreconnected_leftClosed (m : ℤ) :
     induction k with
     | zero =>
       have : S 0 = copy (m - 1) '' univ := by
-        ext p; simp [S]
+        ext p; simp only [image_univ, Nat.reduceAdd, Fin.val_eq_zero, CharP.cast_eq_zero, sub_zero,
+            mem_iUnion, mem_range, Subtype.exists, Prod.exists, mem_Icc, exists_const, S]
       rw [this]; exact isPreconnected_copy (m - 1)
     | succ k ih =>
       have heq : S (k + 1) = S k ∪ copy (m - 1 - ((k + 1 : ℕ) : ℤ)) '' univ := by
@@ -873,12 +878,12 @@ private theorem isPreconnected_leftClosed (m : ℤ) :
       · exact ⟨0, ⟨0, by omega⟩, ptB, mem_univ _, by rw [copy_ptB]; simp⟩
       · refine ⟨(m - 1 - p.1).toNat, ⟨(m - 1 - p.1).toNat, by omega⟩, p.2.val, mem_univ _, ?_⟩
         have h1 : m - 1 - ((m - 1 - p.1).toNat : ℤ) = p.1 := by omega
-        rw [h1]; simp [copy, p.2.property]
+        rw [h1]; simp only [copy, ne_eq, p.2.property, ↓reduceDIte, Subtype.coe_eta, Prod.mk.eta]
     · rintro ⟨k, i, x, -, rfl⟩
       by_cases hx : x = ptB
       · subst hx; rw [copy_ptB]
         by_cases hi0 : i.val = 0
-        · left; rw [hi0]; simp
+        · left; rw [hi0]; simp only [CharP.cast_eq_zero, sub_zero, sub_add_cancel]
         · right; change m - 1 - (i.val : ℤ) + 1 < m; omega
       · right; simp only [copy, hx, ↓reduceDIte]; omega
   rw [hunion, ← sUnion_range]
@@ -895,7 +900,9 @@ private theorem isPreconnected_rightClosed (m : ℤ) :
     intro k
     induction k with
     | zero =>
-      have : S 0 = copy m '' univ := by ext p; simp [S]
+      have : S 0 = copy m '' univ := by ext p; simp only [image_univ, Nat.reduceAdd,
+          Fin.val_eq_zero, CharP.cast_eq_zero, add_zero, mem_iUnion, mem_range, Subtype.exists,
+          Prod.exists, mem_Icc, exists_const, S]
       rw [this]; exact isPreconnected_copy m
     | succ k ih =>
       have heq : S (k + 1) = S k ∪ copy (m + ((k + 1 : ℕ) : ℤ)) '' univ := by
@@ -924,14 +931,14 @@ private theorem isPreconnected_rightClosed (m : ℤ) :
       · exact ⟨0, ⟨0, by omega⟩, ptA, mem_univ _, by rw [copy_ptA]; simp⟩
       · refine ⟨(p.1 - m).toNat, ⟨(p.1 - m).toNat, by omega⟩, p.2.val, mem_univ _, ?_⟩
         have h1 : m + ((p.1 - m).toNat : ℤ) = p.1 := by omega
-        rw [h1]; simp [copy, p.2.property]
+        rw [h1]; simp only [copy, ne_eq, p.2.property, ↓reduceDIte, Subtype.coe_eta, Prod.mk.eta]
     · rintro ⟨k, i, x, -, rfl⟩
       by_cases hx : x = ptB
       · subst hx; rw [copy_ptB]
         right; refine ⟨by change m ≤ m + (i.val : ℤ) + 1; omega, fun heq ↦ ?_⟩
         have := congrArg Prod.fst heq; simp [glue] at this; omega
       · by_cases h0 : i.val = 0 ∧ x = ptA
-        · left; rw [h0.1, h0.2, copy_ptA]; simp
+        · left; rw [h0.1, h0.2, copy_ptA]; simp only [CharP.cast_eq_zero, add_zero]
         · right
           simp only [copy, hx, ↓reduceDIte]
           refine ⟨by omega, fun heq ↦ h0 ⟨?_, ?_⟩⟩
@@ -1040,7 +1047,7 @@ private theorem isCutIntoTwoNonCompact_iff (p : Point) :
     by_cases hxA : x = ptA
     · exact ⟨m, Prod.ext rfl (Subtype.ext hxA)⟩
     · exfalso
-      have hcopy : copy m x = (m, ⟨x, hxB⟩) := by simp [copy, hxB]
+      have hcopy : copy m x = (m, ⟨x, hxB⟩) := by simp only [copy, hxB, ↓reduceDIte, ne_eq]
       exact not_isCutIntoTwoNonCompact_of_ne_glue hxA hxB (hcopy ▸ hcut)
   · rintro ⟨m, rfl⟩
     exact isCutIntoTwoNonCompact_glue m
@@ -1073,7 +1080,7 @@ private theorem homeomorph_glue (h : Point ≃ₜ Point) (m : ℤ) :
     have hsub : closure U = h.symm '' (h '' closure U) := by
       ext p; constructor
       · intro hp; exact ⟨h p, ⟨p, hp, rfl⟩, h.symm_apply_apply p⟩
-      · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; simpa using hq
+      · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; simpa only [Homeomorph.symm_apply_apply] using hq
     exact hUn (hsub ▸ hc.image h.symm.continuous)
   · intro hc
     have hcl : h '' closure V = closure (h '' V) := h.image_closure V
@@ -1081,7 +1088,7 @@ private theorem homeomorph_glue (h : Point ≃ₜ Point) (m : ℤ) :
     have hsub : closure V = h.symm '' (h '' closure V) := by
       ext p; constructor
       · intro hp; exact ⟨h p, ⟨p, hp, rfl⟩, h.symm_apply_apply p⟩
-      · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; simpa using hq
+      · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; simpa only [Homeomorph.symm_apply_apply] using hq
     exact hVn (hsub ▸ hc.image h.symm.continuous)
 
 private theorem isPreconnected_rigidSquare_diff_AB :
@@ -1092,7 +1099,8 @@ private theorem isPreconnected_rigidSquare_diff_AB :
   have hB0 : IsPreconnected B0 := by
     let p0 : I × I := (0, 1)
     have hp0 : p0 ∈ B0 := by
-      simp [B0, p0]
+      simp only [mem_compl_iff, mem_insert_iff, Prod.mk.injEq, one_ne_zero, and_false,
+          mem_singleton_iff, zero_ne_one, and_true, or_self, not_false_eq_true, B0, p0]
     refine isPreconnected_of_forall p0 fun q hq ↦ ?_
     by_cases hq1 : q.1 = 0
     · -- Segment `{0} × I` minus `(0, 0)`: `q.2 > 0`
@@ -1104,7 +1112,8 @@ private theorem isPreconnected_rigidSquare_diff_AB :
         · exact zero_ne_one (congrArg Prod.fst h)
       · have hI : IsPreconnected ({0}ᶜ : Set I) := by
           have : ({0}ᶜ : Set I) = Set.Ioi (0 : I) := by
-            ext t; simp [lt_iff_le_and_ne, eq_comm]
+            ext t; simp only [mem_compl_iff, mem_singleton_iff, mem_Ioi, lt_iff_le_and_ne, zero_le,
+                ne_eq, eq_comm, true_and]
           rw [this]; exact isPreconnected_Ioi
         exact isPreconnected_singleton.prod hI
     · -- Connect `p0 = (0, 1)` to `(q.1, 1)` along `I × {1}` (if `q.1 ≠ 1`), or to `(q.1, q.2)` via
@@ -1122,7 +1131,8 @@ private theorem isPreconnected_rigidSquare_diff_AB :
         let T3 : Set (I × I) := ({0}ᶜ : Set I) ×ˢ ({q.2} : Set I)
         have hI0 : IsPreconnected ({0}ᶜ : Set I) := by
           have : ({0}ᶜ : Set I) = Set.Ioi (0 : I) := by
-            ext t; simp [lt_iff_le_and_ne, eq_comm]
+            ext t; simp only [mem_compl_iff, mem_singleton_iff, mem_Ioi, lt_iff_le_and_ne, zero_le,
+                ne_eq, eq_comm, true_and]
           rw [this]; exact isPreconnected_Ioi
         have hI1 : IsPreconnected ({1}ᶜ : Set I) := by
           have : ({1}ᶜ : Set I) = Set.Iio (1 : I) := by
@@ -1331,7 +1341,7 @@ private theorem homeomorph_is_shift (h : Point ≃ₜ Point) :
         obtain ⟨u, huAB, rfl⟩ := hpW
         obtain ⟨k, hk⟩ := mem_iUnion.1 hpO
         by_cases hkeq : k = σm
-        · simp [hkeq] at hk
+        · simp only [hkeq, ↓reduceIte, mem_empty_iff_false] at hk
         · simp only [hkeq, ↓reduceIte] at hk
           obtain ⟨v, hvAB, heq⟩ := hk
           have huB : u ≠ ptB := fun h ↦ huAB (Or.inr h)
@@ -1386,7 +1396,7 @@ private theorem homeomorph_is_shift (h : Point ≃ₜ Point) :
         obtain ⟨u, huAB, rfl⟩ := hpW
         obtain ⟨k, hk⟩ := mem_iUnion.1 hpO
         by_cases hkeq : k = m
-        · simp [hkeq] at hk
+        · simp only [hkeq, ↓reduceIte, mem_empty_iff_false] at hk
         · simp only [hkeq, ↓reduceIte] at hk
           obtain ⟨v, hvAB, heq⟩ := hk
           have huB : u ≠ ptB := fun h ↦ huAB (Or.inr h)
@@ -1433,7 +1443,7 @@ private theorem homeomorph_is_shift (h : Point ≃ₜ Point) :
     have hid : e = Homeomorph.refl RigidSquare := RigidSquare.rigidSpace.out e
     refine ⟨σm, fun x ↦ ?_⟩
     have hfx : f x = x := congrArg (fun k : RigidSquare ≃ₜ RigidSquare ↦ k x) hid
-    simpa [hfx] using hf x
+    simpa only [hfx] using hf x
   let shiftIdx : ℤ → ℤ := fun m ↦ (hcopy_action m).choose
   have hshiftIdx : ∀ m x, h (copy m x) = copy (shiftIdx m) x :=
     fun m ↦ (hcopy_action m).choose_spec
@@ -1448,7 +1458,7 @@ private theorem homeomorph_is_shift (h : Point ≃ₜ Point) :
   have hshiftIdx_eq : ∀ m : ℤ, shiftIdx m = m + shiftIdx 0 := by
     intro m
     induction m using Int.induction_on with
-    | zero => simp
+    | zero => simp only [zero_add]
     | succ n ih => rw [hstep n, ih]; omega
     | pred n ih =>
       have := hstep (-(n : ℤ) - 1)
@@ -1569,7 +1579,7 @@ private theorem shift {K : Set Space} (hK : IsCompact K) {y : Space}
   have hv : Continuous v := hc.continuous_indicator continuous_const
   have hzero (q : Nabla) (n : ℕ) (hn : 1 ≤ n) : (v q).coord n = 0 := by
     by_cases h : q ∈ C
-    · simp [v, h, d, coordinateLine, Function.update_of_ne (Nat.ne_of_gt hn)]
+    · simp only [coordinateLine, h, indicator_of_mem, Function.update_of_ne (Nat.ne_of_gt hn), v, d]
       rfl
     · rw [show v q = 0 from indicator_of_notMem h _]
       rfl
@@ -1595,7 +1605,7 @@ private theorem shift {K : Set Space} (hK : IsCompact K) {y : Space}
     change x + v (toNabla x) = x
     rw [show v (toNabla x) = 0 from indicator_of_notMem h _, add_zero]
   · change y.coord 0 + (v (toNabla y)).coord 0 = 2
-    simp [v, hyC, d, coordinateLine]
+    simp only [coordinateLine, hyC, indicator_of_mem, Function.update_self, add_sub_cancel, v, d]
 
 /-- The compact-open homeomorphism group of the countable box power of the real line
 does not have continuous composition. -/
@@ -1621,7 +1631,8 @@ theorem not_continuous_comp :
   have ht : Continuous (fun y : Space ↦ Homeomorph.addLeft y) := by
     rw [continuous_induced_rng]
     exact ContinuousMap.continuous_of_continuous_uncurry _ continuous_box_add
-  have hi : Homeomorph.addLeft (0 : Space) = Homeomorph.refl Space := by ext; simp
+  have hi : Homeomorph.addLeft (0 : Space) = Homeomorph.refl Space := by ext; simp only [
+      Homeomorph.coe_addLeft, zero_add, Homeomorph.refl_apply, id_eq]
   have hmem : Homeomorph.addLeft (0 : Space) ∈ A := hi.symm ▸ ha
   obtain ⟨y, hy, hyK⟩ := escape hK (hA.preimage ht) ⟨0, hmem⟩
   obtain ⟨g, hg, hgy⟩ := shift hK hyK
@@ -1737,27 +1748,36 @@ private theorem connectedComponent_inr (n : ℕ) (f : RealPow n) :
   have hSopen : IsOpen S := by
     rw [isOpen_sum_iff]
     refine ⟨?_, ?_⟩
-    · have : Sum.inl ⁻¹' S = ∅ := by ext x; simp [S]
+    · have : Sum.inl ⁻¹' S = ∅ := by ext x; simp only [image_univ, range_sigmaMk,
+        preimage_inl_image_inr, mem_empty_iff_false, S]
       rw [this]; exact isOpen_empty
     · have : Sum.inr ⁻¹' S = Sigma.mk n '' (univ : Set (RealPow n)) := by
-        ext ⟨k, g⟩; simp [S]
+        ext ⟨k, g⟩; simp only [image_univ, range_sigmaMk, mem_preimage, mem_image,
+            mem_singleton_iff, Sum.inr.injEq, exists_eq_right, S]
       rw [this]
       exact isOpen_sigma_iff.2 fun k ↦ by
         by_cases hk : k = n
-        · subst hk; convert isOpen_univ; ext g; simp
-        · convert isOpen_empty; ext g; simp [hk]
+        · subst hk; convert isOpen_univ; ext g; simp only [image_univ, range_sigmaMk, mem_preimage,
+            mem_singleton_iff, mem_univ]
+        · convert isOpen_empty; ext g; simp only [image_univ, range_sigmaMk, mem_preimage,
+            mem_singleton_iff, hk, mem_empty_iff_false]
   have hSclosed : IsClosed S := by
     rw [← isOpen_compl_iff, isOpen_sum_iff]
     refine ⟨?_, ?_⟩
-    · have : Sum.inl ⁻¹' Sᶜ = univ := by ext x; simp [S]
+    · have : Sum.inl ⁻¹' Sᶜ = univ := by ext x; simp only [image_univ, range_sigmaMk,
+        preimage_compl, preimage_inl_image_inr, compl_empty, mem_univ, S]
       rw [this]; exact isOpen_univ
     · have : Sum.inr ⁻¹' Sᶜ = (Sigma.mk n '' (univ : Set (RealPow n)))ᶜ := by
-        ext ⟨k, g⟩; simp [S]
+        ext ⟨k, g⟩; simp only [image_univ, range_sigmaMk, preimage_compl, mem_compl_iff,
+            mem_preimage, mem_image, mem_singleton_iff, Sum.inr.injEq, exists_eq_right, S]
       rw [this]
       exact isOpen_sigma_iff.2 fun k ↦ by
         by_cases hk : k = n
-        · subst hk; convert isOpen_empty; ext g; simp
-        · convert isOpen_univ; ext g; simp [hk]
+        · subst hk; convert isOpen_empty; ext g; simp only [image_univ, range_sigmaMk,
+            preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, not_true_eq_false,
+            mem_empty_iff_false]
+        · convert isOpen_univ; ext g; simp only [image_univ, range_sigmaMk, preimage_compl,
+            mem_compl_iff, mem_preimage, mem_singleton_iff, hk, not_false_eq_true, mem_univ]
   have hmem : (Sum.inr ⟨n, f⟩ : Point) ∈ S := ⟨⟨n, f⟩, ⟨f, mem_univ _, rfl⟩, rfl⟩
   apply Subset.antisymm
   · exact isPreconnected_connectedComponent.subset_left_of_subset_union hSopen
@@ -1772,7 +1792,7 @@ private theorem mk_connectedComponent_inr (n : ℕ) (f : RealPow n) :
     fun _ _ h ↦ by cases h; rfl
   have heq : Sum.inr '' (Sigma.mk n '' (univ : Set (RealPow n))) =
       range (fun g : RealPow n ↦ (Sum.inr ⟨n, g⟩ : Point)) := by
-    ext p; simp [range]
+    ext p; simp only [image_univ, range, mem_image, mem_ofPred_eq, exists_exists_eq_and]
   rw [heq, Cardinal.mk_range_eq _ hinj]
   exact mk_iterSet_real_arrow (n + 2)
 
@@ -1852,7 +1872,9 @@ theorem openOrbitsSpace : OpenOrbitsSpace Point := by
         exact ⟨y, hy.symm⟩
       · rintro ⟨y, rfl⟩
         refine ⟨Homeomorph.sumCongr (Homeomorph.addRight (y - x)) (Homeomorph.refl _), ?_⟩
-        simp [Homeomorph.sumCongr]
+        simp only [Homeomorph.sumCongr, Homeomorph.homeomorph_mk_coe, Equiv.sumCongr_apply,
+            Homeomorph.coe_toEquiv, Homeomorph.coe_addRight, Homeomorph.refl_apply, Sum.map_inl,
+            add_sub_cancel]
     rw [horb]
     exact isOpen_range_inl
   | inr q =>
@@ -1871,12 +1893,12 @@ theorem openOrbitsSpace : OpenOrbitsSpace Point := by
             invFun := fun ⟨k, u⟩ ↦ ⟨k, if hk : k = n then u - (hk ▸ (g - f)) else u⟩
             left_inv := fun ⟨k, u⟩ ↦ by
               by_cases hk : k = n
-              · subst hk; simp
-              · simp [hk]
+              · subst hk; simp only [↓reduceDIte, add_sub_cancel_right]
+              · simp only [hk, ↓reduceDIte]
             right_inv := fun ⟨k, u⟩ ↦ by
               by_cases hk : k = n
-              · subst hk; simp
-              · simp [hk]
+              · subst hk; simp only [↓reduceDIte, sub_add_cancel]
+              · simp only [hk, ↓reduceDIte]
             continuous_toFun := continuous_sigma fun k ↦ by
               by_cases hk : k = n
               · simp only [hk, ↓reduceDIte]
@@ -1890,21 +1912,27 @@ theorem openOrbitsSpace : OpenOrbitsSpace Point := by
               · simp only [hk, ↓reduceDIte]
                 exact continuous_sigmaMk }
         refine ⟨Homeomorph.sumCongr (Homeomorph.refl _) e, ?_⟩
-        simp [e, Homeomorph.sumCongr]
+        simp only [Homeomorph.sumCongr, Homeomorph.homeomorph_mk_coe, Equiv.sumCongr_apply,
+            Homeomorph.coe_toEquiv, Homeomorph.refl_apply, Equiv.coe_fn_mk, Sum.map_inr,
+            ↓reduceDIte, add_sub_cancel, e]
     rw [horb, isOpen_sum_iff]
     refine ⟨?_, ?_⟩
     · have : (Sum.inl : BoxRealPower.Space → Point) ⁻¹'
           (Sum.inr '' (Sigma.mk n '' (univ : Set (RealPow n)))) = ∅ := by
-        ext x; simp
+        ext x; simp only [image_univ, range_sigmaMk, preimage_inl_image_inr, mem_empty_iff_false]
       rw [this]; exact isOpen_empty
     have : (Sum.inr : (Σ k, RealPow k) → Point) ⁻¹'
         (Sum.inr '' (Sigma.mk n '' (univ : Set (RealPow n)))) =
-        Sigma.mk n '' (univ : Set (RealPow n)) := by ext ⟨k, g⟩; simp
+        Sigma.mk n '' (univ : Set (RealPow n)) := by ext ⟨k, g⟩; simp only [image_univ,
+            range_sigmaMk, mem_preimage, mem_image, mem_singleton_iff, Sum.inr.injEq,
+            exists_eq_right]
     rw [this]
     exact isOpen_sigma_iff.2 fun k ↦ by
       by_cases hk : k = n
-      · subst hk; convert isOpen_univ; ext g; simp
-      · convert isOpen_empty; ext g; simp [hk]
+      · subst hk; convert isOpen_univ; ext g; simp only [image_univ, range_sigmaMk, mem_preimage,
+          mem_singleton_iff, mem_univ]
+      · convert isOpen_empty; ext g; simp only [image_univ, range_sigmaMk, mem_preimage,
+          mem_singleton_iff, hk, mem_empty_iff_false]
 
 /-- `Point` has infinitely many `Homeo(Point)`-orbits. -/
 theorem not_finitelyManyOrbitsSpace : ¬FinitelyManyOrbitsSpace Point := by
@@ -1952,7 +1980,9 @@ theorem not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup Point := by
     | inl x => exact hg hp
     | inr y =>
       have := hKU hp
-      simpa [lift, Homeomorph.sumCongr] using this
+      simpa only [Homeomorph.sumCongr, comp_apply, Homeomorph.coe_toContinuousMap,
+          Homeomorph.homeomorph_mk_coe, Equiv.sumCongr_apply, Homeomorph.coe_toEquiv,
+          Homeomorph.refl_apply, Sum.map_inr, id_eq, lift] using this
   have hlift_ind : IsInducing lift := by
     rw [isInducing_iff_nhds]
     intro f
@@ -2030,7 +2060,7 @@ namespace TopologyByExample.FiniteSupportOrdinalPower
 
 private theorem isolated (a : OmegaOne) (ha : IsOpen ({a} : Set OmegaOne)) :
     IsOpen ({(a : Coord)} : Set Coord) := by
-  simpa using OnePoint.isOpenEmbedding_coe.isOpenMap _ ha
+  simpa only [image_singleton] using OnePoint.isOpenEmbedding_coe.isOpenMap _ ha
 
 private theorem open_base : IsOpen ({base} : Set Coord) :=
   isolated ⊥ (by simp)
@@ -2210,7 +2240,7 @@ private theorem add_int_rational {x : ℝ} (hx : x ∈ rational) (k : ℤ) : x +
 
 private theorem add_int_other {x : ℝ} (hx : x ∈ other) (k : ℤ) : x + k ∈ other := by
   refine ⟨add_int_rational hx.1 k, fun h ↦ hx.2 ?_⟩
-  simpa using add_int_dyadic h (-k)
+  simpa only [Int.cast_neg, add_neg_cancel_right] using add_int_dyadic h (-k)
 
 private theorem add_int_core {x y : ℝ} (hy : y ∈ core x) (k : ℤ) :
     y + k ∈ core (x + k) := by
@@ -2251,7 +2281,7 @@ theorem not_homeomorphismFixedPointProperty : ¬HomeomorphismFixedPointProperty 
   intro h
   obtain ⟨p, hp⟩ := h.out (translation 1)
   have he : toReal p + (↑(1 : ℤ) : ℝ) = toReal p := congrArg toReal hp
-  simp at he
+  simp only [Int.cast_one, add_eq_left, one_ne_zero] at he
 
 end Tangora
 

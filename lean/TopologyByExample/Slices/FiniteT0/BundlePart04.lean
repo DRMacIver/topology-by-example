@@ -161,8 +161,8 @@ private theorem continuous_minInside {X : Type v} [TopologicalSpace X] {d : X �
   apply Continuous.finset_inf'_apply
   intro b _
   by_cases hb : b ≤ a
-  · simpa [hb] using h b
-  · simpa [hb] using h a
+  · simpa only [hb, ↓reduceIte] using h b
+  · simpa only [hb, ↓reduceIte] using h a
 
 private theorem continuous_maxOutside {X : Type v} [TopologicalSpace X] {d : X → α → ℝ}
     (h : ∀ a, Continuous (d · a)) (a : α) :
@@ -172,8 +172,8 @@ private theorem continuous_maxOutside {X : Type v} [TopologicalSpace X] {d : X �
   apply Continuous.finset_sup'_apply
   intro b _
   by_cases hb : b ≤ a
-  · simpa [hb] using (continuous_const : Continuous (fun _ : X ↦ (0 : ℝ)))
-  · simpa [hb] using h b
+  · simpa only [hb, ↓reduceIte] using (continuous_const : Continuous (fun _ : X ↦ (0 : ℝ)))
+  · simpa only [hb, ↓reduceIte] using h b
 
 private theorem continuous_levelWeight {X : Type v} [TopologicalSpace X] {d : X → α → ℝ}
     (h : ∀ a, Continuous (d · a)) (a : α) :
@@ -203,8 +203,9 @@ private theorem continuous_cumulative (a : α) :
   apply continuous_finsetSum
   intro b _
   by_cases h : a ≤ b
-  · simpa [h] using continuous_weight b
-  · simpa [h] using (continuous_const : Continuous (fun _ : Realization α ↦ (0 : ℝ)))
+  · simpa only [h, ↓reduceIte] using continuous_weight b
+  · simpa only [h,
+      ↓reduceIte] using (continuous_const : Continuous (fun _ : Realization α ↦ (0 : ℝ)))
 
 private theorem cumulative_mono (w : Realization α) {a b : α} (h : a ≤ b) :
     cumulative w b ≤ cumulative w a := by
@@ -234,7 +235,7 @@ private theorem cumulative_pos_iff (w : Realization α) (a : α) :
       (f := fun b ↦ if a ≤ b then w.weight b else 0)
       (s := Finset.univ) (fun b _ ↦ by by_cases hb : a ≤ b <;> simp [hb, w.weight_nonneg])
       (Finset.mem_univ w.greatestVertex)
-    simpa [h, cumulative] using hsum
+    simpa only [cumulative, ge_iff_le, h, ↓reduceIte] using hsum
 
 private def strictTail (w : Realization α) (a : α) : ℝ := by
   classical
@@ -987,7 +988,7 @@ theorem gen_mul_gen {a b c : P} (hab : a ≤ b) (hbc : b ≤ c) :
 
 /-- The generator of a trivial arrow `a ≤ a` is trivial. -/
 theorem gen_refl (a : P) : gen (le_refl a) = 1 := by
-  simpa using gen_mul_gen (le_refl a) (le_refl a)
+  simpa only [mul_eq_left] using gen_mul_gen (le_refl a) (le_refl a)
 
 variable (P) in
 /-- The functor from `P` to the one-object groupoid of `PathGroup P` sending `a ≤ b` to
@@ -1057,7 +1058,8 @@ theorem lift_retractGen_relator (t : Chain P) :
   · have hb : IsEmpty (mk x ⟶ mk b) := ⟨fun g ↦ ha.false (g ≫ inv (homMk (homOfLE hab)))⟩
     rw [retractGen_of_isEmpty x _ ha, retractGen_of_isEmpty x _ hb,
       retractGen_of_isEmpty x _ ha]
-    simp
+    simp only [Groupoid.vertexGroup_one, Groupoid.vertexGroup_mul, Category.comp_id,
+        Groupoid.vertexGroup_inv, Groupoid.inv_eq_inv, IsIso.inv_id]
   · rw [retractGen_of_nonempty x _ ha,
       retractGen_of_nonempty x _ ⟨ha.some ≫ homMk (homOfLE hab)⟩, retractGen_of_nonempty x _ ha]
     simp only [Groupoid.vertexGroup_mul, Groupoid.vertexGroup.inv_eq_inv, IsIso.inv_comp,
@@ -1545,16 +1547,19 @@ lemma psi0_inv_lab {x y : Bouquet S} (h : x ≤ y) :
     psi0 w (Bouquet.lab x y)⁻¹ =
       tauB x ≫ arr (Pt.ofB_le_ofB.2 h : (Pt.ofB x : Pt w) ≤ .ofB y) ≫ inv (tauB y) := by
   cases x <;> cases y <;> try exact (h : False).elim
-  case low.low s t => obtain rfl : s = t := h; simp
+  case low.low s t => obtain rfl : s = t := h; simp only [Bouquet.lab_self, inv_one, map_one,
+      Groupoid.vertexGroup_one, arr_refl, Category.id_comp, IsIso.hom_inv_id]
   case low.up s e t =>
     obtain rfl : s = t := h
     cases e
     · simp only [psi0, Bouquet.lab_low_up_false, inv_inv, FreeGroup.lift_apply_of, loop, tauB,
         Category.assoc]
-    · simp [tauB]
+    · simp only [Bouquet.lab_low_up_true, inv_one, map_one, Groupoid.vertexGroup_one, tauB,
+        Category.assoc, IsIso.inv_hom_id_assoc, IsIso.hom_inv_id]
   case up.up e s e' t =>
     obtain ⟨rfl, rfl⟩ : e = e' ∧ s = t := h
-    simp
+    simp only [Bouquet.lab_self, inv_one, map_one, Groupoid.vertexGroup_one, arr_refl,
+        Category.id_comp, IsIso.hom_inv_id]
   all_goals simp [tauB]
 
 
@@ -1625,7 +1630,8 @@ lemma psi0_inv_lab_cyc {r : R} {j j' : Fin (w r).length} {k k' : Fin 4}
   have h' : (Pt.cyc r j k : Pt w) ≤ .cyc r j' k' := ⟨rfl, h⟩
   refine (psi0_inv_lab_eq h' (fun _ ↦ nofun)).trans ?_
   rw [sig, sig, ← arr_comp h' (Pt.cyc_le_cone r j' k')]
-  simp [tauNC, tauCyc, Pt.toB]
+  simp only [tauNC, Pt.toB, Fin.getElem_fin, IsIso.inv_comp, IsIso.inv_inv, Category.assoc, tauCyc,
+      IsIso.hom_inv_id_assoc]
 
 /-- The next index along a cycle. -/
 def next {n : ℕ} (j : Fin n) : Fin n := ⟨(j + 1) % n, Nat.mod_lt _ (j.pos)⟩
@@ -1676,7 +1682,8 @@ lemma psi0_letter (r : R) (j : Fin (w r).length) :
     psi0 w (FreeGroup.mk [(w r)[j]]) = sig r j 0 ≫ inv (sig r (next j) 0) := by
   have hl := Bouquet.lab_letter (w r)[j]
   rw [eq_mul_inv_iff_mul_eq.2 hl.symm, map_mul, map_inv, psi0_lab_two, psi0_lab_two']
-  simp [Groupoid.inv_eq_inv]
+  simp only [Fin.isValue, Groupoid.vertexGroup_inv, Groupoid.inv_eq_inv, IsIso.inv_comp,
+      IsIso.inv_inv, Groupoid.vertexGroup_mul, Category.assoc, IsIso.inv_hom_id_assoc]
 
 /-- The index `m mod n` along the cycle of `r`. -/
 def modIdx (r : R) (hr : 0 < (w r).length) (m : ℕ) : Fin (w r).length :=
@@ -1686,7 +1693,8 @@ def modIdx (r : R) (hr : 0 < (w r).length) (m : ℕ) : Fin (w r).length :=
 lemma psi0_take (r : R) (hr : 0 < (w r).length) :
     ∀ m ≤ (w r).length, psi0 w (FreeGroup.mk ((w r).take m)) =
       sig r (modIdx r hr 0) 0 ≫ inv (sig r (modIdx r hr m) 0)
-  | 0, _ => by simp [← FreeGroup.one_eq_mk]
+  | 0, _ => by simp only [List.take_zero, ← FreeGroup.one_eq_mk, map_one, Groupoid.vertexGroup_one,
+      Fin.isValue, IsIso.hom_inv_id]
   | m + 1, hm => by
     have hm' : m < (w r).length := hm
     rw [List.take_add_one, List.getElem?_eq_getElem hm', Option.toList_some, ← FreeGroup.mul_mk,
@@ -1768,7 +1776,8 @@ lemma psi_inv_glab {u v : Pt w} (h : u ≤ v) :
     obtain rfl : r' = r := h
     change psi hw (mu w r' j k)⁻¹ = _
     rw [map_inv, psi_mu]
-    simp [tau, sig, Groupoid.inv_eq_inv]
+    simp only [sig, Fin.isValue, IsIso.inv_comp, Category.assoc, Groupoid.vertexGroup_inv,
+        Groupoid.inv_eq_inv, IsIso.inv_inv, tau]
 
 /-- A morphism of `SingleObj G`, as an element of `G`. -/
 abbrev elem {G : Type u} {a b : SingleObj G} (g : a ⟶ b) : G := g
@@ -1830,7 +1839,8 @@ lemma chi_loop (s : S) : chi (loop w s) = PresentedGroup.of s := by
 /-- `chi` is a left inverse of `psi`. -/
 lemma chi_psi (g : PresentedGroup (rels w)) : chi (psi hw g) = g := by
   have : (chi (w := w)).comp (psi hw) = MonoidHom.id _ :=
-    PresentedGroup.ext fun s ↦ by simp [psi, chi_loop]
+    PresentedGroup.ext fun s ↦ by simp only [psi, MonoidHom.coe_comp, Function.comp_apply,
+        PresentedGroup.toGroup.of, chi_loop, MonoidHom.id_apply]
   exact DFunLike.congr_fun this g
 
 /-- **The presentation model.** The vertex group at the base point of the free groupoid of the
@@ -1882,7 +1892,8 @@ theorem exists_finite_poset_vertexGroup_presentedGroup {α : Type u} [Finite α]
   have hw : ∀ r, w r ≠ [] := fun r h ↦ r.property.2 (FreeGroup.toWord_eq_nil_iff.1 h)
   have hrw : PresentationModel.rels w = rels \ {1} := by
     ext x
-    simp [PresentationModel.rels, w, FreeGroup.mk_toWord]
+    simp only [PresentationModel.rels, FreeGroup.mk_toWord, Subtype.range_coe_subtype,
+        Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_ofPred_eq, w]
   refine ⟨Pt w, inferInstance, inferInstance, bp, nonempty_hom hw, ⟨?_⟩⟩
   exact (vertexGroupMulEquiv hw).trans <| (QuotientGroup.quotientMulEquivOfEq (by rw [hrw])).trans
     (presentedGroupDiffOneMulEquiv rels)
@@ -2210,7 +2221,8 @@ theorem ExclusionRule.not_realizes_of_rejects {X : Type u} [TopologicalSpace X]
   have hc := rule.sound X hi
     (fun l hl ↦ (Literal.holds_iff_matches hx l).mpr ((List.all_eq_true.mp hp.1) l hl))
   have hc' := (Literal.holds_iff_matches hx rule.conclusion).mp hc
-  simp [hc'] at hp
+  simp only [List.all_eq_true, Prod.forall, Bool.forall_bool, hc', Bool.not_true,
+      Bool.false_eq_true, and_false] at hp
 
 /-- Stable property identifier shared with the search tool. -/
 def Property.slug : Property → String
@@ -2750,7 +2762,7 @@ theorem exists_isIsolatedIn_of_admitsHSpaceStructure [Fintype α] {c : Finset α
     ∃ q, IsIsolatedIn c q := by
   obtain ⟨P, e, hup, hlow, hP⟩ := admitsHSpaceStructure_iff_exists_clopen_dismantles.1 hH
   have hPc : Dismantles P (c ∩ P) := by
-    simpa using h.inter hup hlow
+    simpa only [Finset.subset_univ, inf_of_le_right] using h.inter hup hlow
   have : ContractibleSpace P := hP.contractibleSpace
   obtain ⟨q, hq⟩ := (hPc.contractibleSpace_iff (hc.inter hup hlow)).1 this
   have hqcP : q ∈ c ∩ P := hq ▸ Finset.mem_singleton_self q
@@ -2779,7 +2791,7 @@ theorem admitsHSpaceStructure_of_isIsolatedIn [Fintype α] {c : Finset α} {q : 
   have hclopen : IsClopen (P : Set α) := hcoe ▸ FiniteT0.isClopen_pathComponent q
   obtain ⟨hup, hlow⟩ := isClopen_finset_iff.1 hclopen
   have hPc : Dismantles P (c ∩ P) := by
-    simpa using h.inter hup hlow
+    simpa only [Finset.subset_univ, inf_of_le_right] using h.inter hup hlow
   have hqP : q ∈ P := by
     rw [← Finset.mem_coe, hcoe]
     exact mem_pathComponent_self q
@@ -3263,7 +3275,7 @@ theorem exists_equiv_of_embedCheck {k : Code} {emb : List ℕ} {t : ℕ}
   obtain ⟨⟨⟨⟨hlen, hlt⟩, hor⟩, hnd⟩, hord⟩ := h
   have hlt' (i : ℕ) (hi : i < emb.length) : emb[i] < c.n := by
     have := allIdx_eq_true.mp hlt i hi
-    simpa using this
+    simpa only [gt_iff_lt, Nat.blt_eq] using this
   have hmem (a : k.Space) : (emb.getD a.val 0) < c.n ∧
       t.testBit (emb.getD a.val 0) = true := by
     have ha : a.val < emb.length := hlen ▸ a.lt
@@ -3534,7 +3546,8 @@ def maskOf (p : ℕ → Bool) (k : ℕ) : ℕ :=
 
 theorem testBit_maskOf (p : ℕ → Bool) (b : ℕ) :
     ∀ k, (maskOf p k).testBit b = (decide (b < k) && p b)
-  | 0 => by simp [maskOf]
+  | 0 => by simp only [maskOf, Nat.shiftLeft_eq', cond_eq_ite, Nat.lor_eq, Nat.rec_zero,
+      Nat.zero_testBit, not_lt_zero, decide_false, Bool.false_and]
   | k + 1 => by
     change (maskOf p k ||| cond (p k) (1 <<< k) 0).testBit b = _
     rw [Nat.testBit_or, testBit_maskOf p b k]
@@ -4019,7 +4032,7 @@ theorem eq_of_le_or_le_of_preservesOrder [Finite α] {σ : Equiv.Perm α}
       simp only [Equiv.Perm.coe_inv, Equiv.apply_symm_apply]
     have hle : σ⁻¹ a ≤ a := by
       have := (hσ' a (σ a)).mpr ha
-      simpa using this
+      simpa only [Equiv.Perm.coe_inv, ge_iff_le, Equiv.symm_apply_apply] using this
     have := hσ'.eq_of_apply_le hle
     calc σ a = σ (σ⁻¹ a) := by rw [this]
       _ = a := by simp only [Equiv.Perm.coe_inv, Equiv.apply_symm_apply]

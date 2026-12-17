@@ -76,7 +76,8 @@ private theorem side [T1Space B] (j : FreeGroup A) (b : B) :
       (retract e g).injective.injOn).isClosed.isOpen_compl
     convert hf using 1
     ext x
-    simp [away hj, he]
+    simp only [ne_eq, preimage_ofPred_eq, away hj, he, true_and, mem_ofPred_eq, mem_compl_iff,
+        mem_preimage, mem_singleton_iff]
   rw [show arm e g ⁻¹' {z | project e j z = b ∧ z ≠ arm e j b} = ∅ by
     ext x
     simp [away hj, he]]
@@ -152,9 +153,11 @@ theorem noCutTranslations (hc : ¬HasCutPoint B) (f : Tree e ≃ₜ Tree e) (x y
   have h (g : FreeGroup A) (n : A) : H (g * of n) = H g * of n := by
     obtain ⟨j, hj⟩ := noCutAlong hc f g
     have hh : H g = j := by
-      simpa [H, arm, LargeBlockTrees.star] using congrArg (vertex e).symm (hj (e none))
+      simpa only [arm, comp_apply, LargeBlockTrees.star,
+          Equiv.symm_apply_apply] using congrArg (vertex e).symm (hj (e none))
     rw [hh]
-    simpa [H, arm, LargeBlockTrees.star] using congrArg (vertex e).symm (hj (e (some n)))
+    simpa only [arm, comp_apply, LargeBlockTrees.star,
+        Equiv.symm_apply_apply] using congrArg (vertex e).symm (hj (e (some n)))
   apply (vertex e).symm.injective
   rw [Equiv.symm_apply_apply]
   apply LargeBlockTrees.propagate (fun g ↦ H g = H x * x⁻¹ * g) _ (x := x) (by simp)
@@ -171,7 +174,8 @@ theorem noCutUnique (e : Option A ≃ B) (hc : ¬HasCutPoint B) :
   refine ⟨shift e (k * g⁻¹), by simp [shift], fun f he ↦ ?_⟩
   refine Homeomorph.ext fun z ↦ ?_
   obtain ⟨w, rfl⟩ := (vertex e).surjective z
-  simpa [he, shift] using noCutTranslations hc f g w
+  simpa only [shift, mul_inv_rev, inv_inv, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+      comp_apply, Equiv.symm_apply_apply, he] using noCutTranslations hc f g w
 
 end
 
@@ -189,11 +193,11 @@ private theorem predecessor_pair (e : Option A ≃ B) (R : Set B) {u v : A}
   · refine ⟨j, ?_, _, hj⟩
     have h0 : e (coord j k) = e (some u) := by
       rw [← away (e := e) h (e (some v)), hk, ← hj, retract]
-    simpa [project, hp, h0] using hu
+    simpa only [project, comp_apply, Equiv.symm_apply_apply, hp, h0] using hu
   refine ⟨k, ?_, _, hk⟩
   have h0 : e (coord k j) = e (some v) := by
     rw [← away (e := e) (Ne.symm h) (e (some u)), hj, ← hk, retract]
-  simpa [project, hp, h0] using hv
+  simpa only [project, comp_apply, Equiv.symm_apply_apply, hp, h0] using hv
 
 /-- An open part of a zero set on which all competing functions must vanish
 gives the same obstruction on the tree. -/
@@ -211,7 +215,7 @@ theorem not_cozero (e : Option A ≃ B) (f : B → ℝ) (hf : Continuous f)
     apply le_ciSup _ j
     exact ⟨1, by rintro _ ⟨k, rfl⟩; unfold value; split <;> simp [hhi]⟩
   have other {j k} (h : j ≠ k) (x y) : value (arm e k x) j = value (arm e k y) j := by
-    simp [value, away h]
+    simp only [away h, value]
   have own (j) (b) : value (arm e j b) j = if active j then f b else 0 := by
     unfold value
     rw [retract]
@@ -283,7 +287,7 @@ theorem not_cozero (e : Option A ≃ B) (f : B → ℝ) (hf : Continuous f)
       next h => exact hz _ (hz' k h)
       rfl
     change F z = 0
-    simp [F, hall]
+    simp only [hall, ciSup_const, F]
   have force' (a) (ha : f a ≠ 0) : g (arm e j a) = 0 := by
     have hp := le (arm e j a) j
     rw [own, ite_eq_left hj] at hp
@@ -393,7 +397,8 @@ private theorem tag_open {s : Site} {V : Set ℕ} (hv : BlockOpen (kind s) V) :
     · subst t
       rwa [preimage_image_eq _ (tag_inj _)]
     exact FewMapsLimits.opens_of_none (by simp [Ne.symm e])
-  simp
+  simp only [mem_image, reduceCtorEq, and_false, exists_const, or_self, IsEmpty.forall_iff,
+      implies_true]
 
 private theorem tag_range (s) : IsOpen (range (tag s)) := by
   rw [← image_univ]
@@ -405,8 +410,10 @@ private def extend (V : Set (ℝ × ℝ)) : Set Space :=
 private theorem extension {V : Set (ℝ × ℝ)} (hv : IsOpen V) : IsOpen (extend V) := by
   refine op.mpr ⟨?_, fun s ↦ FewMapsLimits.opens_of_all ?_, fun _ _ ↦ ⟨0, ?_⟩⟩
   · rwa [show base ⁻¹' extend V = V by ext ⟨x,y⟩; simp [extend]]
-  · simp [extend]
-  simp [extend]
+  · simp only [extend, Prod.forall, preimage_ofPred_eq, reduceCtorEq, IsEmpty.forall_iff,
+      implies_true, ofPred_true, mem_univ]
+  simp only [extend, Prod.forall, preimage_ofPred_eq, reduceCtorEq, IsEmpty.forall_iff,
+      implies_true, ofPred_true, mem_univ]
 
 /-- The horizontal coordinate is constant on each assigned block. -/
 def abscissa : Space → ℝ
@@ -464,7 +471,7 @@ private theorem tag_fixed (f : Space ≃ₜ Space) (s : Site) (n : ℕ) :
   have opg (V) (hv : BlockOpen (kind t) V) : BlockOpen (kind s) (g ⁻¹' V) := by
     have he : g ⁻¹' V = tag s ⁻¹' (f ⁻¹' (tag t '' V)) := by
       ext x
-      simp [hg]
+      simp only [mem_preimage, hg, mem_image, tag.injEq, true_and, exists_eq_right]
     rw [he]
     exact (op.mp ((tag_open hv).preimage f.continuous)).block s
   rcases FewMapsLimits.classify_blocks opg with ⟨c, hc⟩ | ⟨he, hid⟩
@@ -496,7 +503,9 @@ private theorem adheres (s : Site) (p) :
         exact FewMapsLimits.opens_of_all (by simp [F, Ne.symm e])
       intro t ht
       by_cases e : t = s
-      · subst t; simp [F] at ht
+      · subst t; simp only [compl_sup, mem_inter_iff, mem_compl_iff, mem_insert_iff,
+          mem_singleton_iff, base.injEq, true_or, not_true_eq_false, mem_range, reduceCtorEq,
+          exists_const, not_false_eq_true, and_true, or_true, or_self, F] at ht
       exact ⟨0, by simp [F, Ne.symm e]⟩
     obtain ⟨z, hz, hz'⟩ := mem_closure_iff.mp h _ ho (by simpa [F] using hn)
     exact hz (Or.inr hz')
@@ -520,13 +529,13 @@ private theorem rational_fixed (f : Space ≃ₜ Space) (s : Site) :
     rw [mem_preimage, tag_fixed]
     exact subset_closure (mem_range_self n)
   let t : Site := (s.1, s.2 - 1)
-  have ht : lo s = hi t := by simp [lo, hi, t]
+  have ht : lo s = hi t := by simp only [lo, hi, Rat.cast_sub, Rat.cast_one, sub_add_cancel, t]
   rw [hq]
   rcases h s (Or.inl rfl) with he | he
   · rw [he]
   rcases h t (Or.inr ht) with hf | hf
   · have e := congrArg Prod.snd (he.symm.trans hf)
-    simp [lo, hi, t] at e
+    simp only [hi, lo, Rat.cast_sub, Rat.cast_one, t] at e
     linarith
   rw [hf, ← ht]
 
@@ -611,7 +620,8 @@ private theorem vanish (g : Space → ℝ) (hg : Continuous g)
       exact h _ (lt_min zero_lt_one (abs_pos.mpr ht)).ne'
     have hm := closure_minimal hs (isClosed_singleton.preimage (hg.comp hf))
       (dense_compl_singleton 0 0)
-    simpa [lo, f] using hm
+    simpa only [lo, Prod.fst_zero, Rat.cast_zero, Prod.snd_zero, mem_preimage, comp_apply,
+        mem_singleton_iff] using hm
   have hu : range (tag 0) ⊆ g ⁻¹' {g (tag 0 n)} := by
     rintro _ ⟨m, rfl⟩
     exact constant_on 0 g hg m n
@@ -652,7 +662,7 @@ theorem failure : ¬ CozeroComplementedSpace Example := by
     (fun _ ↦ min_le_left _ _) (range (tag 0)) (tag_range 0) (mem_range_self 0) ?_
     ⟨tag 0 1, by simp⟩ ⟨tag 0 2, by simp⟩ (by simp) (mem_range_self 1) (mem_range_self 2) ?_
   · rintro _ ⟨n, rfl⟩
-    simp [test, abscissa]
+    simp only [test, abscissa, Prod.fst_zero, Rat.cast_zero, abs_zero, zero_le_one, inf_of_le_right]
   rintro g hg h _ ⟨n, rfl⟩
   exact vanish g hg h n
 
@@ -907,7 +917,7 @@ instance : TopologicalSpace JoinedLongRays where
 private theorem branch_open (b : Bool) : IsOpen (range (arm b)) := by
   refine ⟨fun c ↦ ?_, by rintro ⟨_, h⟩; cases h⟩
   by_cases he : c = b
-  · simp [he]
+  · simp only [he, preimage_range, isOpen_univ]
   · have hn : arm c ⁻¹' range (arm b) = ∅ := by
       apply eq_empty_of_forall_notMem
       rintro _ ⟨_, h⟩
@@ -969,7 +979,7 @@ private theorem below_open (b : Bool) (x : OpenLongRay) : IsOpen (below b x) := 
   by_cases he : c = b
   · simp only [he, true_and]
     exact isOpen_Iio (a := x)
-  · simp [he]
+  · simp only [he, false_and, ofPred_false, isOpen_empty]
 
 private theorem above_open (b : Bool) (x : OpenLongRay) : IsOpen (above b x) := by
   refine ⟨fun c ↦ ?_, fun _ ↦ ⟨x, fun _ _ hy ↦ Or.inr hy⟩⟩
@@ -977,7 +987,7 @@ private theorem above_open (b : Bool) (x : OpenLongRay) : IsOpen (above b x) := 
   by_cases he : c = b
   · simp only [he, ne_eq, not_true_eq_false, false_or]
     exact isOpen_Ioi (a := x)
-  · simp [he]
+  · simp only [ne_eq, he, not_false_eq_true, true_or, ofPred_true, isOpen_univ]
 
 private theorem sides_disjoint (b : Bool) (x : OpenLongRay) :
     Disjoint (below b x) (above b x) := by
@@ -1167,7 +1177,7 @@ theorem paracompactSpace_of_isOpen_singleton {X : Type*} [TopologicalSpace X] (p
   let v : X → Set X := fun x ↦ if x = p then s a₀ else if x ∈ s a₀ then ∅ else {x}
   refine ⟨X, v, fun x ↦ ?_, ?_, ?_, fun x ↦ ?_⟩
   · by_cases hxp : x = p
-    · simp [v, hxp, ho a₀]
+    · simp only [hxp, ↓reduceIte, ho a₀, v]
     · by_cases hm : x ∈ s a₀ <;> simp [v, hxp, hm, h x hxp]
   · refine eq_univ_of_forall fun x ↦ mem_iUnion.2 ?_
     by_cases hxp : x = p
@@ -1175,7 +1185,8 @@ theorem paracompactSpace_of_isOpen_singleton {X : Type*} [TopologicalSpace X] (p
     · by_cases hm : x ∈ s a₀
       · exact ⟨p, by simpa [v] using hm⟩
       · exact ⟨x, by simp [v, hxp, hm]⟩
-  · have hvne : ∀ i, i ≠ p → v i = if i ∈ s a₀ then ∅ else {i} := fun i hi ↦ by simp [v, hi]
+  · have hvne : ∀ i, i ≠ p → v i = if i ∈ s a₀ then ∅ else {i} := fun i hi ↦ by simp only [hi,
+      ↓reduceIte, v]
     intro x
     by_cases hxp : x = p
     · refine ⟨s a₀, (ho a₀).mem_nhds (hxp ▸ ha₀), (finite_singleton p).subset fun i hi ↦ ?_⟩
@@ -1183,7 +1194,7 @@ theorem paracompactSpace_of_isOpen_singleton {X : Type*} [TopologicalSpace X] (p
       obtain ⟨z, hz1, hz2⟩ := hi
       rw [hvne i hip] at hz1
       by_cases hm : i ∈ s a₀
-      · simp [hm] at hz1
+      · simp only [hm, ↓reduceIte, mem_empty_iff_false] at hz1
       · simp only [hm, ite_false, mem_singleton_iff] at hz1
         exact hm (hz1 ▸ hz2)
     · refine ⟨{x}, (h x hxp).mem_nhds rfl, (Set.toFinite {x, p}).subset fun i hi ↦ ?_⟩
@@ -1194,7 +1205,7 @@ theorem paracompactSpace_of_isOpen_singleton {X : Type*} [TopologicalSpace X] (p
       subst hz2
       rw [hvne i hip.2] at hz1
       by_cases hm : i ∈ s a₀
-      · simp [hm] at hz1
+      · simp only [hm, ↓reduceIte, mem_empty_iff_false] at hz1
       · simp only [hm, ite_false, mem_singleton_iff] at hz1
         exact hip.1 hz1.symm
   · by_cases hxp : x = p
@@ -1240,7 +1251,7 @@ theorem hereditarilyParacompactSpace_of_isOpen_singleton {X : Type*} [Topologica
       · exact hx (Subtype.ext (by simp [p', hp, hxp]))
       · exact hp (hxp ▸ x.property)
     have : ({x} : Set S) = Subtype.val ⁻¹' {x.val} := by
-      ext y; simp [Subtype.ext_iff]
+      ext y; simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage]
     rw [this]
     exact (h x.val hne).preimage continuous_subtypeVal
 
@@ -1279,13 +1290,13 @@ theorem pt_injective : Function.Injective (fun p : ℕ × ι ↦ (pt p.1 p.2 : Y
   rintro ⟨n, a⟩ ⟨m, b⟩ h
   have := congrArg Subtype.val h
   simp only [val_pt, Prod.mk.injEq, OnePoint.coe_eq_coe] at this
-  simp [this.1, this.2]
+  simp only [this.1, this.2]
 
 omit [TopologicalSpace ι] [DiscreteTopology ι] in
 theorem pt_ne_inf (n : ℕ) (a : ι) : (pt n a : Y ι) ≠ inf := by
   intro h
   have := congrArg Subtype.val h
-  simp [val_pt, val_inf] at this
+  simp only [val_pt, val_inf, Prod.mk.injEq, coe_ne_infty, and_self] at this
 
 omit [TopologicalSpace ι] [DiscreteTopology ι] in
 theorem pt_inj {n m : ℕ} {a b : ι} : (pt n a : Y ι) = pt m b ↔ n = m ∧ a = b :=
@@ -1311,7 +1322,7 @@ theorem isOpen_singleton_pt (n : ℕ) (a : ι) : IsOpen ({pt n a} : Set (Y ι)) 
     ext y
     simp only [mem_singleton_iff, mem_preimage, mem_prod]
     constructor
-    · rintro rfl; simp [val_pt]
+    · rintro rfl; simp only [val_pt, and_self]
     · rintro ⟨h1, h2⟩
       exact ext_val (Prod.ext h1 h2)
   rw [this]
@@ -1348,11 +1359,13 @@ theorem mem_nhds_inf_iff {s : Set (Y ι)} :
     · refine mem_sup.2 ⟨mem_map.2 (mem_cofinite.2 ?_), ?_⟩
       · rw [preimage_compl, compl_compl, OnePoint.coe_injective.preimage_image]
         exact F.finite_toSet
-      · simp
+      · simp only [mem_pure, mem_compl_iff, mem_image, SetLike.mem_coe, coe_ne_infty, and_false,
+          exists_const, not_false_eq_true]
     · refine mem_sup.2 ⟨mem_map.2 (mem_cofinite.2 ?_), ?_⟩
       · rw [preimage_compl, compl_compl, OnePoint.coe_injective.preimage_image]
         exact G.finite_toSet
-      · simp
+      · simp only [mem_pure, mem_compl_iff, mem_image, SetLike.mem_coe, coe_ne_infty, and_false,
+          exists_false, not_false_eq_true]
     · intro y hy
       rcases eq_inf_or_pt y with rfl | ⟨n, a, rfl⟩
       · exact hinf
@@ -1441,7 +1454,7 @@ noncomputable def phi (x : OnePoint ℕ) : ℝ := x.elim 0 fun n ↦ 1 / ((n : �
 
 theorem phi_nonneg (x : OnePoint ℕ) : 0 ≤ phi x := by
   induction x using OnePoint.rec with
-  | infty => simp [phi]
+  | infty => simp only [phi, one_div, elim_infty, Std.le_refl]
   | coe n => simp only [phi, OnePoint.elim_some]; positivity
 
 theorem phi_coe_pos (n : ℕ) : 0 < phi n := by simp only [phi, OnePoint.elim_some]; positivity
@@ -1465,7 +1478,8 @@ theorem continuous_phi : Continuous phi := by
   rw [OnePoint.continuous_iff]
   refine ⟨?_, continuous_of_discreteTopology⟩
   rw [coclosedCompact_eq_cocompact, cocompact_eq_atTop]
-  simpa [phi] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
+  simpa only [phi, one_div, elim_some,
+      elim_infty] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
 
 /-- The map `a ↦ g a`, with `∞ ↦ 0`. -/
 def psi (g : ι → ℝ) (x : OnePoint ι) : ℝ := x.elim 0 g
@@ -1482,7 +1496,7 @@ theorem continuous_emb (g : ι → ℝ) (hb : ∀ a, |g a| ≤ 1) : Continuous (
   · have h1 : Tendsto (fun y : Y ι ↦ phi y.val.1) (𝓝 inf) (𝓝 0) := by
       have hc : ContinuousAt (fun y : Y ι ↦ phi y.val.1) inf :=
         (continuous_phi.comp (continuous_fst.comp continuous_subtypeVal)).continuousAt
-      have h0 : phi (inf : Y ι).val.1 = 0 := by simp [val_inf, phi]
+      have h0 : phi (inf : Y ι).val.1 = 0 := by simp only [phi, val_inf, one_div, elim_infty]
       rwa [ContinuousAt, h0] at hc
     have h2 : Tendsto (fun y : Y ι ↦ phi y.val.1 * psi g y.val.2) (𝓝 inf) (𝓝 0) := by
       refine squeeze_zero_norm (fun y ↦ ?_) h1
@@ -1490,10 +1504,11 @@ theorem continuous_emb (g : ι → ℝ) (hb : ∀ a, |g a| ≤ 1) : Continuous (
       have : ‖psi g y.val.2‖ ≤ 1 := by
         obtain ⟨⟨x, b⟩, hy⟩ := y
         induction b using OnePoint.rec with
-        | infty => simp [psi]
-        | coe b => simpa [psi] using hb b
+        | infty => simp only [psi, elim_infty, norm_zero, zero_le_one]
+        | coe b => simpa only [psi, elim_some, Real.norm_eq_abs] using hb b
       nlinarith [phi_nonneg y.val.1]
-    have h0 : emb g (inf : Y ι) = (0, 0) := by simp [emb, val_inf, phi, psi]
+    have h0 : emb g (inf : Y ι) = (0, 0) := by simp only [emb, phi, val_inf, one_div, elim_infty,
+        psi, mul_zero]
     rw [ContinuousAt, h0]
     exact h1.prodMk_nhds h2
   · rw [ContinuousAt, (isOpen_singleton_iff_nhds_eq_pure _).1 (isOpen_singleton_pt n a)]
@@ -1507,8 +1522,8 @@ theorem emb_injective (g : ι → ℝ) (hg : Function.Injective g) : Function.In
   have h3 := phi_injective h1
   rcases eq_inf_or_pt y with rfl | ⟨n, a, rfl⟩ <;> rcases eq_inf_or_pt z with rfl | ⟨m, b, rfl⟩
   · rfl
-  · simp [val_inf, val_pt] at h3
-  · simp [val_inf, val_pt] at h3
+  · simp only [val_inf, val_pt, infty_ne_coe] at h3
+  · simp only [val_pt, val_inf, coe_ne_infty] at h3
   · simp only [val_pt, OnePoint.coe_eq_coe] at h3
     subst h3
     have hp := phi_coe_pos n
@@ -1523,7 +1538,7 @@ theorem isGδ_diagonal (g : ι → ℝ) (hg : Function.Injective g) (hb : ∀ a,
   have : Set.diagonal (Y ι) =
       Prod.map (emb g) (emb g) ⁻¹' Set.diagonal (ℝ × ℝ) := by
     ext ⟨y, z⟩
-    simp [(emb_injective g hg).eq_iff]
+    simp only [mem_diagonal_iff, mem_preimage, Prod.map_apply, (emb_injective g hg).eq_iff]
   rw [this]
   exact (isClosed_diagonal.isGδ).preimage
     ((continuous_emb g hb).prodMap (continuous_emb g hb))

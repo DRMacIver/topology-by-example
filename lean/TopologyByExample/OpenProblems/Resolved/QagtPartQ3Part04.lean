@@ -118,7 +118,7 @@ theorem continuous_condMap : Continuous condMap := by
 /-- The base point of the `n`-th copy goes to the `n`-th dense point. -/
 theorem condMap_x₀ (n : ℕ) : condMap (n, x₀) = enumD n := by
   funext s
-  simp [condMap]
+  simp only [condMap, bne_self_eq_false, Bool.bne_false]
 
 /-- The coding map is injective. -/
 theorem condMap_injective : Injective condMap := by
@@ -126,7 +126,7 @@ theorem condMap_injective : Injective condMap := by
   have hE : EqOn (enumD n : (ℕ → Bool) → Bool) (enumD n') evZero := by
     intro s hs
     have := congrFun h s
-    simpa [condMap, hmap_eq_false hs] using this
+    simpa only [condMap, hmap_eq_false hs, bne_self_eq_false, Bool.bne_false] using this
   have hn : n = n' :=
     enumD.injective (Subtype.ext (eq_of_eqOn_evZero (enumD n).property (enumD n').property hE))
   subst hn
@@ -253,14 +253,16 @@ private def σ (i : ℝ) : E ≃+* E :=
 private theorem commute_flip (i j : ℝ) (x : E) : σ i (σ j x) = σ j (σ i x) := by
   have h : (flip i) ∘ (flip j) = (flip j) ∘ (flip i) := by
     funext ⟨a, b⟩
-    simp [flip]
+    simp only [flip, Equiv.coe_fn_mk, comp_apply, Prod.mk.injEq, true_and]
     split_ifs <;> rfl
   have hp (a : P) :
       MvPolynomial.rename (flip i) (MvPolynomial.rename (flip j) a) =
       MvPolynomial.rename (flip j) (MvPolynomial.rename (flip i) a) := by
     rw [MvPolynomial.rename_rename, MvPolynomial.rename_rename, h]
   obtain ⟨a, b, _, rfl⟩ := IsFractionRing.div_surjective P x
-  simp [σ, hp]
+  simp only [σ, map_div₀, IsFractionRing.ringEquivOfRingEquiv_apply,
+      AlgEquiv.toRingEquiv_toRingHom, IsLocalization.map_eq, RingHom.coe_coe,
+      MvPolynomial.renameEquiv_apply, hp, MvPolynomial.rename_rename]
 
 /-- A rational function involves only finitely many variables. -/
 private theorem finite_moves (x : E) : {i : ℝ | σ i x ≠ x}.Finite := by
@@ -276,16 +278,20 @@ private theorem finite_moves (x : E) : {i : ℝ | σ i x ≠ x}.Finite := by
   refine (mem_cofinite (s := {i : ℝ | σ i x = x})).mp ?_
   obtain ⟨a, b, _, rfl⟩ := IsFractionRing.div_surjective P x
   filter_upwards [hpoly a, hpoly b] with i hi hj
-  simp [σ, hi, hj]
+  simp only [σ, map_div₀, IsFractionRing.ringEquivOfRingEquiv_apply,
+      AlgEquiv.toRingEquiv_toRingHom, IsLocalization.map_eq, RingHom.coe_coe,
+      MvPolynomial.renameEquiv_apply, hi, hj]
 
 private theorem flipped_nonzero (i : ℝ) : ∃ a : E, a ≠ 0 ∧ σ i a = -a := by
   let x (b : Bool) := algebraMap P E (MvPolynomial.X (i, b))
   refine ⟨x false - x true, sub_ne_zero.mpr ?_, ?_⟩
   · intro h
     have := MvPolynomial.X_injective ((IsFractionRing.injective P E) h)
-    simp at this
+    simp only [Prod.mk.injEq, Bool.false_eq_true, and_false] at this
   · rw [map_sub, neg_sub]
-    simp [σ, x, flip]
+    simp only [σ, flip, IsFractionRing.ringEquivOfRingEquiv_apply, AlgEquiv.toRingEquiv_toRingHom,
+        IsLocalization.map_eq, RingHom.coe_coe, MvPolynomial.renameEquiv_apply, Equiv.coe_fn_mk,
+        MvPolynomial.rename_X, ↓reduceIte, Bool.not_false, Bool.not_true, x]
 
 private def skew (s : Finset ℝ) : AddSubgroup E :=
   AddSubgroup.closure {x | ∃ i ∈ s, σ i x = -x}
@@ -311,7 +317,8 @@ private theorem no_fixed (x : E) (hx : x ∈ W) (h : ∀ i, σ i x = x) : x = 0 
   obtain ⟨s, hs⟩ := (AddSubgroup.mem_iSup_of_directed hm.directed_le).mp hx
   clear hx
   induction s using Finset.induction_on generalizing x with
-  | empty => simpa [skew] using hs
+  | empty => simpa only [skew, Finset.notMem_empty, false_and, exists_const, ofPred_false,
+      AddSubgroup.closure_empty, AddSubgroup.mem_bot] using hs
   | @insert i s _ ih =>
     have ht (y : E) (hy : y ∈ skew (insert i s)) : y + σ i y ∈ skew s := by
       induction hy using AddSubgroup.closure_induction with
@@ -322,7 +329,7 @@ private theorem no_fixed (x : E) (hx : x ∈ W) (h : ∀ i, σ i x = x) : x = 0 
         · apply AddSubgroup.subset_closure
           refine ⟨j, hj, ?_⟩
           rw [map_add, commute_flip j i, he, map_neg, neg_add]
-      | zero => simp
+      | zero => simp only [map_zero, add_zero, zero_mem]
       | add a b _ _ ha hb =>
         rw [map_add, add_add_add_comm]
         exact (skew s).add_mem ha hb
@@ -354,7 +361,7 @@ private theorem common_flip {J : Type} (x : J → E) (hj : #J < 𝔠) :
   refine ⟨b * (2 : E) ^ m, mul_ne_zero hb (zpow_ne_zero _ two_nonzero), ?_, ?_⟩
   · rw [map_mul, map_zpow₀, map_ofNat, norm_mul]
     have he : ‖(2 : F) ^ m‖ = (2 : ℝ) ^ (-m) := by
-      simpa using (Padic.norm_p_zpow (p := 2) m)
+      simpa only [norm_zpow, zpow_neg, Nat.cast_ofNat] using (Padic.norm_p_zpow (p := 2) m)
     change ‖z‖ * _ ≤ _
     rw [he, Padic.norm_eq_zpow_neg_valuation hz]
     change (2 : ℝ) ^ m * 2 ^ (-m) ≤ 1
@@ -371,7 +378,7 @@ private theorem project_exists :
       ∀ x : ℝ → F, (support x).Countable → f x = 0 := by
   let Q : Submodule E (ℝ → F) := {
     carrier := {x | (support x).Countable}
-    zero_mem' := by simp
+    zero_mem' := by simp only [mem_ofPred_eq, support_zero, countable_empty]
     add_mem' := fun {x y} hx hy ↦ (Set.Countable.union hx hy).mono (support_add x y)
     smul_mem' := by
       intro a x hx
@@ -381,7 +388,8 @@ private theorem project_exists :
       rw [Pi.smul_apply, show x i = 0 from h, smul_zero] }
   have h1 : (1 : ℝ → F) ∉ Q := by
     change ¬ (support (1 : ℝ → F)).Countable
-    simpa [support] using (not_countable_univ (α := ℝ))
+    simpa only [support, Pi.one_apply, ne_eq, one_ne_zero, not_false_eq_true,
+        ofPred_true] using (not_countable_univ (α := ℝ))
   obtain ⟨f, hf, hp⟩ := Submodule.exists_le_ker_of_notMem h1
   refine ⟨(f 1)⁻¹ • f, ?_, ?_⟩
   · exact inv_mul_cancel₀ hf
@@ -544,7 +552,7 @@ private theorem large_failure (f : Proj) (hf : f 1 = 1)
       calc
         t * b = (↑(PadicInt.unitCoeff ht) * (2 : Z₂) ^ t.valuation) * b := by
           exact congrArg (· * b) (by simpa using PadicInt.unitCoeff_spec ht)
-        _ = _ := by rw [mul_right_comm]; simp [b]
+        _ = _ := by rw [mul_right_comm]; simp only [Units.mul_inv, one_mul, b]
     have hm : f (cast (line a b)) ∈ W := by
       rw [ha]
       exact (d b).property
@@ -706,7 +714,7 @@ theorem selective_of_square {X : Type} [TopologicalSpace X] [CompactSpace X] [T2
     obtain ⟨z, hz, _⟩ := hlift (0, 0)
     let U := {x | dist (f.val x : ℝ) (f.val z) < 1 / 4}
     have hU : IsOpen U := Metric.isOpen_ball.preimage (continuous_subtypeVal.comp f.property)
-    have hzU : z ∈ U := by simp [U]
+    have hzU : z ∈ U := by simp only [one_div, mem_ofPred_eq, dist_self, inv_pos, Nat.ofNat_pos, U]
     let H := (p '' (L \ U))ᶜ
     have hH : IsOpen H := ((hL.sdiff hU).isCompact.image hp).isClosed.isOpen_compl
     have hHne : H.Nonempty := by
@@ -781,15 +789,15 @@ def G (m c t : ℕ) : Set (Tail m c) :=
 
 /-- Teeth of `G t`. -/
 @[simp] theorem p_mem_G {i : Fin (m + 1)} {t : ℕ} : p i ∈ G m c t ↔ i = Fin.last m := by
-  simp [G]
+  simp only [G, mem_ofPred_eq, p.injEq, reduceCtorEq, false_and, exists_false, or_false]
 
 /-- No spine point lies in `G t`. -/
 @[simp] theorem q_notMem_G {j : Fin m} {t : ℕ} : q j ∉ G m c t := by
-  simp [G]
+  simp only [G, mem_ofPred_eq, reduceCtorEq, false_and, exists_false, or_self, not_false_eq_true]
 
 /-- Tail points of `G t`. -/
 @[simp] theorem r_mem_G {k : Fin c} {t : ℕ} : r k ∈ G m c t ↔ (k : ℕ) < t := by
-  simp [G]
+  simp only [G, mem_ofPred_eq, reduceCtorEq, r.injEq, exists_eq_left', false_or]
 
 /-- `G t` is closed. -/
 theorem isClosed_G (t : ℕ) : IsClosed (G m c t) := by
@@ -850,7 +858,7 @@ theorem shape_iff (hm : 1 ≤ m) {F : Set (Tail m c)} (hF : IsClosed F) :
     rcases hS.eq_univ_or_Iio with h | ⟨a, h⟩
     · refine ⟨Fin.last c, key _ fun k => ?_⟩
       have hk : k ∈ {k : Fin c | r k ∈ F} := h ▸ mem_univ k
-      simpa using hk
+      simpa only [Fin.val_last, Fin.is_lt, iff_true, mem_ofPred_eq] using hk
     · refine ⟨⟨a, by omega⟩, key _ fun k => ?_⟩
       have h' := Set.ext_iff.1 h k
       rw [mem_ofPred_eq, mem_Iio] at h'
@@ -957,7 +965,8 @@ theorem H_injective : Function.Injective (H c) := by
   have hne : ∀ t : Fin (c + 1), ({p 0} : Set (Tail 1 c)) ≠ G 1 c t := by
     intro t h
     have : p (Fin.last 1) ∈ ({p 0} : Set (Tail 1 c)) := h ▸ p_mem_G.2 rfl
-    simp at this
+    simp only [Fin.isValue, Fin.reduceLast, mem_singleton_iff, p.injEq, Nat.reduceAdd,
+        one_ne_zero] at this
   rintro (_ | t) (_ | t') h
   · rfl
   · exact absurd h (hne t')
@@ -995,8 +1004,9 @@ theorem kernel_eq_one :
       cases x with
       | p i =>
         rcases h01 i with rfl | rfl
-        · simpa using h0
-        · simpa [hlast0] using h1
+        · simpa only [Fin.isValue, true_iff] using h0
+        · simpa only [Fin.reduceLast, Fin.isValue, p.injEq, Nat.reduceAdd, one_ne_zero,
+            false_iff] using h1
       | q j =>
         refine iff_of_false (by simp) (fun hj => h1 ?_)
         exact isClosed_iff.1 hF (show (p (Fin.last 1) : Tail 1 c) ≤ q j by simp) hj
@@ -1125,7 +1135,7 @@ private theorem large : ∃ v : I → G, Injective v := by
   have ha : a + a = 0 := by
     unfold a
     rw [← AddCircle.coe_add, add_halves]
-    simp
+    simp only [QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_zmultiples]
   have hn : a ≠ 0 := by
     have h : ‖a‖ = |(1 : ℝ) / 2| :=
       (AddCircle.norm_coe_eq_abs_iff 1 one_ne_zero).mpr (by norm_num)
@@ -1183,7 +1193,8 @@ private theorem onto_rat {M : Type} [AddCommGroup M] (hc : ¬ Countable M)
   obtain ⟨i, rfl⟩ := ha q
   have h := DFunLike.congr_fun hf (Finsupp.single i 1)
   refine ⟨v i, ?_⟩
-  simpa using h
+  simpa only [LinearMap.toAddMonoidHom_coe, LinearMap.coe_comp, comp_apply,
+      Finsupp.linearCombination_single, one_smul] using h
 
 private theorem bad_group :
     ∃ (Y : Type) (_ : CommGroup Y), (∀ g : Y, ∃ n : ℕ, n ≠ 0 ∧ g ^ n = 1) ∧
@@ -2409,7 +2420,7 @@ theorem sup_mem_of_tests (T : ℕ → Set K) (hT : ∀ n, (T n).Nonempty ∧ Dir
   have hUo : ScottOpen U := hcompl U hupU fun n ⟨k, f, hf, hfs⟩ ↦ by
     set N := Nat.pair n k
     have hkN : k ≤ N := Nat.right_le_pair n k
-    have hN : N.unpair.1 = n := by simp [N]
+    have hN : N.unpair.1 = n := by simp only [Nat.unpair_pair, N]
     have hex : ∃ e ∈ T n, ∀ g ∈ (st N).2, e ⊔ g ∉ C := by
       refine exists_mem_forall_finset (hT n).1 (hT n).2 hP _ fun g hg ↦ ?_
       refine exists_sup_notMem hC (hT n).1 (hT n).2 fun h ↦ ?_
@@ -2423,7 +2434,7 @@ theorem sup_mem_of_tests (T : ℕ → Set K) (hT : ∀ n, (T n).Nonempty ∧ Dir
   have hVo : ScottOpen V := hcompl V hupV fun n ⟨k, g, hg, hgs⟩ ↦ by
     set N := Nat.pair n k
     have hkN : k ≤ N := Nat.right_le_pair n k
-    have hN : N.unpair.1 = n := by simp [N]
+    have hN : N.unpair.1 = n := by simp only [Nat.unpair_pair, N]
     set F' := stepL (T n) (st N).1 (st N).2
     have hgood' : Good F' (st N).2 := hL _ _ _ (hgood N)
     have hex : ∃ e ∈ T n, ∀ f ∈ F', e ⊔ f ∉ C := by
@@ -2538,7 +2549,7 @@ theorem exists_isPointFamily_of_eberlein {X Γ : Type} [TopologicalSpace X] (e :
   let d : Γ → X → ℝ := fun ξ z ↦ |e z ξ - e p ξ|
   have hd : ∀ ξ, Continuous (d ξ) := fun ξ ↦
     (((continuous_apply ξ).comp he.continuous).sub continuous_const).abs
-  have hdp : ∀ ξ, d ξ p = 0 := fun ξ ↦ by simp [d]
+  have hdp : ∀ ξ, d ξ p = 0 := fun ξ ↦ by simp only [sub_self, abs_zero, d]
   let f : Γ × ℕ → Set X := fun q ↦ {z | 1 / ((q.2 : ℝ) + 1) < d q.1 z}
   refine ⟨range f, ?_, ?_, ?_⟩
   · rintro _ ⟨⟨ξ, n⟩, rfl⟩
@@ -2713,7 +2724,8 @@ theorem TbeOp1434.proved : QagtPartQ3.TkachukBetaNatRemainderCpIDiscretelyGSelec
     constructor
     · rintro h ⟨n, rfl⟩
       have h' := le_cofinite_iff_compl_singleton_mem.mp h n
-      simp at h'
+      simp only [Ultrafilter.coe_pure, mem_pure, mem_compl_iff, mem_singleton_iff,
+          not_true_eq_false] at h'
     · intro h
       rcases u.le_cofinite_or_eq_pure with h' | ⟨n, rfl⟩
       · exact h'
@@ -2880,7 +2892,7 @@ private theorem stage {F : Set Y} (hF : IsClosed F ∧ IsNowhereDense F)
     isOpen_lt (TbeOp3160.continuous_eval x).abs continuous_const
   have hz : zeroMap ∈ O := mem_iInter₂.mpr fun x _ => by
     change |(0 : ℝ)| < bound n
-    simpa using bound_pos n
+    simpa only [abs_zero] using bound_pos n
   obtain ⟨hop, hd⟩ := isClosed_isNowhereDense_iff_compl.mp hF
   obtain ⟨f, hf, hsmall⟩ := hd.exists_mem_open ho ⟨_, hz⟩
   obtain ⟨T, ht, V, hV, hsub⟩ := TbeOp3160.exists_finite_of_mem_nhds (hop.mem_nhds hf)
@@ -2918,7 +2930,7 @@ private theorem not_banakh : ¬ HasBanakhProp Y := by
     apply havoid n (P n)
     intro x hx
     by_cases hm : x ∈ O n
-    · simp [g, piecewise, hm]
+    · simp only [piecewise, hm, ↓reduceIte, g]
     have hx' : x ∈ P (n + 1) := by
       rw [hstep]
       exact Finset.mem_union_right _ hx
@@ -2927,7 +2939,7 @@ private theorem not_banakh : ¬ HasBanakhProp Y := by
       let z : D := ⟨x, mem_iUnion.mpr ⟨n + 1, hx'⟩⟩
       exact hm (mem_iUnion₂.mpr ⟨z, ⟨hx', hn⟩, (hU z).2⟩)
     have hh := abs_lt.mp (hsmall n (P n) x hxp)
-    simp [g, piecewise, hm, clip, min_eq_left hh.2.le, max_eq_right hh.1.le]
+    simp only [piecewise, hm, ↓reduceIte, min_eq_left hh.2.le, max_eq_right hh.1.le, clip, g]
   have hout (x : Space) : ∀ᶠ n in atTop, x ∉ O n := by
     have hall : ∀ᶠ n in atTop, ∀ z ∈ {z : D | x ∈ U z}, z.val ∈ P n := by
       apply (hfin x).eventually_all.mpr
@@ -2943,7 +2955,7 @@ private theorem not_banakh : ¬ HasBanakhProp Y := by
     apply tendsto_pi_nhds.mpr
     intro x
     have hδ : Tendsto bound atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
-    have hl : Tendsto (fun n => -(bound n)) atTop (𝓝 0) := by simpa using hδ.neg
+    have hl : Tendsto (fun n => -(bound n)) atTop (𝓝 0) := by simpa only [neg_zero] using hδ.neg
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hl hδ
     · filter_upwards [hout x] with n hn
       simp [g, piecewise, hn, clip]
@@ -3091,7 +3103,7 @@ private theorem not_banakh : ¬ HasBanakhProp Y := by
     apply havoid n (P n)
     intro x hx
     by_cases hm : x ∈ O n
-    · simp [g, piecewise, hm]
+    · simp only [piecewise, hm, ↓reduceIte, g]
     have hx' : x ∈ P (n + 1) := by
       rw [hstep]
       exact Finset.mem_union_right _ hx
@@ -3101,7 +3113,7 @@ private theorem not_banakh : ¬ HasBanakhProp Y := by
       exact hm (mem_iUnion₂.mpr ⟨z, ⟨hx', hn⟩, (hU z).2⟩)
     have hh := hsmall n (P n) x hxp
     apply Subtype.ext
-    simp [g, piecewise, hm, clip, min_eq_left hh.le]
+    simp only [piecewise, hm, ↓reduceIte, clip, min_eq_left hh.le, Subtype.coe_eta, g]
   have hout (x : TbeOp3157.Space) : ∀ᶠ n in atTop, x ∉ O n := by
     have hall : ∀ᶠ n in atTop, ∀ z ∈ {z : D | x ∈ U z}, z.val ∈ P n := by
       apply (hfin x).eventually_all.mpr
@@ -3121,7 +3133,7 @@ private theorem not_banakh : ¬ HasBanakhProp Y := by
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hδ
     · exact Eventually.of_forall fun n ↦ ((g n).val x).property.1
     · filter_upwards [hout x] with n hn
-      simp [g, piecewise, hn, clip]
+      simp only [piecewise, hn, ↓reduceIte, clip, inf_le_right, g]
   obtain ⟨n, hn⟩ := habsorb _ ht.isCompact_insert_range
   exact hesc n (hn (mem_insert_of_mem _ (mem_range_self n)))
 
@@ -3506,9 +3518,9 @@ instance : Countable KDcpo := by
     if hi : i ∈ p.1 then p.2 ⟨i, hi⟩ else ⊤
   have hψφ : ∀ f, ψ (φ f) = f.val := fun f ↦ funext fun i ↦ by
     by_cases hi : i ∈ f.supp
-    · have hi' : i ∈ f.supp_finite.toFinset := by simpa using hi
-      simp [ψ, φ, hi']
-    · have hi' : i ∉ f.supp_finite.toFinset := by simpa using hi
+    · have hi' : i ∈ f.supp_finite.toFinset := by simpa only [Finite.mem_toFinset] using hi
+      simp only [ne_eq, hi', ↓reduceDIte, ψ, φ]
+    · have hi' : i ∉ f.supp_finite.toFinset := by simpa only [Finite.mem_toFinset] using hi
       simp only [ψ, φ, hi', dite_false]
       exact (not_mem_supp.1 hi).symm
   refine Function.Injective.countable (f := φ) fun f g hfg ↦ Subtype.ext ?_
@@ -3647,7 +3659,7 @@ def single (r : ℕ) (v : A) : Profile A :=
   mk (fun s ↦ if s = r then v else ⊤) {r} (finite_singleton r) fun s hs ↦ by
     by_contra h
     have h' : s ≠ r := h
-    simp [h'] at hs
+    simp only [h', ↓reduceIte, ne_eq, not_true_eq_false] at hs
 
 theorem single_val (r : ℕ) (v : A) (s : ℕ) :
     (single r v).val s = if s = r then v else ⊤ := rfl
@@ -3659,7 +3671,7 @@ namespace CoordSystem
 variable (C : CoordSystem A)
 
 theorem iSup_t : ⨆ n, C.t n = ⊤ := by
-  simpa using C.iSup_inf_t ⊤
+  simpa only [le_top, inf_of_le_right] using C.iSup_inf_t ⊤
 
 theorem t_ne_top (n : ℕ) : C.t n ≠ ⊤ := fun h ↦
   C.e_ne_top n (top_le_iff.1 (h ▸ C.t_le_e n))
@@ -3684,18 +3696,18 @@ noncomputable def row (k : Key A) (n : ℕ) : Profile A :=
 
 theorem row_priv (k : Key A) (n : ℕ) : (C.row k n).val (priv k) = C.t n := by
   change C.rowFun k n _ = _
-  simp [rowFun]
+  simp only [rowFun, ↓reduceIte]
 
 theorem row_of_mem (k : Key A) (n : ℕ) {s : ℕ} (hs : s ∈ k.2) :
     (C.row k n).val s = k.1.val s ⊓ C.t n := by
   have : s ≠ priv k := fun h ↦ priv_notMem k (h ▸ hs)
   change C.rowFun k n s = _
-  simp [rowFun, this, hs]
+  simp only [rowFun, this, ↓reduceIte, hs]
 
 theorem row_of_notMem (k : Key A) (n : ℕ) {s : ℕ} (hs : s ∉ k.2) (hp : s ≠ priv k) :
     (C.row k n).val s = k.1.val s := by
   change C.rowFun k n s = _
-  simp [rowFun, hs, hp]
+  simp only [rowFun, hp, ↓reduceIte, hs]
 
 theorem row_le (k : Key A) (n : ℕ) : C.row k n ≤ k.1 := by
   intro s
@@ -4200,10 +4212,10 @@ theorem levels_unbounded {Z : Set (ℕ × ℕ)} (hZ : IrrZ σ Z) (hcf : CatcherF
   rcases (hZ.2.2.1 _ ht0).cases with ⟨b, hb⟩ | ⟨a, ha⟩ | ⟨a, b, s, hs, hsk⟩
   · obtain ⟨w, -, hw⟩ := hb 0
     have := hlev _ hw.1
-    simp at this
+    simp only [add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at this
   · obtain ⟨k, -, hk⟩ := ha 0
     have := hlev _ hk.1
-    simp at this
+    simp only [add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at this
   obtain ⟨k1, -, hk1⟩ := hsk 0
   obtain ⟨k2, hk2, hk2'⟩ := hsk (k1 + 1)
   have hk12 : k1 ≠ k2 := by omega
@@ -4220,10 +4232,10 @@ theorem levels_unbounded {Z : Set (ℕ × ℕ)} (hZ : IrrZ σ Z) (hcf : CatcherF
     rcases h.cases with ⟨b', hb'⟩ | ⟨a', ha'⟩ | ⟨a', b', s', hs', hsk'⟩
     · obtain ⟨w, -, hw⟩ := hb' 0
       have := hlev _ hw.1
-      simp at this
+      simp only [add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at this
     · obtain ⟨k, -, hk⟩ := ha' 0
       have := hlev _ hk.1
-      simp at this
+      simp only [add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at this
     · have mem : ∀ K, ∃ k, K ≤ k ∧ (s.snoc k1).Pre (s'.snoc k) ∧ a' = a ∧ b' = b := by
         intro K
         obtain ⟨k, hk, hkZ, hkS⟩ := hsk' K
@@ -4245,10 +4257,10 @@ theorem levels_unbounded {Z : Set (ℕ × ℕ)} (hZ : IrrZ σ Z) (hcf : CatcherF
     rcases h.cases with ⟨b', hb'⟩ | ⟨a', ha'⟩ | ⟨a', b', s', hs', hsk'⟩
     · obtain ⟨w', -, hw'⟩ := hb' 0
       have := hlev _ hw'.1
-      simp at this
+      simp only [add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at this
     · obtain ⟨k, -, hk⟩ := ha' 0
       have := hlev _ hk.1
-      simp at this
+      simp only [add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at this
     · have e := code_inj hs'
       obtain ⟨k, -, -, hkS⟩ := hsk' 0
       rw [← e.1, ← e.2.1, ← e.2.2] at hkS
@@ -4389,8 +4401,8 @@ theorem comb₂ : ∀ Z, IrrZ σ₂ Z → ¬ CatcherFree σ₂ Z := by
     intro hfin
     apply hinf
     refine (hfin.image Nat.unpair).subset fun p hp ↦ ⟨Nat.pair p.1 p.2, ?_, ?_⟩
-    · simpa [Nat.unpair_pair, blocks] using hp
-    · simp [Nat.unpair_pair]
+    · simpa only [Prod.exists, mem_ofPred_eq, Nat.unpair_pair, Prod.mk.eta, blocks] using hp
+    · simp only [Nat.unpair_pair, Prod.mk.eta]
   apply hcf
   refine ⟨(ℓ, h), fun N ↦ ?_⟩
   obtain ⟨n, hn, hNn⟩ := unbounded_of_infinite hS N

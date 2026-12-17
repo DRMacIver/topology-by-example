@@ -119,7 +119,7 @@ lemma indMLe_step_subsingleton {S : Set Space} (hS : S.Subsingleton)
       exact ⟨0, hyx ▸ hxi⟩
   · rw [not_nonempty_iff_eq_empty] at hne
     refine ⟨0, Fin.elim0, fun j ↦ j.elim0, fun j ↦ j.elim0, ?_⟩
-    simp [hne]
+    simp only [hne, iUnion_of_empty, _root_.sdiff_self, bot_eq_empty]
 
 lemma exists_pair_in_same_open (U : Fin 2 → Set Space) (hU : ∀ i, IsOpen (U i))
     (hcov : univ ⊆ ⋃ i, U i) :
@@ -476,7 +476,7 @@ lemma exists_isEmbedding_cube_of_mk_regOpen_le {X J : Type} [TopologicalSpace X]
   have hGP_card : #GoodPair ≤ #J := by
     calc
       #GoodPair ≤ #(RegOpen X × RegOpen X) := Cardinal.mk_subtype_le _
-      _ = #(RegOpen X) * #(RegOpen X) := by simp [Cardinal.mk_prod]
+      _ = #(RegOpen X) * #(RegOpen X) := by simp only [mk_prod, lift_eq_id, id_eq]
       _ ≤ #J * #J := mul_le_mul' hcard hcard
       _ = #J := Cardinal.mul_eq_self (Cardinal.aleph0_le_mk J)
   obtain ⟨ι⟩ := (Cardinal.le_def GoodPair J).mp hGP_card
@@ -565,7 +565,8 @@ theorem proved : QagtPartQ3.BeshimovUniversalNormalSpaceBoundedDensity := by
       ℵ₀ ≤ τ := hτ
       _ = #K := hKcard.symm
       _ ≤ (2 : Cardinal.{0}) ^ #K := le_of_lt (Cardinal.cantor #K)
-      _ = #J := by simp [J]
+      _ = #J := by simp only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const,
+          lift_eq_id, id_eq, J]
   refine ⟨J → unitInterval, inferInstance, inferInstance, inferInstance, ?_, ?_⟩
   · exact hKcard ▸ topDensity_cube_le (K := K)
   · intro X _ hNorm hT1 hDens
@@ -601,7 +602,8 @@ theorem proved : QagtPartQ3.BeshimovUniversalNormalSpaceBoundedDensity := by
         #(RegOpen X) ≤ #(Set D) := Cardinal.mk_le_of_injective hΨinj
         _ = (2 : Cardinal.{0}) ^ #D := Cardinal.mk_set
         _ ≤ (2 : Cardinal.{0}) ^ #K := Cardinal.power_le_power_left (by norm_num) hDle
-        _ = #J := by simp [J]
+        _ = #J := by simp only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const,
+            lift_eq_id, id_eq, J]
     exact exists_isEmbedding_cube_of_mk_regOpen_le hRegCard
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4552
@@ -1013,12 +1015,12 @@ lemma isThetaClosed_axisTail (n : ℕ) : IsThetaClosed (axisTail n) := by
     obtain ⟨k, hnk, rfl⟩ := hqC
     obtain ⟨i, hi⟩ := abs_sub_proj_le_of_mem_closure_nhd hε rfl hqcl
     have hcast : ((IrrationalSlope.mk (k : ℚ) 0 le_rfl).x : ℝ) = (k : ℝ) := by
-      simp [x_mk]
+      simp only [x_mk, Rat.cast_natCast]
     rw [hcast] at hi
     cases i
     · exact not_lt_of_ge (hi.trans (min_le_left _ _)) (h0 k hnk)
     · exact not_lt_of_ge (hi.trans (min_le_right _ _)) (h1 k hnk)
-  simpa [IsThetaOpen] using hopen
+  simpa only [IsThetaOpen, compl_compl] using hopen
 
 /-- `IrrationalSlope` is not `θ`-compact. -/
 lemma not_isThetaCompact : ¬ IsThetaCompact IrrationalSlope := by
@@ -1204,7 +1206,7 @@ lemma parity_eq_none_iff (α : Omega1) : parity α = none ↔ ¬ ∃ β : Omega1
         | some true => some false
         | _ => some true) = none at hEq
       cases hrec : parity (Classical.choose h) with
-      | none => simp [hrec] at hEq
+      | none => simp only [hrec, reduceCtorEq] at hEq
       | some b => cases b <;> simp [hrec] at hEq
     · intro hn
       exact False.elim (hn h)
@@ -1298,7 +1300,7 @@ lemma compactSpace_tau0 : @CompactSpace Y tau0 := by
       refine ⟨{i₀}, fun x hx ↦ ?_⟩
       have hxy : x = y := le_antisymm hx (hnotBot x)
       exact mem_iUnion₂.mpr ⟨i₀, Finset.mem_singleton_self i₀, hxy ▸ hi₀⟩
-  have huniv : (univ : Set Y) = Set.Iic ⊤ := by ext x; simp
+  have huniv : (univ : Set Y) = Set.Iic ⊤ := by ext x; simp only [mem_univ, Iic_top]
   exact ⟨huniv ▸ hIic ⊤⟩
 
 /-- Odd successors `O ⊆ Y`. -/
@@ -1775,7 +1777,7 @@ lemma isThetaOpen_biInter_finset {X : Type} [TopologicalSpace X] {α : Type*}
   classical
   refine Finset.induction_on s ?_ ?_ hU
   · intro _
-    simpa using isThetaOpen_univ
+    simpa only [Finset.notMem_empty, iInter_of_empty, iInter_univ] using isThetaOpen_univ
   · intro a s _ ih hUa
     rw [Finset.set_biInter_insert]
     exact isThetaOpen_inter (hUa a (Finset.mem_insert_self a s))
@@ -1949,7 +1951,7 @@ lemma backward {X : Type} [tX : TopologicalSpace X]
     have hfinI : Finite I := Cardinal.lt_aleph0_iff_finite.mp (hIcard.symm ▸ hlt)
     have : Fintype I := Fintype.ofFinite I
     apply hUnofin Finset.univ
-    simpa using hUcov
+    simpa only [Finset.mem_univ, iUnion_true] using hUcov
   let T : Type := κ₀.ord.ToType
   have hTcard : Cardinal.mk T = κ₀ := by
     change Cardinal.mk κ₀.ord.ToType = κ₀
@@ -1976,7 +1978,8 @@ lemma backward {X : Type} [tX : TopologicalSpace X]
     apply hUnofin (t.image fun j ↦ e j.val)
     rw [← ht]
     ext x
-    simp
+    simp only [Finset.mem_image, iUnion_exists, biUnion_and', iUnion_iUnion_eq_right, mem_iUnion,
+        exists_prop]
   have hTnomax : ∀ β : T, ∃ α : T, β < α := by
     intro β
     by_contra hno
@@ -2375,7 +2378,7 @@ theorem rank_strictMono : StrictMono (rank : Comb a b ℓ → ℕ) := by
 /-- The rank is at most `b`. -/
 theorem rank_le (x : Comb a b ℓ) : rank x ≤ b := by
   cases x with
-  | p => simp [rank]
+  | p => simp only [rank, zero_le]
   | q j => simp only [rank]; omega
 
 /-- `ind (Comb a b ℓ) ≤ b`. -/
@@ -2393,7 +2396,7 @@ theorem ind_exact (ha : 0 < a) (hb : 0 < b) (h0 : ℓ 0 = 0) : ExactSmallInd b (
   dsimp only [c]
   simp only [hj, ↓reduceDIte, lt_iff_le_not_ge]
   by_cases hi : (i : ℕ) = 0
-  · simp [hi, h0]
+  · simp only [hi, ↓reduceDIte, p_le_q, h0, zero_le, not_q_le_p, not_false_eq_true, and_self]
   · simp only [hi, ↓reduceDIte, q_le_q, Fin.le_def]
     omega
 
@@ -2411,7 +2414,7 @@ theorem dim_exact (n : ℕ) (hb : 0 < b) (h0 : ℓ 0 = 0) (hℓ : ∀ i ≤ n, �
       (fun x => ?_) (q ⟨b - 1, by omega⟩) (fun j => ?_)
     · omega
     · cases y with
-      | p i => simpa using hy
+      | p i => simpa only [p.injEq, p_le_p] using hy
       | q j => exact absurd hy (not_q_le_p)
     · cases x with
       | p i => exact ⟨i, le_rfl⟩
@@ -2477,7 +2480,7 @@ theorem largeInd_le (L : ℕ) (ha : 0 < a) (h0 : ℓ 0 = 0) (hL : ∀ i < a, ℓ
   obtain ⟨y, hy⟩ := y
   have hyU := ((mem_frontier_iff (isOpen_iff.1 hU)).1 hy).1
   cases y with
-  | p => simp [rank]
+  | p => simp only [rank, zero_le]
   | q j =>
     simp only [rank]
     have := hL i i.isLt
@@ -2495,12 +2498,12 @@ theorem not_largeInd (k : ℕ) (σ : ℕ → Fin a) (τ : ℕ → Fin b)
   refine not_largeInd_of_config k (fun i => p (σ i)) (fun j => q (τ j)) ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro i _ y hy
     cases y with
-    | p i' => simpa using hy
+    | p i' => simpa only [p.injEq, p_le_p] using hy
     | q j => exact absurd hy not_q_le_p
   · intro i hi j hj h
     exact hinj i hi j hj (by simpa using h)
   · intro i j h1 h2 h3
-    simpa using hle i j h1 h2 h3
+    simpa only [p_le_q] using hle i j h1 h2 h3
   · intro i j h1 h2 h3 h
     have := hnle i j h1 h2 h3
     simp only [p_le_q] at h
@@ -2577,7 +2580,7 @@ theorem largeIndAtClosedLe_succ_iff {F : Set α} {k : ℕ} :
     obtain rfl := eq_upperClosure_of_isOpen hV hFV hVW
     rcases hk with ⟨h0, -⟩ | ⟨-, hk⟩
     · omega
-    · simpa using hk
+    · simpa only [add_tsub_cancel_right] using hk
   · intro h U hU hFU
     exact ⟨_, isOpen_upperClosure F, subset_upperClosure, upperClosure_subset_of_isOpen hU hFU,
       Or.inr ⟨k.succ_pos, by simpa using h⟩⟩
@@ -2976,7 +2979,7 @@ theorem Q_subset_c : (Q : Set (Rel m n k)) ⊆ ⋃ j, Ici (c j) := by
 /-- `r-dim(Q, X) ≤ k`. -/
 theorem relRDimLe (hmk : m ≤ k) : RelRDimLe k (Q : Set (Rel m n k)) := by
   intro r U hU hQ
-  have hmem : ∀ j, ∃ i, c j ∈ U i := fun j => by simpa using hQ (c_mem_Q j)
+  have hmem : ∀ j, ∃ i, c j ∈ U i := fun j => by simpa only [mem_iUnion] using hQ (c_mem_Q j)
   choose i hi using hmem
   refine ⟨_, fun j => Ici (c j), fun j => ⟨isOpen_iff.2 (IsUpperSet.Ici _), i j,
     fun z hz => isOpen_iff.1 (hU _) hz (hi j)⟩, Q_subset_c, fun x => ?_⟩
@@ -2989,7 +2992,7 @@ theorem relDimStarLe (hmn : m ≤ n) : RelDimStarLe n (Q : Set (Rel m n k)) := b
   intro r U hU hcov
   have hmem : ∀ j, ∃ i, c' j ∈ U i := fun j => by
     have : c' j ∈ ⋃ i, U i := hcov ▸ mem_univ _
-    simpa using this
+    simpa only [mem_iUnion] using this
   choose i hi using hmem
   refine ⟨_, fun j => Ici (c' j), fun j => ⟨isOpen_iff.2 (IsUpperSet.Ici _), i j,
     fun z hz => isOpen_iff.1 (hU _) hz (hi j)⟩, fun z hz => ?_, fun x => ?_⟩
@@ -3009,7 +3012,7 @@ theorem relDimLe : RelDimLe m (Q : Set (Rel m n k)) := by
   intro r U hU hcov
   have hmem : ∀ j, ∃ i, c j ∈ U i := fun j => by
     have : c j ∈ ⋃ i, U i := hcov ▸ mem_univ _
-    simpa using this
+    simpa only [mem_iUnion] using this
   choose i hi using hmem
   refine ⟨_, fun j => Ici (c j), fun j => ⟨isOpen_iff.2 (IsUpperSet.Ici _), i j,
     fun z hz => isOpen_iff.1 (hU _) hz.2 (hi j)⟩, Q_subset_c, fun x hx => ?_⟩
@@ -3326,7 +3329,7 @@ private theorem no_group : ¬ IsGroupwiseEmbedded cross := by
     intro i
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_ge_atTop i] with n hn
-    simp [mask, top, show i ≠ n + 2 by omega]
+    simp only [show i ≠ n + 2 by omega, ↓reduceIte, top, mask]
   have hm : ∀ᶠ n in atTop, mask n ∈ U := lim (hU.mem_nhds (hu (mem_singleton _)))
   obtain ⟨n, hn⟩ := hm.exists
   let A (x : Q) := H (mask n, x)
@@ -3510,11 +3513,11 @@ theorem exists_family_near_fibre {M : Type*} [MetricSpace M] {Φ : X → M} (hΦ
     refine ⟨{Φ ⁻¹' ball c t}, ?_, pairwiseDisjoint_singleton _ _, ?_⟩
     · rintro V rfl
       refine ⟨isOpen_ball.preimage hΦ, ⟨z, ?_⟩, preimage_mono (ball_subset_ball htr)⟩
-      simp [mem_ball, hzc, ht]
+      simp only [mem_preimage, hzc, mem_ball, dist_self, ht]
     · intro δ hδ
       refine ⟨_, rfl, fun y hy ↦ ?_⟩
       have : Φ y = c := hsub hy
-      simp [mem_ball, this, hδ]
+      simp only [mem_preimage, this, mem_ball, dist_self, hδ]
   push Not at hA
   have hB : ∀ t, 0 < t → t ≤ r → ∃ y, 0 < dist (Φ y) c ∧ dist (Φ y) c < t := by
     intro t ht htr
@@ -3529,7 +3532,7 @@ theorem exists_family_near_fibre {M : Type*} [MetricSpace M] {Φ : X → M} (hΦ
     induction m with
     | zero =>
       have := hpick (r / 2) (half_pos hr) (half_le_self hr.le)
-      simpa [s, q] using this
+      simpa only [Nat.rec_zero, dist_pos, ne_eq, zero_add, pow_one, s, q] using this
     | succ m ih =>
       have hle : s m / 2 ≤ r := by
         have : r / 2 ^ (m + 1) ≤ r := div_le_self hr.le (one_le_pow₀ (by norm_num))
@@ -3569,9 +3572,11 @@ theorem exists_family_near_fibre {M : Type*} [MetricSpace M] {Φ : X → M} (hΦ
     have hmn : m ≠ n := by rintro rfl; exact hne rfl
     refine Set.disjoint_left.2 fun y hym hyn ↦ ?_
     replace hym : dist (Φ y) c < 2 * s m ∧ 2 * s (m + 1) < dist (Φ y) c := by
-      simpa [A] using hym
+      simpa only [preimage_sdiff, id_eq, mem_sdiff, mem_preimage, mem_ball, mem_closedBall, not_le,
+          A] using hym
     replace hyn : dist (Φ y) c < 2 * s n ∧ 2 * s (n + 1) < dist (Φ y) c := by
-      simpa [A] using hyn
+      simpa only [preimage_sdiff, id_eq, mem_sdiff, mem_preimage, mem_ball, mem_closedBall, not_le,
+          A] using hyn
     rcases lt_or_gt_of_ne hmn with h | h
     · have : s n ≤ s (m + 1) := hanti.antitone (show m + 1 ≤ n by omega)
       linarith [hym.2, hyn.1]
@@ -3650,8 +3655,8 @@ theorem hasDisjointLocalPiBase_of_piNetwork [CompactSpace X] {I : Type*} [Linear
     simp only [zSet, mem_ofPred_eq, mem_preimage, mem_singleton_iff, funext_iff, Φ, e]
     refine forall_congr' fun j ↦ ?_
     by_cases hj : j ≤ i
-    · simp [hj, not_lt.2 hj]
-    · simp [hj, not_le.1 hj]
+    · simp only [hj, forall_const, not_lt.2 hj, IsEmpty.forall_iff, and_true, ↓reduceIte]
+    · simp only [hj, IsEmpty.forall_iff, not_le.1 hj, forall_const, true_and, ↓reduceIte]
   refine hasDisjointLocalPiBase_of_isolated hΦ e (fun i ↦ ?_) (fun i ↦ hz i ▸ hne i)
     (fun W hW hxW ↦ by simpa [hz] using hnet W hW hxW)
   -- an open set around `e i` containing no other `e j`
@@ -3775,7 +3780,7 @@ theorem exists_overIoo_subset {U : Set DoubleArrow} (hU : IsOpen U) (hne : U.Non
     obtain ⟨w, hw⟩ := surjective_proj ⟨s, (unitInterval.nonneg α).trans (hαq.trans hs.1).le,
       (hs.2.trans hrβ).le.trans (unitInterval.le_one β)⟩
     refine ⟨w, ?_, by simp [hw]⟩
-    simpa [overIoo, hw] using hs
+    simpa only [overIoo, mem_ofPred_eq, hw, mem_Ioo] using hs
   · exact Subtype.coe_lt_coe.1 (hαq.trans hw.1)
   · exact Subtype.coe_lt_coe.1 (hw.2.trans hrβ)
 

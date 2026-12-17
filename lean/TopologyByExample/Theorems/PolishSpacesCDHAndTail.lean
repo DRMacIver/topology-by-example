@@ -97,11 +97,11 @@ private lemma cdh_step_extend {X : Type*} [MetricSpace X]
   obtain ⟨h, hhx₀, hsupp⟩ := hVbump b hbV
   obtain ⟨hsupp_symm, hmaps, hmaps_symm⟩ := homeomorph_support_props h hsupp
   refine ⟨H.trans h, b, hbD, ?_, ?_, ?_, ?_⟩
-  · simp [Homeomorph.trans_apply, x₀, hhx₀]
+  · simp only [Homeomorph.trans_apply, hhx₀, x₀]
   · intro x hxA
     have hxB : H x ∈ (B : Set X) := Finset.mem_coe.2 (Finset.mem_image_of_mem H hxA)
     have hnotU : H x ∉ U := fun hU ↦ hU.2 hxB
-    simp [Homeomorph.trans_apply, hsupp (H x) hnotU]
+    simp only [Homeomorph.trans_apply, hsupp (H x) hnotU]
   · intro x
     simp only [Homeomorph.trans_apply]
     by_cases hxU : H x ∈ U
@@ -135,7 +135,7 @@ private lemma dist_le_two_mul_half_pow {X : Type*} [MetricSpace X]
   induction d with
   | zero =>
     intro x
-    simp
+    simp only [add_zero, dist_self, one_div, inv_pow, pow_zero, sub_self, mul_zero, Std.le_refl]
   | succ d ih =>
     intro x
     have h1 := ih x
@@ -498,7 +498,7 @@ private lemma continuous_radialBump {E : Type*} [NormedAddCommGroup E] (x₀ : E
 
 private lemma radialBump_self {E : Type*} [NormedAddCommGroup E] (x₀ : E) (r : ℝ) :
     radialBump x₀ r x₀ = 1 := by
-  simp [radialBump]
+  simp only [radialBump, sub_self, norm_zero, zero_div, sub_zero, zero_le_one, sup_of_le_right]
 
 private lemma radialBump_eq_zero_of_notMem_ball {E : Type*} [NormedAddCommGroup E]
     (x₀ : E) {r : ℝ} (hr : 0 < r) {z : E} (hz : z ∉ Metric.ball x₀ r) :
@@ -594,13 +594,14 @@ private lemma normedBumpHomeomorph_apply {E : Type*} [NormedAddCommGroup E] [Nor
 private lemma normedBumpHomeomorph_self {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (x₀ : E) (r : ℝ) (hr : 0 < r) (v : E) (hv : ‖v‖ ≤ r / 2) :
     normedBumpHomeomorph x₀ r hr v hv x₀ = x₀ + v := by
-  simp [normedBumpHomeomorph_apply, radialBump_self]
+  simp only [normedBumpHomeomorph_apply, radialBump_self, one_smul]
 
 private lemma normedBumpHomeomorph_eq_self {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (x₀ : E) (r : ℝ) (hr : 0 < r) (v : E) (hv : ‖v‖ ≤ r / 2)
     {z : E} (hz : z ∉ Metric.ball x₀ r) :
     normedBumpHomeomorph x₀ r hr v hv z = z := by
-  simp [normedBumpHomeomorph_apply, radialBump_eq_zero_of_notMem_ball x₀ hr hz]
+  simp only [normedBumpHomeomorph_apply, radialBump_eq_zero_of_notMem_ball x₀ hr hz, zero_smul,
+      add_zero]
 
 /-- Every complete real normed space satisfies the local bump homeomorphism condition, hence is
 countable dense homogeneous. -/
@@ -802,7 +803,7 @@ private lemma torus_local_bump_one (U₀ : Set (Circle × Circle)) (hU₀o : IsO
   have hv : ‖inc q‖ ≤ r / 2 := by
     rw [Metric.mem_ball, Prod.dist_eq] at hq
     have hle : max (dist q.1.val 0) (dist q.2.val 0) ≤ r / 2 := hq.le
-    simpa [inc, Prod.norm_def, Real.dist_eq] using hle
+    simpa only [Prod.norm_def, Real.norm_eq_abs, sup_le_iff, dist_zero_right] using hle
   let hE : (ℝ × ℝ) ≃ₜ (ℝ × ℝ) := normedBumpHomeomorph (0 : ℝ × ℝ) r hrpos (inc q) hv
   have hE_supp : ∀ z : ℝ × ℝ, z ∉ Metric.ball (0 : ℝ × ℝ) r → hE z = z := fun z hz ↦
     normedBumpHomeomorph_eq_self (0 : ℝ × ℝ) r hrpos (inc q) hv hz
@@ -844,7 +845,7 @@ private lemma torus_local_bump_one (U₀ : Set (Circle × Circle)) (hU₀o : IsO
       rw [hinc_Φsymm _ hbox1, hE.symm_apply_apply, hchart_val _ hbox0]
       change (Φ (Φ.symm ⟨z, hz⟩)).val = z
       rw [Φ.apply_symm_apply]
-    · simp [h₀Fun, h₀Inv, hz]
+    · simp only [hz, ↓reduceDIte, h₀Inv, h₀Fun]
   have hright0 : ∀ z, h₀Fun (h₀Inv z) = z := by
     intro z
     by_cases hz : z ∈ W
@@ -857,7 +858,7 @@ private lemma torus_local_bump_one (U₀ : Set (Circle × Circle)) (hU₀o : IsO
       rw [hinc_Φsymm _ hbox1, hE.apply_symm_apply, hchart_val _ hbox0]
       change (Φ (Φ.symm ⟨z, hz⟩)).val = z
       rw [Φ.apply_symm_apply]
-    · simp [h₀Fun, h₀Inv, hz]
+    · simp only [hz, ↓reduceDIte, h₀Fun, h₀Inv]
   let K : Set (Circle × Circle) := chart '' Metric.closedBall (0 : ℝ × ℝ) r
   have hKc : IsClosed K := by
     have hcmp : IsCompact (Metric.closedBall (0 : ℝ × ℝ) r) := isCompact_closedBall _ _
@@ -888,7 +889,7 @@ private lemma torus_local_bump_one (U₀ : Set (Circle × Circle)) (hU₀o : IsO
       rw [hchart_val _ hbox0]
       change (Φ (Φ.symm ⟨z, hz⟩)).val = z
       rw [Φ.apply_symm_apply]
-    · simp [h₀Fun, hz]
+    · simp only [hz, ↓reduceDIte, h₀Fun]
   have hsupp_Kinv : ∀ z ∉ K, h₀Inv z = z := fun z hzK ↦ by
     calc h₀Inv z = h₀Inv (h₀Fun z) := by rw [hsupp_K z hzK]
       _ = z := hleft0 z
@@ -901,14 +902,14 @@ private lemma torus_local_bump_one (U₀ : Set (Circle × Circle)) (hU₀o : IsO
       hE.continuous.comp (hinc_cont.comp Φ.symm.continuous)
     refine (hchart_on.comp_continuous h1 fun z ↦ hE_box _
       ⟨(Φ.symm z).1.property, (Φ.symm z).2.property⟩).congr fun z ↦ ?_
-    simp [h₀Fun, z.property]
+    simp only [comp_apply, domRestrict_apply, z.property, ↓reduceDIte, Subtype.coe_eta, h₀Fun]
   have hcontW_inv : ContinuousOn h₀Inv W := by
     rw [continuousOn_iff_continuous_domRestrict]
     have h1 : Continuous (fun z : W ↦ hE.symm (inc (Φ.symm z))) :=
       hE.symm.continuous.comp (hinc_cont.comp Φ.symm.continuous)
     refine (hchart_on.comp_continuous h1 fun z ↦ hEsymm_box _
       ⟨(Φ.symm z).1.property, (Φ.symm z).2.property⟩).congr fun z ↦ ?_
-    simp [h₀Inv, z.property]
+    simp only [comp_apply, domRestrict_apply, z.property, ↓reduceDIte, Subtype.coe_eta, h₀Inv]
   let h₀ : (Circle × Circle) ≃ₜ (Circle × Circle) :=
     { toFun := h₀Fun
       invFun := h₀Inv
@@ -923,7 +924,7 @@ private lemma torus_local_bump_one (U₀ : Set (Circle × Circle)) (hU₀o : IsO
   rw [hsub, Φ.symm_apply_apply]
   change chart (hE (0 : ℝ × ℝ)) = (Φ q).val
   have hE0 : hE (0 : ℝ × ℝ) = inc q := by
-    simpa [hE] using normedBumpHomeomorph_self (0 : ℝ × ℝ) r hrpos (inc q) hv
+    simpa only [zero_add] using normedBumpHomeomorph_self (0 : ℝ × ℝ) r hrpos (inc q) hv
   rw [hE0, hchart_val (inc q) ⟨q.1.property, q.2.property⟩]
 
 /-- The torus `Circle × Circle` is countable dense homogeneous. -/
@@ -934,7 +935,7 @@ theorem torus_countableDenseHomogeneous : CountableDenseHomogeneousSpace (Circle
   have hU₀o : IsOpen U₀ := hUo.preimage trans.continuous
   have h1U₀ : ((1, 1) : Circle × Circle) ∈ U₀ := by
     change p₀ * (1, 1) ∈ U
-    simpa [Prod.mk_one_one] using hp₀U
+    simpa only [Prod.mk_one_one, mul_one] using hp₀U
   obtain ⟨V₀, hV₀o, h1V₀, hV₀U₀, hV₀bump⟩ := torus_local_bump_one U₀ hU₀o h1U₀
   refine ⟨trans '' V₀, trans.isOpenMap _ hV₀o,
     ⟨(1, 1), h1V₀, by change p₀ * (1, 1) = p₀; simp [Prod.mk_one_one]⟩,
@@ -947,7 +948,7 @@ theorem torus_countableDenseHomogeneous : CountableDenseHomogeneousSpace (Circle
       apply trans.injective
       rw [trans.apply_symm_apply]
       change p₀ = p₀ * (1, 1)
-      simp [Prod.mk_one_one]
+      simp only [Prod.mk_one_one, mul_one]
     rw [hsymm, hh₀1]
   · simp only [Homeomorph.trans_apply]
     have hnotU₀ : trans.symm z ∉ U₀ := fun hmem ↦ hzU (by simpa [U₀] using hmem)
@@ -1006,20 +1007,21 @@ theorem realPower_countableDenseHomogeneous : CountableDenseHomogeneousSpace (�
     if hk : k < N then hFin.symm (proj w) ⟨k, hk⟩
     else w k - ψ (hFin.symm (proj w)) * (y k - x₀ k)
   have hproj_fwd : ∀ z, proj (hFun z) = hFin (proj z) := fun z ↦ funext fun i ↦ by
-    simp [proj, hFun, i.isLt]
+    simp only [i.isLt, ↓reduceDIte, Fin.eta, proj, hFun]
   have hproj_inv : ∀ w, proj (hInv w) = hFin.symm (proj w) := fun w ↦ funext fun i ↦ by
-    simp [proj, hInv, i.isLt]
+    simp only [i.isLt, ↓reduceDIte, Fin.eta, proj, hInv]
   let h : (ℕ → ℝ) ≃ₜ (ℕ → ℝ) :=
     { toFun := hFun
       invFun := hInv
       left_inv := fun z ↦ funext fun k ↦ by
         by_cases hk : k < N
-        · simp [hInv, hproj_fwd, hk, proj]
-        · simp [hInv, hFun, hproj_fwd, hk]
+        · simp only [hk, ↓reduceDIte, hproj_fwd, Homeomorph.symm_apply_apply, hInv, proj]
+        · simp only [hk, ↓reduceDIte, hproj_fwd, Homeomorph.symm_apply_apply, add_sub_cancel_right,
+            hInv, hFun]
       right_inv := fun w ↦ funext fun k ↦ by
         by_cases hk : k < N
-        · simp [hFun, hproj_inv, hk, proj]
-        · simp [hFun, hInv, hproj_inv, hk]
+        · simp only [hk, ↓reduceDIte, hproj_inv, Homeomorph.apply_symm_apply, hFun, proj]
+        · simp only [hk, ↓reduceDIte, hproj_inv, sub_add_cancel, hFun, hInv]
       continuous_toFun := continuous_pi fun k ↦ by
         by_cases hk : k < N
         · simp only [hFun, hk, ↓reduceDIte]
@@ -1298,11 +1300,11 @@ theorem twoClosedIntervals_not_cdh :
     rcases hp with ⟨t, _, rfl⟩ | ⟨t, _, rfl⟩
     · apply unitInterval_not_isOpen_singleton t
       have hpre : Sum.inl ⁻¹' ({Sum.inl t} : Set (unitInterval ⊕ unitInterval)) = {t} := by
-        ext s; simp
+        ext s; simp only [mem_preimage, mem_singleton_iff, Sum.inl.injEq]
       exact hpre ▸ hpo.preimage continuous_inl
     · apply unitInterval_not_isOpen_singleton t
       have hpre : Sum.inr ⁻¹' ({Sum.inr t} : Set (unitInterval ⊕ unitInterval)) = {t} := by
-        ext s; simp
+        ext s; simp only [mem_preimage, mem_singleton_iff, Sum.inr.injEq]
       exact hpre ▸ hpo.preimage continuous_inr
 
 /-- The disjoint union of three closed unit intervals is not countable dense homogeneous. -/
@@ -1323,17 +1325,17 @@ theorem threeClosedIntervals_not_cdh :
     · apply unitInterval_not_isOpen_singleton t
       have hpre : (Sum.inl ∘ Sum.inl) ⁻¹'
           ({Sum.inl (Sum.inl t)} : Set ((unitInterval ⊕ unitInterval) ⊕ unitInterval)) = {t} := by
-        ext s; simp
+        ext s; simp only [mem_preimage, comp_apply, mem_singleton_iff, Sum.inl.injEq]
       exact hpre ▸ hpo.preimage (continuous_inl.comp continuous_inl)
     · apply unitInterval_not_isOpen_singleton t
       have hpre : (Sum.inl ∘ Sum.inr) ⁻¹'
           ({Sum.inl (Sum.inr t)} : Set ((unitInterval ⊕ unitInterval) ⊕ unitInterval)) = {t} := by
-        ext s; simp
+        ext s; simp only [mem_preimage, comp_apply, mem_singleton_iff, Sum.inl.injEq, Sum.inr.injEq]
       exact hpre ▸ hpo.preimage (continuous_inl.comp continuous_inr)
     · apply unitInterval_not_isOpen_singleton t
       have hpre : Sum.inr ⁻¹'
           ({Sum.inr t} : Set ((unitInterval ⊕ unitInterval) ⊕ unitInterval)) = {t} := by
-        ext s; simp
+        ext s; simp only [mem_preimage, mem_singleton_iff, Sum.inr.injEq]
       exact hpre ▸ hpo.preimage continuous_inr
 
 /-- A closed interval together with two isolated points is not countable dense homogeneous. -/
@@ -1354,7 +1356,7 @@ theorem intervalTwoPoints_not_cdh :
     apply unitInterval_not_isOpen_singleton t
     have hpre :
         Sum.inl ⁻¹' ({Sum.inl t} : Set TopologyByExample.IntervalTwoPoints.Space) = {t} := by
-      ext s; simp
+      ext s; simp only [mem_preimage, mem_singleton_iff, Sum.inl.injEq]
     exact hpre ▸ hpo.preimage continuous_inl
 
 end ResidualBaseSpaces
@@ -1444,7 +1446,7 @@ theorem contractibleSpace : ContractibleSpace HilbertCubeWithTail := by
     toFun := fun sp ↦
       ⟨(unitInterval.symm sp.1 * sp.2.val.1, fun n ↦ unitInterval.symm sp.1 * sp.2.val.2 n), by
         rcases sp.2.property with h1 | h2
-        · left; simp [h1]
+        · left; simp only [h1, mul_zero]
         · right; funext n; simp [h2]⟩
     continuous_toFun := by
       refine Continuous.subtype_mk ?_ _
@@ -1456,12 +1458,12 @@ theorem contractibleSpace : ContractibleSpace HilbertCubeWithTail := by
     map_zero_left := fun p ↦ by
       apply Subtype.ext
       apply Prod.ext
-      · simp
-      · funext n; simp
+      · simp only [unitInterval.symm_zero, one_mul, ContinuousMap.id_apply]
+      · funext n; simp only [unitInterval.symm_zero, one_mul, ContinuousMap.id_apply]
     map_one_left := fun p ↦ by
       apply Subtype.ext
       apply Prod.ext
-      · simp [base]
+      · simp only [unitInterval.symm_one, zero_mul, base, ContinuousMap.const_apply]
       · funext n; simp [base] }⟩⟩
 
 /-- Helper for `locallyConnectedSpace`: basic open boxes around the junction `(0, 0)` are
@@ -1477,7 +1479,7 @@ private lemma isPreconnected_basicBox_origin {p : HilbertCubeWithTail} (ht0 : p.
     let γ : Path p q :=
       { toFun := fun s ↦ ⟨(s * q.val.1, fun n ↦ s * q.val.2 n), by
           rcases q.property with h1 | h2
-          · left; simp [h1]
+          · left; simp only [h1, mul_zero]
           · right; funext n; simp [h2]⟩
         continuous_toFun := by
           refine Continuous.subtype_mk ?_ _
@@ -1485,11 +1487,11 @@ private lemma isPreconnected_basicBox_origin {p : HilbertCubeWithTail} (ht0 : p.
             (continuous_pi fun n ↦ continuous_id.mul continuous_const)
         source' := by
           apply Subtype.ext; apply Prod.ext
-          · simp [ht0]
-          · funext n; simp [hx0]
+          · simp only [zero_mul, ht0]
+          · funext n; simp only [zero_mul, hx0, Pi.zero_apply]
         target' := by
           apply Subtype.ext; apply Prod.ext
-          · simp
+          · simp only [one_mul]
           · funext n; simp }
     refine ⟨γ, fun s ↦ ⟨?_, fun i hi ↦ ?_⟩⟩
     · change (s * q.val.1 : unitInterval) ∈ Metric.ball p.val.1 ε₀
@@ -1501,7 +1503,7 @@ private lemma isPreconnected_basicBox_origin {p : HilbertCubeWithTail} (ht0 : p.
       rw [abs_of_nonneg q.val.1.property.1] at hq1
       calc (s : ℝ) * (q.val.1 : ℝ) ≤ 1 * (q.val.1 : ℝ) :=
             mul_le_mul_of_nonneg_right s.property.2 q.val.1.property.1
-        _ < ε₀ := by simpa using hq1
+        _ < ε₀ := by simpa only [one_mul] using hq1
     · change (s * q.val.2 i : unitInterval) ∈ Metric.ball (p.val.2 i) δ₀
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, hx0]
       have hqi := hq.2 i hi
@@ -1511,7 +1513,7 @@ private lemma isPreconnected_basicBox_origin {p : HilbertCubeWithTail} (ht0 : p.
       rw [abs_of_nonneg (q.val.2 i).property.1] at hqi
       calc (s : ℝ) * (q.val.2 i : ℝ) ≤ 1 * (q.val.2 i : ℝ) :=
             mul_le_mul_of_nonneg_right s.property.2 (q.val.2 i).property.1
-        _ < δ₀ := by simpa using hqi
+        _ < δ₀ := by simpa only [one_mul] using hqi
   exact hpc.isConnected.isPreconnected
 
 /-- `HilbertCubeWithTail` is locally connected. -/
@@ -1559,7 +1561,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace HilbertCubeWithTail := by
           ∀ i ∈ G, q.val.2 i ∈ Metric.ball (p.val.2 i) δ} := by
         have heq : {q : HilbertCubeWithTail | ∀ i ∈ G, q.val.2 i ∈ Metric.ball (p.val.2 i) δ} =
             ⋂ i ∈ G, {q : HilbertCubeWithTail | q.val.2 i ∈ Metric.ball (p.val.2 i) δ} := by
-          ext q; simp
+          ext q; simp only [Metric.mem_ball, mem_ofPred_eq, mem_iInter]
         rw [heq]
         exact isOpen_biInter_finset fun i _ ↦
           Metric.isOpen_ball.preimage ((continuous_apply i).comp continuous_retCube)
@@ -1614,7 +1616,8 @@ theorem locallyConnectedSpace : LocallyConnectedSpace HilbertCubeWithTail := by
             source' := by
               apply Subtype.ext; apply Prod.ext
               · exact ht0.symm
-              · funext n; apply Subtype.ext; simp
+              · funext n; apply Subtype.ext; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul,
+                  add_zero]
             target' := by
               apply Subtype.ext; apply Prod.ext
               · exact hq1_zero.symm
@@ -1633,7 +1636,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace HilbertCubeWithTail := by
           calc (s : ℝ) * |(q.val.2 i : ℝ) - (p.val.2 i : ℝ)|
               ≤ 1 * |(q.val.2 i : ℝ) - (p.val.2 i : ℝ)| :=
                 mul_le_mul_of_nonneg_right s.property.2 (abs_nonneg _)
-            _ < δ := by simpa using hqi
+            _ < δ := by simpa only [one_mul] using hqi
       exact hpc.isConnected.isPreconnected
   · -- Case 3: `p.val.1 ≠ 0` (hence `p.val.2 = 0`); shrink `ε` below `p.val.1`.
     have hx0 : p.val.2 = 0 := p.property.resolve_left ht0
@@ -1665,11 +1668,11 @@ theorem locallyConnectedSpace : LocallyConnectedSpace HilbertCubeWithTail := by
             ((Continuous.subtype_mk (by fun_prop) _).prodMk continuous_const) _
           source' := by
             apply Subtype.ext; apply Prod.ext
-            · apply Subtype.ext; simp
+            · apply Subtype.ext; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
             · exact hx0.symm
           target' := by
             apply Subtype.ext; apply Prod.ext
-            · apply Subtype.ext; simp
+            · apply Subtype.ext; simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]
             · exact hq2_zero.symm }
       refine ⟨γ, fun s ↦ ⟨?_, fun i _ ↦ ?_⟩⟩
       · change |((1 - (s : ℝ)) * (p.val.1 : ℝ) + (s : ℝ) * (q.val.1 : ℝ)) -
@@ -1682,7 +1685,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace HilbertCubeWithTail := by
         calc (s : ℝ) * |(q.val.1 : ℝ) - (p.val.1 : ℝ)|
             ≤ 1 * |(q.val.1 : ℝ) - (p.val.1 : ℝ)| :=
               mul_le_mul_of_nonneg_right s.property.2 (abs_nonneg _)
-          _ < ε := by simpa using hq1
+          _ < ε := by simpa only [one_mul] using hq1
       · change (0 : unitInterval) ∈ Metric.ball (p.val.2 i) δ₀
         rw [hx0]
         exact Metric.mem_ball_self hδ₀pos
@@ -1705,8 +1708,8 @@ theorem fixedPointProperty : FixedPointProperty HilbertCubeWithTail := by
   by_cases ht0 : t = 0
   · by_cases hx0 : x = 0
     · refine ⟨base, Subtype.ext (Prod.ext ?_ ?_)⟩
-      · simpa [base, inTail, ht0] using ht
-      · simpa [base, inCube, hx0] using hx
+      · simpa only [base, inTail, ht0] using ht
+      · simpa only [base, inCube, hx0] using hx
     · refine ⟨inCube x, Subtype.ext (Prod.ext ?_ hx)⟩
       exact (f (inCube x)).property.resolve_right (by rwa [hx])
   · refine ⟨inTail t, Subtype.ext (Prod.ext ht ?_)⟩
@@ -1767,7 +1770,7 @@ theorem not_rigidSpace : ¬RigidSpace HilbertCubeWithTail := by
   have hf_invol : ∀ p, f (f p) = p := fun p ↦ by
     apply Subtype.ext; apply Prod.ext
     · rfl
-    · funext n; simp [f, σ]
+    · funext n; simp only [Equiv.swap_apply_self, σ, f]
   have hf_cont : Continuous f :=
     Continuous.subtype_mk
       (continuous_retTail.prodMk (continuous_pi fun n ↦
@@ -1783,7 +1786,8 @@ theorem not_rigidSpace : ¬RigidSpace HilbertCubeWithTail := by
   let p₀ : HilbertCubeWithTail := inCube (fun n ↦ if n = 0 then 1 else 0)
   have hfix : h p₀ = p₀ := by rw [hid]; rfl
   have h01 := congrArg (fun p : HilbertCubeWithTail ↦ p.val.2 0) hfix
-  simp [h, f, σ, p₀, inCube] at h01
+  simp only [inCube, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, Equiv.swap_apply_left,
+      one_ne_zero, ↓reduceIte, zero_ne_one, h, f, σ, p₀] at h01
 
 /-- The set of cut points of a space: points whose complement is not preconnected. -/
 private def cutPoints (X : Type*) [TopologicalSpace X] : Set X :=
@@ -1871,7 +1875,7 @@ private lemma notMem_cutPoints_inTail_one :
     let γ : Path base q :=
       { toFun := fun s ↦ ⟨(s * q.val.1, fun n ↦ s * q.val.2 n), by
           rcases q.property with h1 | h2
-          · left; simp [h1]
+          · left; simp only [h1, mul_zero]
           · right; funext n; simp [h2]⟩
         continuous_toFun := by
           refine Continuous.subtype_mk ?_ _
@@ -1923,7 +1927,8 @@ private lemma notMem_cutPoints_inCube {x : ℕ → unitInterval} (hx : x ≠ 0) 
         source' := by
           apply Subtype.ext; apply Prod.ext
           · rfl
-          · funext n; apply Subtype.ext; simp
+          · funext n; apply Subtype.ext; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul,
+              add_zero, Subtype.coe_eta]
         target' := by
           apply Subtype.ext; apply Prod.ext
           · rfl
@@ -1945,7 +1950,8 @@ private lemma notMem_cutPoints_inCube {x : ℕ → unitInterval} (hx : x ≠ 0) 
         source' := by
           apply Subtype.ext; apply Prod.ext
           · rfl
-          · funext n; apply Subtype.ext; simp
+          · funext n; apply Subtype.ext; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul,
+              add_zero, Subtype.coe_eta]
         target' := by
           apply Subtype.ext; apply Prod.ext
           · rfl

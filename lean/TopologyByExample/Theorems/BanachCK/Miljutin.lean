@@ -87,7 +87,8 @@ def ofCofinite (f : ι → E) (hf : Tendsto f cofinite (𝓝 0)) : C₀(ι, E) w
 
 /-- The elements of `C₀(ι, E)` for discrete `ι` tend to `0` along the cofinite filter. -/
 theorem tendsto_cofinite (f : C₀(ι, E)) : Tendsto f cofinite (𝓝 0) := by
-  simpa [cocompact_eq_cofinite] using f.zero_at_infty'
+  simpa only [ContinuousMap.toFun_eq_coe, ZeroAtInftyContinuousMap.coe_toContinuousMap,
+      cocompact_eq_cofinite] using f.zero_at_infty'
 
 theorem finite_norm_ge (f : C₀(ι, E)) {ε : ℝ} (hε : 0 < ε) : {i | ε ≤ ‖f i‖}.Finite :=
   tendsto_cofinite_zero_iff_finite.1 (tendsto_cofinite f) ε hε
@@ -115,8 +116,8 @@ def reindexLinear (e : ι ≃ ι') : C₀(ι, E) ≃ₗ[𝕜] C₀(ι', E) where
   invFun g := ofCofinite (g ∘ e) ((tendsto_cofinite g).comp e.injective.tendsto_cofinite)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-  left_inv f := by ext i; simp
-  right_inv g := by ext i; simp
+  left_inv f := by ext i; simp only [ofCofinite_apply, Function.comp_apply, Equiv.symm_apply_apply]
+  right_inv g := by ext i; simp only [ofCofinite_apply, Function.comp_apply, Equiv.apply_symm_apply]
 
 /-- Reindexing along an equivalence of index types: `C₀(ι, E) ≃L C₀(ι', E)`. -/
 def reindex (e : ι ≃ ι') : C₀(ι, E) ≃L[𝕜] C₀(ι', E) :=
@@ -292,10 +293,10 @@ def mapLinear (e : E ≃L[𝕜] F) : C₀(ι, E) ≃ₗ[𝕜] C₀(ι, F) where
     exact (e.continuous.tendsto' 0 0 (map_zero e)).comp (tendsto_cofinite f))
   invFun g := ofCofinite (fun i => e.symm (g i)) (by
     exact (e.symm.continuous.tendsto' 0 0 (map_zero e.symm)).comp (tendsto_cofinite g))
-  map_add' _ _ := by ext i; simp
-  map_smul' _ _ := by ext i; simp
-  left_inv f := by ext i; simp
-  right_inv g := by ext i; simp
+  map_add' _ _ := by ext i; simp only [add_apply, map_add, ofCofinite_apply]
+  map_smul' _ _ := by ext i; simp only [smul_apply, map_smul, ofCofinite_apply, RingHom.id_apply]
+  left_inv f := by ext i; simp only [ofCofinite_apply, ContinuousLinearEquiv.symm_apply_apply]
+  right_inv g := by ext i; simp only [ofCofinite_apply, ContinuousLinearEquiv.apply_symm_apply]
 
 /-- `E ≃L F` gives `C₀(ι, E) ≃L C₀(ι, F)`. -/
 def mapEquiv (e : E ≃L[𝕜] F) : C₀(ι, E) ≃L[𝕜] C₀(ι, F) :=
@@ -438,18 +439,20 @@ def onePointProdLinear : C(OnePoint ℕ × W, ℝ) ≃ₗ[ℝ] (C(W, ℝ) × C�
     ext ⟨x, w⟩
     induction x using OnePoint.rec with
     | infty => rfl
-    | coe n => simp [onePointCompose_coe]
+    | coe n => simp only [onePointCompose_coe, onePointDecompose_fst, onePointDecompose_snd,
+        add_sub_cancel]
   right_inv p := by
     refine Prod.ext (ContinuousMap.ext fun w => rfl) (ZeroAtInftyContinuousMap.ext fun n => ?_)
     ext w
-    simp
+    simp only [onePointDecompose_snd, onePointCompose_coe, onePointCompose_infty,
+        add_sub_cancel_left]
 
 theorem norm_onePointDecompose_le (f : C(OnePoint ℕ × W, ℝ)) :
     ‖onePointProdLinear W f‖ ≤ 2 * ‖f‖ := by
   change ‖onePointDecompose W f‖ ≤ _
   rw [Prod.norm_def, max_le_iff]
   have key : ∀ x w, |f (x, w)| ≤ ‖f‖ := fun x w => by
-    simpa using ContinuousMap.norm_coe_le_norm f (x, w)
+    simpa only [Real.norm_eq_abs] using ContinuousMap.norm_coe_le_norm f (x, w)
   refine ⟨?_, ?_⟩
   · refine (ContinuousMap.norm_le _ (by positivity)).2 fun w => ?_
     simp only [Real.norm_eq_abs]
@@ -563,7 +566,7 @@ theorem clamp01_le_one (y : ℝ) : clamp01 y ≤ 1 :=
   max_le zero_le_one (min_le_left _ _)
 
 theorem clamp01_pos_iff {y : ℝ} : 0 < clamp01 y ↔ 0 < y := by
-  simp [clamp01]
+  simp only [clamp01, lt_max_iff, lt_self_iff_false, lt_min_iff, zero_lt_one, true_and, false_or]
 
 /-- The three digit weights: a continuous partition of unity on `ℝ`. -/
 def digitWeight : Fin 3 → ℝ → ℝ
@@ -628,14 +631,14 @@ def digitChoice (s : ℝ) : Fin 3 := if s < 3 / 8 then 0 else if s ≤ 5 / 8 the
 
 theorem digitWeight_digitChoice_pos (s : ℝ) : 0 < digitWeight (digitChoice s) s := by
   by_cases h1 : s < 3 / 8
-  · have : digitChoice s = 0 := by simp [digitChoice, h1]
+  · have : digitChoice s = 0 := by simp only [digitChoice, h1, ↓reduceIte, Fin.isValue]
     rw [this]
     exact digitWeight_zero_pos_iff.2 h1
   · by_cases h2 : s ≤ 5 / 8
-    · have : digitChoice s = 1 := by simp [digitChoice, h1, h2]
+    · have : digitChoice s = 1 := by simp only [digitChoice, h1, ↓reduceIte, h2, Fin.isValue]
       rw [this]
       exact digitWeight_one_pos_iff.2 ⟨by linarith [not_lt.1 h1], by linarith⟩
-    · have : digitChoice s = 2 := by simp [digitChoice, h1, h2]
+    · have : digitChoice s = 2 := by simp only [digitChoice, h1, ↓reduceIte, h2, Fin.isValue]
       rw [this]
       exact digitWeight_two_pos_iff.2 (not_le.1 h2)
 
@@ -734,7 +737,7 @@ theorem digitTerm_le (d : ℕ → Fin 3) (l : ℕ) :
 theorem summable_digitTerm (d : ℕ → Fin 3) :
     Summable fun l => ((d l : ℕ) : ℝ) * ((1 : ℝ) / 2) ^ (l + 2) := by
   refine Summable.of_nonneg_of_le (digitTerm_nonneg d) (digitTerm_le d) ?_
-  simpa [pow_succ] using summable_geometric_two.mul_right ((1 : ℝ) / 2)
+  simpa only [one_div, pow_succ, inv_pow] using summable_geometric_two.mul_right ((1 : ℝ) / 2)
 
 /-- The tail `∑_{l ≥ m} dₗ 2^{-(l+2)}`. -/
 def digitTail (d : ℕ → Fin 3) (m : ℕ) : ℝ :=
@@ -764,7 +767,8 @@ theorem digitValue_nonneg (d : ℕ → Fin 3) : 0 ≤ digitValue d :=
 
 theorem digitValue_le_one (d : ℕ → Fin 3) : digitValue d ≤ 1 := by
   have := digitTail_le d 0
-  have h0 : digitPartial d 0 = 0 := by simp [digitPartial]
+  have h0 : digitPartial d 0 = 0 := by simp only [digitPartial, Finset.range_zero, one_div,
+      inv_pow, sum_empty]
   have := digitPartial_add_digitTail d 0
   simp only [pow_zero] at *
   linarith
@@ -780,7 +784,8 @@ theorem digitPartial_congr {d d' : ℕ → Fin 3} {m : ℕ} (h : ∀ k < m, d k 
 theorem digitState_eq (d : ℕ → Fin 3) (t : ℝ) (k : ℕ) :
     digitState d t k = 2 ^ k * (t - digitPartial d k) := by
   induction k with
-  | zero => simp [digitPartial]
+  | zero => simp only [digitState_zero, pow_zero, digitPartial, Finset.range_zero, one_div,
+      inv_pow, sum_empty, sub_zero, one_mul]
   | succ k ih =>
     have e : (2 : ℝ) ^ k * ((1 : ℝ) / 2) ^ k = 1 := by rw [← mul_pow]; norm_num
     rw [digitState_succ, ih, digitShift]
@@ -793,7 +798,7 @@ theorem continuous_digitValue : Continuous digitValue := by
   · have : Continuous fun d : ℕ → Fin 3 => d l := continuous_apply l
     exact (continuous_of_discreteTopology (f := fun j : Fin 3 => ((j : ℕ) : ℝ))).comp this
       |>.mul continuous_const
-  · simpa [pow_succ] using summable_geometric_two.mul_right ((1 : ℝ) / 2)
+  · simpa only [one_div, pow_succ, inv_pow] using summable_geometric_two.mul_right ((1 : ℝ) / 2)
   · intro l d
     rw [Real.norm_eq_abs, abs_of_nonneg (digitTerm_nonneg d l)]
     exact digitTerm_le d l
@@ -839,7 +844,7 @@ def greedyDigits (d : ℕ → Fin 3) (t : ℝ) (m : ℕ) (k : ℕ) : Fin 3 :=
   if k < m then d k else digitChoice (greedyState d t m (k - m))
 
 theorem greedyDigits_of_lt (d : ℕ → Fin 3) (t : ℝ) {m k : ℕ} (hk : k < m) :
-    greedyDigits d t m k = d k := by simp [greedyDigits, hk]
+    greedyDigits d t m k = d k := by simp only [greedyDigits, hk, ↓reduceIte]
 
 /-- The states of the continuation, from index `m` on, are the `greedyState`s. -/
 theorem digitState_greedyDigits (d : ℕ → Fin 3) (t : ℝ) (m j : ℕ) :
@@ -851,7 +856,7 @@ theorem digitState_greedyDigits (d : ℕ → Fin 3) (t : ℝ) (m j : ℕ) :
     rw [← add_assoc, digitState_succ, ih]
     have : greedyDigits d t m (m + j) = digitChoice (greedyState d t m j) := by
       unfold greedyDigits
-      simp
+      simp only [add_lt_iff_neg_left, not_lt_zero, ↓reduceIte, add_tsub_cancel_left]
     rw [this]
     rfl
 
@@ -866,7 +871,7 @@ theorem digitGood_greedyDigits {d : ℕ → Fin 3} {t : ℝ} {m : ℕ} (h : Digi
     rw [digitState_greedyDigits]
     have : greedyDigits d t m (m + j) = digitChoice (greedyState d t m j) := by
       unfold greedyDigits
-      simp
+      simp only [add_lt_iff_neg_left, not_lt_zero, ↓reduceIte, add_tsub_cancel_left]
     rw [this]
     exact digitWeight_digitChoice_pos _
 
@@ -1014,10 +1019,10 @@ theorem continuous_stage (n : ℕ) (z : ℕ → Fin 3) :
 def extend {n : ℕ} (a : Fin n → Fin 3) : ℕ → Fin 3 := fun m => if h : m < n then a ⟨m, h⟩ else 0
 
 theorem extend_of_lt {n : ℕ} (a : Fin n → Fin 3) {m : ℕ} (h : m < n) : extend a m = a ⟨m, h⟩ :=
-  by simp [extend, h]
+  by simp only [extend, h, ↓reduceDIte]
 
 theorem extend_of_le {n : ℕ} (a : Fin n → Fin 3) {m : ℕ} (h : n ≤ m) : extend a m = 0 :=
-  by simp [extend, not_lt.2 h]
+  by simp only [extend, not_lt.2 h, ↓reduceDIte, Fin.isValue]
 
 theorem extend_snoc {n : ℕ} (a : Fin n → Fin 3) (j : Fin 3) :
     extend (Fin.snoc (α := fun _ => Fin 3) a j) = Function.update (extend a) n j := by
@@ -1058,7 +1063,7 @@ theorem stage_update (n : ℕ) (z : ℕ → Fin 3) (j : Fin 3) (t : ℕ → ℝ)
 theorem sum_stage_eq_one (n : ℕ) (t : ℕ → ℝ) :
     ∑ a : Fin n → Fin 3, stage n (extend a) t = 1 := by
   induction n with
-  | zero => simp
+  | zero => simp only [Finset.univ_unique, stage_zero, sum_const, Finset.card_singleton, one_smul]
   | succ n ih =>
     rw [sum_extend_succ (H := fun z => stage (n + 1) z t)]
     simp_rw [stage_update, ← Finset.mul_sum, digitWeight_sum, mul_one]
@@ -1109,7 +1114,7 @@ theorem abs_sum_stage_mul_le (n : ℕ) (t : ℕ → ℝ) {G : (ℕ → Fin 3) �
         refine Finset.sum_le_sum fun a _ => ?_
         rw [abs_mul, abs_of_nonneg (stage_nonneg _ _ _)]
         rcases (stage_nonneg n (extend a) t).eq_or_lt with h0 | hpos
-        · rw [← h0]; simp
+        · rw [← h0]; simp only [zero_mul, Std.le_refl]
         · exact mul_le_mul_of_nonneg_left (hG a hpos) (stage_nonneg _ _ _)
     _ = M := by rw [← Finset.sum_mul, sum_stage_eq_one, one_mul]
 
@@ -1156,7 +1161,7 @@ theorem exists_forall_agree_lt (f : C(ℕ → Fin 3, ℝ)) {ε : ℝ} (hε : 0 <
       rw [PiNat.mem_cylinder_iff] at hy hzu ⊢
       exact fun i hi => (hy i hi).trans (hzu i hi)
     have := huU hy'
-    simpa [Metric.mem_ball, Real.dist_eq] using this
+    simpa only [gt_iff_lt, Set.mem_preimage, Metric.mem_ball, Real.dist_eq] using this
   choose n hn using key
   obtain ⟨t, ht⟩ := CompactSpace.elim_nhds_subcover (fun z : ℕ → Fin 3 => PiNat.cylinder z (n z))
     fun z => (PiNat.isOpen_cylinder (E := fun _ : ℕ => Fin 3) z (n z)).mem_nhds
@@ -1280,7 +1285,7 @@ def assemble (d : ℕ → ℕ → Fin 3) : ℕ → Fin 3 := fun m => d m.unpair.
 
 theorem coord_assemble (d : ℕ → ℕ → Fin 3) (i : ℕ) : coord (assemble d) i = d i := by
   funext k
-  simp [coord, assemble, Nat.unpair_pair]
+  simp only [coord, assemble, Nat.unpair_pair]
 
 theorem exists_not_pair_lt (n i : ℕ) : ∃ k, ¬ Nat.pair i k < n :=
   ⟨n, not_lt.2 (Nat.right_le_pair i n)⟩
@@ -1309,7 +1314,7 @@ theorem exists_fibre_point {n : ℕ} {z₀ : ℕ → Fin 3} {t : ℕ → unitInt
     intro i k hk
     have hm : Nat.pair i k < n := lt_len_iff.1 hk
     have := stage_pos_iff.1 h _ hm
-    simpa [posWeight, Nat.unpair_pair, coord] using this
+    simpa only [coord, gt_iff_lt, posWeight, Nat.unpair_pair] using this
   have hex : ∀ i, ∃ d : ℕ → Fin 3, (∀ k < len n i, d k = coord z₀ i k) ∧ digitValue d = t i :=
     fun i => exists_digit_continuation (t i).property (hgood i)
   choose d hd1 hd2 using hex
@@ -1528,7 +1533,7 @@ theorem dist_lt_of_lam_pos {x : K} (hx : 0 < infDist x A) {n : ℕ} (h : 0 < lam
     have : lam A a n x = 0 := by
       have h0 : max 0 (2 - dist x (a n) / infDist x A) = 0 :=
         le_antisymm (not_lt.1 hcon) (le_max_left _ _)
-      simp [lam, h0]
+      simp only [lam, one_div, inv_pow, h0, mul_zero]
     linarith
   have h2 : 0 < 2 - dist x (a n) / infDist x A := by
     rcases lt_max_iff.1 h1 with h | h
@@ -1583,7 +1588,7 @@ theorem avg_add {x : K} {φ ψ : ℕ → ℝ} {M : ℝ} (hφ : ∀ n, |φ n| ≤
   rw [avg, avg, avg, ← add_div]
   congr 1
   rw [← (summable_lam_mul x hφ).tsum_add (summable_lam_mul x hψ)]
-  simp [mul_add]
+  simp only [Pi.add_apply, mul_add]
 
 theorem avg_smul {x : K} (c : ℝ) (φ : ℕ → ℝ) : avg A a (c • φ) x = c * avg A a φ x := by
   rw [avg, avg, ← mul_div_assoc, ← tsum_mul_left]
@@ -1642,11 +1647,11 @@ noncomputable def extFun (ha : ∀ n, a n ∈ A) (f : C(A, ℝ)) (x : K) : ℝ :
 
 theorem extFun_of_mem (ha : ∀ n, a n ∈ A) (f : C(A, ℝ)) {x : K} (hx : x ∈ A) :
     extFun ha f x = f ⟨x, hx⟩ := by
-  simp [extFun, hx]
+  simp only [extFun, hx, ↓reduceDIte]
 
 theorem extFun_of_notMem (ha : ∀ n, a n ∈ A) (f : C(A, ℝ)) {x : K} (hx : x ∉ A) :
     extFun ha f x = avg A a (fun n => f ⟨a n, ha n⟩) x := by
-  simp [extFun, hx]
+  simp only [extFun, hx, ↓reduceDIte]
 
 theorem abs_extFun_le (hA : IsClosed A) (hne : A.Nonempty) (hd : A ⊆ closure (range a))
     (ha : ∀ n, a n ∈ A) (f : C(A, ℝ)) {M : ℝ} (hM : ∀ b : A, |f b| ≤ M) (x : K) :
@@ -1680,7 +1685,7 @@ theorem continuous_extFun (hA : IsClosed A) (hne : A.Nonempty) (hd : A ⊆ closu
       have key : ∀ n, |lam A a n x * (f ⟨a n, ha n⟩ - f ⟨x₀, hx₀⟩)| ≤ lam A a n x * (ε / 2) := by
         intro n
         rcases (lam_nonneg A a n x).eq_or_lt with h0 | hp
-        · rw [← h0]; simp
+        · rw [← h0]; simp only [zero_mul, abs_zero, Std.le_refl]
         · have h1 := dist_lt_of_lam_pos A a hδ hp
           have h2 : dist (⟨a n, ha n⟩ : A) ⟨x₀, hx₀⟩ < η := by
             rw [Subtype.dist_eq]
@@ -1725,7 +1730,7 @@ theorem exists_extensionOperator {K : Type*} [MetricSpace K] [CompactSpace K] {A
     rw [h2] at h1
     exact h1
   have hbound : ∀ (f : C(A, ℝ)) (b : A), |f b| ≤ ‖f‖ := fun f b => by
-    simpa using f.norm_coe_le_norm b
+    simpa only [Real.norm_eq_abs] using f.norm_coe_le_norm b
   let L : C(A, ℝ) →ₗ[ℝ] C(K, ℝ) :=
     { toFun := fun f => ⟨extFun ha f, continuous_extFun hA hne hd ha f (hbound f)⟩
       map_add' := fun f g => by
@@ -1945,15 +1950,16 @@ theorem continuous_pointIndicator (k : ℕ) : Continuous (pointIndicator k) := b
   rw [continuous_discrete_rng]
   have hopen : IsOpen ({(k : OnePoint ℕ)} : Set (OnePoint ℕ)) := by
     have := OnePoint.isOpenMap_coe _ (isOpen_discrete ({k} : Set ℕ))
-    simpa using this
+    simpa only [image_singleton] using this
   have hclosed : IsClosed ({(k : OnePoint ℕ)} : Set (OnePoint ℕ)) := isClosed_singleton
   intro b
   cases b
   · have : pointIndicator k ⁻¹' {false} = ({(k : OnePoint ℕ)} : Set (OnePoint ℕ))ᶜ := by
-      ext x; simp [pointIndicator]
+      ext x; simp only [mem_preimage, pointIndicator, mem_singleton_iff, decide_eq_false_iff_not,
+          mem_compl_iff]
     rw [this]; exact hclosed.isOpen_compl
   · have : pointIndicator k ⁻¹' {true} = ({(k : OnePoint ℕ)} : Set (OnePoint ℕ)) := by
-      ext x; simp [pointIndicator]
+      ext x; simp only [mem_preimage, pointIndicator, mem_singleton_iff, decide_eq_true_eq]
     rw [this]; exact hopen
 
 /-- A continuous injection `L₀ → (ℕ → Bool)`, using the coordinates `3k` for the position of the
@@ -1997,7 +2003,7 @@ theorem injective_toCantor : Function.Injective toCantor := by
         have := h0
         simp only [toCantor, e0, d0, ↓reduceIte] at this
         exact this
-      simpa [pointIndicator] using h0'
+      simpa only [pointIndicator, decide_eq_decide] using h0'
     induction x using OnePoint.rec with
     | infty =>
       induction x' using OnePoint.rec with
@@ -2027,7 +2033,7 @@ theorem not_countable_nat_bool : ¬ Countable (ℕ → Bool) := by
   obtain ⟨g, hg⟩ := exists_surjective_nat (ℕ → Bool)
   obtain ⟨n, hn⟩ := hg fun k => !g k k
   have := congrFun hn n
-  simp at this
+  simp only [Bool.eq_not_self] at this
 
 end Miljutin
 

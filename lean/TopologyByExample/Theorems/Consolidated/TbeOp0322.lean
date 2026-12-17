@@ -53,7 +53,7 @@ theorem normal_component : (Subgroup.connectedComponentOfOne M).Normal where
     have hc : Continuous (fun y : M => m * y * m⁻¹) := by fun_prop
     have h := hc.mapsTo_connectedComponent 1 hx
     change m * x * m⁻¹ ∈ connectedComponent (1 : M)
-    simpa using h
+    simpa only [mul_one, mul_inv_cancel] using h
 
 /-- A locally compact totally disconnected Hausdorff group has a basis of open subgroups at
 the identity, in the sense that every neighborhood of the identity contains one. -/
@@ -73,12 +73,12 @@ theorem exists_open_subgroup [LocallyCompactSpace M] [T2Space M]
   · have hS1 := hS.mem_nhds (h1S (mem_singleton 1))
     filter_upwards [hS1, inv_mem_nhds_one M hS1] with m hm hmi
     refine MulAction.mem_stabilizer_iff.mpr (Subset.antisymm (hsub m hm) ?_)
-    simpa using smul_set_subset_iff_subset_inv_smul_set.mp (hsub m⁻¹ hmi)
+    simpa only [inv_inv] using smul_set_subset_iff_subset_inv_smul_set.mp (hsub m⁻¹ hmi)
   · intro m hm
     have hw : m • W = W := MulAction.mem_stabilizer_iff.mp hm
     apply hVU (hKV (interior_subset (hWK _)))
     rw [← hw]
-    simpa using smul_mem_smul_set (a := m) h1
+    simpa only [smul_eq_mul, mul_one] using smul_mem_smul_set (a := m) h1
 
 private theorem components_totallyDisconnected
     [(Subgroup.connectedComponentOfOne M).Normal] :
@@ -163,7 +163,7 @@ theorem factor_mul (g h : SL(2, ℝ)) (z : ℍ) :
 
 @[simp] theorem factor_one (z : ℍ) : factor 1 z = 1 := by
   change UpperHalfPlane.denom 1 z = 1
-  simp
+  simp only [UpperHalfPlane.denom_one]
 
 theorem continuous_factor :
     Continuous (fun p : SL(2, ℝ) × ℍ ↦ factor p.1 p.2) := by
@@ -178,9 +178,9 @@ theorem factor_slit (g : SL(2, ℝ)) (z : ℍ) : factor g z / factor g ι ∈ sl
   by_cases hc : g 1 0 = 0
   · have he : factor g z = factor g ι := by
       change (g 1 0 : ℂ) * z + (g 1 1 : ℂ) = (g 1 0 : ℂ) * (ι : ℂ) + (g 1 1 : ℂ)
-      simp [hc]
+      simp only [Fin.isValue, hc, ofReal_zero, zero_mul, zero_add, UpperHalfPlane.coe_I]
     rw [he, div_self (factor_ne g _)]
-    simp
+    simp only [one_mem_slitPlane]
   let w := factor g z / factor g ι
   have he : w * factor g ι = factor g z := div_mul_cancel₀ _ (factor_ne _ _)
   apply mem_slitPlane_iff.mpr
@@ -190,7 +190,8 @@ theorem factor_slit (g : SL(2, ℝ)) (z : ℍ) : factor g z / factor g ι ∈ sl
     have h := congrArg Complex.im he
     have hm (t : ℍ) : (factor g t).im = g 1 0 * t.im := by
       change ((g 1 0 : ℂ) * (t : ℂ) + (g 1 1 : ℂ)).im = _
-      simp
+      simp only [Fin.isValue, add_im, mul_im, ofReal_re, UpperHalfPlane.coe_im, ofReal_im,
+          UpperHalfPlane.coe_re, zero_mul, add_zero]
     rw [mul_im, hm, hm, hi, zero_mul, add_zero, show UpperHalfPlane.I.im = 1 by simp] at h
     rw [mul_one, mul_comm] at h
     exact (mul_left_cancel₀ hc h).symm ▸ z.im_pos
@@ -263,7 +264,7 @@ theorem continuous_lift {X : Type} [TopologicalSpace X] {g : X → Cover} {z : X
   · exact fun _ ↦ factor_slit _ _
 
 @[simp] theorem lift_I (g : Cover) : g.lift ι = g.angle := by
-  simp [lift, div_self (factor_ne _ _)]
+  simp only [lift, div_self (factor_ne _ _), arg_one, add_zero]
 
 @[ext] theorem ext {g h : Cover} (hb : g.base = h.base) (ha : g.angle = h.angle) :
     g = h := Subtype.ext (Prod.ext hb ha)
@@ -389,7 +390,8 @@ private theorem has_generator (f : ℝ → D) (hc : Continuous f) (h₀ : f 0 = 
   have hd'' : HasDerivAt (fun s => f s * ↑u) (f t * (a⁻¹ • (f a - 1))) t := by
     simp only [Pi.smul_def, Pi.sub_def, he, h, mul_smul_comm, mul_sub, mul_one] at hd' ⊢
     exact hd'
-  simpa [mul_assoc] using hd''.mul_const (↑u⁻¹ : D)
+  simpa only [Algebra.smul_mul_assoc, Algebra.mul_smul_comm, mul_assoc, Units.mul_inv,
+      mul_one] using hd''.mul_const (↑u⁻¹ : D)
 
 /-- Every continuous one-parameter subgroup of a real Banach algebra is exponential. -/
 theorem one_parameter_exp (f : ℝ → D) (hc : Continuous f) (h₀ : f 0 = 1)
@@ -661,7 +663,8 @@ theorem fixed_on_compact
       (isOpen_interior.preimage (continuous_id.pow 2)))
   have h1 : 1 ∈ W := by
     have hi := mem_interior_iff_mem_nhds.mpr hn
-    simp [W, size, hi]
+    simp only [size, one_div, mem_ofPred_eq, map_one, Circle.coe_one, sub_self, norm_zero, inv_pos,
+        Nat.ofNat_pos, hi, one_pow, and_self, W]
   have hd : Continuous (fun p : M × A => diff α p.1 p.2) := hα.div' continuous_snd
   obtain ⟨U, V, hU, -, h1U, hFV, huv⟩ := generalized_tube_lemma
     (isCompact_singleton (x := (1 : M))) hc (hW.preimage hd) (by
@@ -694,9 +697,10 @@ theorem locallyConstant_orbit [LocallyCompactSpace A]
   obtain ⟨P, hP, hp⟩ := fixed_on_compact α hα h₀ χ (insert (α m x) F)
     (hc.insert _) (mem_of_superset hn (subset_insert _ _))
   have hm : Tendsto (fun u => u * m⁻¹) (𝓝 m) (𝓝 1) := by
-    simpa using (continuous_mul_const m⁻¹).tendsto m
+    simpa only [mul_inv_cancel] using (continuous_mul_const m⁻¹).tendsto m
   filter_upwards [hm hP] with u hu
-  simpa [← MulAut.mul_apply, ← map_mul] using hp (u * m⁻¹) hu (α m x) (mem_insert _ _)
+  simpa only [← MulAut.mul_apply, ← map_mul,
+      inv_mul_cancel_right] using hp (u * m⁻¹) hu (α m x) (mem_insert _ _)
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0322
 
@@ -742,10 +746,10 @@ def lower (t : ℝ) : SL(2, ℝ) := ⟨!![1, 0; t, 1], by simp [det_fin_two]⟩
 
 private theorem upper_val (t : ℝ) : factor (upper t) ι = 1 := by
   change (0 : ℂ) * (ι : ℂ) + 1 = _
-  simp
+  simp only [UpperHalfPlane.coe_I, zero_mul, zero_add]
 private theorem lower_val (t : ℝ) : factor (lower t) ι = (t : ℂ) * I + 1 := by
   change (t : ℂ) * (ι : ℂ) + ((1 : ℝ) : ℂ) = _
-  simp
+  simp only [UpperHalfPlane.coe_I, ofReal_one]
 
 /-- The lift of the upper triangular root subgroup. -/
 def x (t : ℝ) : Cover := ⟨(upper t, 0), by simp [upper_val]⟩
@@ -774,7 +778,9 @@ theorem continuous_y : Continuous y := by
     apply continuousOn_arg.comp_continuous
     · fun_prop
     · intro t
-      simp [mem_slitPlane_iff]
+      simp only [mem_slitPlane_iff, add_re, mul_re, ofReal_re, I_re, mul_zero, ofReal_im, I_im,
+          mul_one, sub_self, one_re, zero_add, zero_lt_one, add_im, mul_im, add_zero, one_im,
+          ne_eq, true_or]
 
 @[simp] theorem x_zero : x 0 = 1 := by
   refine ext ?_ rfl
@@ -788,7 +794,7 @@ theorem continuous_y : Continuous y := by
     intro i j
     fin_cases i <;> fin_cases j <;> simp [lower]
   · change (factor (lower 0) ι).arg = 0
-    simp [lower_val]
+    simp only [lower_val, ofReal_zero, zero_mul, zero_add, arg_one]
 
 theorem x_add (s t : ℝ) : x (s+t) = x s * x t := by
   refine lift_unique (f := fun r ↦ x (s+r)) (g := fun r ↦ x s * x r)
@@ -797,7 +803,10 @@ theorem x_add (s t : ℝ) : x (s+t) = x s * x t := by
   rw [base_mul, x_base, x_base, x_base]
   apply Subtype.ext
   change !![1, s+r; 0, 1] = !![1, s; 0, 1] * !![1, r; 0, 1]
-  simp [add_comm]
+  simp only [cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd, vecMul_cons, head_cons, one_smul,
+      tail_cons, smul_cons, smul_eq_mul, mul_zero, mul_one, Matrix.smul_empty, empty_vecMul,
+      add_zero, add_comm, add_cons, zero_add, empty_add_empty, Matrix.symm_of, zero_smul,
+      Matrix.empty_mul, coe_rowEquiv, row_of]
 
 theorem y_add (s t : ℝ) : y (s+t) = y s * y t := by
   refine lift_unique (f := fun r ↦ y (s+r)) (g := fun r ↦ y s * y r)
@@ -806,13 +815,20 @@ theorem y_add (s t : ℝ) : y (s+t) = y s * y t := by
   rw [base_mul, y_base, y_base, y_base]
   apply Subtype.ext
   change !![1, 0; s+r, 1] = !![1, 0; s, 1] * !![1, 0; r, 1]
-  simp
+  simp only [cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd, vecMul_cons, head_cons, one_smul,
+      tail_cons, zero_smul, empty_vecMul, add_zero, Matrix.symm_of, smul_cons, smul_eq_mul,
+      mul_one, mul_zero, Matrix.smul_empty, add_cons, zero_add, empty_add_empty, Matrix.empty_mul,
+      coe_rowEquiv, row_of]
 
 private theorem weyl_base (t : ℝ) (ht : t ≠ 0) :
     ((weyl x y t).base : Matrix (Fin 2) (Fin 2) ℝ) = !![0, t; -t⁻¹, 0] := by
   simp only [weyl, base_mul, x_base, y_base]
   change !![(1 : ℝ), t; 0, 1] * !![1, 0; -t⁻¹, 1] * !![1, t; 0, 1] = _
-  simp [ht]
+  simp only [cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd, vecMul_cons, head_cons, one_smul,
+      tail_cons, smul_cons, smul_eq_mul, mul_neg, ne_eq, ht, not_false_eq_true, mul_inv_cancel₀,
+      mul_one, Matrix.smul_empty, empty_vecMul, add_zero, add_cons, add_neg_cancel, zero_add,
+      empty_add_empty, Matrix.symm_of, zero_smul, Matrix.empty_mul, coe_rowEquiv, row_of, mul_zero,
+      neg_smul, inv_mul_cancel₀, neg_cons, Matrix.neg_empty, neg_add_cancel]
 
 /-- The Weyl relation holds on the positive ray by uniqueness of lifts. -/
 theorem weyl_relation (t : ℝ) (ht : 0 < t) :
@@ -834,20 +850,28 @@ theorem weyl_relation (t : ℝ) (ht : 0 < t) :
     rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul,
       SpecialLinearGroup.coe_inv, weyl_base _ one_ne_zero, weyl_base _ z.property.ne',
       weyl_base _ (pow_ne_zero _ z.property.ne'), adjugate_fin_two]
-    simp [pow_two]
-  · simp [w, t₂]
+    simp only [inv_one, Fin.isValue, of_apply, cons_val', cons_val_one, cons_val_fin_one,
+        cons_val_zero, neg_neg, cons_mul, Nat.succ_eq_add_one, Nat.reduceAdd, vecMul_cons,
+        head_cons, zero_smul, tail_cons, smul_cons, smul_eq_mul, mul_one, mul_zero,
+        Matrix.smul_empty, empty_vecMul, add_zero, zero_add, Matrix.symm_of, neg_smul, mul_neg,
+        neg_cons, neg_zero, Matrix.neg_empty, Matrix.empty_mul, coe_rowEquiv, row_of, pow_two,
+        _root_.mul_inv_rev]
+  · simp only [mul_inv_cancel, one_mul, Function.comp_apply, one_pow, w, t₂]
 
 private theorem weyl_angle : (weyl x y 1).angle = -(π / 2) := by
   have h (z : ℍ) : (x 1).lift z = 0 := by
     have hk : factor (upper 1) z = 1 := by
       change (0 : ℂ) * z + 1 = 1
-      simp
+      simp only [zero_mul, zero_add]
     simp only [lift, x_base, hk, upper_val, div_one, arg_one, add_zero]
     rfl
   have he : factor (lower (-1)) ((x 1).base • ι) = -I := by
     change ((-1 : ℝ) : ℂ) * (((x 1).base • ι : ℍ) : ℂ) + 1 = -I
     rw [UpperHalfPlane.coe_specialLinearGroup_apply, x_base]
-    simp [upper]
+    simp only [ofReal_neg, ofReal_one, Algebra.algebraMap_self, upper, Fin.isValue, of_apply,
+        cons_val', cons_val_zero, cons_val_fin_one, RingHom.id_apply, UpperHalfPlane.coe_I,
+        one_mul, cons_val_one, ofReal_zero, zero_mul, zero_add, div_one, neg_mul, neg_add_rev,
+        neg_add_cancel_comm]
   simp only [weyl, inv_one, angle_mul, lift_mul, h, zero_add]
   have hy : (y (-1)).angle = (factor (lower (-1)) ι).arg := rfl
   have hx : (x 1).angle = 0 := rfl
@@ -857,7 +881,8 @@ private theorem weyl_angle : (weyl x y 1).angle = -(π / 2) := by
       apply mem_slitPlane_iff.mpr
       right
       change (((-1 : ℝ) : ℂ) * (w : ℂ) + 1).im ≠ 0
-      simpa using neg_ne_zero.mpr w.im_ne_zero
+      simpa only [ofReal_neg, ofReal_one, neg_mul, one_mul, add_im, neg_im, UpperHalfPlane.coe_im,
+          one_im, add_zero, ne_eq, neg_eq_zero] using neg_ne_zero.mpr w.im_ne_zero
     refine equal_lifts (f := (y (-1)).lift) (g := fun w ↦ (factor (lower (-1)) w).arg)
       (continuous_lift continuous_const continuous_id)
       (continuousOn_arg.comp_continuous
@@ -868,11 +893,14 @@ private theorem weyl_angle : (weyl x y 1).angle = -(π / 2) := by
 private theorem weyl_fixed : (weyl x y 1).base • ι = ι := by
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.coe_specialLinearGroup_apply, weyl_base _ one_ne_zero]
-  simp
+  simp only [Algebra.algebraMap_self, inv_one, Fin.isValue, of_apply, cons_val', cons_val_zero,
+      cons_val_fin_one, RingHom.id_apply, ofReal_zero, UpperHalfPlane.coe_I, zero_mul,
+      cons_val_one, ofReal_one, zero_add, ofReal_neg, neg_mul, one_mul, add_zero, one_div, inv_neg,
+      inv_I, neg_neg]
 
 private theorem weyl_angle_pow (n : ℕ) : (weyl x y 1 ^ n).angle = -(n * (π / 2)) := by
   induction n with
-  | zero => simp
+  | zero => simp only [pow_zero, angle_one, CharP.cast_eq_zero, zero_mul, neg_zero]
   | succ n ih =>
     rw [pow_succ, angle_mul, weyl_fixed, lift_I, ih, weyl_angle, Nat.cast_succ]
     ring
@@ -1102,7 +1130,7 @@ private theorem weighted_ae (a : G) (v : E) :
   by_cases h : a⁻¹ * x ∈ K
   · simp only [comp_apply, indicator_of_mem h, one_smul]
     rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel_left]
-  · simp [h]
+  · simp only [comp_apply, h, not_false_eq_true, indicator_of_notMem, zero_smul]
 
 omit [CompleteSpace E] in
 include hc in
@@ -1153,7 +1181,8 @@ private theorem exists_average (v : E) (hv : v ≠ 0) :
   have hu : IsOpen U := isOpen_lt ((hc v).sub continuous_const).norm continuous_const
   have h1 : 1 ∈ U := by
     change ‖π 1 v - v‖ < ‖v‖ / 2
-    simpa using hp
+    simpa only [map_one, one_apply_eq_self, sub_self, norm_zero, Nat.ofNat_pos,
+        div_pos_iff_of_pos_right, norm_pos_iff, ne_eq] using hp
   obtain ⟨K, hK, hi, hs⟩ := exists_compact_subset hu h1
   have hm : 0 < μ.real K := ENNReal.toReal_pos
     (μ.measure_pos_of_mem_nhds (mem_interior_iff_mem_nhds.mp hi)).ne' hK.measure_lt_top.ne
@@ -1408,7 +1437,7 @@ private theorem moved_space (π : H →* (E →L[ℂ] E)) (hu : ∀ a, star (π 
     rw [← ContinuousLinearMap.adjoint_inner_left, ← ContinuousLinearMap.star_eq_adjoint,
       show star T = T from hs, htu, inner_smul_left]
     rcases eq_or_ne c 0 with rfl | h
-    · simp
+    · simp only [map_zero, zero_mul]
     have hinv : π x⁻¹ u = u := by
       calc
         π x⁻¹ u = π x⁻¹ (π x u) := by rw [he c h u hu']

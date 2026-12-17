@@ -228,7 +228,7 @@ private theorem treeStone_mono (u : TreeStoneSpace) {A B : ROTree} (hle : A ≤ 
   have hinf : A ⊓ B = A := inf_eq_left.mpr hle
   have h := u.property.2.2.2 A B
   rw [hinf, hA] at h
-  simpa using h.symm
+  simpa only [Bool.true_and] using h.symm
 
 private theorem exists_treeStone_of_fip {ℱ : Set ROTree}
     (hfip : ∀ F : Finset ROTree, (↑F : Set ROTree) ⊆ ℱ → F.inf id ≠ ⊥) :
@@ -291,23 +291,23 @@ private theorem exists_treeStone_of_fip {ℱ : Set ROTree}
   have hMnotboth : ∀ x : ROTree, ¬ (x ∈ M ∧ xᶜ ∈ M) := fun x ⟨h1, h2⟩ =>
     hM.2.1 (by simpa [inf_compl_eq_bot] using hM.2.2.1 x xᶜ h1 h2)
   refine ⟨⟨fun x => decide (x ∈ M), ?_, ?_, ?_, ?_⟩, fun A hA => by simp [hM.1 hA]⟩
-  · simp [hM.2.1]
-  · simp [hMtop]
+  · simp only [hM.2.1, decide_false]
+  · simp only [hMtop, decide_true]
   · intro x
     rcases hMcompl x with hx | hxc
     · have : xᶜ ∉ M := fun h => hMnotboth x ⟨hx, h⟩
-      simp [hx, this]
+      simp only [this, decide_false, hx, decide_true, Bool.not_true]
     · have : x ∉ M := fun h => hMnotboth x ⟨h, hxc⟩
-      simp [hxc, this]
+      simp only [hxc, decide_true, this, decide_false, Bool.not_false]
   · intro x y
     by_cases hx : x ∈ M <;> by_cases hy : y ∈ M
-    · simp [hx, hy, hM.2.2.1 x y hx hy]
+    · simp only [hM.2.2.1 x y hx hy, decide_true, hx, hy, Bool.and_self]
     · have : x ⊓ y ∉ M := fun h => hy (hM.2.2.2 _ _ h inf_le_right)
-      simp [hx, hy, this]
+      simp only [this, decide_false, hx, decide_true, hy, Bool.and_false]
     · have : x ⊓ y ∉ M := fun h => hx (hM.2.2.2 _ _ h inf_le_left)
-      simp [hx, hy, this]
+      simp only [this, decide_false, hx, hy, decide_true, Bool.and_true]
     · have : x ⊓ y ∉ M := fun h => hx (hM.2.2.2 _ _ h inf_le_left)
-      simp [hx, hy, this]
+      simp only [this, decide_false, hx, hy, Bool.and_self]
 
 private theorem exists_treeStone_mem {A : ROTree} (hA : A ≠ ⊥) :
     ∃ u : TreeStoneSpace, u.val A = true := by
@@ -384,7 +384,7 @@ private theorem treeStone_extremallyDisconnected : ExtremallyDisconnected TreeSt
       · simp only [h, Bool.false_eq_true, ↓reduceIte] at hvi
         rw [v.property.2.2.1, Bool.not_eq_true'] at hvi
         exact hvi
-      · simpa [h] using hvi
+      · simpa only [h, ↓reduceIte] using hvi
     rw [heq]; exact (hT i hi).2
   let 𝒮 : Set ROTree := {A | basic A ⊆ U}
   obtain ⟨B, hB_ub, hB_lub⟩ := roTree_exists_sSup 𝒮
@@ -522,7 +522,8 @@ private theorem treePiBasePhi_empty {X : Type} [TopologicalSpace X] {W : UTree �
   ext s
   constructor
   · intro hs
-    have hsub : W s ⊆ ∅ := by simpa [treePiBasePhi] using hs
+    have hsub : W s ⊆ ∅ := by simpa only [subset_empty_iff, treePiBasePhi, isClosed_empty,
+        IsClosed.closure_eq, interior_empty, mem_ofPred_eq] using hs
     exact ((hW.nonempty s).ne_empty (subset_empty_iff.mp hsub)).elim
   · intro hs; exact hs.elim
 
@@ -557,7 +558,8 @@ private theorem isAbsolute_of_hasTreePiBase {X : Type} [TopologicalSpace X]
           rw [htop]; exact u.property.2.1
         | cons a s has ih =>
           have heq : (⋂ i ∈ Finset.cons a s has, i.val) = a.val ∩ ⋂ i ∈ s, i.val := by
-            ext x; simp
+            ext x; simp only [Finset.cons_eq_insert, Finset.mem_insert, iInter_iInter_eq_or_left,
+                mem_inter_iff, mem_iInter]
           rw [heq, hPhi_inter a.property.1, u.property.2.2.2, a.property.2, ih]; rfl
       have hne : (⋂ i ∈ t, i.val).Nonempty := by
         by_contra hempty
@@ -659,7 +661,7 @@ private theorem isAbsolute_of_hasTreePiBase {X : Type} [TopologicalSpace X]
         · simp only [h, Bool.false_eq_true, ↓reduceIte] at hvi
           rw [v.property.2.2.1, Bool.not_eq_true'] at hvi
           exact hvi
-        · simpa [h] using hvi
+        · simpa only [h, ↓reduceIte] using hvi
       rw [heq]; exact (hT i hi).2
     have hA_ne : A ≠ ⊥ := fun hbot => by
       rw [hbot, u₀.property.1] at hu₀A; exact Bool.false_ne_true hu₀A
@@ -748,7 +750,7 @@ private theorem exists_continuum_disjoint_open {X : Type} [TopologicalSpace X]
     · exact hs.2.2.2.2.2.2
   have hT_disj : ∀ (l : List Bool), Disjoint (T (true :: l)) (T (false :: l)) := fun l => by
     have hs := hStep (hT_ok l).1 (hT_ok l).2.1
-    dsimp only [T]; simpa using hs.2.2.2.2.1
+    dsimp only [T]; simpa only [↓reduceIte, Bool.false_eq_true] using hs.2.2.2.2.1
   let pref : (ℕ → Bool) → ℕ → List Bool := fun b n =>
     Nat.rec [] (fun k acc => b k :: acc) n
   have hex : ∀ b : ℕ → Bool, ∃ V : Set X, IsOpen V ∧ V.Nonempty ∧ ∀ n, V ⊆ T (pref b n) := fun b =>
@@ -847,7 +849,9 @@ private theorem exists_omegaOne_partition_deciding (hch : (𝔠 : Cardinal.{0}) 
     refine le_antisymm
       ((Cardinal.mk_le_mk_of_subset (hℳ.2.1.trans fun _ h => h.1)).trans hPBcard) ?_
     calc (𝔠 : Cardinal.{0}) = #(ℕ → Bool) := by
-          simp [Cardinal.prod_const, Cardinal.two_power_aleph0]
+          simp only [Cardinal.mk_pi, Cardinal.mk_fintype, Fintype.card_bool, Nat.cast_ofNat,
+              Cardinal.prod_const, Cardinal.lift_eq_id, id_eq, Cardinal.mk_eq_aleph0,
+              Cardinal.two_power_aleph0]
       _ = #𝒢₀ := Cardinal.eq.mpr ⟨Equiv.ofInjective G hGinj⟩
       _ ≤ #ℳ := Cardinal.mk_le_mk_of_subset hℳ.1
   obtain ⟨eqM⟩ := Cardinal.eq.mp hℳcard.symm
@@ -1184,8 +1188,8 @@ private theorem build_tree_level_step (hch : (𝔠 : Cardinal.{0}) = ℵ₁)
             let s : Set.Iio (Order.succ β) → Ω₁ := fun δ =>
               if h : δ.val < β then s₀ ⟨δ.val, h⟩ else γ
             have hs_res : restrictBranch hβα.le s = s₀ := by
-              funext ⟨δ, hδ⟩; simp [restrictBranch, s, mem_Iio.mp hδ]
-            have hs_last : s ⟨β, hβα⟩ = γ := by simp [s]
+              funext ⟨δ, hδ⟩; simp only [restrictBranch, mem_Iio.mp hδ, ↓reduceDIte, s]
+            have hs_last : s ⟨β, hβα⟩ = γ := by simp only [lt_self_iff_false, ↓reduceDIte, s]
             obtain ⟨x, ⟨hxV, _⟩, hxch⟩ := hγ
             refine ⟨s, ⟨x, hxV, ?_⟩⟩
             dsimp only [L]; rw [hs_res, hs_last]; exact hxch }
@@ -1284,7 +1288,7 @@ private theorem exists_treePiBase_of_goodPiBase (hch : (𝔠 : Cardinal.{0}) = �
       nonempty := fun s => (levels s.1).property.nonempty s.2
       anti := fun {s t} ⟨hst, hfun⟩ => by
         have hres : restrictBranch hst t.2 = s.2 := funext hfun
-        simpa [W, hres] using hlevels_anti hst t.2
+        simpa only [ge_iff_le, hres, W] using hlevels_anti hst t.2
       disj := fun {s t} h1 h2 => by
         rcases le_total s.1 t.1 with hst | hts
         · have hne : restrictBranch hst t.2 ≠ s.2 := fun h => h1 ⟨hst, fun β => congrFun h β⟩
@@ -1346,7 +1350,7 @@ private theorem hasGoodPiBase_prod {X Y : Type} [TopologicalSpace X] [Topologica
   refine ⟨⟨Set.range fun p : PBX × PBY => p.1.val ×ˢ p.2.val, ?_, ?_, ?_⟩, ?_, ?_⟩
   · calc #(Set.range fun p : PBX × PBY => p.1.val ×ˢ p.2.val)
         ≤ #(PBX × PBY) := Cardinal.mk_range_le
-      _ = #PBX * #PBY := by simp [Cardinal.mk_prod]
+      _ = #PBX * #PBY := by simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, id_eq]
       _ ≤ 𝔠 * 𝔠 := mul_le_mul' hPXcard hPYcard
       _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_le_continuum
   · rintro _ ⟨⟨A, B⟩, rfl⟩
@@ -1465,11 +1469,13 @@ private theorem betaNatRemainder_compact : CompactSpace BetaNatRemainder := by
         have hfin : sᶜ.Finite := Filter.mem_cofinite.mp hs
         have hcmem : sᶜ ∈ u := Ultrafilter.compl_mem_iff_notMem.mpr hsu
         have hbi : (⋃ n ∈ sᶜ, ({n} : Set ℕ)) ∈ u := by
-          convert hcmem using 1; ext x; simp
+          convert hcmem using 1; ext x; simp only [mem_compl_iff, mem_iUnion, mem_singleton_iff,
+              exists_prop, exists_eq_right']
         obtain ⟨n, _, hsn⟩ := (Ultrafilter.finite_biUnion_mem_iff hfin).mp hbi
         exact ⟨n, hsn⟩
       · rintro ⟨n, hsn⟩ hle
-        have hcof : ({n}ᶜ : Set ℕ) ∈ cofinite := by simp
+        have hcof : ({n}ᶜ : Set ℕ) ∈ cofinite := by simp only [mem_cofinite, compl_compl,
+            finite_singleton]
         exact Ultrafilter.compl_mem_iff_notMem.mp (hle hcof) hsn
     rw [hcompl]
     exact isOpen_iUnion fun n => ultrafilter_isOpen_basic {n}
@@ -1514,7 +1520,7 @@ private theorem hasGoodPiBase_betaNatRemainder : HasGoodPiBase BetaNatRemainder 
   · calc #(Set.range (fun A : {A : Set ℕ // A.Infinite} => clop A.val))
         ≤ #{A : Set ℕ // A.Infinite} := Cardinal.mk_range_le
       _ ≤ #(Set ℕ) := Cardinal.mk_subtype_le _
-      _ = 𝔠 := by simp [Cardinal.mk_set, Cardinal.two_power_aleph0]
+      _ = 𝔠 := by simp only [Cardinal.mk_set, Cardinal.mk_eq_aleph0, Cardinal.two_power_aleph0]
   · rintro _ ⟨A, rfl⟩; exact ⟨hclop_open A.val, hclop_ne A.property⟩
   · intro V hVo ⟨u, huV⟩
     obtain ⟨A, hAu, hAV⟩ := hclop_nhds hVo huV
@@ -1597,7 +1603,7 @@ private theorem tentFun_le_one {a r : ℝ} (hr : 0 < r) (t : ℝ) : tentFun a r 
   linarith
 
 private theorem tentFun_self (a r : ℝ) : tentFun a r a = 1 := by
-  simp [tentFun]
+  simp only [tentFun, sub_self, abs_zero, zero_div, sub_zero, zero_le_one, sup_of_le_right]
 
 private theorem tentFun_eq_zero_of_ge {a r t : ℝ} (hr : 0 < r) (h : r ≤ |t - a|) :
     tentFun a r t = 0 := by
@@ -1655,7 +1661,8 @@ private theorem exists_disjoint_tent_map (x ε : ℕ → ℝ)
       push_cast [N]; linarith
     have hsum_cont : Continuous (fun t => ∑ n ∈ Finset.range N, tentFun (x n) (ε n) t) := by
       induction N with
-      | zero => simpa using (continuous_const : Continuous fun _ : ℝ => (0 : ℝ))
+      | zero => simpa only [Finset.range_zero,
+          Finset.sum_empty] using (continuous_const : Continuous fun _ : ℝ => (0 : ℝ))
       | succ k ih =>
         have hfun : (fun t => ∑ n ∈ Finset.range (k + 1), tentFun (x n) (ε n) t) =
             fun t => (∑ n ∈ Finset.range k, tentFun (x n) (ε n) t) + tentFun (x k) (ε k) t :=
@@ -1792,7 +1799,9 @@ private theorem rStar_piBase :
       (Cardinal.mk_subtype_le _).trans Cardinal.mk_real.le
     have hrat : #ℚ ≤ ℵ₀ := Cardinal.mk_le_aleph0
     calc #(C(ℝ, unitInterval)) ≤ #(ℚ → unitInterval) := Cardinal.mk_le_of_injective hinj
-      _ = #(unitInterval) ^ #ℚ := by simp [Cardinal.prod_const]
+      _ = #(unitInterval) ^ #ℚ := by simp only [Cardinal.mk_pi, Cardinal.mk_unitInterval,
+          Cardinal.prod_const, Cardinal.lift_eq_id, id_eq, Cardinal.mk_eq_aleph0,
+          Cardinal.continuum_power_aleph0]
       _ ≤ (𝔠 : Cardinal.{0}) ^ #ℚ := Cardinal.power_le_power_right hunit
       _ ≤ (𝔠 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) :=
           Cardinal.power_le_power_left
@@ -1888,7 +1897,7 @@ private theorem rStar_tent_set (x ε : ℕ → ℝ)
       have hcl :
           ClusterPt (H p : ℝ) (Filter.map (fun n => (H (stoneCechUnit (x n)) : ℝ)) atTop) := by
         have := hp.map hcont.continuousAt tendsto_map
-        simpa [Filter.map_map, Function.comp_def] using this
+        simpa only [comp_def, map_map] using this
       have hconst : (fun n => (H (stoneCechUnit (x n)) : ℝ)) = fun _ => 1 := funext fun n => by
         have h1 : H (stoneCechUnit (x n)) = h (x n) := stoneCechExtend_stoneCechUnit h.continuous _
         rw [h1]; exact hh1 n
@@ -1968,7 +1977,8 @@ private theorem rStar_no_isolated (U : Set RStar) (hUo : IsOpen U) (hUne : U.Non
     intro n; cases n with
     | zero =>
       have hsp := Classical.choose_spec (Classical.choose_spec (hpick 1))
-      simpa [seq] using hsp
+      simpa only [CharP.cast_eq_zero, zero_add, one_div, exists_and_left, sup_le_iff, Nat.rec_zero,
+          seq] using hsp
     | succ k =>
       have hsp := Classical.choose_spec (Classical.choose_spec
         (hpick (max ((k : ℝ) + 2) (|(seq k).1| + 2))))
@@ -2126,7 +2136,8 @@ private theorem rStar_omega_closed (U : ℕ → Set RStar)
     intro n; cases n with
     | zero =>
       have hsp := Classical.choose_spec (Classical.choose_spec (hpick 0 1))
-      simpa [seq] using hsp
+      simpa only [CharP.cast_eq_zero, zero_add, one_div, exists_and_left, sup_le_iff, Nat.rec_zero,
+          seq] using hsp
     | succ k =>
       have hsp := Classical.choose_spec (Classical.choose_spec
         (hpick (k + 1) (max ((k : ℝ) + 2) (|(seq k).1| + 2))))
@@ -2388,7 +2399,7 @@ theorem exists_countable_natCastFun_ne {x : ι → ℕ} {k : ℕ} (hx : x ∈ ex
   refine ⟨k, ?_⟩
   have h : {i : ι | natCastFun x i ≠ (k : ℝ)} = {i | x i ≠ k} := by
     ext i
-    simp [natCastFun]
+    simp only [natCastFun, ne_eq, Nat.cast_inj, mem_ofPred_eq]
   rw [h]
   exact countable_ne_of_mem_exceptional hx
 
@@ -2461,7 +2472,7 @@ theorem not_normalSpace_countablyConstant (hι : ¬Countable ι) :
   let e : CountablyConstant ι := ⟨natCastFun z, ⟨((1 : ℕ) : ℝ), by
     have h : {i : ι | natCastFun z i ≠ ((1 : ℕ) : ℝ)} = {i | z i ≠ 1} := by
       ext i
-      simp [natCastFun]
+      simp only [natCastFun, Nat.cast_one, ne_eq, Nat.cast_eq_one, mem_ofPred_eq]
     rw [h]
     exact hzc⟩⟩
   exact Set.disjoint_left.mp hUV (show e ∈ Subtype.val ⁻¹' U' from hzU)
@@ -3045,7 +3056,7 @@ theorem earlier_wf : WellFounded Earlier := by
     refine Acc.intro _ ?_
     rintro a ⟨n, i, hi⟩
     exact ih n (a, i) (List.mem_toFinset.mp hi)
-  · simp
+  · simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true]
   · intro v l hv hl w hw
     rcases List.mem_cons.mp hw with rfl | hw
     · exact hv
@@ -3108,7 +3119,7 @@ theorem face_of_mem {x : Point} {A : Finset Vertex} (h : x ∈ cylinder A) : Fac
 
 theorem Face.valid {F : Finset Vertex} (h : Face F) : ∀ v ∈ F, Valid v.1 := by
   induction h with
-  | empty => simp
+  | empty => simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]
   | step b hs hf hd n _ h ih =>
     intro v hv
     rcases h v hv with h' | ⟨h', -⟩
@@ -3176,7 +3187,7 @@ theorem Face.exclude {b : Block} {v w : Vertex} {k j : ℕ}
     {F : Finset Vertex} (hF : Face F) :
     (b, k) ∈ F → (b, j) ∈ F → w ∈ F → v ∉ F := by
   induction hF with
-  | empty => simp
+  | empty => simp only [Finset.notMem_empty, not_false_eq_true, implies_true]
   | step a _ _ _ n _ h ih =>
     intro hbk hbj hfw hfv
     by_cases hba : b = a
@@ -3221,7 +3232,8 @@ theorem exists_guard (x : Point) (v : Vertex) (h : v ∉ support x.val) :
         (by simp [A]) (by simp [A]) (by simp [A]) (by simp)
   · refine ⟨∅, by simp [cylinder], ?_⟩
     intro y _ hy
-    have hm : y ∈ cylinder {v} := by simpa [cylinder] using hy
+    have hm : y ∈ cylinder {v} := by simpa only [cylinder, Finset.coe_singleton,
+        singleton_subset_iff, mem_ofPred_eq] using hy
     exact hf ((face_of_mem hm).valid v (by simp)).2.1
 
 /-! ### The topology and separation -/
@@ -3281,11 +3293,12 @@ instance : CompletelyRegularSpace Point where
     obtain ⟨F, hxF, hF⟩ := hK.isOpen_compl x hx
     refine ⟨(cylinder F).piecewise (fun _ => 0) (fun _ => 1), ?_, ?_, ?_⟩
     · apply continuous_piecewise _ continuousOn_const continuousOn_const
-      simp [(isClisOpen_cylinder F).frontier_eq]
-    · simp [hxF]
+      simp only [(isClisOpen_cylinder F).frontier_eq, mem_empty_iff_false, zero_ne_one, imp_self,
+          implies_true]
+    · simp only [hxF, piecewise_eq_of_mem]
     · intro y hy
       have hn : y ∉ cylinder F := fun h => hF h hy
-      simp [hn]
+      simp only [hn, not_false_eq_true, piecewise_eq_of_notMem, Pi.one_apply]
 
 
 /-! ### Point-countability and noncompactness -/
@@ -3334,7 +3347,7 @@ theorem not_compactSpace : ¬ CompactSpace Point := by
   rcases hmem with he | he
   · exact ht (Finset.mem_image.mpr ⟨v, hv, congrArg tag he⟩)
   · obtain ⟨n, hn⟩ := he.exists
-    simp [x, constantPoint] at hn
+    simp only [constantPoint, row_code, Finset.notMem_empty, x] at hn
 
 /-! ### Pseudocompactness -/
 
@@ -3355,8 +3368,9 @@ theorem stable_subseq (d : ℕ → Finset Vertex) :
       (tendsto_pi_nhds.mp ha w).eventually
         ((isOpen_discrete {a w}).mem_nhds (mem_singleton _))
     cases e : a w with
-    | false => right; simpa [e, f, w, Function.comp_def] using he
-    | true => left; simpa [e, f, w, Function.comp_def] using he
+    | false => right; simpa only [comp_apply, eventually_atTop, e, decide_eq_false_iff_not, f,
+        w] using he
+    | true => left; simpa only [comp_apply, eventually_atTop, e, decide_eq_true_eq, f, w] using he
   · exact Or.inr (Eventually.of_forall fun n hn => hv (mem_iUnion.mpr ⟨φ n, hn⟩))
 
 /-- A stable sequence of faces clusters at a point in the sense of the positive cylinders. -/
@@ -3480,15 +3494,16 @@ theorem CubeFamily.surjection {D : Set (Set X)} (h : CubeFamily D) :
     · obtain ⟨V, hV, hmem⟩ := hcl U U.property
       refine isOpen_induced_iff.mpr ⟨V, hV, ?_⟩
       ext x
-      simp [f, hmem x x.property]
+      simp only [mem_preimage, hmem x x.property, mem_singleton_iff, decide_eq_false_iff_not, f]
     · refine isOpen_induced_iff.mpr ⟨U.val, ho U U.property, ?_⟩
       ext x
-      simp [f]
+      simp only [mem_preimage, mem_singleton_iff, decide_eq_true_eq, f]
   · let A := {U : Set X | ∃ hU : U ∈ D, b ⟨U, hU⟩ = true}
     obtain ⟨x, hx, hmem⟩ := hp A (fun _ ⟨hU, _⟩ ↦ hU)
     refine ⟨⟨x, hx⟩, funext fun U ↦ ?_⟩
     apply Bool.eq_iff_iff.mpr
-    simp [f, hmem U U.property, A, U.property]
+    simp only [hmem U U.property, mem_ofPred_eq, Subtype.coe_eta, U.property, exists_const,
+        Bool.decide_eq_true, f, A]
 
 /-- Each coordinate of a surjection from a closed subspace to a cube can be
 represented by an ambient open. Distinct coordinates require distinct opens. -/
@@ -3506,7 +3521,7 @@ theorem cubeFamily_of_surjection {ι : Type} {K : Set X} (hK : IsClosed K)
     obtain ⟨x, hx⟩ := hs fun k ↦ decide (i = k)
     have hxi : x.val ∈ U i := (hu i x).mpr (by simp [hx])
     have hxj := (hu j x).mp (he ▸ hxi)
-    simpa [hx] using hxj
+    simpa only [hx, decide_eq_true_eq] using hxj
   refine ⟨range U, ⟨?_, K, hK, ?_, ?_⟩, lift_inj.mp (mk_range_eq_of_injective hi)⟩
   · rintro _ ⟨i, rfl⟩
     exact ho i
@@ -3538,8 +3553,8 @@ private theorem dyadic_of_surjection {ι : Type} {K : Set X} (hK : IsClosed K)
   · obtain ⟨x, hx⟩ := hs fun i ↦ decide (i ∈ F)
     refine ⟨x, mem_iInter₂.mpr fun i hi ↦ ⟨x, ?_, rfl⟩,
       mem_iInter₂.mpr fun i hi ↦ ⟨x, ?_, rfl⟩⟩
-    · simp [hx, hi]
-    · simp [hx, Finset.disjoint_right.mp hdisj hi]
+    · simp only [mem_ofPred_eq, hx, hi, decide_true]
+    · simp only [mem_ofPred_eq, hx, Finset.disjoint_right.mp hdisj hi, decide_false]
 
 /-- The closed-subspace cube image of weight continuum supplied by a copy of `βℕ`. -/
 theorem exists_isClosed_cube_of_containsBetaNat [CompactSpace X] [T2Space X]
@@ -3675,20 +3690,20 @@ private def clopenSwapFun (h : X ≃ₜ X) (C : Set X) (x : X) : X :=
 private lemma clopenSwapFun_of_mem {h : X ≃ₜ X} {C : Set X} {x : X} (hx : x ∈ C) :
     clopenSwapFun h C x = h x := by
   classical
-  simp [clopenSwapFun, hx]
+  simp only [clopenSwapFun, hx, ↓reduceIte]
 
 private lemma clopenSwapFun_of_mem_image {h : X ≃ₜ X} {C : Set X}
     (hdisj : Disjoint C (h '' C)) {x : X} (hx : x ∈ h '' C) :
     clopenSwapFun h C x = h.symm x := by
   classical
   have hxC : x ∉ C := fun hmem => Set.disjoint_left.mp hdisj hmem hx
-  simp [clopenSwapFun, hxC, hx]
+  simp only [clopenSwapFun, hxC, ↓reduceIte, hx]
 
 private lemma clopenSwapFun_of_not_mem {h : X ≃ₜ X} {C : Set X} {x : X}
     (hxC : x ∉ C) (hxhC : x ∉ h '' C) :
     clopenSwapFun h C x = x := by
   classical
-  simp [clopenSwapFun, hxC, hxhC]
+  simp only [clopenSwapFun, hxC, ↓reduceIte, hxhC]
 
 private lemma clopenSwapFun_involutive {h : X ≃ₜ X} {C : Set X}
     (hdisj : Disjoint C (h '' C)) :
@@ -3721,7 +3736,7 @@ private lemma continuous_clopenSwapFun {h : X ≃ₜ X} {C : Set X}
       exact (clopenSwapFun_of_mem_image hdisj hy).symm
     · have hU : IsOpen (C ∪ h '' C)ᶜ := (hC.isClosed.union hhC.isClosed).isOpen_compl
       have hxU : x ∈ (C ∪ h '' C)ᶜ := by
-        simp [hxC, hxhC]
+        simp only [compl_sup, mem_inter_iff, mem_compl_iff, hxC, not_false_eq_true, hxhC, and_self]
       refine (continuous_id.continuousAt (x := x)).congr ?_
       filter_upwards [hU.mem_nhds hxU] with y hy
       simp only [mem_compl_iff, mem_union, not_or] at hy
@@ -4013,26 +4028,32 @@ private theorem from_bottom {k r} (i : Fin k) (x : Point k r) :
   cases x with
   | a j s => by_cases h : i = j <;> simp [Rel, Step, strand, level, h]
   | b j s => by_cases h : i = j <;> simp [Rel, Step, strand, level, h]
-  | c j s => simp [Rel, Step, strand, level]
-  | extra j => simp [Rel, Step, strand, level]
+  | c j s => simp only [Rel, strand, reduceCtorEq, Step, level, ↓reduceIte, Order.lt_two_iff,
+      zero_le, Nat.reduceEqDiff, false_or, true_or, and_self, or_true]
+  | extra j => simp only [Rel, strand, reduceCtorEq, Step, level, ↓reduceIte, Order.lt_two_iff,
+      zero_le, Nat.reduceEqDiff, false_or, true_or, and_self, or_true]
 
 private theorem to_top {k r} (i : Fin k) (x : Point k r) :
     Rel i x (.b i (!(strand i x))) := by
   cases x with
   | a j s => by_cases h : i = j <;> simp [Rel, Step, strand, level, h]
   | b j s => by_cases h : i = j <;> simp [Rel, Step, strand, level, h]
-  | c j s => simp [Rel, Step, strand, level]
-  | extra j => simp [Rel, Step, strand, level]
+  | c j s => simp only [Rel, strand, reduceCtorEq, Step, ↓reduceIte, Bool.not_not, level,
+      Nat.reduceLT, OfNat.ofNat_ne_zero, true_or, or_true, and_self]
+  | extra j => simp only [Rel, strand, Bool.not_false, reduceCtorEq, Step, ↓reduceIte,
+      Bool.not_true, level, Nat.reduceLT, OfNat.ofNat_ne_zero, true_or, or_true, and_self]
 
 private def bridge {k} (i j : Fin k) : Fin (3 * k) := ⟨i.val + 2 * j.val, by omega⟩
 
 private theorem top_to_bridge {k r} {i j : Fin k} (hij : i ≠ j) (s : Bool) :
     Rel j (.b i s : Point k r) (.c (bridge j i) s) := by
-  simp [Rel, Step, strand, level, key, bridge, Ne.symm hij]
+  simp only [Rel, bridge, reduceCtorEq, Step, strand, Ne.symm hij, ↓reduceIte, level,
+      Order.lt_two_iff, Std.le_refl, one_ne_zero, Nat.reduceEqDiff, key, or_true, and_self]
 
 private theorem bridge_to_bottom {k r} {i j : Fin k} (hij : i ≠ j) (s : Bool) :
     Rel i (.c (bridge j i) s : Point k r) (.a j s) := by
-  simp [Rel, Step, strand, level, key, bridge, hij]
+  simp only [Rel, bridge, reduceCtorEq, Step, strand, level, hij, ↓reduceIte, Nat.lt_add_one,
+      OfNat.ofNat_ne_zero, Nat.reduceEqDiff, key, or_true, and_self]
 
 private theorem all_of_both {k r} {i j : Fin k} (hij : i ≠ j) (U : Set (Point k r))
     (hi : ∀ x ∈ U, ∀ y, Rel i x y → y ∈ U) (hj : ∀ x ∈ U, ∀ y, Rel j x y → y ∈ U)
@@ -4107,7 +4128,7 @@ private theorem complement {α : Type} {k r} (e : α ≃ Point k r) {i j : Fin k
       (fun x hx y hxy => hU.2 _ hx _ (by simpa using hxy)) (hne.preimage e.symm.surjective)
     exact eq_univ_of_forall fun x => by
       have := eq_univ_iff_forall.mp h (e x)
-      simpa using this
+      simpa only [mem_preimage, Equiv.symm_apply_apply] using this
 
 private theorem point_card (k r : ℕ) : Fintype.card (Point k r) = 10 * k + r := by
   let e : Point k r ≃ ((Fin k × Bool) ⊕ (Fin k × Bool) ⊕ (Fin (3 * k) × Bool) ⊕ Fin r) :=
@@ -4124,7 +4145,7 @@ private theorem point_card (k r : ℕ) : Fintype.card (Point k r) = 10 * k + r :
       left_inv := by rintro (_ | _ | _ | _) <;> rfl
       right_inv := by rintro (⟨_, _⟩ | ⟨_, _⟩ | ⟨_, _⟩ | _) <;> rfl }
   rw [Fintype.card_congr e]
-  simp
+  simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool]
   omega
 
 /-- Every finite set of size at least two has at least a twentieth as many pairwise
@@ -4263,12 +4284,12 @@ theorem disproved : ¬ PearlTopologyProceedings1.PearlH15ExpansiveGageExtendsToF
       have := hF p hp
       rw [mem_singleton_iff] at this
       subst this
-      simp [d, hε]
+      simp only [d, ↓reduceIte, hε]
   · intro p hp x y hxy
     rw [mem_singleton_iff] at hp
     subst hp
     by_cases hxy' : x = y
-    · subst hxy'; simp [d]
+    · subst hxy'; simp only [d, ↓reduceIte, Std.le_refl]
     · simp [d, hxy'] at hxy; norm_num at hxy
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4340

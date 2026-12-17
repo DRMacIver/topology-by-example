@@ -193,7 +193,8 @@ theorem exists_subinterval_dense_of_countable_cover {ι : Type*} [Countable ι]
   have hW_inter_dense : Dense (⋂ i, W i) := dense_iInter_of_isOpen hW_open hW_dense
   have hres_dense : Dense (G ∩ ⋂ i, W i) := by
     have hEq : G ∩ ⋂ i, W i = ⋂ b : Bool, if b then G else ⋂ i, W i := by
-      ext x; simp [Bool.forall_bool, and_comm]
+      ext x; simp only [mem_inter_iff, mem_iInter, Bool.forall_bool, Bool.false_eq_true,
+          ↓reduceIte, and_comm]
     rw [hEq]
     refine dense_iInter_of_isGδ_countable (fun b ↦ by cases b <;> assumption)
       (fun b ↦ by cases b <;> assumption)
@@ -244,7 +245,7 @@ theorem le_of_forall_disc_le {f : Niemytzki → ℝ} (hf : Continuous f) {x r c 
       nlinarith
   have hmem : f (Niemytzki.axisPt x) ∈ closure (Iic c) :=
     (hf.closure_preimage_subset (Iic c)) (closure_mono (fun q hq ↦ hle q hq) hcl)
-  simpa [isClosed_Iic.closure_eq] using hmem
+  simpa only [ge_iff_le, isClosed_Iic.closure_eq, mem_Iic] using hmem
 
 /-- If `f : Niemytzki → ℝ` is continuous and `c ≤ f q` on `disc x r` (`r > 0`), then
 `c ≤ f (axisPt x)`. -/
@@ -386,15 +387,16 @@ theorem isGδ_of_isClosed_niemytzki {F : Set Niemytzki} (hF : IsClosed F) : IsG�
         · obtain ⟨x, rfl⟩ : ∃ x, p = Niemytzki.axisPt x := ⟨_, Niemytzki.eq_axisPt h0⟩
           obtain ⟨y, hyF, hmem⟩ := mem_iUnion₂.mp (mem_iInter.mp hp 0)
           rcases hmem with hEq | hdisc
-          · have hxy : x = y := by simpa using congrArg (fun q ↦ q.toPlane.1) hEq
+          · have hxy : x = y := by simpa only [
+              Niemytzki.toPlane_axisPt] using congrArg (fun q ↦ q.toPlane.1) hEq
             exact ⟨hxy ▸ hyF, by simp [Niemytzki.axis]⟩
           · have := Niemytzki.pos_of_mem_disc hdisc
-            simp at this
+            simp only [Niemytzki.toPlane_axisPt, lt_self_iff_false] at this
         · have hpos : 0 < p.toPlane.2 := lt_of_le_of_ne p.snd_nonneg (Ne.symm h0)
           obtain ⟨k, hk⟩ := exists_nat_one_div_lt (show 0 < p.toPlane.2 / 2 by linarith)
           obtain ⟨y, _, hmem⟩ := mem_iUnion₂.mp (mem_iInter.mp hp k)
           rcases hmem with rfl | hdisc
-          · simp at h0
+          · simp only [Niemytzki.toPlane_axisPt, not_true_eq_false] at h0
           · simp only [Niemytzki.disc, mem_ofPred_eq] at hdisc
             nlinarith [sq_nonneg (p.toPlane.1 - y)]
     rw [hF1_eq]
@@ -457,7 +459,7 @@ instance instTopologicalSpace : TopologicalSpace RawL where
     refine ⟨fun m n ↦ ?_, fun ⟨U, hU𝒮, hU0⟩ ↦ ?_⟩
     · have hEq : {p : Niemytzki | pt p m n ∈ ⋃₀ 𝒮} =
           ⋃ U ∈ 𝒮, {p : Niemytzki | pt p m n ∈ U} := by
-        ext p; simp
+        ext p; simp only [mem_sUnion, mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [hEq]
       exact isOpen_biUnion fun U hU ↦ (h𝒮 U hU).1 m n
     · obtain ⟨k, hk⟩ := (h𝒮 U hU𝒮).2 hU0
@@ -466,18 +468,23 @@ instance instTopologicalSpace : TopologicalSpace RawL where
 theorem isOpen_tail (k : ℕ) : IsOpen (tail k) := by
   refine ⟨fun m n ↦ ?_, fun _ ↦ ⟨k, subset_rfl⟩⟩
   by_cases h : k ≤ m ∧ k ≤ n
-  · have hEq : {p : Niemytzki | pt p m n ∈ tail k} = univ := by ext p; simp [tail, h]
+  · have hEq : {p : Niemytzki | pt p m n ∈ tail k} = univ := by ext p; simp only [tail,
+      mem_ofPred_eq, h, and_self, ofPred_true, mem_univ]
     rw [hEq]; exact isOpen_univ
-  · have hEq : {p : Niemytzki | pt p m n ∈ tail k} = ∅ := by ext p; simp [tail, h]
+  · have hEq : {p : Niemytzki | pt p m n ∈ tail k} = ∅ := by ext p; simp only [tail, mem_ofPred_eq,
+      h, ofPred_false, mem_empty_iff_false]
     rw [hEq]; exact isOpen_empty
 
 theorem isClosed_tail (k : ℕ) : IsClosed (tail k) := by
   rw [← isOpen_compl_iff]
   refine ⟨fun m n ↦ ?_, fun h ↦ absurd trivial h⟩
   by_cases h : k ≤ m ∧ k ≤ n
-  · have hEq : {p : Niemytzki | pt p m n ∈ (tail k)ᶜ} = ∅ := by ext p; simp [tail, h]
+  · have hEq : {p : Niemytzki | pt p m n ∈ (tail k)ᶜ} = ∅ := by ext p; simp only [tail,
+      mem_compl_iff, mem_ofPred_eq, h, and_self, not_true_eq_false, ofPred_false,
+      mem_empty_iff_false]
     rw [hEq]; exact isOpen_empty
-  · have hEq : {p : Niemytzki | pt p m n ∈ (tail k)ᶜ} = univ := by ext p; simp [tail, h]
+  · have hEq : {p : Niemytzki | pt p m n ∈ (tail k)ᶜ} = univ := by ext p; simp only [tail,
+      mem_compl_iff, mem_ofPred_eq, h, not_false_eq_true, ofPred_true, mem_univ]
     rw [hEq]; exact isOpen_univ
 
 theorem isClosed_sheet_image (m n : ℕ) {F : Set Niemytzki} (hF : IsClosed F) :
@@ -487,7 +494,8 @@ theorem isClosed_sheet_image (m n : ℕ) {F : Set Niemytzki} (hF : IsClosed F) :
   · by_cases h : m = m' ∧ n = n'
     · rcases h with ⟨rfl, rfl⟩
       have hEq : {p : Niemytzki | pt p m n ∈ ((fun q ↦ pt q m n) '' F)ᶜ} = Fᶜ := by
-        ext p; simp
+        ext p; simp only [mem_compl_iff, mem_image, pt.injEq, and_self, and_true, exists_eq_right,
+            mem_ofPred_eq]
       rw [hEq]; exact hF.isOpen_compl
     · have hEq : {p : Niemytzki | pt p m' n' ∈ ((fun q ↦ pt q m n) '' F)ᶜ} = univ := by
         ext p
@@ -502,7 +510,8 @@ theorem isClosed_sheet_image (m n : ℕ) {F : Set Niemytzki} (hF : IsClosed F) :
 theorem isClosed_singleton_none : IsClosed ({none} : Set RawL) := by
   rw [← isOpen_compl_iff]
   refine ⟨fun m n ↦ ?_, fun h ↦ absurd rfl h⟩
-  have hEq : {p : Niemytzki | pt p m n ∈ ({none} : Set RawL)ᶜ} = univ := by ext p; simp
+  have hEq : {p : Niemytzki | pt p m n ∈ ({none} : Set RawL)ᶜ} = univ := by ext p; simp only [
+      mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true, ofPred_true, mem_univ]
   rw [hEq]; exact isOpen_univ
 
 open Classical in
@@ -522,7 +531,7 @@ def glueSetoid : Setoid RawL := Setoid.ker glueKey
 theorem glue_none_iff (x : RawL) : glueSetoid.r none x ↔ x = none := by
   change glueKey none = glueKey x ↔ x = none
   cases x with
-  | none => simp [glueKey]
+  | none => simp only [glueKey]
   | pt p m n =>
     simp only [glueKey, reduceCtorEq, iff_false]
     split_ifs <;> simp
@@ -710,7 +719,9 @@ private theorem isOpen_satOpenTail (k : ℕ) : IsOpen (satOpenTail k) := by
           exact hnk (RawL.pt.inj hEq').2.2
         rw [hEq]; exact isOpen_univ
     · have hEq : {p : Niemytzki | RawL.pt p m n ∈ satOpenTail k} = ∅ := by
-        ext p; simp [satOpenTail, RawL.tail, hmn]
+        ext p; simp only [satOpenTail, RawL.tail, ge_iff_le, Set.mem_sdiff, mem_ofPred_eq, hmn,
+            RawL.pt.injEq, ↓existsAndEq, true_and, not_and, false_and, ofPred_false,
+            mem_empty_iff_false]
       rw [hEq]; exact isOpen_empty
   · refine ⟨?_, ?_⟩
     · cases x with
@@ -918,7 +929,8 @@ instance regularSpace : RegularSpace HartLibrary := by
         refine ⟨fun m₀ n₀ ↦ ?_, fun ⟨_, _, h⟩ ↦ by cases h⟩
         by_cases h1 : m = m₀ ∧ n = n₀
         · rcases h1 with ⟨rfl, rfl⟩
-          have hEq : {q : Niemytzki | RawL.pt q m n ∈ Vraw} = V₁ := by ext q; simp [Vraw]
+          have hEq : {q : Niemytzki | RawL.pt q m n ∈ Vraw} = V₁ := by ext q; simp only [mem_image,
+              RawL.pt.injEq, and_self, and_true, exists_eq_right, ofPred_mem_eq, Vraw]
           rw [hEq]; exact hV₁o
         · have hEq : {q : Niemytzki | RawL.pt q m₀ n₀ ∈ Vraw} = ∅ := by
             ext q
@@ -993,13 +1005,13 @@ theorem not_completelyRegularSpace : ¬ CompletelyRegularSpace HartLibrary := by
   let f : HartLibrary → ℝ := fun y ↦ 1 - (g y : ℝ)
   have hf_cont : Continuous f := continuous_const.sub (continuous_subtypeVal.comp hg_cont)
   have hf_nonneg : ∀ y, 0 ≤ f y := fun y ↦ sub_nonneg.mpr (g y).property.2
-  have hf_infty : f infty = 1 := by simp [f, hg_infty]
+  have hf_infty : f infty = 1 := by simp only [hg_infty, Icc.coe_zero, sub_zero, f]
   have hf_zero : ∀ (x : ℝ) (m : ℕ), f (pi (RawL.pt (Niemytzki.axisPt x) m 0)) = 0 := by
     intro x m
     have hmem : pi (RawL.pt (Niemytzki.axisPt x) m 0) ∈ pi '' F₀ :=
       ⟨RawL.pt (Niemytzki.axisPt x) m 0, ⟨x, m, rfl⟩, rfl⟩
     have hg1 : g (pi (RawL.pt (Niemytzki.axisPt x) m 0)) = 1 := hg_F (not_not.mpr hmem)
-    simp [f, hg1]
+    simp only [hg1, Icc.coe_one, sub_self, f]
   let sheetF : ℕ → ℕ → Niemytzki → ℝ := fun m n p ↦ f (pi (RawL.pt p m n))
   have hsheetF_cont : ∀ m n, Continuous (sheetF m n) := fun m n ↦ by
     refine hf_cont.comp (continuous_pi.comp ?_)
@@ -1013,8 +1025,10 @@ theorem not_completelyRegularSpace : ¬ CompletelyRegularSpace HartLibrary := by
     congr 1
     rw [pi_eq_pi_iff, RawL.glue_pt_iff]
     refine ⟨rfl, rfl, ?_⟩
-    have hnotIrr : ¬ Irrational (q : ℝ) := by simp [Irrational]
-    simp [Niemytzki.toPlane_axisPt, hnotIrr]
+    have hnotIrr : ¬ Irrational (q : ℝ) := by simp only [Irrational, mem_range, Rat.cast_inj,
+        exists_eq, not_true_eq_false, not_false_eq_true]
+    simp only [Niemytzki.toPlane_axisPt, ↓reduceIte, hnotIrr, ne_eq, OfNat.ofNat_ne_zero,
+        not_false_eq_true, mul_div_cancel_left₀]
     omega
   have hglue_P : ∀ (m k : ℕ) (x : ℝ), Irrational x →
       sheetF m (2 * k + 2) (Niemytzki.axisPt x) = sheetF m (2 * k + 1) (Niemytzki.axisPt x) := by
@@ -1023,7 +1037,7 @@ theorem not_completelyRegularSpace : ¬ CompletelyRegularSpace HartLibrary := by
     congr 1
     rw [pi_eq_pi_iff, RawL.glue_pt_iff]
     refine ⟨rfl, rfl, ?_⟩
-    simp [Niemytzki.toPlane_axisPt, hx]
+    simp only [Niemytzki.toPlane_axisPt, ↓reduceIte, hx]
     omega
   have hind : ∀ (m k : ℕ),
       (∀ a b : ℝ, a < b → ∀ ε > 0,
@@ -1046,12 +1060,14 @@ theorem not_completelyRegularSpace : ¬ CompletelyRegularSpace HartLibrary := by
       obtain ⟨G, hG_gd, hG_dense, hG_zero⟩ := ih.2
       have hirr_gd : IsGδ {x : ℝ | Irrational x} := by
         have : {x : ℝ | Irrational x} = ⋂ q : ℚ, {(q : ℝ)}ᶜ := by
-          ext x; simp [Irrational, eq_comm]
+          ext x; simp only [Irrational, mem_range, eq_comm, not_exists, mem_ofPred_eq, mem_iInter,
+              mem_compl_iff, mem_singleton_iff]
         rw [this]
         exact .iInter_of_isOpen fun q ↦ isClosed_singleton.isOpen_compl
       have hirr_dense : Dense {x : ℝ | Irrational x} := by
         have : {x : ℝ | Irrational x} = ⋂ q : ℚ, {(q : ℝ)}ᶜ := by
-          ext x; simp [Irrational, eq_comm]
+          ext x; simp only [Irrational, mem_range, eq_comm, not_exists, mem_ofPred_eq, mem_iInter,
+              mem_compl_iff, mem_singleton_iff]
         rw [this]
         refine dense_iInter_of_isOpen (fun q ↦ isClosed_singleton.isOpen_compl) fun q ↦ ?_
         rw [dense_iff_inter_open]
@@ -1066,7 +1082,8 @@ theorem not_completelyRegularSpace : ¬ CompletelyRegularSpace HartLibrary := by
       have hG'_dense : Dense (G ∩ {x : ℝ | Irrational x}) := by
         have hEq : G ∩ {x : ℝ | Irrational x} =
             ⋂ b : Bool, if b then G else {x : ℝ | Irrational x} := by
-          ext x; simp [Bool.forall_bool, and_comm]
+          ext x; simp only [mem_inter_iff, mem_ofPred_eq, and_comm, mem_iInter, Bool.forall_bool,
+              Bool.false_eq_true, ↓reduceIte]
         rw [hEq]
         refine dense_iInter_of_isGδ_countable (fun b ↦ by cases b <;> assumption)
           (fun b ↦ by cases b <;> assumption)
@@ -1107,14 +1124,17 @@ theorem isGδ_of_isClosed {F : Set HartLibrary} (hF : IsClosed F) : IsGδ F := b
     by_cases hSe : 𝒮 = ∅
     · subst hSe
       have hEq : {p : Niemytzki | RawL.pt p m n ∈ pi ⁻¹' Fᶜ} = ∅ := by
-        have : ({p : Niemytzki | RawL.pt p m n ∈ pi ⁻¹' Fᶜ}ᶜ) = univ := by simpa using h𝒮eq
-        simpa using congrArg compl this
+        have : ({p : Niemytzki | RawL.pt p m n ∈ pi ⁻¹' Fᶜ}ᶜ) = univ := by simpa only [
+            preimage_compl, mem_compl_iff, mem_preimage, compl_univ_iff, sInter_empty] using h𝒮eq
+        simpa only [preimage_compl, mem_compl_iff, mem_preimage, compl_compl,
+            compl_univ] using congrArg compl this
       exact ⟨fun _ ↦ ∅, fun _ ↦ isClosed_empty, by rw [hEq]; simp⟩
     · obtain ⟨e, he⟩ := h𝒮cnt.exists_eq_range (ne_empty_iff_nonempty.mp hSe)
       refine ⟨fun k ↦ (e k)ᶜ, fun k ↦ (h𝒮o (e k) (he ▸ mem_range_self k)).isClosed_compl, ?_⟩
       have : ({p : Niemytzki | RawL.pt p m n ∈ pi ⁻¹' Fᶜ}ᶜ) = ⋂ k, e k := by
         rw [h𝒮eq, he, sInter_range]
-      simpa [compl_iInter] using congrArg compl this
+      simpa only [preimage_compl, mem_compl_iff, mem_preimage, compl_compl,
+          compl_iInter] using congrArg compl this
   choose C hC_closed hC_eq using hsheet_fsigma
   classical
   let K : Option (ℕ × ℕ × ℕ) → Set HartLibrary
@@ -1139,7 +1159,7 @@ theorem isGδ_of_isClosed {F : Set HartLibrary} (hF : IsClosed F) : IsGδ F := b
       cases a with
       | none =>
         refine mem_iUnion.mpr ⟨Option.none, ?_⟩
-        simp [K, infty, hx]
+        simp only [infty, hx, ↓reduceIte, mem_singleton_iff, K]
       | pt p m n =>
         have hp : p ∈ ⋃ k, C m n k := hC_eq m n ▸ hx
         obtain ⟨k, hpk⟩ := mem_iUnion.mp hp
@@ -1160,7 +1180,7 @@ theorem isGδ_of_isClosed {F : Set HartLibrary} (hF : IsClosed F) : IsGδ F := b
           exact mem_iUnion.mpr ⟨k, hpk⟩
         exact hp
   have hF_eq : F = ⋂ i : Option (ℕ × ℕ × ℕ), (K i)ᶜ := by
-    simpa [compl_iUnion] using congrArg compl hFc_eq
+    simpa only [compl_compl, compl_iUnion] using congrArg compl hFc_eq
   rw [hF_eq]
   exact .iInter_of_isOpen fun i ↦ (hK_closed i).isOpen_compl
 
@@ -1178,7 +1198,7 @@ private theorem exists_niemytzki_zeroFun (p : Niemytzki) :
         by_contra hne
         by_cases hq2 : q.toPlane.2 = 0
         · have hqx : q.toPlane.1 ≠ x := fun h ↦ hne (by rw [Niemytzki.eq_axisPt hq2, h])
-          simp [Niemytzki.tangentFun, hq2, hqx] at hq0
+          simp only [Niemytzki.tangentFun, hq2, ↓reduceIte, hqx, one_ne_zero] at hq0
         · have hpos : 0 < q.toPlane.2 := lt_of_le_of_ne q.snd_nonneg (Ne.symm hq2)
           simp only [Niemytzki.tangentFun, hq2, ↓reduceIte] at hq0
           have hval_pos : 0 < ((q.toPlane.1 - x) ^ 2 + q.toPlane.2 ^ 2) /
@@ -1188,7 +1208,7 @@ private theorem exists_niemytzki_zeroFun (p : Niemytzki) :
           linarith
       · rintro rfl; exact Niemytzki.tangentFun_axisPt_self x 1
     · have hqx : q.toPlane.1 ≠ x := fun h ↦ hqp (by rw [Niemytzki.eq_axisPt hqAx, h])
-      simp [Niemytzki.tangentFun, show q.toPlane.2 = 0 from hqAx, hqx]
+      simp only [Niemytzki.tangentFun, show q.toPlane.2 = 0 from hqAx, ↓reduceIte, hqx]
   · have hpos : 0 < p.toPlane.2 := lt_of_le_of_ne p.snd_nonneg (Ne.symm h0)
     let h : Niemytzki → ℝ := fun q ↦ min 1 (dist q.toPlane p.toPlane / (p.toPlane.2 / 2))
     refine ⟨h, continuous_const.min
@@ -1207,7 +1227,7 @@ private theorem exists_niemytzki_zeroFun (p : Niemytzki) :
         have hd0 : dist q.toPlane p.toPlane = 0 :=
           (div_eq_zero_iff.mp h1).resolve_right (by linarith)
         exact Niemytzki.toPlane_injective (dist_eq_zero.mp hd0)
-      · rintro rfl; simp [h]
+      · rintro rfl; simp only [dist_self, zero_div, zero_le_one, inf_of_le_right, h]
     · refine min_eq_left ((one_le_div (by linarith)).mpr ?_)
       have hge : p.toPlane.2 ≤ dist q.toPlane p.toPlane := by
         have h2 : |q.toPlane.2 - p.toPlane.2| ≤ dist q.toPlane p.toPlane := by
@@ -1275,7 +1295,7 @@ theorem exists_continuous_zeroSet_singleton (x : HartLibrary) :
     ext y
     obtain ⟨b, rfl⟩ := pi_surjective y
     cases b with
-    | none => simp [hgpi, gRaw]
+    | none => simp only [ContinuousMap.coe_mk, mem_preimage, hgpi, inv_pow, mem_singleton_iff, gRaw]
     | pt p m n =>
       change gRaw (RawL.pt p m n) = 0 ↔ pi (RawL.pt p m n) = pi RawL.none
       dsimp only [gRaw]
@@ -1315,8 +1335,8 @@ theorem exists_continuous_zeroSet_singleton (x : HartLibrary) :
                 have hiff : active k₁ ↔ active k₂ :=
                   ⟨fun h1 ↦ RawL.glueSetoid.trans h1 hr,
                    fun h2 ↦ RawL.glueSetoid.trans h2 (RawL.glueSetoid.symm hr)⟩
-                simp [hiff]
-              · simp [hm]
+                simp only [hiff, true_and]
+              · simp only [hm, false_and, ↓reduceIte]
             · dsimp only [gRaw]
               have hh1 : h q₁ = 1 := hh_axis q₁ hq0 hqp
               split_ifs <;> simp [hh1]
@@ -1329,14 +1349,17 @@ theorem exists_continuous_zeroSet_singleton (x : HartLibrary) :
       refine ⟨fun m' k ↦ ?_, fun h1 ↦ ?_⟩
       · by_cases hmk : m' = m ∧ active k
         · have hEq : {q : Niemytzki | RawL.pt q m' k ∈ (g ∘ pi) ⁻¹' U} = h ⁻¹' U := by
-            ext q; simp [Function.comp_apply, hgpi, gRaw, hmk]
+            ext q; simp only [hmk, mem_preimage, comp_apply, hgpi, and_self, ↓reduceIte,
+                mem_ofPred_eq, gRaw]
           rw [hEq]; exact hh_cont.isOpen_preimage U hUo
         · by_cases h1U : (1 : ℝ) ∈ U
           · have hEq : {q : Niemytzki | RawL.pt q m' k ∈ (g ∘ pi) ⁻¹' U} = univ := by
-              ext q; simp [Function.comp_apply, hgpi, gRaw, hmk, h1U]
+              ext q; simp only [mem_preimage, comp_apply, hgpi, hmk, ↓reduceIte, h1U, ofPred_true,
+                  mem_univ, gRaw]
             rw [hEq]; exact isOpen_univ
           · have hEq : {q : Niemytzki | RawL.pt q m' k ∈ (g ∘ pi) ⁻¹' U} = ∅ := by
-              ext q; simp [Function.comp_apply, hgpi, gRaw, hmk, h1U]
+              ext q; simp only [mem_preimage, comp_apply, hgpi, hmk, ↓reduceIte, h1U, ofPred_false,
+                  mem_empty_iff_false, gRaw]
             rw [hEq]; exact isOpen_empty
       · refine ⟨m + 1, fun y hy ↦ ?_⟩
         cases y with
@@ -1345,7 +1368,7 @@ theorem exists_continuous_zeroSet_singleton (x : HartLibrary) :
           have hm' : m' ≠ m := by have := hy.1; omega
           change gRaw (RawL.pt q m' k) ∈ U
           have h1' : (1 : ℝ) ∈ U := h1
-          simpa [gRaw, hm'] using h1'
+          simpa only [hm', false_and, ↓reduceIte, gRaw] using h1'
     refine ⟨⟨g, hg_cont⟩, ?_⟩
     ext y
     obtain ⟨b, rfl⟩ := pi_surjective y
@@ -1370,7 +1393,7 @@ theorem exists_continuous_zeroSet_singleton (x : HartLibrary) :
         have hr := (pi_eq_pi_iff _ _).mp hEq
         obtain ⟨rfl, rfl, -⟩ := RawL.glue_sheet_dist hr
         have hact : active k := RawL.glueSetoid.symm hr
-        simp [hact, (hh_zero q).mpr rfl]
+        simp only [hact, and_self, ↓reduceIte, (hh_zero q).mpr rfl]
 
 end HartLibrary
 
@@ -1489,14 +1512,16 @@ private theorem embedding : IsOpenEmbedding ord := by
   have ho : IsOpenMap ord := by
     intro U hu
     refine ⟨by rwa [preimage_image_eq _ inj], ?_⟩
-    simp
+    simp only [mem_image, reduceCtorEq, and_false, exists_const, gt_iff_lt, ord.injEq,
+        exists_eq_right, IsEmpty.forall_iff]
   exact .of_continuous_injective_isOpenMap (continuous_def.mpr fun _ h ↦ h.1) inj ho
 
 private def hood (a : OmegaOne) :=
   insert top (ord '' {b | a < b ∧ IsOpen ({b} : Set OmegaOne)})
 
 private theorem mem_hood {a b} :
-    ord b ∈ hood a ↔ a < b ∧ IsOpen ({b} : Set OmegaOne) := by simp [hood]
+    ord b ∈ hood a ↔ a < b ∧ IsOpen ({b} : Set OmegaOne) := by simp only [hood, mem_insert_iff,
+        reduceCtorEq, mem_image, mem_ofPred_eq, ord.injEq, exists_eq_right, false_or]
 
 private theorem open_hood (a) : IsOpen (hood a) := by
   refine ⟨?_, fun _ ↦ ⟨a, fun _ hb ho ↦ mem_hood.mpr ⟨hb, ho⟩⟩⟩
@@ -1599,7 +1624,7 @@ theorem not_k1 : ¬CompactlyCoherentSpace IsolatedEnd := by
     isOpen_Ioi.inter (OmegaOne.isOpen_Iic (Order.succ a))
   rw [he] at hi
   have := ha _ (Order.lt_succ a) hi
-  simp at this
+  simp only [mem_singleton_iff, reduceCtorEq] at this
 
 end IsolatedEnd
 end TopologyByExample
@@ -1642,7 +1667,7 @@ instance : Uncountable Space := OmegaOne.instUncountable
 
 instance : TopologicalSpace Space where
   IsOpen U := ∀ x ∈ U, (Iic x \ U).Finite
-  isOpen_univ := by simp
+  isOpen_univ := by simp only [mem_univ, sdiff_univ, finite_empty, imp_self, implies_true]
   isOpen_inter U V hu hv x hx := by
     rw [sdiff_inter]
     exact (hu x hx.1).union (hv x hx.2)
@@ -1710,11 +1735,11 @@ def limit : Space := OmegaOne.mk ⟨omega0, omega0_lt_omega_one⟩
 
 private theorem fin_lt (n : ℕ) : fin n < limit := by
   apply OmegaOne.toOrd_lt_toOrd.mp
-  simp [fin, limit, natCast_lt_omega0]
+  simp only [fin, OmegaOne.toOrd_mk, limit, natCast_lt_omega0]
 
 private theorem fin_inj : Function.Injective fin := by
   intro n m h
-  simpa [fin] using congrArg OmegaOne.toOrd h
+  simpa only [fin, OmegaOne.toOrd_mk, Nat.cast_inj] using congrArg OmegaOne.toOrd h
 
 /-- Each finite ordinal is isolated. -/
 theorem clopen_fin (n : ℕ) : IsClopen ({fin n} : Set Space) := by
@@ -1723,7 +1748,7 @@ theorem clopen_fin (n : ℕ) : IsClopen ({fin n} : Set Space) := by
   refine (((finite_Iic n).image fin).subset ?_).subset sdiff_subset
   intro y hy
   have h : OmegaOne.toOrd y ≤ n := by
-    simpa [fin] using OmegaOne.toOrd_le_toOrd.mpr (mem_Iic.mp hy)
+    simpa only [fin, OmegaOne.toOrd_mk] using OmegaOne.toOrd_le_toOrd.mpr (mem_Iic.mp hy)
   obtain ⟨m, hm⟩ := lt_omega0.mp (h.trans_lt (natCast_lt_omega0 n))
   exact ⟨m, Nat.cast_le.mp (hm ▸ h), OmegaOne.toOrd_injective (by simp [fin, hm])⟩
 
@@ -1738,7 +1763,7 @@ theorem tendsto_fin {x : Space} (h : limit ≤ x) : Tendsto fin atTop (𝓝 x) :
 
 /-- The minimum of each nonempty subspace is isolated in that subspace. -/
 theorem scattered : ScatteredSpace Space :=
-  scatteredSpace_of_isOpen_Iic fun x ↦ by simpa using initial x finite_empty
+  scatteredSpace_of_isOpen_Iic fun x ↦ by simpa only [sdiff_empty] using initial x finite_empty
 
 open CoherentTotallyDisconnected in
 /-- Two compact saturated sets intersect in the infinite discrete set of finite ordinals. -/
@@ -1828,7 +1853,7 @@ structure Point where
 instance : Countable Point := by
   apply Function.Injective.countable (f := fun p : Point ↦ (p.row, p.slot))
   rintro ⟨i, j⟩ ⟨k, l⟩
-  simp
+  simp only [Prod.mk.injEq, Point.mk.injEq, imp_self]
 
 instance : Nontrivial Point := ⟨⟨0, 0⟩, ⟨0, 1⟩, by simp⟩
 
@@ -2017,8 +2042,8 @@ def inclusion (X : Type) [TopologicalSpace X] [Nonempty X] : C(X, Extension X) :
 private def back {x : X} (p : Path (includeX X x) (includeX X x)) : Path x x where
   toFun := returnX X ∘ p
   continuous_toFun := return_cont _ p.continuous
-  source' := by simp [return_include]
-  target' := by simp [return_include]
+  source' := by simp only [comp_apply, Path.source, return_include]
+  target' := by simp only [comp_apply, Path.target, return_include]
 
 private theorem back_hom {x : X} {p q : Path (includeX X x) (includeX X x)}
     (h : p.Homotopic q) : (back p).Homotopic (back q) := by
@@ -2083,8 +2108,12 @@ theorem aspherical (h : AsphericalSpace (Extension X)) : AsphericalSpace X := by
       (fun f ↦ ⟨i.comp f.val, fun t ht ↦ by simp [f.property t ht]⟩)
       (fun f g ⟨H⟩ ↦ ⟨{
         toContinuousMap := i.comp H.toContinuousMap
-        map_zero_left := fun t ↦ by simp
-        map_one_left := fun t ↦ by simp
+        map_zero_left := fun t ↦ by simp only [GenLoop.coe_coe, ContinuousMap.toFun_eq_coe,
+            ContinuousMap.comp_apply, ContinuousMap.Homotopy.coe_toContinuousMap,
+            ContinuousMap.Homotopy.apply_zero]
+        map_one_left := fun t ↦ by simp only [GenLoop.coe_coe, ContinuousMap.toFun_eq_coe,
+            ContinuousMap.comp_apply, ContinuousMap.Homotopy.coe_toContinuousMap,
+            ContinuousMap.Homotopy.apply_one]
         prop' := fun s t ht ↦ congrArg i (H.prop' s t ht)
       }⟩)
   have hi : Injective mapI := by
@@ -2383,12 +2412,12 @@ theorem toronto : TorontoSpace Space := by
   · intro V hv
     obtain ⟨U, hu, rfl⟩ := isClosed_induced_iff.mp hv
     by_cases he : U = univ
-    · simp [he]
+    · simp only [Equiv.toFun_as_coe, he, preimage_univ, isClosed_univ]
     exact closed ((mk_preimage_of_injective _ _ e.injective).trans_lt
       ((mk_preimage_of_injective _ _ Subtype.val_injective).trans_lt (small hu he)))
   intro U hu
   by_cases he : U = univ
-  · simp [he]
+  · simp only [Equiv.invFun_as_coe, he, preimage_univ, isClosed_univ]
   have hv : #(e.symm ⁻¹' U) < κ :=
     (mk_preimage_of_injective _ _ e.symm.injective).trans_lt (small hu he)
   exact isClosed_induced_iff.mpr ⟨_, closed (mk_image_le.trans_lt hv),
@@ -2462,7 +2491,7 @@ def Small (S : Set Space) := ∀ n, (S ∩ {x | row x = n}).Finite
 
 instance : TopologicalSpace Space where
   IsOpen U := U.Nonempty → Small Uᶜ
-  isOpen_univ := fun _ n ↦ by simp
+  isOpen_univ := fun _ n ↦ by simp only [compl_univ, empty_subset, inf_of_le_left, finite_empty]
   isOpen_inter U V hu hv h n := by
     rw [compl_inter, union_inter_distrib_right]
     exact (hu (h.mono inter_subset_left) _).union (hv (h.mono inter_subset_right) _)
@@ -2516,7 +2545,7 @@ private theorem target {Y : Set Space} (e : Space ≃ Y) (k : ℕ) :
   have hlt : aleph.{0} k < aleph j := by
     rw [← row_size j]
     exact hj.trans_le (mk_preimage_of_injective _ _ Subtype.val_injective)
-  simpa using aleph.strictMono.lt_iff_lt.mp hlt
+  simpa only [gt_iff_lt, Nat.cast_lt] using aleph.strictMono.lt_iff_lt.mp hlt
 
 private theorem matching {Y : Set Space} (e : Space ≃ Y) :
     ∃ (j : ℕ → ℕ) (b : Space ≃ Y), Function.Injective j ∧
@@ -2563,7 +2592,7 @@ theorem toronto : TorontoSpace Space := by
   · intro V hv
     obtain ⟨U, hu, rfl⟩ := isClosed_induced_iff.mp hv
     by_cases hu' : U = univ
-    · simp [hu']
+    · simp only [Equiv.toFun_as_coe, hu', preimage_univ, isClosed_univ]
     have h := small hu hu'
     apply closed
     intro n
@@ -2572,7 +2601,7 @@ theorem toronto : TorontoSpace Space := by
     exact (he x).elim (fun h ↦ Or.inl ⟨hx, h⟩) (fun h ↦ Or.inr ⟨hx, h⟩)
   intro U hu
   by_cases hu' : U = univ
-  · simp [hu']
+  · simp only [Equiv.invFun_as_coe, hu', preimage_univ, isClosed_univ]
   have h := small hu hu'
   refine isClosed_induced_iff.mpr ⟨Subtype.val '' (e.symm ⁻¹' U), closed ?_,
     preimage_image_eq _ Subtype.val_injective⟩
@@ -2581,7 +2610,7 @@ theorem toronto : TorontoSpace Space := by
   refine (((h n).union (h m)).image g).subset ?_
   rintro _ ⟨⟨y, hy, rfl⟩, hn⟩
   obtain ⟨x, rfl⟩ := e.surjective y
-  have hx : x ∈ U := by simpa using hy
+  have hx : x ∈ U := by simpa only [mem_preimage, Equiv.symm_apply_apply] using hy
   refine ⟨x, ?_, rfl⟩
   rcases he x with heq | heq
   · exact Or.inl ⟨hx, heq.symm.trans hn⟩

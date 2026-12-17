@@ -313,7 +313,8 @@ theorem singleton_mem_pKappaLambdaIn {κ lam α : ZFSet.{u}}
   have hαM := TransitiveModel.trans hlamM hα
   refine (mem_pKappaLambdaIn hlamM).mpr ⟨TransitiveModel.singleton_mem hαM,
     fun z hz => (ZFSet.mem_singleton.mp hz) ▸ hα, ZFSet.omega, hWκ, ?_⟩
-  have hpair : ({α, α} : ZFSet.{u}) = {α} := by ext z; simp
+  have hpair : ({α, α} : ZFSet.{u}) = {α} := by ext z; simp only [ZFSet.pair_eq_singleton,
+      ZFSet.mem_singleton]
   rw [← hpair]
   exact isCountableIn_upair hαM hαM
 
@@ -1373,7 +1374,7 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mpr
       intro x hxP
       rw [realize_iff, realize_mem, realize_not, realize_mem]
       simp only [envCons_zero, envCons_succ, ZFSet.mem_sdiff]
-      have hxP' : x ∈ pKappaLambdaIn M (ρ κ) (ρ lam) := by simpa [hP] using hxP
+      have hxP' : x ∈ pKappaLambdaIn M (ρ κ) (ρ lam) := by simpa only [envCons_succ, hP] using hxP
       simp only [hxP', true_and]
   · rw [realize_ball_of_transitive hT hlamM]
     intro α hα
@@ -1383,7 +1384,7 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mpr
     intro x hxP
     rw [realize_iff, realize_mem, realize_mem]
     simp only [envCons_zero, envCons_succ, ZFSet.mem_sep]
-    have hxP' : x ∈ pKappaLambdaIn M (ρ κ) (ρ lam) := by simpa [hP] using hxP
+    have hxP' : x ∈ pKappaLambdaIn M (ρ κ) (ρ lam) := by simpa only [envCons_succ, hP] using hxP
     simp only [hxP', true_and]
   · rw [realize_ball_of_transitive hT hκM]
     intro γ hγκ
@@ -1399,7 +1400,7 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mpr
     rw [realize_iff, realize_mem,
       realize_ball_of_transitive hT (by simpa using hT hκM hγκ)]
     simp only [envCons_zero, envCons_succ, ZFSet.mem_sep]
-    have hxP' : x ∈ pKappaLambdaIn M (ρ κ) (ρ lam) := by simpa [hP] using hxP
+    have hxP' : x ∈ pKappaLambdaIn M (ρ κ) (ρ lam) := by simpa only [envCons_succ, hP] using hxP
     simp only [hxP', true_and]
     have hfn := isFunction_of_isFunc hgFunc
     have hdom := dom_eq_of_isFunc hgFunc
@@ -1644,7 +1645,7 @@ def ultSetoid (M : Set ZFSet.{u}) [TransitiveModel M] {κ lam U : ZFSet.{u}}
   iseqv :=
     { refl := fun g => by
         have heq : ultEqSet M κ lam g.val g.val = pKappaLambdaIn M κ lam := by
-          ext x; simp [ultEqSet]
+          ext x; simp only [ultEqSet, ZFSet.mem_sep, and_true]
         rw [heq]; exact hU.top_mem
       symm := fun {g₁ g₂} h => by
         have heq : ultEqSet M κ lam g₂.val g₁.val = ultEqSet M κ lam g₁.val g₂.val := by
@@ -1839,7 +1840,8 @@ private theorem definable3_omegaIterStep {g₀ sel X : ZFSet.{u}}
   refine hD.of_iff fun ρ _ => ?_
   simp only [Function.comp_apply, envCons_zero, envCons_succ, omegaIterStep]
   split_ifs with hx0
-  · simp [hx0]
+  · simp only [hx0, true_and, ne_eq, not_true_eq_false, ZFSet.notMem_empty, mem_ran, false_and,
+      exists_const, and_false, imp_false, IsEmpty.forall_iff, implies_true, and_true, or_false]
   · simp only [hx0, false_and, false_or, true_and, ne_eq, not_false_eq_true]
     constructor
     · rintro ⟨h1, h2⟩
@@ -2952,7 +2954,8 @@ private theorem definable_realize_apply (φ : ZFFormula) :
     simp only [realize_ex]
     refine exists_congr fun y => and_congr_right fun _ => realize_congr fun k _ => ?_
     cases k with
-    | zero => simp
+    | zero => simp only [lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le, ↓reduceIte,
+        envCons_zero]
     | succ k =>
       simp only [envCons_succ, Nat.add_lt_add_iff_right, Nat.add_sub_add_right]
 
@@ -3025,8 +3028,9 @@ theorem los_theorem {κ lam U : ZFSet.{u}} (hκM : κ ∈ M) (hlamM : lam ∈ M)
         refine (hD.reindex (fun | 0 => 1 | 1 => 0 | n => n)).of_iff fun τ _ => ?_
         refine realize_congr fun k _ => ?_
         cases k with
-        | zero => simp
-        | succ k => simp
+        | zero => simp only [Order.lt_one_iff, ↓reduceIte, Function.comp_apply, envCons_zero]
+        | succ k => simp only [Order.lt_one_iff, Nat.add_eq_zero_iff, one_ne_zero, and_false,
+            ↓reduceIte, add_tsub_cancel_right, Function.comp_apply, envCons_succ]
       have hColHex : ∀ x ∈ A, ∃ y ∈ M,
           Realize M φ (envCons y (fun i => apply (ρ i).val x)) := fun x hx =>
         (ZFSet.mem_sep.mp hx).2
@@ -3343,7 +3347,7 @@ theorem ultrapowerEmb_eq {κ lam U : ZFSet.{u}}
       ultCollapse hκM hWκ hlamM hU
         (Quotient.mk (ultSetoid M hκM hlamM hU) (constUltFun hκM hlamM hx)) := by
   classical
-  simp [ultrapowerEmb, hx]
+  simp only [ultrapowerEmb, hx, ↓reduceDIte]
 
 theorem ultrapowerEmb_mem_carrier {κ lam U : ZFSet.{u}}
     (hκM : κ ∈ M) (hWκ : ZFSet.omega.{u} ∈ κ) (hlamM : lam ∈ M)
@@ -3542,7 +3546,7 @@ theorem transitiveModel_ultrapowerCarrier {κ lam U : ZFSet.{u}}
           (envCons x (envCons y (fun _ => ∅))) (fun i => by rcases i with _ | _ | i <;> assumption)
         obtain ⟨u, huN, hu⟩ := h
         rw [realize_isUPair hTrans huN] at hu
-        simpa using hu ▸ huN
+        simpa only using hu ▸ huN
       sUnion_mem := fun x hx => by
         let sUnionF : ZFFormula :=
           .ex (.and (ball 1 (ball 0 (.mem 0 2))) (ball 0 (bex 2 (.mem 1 0))))
@@ -4219,7 +4223,7 @@ theorem ultrapower_idCollapse_and_j_kappa_gt_lambda {κ lam U : ZFSet.{u}}
       refine ⟨γ, hγκ, ?_⟩
       rw [realize_hasInjectionF hMT
         (by simpa [apply_idUltFun hκM hlamM hxP] using hxM) (hMT hκM hγκ)]
-      simpa [apply_idUltFun hκM hlamM hxP] using hxγ
+      simpa only [envCons_succ, apply_idUltFun hκM hlamM hxP, envCons_zero] using hxγ
     have hN := (realize_ultrapowerCarrier_iff_los hκM hWκ hlamM hU φ ρ).mpr
       (by rw [hAll]; exact hU.top_mem)
     have hNT := TransitiveModel.trans (M := N)
@@ -5379,7 +5383,8 @@ theorem isNormalFineKappaCompleteUltrafilterIn_restricted {κ lam U lam₀ : ZFS
       subset_powerset := fun A hA => (mem_restrictedUltrafilter.mp hA).1
       empty_notMem := fun h0 => by
         have h := (mem_restrictedUltrafilter.mp h0).2
-        have hEq : ZFSet.sep (fun x => x ∩ lam₀ ∈ (∅ : ZFSet.{u})) P = ∅ := by ext x; simp
+        have hEq : ZFSet.sep (fun x => x ∩ lam₀ ∈ (∅ : ZFSet.{u})) P = ∅ := by ext x; simp only [
+            ZFSet.notMem_empty, ZFSet.mem_sep, and_false]
         exact hU.empty_notMem (hEq ▸ h)
       top_mem := mem_restrictedUltrafilter.mpr
         ⟨(TransitiveModel.mem_powersetIn hP₀M).mpr ⟨hP₀M, fun _ h => h⟩, by
@@ -7352,7 +7357,8 @@ private theorem laverStep_spec {κ γ e α r : ZFSet.{u}}
   obtain ⟨y₀, ⟨hy₀Vk, hy₀Ch⟩, hy₀Uniq⟩ :=
     exists_unique_isLaverChoice (M := M) (α := α) (r := r) hκM hWκ hκOrd hγOrd heFunc heSurj
   have hex : ∃ y ∈ vStageIn M κ, IsLaverChoice M κ γ e α r y := ⟨y₀, hy₀Vk, hy₀Ch⟩
-  have hStepEq : laverStep M κ γ e α r = Classical.choose hex := by simp [laverStep, hex]
+  have hStepEq : laverStep M κ γ e α r = Classical.choose hex := by simp only [laverStep, hex,
+      ↓reduceDIte]
   obtain ⟨hVk, hCh⟩ := Classical.choose_spec hex
   rw [← hStepEq] at hVk hCh
   refine ⟨hVk, hCh, fun y => ⟨fun heq => heq ▸ hCh, fun hyCh => ?_⟩⟩
@@ -7403,11 +7409,16 @@ private theorem realize_isActiveLaverStageF {κ γ e : ZFSet.{u}}
   change Realize M ZFFormula.isActiveLaverStageF (interleave ρ σ) ↔ _
   have hT := TransitiveModel.trans (M := M)
   have hVkM : vStageIn M κ ∈ M := vStageIn_mem hκM
-  have h0 : interleave ρ σ 0 = ρ 0 := by simp [interleave]
-  have h1 : interleave ρ σ 1 = ZFSet.omega.{u} := by simp [interleave, σ]
-  have h2 : interleave ρ σ 2 = ρ 1 := by simp [interleave]
-  have h3 : interleave ρ σ 3 = κ := by simp [interleave, σ]
-  have h5 : interleave ρ σ 5 = vStageIn M κ := by simp [interleave, σ]
+  have h0 : interleave ρ σ 0 = ρ 0 := by simp only [interleave, Nat.zero_mod, ↓reduceIte,
+      Nat.zero_div]
+  have h1 : interleave ρ σ 1 = ZFSet.omega.{u} := by simp only [interleave, Nat.mod_succ,
+      one_ne_zero, ↓reduceIte, Nat.reduceDiv, σ]
+  have h2 : interleave ρ σ 2 = ρ 1 := by simp only [interleave, Nat.mod_self, ↓reduceIte,
+      Order.lt_two_iff, zero_le, Nat.div_self]
+  have h3 : interleave ρ σ 3 = κ := by simp only [interleave, Nat.reduceMod, one_ne_zero,
+      ↓reduceIte, Nat.reduceDiv, σ]
+  have h5 : interleave ρ σ 5 = vStageIn M κ := by simp only [interleave, Nat.reduceMod,
+      one_ne_zero, ↓reduceIte, Nat.reduceDiv, σ]
   rw [ZFFormula.isActiveLaverStageF, IsActiveLaverStage, realize_and, realize_and, realize_and,
     realize_mem, realize_mem, realize_isCardinalF (h0.symm ▸ hρ 0), realize_ex]
   rw [h0, h1, h3]
@@ -7449,7 +7460,7 @@ private theorem realize_isActiveLaverStageF {κ γ e : ZFSet.{u}}
     rw [realize_isLaverCounterexampleF (by simpa [h0] using hρ 0) (by simpa [h0] using hWα)
       (by simpa [h0] using hαCard.1) (by simpa [h2] using hρ 1) (by simpa [h0, h2] using hrFunc)
       (by simpa using hlamM) (hT hVkM hxVk)]
-    simpa [envCons_zero, envCons_succ, h0, h2] using hCe
+    simpa only [envCons_succ, h0, h2, envCons_zero] using hCe
 
 private theorem definable3_laverStep {κ γ e : ZFSet.{u}}
     (hκM : κ ∈ M) (hWκ : ZFSet.omega.{u} ∈ κ) (hκOrd : ZFSet.IsOrdinal κ)
@@ -7470,13 +7481,20 @@ private theorem definable3_laverStep {κ γ e : ZFSet.{u}}
   rw [(laverStep_spec hκM hWκ hκOrd hγOrd heFunc heSurj).2.2 (ρ 2)]
   have hT := TransitiveModel.trans (M := M)
   have hVkM : vStageIn M κ ∈ M := vStageIn_mem hκM
-  have h0 : interleave ρ σ 0 = ρ 0 := by simp [interleave]
-  have h2 : interleave ρ σ 2 = ρ 1 := by simp [interleave]
-  have h3 : interleave ρ σ 3 = κ := by simp [interleave, σ]
-  have h4 : interleave ρ σ 4 = ρ 2 := by simp [interleave]
-  have h5 : interleave ρ σ 5 = vStageIn M κ := by simp [interleave, σ]
-  have h7 : interleave ρ σ 7 = γ := by simp [interleave, σ]
-  have h9 : interleave ρ σ 9 = e := by simp [interleave, σ]
+  have h0 : interleave ρ σ 0 = ρ 0 := by simp only [interleave, Nat.zero_mod, ↓reduceIte,
+      Nat.zero_div]
+  have h2 : interleave ρ σ 2 = ρ 1 := by simp only [interleave, Nat.mod_self, ↓reduceIte,
+      Order.lt_two_iff, zero_le, Nat.div_self]
+  have h3 : interleave ρ σ 3 = κ := by simp only [interleave, Nat.reduceMod, one_ne_zero,
+      ↓reduceIte, Nat.reduceDiv, σ]
+  have h4 : interleave ρ σ 4 = ρ 2 := by simp only [interleave, Nat.reduceMod, ↓reduceIte,
+      Nat.reduceDiv]
+  have h5 : interleave ρ σ 5 = vStageIn M κ := by simp only [interleave, Nat.reduceMod,
+      one_ne_zero, ↓reduceIte, Nat.reduceDiv, σ]
+  have h7 : interleave ρ σ 7 = γ := by simp only [interleave, Nat.reduceMod, one_ne_zero,
+      ↓reduceIte, Nat.reduceDiv, σ]
+  have h9 : interleave ρ σ 9 = e := by simp only [interleave, Nat.reduceMod, one_ne_zero,
+      ↓reduceIte, Nat.reduceDiv, σ]
   rw [ZFFormula.isLaverChoiceF, IsLaverChoice, realize_or, realize_and, realize_and,
     realize_not, realize_isActiveLaverStageF (γ := γ) (e := e) hκM ρ hρ,
     realize_isEmpty hT (h4.symm ▸ hρ 2), h4]

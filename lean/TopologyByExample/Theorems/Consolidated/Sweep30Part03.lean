@@ -63,9 +63,11 @@ theorem not_fpp_of_not_preconnected (h : ¬PreconnectedSpace X) : ¬FixedPointPr
       have hzcov : z ∈ U ∨ z ∈ V := hcov (mem_univ z)
       by_cases hzU : z ∈ U
       · have hzV : z ∉ V := fun hv ↦ hUV.le_bot ⟨hzU, hv⟩
-        simp [f, hzU, hzV]
+        simp only [mem_preimage, hzU, ↓reduceIte, mem_union, mem_ite_empty_right, and_true, hzV,
+            and_false, or_false, f]
       · have hzV : z ∈ V := hzcov.resolve_left hzU
-        simp [f, hzU, hzV]
+        simp only [mem_preimage, hzU, ↓reduceIte, mem_union, mem_ite_empty_right, and_false, hzV,
+            and_true, false_or, f]
     rw [heq]
     refine IsOpen.union ?_ ?_ <;> split_ifs <;> simp [hUo, hVo]
   obtain ⟨z, hz⟩ := hf.out f hfcont
@@ -253,7 +255,7 @@ theorem sum_cdh_of_cdh [CountableDenseHomogeneousSpace X] [CountableDenseHomogen
     · rintro ⟨a | b, ha, h⟩
       · have hx : hX a = x := Sum.inl_injective h
         have : hX a ∈ Sum.inl ⁻¹' D₂ := hhX ▸ ⟨a, ha, rfl⟩
-        simpa [hx] using this
+        simpa only [hx, mem_preimage] using this
       · cases h
     · intro hx
       have : x ∈ hX '' (Sum.inl ⁻¹' D₁) := hhX.symm ▸ hx
@@ -264,7 +266,7 @@ theorem sum_cdh_of_cdh [CountableDenseHomogeneousSpace X] [CountableDenseHomogen
       · cases h
       · have hy : hY b = y := Sum.inr_injective h
         have : hY b ∈ Sum.inr ⁻¹' D₂ := hhY ▸ ⟨b, hb, rfl⟩
-        simpa [hy] using this
+        simpa only [hy, mem_preimage] using this
     · intro hy
       have : y ∈ hY '' (Sum.inr ⁻¹' D₁) := hhY.symm ▸ hy
       obtain ⟨b, hb, rfl⟩ := this
@@ -304,7 +306,7 @@ theorem sigma_cdh {ι : Type*} {F : ι → Type*} [∀ i, TopologicalSpace (F i)
     subst hij
     have hxy : h j x = y := eq_of_heq (Sigma.mk.inj heq).2
     have : h j x ∈ Sigma.mk j ⁻¹' D₂ := hh j ▸ ⟨x, hx, rfl⟩
-    simpa [hxy] using this
+    simpa only [hxy, mem_preimage] using this
   · intro hy
     have : y ∈ h i '' (Sigma.mk i ⁻¹' D₁) := (hh i).symm ▸ hy
     obtain ⟨x, hx, rfl⟩ := this
@@ -578,7 +580,8 @@ theorem wedge_not_homogeneous_of_nonCutPoint_left [hX : HasClosedPoint X] [hY : 
     rw [himg]
     exact hq_conn.image h.symm h.symm.continuous.continuousOn
   have hcancel : h.symm '' (h '' ({WedgeAt.glue}ᶜ : Set W)) = {WedgeAt.glue}ᶜ := by
-    ext z; simp
+    ext z; simp only [mem_image, mem_compl_iff, mem_singleton_iff, ne_eq, exists_exists_and_eq_and,
+        Homeomorph.symm_apply_apply, exists_eq_right]
   rw [hcancel] at hpre
   exact hglue_not hpre
 
@@ -980,7 +983,7 @@ theorem sigma_totallyPathDisconnected {F : ℕ → Type*} [∀ n, TopologicalSpa
     · dsimp only [q]; rw [eqRec_heq_iff]
   have hq_cont : Continuous q := by
     refine (Topology.IsOpenEmbedding.sigmaMk (σ := F) (i := n)).isInducing.continuous_iff.2 ?_
-    simpa [Function.comp_def, hq_eq] using p.continuous
+    simpa only [comp_def, hq_eq] using p.continuous
   have hq0 : q 0 = a := by
     have h := hq_eq 0
     rw [p.source] at h
@@ -2484,7 +2487,7 @@ theorem rigidAttachment_countableDimensional {K : Type} [TopologicalSpace K]
         refine Prod.ext x.property.1.symm ?_
         funext e
         by_cases he : e = 0
-        · subst he; simpa [ψ, φ] using x.property.2.1.symm
+        · subst he; simpa only [update_self, ψ, φ] using x.property.2.1.symm
         · simp only [RigidAttachmentsConstruction.unshift, Function.update_of_ne he, φ, ψ]
       have hφ_ind : IsInducing φ := by
         refine IsInducing.of_comp hφ_cont hψ_cont ?_
@@ -2790,7 +2793,8 @@ private def stickUnitCell1 (v : Fin 1 → ℝ) : I :=
 private lemma stickUnitCell1_apply {v : Fin 1 → ℝ} (hv : v ∈ Metric.closedBall (0 : Fin 1 → ℝ) 1) :
     (stickUnitCell1 v : ℝ) = (v 0 + 1) / 2 := by
   have h1 : |v 0| ≤ 1 := by
-    simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans (mem_closedBall_zero_iff.mp hv)
+    simpa only [Fin.isValue,
+        Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans (mem_closedBall_zero_iff.mp hv)
   rcases abs_le.mp h1 with ⟨hl, hr⟩
   change max 0 (min 1 ((v 0 + 1) / 2)) = (v 0 + 1) / 2
   rw [min_eq_right (by linarith), max_eq_right (by linarith)]
@@ -2836,7 +2840,8 @@ private def arcCellMap (X : Type u) (x₀ : X) : PartialEquiv (Fin 1 → ℝ) (C
   target := WedgeAt.inr '' {t : I | 0 < (t : ℝ) ∧ (t : ℝ) < 1}
   map_source' v hv := by
     have h1 : |v 0| < 1 := by
-      simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
+      simpa only [Fin.isValue,
+          Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
     rcases abs_lt.mp h1 with ⟨hl, hr⟩
     refine ⟨stickUnitCell1 v, ?_, rfl⟩
     change 0 < (stickUnitCell1 v : ℝ) ∧ (stickUnitCell1 v : ℝ) < 1
@@ -3266,7 +3271,8 @@ private lemma hemiVec_mem_sphere (n k : ℕ) (hk : k ≤ n) (b : Bool) (v : Fin 
       · intro j hj hne
         have hnot : ¬j.val < k := (Finset.mem_filter.1 hj).2
         have hneq : j.val ≠ k := fun h ↦ hne (Fin.ext h)
-        simp [hemiVec, hnot, hneq]
+        simp only [hemiVec, hnot, ↓reduceDIte, hneq, ↓reduceIte, ne_eq, OfNat.ofNat_ne_zero,
+            not_false_eq_true, zero_pow]
       · intro h
         exact (h (Finset.mem_filter.2 ⟨Finset.mem_univ _, lt_irrefl k⟩)).elim
   rw [hsum_split, ← eucl_norm_sq_eq_sum u, mul_pow, hemiSign_sq, one_mul,
@@ -3434,7 +3440,8 @@ private lemma hemi_exists_cell_mem (n : ℕ) (x : EuclSphere n) :
       have : j ∈ S := Finset.mem_filter.2 ⟨Finset.mem_univ _, hj⟩
       rw [h] at this; exact Finset.notMem_empty _ this
     have h1 := euclSphere_norm_sq x
-    simp [h0] at h1
+    simp only [h0, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, Finset.sum_const_zero,
+        zero_ne_one] at h1
   let m : Fin (n + 1) := S.max' hSne
   have hm_ne : x.val m ≠ 0 := (Finset.mem_filter.1 (Finset.max'_mem S hSne)).2
   have hm_le : m.val ≤ n := Nat.lt_succ_iff.1 m.isLt
@@ -3551,10 +3558,12 @@ private lemma euclSphereHemisphereCW_zero_true (n : ℕ) :
   change hemiVec n 0 true 0 j = if j.val = 0 then 1 else 0
   have h0 : ‖hemiClamp (0 : Fin 0 → ℝ)‖ = 0 := by
     rw [hemiClamp_eq_of_mem (Metric.mem_closedBall_self zero_le_one), boxToBallHomeomorph_norm]
-    simp [Pi.norm_def]
+    simp only [Matrix.zero_empty, Pi.norm_def, Finset.univ_eq_empty, Finset.sup_eq_bot_of_isEmpty,
+        bot_eq_zero', NNReal.coe_zero]
   dsimp only [hemiVec, hemiSign]
   rw [h0]
-  simp
+  simp only [not_lt_zero, ↓reduceDIte, Fin.val_eq_zero_iff, ↓reduceIte, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true, zero_pow, sub_zero, Real.sqrt_one, mul_one]
 
 private lemma euclSphereHemisphereCW_zero_false (n : ℕ) :
     (euclSphereHemisphereCW n).map 0 (PLift.up (Nat.zero_le n), false) 0 =
@@ -3563,10 +3572,12 @@ private lemma euclSphereHemisphereCW_zero_false (n : ℕ) :
   change hemiVec n 0 false 0 j = if j.val = 0 then -1 else 0
   have h0 : ‖hemiClamp (0 : Fin 0 → ℝ)‖ = 0 := by
     rw [hemiClamp_eq_of_mem (Metric.mem_closedBall_self zero_le_one), boxToBallHomeomorph_norm]
-    simp [Pi.norm_def]
+    simp only [Matrix.zero_empty, Pi.norm_def, Finset.univ_eq_empty, Finset.sup_eq_bot_of_isEmpty,
+        bot_eq_zero', NNReal.coe_zero]
   dsimp only [hemiVec, hemiSign]
   rw [h0]
-  simp
+  simp only [not_lt_zero, ↓reduceDIte, Fin.val_eq_zero_iff, Bool.false_eq_true, ↓reduceIte, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, sub_zero, Real.sqrt_one, mul_one]
 
 /-- `DoubleStick (EuclSphere n) (euclSpherePolePos n) (euclSpherePoleNeg n)` is a CW-complex. -/
 theorem euclSphereDoubleStick_cwComplexSpace (n : ℕ) :

@@ -61,7 +61,7 @@ private theorem mono_pow (hm : StrictMono f) (n : ℕ) : StrictMono (f ^ n) := b
 
 private theorem mono_zpow (hm : StrictMono f) (n : ℤ) : StrictMono (f ^ n) := by
   cases n with
-  | ofNat n => simpa using mono_pow hm n
+  | ofNat n => simpa only [Int.ofNat_eq_natCast, zpow_natCast] using mono_pow hm n
   | negSucc n =>
     rw [zpow_negSucc]
     exact mono_inv (mono_pow hm _)
@@ -85,8 +85,8 @@ private theorem bracket_trans (hm : StrictMono f) {x y z : G}
   obtain ⟨m, n, hl, hu⟩ := h₁
   obtain ⟨i, j, hl', hu'⟩ := h₂
   refine ⟨i + m, j + n, ?_, ?_⟩
-  · simpa [orbit_add] using ((mono_zpow hm i).monotone hl).trans hl'
-  · simpa [orbit_add] using hu'.trans ((mono_zpow hm j).monotone hu)
+  · simpa only [orbit_add] using ((mono_zpow hm i).monotone hl).trans hl'
+  · simpa only [orbit_add] using hu'.trans ((mono_zpow hm j).monotone hu)
 
 private theorem bracket_pow (x : G) (n : ℤ) : Bracket f x ((f ^ n) x) :=
   ⟨n, n, le_rfl, le_rfl⟩
@@ -137,10 +137,11 @@ public theorem orbital_alternative (G : AddSubgroup ℝ) (f : G ≃ₜ G)
   rcases lt_or_gt_of_ne (hf u) with hu | hu
   · refine ⟨f⁻¹, u, mono_inv hm, inv_free hf, lt_inv_of_lt hm hu, b, ?_⟩
     rintro _ ⟨n, rfl⟩
-    simpa [zpow_neg, inv_pow] using hb (-(n : ℤ))
+    simpa only [inv_pow, Homeomorph.inv_apply, Subtype.coe_le_coe, zpow_neg,
+        zpow_natCast] using hb (-(n : ℤ))
   · refine ⟨f, u, hm, hf, hu, b, ?_⟩
     rintro _ ⟨n, rfl⟩
-    simpa using hb n
+    simpa only [Subtype.coe_le_coe, zpow_natCast] using hb n
 
 private theorem orbital_cuts (hm : StrictMono f) (hf : ∀ x, f x ≠ x)
     (hd : Dense ((G : Set ℝ)ᶜ)) :
@@ -205,8 +206,10 @@ private theorem bijective_of_unique_visit {F : Set G}
   constructor
   · rintro ⟨m, a⟩ ⟨n, b⟩ e
     change (f ^ m) a.val = (f ^ n) b.val at e
-    have hm : (f ^ (-m)) ((f ^ m) a.val) ∈ F := by simp
-    have hn : (f ^ (-n)) ((f ^ m) a.val) ∈ F := by rw [e]; simp
+    have hm : (f ^ (-m)) ((f ^ m) a.val) ∈ F := by simp only [zpow_neg, Homeomorph.inv_apply,
+        Homeomorph.symm_apply_apply, Subtype.coe_prop]
+    have hn : (f ^ (-n)) ((f ^ m) a.val) ∈ F := by rw [e]; simp only [zpow_neg,
+        Homeomorph.inv_apply, Homeomorph.symm_apply_apply, Subtype.coe_prop]
     have hmn := (hv ((f ^ m) a.val)).unique hm hn
     have : m = n := by omega
     subst n
@@ -295,10 +298,10 @@ private theorem boundedOrbit_limit {G : AddSubgroup ℝ} (h : G ≃ₜ G)
       (∀ n : ℕ, (((h ^ n) u : G) : ℝ) ≤ L) ∧ Dense (G : Set ℝ) := by
   let s (n : ℕ) : G := (h ^ n) u
   let r (n : ℕ) : ℝ := s n
-  have hstep (n : ℕ) : s (n + 1) = h (s n) := by simp [s, pow_succ', Homeomorph.mul_apply]
+  have hstep (n : ℕ) : s (n + 1) = h (s n) := by simp only [pow_succ', Homeomorph.mul_apply, s]
   have hs : StrictMono r := strictMono_nat_of_lt_succ fun n => by
     have ht := strictMono_pow hm n hu
-    simpa [r, s, pow_succ, Homeomorph.mul_apply] using ht
+    simpa only [pow_succ, Homeomorph.mul_apply, Subtype.coe_lt_coe, gt_iff_lt, r, s] using ht
   let L := ⨆ n, r n
   have ht : Tendsto r atTop (𝓝 L) := tendsto_atTop_ciSup hs.monotone hbd
   have ht' : Tendsto (fun n => r (n + 1)) atTop (𝓝 L) := ht.comp (tendsto_add_atTop_nat 1)
@@ -313,7 +316,7 @@ private theorem boundedOrbit_limit {G : AddSubgroup ℝ} (h : G ≃ₜ G)
   refine ⟨L, hL, ht, le_ciSup hbd, G.dense_of_not_isolated_zero ?_⟩
   intro ε hε
   have hd : Tendsto (fun n => r (n + 1) - r n) atTop (𝓝 0) := by
-    simpa using ht'.sub ht
+    simpa only [sub_self] using ht'.sub ht
   obtain ⟨n, hn⟩ := (hd.eventually_lt_const hε).exists
   exact ⟨r (n + 1) - r n, G.sub_mem (s _).property (s _).property,
     sub_pos.mpr (hs n.lt_succ_self), hn⟩
@@ -400,7 +403,7 @@ private theorem copies_in_open {G : AddSubgroup ℝ} (h : G ≃ₜ G)
     ∃ g : ℕ × B → G, IsOpenEmbedding g ∧ IsClosed (range g) ∧ range g ⊆ V := by
   let s (n : ℕ) : G := (h ^ n) u
   have hs : StrictMono s := strictMono_nat_of_lt_succ fun n => by
-    simpa [s, pow_succ, Homeomorph.mul_apply] using strictMono_pow hm n hu
+    simpa only [pow_succ, Homeomorph.mul_apply, s] using strictMono_pow hm n hu
   let C (n : ℕ) := (h ^ n) '' B
   have hC (n : ℕ) : C n ⊆ Ioo (s n) (s (n + 1)) := by
     rintro _ ⟨x, hx, rfl⟩
@@ -505,7 +508,7 @@ private theorem strictMono_symm {G : AddSubgroup ℝ} {f : G ≃ₜ G} (hm : Str
     StrictMono f.symm := by
   intro x y h
   apply hm.lt_iff_lt.mp
-  simpa using h
+  simpa only [Homeomorph.apply_symm_apply] using h
 
 private theorem strictMono_powers {G : AddSubgroup ℝ} {f : G ≃ₜ G} (hm : StrictMono f)
     (n : ℤ) : StrictMono ⇑(f ^ n) := by
@@ -513,13 +516,13 @@ private theorem strictMono_powers {G : AddSubgroup ℝ} {f : G ≃ₜ G} (hm : S
     induction k with
     | zero =>
       intro x y hxy
-      simpa using hxy
+      simpa only [pow_zero, Homeomorph.one_apply] using hxy
     | succ k ih =>
       intro x y hxy
       simpa only [pow_succ, Homeomorph.mul_apply] using ih (hh hxy)
   cases n with
-  | ofNat k => simpa using hn f hm k
-  | negSucc k => simpa [zpow_negSucc, ← inv_pow] using hn f⁻¹ (strictMono_symm hm) (k + 1)
+  | ofNat k => simpa only [Int.ofNat_eq_natCast, zpow_natCast] using hn f hm k
+  | negSucc k => simpa only [zpow_negSucc, ← inv_pow] using hn f⁻¹ (strictMono_symm hm) (k + 1)
 
 private theorem conjugate_of_positive (G : AddSubgroup ℝ) (f : G ≃ₜ G) (hm : StrictMono f)
     (ha : 0 < f 0)
@@ -580,12 +583,12 @@ private theorem conjugate_of_positive (G : AddSubgroup ℝ) (f : G ≃ₜ G) (hm
     have : Archimedean G := Archimedean.comap G.subtype (fun _ _ h ↦ h)
     obtain ⟨n, hn, -⟩ := existsUnique_sub_zsmul_mem_Ico ha y 0
     refine ⟨(n, ⟨y - n • a, by simpa [I, a] using hn⟩), ?_⟩
-    simp [T]
+    simp only [add_sub_cancel, T]
   let e := Equiv.ofBijective F ⟨hinjF, hsurF⟩
   let t (x : G) := T (e.symm x)
   have ht (p : ℤ × I) : t (F p) = T p := by
     change T (e.symm (e p)) = _
-    simp
+    simp only [Equiv.symm_apply_apply]
   have hmono : StrictMono t := by
     intro x y hxy
     obtain ⟨p, rfl⟩ := hsurF x
@@ -604,7 +607,7 @@ private theorem conjugate_of_positive (G : AddSubgroup ℝ) (f : G ≃ₜ G) (hm
     rw [add_comm p.1, zpow_add, zpow_one, Homeomorph.mul_apply]
   change t (f (F p)) = t (F p) + a
   rw [hstep, ht, ht]
-  simp [T, add_zsmul, add_right_comm]
+  simp only [add_zsmul, one_smul, add_right_comm, T]
 
 /-- If the iterates of zero bracket every subgroup element, the given action is conjugate
 to a translation of the subgroup. -/
@@ -684,22 +687,22 @@ def pref (x : ℕ → Bool) (m : ℕ) : List Bool :=
   List.ofFn fun i : Fin m ↦ x i.val
 
 lemma pref_length (x : ℕ → Bool) (m : ℕ) : (pref x m).length = m := by
-  simp [pref]
+  simp only [pref, List.length_ofFn]
 
 lemma pref_getElem (x : ℕ → Bool) (m k : ℕ) (hk : k < m) :
     (pref x m)[k]'(by rw [pref_length]; exact hk) = x k := by
-  simp [pref]
+  simp only [pref, List.getElem_ofFn]
 
 lemma pref_eq_imp {x y : ℕ → Bool} {m₁ m₂ k : ℕ}
     (h : pref x m₁ = pref y m₂) (hk : k < m₂) : x k = y k := by
   have hlen : m₁ = m₂ := by
     have := congrArg List.length h
-    simpa [pref_length] using this
+    simpa only [pref_length] using this
   subst hlen
   have hget : (pref x m₁)[k]'(by rw [pref_length]; exact hk) =
       (pref y m₁)[k]'(by rw [pref_length]; exact hk) := by
-    simp [h]
-  simpa [pref_getElem x m₁ k hk, pref_getElem y m₁ k hk] using hget
+    simp only [h]
+  simpa only [pref_getElem x m₁ k hk, pref_getElem y m₁ k hk] using hget
 
 /-- Basic open neighborhood `U(x, N)` of `inD x` in `Space2959`. -/
 def nbhdD (x : ℕ → Bool) (N : ℕ) : Set Space2959 :=
@@ -736,7 +739,7 @@ instance instTopologicalSpace2959 : TopologicalSpace Space2959 where
     refine ⟨?_, fun x hx ↦ ?_⟩
     · have heq : {p : (ℕ → Bool) × ℕ | Space2959.inA p.1 p.2 ∈ ⋃₀ S} =
           ⋃ s ∈ S, {p : (ℕ → Bool) × ℕ | Space2959.inA p.1 p.2 ∈ s} := by
-        ext p; simp
+        ext p; simp only [mem_sUnion, mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [heq]
       exact isOpen_biUnion fun s hs ↦ (hS s hs).1
     · obtain ⟨s, hsS, hxs⟩ := hx
@@ -761,7 +764,8 @@ lemma isOpen_nbhdD (x : ℕ → Bool) (N : ℕ) : IsOpen (nbhdD x N) := by
   · have heq : {p : (ℕ → Bool) × ℕ | Space2959.inA p.1 p.2 ∈ nbhdD x N} =
         cyl x N ×ˢ {m : ℕ | N ≤ m} := by
       ext ⟨y, m⟩
-      simp [nbhdD, cyl]
+      simp only [nbhdD, mem_ofPred_eq, reduceCtorEq, Space2959.inA.injEq, ↓existsAndEq, and_true,
+          exists_eq_left', false_and, exists_const, or_false, false_or, cyl, mem_prod]
     rw [heq]
     exact (isOpen_cyl x N).prod (isOpen_discrete _)
   · rcases hy with h | ⟨_, _, h, _⟩ | ⟨_, h, _⟩
@@ -773,7 +777,8 @@ lemma isOpen_nbhdD (x : ℕ → Bool) (N : ℕ) : IsOpen (nbhdD x N) := by
 lemma isOpen_setOf_inB (S : Set (List Bool)) : IsOpen (Space2959.inB '' S) := by
   refine ⟨?_, fun x hx ↦ ?_⟩
   · have heq : {p : (ℕ → Bool) × ℕ | Space2959.inA p.1 p.2 ∈ Space2959.inB '' S} = ∅ := by
-      ext p; simp
+      ext p; simp only [mem_image, reduceCtorEq, and_false, exists_const, ofPred_false,
+          mem_empty_iff_false]
     rw [heq]; exact isOpen_empty
   · rcases hx with ⟨b, _, hb⟩; cases hb
 
@@ -794,7 +799,8 @@ lemma isOpen_inA_image {U : Set ((ℕ → Bool) × ℕ)} (hU : IsOpen U) :
   · have heq : {p : (ℕ → Bool) × ℕ | Space2959.inA p.1 p.2 ∈
         (fun q : (ℕ → Bool) × ℕ ↦ Space2959.inA q.1 q.2) '' U} = U := by
       ext ⟨y, m⟩
-      simp
+      simp only [mem_image, Space2959.inA.injEq, Prod.exists, exists_eq_right_right,
+          exists_eq_right, Prod.mk.eta, ofPred_mem_eq]
     rw [heq]; exact hU
   · rcases hx with ⟨q, _, hq⟩; cases hq
 
@@ -814,7 +820,7 @@ instance instT2Space2959 : T2Space Space2959 := by
     | inB b₂ =>
       refine disjoint_of_disjoint_of_mem (s := {Space2959.inB b₁}) (t := {Space2959.inB b₂})
         ?_ ((isOpen_singleton_inB b₁).mem_nhds rfl) ((isOpen_singleton_inB b₂).mem_nhds rfl)
-      simp [hpq]
+      simp only [disjoint_singleton_left, mem_singleton_iff, hpq, not_false_eq_true]
     | inA y m =>
       refine disjoint_of_disjoint_of_mem (s := {Space2959.inB b₁}) (t := setA)
         ?_ ((isOpen_singleton_inB b₁).mem_nhds rfl) (isOpen_setA.mem_nhds ⟨y, m, rfl⟩)
@@ -945,7 +951,8 @@ lemma isOpen_tailOnePoint (N : ℕ) : IsOpen (tailOnePoint N) := by
   rw [OnePoint.isOpen_iff_of_mem hinf]
   have hpre : (((↑) : ℕ → OnePoint ℕ) ⁻¹' tailOnePoint N)ᶜ = {m : ℕ | m < N} := by
     ext m
-    simp [tailOnePoint, OnePoint.coe_injective.mem_set_image]
+    simp only [tailOnePoint, preimage_compl, compl_compl, mem_preimage,
+        OnePoint.coe_injective.mem_set_image, mem_ofPred_eq]
   rw [hpre]
   exact ⟨isClosed_discrete _, (Set.finite_lt_nat N).isCompact⟩
 
@@ -1116,7 +1123,7 @@ theorem disproved : ¬ QagtPartQ2.BellaHLindelofULindelof := by
     intro x₁ x₂ heq
     have hmem : Space2959.inD x₁ ∈ nbhdD x₂ 0 := by
       have h1 : Space2959.inD x₁ ∈ nbhdD x₁ 0 := mem_nbhdD_self x₁ 0
-      simpa [heq] using h1
+      simpa only [heq] using h1
     rcases hmem with h1 | ⟨_, _, h1, _⟩ | ⟨_, h1, _⟩
     · injection h1
     · cases h1
@@ -1127,7 +1134,8 @@ theorem disproved : ¬ QagtPartQ2.BellaHLindelofULindelof := by
     by_contra hall
     push Not at hall
     have huniv : (univ : Set (ℕ → Bool)).Countable := by
-      have : (univ : Set (ℕ → Bool)) = {x | nbhdD x 0 ∈ 𝒱} := by ext x; simp [hall x]
+      have : (univ : Set (ℕ → Bool)) = {x | nbhdD x 0 ∈ 𝒱} := by ext x; simp only [mem_univ,
+          mem_ofPred_eq, hall x]
       rw [this]; exact hEcnt
     exact not_countable_cantor (countable_univ_iff.mp huniv)
   obtain ⟨x₀, hx₀⟩ := hex
@@ -1438,7 +1446,7 @@ lemma t35Space_omegaMod_Iic :
         · exact @isOpen_empty _ (omegaModTopology (Set.Iic α))
     refine ⟨f, hfcont, by simp [f, hpH], fun y hyF ↦ ?_⟩
     have hyH : y ∉ H := fun hy ↦ hHsub hy hyF
-    simp [f, hyH]
+    simp only [hyH, ↓reduceIte, Pi.one_apply, f]
   exact @T35Space.mk _ (omegaModTopology (Set.Iic α)) hT0 hCR
 
 end OrdinalIntervals
@@ -2204,7 +2212,7 @@ lemma extend (x : I → Bool) (hx : x ∈ D) (s : Finset I) (t : I) (ht : t ∉ 
       exact hk i hi (congrFun he ⟨k i, hlt⟩)
     simp only [lift, h, hne, ite_false]
     rfl
-  · simp [lift, h]
+  · simp only [lift, Bool.ite_true_left, decide_true, Fin.val_castLE, Bool.true_or, h]
 
 /-- Every open set of `D` contains a cylinder around each of its points. -/
 lemma cyl (U : Set D) (hU : IsOpen U) (x : D) (hx : x ∈ U) :
@@ -2250,7 +2258,7 @@ lemma not_pcpb : ¬ HasPointCountablePiBase D := by
   obtain ⟨y, hyD, hya, hyt⟩ := extend (x U hU).val (x U hU).property (s U hU) t htU
   have hyU : (⟨y, hyD⟩ : D) ∈ U := hs U hU ⟨y, hyD⟩ hya
   have := hUW hyU
-  simp [W, hyt] at this
+  simp only [mem_ofPred_eq, hyt, Bool.true_eq_false, W] at this
 
 /-- Verified resolution of TBE-OP-3132. -/
 public theorem disproved : ¬ TkachukSokolovHasPointCountablePiBase :=
@@ -2821,8 +2829,8 @@ def posetTopHomeomorph {P Q : Type} [PartialOrder P] [PartialOrder Q] (e : P ≃
     PosetTop P ≃ₜ PosetTop Q where
   toFun a := ⟨e a.val⟩
   invFun b := ⟨e.symm b.val⟩
-  left_inv a := by cases a; simp
-  right_inv b := by cases b; simp
+  left_inv a := by cases a; simp only [OrderIso.symm_apply_apply]
+  right_inv b := by cases b; simp only [OrderIso.apply_symm_apply]
   continuous_toFun := by
     rw [continuous_def]
     intro U hUo a b hab ha
@@ -3313,7 +3321,7 @@ lemma isKWeaklyNDim_step {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
           fun m hm ↦ mt (smallIndAtLe_iff_of_homeomorph euniv x' m).mp (hx'.2 m hm)⟩
     · intro j
       have hdim_eq : n - j.succ.val = n - 1 - j.val := by
-        simp [Fin.val_succ, Nat.sub_sub, Nat.add_comm]
+        simp only [Fin.val_succ, Nat.sub_sub, Nat.add_comm]
       have hcast : j.succ.castSucc = j.castSucc.succ := rfl
       change emb '' KY j.succ =
         (Subtype.val : ↥(KX j.succ.castSucc) → X) ''
@@ -3345,7 +3353,7 @@ lemma isKWeaklyNDim_step {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
       exact smallIndEq_of_homeomorph (Homeomorph.Set.univ X).symm n hXeq
     · intro j'
       have hdim_eq : n - j'.succ.val = n - 1 - j'.val := by
-        simp [Fin.val_succ, Nat.sub_sub, Nat.add_comm]
+        simp only [Fin.val_succ, Nat.sub_sub, Nat.add_comm]
       rw [hdim_eq]
       exact smallIndEq_of_homeomorph (hsub_homeo j') (n - 1 - j'.val) (hKYdim j')
 
@@ -3601,7 +3609,7 @@ theorem weakNDim_spec : ∀ (k n : ℕ), k ≤ n →
           {y : PosetTop Y | y.val ≠ weakTop k m} := by
         ext ⟨y⟩
         change (Sum.inr y : X) ≠ Sum.inr (weakTop k m) ↔ y ≠ weakTop k m
-        simp
+        simp only [Nat.add_one_sub_one, ne_eq, Sum.inr.injEq]
       have hdimSA : SmallInductiveDimLe m
           ↥({i : PosetTop (Fin (m + 1)) | (⟨Sum.inl i.val⟩ : PosetTop X) ∈ P}) := by
         rw [hSAeq]
@@ -3798,7 +3806,7 @@ lemma smallIndAtLe_zero_infty : SmallIndAtLe 0 CounterSpace (OnePoint.infty : Co
     exact OnePoint.coe_ne_infty p hp
   have hVpre : (((↑) : DiscIdx × unitInterval → CounterSpace) ⁻¹' V)ᶜ = K := by
     ext p
-    simp [V, OnePoint.coe_injective.mem_set_image]
+    simp only [preimage_compl, compl_compl, mem_preimage, OnePoint.coe_injective.mem_set_image, V]
   have hVopen : IsOpen V := by
     rw [OnePoint.isOpen_iff_of_mem hVinf, hVpre]
     exact ⟨hKclosed, hKcomp⟩
@@ -3869,7 +3877,7 @@ lemma smallIndAtLe_one_coe (d : DiscIdx) (t : unitInterval) :
     rw [OnePoint.isClosed_iff_of_notMem hnotinf]
     have hpre : ((↑) : DiscIdx × unitInterval → CounterSpace) ⁻¹' C = ({d} : Set DiscIdx) ×ˢ K := by
       ext p
-      simp [C, OnePoint.coe_injective.mem_set_image]
+      simp only [mem_preimage, OnePoint.coe_injective.mem_set_image, mem_prod, mem_singleton_iff, C]
     rw [hpre]
     exact ⟨isClosed_singleton.prod hKclosed, isCompact_singleton.prod hKcomp⟩
   have hVsubC : V ⊆ C := by
@@ -4132,7 +4140,8 @@ private lemma one_third_not_mem_dyadicSet : ((1 : ℝ) / 3) ∉ dyadicSet := by
   have hint : (2 : ℤ) ^ n = 3 * k := by exact_mod_cast hreal
   have hdvd : (3 : ℤ) ∣ (2 : ℤ) ^ n := ⟨k, hint⟩
   have hdvdNat : (3 : ℕ) ∣ (2 : ℕ) ^ n := by
-    have : ((3 : ℕ) : ℤ) ∣ (((2 : ℕ) ^ n : ℕ) : ℤ) := by simpa using hdvd
+    have : ((3 : ℕ) : ℤ) ∣ (((2 : ℕ) ^ n : ℕ) : ℤ) := by simpa only [Nat.cast_ofNat,
+        Nat.cast_pow] using hdvd
     exact Int.ofNat_dvd.mp this
   have h32 : (3 : ℕ) ∣ 2 := Nat.Prime.dvd_of_dvd_pow Nat.prime_three hdvdNat
   omega
@@ -4142,14 +4151,14 @@ private def cosetSetoid {G : Type*} [AddCommGroup G] (Q : Set G)
     (h0 : (0 : G) ∈ Q) (hsub : ∀ x ∈ Q, ∀ y ∈ Q, x - y ∈ Q) : Setoid G where
   r x y := x - y ∈ Q
   iseqv :=
-    { refl := fun x => by simpa using h0
+    { refl := fun x => by simpa only [sub_self] using h0
       symm := fun {x y} h => by
         have := hsub 0 h0 (x - y) h
-        simpa [sub_eq_add_neg, add_comm] using this
+        simpa only [sub_eq_add_neg, neg_add_rev, neg_neg, add_comm, add_zero] using this
       trans := fun {x y z} hxy hyz => by
         have hneg : z - y ∈ Q := by
           have := hsub 0 h0 (y - z) hyz
-          simpa [sub_eq_add_neg, add_comm] using this
+          simpa only [sub_eq_add_neg, neg_add_rev, neg_neg, add_comm, add_zero] using this
         have := hsub (x - y) hxy (z - y) hneg
         simpa [sub_sub_sub_cancel_right] using this }
 
@@ -4252,7 +4261,7 @@ theorem disproved : ¬ ChatyrkoNyagahakwaVitaliTopologyInclusionImpliesSemigroup
     exact dyadicSet_subset_ratSet this
   have hv₁_mem : v₁ ∈ ratSet := by
     have h1 := sub_mem_ratSet one_third_mem_ratSet (dyadicSet_subset_ratSet hv₁Q₂)
-    simpa [sub_sub_cancel] using h1
+    simpa only [one_div, sub_sub_cancel] using h1
   have heq : v₀ = v₁ := by
     have h0v₀ : 0 - v₀ ∈ ratSet := dyadicSet_subset_ratSet hv₀Q₂
     have h0v₁ : 0 - v₁ ∈ ratSet := sub_mem_ratSet zero_mem_ratSet hv₁_mem
@@ -4260,10 +4269,10 @@ theorem disproved : ¬ ChatyrkoNyagahakwaVitaliTopologyInclusionImpliesSemigroup
   subst heq
   have hnegv₀ : v₀ ∈ dyadicSet := by
     have := sub_mem_dyadicSet zero_mem_dyadicSet hv₀Q₂
-    simpa using this
+    simpa only [zero_sub, sub_neg_eq_add, zero_add] using this
   have hthird : ((1 : ℝ) / 3) ∈ dyadicSet := by
     have h1 := sub_mem_dyadicSet hv₁Q₂ (sub_mem_dyadicSet zero_mem_dyadicSet hnegv₀)
-    simpa [sub_neg_eq_add, sub_add_cancel] using h1
+    simpa only [one_div, zero_sub, sub_neg_eq_add, sub_add_cancel] using h1
   exact one_third_not_mem_dyadicSet hthird
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4800

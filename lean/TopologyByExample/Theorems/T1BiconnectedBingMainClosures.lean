@@ -119,7 +119,8 @@ private theorem twoLimitSequence_not_coherentSpace : ¬CoherentSpace TwoLimitSeq
   have heq : K₁ ∩ K₂ = range TwoLimitSequence.nat := by
     ext x
     cases x with
-    | nat n => simp [K₁, K₂]
+    | nat n => simp only [mem_inter_iff, mem_insert_iff, TwoLimitSequence.nat_ne_lim, mem_range,
+        TwoLimitSequence.nat.injEq, exists_eq, or_true, and_self, K₁, K₂]
     | lim b => cases b <;> simp [K₁, K₂]
   rw [heq] at hinter
   let U : ℕ → Set TwoLimitSequence := fun n ↦ {TwoLimitSequence.nat n}
@@ -155,7 +156,7 @@ private theorem not_ccc_of_uncountable_open_disjoint {X ι : Type*} [Topological
       rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ hne
       exact hdisj (fun hij ↦ hne (congrArg U hij)))
   have huniv : (univ : Set ι).Countable := by
-    simpa [preimage_range] using hc.preimage hinj
+    simpa only [preimage_range] using hc.preimage hinj
   exact not_countable_univ huniv
 
 private theorem not_metacompactSpace_of_isClosedEmbedding {X Y : Type*} [TopologicalSpace X]
@@ -250,18 +251,19 @@ private theorem cantor_exists_distinct_tendsto :
   let u : ℕ → (ℕ → Bool) := fun n k ↦ if k = n then true else false
   refine ⟨c₀, u, fun n h ↦ ?_, ?_⟩
   · have := congrFun h n
-    simp [u, c₀] at this
+    simp only [Bool.ite_false_right, Bool.and_true, decide_true, Bool.true_eq_false, u, c₀] at this
   · rw [tendsto_pi_nhds]
     intro k
     refine tendsto_atTop_of_eventually_const (i₀ := k + 1) fun n hn ↦ ?_
     have hkn : k ≠ n := by omega
-    simp [u, c₀, hkn]
+    simp only [Bool.ite_false_right, Bool.and_true, hkn, decide_false, u, c₀]
 
 /-- `ℕ → Bool` is uncountable. -/
 private theorem uncountable_cantor : Uncountable (ℕ → Bool) := by
   rw [← Cardinal.aleph0_lt_mk_iff]
   have hmk : #(ℕ → Bool) = 𝔠 := by
-    simp [Cardinal.two_power_aleph0]
+    simp only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const, lift_eq_id, id_eq,
+        mk_eq_aleph0, two_power_aleph0]
   rw [hmk]
   exact Cardinal.aleph0_lt_continuum
 
@@ -271,16 +273,16 @@ private theorem cantor_not_isCompact_compl_singleton (c₀ : ℕ → Bool) :
   intro hc
   have hcl : IsClosed ({c₀}ᶜ : Set (ℕ → Bool)) := hc.isClosed
   have hopen : IsOpen ({c₀} : Set (ℕ → Bool)) := by
-    simpa [compl_compl] using hcl.isOpen_compl
+    simpa only [compl_compl] using hcl.isOpen_compl
   obtain ⟨I, U, hUo, hsub⟩ := isOpen_pi_iff.mp hopen c₀ rfl
   let N := I.sup id + 1
   have hN : N ∉ I := fun h ↦ by have h1 := Finset.le_sup (f := id) h; dsimp at h1; omega
   let c₁ : ℕ → Bool := Function.update c₀ N (!c₀ N)
   have hc₁ : c₁ ∈ ({c₀} : Set (ℕ → Bool)) := hsub fun i hi ↦ by
     have hiN : i ≠ N := fun h ↦ hN (h ▸ hi)
-    simpa [c₁, hiN] using (hUo i hi).2
+    simpa only [ne_eq, hiN, not_false_eq_true, Function.update_of_ne, c₁] using (hUo i hi).2
   have := congrFun (mem_singleton_iff.mp hc₁) N
-  simp [c₁] at this
+  simp only [Function.update_self, Bool.not_eq_eq_eq_not, Bool.eq_not_self, c₁] at this
 
 /-! ### 1. `BingExampleG` and `BingExampleG.Michael` -/
 
@@ -322,7 +324,8 @@ theorem not_sequentiallyDiscreteSpace : ¬SequentiallyDiscreteSpace BingExampleG
           if h : ∃ m : ℕ, q = ({(m : ℝ)} : BingExampleG.Coord) then {h.choose} else ∅).sup id :=
         Finset.le_sup (f := id) hmem
       omega
-    simp [u, Set.mem_symmDiff, hqne]
+    simp only [mem_symmDiff, mem_singleton_iff, hqne, not_false_eq_true, and_true, false_and,
+        or_false, u]
   obtain ⟨N, hN⟩ := eventually_atTop.mp
     (hsd.eventually_eq_of_tendsto u (BingExampleG.point 0) htend)
   exact hne N (hN N le_rfl)
@@ -337,7 +340,7 @@ theorem not_countablyTightSpace : ¬CountablyTightSpace BingExampleG.Space := by
     let y : BingExampleG.Space := ⟨{q ∈ (f : Set BingExampleG.Coord) | (0 : ℝ) ∈ q}⟩
     refine ⟨y, f.finite_toSet.subset (fun _ h ↦ h.1), ?_⟩
     intro q hqf
-    simp [y, BingExampleG.point, hqf]
+    simp only [SetLike.mem_coe, mem_ofPred_eq, hqf, true_and, BingExampleG.point, y]
   obtain ⟨C, hCA, hCc, hclC⟩ := hct.out A (BingExampleG.point 0) hcl
   have hU_cnt : (⋃ x ∈ C, x.support).Countable := hCc.biUnion fun x hx ↦ (hCA hx).countable
   have hex : ∃ q : BingExampleG.Coord, q ∈ (BingExampleG.point 0).support ∧
@@ -417,7 +420,7 @@ theorem michael_anticompactSpace : AnticompactSpace BingExampleG.Michael := by
     · have hnotp : x.val ∉ range BingExampleG.point := fun ⟨r, hr⟩ ↦ hxp ⟨r, Subtype.ext hr⟩
       have hopen : IsOpen ({x} : Set BingExampleG.Michael) := by
         have heq : ({x} : Set BingExampleG.Michael) = Subtype.val ⁻¹' {x.val} := by
-          ext y; simp [Subtype.ext_iff]
+          ext y; simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage]
         rw [heq]
         exact (BingExampleG.isOpen_singleton_of_not_principal hnotp).preimage continuous_subtypeVal
       exact Filter.mem_of_superset (hopen.mem_nhds rfl) (singleton_subset_iff.mpr hx)
@@ -427,7 +430,7 @@ theorem michael_anticompactSpace : AnticompactSpace BingExampleG.Michael := by
     have hnotp : (f n : BingExampleG.Michael).val ∉ range BingExampleG.point := fun ⟨r, hr⟩ ↦
       (f n).property.2 ⟨r, Subtype.ext hr⟩
     have heq : V n = Subtype.val ⁻¹' {(f n : BingExampleG.Michael).val} := by
-      ext y; simp [V, Subtype.ext_iff]
+      ext y; simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage, V]
     rw [heq]
     exact (BingExampleG.isOpen_singleton_of_not_principal hnotp).preimage continuous_subtypeVal
   obtain ⟨t, ht⟩ := hDcomp.elim_finite_subcover V hVo
@@ -582,7 +585,7 @@ theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet BingHArcSpac
     have hIoo : IsPreconnected (univ : Set CompleteArcSpace.OpenI) :=
       IsInducing.subtypeVal.isPreconnected_image.mp (by
         have heq : (Subtype.val : CompleteArcSpace.OpenI → ℝ) '' univ = Ioo (0 : ℝ) 1 := by
-          ext x; simp
+          ext x; simp only [image_univ, Subtype.range_coe_subtype, mem_Ioo, mem_ofPred_eq]
         rw [heq]; exact isPreconnected_Ioo)
     exact hIoo.image _ (CompleteArcSpace.isOpenEmbedding_edgePt (eOf r)).continuous.continuousOn
   have hss := hDtd _ hsub hpc
@@ -774,7 +777,7 @@ theorem not_secondCategory : ¬¬IsMeagre (univ : Set BingHBernsteinSpace) := by
       have hwp1 : w ≠ CompleteBernsteinSpace.p₁ := fun h ↦ by
         rw [h] at hdist
         have : CompleteBernsteinSpace.d₀ < r := by
-          simpa [CompleteBernsteinSpace.d₀, dist_comm] using hdist
+          simpa only [CompleteBernsteinSpace.d₀, dist_comm] using hdist
         have : r ≤ CompleteBernsteinSpace.d₀ / 2 := min_le_right _ _
         linarith [CompleteBernsteinSpace.d₀_pos]
       refine ⟨CompleteBernsteinSpace.edgePt ⟨(x, y), hxy.symm⟩ ⟨w, hwp0, hwp1⟩,
@@ -957,13 +960,14 @@ theorem not_sequentiallyDiscreteSpace : ¬SequentiallyDiscreteSpace KnasterBingH
   have hp_ne_base : ∀ n, p n ≠ KnasterKuratowski.baseParam := fun n h ↦ by
     have h2 := congrArg (fun q : KnasterKuratowski.params ↦ q.val.2) h
     have : (1 / 4 : ℝ) + 1 / (4 * (n + 2 : ℝ)) = 0 := by
-      simpa [p, KnasterKuratowski.baseParam] using h2
+      simpa only [one_div, mul_inv_rev, KnasterKuratowski.baseParam, p] using h2
     have hpos : (0 : ℝ) < (1 / 4 : ℝ) + 1 / (4 * (n + 2 : ℝ)) := by positivity
     linarith
   have hp_ne_wit : ∀ n, p n ≠ KnasterDowkerBouquet.witnessParam := fun n h ↦ by
     have h2 := congrArg (fun q : KnasterKuratowski.params ↦ q.val.2) h
     have : (1 / 4 : ℝ) + 1 / (4 * (n + 2 : ℝ)) = 1 / 4 := by
-      simpa [p, KnasterDowkerBouquet.witnessParam] using h2
+      simpa only [one_div, mul_inv_rev, _root_.add_eq_left, mul_eq_zero, inv_eq_zero,
+          OfNat.ofNat_ne_zero, or_false, KnasterDowkerBouquet.witnessParam, p] using h2
     have : (1 : ℝ) / (4 * (n + 2 : ℝ)) = 0 := by linarith
     exact (by positivity : (0 : ℝ) < 1 / (4 * (n + 2 : ℝ))).ne' this
   let u : ℕ → KnasterDowkerBouquet.KInner := fun n ↦
@@ -987,7 +991,7 @@ theorem not_sequentiallyDiscreteSpace : ¬SequentiallyDiscreteSpace KnasterBingH
         linarith
       exact h1.trans_lt hN
     change Tendsto (fun n : ℕ ↦ (1 / 4 : ℝ) + 1 / (4 * (n + 2 : ℝ))) atTop (𝓝 (1 / 4 : ℝ))
-    simpa [add_zero] using (tendsto_const_nhds (x := (1 / 4 : ℝ))).add h0
+    simpa only [one_div, mul_inv_rev, add_zero] using (tendsto_const_nhds (x := (1 / 4 : ℝ))).add h0
   have htend_u : Tendsto u atTop (𝓝 KnasterDowkerBouquet.witnessInner) := by
     rw [tendsto_subtype_rng]
     exact (KnasterKuratowski.isEmbedding_toFan.continuous.tendsto _).comp htend_p
@@ -1277,8 +1281,8 @@ theorem cardinality_eq_continuum (hdiam : Diamond) :
         have ha2 : a.val.2 = UniformCone.base (hEx a ha).choose := (hEx a ha).choose_spec
         have hb2 : b.val.2 = UniformCone.base (hEx b hb).choose := (hEx b hb).choose_spec
         exact Subtype.ext (Prod.ext (ha.trans hb.symm) (ha2.trans (hab ▸ hb2.symm)))
-      · simp [f, dite_eq_left ha, dite_eq_right hb] at hab
-      · simp [f, dite_eq_right ha, dite_eq_left hb] at hab
+      · simp only [dite_eq_left ha, dite_eq_right hb, reduceCtorEq, f] at hab
+      · simp only [dite_eq_right ha, dite_eq_left hb, reduceCtorEq, f] at hab
       · simp only [f, dite_eq_right ha, dite_eq_right hb, Sum.inl.injEq] at hab
         rcases a.property with ⟨_, ha2⟩ | ⟨ha1, _⟩
         · rcases b.property with ⟨_, hb2⟩ | ⟨hb1, _⟩
@@ -1291,11 +1295,12 @@ theorem cardinality_eq_continuum (hdiam : Diamond) :
           ≤ #(MillerBiconnectedSet ⊕ (NyikosDowker.Space hdiam ⊕ TwoLimitSequence)) :=
             Cardinal.mk_le_of_injective hfinj
         _ = #MillerBiconnectedSet + (#(NyikosDowker.Space hdiam) + #TwoLimitSequence) := by
-            simp [Cardinal.mk_sum]
+            simp only [mk_sum, lift_eq_id, id_eq, add_mk_eq_max]
     have hM : #MillerBiconnectedSet ≤ 𝔠 := by
       have h1 : #MillerBiconnectedSet ≤ #(ℝ × ℝ) :=
         Cardinal.mk_le_of_injective (Subtype.val_injective.comp Subtype.val_injective)
-      simpa [Cardinal.mk_prod, Cardinal.mk_real, Cardinal.mul_eq_self aleph0_le_continuum] using h1
+      simpa only [ge_iff_le, mk_prod, lift_eq_id, mk_real, id_eq,
+          Cardinal.mul_eq_self aleph0_le_continuum] using h1
     have hN : #(NyikosDowker.Space hdiam) ≤ 𝔠 :=
       (NyikosDowker.cardinal_space_continuum hdiam).le
     have hT : #TwoLimitSequence ≤ 𝔠 := Cardinal.mk_le_aleph0.trans aleph0_le_continuum
@@ -1487,7 +1492,8 @@ theorem not_coherentSpace : ¬CoherentSpace DispersionCantorChain := by
     by_cases hm : m = 0
     · subst hm
       have : {c : ℕ → Bool | DispersionCantorChain.layer 0 c ∈
-          DispersionCantorChain.layer 0 '' W} = W := by ext c; simp
+          DispersionCantorChain.layer 0 '' W} = W := by ext c; simp only [mem_image,
+              DispersionCantorChain.layer.injEq, true_and, exists_eq_right, ofPred_mem_eq]
       rw [this]; exact hWo
     · have : {c : ℕ → Bool | DispersionCantorChain.layer m c ∈
           DispersionCantorChain.layer 0 '' W} = ∅ := by
@@ -1565,7 +1571,8 @@ theorem frechetUrysohnSpace : FrechetUrysohnSpace DispersionCantorChain := by
           · subst hj
             have : {c' : ℕ → Bool | DispersionCantorChain.layer (2 * k) c' ∈
                 DispersionCantorChain.layer (2 * k) '' interior (B n)} = interior (B n) := by
-              ext c'; simp
+              ext c'; simp only [mem_image, DispersionCantorChain.layer.injEq, true_and,
+                  exists_eq_right, ofPred_mem_eq]
             rw [this]; exact isOpen_interior
           · have : {c' : ℕ → Bool | DispersionCantorChain.layer j c' ∈
                 DispersionCantorChain.layer (2 * k) '' interior (B n)} = ∅ := by
@@ -1699,7 +1706,9 @@ theorem locallyCompactSpace : LocallyCompactSpace DispersionCantorChain := by
           have := (DispersionCantorChain.layer.inj h).1; omega⟩
         by_cases hj : j = 2 * k
         · subst hj
-          have : {c' | DispersionCantorChain.layer (2 * k) c' ∈ K} = W := by ext c'; simp [K]
+          have : {c' | DispersionCantorChain.layer (2 * k) c' ∈ K} = W := by ext c'; simp only [
+              mem_image, DispersionCantorChain.layer.injEq, true_and, exists_eq_right,
+              ofPred_mem_eq, K]
           rw [this]; exact hWclop.isOpen
         · have : {c' | DispersionCantorChain.layer j c' ∈ K} = ∅ := by
             ext c'; simp only [K, mem_ofPred_eq, mem_image, DispersionCantorChain.layer.injEq,
@@ -1881,7 +1890,8 @@ theorem secondCategory : ¬IsMeagre (univ : Set DispersionCantorChain) := by
     by_cases hm : m = 0
     · subst hm
       have : {c : ℕ → Bool | DispersionCantorChain.layer 0 c ∈
-          DispersionCantorChain.layer 0 '' W} = W := by ext c; simp
+          DispersionCantorChain.layer 0 '' W} = W := by ext c; simp only [mem_image,
+              DispersionCantorChain.layer.injEq, true_and, exists_eq_right, ofPred_mem_eq]
       rw [this]; exact hWo
     · have : {c : ℕ → Bool | DispersionCantorChain.layer m c ∈
           DispersionCantorChain.layer 0 '' W} = ∅ := by
@@ -1923,7 +1933,8 @@ theorem not_semiregularSpace : ¬SemiregularSpace DispersionCantorChain := by
       have hc₁ : c₁ = c₀ := mem_singleton_iff.mp (hsub fun i hi ↦ by
         have hiN : i ≠ N := fun h ↦ hN (h ▸ hi)
         simpa [c₁, hiN] using (hUo' i hi).2)
-      have := congrFun hc₁ N; simp [c₁] at this
+      have := congrFun hc₁ N; simp only [Function.update_self, Bool.not_eq_eq_eq_not,
+          Bool.eq_not_self, c₁] at this
     obtain ⟨c, hcW, hcV⟩ := (hinf.sdiff hfin).nonempty
     exact ⟨DispersionCantorChain.layer 0 c, hcW, not_not.mp hcV⟩
   have hsub_cl : DispersionCantorChain.apexStar ⊆ closure V := by
@@ -1952,7 +1963,8 @@ theorem not_semiregularSpace : ¬SemiregularSpace DispersionCantorChain := by
           have hc₁ : c₁ = c := mem_singleton_iff.mp (hsub fun i hi ↦ by
             have hiN : i ≠ N := fun h ↦ hN (h ▸ hi)
             simpa [c₁, hiN] using (hUo' i hi).2)
-          have := congrFun hc₁ N; simp [c₁] at this
+          have := congrFun hc₁ N; simp only [Function.update_self, Bool.not_eq_eq_eq_not,
+              Bool.eq_not_self, c₁] at this
         obtain ⟨c', hc'W, hc'V⟩ := (hinf.sdiff hfin).nonempty
         exact ⟨DispersionCantorChain.layer 0 c', hc'W, not_not.mp hc'V⟩
   have hmem_int : DispersionCantorChain.layer 0 c₀ ∈ interior (closure V) :=
@@ -2048,7 +2060,7 @@ theorem not_coherentSpace : ¬CoherentSpace AttachedDispersionCantorChain := by
           by_contra hne
           have hopen : IsOpen ({base p u}ᶜ : Set AttachedDispersionCantorChain) := by
             have := (isClosedEmbedding_base p).isClosedMap _ (isClosed_singleton (x := u))
-            simpa [image_singleton] using this.isOpen_compl
+            simpa only [isOpen_compl_iff, image_singleton] using this.isOpen_compl
           have hmem := (specLE_iff_forall_isOpen.mp hxy) _ hopen
             (fun h ↦ hne (pa_base_injective h))
           exact hmem rfl
@@ -2069,7 +2081,7 @@ theorem not_coherentSpace : ¬CoherentSpace AttachedDispersionCantorChain := by
         by_contra hne
         have hopen : IsOpen ({base p u}ᶜ : Set AttachedDispersionCantorChain) := by
           have := (isClosedEmbedding_base p).isClosedMap _ (isClosed_singleton (x := u))
-          simpa [image_singleton] using this.isOpen_compl
+          simpa only [isOpen_compl_iff, image_singleton] using this.isOpen_compl
         exact (specLE_iff_forall_isOpen.mp hxy) _ hopen (fun h ↦ hne (pa_base_injective h)) rfl
       exact ⟨v, hv, huv ▸ rfl⟩
     · have hopen : IsOpen (base p '' ({p}ᶜ : Set DispersionCantorChain)) := by
@@ -2077,14 +2089,16 @@ theorem not_coherentSpace : ¬CoherentSpace AttachedDispersionCantorChain := by
             (retract p) ⁻¹' ({p}ᶜ : Set DispersionCantorChain) := by
           ext z
           rcases eq_base_or_point p z with ⟨w, rfl⟩ | rfl
-          · simp [pa_retract_base, pa_base_injective.eq_iff]
+          · simp only [mem_image, mem_compl_iff, mem_singleton_iff, pa_base_injective.eq_iff,
+              exists_eq_right, preimage_compl, mem_preimage, pa_retract_base]
           · simp only [mem_image, mem_compl_iff, mem_singleton_iff, mem_preimage, pa_retract_point,
               not_true_eq_false, iff_false, not_exists, not_and]
             intro _ _ h
             exact pa_point_ne_base p _ h.symm
         rw [heq]
         exact isClosed_singleton.isOpen_compl.preimage (continuous_retract p)
-      have hvne : v ≠ p := by obtain ⟨c, rfl⟩ := hv; simp [p]
+      have hvne : v ≠ p := by obtain ⟨c, rfl⟩ := hv; simp only [mul_zero, ne_eq, reduceCtorEq,
+          not_false_eq_true, p]
       have hmem := (specLE_iff_forall_isOpen.mp hxy) _ hopen ⟨v, hvne, rfl⟩
       obtain ⟨w, _, heq⟩ := hmem
       exact (pa_point_ne_base p w heq.symm).elim
@@ -2114,7 +2128,8 @@ theorem not_coherentSpace : ¬CoherentSpace AttachedDispersionCantorChain := by
     by_cases hm : m = 0
     · subst hm
       have : {c : ℕ → Bool | DispersionCantorChain.layer 0 c ∈
-          DispersionCantorChain.layer 0 '' W} = W := by ext c; simp
+          DispersionCantorChain.layer 0 '' W} = W := by ext c; simp only [mem_image,
+              DispersionCantorChain.layer.injEq, true_and, exists_eq_right, ofPred_mem_eq]
       rw [this]; exact hWo
     · have : {c : ℕ → Bool | DispersionCantorChain.layer m c ∈
           DispersionCantorChain.layer 0 '' W} = ∅ := by
@@ -2158,7 +2173,8 @@ theorem frechetUrysohnSpace : FrechetUrysohnSpace AttachedDispersionCantorChain 
             (by simpa [pa_retract_base] using ⟨hxU, hxp⟩)
           rcases eq_base_or_point p w with ⟨y, rfl⟩ | rfl
           · exact ⟨y, (by simpa [pa_retract_base] using hwU : y ∈ U ∧ y ≠ p).1, hwA⟩
-          · exfalso; simp [pa_retract_point] at hwU
+          · exfalso; simp only [preimage_sdiff, Set.mem_sdiff, mem_preimage, pa_retract_point,
+              mem_singleton_iff, not_true_eq_false, and_false] at hwU
       let _ : FrechetUrysohnSpace DispersionCantorChain := DispersionCantorChain.frechetUrysohnSpace
       have hxseq : x ∈ seqClosure (base p ⁻¹' A) := by rwa [seqClosure_eq_closure]
       obtain ⟨u, huA, hutend⟩ := hxseq
@@ -2259,9 +2275,11 @@ theorem locallyCompactSpace : LocallyCompactSpace AttachedDispersionCantorChain 
           by simpa [pa_retract_base] using ⟨hxV, hxp⟩⟩
         intro w hw
         rcases eq_base_or_point p w with ⟨y, rfl⟩ | rfl
-        · have hwy : y ∈ V ∧ y ≠ p := by simpa [pa_retract_base] using hw
+        · have hwy : y ∈ V ∧ y ≠ p := by simpa only [ne_eq, preimage_sdiff, Set.mem_sdiff,
+            mem_preimage, pa_retract_base, mem_singleton_iff] using hw
           exact ⟨y, hVK₀ hwy.1, rfl⟩
-        · exfalso; simp [pa_retract_point] at hw
+        · exfalso; simp only [preimage_sdiff, Set.mem_sdiff, mem_preimage, pa_retract_point,
+            mem_singleton_iff, not_true_eq_false, and_false] at hw
       · rintro _ ⟨y, hy, rfl⟩
         exact hUs (hK₀sub hy).1
   · exact ⟨{point p}, (isOpen_point p).mem_nhds rfl,
@@ -2283,8 +2301,11 @@ theorem locallyRelativelyCompactSpace :
         insert (point p) (base p '' insert p (closure U)) := by
       ext w
       rcases eq_base_or_point p w with ⟨y, rfl⟩ | rfl
-      · simp [pa_retract_base, pa_base_injective.eq_iff, (pa_point_ne_base p y).symm]
-      · simp [pa_retract_point]
+      · simp only [mem_preimage, pa_retract_base, mem_insert_iff, image_insert_eq,
+          (pa_point_ne_base p y).symm, pa_base_injective.eq_iff, mem_image, exists_eq_right,
+          false_or]
+      · simp only [mem_preimage, pa_retract_point, mem_insert_iff, true_or, image_insert_eq,
+          mem_image]
     have hcomp : IsCompact (retract p ⁻¹' (insert p (closure U))) := by
       rw [hcl_eq]
       exact isCompact_singleton.union ((isCompact_singleton.union hclU).image (continuous_base p))
@@ -2299,8 +2320,10 @@ theorem locallyRelativelyCompactSpace :
     have hcl_eq : retract p ⁻¹' closure U = insert (point p) (base p '' closure U) := by
       ext w
       rcases eq_base_or_point p w with ⟨y, rfl⟩ | rfl
-      · simp [pa_retract_base, pa_base_injective.eq_iff, (pa_point_ne_base p y).symm]
-      · simp [pa_retract_point, subset_closure hpU]
+      · simp only [mem_preimage, pa_retract_base, mem_insert_iff, (pa_point_ne_base p y).symm,
+          mem_image, pa_base_injective.eq_iff, exists_eq_right, false_or]
+      · simp only [mem_preimage, pa_retract_point, subset_closure hpU, mem_insert_iff, mem_image,
+          true_or]
     have hcomp : IsCompact (retract p ⁻¹' closure U) := by
       rw [hcl_eq]; exact isCompact_singleton.union (hclU.image (continuous_base p))
     exact hcomp.of_isClosed_subset isClosed_closure
@@ -2318,7 +2341,8 @@ theorem secondCategory : ¬IsMeagre (univ : Set AttachedDispersionCantorChain) :
     by_cases hm : m = 0
     · subst hm
       have : {c : ℕ → Bool | DispersionCantorChain.layer 0 c ∈
-          DispersionCantorChain.layer 0 '' W} = W := by ext c; simp
+          DispersionCantorChain.layer 0 '' W} = W := by ext c; simp only [mem_image,
+              DispersionCantorChain.layer.injEq, true_and, exists_eq_right, ofPred_mem_eq]
       rw [this]; exact hWo
     · have : {c : ℕ → Bool | DispersionCantorChain.layer m c ∈
           DispersionCantorChain.layer 0 '' W} = ∅ := by
@@ -2332,7 +2356,8 @@ theorem secondCategory : ¬IsMeagre (univ : Set AttachedDispersionCantorChain) :
         retract p ⁻¹' (DispersionCantorChain.layer 0 '' W) := by
       ext z
       rcases eq_base_or_point p z with ⟨u, rfl⟩ | rfl
-      · simp [pa_retract_base, pa_base_injective.eq_iff]
+      · simp only [Function.comp_apply, mem_image, pa_base_injective.eq_iff, mem_preimage,
+          pa_retract_base]
       · simp only [mem_image, Function.comp_apply, mem_preimage, pa_retract_point]
         constructor
         · rintro ⟨_, _, h⟩; exact (pa_point_ne_base p _ h.symm).elim
@@ -2351,7 +2376,9 @@ theorem not_semiregularSpace : ¬SemiregularSpace AttachedDispersionCantorChain 
   have hUo : IsOpen U :=
     (DispersionCantorChain.isOpen_apexStar.sdiff isClosed_singleton).preimage (continuous_retract p)
   have hapU : base p p ∈ U := by
-    simp [U, pa_retract_base, DispersionCantorChain.apexStar, p]
+    simp only [preimage_sdiff, DispersionCantorChain.apexStar, preimage_ofPred_eq, Set.mem_sdiff,
+        mem_ofPred_eq, pa_retract_base, reduceCtorEq, exists_const, or_false, mem_preimage,
+        mem_singleton_iff, not_false_eq_true, and_self, p, U]
   obtain ⟨V, hVreg, hapV, hVU⟩ := hsr.isTopologicalBasis.exists_subset_of_mem_open hapU hUo
   have hVo : IsOpen V := hVreg ▸ isOpen_interior
   have hfin : {c : ℕ → Bool | base p (DispersionCantorChain.layer 0 c) ∉ V}.Finite :=
@@ -2359,7 +2386,8 @@ theorem not_semiregularSpace : ¬SemiregularSpace AttachedDispersionCantorChain 
   have hsub_cl : retract p ⁻¹' DispersionCantorChain.apexStar ⊆ closure V := by
     intro z hz
     rcases eq_base_or_point p z with ⟨u, rfl⟩ | rfl
-    · have hu_ap : u ∈ DispersionCantorChain.apexStar := by simpa [pa_retract_base] using hz
+    · have hu_ap : u ∈ DispersionCantorChain.apexStar := by simpa only [mem_preimage,
+        pa_retract_base] using hz
       rcases hu_ap with rfl | ⟨c, rfl⟩
       · exact subset_closure hapV
       · rw [mem_closure_iff]
@@ -2384,7 +2412,8 @@ theorem not_semiregularSpace : ¬SemiregularSpace AttachedDispersionCantorChain 
           have hc₁ : c₁ = c := mem_singleton_iff.mp (hsub fun i hi ↦ by
             have hiN : i ≠ N := fun h ↦ hN (h ▸ hi)
             simpa [c₁, hiN] using (hUo' i hi).2)
-          have := congrFun hc₁ N; simp [c₁] at this
+          have := congrFun hc₁ N; simp only [Function.update_self, Bool.not_eq_eq_eq_not,
+              Bool.eq_not_self, c₁] at this
         obtain ⟨c', hc'W, hc'V⟩ := (hinf.sdiff hfin).nonempty
         exact ⟨base p (DispersionCantorChain.layer 0 c'), hc'W, not_not.mp hc'V⟩
     · exact subset_closure ((point_specializes_base p).mem_open hVo hapV)
@@ -2394,7 +2423,7 @@ theorem not_semiregularSpace : ¬SemiregularSpace AttachedDispersionCantorChain 
       (by simp [pa_retract_base, DispersionCantorChain.apexStar])
   rw [hVreg] at hmem_int
   have hnot := (hVU hmem_int).2
-  simp [pa_retract_base] at hnot
+  simp only [pa_retract_base, mem_singleton_iff, not_true_eq_false] at hnot
 
 /-- `AttachedDispersionCantorChain` is separable. -/
 theorem separableSpace : SeparableSpace AttachedDispersionCantorChain := by
@@ -2466,7 +2495,8 @@ theorem not_coherentSpace : ¬CoherentSpace UltrafilterCantorChain := by
     by_cases hm : m = 1
     · subst hm
       have : {c : ℕ → Bool | UltrafilterCantorChain.layer 1 c ∈
-          UltrafilterCantorChain.layer 1 '' W} = W := by ext c; simp
+          UltrafilterCantorChain.layer 1 '' W} = W := by ext c; simp only [mem_image,
+              UltrafilterCantorChain.layer.injEq, true_and, exists_eq_right, ofPred_mem_eq]
       rw [this]; exact hWo
     · have : {c : ℕ → Bool | UltrafilterCantorChain.layer m c ∈
           UltrafilterCantorChain.layer 1 '' W} = ∅ := by
@@ -2762,7 +2792,10 @@ private theorem isOpen_evenLayer_punct (k : ℕ) (c₀ : ℕ → Bool) :
   · by_cases h1 : m = 2 * k + 2
     · subst h1
       have : {c | UltrafilterCantorChain.layer (2 * k + 2) c ∈ U} =
-          (Set.univ : Set (ℕ → Bool)) := by ext c; simp [U]
+          (Set.univ : Set (ℕ → Bool)) := by ext c; simp only [ne_eq, mem_ofPred_eq,
+              UltrafilterCantorChain.layer.injEq, Nat.add_left_cancel_iff, true_and, exists_eq',
+              OfNat.ofNat_ne_one, false_and, Nat.reduceEqDiff, or_self, and_false, exists_const,
+              or_false, ofPred_true, mem_univ, U]
       rw [this]; exact isOpen_univ
     · by_cases h2 : m = 2 * k + 1 ∨ m = 2 * k + 3
       · have : {c | UltrafilterCantorChain.layer m c ∈ U} = {c₀}ᶜ := by
@@ -2900,7 +2933,10 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet UltrafilterCantorC
         · cases m with
           | zero =>
             have : {c | UltrafilterCantorChain.layer 0 c ∈ U} = (Set.univ : Set (ℕ → Bool)) := by
-              ext c; simp [U]
+              ext c; simp only [ne_eq, mem_union, mem_ofPred_eq,
+                  UltrafilterCantorChain.layer.injEq, true_and, exists_eq', zero_ne_one, false_and,
+                  and_false, exists_const, or_false, mem_range, reduceCtorEq, ofPred_true,
+                  mem_univ, U]
             rw [this]; exact isOpen_univ
           | succ m =>
             cases m with
@@ -2990,7 +3026,9 @@ theorem not_locallyCompactSpace : ¬LocallyCompactSpace UltrafilterCantorChain :
     have hmem : {k : ℕ | UltrafilterCantorChain.nat k ∈ V b} ∈ (hyperfilter ℕ : Filter ℕ) :=
       Filter.mem_of_superset hBc fun k hk ↦ ⟨k, Or.inr hk, rfl⟩
     refine ⟨fun _ ↦ hmem, (fun ⟨_, _, h⟩ ↦ by cases h), fun m ↦ by
-        have : {c | UltrafilterCantorChain.layer m c ∈ V b} = ∅ := by ext c; simp [V]
+        have : {c | UltrafilterCantorChain.layer m c ∈ V b} = ∅ := by ext c; simp only [
+            image_insert_eq, mem_insert_iff, reduceCtorEq, mem_image, mem_compl_iff, and_false,
+            exists_const, or_self, ofPred_false, mem_empty_iff_false, V]
         rw [this]; exact isOpen_empty,
       (fun _ ⟨_, _, h⟩ ↦ by cases h), (fun _ _ ⟨_, _, h⟩ ↦ by cases h)⟩
   have hcov : K ⊆ ⋃ b : ℕ, V b := fun x hxK ↦ by
@@ -3132,7 +3170,8 @@ theorem secondCategory : ¬IsMeagre (univ : Set UltrafilterCantorChain) := by
     by_cases hm : m = 1
     · subst hm
       have : {c : ℕ → Bool | UltrafilterCantorChain.layer 1 c ∈
-          UltrafilterCantorChain.layer 1 '' W} = W := by ext c; simp
+          UltrafilterCantorChain.layer 1 '' W} = W := by ext c; simp only [mem_image,
+              UltrafilterCantorChain.layer.injEq, true_and, exists_eq_right, ofPred_mem_eq]
       rw [this]; exact hWo
     · have : {c : ℕ → Bool | UltrafilterCantorChain.layer m c ∈
           UltrafilterCantorChain.layer 1 '' W} = ∅ := by
@@ -3222,7 +3261,7 @@ theorem not_sequentialSpace : ¬SequentialSpace UltrafilterCantorChain := by
       have ha_eq : ∀ n, u (n + N₀) = UltrafilterCantorChain.nat (a n) := fun n ↦ by
         obtain ⟨j, hj⟩ := hN₀ (n + N₀) (Nat.le_add_left N₀ n)
         have hex : ∃ i, u (n + N₀) = UltrafilterCantorChain.nat i := ⟨j, hj.symm⟩
-        simpa [a, dite_eq_left hex] using hex.choose_spec
+        simpa only [dite_eq_left hex, a] using hex.choose_spec
       have hinf : (range a).Infinite := by
         intro hfin
         have hfin' : ∀ j ∈ range a, ∀ᶠ n in atTop, a n ≠ j := fun j _ ↦ by
@@ -3237,7 +3276,9 @@ theorem not_sequentialSpace : ¬SequentialSpace UltrafilterCantorChain := by
         have hmem : {j | UltrafilterCantorChain.nat j ∈ U} ∈ (hyperfilter ℕ : Filter ℕ) :=
           Filter.mem_of_superset hA fun j hj ↦ ⟨j, Or.inr hj, rfl⟩
         refine ⟨fun _ ↦ hmem, (fun ⟨_, _, h⟩ ↦ by cases h), fun m ↦ by
-            have : {c | UltrafilterCantorChain.layer m c ∈ U} = ∅ := by ext c; simp [U]
+            have : {c | UltrafilterCantorChain.layer m c ∈ U} = ∅ := by ext c; simp only [
+                image_insert_eq, mem_insert_iff, reduceCtorEq, mem_image, and_false, exists_const,
+                or_self, ofPred_false, mem_empty_iff_false, U]
             rw [this]; exact isOpen_empty,
           (fun _ ⟨_, _, h⟩ ↦ by cases h), (fun _ _ ⟨_, _, h⟩ ↦ by cases h)⟩
       obtain ⟨M, hM⟩ := eventually_atTop.mp ((tendsto_nhds.mp htend) U hUo ⟨0, Or.inl rfl, rfl⟩)
@@ -3268,7 +3309,7 @@ theorem not_sequentialSpace : ¬SequentialSpace UltrafilterCantorChain := by
         have ha_eq : ∀ n, u (n + N₀) = UltrafilterCantorChain.nat (a n) := fun n ↦ by
           obtain ⟨j, hj⟩ := hN₀ (n + N₀) (Nat.le_add_left N₀ n)
           have hex : ∃ i, u (n + N₀) = UltrafilterCantorChain.nat i := ⟨j, hj.symm⟩
-          simpa [a, dite_eq_left hex] using hex.choose_spec
+          simpa only [dite_eq_left hex, a] using hex.choose_spec
         have hinf : (range a).Infinite := by
           intro hfin
           have hfin' : ∀ j ∈ range a, ∀ᶠ n in atTop, a n ≠ j := fun j _ ↦ by
@@ -3555,10 +3596,14 @@ private theorem ultrafilterDouble_not_sequentialSpace (U : Type*) [TopologicalSp
           range UltrafilterDoubleSpace.dup
       have hOo : IsOpen O := by
         have hpre : UltrafilterDoubleSpace.nat ⁻¹' O = A := by
-          ext j; simp [O]
+          ext j; simp only [preimage_union, mem_union, mem_preimage, mem_image,
+              UltrafilterDoubleSpace.nat.injEq, exists_eq_right, mem_range, reduceCtorEq,
+              exists_false, or_false, O]
         refine UltrafilterDoubleSpace.isOpen_iff.mpr ⟨Or.inl (hpre ▸ hA), ?_, fun w _ ↦
           ⟨hpre ▸ hA, (Set.univ : Set U), isOpen_univ, trivial, fun _ _ ↦ Or.inl (Or.inr ⟨_, rfl⟩)⟩⟩
-        have : UltrafilterDoubleSpace.base ⁻¹' O = (Set.univ : Set U) := by ext w; simp [O]
+        have : UltrafilterDoubleSpace.base ⁻¹' O = (Set.univ : Set U) := by ext w; simp only [
+            preimage_union, preimage_range, subset_univ, sup_of_le_right, sup_of_le_left, mem_univ,
+            O]
         rw [this]; exact isOpen_univ
       obtain ⟨M, hM⟩ := eventually_atTop.mp
         ((tendsto_nhds.mp htend) O hOo (Or.inr ⟨v, rfl⟩))
@@ -3686,7 +3731,7 @@ theorem not_coherentSpace : ¬CoherentSpace UltrafilterDoubledRationals := by
     (fun a b h ↦ by
       have h1 : (a : ℚ) + 1 = (b : ℚ) + 1 := by
         have := congrArg Inv.inv h
-        simpa using this
+        simpa only [add_left_inj, Nat.cast_inj, one_div, inv_inv] using this
       exact Nat.cast_injective (add_right_cancel h1))
     rat_seq_tendsto
     (fun n ↦ Or.inr ?_)
@@ -3728,7 +3773,7 @@ theorem not_coherentSpace : ¬CoherentSpace UltrafilterDoubledRationals := by
         field_simp; ring
       linarith
   have hm' : |((1 / ((m : ℚ) + 1) : ℚ) : ℝ) - (r : ℝ)| < δ := by
-    simpa [Rat.cast_sub] using hm
+    simpa only [one_div, Rat.cast_inv, Rat.cast_add, Rat.cast_natCast, Rat.cast_one] using hm
   have hpos_gap : (0 : ℝ) < 1 / (((n : ℝ) + 1) * ((n : ℝ) + 2)) := by positivity
   dsimp [δ] at hm'
   linarith
@@ -3755,7 +3800,7 @@ theorem not_weaklyLocallyCompactSpace :
       obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hWo 0 h0W
       refine ⟨ε, hε, fun q hq ↦ ⟨q, hball ?_, rfl⟩⟩
       rw [Metric.mem_ball, Rat.dist_eq, Rat.cast_zero, sub_zero]
-      simpa using hq
+      simpa only [id_eq, Rat.cast_zero, sub_zero] using hq
 
 end UltrafilterDoubledRationals
 
@@ -3827,7 +3872,7 @@ theorem not_coherentSpace : ¬CoherentSpace UltrafilterDoubledRudinRationals := 
         field_simp; ring
       linarith
   have hm' : |((1 / ((m : ℚ) + 1) : ℚ) : ℝ) - (r : ℝ)| < δ := by
-    simpa [Rat.cast_sub] using hm
+    simpa only [one_div, Rat.cast_inv, Rat.cast_add, Rat.cast_natCast, Rat.cast_one] using hm
   have hpos_gap : (0 : ℝ) < 1 / (((n : ℝ) + 1) * ((n : ℝ) + 2)) := by positivity
   dsimp [δ] at hm'
   linarith
@@ -4074,7 +4119,7 @@ theorem not_weaklyLocallyCompactSpace :
       obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hVo 0 h0V
       refine ⟨ε, hε, fun q hq ↦ ⟨(x₀, q), hUV ⟨hxU, hball ?_⟩, rfl⟩⟩
       rw [Metric.mem_ball, Rat.dist_eq, Rat.cast_zero, sub_zero]
-      simpa using hq
+      simpa only [Rat.cast_zero, sub_zero] using hq
 
 end UltrafilterDoubledRudinRationals
 

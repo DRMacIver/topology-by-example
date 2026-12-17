@@ -57,7 +57,8 @@ instance firstCountable {J : Type} {U : Ultrafilter J} {Y : Type} [TopologicalSp
     have hg : IsOpenEmbedding g := by
       refine ⟨(rightClosed R).isEmbedding.comp IsEmbedding.subtypeVal, ?_⟩
       have hr : range g = right '' marksᶜ := by
-        ext w; simp [g, range_comp]
+        ext w; simp only [range_comp, Subtype.range_coe_subtype, mem_compl_iff, mem_image,
+            mem_ofPred_eq, Subtype.exists, Prod.exists, g]
       rw [hr]
       exact open_right R (closed_marks _ Subset.rfl).isOpen_compl Subset.rfl
     have hz' : z ∈ marksᶜ := fun hm ↦ hz ⟨⟨z, hm⟩, rfl⟩
@@ -138,7 +139,8 @@ instance firstCountable {J : Type} {U : Ultrafilter J} {Y : Type} [TopologicalSp
       have hg : IsOpenEmbedding g := by
         refine ⟨(leftClosed R).isEmbedding.comp IsEmbedding.subtypeVal, ?_⟩
         have hr : range g = left '' (R.f '' marks)ᶜ := by
-          ext w; simp [g, range_comp]
+          ext w; simp only [range_comp, Subtype.range_coe_subtype, mem_compl_iff, mem_image,
+              Subtype.exists, Prod.exists, not_exists, not_and, mem_ofPred_eq, g]
         rw [hr, ApexWedge.open_iff]
         constructor
         · rw [preimage_image_eq _ (leftClosed R).injective]
@@ -311,7 +313,8 @@ theorem copy_eq_base_iff {b d : B} {y : Y} :
     copy B p₀ p₁ loose b y = base B p₀ p₁ loose d ↔ b = d ∧ y = p₀.val := by
   constructor
   · intro h
-    have hy : y = p₀.val := by simpa using congrArg (project B p₀ p₁ loose) h
+    have hy : y = p₀.val := by simpa only [project_copy,
+        project_base] using congrArg (project B p₀ p₁ loose) h
     subst hy
     rw [copy_base] at h
     exact ⟨injective_base B p₀ p₁ loose h, rfl⟩
@@ -322,7 +325,7 @@ theorem copy_eq_shared_iff {b : B} {y : Y} {q : Other p₀} :
     copy B p₀ p₁ loose b y = shared B p₀ p₁ loose q ↔ y = q.point.val := by
   constructor
   · intro h
-    simpa using congrArg (project B p₀ p₁ loose) h
+    simpa only [project_copy, project_shared] using congrArg (project B p₀ p₁ loose) h
   · rintro rfl
     exact copy_shared B p₀ p₁ loose b q
 
@@ -411,11 +414,11 @@ theorem continuous_project : Continuous (project B p₀ p₁ loose) := by
   refine ⟨fun b ↦ ?_, fun b hb ↦ ?_, fun q hq ↦ ?_⟩
   · simpa only [preimage_preimage, project_copy, preimage_id'] using hU
   · refine ⟨U, univ, hU, isOpen_univ, ?_, trivial, fun d _ y hy ↦ ?_⟩
-    · simpa using hb
-    · simpa using hy
+    · simpa only [mem_preimage, project_base] using hb
+    · simpa only [mem_preimage, project_copy] using hy
   · refine Or.inr ⟨U, hU, ?_, fun d y hy ↦ ?_⟩
-    · simpa using hq
-    · simpa using hy
+    · simpa only [mem_preimage, project_shared] using hq
+    · simpa only [mem_preimage, project_copy] using hy
 
 theorem embedding_copy (b : B) : IsEmbedding (copy B p₀ p₁ loose b) :=
   .of_leftInverse (project_copy B p₀ p₁ loose b)
@@ -464,7 +467,7 @@ theorem mem_collar_iff {U : Set Y} {V : Set B} (hU : U ∩ P ⊆ {p₀.val})
     copy B p₀ p₁ loose b y ∈ collar B p₀ p₁ loose U V ↔ b ∈ V ∧ y ∈ U := by
   constructor
   · rintro ⟨d, hd, z, hz, he⟩
-    have hyz : y = z := by simpa using congrArg (project B p₀ p₁ loose) he
+    have hyz : y = z := by simpa only [project_copy] using congrArg (project B p₀ p₁ loose) he
     subst z
     by_cases hp : y ∈ P
     · have hye : y = p₀.val := hU ⟨hz, hp⟩
@@ -567,7 +570,7 @@ theorem isOpen_tube (q : Other p₀) {U : Set Y} (hUo : IsOpen U) (hqU : q.point
     constructor
     · rintro (h | ⟨d, z, hz, he⟩)
       · exact ((copy_eq_shared_iff B p₀ p₁ loose).mp h).symm ▸ hqU
-      · have hyz : y = z := by simpa using congrArg (project B p₀ p₁ loose) he
+      · have hyz : y = z := by simpa only [project_copy] using congrArg (project B p₀ p₁ loose) he
         exact hyz ▸ hz
     · intro hy
       exact Or.inr ⟨b, y, hy, rfl⟩
@@ -587,8 +590,8 @@ omit [TopologicalSpace Y] [TopologicalSpace B] in
 theorem tube_subset_preimage_project (q : Other p₀) {U : Set Y} (hqU : q.point.val ∈ U) :
     tube B p₀ p₁ loose q U ⊆ project B p₀ p₁ loose ⁻¹' U := by
   rintro x (rfl | ⟨d, y, hy, rfl⟩)
-  · simpa using hqU
-  · simpa using hy
+  · simpa only [mem_preimage, project_shared] using hqU
+  · simpa only [mem_preimage, project_copy] using hy
 
 /-- Star (fan) neighbourhood of the loose shared port `p₁` when `loose = true`. -/
 def star (U : B → Set Y) : Set (Space B p₀ p₁ true) :=
@@ -603,7 +606,7 @@ theorem isOpen_star {U : B → Set Y} (hUo : ∀ b, IsOpen (U b))
     constructor
     · rintro (h | ⟨d, z, hz, he⟩)
       · exact ((copy_eq_shared_iff B p₀ p₁ true).mp h).symm ▸ hUp b
-      · have hyz : y = z := by simpa using congrArg (project B p₀ p₁ true) he
+      · have hyz : y = z := by simpa only [project_copy] using congrArg (project B p₀ p₁ true) he
         subst z
         by_cases hp : y ∈ P
         · exact (hUP d ⟨hz, hp⟩).symm ▸ hUp b
@@ -809,7 +812,8 @@ theorem firstCountable_iff [FirstCountableTopology Y] (hP : ∀ s ⊆ P, IsClose
     · let g : ↥(Pᶜ : Set Y) → Space B p₀ p₁ false := copy B p₀ p₁ false b ∘ Subtype.val
       have hg : IsOpenEmbedding g := by
         refine ⟨(embedding_copy B p₀ p₁ false b).comp IsEmbedding.subtypeVal, ?_⟩
-        have hr : range g = copy B p₀ p₁ false b '' Pᶜ := by ext w; simp [g, range_comp]
+        have hr : range g = copy B p₀ p₁ false b '' Pᶜ := by ext w; simp only [range_comp,
+            Subtype.range_coe_subtype, mem_compl_iff, mem_image, mem_ofPred_eq, g]
         rw [hr]
         exact open_copy B p₀ p₁ false b (hP P Subset.rfl).isOpen_compl (fun _ h ↦ h)
       have heq : g ⟨y, hyP⟩ = copy B p₀ p₁ false b y := rfl
@@ -901,7 +905,8 @@ theorem frechet_loose [Nonempty B] [FirstCountableTopology Y] [FirstCountableTop
     let g : ↥(Pᶜ : Set Y) → Space B p₀ p₁ true := copy B p₀ p₁ true b ∘ Subtype.val
     have hg : IsOpenEmbedding g := by
       refine ⟨(embedding_copy B p₀ p₁ true b).comp IsEmbedding.subtypeVal, ?_⟩
-      have hr : range g = copy B p₀ p₁ true b '' Pᶜ := by ext w; simp [g, range_comp]
+      have hr : range g = copy B p₀ p₁ true b '' Pᶜ := by ext w; simp only [range_comp,
+          Subtype.range_coe_subtype, mem_compl_iff, mem_image, mem_ofPred_eq, g]
       rw [hr]
       exact open_copy B p₀ p₁ true b (hP P Subset.rfl).isOpen_compl (fun _ h ↦ h)
     have hmem : (⟨y, hyP⟩ : ↥Pᶜ) ∈ closure (g ⁻¹' A) := by
@@ -1087,8 +1092,8 @@ private theorem paracompactSpace_port_step [RegularSpace Y]
       · exact hi
       · exact hOb_sub d ⟨y, hy, rfl⟩
     · rintro _ (rfl | ⟨d, y, hy, rfl⟩)
-      · simpa using hpE p₁.point
-      · simpa using hObE d hy
+      · simpa only [mem_preimage, project_shared] using hpE p₁.point
+      · simpa only [mem_preimage, project_copy] using hObE d hy
   · obtain ⟨O', hO'o, hqO', hO'cl⟩ := regular_shrink (hUo.inter (hEo q.point)) ⟨hqU, hpE q.point⟩
     let H := tube B p₀ p₁ loose q (U ∩ E q.point)
     let H' := tube B p₀ p₁ loose q O'
@@ -1186,7 +1191,7 @@ theorem paracompactSpace [ParacompactSpace Y] [T2Space Y]
       rintro j ⟨w, ⟨d, _, y, hyU, rfl⟩, hwT⟩
       have hyEq : y ∈ E q.point := by
         have := tube_subset_preimage_project B p₀ p₁ loose q (hpE q.point) hwT
-        simpa using this
+        simpa only [mem_preimage, project_copy] using this
       have hdisj : Disjoint (E p₀) (E q.point) :=
         (hEdisc.pairwiseDisjoint (fun h ↦ q.ne h.symm)).mono subset_closure subset_closure
       exact disjoint_left.mp hdisj (hUbE (jOf j) hyU) hyEq
@@ -1373,11 +1378,11 @@ private theorem completelyNormal_collar_sep [T1Space Y]
   have hGHE : GH ⊆ project B p₀ p₁ loose ⁻¹' E p₀ := by
     rintro _ hx
     obtain ⟨b, d, _, y, hy, rfl⟩ := mem_iUnion.mp hx
-    simpa using hU₀E _ hy
+    simpa only [mem_preimage, project_copy] using hU₀E _ hy
   have hGKE : GK ⊆ project B p₀ p₁ loose ⁻¹' E p₀ := by
     rintro _ hx
     obtain ⟨c, d, _, y, hy, rfl⟩ := mem_iUnion.mp hx
-    simpa using hU₀E _ hy
+    simpa only [mem_preimage, project_copy] using hU₀E _ hy
   refine ⟨GH, GK,
     isOpen_iUnion fun b ↦ isOpen_collar B p₀ p₁ loose (hU₀o _) (hWHo b)
       (fun z ⟨hz, hzP⟩ ↦ hEP p₀ ⟨hU₀E _ hz, hzP⟩),
@@ -1499,8 +1504,8 @@ private theorem completelyNormal_port_sep [RegularSpace Y]
         (fun b z ⟨hz, hzP⟩ ↦ hEP p₁.point ⟨hOb'E b hz, hzP⟩),
       Or.inl rfl, ?_, ?_⟩
     · rintro _ (rfl | ⟨d, y, hy, rfl⟩)
-      · simpa using hpE p₁.point
-      · simpa using hOb'E d hy
+      · simpa only [mem_preimage, project_shared] using hpE p₁.point
+      · simpa only [mem_preimage, project_copy] using hOb'E d hy
     · rw [disjoint_left]
       intro x hxcl hxT
       rcases cases_point B p₀ p₁ true x with ⟨b, rfl⟩ | ⟨r, rfl⟩ | ⟨b, y, hyP, rfl⟩
@@ -1620,11 +1625,11 @@ theorem completelyNormal_iff [FirstCountableTopology Y] [ParacompactSpace Y] [T2
     have hSH_disjK (q : Other p₀) : Disjoint (closure (SH q)) K := by
       dsimp only [SH]; split_ifs with hq
       · exact (hport_sep q K (disjoint_left.mp hKH hq)).choose_spec.2.2.2
-      · simp
+      · simp only [isClosed_empty, IsClosed.closure_eq, empty_disjoint]
     have hSK_disjH (q : Other p₀) : Disjoint H (closure (SK q)) := by
       dsimp only [SK]; split_ifs with hq
       · exact (hport_sep q H (disjoint_right.mp hHK hq)).choose_spec.2.2.2.symm
-      · simp
+      · simp only [isClosed_empty, IsClosed.closure_eq, disjoint_empty]
     have hSH_lf : LocallyFinite SH := by
       intro x
       obtain ⟨U, hUo, hxU, hU⟩ := hEdisc (project B p₀ p₁ loose x)
@@ -1777,7 +1782,8 @@ private theorem perfectlyNormal_port_closed
           exact h (Or.inr ⟨b, y, hy, rfl⟩)
         · rintro h (rfl | ⟨d, z, hz, he⟩)
           · exact h (subset_closure (hpUq q.val (n + 1)))
-          · have hyz : y = z := by simpa using congrArg (project B p₀ p₁ loose) he
+          · have hyz : y = z := by simpa only [
+              project_copy] using congrArg (project B p₀ p₁ loose) he
             exact h (hyz ▸ hz)
       rw [he]
       exact isClosed_closure.isOpen_compl
@@ -1787,7 +1793,7 @@ private theorem perfectlyNormal_port_closed
       rcases hmem with he | ⟨e, z, hz, he⟩
       · exact hy (((copy_eq_shared_iff B p₀ p₁ loose).mp he).symm ▸
           subset_closure (hpUq q.val (n + 1)))
-      · have hyz : y = z := by simpa using congrArg (project B p₀ p₁ loose) he
+      · have hyz : y = z := by simpa only [project_copy] using congrArg (project B p₀ p₁ loose) he
         exact hy (hyz ▸ hz)
     · refine Or.inr ⟨(closure (Uq q.val (n + 1)))ᶜ, isClosed_closure.isOpen_compl,
         fun h ↦ hr (Or.inl (congrArg (shared B p₀ p₁ loose)
@@ -1796,7 +1802,7 @@ private theorem perfectlyNormal_port_closed
       rcases hmem with he | ⟨e, z, hz, he⟩
       · exact hy (((copy_eq_shared_iff B p₀ p₁ loose).mp he).symm ▸
           subset_closure (hpUq q.val (n + 1)))
-      · have hyz : y = z := by simpa using congrArg (project B p₀ p₁ loose) he
+      · have hyz : y = z := by simpa only [project_copy] using congrArg (project B p₀ p₁ loose) he
         exact hy (hyz ▸ hz)
   have hlf : LocallyFinite fun q : ↥Q ↦
       insert (shared B p₀ p₁ loose q.val)
@@ -1812,8 +1818,8 @@ private theorem perfectlyNormal_port_closed
           {x | ∃ d : B, ∃ y ∈ closure (Uq q.val (n + 1)), x = copy B p₀ p₁ loose d y}) :
         project B p₀ p₁ loose w ∈ closure (E q.val.point) := by
       rcases hw with rfl | ⟨d, y, hy, rfl⟩
-      · simpa using subset_closure (hpE q.val.point)
-      · simpa using subset_closure (hUqE q.val n (hUqcl q.val n hy))
+      · simpa only [project_shared] using subset_closure (hpE q.val.point)
+      · simpa only [project_copy] using subset_closure (hUqE q.val n (hUqcl q.val n hy))
     exact Subtype.ext (other_ext (hU q₁.val.point q₂.val.point
       ⟨project B p₀ p₁ loose w₁, hw₁U, hmemE q₁ w₁ hw₁⟩
       ⟨project B p₀ p₁ loose w₂, hw₂U, hmemE q₂ w₂ hw₂⟩))
@@ -1855,7 +1861,8 @@ private theorem perfectlyNormal_loose_piece [RegularSpace Y]
               · exact h (subset_closure (hpOb' b))
               · by_cases hzP : z ∈ P
                 · have hzp : z = p₁.point.val := hEP p₁.point ⟨(hOb'cl d hz).2, hzP⟩
-                  have hyz : y = z := by simpa using congrArg (project B p₀ p₁ true) he
+                  have hyz : y = z := by simpa only [
+                      project_copy] using congrArg (project B p₀ p₁ true) he
                   exact h ((hyz.trans hzp).symm ▸ subset_closure (hpOb' b))
                 · obtain ⟨rfl, rfl⟩ := sameCopy B p₀ p₁ true he.symm hzP
                   exact h hz
@@ -1867,7 +1874,8 @@ private theorem perfectlyNormal_loose_piece [RegularSpace Y]
           rcases hmem' with he | ⟨e, z, hz, he⟩
           · exact hy (((copy_eq_shared_iff B p₀ p₁ true).mp he).symm ▸
               subset_closure (hpE p₁.point))
-          · have hyz : y = z := by simpa using congrArg (project B p₀ p₁ true) he
+          · have hyz : y = z := by simpa only [
+              project_copy] using congrArg (project B p₀ p₁ true) he
             exact hy (hyz ▸ subset_closure (hOb'cl e hz).2)
         · by_cases hrp : r = p₁
           · exact Or.inl ⟨rfl, hrp⟩
@@ -1877,7 +1885,8 @@ private theorem perfectlyNormal_loose_piece [RegularSpace Y]
             rcases hmem' with he | ⟨e, z, hz, he⟩
             · exact hy (((copy_eq_shared_iff B p₀ p₁ true).mp he).symm ▸
                 subset_closure (hpE p₁.point))
-            · have hyz : y = z := by simpa using congrArg (project B p₀ p₁ true) he
+            · have hyz : y = z := by simpa only [
+                project_copy] using congrArg (project B p₀ p₁ true) he
               exact hy (hyz ▸ subset_closure (hOb'cl e hz).2)
       · rintro _ (rfl | ⟨d, y, hy, rfl⟩)
         · exact hmem
@@ -1904,11 +1913,11 @@ private theorem perfectlyNormal_bulk_closed
     exact ((hCc b).inter hOo.isClosed_compl).isOpen_compl
   · refine ⟨O, univ, hOo, isOpen_univ, hPO p₀.property, trivial, fun d _ y hy hmem ↦ ?_⟩
     obtain ⟨e, a, ⟨_, haO⟩, he⟩ := mem_iUnion.mp hmem
-    have hya : y = a := by simpa using congrArg (project B p₀ p₁ loose) he.symm
+    have hya : y = a := by simpa only [project_copy] using congrArg (project B p₀ p₁ loose) he.symm
     exact haO (hya ▸ hy)
   · refine Or.inr ⟨O, hOo, hPO q.point.property, fun d y hy hmem ↦ ?_⟩
     obtain ⟨e, a, ⟨_, haO⟩, he⟩ := mem_iUnion.mp hmem
-    have hya : y = a := by simpa using congrArg (project B p₀ p₁ loose) he.symm
+    have hya : y = a := by simpa only [project_copy] using congrArg (project B p₀ p₁ loose) he.symm
     exact haO (hya ▸ hy)
 
 theorem perfectlyNormal_iff [FirstCountableTopology Y] [ParacompactSpace Y] [T2Space Y]
@@ -2061,7 +2070,7 @@ theorem isTotallyDisconnected_fiber [TotallyDisconnectedSpace B]
     have hsub : project B p₀ p₁ loose ⁻¹' {p₀.val} = range (base B p₀ p₁ loose) := by
       ext x
       rcases cases_point B p₀ p₁ loose x with ⟨b, rfl⟩ | ⟨q, rfl⟩ | ⟨b, z, hzP, rfl⟩
-      · simp
+      · simp only [mem_preimage, project_base, mem_singleton_iff, mem_range, exists_apply_eq_apply]
       · simp only [mem_preimage, project_shared, mem_singleton_iff, mem_range]
         refine ⟨fun h ↦ (q.ne (Subtype.ext h)).elim,
           fun ⟨d, hd⟩ ↦ (base_ne_shared B p₀ p₁ loose d q hd).elim⟩
@@ -2113,8 +2122,10 @@ theorem isTotallyDisconnected_fiber [TotallyDisconnectedSpace B]
           obtain ⟨u, _, hu1, hu2⟩ := hc _ _ hopen1 hopen2 hcov hne1 hne2
           exact disjoint_left.mp hdisj hu1 hu2
         obtain ⟨z', _, hbz⟩ := hsub hb
-        have hzy : z = y := by simpa using hs ha
-        have hz'y : z' = y := by simpa [← hbz] using hs hb
+        have hzy : z = y := by simpa only [mem_preimage, project_copy,
+            mem_singleton_iff] using hs ha
+        have hz'y : z' = y := by simpa only [← hbz, mem_preimage, project_copy,
+            mem_singleton_iff] using hs hb
         rw [← hbz, hzy, hz'y]
 
 theorem biconnected [Nonempty B] [TotallyDisconnectedSpace B] [PreconnectedSpace Y]

@@ -98,10 +98,16 @@ private theorem not_rigid_of_two_open_singletons [T1Space X] {a b : X} (hab : a 
         (W \ {a, b}) ∪ (if b ∈ W then {a} else ∅) ∪ (if a ∈ W then {b} else ∅) := by
       ext z
       by_cases hza : z = a
-      · subst hza; simp [hab]
+      · subst hza; simp only [mem_preimage, Equiv.swap_apply_left, mem_union, Set.mem_sdiff,
+          mem_insert_iff, mem_singleton_iff, hab, or_false, not_true_eq_false, and_false,
+          mem_ite_empty_right, and_true, false_or]
       · by_cases hzb : z = b
-        · subst hzb; simp [hab.symm]
-        · simp [Equiv.swap_apply_of_ne_of_ne hza hzb, hza, hzb]
+        · subst hzb; simp only [mem_preimage, Equiv.swap_apply_right, mem_union, Set.mem_sdiff,
+            mem_insert_iff, hab.symm, mem_singleton_iff, or_true, not_true_eq_false, and_false,
+            mem_ite_empty_right, or_self, and_true, false_or]
+        · simp only [mem_preimage, Equiv.swap_apply_of_ne_of_ne hza hzb, mem_union, Set.mem_sdiff,
+            mem_insert_iff, hza, mem_singleton_iff, hzb, or_self, not_false_eq_true, and_true,
+            mem_ite_empty_right, and_false, or_false]
     rw [hpre]
     have h1 : IsOpen (W \ {a, b}) := hWo.sdiff (isClosed_singleton.union isClosed_singleton)
     have h2 : IsOpen (if b ∈ W then ({a} : Set X) else ∅) := by
@@ -222,7 +228,7 @@ theorem coveringDimLe_of_subsingleton [Subsingleton X] (n : ℕ) : CoveringDimLe
       by_cases hi : i = i₀
       · subst hi
         rwa [Subsingleton.elim x x₀]
-      · simp [hi] at hx'
+      · simp only [hi, ↓reduceIte, mem_empty_iff_false] at hx'
     · ext x
       simp only [mem_iUnion, mem_univ, iff_true]
       exact ⟨i₀, by simp⟩
@@ -322,9 +328,11 @@ theorem fixedPointProperty_preconnected [FixedPointProperty X] : PreconnectedSpa
       ext x
       by_cases hxU : x ∈ U
       · have hxV : x ∉ V := Set.disjoint_left.1 hdisj' hxU
-        simp [f, hxU, hxV]
+        simp only [mem_preimage, hxU, ↓reduceIte, mem_union, mem_ite_empty_right, and_true, hxV,
+            and_false, or_false, f]
       · have hxV : x ∈ V := hUc ▸ hxU
-        simp [f, hxU, hxV]
+        simp only [mem_preimage, hxU, ↓reduceIte, mem_union, mem_ite_empty_right, and_false, hxV,
+            and_true, false_or, f]
     rw [hpre]
     have h1 : IsOpen (if v ∈ W then U else ∅) := by by_cases hvW : v ∈ W <;> simp [hvW, hUo]
     have h2 : IsOpen (if u ∈ W then V else ∅) := by by_cases huW : u ∈ W <;> simp [huW, hVo]
@@ -507,8 +515,8 @@ theorem scattered_secondCountable_sigmaCompact [SecondCountableTopology X] [Scat
   have hg : Surjective g := (exists_surjective_nat (Option X)).choose_spec
   refine ⟨⟨fun n ↦ match g n with | none => ∅ | some x => {x}, fun n ↦ ?_, ?_⟩⟩
   · cases hgn : g n with
-    | none => simp [hgn]
-    | some y => simp [hgn]
+    | none => simp only [hgn, finite_empty, Finite.isCompact]
+    | some y => simp only [hgn, finite_singleton, Finite.isCompact]
   · ext x
     simp only [mem_iUnion, mem_univ, iff_true]
     obtain ⟨n, hn⟩ := hg (some x)
@@ -574,8 +582,10 @@ theorem admitsTopologicalGroupStructure_bihomogeneous [AdmitsTopologicalGroupStr
   let h : X ≃ₜ X :=
     { toFun := fun a ↦ y * a⁻¹ * x
       invFun := fun b ↦ x * b⁻¹ * y
-      left_inv := fun a ↦ by simp [mul_assoc]
-      right_inv := fun b ↦ by simp [mul_assoc]
+      left_inv := fun a ↦ by simp only [mul_assoc, mul_inv_rev, inv_inv, mul_inv_cancel_left,
+          inv_mul_cancel, mul_one]
+      right_inv := fun b ↦ by simp only [mul_assoc, mul_inv_rev, inv_inv, mul_inv_cancel_left,
+          inv_mul_cancel, mul_one]
       continuous_toFun := (continuous_const.mul continuous_inv).mul continuous_const
       continuous_invFun := (continuous_const.mul continuous_inv).mul continuous_const }
   exact ⟨h, by simp [h, mul_assoc], by simp [h, mul_assoc]⟩
@@ -657,7 +667,7 @@ theorem homogeneous_hasDispersionPoint_t1_subsingleton [HomogeneousSpace X] [Has
     have hpre_sub : h.symm '' s ⊆ ({p₀}ᶜ : Set X) := by
       rintro x ⟨y, hy, rfl⟩
       rcases hs hy with ⟨z, hzp, rfl⟩
-      simpa using hzp
+      simpa only [Homeomorph.symm_apply_apply, mem_compl_iff, mem_singleton_iff] using hzp
     have hpre_conn : IsPreconnected (h.symm '' s) :=
       hsc.image h.symm h.symm.continuous.continuousOn
     exact h.symm.injective (hp₀ _ hpre_sub hpre_conn ⟨y₁, hy₁, rfl⟩ ⟨y₂, hy₂, rfl⟩)
@@ -962,7 +972,7 @@ theorem zeroDimensional_lindelof_coveringDimLe_zero [LindelofSpace X] [ZeroDimen
         ⟨isClosed_biUnion_finset fun k _ ↦ (hCcl (g k)).isClosed,
          isOpen_biUnion fun k _ ↦ (hCcl (g k)).isOpen⟩
       have heq : (⋃ k < n, C (g k)) = ⋃ k ∈ Finset.range n, C (g k) := by
-        ext x; simp [Finset.mem_range]
+        ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range]
       dsimp [D]
       rw [heq]
       exact (hCcl (g n)).diff hfin
@@ -1050,7 +1060,7 @@ theorem zeroDimensional_lindelof_weaklyInfiniteDimensional [LindelofSpace X]
     obtain ⟨i, hi⟩ := mem_iUnion.1 hx
     fin_cases i
     · exfalso
-      have h0 : x ∈ (B n)ᶜ := by simpa using hVU 0 hi
+      have h0 : x ∈ (B n)ᶜ := by simpa only [mem_compl_iff, Fin.isValue, ↓reduceIte] using hVU 0 hi
       exact h0 hxB
     · exact hi
   have hUV : V 0 ∪ V 1 = (∅ : Set X)ᶜ := by
@@ -1224,7 +1234,7 @@ theorem embeddableInRealLine_not_punctiform_not_rigid [EmbeddableInRealLine X]
   have hψφ : ∀ t, ψ (φ t) = t := by
     intro t
     by_cases h1 : t ≤ a
-    · simp [φ, ψ, h1]
+    · simp only [one_div, h1, ↓reduceIte, ψ, φ]
     · by_cases h2 : t ≤ m
       · have hφ1 : ¬(a + (3 / 2 : ℝ) * (t - a) ≤ a) := by linarith
         have hφ2 : a + (3 / 2 : ℝ) * (t - a) ≤ m' := by linarith
@@ -1237,11 +1247,11 @@ theorem embeddableInRealLine_not_punctiform_not_rigid [EmbeddableInRealLine X]
           simp only [φ, ψ, h1, h2, h3, hφ1, hφ2, hφ3, ↓reduceIte]
           linarith
         · have h4 : ¬t ≤ m' := by linarith
-          simp [φ, ψ, h1, h2, h3, h4]
+          simp only [one_div, h1, ↓reduceIte, h2, h3, h4, ψ, φ]
   have hφψ : ∀ t, φ (ψ t) = t := by
     intro t
     by_cases h1 : t ≤ a
-    · simp [φ, ψ, h1]
+    · simp only [one_div, h1, ↓reduceIte, φ, ψ]
     · by_cases h2 : t ≤ m'
       · have hψ1 : ¬(a + (2 / 3 : ℝ) * (t - a) ≤ a) := by linarith
         have hψ2 : a + (2 / 3 : ℝ) * (t - a) ≤ m := by linarith
@@ -1254,7 +1264,7 @@ theorem embeddableInRealLine_not_punctiform_not_rigid [EmbeddableInRealLine X]
           simp only [φ, ψ, h1, h2, h3, hψ1, hψ2, hψ3, ↓reduceIte]
           linarith
         · have h4 : ¬t ≤ m := by linarith
-          simp [φ, ψ, h1, h2, h3, h4]
+          simp only [one_div, h1, ↓reduceIte, h2, h3, h4, φ, ψ]
   have hφ_cont : Continuous φ := by
     have hc1 : Continuous (fun t : ℝ ↦ if t ≤ b then m' + (1 / 2 : ℝ) * (t - m) else t) :=
       Continuous.if_le (by fun_prop) continuous_id continuous_id continuous_const
@@ -1296,7 +1306,8 @@ theorem embeddableInRealLine_not_punctiform_not_rigid [EmbeddableInRealLine X]
   have hf_fix : f (h xm) = f xm := congrArg f hfix
   have hf_h : f (h xm) = φ (f xm) := by
     change (eR (eR.symm (gR (eR xm)))).val = φ (f xm)
-    simp [eR, gR]
+    simp only [Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, IsEmbedding.toHomeomorph_apply_coe,
+        Homeomorph.apply_symm_apply, eR, gR]
   rw [hf_h, hxm] at hf_fix
   have h1 : ¬m ≤ a := by linarith
   have h2 : m ≤ m := le_refl m
@@ -1334,7 +1345,8 @@ theorem exists_clopen_sep_of_zeroDimensional_lindelof [LindelofSpace X] [ZeroDim
     fin_cases i
     · exact hi
     · exfalso
-      have h1 : x ∈ Aᶜ := by simpa using hVU 1 hi
+      have h1 : x ∈ Aᶜ := by simpa only [mem_compl_iff, Fin.isValue, one_ne_zero,
+          ↓reduceIte] using hVU 1 hi
       exact h1 hxA
   have hBV1 : B ⊆ V 1 := by
     intro x hxB
@@ -1342,7 +1354,7 @@ theorem exists_clopen_sep_of_zeroDimensional_lindelof [LindelofSpace X] [ZeroDim
     obtain ⟨i, hi⟩ := mem_iUnion.1 hx
     fin_cases i
     · exfalso
-      have h0 : x ∈ Bᶜ := by simpa using hVU 0 hi
+      have h0 : x ∈ Bᶜ := by simpa only [mem_compl_iff, Fin.isValue, ↓reduceIte] using hVU 0 hi
       exact h0 hxB
     · exact hi
   have hUV : V 0 ∪ V 1 = univ := by
@@ -1581,7 +1593,7 @@ theorem connected_secondCountable_baire_countableDenseHomogeneous_homogeneous
     obtain ⟨p, ⟨gp, rfl⟩, hpV⟩ := hOV
     rintro q ⟨gq, rfl⟩
     refine mem_iUnion.2 ⟨gp.symm.trans gq, gp d, hpV, ?_⟩
-    simp
+    simp only [Homeomorph.trans_apply, Homeomorph.symm_apply_apply]
   have hUsubclO : U ⊆ closure O := by
     rintro z hz
     obtain ⟨h, w, hwV, rfl⟩ := mem_iUnion.1 hz
@@ -1710,7 +1722,7 @@ theorem discrete_countable_linearlyOrderable [DiscreteTopology X] [Countable X] 
     rw [heq]
     exact hlt_open.inter hgt_open
   intro s _
-  have : s = ⋃ x ∈ s, ({x} : Set X) := by ext y; simp
+  have : s = ⋃ x ∈ s, ({x} : Set X) := by ext y; simp only [biUnion_of_singleton]
   rw [this]
   exact isOpen_biUnion fun x _ ↦ hsingle x
 
@@ -2146,7 +2158,7 @@ private theorem nonempty_homeomorph_real_of_isOpen_isPreconnected {W : Set ℝ} 
         invFun := fun t ↦ ⟨a + Real.exp t, by change a < a + Real.exp t; linarith [Real.exp_pos t]⟩
         left_inv := fun x ↦ Subtype.ext (by
           dsimp only; rw [Real.exp_log (sub_pos.2 x.property)]; ring)
-        right_inv := fun t ↦ by simp [Real.log_exp]
+        right_inv := fun t ↦ by simp only [add_sub_cancel_left, Real.log_exp]
         continuous_toFun := (continuous_subtypeVal.sub continuous_const).log
           (fun x : Ioi a ↦ (sub_pos.2 x.property).ne')
         continuous_invFun := (continuous_const.add Real.continuous_exp).subtype_mk
@@ -2176,7 +2188,7 @@ private theorem nonempty_homeomorph_real_of_isOpen_isPreconnected {W : Set ℝ} 
         invFun := fun t ↦ ⟨b - Real.exp t, by change b - Real.exp t < b; linarith [Real.exp_pos t]⟩
         left_inv := fun x ↦ Subtype.ext (by
           dsimp only; rw [Real.exp_log (sub_pos.2 x.property)]; ring)
-        right_inv := fun t ↦ by simp [Real.log_exp]
+        right_inv := fun t ↦ by simp only [sub_sub_cancel, Real.log_exp]
         continuous_toFun := (continuous_const.sub continuous_subtypeVal).log
           (fun x : Iio b ↦ (sub_pos.2 x.property).ne')
         continuous_invFun := (continuous_const.sub Real.continuous_exp).subtype_mk
@@ -2294,7 +2306,8 @@ private theorem exists_isLUB_of_preconnected_orderTopology [LinearOrder X] [Orde
   let L : Set X := {x : X | ∃ y ∈ s, x < y}
   let R : Set X := {x : X | ∀ y ∈ s, y < x}
   have hLo : IsOpen L := by
-    have heq : L = ⋃ y ∈ s, Iio y := by ext x; simp [L]
+    have heq : L = ⋃ y ∈ s, Iio y := by ext x; simp only [mem_ofPred_eq, mem_iUnion, mem_Iio,
+        exists_prop, L]
     rw [heq]
     exact isOpen_biUnion fun _ _ ↦ isOpen_Iio
   have hRo : IsOpen R := by
@@ -2500,7 +2513,7 @@ private theorem connected_linearlyOrderable_separable_exists_ordConnected_homeo
           lt_of_lt_of_le (hg_range d₀).1 (le_csSup hb ⟨d₀, hd₀, rfl⟩)
         obtain ⟨q, hq1, hq2⟩ := realSquash_rat_dense hlo hlt (hg_range d).2
         let a : D' := eQ.symm q
-        have hga : g a = realSquash (q : ℝ) := by simp [g, a]
+        have hga : g a = realSquash (q : ℝ) := by simp only [OrderIso.apply_symm_apply, g, a]
         have had : a < d := hg_mono.lt_iff_lt.1 (hga.symm ▸ hq2)
         have hle : g a ≤ sSup (g '' {a : D' | a.val < d.val}) := le_csSup hb ⟨a, had, rfl⟩
         linarith

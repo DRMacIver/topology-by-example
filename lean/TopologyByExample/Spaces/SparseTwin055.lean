@@ -134,8 +134,10 @@ private theorem cover_grade {x y : X} (h : Cover x y) : x.n < y.n := by
 private theorem map_cover (f : X ≃ₜ X) {x y : X} (h : Cover x y) : Cover (f x) (f y) := by
   refine ⟨mono_of_homeo f h.1, f.injective.ne h.2.1, ?_⟩
   intro z hxz hzy
-  have h₁ : x ≤ f.symm z := by simpa using mono_of_homeo f.symm hxz
-  have h₂ : f.symm z ≤ y := by simpa using mono_of_homeo f.symm hzy
+  have h₁ : x ≤ f.symm z := by simpa only [
+      Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hxz
+  have h₂ : f.symm z ≤ y := by simpa only [
+      Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hzy
   rcases h.2.2 _ h₁ h₂ with h | h
   · exact Or.inl (by simpa using congrArg f h)
   · exact Or.inr (by simpa using congrArg f h)
@@ -156,7 +158,7 @@ private theorem same_grade (f : X ≃ₜ X) {x y : X} (hn : x.n = y.n) : (f x).n
     apply le_antisymm (grades (mono_of_homeo f h))
     by_contra! hlt
     have hh := diff_grade f.symm (mono_of_homeo f h) hlt
-    simp [he] at hh
+    simp only [Homeomorph.symm_apply_apply, he, lt_self_iff_false] at hh
   rcases le_total x.r y.r with hr | hr
   · exact aux hn (Or.inl ⟨hn, hr⟩)
   · exact (aux hn.symm (Or.inl ⟨hn.symm, hr⟩)).symm
@@ -178,10 +180,10 @@ private def levels (f : X ≃ₜ X) : ℤ ≃o ℤ where
   invFun := level f.symm
   left_inv n := by
     have h := map_grade f.symm (f ⟨n, 0⟩)
-    simpa [level] using h.symm
+    simpa only [level, Homeomorph.symm_apply_apply] using h.symm
   right_inv n := by
     have h := map_grade f (f.symm ⟨n, 0⟩)
-    simpa [level] using h.symm
+    simpa only [level, Homeomorph.apply_symm_apply] using h.symm
   map_rel_iff' := (level_mono f).le_iff_le
 
 private def base := (⟨0, 0⟩ : X)
@@ -198,7 +200,7 @@ private theorem fix_height (f : X ≃ₜ X) (hf : f base = base) (x : X) : (f x)
   | succ n _ ih => rw [add, ih]
   | pred n _ ih =>
     have hh := add (n - 1)
-    simp at hh
+    simp only [sub_add_cancel] at hh
     omega
 
 private theorem boundary_eq {x y : X} (hc : Cover x y) : x.r + cost (y.n - x.n) = y.r := by
@@ -227,7 +229,8 @@ private theorem transport (f : X ≃ₜ X) (hf : f base = base) (n k : ℤ) (r :
 private theorem rows_eq (f : X ≃ₜ X) (hf : f base = base) (n : ℤ) : row f n = row f 0 := by
   have add (n : ℤ) : row f (n + 1) = row f n := by
     funext r
-    simpa [cost] using (transport f hf n 1 r (by decide)).symm
+    simpa only [cost, Int.cast_one, sub_self, neg_zero, zero_mul, zero_div,
+        add_zero] using (transport f hf n 1 r (by decide)).symm
   induction n using Int.inductionOn' with
   | b => exact 0
   | zero => rfl
@@ -261,7 +264,7 @@ private theorem fix_row (f : X ≃ₜ X) (hf : f base = base) : row f 0 = id := 
   let g := row f 0
   let H : AddSubgroup ℝ := {
     carrier := {d | ∀ t, g (t + d) = g t + d}
-    zero_mem' := by simp
+    zero_mem' := by simp only [mem_ofPred_eq, add_zero, implies_true]
     add_mem' := by
       intro d e hd he t
       change g (t + (d + e)) = g t + (d + e)
@@ -269,7 +272,7 @@ private theorem fix_row (f : X ≃ₜ X) (hf : f base = base) : row f 0 = id := 
     neg_mem' := by
       intro d hd t
       have hh := hd (t + -d)
-      simp at hh
+      simp only [neg_add_cancel_right] at hh
       linarith }
   have hc (k : ℤ) (hk : 0 < k) : cost k ∈ H := by
     intro t
@@ -289,7 +292,7 @@ private theorem fix_row (f : X ≃ₜ X) (hf : f base = base) : row f 0 = id := 
   intro t ht
   have hh := (show ∀ r, g (r + t) = g r + t from ht) 0
   have hg : g 0 = 0 := congrArg X.r hf
-  simpa [hg, g] using hh
+  simpa only [id_eq, zero_add, hg] using hh
 
 private theorem fixes (f : X ≃ₜ X) (hf : f base = base) (x : X) : f x = x := by
   apply extX (fix_height f hf x)
@@ -353,7 +356,8 @@ public theorem not_countableHomeomorphismGroup : ¬ CountableHomeomorphismGroup 
   let := h.out
   have hinj : Injective (fun r : ℝ => shift 0 r) := by
     intro r s he
-    simpa [shift, shiftF, base] using congrArg (fun g : X ≃ₜ X => (g base).r) he
+    simpa only [shift, neg_zero, base, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, shiftF,
+        add_zero, zero_add] using congrArg (fun g : X ≃ₜ X => (g base).r) he
   exact (not_countable (α := ℝ)) hinj.countable
 
 /-- A countable cofinal set meets every nonempty open upper set. -/
@@ -403,7 +407,7 @@ public theorem abelian : AbelianHomeomorphismGroup X where
 public theorem exists_translation (r : ℝ) :
     ∃ f : X ≃ₜ X, ∀ x, f x = ⟨x.n, x.r + r⟩ := by
   refine ⟨shift 0 r, fun x ↦ ?_⟩
-  simp [shift, shiftF]
+  simp only [shift, neg_zero, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, shiftF, add_zero]
 
 end TopologyByExample.Spaces.RealLayeredSpace
 
@@ -481,7 +485,7 @@ private theorem rigid {p q : C → C} (hp : Injective p) (hq : Bijective q)
     rcases hh with hh | hh
     · exact ⟨1, Or.inl rfl, by simpa using hh⟩
     · exact ⟨-1, Or.inr rfl, by simpa using hh⟩
-  have h0 : p 0 = ε * 0 := by simpa using h₀
+  have h0 : p 0 = ε * 0 := by simpa only [Fin.isValue, mul_zero] using h₀
   have h6 := next 0 3 6 rfl rfl ε hε h0 hp3
   have h1 := next 3 6 1 rfl rfl ε hε hp3 h6
   have h4 := next 6 1 4 rfl rfl ε hε h6 h1
@@ -491,12 +495,12 @@ private theorem rigid {p q : C → C} (hp : Injective p) (hq : Bijective q)
   have hpε (i : C) : p i = ε * i := by fin_cases i <;> assumption
   have hpi (i : C) : p i = i := by
     rcases hε with rfl | rfl
-    · simpa using hpε i
+    · simpa only [Fin.isValue, one_mul] using hpε i
     · exfalso
       have impossible : ∀ j : C, ¬ ∀ t : C, E (-t) j ↔ E t 0 := by decide
       apply impossible (q 0)
       intro t
-      simpa [hpε] using he t 0
+      simpa only [Fin.isValue, hpε, neg_mul, one_mul] using he t 0
   refine ⟨hpi, fun j => ?_⟩
   have sep : ∀ a b : C, (∀ t : C, E t a ↔ E t b) → a = b := by decide
   exact sep _ _ (fun t => by simpa only [hpi] using he t j)
@@ -568,8 +572,10 @@ private theorem cover_iff (x y : X) : Cover x y ↔ y.n = x.n + 1 ∧ E x.i y.i 
 private theorem map_cover (f : X ≃ₜ X) {x y : X} (h : Cover x y) : Cover (f x) (f y) := by
   refine ⟨mono_of_homeo f h.1, f.injective.ne h.2.1, ?_⟩
   intro z hxz hzy
-  have h₁ : x ≤ f.symm z := by simpa using mono_of_homeo f.symm hxz
-  have h₂ : f.symm z ≤ y := by simpa using mono_of_homeo f.symm hzy
+  have h₁ : x ≤ f.symm z := by simpa only [
+      Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hxz
+  have h₂ : f.symm z ≤ y := by simpa only [
+      Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hzy
   rcases h.2.2 _ h₁ h₂ with h | h
   · exact Or.inl (by simpa using congrArg f h)
   · exact Or.inr (by simpa using congrArg f h)
@@ -595,7 +601,7 @@ private theorem height (f : X ≃ₜ X) (hf : f ⟨0, 0⟩ = ⟨0, 0⟩) (x : X)
   | succ n _ ih => rw [add, ih]
   | pred n _ ih =>
     have h := add (n - 1)
-    simp at h
+    simp only [sub_add_cancel, Fin.isValue] at h
     omega
 
 private theorem hcard (f : X ≃ₜ X) (hf : f ⟨0, 0⟩ = ⟨0, 0⟩) (n : ℤ) :
@@ -614,7 +620,7 @@ private theorem edges (f : X ≃ₜ X) (hf : f ⟨0, 0⟩ = ⟨0, 0⟩) (n : ℤ
   · intro h
     have hn : (f b).n = (f a).n + 1 := by rw [height f hf _, height f hf _]
     have hc := map_cover f.symm ((cover_iff _ _).mpr ⟨hn, h⟩)
-    have hc' : Cover a b := by simpa using hc
+    have hc' : Cover a b := by simpa only [Homeomorph.symm_apply_apply] using hc
     exact ((cover_iff _ _).mp hc').2
   · intro h
     exact ((cover_iff _ _).mp (map_cover f ((cover_iff a b).mpr ⟨rfl, h⟩))).2
@@ -633,7 +639,7 @@ private theorem fixes (f : X ≃ₜ X) (hf : f ⟨0, 0⟩ = ⟨0, 0⟩) : ∀ x,
   | pred n _ hn =>
     have he (i j : C) : E (f ⟨n, i⟩).i (f ⟨n - 1, j⟩).i ↔ E i j := by
       rw [E_comm (f ⟨n, i⟩).i _, E_comm i]
-      simpa using edges f hf (n - 1) j i
+      simpa only [sub_add_cancel] using edges f hf (n - 1) j i
     exact (rigid (hcard f hf n).injective (hcard f hf (n - 1)) he (hn 0)).2
 
 private theorem cont_of_mono {f : X → X} (hf : Monotone f) : Continuous f :=

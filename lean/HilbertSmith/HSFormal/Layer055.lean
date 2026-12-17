@@ -80,8 +80,8 @@ theorem inv_comp_form {Ψ : C ⟶ 𝔻.obj (op C)} {π : C ⟶ C} (hΨ : Ψ ≫ 
     (he : e ≫ e = e) :
     (ι ≫ Ψ ≫ dualMap 𝔻 ι) ≫ (dualMap 𝔻 r ≫ Φ ≫ r) = e := by
   calc (ι ≫ Ψ ≫ dualMap 𝔻 ι) ≫ dualMap 𝔻 r ≫ Φ ≫ r
-      = ι ≫ Ψ ≫ (dualMap 𝔻 (r ≫ ι) ≫ Φ) ≫ r := by simp
-    _ = (ι ≫ (Ψ ≫ Φ)) ≫ (r ≫ ι) ≫ r := by rw [hrι, ← hΦ]; simp
+      = ι ≫ Ψ ≫ (dualMap 𝔻 (r ≫ ι) ≫ Φ) ≫ r := by simp only [assoc, dualMap_comp]
+    _ = (ι ≫ (Ψ ≫ Φ)) ≫ (r ≫ ι) ≫ r := by rw [hrι, ← hΦ]; simp only [assoc]
     _ = e := by
       rw [hΨ, hιπ]
       simp only [assoc]
@@ -93,9 +93,9 @@ theorem form_comp_inv {Ψ : C ⟶ 𝔻.obj (op C)} {π : C ⟶ C} (hΨ : Φ ≫ 
     (he : e ≫ e = e) :
     (dualMap 𝔻 r ≫ Φ ≫ r) ≫ (ι ≫ Ψ ≫ dualMap 𝔻 ι) = dualMap 𝔻 e := by
   calc (dualMap 𝔻 r ≫ Φ ≫ r) ≫ ι ≫ Ψ ≫ dualMap 𝔻 ι
-      = dualMap 𝔻 r ≫ (Φ ≫ (r ≫ ι)) ≫ Ψ ≫ dualMap 𝔻 ι := by simp
-    _ = dualMap 𝔻 r ≫ dualMap 𝔻 E ≫ (Φ ≫ Ψ) ≫ dualMap 𝔻 ι := by rw [hrι, hΦ]; simp
-    _ = dualMap 𝔻 (ι ≫ π ≫ E ≫ r) := by rw [hΨ]; simp
+      = dualMap 𝔻 r ≫ (Φ ≫ (r ≫ ι)) ≫ Ψ ≫ dualMap 𝔻 ι := by simp only [assoc]
+    _ = dualMap 𝔻 r ≫ dualMap 𝔻 E ≫ (Φ ≫ Ψ) ≫ dualMap 𝔻 ι := by rw [hrι, hΦ]; simp only [assoc]
+    _ = dualMap 𝔻 (ι ≫ π ≫ E ≫ r) := by rw [hΨ]; simp only [dualMap_comp, assoc]
     _ = dualMap 𝔻 e := by
       rw [← assoc, hιπ, ← hrι]
       simp only [assoc]
@@ -151,7 +151,8 @@ lemma IsStrictSymm.sum {C : ChainComplex V ℤ} {ι : Type*} (s : Finset ι)
 lemma SupportedIn.map {C : ChainComplex V ℤ} {p : C ⟶ C} {lo hi : ℤ} (h : SupportedIn p lo hi)
     {V' : Type*} [Category V'] [Preadditive V'] {J' : StrictInvolution V'}
     (Φ : InvFunctor J J') : SupportedIn (Φ.mapH p) lo hi :=
-  fun r hr ↦ by simp [h r hr]
+  fun r hr ↦ by simp only [Functor.mapHomologicalComplex_obj_X,
+      Functor.mapHomologicalComplex_map_f, h r hr, Functor.map_zero]
 
 /-! ### Central units -/
 
@@ -173,11 +174,11 @@ variable (q : CentralUnit J)
 attribute [reassoc (attr := simp)] hom_inv inv_hom
 
 lemma inv_comm {X Y : V} (f : X ⟶ Y) : q.inv X ≫ f = f ≫ q.inv Y :=
-  calc q.inv X ≫ f = q.inv X ≫ (f ≫ q.hom Y) ≫ q.inv Y := by simp
+  calc q.inv X ≫ f = q.inv X ≫ (f ≫ q.hom Y) ≫ q.inv Y := by simp only [assoc, hom_inv, comp_id]
     _ = f ≫ q.inv Y := by rw [← q.comm, assoc, q.inv_hom_assoc]
 
 lemma star_inv (X : V) : J.star (q.inv X) = q.inv X :=
-  calc J.star (q.inv X) = J.star (q.inv X) ≫ q.hom X ≫ q.inv X := by simp
+  calc J.star (q.inv X) = J.star (q.inv X) ≫ q.hom X ≫ q.inv X := by simp only [hom_inv, comp_id]
     _ = q.inv X := by rw [← q.star_hom X, ← assoc, ← J.star_comp, q.hom_inv, J.star_id,
         id_comp]
 
@@ -198,7 +199,7 @@ def ofRat [Linear ℚ V] (c : ℚ) (hc : c ≠ 0) : CentralUnit J where
   inv X := c⁻¹ • 𝟙 X
   hom_inv X := by rw [Linear.smul_comp, id_comp, smul_smul, mul_inv_cancel₀ hc, one_smul]
   inv_hom X := by rw [Linear.smul_comp, id_comp, smul_smul, inv_mul_cancel₀ hc, one_smul]
-  comm f := by simp
+  comm f := by simp only [Linear.smul_comp, id_comp, Linear.comp_smul, comp_id]
   star_hom X := by rw [star_rat_smul, J.star_id]
 
 /-- `q` on a chain complex. -/
@@ -209,23 +210,23 @@ def chain (C : ChainComplex V ℤ) : C ⟶ C where
 
 @[reassoc]
 lemma chain_comp {C D : ChainComplex V ℤ} (f : C ⟶ D) : q.chain C ≫ f = f ≫ q.chain D := by
-  ext; simp [q.comm]
+  ext; simp only [comp_f, chain_f, q.comm]
 
 @[reassoc (attr := simp)]
 lemma chain_symm_chain (C : ChainComplex V ℤ) : q.chain C ≫ q.symm.chain C = 𝟙 C := by
-  ext; simp
+  ext; simp only [comp_f, chain_f, symm_hom, hom_inv, id_f]
 
 @[reassoc (attr := simp)]
 lemma symm_chain_chain (C : ChainComplex V ℤ) : q.symm.chain C ≫ q.chain C = 𝟙 C := by
-  ext; simp
+  ext; simp only [comp_f, chain_f, symm_hom, inv_hom, id_f]
 
 @[simp]
 lemma dualHom_chain (C : ChainComplex V ℤ) : dualHom J N (q.chain C) = q.chain _ := by
-  ext; simp [q.star_hom]
+  ext; simp only [dualComplex_X, dualHom_f, chain_f, q.star_hom]
 
 lemma ofRat_chain [Linear ℚ V] (c : ℚ) (hc : c ≠ 0) (C : ChainComplex V ℤ) :
     (ofRat (J := J) c hc).chain C = c • 𝟙 C := by
-  ext; simp
+  ext; simp only [chain_f, ofRat_hom, smul_f_apply, id_f]
 
 end CentralUnit
 
@@ -237,7 +238,7 @@ def SymPoincare.scale (W : SymPoincare J N) (q : CentralUnit J) : SymPoincare J 
   p_idem := W.p_idem
   support := W.support
   φ := W.φ ≫ q.chain W.C
-  φ_kar := by rw [assoc, q.chain_comp]; simp
+  φ_kar := by rw [assoc, q.chain_comp]; simp only [φ_comp_p_assoc, dualHom_p_comp_φ_assoc]
   symm := by
     have h := transposeHom_comp (𝟙 W.C) W.φ (q.chain W.C)
     rw [dualHom_id, id_comp, comp_id] at h
@@ -294,8 +295,8 @@ def restrict (e' : S.D ⟶ S.D) (h₁ : e' ≫ e' = e') (h₃ : e' ≫ S.e = e')
   ι := e' ≫ S.ι
   r := S.r ≫ e'
   e_ι := by rw [reassoc_of% h₁]
-  ι_p := by simp
-  p_r := by simp
+  ι_p := by simp only [assoc, ι_p]
+  p_r := by simp only [p_r_assoc]
   r_e := by rw [assoc, h₁]
   ιr := homotopyCongr ((S.ιr.compRight e').compLeft e') (by simp) (by rw [reassoc_of% h₃, h₁])
   rι := (homotopyCongr ((T.symm.compRight S.ι).compLeft S.r) (by simp [reassoc_of% h₁])
@@ -326,13 +327,13 @@ def transport {C' : ChainComplex V ℤ} {p' E' : C' ⟶ C'} (θ : C ≅ C')
   e_idem := S.e_idem
   ι := S.ι ≫ θ.hom
   r := θ.inv ≫ S.r
-  e_ι := by simp
+  e_ι := by simp only [e_ι_assoc]
   ι_p := by rw [assoc, hp, S.ι_p_assoc]
   p_r := by
     have : p' ≫ θ.inv = θ.inv ≫ p := by
       rw [← cancel_epi θ.hom, θ.hom_inv_id_assoc, reassoc_of% hp, θ.hom_inv_id, comp_id]
     rw [reassoc_of% this, S.p_r]
-  r_e := by simp
+  r_e := by simp only [assoc, r_e]
   ιr := homotopyCongr S.ιr (by simp) rfl
   rι := homotopyCongr ((S.rι.compLeft θ.inv).compRight θ.hom) (by simp) (by rw [hE, assoc])
 
@@ -398,7 +399,7 @@ lemma truncIdem_lower_idem {lo : ℤ} (hg : ∀ k < lo, g.f k = 0) :
   simp only [truncIdem, comp_f, sub_f_apply]
   rcases lt_trichotomy (m + 1) lo with h | rfl | h
   · rw [truncNull_f_succ_of_both (by omega) h (hg _ h)]
-    simp
+    simp only [sub_self, comp_zero]
   · obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by ring⟩
     rw [truncNull_f_succ, ite_eq_left (by omega), ite_eq_right (lt_irrefl _), add_zero]
     have h₁ := comm_succ H n
@@ -411,7 +412,7 @@ lemma truncIdem_lower_idem {lo : ℤ} (hg : ∀ k < lo, g.f k = 0) :
       d_comp_d_assoc, zero_comp, sub_zero]
     abel
   · rw [truncNull_f_succ_of_neither (by omega) (by omega)]
-    simp [he']
+    simp only [sub_zero, he']
 
 /-- Truncation above `hi` is idempotent if `g` vanishes above `hi`. -/
 lemma truncIdem_upper_idem {hi : ℤ} (hg : ∀ k, hi < k → g.f k = 0) :
@@ -422,7 +423,7 @@ lemma truncIdem_upper_idem {hi : ℤ} (hg : ∀ k, hi < k → g.f k = 0) :
   simp only [truncIdem, comp_f, sub_f_apply]
   rcases lt_trichotomy hi (m + 1) with h | rfl | h
   · rw [truncNull_f_succ_of_both (by omega) (by omega) (hg _ h)]
-    simp
+    simp only [sub_self, comp_zero]
   · rw [truncNull_f_succ, ite_eq_right (by omega), ite_eq_left le_rfl, zero_add]
     have h₁ := comm_succ H (m + 1)
     rw [hg _ (by omega), add_zero] at h₁
@@ -435,7 +436,7 @@ lemma truncIdem_upper_idem {hi : ℤ} (hg : ∀ k, hi < k → g.f k = 0) :
       reassoc_of% h₂, d_comp_d, comp_zero, sub_zero]
     abel
   · rw [truncNull_f_succ_of_neither (by omega) (by omega)]
-    simp [he']
+    simp only [sub_zero, he']
 
 omit hl hr he in
 lemma truncIdem_lower_f_eq_zero {lo : ℤ} (hg : ∀ k < lo, g.f k = 0) {k : ℤ} (hk : k < lo) :
@@ -518,13 +519,13 @@ theorem exists_splitting [HasBinaryBiproducts V] (hp : p ≫ p = p) (hE : p ≫ 
     (idem : Homotopy (E ≫ E) E) {lo hi : ℤ} (hsupp : SupportedIn p lo hi) :
     ∃ S : KarSplitting p E, SupportedIn S.e lo hi := by
   have hpE : p ≫ E = E := by rw [← hE, reassoc_of% hp]
-  have hEp : E ≫ p = E := by rw [← hE]; simp [hp]
+  have hEp : E ≫ p = E := by rw [← hE]; simp only [assoc, hp]
   let H := karHomotopy idem (p := p) (q := p) (by simp [reassoc_of% hpE, hEp]) hE
   have hH : ∀ i j, (i < lo ∨ lo + ((hi - lo + 1).toNat : ℕ) ≤ i) → H.hom i j = 0 := by
     intro i j hij
     have h := Int.self_le_toNat (hi - lo + 1)
     have : p.f i = 0 := hsupp i (by omega)
-    simp [H, this]
+    simp only [karHomotopy_hom, this, zero_comp, H]
   obtain ⟨X', ε, hε, -, φ, hφ⟩ := HomotopyIdempotent.strictifiable_of_support _ C E H lo hH
   obtain ⟨f, hf⟩ := (HomotopyCategory.quotient V (ComplexShape.down ℤ)).map_surjective φ.hom
   obtain ⟨g, hg⟩ := (HomotopyCategory.quotient V (ComplexShape.down ℤ)).map_surjective φ.inv
@@ -547,9 +548,9 @@ theorem exists_splitting [HasBinaryBiproducts V] (hp : p ≫ p = p) (hE : p ≫ 
       ι := ε ≫ f ≫ p
       r := p ≫ g ≫ ε
       e_ι := by rw [reassoc_of% hε]
-      ι_p := by simp [hp]
+      ι_p := by simp only [assoc, hp]
       p_r := by rw [reassoc_of% hp]
-      r_e := by simp [hε]
+      r_e := by simp only [assoc, hε]
       ιr := HomotopyCategory.homotopyOfEq _ _ (by
         rw [Functor.map_comp, hι, hr, assoc, reassoc_of% hfg, hεε])
       rι := HomotopyCategory.homotopyOfEq _ _ (by
@@ -661,8 +662,8 @@ def rawCornerIsometry (S' : HomotopySplitting π) (hS : SupportedIn S.e 0 N)
     SymPoincare.HomotopyIsometry (S.rawCorner hS) (S'.rawCorner hS') where
   f := S.ι ≫ S'.r
   g := S'.ι ≫ S.r
-  f_kar := by simp
-  g_kar := by simp
+  f_kar := by simp only [rawCorner_C, assoc, KarSplitting.r_e, KarSplitting.e_ι_assoc]
+  g_kar := by simp only [rawCorner_C, assoc, KarSplitting.r_e, KarSplitting.e_ι_assoc]
   fg := HomotopyCategory.homotopyOfEq _ _ (by
     simp only [Functor.map_comp, assoc]
     erw [reassoc_of% S'.kmap_rι, ← reassoc_of% S.kmap_rι, reassoc_of% S.kmap_ιr, S.kmap_ιr,
@@ -691,7 +692,10 @@ theorem corner_map {V' : Type*} [Category V'] [Preadditive V'] {J' : StrictInvol
   simp only [SymPoincare.map, KarSplitting.map]
   congr 1
   ext r
-  simp [Φ.map_star, hq]
+  simp only [dualComplex_X, Functor.mapHomologicalComplex_obj_X, assoc, InvFunctor.mapDual_f,
+      comp_f, dualHom_f, CentralUnit.chain_f, CentralUnit.symm_hom, Functor.map_comp, Φ.map_star,
+      hq, SymPoincare.scale_C, SymPoincare.map_C, SymPoincare.scale_p, SymPoincare.map_p,
+      Functor.mapHomologicalComplex_map_f]
 
 /-- The normalized corner is unchanged under transport along a strict isometry of the ambient
 Poincaré complexes. -/
@@ -737,10 +741,10 @@ variable {W P : SymPoincare J N} {π : HomotopyProjector J N W} {q : CentralUnit
   (R : RowColumn J N π P q)
 
 @[reassoc (attr := simp)]
-lemma u_comp_p : R.u ≫ P.p = R.u := by rw [← R.u_kar]; simp
+lemma u_comp_p : R.u ≫ P.p = R.u := by rw [← R.u_kar]; simp only [assoc, SymPoincare.p_idem]
 
 @[reassoc (attr := simp)]
-lemma p_comp_v : P.p ≫ R.v = R.v := by rw [← R.v_kar]; simp
+lemma p_comp_v : P.p ≫ R.v = R.v := by rw [← R.v_kar]; simp only [SymPoincare.p_idem_assoc]
 
 /-- Manuscript Lemma 5.2 and (5.8): every normalized corner `(D, r^*Φq⁻¹r)` of `π` is homotopy
 isometric to `P` via `w = uι`, with inverse `z = rv`: `wz ≃ uEv ≃ 1`, `zw ≃ rEι ≃ 1` and
@@ -750,8 +754,10 @@ def lemma_5_2 (S : HomotopySplitting π) (hS : SupportedIn S.e 0 N) :
     SymPoincare.HomotopyIsometry (S.corner q hS) P where
   f := S.ι ≫ R.u
   g := R.v ≫ S.r
-  f_kar := by simp
-  g_kar := by simp
+  f_kar := by simp only [SymPoincare.scale_C, SymPoincare.scale_p, assoc, u_comp_p,
+      KarSplitting.e_ι_assoc]
+  g_kar := by simp only [SymPoincare.scale_C, SymPoincare.scale_p, assoc, KarSplitting.r_e,
+      p_comp_v_assoc]
   fg := HomotopyCategory.homotopyOfEq _ _ (by
     have h := HomotopyCategory.eq_of_homotopy _ _ R.vu
     rw [Functor.map_comp] at h
@@ -769,7 +775,7 @@ def lemma_5_2 (S : HomotopySplitting π) (hS : SupportedIn S.e 0 N) :
     rw [Functor.map_comp] at h₁
     have h₃ : dualHom J N R.u ≫ (W.φ ≫ q.symm.chain W.C) ≫ R.u =
         (dualHom J N R.u ≫ W.φ ≫ R.u) ≫ q.symm.chain P.C := by
-      simp [q.symm.chain_comp]
+      simp only [assoc, q.symm.chain_comp]
     replace h₂ := congrArg (· ≫ 𝐊.map (q.symm.chain P.C)) h₂
     simp only [← Functor.map_comp, ← h₃, assoc, CentralUnit.chain_symm_chain, comp_id] at h₂
     simp only [Functor.map_comp, kmap_dualHom] at h₂ ⊢
@@ -851,7 +857,7 @@ lemma sheetwise_eq_sum (f : X ⟶ X) :
     sheetwise (G := G) f =
       ∑ b, biproduct.π (fun _ : G ↦ X) b ≫ f ≫ biproduct.ι (fun _ : G ↦ X) b := by
   rw [← id_comp (sheetwise f), ← biproduct.total, sum_comp]
-  simp [sheetwise]
+  simp only [sheetwise, assoc, biproduct.ι_map]
 
 variable (G) in
 /-- The graph object `(⨁_G C, p ⊗ 1, φ ⊗ 1)` of manuscript (5.2): `|G|` copies of `P`. -/
@@ -859,7 +865,8 @@ variable (G) in
 def graphPoincare (P : SymPoincare J N) [HasBiproduct fun _ : G ↦ P.C] : SymPoincare J N where
   C := ⨁ fun _ : G ↦ P.C
   p := sheetwise P.p
-  p_idem := biproduct.hom_ext' _ _ fun b ↦ biproduct.hom_ext _ _ fun a ↦ by simp [sheetwise]
+  p_idem := biproduct.hom_ext' _ _ fun b ↦ biproduct.hom_ext _ _ fun a ↦ by simp only [sheetwise,
+      biproduct.ι_map_assoc, biproduct.ι_map, SymPoincare.p_idem_assoc, assoc]
   support r hr := by
     rw [sheetwise_eq_sum]
     change Hom.fAddMonoidHom r _ = 0
@@ -919,16 +926,19 @@ def ofHomotopyIsometryAction (a : GraphCorner.HomotopyIsometryAction J N G P.C P
   isometry := a.isometry
 
 @[reassoc (attr := simp)]
-lemma p_comp_act (g : G) : P.p ≫ A.act g = A.act g := by rw [← A.act_kar]; simp
+lemma p_comp_act (g : G) : P.p ≫ A.act g = A.act g := by rw [← A.act_kar]; simp only [
+    SymPoincare.p_idem_assoc]
 
 @[reassoc (attr := simp)]
-lemma act_comp_p (g : G) : A.act g ≫ P.p = A.act g := by rw [← A.act_kar]; simp
+lemma act_comp_p (g : G) : A.act g ≫ P.p = A.act g := by rw [← A.act_kar]; simp only [
+    p_comp_act_assoc, assoc, SymPoincare.p_idem]
 
 variable [HasBiproduct fun _ : G ↦ P.C]
 
 @[reassoc (attr := simp)]
 lemma graphRow_comp_p : graphRow (fun g ↦ End.of (A.act g)) ≫ P.p = graphRow (fun g ↦ End.of (A.act g)) :=
-  biproduct.hom_ext' _ _ fun b ↦ by simp
+  biproduct.hom_ext' _ _ fun b ↦ by simp only [GraphCorner.ι_graphRow_assoc, act_comp_p,
+      GraphCorner.ι_graphRow]
 
 variable [Fintype G] [Linear ℚ V]
 
@@ -1041,7 +1051,8 @@ def rowColumn :
     RowColumn J N A.projector P (CentralUnit.ofRat (J := J) (order G) order_ne_zero) where
   u := graphRow (fun g ↦ End.of (A.act g))
   v := graphCol (fun g ↦ End.of (A.act g))
-  u_kar := biproduct.hom_ext' _ _ fun b ↦ by simp [sheetwise]
+  u_kar := biproduct.hom_ext' _ _ fun b ↦ by simp only [graphPoincare_C, sheetwise,
+      graphRow_comp_p, biproduct.ι_map_assoc, GraphCorner.ι_graphRow, p_comp_act]
   v_kar := biproduct.hom_ext _ _ fun a ↦ by
     simp only [sheetwise, assoc, biproduct.map_π, A.graphCol_π_assoc,
       A.p_comp_graphCol_assoc, A.graphCol_π]

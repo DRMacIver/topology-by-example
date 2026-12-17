@@ -77,8 +77,8 @@ spaces. -/
 theorem baireDist_eq_dist (x y : Space) : baireDist x y = dist x y := by
   by_cases h : x = y
   · subst h
-    simp [baireDist, PiNat.dist_self]
-  · simp [baireDist, h, PiNat.dist_eq_of_ne h]
+    simp only [baireDist, ↓reduceIte, PiNat.dist_self]
+  · simp only [baireDist, h, ↓reduceIte, one_div, inv_pow, PiNat.dist_eq_of_ne h]
 
 /-- The Baire metric is a metric whose open sets are exactly those of the product topology: there
 is a metric space structure on the sequences whose distance is `baireDist` and whose topology is
@@ -327,7 +327,7 @@ theorem isOpen_cylinder {ι : Type*} (x : ι → Bool) (F : Finset ι) :
   unfold cylinder
   have e : {y | ∀ i ∈ F, y i = x i} = ⋂ i ∈ F, (fun y : ι → Bool ↦ y i) ⁻¹' {x i} := by
     ext y
-    simp
+    simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff]
   rw [e]
   exact F.finite_toSet.isOpen_biInter fun i _ ↦
     (isOpen_discrete _).preimage (continuous_apply i)
@@ -363,7 +363,7 @@ theorem agree_graph {y : Cube} (hy : y ∈ K) (F : Finset Index) :
 
 theorem graph_positive (s : Finset D) (a : Level) (t : Finset D) :
     positive (graph s) a t ↔ agreesPattern (fun d ↦ decide (d ∉ s)) a t := by
-  simp [positive, graph]
+  simp only [positive, graph, decide_not, decide_eq_true_eq]
 
 theorem agreesPattern_of_positive {y : Cube} (hy : y ∈ K) {a : Level} {s : Finset D}
     (hp : positive y a s) : agreesPattern (projection y) a s := by
@@ -378,7 +378,7 @@ theorem positive_of_lower_pattern {y : Cube} (hy : y ∈ K) {a b : Level}
   have hfin : (domainAt a \ domainAt b).Finite := by
     rcases hab.lt_or_eq with h | rfl
     · exact domain_diff_finite h
-    · simp
+    · simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
   let F : Finset Index := insert (.inr (a, s)) (insert (.inr (b, t)) (hfin.toFinset.image Sum.inl))
   obtain ⟨u, he⟩ := agree_graph hy F
   have hu : positive (graph u) b t := (he _ (by simp [F])).trans hb
@@ -396,7 +396,7 @@ theorem agreesPattern_at_lower {f : D → Bool} {a b : Level} {t : Finset D}
   have hfin : (domainAt a \ domainAt b).Finite := by
     rcases hab.lt_or_eq with h | rfl
     · exact domain_diff_finite h
-    · simp
+    · simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
   let s := t ∪ hfin.toFinset
   let v := s.filter (fun d ↦ f d = false)
   refine ⟨v, fun d hd ↦ ?_⟩
@@ -459,13 +459,13 @@ theorem cut_mem_K {y : Cube} (hy : y ∈ K) (a : Level) : cut y a ∈ K := by
     intro b hb
     obtain ⟨i, _, hi⟩ := Finset.mem_biUnion.mp hb
     cases i with
-    | inl => simp at hi
+    | inl => simp only [Finset.notMem_empty] at hi
     | inr p =>
       obtain ⟨c, t⟩ := p
       by_cases hc : c < a
-      · have hbc : b = c := by simpa [hc] using hi
+      · have hbc : b = c := by simpa only [hc, ↓reduceIte, Finset.mem_singleton] using hi
         exact hbc.symm ▸ hc
-      · simp [hc] at hi
+      · simp only [hc, ↓reduceIte, Finset.notMem_empty] at hi
   obtain ⟨s, hs⟩ := agree_graph hy F
   have hnew : ∀ i : {i // i ∈ F}, ∃ d : D,
       (∀ b t, i.val = .inr (b, t) → a ≤ b → d ∈ domainAt b) ∧
@@ -500,7 +500,8 @@ theorem cut_mem_K {y : Cube} (hy : y ∈ K) (a : Level) : cut y a ∈ K := by
     have hd : d ∈ T := Finset.mem_biUnion.mpr ⟨_, hi, by simp⟩
     have hn : d ∉ E := fun h ↦ Finset.disjoint_left.mp hET h hd
     change decide (d ∉ s') = y (.inl d)
-    simpa [s', hn, graph] using hs (.inl d) hi
+    simpa only [Finset.mem_union, hn, or_false, decide_not, Bool.not_eq_eq_eq_not, graph,
+        s'] using hs (.inl d) hi
   | inr p =>
     obtain ⟨b, t⟩ := p
     by_cases hb : b < a
@@ -508,7 +509,7 @@ theorem cut_mem_K {y : Cube} (hy : y ∈ K) (a : Level) : cut y a ∈ K := by
       have heq : ∀ d ∈ domainAt b, decide (d ∉ s') = decide (d ∉ s) := by
         intro d hd
         have hn : d ∉ E := fun h ↦ hER b hbR d h hd
-        simp [s', hn]
+        simp only [Finset.mem_union, hn, or_false, decide_not, s']
       have hiff : agreesPattern (fun d ↦ decide (d ∉ s')) b t ↔
           agreesPattern (fun d ↦ decide (d ∉ s)) b t := by
         unfold agreesPattern
@@ -522,7 +523,8 @@ theorem cut_mem_K {y : Cube} (hy : y ∈ K) (a : Level) : cut y a ∈ K := by
       have he : new i ∈ s' := Finset.mem_union_right _ (Finset.mem_image.mpr ⟨i, by simp [i], rfl⟩)
       have hn : ¬ agreesPattern (fun d ↦ decide (d ∉ s')) b t := by
         intro h
-        simpa [he, hd'] using h (new i) hd
+        simpa only [he, not_true_eq_false, decide_false, hd', not_false_eq_true, decide_true,
+            Bool.false_eq_true] using h (new i) hd
       rw [cut, ite_eq_right hb]
       change decide (agreesPattern (fun d ↦ decide (d ∉ s')) b t) = false
       exact decide_eq_false hn
@@ -545,7 +547,7 @@ theorem closure_boundedSet : closure boundedSet = K := by
     · rfl
     · have hb : b ∈ R := Finset.mem_biUnion.mpr ⟨.inr (b, s), h, by simp⟩
       have hlt : b < a := (R.le_max' b hb).trans_lt (lt_nextLevel _)
-      simp [cut, hlt]
+      simp only [cut, hlt, ↓reduceIte]
   · let a : Level := Ordinal.ToType.mk ⟨0, (Ordinal.omega_pos 1)⟩
     refine ⟨cut y a, cut_mem_boundedSet hy a, ?_⟩
     rintro (d | ⟨b,s⟩) h
@@ -698,7 +700,9 @@ theorem firstCountableTopology_boundedSet : FirstCountableTopology boundedSet :=
       (x := y)
     have he : (Subtype.val : boundedSet → Cube) ⁻¹' cylinder y.val (F.image Subtype.val) = V F := by
       ext z
-      simp [V, cylinder]
+      simp only [cylinder, Finset.mem_image, Subtype.exists, exists_and_right, exists_eq_right,
+          forall_exists_index, Sum.forall, Prod.forall, preimage_ofPred_eq, mem_ofPred_eq,
+          Subtype.forall, V]
     rw [← he]
     exact h (mem_cylinder_nhds y.val (F.image Subtype.val))
   refine Filter.HasBasis.isCountablyGenerated (p := fun _ : Finset (lowIndices a) ↦ True)
@@ -831,7 +835,7 @@ theorem exists_cut_in_closed {y : Cube} (hy : y ∈ K) (ho : y ∉ boundedSet)
   rw [ha] at hzF hzpos
   have hba : b < a := by
     by_contra h
-    simp [positive, cut, h] at hzpos
+    simp only [positive, mem_ofPred_eq, cut, h, ↓reduceIte, Bool.false_eq_true] at hzpos
   exact ⟨a, hba, hzF⟩
 
 theorem supLevel_le {f : ℕ → Level} {a : Level} (h : ∀ n, f n ≤ a) :
@@ -855,7 +859,7 @@ theorem tendsto_cut (y : Cube) {a : ℕ → Level} (ha : Monotone a) :
       exact eventually_atTop.mpr ⟨n, fun k hk ↦ by simp [cut, h, hn.trans_le (ha hk)]⟩
     · exact Eventually.of_forall fun n ↦ by
         have hn : ¬ b < a n := fun hn ↦ h (hn.trans_le (le_supLevel a n))
-        simp [cut, h, hn]
+        simp only [cut, hn, ↓reduceIte, h]
 
 /-- If both sets approach the same removed point, alternating cuts in its fiber
 gives a common limit at a countable ordinal. -/
@@ -945,7 +949,7 @@ theorem isClosed_cylinder {ι : Type*} (x : ι → Bool) (F : Finset ι) :
     IsClosed (cylinder x F) := by
   have e : cylinder x F = ⋂ i ∈ F, (fun y : ι → Bool ↦ y i) ⁻¹' {x i} := by
     ext y
-    simp [cylinder]
+    simp only [cylinder, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff]
   rw [e]
   exact isClosed_biInter fun i _ ↦ isClosed_singleton.preimage (continuous_apply i)
 
@@ -1185,7 +1189,7 @@ theorem IsTauClosed.union {s t : Set (ι → A)} (hs : S.IsTauClosed s) (ht : S.
 theorem coset_preimage_add (g : ι → A) (X : Gen) (c : ι → A) :
     (· + g) ⁻¹' S.coset X c = S.coset X (g + c) := by
   ext v
-  simp [coset, add_assoc]
+  simp only [coset, map_add, preimage_ofPred_eq, add_assoc, mem_ofPred_eq]
 
 theorem IsBasic.preimage_add (g : ι → A) {s : Set (ι → A)} (h : S.IsBasic s) :
     S.IsBasic ((· + g) ⁻¹' s) := by
@@ -1212,7 +1216,7 @@ theorem coset_eq_vadd (X : Gen) (c : ι → A) :
     S.coset X c = (-c) +ᵥ ((S.ell X).ker : Set (ι → A)) := by
   ext v
   rw [mem_leftAddCoset_iff, neg_neg]
-  simp [coset, add_comm]
+  simp only [coset, add_comm, map_add, mem_ofPred_eq, SetLike.mem_coe, AddMonoidHom.mem_ker]
 
 /-- Lemma 3.3(a): every subset of a nowhere dense set is τ-closed. -/
 theorem isTauClosed_of_subset_nwd {N M : Set (ι → A)} (hN : IsNowhereDense N) (h : M ⊆ N) :
@@ -1283,7 +1287,8 @@ def translate (g : Tau S) : Tau S ≃ₜ Tau S where
   toEquiv := Equiv.addRight g
   continuous_toFun := S.continuous_add_right_tau g
   continuous_invFun := by
-    simpa [sub_eq_add_neg] using S.continuous_add_right_tau (-g)
+    simpa only [Equiv.invFun_as_coe, Equiv.addRight_symm,
+        Equiv.coe_addRight] using S.continuous_add_right_tau (-g)
 
 theorem translate_apply (g : Tau S) (v : Tau S) : S.translate g v = v + g := rfl
 
@@ -1603,7 +1608,7 @@ theorem not_isMin_m {a b : W} (h : a < b) : ¬IsMin (m a b h) := fun hx ↦ by
 theorem exists_m (e : GadgetPoset W ≃o GadgetPoset W) {a b : W} (h : a < b) :
     ∃ c d h', e (m a b h) = m c d h' := by
   have h1 : ¬IsMax (e (m a b h)) := by
-    rw [e.isMax_apply, isMax_iff]; simp
+    rw [e.isMax_apply, isMax_iff]; simp only [reduceCtorEq, exists_false, not_false_eq_true]
   have h2 : ¬IsMin (e (m a b h)) := by
     rw [e.isMin_apply]; exact not_isMin_m h
   generalize e (m a b h) = y at h1 h2
@@ -1616,7 +1621,7 @@ theorem exists_m (e : GadgetPoset W ≃o GadgetPoset W) {a b : W} (h : a < b) :
 theorem exists_n (e : GadgetPoset W ≃o GadgetPoset W) {a b : W} (h : a < b) :
     ∃ c d h', e (n a b h) = n c d h' := by
   have h1 : ¬IsMax (e (n a b h)) := by
-    rw [e.isMax_apply, isMax_iff]; simp
+    rw [e.isMax_apply, isMax_iff]; simp only [reduceCtorEq, exists_false, not_false_eq_true]
   have h2 : IsMin (e (n a b h)) := by
     rw [e.isMin_apply]; exact isMin_n h
   generalize e (n a b h) = y at h1 h2
@@ -1776,12 +1781,13 @@ def finsuppAddHomOfBasis {ι : Type u} {A : Type v} [AddCommGroup A]
 theorem finsuppAddHomOfBasis_single {ι : Type u} {A : Type v} [AddCommGroup A]
     (z : ι → A) (i : ι) (n : ℤ) :
     finsuppAddHomOfBasis z (Finsupp.single i n) = n • z i := by
-  simp [finsuppAddHomOfBasis]
+  simp only [finsuppAddHomOfBasis, Finsupp.liftAddHom_apply, zmultiplesHom_apply, zero_smul,
+      Finsupp.sum_single_index]
 
 theorem finsuppAddHomOfBasis_single_one {ι : Type u} {A : Type v} [AddCommGroup A]
     (z : ι → A) (i : ι) :
     finsuppAddHomOfBasis z (Finsupp.single i 1) = z i := by
-  simp
+  simp only [finsuppAddHomOfBasis_single, one_smul]
 
 /-! ## The initial topology generated by circle-valued characters -/
 
@@ -1789,8 +1795,8 @@ theorem finsuppAddHomOfBasis_single_one {ι : Type u} {A : Type v} [AddCommGroup
 def characterDiagonal {G : Type u} {I : Type v} [AddGroup G]
     (χ : I → G →+ UnitAddCircle) : G →+ (I → UnitAddCircle) where
   toFun x i := χ i x
-  map_zero' := by ext i; simp
-  map_add' x y := by ext i; simp
+  map_zero' := by ext i; simp only [map_zero, Pi.zero_apply]
+  map_add' x y := by ext i; simp only [map_add, Pi.add_apply]
 
 @[simp]
 theorem characterDiagonal_apply {G : Type u} {I : Type v} [AddGroup G]
@@ -1890,7 +1896,8 @@ theorem characterUniformSpace_totallyBounded
   let _ : UniformSpace G := characterUniformSpace χ
   have htarget : TotallyBounded (Set.univ : Set (I → UnitAddCircle)) :=
     isCompact_univ.totallyBounded
-  simpa using totallyBounded_preimage (characterDiagonal_isUniformInducing χ) htarget
+  simpa only [
+      preimage_univ] using totallyBounded_preimage (characterDiagonal_isUniformInducing χ) htarget
 
 /-! ## Cardinal bookkeeping for the continuum-indexed free group -/
 
@@ -1936,7 +1943,7 @@ theorem basisRaySequence_injective (r : ℝ) :
     Function.Injective (basisRaySequence r) := by
   intro m n hmn
   have := congrArg (fun z : ℝ →₀ ℤ => z r) hmn
-  simpa [basisRaySequence] using this
+  simpa only [basisRaySequence, Finsupp.single_eq_same, Nat.cast_inj] using this
 
 /-- Distinct basis vectors give distinct injective sequences. -/
 theorem basisRaySequence_family_injective :
@@ -1948,7 +1955,8 @@ theorem basisRaySequence_family_injective :
     congrArg Subtype.val hrs
   have hzero := congrArg (fun q : ℕ → (ℝ →₀ ℤ) => q 1 r) hfun
   by_contra hrs'
-  simp [basisRaySequence, hrs'] at hzero
+  simp only [basisRaySequence, Nat.cast_one, Finsupp.single_eq_same, ne_eq, hrs',
+      not_false_eq_true, Finsupp.single_eq_of_ne, one_ne_zero] at hzero
 
 /-- Hence every subtype of sequences, in particular the injective sequences used by the paper,
 has cardinality at most continuum. -/

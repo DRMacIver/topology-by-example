@@ -252,7 +252,7 @@ theorem multiFan_not_extremallyDisconnected : ¬ ExtremallyDisconnected MultiFan
     refine ⟨0, ?_⟩
     rintro _ (rfl | ⟨a, b, rfl, h'⟩)
     · exact ⟨i, rfl⟩
-    · simp at h'
+    · simp only [reduceCtorEq, zero_le, and_true, or_self] at h'
   have hpcl : MultiFan.p ∈ closure U := by
     rw [mem_closure_iff]
     intro V hV hpV
@@ -290,7 +290,7 @@ theorem multiFan_not_semiregularSpace : ¬ SemiregularSpace MultiFan := by
     · refine ⟨0, ?_⟩
       rintro z (rfl | ⟨a, b, rfl, h''⟩)
       · exact Or.inr ⟨i, j, rfl, h'⟩
-      · simp at h''
+      · simp only [reduceCtorEq, zero_le, and_true, or_self] at h''
   have hpint : MultiFan.p ∈ interior (closure V) :=
     interior_maximal hcl hbasic_open (mem_insert _ _)
   have hreg : interior (closure V) = V := hVreg
@@ -320,8 +320,8 @@ private theorem bcp_joinedIn_of_rel {U : Set BranchingChains.Point} {x y : Branc
       · have heq : γ ⁻¹' V = {t : I | t.val ≠ 0} := by
           ext t; simp only [mem_preimage, mem_ofPred_eq, γ]
           split_ifs with ht
-          · simp [ht, hxV]
-          · simp [ht, hyV]
+          · simp only [hxV, ht, ne_eq, not_true_eq_false]
+          · simp only [hyV, ne_eq, ht, not_false_eq_true]
         rw [heq]
         exact isOpen_ne_fun continuous_subtypeVal continuous_const
       · have heq : γ ⁻¹' V = ∅ := by
@@ -387,7 +387,7 @@ theorem branchingChains_locallyPathConnectedSpace :
       have hτ : Continuous τ :=
         (continuous_subtypeVal.mul continuous_const).subtype_mk _
       refine ⟨⟨⟨γ ∘ τ, γ.continuous.comp hτ⟩, ?_, ?_⟩, fun s ↦ hγ (τ s)⟩
-      · simp [τ]
+      · simp only [Function.comp_apply, Icc.coe_zero, zero_mul, Icc.mk_zero, Path.source, τ]
       · simp [τ]⟩
     exact ⟨W, ⟨hWo.mem_nhds hxW, hWpc⟩, pathComponentIn_subset⟩
   · intro V ⟨hV, _⟩
@@ -427,7 +427,8 @@ theorem branchingChains_not_semiregularSpace : ¬ SemiregularSpace BranchingChai
           · exact Or.inr (hVo.1 _ h1V _ (Or.inl rfl))
           · cases k with
             | zero =>
-              have hins : insert 0 ({0} : Finset ℕ) = {0} := by simp
+              have hins : insert 0 ({0} : Finset ℕ) = {0} := by simp only [Finset.mem_singleton,
+                  Finset.insert_eq_of_mem]
               rw [hins]
               exact Or.inr (hVo.1 _ h1V _ (Or.inl rfl))
             | succ k =>
@@ -504,7 +505,7 @@ theorem branchingChains_not_frechetUrysohnSpace : ¬ FrechetUrysohnSpace Branchi
         · exact ht t rfl hmem'
     have h0Ua : BranchingChains.Point.tip ∅ ∈ Ua := fun t ht ↦ by
       have : t = ∅ := ht.symm
-      subst this; simp
+      subst this; simp only [Finset.notMem_empty, not_false_eq_true]
     obtain ⟨N, hN⟩ := eventually_atTop.mp (hutend (hUa.mem_nhds h0Ua))
     refine (finite_lt_nat N).subset fun j hj ↦ ?_
     change j < N
@@ -546,7 +547,7 @@ theorem branchingChains_not_frechetUrysohnSpace : ¬ FrechetUrysohnSpace Branchi
     subst this
     have := hscard j
     rw [hj] at this
-    simp at this
+    simp only [Finset.card_empty, OfNat.zero_ne_ofNat] at this
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hutend (hWo.mem_nhds h0W))
   have hmem := hN N le_rfl
   rw [hs N] at hmem
@@ -680,12 +681,12 @@ theorem branchingChains_countablyMetacompactSpace :
               exact ⟨k, hks, j, hkj, by rw [ht_eq]⟩
     have hx_ev : ∃ n₀, x ∉ F n₀ := by
       have : x ∉ ⋂ n, F n := by rw [hFempty]; exact notMem_empty x
-      simpa using this
+      simpa only [mem_iInter, not_forall] using this
     obtain ⟨n₀, hn₀⟩ := hx_ev
     have hfin := hfin_below n₀ hn₀
     have hex (y : BranchingChains.Point) : ∃ m, y ∉ F m := by
       have : y ∉ ⋂ n, F n := by rw [hFempty]; exact notMem_empty y
-      simpa using this
+      simpa only [mem_iInter, not_forall] using this
     choose m hm using hex
     let N := max n₀ (hfin.toFinset.sup m)
     refine ⟨N, fun n hn y hyx hyF ↦ ?_⟩
@@ -831,7 +832,7 @@ theorem rankExtension_cardinality_le_two_pow_c : #RankExtension ≤ 2 ^ 𝔠 := 
     · injection h with h1; rw [h1]
   have hle : #RankExtension ≤ #(OmegaOne ⊕ Bool) := Cardinal.mk_le_of_injective hf
   have h1 : #OmegaOne = Cardinal.aleph 1 := by
-    simp [OmegaOne]
+    simp only [OmegaOne, Cardinal.mk_toType, Ordinal.card_omega]
   have h2 : #(OmegaOne ⊕ Bool) ≤ 𝔠 := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id, h1, Cardinal.mk_fintype,
       Fintype.card_bool]
@@ -864,7 +865,7 @@ theorem rankExtension_not_ccc :
           · rintro rfl; exact ⟨Order.lt_succ _, le_rfl⟩
           · rintro ⟨h1, h2⟩; exact le_antisymm h2 (Order.succ_le_of_lt h1)
         rw [heq]; exact isOpen_Ioc_omegaOne _ _
-      simpa [f, image_singleton] using RankExtension.openEmbedding_pt.isOpenMap _ ho
+      simpa only [image_singleton] using RankExtension.openEmbedding_pt.isOpenMap _ ho
     · rintro _ ⟨α, rfl⟩ _ ⟨β, rfl⟩ hne
       exact disjoint_singleton.mpr fun he ↦ hne (congrArg singleton he)
   have hinj : Function.Injective f := by
@@ -967,11 +968,13 @@ theorem rankExtension_not_semiregularSpace : ¬ SemiregularSpace RankExtension :
   have hWopen : IsOpen (insert (RankExtension.apex false) V) := by
     refine ⟨?_, ?_⟩
     · have heq : RankExtension.pt ⁻¹' insert (RankExtension.apex false) V =
-          RankExtension.pt ⁻¹' V := by ext α; simp
+          RankExtension.pt ⁻¹' V := by ext α; simp only [mem_preimage, mem_insert_iff,
+              reduceCtorEq, false_or]
       rw [heq]; exact hVo.1
     · intro i _
       have heq : RankExtension.pt ⁻¹' insert (RankExtension.apex false) V =
-          RankExtension.pt ⁻¹' V := by ext α; simp
+          RankExtension.pt ⁻¹' V := by ext α; simp only [mem_preimage, mem_insert_iff,
+              reduceCtorEq, false_or]
       rw [heq]; exact hVo.2 true htrueV
   have hfalseint : RankExtension.apex false ∈ interior (closure V) :=
     interior_maximal (insert_subset_iff.mpr ⟨hcl, subset_closure⟩) hWopen (mem_insert _ _)
@@ -1085,7 +1088,8 @@ theorem ordinalFan_cardinality_le_two_pow_c : #OrdinalFan ≤ 2 ^ 𝔠 := by
     · cases h
     · injection h with h1; rw [h1]
   have hle : #OrdinalFan ≤ #((OmegaOne × ℕ) ⊕ Bool) := Cardinal.mk_le_of_injective hf
-  have h1 : #OmegaOne = Cardinal.aleph 1 := by simp [OmegaOne]
+  have h1 : #OmegaOne = Cardinal.aleph 1 := by simp only [OmegaOne, Cardinal.mk_toType,
+      Ordinal.card_omega]
   have h2 : #((OmegaOne × ℕ) ⊕ Bool) ≤ 𝔠 := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id, Cardinal.mk_prod, Cardinal.lift_id,
       Cardinal.lift_id, h1, Cardinal.mk_denumerable, Cardinal.mk_fintype, Fintype.card_bool]
@@ -1279,7 +1283,7 @@ theorem ordinalFan_not_extremallyDisconnected : ¬ ExtremallyDisconnected Ordina
   let U : Set OrdinalFan := {z | ∃ n : ℕ, z = .grid (natSeq (2 * n + 1)) 0}
   have hUo : IsOpen U := by
     have heq : U = ⋃ n : ℕ, {OrdinalFan.grid (natSeq (2 * n + 1)) 0} := by
-      ext z; simp [U, eq_comm]
+      ext z; simp only [mem_ofPred_eq, iUnion_singleton_eq_range, mem_range, eq_comm, U]
     rw [heq]
     exact isOpen_iUnion fun n ↦ ordinalFan_isOpen_grid_succ (natSeq (2 * n)) 0
   have hμlim : Order.IsSuccLimit μ := by
@@ -1325,7 +1329,7 @@ private theorem madIso_injective : Function.Injective madIso := by
   intro s t h
   ext j
   have hm := Set.ext_iff.mp (congrArg InjectiveMAD.Space.bits h) (Nat.pair 0 j)
-  simpa [madIso] using hm
+  simpa only [madIso, mem_ofPred_eq, Nat.unpair_pair] using hm
 
 private theorem madIso_not_label (s : Set ℕ) (A : InjectiveMAD.Block) :
     InjectiveMAD.label A ≠ madIso s := by
@@ -1334,7 +1338,7 @@ private theorem madIso_not_label (s : Set ℕ) (A : InjectiveMAD.Block) :
     intro i
     ext j
     have hm := Set.ext_iff.mp (congrArg InjectiveMAD.Space.bits h) (Nat.pair i j)
-    simpa [InjectiveMAD.label, madIso] using hm
+    simpa only [InjectiveMAD.label, mem_ofPred_eq, Nat.unpair_pair, madIso] using hm
   have hsub : A.val ⊆ {⟨s⟩} := by
     intro x hx
     have hrange : range (InjectiveMAD.enumerate A) = A.val :=
@@ -1349,7 +1353,7 @@ private theorem madIso_isOpen_singleton (s : Set ℕ) :
     IsOpen ({(madIso s : InjectiveMAD.Compactification)} : Set InjectiveMAD.Compactification) := by
   have ho : IsOpen ({madIso s} : Set InjectiveMAD.Space) := fun A hA ↦
     (madIso_not_label s A hA).elim
-  simpa [image_singleton] using OnePoint.isOpenEmbedding_coe.isOpenMap _ ho
+  simpa only [image_singleton] using OnePoint.isOpenEmbedding_coe.isOpenMap _ ho
 
 theorem injectiveMAD_cardinality_c : #InjectiveMAD.Compactification = 𝔠 := by
   apply le_antisymm
@@ -1375,7 +1379,8 @@ theorem injectiveMAD_cardinality_c : #InjectiveMAD.Compactification = 𝔠 := by
       intro s t h
       exact congrArg InjectiveMAD.Space.bits (OnePoint.coe_injective h)
     have hle := Cardinal.mk_le_of_injective hinj
-    simpa [Cardinal.mk_set, Cardinal.mk_denumerable, Cardinal.two_power_aleph0] using hle
+    simpa only [ge_iff_le, Cardinal.mk_set, Cardinal.mk_eq_aleph0,
+        Cardinal.two_power_aleph0] using hle
 
 theorem injectiveMAD_not_ccc :
     ¬ ∀ S : Set (Set InjectiveMAD.Compactification),
@@ -1427,7 +1432,8 @@ theorem injectiveMAD_seqCompactSpace : SeqCompactSpace InjectiveMAD.Compactifica
         push Not at hall
         have hfinN : (univ : Set ℕ).Finite := by
           have heq : (univ : Set ℕ) = ⋃ x ∈ range v, v ⁻¹' {x} := by
-            ext n; simp
+            ext n; simp only [mem_univ, mem_range, iUnion_exists, iUnion_iUnion_eq', mem_iUnion,
+                mem_preimage, mem_singleton_iff, exists_apply_eq_apply']
           rw [heq]
           exact hfin.biUnion fun x hx ↦ hall x hx
         exact infinite_univ hfinN
@@ -1581,7 +1587,8 @@ theorem injectiveMAD_not_extremallyDisconnected :
     have hginj : Function.Injective g := fun s t hst ↦ by
       ext n
       have hm := Set.ext_iff.mp hst (n + 1)
-      simpa [g] using hm
+      simpa only [Nat.succ_eq_add_one, mem_image, Nat.add_right_cancel_iff, exists_eq_right,
+          g] using hm
     have hcnt : (univ : Set (Set ℕ)).Countable :=
       (hc.preimage hginj).mono fun s _ ↦ (by rintro ⟨n, _, hn⟩; exact Nat.succ_ne_zero n hn)
     have hle : #(Set ℕ) ≤ ℵ₀ := by
@@ -1760,8 +1767,10 @@ private theorem doubledBridgePoint_isOpenEmbedding_original :
         simp only [mem_preimage, mem_image, Set.mem_sdiff, mem_singleton_iff, not_true_eq_false,
           and_false, iff_false, not_exists, not_and]
         intro y _ h
-        simp [DoubledBridgePoint.other] at h
-      · simp [DoubledBridgePoint.other, hx]
+        simp only [DoubledBridgePoint.other, ↓reduceIte, reduceCtorEq] at h
+      · simp only [mem_preimage, DoubledBridgePoint.other, hx, ↓reduceIte, mem_image,
+          DoubledBridgePoint.original.injEq, exists_eq_right, Set.mem_sdiff, mem_singleton_iff,
+          not_false_eq_true, and_true]
     rw [heq]
     have : T1Space BPoint := BiconnectedBridgeTree.t1Space
     exact hU.sdiff isClosed_singleton
@@ -1785,14 +1794,15 @@ private theorem doubledBridgePoint_isOpenEmbedding_other :
           and_false, iff_false, not_exists, not_and]
         intro y _ h
         by_cases hy : y = .base ()
-        · subst hy; simp [DoubledBridgePoint.other] at h
-        · simp [DoubledBridgePoint.other, hy] at h
+        · subst hy; simp only [DoubledBridgePoint.other, ↓reduceIte, reduceCtorEq] at h
+        · simp only [DoubledBridgePoint.other, hy, ↓reduceIte,
+            DoubledBridgePoint.original.injEq] at h
       · simp only [mem_preimage, mem_image, Set.mem_sdiff, mem_singleton_iff, hx,
           not_false_eq_true, and_true]
         constructor
         · rintro ⟨y, hy, h⟩
           by_cases hy' : y = .base ()
-          · subst hy'; simp [DoubledBridgePoint.other] at h
+          · subst hy'; simp only [DoubledBridgePoint.other, ↓reduceIte, reduceCtorEq] at h
           · simp only [DoubledBridgePoint.other, hy', ↓reduceIte] at h
             cases h; exact hy
         · intro hxU
@@ -1947,12 +1957,12 @@ theorem doubledBridgePoint_countablyTightSpace : CountablyTightSpace DoubledBrid
     have hy : BiconnectedBridgeTree.base () ∈ closure (DoubledBridgePoint.other ⁻¹' A) := by
       rw [← doubledBridgePoint_isOpenEmbedding_other.isOpenMap.preimage_closure_eq_closure_preimage
         doubledBridgePoint_isOpenEmbedding_other.continuous]
-      simpa [DoubledBridgePoint.other] using hx
+      simpa only [mem_preimage, DoubledBridgePoint.other, ↓reduceIte] using hx
     obtain ⟨C, hCsub, hCcnt, hyC⟩ := hB.out (DoubledBridgePoint.other ⁻¹' A) (.base ()) hy
     refine ⟨DoubledBridgePoint.other '' C, image_subset_iff.mpr hCsub, hCcnt.image _, ?_⟩
     have hmem := image_closure_subset_closure_image
       doubledBridgePoint_isOpenEmbedding_other.continuous ⟨.base (), hyC, rfl⟩
-    simpa [DoubledBridgePoint.other] using hmem
+    simpa only [DoubledBridgePoint.other, ↓reduceIte] using hmem
 
 theorem doubledBridgePoint_not_sequentialSpace : ¬ SequentialSpace DoubledBridgePoint := by
   intro _
@@ -2006,7 +2016,7 @@ theorem doubledBridgePoint_not_semiregularSpace : ¬ SemiregularSpace DoubledBri
       exact (show (BiconnectedBridgeTree.apex 0 : BPoint) ≠ .base () from nofun) hmem
     obtain ⟨y, ⟨hyW, hyV⟩, hyne⟩ := hne
     refine ⟨DoubledBridgePoint.original y, hyW, ?_⟩
-    simpa [DoubledBridgePoint.other, hyne] using hyV
+    simpa only [mem_preimage, DoubledBridgePoint.other, hyne, ↓reduceIte] using hyV
   have hWopen : IsOpen (insert (DoubledBridgePoint.original (.base ())) V) := by
     refine ⟨?_, ?_⟩
     · have heq : DoubledBridgePoint.original ⁻¹' insert (DoubledBridgePoint.original (.base ())) V =
@@ -2014,15 +2024,19 @@ theorem doubledBridgePoint_not_semiregularSpace : ¬ SemiregularSpace DoubledBri
         ext y
         by_cases hy : y = .base ()
         · subst hy
-          simp [DoubledBridgePoint.other, hextraV]
-        · simp [DoubledBridgePoint.other, hy]
+          simp only [mem_preimage, mem_insert_iff, true_or, mem_union, DoubledBridgePoint.other,
+              ↓reduceIte, hextraV, or_true]
+        · simp only [mem_preimage, mem_insert_iff, DoubledBridgePoint.original.injEq, hy, false_or,
+            mem_union, DoubledBridgePoint.other, ↓reduceIte, or_self]
       rw [heq]; exact hVo.1.union hVo.2
     · have heq : DoubledBridgePoint.other ⁻¹' insert (DoubledBridgePoint.original (.base ())) V =
           DoubledBridgePoint.other ⁻¹' V := by
         ext y
         by_cases hy : y = .base ()
-        · subst hy; simp [DoubledBridgePoint.other]
-        · simp [DoubledBridgePoint.other, hy]
+        · subst hy; simp only [mem_preimage, DoubledBridgePoint.other, ↓reduceIte, mem_insert_iff,
+            reduceCtorEq, false_or]
+        · simp only [mem_preimage, DoubledBridgePoint.other, hy, ↓reduceIte, mem_insert_iff,
+            DoubledBridgePoint.original.injEq, false_or]
       rw [heq]; exact hVo.2
   have hint : DoubledBridgePoint.original (.base ()) ∈ interior (closure V) :=
     interior_maximal (insert_subset_iff.mpr ⟨hcl, subset_closure⟩) hWopen (mem_insert _ _)
@@ -2092,7 +2106,8 @@ theorem doubledBridgePoint_kcSquare : KCSquare DoubledBridgePoint := by
         rw [UltrafilterNat.isOpen_iff]
         intro _
         have heq : UltrafilterNat.ofNat ⁻¹' Uinf = Eᶜ := by
-          ext n; simp [Uinf]
+          ext n; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_image,
+              UltrafilterNat.ofNat.injEq, exists_eq_right, Uinf]
         change UltrafilterNat.ofNat ⁻¹' Uinf ∈ freeU
         rw [heq]; exact hEc
       let cov : Option E → Set UltrafilterNat
@@ -2202,7 +2217,7 @@ theorem doubledBridgePoint_kcSquare : KCSquare DoubledBridgePoint := by
       obtain ⟨b, hb, hzb⟩ := hzV
       rcases ha with rfl | hac
       · rcases hb with rfl | hbc
-        · rw [← hza] at hzb; simp [DoubledBridgePoint.other] at hzb
+        · rw [← hza] at hzb; simp only [DoubledBridgePoint.other, ↓reduceIte, reduceCtorEq] at hzb
         · exact hbc ⟨z.val, z.property, hzb ▸ (by
             by_cases h : b = .base () <;>
               simp [DoubledBridgePoint.other, DoubledBridgePoint.fold, h])⟩
@@ -2332,14 +2347,15 @@ theorem cdtTwoLimitRudin_not_coherentSpace :
   have hcomp : IsCompact (range TwoLimitSequence.nat) := by
     have heq :
         (CorkscrewDispersionTree.base ∘ Sum.inl) '' range TwoLimitSequence.nat = range f := by
-      ext z; simp [f]
+      ext z; simp only [Function.comp_apply, mem_image, mem_range, exists_exists_eq_and, f]
     rw [← heq] at hc
     exact cdt_isClosedEmbedding_twoLimit.isEmbedding.isCompact_iff.mpr hc
   have hdisc : IsDiscrete (range TwoLimitSequence.nat) := by
     rw [isDiscrete_iff_forall_mem_exists_isOpen]
     rintro _ ⟨n, rfl⟩
     refine ⟨{TwoLimitSequence.nat n}, TwoLimitSequence.isOpen_singleton_nat n, ?_⟩
-    ext x; simp
+    ext x; simp only [singleton_subset_iff, mem_range, TwoLimitSequence.nat.injEq, exists_eq,
+        inf_of_le_left, mem_singleton_iff]
   exact (infinite_range_of_injective fun _ _ h' ↦ by cases h'; rfl) (hcomp.finite hdisc)
 
 theorem cdtTwoLimitRudin_not_lindelofSpace :
@@ -2593,7 +2609,7 @@ theorem irregularLatticeBernstein_cardinality_c : #IrregularLatticeBernsteinSpac
           have hg : Function.Injective g := fun a b hab ↦ by
             have h1 : 2 + Real.exp a = 2 + Real.exp b := congrArg Subtype.val hab
             exact Real.exp_injective (by linarith)
-          simpa [Cardinal.mk_real] using Cardinal.mk_le_of_injective hg
+          simpa only [ge_iff_le, Cardinal.mk_real] using Cardinal.mk_le_of_injective hg
       rw [← hcard]
       exact Cardinal.mk_le_of_injective hf
   apply le_antisymm
@@ -3014,24 +3030,37 @@ theorem irregularLatticeBernstein_semiregularSpace :
       refine ⟨hUo, fun e ↦ ?_, fun u hu v huv ↦ ?_, fun u hu ↦ ?_⟩
       · by_cases h1 : e.val.1 ∈ U <;> by_cases h2 : e.val.2 ∈ U
         · have heq : CompleteBernsteinSpace.edgePt e ⁻¹' V = univ := by
-            ext s; simp [V, CompleteBernsteinSpace.edgePt, h1, h2]
+            ext s; simp only [ne_eq, gt_iff_lt, CompleteBernsteinSpace.edgePt, Prod.mk.eta,
+                Subtype.coe_eta, Subtype.forall, forall_and_index, Prod.forall, exists_and_left,
+                preimage_ofPred_eq, h1, h2, and_self, not_true_eq_false, exists_true_left,
+                false_and, or_self, or_false, ofPred_true, mem_univ, V]
           rw [heq]; exact isOpen_univ
         · have heq : CompleteBernsteinSpace.edgePt e ⁻¹' V =
               {s : CompleteBernsteinSpace.OpenB |
                 dist s.val CompleteBernsteinSpace.p₀ <
                   (hout e.val.1 h1 e.val.2 e.property).choose} := by
-            ext s; simp [V, CompleteBernsteinSpace.edgePt, h1, h2]
+            ext s; simp only [ne_eq, gt_iff_lt, CompleteBernsteinSpace.edgePt, Prod.mk.eta,
+                Subtype.coe_eta, Subtype.forall, forall_and_index, Prod.forall, exists_and_left,
+                preimage_ofPred_eq, h1, h2, and_false, not_false_eq_true, exists_true_left,
+                true_and, not_true_eq_false, IsEmpty.exists_iff, and_self, or_false, false_or,
+                mem_ofPred_eq, V]
           rw [heq]
           exact isOpen_lt (continuous_subtypeVal.dist continuous_const) continuous_const
         · have heq : CompleteBernsteinSpace.edgePt e ⁻¹' V =
               {s : CompleteBernsteinSpace.OpenB |
                 dist s.val CompleteBernsteinSpace.p₁ <
                   (hin e.val.2 h2 e.val.1 e.property.symm).choose} := by
-            ext s; simp [V, CompleteBernsteinSpace.edgePt, h1, h2]
+            ext s; simp only [ne_eq, gt_iff_lt, CompleteBernsteinSpace.edgePt, Prod.mk.eta,
+                Subtype.coe_eta, Subtype.forall, forall_and_index, Prod.forall, exists_and_left,
+                preimage_ofPred_eq, h1, h2, and_true, not_true_eq_false, IsEmpty.exists_iff,
+                and_self, not_false_eq_true, exists_true_left, true_and, false_or, mem_ofPred_eq, V]
           rw [heq]
           exact isOpen_lt (continuous_subtypeVal.dist continuous_const) continuous_const
         · have heq : CompleteBernsteinSpace.edgePt e ⁻¹' V = ∅ := by
-            ext s; simp [V, CompleteBernsteinSpace.edgePt, h1, h2]
+            ext s; simp only [ne_eq, gt_iff_lt, CompleteBernsteinSpace.edgePt, Prod.mk.eta,
+                Subtype.coe_eta, Subtype.forall, forall_and_index, Prod.forall, exists_and_left,
+                preimage_ofPred_eq, h1, h2, and_self, not_false_eq_true, IsEmpty.exists_iff,
+                and_false, or_self, ofPred_false, mem_empty_iff_false, V]
           rw [heq]; exact isOpen_empty
       · by_cases hv : v ∈ U
         · exact ⟨⟨1, one_pos, fun _ _ ↦ Or.inl ⟨hu, hv⟩⟩, ⟨1, one_pos, fun _ _ ↦ Or.inl ⟨hv, hu⟩⟩⟩
@@ -3086,7 +3115,10 @@ theorem irregularLatticeBernstein_semiregularSpace :
             {t : CompleteBernsteinSpace.OpenB |
               dist t.val CompleteBernsteinSpace.p₀ <
                 (hout e.val.1 h1 e.val.2 e.property).choose} := by
-          ext t; simp [V, CompleteBernsteinSpace.edgePt, h1, h2]
+          ext t; simp only [ne_eq, gt_iff_lt, CompleteBernsteinSpace.edgePt, Prod.mk.eta,
+              Subtype.coe_eta, Subtype.forall, forall_and_index, Prod.forall, exists_and_left,
+              preimage_ofPred_eq, h1, h2, and_false, not_false_eq_true, exists_true_left, true_and,
+              not_true_eq_false, IsEmpty.exists_iff, and_self, or_false, false_or, mem_ofPred_eq, V]
         rw [heq] at hscl
         have hsub : {t : CompleteBernsteinSpace.OpenB |
             dist t.val CompleteBernsteinSpace.p₀ <
@@ -3104,7 +3136,10 @@ theorem irregularLatticeBernstein_semiregularSpace :
             {t : CompleteBernsteinSpace.OpenB |
               dist t.val CompleteBernsteinSpace.p₁ <
                 (hin e.val.2 h2 e.val.1 e.property.symm).choose} := by
-          ext t; simp [V, CompleteBernsteinSpace.edgePt, h1, h2]
+          ext t; simp only [ne_eq, gt_iff_lt, CompleteBernsteinSpace.edgePt, Prod.mk.eta,
+              Subtype.coe_eta, Subtype.forall, forall_and_index, Prod.forall, exists_and_left,
+              preimage_ofPred_eq, h1, h2, and_true, not_true_eq_false, IsEmpty.exists_iff,
+              and_self, not_false_eq_true, exists_true_left, true_and, false_or, mem_ofPred_eq, V]
         rw [heq] at hscl
         have hsub : {t : CompleteBernsteinSpace.OpenB |
             dist t.val CompleteBernsteinSpace.p₁ <
@@ -3120,7 +3155,10 @@ theorem irregularLatticeBernstein_semiregularSpace :
         exact (hin e.val.2 h2 e.val.1 e.property.symm).choose_spec.2.2 s
           (closure_minimal hsub hcl hscl)
       · have heq : CompleteBernsteinSpace.edgePt e ⁻¹' V = ∅ := by
-          ext t; simp [V, CompleteBernsteinSpace.edgePt, h1, h2]
+          ext t; simp only [ne_eq, gt_iff_lt, CompleteBernsteinSpace.edgePt, Prod.mk.eta,
+              Subtype.coe_eta, Subtype.forall, forall_and_index, Prod.forall, exists_and_left,
+              preimage_ofPred_eq, h1, h2, and_self, not_false_eq_true, IsEmpty.exists_iff,
+              and_false, or_self, ofPred_false, mem_empty_iff_false, V]
         rw [heq, closure_empty] at hscl
         exact hscl.elim
 
@@ -3230,7 +3268,8 @@ theorem irregularLatticeBernstein_not_secondCategory :
           w ≠ CompleteBernsteinSpace.p₀ ∧ w ≠ CompleteBernsteinSpace.p₁} =
           ({CompleteBernsteinSpace.p₀, CompleteBernsteinSpace.p₁} :
             Set BernsteinPlane.carrier)ᶜ := by
-        ext w; simp [not_or]
+        ext w; simp only [ne_eq, mem_ofPred_eq, mem_compl_iff, mem_insert_iff, mem_singleton_iff,
+            not_or]
       rw [heq]
       exact ((finite_singleton _).insert _).isClosed.isOpen_compl
     have hoe :
@@ -3433,10 +3472,10 @@ theorem irregularLatticeBernstein_not_pseudocompactSpace :
     · by_cases he : e = e0
       · subst he
         have heq : CompleteBernsteinSpace.edgePt e0 ⁻¹' (f ⁻¹' U) = g ⁻¹' U := by
-          ext s; change (if e0 = e0 then g s else 0) ∈ U ↔ g s ∈ U; simp
+          ext s; change (if e0 = e0 then g s else 0) ∈ U ↔ g s ∈ U; simp only [↓reduceIte]
         rw [heq]; exact hUo.preimage hgcont
       · have heq : CompleteBernsteinSpace.edgePt e ⁻¹' (f ⁻¹' U) = (fun _ ↦ (0 : ℝ)) ⁻¹' U := by
-          ext s; change (if e = e0 then g s else 0) ∈ U ↔ (0 : ℝ) ∈ U; simp [he]
+          ext s; change (if e = e0 then g s else 0) ∈ U ↔ (0 : ℝ) ∈ U; simp only [he, ↓reduceIte]
         rw [heq]; exact isOpen_const
     · have h0U : (0 : ℝ) ∈ U := hx
       have hq1 : |q.1 - 3| < 1 / 4 := by
@@ -3577,8 +3616,8 @@ theorem hellyModDoubleArrow_pathPreconnectedSpace :
       exact ((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
         (continuous_subtypeVal.mul continuous_const)
     refine ⟨⟨⟨γ, hγ⟩, ?_, ?_⟩⟩
-    · ext x; simp [γ]
-    · ext x; simp [γ]
+    · ext x; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, γ]
+    · ext x; simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add, γ]
   refine ⟨fun x y ↦ ?_⟩
   obtain ⟨a, rfl⟩ := CompactHausdorff.ClosedQuotient.quot_surjective
     HellyModDoubleArrow.nonempty_doubleArrow x
@@ -3607,12 +3646,13 @@ theorem hellyModDoubleArrow_locallyPathConnectedSpace :
       let W : Set Helly.Space := {g | ∀ x ∈ F, dist (g.val x) (f.val x) < ε x}
       have hWo : IsOpen W := by
         have heq : W = ⋂ x ∈ F, {g : Helly.Space | dist (g.val x) (f.val x) < ε x} := by
-          ext g; simp [W]
+          ext g; simp only [Subtype.forall, mem_Icc, forall_and_index, mem_ofPred_eq,
+              iInter_coe_set, mem_iInter, W]
         rw [heq]
         refine F.finite_toSet.isOpen_biInter fun x _ ↦ ?_
         exact isOpen_lt (((continuous_apply x).comp continuous_subtypeVal).dist continuous_const)
           continuous_const
-      have hfW : f ∈ W := fun x _ ↦ by simp [hεpos x]
+      have hfW : f ∈ W := fun x _ ↦ by simp only [dist_self, hεpos x]
       have hWsub : W ⊆ Subtype.val ⁻¹' O := fun g hg ↦ hFsub fun x hxF ↦ hεsub x hxF (hg x hxF)
       have hWpc : IsPathConnected W := by
         refine ⟨f, hfW, fun g hg ↦ ?_⟩
@@ -3633,7 +3673,7 @@ theorem hellyModDoubleArrow_locallyPathConnectedSpace :
             (continuous_subtypeVal.mul continuous_const)
         refine ⟨⟨⟨γ, hγ⟩, by ext x; simp [γ], by ext x; simp [γ]⟩, fun t x hxF ↦ ?_⟩
         have hgx : |(g.val x).val - (f.val x).val| < ε x := by
-          simpa [Subtype.dist_eq, Real.dist_eq] using hg x hxF
+          simpa only [Subtype.dist_eq, Real.dist_eq] using hg x hxF
         change |((1 - t.val) * (f.val x).val + t.val * (g.val x).val) - (f.val x).val| < ε x
         have heq : ((1 - t.val) * (f.val x).val + t.val * (g.val x).val) - (f.val x).val =
             t.val * ((g.val x).val - (f.val x).val) := by ring
@@ -3807,7 +3847,7 @@ theorem todorcevicStrongSCone_pathPreconnectedSpace :
         · simp only [γ, hs1, ↓reduceDIte]; exact hapexU
     refine ⟨⟨⟨γ, hγ⟩, ?_, ?_⟩⟩
     · simp only [γ, show (0 : I).val < 1 by norm_num, ↓reduceDIte]
-      congr 2; ext; simp
+      congr 2; ext; simp only [Icc.coe_zero, sub_zero, one_mul]
     · simp only [γ, show ¬ ((1 : I).val < 1) by norm_num, ↓reduceDIte]
   refine ⟨fun a b ↦ ?_⟩
   have ha : Joined a UniformCone.apex := by
@@ -3956,7 +3996,7 @@ theorem nyikosBellaChRadialConnected_pathPreconnectedSpace
     refine ⟨⟨⟨γ, hγ⟩, ?_, ?_⟩⟩
     · simp only [γ, ReducedCone.ray,
         show (0 : ℝ) < (1 - (0 : I).val) * h.val by simpa using h.property.1, ↓reduceDIte]
-      congr 2; ext; simp
+      congr 2; ext; simp only [Icc.coe_zero, sub_zero, one_mul]
     · simp only [γ, ReducedCone.ray, show ¬ ((0 : ℝ) < (1 - (1 : I).val) * h.val) by simp,
         ↓reduceDIte]
   refine ⟨fun a b ↦ ?_⟩

@@ -131,7 +131,8 @@ private theorem two_mem_pick1_iff (A : Finset (Fin 4)) : (2 : Fin 4) ∈ pick1 A
   unfold pick1; split_ifs <;> simp_all
 
 private theorem one_mem_meet2 (A B : Finset (Fin 4)) : (1 : Fin 4) ∈ meet2 A B := by
-  simp [meet2]
+  simp only [meet2, Fin.isValue, Finset.singleton_union, Finset.insert_union, Finset.union_assoc,
+      Finset.mem_insert, Finset.mem_union, true_or]
 
 private theorem not_isContactSing_meet2 (A B : Finset (Fin 4)) : ¬isContactSing (meet2 A B) := by
   have h1 := one_mem_meet2 A B
@@ -256,7 +257,7 @@ private def initState (H : GraphActionData) : H.State :=
     x0_mem := Finset.mem_singleton_self H.x0
     val_x0 := by simp only [↓reduceIte, Fin.isValue]
     val_outside := fun x hx ↦ by
-      have hne : x ≠ H.x0 := by simpa using hx
+      have hne : x ≠ H.x0 := by simpa only [ne_eq, Finset.mem_singleton] using hx
       simp only [hne, ↓reduceIte, Fin.isValue]
     legal := fun x ↦ by split_ifs; exacts [legal_sing0, legal_sing1]
     compat := fun p q _ _ hq _ ↦ by
@@ -474,7 +475,8 @@ private theorem step_close (H : GraphActionData) (st : H.State) (z x : H.X) (S T
   classical
   let pre : Finset H.X := S.image (· • z) ∪ T.image (· • x)
   obtain ⟨st0, hext0, hpre, hval0⟩ := H.step_ensure st pre
-  have hmatch0 : MatchDominates st0.val z x T := by simpa [MatchDominates, hval0] using hmatch
+  have hmatch0 : MatchDominates st0.val z x T := by simpa only [MatchDominates, hval0,
+      Fin.isValue] using hmatch
   let U : Finset H.G := S ∪ T
   obtain ⟨w, hdisj, hnoE, hinj, hedge⟩ := H.avoid_pt st0.dom U
   let P : Finset H.X := U.image (· • w)
@@ -1515,7 +1517,9 @@ private theorem coarse_compactOpenHomeoGroup :
       simp only [mem_singleton_iff, mem_preimage, mem_ofPred_eq]
       constructor
       · rintro rfl x (rfl | ⟨n, rfl⟩)
-        · simp [U, P.val_x0]
+        · simp only [Fin.isValue, Finset.subset_singleton_iff, Homeomorph.toContinuousMap_refl,
+            ContinuousMap.id_apply, mem_ofPred_eq, P.val_x0, Finset.singleton_nonempty,
+            Finset.Nonempty.ne_empty, or_true, U]
         · have h1m : (1 : H.G) ∈ (Finset.range (n + 1)).image P.enumG :=
             Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr (Nat.succ_pos n), P.enumG_zero⟩
           have hsub := P.conv_sub n 1 h1m
@@ -1705,7 +1709,9 @@ private theorem exists_thin_not_cohg :
   have htendB := hcomp_lim P.disB hthin_disB
   have hcomp := (hcohg.continuous_comp.tendsto _).comp (htendB.prodMk_nhds htendA)
   rw [nhds_induced, tendsto_comap_iff] at hcomp
-  have h0U : H.x0 ∈ {x : H.X | P.c x ⊆ {0}} := by simp [P.val_x0]
+  have h0U : H.x0 ∈ {x : H.X | P.c x ⊆ {0}} := by simp only [Fin.isValue,
+      Finset.subset_singleton_iff, mem_ofPred_eq, P.val_x0, Finset.singleton_nonempty,
+      Finset.Nonempty.ne_empty, or_true]
   have hm := ContinuousMap.tendsto_nhds_compactOpen.mp hcomp {H.x0} isCompact_singleton _ hU0
     (fun _ hy ↦ by obtain rfl := mem_singleton_iff.mp hy; exact h0U)
   obtain ⟨D, hD⟩ := hm.exists
@@ -2040,7 +2046,8 @@ private theorem dinf_profile {τ : TopologicalSpace ℤ} {P : DInfData.Paint}
     let h2 := P.realizesSmul hR (DInf.refl 0)
     have hcomm := congrArg (fun f : ℤ ≃ₜ ℤ ↦ f 0) (hab.out h1 h2)
     change DInf.refl 0 • (DInf.trans 1 • (0 : ℤ)) = DInf.trans 1 • (DInf.refl 0 • (0 : ℤ)) at hcomm
-    simp [DInf.trans_smul, DInf.refl_smul] at hcomm
+    simp only [DInf.trans_smul, zero_add, DInf.refl_smul, Int.reduceNeg, add_zero, neg_zero,
+        reduceCtorEq] at hcomm
   · intro htor
     let h1 : ℤ ≃ₜ ℤ := P.realizesSmul hR (DInf.trans 1)
     obtain ⟨n, hn, hiter⟩ := htor.out h1
@@ -2274,8 +2281,8 @@ private theorem gridEdge_aut (f : (ℤ × ℤ) ≃ (ℤ × ℤ))
       exact ⟨he, fun ⟨r, h1, h2⟩ ↦ hno ⟨f r, (hf _ _).mpr h1, (hf _ _).mpr h2⟩⟩
     · rintro ⟨he, hno⟩
       refine ⟨he, fun ⟨r, h1, h2⟩ ↦ hno ⟨f.symm r, (hf _ _).mp ?_, (hf _ _).mp ?_⟩⟩
-      · simpa using h1
-      · simpa using h2
+      · simpa only [Equiv.apply_symm_apply] using h1
+      · simpa only [Equiv.apply_symm_apply] using h2
   have hvert : ∀ p q, ((f p).1 = (f q).1 ∧ intEdge (f p).2 (f q).2) ↔
       (p.1 = q.1 ∧ intEdge p.2 q.2) := by
     intro p q
@@ -2585,8 +2592,9 @@ private def ZDInfData : GraphActionData where
     · intro f ⟨sy, hf⟩
       simp only [Finset.mem_insert, Finset.mem_singleton]
       cases sy
-      · left; simpa using hf (3 * R, 3 * R)
-      · right; simpa using hf (3 * R, 3 * R)
+      · left; simpa only [Int.reduceNeg, neg_mul, Bool.false_eq_true,
+          ↓reduceIte] using hf (3 * R, 3 * R)
+      · right; simpa only [Int.reduceNeg, neg_mul, ↓reduceIte] using hf (3 * R, 3 * R)
 
 private theorem zdinf_profile {τ : TopologicalSpace (ℤ × ℤ)} {P : ZDInfData.Paint}
     (hR : P.Realizes τ) :
@@ -2609,7 +2617,8 @@ private theorem zdinf_profile {τ : TopologicalSpace (ℤ × ℤ)} {P : ZDInfDat
     let h2 : (ℤ × ℤ) ≃ₜ (ℤ × ℤ) := P.realizesSmul hR ⟨0, DInf.refl 0⟩
     have hcomm := congrArg (fun f : (ℤ × ℤ) ≃ₜ (ℤ × ℤ) ↦ (f (0, 0)).2) (hab.out h1 h2)
     change DInf.refl 0 • (DInf.trans 1 • (0 : ℤ)) = DInf.trans 1 • (DInf.refl 0 • (0 : ℤ)) at hcomm
-    simp [DInf.trans_smul, DInf.refl_smul] at hcomm
+    simp only [DInf.trans_smul, zero_add, DInf.refl_smul, Int.reduceNeg, add_zero, neg_zero,
+        reduceCtorEq] at hcomm
   · intro htor
     let h1 : (ℤ × ℤ) ≃ₜ (ℤ × ℤ) := P.realizesSmul hR (ZDInf.transX 1)
     obtain ⟨n, hn, hiter⟩ := htor.out h1

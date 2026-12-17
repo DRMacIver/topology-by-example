@@ -51,8 +51,8 @@ private theorem joined_of_specLE {X : Type*} [TopologicalSpace X] {x y : X} (hxy
       · have hEq : f ⁻¹' U = ({(0 : I)}ᶜ : Set I) := by
           ext t; simp only [mem_preimage, mem_compl_iff, mem_singleton_iff, f]
           split_ifs with ht
-          · simp [ht, hxU]
-          · simp [ht, hyU]
+          · simp only [hxU, ht, not_true_eq_false]
+          · simp only [hyU, ht, not_false_eq_true]
         rw [hEq]; exact isClosed_singleton.isOpen_compl
       · have hEq : f ⁻¹' U = ∅ := by
           ext t; simp only [mem_preimage, mem_empty_iff_false, iff_false, f]
@@ -257,9 +257,9 @@ private theorem not_injective_continuous_unitInterval_of_omegaOne_tails
 theorem natUpperSpace_preirreducibleSpace : PreirreducibleSpace NatUpperSpace where
   isPreirreducible_univ U V hU hV hUne hVne := by
     rcases hU with rfl | ⟨m, rfl⟩
-    · simp at hUne
+    · simp only [subset_univ, inf_of_le_right, Set.not_nonempty_empty] at hUne
     · rcases hV with rfl | ⟨n, rfl⟩
-      · simp at hVne
+      · simp only [subset_univ, inf_of_le_right, Set.not_nonempty_empty] at hVne
       · exact ⟨⟨max m n⟩, trivial, le_max_left m n, le_max_right m n⟩
 
 /-- `NatUpperSpace` is completely normal. -/
@@ -307,7 +307,7 @@ theorem natTwoTopsAlexSpace_not_extremallyDisconnected :
     rw [mem_singleton_iff] at hx; subst hx
     rcases hxy with rfl | ⟨hL, _⟩ | ⟨_, _, h1, _, _⟩
     · rfl
-    · simp at hL
+    · simp only [Sum.isLeft_inr, Bool.false_eq_true] at hL
     · exact (Sum.inr_ne_inl h1).elim
   have hcl_open : IsOpen (closure U) := h.open_closure U hUopen
   have h0cl : (⟨Sum.inl 0⟩ : NatTwoTopsAlexSpace) ∈ closure U :=
@@ -318,7 +318,7 @@ theorem natTwoTopsAlexSpace_not_extremallyDisconnected :
     rw [mem_singleton_iff] at hx; subst hx
     rcases hxy with rfl | ⟨hL, _⟩ | ⟨_, _, h1, _, _⟩
     · rfl
-    · simp at hL
+    · simp only [Sum.isLeft_inr, Bool.false_eq_true] at hL
     · exact (Sum.inr_ne_inl h1).elim
   obtain ⟨z, hzV, hzU⟩ := mem_closure_iff.1 htrue_cl _ hVopen rfl
   rw [mem_singleton_iff] at hzV hzU
@@ -368,7 +368,7 @@ theorem natTwoTopsAlexSpace_completelyNormalSpace : CompletelyNormalSpace NatTwo
           | inr b =>
             rcases hxy with rfl | ⟨hL, _⟩ | ⟨_, _, h1, _, _⟩
             · exact hxs
-            · rw [hxv] at hL; simp at hL
+            · rw [hxv] at hL; simp only [Sum.isLeft_inr, Bool.false_eq_true] at hL
             · rw [hxv] at h1; exact (Sum.inr_ne_inl h1).elim
         have htopen : IsOpen t := fun x hxt y hxy ↦ by
           cases hxv : x.val with
@@ -376,7 +376,7 @@ theorem natTwoTopsAlexSpace_completelyNormalSpace : CompletelyNormalSpace NatTwo
           | inr b =>
             rcases hxy with rfl | ⟨hL, _⟩ | ⟨_, _, h1, _, _⟩
             · exact hxt
-            · rw [hxv] at hL; simp at hL
+            · rw [hxv] at hL; simp only [Sum.isLeft_inr, Bool.false_eq_true] at hL
             · rw [hxv] at h1; exact (Sum.inr_ne_inl h1).elim
         exact Filter.disjoint_iff.2 ⟨s, hsopen.mem_nhdsSet.2 Subset.rfl, t,
           htopen.mem_nhdsSet.2 Subset.rfl,
@@ -403,7 +403,7 @@ theorem natTwoTopsAlexSpace_not_semiregularSpace :
     subst hy0
     rcases hxy with rfl | ⟨_, hR⟩ | ⟨m, n, h1, h2, hmn⟩
     · exact hx rfl
-    · simp at hR
+    · simp only [Sum.isRight_inl, Bool.false_eq_true] at hR
     · have hn0 : n = 0 := Sum.inl.inj h2.symm
       have hm0 : m = 0 := Nat.eq_zero_of_le_zero (hn0 ▸ hmn)
       exact hx (NatTwoTopsAlexSpace.ext (h1.trans (by rw [hm0])))
@@ -459,7 +459,7 @@ theorem nonCoherentAlexandrovSpace_not_normalSpace :
     rw [mem_singleton_iff] at hy; subst hy
     rcases hxy with rfl | ⟨_, hR⟩
     · exact hx rfl
-    · simp at hR
+    · simp only [Sum.isRight_inl, Bool.false_eq_true] at hR
   obtain ⟨U, V, hU, hV, hFU, hTV, hdisj⟩ := h.normal {⟨Sum.inl false⟩} {⟨Sum.inl true⟩}
     (hcl false) (hcl true) (disjoint_singleton.2 fun hEq ↦
       Bool.false_ne_true (Sum.inl.inj (congrArg NonCoherentAlexandrovSpace.val hEq)))
@@ -477,7 +477,7 @@ theorem nonCoherentAlexandrovSpace_not_extremallyDisconnected :
     rw [mem_singleton_iff] at hx; subst hx
     rcases hxy with rfl | ⟨hL, _⟩
     · rfl
-    · simp at hL
+    · simp only [Sum.isLeft_inr, Bool.false_eq_true] at hL
   have hcl_open : IsOpen (closure U) := h.open_closure U hUopen
   have hFcl : (⟨Sum.inl false⟩ : NonCoherentAlexandrovSpace) ∈ closure U :=
     NonCoherentAlexandrovSpace.specLE_iff.2 (Or.inr ⟨rfl, rfl⟩)
@@ -487,7 +487,7 @@ theorem nonCoherentAlexandrovSpace_not_extremallyDisconnected :
     rw [mem_singleton_iff] at hx; subst hx
     rcases hxy with rfl | ⟨hL, _⟩
     · rfl
-    · simp at hL
+    · simp only [Sum.isLeft_inr, Bool.false_eq_true] at hL
   obtain ⟨z, hzV, hzU⟩ := mem_closure_iff.1 h1cl _ hVopen rfl
   rw [mem_singleton_iff] at hzV hzU
   have := Sum.inr.inj (congrArg NonCoherentAlexandrovSpace.val (hzU.symm.trans hzV))
@@ -505,7 +505,7 @@ theorem nonCoherentAlexandrovSpace_scatteredSpace :
         rw [mem_singleton_iff] at ha; subst ha
         rcases hab with rfl | ⟨hL, _⟩
         · rfl
-        · simp at hL
+        · simp only [Sum.isLeft_inr, Bool.false_eq_true] at hL
       have hacc := hs _ hns
       rw [accPt_iff_nhds] at hacc
       obtain ⟨y, ⟨hy1, _⟩, hyne⟩ := hacc _ (hopen.mem_nhds rfl)
@@ -526,7 +526,7 @@ theorem nonCoherentAlexandrovSpace_scatteredSpace :
         rcases hyU with rfl | ⟨_, hyR⟩
         · exact hyne rfl
         · cases hyv : y.val with
-          | inl _ => simp [hyv] at hyR
+          | inl _ => simp only [hyv, Sum.isRight_inl, Bool.false_eq_true] at hyR
           | inr n => exact hex ⟨n, NonCoherentAlexandrovSpace.ext hyv ▸ hys⟩
 
 /-- `NonCoherentAlexandrovSpace` is not semiregular. -/
@@ -537,7 +537,7 @@ theorem nonCoherentAlexandrovSpace_not_semiregularSpace :
     subst hy
     rcases hxy with rfl | ⟨_, hR⟩
     · exact hx rfl
-    · simp at hR
+    · simp only [Sum.isRight_inl, Bool.false_eq_true] at hR
   obtain ⟨V, hVreg, hFV, hVU⟩ := h.isTopologicalBasis.exists_subset_of_mem_open
     (show (⟨Sum.inl false⟩ : NonCoherentAlexandrovSpace) ∈ U from fun hEq ↦
       Bool.false_ne_true (Sum.inl.inj (congrArg NonCoherentAlexandrovSpace.val hEq)))
@@ -635,10 +635,10 @@ theorem unitIntervalScottSpace_not_hasCountableDispersionSet :
 theorem realScottSpace_preirreducibleSpace : PreirreducibleSpace RealScottSpace where
   isPreirreducible_univ U V hU hV hUne hVne := by
     rcases hU with rfl | rfl | ⟨a, rfl⟩
-    · simp at hUne
+    · simp only [subset_univ, inf_of_le_right, Set.not_nonempty_empty] at hUne
     · obtain ⟨y, _, hyV⟩ := hVne; exact ⟨y, trivial, trivial, hyV⟩
     · rcases hV with rfl | rfl | ⟨b, rfl⟩
-      · simp at hVne
+      · simp only [subset_univ, inf_of_le_right, Set.not_nonempty_empty] at hVne
       · obtain ⟨x, _, hxU⟩ := hUne; exact ⟨x, trivial, hxU, trivial⟩
       · exact ⟨⟨max a b + 1⟩, trivial,
           by change a < max a b + 1; linarith [le_max_left a b],
@@ -721,14 +721,16 @@ theorem twoChainsTopScottSpace_not_normalSpace : ¬NormalSpace TwoChainsTopScott
     ext ⟨⟨m, b⟩ | ⟨⟩⟩
     · cases b <;> simp [TwoChainsTopScottSpace.basicOpen]
       omega
-    · simp [TwoChainsTopScottSpace.basicOpen]
+    · simp only [mem_compl_iff, mem_singleton_iff, TwoChainsTopScottSpace.mk.injEq, reduceCtorEq,
+        not_false_eq_true, TwoChainsTopScottSpace.basicOpen, zero_le, mem_ofPred_eq]
   have hclT : IsClosed ({(⟨Sum.inl (0, true)⟩ : TwoChainsTopScottSpace)} : Set _) := by
     rw [← isOpen_compl_iff]
     refine Or.inr ⟨0, 1, ?_⟩
     ext ⟨⟨m, b⟩ | ⟨⟩⟩
     · cases b <;> simp [TwoChainsTopScottSpace.basicOpen]
       omega
-    · simp [TwoChainsTopScottSpace.basicOpen]
+    · simp only [mem_compl_iff, mem_singleton_iff, TwoChainsTopScottSpace.mk.injEq, reduceCtorEq,
+        not_false_eq_true, TwoChainsTopScottSpace.basicOpen, zero_le, mem_ofPred_eq]
   exact not_normalSpace_of_hyperconnected_disjoint_closed hclF hclT
     (singleton_nonempty _) (singleton_nonempty _)
     (disjoint_singleton.2 fun hEq ↦
@@ -865,11 +867,12 @@ theorem cantorTwoOriginsSpace_totallyDisconnectedSpace :
         | some g => {CantorTwoOriginsSpace.zeroSeq, g}ᶜ
       have hWopen : IsOpen W := by
         cases hzv : z.val with
-        | none => simp [W, hzv]
-        | some g => simp [W, hzv]
+        | none => simp only [hzv, isOpen_compl_iff, finite_singleton, Finite.isClosed, W]
+        | some g => simp only [hzv, isOpen_compl_iff, finite_insert, finite_singleton,
+            Finite.isClosed, W]
       have hfW : f ∈ W := by
         cases hzv : z.val with
-        | none => simpa [W, hzv] using hf0
+        | none => simpa only [hzv, mem_compl_iff, mem_singleton_iff, ne_eq, W] using hf0
         | some g =>
           simp only [W, hzv, mem_compl_iff, mem_insert_iff, mem_singleton_iff, not_or]
           exact ⟨hf0, fun hEq ↦ hzf (CantorTwoOriginsSpace.ext
@@ -878,21 +881,25 @@ theorem cantorTwoOriginsSpace_totallyDisconnectedSpace :
       have h0not : CantorTwoOriginsSpace.zeroSeq ∉ C₀ := fun h0 ↦ by
         have := hC₀W h0
         cases hzv : z.val with
-        | none => simp [W, hzv] at this
-        | some g => simp [W, hzv] at this
+        | none => simp only [hzv, mem_compl_iff, mem_singleton_iff, not_true_eq_false, W] at this
+        | some g => simp only [hzv, mem_compl_iff, mem_insert_iff, mem_singleton_iff, true_or,
+            not_true_eq_false, W] at this
       have hCcl : IsClopen (CantorTwoOriginsSpace.ι₁ '' C₀) := by
         refine ⟨?_, CantorTwoOriginsSpace.isOpenMap_ι₁ C₀ hC₀cl.2⟩
         rw [← isOpen_compl_iff, CantorTwoOriginsSpace.isOpen_iff]
         have hpre1 : CantorTwoOriginsSpace.ι₁ ⁻¹' (CantorTwoOriginsSpace.ι₁ '' C₀)ᶜ = C₀ᶜ := by
-          ext g; simp [CantorTwoOriginsSpace.ι₁]
+          ext g; simp only [CantorTwoOriginsSpace.ι₁, preimage_compl, mem_compl_iff, mem_preimage,
+              mem_image, CantorTwoOriginsSpace.mk.injEq, Option.some.injEq, exists_eq_right]
         have hpre2 : CantorTwoOriginsSpace.ι₂ ⁻¹' (CantorTwoOriginsSpace.ι₁ '' C₀)ᶜ = C₀ᶜ := by
           classical
           ext g
           simp only [mem_preimage, mem_compl_iff, mem_image, CantorTwoOriginsSpace.ι₁,
             CantorTwoOriginsSpace.ι₂]
           by_cases hg : g = CantorTwoOriginsSpace.zeroSeq
-          · subst hg; simp [h0not]
-          · simp [hg]
+          · subst hg; simp only [↓reduceIte, CantorTwoOriginsSpace.mk.injEq, reduceCtorEq,
+              and_false, exists_const, not_false_eq_true, h0not]
+          · simp only [hg, ↓reduceIte, CantorTwoOriginsSpace.mk.injEq, Option.some.injEq,
+              exists_eq_right]
         rw [hpre1, hpre2]
         exact ⟨hC₀cl.1.isOpen_compl, hC₀cl.1.isOpen_compl⟩
       refine ⟨CantorTwoOriginsSpace.ι₁ '' C₀, hCcl, ⟨f, hfC₀, rfl⟩, ?_⟩
@@ -902,7 +909,8 @@ theorem cantorTwoOriginsSpace_totallyDisconnectedSpace :
       | none => exact Option.some_ne_none g (congrArg CantorTwoOriginsSpace.val hgz |>.trans hzv)
       | some g' =>
         have hgg' : g = g' := Option.some.inj ((congrArg CantorTwoOriginsSpace.val hgz).trans hzv)
-        simp [W, hzv, hgg'] at this
+        simp only [hzv, hgg', mem_compl_iff, mem_insert_iff, mem_singleton_iff, or_true,
+            not_true_eq_false, W] at this
     cases hxv : x.val with
     | some f =>
       by_cases hf0 : f = CantorTwoOriginsSpace.zeroSeq
@@ -1008,7 +1016,7 @@ theorem cantorTwoOriginsSpace_not_extremallyDisconnected :
       have hle : i ≤ hJfin.toFinset.sup id := Finset.le_sup (f := id) hiF
       have hine : i ≠ 2 * n := by omega
       have hfi : f i = CantorTwoOriginsSpace.zeroSeq i := by
-        simp [f, CantorTwoOriginsSpace.zeroSeq, hine]
+        simp only [hine, decide_false, CantorTwoOriginsSpace.zeroSeq, f]
       rw [hfi]; exact mem_of_mem_nhds (ht i)
     have hfU₁ : f ∈ U₁ := mem_iUnion.2 ⟨n, mem_iInter₂.2 fun k hk ↦ by
       have hlt : k < 2 * n := Finset.mem_range.1 hk
@@ -1026,7 +1034,7 @@ theorem cantorTwoOriginsSpace_not_extremallyDisconnected :
     have hle : i ≤ hJfin.toFinset.sup id := Finset.le_sup (f := id) hiF
     have hine : i ≠ 2 * n + 1 := by omega
     have hgi : g i = CantorTwoOriginsSpace.zeroSeq i := by
-      simp [g, CantorTwoOriginsSpace.zeroSeq, hine]
+      simp only [hine, decide_false, CantorTwoOriginsSpace.zeroSeq, g]
     rw [hgi]; exact mem_of_mem_nhds (ht i)
   let W₀ : Set (ℕ → Bool) :=
     (⋂ k ∈ Finset.range (2 * n + 1), {f : ℕ → Bool | f k = false}) ∩
@@ -1066,7 +1074,7 @@ theorem cantorTwoOriginsSpace_not_semiregularSpace :
     by_cases hf0 : f = CantorTwoOriginsSpace.zeroSeq
     · subst hf0
       have hEq : CantorTwoOriginsSpace.ι₂ CantorTwoOriginsSpace.zeroSeq = ⟨none⟩ := by
-        classical simp [CantorTwoOriginsSpace.ι₂]
+        classical simp only [CantorTwoOriginsSpace.ι₂, ↓reduceIte]
       rw [hEq, mem_closure_iff]
       intro O hO h2O
       have h0O : CantorTwoOriginsSpace.zeroSeq ∈ CantorTwoOriginsSpace.ι₂ ⁻¹' O := by
@@ -1079,19 +1087,20 @@ theorem cantorTwoOriginsSpace_not_semiregularSpace :
       let k : ℕ := hJfin.toFinset.sup id + 1
       let g : ℕ → Bool := fun m ↦ decide (m = k)
       have hg_ne : g ≠ CantorTwoOriginsSpace.zeroSeq := fun hEq' ↦ by
-        have := congrFun hEq' k; simp [g, CantorTwoOriginsSpace.zeroSeq] at this
+        have := congrFun hEq' k; simp only [decide_true, CantorTwoOriginsSpace.zeroSeq,
+            Bool.true_eq_false, g] at this
       have hgmem : g ∈ W ∩ CantorTwoOriginsSpace.ι₂ ⁻¹' O := hsub fun i hi ↦ by
         have hiF : i ∈ hJfin.toFinset := hJfin.mem_toFinset.2 hi
         have hik : i ≠ k := Nat.ne_of_lt (Nat.lt_succ_of_le (Finset.le_sup (f := id) hiF))
         have hgi : g i = CantorTwoOriginsSpace.zeroSeq i := by
-          simp [g, CantorTwoOriginsSpace.zeroSeq, hik]
+          simp only [hik, decide_false, CantorTwoOriginsSpace.zeroSeq, g]
         rw [hgi]; exact mem_of_mem_nhds (ht i)
       have hgO : (⟨some g⟩ : CantorTwoOriginsSpace) ∈ O := by
         have : CantorTwoOriginsSpace.ι₂ g ∈ O := hgmem.2
-        classical simpa [CantorTwoOriginsSpace.ι₂, hg_ne] using this
+        classical simpa only [CantorTwoOriginsSpace.ι₂, hg_ne, ↓reduceIte] using this
       exact ⟨⟨some g⟩, hgO, hgmem.1⟩
     · have hEq : CantorTwoOriginsSpace.ι₂ f = ⟨some f⟩ := by
-        classical simp [CantorTwoOriginsSpace.ι₂, hf0]
+        classical simp only [CantorTwoOriginsSpace.ι₂, hf0, ↓reduceIte]
       rw [hEq]
       exact subset_closure hfW
   have h2int : (⟨none⟩ : CantorTwoOriginsSpace) ∈ interior (closure V) :=
@@ -1120,12 +1129,12 @@ private theorem adnn_branch_inter_finite {f g : ℕ → Bool} (hfg : f ≠ g) :
   rintro x ⟨⟨m, rfl⟩, ⟨n, hn⟩⟩
   have hlen : n = m := by
     have := congrArg (fun z : AlmostDisjointNoetherianNat ↦ z.val.length) hn
-    simpa using this
+    simpa only [List.length_ofFn] using this
   subst hlen
   have hnk : n ≤ k := by
     by_contra hlt; push Not at hlt
     have hget := congrArg (fun z : AlmostDisjointNoetherianNat ↦ z.val[k]?) hn
-    simp [hlt] at hget
+    simp only [List.length_ofFn, hlt, getElem?_pos, List.getElem_ofFn, Option.some.injEq] at hget
     exact hk hget.symm
   exact ⟨n, hnk, rfl⟩
 
@@ -1133,7 +1142,7 @@ private theorem adnn_branch_infinite (f : ℕ → Bool) :
     (AlmostDisjointNoetherianNat.branch f).Infinite :=
   Set.infinite_range_of_injective fun m n hEq ↦ by
     have := congrArg (fun x : AlmostDisjointNoetherianNat ↦ x.val.length) hEq
-    simpa using this
+    simpa only [List.length_ofFn] using this
 
 private theorem adnn_exists_mem_not_closed {F : Set AlmostDisjointNoetherianNat} (hF : F.Finite)
     (S : Finset (ℕ → Bool)) (p : ℕ → Prop) (hp : ∀ N : ℕ, ∃ n ≥ N, p n) :
@@ -1158,7 +1167,7 @@ private theorem adnn_exists_mem_not_closed {F : Set AlmostDisjointNoetherianNat}
   have hlen_mem : x.val.length ∈ L :=
     (hfin.image _).mem_toFinset.2 ⟨x, hxmem, rfl⟩
   have hle : x.val.length ≤ L.sup id := Finset.le_sup (f := id) hlen_mem
-  have hlen : x.val.length = n := by simp [x]
+  have hlen : x.val.length = n := by simp only [List.length_ofFn, x]
   omega
 
 /-- `AlmostDisjointNoetherianNat` is hyperconnected. -/
@@ -1169,11 +1178,11 @@ theorem almostDisjointNoetherianNat_preirreducibleSpace :
     rcases AlmostDisjointNoetherianNat.isClosed_iff.1 hU.isClosed_compl with
       hUeq | ⟨F₁, S₁, hF₁, hUeq⟩
     · have : U = ∅ := compl_univ_iff.1 hUeq
-      simp [this] at hUne
+      simp only [this, subset_univ, inf_of_le_right, Set.not_nonempty_empty] at hUne
     · rcases AlmostDisjointNoetherianNat.isClosed_iff.1 hV.isClosed_compl with
         hVeq | ⟨F₂, S₂, hF₂, hVeq⟩
       · have : V = ∅ := compl_univ_iff.1 hVeq
-        simp [this] at hVne
+        simp only [this, subset_univ, inf_of_le_right, Set.not_nonempty_empty] at hVne
       · obtain ⟨x, _, hxnot⟩ := adnn_exists_mem_not_closed (hF₁.union hF₂) (S₁ ∪ S₂)
           (fun _ ↦ True) (fun N ↦ ⟨N, le_rfl, trivial⟩)
         refine ⟨x, trivial, ?_, ?_⟩
@@ -1202,11 +1211,11 @@ theorem almostDisjointNoetherianNat_not_biconnectedSpace :
     rcases AlmostDisjointNoetherianNat.isClosed_iff.1 hU.isClosed_compl with
       hUeq | ⟨F₁, T₁, hF₁, hUeq⟩
     · have : U = ∅ := compl_univ_iff.1 hUeq
-      simp [this] at hUne
+      simp only [this, empty_subset, inf_of_le_right, Set.not_nonempty_empty] at hUne
     · rcases AlmostDisjointNoetherianNat.isClosed_iff.1 hV.isClosed_compl with
         hVeq | ⟨F₂, T₂, hF₂, hVeq⟩
       · have : V = ∅ := compl_univ_iff.1 hVeq
-        simp [this] at hVne
+        simp only [this, empty_subset, inf_of_le_right, Set.not_nonempty_empty] at hVne
       · obtain ⟨x, hpx, hxnot⟩ := adnn_exists_mem_not_closed (hF₁.union hF₂) (T₁ ∪ T₂) p hp
         refine ⟨x, hpx, ?_, ?_⟩
         · by_contra hxU
@@ -1231,13 +1240,15 @@ theorem almostDisjointNoetherianNat_not_biconnectedSpace :
   · have hEq := h1 (show (⟨[]⟩ : AlmostDisjointNoetherianNat) ∈ S₁ from ⟨0, rfl⟩)
       (show (⟨[false, false]⟩ : AlmostDisjointNoetherianNat) ∈ S₁ from ⟨1, rfl⟩)
     have := congrArg (fun z : AlmostDisjointNoetherianNat ↦ z.val.length) hEq
-    simp at this
+    simp only [List.length_nil, List.length_cons, zero_add, Nat.reduceAdd,
+        OfNat.zero_ne_ofNat] at this
   · have hEq := h2 (show (⟨[false]⟩ : AlmostDisjointNoetherianNat) ∈ S₂ by
         rintro ⟨k, hk⟩; simp at hk; omega)
       (show (⟨[false, false, false]⟩ : AlmostDisjointNoetherianNat) ∈ S₂ by
         rintro ⟨k, hk⟩; simp at hk; omega)
     have := congrArg (fun z : AlmostDisjointNoetherianNat ↦ z.val.length) hEq
-    simp at this
+    simp only [List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
+        OfNat.one_ne_ofNat] at this
 
 private theorem adnn_exists_antichain {s : Set AlmostDisjointNoetherianNat}
     (hcov : ¬∃ (F : Set AlmostDisjointNoetherianNat) (S : Finset (ℕ → Bool)),
@@ -1261,7 +1272,7 @@ private theorem adnn_exists_antichain {s : Set AlmostDisjointNoetherianNat}
     obtain ⟨t, ht⟩ := hwy
     cases t with
     | nil =>
-      simp at ht
+      simp only [List.append_nil] at ht
       exact Or.inl (Or.inl (AlmostDisjointNoetherianNat.ext ht.symm))
     | cons b t' =>
       cases b
@@ -1292,7 +1303,7 @@ private theorem adnn_exists_antichain {s : Set AlmostDisjointNoetherianNat}
         split_ifs <;> exact ih.trans (List.prefix_append _ _)
     have hseq_len : ∀ k : ℕ, (seq k).val.length = w.length + k := fun k ↦ by
       induction k with
-      | zero => simp [seq]
+      | zero => simp only [Nat.rec_zero, add_zero, seq]
       | succ k ih =>
         change (step (seq k)).val.length = w.length + (k + 1)
         dsimp [step]
@@ -1312,7 +1323,7 @@ private theorem adnn_exists_antichain {s : Set AlmostDisjointNoetherianNat}
         y.val = (seq k).val ∨ (seq (k + 1)).val <+: y.val := fun k y hys hpref ↦ by
       obtain ⟨t, ht⟩ := hpref
       cases t with
-      | nil => left; simpa using ht.symm
+      | nil => left; simpa only [List.append_nil] using ht.symm
       | cons b t' =>
         right
         by_cases hgood : (seq (k + 1)).val <+: y.val
@@ -1510,7 +1521,8 @@ theorem almostDisjointNoetherianNat_frechetUrysohnSpace :
                     by_cases hrm : r < m
                     · rw [List.getElem_append_left (by simp [hrm])]; simp
                     · rw [List.getElem_append_right (by simp; omega)]
-                      simp [Nat.add_sub_cancel' (not_lt.1 hrm)]
+                      simp only [List.length_ofFn, List.getElem_ofFn,
+                          Nat.add_sub_cancel' (not_lt.1 hrm)]
                 · right
                   rw [← hm, ← hk]
                   refine ⟨List.ofFn fun r : Fin (m - k) ↦ f (k + r.val), ?_⟩
@@ -1520,7 +1532,8 @@ theorem almostDisjointNoetherianNat_frechetUrysohnSpace :
                     by_cases hrk : r < k
                     · rw [List.getElem_append_left (by simp [hrk])]; simp
                     · rw [List.getElem_append_right (by simp; omega)]
-                      simp [Nat.add_sub_cancel' (not_lt.1 hrk)]
+                      simp only [List.length_ofFn, List.getElem_ofFn,
+                          Nat.add_sub_cancel' (not_lt.1 hrk)]
               rcases lt_or_gt_of_ne hne with hlt | hgt
               · rcases hcomp with h1 | h2
                 · exact (hantichain i j hlt).1 h1
@@ -1600,8 +1613,10 @@ theorem omegaOneSuccScottSpace_not_injectivelyPathConnectedSpace :
         {x : OmegaOneSuccScottSpace | (β : WithTop OmegaOne) < x.val} := by
       ext ⟨x⟩
       cases x with
-      | top => simp [toOpt, WithTop.coe_lt_top]
-      | coe α => simp [toOpt, WithTop.coe_lt_coe]
+      | top => simp only [mem_ofPred_eq, reduceCtorEq, false_and, exists_const, or_false,
+          WithTop.coe_lt_top, toOpt]
+      | coe α => simp only [mem_ofPred_eq, reduceCtorEq, Option.some.injEq, exists_eq_left',
+          false_or, WithTop.coe_lt_coe, toOpt]
     rw [hEq]
     exact Or.inr (Or.inr ⟨β, rfl⟩)
   · have hsub : (toOpt ⁻¹' {c}).Subsingleton := fun a ha b hb ↦ by
@@ -1830,14 +1845,20 @@ theorem twoOmegaOneTopScottSpace_not_normalSpace : ¬NormalSpace TwoOmegaOneTopS
         · intro h hEq
           exact h (congrArg Prod.fst
             (Sum.inl.inj (congrArg TwoOmegaOneTopScottSpace.val hEq)))
-      · simp [TwoOmegaOneTopScottSpace.basicOpen]
-    · simp [TwoOmegaOneTopScottSpace.basicOpen]
+      · simp only [mem_compl_iff, mem_singleton_iff, TwoOmegaOneTopScottSpace.mk.injEq,
+          Sum.inl.injEq, Prod.mk.injEq, Bool.true_eq_false, and_false, not_false_eq_true,
+          TwoOmegaOneTopScottSpace.basicOpen, Order.succ_le_iff, bot_le, mem_ofPred_eq]
+    · simp only [mem_compl_iff, mem_singleton_iff, TwoOmegaOneTopScottSpace.mk.injEq, reduceCtorEq,
+        not_false_eq_true, TwoOmegaOneTopScottSpace.basicOpen, Order.succ_le_iff, bot_le,
+        mem_ofPred_eq]
   have hclT : IsClosed ({(⟨Sum.inl (⊥, true)⟩ : TwoOmegaOneTopScottSpace)} : Set _) := by
     rw [← isOpen_compl_iff]
     refine Or.inr ⟨⊥, Order.succ ⊥, Or.inl rfl, Or.inr ⟨⊥, rfl⟩, ?_⟩
     ext ⟨⟨γ, b⟩ | ⟨⟩⟩
     · cases b
-      · simp [TwoOmegaOneTopScottSpace.basicOpen]
+      · simp only [mem_compl_iff, mem_singleton_iff, TwoOmegaOneTopScottSpace.mk.injEq,
+          Sum.inl.injEq, Prod.mk.injEq, Bool.false_eq_true, and_false, not_false_eq_true,
+          TwoOmegaOneTopScottSpace.basicOpen, bot_le, Order.succ_le_iff, mem_ofPred_eq]
       · simp only [mem_compl_iff, mem_singleton_iff, TwoOmegaOneTopScottSpace.basicOpen,
           mem_ofPred_eq, Order.succ_le_iff, bot_lt_iff_ne_bot]
         constructor
@@ -1845,7 +1866,9 @@ theorem twoOmegaOneTopScottSpace_not_normalSpace : ¬NormalSpace TwoOmegaOneTopS
         · intro h hEq
           exact h (congrArg Prod.fst
             (Sum.inl.inj (congrArg TwoOmegaOneTopScottSpace.val hEq)))
-    · simp [TwoOmegaOneTopScottSpace.basicOpen]
+    · simp only [mem_compl_iff, mem_singleton_iff, TwoOmegaOneTopScottSpace.mk.injEq, reduceCtorEq,
+        not_false_eq_true, TwoOmegaOneTopScottSpace.basicOpen, bot_le, Order.succ_le_iff,
+        mem_ofPred_eq]
   exact not_normalSpace_of_hyperconnected_disjoint_closed hclF hclT
     (singleton_nonempty _) (singleton_nonempty _)
     (disjoint_singleton.2 fun hEq ↦
@@ -1883,14 +1906,15 @@ private theorem twoOmegaOneTopScottSpace_not_inj_path
         TwoOmegaOneTopScottSpace.basicOpen (Order.succ β) (Order.succ β) := by
       ext ⟨⟨α, b⟩ | ⟨⟩⟩
       · cases b <;> simp [f, TwoOmegaOneTopScottSpace.basicOpen, Order.succ_le_iff]
-      · simp [f, TwoOmegaOneTopScottSpace.basicOpen]
+      · simp only [mem_ofPred_eq, reduceCtorEq, false_and, exists_const, or_false,
+          TwoOmegaOneTopScottSpace.basicOpen, Order.succ_le_iff, f]
     rw [hEq]
     exact Or.inr ⟨Order.succ β, Order.succ β, Or.inr ⟨β, rfl⟩, Or.inr ⟨β, rfl⟩, rfl⟩
   · cases c with
     | none =>
       have hsub : f ⁻¹' {none} ⊆ {⟨Sum.inr ()⟩} := by
         rintro ⟨⟨α, b⟩ | ⟨⟩⟩ hEq
-        · simp [f] at hEq
+        · simp only [mem_preimage, mem_singleton_iff, reduceCtorEq, f] at hEq
         · rfl
       exact (countable_singleton _).mono hsub
     | some α =>
@@ -1898,7 +1922,7 @@ private theorem twoOmegaOneTopScottSpace_not_inj_path
         rintro ⟨⟨γ, b⟩ | ⟨⟩⟩ hEq
         · have hγα : γ = α := Option.some.inj hEq
           subst hγα; cases b <;> simp
-        · simp [f] at hEq
+        · simp only [mem_preimage, mem_singleton_iff, reduceCtorEq, f] at hEq
       exact (((finite_singleton _).insert _).subset hsub).countable
 
 /-- `TwoOmegaOneTopScottSpace` is not injectively path connected. -/
@@ -2190,9 +2214,9 @@ theorem specRealSpace_not_hasCountableDispersionSet :
   have hpre : IsPreconnected Dᶜ := by
     intro U V hU hV _ hUne hVne
     rcases hU with rfl | ⟨_, hUfin⟩
-    · simp at hUne
+    · simp only [empty_subset, inf_of_le_right, Set.not_nonempty_empty] at hUne
     · rcases hV with rfl | ⟨_, hVfin⟩
-      · simp at hVne
+      · simp only [empty_subset, inf_of_le_right, Set.not_nonempty_empty] at hVne
       · have hne : (Dᶜ \ (Uᶜ ∪ Vᶜ)).Nonempty := by
           by_contra h
           have hsub : Dᶜ ⊆ Uᶜ ∪ Vᶜ := sdiff_eq_empty.1 (Set.not_nonempty_iff_eq_empty.1 h)
@@ -2234,12 +2258,12 @@ theorem powerNatScottSpace_not_completelyNormalSpace :
     rw [hclA, disjoint_singleton_right]
     intro hsub
     have : (1 : ℕ) ∈ ({0} : Set ℕ) := hsub rfl
-    simp at this
+    simp only [mem_singleton_iff, one_ne_zero] at this
   have hBA : Disjoint ({A} : Set PowerNatScottSpace) (closure {B}) := by
     rw [hclB, disjoint_singleton_left]
     intro hsub
     have : (0 : ℕ) ∈ ({1} : Set ℕ) := hsub rfl
-    simp at this
+    simp only [mem_singleton_iff, zero_ne_one] at this
   have hdisj := h.completely_normal hAB hBA
   rw [nhdsSet_singleton, nhdsSet_singleton, Filter.disjoint_iff] at hdisj
   obtain ⟨U, hAU, V, hBV, hUV⟩ := hdisj
@@ -2381,20 +2405,20 @@ theorem powerNatScottSpace_locallyInjectivelyPathConnectedSpace :
         dsimp only [U_of]
         split_ifs with h1 h2 h3 h4
         · exact hW0 _ n (h1.choose_spec ▸ (e h1.choose).property)
-        · simp [h2.1]
-        · simp [h3.1]
-        · simp [h4.1]
+        · simp only [mem_univ, h2.1]
+        · simp only [ne_eq, mem_ofPred_eq, zero_ne_one, not_false_eq_true, h3.1]
+        · simp only [ne_eq, mem_ofPred_eq, not_true_eq_false, h4.1]
         · have : n ∉ p.val.val := by tauto
-          simp [this]
+          simp only [mem_empty_iff_false, this]
       have hU1 : ∀ n : ℕ, (1 : I) ∈ U_of n ↔ n ∈ q.val.val := fun n ↦ by
         dsimp only [U_of]
         split_ifs with h1 h2 h3 h4
         · exact hW1 _ n (h1.choose_spec ▸ (e h1.choose).property)
-        · simp [h2.2]
-        · simp [h3.2]
-        · simp [h4.2]
+        · simp only [mem_univ, h2.2]
+        · simp only [ne_eq, mem_ofPred_eq, not_true_eq_false, h3.2]
+        · simp only [ne_eq, mem_ofPred_eq, one_ne_zero, not_false_eq_true, h4.2]
         · have : n ∉ q.val.val := by tauto
-          simp [this]
+          simp only [mem_empty_iff_false, this]
       let f : I → PowerNatScottSpace := fun t ↦ ⟨{n : ℕ | t ∈ U_of n}⟩
       have hf_mem : ∀ t : I, f t ∈ V := fun t n hnF ↦ by
         have hnS : n ∉ S := fun hnS' ↦ (hSsub hnS') (Or.inl hnF)
@@ -2402,7 +2426,7 @@ theorem powerNatScottSpace_locallyInjectivelyPathConnectedSpace :
         have hnp : n ∈ p.val.val := p.property hnF
         have hnq : n ∈ q.val.val := q.property hnF
         change t ∈ U_of n
-        simp [U_of, hnotex, hnp, hnq]
+        simp only [ne_eq, hnotex, ↓reduceDIte, hnp, hnq, and_self, ↓reduceIte, mem_univ, U_of]
       have hf_cont : Continuous f := by
         rw [continuous_def]
         intro O hO
@@ -2819,7 +2843,7 @@ theorem johnstoneDcpoSpace_not_frechetUrysohnSpace :
       have hle : a ≤ f (u N).m := by
         have hmem : N ∈ (hcol_fin (u N).m).toFinset := (hcol_fin (u N).m).mem_toFinset.2 rfl
         have := Finset.le_sup (f := fun i ↦ valNat (u i)) hmem
-        simpa [valNat, hval] using this
+        simpa only [ge_iff_le, hval, ENat.some_eq_natCast, Nat.cast_id, valNat] using this
       exact huN ⟨a, hval, hle⟩
 
 /-! ### 16. `HofmannLawsonSpace` (10 assertions; 2 blocked by private `hlParam_surjective`) -/
@@ -2954,7 +2978,7 @@ theorem hofmannLawsonSpace_preconnectedSpace : PreconnectedSpace HofmannLawsonSp
     have hEq : (univ : Set HofmannLawsonSpace) =
         {p : HofmannLawsonSpace | p.val.1 ∈ (univ : Set (Set.Icc (0 : ℝ) 1)) ∧
           p.val.2.val.val < 1} := by
-      ext p; simp [p.val.2.val.property.2]
+      ext p; simp only [mem_univ, true_and, mem_ofPred_eq, p.val.2.val.property.2]
     rw [hEq]
     exact hofmannLawsonSpace_isPreconnected_box isPreconnected_univ zero_lt_one le_rfl
 
@@ -3132,7 +3156,8 @@ theorem hofmannLawsonSpace_not_normalSpace : ¬NormalSpace HofmannLawsonSpace :=
   have hF₂cl : IsClosed F₂ := by
     have hcl2 : IsClosed {p : HofmannLawsonSpace | (1 / 2 : ℝ) ≤ p.val.2.val.val} := by
       have hEq : {p : HofmannLawsonSpace | (1 / 2 : ℝ) ≤ p.val.2.val.val} =
-          {p : HofmannLawsonSpace | p.val.2.val.val < (1 / 2 : ℝ)}ᶜ := by ext p; simp [not_lt]
+          {p : HofmannLawsonSpace | p.val.2.val.val < (1 / 2 : ℝ)}ᶜ := by ext p; simp only [
+              one_div, mem_ofPred_eq, mem_compl_iff, not_lt]
       rw [hEq]
       exact ((LowerOpenUnit.isOpen_lt (1 / 2)).preimage
         (continuous_snd.comp HofmannLawsonSpace.isEmbedding_val.continuous)).isClosed_compl

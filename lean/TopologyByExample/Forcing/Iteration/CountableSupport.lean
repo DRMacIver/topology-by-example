@@ -966,13 +966,18 @@ theorem definable1_forcesInHTheta {M : Set ZFSet.{u}} [TransitiveModel M]
     funext n
     rcases Nat.even_or_odd' n with ⟨k, rfl | rfl⟩
     · cases k with
-      | zero => simp [interleave]
+      | zero => simp only [mul_zero, Function.comp_apply, interleave, ↓reduceIte, Nat.zero_mod,
+          Nat.zero_div, envCons_zero]
       | succ m =>
         have h1 : 2 * (m + 1) ≠ 0 := by omega
         have h2 : (2 * (m + 1)) % 2 = 0 := by omega
-        simp [h1, h2, interleave_odd, interleave_even]
+        simp only [Function.comp_apply, h1, ↓reduceIte, h2, ne_eq, OfNat.ofNat_ne_zero,
+            not_false_eq_true, mul_div_cancel_left₀, add_tsub_cancel_right, interleave_odd,
+            interleave_even, envCons_succ]
     · have h3 : (2 * k + 1) / 2 = k := by omega
-      simp [h3, interleave_odd]
+      simp only [Function.comp_apply, Nat.add_eq_zero_iff, mul_eq_zero, OfNat.ofNat_ne_zero,
+          false_or, one_ne_zero, and_false, ↓reduceIte, Nat.mul_add_mod_self_left, Nat.mod_succ,
+          h3, interleave_odd]
   rw [hcomp]
   exact hψ (envCons (η 0) ρ) (fun i => by cases i <;> [exact hη 0; exact hρ _])
 
@@ -1069,15 +1074,22 @@ theorem truth_lemma_heredCardLtIn (M : CTM.{u}) (poset : ForcingPoset M.carrier)
             funext n
             rcases Nat.even_or_odd' n with ⟨k, rfl | rfl⟩
             · rcases k with _ | _ | m
-              · simp [interleave]
-              · simp [interleave]
+              · simp only [mul_zero, Function.comp_apply, interleave, ↓reduceIte, Nat.zero_mod,
+                  Nat.zero_div, envCons_zero]
+              · simp only [zero_add, mul_one, Function.comp_apply, interleave, OfNat.ofNat_ne_zero,
+                  ↓reduceIte, Nat.mod_self, Order.lt_two_iff, zero_le, Nat.div_self, envCons_succ,
+                  envCons_zero]
               · have h1 : 2 * (m + 2) ≠ 0 := by omega
                 have h2 : 2 * (m + 2) ≠ 2 := by omega
                 have h3 : (2 * (m + 2)) % 2 = 0 := by omega
-                simp [h1, h2, h3, interleave_odd, interleave_even]
+                simp only [Function.comp_apply, h1, ↓reduceIte, h2, h3, ne_eq, OfNat.ofNat_ne_zero,
+                    not_false_eq_true, mul_div_cancel_left₀, Nat.reduceSubDiff, interleave_odd,
+                    interleave_even, envCons_succ]
             · have h2 : 2 * k + 1 ≠ 2 := by omega
               have h4 : (2 * k + 1) / 2 = k := by omega
-              simp [h2, h4, interleave_odd]
+              simp only [Function.comp_apply, Nat.add_eq_zero_iff, mul_eq_zero,
+                  OfNat.ofNat_ne_zero, false_or, one_ne_zero, and_false, ↓reduceIte, h2,
+                  Nat.mul_add_mod_self_left, Nat.mod_succ, h4, interleave_odd]
           rw [hcomp]
           exact hψ (envCons (η 0) (envCons (η 1) ρ))
             (fun i => by rcases i with _ | _ | i <;> [exact hη 0; exact hη 1; exact hρM i])
@@ -1209,15 +1221,22 @@ private theorem definable2_forcesInHTheta_cons {M : Set ZFSet.{u}} [TransitiveMo
     funext n
     rcases Nat.even_or_odd' n with ⟨k, rfl | rfl⟩
     · rcases k with _ | _ | m
-      · simp [interleave]
-      · simp [interleave]
+      · simp only [mul_zero, Function.comp_apply, interleave, ↓reduceIte, Nat.zero_mod,
+          Nat.zero_div, envCons_zero]
+      · simp only [zero_add, mul_one, Function.comp_apply, interleave, OfNat.ofNat_ne_zero,
+          ↓reduceIte, Nat.mod_self, Order.lt_two_iff, zero_le, Nat.div_self, envCons_succ,
+          envCons_zero]
       · have h1 : 2 * (m + 2) ≠ 0 := by omega
         have h2 : 2 * (m + 2) ≠ 2 := by omega
         have h3 : (2 * (m + 2)) % 2 = 0 := by omega
-        simp [h1, h2, h3, interleave_odd, interleave_even]
+        simp only [Function.comp_apply, h1, ↓reduceIte, h2, h3, ne_eq, OfNat.ofNat_ne_zero,
+            not_false_eq_true, mul_div_cancel_left₀, Nat.reduceSubDiff, interleave_odd,
+            interleave_even, envCons_succ]
     · have h2 : 2 * k + 1 ≠ 2 := by omega
       have h4 : (2 * k + 1) / 2 = k := by omega
-      simp [h2, h4, interleave_odd]
+      simp only [Function.comp_apply, Nat.add_eq_zero_iff, mul_eq_zero, OfNat.ofNat_ne_zero,
+          false_or, one_ne_zero, and_false, ↓reduceIte, h2, Nat.mul_add_mod_self_left,
+          Nat.mod_succ, h4, interleave_odd]
   rw [hcomp]
   exact hψ (envCons (η 0) (envCons (η 1) τs))
     (fun i => by rcases i with _ | _ | i <;> [exact hη 0; exact hη 1; exact hτsM i])
@@ -3477,21 +3496,36 @@ private theorem definable2_twoStep_coordPred (M : CTM.{u}) (P : ForcingPoset M.c
       funext n
       rcases Nat.even_or_odd' n with ⟨k, rfl | rfl⟩
       · rcases k with _ | _ | _ | _ | m
-        · simp [interleave]
-        · simp [interleave, ps]
-        · simp [interleave, ps]
-        · simp [interleave, ps]
+        · simp only [mul_zero, zero_add, mul_one, Nat.reduceMul, Nat.reduceAdd,
+            Function.comp_apply, interleave, ↓reduceIte, Nat.zero_mod, Nat.zero_div, envCons_zero]
+        · simp only [mul_zero, zero_add, mul_one, Nat.reduceMul, Nat.reduceAdd,
+            Function.comp_apply, interleave, OfNat.ofNat_ne_zero, ↓reduceIte, Nat.mod_succ,
+            one_ne_zero, Nat.reduceDiv, Nat.zero_mod, Nat.zero_div, Nat.mod_self, Order.lt_two_iff,
+            zero_le, Nat.div_self, envCons_succ, ps]
+        · simp only [mul_zero, zero_add, mul_one, Nat.reduceMul, Nat.reduceAdd,
+            Function.comp_apply, interleave, OfNat.ofNat_ne_zero, ↓reduceIte, Nat.reduceEqDiff,
+            Nat.reduceMod, one_ne_zero, Nat.reduceDiv, Nat.mod_self, Order.lt_two_iff, zero_le,
+            Nat.div_self, envCons_succ, ps]
+        · simp only [mul_zero, zero_add, mul_one, Nat.reduceMul, Nat.reduceAdd,
+            Function.comp_apply, interleave, OfNat.ofNat_ne_zero, ↓reduceIte, Nat.reduceEqDiff,
+            Nat.reduceMod, one_ne_zero, Nat.reduceDiv, envCons_succ, ps]
         · have h1 : 2 * (m + 4) ≠ 0 := by omega
           have h2 : 2 * (m + 4) ≠ 2 := by omega
           have h3 : 2 * (m + 4) ≠ 4 := by omega
           have h4 : 2 * (m + 4) ≠ 6 := by omega
           have h5 : (2 * (m + 4)) % 2 = 0 := by omega
-          simp [h1, h2, h3, h4, h5, interleave]
+          simp only [mul_zero, zero_add, mul_one, Nat.reduceMul, Nat.reduceAdd,
+              Function.comp_apply, interleave, h1, ↓reduceIte, h2, h3, h4, h5, Nat.mod_self,
+              Order.lt_two_iff, zero_le, Nat.div_self, ne_eq, OfNat.ofNat_ne_zero,
+              not_false_eq_true, mul_div_cancel_left₀, envCons_succ]
       · have h2 : 2 * k + 1 ≠ 2 := by omega
         have h3 : 2 * k + 1 ≠ 4 := by omega
         have h4 : 2 * k + 1 ≠ 6 := by omega
         have h6 : (2 * k + 1) / 2 = k := by omega
-        simp [h2, h3, h4, h6, interleave_odd]
+        simp only [mul_zero, zero_add, mul_one, Nat.reduceMul, Nat.reduceAdd, Function.comp_apply,
+            Nat.add_eq_zero_iff, mul_eq_zero, OfNat.ofNat_ne_zero, false_or, one_ne_zero,
+            and_false, ↓reduceIte, h2, h3, h4, Nat.mul_add_mod_self_left, Nat.mod_succ, h6,
+            interleave_odd]
     rw [hcomp]
     exact hψ (envCons (ζ 0) (fun | 0 => Q.qP | 1 => Q.qLe | 2 => N_dot | _ => ζ 1))
       (fun i => by
@@ -3841,7 +3875,8 @@ private theorem DefinablePred.bex_ran_ {M : Set ZFSet.{u}} [TransitiveModel M] (
 private theorem DefinablePred.ball_ran_ {M : Set ZFSet.{u}} [TransitiveModel M] (k : ℕ)
     {P : (ℕ → ZFSet.{u}) → Prop} (hP : DefinablePred M P) :
     DefinablePred M (fun ρ => ∀ x ∈ ran (ρ k), P (envCons x ρ)) :=
-  (DefinablePred.bex_ran_ k hP.not).not.of_iff fun _ _ => by simp
+  (DefinablePred.bex_ran_ k hP.not).not.of_iff fun _ _ => by simp only [mem_ran, not_exists,
+      not_and, not_not, forall_exists_index]
 
 /-- `DefinablePred` combinator: bounded universal over `dom (ρ k)`. -/
 private theorem DefinablePred.ball_dom_ {M : Set ZFSet.{u}} [TransitiveModel M] (k : ℕ)
@@ -3872,7 +3907,8 @@ private theorem DefinablePred.bex_pair_ {M : Set ZFSet.{u}} [TransitiveModel M] 
 private theorem DefinablePred.ball_pair_ {M : Set ZFSet.{u}} [TransitiveModel M] (k : ℕ)
     {P : (ℕ → ZFSet.{u}) → Prop} (hP : DefinablePred M P) :
     DefinablePred M (fun ρ => ∀ a b, ρ k = ZFSet.pair a b → P (envCons b (envCons a ρ))) :=
-  (DefinablePred.bex_pair_ k hP.not).not.of_iff fun _ _ => by simp
+  (DefinablePred.bex_pair_ k hP.not).not.of_iff fun _ _ => by simp only [not_exists, not_and,
+      not_not]
 
 /-- Parameter-free `ZFFormula` expressing `ForcesEq poset p a b` over any `[TransitiveModel M]`
 uniformly in `poset.P, poset.le` (indices: `0=P, 1=le, 2=p, 3=a, 4=b`). -/
@@ -4693,7 +4729,8 @@ theorem empty_mem_csIterP {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M κ
     {α : ZFSet.{u}} (hαM : α ∈ M.carrier) : (∅ : ZFSet.{u}) ∈ csIterP M spec α := by
   have : TransitiveModel M.carrier := M.model
   rw [mem_csIterP_raw spec hαM]
-  have hDom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp [mem_dom]
+  have hDom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp only [mem_dom, ZFSet.notMem_empty,
+      exists_const]
   refine ⟨TransitiveModel.empty_mem M.carrier,
     ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ _ _ h => (ZFSet.notMem_empty _ h).elim⟩,
     by rw [hDom0]; exact fun _ h => (ZFSet.notMem_empty _ h).elim,
@@ -10860,7 +10897,7 @@ private theorem csIter_kappaCC_step_exists {M : CTM.{u}} {κ A e : ZFSet.{u}}
           (fun hzx => (hκReg.1.1.mem hy).isTransitive _ h hzx) id,
           fun hzy => ZFSet.mem_union.mpr (Or.inr hzy)⟩
         rwa [this]
-      · have : x ∪ x = x := ZFSet.ext fun z => by simp [ZFSet.mem_union]
+      · have : x ∪ x = x := ZFSet.ext fun z => by simp only [ZFSet.mem_union, or_self]
         rwa [this]
       · have : x ∪ y = x := ZFSet.ext fun z => ⟨fun hz => (ZFSet.mem_union.mp hz).elim id
           (fun hzy => (hκReg.1.1.mem hx).isTransitive _ h hzy),
@@ -10950,7 +10987,9 @@ private theorem closingChainStep_def_and_mem {M : Set ZFSet.{u}} [TransitiveMode
     refine hD.of_iff fun ρ _ => ?_
     simp only [step]
     by_cases h0 : ρ 0 = ∅
-    · simp [h0]
+    · simp only [h0, true_and, ne_eq, not_true_eq_false, ZFSet.notMem_empty, false_and,
+        exists_const, and_self, and_false, imp_false, IsEmpty.forall_iff, implies_true, and_true,
+        not_false_eq_true, mem_ran, forall_exists_index, or_self, or_false, ↓reduceIte]
     · by_cases hS : ∃ η ∈ ρ 0, ρ 0 = insert η η
       · simp only [h0, hS, ↓reduceIte, false_and, false_or, ne_eq, not_false_eq_true, true_and,
           not_true_eq_false, or_false]
@@ -11022,7 +11061,7 @@ theorem exists_closing_omega1_chain {M : Set ZFSet.{u}} [TransitiveModel M]
       have hδOrd := isOrdinal_aleph1In.mem hδ1
       by_cases h0 : δ = ∅
       · subst h0
-        have hEq : wfRec step ∅ = ∅ := by rw [wfRec_eq]; simp [step]
+        have hEq : wfRec step ∅ = ∅ := by rw [wfRec_eq]; simp only [↓reduceIte, step]
         rw [hEq]; exact ⟨hκReg.1.1.isTransitive _ hWκ ZFSet.omega_zero,
           fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ h => (ZFSet.notMem_empty _ h).elim⟩
       · by_cases hS : ∃ η ∈ δ, δ = insert η η
@@ -12327,7 +12366,7 @@ private theorem isoStep_exists {M : Set ZFSet.{u}} [TransitiveModel M] (hCH : CH
         (fun hzx => (isOrdinal_aleph2In.mem hy).isTransitive _ h hzx) id,
         fun hzy => ZFSet.mem_union.mpr (Or.inr hzy)⟩
       rwa [this]
-    · have : x ∪ x = x := ZFSet.ext fun z => by simp [ZFSet.mem_union]
+    · have : x ∪ x = x := ZFSet.ext fun z => by simp only [ZFSet.mem_union, or_self]
       rwa [this]
     · have : x ∪ y = x := ZFSet.ext fun z => ⟨fun hz => (ZFSet.mem_union.mp hz).elim id
         (fun hzy => (isOrdinal_aleph2In.mem hx).isTransitive _ h hzy),

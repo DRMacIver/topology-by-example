@@ -108,7 +108,7 @@ theorem dyadicSolenoid_not_countableDenseHomogeneous :
         have hstep : ∀ d, (DyadicSolenoid.square^[d]) (x.val (n.val + d)) = x.val n.val := by
           intro d
           induction d with
-          | zero => simp
+          | zero => simp only [add_zero, iterate_zero, id_eq]
           | succ d ih =>
             rw [Function.iterate_succ_apply]
             have hb : DyadicSolenoid.square (x.val (n.val + d + 1)) = x.val (n.val + d) :=
@@ -140,7 +140,7 @@ theorem dyadicSolenoid_not_countableDenseHomogeneous :
           (wind (q : ℝ)).val n := by
         intro d
         induction d with
-        | zero => simp
+        | zero => simp only [add_zero, iterate_zero, id_eq]
         | succ d ih =>
           rw [Function.iterate_succ_apply]
           have hb : DyadicSolenoid.square ((wind (q : ℝ)).val (n + d + 1)) =
@@ -293,7 +293,7 @@ private theorem isPreconnected_compl_ofErdos (a : CompleteErdosSpace) :
       exact (hball (lt_of_not_ge hlt)) hzK.1
     rw [CompleteErdosInfinity.dist_ofErdos_point] at hd
     have hi := (inv_le_inv₀ (NormInfinity.height_pos z.val) hrpos).2 hd
-    have hb : 1 + ‖z.val‖ ≤ r⁻¹ := by simpa [NormInfinity.height] using hi
+    have hb : 1 + ‖z.val‖ ≤ r⁻¹ := by simpa only [NormInfinity.height, inv_inv] using hi
     change ‖z.val‖ ≤ r⁻¹
     linarith
   by_cases hpt : pt ∈ U
@@ -315,7 +315,7 @@ theorem completeErdosDispersion_not_homogeneous : ¬HomogeneousSpace CompleteErd
     have hpre : h.symm '' ({q}ᶜ : Set CompleteErdosInfinity) =
         ({CompleteErdosInfinity.point}ᶜ : Set CompleteErdosInfinity) := by
       rw [← himg, ← image_comp]
-      simp
+      simp only [comp_apply, Homeomorph.symm_apply_apply, image_id']
     rw [← hpre]
     exact (isPreconnected_compl_ofErdos 0).image h.symm h.symm.continuous.continuousOn
   have hsub := CompleteErdosInfinity.isTotallyDisconnected_compl_point _ Subset.rfl hconn
@@ -329,7 +329,7 @@ theorem completeErdosDispersion_not_homogeneous : ¬HomogeneousSpace CompleteErd
     have h0 := congrArg (fun x : CompleteErdosSpace ↦ x.val 0)
       (CompleteErdosInfinity.ofErdos_injective hEq)
     change (0 : ℝ) = x₁.val 0 at h0
-    simp [x₁] at h0
+    simp only [lp.single_apply, Pi.single_eq_same, zero_ne_one, x₁] at h0
   exact hne (hsub (CompleteErdosInfinity.ofErdos_ne_point 0)
     (CompleteErdosInfinity.ofErdos_ne_point x₁))
 
@@ -363,7 +363,7 @@ theorem dispersionDouble_dimAtMostOne : DimAtMostOneSpace DispersionDouble.Space
       (T : Set CompleteErdosInfinity), ZeroDimensionalSpace T → ZeroDimensionalSpace (f '' T) := by
     intro Y _ f T _
     have hmem : ∀ y : (f '' T : Set Y), f.symm y.val ∈ T := fun y ↦ by
-      rcases y.property with ⟨x, hx, hxy⟩; simpa [← hxy] using hx
+      rcases y.property with ⟨x, hx, hxy⟩; simpa only [← hxy, Homeomorph.symm_apply_apply] using hx
     let ef : T ≃ₜ (f '' T) :=
       { toFun := fun x ↦ ⟨f x.val, ⟨x.val, x.property, rfl⟩⟩
         invFun := fun y ↦ ⟨f.symm y.val, hmem y⟩
@@ -475,8 +475,8 @@ private theorem extendedSineCurve_exists_circle_retract :
   have hx₁pos : 0 < x₁ := inv_pos.2 (by linarith)
   have hx₁lt : x₁ < x₀ := inv_strictAnti₀ (by linarith) (by linarith)
   have hx₀le : x₀ ≤ 1 := by rw [inv_le_one₀ (by linarith)]; linarith
-  have hsin_x₀ : Real.sin x₀⁻¹ = 1 := by simp [x₀, Real.sin_pi_div_two]
-  have hsin_x₁ : Real.sin x₁⁻¹ = 1 := by simp [x₁, Real.sin_add_two_pi, Real.sin_pi_div_two]
+  have hsin_x₀ : Real.sin x₀⁻¹ = 1 := by simp only [inv_div, sin_pi_div_two, x₀]
+  have hsin_x₁ : Real.sin x₁⁻¹ = 1 := by simp only [inv_inv, sin_add_two_pi, sin_pi_div_two, x₁]
   let τ : ℝ → ℝ := fun x ↦ max 0 (min 1 ((x - x₁) / (x₀ - x₁)))
   have hτ_cont : Continuous τ := by dsimp only [τ]; fun_prop
   have hτ_le_x₁ : ∀ x ≤ x₁, τ x = 0 := fun x hx ↦ by
@@ -517,10 +517,12 @@ private theorem extendedSineCurve_exists_circle_retract :
         exact lt_irrefl 1 hlt
       · left; have hp1' : p.val.1 = 0 := hp1; linarith
     rcases hcases with hle | hge
-    · simp [rTop, rBot, hτ_le_x₁ _ hle]
+    · simp only [hτ_le_x₁ _ hle, mul_zero, Circle.exp_zero, neg_mul, Circle.exp_neg, inv_one, rTop,
+        rBot]
     · simp only [rTop, rBot, hτ_ge_x₀ _ hge, mul_one]
       apply Circle.ext
-      simp [Circle.coe_exp, Complex.exp_pi_mul_I]
+      simp only [Circle.coe_exp, Complex.exp_pi_mul_I, Circle.exp_neg, Circle.coe_inv, inv_neg,
+          inv_one]
   let rFun : ExtendedTopologistsSineCurve → Circle := fun p ↦ if p ∈ Ftop then rTop p else rBot p
   have hr_cont : Continuous rFun := by
     rw [continuous_iff_isClosed]
@@ -566,12 +568,15 @@ private theorem extendedSineCurve_exists_circle_retract :
     · apply Subtype.ext; apply Prod.ext
       · rfl
       · change (1 : ℝ) = Real.sin (xC 1)⁻¹
-        have hx1 : xC 1 = x₁ := by simp [xC]
+        have hx1 : xC 1 = x₁ := by simp only [Circle.coe_one, Complex.one_re, arccos_one, zero_div,
+            zero_mul, add_zero, xC]
         rw [hx1, hsin_x₁]
     · apply Subtype.ext; apply Prod.ext
       · rfl
       · change (1 : ℝ) = Real.sin (xC (-1))⁻¹
-        have hx0 : xC (-1) = x₀ := by simp [xC, Real.arccos_neg_one]
+        have hx0 : xC (-1) = x₀ := by simp only [Circle.coe_neg, Circle.coe_one, Complex.neg_re,
+            Complex.one_re, arccos_neg_one, ne_eq, pi_ne_zero, not_false_eq_true, div_self,
+            one_mul, add_sub_cancel, xC]
         rw [hx0, hsin_x₀]
   let iFun : Circle → ExtendedTopologistsSineCurve := fun z ↦ if z ∈ Ctop then iTop z else iBot z
   have hi_cont : Continuous iFun := by
@@ -714,7 +719,7 @@ private theorem exists_lift_circle_of_contractible {X : Type*} [MetricSpace X] [
     let z₁ : Circle := H (pt k hk.le, x)
     let z₂ : Circle := H (pt (k + 1) hk, x)
     have hlt : ‖(z₁ : ℂ) - (z₂ : ℂ)‖ < 1 := by
-      simpa [dist_eq_norm] using hstep_dist k hk x
+      simpa only [dist_eq_norm] using hstep_dist k hk x
     have hsq : ‖(z₁ : ℂ) - (z₂ : ℂ)‖ ^ 2 < 1 := by nlinarith [norm_nonneg ((z₁ : ℂ) - (z₂ : ℂ))]
     have h1 : Complex.normSq (z₁ : ℂ) = 1 := Circle.normSq_coe z₁
     have h2 : Complex.normSq (z₂ : ℂ) = 1 := Circle.normSq_coe z₂
@@ -723,7 +728,7 @@ private theorem exists_lift_circle_of_contractible {X : Type*} [MetricSpace X] [
     have hre : ((z₁ / z₂ : Circle) : ℂ).re =
         (z₁ : ℂ).re * (z₂ : ℂ).re + (z₁ : ℂ).im * (z₂ : ℂ).im := by
       rw [hdiv]
-      simp [Complex.mul_re, Complex.conj_re, Complex.conj_im]
+      simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im, mul_neg, sub_neg_eq_add]
     have hns : Complex.normSq ((z₁ : ℂ) - (z₂ : ℂ)) = ‖(z₁ : ℂ) - (z₂ : ℂ)‖ ^ 2 :=
       Complex.normSq_eq_norm_sq _
     rw [Complex.normSq_apply] at h1 h2 hns
@@ -758,7 +763,7 @@ private theorem exists_lift_circle_of_contractible {X : Type*} [MetricSpace X] [
     change Complex.exp (Complex.arg (w : ℂ) * Complex.I) = (w : ℂ)
     have hnorm : ‖(w : ℂ)‖ = 1 := Circle.norm_coe w
     have hpolar := Complex.norm_mul_exp_arg_mul_I (w : ℂ)
-    simpa [hnorm] using hpolar
+    simpa only [hnorm, Complex.ofReal_one, one_mul] using hpolar
   have hprod : ∀ m (hm : m ≤ M),
       Circle.exp (∑ k ∈ Finset.univ.filter (fun k : Fin M ↦ k.val < m), term k x) =
         H (pt 0 (Nat.zero_le M), x) / H (pt m hm, x) := by
@@ -767,7 +772,7 @@ private theorem exists_lift_circle_of_contractible {X : Type*} [MetricSpace X] [
     | zero =>
       intro _
       have hemp : Finset.univ.filter (fun k : Fin M ↦ k.val < 0) = ∅ := by
-        ext k; simp
+        ext k; simp only [not_lt_zero, Finset.filter_false, Finset.notMem_empty]
       rw [hemp, Finset.sum_empty, Circle.exp_zero, div_self']
     | succ m ih =>
       intro hm
@@ -779,13 +784,14 @@ private theorem exists_lift_circle_of_contractible {X : Type*} [MetricSpace X] [
           Fin.ext_iff, km]
         omega
       have hnotmem : km ∉ Finset.univ.filter (fun k : Fin M ↦ k.val < m) := by
-        simp [km]
+        simp only [Finset.mem_filter, Finset.mem_univ, lt_self_iff_false, and_false,
+            not_false_eq_true, km]
       rw [hins, Finset.sum_insert hnotmem, Circle.exp_add, hterm_exp km, ih (Nat.le_of_succ_le hm)]
       change (H (pt m (Nat.le_of_succ_le hm), x) / H (pt (m + 1) hm, x)) *
           (H (pt 0 (Nat.zero_le M), x) / H (pt m (Nat.le_of_succ_le hm), x)) = _
       rw [mul_comm, div_mul_div_cancel]
   have hall : Finset.univ.filter (fun k : Fin M ↦ k.val < M) = Finset.univ := by
-    ext k; simp
+    ext k; simp only [Fin.is_lt, Finset.filter_true, Finset.mem_univ]
   have hpt0 : pt 0 (Nat.zero_le M) = 0 := Subtype.ext (by simp [pt])
   have hptM : pt M le_rfl = 1 := Subtype.ext (by simp [pt])
   change Circle.exp (θ₀ + ∑ k : Fin M, term k x) = g x
@@ -831,7 +837,7 @@ theorem warsawCircle_not_contractible : ¬ContractibleSpace WarsawCircle := by
       · have : p.val.2 = -2 := hm2
         linarith
       · have hx : p.val.1 = 1 := h1
-        have hy1 : p.val.2 = Real.sin 1 := by simpa [hx] using hy
+        have hy1 : p.val.2 = Real.sin 1 := by simpa only [hx, inv_one] using hy
         have hθ : θarc p.val = -Real.pi := by
           dsimp only [θarc]
           rw [hx, hy1, sub_self, zero_mul, zero_sub, one_mul, div_self hsin_pos.ne']
@@ -839,7 +845,8 @@ theorem warsawCircle_not_contractible : ¬ContractibleSpace WarsawCircle := by
         change Circle.exp (Real.pi * p.val.1) = Circle.exp (θarc p.val)
         rw [hx, mul_one, hθ]
         apply Circle.ext
-        simp [Circle.coe_exp, Complex.exp_pi_mul_I]
+        simp only [Circle.coe_exp, Complex.exp_pi_mul_I, Circle.exp_neg, Circle.coe_inv, inv_neg,
+            inv_one]
     · have hx : p.val.1 = 0 := hp1
       have hmin : min (p.val.2 + 1) 0 = 0 := min_eq_right (by linarith [hp2.1])
       have hθ : θarc p.val = 0 := by
@@ -874,7 +881,9 @@ theorem warsawCircle_not_contractible : ¬ContractibleSpace WarsawCircle := by
       obtain ⟨k, hk⟩ := h1
       have hreal : h p = (k : ℝ) * (2 * Real.pi) := by
         have him := congrArg Complex.im hk
-        simpa [Complex.mul_im, Complex.I_im, Complex.I_re] using him
+        simpa only [Complex.mul_im, Complex.ofReal_re, Complex.I_im, mul_one, Complex.ofReal_im,
+            Complex.I_re, mul_zero, add_zero, Complex.intCast_re, Complex.mul_re, Complex.re_ofNat,
+            Complex.im_ofNat, sub_zero, zero_mul, Complex.intCast_im, sub_self] using him
       exact ⟨k, hreal.symm⟩
     have hconn : IsPreconnected (h '' S) := hSc.image h hh.continuousOn
     have hsub : (h '' S).Subsingleton := by
@@ -943,7 +952,7 @@ theorem warsawCircle_not_contractible : ¬ContractibleSpace WarsawCircle := by
       · simp only [gFun, hC, ↓reduceIte, div_self']) p₀ hp₀_arc p₁ hp₁_arc
   have hθ0 : θarc p₀.val = 0 := by
     change (Real.pi / 3) * ((1 - 0) * min (-1 + 1) 0 - 2 * 0 - 0 * (-1 + 2) / (Real.sin 1 + 2)) = 0
-    simp
+    simp only [sub_zero, neg_add_cancel, min_self, mul_zero, sub_self, zero_mul, zero_div]
   have hθ1 : θarc p₁.val = -Real.pi := by
     change (Real.pi / 3) * ((1 - 1) * min (Real.sin 1 + 1) 0 - 2 * 1 -
       1 * (Real.sin 1 + 2) / (Real.sin 1 + 2)) = -Real.pi
@@ -1289,7 +1298,7 @@ private theorem warsawCircle_compl_tail_image_I {δ : ℝ} (hδ0 : 0 < δ) (hδ1
         rw [this, max_eq_right hδ1]
       dsimp only [seg2, seg3]
       rw [harg, hlow1, hx3_at]
-      simp
+      simp only [inv_one]
     refine Continuous.if ?_ h1 h23
     intro t ht
     have htEq : t = 1 / 3 := frontier_le_subset_eq continuous_id continuous_const ht
@@ -1588,7 +1597,7 @@ private theorem warsawCircle_scaled_closedSineCurve_fpp {b : ℝ} (hb0 : 0 < b) 
       have h2pi : (1 : ℝ) ≤ 2 * Real.pi := by linarith [Real.two_le_pi]
       nlinarith
     have := inv_strictAnti₀ (inv_pos.2 hb0) hlt
-    simpa [a] using this
+    simpa only [gt_iff_lt, inv_inv] using this
   have _ : CompactSpace (S b) := isCompact_iff_compactSpace.mp (hS_closed b hb0.le).isCompact
   let A : Set (S b) := {z | z.val ∈ S a}
   let B : Set (S b) := {z | a ≤ z.val.val.1}
@@ -1734,7 +1743,7 @@ private theorem warsawCircle_tail_pathComponent {x₀ : ℝ} (hx₀0 : 0 < x₀)
         apply hrball
         rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, abs_lt]
         have hdist : |(s n : ℝ) - (t : ℝ)| < r := by
-          simpa [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hn
+          simpa only [Metric.mem_ball, Subtype.dist_eq, dist_eq] using hn
         rw [abs_lt] at hdist
         have hmin : min (t : ℝ) (s n : ℝ) ≤ (u : ℝ) := hu.1
         have hmax : (u : ℝ) ≤ max (t : ℝ) (s n : ℝ) := hu.2
@@ -1747,7 +1756,8 @@ private theorem warsawCircle_tail_pathComponent {x₀ : ℝ} (hx₀0 : 0 < x₀)
             by nlinarith [u.property.1, u.property.2, t.property.2, (s n).property.2]⟩).val
           continuous_toFun := (continuous_subtypeVal.comp γ.continuous).comp
             (Continuous.subtype_mk (by fun_prop) _)
-          source' := by simp
+          source' := by simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero,
+              Subtype.coe_eta]
           target' := by simp }
       have hjoined : JoinedIn (SineCurves.warsawCircle ∩ Ubox) (γ t).val (γ (s n)).val := by
         refine ⟨seg, fun u ↦ ⟨(γ _).property, hseg_sub _ ⟨?_, ?_⟩⟩⟩
@@ -1962,7 +1972,7 @@ private theorem warsawCircle_surj_fixedPoint (f : C(WarsawCircle, WarsawCircle))
         linarith [Real.pi_pos]
       have hθ_pos : 0 < θ := (inv_pos.2 hpos).trans hθ_gt
       refine ⟨θ⁻¹, ⟨inv_pos.2 hθ_pos, ?_⟩, ?_⟩
-      · simpa using inv_strictAnti₀ (inv_pos.2 hpos) hθ_gt
+      · simpa only [one_div, lt_min_iff, inv_inv] using inv_strictAnti₀ (inv_pos.2 hpos) hθ_gt
       · rw [inv_inv]
         dsimp only [θ]
         have heq : Real.arcsin y + 2 * ((k : ℝ) + 1) * Real.pi =
@@ -2841,7 +2851,7 @@ private def universalDendriteStageHomotopyAux :
       apply Subtype.ext
       change min 1 (2 - 2 * (t : ℝ)) * (x' : ℝ) = (x' : ℝ)
       have h1 : (1 : ℝ) ≤ 2 - 2 * (t : ℝ) := by
-        have : (t : ℝ) ≤ 1 / 2 := by simpa using ht
+        have : (t : ℝ) ≤ 1 / 2 := by simpa only [one_div, zero_add, pow_one] using ht
         linarith
       rw [min_eq_left h1, one_mul]⟩
   | n + 1 =>
@@ -3051,7 +3061,7 @@ theorem universalDendrite_not_homogeneous :
     have hIcc : (Icc (0 : ℝ) 1).Countable := by
       have heq : (Subtype.val '' (univ : Set unitInterval)) = Icc (0 : ℝ) 1 := by
         ext t
-        simp [unitInterval]
+        simp only [unitInterval, image_univ, Subtype.range_coe_subtype, mem_Icc, mem_ofPred_eq]
       rw [← heq]
       exact (Set.to_countable (univ : Set unitInterval)).image Subtype.val
     have hle : Cardinal.mk (Icc (0 : ℝ) 1) ≤ Cardinal.aleph0 := hIcc.le_aleph0

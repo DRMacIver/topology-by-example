@@ -72,25 +72,25 @@ instance : Group (W G) where
     refine Prod.ext ?_ ?_
     · funext n
       change 1 * a.1 (n + 0) = a.1 n
-      simp
+      simp only [add_zero, one_mul]
     · change 0 + a.2 = a.2
-      simp
+      simp only [zero_add]
   mul_one a := by
     change (_ : (ℤ → G) × ℤ) = a
     refine Prod.ext ?_ ?_
     · funext n
       change a.1 n * 1 = a.1 n
-      simp
+      simp only [mul_one]
     · change a.2 + 0 = a.2
-      simp
+      simp only [add_zero]
   inv_mul_cancel a := by
     change (_ : (ℤ → G) × ℤ) = ((fun _ => 1 : ℤ → G), (0 : ℤ))
     refine Prod.ext ?_ ?_
     · funext n
       change (a.1 (n - a.2))⁻¹ * a.1 (n + -a.2) = 1
-      rw [← sub_eq_add_neg]; simp
+      rw [← sub_eq_add_neg]; simp only [inv_mul_cancel]
     · change -a.2 + a.2 = 0
-      simp
+      simp only [neg_add_cancel]
 
 variable [TopologicalSpace G]
 
@@ -133,8 +133,8 @@ def e : G →* W G where
     change (_ : (ℤ → G) × ℤ) = (((fun n => (Pi.mulSingle (0 : ℤ) g : ℤ → G) n *
       (Pi.mulSingle (0 : ℤ) h : ℤ → G) (n + 0)), 0 + 0) : (ℤ → G) × ℤ)
     refine Prod.ext ?_ ?_
-    · funext n; simp [Pi.mulSingle_mul]
-    · simp
+    · funext n; simp only [Pi.mulSingle_mul, Pi.mul_apply, add_zero]
+    · simp only [add_zero]
 
 /-- The shift generator. -/
 def t : W G := (((fun _ => 1 : ℤ → G), (1 : ℤ)) : (ℤ → G) × ℤ)
@@ -148,15 +148,15 @@ theorem conj_t (x : ℤ → G) : t * emb0 x * t⁻¹ = emb0 (fun n => x (n + 1))
   refine Prod.ext ?_ ?_
   · funext n
     change 1 * x (n + 1) * (1 : G)⁻¹ = x (n + 1)
-    simp
+    simp only [one_mul, inv_one, mul_one]
   · change (1 : ℤ) + 0 + -1 = 0
-    simp
+    simp only [add_zero, Int.reduceNeg, add_neg_cancel]
 
 omit [TopologicalSpace G] in
 theorem shift_mem (S : Subgroup (W G)) (ht : t ∈ S) (x : ℤ → G) (hx : emb0 x ∈ S) (k : ℕ) :
     emb0 (fun n => x (n + k)) ∈ S := by
   induction k with
-  | zero => simpa using hx
+  | zero => simpa only [CharP.cast_eq_zero, add_zero] using hx
   | succ k ih =>
     have := S.mul_mem (S.mul_mem ht ih) (S.inv_mem ht)
     rw [conj_t] at this
@@ -177,8 +177,8 @@ public theorem proved : SigmaCompactGroupEmbedsInCompactlyGenerated := by
     refine Subgroup.subset_closure (mem_insert_of_mem _ ⟨_, ?_, rfl⟩)
     intro n _
     by_cases h : n = m
-    · subst h; simp [hg]
-    · simp [Pi.mulSingle_eq_of_ne h]
+    · subst h; simp only [Int.toNat_natCast, Pi.mulSingle_eq_same, mem_insert_iff, hg, or_true]
+    · simp only [Pi.mulSingle_eq_of_ne h, mem_insert_iff, true_or]
   have he : ∀ g, e g ∈ S := by
     intro g
     obtain ⟨m, hm⟩ := mem_iUnion.1 (by rw [iUnion_compactCovering]; trivial : g ∈ ⋃ n, C n)
@@ -188,7 +188,7 @@ public theorem proved : SigmaCompactGroupEmbedsInCompactlyGenerated := by
     refine Prod.ext ?_ rfl
     funext n
     change (Pi.mulSingle (0 : ℤ) g : ℤ → G) n = (Pi.mulSingle (m : ℤ) g : ℤ → G) (n + m)
-    simp [Pi.mulSingle_apply]
+    simp only [Pi.mulSingle_apply, add_eq_right]
   have hemb0 : Continuous (emb0 : (ℤ → G) → W G) := by
     change Continuous (fun x : ℤ → G => ((x, (0 : ℤ)) : (ℤ → G) × ℤ))
     exact continuous_id.prodMk continuous_const
@@ -213,7 +213,7 @@ public theorem proved : SigmaCompactGroupEmbedsInCompactlyGenerated := by
   · refine Function.LeftInverse.isEmbedding (f := fun s : S => (s : W G).1 0) (g := f) ?_ ?_ ?_
     · intro g
       change (Pi.mulSingle (0 : ℤ) g : ℤ → G) 0 = g
-      simp
+      simp only [Pi.mulSingle_eq_same]
     · show Continuous (fun s : S => ((s : W G) : (ℤ → G) × ℤ).1 0)
       exact (continuous_apply 0).comp (continuous_fst.comp continuous_subtypeVal)
     · exact hecont.subtype_mk _
@@ -274,7 +274,8 @@ private abbrev basis (G : Type) [CommGroup G] [TopologicalSpace G] [IsTopologica
   one' := by
     rintro _ ⟨U, hU, r, hr, rfl⟩
     change volume {x : ℝ | (1 : G) ∉ U} < _
-    simp [mem_of_mem_nhds hU, hr]
+    simp only [mem_of_mem_nhds hU, not_true_eq_false, ofPred_false, measure_empty,
+        ENNReal.ofReal_pos, hr]
   mul' := by
     rintro _ ⟨U, hU, r, hr, rfl⟩
     obtain ⟨V, hV, hv⟩ := exists_nhds_one_split hU
@@ -295,13 +296,13 @@ private abbrev basis (G : Type) [CommGroup G] [TopologicalSpace G] [IsTopologica
     rintro _ ⟨U, hU, r, hr, rfl⟩
     have hv : (fun g : G => g⁻¹) ⁻¹' U ∈ 𝓝 1 := by
       apply continuous_inv.continuousAt.preimage_mem_nhds
-      simpa using hU
+      simpa only [inv_one] using hU
     exact ⟨_, ⟨_, hv, r, hr, rfl⟩, fun _ hf => hf⟩
   conj' := by
     rintro f _ ⟨U, hU, r, hr, rfl⟩
     refine ⟨_, ⟨U, hU, r, hr, rfl⟩, ?_⟩
     intro g hg
-    simpa [mul_comm f g] using hg
+    simpa only [mul_inv_cancel_comm, preimage_id'] using hg
 
 private abbrev carrierSpace : TopologicalSpace (Carrier G) := (basis G).topology
 attribute [local instance] carrierSpace
@@ -312,7 +313,7 @@ private noncomputable def put (I : Set ℝ) : G →* Carrier G := by
   classical
   exact {
     toFun := fun g x => if x ∈ I then g else 1
-    map_one' := by funext x; change (if x ∈ I then (1 : G) else 1) = 1; simp
+    map_one' := by funext x; change (if x ∈ I then (1 : G) else 1) = 1; simp only [ite_self]
     map_mul' := fun g h => by
       funext x
       change (if x ∈ I then g * h else 1) =
@@ -337,7 +338,7 @@ private theorem continuous_put (I : Set ℝ) : Continuous (put (G := G) I) := by
   have hbad : {x | val (put I g) x ∉ U} = ∅ := by
     ext x
     by_cases hx : x ∈ I <;> simp [put_val, hx, hg, mem_of_mem_nhds hU]
-  simp [hbad, hr]
+  simp only [hbad, measure_empty, ENNReal.ofReal_pos, hr]
 
 private theorem inducing_put_unit : IsInducing (put (G := G) (Ico 0 1)) := by
   classical
@@ -357,7 +358,7 @@ private theorem inducing_put_unit : IsInducing (put (G := G) (Ico 0 1)) := by
       change (val (put (Ico 0 1) g) x ∉ U) ↔ x ∈ Ico (0 : ℝ) 1
       rw [put_val]
       split_ifs with hx <;> simp_all only [not_true_eq_false, not_false_eq_true, mem_of_mem_nhds hU]
-    simp [he, Real.volume_Ico] at hg
+    simp only [he, Real.volume_Ico, sub_zero, ENNReal.ofReal_one, lt_self_iff_false] at hg
 
 /-- A countable union of compact sets is compact after adjoining a point if every
 neighborhood of that point contains all but finitely many of the compact sets. -/
@@ -422,7 +423,7 @@ private theorem prod_put_cell (n : ℕ) (g : G) :
   split_ifs with hx
   · have hnon : 0 ≤ x * (n + 1) := mul_nonneg hx.1 hpos.le
     have hlt : x * (n + 1) < ((n + 1 : ℕ) : ℝ) := by
-      simpa using mul_lt_mul_of_pos_right hx.2 hpos
+      simpa only [Nat.cast_add, Nat.cast_one, one_mul] using mul_lt_mul_of_pos_right hx.2 hpos
     let i : Fin (n + 1) := ⟨⌊x * (n + 1)⌋₊, (Nat.floor_lt' (by omega)).mpr hlt⟩
     have hh : x ∈ cell n i :=
       (hcell i).mpr ⟨Nat.floor_le hnon, Nat.lt_floor_add_one _⟩
@@ -536,7 +537,7 @@ theorem nontrivial_generated
   have hcov : (univ : Set ℝ) ⊆ (Prod.mk z ⁻¹' B) ∪ (Prod.mk z ⁻¹' F) :=
     fun y _ => (hc (show (z, y) ∈ univ from trivial)).imp_left (fun h => hab h)
   have hzero := measure_mono_null hcov (measure_union_null hz' (null_section hf hz))
-  simp at hzero
+  simp only [measure_univ_of_isAddLeftInvariant, ENNReal.top_ne_zero] at hzero
 
 /-- Splitting a Borel cylinder along a Borel separator makes it small in the join. -/
 theorem cylinder_small {H C : Set Z} (hh : MeasurableSet H) (hc : MeasurableSet C)
@@ -561,7 +562,7 @@ theorem fibres_ideal (hl : L.Nonempty) : IsBorelSigmaIdeal (fibres L) := by
   · obtain ⟨z, hz⟩ := hl
     intro h
     have := null_section h hz
-    simp at this
+    simp only [preimage_univ, measure_univ_of_isAddLeftInvariant, ENNReal.top_ne_zero] at this
   · rintro A B ⟨C, hc, hbc, h⟩ hab
     exact ⟨C, hc, hab.trans hbc, h⟩
   · intro f hf
@@ -748,7 +749,7 @@ private theorem surjective_flatten {T : Type} [TopologicalSpace T] :
   intro B
   refine ⟨{B}, SetLike.ext fun x => ?_⟩
   change x ∈ ⋃ C ∈ ({B} : H (H T)), (C : Set T) ↔ x ∈ B
-  simp
+  simp only [NonemptyCompacts.mem_singleton, iUnion_iUnion_eq_left, SetLike.mem_coe]
 
 private structure Stage where
   space : Type
@@ -1027,7 +1028,8 @@ private theorem local_bound (μ : Measure E) (p : E) {r : ℝ} (hr : 0 < r)
     have h : ∀ᵐ x ∂μ, x ∈ ball p r := ae_iff.mpr hs
     have hi : (ENNReal.ofReal (2 * r))⁻¹ * μ univ * μ univ ≤ energy μ μ := by
       calc
-        _ = ∫⁻ _x, ∫⁻ _y, (ENNReal.ofReal (2 * r))⁻¹ ∂μ ∂μ := by simp
+        _ = ∫⁻ _x, ∫⁻ _y, (ENNReal.ofReal (2 * r))⁻¹ ∂μ ∂μ := by simp only [Nat.ofNat_nonneg,
+            ENNReal.ofReal_mul, ENNReal.ofReal_ofNat, lintegral_const]
         _ ≤ energy μ μ := by
           refine lintegral_mono_ae (h.mono fun x hx => lintegral_mono_ae (h.mono fun y hy => ?_))
           apply ENNReal.inv_le_inv.mpr
@@ -1097,7 +1099,8 @@ private theorem split_bound (hfinE : baseEnergy E < ∞) {n : ℕ} (p : Cell n �
         mul_le_mul_of_nonneg_right sq_sum_le_card_mul_sum_sq (cost_pos hfinE).le
       _ = (size n : ℝ) ^ 2 * (∑ i, (ν i univ).toReal ^ 2 * (cost E)) := by
         rw [mul_assoc, Finset.sum_mul]
-        simp [Cell, pow_two]
+        simp only [Cell, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, Nat.cast_mul,
+            pow_two]
       _ ≤ (size n : ℝ) ^ 2 * ∑ i, 1.01 * rad n * (energy (ν i) (ν i)).toReal :=
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ => (hi i).2) (sq_nonneg _)
       _ ≤ (size n : ℝ) ^ 2 * (1.01 * rad n * 1) := by
@@ -1338,8 +1341,8 @@ private theorem level_iff {X : Type} [TopologicalSpace X] (A : Set X) :
     obtain ⟨G,hG,hA⟩ := h.eq_iInter_nat
     refine ⟨fun n ↦ (G n)ᶜ, fun n ↦ ?_, ?_⟩
     · change IsOpen ((G n)ᶜ)ᶜ
-      simpa using hG n
-    · simpa using congrArg compl hA
+      simpa only [compl_compl] using hG n
+    · simpa only [compl_compl, compl_iInter] using congrArg compl hA
 
 private theorem proper_iff (A : Set Baire) :
     (A ∈ BorelLevelNat 1 ∧ Aᶜ ∉ BorelLevelNat 1) ↔ (IsGδ Aᶜ ∧ ¬ IsGδ A) := by
@@ -1389,7 +1392,7 @@ private theorem borel_of_level {X : Type} [TopologicalSpace X] {A : Set X}
   intro S hO hC hU
   apply hU
   intro n
-  simpa using hC _ (hO _ (hF n))
+  simpa only [compl_compl] using hC _ (hO _ (hF n))
 
 private theorem coanalytic_of_level {A : Set (Baire × Baire)} (h : A ∈ BorelLevelNat 1) :
     IsCoanalyticSet A := by
@@ -1556,7 +1559,8 @@ private theorem center_zero (n : ℕ) (j : Cell n) :
     |loc n j 1 - j.2.val * mesh n| ≤ mesh n / 2 := by
   have h := mesh_pos n
   have hh : 0 ≤ mesh n / 2 := by positivity
-  simp [loc, hh]
+  simp only [loc, Fin.isValue, Matrix.cons_val_zero, sub_self, abs_zero, hh, Matrix.cons_val_one,
+      and_self]
 
 /-- Different enlarged balls at one level are still disjoint. -/
 theorem enlarged_disjoint (n : ℕ) :
@@ -1737,7 +1741,8 @@ theorem count_pos (n : ℕ) : 0 < count n := by have := size_pos n; unfold count
 
 theorem card_count (n : ℕ) :
     ((Finset.univ : Finset (Cell n)).card : ℝ≥0∞) = ENNReal.ofReal (count n) := by
-  simp [count, Cell, pow_two, ENNReal.ofReal_mul]
+  simp only [Cell, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, Nat.cast_mul, count,
+      pow_two, Nat.cast_nonneg, ENNReal.ofReal_mul, ENNReal.ofReal_natCast]
 
 /-- Uniform mixture over a whole layer. -/
 def Trial.mix (t : Trial p) : Measure E :=
@@ -1756,7 +1761,7 @@ omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] in
 theorem Trial.support_mix (t : Trial p) : t.mix (layer p)ᶜ = 0 := by
   have h (i : Cell n) : t.μ i (layer p)ᶜ = 0 :=
     measure_mono_null (compl_subset_compl.mpr (subset_iUnion (tile p) i)) (t.supported i)
-  simp [Trial.mix, h]
+  simp only [mix, smul_apply, sum_apply, h, Finset.sum_const_zero, smul_eq_mul, mul_zero]
 
 theorem energy_comm (μ ν : Measure E) [SFinite μ] [SFinite ν] : energy μ ν = energy ν μ := by
   rw [energy, lintegral_lintegral_swap
@@ -1773,7 +1778,7 @@ theorem Trial.energy_le (t : Trial p) (u : Trial q) {i : Cell n} {j : Cell m} {b
   calc
     _ ≤ ∫⁻ _x, ∫⁻ _y, ENNReal.ofReal b ∂u.μ j ∂t.μ i :=
       lintegral_mono_ae (hx.mono fun x h => lintegral_mono_ae (hy.mono (hb x h)))
-    _ = _ := by simp
+    _ = _ := by simp only [lintegral_const, measure_univ, mul_one]
 
 theorem Trial.energy_sum (t : Trial p) (u : Trial q) :
     energy t.mix u.mix = ENNReal.ofReal (count n)⁻¹ * ENNReal.ofReal (count m)⁻¹ *
@@ -1929,7 +1934,7 @@ theorem capacity_lower (hfinE : baseEnergy E < ∞) (hnm : n < m) :
       measure_mono_null (compl_subset_compl.mpr subset_union_left) t.support_mix
     have h' : u.mix Kᶜ = 0 :=
       measure_mono_null (compl_subset_compl.mpr subset_union_right) u.support_mix
-    simp [ρ, h, h']
+    simp only [smul_add, add_apply, smul_apply, h, smul_eq_mul, mul_zero, h', add_zero, ρ]
   have he : energy ρ ρ ≤ 1 := pair_bound c hfinE hnm t u
   have hm : ENNReal.ofReal (1.25 * (unitMass E)) = ρ univ := by
     have := (unitMass_pos hfinE)
@@ -2021,7 +2026,7 @@ theorem euclidean_not_ramsey : ¬ IsRamsey (EuclideanSpace ℝ (Fin 3)) := by
         ∑ _i : Fin 3, (1 / 4 : ℝ) ^ 2 := by
       rw [EuclideanSpace.norm_sq_eq]
       refine Finset.sum_le_sum fun j _ => pow_le_pow_left₀ (norm_nonneg _) ?_ 2
-      simpa using hx j
+      simpa only [Real.norm_eq_abs, one_div] using hx j
     norm_num at hsq
     nlinarith
   · intro x y j

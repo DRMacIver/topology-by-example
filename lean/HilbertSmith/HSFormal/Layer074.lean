@@ -81,7 +81,7 @@ theorem mul_dual_sgn (hC : C.DimLE N) {X : Matrix C.X C.X ℚ}
   ext σ τ
   simp only [Matrix.mul_smul, Matrix.smul_apply, sgn, mul_diagonal, diagonal_mul, smul_eq_mul]
   by_cases h : X σ τ = 0
-  · simp [h]
+  · simp only [h, zero_mul, mul_zero]
   · rw [← hX σ τ h, pow_add]
     linear_combination ((-1 : ℚ) ^ C.deg σ * X σ τ) * neg_one_pow_mul_self (C.deg τ)
 
@@ -219,27 +219,35 @@ theorem torusCP.cutTop_boxIso (M : ℕ) [NeZero M] (h : m + 1 < M) {n : ℕ} (a 
 theorem interval.defect_symMat_last : defect (interval (m + 1)) 1 dimLE_oneDim (interval.symMat m)
     (.inl (Fin.last _)) (.inl (Fin.last _)) = 1 := by
   have hs : ∀ e : Fin (m + 1), Fin.last (m + 1) = e.succ ↔ e = Fin.last m := fun e ↦ by
-    rw [Fin.ext_iff, Fin.ext_iff]; simp [eq_comm]
+    rw [Fin.ext_iff, Fin.ext_iff]; simp only [Fin.val_last, Fin.val_succ, Nat.add_right_cancel_iff,
+        eq_comm]
   have hc : ∀ e : Fin (m + 1), Fin.last (m + 1) ≠ e.castSucc := fun e h ↦ by
     have := congrArg Fin.val h; simp at this; omega
   have h₁ : ∑ κ, (interval (m + 1)).d (.inl (Fin.last _)) κ *
       interval.symMat m κ (.inl (Fin.last _)) = 1 / 2 := by
     rw [Finset.sum_eq_single (.inr (Fin.last m))]
-    · simp [interval.symMat, hc]
+    · simp only [of_apply, Fin.succ_last, Nat.succ_eq_add_one, ↓reduceIte, hc, sub_zero, symMat,
+        one_div, add_zero, one_mul]
     · rintro (v | e) _ hκ
-      · simp
+      · simp only [of_apply, zero_mul]
       · have : e ≠ Fin.last m := fun h ↦ hκ (by rw [h])
-        simp [hc, (hs e).not.mpr this]
-    · simp
+        simp only [of_apply, (hs e).not.mpr this, ↓reduceIte, hc, sub_self, zero_mul]
+    · simp only [Finset.mem_univ, not_true_eq_false, of_apply, Fin.succ_last, Nat.succ_eq_add_one,
+        ↓reduceIte, mul_eq_zero, IsEmpty.forall_iff]
   have h₂ : ∑ κ, interval.symMat m (.inl (Fin.last _)) κ *
       ((interval (m + 1)).dual 1 dimLE_oneDim).d κ (.inl (Fin.last _)) = -(1 / 2) := by
     rw [Finset.sum_eq_single (.inr (Fin.last m))]
-    · rw [dual_d_apply]; simp [interval.symMat, hc]
+    · rw [dual_d_apply]; simp only [symMat, one_div, of_apply, hc, ↓reduceIte, Fin.succ_last,
+        Nat.succ_eq_add_one, zero_add, pow_one, Sum.elim_inl, pow_zero, sub_zero, mul_one, mul_neg]
     · rintro (v | e) _ hκ
-      · simp [interval.symMat]
+      · simp only [symMat, one_div, of_apply, pow_one, transpose_of, Matrix.smul_apply,
+          smul_eq_mul, neg_mul, one_mul, mul_neg, zero_mul, neg_zero]
       · have : e ≠ Fin.last m := fun h ↦ hκ (by rw [h])
-        simp [interval.symMat, hc, (hs e).not.mpr this]
-    · simp
+        simp only [symMat, one_div, of_apply, hc, ↓reduceIte, (hs e).not.mpr this, add_zero,
+            pow_one, transpose_of, Matrix.smul_apply, smul_eq_mul, neg_mul, one_mul, mul_neg,
+            zero_mul, neg_zero]
+    · simp only [Finset.mem_univ, not_true_eq_false, pow_one, transpose_of, Matrix.smul_apply,
+        smul_eq_mul, neg_mul, one_mul, mul_neg, neg_eq_zero, mul_eq_zero, IsEmpty.forall_iff]
   rw [defect, Matrix.sub_apply, Matrix.mul_apply, Matrix.mul_apply, h₁, h₂]
   norm_num
 
@@ -258,7 +266,8 @@ theorem defect_cubeSym_top (k : ℕ) (x y : (cube (m + 1) k).X) :
       (.inl (Fin.last _), y) = _
   rw [h, koszul, mul_diagonal, Matrix.add_apply, kronecker_apply, kronecker_apply,
     interval.defect_symMat_last]
-  simp [sgn, interval.symMat]
+  simp only [one_mul, sgn, interval.symMat, one_div, diagonal_mul, Sum.elim_inl, pow_zero,
+      of_apply, mul_zero, zero_mul, add_zero, mul_one]
 
 /-- **The flag iterates (with `CPcell`)**: on the top face `F ≅ Iᵏ ⊗ CP` the boundary structure
 `𝒟(cubeTop (k+1))` of the B-pair is the next B-pair top `cubeTop k`, with sign `+1`. -/
@@ -280,7 +289,7 @@ theorem defect_cubeTop_one_last (c c' : CPcell.X) :
       ((.inl (Fin.last _), ()), c) ((.inl (Fin.last _), ()), c') = CPcell.φ.f c c' := by
   rw [defect_cubeTop_top, cubeTop, koszul, mul_diagonal, kronecker_apply,
     show (cube (m + 1) 0).deg () = 0 from rfl]
-  simp [cubeSym]
+  simp only [cubeSym, one_apply_eq, one_mul, zero_mul, pow_zero, mul_one]
 
 end Cube
 
@@ -345,7 +354,7 @@ lemma ext_from_functor_cone {i k : ℤ} (h : (ComplexShape.down ℤ).Rel i k) {Z
       F.map (inlX φ k i h) ≫ x + F.map (sndX φ i) ≫ F.map (inrX φ i) ≫ x := by
     rw [← Functor.map_comp_assoc, ← Functor.map_comp_assoc, ← add_comp, ← Functor.map_add,
       ← cone.id_X]
-    simp
+    simp only [homotopyCofiber_X, CategoryTheory.Functor.map_id, id_comp]
   rw [e f, e g, h₁, h₂]
 
 omit [HasBinaryBiproducts W] in
@@ -356,7 +365,7 @@ lemma ext_to_functor_cone {i k : ℤ} (h : (ComplexShape.down ℤ).Rel i k) {Z :
   have e (x : Z ⟶ F.obj ((homotopyCofiber φ).X i)) : x = x ≫ F.map (fstX φ i k h) ≫
       F.map (inlX φ k i h) + x ≫ F.map (sndX φ i) ≫ F.map (inrX φ i) := by
     rw [← Functor.map_comp, ← Functor.map_comp, ← comp_add, ← Functor.map_add, ← cone.id_X]
-    simp
+    simp only [homotopyCofiber_X, CategoryTheory.Functor.map_id, comp_id]
   rw [e f, e g, reassoc_of% h₁, reassoc_of% h₂]
 
 variable (J : StrictInvolution V)
@@ -372,7 +381,7 @@ lemma ext_from_functor_cone_star {i k : ℤ} (h : (ComplexShape.down ℤ).Rel i 
         F.map (J.star (sndX φ i)) ≫ x := by
     rw [← Functor.map_comp_assoc, ← Functor.map_comp_assoc, ← add_comp, ← Functor.map_add,
       ← J.star_comp, ← J.star_comp, ← J.star_add, ← cone.id_X]
-    simp
+    simp only [homotopyCofiber_X, StrictInvolution.star_id, CategoryTheory.Functor.map_id, id_comp]
   rw [e f, e g, h₁, h₂]
 
 end FunctorCone
@@ -488,11 +497,15 @@ def ηC' : h.Ψ.mapC (L.Δ.mapC C) ⟶ L'.Δ.mapC (h.Φ.mapC C) where
 
 lemma ηC_comp_g : h.ηC C ≫ h.Ψ.mapH (L.g C) = L'.g (h.Φ.mapC C) ≫ h.ηC C := by
   ext i
-  simp [Functor.map_sub, ηi_s_hom, sub_comp, comp_sub]
+  simp only [Functor.mapHomologicalComplex_obj_X, comp_f, ηC_f,
+      Functor.mapHomologicalComplex_map_f, g_f, Functor.map_sub, CategoryTheory.Functor.map_id,
+      comp_sub, ηi_s_hom, comp_id, sub_comp, id_comp]
 
 lemma ηC'_comp_g : h.ηC' C ≫ L'.g (h.Φ.mapC C) = h.Ψ.mapH (L.g C) ≫ h.ηC' C := by
   ext i
-  simp [Functor.map_sub, h.s_comm', sub_comp, comp_sub]
+  simp only [Functor.mapHomologicalComplex_obj_X, comp_f, ηC'_f, g_f, comp_sub, comp_id,
+      Functor.mapHomologicalComplex_map_f, Functor.map_sub, CategoryTheory.Functor.map_id,
+      sub_comp, h.s_comm', id_comp]
 
 /-- **The comparison** `(ΦC) ⊗ ℝ ⟶ Ψ(C ⊗ ℝ)`. -/
 def cmp : L'.cx (h.Φ.mapC C) ⟶ h.Ψ.mapC (L.cx C) :=
@@ -511,23 +524,27 @@ variable {C}
 lemma inlX_cmp {i k : ℤ} (hk : (ComplexShape.down ℤ).Rel i k) :
     inlX (L'.g (h.Φ.mapC C)) k i hk ≫ (h.cmp C).f i =
       h.ηi (C.X k) ≫ h.Ψ.F.map (inlX (L.g C) k i hk) := by
-  simp [cmp]
+  simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, cmp, comp_f,
+      inlX_coneMap_f_assoc, ηC_f, InvFunctor.inlX_coneComparison_f]
 
 @[reassoc (attr := simp)]
 lemma inrX_cmp (i : ℤ) :
     inrX (L'.g (h.Φ.mapC C)) i ≫ (h.cmp C).f i = h.ηi (C.X i) ≫ h.Ψ.F.map (inrX (L.g C) i) := by
-  simp [cmp]
+  simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, cmp, comp_f,
+      inrX_coneMap_f_assoc, ηC_f, InvFunctor.inrX_coneComparison_f]
 
 @[reassoc (attr := simp)]
 lemma cmp_map_fstX {i k : ℤ} (hk : (ComplexShape.down ℤ).Rel i k) :
     (h.cmp C).f i ≫ h.Ψ.F.map (fstX (L.g C) i k hk) =
       fstX (L'.g (h.Φ.mapC C)) i k hk ≫ h.ηi (C.X k) := by
-  simp [cmp]
+  simp only [homotopyCofiber_X, Functor.mapHomologicalComplex_obj_X, cmp, comp_f, assoc,
+      coneComparison_f_map_fstX, coneMap_f_fstX, ηC_f]
 
 @[reassoc (attr := simp)]
 lemma cmp_map_sndX (i : ℤ) :
     (h.cmp C).f i ≫ h.Ψ.F.map (sndX (L.g C) i) = sndX (L'.g (h.Φ.mapC C)) i ≫ h.ηi (C.X i) := by
-  simp [cmp]
+  simp only [homotopyCofiber_X, Functor.mapHomologicalComplex_obj_X, cmp, comp_f, assoc,
+      coneComparison_f_map_sndX, coneMap_f_sndX, ηC_f]
 
 /-- Naturality of the comparison. -/
 lemma cmp_natural {D : ChainComplex A ℤ} (f : C ⟶ D) :
@@ -566,7 +583,8 @@ lemma ηh_map {X Y : A} (f : X ⟶ Y) :
 lemma mapC_XIsoOfEq_hom' {V W : Type*} [Category V] [Preadditive V] [Category W]
     [Preadditive W] (F : V ⥤ W) [F.Additive] (C : ChainComplex V ℤ) {a b : ℤ} (hab : a = b) :
     (((F.mapHomologicalComplex _).obj C).XIsoOfEq hab).hom = F.map (C.XIsoOfEq hab).hom := by
-  subst hab; simp
+  subst hab; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom,
+      CategoryTheory.Functor.map_id]
 
 @[reassoc]
 lemma star_map_fstX_star_cmp (C : ChainComplex A ℤ) {i k : ℤ}
@@ -606,7 +624,8 @@ lemma _root_.HSFormal.LTheory.InvFunctor.mapDual_comp_mapH {V W : Type*} [Catego
     [Category W] [Preadditive W] {J : StrictInvolution V} {J' : StrictInvolution W}
     (Φ : InvFunctor J J') {N : ℤ} {C D E : ChainComplex V ℤ} (φ : dualComplex J N C ⟶ D)
     (g : D ⟶ E) : Φ.mapDual (φ ≫ g) = Φ.mapDual φ ≫ Φ.mapH g := by
-  ext; simp
+  ext; simp only [dualComplex_X, Functor.mapHomologicalComplex_obj_X, InvFunctor.mapDual_f, comp_f,
+      Functor.map_comp, Functor.mapHomologicalComplex_map_f]
 
 namespace Hom
 
@@ -627,7 +646,7 @@ lemma cls_sym_map (P : SymPoincare A.inv N) :
 lemma transfer_map (x : Lconc A N) :
     L'.transfer N (Lconc.map h.Φ x) = Lconc.map h.Ψ (L.transfer N x) := by
   obtain ⟨P, rfl⟩ := Lconc.cls_surjective x
-  simp [h.cls_sym_map]
+  simp only [Lconc.map_cls, transfer_cls, h.cls_sym_map]
 
 end Hom
 
@@ -683,7 +702,8 @@ lemma cmp_htpy {C D : ChainComplex A ℤ} {f g : C ⟶ D} (H : Homotopy f g) (i 
 lemma map_XIsoOfEq_star_cmp (D : ChainComplex A ℤ) {a a' : ℤ} (hh : a = a') :
     h.Ψ.F.map ((L.cx D).XIsoOfEq hh).hom ≫ B'.inv.star ((h.cmp D).f a') =
       B'.inv.star ((h.cmp D).f a) ≫ ((L'.cx (h.Φ.mapC D)).XIsoOfEq hh).hom := by
-  subst hh; simp
+  subst hh; simp only [homotopyCofiber_X, XIsoOfEq_rfl, Iso.refl_hom,
+      CategoryTheory.Functor.map_id, id_comp, Functor.mapHomologicalComplex_obj_X, comp_id]
 
 @[reassoc]
 lemma map_mapDualIso_inv_htpy {N : ℤ} {D : ChainComplex A ℤ} {f g : dualComplex A.inv N D ⟶ D}
@@ -771,16 +791,17 @@ lemma Lconc.tensorLine_map {A A' : InvCat} (Φ : A ⟶ A') {N : ℤ} (x : Lconc 
 lemma cone_X_mem {V : Type*} [Category V] [Preadditive V] [HasBinaryBiproducts V]
     (U : ObjectProperty V) [IsAdditiveSub U] {K L' : ChainComplex V ℤ} (φ : K ⟶ L') {i : ℤ}
     (hK : U (K.X (i - 1))) (hL : U (L'.X i)) : U ((homotopyCofiber φ).X i) := by
-  have hi : (ComplexShape.down ℤ).Rel i (i - 1) := by simp
+  have hi : (ComplexShape.down ℤ).Rel i (i - 1) := by simp only [ComplexShape.down_Rel,
+      sub_add_cancel]
   let b : BinaryBicone (K.X (i - 1)) (L'.X i) :=
     { pt := (homotopyCofiber φ).X i
       fst := fstX φ i (i - 1) hi
       snd := sndX φ i
       inl := inlX φ (i - 1) i hi
       inr := inrX φ i
-      inl_fst := by simp
-      inl_snd := by simp
-      inr_fst := by simp
+      inl_fst := by simp only [homotopyCofiber_X, inlX_fstX]
+      inl_snd := by simp only [homotopyCofiber_X, inlX_sndX]
+      inr_fst := by simp only [homotopyCofiber_X, inrX_fstX]
       inr_snd := by simp }
   exact IsAdditiveSub.biprod_mem b (isBinaryBilimitOfTotal _ (cone.id_X φ i (i - 1) hi).symm)
     hK hL

@@ -42,9 +42,10 @@ section FreeGroupHelpers
 def mulOppositeInvEquiv (G : Type*) [Group G] : Gᵐᵒᵖ ≃* G where
   toFun g := g.unop⁻¹
   invFun g := MulOpposite.op g⁻¹
-  left_inv g := by simp
-  right_inv g := by simp
-  map_mul' a b := by simp [mul_inv_rev]
+  left_inv g := by simp only [inv_inv, MulOpposite.op_unop]
+  right_inv g := by simp only [MulOpposite.op_inv, MulOpposite.unop_inv, MulOpposite.unop_op,
+      inv_inv]
+  map_mul' a b := by simp only [MulOpposite.unop_mul, mul_inv_rev]
 
 /-- A reduced word predicate: no two adjacent letters are mutual inverses. -/
 private def IsReducedWord {ι : Type*} : List (ι × Bool) → Prop
@@ -115,7 +116,7 @@ private lemma isReducedWord_append {ι : Type*} {L₁ L₂ : List (ι × Bool)}
     (hmid : ∀ (p q : ι × Bool), L₁.getLast? = some p → L₂.head? = some q →
       ¬(p.1 = q.1 ∧ p.2 = !q.2)) : IsReducedWord (L₁ ++ L₂) := by
   induction L₁ with
-  | nil => simpa using h2
+  | nil => simpa only [List.nil_append] using h2
   | cons p tl ih =>
     cases tl with
     | nil =>
@@ -129,7 +130,7 @@ private lemma isReducedWord_append {ι : Type*} {L₁ L₂ : List (ι × Bool)}
       rcases p with ⟨a, b⟩
       rcases r with ⟨c, d⟩
       refine ⟨h1.1, ih h1.2 fun p' q' hp' hq' ↦ hmid p' q' ?_ hq'⟩
-      simpa using hp'
+      simpa only [List.getLast?_cons_cons] using hp'
 
 private lemma isReducedWord_append_left {ι : Type*} {L₁ L₂ : List (ι × Bool)}
     (h : IsReducedWord (L₁ ++ L₂)) : IsReducedWord L₁ := by
@@ -146,7 +147,7 @@ private lemma isReducedWord_append_left {ι : Type*} {L₁ L₂ : List (ι × Bo
 private lemma isReducedWord_append_right {ι : Type*} {L₁ L₂ : List (ι × Bool)}
     (h : IsReducedWord (L₁ ++ L₂)) : IsReducedWord L₂ := by
   induction L₁ with
-  | nil => simpa using h
+  | nil => simpa only [List.nil_append] using h
   | cons p tl ih =>
     cases tl with
     | nil =>
@@ -166,11 +167,11 @@ private lemma isReducedWord_replicate_flatten {ι : Type*} {w : List (ι × Bool
     refine isReducedWord_append hw (isReducedWord_replicate_flatten hw hcyc n) ?_
     intro p q hp hq
     cases n with
-    | zero => simp at hq
+    | zero => simp only [List.replicate_zero, List.flatten_nil, List.head?_nil, reduceCtorEq] at hq
     | succ m =>
       rw [List.replicate_succ, List.flatten_cons] at hq
       cases hw' : w with
-      | nil => rw [hw'] at hp; simp at hp
+      | nil => rw [hw'] at hp; simp only [List.getLast?_nil, reduceCtorEq] at hp
       | cons hd tl =>
         rw [hw', List.cons_append] at hq
         exact hcyc p q hp (by simpa [hw'] using hq)
@@ -215,15 +216,16 @@ theorem freeGroup_torsionFree {ι : Type*} (g : FreeGroup ι) (n : ℕ) (hn : n 
           | zero => exact (hn rfl).elim
           | succ m =>
             rw [List.replicate_succ, List.flatten_cons, hcons] at hpow
-            simp at hpow
+            simp only [List.flatten_replicate_singleton, List.cons_append, List.nil_append,
+                List.nil_eq, reduceCtorEq] at hpow
         | cons last rmid =>
           have htl_eq : tl = rmid.reverse ++ [last] := by
             have := congrArg List.reverse hrev
-            simpa using this
+            simpa only [List.reverse_reverse, List.reverse_cons] using this
           by_cases hmatch : last.1 = hd.1 ∧ last.2 = !hd.2
           · let m : List (ι × Bool) := rmid.reverse
             have hw_eq : x.toWord = [hd] ++ m ++ [last] := by
-              rw [hcons, htl_eq]; simp [m]
+              rw [hcons, htl_eq]; simp only [List.cons_append, List.nil_append, m]
             let a : FreeGroup ι := FreeGroup.mk [hd]
             let y : FreeGroup ι := FreeGroup.mk m
             have hlast_eq : FreeGroup.mk [last] = a⁻¹ := by
@@ -245,7 +247,7 @@ theorem freeGroup_torsionFree {ι : Type*} (g : FreeGroup ι) (n : ℕ) (hn : n 
               rw [hxn] at hpow
               have h1 : a * y ^ n = a := by
                 have := congrArg (· * a) hpow.symm
-                simpa [mul_assoc] using this
+                simpa only [mul_eq_left, mul_assoc, inv_mul_cancel, mul_one, one_mul] using this
               exact mul_left_cancel (h1.trans (mul_one a).symm)
             have hmred : IsReducedWord m := by
               have h1 : IsReducedWord ([hd] ++ m) :=
@@ -276,10 +278,10 @@ theorem freeGroup_torsionFree {ι : Type*} (g : FreeGroup ι) (n : ℕ) (hn : n 
               have hp' : p = last := by
                 rw [hcons, htl_eq, ← List.cons_append, List.getLast?_append_of_ne_nil _ (by simp)]
                   at hp
-                simpa using hp.symm
+                simpa only [List.getLast?_singleton, Option.some.injEq] using hp.symm
               have hq' : q = hd := by
                 rw [hcons] at hq
-                simpa using hq.symm
+                simpa only [List.head?_cons, Option.some.injEq] using hq.symm
               rw [hp', hq']
               exact hmatch
             have hflat := reduce_eq_of_isReducedWord (isReducedWord_replicate_flatten hwred hcyc n)
@@ -289,7 +291,7 @@ theorem freeGroup_torsionFree {ι : Type*} (g : FreeGroup ι) (n : ℕ) (hn : n 
             | zero => exact (hn rfl).elim
             | succ m =>
               rw [List.replicate_succ, List.flatten_cons, hcons] at hpow
-              simp at hpow
+              simp only [List.cons_append, List.nil_eq, reduceCtorEq] at hpow
 
 /-- Every free group on at least two generators is non-abelian. -/
 theorem freeGroup_not_abelian {ι : Type*} [Nontrivial ι] :
@@ -300,10 +302,12 @@ theorem freeGroup_not_abelian {ι : Type*} [Nontrivial ι] :
   have hw := congrArg FreeGroup.toWord h
   have h1 : (FreeGroup.of i * FreeGroup.of j).toWord = [(i, true), (j, true)] := by
     rw [FreeGroup.toWord_mul, FreeGroup.toWord_of, FreeGroup.toWord_of]
-    simp [FreeGroup.reduce]
+    simp only [FreeGroup.reduce, List.cons_append, List.nil_append, Bool.not_true,
+        Bool.true_eq_false, and_false, ↓reduceIte]
   have h2 : (FreeGroup.of j * FreeGroup.of i).toWord = [(j, true), (i, true)] := by
     rw [FreeGroup.toWord_mul, FreeGroup.toWord_of, FreeGroup.toWord_of]
-    simp [FreeGroup.reduce]
+    simp only [FreeGroup.reduce, List.cons_append, List.nil_append, Bool.not_true,
+        Bool.true_eq_false, and_false, ↓reduceIte]
   rw [h1, h2] at hw
   exact hij (congrArg Prod.fst (List.cons.inj hw).1)
 
@@ -357,15 +361,16 @@ theorem freeGroup_not_fg_of_infinite {ι : Type*} [Infinite ι] : ¬Group.FG (Fr
       cases b
       · have hmk' : FreeGroup.mk [(j, false)] = (FreeGroup.of j)⁻¹ := rfl
         rw [hmk', map_inv]
-        simp [φ, hpne]
+        simp only [FreeGroup.lift_apply_of, hpne, ↓reduceIte, inv_one, φ]
       · have hmk' : FreeGroup.mk [(j, true)] = FreeGroup.of j := rfl
         rw [hmk']
-        simp [φ, hpne]
+        simp only [FreeGroup.lift_apply_of, hpne, ↓reduceIte, φ]
   have htop : φ.ker = ⊤ := eq_top_iff.mpr (hSgen ▸ (Subgroup.closure_le φ.ker).mpr hSker)
   have h1 : φ (FreeGroup.of i₀) = 1 := by
     change FreeGroup.of i₀ ∈ φ.ker
     rw [htop]; trivial
-  have hne : φ (FreeGroup.of i₀) = Multiplicative.ofAdd (1 : ℤ) := by simp [φ]
+  have hne : φ (FreeGroup.of i₀) = Multiplicative.ofAdd (1 : ℤ) := by simp only [
+      FreeGroup.lift_apply_of, ↓reduceIte, φ]
   rw [hne] at h1
   exact one_ne_zero (congrArg (fun z : Multiplicative ℤ ↦ Multiplicative.toAdd z) h1)
 
@@ -381,7 +386,7 @@ def freeGroupAbelianizationEquiv (ι : Type*) :
         (Additive.ofMul (Group.Abelianization.of (FreeGroup.of i)))
   let invFun : Multiplicative (ι →₀ ℤ) →* Group.Abelianization (FreeGroup ι) :=
     { toFun := fun x ↦ Additive.toMul (invAdd (Multiplicative.toAdd x))
-      map_one' := by simp
+      map_one' := by simp only [toAdd_one, map_zero, toMul_zero]
       map_mul' := fun a b ↦ by simp }
   refine
     { toFun := toFun
@@ -393,18 +398,24 @@ def freeGroupAbelianizationEquiv (ι : Type*) :
         | one => simp [toFun, invFun]
         | of i =>
           have ht : toFun (Group.Abelianization.of (FreeGroup.of i)) =
-              Multiplicative.ofAdd (Finsupp.single i (1 : ℤ)) := by simp [toFun]
+              Multiplicative.ofAdd (Finsupp.single i (1 : ℤ)) := by simp only [
+                  Group.Abelianization.lift_apply_of, FreeGroup.lift_apply_of, toFun]
           rw [ht]
-          simp [invFun, invAdd]
+          simp only [Finsupp.liftAddHom_apply, MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd,
+              zmultiplesHom_apply, zero_smul, Finsupp.sum_single_index, one_smul, toMul_ofMul,
+              invFun, invAdd]
         | inv_of i =>
           have h1 : Group.Abelianization.of (FreeGroup.of i)⁻¹ =
               (Group.Abelianization.of (FreeGroup.of i))⁻¹ := map_inv _ _
           have h2 : invFun (toFun (Group.Abelianization.of (FreeGroup.of i))) =
               Group.Abelianization.of (FreeGroup.of i) := by
             have ht : toFun (Group.Abelianization.of (FreeGroup.of i)) =
-                Multiplicative.ofAdd (Finsupp.single i (1 : ℤ)) := by simp [toFun]
+                Multiplicative.ofAdd (Finsupp.single i (1 : ℤ)) := by simp only [
+                    Group.Abelianization.lift_apply_of, FreeGroup.lift_apply_of, toFun]
             rw [ht]
-            simp [invFun, invAdd]
+            simp only [Finsupp.liftAddHom_apply, MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd,
+                zmultiplesHom_apply, zero_smul, Finsupp.sum_single_index, one_smul, toMul_ofMul,
+                invFun, invAdd]
           rw [h1, map_inv, map_inv, h2]
         | mul a b iha ihb =>
           have h1 : Group.Abelianization.of (a * b) =
@@ -428,10 +439,12 @@ def freeGroupAbelianizationEquiv (ι : Type*) :
           have h1 : invFun (Multiplicative.ofAdd (Finsupp.single i n)) =
               (Group.Abelianization.of (FreeGroup.of i)) ^ n := by
             change Additive.toMul (invAdd (Finsupp.single i n)) = _
-            simp [invAdd]
+            simp only [Finsupp.liftAddHom_apply, zmultiplesHom_apply, zero_smul,
+                Finsupp.sum_single_index, toMul_zsmul, toMul_ofMul, invAdd]
           rw [h1, map_zpow]
           have h2 : toFun (Group.Abelianization.of (FreeGroup.of i)) =
-              Multiplicative.ofAdd (Finsupp.single i (1 : ℤ)) := by simp [toFun]
+              Multiplicative.ofAdd (Finsupp.single i (1 : ℤ)) := by simp only [
+                  Group.Abelianization.lift_apply_of, FreeGroup.lift_apply_of, toFun]
           rw [h2]
           change n • Finsupp.single i (1 : ℤ) = Finsupp.single i n
           simp }
@@ -446,11 +459,11 @@ private lemma freeGroup_mul_of_toWord {ι : Type*} [DecidableEq ι] (g : FreeGro
   | nil =>
     have hnil : g.toWord = [] := List.reverse_eq_nil_iff.mp hrev
     have hg1 : g = 1 := FreeGroup.toWord_eq_nil_iff.mp hnil
-    left; simp [hg1]
+    left; simp only [hg1, one_mul, FreeGroup.toWord_of, FreeGroup.toWord_one, List.nil_append]
   | cons last rinit =>
     have hw : g.toWord = rinit.reverse ++ [last] := by
       have := congrArg List.reverse hrev
-      simpa using this
+      simpa only [List.reverse_reverse, List.reverse_cons] using this
     by_cases hlast : last = (i, false)
     · right
       have hstep : FreeGroup.Red.Step (g.toWord ++ [(i, true)]) rinit.reverse := by
@@ -466,8 +479,10 @@ private lemma freeGroup_mul_of_toWord {ι : Type*} [DecidableEq ι] (g : FreeGro
       have hmid : ∀ p q : ι × Bool, g.toWord.getLast? = some p →
           [(i, true)].head? = some q → ¬(p.1 = q.1 ∧ p.2 = !q.2) := by
         intro p q hp hq
-        have hp' : p = last := by rw [hw] at hp; simpa using hp.symm
-        have hq' : q = (i, true) := by simpa using hq.symm
+        have hp' : p = last := by rw [hw] at hp; simpa only [List.getLast?_append,
+            List.getLast?_singleton, List.getLast?_reverse, Option.some_or,
+            Option.some.injEq] using hp.symm
+        have hq' : q = (i, true) := by simpa only [List.head?_cons, Option.some.injEq] using hq.symm
         rw [hp', hq']
         rintro ⟨h1, h2⟩
         exact hlast (Prod.ext h1 (by simpa using h2))
@@ -502,11 +517,11 @@ def petal (i : ι) (t : I) : Bouquet ι :=
 
 /-- Petal map sends `0` to `center`. -/
 lemma petal_zero (i : ι) : petal i 0 = center := by
-  simp [petal]
+  simp only [petal, Icc.coe_zero, lt_self_iff_false, zero_lt_one, and_true, ↓reduceDIte]
 
 /-- Petal map sends `1` to `center`. -/
 lemma petal_one (i : ι) : petal i 1 = center := by
-  simp [petal]
+  simp only [petal, Icc.coe_one, zero_lt_one, lt_self_iff_false, and_false, ↓reduceDIte]
 
 /-- Petal map on the open unit interval `(0, 1)`. -/
 lemma petal_of_mem_Ioo (i : ι) {t : I} (h0 : 0 < t.val) (h1 : t.val < 1) :
@@ -534,7 +549,7 @@ instance instTopologicalSpace : TopologicalSpace (Bouquet ι) :=
 /-- A set in `Bouquet ι` is open iff its preimage under every `petal i` is open in `I`. -/
 lemma isOpen_iff (U : Set (Bouquet ι)) :
     IsOpen U ↔ ∀ i : ι, IsOpen (petal i ⁻¹' U) := by
-  simp [isOpen_iSup_iff, isOpen_coinduced]
+  simp only [isOpen_iSup_iff, isOpen_coinduced]
 
 /-- A set in `Bouquet ι` is closed iff its preimage under every `petal i` is closed in `I`. -/
 lemma isClosed_iff (F : Set (Bouquet ι)) :
@@ -610,7 +625,7 @@ lemma isOpen_starNbhd {δ : ι → ℝ} (hδ : ∀ i, 0 < δ i) : IsOpen (starNb
     ext t
     simp only [mem_preimage, starNbhd, mem_ofPred_eq]
     by_cases ht : 0 < t.val ∧ t.val < 1
-    · simp [petal, ht]
+    · simp only [petal, ht, and_self, ↓reduceDIte]
     · simp only [petal, ht, ↓reduceDIte, true_iff]
       rcases eq_or_lt_of_le t.property.1 with h0 | h0
       · left; linarith [hδ i]
@@ -627,8 +642,8 @@ lemma exists_starNbhd_subset {U : Set (Bouquet ι)} (hUo : IsOpen U) (hc : cente
   have h1 : ∀ i : ι, ∃ d : ℝ, 0 < d ∧
       ∀ t : I, (t.val < d ∨ 1 - d < t.val) → petal i t ∈ U := fun i ↦ by
     have hopen : IsOpen (petal i ⁻¹' U) := (isOpen_iff U).mp hUo i
-    have h0 : (0 : I) ∈ petal i ⁻¹' U := by simpa [petal_zero] using hc
-    have h1 : (1 : I) ∈ petal i ⁻¹' U := by simpa [petal_one] using hc
+    have h0 : (0 : I) ∈ petal i ⁻¹' U := by simpa only [mem_preimage, petal_zero] using hc
+    have h1 : (1 : I) ∈ petal i ⁻¹' U := by simpa only [mem_preimage, petal_one] using hc
     obtain ⟨d₀, hd₀pos, hball₀⟩ := Metric.isOpen_iff.mp hopen 0 h0
     obtain ⟨d₁, hd₁pos, hball₁⟩ := Metric.isOpen_iff.mp hopen 1 h1
     refine ⟨min d₀ d₁, lt_min hd₀pos hd₁pos, fun t ht ↦ ?_⟩
@@ -666,7 +681,7 @@ lemma retractCircle_petal_self (i₀ : ι) (t : I) :
     retractCircle i₀ (petal i₀ t) = Circle.exp (2 * Real.pi * t.val) := by
   classical
   by_cases ht : 0 < t.val ∧ t.val < 1
-  · simp [petal, ht, retractCircle]
+  · simp only [retractCircle, petal, ht, and_self, ↓reduceDIte, ↓reduceIte]
   · simp only [petal, ht, ↓reduceDIte, retractCircle]
     rcases eq_or_lt_of_le t.property.1 with h0 | h0
     · rw [← h0, mul_zero, Circle.exp_zero]
@@ -681,7 +696,7 @@ lemma retractCircle_petal_ne {i₀ i : ι} (h : i ≠ i₀) (t : I) :
     retractCircle i₀ (petal i t) = 1 := by
   classical
   by_cases ht : 0 < t.val ∧ t.val < 1
-  · rw [petal_of_mem_Ioo i ht.1 ht.2]; simp [retractCircle, h]
+  · rw [petal_of_mem_Ioo i ht.1 ht.2]; simp only [retractCircle, h, ↓reduceIte]
   · rw [petal_of_not_mem_Ioo i ht]; rfl
 
 /-- `retractCircle i₀ : Bouquet ι → Circle` is continuous. -/
@@ -801,8 +816,10 @@ lemma unitToCircle_eq_iff {t₁ t₂ : I} :
       · change t₂.val = 0; linarith [t₁.property.2, t₂.property.1]
   · rintro (rfl | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
     · rfl
-    · simp [unitToCircle]
-    · simp [unitToCircle]
+    · simp only [unitToCircle, Icc.coe_zero, mul_zero, Circle.exp_zero, Icc.coe_one, mul_one,
+        Circle.exp_two_pi]
+    · simp only [unitToCircle, Icc.coe_one, mul_one, Circle.exp_two_pi, Icc.coe_zero, mul_zero,
+        Circle.exp_zero]
 
 /-- Inclusion of `Circle` onto petal `i₀` of `Bouquet ι`, sending `1 ↦ center`. -/
 def petalCircle (i₀ : ι) (z : Circle) : Bouquet ι :=
@@ -814,7 +831,7 @@ lemma petalCircle_unitToCircle (i₀ : ι) (t : I) :
   have heq : unitToCircle (surjInv surjective_unitToCircle (unitToCircle t)) = unitToCircle t :=
     surjInv_eq surjective_unitToCircle (unitToCircle t)
   rcases unitToCircle_eq_iff.mp heq with h | ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · simp [petalCircle, h]
+  · simp only [petalCircle, h]
   · dsimp only [petalCircle]; rw [h1, h2, petal_zero, petal_one]
   · dsimp only [petalCircle]; rw [h1, h2, petal_zero, petal_one]
 
@@ -1121,7 +1138,8 @@ theorem cwComplexSpace : CWComplexSpace (Bouquet ι) := by
       | zero =>
         refine ⟨fun _ ↦ ∅, fun v hv ↦ ?_⟩
         have hnorm : ‖v‖ = 1 := by rw [Metric.mem_sphere, dist_zero_right] at hv; exact hv
-        have h0 : ‖v‖ = 0 := by simp [Pi.norm_def]
+        have h0 : ‖v‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+            Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
         linarith
       | succ n =>
         cases n with
@@ -1134,7 +1152,8 @@ theorem cwComplexSpace : CWComplexSpace (Bouquet ι) := by
           have hv0 : |v 0| = 1 := by
             have hu : (Finset.univ : Finset (Fin 1)) = {0} := rfl
             have : ‖v‖ = |v 0| := by
-              rw [Pi.norm_def, hu, Finset.sup_singleton]; simp
+              rw [Pi.norm_def, hu, Finset.sup_singleton]; simp only [Fin.isValue, coe_nnNorm,
+                  Real.norm_eq_abs]
             rw [← this, hnorm]
           refine Set.mem_iUnion₂.mpr ⟨0, zero_lt_one, Set.mem_iUnion₂.mpr ⟨PUnit.unit, by simp [J],
             Fin.elim0, by
@@ -1152,7 +1171,8 @@ theorem cwComplexSpace : CWComplexSpace (Bouquet ι) := by
       rw [isClosed_iff]
       intro i
       have h1 : IsClosed (A ∩ range (petal i)) := by rw [← hclosed1 i]; exact hA 1 i
-      have heq : petal i ⁻¹' A = petal i ⁻¹' (A ∩ range (petal i)) := by ext t; simp
+      have heq : petal i ⁻¹' A = petal i ⁻¹' (A ∩ range (petal i)) := by ext t; simp only [
+          mem_preimage, preimage_inter, preimage_range, subset_univ, inf_of_le_left]
       rw [heq]
       exact h1.preimage (continuous_petal i))
     (union' := by
@@ -1262,7 +1282,7 @@ theorem separableSpace [Countable ι] : SeparableSpace (Bouquet ι) := by
     cases x with
     | center =>
       refine ⟨f (i₀, ⟨0, by norm_num, by norm_num⟩), ?_, ⟨_, rfl⟩⟩
-      simpa [f, petal_zero] using hx
+      simpa only [Rat.cast_zero, Icc.mk_zero, petal_zero, f] using hx
     | pt i r =>
       have hopen : IsOpen (petal i ⁻¹' U) := (isOpen_iff U).mp hUo i
       let rI : I := ⟨r.val, r.property.1.le, r.property.2.le⟩
@@ -1322,16 +1342,16 @@ def edge (g : FreeGroup ι) (i : ι) (t : I) : CayleyTree ι :=
 
 /-- Edge `edge g i` starts at `vertex g`. -/
 lemma edge_zero (g : FreeGroup ι) (i : ι) : edge g i 0 = vertex g := by
-  simp [edge]
+  simp only [edge, Icc.coe_zero, ↓reduceDIte]
 
 /-- Edge `edge g i` ends at `vertex (g * FreeGroup.of i)`. -/
 lemma edge_one (g : FreeGroup ι) (i : ι) : edge g i 1 = vertex (g * FreeGroup.of i) := by
-  simp [edge]
+  simp only [edge, Icc.coe_one, one_ne_zero, ↓reduceDIte]
 
 /-- Edge `edge g i` on the open interval `(0, 1)`. -/
 lemma edge_of_mem_Ioo (g : FreeGroup ι) (i : ι) {t : I} (h0 : 0 < t.val) (h1 : t.val < 1) :
     edge g i t = edgePt g i ⟨t.val, h0, h1⟩ := by
-  simp [edge, h0.ne', h1.ne]
+  simp only [edge, h0.ne', ↓reduceDIte, h1.ne]
 
 /-- The CW (weak) topology on `CayleyTree ι` coinduced by all edge maps `edge g i`. -/
 instance instTopologicalSpace : TopologicalSpace (CayleyTree ι) :=
@@ -1340,7 +1360,7 @@ instance instTopologicalSpace : TopologicalSpace (CayleyTree ι) :=
 /-- A set in `CayleyTree ι` is open iff its preimage under every `edge g i` is open in `I`. -/
 lemma isOpen_iff (U : Set (CayleyTree ι)) :
     IsOpen U ↔ ∀ (g : FreeGroup ι) (i : ι), IsOpen (edge g i ⁻¹' U) := by
-  simp [isOpen_iSup_iff, isOpen_coinduced, Prod.forall]
+  simp only [isOpen_iSup_iff, isOpen_coinduced, Prod.forall]
 
 /-- Every edge characteristic map `edge g i : I → CayleyTree ι` is continuous. -/
 lemma continuous_edge (g : FreeGroup ι) (i : ι) : Continuous (edge g i) := by
@@ -1382,10 +1402,10 @@ lemma smul_edgePt (h g : FreeGroup ι) (i : ι) (r : Ioo (0 : ℝ) 1) :
 lemma smul_edge (h g : FreeGroup ι) (i : ι) (t : I) :
     h • edge g i t = edge (h * g) i t := by
   by_cases h0 : t.val = 0
-  · simp [edge, h0, smul_vertex]
+  · simp only [edge, h0, ↓reduceDIte, smul_vertex]
   · by_cases h1 : t.val = 1
-    · simp [edge, h1, smul_vertex, mul_assoc]
-    · simp [edge, h0, h1, smul_edgePt]
+    · simp only [edge, h1, one_ne_zero, ↓reduceDIte, smul_vertex, mul_assoc]
+    · simp only [edge, h0, ↓reduceDIte, h1, smul_edgePt]
 
 /-- Each deck transformation of `CayleyTree ι` is continuous. -/
 instance instContinuousConstSMul : ContinuousConstSMul (FreeGroup ι) (CayleyTree ι) := by
@@ -1407,19 +1427,19 @@ lemma proj_edge (g : FreeGroup ι) (i : ι) (t : I) :
     proj (edge g i t) = Bouquet.petal i t := by
   by_cases h0 : t.val = 0
   · have ht : t = 0 := Subtype.ext h0
-    subst ht; simp [edge_zero, proj, Bouquet.petal_zero]
+    subst ht; simp only [proj, edge_zero, Bouquet.petal_zero]
   · by_cases h1 : t.val = 1
     · have ht : t = 1 := Subtype.ext h1
-      subst ht; simp [edge_one, proj, Bouquet.petal_one]
+      subst ht; simp only [proj, edge_one, Bouquet.petal_one]
     · have ht0 : 0 < t.val := lt_of_le_of_ne t.property.1 (Ne.symm h0)
       have ht1 : t.val < 1 := lt_of_le_of_ne t.property.2 h1
-      simp [edge_of_mem_Ioo g i ht0 ht1, proj, Bouquet.petal_of_mem_Ioo i ht0 ht1]
+      simp only [proj, edge_of_mem_Ioo g i ht0 ht1, Bouquet.petal_of_mem_Ioo i ht0 ht1]
 
 private lemma freeGroup_of_ne_one (i : ι) : FreeGroup.of i ≠ 1 := by
   classical
   intro h
   have := congrArg FreeGroup.toWord h
-  simp at this
+  simp only [FreeGroup.toWord_of, FreeGroup.toWord_one, List.cons_ne_self] at this
 
 /-- Open neighbourhood of a vertex `g` in `CayleyTree ι` whose `FreeGroup ι`-translates are
 pairwise disjoint. -/
@@ -1447,7 +1467,8 @@ private lemma isOpen_vertexStar (g : FreeGroup ι) : IsOpen (vertexStar g) := by
         by_cases h0 : t.val = 0
         · linarith
         · by_cases ht1 : t.val = 1
-          · simp [edge, ht1, hne1] at ht
+          · simp only [edge, ht1, one_ne_zero, ↓reduceDIte, vertex.injEq, hne1, one_div,
+              reduceCtorEq, and_false, exists_false, or_self] at ht
           · simp only [edge, h0, ht1, ↓reduceDIte, reduceCtorEq, edgePt.injEq, false_or] at ht
             rcases ht with ⟨j, r, hr, _, rfl, hr_eq⟩ | ⟨j, r, _, hgg, rfl, _⟩
             · have : t.val = r.val := congrArg Subtype.val hr_eq
@@ -1455,7 +1476,7 @@ private lemma isOpen_vertexStar (g : FreeGroup ι) : IsOpen (vertexStar g) := by
             · exact (hne2 hgg).elim
       · intro hlt
         by_cases h0 : t.val = 0
-        · left; simp [edge, h0]
+        · left; simp only [edge, h0, ↓reduceDIte]
         · right; left
           have ht0 : 0 < t.val := lt_of_le_of_ne t.property.1 (Ne.symm h0)
           have ht1 : t.val < 1 := by linarith
@@ -1470,7 +1491,8 @@ private lemma isOpen_vertexStar (g : FreeGroup ι) : IsOpen (vertexStar g) := by
         constructor
         · intro ht
           by_cases h0 : t.val = 0
-          · simp [edge, h0, h1] at ht
+          · simp only [edge, h0, ↓reduceDIte, vertex.injEq, h1, one_div, reduceCtorEq, and_false,
+              exists_false, or_self] at ht
           · by_cases ht1 : t.val = 1
             · linarith
             · simp only [edge, h0, ht1, ↓reduceDIte, reduceCtorEq, edgePt.injEq, false_or] at ht
@@ -1482,7 +1504,7 @@ private lemma isOpen_vertexStar (g : FreeGroup ι) : IsOpen (vertexStar g) := by
           by_cases ht1 : t.val = 1
           · left
             have : t = 1 := Subtype.ext ht1
-            subst this; simp [edge_one]
+            subst this; simp only [edge_one, inv_mul_cancel_right]
           · right; right
             have ht0 : 0 < t.val := by linarith
             have ht1' : t.val < 1 := lt_of_le_of_ne t.property.2 ht1
@@ -1495,11 +1517,13 @@ private lemma isOpen_vertexStar (g : FreeGroup ι) : IsOpen (vertexStar g) := by
         ext t
         simp only [mem_preimage, vertexStar, mem_ofPred_eq, mem_empty_iff_false, iff_false]
         by_cases h0 : t.val = 0
-        · simp [edge, h0, h1]
+        · simp only [edge, h0, ↓reduceDIte, vertex.injEq, h1, one_div, reduceCtorEq, and_false,
+            exists_false, or_self, not_false_eq_true]
         · by_cases ht1 : t.val = 1
-          · simp [edge, ht1, hne1]
+          · simp only [edge, ht1, one_ne_zero, ↓reduceDIte, vertex.injEq, hne1, one_div,
+              reduceCtorEq, and_false, exists_false, or_self, not_false_eq_true]
           · rintro (hc | ⟨j, r, _, heq⟩ | ⟨j, r, _, heq⟩)
-            · simp [edge, h0, ht1] at hc
+            · simp only [edge, h0, ↓reduceDIte, ht1, reduceCtorEq] at hc
             · simp only [edge, h0, ht1, ↓reduceDIte, edgePt.injEq] at heq
               exact h1 heq.1
             · simp only [edge, h0, ht1, ↓reduceDIte, edgePt.injEq] at heq
@@ -1523,7 +1547,7 @@ theorem isQuotientCoveringMap_proj : IsQuotientCoveringMap (proj (ι := ι)) (Fr
           rw [isOpen_coinduced, Bouquet.isOpen_iff, isOpen_iff]
           have hcomp : ∀ (g : FreeGroup ι) (i : ι),
               edge g i ⁻¹' (proj ⁻¹' U) = Bouquet.petal i ⁻¹' U := fun g i ↦ by
-            ext t; simp [proj_edge]
+            ext t; simp only [mem_preimage, proj_edge]
           simp only [hcomp]
           exact ⟨fun h _ i ↦ h i, fun h i ↦ h 1 i⟩
       continuous_const_smul := instContinuousConstSMul.continuous_const_smul
@@ -1533,17 +1557,17 @@ theorem isQuotientCoveringMap_proj : IsQuotientCoveringMap (proj (ι := ι)) (Fr
           cases e₂ with
           | vertex g₂ =>
             refine ⟨fun _ ↦ ⟨g₁ * g₂⁻¹, ?_⟩, fun _ ↦ rfl⟩
-            simp [smul_vertex]
+            simp only [smul_vertex, inv_mul_cancel_right]
           | edgePt g₂ i₂ r₂ =>
             constructor
             · intro h; cases h
-            · rintro ⟨h, hh⟩; simp [smul_edgePt] at hh
+            · rintro ⟨h, hh⟩; simp only [smul_edgePt, reduceCtorEq] at hh
         | edgePt g₁ i₁ r₁ =>
           cases e₂ with
           | vertex g₂ =>
             constructor
             · intro h; cases h
-            · rintro ⟨h, hh⟩; simp [smul_vertex] at hh
+            · rintro ⟨h, hh⟩; simp only [smul_vertex, reduceCtorEq] at hh
           | edgePt g₂ i₂ r₂ =>
             constructor
             · intro h
@@ -1570,9 +1594,9 @@ theorem isQuotientCoveringMap_proj : IsQuotientCoveringMap (proj (ι := ι)) (Fr
                 · rintro ⟨s, hs⟩
                   by_contra hnot
                   by_cases h0 : t.val = 0
-                  · simp [edge, h0] at hs
+                  · simp only [edge, h0, ↓reduceDIte, reduceCtorEq] at hs
                   · by_cases h1 : t.val = 1
-                    · simp [edge, h1] at hs
+                    · simp only [edge, h1, one_ne_zero, ↓reduceDIte, reduceCtorEq] at hs
                     · exact hnot ⟨lt_of_le_of_ne t.property.1 (Ne.symm h0),
                         lt_of_le_of_ne t.property.2 h1⟩
                 · rintro ⟨h0, h1⟩
@@ -1586,9 +1610,9 @@ theorem isQuotientCoveringMap_proj : IsQuotientCoveringMap (proj (ι := ι)) (Fr
                   not_exists]
                 intro s hs
                 by_cases h0 : t.val = 0
-                · simp [edge, h0] at hs
+                · simp only [edge, h0, ↓reduceDIte, reduceCtorEq] at hs
                 · by_cases h1 : t.val = 1
-                  · simp [edge, h1] at hs
+                  · simp only [edge, h1, one_ne_zero, ↓reduceDIte, reduceCtorEq] at hs
                   · simp only [edge, h0, h1, ↓reduceDIte, edgePt.injEq] at hs
                     exact hgi ⟨hs.1, hs.2.1⟩
               rw [heq]
@@ -1604,17 +1628,17 @@ theorem isQuotientCoveringMap_proj : IsQuotientCoveringMap (proj (ι := ι)) (Fr
           · rcases hhxU with hEq | ⟨_, _, _, hEq⟩ | ⟨_, _, _, hEq⟩
             · simp only [smul_vertex, vertex.injEq] at hEq
               exact mul_right_cancel (hEq.trans (one_mul g).symm)
-            · simp [smul_vertex] at hEq
-            · simp [smul_vertex] at hEq
+            · simp only [smul_vertex, reduceCtorEq] at hEq
+            · simp only [smul_vertex, reduceCtorEq] at hEq
           · rcases hhxU with hEq | ⟨j, s, _, hEq⟩ | ⟨j, s, hs, hEq⟩
-            · simp [smul_edgePt] at hEq
+            · simp only [smul_edgePt, reduceCtorEq] at hEq
             · simp only [smul_edgePt, edgePt.injEq] at hEq
               exact mul_right_cancel (hEq.1.trans (one_mul g).symm)
             · simp only [smul_edgePt, edgePt.injEq] at hEq
               rcases hEq with ⟨_, rfl, rfl⟩
               linarith
           · rcases hhxU with hEq | ⟨j, s, hs, hEq⟩ | ⟨j, s, _, hEq⟩
-            · simp [smul_edgePt] at hEq
+            · simp only [smul_edgePt, reduceCtorEq] at hEq
             · simp only [smul_edgePt, edgePt.injEq] at hEq
               rcases hEq with ⟨_, rfl, rfl⟩
               linarith
@@ -1637,8 +1661,9 @@ private lemma stepEdge_zero (g : FreeGroup ι) (l : ι × Bool) :
     stepEdge g l 0 = vertex g := by
   rcases l with ⟨i, b⟩
   cases b
-  · simp [stepEdge, edge_one]
-  · simp [stepEdge, edge_zero]
+  · simp only [stepEdge, Bool.false_eq_true, ↓reduceIte, unitInterval.symm_zero, edge_one,
+      inv_mul_cancel_right]
+  · simp only [stepEdge, ↓reduceIte, edge_zero]
 
 private lemma stepEdge_one (g : FreeGroup ι) (l : ι × Bool) :
     stepEdge g l 1 = vertex (g * FreeGroup.mk [l]) := by
@@ -1646,10 +1671,10 @@ private lemma stepEdge_one (g : FreeGroup ι) (l : ι × Bool) :
   cases b
   · have hmk : FreeGroup.mk [(i, false)] = (FreeGroup.of i)⁻¹ := rfl
     rw [hmk]
-    simp [stepEdge, edge_zero]
+    simp only [stepEdge, Bool.false_eq_true, ↓reduceIte, unitInterval.symm_one, edge_zero]
   · have hmk : FreeGroup.mk [(i, true)] = FreeGroup.of i := rfl
     rw [hmk]
-    simp [stepEdge, edge_one]
+    simp only [stepEdge, ↓reduceIte, edge_one]
 
 /-- Piecewise-linear geodesic path in `CayleyTree ι` starting at vertex `g` and following the
 letters of `w` at unit speed, clamped outside `[0, w.length]`. -/
@@ -1666,7 +1691,7 @@ private lemma wordPath_of_nonpos (g : FreeGroup ι) (w : List (ι × Bool)) {u :
   | cons l tl =>
     have hu1 : u ≤ 1 := by linarith
     have h0 : Set.projIcc (0 : ℝ) 1 zero_le_one u = 0 := Set.projIcc_of_le_left zero_le_one hu
-    simp [wordPath, hu1, h0, stepEdge_zero]
+    simp only [wordPath, hu1, ↓reduceIte, h0, stepEdge_zero]
 
 private lemma wordPath_of_ge_length (g : FreeGroup ι) (w : List (ι × Bool)) {u : ℝ}
     (hu : (w.length : ℝ) ≤ u) :
@@ -1674,7 +1699,7 @@ private lemma wordPath_of_ge_length (g : FreeGroup ι) (w : List (ι × Bool)) {
   induction w generalizing g u with
   | nil =>
     have h1 : FreeGroup.mk ([] : List (ι × Bool)) = 1 := rfl
-    simp [wordPath, h1]
+    simp only [wordPath, h1, mul_one]
   | cons l tl ih =>
     simp only [List.length_cons, Nat.cast_add, Nat.cast_one] at hu
     by_cases hu1 : u ≤ 1
@@ -1683,7 +1708,7 @@ private lemma wordPath_of_ge_length (g : FreeGroup ι) (w : List (ι × Bool)) {
       subst htl
       have heq1 : u = 1 := by simp at hu; linarith
       subst heq1
-      simp [wordPath, stepEdge_one]
+      simp only [wordPath, Std.le_refl, ↓reduceIte, projIcc_right, Icc.mk_one, stepEdge_one]
     · simp only [wordPath, hu1, ↓reduceIte]
       rw [ih (g * FreeGroup.mk [l]) (by linarith)]
       have hmk : FreeGroup.mk (l :: tl) = FreeGroup.mk [l] * FreeGroup.mk tl := rfl
@@ -1718,13 +1743,13 @@ private lemma wordPath_append (g : FreeGroup ι) (w₁ w₂ : List (ι × Bool))
     simp only [List.cons_append, List.length_cons, Nat.cast_add, Nat.cast_one]
     by_cases hu1 : u ≤ 1
     · have hle : u ≤ (tl.length : ℝ) + 1 := by linarith [Nat.cast_nonneg (α := ℝ) tl.length]
-      simp [wordPath, hu1, hle]
+      simp only [wordPath, hu1, ↓reduceIte, hle]
     · simp only [wordPath, hu1, ↓reduceIte]
       rw [ih (g * FreeGroup.mk [l]) (u - 1)]
       have hiff : u - 1 ≤ (tl.length : ℝ) ↔ u ≤ (tl.length : ℝ) + 1 := by
         constructor <;> intro h <;> linarith
       by_cases h : u ≤ (tl.length : ℝ) + 1
-      · simp [h, hiff.mpr h]
+      · simp only [hiff.mpr h, ↓reduceIte, h]
       · have h' : ¬(u - 1 ≤ (tl.length : ℝ)) := mt hiff.mp h
         simp only [h, h', ↓reduceIte]
         have hmk : FreeGroup.mk (l :: tl) = FreeGroup.mk [l] * FreeGroup.mk tl := rfl
@@ -1755,11 +1780,13 @@ lemma continuous_prod_sigma {α X Y Z : Type*} [TopologicalSpace X] [Topological
           by_cases ha : a = a₀
           · subst ha
             have : Sigma.mk (β := fun _ : α ↦ X) a ⁻¹'
-                (Sigma.mk (β := fun _ : α ↦ X) a '' B) = B := by ext; simp
+                (Sigma.mk (β := fun _ : α ↦ X) a '' B) = B := by ext; simp only [mem_preimage,
+                    mem_image, Sigma.mk.injEq, heq_eq_eq, true_and, exists_eq_right]
             rw [this]; exact hBo
           · have : Sigma.mk (β := fun _ : α ↦ X) a ⁻¹'
                 (Sigma.mk (β := fun _ : α ↦ X) a₀ '' B) = ∅ := by
-              ext; simp [Ne.symm ha]
+              ext; simp only [mem_preimage, mem_image, Sigma.mk.injEq, Ne.symm ha, heq_eq_eq,
+                  false_and, and_false, exists_false, mem_empty_iff_false]
             rw [this]; exact isOpen_empty
         refine Filter.mem_of_superset
           (prod_mem_nhds (hAo.mem_nhds hy₀A) (hBo'.mem_nhds ⟨x₀, hx₀B, rfl⟩)) ?_
@@ -1840,10 +1867,11 @@ theorem contractibleSpace : ContractibleSpace (CayleyTree ι) := by
             change wordPath 1 (g * FreeGroup.of i).toWord
                 (s.val * ((g * FreeGroup.of i).toWord.length : ℝ)) = _
             have hlen : ((g * FreeGroup.of i).toWord.length : ℝ) = (g.toWord.length : ℝ) + 1 := by
-              rw [hpos]; simp
+              rw [hpos]; simp only [List.length_append, List.length_cons, List.length_nil,
+                  zero_add, Nat.cast_add, Nat.cast_one]
             rw [hpos] at hlen ⊢
             rw [hlen]; rfl
-          · simp [edge, h0, h1, Hfun, hpos]
+          · simp only [edge, h0, ↓reduceDIte, h1, hpos, ↓reduceIte, Hfun]
       · have hnot : (g * FreeGroup.of i).toWord ≠ g.toWord ++ [(i, true)] := fun heq ↦ by
           have h1 := congrArg List.length hneg
           have h2 := congrArg List.length heq
@@ -1853,7 +1881,8 @@ theorem contractibleSpace : ContractibleSpace (CayleyTree ι) := by
         by_cases h0 : t.val = 0
         · simp only [edge, h0, ↓reduceDIte, Hfun, sub_zero]
           have hlen : (g.toWord.length : ℝ) = ((g * FreeGroup.of i).toWord.length : ℝ) + 1 := by
-            rw [hneg]; simp
+            rw [hneg]; simp only [List.length_append, List.length_cons, List.length_nil, zero_add,
+                Nat.cast_add, Nat.cast_one]
           rw [← hlen]
         · by_cases h1 : t.val = 1
           · have ht1 : t = 1 := Subtype.ext h1
@@ -1865,7 +1894,7 @@ theorem contractibleSpace : ContractibleSpace (CayleyTree ι) := by
               mul_le_of_le_one_left (Nat.cast_nonneg _) s.property.2
             conv_rhs => rw [hneg]
             rw [wordPath_append, ite_eq_left hle]
-          · simp [edge, h0, h1, Hfun, hnot]
+          · simp only [edge, h0, ↓reduceDIte, h1, hnot, ↓reduceIte, Hfun]
     have hH_cont : Continuous Hfun := by
       refine hq.continuous_lift_prod_right (continuous_prod_sigma fun ⟨g, i⟩ ↦ ?_)
       have hfun : (fun p : I × I ↦ Hfun (p.1, q ⟨(g, i), p.2⟩)) = fun p : I × I ↦
@@ -1932,10 +1961,11 @@ theorem contractibleSpace : ContractibleSpace (CayleyTree ι) := by
               have hmem : 1 - r.val ∈ Icc (0 : ℝ) 1 := ⟨by linarith [r.property.2], hle1⟩
               simp only [wordPath, hle1, ↓reduceIte, Set.projIcc_of_mem zero_le_one hmem, stepEdge,
                 Bool.false_eq_true, ↓reduceIte]
-              have hsimp : g * FreeGroup.of i * (FreeGroup.of i)⁻¹ = g := by simp
+              have hsimp : g * FreeGroup.of i * (FreeGroup.of i)⁻¹ = g := by simp only [
+                  mul_inv_cancel_right]
               have hsig : σ (⟨1 - r.val, hmem⟩ : I) =
                   ⟨r.val, r.property.1.le, r.property.2.le⟩ := by
-                ext; simp [unitInterval.coe_symm_eq]
+                ext; simp only [unitInterval.coe_symm_eq, sub_sub_cancel]
               rw [hsimp, hsig]
               rfl
       }⟩

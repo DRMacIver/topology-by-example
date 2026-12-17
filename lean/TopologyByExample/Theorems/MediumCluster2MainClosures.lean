@@ -50,7 +50,7 @@ private theorem not_mem_hyperfilter_of_finite {α : Type*} [Infinite α] {s : Se
   have hc : sᶜ ∈ (hyperfilter α : Filter α) :=
     hyperfilter_le_cofinite (mem_cofinite.mpr (by simpa using hs))
   have hempty : (∅ : Set α) ∈ (hyperfilter α : Filter α) := by
-    simpa [inter_compl_self] using Filter.inter_mem h hc
+    simpa only [empty_notMem, inf_compl_self, bot_eq_empty] using Filter.inter_mem h hc
   exact Filter.empty_notMem _ hempty
 
 private theorem isPreconnected_pair_of_specializes {X : Type*} [TopologicalSpace X] {x y : X}
@@ -587,7 +587,7 @@ theorem not_kcSpace : ¬KCSpace CompactUltrafilterTopology := by
   rcases hop with hemp | ⟨hu, _⟩
   · exact (Set.singleton_nonempty (nat 0)).ne_empty hemp
   · have hEq : {n : ℕ | nat n ∈ ({nat 0} : Set CompactUltrafilterTopology)} = {0} := by
-      ext n; simp [nat_injective.eq_iff]
+      ext n; simp only [mem_singleton_iff, nat_injective.eq_iff, ofPred_eq_eq_singleton]
     rw [hEq] at hu
     exact not_mem_hyperfilter_of_finite (finite_singleton 0) hu
 
@@ -625,7 +625,8 @@ private theorem isOpen_range_nat : IsOpen (range nat : Set CompactUltrafilterDou
   refine ⟨fun _ ↦ Filter.mem_of_superset Filter.univ_mem fun n _ ↦ ⟨n, rfl⟩,
     fun h ↦ (by rcases h with ⟨n, hn⟩; cases hn), ?_,
     fun c h ↦ (by rcases h with ⟨n, hn⟩; cases hn)⟩
-  have : base ⁻¹' (range nat) = ∅ := by ext c; simp
+  have : base ⁻¹' (range nat) = ∅ := by ext c; simp only [mem_preimage, mem_range, reduceCtorEq,
+      exists_const, mem_empty_iff_false]
   rw [this]; exact isOpen_empty
 
 private theorem isOpen_range_base : IsOpen (range base : Set CompactUltrafilterDoubledCantor) := by
@@ -633,7 +634,7 @@ private theorem isOpen_range_base : IsOpen (range base : Set CompactUltrafilterD
   refine ⟨fun h ↦ (by rcases h with ⟨n, ⟨c, hc⟩⟩; cases hc),
     fun h ↦ (by rcases h with ⟨c, hc⟩; cases hc), ?_,
     fun c h ↦ (by rcases h with ⟨c', hc'⟩; cases hc')⟩
-  have : base ⁻¹' (range base) = univ := by ext c; simp
+  have : base ⁻¹' (range base) = univ := by ext c; simp only [preimage_range, mem_univ]
   rw [this]; exact isOpen_univ
 
 private theorem isOpen_range_nat_union_infty :
@@ -642,13 +643,15 @@ private theorem isOpen_range_nat_union_infty :
   refine ⟨fun _ ↦ Filter.mem_of_superset Filter.univ_mem fun n _ ↦ Or.inl ⟨n, rfl⟩,
     fun _ ↦ by
       have : {n : ℕ | nat n ∉ (range nat ∪ {infty} : Set CompactUltrafilterDoubledCantor)} = ∅ := by
-        ext n; simp
+        ext n; simp only [union_singleton, mem_insert_iff, reduceCtorEq, mem_range, nat.injEq,
+            exists_eq, or_true, not_true_eq_false, ofPred_false, mem_empty_iff_false]
       rw [this]; exact finite_empty,
     ?_, fun c hc ↦ (by
       rcases hc with ⟨n, hn⟩ | h
       · cases hn
       · rw [mem_singleton_iff] at h; cases h)⟩
-  have : base ⁻¹' (range nat ∪ {infty}) = ∅ := by ext c; simp
+  have : base ⁻¹' (range nat ∪ {infty}) = ∅ := by ext c; simp only [union_singleton, mem_preimage,
+      mem_insert_iff, reduceCtorEq, mem_range, exists_const, or_self, mem_empty_iff_false]
   rw [this]; exact isOpen_empty
 
 private theorem isOpenEmbedding_base :
@@ -675,7 +678,7 @@ theorem not_uniqueSequentialLimitsSpace :
   have hseq_ne (n : ℕ) : seq n ≠ c₀ := by
     intro he
     have := congrFun he n
-    simp [seq, c₀] at this
+    simp only [decide_true, Bool.true_eq_false, seq, c₀] at this
   have hseq_tend : Tendsto seq atTop (𝓝 c₀) := by
     rw [tendsto_pi_nhds]
     intro k
@@ -744,7 +747,7 @@ theorem seqCompactSpace : SeqCompactSpace CompactUltrafilterDoubledCantor := by
       have hfin : {k : ℕ | nat k ∉ U}.Finite := hUo.2.1 hinfU
       have hfin_n : {n : ℕ | nat (a n) ∉ U}.Finite := by
         have hEq : {n : ℕ | nat (a n) ∉ U} = ⋃ k ∈ {k | nat k ∉ U}, {n | a n = k} := by
-          ext n; simp
+          ext n; simp only [mem_ofPred_eq, mem_iUnion, exists_prop, exists_eq_right']
         rw [hEq]
         exact hfin.biUnion fun k _ ↦ hrep k
       obtain ⟨N, hN⟩ := hfin_n.bddAbove
@@ -787,7 +790,8 @@ private theorem eventually_eq_of_tendsto_nat {u : ℕ → CompactUltrafilterDoub
         refine ⟨fun _ ↦ Filter.mem_of_superset huV fun n hn ↦ ⟨n, hn, rfl⟩,
           fun h ↦ (by rcases h with ⟨_, _, h⟩; cases h), ?_,
           fun _ h ↦ (by rcases h with ⟨_, _, h⟩; cases h)⟩
-        have : base ⁻¹' W = ∅ := by ext c; simp [W]
+        have : base ⁻¹' W = ∅ := by ext c; simp only [mem_preimage, mem_image, mem_ofPred_eq,
+            reduceCtorEq, and_false, exists_const, mem_empty_iff_false, W]
         rw [this]; exact isOpen_empty
       exact Filter.mem_of_superset (hWo.mem_nhds ⟨k, hkV, rfl⟩) fun x ⟨n, hn, hx⟩ ↦ by
         subst hx; exact hn
@@ -812,7 +816,7 @@ theorem not_sequentialSpace : ¬SequentialSpace CompactUltrafilterDoubledCantor 
     simpa only [compl_compl] using hcl.isOpen_compl
   have hu := hop.1 ⟨0, rfl⟩
   have hEq : {n : ℕ | nat n ∈ ({nat 0} : Set CompactUltrafilterDoubledCantor)} = {0} := by
-    ext n; simp
+    ext n; simp only [mem_singleton_iff, nat.injEq, ofPred_eq_eq_singleton]
   rw [hEq] at hu
   exact not_mem_hyperfilter_of_finite (finite_singleton 0) hu
 
@@ -933,7 +937,8 @@ theorem not_locallyCompactSpace : ¬LocallyCompactSpace CompactUltrafilterDouble
         refine ⟨fun _ ↦ Filter.mem_of_superset huV fun n hn ↦ ⟨n, hn, rfl⟩,
           fun h ↦ (by rcases h with ⟨_, _, h⟩; cases h), ?_,
           fun _ h ↦ (by rcases h with ⟨_, _, h⟩; cases h)⟩
-        have : base ⁻¹' W = ∅ := by ext c; simp [W]
+        have : base ⁻¹' W = ∅ := by ext c; simp only [mem_preimage, mem_image, mem_ofPred_eq,
+            reduceCtorEq, and_false, exists_const, mem_empty_iff_false, W]
         rw [this]; exact isOpen_empty
       exact nhdsWithin_le_nhds (Filter.mem_of_superset (hWo.mem_nhds ⟨k, hkV, rfl⟩)
         fun y ⟨n, hn, hy⟩ ↦ by subst hy; exact hn)
@@ -978,7 +983,7 @@ theorem not_coherentSpace : ¬CoherentSpace CompactUltrafilterDoubledCantor := b
       have hopen : IsOpen (base ⁻¹' U ∩ {c₀}ᶜ) :=
         hUo.2.2.1.inter isClosed_singleton.isOpen_compl
       exact Filter.mem_of_superset (hopen.mem_nhds ⟨hbase, hcc⟩) fun c' ⟨hc'U, hc'ne⟩ ↦ by
-        simpa [f, show c' ≠ c₀ from hc'ne] using hc'U
+        simpa only [mem_preimage, show c' ≠ c₀ from hc'ne, ↓reduceIte, f] using hc'U
   have hK₁ : IsCompact (range f) := isCompact_range hf_cont
   have hK₂ : IsCompact (range base) := isCompact_range continuous_base
   have hsat : ∀ K : Set CompactUltrafilterDoubledCantor, IsSaturated K := fun K ↦
@@ -993,7 +998,7 @@ theorem not_coherentSpace : ¬CoherentSpace CompactUltrafilterDoubledCantor := b
     constructor
     · rintro ⟨⟨c, rfl⟩, ⟨c', hc'⟩⟩
       by_cases hcc : c = c₀
-      · simp [f, hcc] at hc'
+      · simp only [hcc, ↓reduceIte, reduceCtorEq, f] at hc'
       · simp only [f, hcc, ↓reduceIte] at hc'
         exact ⟨c, hcc, by simp [f, hcc]⟩
     · rintro ⟨c, hcc, rfl⟩
@@ -1014,9 +1019,9 @@ theorem not_coherentSpace : ¬CoherentSpace CompactUltrafilterDoubledCantor := b
       exact (hUo k hk).2
     exact hsub hmem
   let c₁ : ℕ → Bool := fun k ↦ decide (k = N)
-  have heq := hN c₁ fun k hk ↦ by simp [c₁, c₀, hk.ne]
+  have heq := hN c₁ fun k hk ↦ by simp only [hk.ne, decide_false, c₁, c₀]
   have := congrFun heq N
-  simp [c₁, c₀] at this
+  simp only [decide_true, Bool.true_eq_false, c₁, c₀] at this
 
 /-- `CompactUltrafilterDoubledCantor` is not semiregular. -/
 theorem not_semiregularSpace : ¬SemiregularSpace CompactUltrafilterDoubledCantor := by
@@ -1086,7 +1091,7 @@ open scoped _root_.OnePoint
 theorem locallyCompactSpace : LocallyCompactSpace Space := by
   have hopen : IsOpen {p : Fin 3 → OnePoint DiscreteReal | ∃ i, p i ≠ ∞} := by
     have hEq : {p : Fin 3 → OnePoint DiscreteReal | ∃ i, p i ≠ ∞} =
-        ⋃ i : Fin 3, {p | p i ≠ ∞} := by ext p; simp
+        ⋃ i : Fin 3, {p | p i ≠ ∞} := by ext p; simp only [ne_eq, mem_ofPred_eq, mem_iUnion]
     rw [hEq]
     exact isOpen_iUnion fun i ↦ isClosed_singleton.isOpen_compl.preimage (continuous_apply i)
   exact hopen.isOpenEmbedding_subtypeVal.locallyCompactSpace
@@ -1183,7 +1188,7 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace Space := by
                 exact_mod_cast this
               exact hq.2 (mem_singleton_iff.mpr (by rw [hEqn]))
             · exact hr ⟨n, (OnePoint.coe_injective hq).symm⟩
-          simp [f, hnot]
+          simp only [hnot, ↓reduceDIte, f]
         exact (continuousAt_const (y := (0 : ℝ))).congr
           (Filter.mem_of_superset (hVo.mem_nhds hpV) fun q hq ↦ (hVzero q hq).symm)
   obtain ⟨⟨M, hM⟩, _⟩ := h.bddAbove_and_bddBelow_range ⟨f, hf_cont⟩
@@ -1216,7 +1221,8 @@ theorem scatteredSpace : ScatteredSpace Space := by
   let J : Finset (Fin 3) := Finset.univ.filter fun i : Fin 3 ↦ p.val i ≠ ∞
   let U : Set Space := {q | ∀ i ∈ J, q.val i = p.val i}
   have hUo : IsOpen U := by
-    have hEq : U = ⋂ i ∈ J, {q : Space | q.val i = p.val i} := by ext q; simp [U]
+    have hEq : U = ⋂ i ∈ J, {q : Space | q.val i = p.val i} := by ext q; simp only [ne_eq,
+        mem_ofPred_eq, mem_iInter, U]
     rw [hEq]
     refine isOpen_biInter_finset fun i hi ↦ ?_
     have hne : p.val i ≠ ∞ := (Finset.mem_filter.mp hi).2
@@ -1323,9 +1329,11 @@ theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace Space := by
         refine ⟨{q | q.val i = (r : OnePoint DiscreteReal)}, ?_, isOpen_coord_eq i r, hpi⟩
         rintro q hq ⟨m, _, rfl⟩
         fin_cases i
-        · simp [axisB] at hq
+        · simp only [ne_eq, Fin.zero_eta, Fin.isValue, mem_ofPred_eq, Matrix.cons_val_zero,
+            infty_ne_coe, axisB] at hq
         · exact hi1 rfl
-        · simp [axisB] at hq
+        · simp only [ne_eq, Fin.reduceFinMk, Fin.isValue, mem_ofPred_eq, Matrix.cons_val,
+            infty_ne_coe, axisB] at hq
     · cases hp1 : p.val 1 with
       | infty => exact (h1 hp1).elim
       | coe r =>
@@ -1374,7 +1382,8 @@ theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace Space := by
   have hinf_range : (range v).Infinite := by
     intro hfin
     have hcovN : (univ : Set ℕ) = ⋃ w ∈ range v, {m | v m = w} := by
-      ext m; simp
+      ext m; simp only [mem_univ, mem_range, iUnion_exists, iUnion_iUnion_eq', mem_iUnion,
+          mem_ofPred_eq, exists_apply_eq_apply']
     exact infinite_univ (hcovN ▸ hfin.biUnion fun w _ ↦ hfin_pre w)
   have hbox (m : ℕ) : ∃ E : Set ℝ, E.Finite ∧ ∀ a : ℝ, a ∉ E →
       (⟨![((DiscreteReal.mk a) : OnePoint DiscreteReal),
@@ -1458,7 +1467,8 @@ private theorem isOpen_onePoint_compl_finite {G : Set DiscreteReal} (hG : G.Fini
       Set (OnePoint DiscreteReal)) := by
   rw [OnePoint.isOpen_iff_of_mem (by simp)]
   have hEq : (((↑) : DiscreteReal → OnePoint DiscreteReal) ⁻¹' (((↑) '' G)ᶜ))ᶜ = G := by
-    ext r; simp [OnePoint.coe_injective.eq_iff]
+    ext r; simp only [preimage_compl, compl_compl, mem_preimage, mem_image,
+        OnePoint.coe_injective.eq_iff, exists_eq_right]
   rw [hEq]
   exact ⟨isClosed_discrete G, hG.isCompact⟩
 
@@ -1650,7 +1660,7 @@ theorem frechetUrysohnSpace : FrechetUrysohnSpace Space := by
     cases hpi : p.val i₀ with
     | infty => exact (hi₀ hpi).elim
     | coe r =>
-      simpa [U, hpi] using isOpen_coord_eq i₀ r
+      simpa only [ne_eq, hpi, U] using isOpen_coord_eq i₀ r
   let j₁ : Fin 3 := if i₀ = 0 then 1 else 0
   let j₂ : Fin 3 := if i₀ = 2 then 1 else 2
   let toProd (q : Space) : OnePoint DiscreteReal × OnePoint DiscreteReal := (q.val j₁, q.val j₂)
@@ -1707,7 +1717,7 @@ theorem cardinality_continuum : Cardinal.mk ScatteredOmegaOneInterval = Cardinal
       right_inv := fun ⟨_, _⟩ ↦ rfl }
   rw [Cardinal.mk_congr e, Cardinal.mk_prod, cardinal_unitInterval, Cardinal.lift_uzero]
   have hω₁ : #OmegaOne = ℵ₁ := by
-    simp [OmegaOne]
+    simp only [OmegaOne, Cardinal.mk_toType, Ordinal.card_omega]
   rw [hω₁, Cardinal.lift_uzero, Cardinal.mul_eq_left Cardinal.aleph0_le_continuum
     Cardinal.aleph_one_le_continuum
     (Cardinal.aleph0_pos.trans Cardinal.aleph0_lt_aleph_one).ne']
@@ -2200,7 +2210,8 @@ theorem not_coherentSpace : ¬CoherentSpace ScatteredOmegaOneDoubleTop := by
       have hopen : IsOpen ({top false}ᶜ : Set ScatteredOmegaOneDoubleTop) := by
         refine ⟨?_, fun c hc ↦ ?_⟩
         · have : base ⁻¹' ({top false}ᶜ : Set ScatteredOmegaOneDoubleTop) = univ := by
-            ext p; simp
+            ext p; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff,
+                reduceCtorEq, not_false_eq_true, mem_univ]
           rw [this]; exact isOpen_univ
         · exact ⟨univ, isOpen_univ, mem_univ _, fun t _ α hEq ↦ by cases hEq⟩
       exact (specLE_iff_forall_isOpen.mp hspec _ hopen (fun hEq ↦ by cases hEq)) rfl
@@ -2210,7 +2221,8 @@ theorem not_coherentSpace : ¬CoherentSpace ScatteredOmegaOneDoubleTop := by
       have hopen : IsOpen ({top true}ᶜ : Set ScatteredOmegaOneDoubleTop) := by
         refine ⟨?_, fun c hc ↦ ?_⟩
         · have : base ⁻¹' ({top true}ᶜ : Set ScatteredOmegaOneDoubleTop) = univ := by
-            ext p; simp
+            ext p; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff,
+                reduceCtorEq, not_false_eq_true, mem_univ]
           rw [this]; exact isOpen_univ
         · exact ⟨univ, isOpen_univ, mem_univ _, fun t _ α hEq ↦ by cases hEq⟩
       exact (specLE_iff_forall_isOpen.mp hspec _ hopen (fun hEq ↦ by cases hEq)) rfl
@@ -2658,7 +2670,7 @@ private theorem cardinal_eq_ambient (d : Diamond) : #(Space d) = #(Fedorchuk.Spa
       invFun := fun | none => point d | some y => y.val
       left_inv := fun x ↦ by by_cases hx : x = point d <;> simp [hx]
       right_inv := fun
-        | none => by simp
+        | none => by simp only [↓reduceDIte]
         | some ⟨y, hy⟩ => by
             have hne : y ≠ point d := hy
             simp [hne] }
@@ -2731,7 +2743,7 @@ private theorem uncountable_open_nhds_point (d : Diamond) {U : Set (Fedorchuk.Sp
     intro hiso
     have hopen : IsOpen ({point d} : Set (Fedorchuk.Space d)) := by
       have hEq : ({point d} : Set (Fedorchuk.Space d)) = Subtype.val '' {(⟨point d, hpK⟩ : K)} := by
-        ext z; simp
+        ext z; simp only [mem_singleton_iff, image_singleton]
       rw [hEq]
       exact hKcl.isOpen.isOpenEmbedding_subtypeVal.isOpenMap _ hiso
     exact (exists_point d).choose_spec hopen
@@ -3042,7 +3054,7 @@ theorem coNot_isMeagre_univ (d : Diamond) : ¬IsMeagre (univ : Set (CoSpace d)) 
     have hopen : IsOpen (closure s)ᶜ := isClosed_closure.isOpen_compl
     have hne : (closure s)ᶜ.Nonempty := nonempty_compl.mpr hne_univ
     have hcomp' := isCompact_preimage_compl_of_isOpen d hopen hne
-    simpa [preimage_compl, compl_compl] using hcomp'
+    simpa only [preimage_compl, compl_compl] using hcomp'
   have hsigma : SigmaCompactSpace (Space d) := by
     by_cases hSne : S.Nonempty
     · obtain ⟨f, hf⟩ := hSc.exists_surjective hSne
@@ -3085,7 +3097,8 @@ theorem coNot_isMeagre_univ (d : Diamond) : ¬IsMeagre (univ : Set (CoSpace d)) 
       ⟨(f n).val, Finset.mem_image_of_mem _ (hFfin.mem_toFinset.mpr hnF), hxn⟩
   · rw [not_nonempty_iff_eq_empty] at htne
     refine ⟨∅, fun x hx ↦ ?_⟩
-    simpa [htne] using htcov hx
+    simpa only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, mem_empty_iff_false,
+        htne] using htcov hx
 
 end PuncturedFedorchuk
 
@@ -3169,7 +3182,8 @@ theorem not_ccc_of_uncountable [Uncountable X] :
     rw [preimage_range] at hpre
     have : Countable {y : X // y ≠ x₀} := countable_univ_iff.mp hpre
     exact Set.countable_coe_iff.mp this
-  have hEq : (univ : Set X) = insert x₀ {y : X | y ≠ x₀} := by ext y; simp [em]
+  have hEq : (univ : Set X) = insert x₀ {y : X | y ≠ x₀} := by ext y; simp only [mem_univ, ne_eq,
+      mem_insert_iff, mem_ofPred_eq, em]
   exact not_countable_univ (α := X) (hEq ▸ hsub_count.insert x₀)
 
 /-- If `X` is uncountable, `CompleteArcSpace X` has no countable dispersion set. -/
@@ -3673,7 +3687,8 @@ theorem not_ccc_of_uncountable [Uncountable X] :
     rw [preimage_range] at hpre
     have : Countable {y : X // y ≠ x₀} := countable_univ_iff.mp hpre
     exact Set.countable_coe_iff.mp this
-  have hEq : (univ : Set X) = insert x₀ {y : X | y ≠ x₀} := by ext y; simp [em]
+  have hEq : (univ : Set X) = insert x₀ {y : X | y ≠ x₀} := by ext y; simp only [mem_univ, ne_eq,
+      mem_insert_iff, mem_ofPred_eq, em]
   exact not_countable_univ (α := X) (hEq ▸ hsub_count.insert x₀)
 
 /-- If `X` is uncountable, `CompleteBernsteinSpace X` has no countable dispersion set. -/
@@ -5183,7 +5198,8 @@ theorem condensed_star_not_frechetUrysohnSpace {B : Type} [TopologicalSpace B] [
   · obtain ⟨n₀, hn₀inf⟩ := hrep
     let U₀ : Set B := {anchor, seq n₀}ᶜ
     have hU₀o : IsOpen U₀ := ((finite_singleton (seq n₀)).insert anchor).isClosed.isOpen_compl
-    have hbU₀ : bstar ∈ U₀ := by simp [U₀, hbstar_ne, (hseq_ne_star n₀).symm]
+    have hbU₀ : bstar ∈ U₀ := by simp only [mem_compl_iff, mem_insert_iff, hbstar_ne,
+        mem_singleton_iff, (hseq_ne_star n₀).symm, or_self, not_false_eq_true, U₀]
     let T : (B ⊕ ℝ) → Bool → Set BernsteinNiemytzkiCorkscrew.Space :=
       fun _ c ↦ if c then {Space.neg}ᶜ else ∅
     let W : Set (Condensed B attach) := grow attach U₀ (fun _ ↦ ∅) T
@@ -5537,7 +5553,7 @@ theorem isMeagre_univ : IsMeagre (univ : Set HewittStarDoubledCircle) := by
       exfalso
       have hre : (seqPt m : ℂ).re = (-1 : ℂ).re := by
         have := congrArg (fun w : Circle ↦ (w : ℂ).re) hm
-        simpa using this.symm
+        simpa only [Complex.neg_re, Complex.one_re, Circle.coe_neg, Circle.coe_one] using this.symm
       have hpos : 0 < (seqPt m : ℂ).re := by
         rw [seqPt, Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
         apply Real.cos_pos_of_mem_Ioo
@@ -5587,7 +5603,8 @@ theorem not_ccc :
   have hne : pt (Circle.exp t.val) ≠ anchorBase := fun h ↦ by
     have hre : (Circle.exp t.val : ℂ).re = -1 := by
       have := congrArg (fun w : CircleDoubledSequence ↦ (proj w : ℂ).re) h
-      simpa [proj, anchorBase] using this
+      simpa only [Circle.coe_exp, Complex.exp_ofReal_mul_I_re, proj, anchorBase, Circle.coe_neg,
+          Circle.coe_one, Complex.neg_re, Complex.one_re] using this
     have hpos : 0 < (Circle.exp t.val : ℂ).re := by
       rw [Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
       apply Real.cos_pos_of_mem_Ioo
@@ -5625,7 +5642,8 @@ theorem not_frechetUrysohnSpace : ¬FrechetUrysohnSpace HewittStarDoubledCircle 
   have hseq_ne_anc (n : ℕ) : seq n ≠ anchorBase := fun h ↦ by
     have hre : (seqPt n : ℂ).re = (-1 : ℂ).re := by
       have := congrArg (fun w : CircleDoubledSequence ↦ (proj w : ℂ).re) h
-      simpa [seq, proj, anchorBase] using this
+      simpa only [Complex.neg_re, Complex.one_re, proj, anchorBase, Circle.coe_neg, Circle.coe_one,
+          seq] using this
     have hpos : 0 < (seqPt n : ℂ).re := by
       rw [seqPt, Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
       apply Real.cos_pos_of_mem_Ioo
@@ -5637,7 +5655,7 @@ theorem not_frechetUrysohnSpace : ¬FrechetUrysohnSpace HewittStarDoubledCircle 
   have hseq_ne_star (n : ℕ) : seq n ≠ pt (1 : Circle) := fun h ↦ by
     have h1 : Circle.exp (seqAngle n) = Circle.exp (0 : ℝ) := by
       have := congrArg proj h
-      simpa [seq, seqPt, proj] using this
+      simpa only [Circle.exp_zero, proj, seqPt, seq] using this
     have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
     have h2 := Circle.exp_injOn_Icc hlt
       ⟨by dsimp [seqAngle]; positivity,
@@ -5655,7 +5673,8 @@ theorem not_frechetUrysohnSpace : ¬FrechetUrysohnSpace HewittStarDoubledCircle 
       dsimp [seqAngle]; push_cast; ring_nf
     have h1 : Tendsto seqPt atTop (𝓝 (1 : Circle)) := by
       change Tendsto (fun n ↦ Circle.exp (seqAngle n)) atTop (𝓝 (1 : Circle))
-      simpa [Function.comp_def] using (Circle.exp.continuous.tendsto 0).comp h0
+      simpa only [Function.comp_def,
+          Circle.exp_zero] using (Circle.exp.continuous.tendsto 0).comp h0
     exact (continuous_pt.tendsto 1).comp h1
   let idx : ℕ → CircleDoubledSequence ⊕ ℝ := fun n ↦
     starEnum.symm (0, ⟨RawPoint.base (seq n), fun h ↦ hseq_ne_anc n (RawPoint.base.inj h)⟩)

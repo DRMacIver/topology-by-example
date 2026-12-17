@@ -65,7 +65,7 @@ theorem isClosed_atMost {Z : Type*} [TopologicalSpace Z] (P : Z → D → Prop)
   have heq : atMost D P n =
       ⋂ s : Finset D, ⋂ _ : n < s.card, ⋃ i ∈ s, {f : Z | ¬P f i} := by
     ext f
-    simp [atMost]
+    simp only [atMost, mem_ofPred_eq, mem_iInter, mem_iUnion, exists_prop]
   rw [heq]
   exact isClosed_iInter fun s ↦ isClosed_iInter fun _ ↦
     s.finite_toSet.isClosed_biUnion fun i _ ↦ (h i).isClosed_compl
@@ -134,12 +134,14 @@ theorem continuous_clip : Continuous clip :=
 /-- Values at most one disappear under the threshold. -/
 theorem clip_zero {r : ℝ} (hr : r ≤ 1) : clip r = 0 := by
   apply Subtype.ext
-  simp [clip, max_eq_left (sub_nonpos.mpr hr)]
+  simp only [clip, max_eq_left (sub_nonpos.mpr hr), zero_le_one, inf_of_le_right, Icc.mk_zero,
+      Icc.coe_zero]
 
 /-- A unit-interval value can be prescribed by adding one before thresholding. -/
 theorem clip_shift (y : unitInterval) : clip ((y : ℝ) + 1) = y := by
   apply Subtype.ext
-  simp [clip, max_eq_right y.property.1, min_eq_right y.property.2]
+  simp only [clip, add_sub_cancel_right, max_eq_right y.property.1, min_eq_right y.property.2,
+      Subtype.coe_eta]
 
 end TopologyByExample.OpenProblems.Solutions.FiniteCoordinates
 
@@ -218,10 +220,12 @@ private theorem spikes_tend (f : CpSpace Y) (n : ℕ) : Tendsto (spike f n) atTo
   apply tendsto_const_nhds.congr'
   obtain ⟨i, y⟩ := x
   induction y using OnePoint.rec with
-  | infty => exact Eventually.of_forall fun k ↦ by simp [spike, Set.piecewise]
+  | infty => exact Eventually.of_forall fun k ↦ by simp only [spike, piecewise, mem_preimage,
+      mem_singleton_iff, OnePoint.infty_ne_coe, ↓reduceIte]
   | coe j =>
     filter_upwards [eventually_gt_atTop j] with k hk
-    simp [spike, Set.piecewise, Nat.ne_of_lt hk]
+    simp only [spike, piecewise, mem_preimage, mem_singleton_iff, OnePoint.some_eq_iff,
+        Nat.ne_of_lt hk, ↓reduceIte]
 
 /-- The discrete natural numbers fail S-stability. -/
 public theorem nat_not_sStable : ¬ IsSStable ℕ := by
@@ -244,8 +248,10 @@ public theorem nat_lStable : IsLStable ℕ := by
   let h : CpSpace ℕ ≃ₜ CpSpace (ℕ ⊕ A) :=
     { toFun := fun f ↦ ⟨f.val ∘ e, continuous_of_discreteTopology⟩
       invFun := fun g ↦ ⟨g.val ∘ e.symm, continuous_of_discreteTopology⟩
-      left_inv := fun f ↦ by apply Subtype.ext; funext x; simp
-      right_inv := fun g ↦ by apply Subtype.ext; funext x; simp
+      left_inv := fun f ↦ by apply Subtype.ext; funext x; simp only [comp_apply,
+          Equiv.apply_symm_apply]
+      right_inv := fun g ↦ by apply Subtype.ext; funext x; simp only [comp_apply,
+          Equiv.symm_apply_apply]
       continuous_toFun := (continuous_pi fun x ↦
         (continuous_apply (A := fun _ : ℕ ↦ ℝ) (e x)).comp
           (show Continuous (fun f : CpSpace ℕ ↦ f.val) from continuous_subtypeVal)).subtype_mk _
@@ -362,7 +368,7 @@ private theorem sub_sep (s : Set X) : SeparableSpace s := by
   refine ⟨(Subtype.val ⁻¹' a), hac.preimage Subtype.val_injective, ?_⟩
   rw [Subtype.dense_iff, image_preimage_eq_of_subset]
   · exact hcl
-  · simpa using has
+  · simpa only [Subtype.range_coe_subtype, ofPred_mem_eq] using has
 
 private theorem sub_lind (s : Set X) : LindelofSpace s := by
   apply isLindelof_iff_lindelofSpace.mp
@@ -420,7 +426,7 @@ private theorem hd_big : #points ≤ topHereditaryDensity Y := by
   · exact ⟨_, univ, dense_univ, rfl⟩
   rintro κ ⟨s, hd, rfl⟩
   have he : s = Set.univ := (isClosed_discrete s).closure_eq.symm.trans hd.closure_eq
-  simp [he]
+  simp only [he, mk_univ, Std.le_refl]
 
 private theorem hl_big : #points ≤ topHereditaryLindelof Y := by
   refine le_trans ?_ (le_ciSup (f := fun s : Set Y => topLindelofDegree s) bddAbove_of_small points)
@@ -840,14 +846,14 @@ def insertPoint (n : ℕ) (p : Product G) (x : G n) : Product G :=
 
 theorem insertPoint_of_lt {n i : ℕ} (p : Product G) (x : G n) (hi : i < n) :
     insertPoint G n p x i = p i := by
-  simp [insertPoint, update_of_ne hi.ne, hi]
+  simp only [insertPoint, update_of_ne hi.ne, hi, ↓reduceIte]
 
 theorem insertPoint_of_gt {n i : ℕ} (p : Product G) (x : G n) (hi : n < i) :
     insertPoint G n p x i = Sum.inl () := by
-  simp [insertPoint, update_of_ne hi.ne', hi.not_gt]
+  simp only [insertPoint, update_of_ne hi.ne', hi.not_gt, ↓reduceIte]
 
 @[simp] theorem insertPoint_same (n : ℕ) (p : Product G) (x : G n) :
-    insertPoint G n p x n = Sum.inr x := by simp [insertPoint]
+    insertPoint G n p x n = Sum.inr x := by simp only [insertPoint, update_self]
 
 variable [∀ n, TopologicalSpace (G n)] [∀ n, CompactSpace (G n)] [∀ n, MetrizableSpace (G n)]
   [∀ n, ConnectedSpace (G n)]
@@ -906,14 +912,14 @@ def sheet (n : ℕ) (x : G n) : space G :=
 theorem sheet_injective (n : ℕ) : Injective (sheet G n) := by
   intro x y h
   have := congrArg (fun p : space G ↦ p.val n) h
-  simpa [sheet] using this
+  simpa only [sheet, insertPoint_same, Sum.inr.injEq] using this
 
 theorem continuous_sheet (n : ℕ) : Continuous (sheet G n) := by
   apply Continuous.subtype_mk
   refine continuous_pi fun i ↦ ?_
   by_cases hi : i = n
   · subst i
-    simpa using (continuous_inr : Continuous (Sum.inr : G n → Unit ⊕ G n))
+    simpa only [insertPoint_same] using (continuous_inr : Continuous (Sum.inr : G n → Unit ⊕ G n))
   · simp only [insertPoint, update_of_ne hi]
     exact continuous_const
 
@@ -1324,7 +1330,7 @@ theorem continuous_ext [PseudocompactSpace P] (f : CpSpace P) : Continuous (ext 
 /-- The extension agrees with the function on the image of `P`. -/
 @[simp]
 theorem ext_unit [PseudocompactSpace P] (f : CpSpace P) (x : P) : ext f (ι x) = f.val x := by
-  simp [ext, stoneCechExtend_stoneCechUnit, toIcc]
+  simp only [ext, stoneCechExtend_stoneCechUnit, toIcc]
 
 /-- Two continuous functions on `StoneCech P` agreeing on the image of `P` are equal. -/
 theorem eq_of_unit {F G : StoneCech P → ℝ} (hF : Continuous F) (hG : Continuous G)
@@ -1389,7 +1395,7 @@ theorem iUnion_eq_univ_of_closed [PseudocompactSpace P] (C : ℕ → Set (StoneC
     exact mul_le_of_le_one_right (by positivity) this.2
   have hwc : Continuous w :=
     continuous_tsum (fun k => continuous_const.mul (hu k)) hsum hbd
-  have hwp : w p = 0 := by simp [hw, hu0]
+  have hwp : w p = 0 := by simp only [hw, one_div, inv_pow, hu0, mul_zero, tsum_zero]
   have hpos : ∀ x, 0 < w (ι x) := fun x => by
     obtain ⟨k, hk⟩ := hP x
     have hs : Summable (fun j => (1 / 2 : ℝ) ^ j * u j (ι x)) :=
@@ -1462,7 +1468,7 @@ theorem fort_surjection : ∃ φ : CpSpace (_root_.OnePoint D) → Y D, Continuo
   have hv : Tendsto v cofinite (𝓝 0) := by
     apply tendsto_const_nhds.congr'
     filter_upwards [y.property.eventually_cofinite_notMem] with d hd
-    simp [v, show y.val d = 0 from not_not.mp hd]
+    simp only [ne_eq, show y.val d = 0 from not_not.mp hd, ↓reduceIte, v]
   let g := continuousMapMkDiscrete v 0 hv
   refine ⟨⟨g, g.continuous⟩, Subtype.ext (funext fun d ↦ ?_)⟩
   change clip (v d - 0) = y.val d
@@ -1653,7 +1659,8 @@ private theorem bounded (v : Y D) (x : _root_.OnePoint D) : ‖toMap v x‖ ≤ 
   | infty => change ‖(0 : ℝ)‖ ≤ 1; norm_num
   | coe d =>
     change ‖(v.val d : ℝ)‖ ≤ 1
-    simpa [Real.norm_eq_abs, abs_of_nonneg (v.val d).property.1] using (v.val d).property.2
+    simpa only [ne_eq, Real.norm_eq_abs,
+        abs_of_nonneg (v.val d).property.1] using (v.val d).property.2
 
 private theorem toMap_continuous (x : _root_.OnePoint D) : Continuous fun v : Y D ↦ toMap v x := by
   induction x using OnePoint.rec with
@@ -1716,7 +1723,7 @@ theorem encode (h : D → ℝ) (hh : ∀ d, h d ∈ Icc (0 : ℝ) 1)
 /-- Every decoded series vanishes at the added point. -/
 @[simp] theorem decode_infty (v : ℕ → Y D) : decode v ∞ = 0 := by
   change (∑' n, wt n * (0 : ℝ)) = 0
-  simp
+  simp only [mul_zero, tsum_zero]
 
 end TopologyByExample.OpenProblems.Solutions.OkunevSeries
 
@@ -1781,7 +1788,7 @@ abbrev Stage := (𝔠 : Cardinal.{0}).ord.ToType
 
 /-- Every stage has fewer than continuum many predecessors. -/
 theorem prev_small (i : Stage) : #(Iio i) < 𝔠 := by
-  have he : #Stage = 𝔠 := by simp [Stage]
+  have he : #Stage = 𝔠 := by simp only [Stage, mk_toType, card_ord]
   exact (Cardinal.mk_Iio_lt i (by rw [he, Ordinal.type_toType])).trans_eq he
 
 open TopologicalSpace in
@@ -1855,7 +1862,7 @@ private theorem hits_open [T35Space X]
   let f : CpSpace X := ⟨fun y => 1 - (u y : ℝ), continuous_const.sub huc.subtypeVal⟩
   have hf (y : X) (hy : y ∈ K) : f.val y = 0 := by
     have e : u y = 1 := hu1 hy
-    simp [f, e]
+    simp only [e, Icc.coe_one, sub_self, f]
   refine ⟨{q | (T f).val (g q) ≠ 0}, ?_, isOpen_ne_fun ((T f).property.comp hg)
     continuous_const, ?_⟩
   · intro q hq
@@ -2105,7 +2112,7 @@ theorem continuous_tile (b n) {F : Z → ℝ} (hF : Continuous F) :
   · intro c r u
     refine tendsto_nhds_of_eventually_eq ?_
     filter_upwards [(eventually_gt_atTop n).filter_mono u.property] with m hm
-    simp [tile, seq, show m + δ c ≠ n by omega]
+    simp only [comp_apply, tile, seq, show m + δ c ≠ n by omega, and_false, ↓reduceIte]
 
 theorem graph_of_sheet (b n) (x : Sheet d b) :
     atGraph d b (label (sheet δ b n x)) = x.val := by
@@ -2119,7 +2126,7 @@ theorem isEmbedding_sheet (b n) : IsEmbedding (sheet (d := d) δ b n) := by
   have hv : g ∘ sheet δ b n = fun x : Sheet d b => (x.val.1, x.val.2.val) := by
     funext x
     obtain ⟨x, r, rfl⟩ := x
-    simp [g, sheet, tile, label, atGraph]
+    simp only [label, tile, atGraph, comp_apply, sheet, and_self, ↓reduceIte, g]
   refine IsEmbedding.of_comp (continuous_sheet b n) hg ?_
   rw [hv]
   exact (IsEmbedding.id.prodMap IsEmbedding.subtypeVal).comp IsEmbedding.subtypeVal
@@ -2133,15 +2140,16 @@ private theorem injective_eval : Injective (eval : Sky d δ → _) := by
     have he := eq _ (continuous_tile b n (continuous_const (y := (1 : ℝ))))
     cases y with
     | node c m t =>
-      have hm : c = b ∧ m = n := by by_contra hn; simp [tile, hn] at he
+      have hm : c = b ∧ m = n := by by_contra hn; simp only [tile, and_self, ↓reduceIte, hn,
+          one_ne_zero] at he
       change r = t at hl
       rw [hm.1, hm.2, hl]
-    | roof u t => simp [tile] at he
+    | roof u t => simp only [tile, and_self, ↓reduceIte, one_ne_zero] at he
   | roof u r =>
     cases y with
     | node c m t =>
       have he := eq _ (continuous_tile c m (continuous_const (y := (1 : ℝ))))
-      simp [tile] at he
+      simp only [tile, and_self, ↓reduceIte, zero_ne_one] at he
     | roof v t =>
       have hu : u.val = v.val := by
         by_contra hne
@@ -2230,12 +2238,13 @@ def spike (x : Pt B) : CpSpace (Pt B) :=
 @[simp] theorem spike_tip : spike (tip : Pt B) = const 0 := by simp [spike]
 
 theorem spike_self {x : Pt B} (h : x ≠ tip) : (spike x).val x = 1 := by
-  simp [spike, h]
+  simp only [spike, h, ↓reduceDIte, mem_singleton_iff, indicator_of_mem]
 
 theorem spike_other {x y : Pt B} (h : x ≠ y) : (spike x).val y = 0 := by
   by_cases hx : x = tip
-  · simp [hx, const]
-  · simp [spike, hx, h.symm]
+  · simp only [hx, spike_tip, const]
+  · simp only [spike, hx, ↓reduceDIte, mem_singleton_iff, h.symm, not_false_eq_true,
+      indicator_of_notMem]
 
 /-- Prescribing arbitrary values on a transversal is continuous. -/
 def onSelection (s : ∀ n, Grid n) (a : ℕ → ℝ) : CpSpace (Pt Empty) := by
@@ -2311,16 +2320,20 @@ private theorem selection_vanishes {H : Set (LpSpace (Pt Empty))} (hH : IsCompac
     change (onSelection s (b n r)).val x =
       (onSelection s a).val x + r * (spike (cell n (s n))).val x
     cases x with
-    | tip => simp [spike_other, onSelection]
+    | tip => simp only [onSelection, ne_eq, reduceCtorEq, not_false_eq_true, spike_other, mul_zero,
+        add_zero]
     | extra i => exact i.elim
     | cell j q =>
       by_cases h : j = n
       · subst j
         by_cases hq : q = s n
         · subst q
-          simp [spike_self, onSelection, b]
-        · simp [spike_other, onSelection, b, hq, Ne.symm hq]
-      · simp [spike_other, onSelection, b, h, Ne.symm h]
+          simp only [onSelection, ↓reduceIte, ne_eq, reduceCtorEq, not_false_eq_true, spike_self,
+              mul_one, b]
+        · simp only [onSelection, hq, ↓reduceIte, ne_eq, cell.injEq, heq_eq_eq, Ne.symm hq,
+            and_false, not_false_eq_true, spike_other, mul_zero, add_zero, b]
+      · simp only [onSelection, h, ↓reduceIte, ne_eq, cell.injEq, Ne.symm h, false_and,
+          not_false_eq_true, spike_other, mul_zero, add_zero, b]
   filter_upwards [hb] with n hn L hL
   by_contra hz
   let r := ((k : ℝ) + 1 - ev L (onSelection s a)) / ev L (spike (cell n (s n)))
@@ -2377,18 +2390,19 @@ private theorem basisFor (s : Finset X) [DecidableEq X] :
     fun i j hj => ?_⟩
   change 1 - (u i j : ℝ) = _
   by_cases h : j = i
-  · simp [h, hu0]
+  · simp only [h, hu0, Icc.coe_zero, sub_zero, ↓reduceIte]
   · have hh : u i j = 1 := hu1 i (show j ∈ (↑(s.erase i) : Set X) by simp [h, hj])
-    simp [hh, h]
+    simp only [hh, Icc.coe_one, sub_self, h, ↓reduceIte]
 
 omit [T35Space X] in
 private theorem interpolate (s : Finset X) [DecidableEq X] (g : X → C(X, ℝ))
     (hg : ∀ i, ∀ j ∈ s, g i j = if j = i then 1 else 0) (r : X → ℝ) (j : X)
     (hj : j ∈ s) : (∑ i ∈ s, r i • g i : C(X, ℝ)) j = r j := by
   rw [ContinuousMap.sum_apply, Finset.sum_eq_single_of_mem j hj]
-  · simp [hg j j hj]
+  · simp only [ContinuousMap.coe_smul, Pi.smul_apply, hg j j hj, ↓reduceIte, smul_eq_mul, mul_one]
   · intro i _ hij
-    simp [hg i j hj, Ne.symm hij]
+    simp only [ContinuousMap.coe_smul, Pi.smul_apply, hg i j hj, Ne.symm hij, ↓reduceIte,
+        smul_eq_mul, mul_zero]
 
 /-- A row of a continuous linear map in the pointwise topology depends on finitely many
 coordinates. Scaling converts a local bound to exact equality. -/
@@ -2423,7 +2437,8 @@ theorem has_rows (T : CpSpace X → CpSpace Y) (ht : Continuous T) (hl : IsLinea
     _ = L v := eq f ⟨v, v.continuous⟩ fun j hj => (interpolate s g hg f.val j hj).symm
     _ = ∑ x ∈ s, b x * f.val x := by
       rw [show v = ∑ i ∈ s, f.val i • g i from rfl, map_sum]
-      exact Finset.sum_congr rfl fun i hi => by simp [b, hi, mul_comm]
+      exact Finset.sum_congr rfl fun i hi => by simp only [map_smul, smul_eq_mul,
+          Finsupp.onFinset_apply, hi, ↓reduceIte, mul_comm, b]
     _ = _ := (b.sum_of_support_subset Finsupp.support_onFinset_subset
       (fun x c => c * f.val x) (by simp)).symm
 
@@ -2531,7 +2546,7 @@ private theorem indicator [T35Space Y] {A : Set Y} (hA : A.Finite) (y : Y) :
   refine ⟨⟨fun z ↦ 1 - (v z).val, continuous_const.sub (continuous_subtypeVal.comp hv)⟩,
     by simp [h0], fun z hz hzy ↦ ?_⟩
   have hz' : v z = 1 := h1 (by rw [compl_compl]; exact ⟨hz, hzy⟩)
-  simp [hz']
+  simp only [hz', Icc.coe_one, sub_self]
 
 /-- Two independent readings cannot both factor through one real number. -/
 private theorem two_readings {e : CpSpace X ≃ₜ CpSpace Y} (hl : IsLinearCp e)
@@ -2549,7 +2564,7 @@ private theorem two_readings {e : CpSpace X ≃ₜ CpSpace Y} (hl : IsLinearCp e
   have h0 := (h (linSub v (linSmul (v.val x / u.val x) u)) fun t ht ↦ by
     by_cases heq : t = x
     · subst t
-      simp [linSub, linSmul, div_mul_cancel₀ _ hux]
+      simp only [linSub, linSmul, div_mul_cancel₀ _ hux, sub_self]
     · simp [linSub, linSmul, hv t ht heq, hu t ht heq]).2
   rw [hl.map_sub v (linSmul (v.val x / u.val x) u), hl.2 (v.val x / u.val x) u, hub, hvb,
     mul_zero, sub_zero] at h0
@@ -2960,7 +2975,8 @@ private theorem isolate (r : R) :
   obtain ⟨f, -, hf⟩ := shared (d := d) δ F hc hb
   refine ⟨f, fun u t => hf u t _ ?_⟩
   split
-  next h => exact Eventually.of_forall fun n => by simp [F, h]
+  next h => exact Eventually.of_forall fun n => by simp only [h, dist_self, mul_zero, sub_zero,
+      zero_le_one, sup_of_le_right, F]
   next h =>
     obtain ⟨m, hm⟩ := exists_nat_gt (1 / dist t r)
     filter_upwards [(eventually_ge_atTop m).filter_mono u.property] with n hn
@@ -2984,10 +3000,11 @@ theorem countable_roof {P : Type} [TopologicalSpace P] [SecondCountableTopology 
     obtain ⟨u, r, hp⟩ : ∃ u r, h p = roof u r := p.property
     obtain ⟨f, hf⟩ := isolate (d := d) (δ := δ) r
     have ht := (f.property.comp hc).tendsto p
-    have hfp : 0 < (f.val ∘ h) p := by simp [hp, hf]
+    have hfp : 0 < (f.val ∘ h) p := by simp only [comp_apply, hp, hf, ↓reduceIte, zero_lt_one]
     filter_upwards [hi, ht.eventually (lt_mem_nhds hfp)] with q hq hq'
     obtain ⟨v, t, hv⟩ : ∃ v t, h q = roof v t := q.property
-    have hr : t = r := by by_contra hn; simp [hv, hf, hn] at hq'
+    have hr : t = r := by by_contra hn; simp only [comp_apply, hv, hf, hn, ↓reduceIte,
+        lt_self_iff_false] at hq'
     rw [hp, hv] at hq ⊢
     exact congrArg₂ roof (Subtype.ext hq) hr
   obtain ⟨s, hs, he⟩ := countable_cover_nhds (f := fun p => {q | h q = h p}) hl
@@ -3079,13 +3096,14 @@ theorem embedding (δ ε η : Bool → ℕ) (k : ℕ) (he : ∀ b, δ b + η b =
   apply embedding_of_retraction hi hp
   intro x
   cases x with
-  | node b n r => simp [remap]
+  | node b n r => simp only [remap, add_tsub_cancel_right]
   | roof u r =>
     simp only [remap]
     apply congrArg (fun v ↦ roof v r)
     apply Subtype.ext
     apply Ultrafilter.coe_injective
-    simp [push, comp_def]
+    simp only [push, Ultrafilter.map_map, comp_def, add_tsub_cancel_right, Ultrafilter.map_id',
+        Subtype.coe_eta]
 
 end Sky
 
@@ -3125,7 +3143,7 @@ theorem thinning (s : Set Free) (hs : s.Countable) :
   choose k hk using hx
   let g (n : ℕ) := Nat.pair n (k n)
   have hg (n : ℕ) : n ≤ g n := Nat.left_le_pair _ _
-  have hfg (n : ℕ) : f (g n) = x n := by simp [f, g, hk]
+  have hfg (n : ℕ) : f (g n) = x n := by simp only [Nat.unpair_pair, hk, f, g]
   refine ⟨range g, ?_, fun u hu => ?_⟩
   · intro hfin
     obtain ⟨b, hb⟩ := hfin.bddAbove
@@ -3196,7 +3214,7 @@ private theorem approx_tendsto (f : C) : Tendsto (approx f) atTop (𝓝 f) := by
   dsimp only
   rw [Finset.sum_eq_single_of_mem y hy (fun x _ h => by rw [spike_other h, mul_zero])]
   by_cases h : y = tip
-  · simp [h]
+  · simp only [h, sub_self, spike_tip, zero_mul, add_zero]
   · rw [spike_self h]
     ring
 
@@ -3210,7 +3228,7 @@ private theorem approx_eval (f : C) (L : Lp) (F : Finset X) :
         continuous_const.mul (const 1).property⟩ : C) := by
       apply Subtype.ext
       funext x
-      simp [approx, const]
+      simp only [approx, Finset.sum_empty, add_zero, const, mul_one]
     rw [h, Finset.sum_empty, add_zero]
     exact L.property.2 _ _
   | @insert x F hx ih =>
@@ -3291,7 +3309,7 @@ private theorem support {H : Set Lp} (hH : IsCompact H) :
         continuous_const.mul (const 1).property⟩ : C) := by
       apply Subtype.ext
       funext
-      simp [const]
+      simp only [const, mul_one]
     exact (congrArg (ev L) h).trans ((L.property.2 0 _).trans (zero_mul _))
   | cell k q =>
     apply hn k _ q L hL
@@ -3322,7 +3340,7 @@ theorem first_hemicompact : IsHemicompact (LpSpace (Pt Empty)) := by
     | some x =>
       by_cases h : x ∈ first m
       · exact hx x h L hL
-      · simp [coeff, hm L hL x h]
+      · simp only [coeff, hm L hL x h, abs_zero, Nat.cast_nonneg]
   exact ⟨fun y => (abs_le.mp (hb y)).1, fun y => (abs_le.mp (hb y)).2⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0644
@@ -3552,7 +3570,8 @@ theorem InAny.inter_biInter_finset {ι : Type*} {Φ : CpSpace P → CpSpace Q} {
     (hK : ∀ i ∈ s, InAny Φ q (K i)) : InAny Φ q (L ∩ ⋂ i ∈ s, K i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using hL
+  | empty => simpa only [Finset.notMem_empty, iInter_of_empty, iInter_univ, subset_univ,
+      inf_of_le_left] using hL
   | insert a s _ ih =>
     rw [Finset.set_biInter_insert, ← inter_assoc, inter_right_comm]
     exact (ih fun i hi => hK i (Finset.mem_insert_of_mem hi)).inter
@@ -3563,7 +3582,7 @@ theorem InAny.inter_biInter {ι : Type*} {Φ : CpSpace P → CpSpace Q} {q : Sto
     {L : Set (StoneCech P)} (hL : InAny Φ q L) {K : ι → Set (StoneCech P)} {s : Set ι}
     (hs : s.Finite) (hK : ∀ i ∈ s, InAny Φ q (K i)) : InAny Φ q (L ∩ ⋂ i ∈ s, K i) := by
   have := hL.inter_biInter_finset hs.toFinset (K := K) (fun i hi => hK i (by simpa using hi))
-  simpa using this
+  simpa only [Finite.mem_toFinset] using this
 
 /-- Krupski's Proposition 2.1: for a pointwise uniformly continuous `Φ` and `y ∈ Q`, some
 `A_n(y)` contains the image of a finite subset of `P`. -/
@@ -3593,11 +3612,11 @@ theorem exists_inA_image_finset {Φ : CpSpace P → CpSpace Q}
     rw [this, abs_mul, abs_of_pos (by positivity)]
     calc 1 / (n : ℝ) * |f.val x - g.val x| ≤ 1 / n * 1 :=
           mul_le_mul_of_nonneg_left hx'.le (by positivity)
-      _ < δ := by simpa using hnδ
+      _ < δ := by simpa only [one_div, mul_one] using hnδ
   have tele : ∀ k : ℕ, |(Φ (c 0)).val y - (Φ (c (k / n))).val y| ≤ k := by
     intro k
     induction k with
-    | zero => simp
+    | zero => simp only [CharP.cast_eq_zero, zero_div, sub_self, abs_zero, Std.le_refl]
     | succ k ih =>
       calc |(Φ (c 0)).val y - (Φ (c ((k + 1 : ℕ) / n))).val y|
           ≤ |(Φ (c 0)).val y - (Φ (c (k / n))).val y|
@@ -3632,7 +3651,7 @@ theorem isClosed_setOf_inA_range (Φ : CpSpace P → CpSpace Q) (n m : ℕ) :
         ((cf.comp (continuous_apply i)).sub (cg.comp (continuous_apply i)))) continuous_const
     · exact ⟨hlt, fun i => hfg _ ⟨i, rfl⟩⟩
   have : {q : StoneCech Q | ∃ x : Fin m → StoneCech P, InA Φ n q (range x)} = Prod.fst '' Z := by
-    ext q; simp [hZ]
+    ext q; simp only [mem_ofPred_eq, hZ, mem_image, Prod.exists, exists_and_right, exists_eq_right]
   rw [this]
   exact isClosedMap_fst_of_compactSpace _ hZc
 
@@ -3943,7 +3962,7 @@ private theorem missing (k : ℕ) (L : DualY) :
       cases x with
       | extra b =>
         filter_upwards [eventually_gt_atTop b] with i hi
-        simpa using hi.ne'
+        simpa only [ne_eq, extra.injEq] using hi.ne'
       | _ => exact Eventually.of_forall fun _ => by simp
     filter_upwards [hx] with i hi
     change (0 : ℝ) + r i * (spike (extra i)).val x = 0
@@ -3979,7 +3998,7 @@ private theorem tends_to_zero (m : ℕ → ℕ) :
   have hM₀ : 0 ≤ M := (abs_nonneg _).trans (hb 0)
   have hzero : ev (partialSum 0 0) f = 0 := by
     change scale 0 * (∑ i ∈ Finset.range 0, weight i * f.val (extra i)) = _
-    simp
+    simp only [Finset.range_zero, Finset.sum_empty, mul_zero]
   rw [hzero]
   have hscale : Tendsto scale atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   have hprod : Tendsto (fun k => scale k * (2 * M)) atTop (𝓝 0) := by
@@ -4083,7 +4102,8 @@ theorem exists_isOpen_forall_inA_inter_nonempty (Φ : CpSpace P ≃ CpSpace Q)
   set C : Set (StoneCech P) := (U \ (S \ {x₀}))ᶜ with hC
   have hCc : IsClosed C :=
     (hU.sdiff ((supp_finite Φ hΦ q).sdiff).isClosed).isClosed_compl
-  have hx₀C : x₀ ∉ C := by simp [hC, hx₀U]
+  have hx₀C : x₀ ∉ C := by simp only [hC, mem_compl_iff, mem_sdiff, hx₀U, mem_singleton_iff,
+      not_true_eq_false, and_false, not_false_eq_true, and_self]
   have hnot : ¬ InA Φ (N + n) q C := fun h => hx₀C (supp_subset_of_inAny ⟨_, h⟩ hx₀S)
   simp only [InA, hCc, true_and, not_forall, not_le] at hnot
   obtain ⟨f, g, hfg, hgt⟩ := hnot
@@ -4093,15 +4113,18 @@ theorem exists_isOpen_forall_inA_inter_nonempty (Φ : CpSpace P ≃ CpSpace Q)
   have hHc : Continuous H := (continuous_ext f).add (hu.mul continuous_const)
   set h := ofBeta hHc
   have hext : ext h = H := ext_ofBeta hHc
-  have hHC : ∀ x ∈ C, H x = ext f x := fun x hx => by simp [hH, hu0 hx]
+  have hHC : ∀ x ∈ C, H x = ext f x := fun x hx => by simp only [hH, hu0 hx, Pi.zero_apply,
+      zero_mul, add_zero]
   -- on `S`, `ext h` is close to `ext g`
   have hS : ∀ x ∈ S, |ext h x - ext g x| < 1 := by
     intro x hx
     rw [hext]
     by_cases hxx : x = x₀
     · subst hxx
-      simp [hH, hu1 (mem_singleton x)]
-    · have hxC : x ∈ C := by simp [hC, hx, hxx]
+      simp only [hH, hu1 (mem_singleton x), Pi.one_apply, one_mul, add_sub_cancel, sub_self,
+          abs_zero, zero_lt_one]
+    · have hxC : x ∈ C := by simp only [hC, mem_compl_iff, mem_sdiff, hx, mem_singleton_iff, hxx,
+        not_false_eq_true, and_self, not_true_eq_false, and_false]
       rw [hHC x hxC]
       exact hfg x hxC
   have h1 := hN.2 h g hS
@@ -4171,7 +4194,7 @@ theorem exists_mem_supp_symm_and_mem_supp (Φ : CpSpace P ≃ CpSpace Q)
   have hclose : ∀ q ∈ T, |ext (Φ f) q - ext (Φ g) q| ≤ nq q := fun q hq =>
     (hnq q).2 f g fun p hp => by
       have hpF : p ∈ F := mem_biUnion hq hp
-      simp [hf, hg, hu0 hpF]
+      simp only [hf, hu0 hpF, Pi.zero_apply, mul_zero, hg, sub_self, abs_zero, zero_lt_one]
   have hMpos : (0 : ℝ) < M := by positivity
   set H : ℕ → StoneCech Q → ℝ := fun k q =>
     ext (Φ f) q + (k / M) * (ext (Φ g) q - ext (Φ f) q) with hH
@@ -4191,14 +4214,15 @@ theorem exists_mem_supp_symm_and_mem_supp (Φ : CpSpace P ≃ CpSpace Q)
       ext (Φ.symm (ofBeta (hHc 0))) x| ≤ k * n' := by
     intro k
     induction k with
-    | zero => simp
+    | zero => simp only [sub_self, abs_zero, CharP.cast_eq_zero, zero_mul, Std.le_refl]
     | succ k ih =>
       have := abs_sub_le (ext (Φ.symm (ofBeta (hHc (k + 1)))) x)
         (ext (Φ.symm (ofBeta (hHc k))) x) (ext (Φ.symm (ofBeta (hHc 0))) x)
       push_cast
       linarith [hstep k]
   have h0 : ofBeta (hHc 0) = Φ f := by
-    rw [← ofBeta_ext (Φ f)]; congr 1; funext q; simp [hH]
+    rw [← ofBeta_ext (Φ f)]; congr 1; funext q; simp only [hH, CharP.cast_eq_zero, zero_div,
+        zero_mul, add_zero]
   have hMk : ofBeta (hHc M) = Φ g := by
     rw [← ofBeta_ext (Φ g)]; congr 1; funext q; simp only [hH]; field_simp; ring
   have := htel M
@@ -4272,7 +4296,8 @@ theorem gKappaMeets_of_uniform (Φ : CpSpace P ≃ CpSpace Q)
     · rintro _ ⟨z, rfl⟩
       exact heo _ _
     · calc #(range fun z : Finset 𝒰 × ℕ => e z.1 z.2) ≤ #(Finset 𝒰 × ℕ) := Cardinal.mk_range_le
-        _ = #(Finset 𝒰) * ℵ₀ := by simp [Cardinal.mk_prod]
+        _ = #(Finset 𝒰) * ℵ₀ := by simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, id_eq,
+            Cardinal.mk_eq_aleph0]
         _ ≤ κ * κ := mul_le_mul' ((mk_finset_le_max _).trans (max_le hκ h𝒰κ)) hκ
         _ = κ := Cardinal.mul_eq_self hκ
     · rw [hGq, sInter_range]

@@ -69,7 +69,8 @@ namespace PN
 /-- The characteristic function of a set of natural numbers. -/
 def chi (S : Set ℕ) : ℕ → Bool := fun n => @decide (n ∈ S) (Classical.dec _)
 
-lemma chi_eq_true {S : Set ℕ} {n : ℕ} : chi S n = true ↔ n ∈ S := by simp [chi]
+lemma chi_eq_true {S : Set ℕ} {n : ℕ} : chi S n = true ↔ n ∈ S := by simp only [chi,
+    decide_eq_true_eq]
 
 /-- The Cantor topology on `Set ℕ`, induced by characteristic functions. -/
 scoped instance instTopologicalSpace : TopologicalSpace (Set ℕ) :=
@@ -79,8 +80,8 @@ scoped instance instTopologicalSpace : TopologicalSpace (Set ℕ) :=
 def equivBool : Set ℕ ≃ (ℕ → Bool) where
   toFun := chi
   invFun f := {n | f n = true}
-  left_inv S := by ext n; simp [chi]
-  right_inv f := by funext n; simp [chi]
+  left_inv S := by ext n; simp only [chi, decide_eq_true_eq, ofPred_mem_eq]
+  right_inv f := by funext n; simp only [chi, mem_ofPred_eq, Bool.decide_eq_true]
 
 lemma isInducing_chi : Topology.IsInducing chi := ⟨rfl⟩
 
@@ -91,7 +92,7 @@ def toBool : Set ℕ ≃ₜ (ℕ → Bool) where
   continuous_invFun := by
     rw [isInducing_chi.continuous_iff]
     have : chi ∘ equivBool.symm = id := funext equivBool.right_inv
-    simpa [this] using continuous_id
+    simpa only [Equiv.invFun_as_coe, this] using continuous_id
 
 @[simp] lemma toBool_apply (S : Set ℕ) (n : ℕ) : toBool S n = chi S n := rfl
 
@@ -112,7 +113,7 @@ instance : TotallyDisconnectedSpace (Set ℕ) := toBool.symm.totallyDisconnected
 
 lemma isClopen_mem (n : ℕ) : IsClopen {S : Set ℕ | n ∈ S} := by
   have h : {S : Set ℕ | n ∈ S} = (fun S => toBool S n) ⁻¹' {true} := by
-    ext S; simp [chi_eq_true]
+    ext S; simp only [mem_ofPred_eq, toBool_apply, mem_preimage, mem_singleton_iff, chi_eq_true]
   rw [h]
   exact (isClopen_discrete _).preimage ((continuous_apply n).comp toBool.continuous)
 
@@ -132,9 +133,10 @@ lemma continuous_of_forall_isClopen {X : Type*} [TopologicalSpace X] {f : X → 
   intro b
   cases b
   · convert (h n).compl.isOpen using 1
-    ext x; simp [chi]
+    ext x; simp only [chi, mem_preimage, mem_singleton_iff, decide_eq_false_iff_not, mem_compl_iff,
+        mem_ofPred_eq]
   · convert (h n).isOpen using 1
-    ext x; simp [chi]
+    ext x; simp only [chi, mem_preimage, mem_singleton_iff, decide_eq_true_eq, mem_ofPred_eq]
 
 lemma isClopen_preimage_mem {X : Type*} [TopologicalSpace X] {f : X → Set ℕ}
     (hf : Continuous f) (n : ℕ) : IsClopen {x | n ∈ f x} :=
@@ -173,14 +175,14 @@ lemma isClopen_cyl {d : Set ℕ} (hd : d.Finite) (t : Set ℕ) : IsClopen (cyl d
     constructor
     · intro h n hn
       have := congrArg (n ∈ ·) h
-      simpa [hn] using this
+      simpa only [mem_inter_iff, hn, and_true, eq_iff_iff] using this
     · intro h
       ext n
       by_cases hn : n ∈ d <;> simp [hn, h n]
   rw [this]
   refine isClopen_biInter_finset fun n _ => ?_
   by_cases hnt : n ∈ t
-  · simpa [hnt] using isClopen_mem n
+  · simpa only [hnt, iff_true] using isClopen_mem n
   · simp only [hnt, iff_false]
     exact (isClopen_mem n).compl
 
@@ -195,16 +197,17 @@ def AlmostEq (X Y : Set ℕ) : Prop := (symmDiff X Y).Finite
 
 @[inherit_doc] scoped infix:50 " =* " => AlmostEq
 
-lemma AlmostEq.refl (X : Set ℕ) : X =* X := by simp [AlmostEq]
+lemma AlmostEq.refl (X : Set ℕ) : X =* X := by simp only [AlmostEq, symmDiff_self, bot_eq_empty,
+    finite_empty]
 
 lemma AlmostEq.symm {X Y : Set ℕ} (h : X =* Y) : Y =* X := by
-  simpa [AlmostEq, symmDiff_comm] using h
+  simpa only [AlmostEq, symmDiff_comm] using h
 
 lemma AlmostEq.trans {X Y Z : Set ℕ} (h₁ : X =* Y) (h₂ : Y =* Z) : X =* Z :=
   (Set.Finite.union h₁ h₂).subset (symmDiff_triangle X Y Z)
 
 lemma almostEq_iff {X Y : Set ℕ} : X =* Y ↔ (X \ Y).Finite ∧ (Y \ X).Finite := by
-  simp [AlmostEq, symmDiff_def, finite_union]
+  simp only [AlmostEq, symmDiff_def, finite_union]
 
 lemma AlmostEq.of_finite {X Y : Set ℕ} (hX : X.Finite) (hY : Y.Finite) : X =* Y :=
   (hX.union hY).subset fun _ hx => symmDiff_subset_union hx
@@ -414,7 +417,7 @@ lemma union_finite (hΨ : ApproxHom Ψ) (X : Set ℕ) {w : Set ℕ} (hw : w.Fini
     Ψ (X ∪ w) =* Ψ X := by
   have h := (hΨ.union X w).trans
     ((AlmostEq.refl (Ψ X)).union (AlmostEq.of_finite (hΨ.finite w hw) finite_empty))
-  simpa using h
+  simpa only [empty_subset, sup_of_le_left] using h
 
 /-- A lifting of a lifted endomorphism on `P(A)`, precomposed with `X ↦ X ∩ A`, is an
 approximate homomorphism. -/
@@ -451,7 +454,8 @@ lemma BlockGood.eq_iUnion {Θ : Set ℕ → Set ℕ} {B O : Set ℕ} (hg : Block
     (hB : B.Finite) {x : Set ℕ} (hx : x ⊆ B) :
     Θ x ∩ O = (Θ ∅ ∪ ⋃ m ∈ x, Θ {m}) ∩ O := by
   induction x, hB.subset hx using Set.Finite.induction_on with
-  | empty => simp
+  | empty => simp only [mem_empty_iff_false, iUnion_of_empty, iUnion_empty, empty_subset,
+      sup_of_le_left]
   | @insert a s _ _ ih =>
     have hs : s ⊆ B := (subset_insert a s).trans hx
     have ha : {a} ⊆ B := singleton_subset_iff.2 (hx (mem_insert a s))
@@ -554,7 +558,8 @@ theorem exists_addMap_of_blocks {Θ : Set ℕ → Set ℕ} (hΘ : ∀ X Y, Θ (X
     have h1 : p ∈ Θ X ↔ p ∈ Θ ∅ ∨ ∃ m ∈ X ∩ B i, p ∈ Θ {m} := by
       have := congrArg (p ∈ ·) ((hdep i X).trans
         (hgood.eq_iUnion (hB i) inter_subset_right))
-      simpa [hpO] using this
+      simpa only [mem_inter_iff, hpO, and_true, mem_union, mem_iUnion, exists_prop,
+          eq_iff_iff] using this
     have h2 : p ∈ addMap g X ↔ ∃ m ∈ X ∩ B i, p ∈ Θ {m} := by
       simp only [addMap, mem_iUnion, exists_prop, hg, mem_ofPred_eq]
       constructor
@@ -580,7 +585,7 @@ theorem mem_Jca_of_addMap {Φ : Set ℕ → Set ℕ} (hΦ : LiftedHom Φ) {A : S
   set h : ℕ → Set ℕ := fun m => {p | m ∈ A ∧ p ∈ g m ∧ ∀ m' < m, m' ∈ A → p ∉ g m'} with hh
   refine ⟨h, fun m => (hg m).subset fun p hp => hp.2.1, fun m hm => ?_, ?_, fun B hB => ?_⟩
   · ext p
-    simp [hh, hm]
+    simp only [hh, hm, false_and, ofPred_false, mem_empty_iff_false]
   · intro m m' hmm'
     refine disjoint_left.mpr fun p hp hp' => ?_
     rcases lt_or_gt_of_ne hmm' with hlt | hlt
@@ -664,7 +669,7 @@ lemma inter_compl_finite (hΦ : LiftedHom Φ) (X : Set ℕ) : (Φ X ∩ Φ Xᶜ)
 
 /-- Membership in `addMap g X`. -/
 lemma mem_addMap {X : Set ℕ} {p : ℕ} : p ∈ addMap g X ↔ ∃ m ∈ X, p ∈ g m := by
-  simp [addMap]
+  simp only [addMap, mem_iUnion, exists_prop]
 
 /-- A point of `g m` with `m ∈ X` lies in `addMap g X`. -/
 lemma mem_addMap_of {X : Set ℕ} {p m : ℕ} (hm : m ∈ X) (hp : p ∈ g m) : p ∈ addMap g X :=
@@ -711,7 +716,8 @@ lemma addMap_inter_compl_finite (X : Set ℕ) : (addMap g X ∩ addMap g Xᶜ).F
 lemma finite_noIndex : {p | ∀ m, p ∉ g m}.Finite := by
   refine (Set.Finite.union (hlift univ) hΦ.univ_cofinite).subset ?_
   intro p hp
-  have : p ∉ addMap g univ := by simpa [addMap] using hp
+  have : p ∉ addMap g univ := by simpa only [addMap, mem_univ, iUnion_true, mem_iUnion, not_exists,
+      mem_ofPred_eq] using hp
   by_cases h : p ∈ Φ univ <;> simp [mem_symmDiff, *]
 
 include hg in
@@ -964,7 +970,7 @@ lemma tendsto_nhds_iff_eventually_mem {α : Type*} {l : Filter α} {f : α → S
   rw [isInducing_chi.tendsto_nhds_iff, tendsto_pi_nhds]
   refine forall_congr' fun n => ?_
   rw [nhds_discrete, tendsto_pure]
-  simp [chi]
+  simp only [comp_apply, chi, decide_eq_decide]
 
 /-- Membership in a cylinder, pointwise. -/
 lemma mem_cyl_iff {d X Y : Set ℕ} : X ∈ cyl d Y ↔ ∀ n ∈ d, (n ∈ X ↔ n ∈ Y) := by
@@ -1006,7 +1012,8 @@ lemma exists_antitone_of_mem_residual {Z : Type*} [TopologicalSpace Z] {s : Set 
     isOpen_biInter_finset fun i _ => (hfo i).1
   refine ⟨fun n => ⋂ i ∈ Finset.range (n + 1), f i, fun n => hopen _, fun n => ?_, ?_, ?_⟩
   · induction n with
-    | zero => simpa using (hfo 0).2
+    | zero => simpa only [zero_add, Finset.range_one, Finset.mem_singleton,
+        iInter_iInter_eq_left] using (hfo 0).2
     | succ k ih =>
       simp only at ih ⊢
       rw [Finset.range_add_one, Finset.set_biInter_insert]
@@ -1114,7 +1121,7 @@ lemma block_step {A d t : Set ℕ} {O : Set (Set ℕ)} (hO : CylDense (Cyl A d t
               simp only [mem_union, mem_inter_iff, mem_Iio, han, and_true]
               exact ⟨Or.inl, fun h => h.elim id fun h' => absurd (hsA h').2.1 (not_le.2 han)⟩
             · have h1 := Set.ext_iff.1 hXs n
-              simpa [mem_Ico, not_lt.1 han, hn] using h1
+              simpa only [mem_inter_iff, mem_Ico, not_lt.1 han, hn, and_self, and_true] using h1
           · apply hX X hXU hXW
             ext n
             have h1 := Set.ext_iff.1 hXs n
@@ -1226,7 +1233,7 @@ theorem exists_infinite_subset_mem (H : Set (Set ℕ)) (hH : ∀ X ∈ H, ∀ Y 
         have := le_max_right k m
         rw [mem_Iio] at hx
         omega
-      simp [this]
+      simp only [mem_insert_iff, this, false_or]
     have h2 := interior_subset (hm h1)
     simp only [N, mem_iInter] at h2
     exact h2 n ⟨hnD, (le_max_left k m).trans hn.le⟩ (mem_insert n Y)
@@ -1319,7 +1326,7 @@ lemma pref_eq_pref_iff {a b : ℕ → Bool} {n : ℕ} : pref a n = pref b n ↔ 
 
 /-- The prefix of length `n` has length `n`. -/
 @[simp] lemma length_pref (a : ℕ → Bool) (n : ℕ) : (pref a n).length = n := by
-  simp [pref]
+  simp only [pref, List.length_ofFn]
 
 /-- Two distinct sequences disagree at `delta a b` and agree below it. -/
 lemma delta_spec {a b : ℕ → Bool} (h : a ≠ b) :
@@ -1465,7 +1472,7 @@ lemma lexPre_succ (X : Set ℕ) (i : ℕ) : lexPre Z X (i + 1) =
 
 /-- The bits chosen below `i` are below `i`. -/
 lemma lt_of_mem_lexPre {X : Set ℕ} : ∀ {i k : ℕ}, k ∈ lexPre Z X i → k < i
-  | 0, k, h => by simp [lexPre_zero] at h
+  | 0, k, h => by simp only [lexPre_zero, Finset.notMem_empty] at h
   | i + 1, k, h => by
     classical
     rw [lexPre_succ] at h
@@ -1556,8 +1563,8 @@ variable {W : Type*} [TopologicalSpace W]
 /-- A set given by a constant proposition is Baire measurable. -/
 lemma baireMeasurableSet_const (p : Prop) : BaireMeasurableSet {_w : W | p} := by
   by_cases hp : p
-  · simpa [hp] using (isOpen_univ (X := W)).baireMeasurableSet
-  · simpa [hp] using (isOpen_empty (X := W)).baireMeasurableSet
+  · simpa only [hp, ofPred_true] using (isOpen_univ (X := W)).baireMeasurableSet
+  · simpa only [hp, ofPred_false] using (isOpen_empty (X := W)).baireMeasurableSet
 
 /-- Closed sets are Baire measurable. -/
 lemma baireMeasurableSet_of_isClosed {s : Set W} (hs : IsClosed s) : BaireMeasurableSet s :=
@@ -1566,7 +1573,7 @@ lemma baireMeasurableSet_of_isClosed {s : Set W} (hs : IsClosed s) : BaireMeasur
 /-- The greedy prefixes are Baire measurable along a continuous map. -/
 lemma baireMeasurableSet_lexPre_eq (hZ : IsClosed Z) {e : W → Set ℕ} (he : Continuous e) :
     ∀ (i : ℕ) (t : Finset ℕ), BaireMeasurableSet {w | lexPre Z (e w) i = t}
-  | 0, t => by simpa [lexPre_zero] using baireMeasurableSet_const (W := W) (∅ = t)
+  | 0, t => by simpa only [lexPre_zero] using baireMeasurableSet_const (W := W) (∅ = t)
   | i + 1, t => by
     classical
     have heq : {w | lexPre Z (e w) (i + 1) = t} = ⋃ s : Finset ℕ,
@@ -1623,10 +1630,10 @@ theorem baireMeasurableSet_preimage_of_mem {g : W → Set ℕ}
     refine BaireMeasurableSet.iInter fun k => ?_
     by_cases hk : k < m
     · by_cases hkt : k ∈ t
-      · simpa [hk, hkt] using hg k
+      · simpa only [hk, hkt, iff_true, forall_const] using hg k
       · simp only [hk, hkt, true_implies, iff_false]
         exact (hg k).compl
-    · simpa [hk] using baireMeasurableSet_const (W := W) True
+    · simpa only [hk, IsEmpty.forall_iff, ofPred_true] using baireMeasurableSet_const (W := W) True
   have heq : {w | g w ∈ V} = ⋃ p : ℕ × Finset ℕ,
       ⋃ (_ : cyl (Iio p.1) (p.2 : Set ℕ) ⊆ V), {w | g w ∈ cyl (Iio p.1) (p.2 : Set ℕ)} := by
     ext w
@@ -1637,7 +1644,7 @@ theorem baireMeasurableSet_preimage_of_mem {g : W → Set ℕ}
       set t : Finset ℕ := (Finset.range m).filter (· ∈ g w)
       have ht : ∀ k < m, (k ∈ (t : Set ℕ) ↔ k ∈ g w) := by
         intro k hk
-        simp [t, hk]
+        simp only [Finset.coe_filter, Finset.mem_range, mem_ofPred_eq, hk, true_and, t]
       refine ⟨(m, t), fun Y hY => hm Y fun k hk => ?_, mem_cyl_Iio.2 fun k hk => (ht k hk).symm⟩
       exact (mem_cyl_Iio.1 hY k hk).trans (ht k hk)
     · rintro ⟨p, hp, hw⟩
@@ -1724,7 +1731,7 @@ lemma iff_inter_eq : AgreeOn d X Y ↔ X ∩ d = Y ∩ d := by
     · exact fun ⟨hY, hd⟩ => ⟨(h p hd).2 hY, hd⟩
   · intro h p hp
     have := congrArg (p ∈ ·) h
-    simpa [hp] using this
+    simpa only [mem_inter_iff, hp, and_true, eq_iff_iff] using this
 
 end AgreeOn
 
@@ -1804,7 +1811,7 @@ lemma isClopen_mem_symmDiff {f g : Set ℕ → Set ℕ} (hf : Continuous f) (hg 
   have h : {X | p ∈ symmDiff (f X) (g X)} =
       ({X | p ∈ f X} ∩ {X | p ∈ g X}ᶜ) ∪ ({X | p ∈ g X} ∩ {X | p ∈ f X}ᶜ) := by
     ext X
-    simp [mem_symmDiff]
+    simp only [mem_symmDiff, mem_ofPred_eq, mem_union, mem_inter_iff, mem_compl_iff]
   rw [h]
   exact ((isClopen_preimage_mem hf p).inter (isClopen_preimage_mem hg p).compl).union
     ((isClopen_preimage_mem hg p).inter (isClopen_preimage_mem hf p).compl)
@@ -1850,12 +1857,13 @@ theorem exists_stab (hc : Continuous Ψ) (hΨ : ApproxHom Ψ) (n : ℕ) :
   have hX'X₀ : AgreeOn (Iio c) X' X₀ := by
     intro p hp
     by_cases hpn : p < n
-    · simp [hX', hpn]
+    · simp only [hX', mem_union, mem_sdiff, mem_Iio, hpn, not_true_eq_false, and_false,
+        mem_inter_iff, and_true, false_or]
     · have hpw : p ∈ Ico n (max c (n + 1)) := ⟨not_lt.mp hpn, lt_max_of_lt_left hp⟩
       have := hX p hpw
       simp only [hX', mem_union, Set.mem_sdiff, mem_Iio, hpn, not_false_eq_true, and_true,
         mem_inter_iff, and_false, or_false]
-      simpa [hpw] using this
+      simpa only [mem_inter_iff, hpw, and_true] using this
   have hD : changeSet Ψ n X ⊆ Iio k := by
     have h1 := interior_subset (hcX₀ X' hX'X₀)
     have h2 : X' \ Iio n = X \ Iio n := by
@@ -1998,7 +2006,7 @@ theorem mem_residual_of_sections [BaireSpace X] [BaireSpace Y] [SecondCountableT
     rintro rfl
     apply hE'
     filter_upwards [hEU.mem_iff] with p hp
-    simpa using hp
+    simpa only [mem_compl_iff, mem_empty_iff_false, iff_false, not_not] using hp
   obtain ⟨u, v, hu, hv, hxu, hyv, huv⟩ := isOpen_prod_iff.1 hU x0 y0 hp
   have hG : {p : X × Y | p ∈ Eᶜ ↔ p ∈ U} ∈ residual (X × Y) := hEU.mem_iff
   obtain ⟨x, hxu', hx1, hx2⟩ := (dense_of_mem_residual
@@ -2042,10 +2050,10 @@ lemma isClosed_Cyl (A d t : Set ℕ) : IsClosed (Cyl A d t) := by
   refine (isClosed_biInter fun n _ => (isClopen_mem n).compl.isClosed).inter
     (isClosed_biInter fun n _ => ?_)
   by_cases hnt : n ∈ t
-  · simpa [hnt] using (isClopen_mem n).isClosed
+  · simpa only [hnt, iff_true] using (isClopen_mem n).isClosed
   · convert (isClopen_mem n).compl.isClosed using 1
     ext X
-    simp [hnt]
+    simp only [hnt, iff_false, mem_ofPred_eq, mem_compl_iff]
 
 /-- A closed subset of `P(ℕ)` is compact as a subspace. -/
 lemma compactSpace_of_isClosed {S : Set (Set ℕ)} (hS : IsClosed S) : CompactSpace S :=
@@ -2087,7 +2095,7 @@ theorem exists_relComeager_subCyl {A d t : Set ℕ} (hd : d.Finite) {T : Set (Se
     apply hm
     change _ ∈ residual _
     filter_upwards [hTW.mem_iff] with p hp
-    simpa using hp
+    simpa only [mem_compl_iff, mem_ofPred_eq, mem_empty_iff_false, iff_false] using hp
   obtain ⟨W0, hW0, hW0W⟩ := isOpen_induced_iff.1 hW
   have hzW0 : z.val ∈ W0 := by rw [← hW0W] at hz; exact hz
   obtain ⟨m, hm⟩ := exists_cyl_subset hW0 hzW0
@@ -2181,7 +2189,7 @@ lemma LiftedHom.congr {Φ : Set ℕ → Set ℕ} (hΦ : LiftedHom Φ) {X Y : Set
   have key : ∀ X Y : Set ℕ, (X \ Y).Finite → Φ X =* Φ (X ∩ Y) := by
     intro X Y hXY
     have h1 : Φ X =* Φ (X ∩ Y) ∪ Φ (X \ Y) := by
-      simpa [inter_union_sdiff] using hΦ.union (X ∩ Y) (X \ Y)
+      simpa only [sup_inf_sdiff] using hΦ.union (X ∩ Y) (X \ Y)
     exact h1.trans (almostEq_union_finite (hΦ.finite _ hXY))
   rw [almostEq_iff] at h
   have h2 := key Y X h.2
@@ -2374,7 +2382,7 @@ theorem mem_Jsigma_of_baireMeasurable {Φ : Set ℕ → Set ℕ} (hΦ : LiftedHo
     filter_upwards [hRall] with x hx
     exact ⟨x, hx, rfl⟩
   obtain ⟨a, ha, hda, s, hsA, hC⟩ := exists_blocks_of_relComeager finite_empty hRel
-  have htA : (∅ : Set ℕ) ∩ ∅ ⊆ A := by simp
+  have htA : (∅ : Set ℕ) ∩ ∅ ⊆ A := by simp only [Std.le_refl, inf_of_le_left, empty_subset]
   set A0 := A ∩ evenBlocks a
   set A1 := A \ evenBlocks a
   set C0 := {m | ∃ k, Even k ∧ m ∈ s k}
@@ -2472,7 +2480,7 @@ def selList (k : ℕ) : List (ℕ × ℕ × Bool) := (Encodable.decode k).getD [
 
 /-- Decoding the code of a list gives the list back. -/
 lemma selList_encode (L : List (ℕ × ℕ × Bool)) : selList (Encodable.encode L) = L := by
-  simp [selList, Encodable.encodek]
+  simp only [selList, Encodable.encodek, Option.getD_some]
 
 /-- For every triple `(l, k', b)` of `L`, `l` lies in both domains and `k'` lies in exactly one
 of `p.1 l` and `q.1 l`, namely in `p.1 l` iff `b`. -/
@@ -2557,14 +2565,15 @@ variable {Z : Type*} [TopologicalSpace Z]
 lemma isOpen_setOf_mem_iff (f : Z → Set ℕ) (hf : Continuous f) (k : ℕ) (b c : Bool) :
     IsOpen {z | (k ∈ f z ↔ b = c)} := by
   by_cases hbc : b = c
-  · simpa [hbc] using (isOpen_mem k).preimage hf
-  · simpa [hbc] using (isOpen_not_mem k).preimage hf
+  · simpa only [hbc, iff_true, preimage_ofPred_eq] using (isOpen_mem k).preimage hf
+  · simpa only [hbc, iff_false, preimage_ofPred_eq] using (isOpen_not_mem k).preimage hf
 
 /-- Being witnessed by a fixed list is an open condition. -/
 lemma isOpen_setOf_selW (g h : Z → (ℕ → Set ℕ) × Set ℕ) (hg : Continuous g)
     (hh : Continuous h) (L : List (ℕ × ℕ × Bool)) : IsOpen {z | selW L (g z) (h z)} := by
   induction L with
-  | nil => simp [selW]
+  | nil => simp only [selW, List.not_mem_nil, IsEmpty.forall_iff, implies_true, ofPred_true,
+      isOpen_univ]
   | cons e L ih =>
     have he : IsOpen {z | e.1 ∈ (g z).2 ∧ e.1 ∈ (h z).2 ∧ (e.2.1 ∈ (g z).1 e.1 ↔ e.2.2 = true) ∧
         (e.2.1 ∈ (h z).1 e.1 ↔ e.2.2 = false)} := by
@@ -2575,7 +2584,8 @@ lemma isOpen_setOf_selW (g h : Z → (ℕ → Set ℕ) × Set ℕ) (hg : Continu
         (isOpen_setOf_mem_iff _ (by fun_prop) _ _ _)))
     convert he.inter ih using 1
     ext z
-    simp [selW]
+    simp only [selW, List.mem_cons, forall_eq_or_imp, Prod.forall, Bool.forall_bool,
+        Bool.false_eq_true, iff_false, iff_true, Bool.true_eq_false, mem_ofPred_eq, mem_inter_iff]
 
 end Topology
 
@@ -2588,7 +2598,7 @@ lemma isOpen_selV (n k : ℕ) : IsOpen (selV F n k) := by
       (by fun_prop) (by fun_prop) (selList k)
     convert h1.union h2 using 1
     ext pq
-    simp [selV, hc.1, hc.2]
+    simp only [selV, hc.1, hc.2, true_and, mem_ofPred_eq, mem_union]
   · convert isOpen_empty (X := F × F) using 1
     ext pq
     simp only [selV, mem_ofPred_eq, mem_empty_iff_false, iff_false]
@@ -2679,7 +2689,7 @@ lemma card_greedyStep_le (n : ℕ) (U : Finset ℕ) : (greedyStep A c n U).card 
   unfold greedyStep
   split_ifs with h
   · exact h.choose_spec.2.le
-  · simp
+  · simp only [Finset.card_empty, zero_le]
 
 /-- A greedy step has exactly `c n` elements when such a subset exists. -/
 lemma card_greedyStep {n : ℕ} {U : Finset ℕ} (h : ∃ T ⊆ A n \ U, T.card = c n) :
@@ -2694,7 +2704,8 @@ lemma card_greedyUnion_le (n : ℕ) :
     (greedyUnion A c n).card ≤ ∑ i ∈ Finset.range n, c i := by
   classical
   induction n with
-  | zero => simp [greedyUnion]
+  | zero => simp only [greedyUnion, Finset.card_empty, Finset.range_zero, Finset.sum_empty,
+      Std.le_refl]
   | succ n ih =>
     rw [greedyUnion, Finset.sum_range_succ]
     exact (Finset.card_union_le _ _).trans (add_le_add ih (card_greedyStep_le A c _ _))
@@ -2749,7 +2760,7 @@ def idx : List Bool → ℕ
 /-- Lower bound for `idx`. -/
 lemma two_pow_le_idx (s : List Bool) : 2 ^ s.length ≤ idx s := by
   induction s with
-  | nil => simp [idx]
+  | nil => simp only [List.length_nil, pow_zero, idx, Std.le_refl]
   | cons b s ih =>
     simp only [idx, List.length_cons, pow_succ]
     omega
@@ -2757,7 +2768,7 @@ lemma two_pow_le_idx (s : List Bool) : 2 ^ s.length ≤ idx s := by
 /-- Upper bound for `idx`. -/
 lemma idx_lt (s : List Bool) : idx s < 2 ^ (s.length + 1) := by
   induction s with
-  | nil => simp [idx]
+  | nil => simp only [idx, List.length_nil, zero_add, pow_one, Order.lt_two_iff, Std.le_refl]
   | cons b s ih =>
     have hb : b.toNat ≤ 1 := Bool.toNat_le b
     simp only [idx, List.length_cons, pow_succ] at ih ⊢
@@ -2820,7 +2831,7 @@ theorem exists_disjoint_subsets_tree (M : Set (List Bool)) (A : List Bool → Fi
       obtain ⟨s, -, rfl⟩ := hi'
       simp only [c', hi, ite_true, hsOf]
       exact two_pow_le_idx s
-    · simp [c', hi]
+    · simp only [hi, ↓reduceIte, zero_le, c']
   obtain ⟨B', hB'A, hB'c, hB'd⟩ := exists_disjoint_subsets A' c' (by
     intro n hn
     have hP : P n := by
@@ -2948,7 +2959,7 @@ lemma isOpen_sharpGraph [TopologicalSpace X] (hVo : ∀ j k, IsOpen (V j k)) :
         (by fun_prop) (fun u => u.1 ≠ u.2.1 ∧ u.2.2.1 = k ∧ u.2.2.2 = k)
     convert h1.inter h2 using 1
     ext pq
-    simp
+    simp only [ne_eq, mem_ofPred_eq, Finset.mem_range, mem_inter_iff]
   · exact (hVo d k).preimage (by fun_prop)
 
 /-- `K₀` is symmetric. -/
@@ -3209,7 +3220,7 @@ lemma branch_inter_subset (𝒥 : PerfectTL) {f g : ℕ → Bool} (hfg : f ≠ g
   have hij : pref f i = pref g j := by
     by_contra h
     exact Set.disjoint_left.1 (𝒥.disjoint h) hi hj
-  have hlen : i = j := by simpa using congrArg List.length hij
+  have hlen : i = j := by simpa only [length_pref] using congrArg List.length hij
   subst hlen
   exact mem_biUnion (mem_Iic.2 (le_delta hfg (pref_eq_pref_iff.1 hij))) hi
 
@@ -3700,7 +3711,8 @@ lemma agreeOn_window {i : ℕ} {X Y : Set ℕ} (hX : AgreeOn (D.W i) X (D.P i))
   have h1 : AgreeOn (Iio (D.N (i + 2 + 1))) X'' Y := by
     intro p hp
     by_cases hpn : p < D.N i
-    · simp [hX'', hpn]
+    · simp only [hX'', mem_union, mem_sdiff, mem_Iio, hpn, not_true_eq_false, and_false,
+        mem_inter_iff, and_true, false_or]
     · have hpw : p ∈ Ico (D.N i) (D.N (i + 3)) := ⟨not_lt.mp hpn, hp⟩
       have := hXY p hpw
       simp only [hX'', mem_union, Set.mem_sdiff, mem_Iio, hpn, not_false_eq_true, and_true,
@@ -3804,10 +3816,11 @@ lemma isClopen_mem_symmDiff (c : Set ℕ) (m : ℕ) : IsClopen {S : Set ℕ | m 
   by_cases hm : m ∈ c
   · convert (isClopen_mem m).compl using 1
     ext S
-    simp [Set.mem_symmDiff, hm]
+    simp only [mem_symmDiff, hm, not_true_eq_false, and_false, true_and, false_or, mem_ofPred_eq,
+        mem_compl_iff]
   · convert isClopen_mem m using 1
     ext S
-    simp [Set.mem_symmDiff, hm]
+    simp only [mem_symmDiff, hm, not_false_eq_true, and_true, false_and, or_false, mem_ofPred_eq]
 
 /-- For continuous `f`, `g`, agreement of `f z` and `g z` at a fixed point is clopen in `z`. -/
 lemma isClopen_agree {Z : Type*} [TopologicalSpace Z] {f g : Z → Set ℕ} (hf : Continuous f)
@@ -3824,7 +3837,7 @@ lemma baireMeasurableSet_almostEq {Z : Type*} [TopologicalSpace Z] {f g : Z → 
     (hf : Continuous f) (hg : Continuous g) : BaireMeasurableSet {z | f z =* g z} := by
   have h : {z | f z =* g z} = ⋃ N : ℕ, ⋂ m : ℕ, {z | N ≤ m → (m ∈ f z ↔ m ∈ g z)} := by
     ext z
-    simp [almostEq_iff_eventually]
+    simp only [almostEq_iff_eventually, mem_ofPred_eq, mem_iUnion, mem_iInter]
   rw [h]
   refine BaireMeasurableSet.iUnion fun N => BaireMeasurableSet.iInter fun m => ?_
   by_cases hNm : N ≤ m
@@ -3839,7 +3852,7 @@ lemma isOpen_disagree_beyond {G : Set ℕ → Set ℕ} (hG : Continuous G) (c : 
   have : {y | ∃ m, k ≤ m ∧ m ∈ symmDiff (G y) c} =
       ⋃ m, ⋃ (_ : k ≤ m), G ⁻¹' {S | m ∈ symmDiff S c} := by
     ext y
-    simp
+    simp only [mem_ofPred_eq, preimage_ofPred_eq, mem_iUnion, exists_prop]
   rw [this]
   exact isOpen_iUnion fun m => isOpen_iUnion fun _ =>
     (isClopen_mem_symmDiff c m).isOpen.preimage hG

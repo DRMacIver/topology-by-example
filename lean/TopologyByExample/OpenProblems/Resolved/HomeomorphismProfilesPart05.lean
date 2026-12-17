@@ -79,11 +79,11 @@ private theorem left_mul_of_pair_size {G : Type*} [Group G] (hnoinv : NoInvoluti
     have heq : (τ a)⁻¹ * τ b = (σ a)⁻¹ * σ b := by
       simp only [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left, τ]
     rw [heq]
-    simpa [mul_inv_rev] using hσ a b
+    simpa only [mul_inv_rev, inv_inv] using hσ a b
   have hτself : ∀ x : G, τ x = x ∨ τ x = x⁻¹ := by
     intro x
     have h := hτdiff 1 x
-    simpa [hτ1] using h
+    simpa only [hτ1, inv_one, one_mul, mul_one] using h
   have hτid : ∀ g : G, τ g = g := by
     intro g
     by_contra hne
@@ -1233,7 +1233,7 @@ private theorem bn_compactOpenHomeoGroup (D : ActionData) (R : D.RigidSeed) :
             obtain ⟨y, hyb, hyT⟩ := hTmeet g hg1
             obtain ⟨s, hs, hgs⟩ := hyb
             have hx1 : (⟨s⟩ : D.BN R) ∈ BN.block D (R := R) 1 := by
-              change s ∈ (1 : D.G) • R.S; simpa using hs
+              change s ∈ (1 : D.G) • R.S; simpa only [one_smul] using hs
             have hey : e ⟨s⟩ = y := (hg ⟨s⟩).trans (BN.ext' hgs)
             exact (hmap hx1) (hey.symm ▸ hyT)
         · rintro rfl y hy hyT
@@ -1703,12 +1703,15 @@ private theorem bu_not_cog_of_abelian_cofinite_orbit (D : ActionData) (R : D.Rig
     have hconst : (fun a : N ↦ (D.buAct R a.val).trans (D.buAct R a.val).symm) =
         fun _ ↦ Homeomorph.refl (D.BU R) :=
       funext fun a ↦ Homeomorph.ext fun x ↦ (D.buAct R a.val).symm_apply_apply x
-    simpa [Function.comp_def, hconst] using ht
+    simpa only [tendsto_const_nhds_iff, comp_apply, comp_def, Homeomorph.self_trans_symm,
+        OneMemClass.coe_one] using ht
   apply hb₀
   apply D.faithful b₀.val
   intro x
   have h1 := congrArg (fun e : D.BU R ≃ₜ D.BU R ↦ (e ⟨x⟩).val) he
-  simpa [buAct] using h1.symm
+  simpa only [buAct, one_smul, inv_one, Homeomorph.trans_apply, Homeomorph.homeomorph_mk_coe,
+      Equiv.coe_fn_mk, Homeomorph.homeomorph_mk_coe_symm, Equiv.symm_mk, Homeomorph.refl_apply,
+      id_eq] using h1.symm
 
 private theorem bu_not_slh (D : ActionData) (R : D.RigidSeed) :
     ¬ StronglyLocallyHomogeneousSpace (D.BU R) := by
@@ -1821,7 +1824,8 @@ private theorem bn_not_abelian (D : ActionData) (R : D.RigidSeed)
   have hall : ∀ x : D.X, (a * b) • x = (b * a) • x := by
     intro x
     have hx := congrArg (fun e : D.BN R ≃ₜ D.BN R ↦ (e ⟨x⟩).val) heq
-    simpa [bnAct, mul_smul] using hx
+    simpa only [mul_smul, bnAct, Homeomorph.trans_apply, Homeomorph.homeomorph_mk_coe,
+        Equiv.coe_fn_mk] using hx
   have h1 : (a * b) * (b * a)⁻¹ = 1 := D.faithful _ fun x ↦ by
     rw [mul_smul, hall ((b * a)⁻¹ • x), smul_inv_smul]
   exact eq_of_mul_inv_eq_one h1
@@ -1937,7 +1941,8 @@ private theorem bu_not_abelian (D : ActionData) (R : D.RigidSeed)
   have hall : ∀ x : D.X, (a * b) • x = (b * a) • x := by
     intro x
     have hx := congrArg (fun e : D.BU R ≃ₜ D.BU R ↦ (e ⟨x⟩).val) heq
-    simpa [buAct, mul_smul] using hx
+    simpa only [mul_smul, buAct, Homeomorph.trans_apply, Homeomorph.homeomorph_mk_coe,
+        Equiv.coe_fn_mk] using hx
   have h1 : (a * b) * (b * a)⁻¹ = 1 := D.faithful _ fun x ↦ by
     rw [mul_smul, hall ((b * a)⁻¹ • x), smul_inv_smul]
   exact eq_of_mul_inv_eq_one h1
@@ -2037,13 +2042,14 @@ private theorem countable_algClosure (k : Type*) [Field k] [Countable k] :
       fun p q h ↦ by
         have hlen : p.natDegree + 1 = q.natDegree + 1 := by
           have := congrArg List.length h
-          simpa using this
+          simpa only [Nat.add_right_cancel_iff, List.ofFn_succ, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
+              Fin.val_succ, List.length_cons, List.length_ofFn] using this
         ext n
         by_cases hn : n < p.natDegree + 1
         · have hget := congrArg (fun l : List k ↦ l[n]?) h
           have hn' : n < q.natDegree + 1 := by omega
           rw [List.getElem?_ofFn, List.getElem?_ofFn] at hget
-          simpa [hn, hn'] using hget
+          simpa only [hn, ↓reduceDIte, hn', Option.some.injEq] using hget
         · have h1 : p.natDegree < n := by omega
           have h2 : q.natDegree < n := by omega
           rw [Polynomial.coeff_eq_zero_of_natDegree_lt h1,
@@ -2078,7 +2084,8 @@ private theorem infinite_of_isAlgClosed (K : Type*) [Field K] [IsAlgClosed K] : 
     Polynomial.monic_prod_of_monic _ _ fun a _ ↦ Polynomial.monic_X_sub_C a
   have hprod_deg : (∏ a : K, (Polynomial.X - Polynomial.C a)).natDegree = Fintype.card K := by
     rw [Polynomial.natDegree_prod_of_monic _ _ (fun a _ ↦ Polynomial.monic_X_sub_C a)]
-    simp
+    simp only [Polynomial.natDegree_sub_C, Polynomial.natDegree_X, Finset.sum_const,
+        Finset.card_univ, Nat.nsmul_eq_mul, mul_one]
   have hcard : 2 ≤ Fintype.card K := Fintype.one_lt_card
   have hdeg : p.degree ≠ 0 := by
     have hlt : (1 : Polynomial K).degree <
@@ -2358,7 +2365,7 @@ private abbrev affF2Data : ActionData where
     have h0 : a.trans = 0 := by
       have := ha 0
       change (a.lin : F2Bar) * 0 + a.trans = 0 at this
-      simpa using this
+      simpa only [mul_zero, zero_add] using this
     have h1 : (a.lin : F2Bar) = 1 := by
       have := ha 1
       change (a.lin : F2Bar) * 1 + a.trans = 1 at this
@@ -2441,10 +2448,14 @@ private theorem affF2_torsion : ∀ g : affF2Data.G, ∃ n : ℕ, 0 < n ∧ g ^ 
       have hgmul_tr : (g ^ (k + 1)).trans = ((g ^ k).lin : F2Bar) * g.trans + (g ^ k).trans := by
         rw [pow_succ]; rfl
       refine ⟨?_, ?_, ?_, ?_⟩
-      · rw [hmul, hgmul_lin, h00, h01]; simp [M]
-      · rw [hmul, hgmul_tr, h00, h01]; simp [M]
-      · rw [hmul, h10, h11]; simp [M]
-      · rw [hmul, h10, h11]; simp [M]
+      · rw [hmul, hgmul_lin, h00, h01]; simp only [Fin.isValue, Matrix.cons_val',
+          Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one, mul_zero, add_zero, M]
+      · rw [hmul, hgmul_tr, h00, h01]; simp only [Fin.isValue, Matrix.cons_val',
+          Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero, mul_one, M]
+      · rw [hmul, h10, h11]; simp only [Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero,
+          Matrix.cons_val_fin_one, zero_mul, Matrix.cons_val_one, mul_zero, add_zero, M]
+      · rw [hmul, h10, h11]; simp only [Fin.isValue, Matrix.cons_val', Matrix.cons_val_one,
+          Matrix.cons_val_fin_one, Matrix.cons_val_zero, zero_mul, mul_one, zero_add, M]
   refine ⟨m, hm, ?_⟩
   obtain ⟨h00, h01, _, _⟩ := hpow m
   rw [hAm] at h00 h01
@@ -2641,7 +2652,8 @@ private theorem pgl2_fix_finite {K : Type*} [Field K] (g : PGL2 K) (hg : g ≠ 1
     apply Equiv.ext
     intro p
     cases p with
-    | none => simp [mobiusHom, mobiusFun, h10]
+    | none => simp only [mobiusHom, Matrix.coe_units_inv, MonoidHom.coe_mk, OneHom.coe_mk,
+        Equiv.coe_fn_mk, mobiusFun, Fin.isValue, h10, ↓reduceIte, Equiv.Perm.coe_one, id_eq]
     | some x =>
       simp only [mobiusHom, mobiusFun, MonoidHom.coe_mk, OneHom.coe_mk, Equiv.coe_fn_mk,
         Equiv.Perm.one_apply, h10, h01, h00, zero_mul, zero_add, add_zero, h11, ↓reduceIte,
@@ -2701,19 +2713,30 @@ private theorem pgl2_noInvAut {K : Type*} [Field K] [Infinite K] : NoInvolutionA
     apply Subtype.ext; apply Equiv.ext; intro p
     change mobiusFun A1.val (mobiusFun A1.val p) = p
     cases p with
-    | none => simp [A1, mkGL2, mobiusFun]
+    | none => simp only [mobiusFun, mkGL2, mul_zero, mul_one, zero_sub, zero_div, ne_eq,
+        neg_eq_zero, one_ne_zero, not_false_eq_true, div_self, Fin.isValue, Matrix.cons_val',
+        Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one, ↓reduceIte, div_one,
+        add_zero, A1]
     | some x =>
       by_cases hx : x = 0 <;> simp [A1, mkGL2, mobiusFun, hx]
   have hhl_sq : hl * hl = 1 := by
     apply Subtype.ext; apply Equiv.ext; intro p
     change mobiusFun Al.val (mobiusFun Al.val p) = p
     cases p with
-    | none => simp [Al, mkGL2, mobiusFun, hlam0]
+    | none => simp only [mobiusFun, mkGL2, mul_zero, mul_one, zero_sub, zero_div, ne_eq,
+        neg_eq_zero, hlam0, not_false_eq_true, div_self, neg_div_neg_eq, one_div, Fin.isValue,
+        Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one,
+        one_ne_zero, ↓reduceIte, div_one, add_zero, Al]
     | some x =>
       by_cases hx : x = 0
-      · simp [Al, mkGL2, mobiusFun, hx]
+      · simp only [mobiusFun, mkGL2, mul_zero, mul_one, zero_sub, zero_div, neg_div_neg_eq,
+          one_div, Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one,
+          Matrix.cons_val_one, hx, add_zero, ↓reduceIte, one_ne_zero, div_one, Al]
       · have hdiv : lam / x ≠ 0 := div_ne_zero hlam0 hx
-        simp [Al, mkGL2, mobiusFun, hx, hdiv, div_div_cancel₀ hlam0]
+        simp only [mobiusFun, mkGL2, mul_zero, mul_one, zero_sub, zero_div, neg_div_neg_eq,
+            one_div, Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one,
+            Matrix.cons_val_one, one_mul, add_zero, hx, ↓reduceIte, zero_mul, zero_add, hdiv,
+            div_div_cancel₀ hlam0, Al]
   intro g hne
   by_cases hc1 : h1 * g ≠ g * h1
   · exact ⟨h1, hh1_sq, hc1⟩
@@ -2776,7 +2799,9 @@ private theorem pgl2_noInvAut {K : Type*} [Field K] [Infinite K] : NoInvolutionA
           intro h0; simp only [Fin.isValue, h0, mul_zero, h10, sub_self, ne_eq,
               not_true_eq_false] at hdet
         have h01 : A.val 0 1 = 0 := by
-          have : A.val 0 1 / A.val 1 1 = 0 := by simpa [mobiusFun, h10, h11] using h0_0
+          have : A.val 0 1 / A.val 1 1 = 0 := by simpa only [Fin.isValue, div_eq_zero_iff, h11,
+              or_false, mobiusFun, h10, mul_zero, zero_add, ↓reduceIte,
+              Option.some.injEq] using h0_0
           exact (div_eq_zero_iff.mp this).resolve_right h11
         have h00 : A.val 0 0 ≠ 0 := by
           intro h0; simp only [Fin.isValue, h0, zero_mul, h10, mul_zero, sub_self, ne_eq,
@@ -2787,7 +2812,11 @@ private theorem pgl2_noInvAut {K : Type*} [Field K] [Infinite K] : NoInvolutionA
           rw [hmob]; simp only [mobiusFun, Fin.isValue, h10, mul_one, zero_add, h11, ↓reduceIte,
               h01, add_zero]
         have hh11 : h1.val (some 1) = some 1 := by
-          simp [h1, A1, mkGL2, mobiusHom, mobiusFun]
+          simp only [mobiusHom, Matrix.coe_units_inv, mkGL2, mul_zero, mul_one, zero_sub, zero_div,
+              ne_eq, neg_eq_zero, one_ne_zero, not_false_eq_true, div_self, MonoidHom.coe_mk,
+              OneHom.coe_mk, Equiv.coe_fn_mk, mobiusFun, Fin.isValue, Matrix.cons_val',
+              Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one, add_zero,
+              ↓reduceIte, zero_add, A1, h1]
         rw [hg1, hh11, hg1] at hcomm1
         have hdiv_ne : A.val 0 0 / A.val 1 1 ≠ 0 := div_ne_zero h00 h11
         simp only [h1, A1, mkGL2, mobiusHom, mobiusFun, MonoidHom.coe_mk, OneHom.coe_mk,
@@ -2815,7 +2844,8 @@ private theorem pgl2_noInvAut {K : Type*} [Field K] [Infinite K] : NoInvolutionA
         have h10 : A.val 1 0 ≠ 0 := by intro h; simp only [mobiusFun, Fin.isValue, h, ↓reduceIte,
             reduceCtorEq] at hinf_0
         have h00 : A.val 0 0 = 0 := by
-          have : A.val 0 0 / A.val 1 0 = 0 := by simpa [mobiusFun, h10] using hinf_0
+          have : A.val 0 0 / A.val 1 0 = 0 := by simpa only [Fin.isValue, div_eq_zero_iff, h10,
+              or_false, mobiusFun, ↓reduceIte, Option.some.injEq] using hinf_0
           exact (div_eq_zero_iff.mp this).resolve_right h10
         have h11 : A.val 1 1 = 0 := by
           by_contra h11; simp only [mobiusFun, Fin.isValue, mul_zero, zero_add, h11, ↓reduceIte,
@@ -2853,23 +2883,45 @@ private theorem pgl2_s2h {K : Type*} [Field K] :
       | some b =>
         let A := mkGL2 0 1 1 (-b) (by simp)
         refine ⟨⟨mobiusHom K A, ⟨A, rfl⟩⟩, ?_, ?_⟩
-        · simp [A, mkGL2, mobiusHom, mobiusFun]
-        · simp [A, mkGL2, mobiusHom, mobiusFun]
+        · simp only [mobiusHom, Matrix.coe_units_inv, mkGL2, mul_neg, zero_mul, neg_zero, mul_one,
+            zero_sub, neg_div_neg_eq, div_one, ne_eq, neg_eq_zero, one_ne_zero, not_false_eq_true,
+            div_self, zero_div, MonoidHom.coe_mk, OneHom.coe_mk, Equiv.coe_fn_mk, mobiusFun,
+            Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one,
+            Matrix.cons_val_one, ↓reduceIte, A]
+        · simp only [mobiusHom, Matrix.coe_units_inv, mkGL2, mul_neg, zero_mul, neg_zero, mul_one,
+            zero_sub, neg_div_neg_eq, div_one, ne_eq, neg_eq_zero, one_ne_zero, not_false_eq_true,
+            div_self, zero_div, MonoidHom.coe_mk, OneHom.coe_mk, Equiv.coe_fn_mk, mobiusFun,
+            Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one,
+            Matrix.cons_val_one, one_mul, add_neg_cancel, ↓reduceIte, A]
     | some a =>
       cases v with
       | none =>
         let A := mkGL2 1 (-a) 0 1 (by simp)
         refine ⟨⟨mobiusHom K A, ⟨A, rfl⟩⟩, ?_, ?_⟩
-        · simp [A, mkGL2, mobiusHom, mobiusFun]
-        · simp [A, mkGL2, mobiusHom, mobiusFun]
+        · simp only [mobiusHom, Matrix.coe_units_inv, mkGL2, mul_one, mul_zero, sub_zero, ne_eq,
+            one_ne_zero, not_false_eq_true, div_self, neg_neg, div_one, neg_zero, MonoidHom.coe_mk,
+            OneHom.coe_mk, Equiv.coe_fn_mk, mobiusFun, Fin.isValue, Matrix.cons_val',
+            Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one, zero_mul, zero_add,
+            ↓reduceIte, one_mul, add_neg_cancel, A]
+        · simp only [mobiusHom, Matrix.coe_units_inv, mkGL2, mul_one, mul_zero, sub_zero, ne_eq,
+            one_ne_zero, not_false_eq_true, div_self, neg_neg, div_one, neg_zero, MonoidHom.coe_mk,
+            OneHom.coe_mk, Equiv.coe_fn_mk, mobiusFun, Fin.isValue, Matrix.cons_val',
+            Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one, ↓reduceIte, A]
       | some b =>
         have hab : a ≠ b := fun h ↦ huv (congrArg Option.some h)
         let A := mkGL2 1 (-a) 1 (-b) (by
           intro h; apply hab; linear_combination h)
         refine ⟨⟨mobiusHom K A, ⟨A, rfl⟩⟩, ?_, ?_⟩
         · have hne : a + -b ≠ 0 := fun h ↦ hab (by linear_combination h)
-          simp [A, mkGL2, mobiusHom, mobiusFun, hne]
-        · simp [A, mkGL2, mobiusHom, mobiusFun]
+          simp only [mobiusHom, Matrix.coe_units_inv, mkGL2, mul_neg, one_mul, mul_one,
+              sub_neg_eq_add, neg_neg, one_div, MonoidHom.coe_mk, OneHom.coe_mk, Equiv.coe_fn_mk,
+              mobiusFun, Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero,
+              Matrix.cons_val_fin_one, Matrix.cons_val_one, hne, ↓reduceIte, add_neg_cancel,
+              zero_div, A]
+        · simp only [mobiusHom, Matrix.coe_units_inv, mkGL2, mul_neg, one_mul, mul_one,
+            sub_neg_eq_add, neg_neg, one_div, MonoidHom.coe_mk, OneHom.coe_mk, Equiv.coe_fn_mk,
+            mobiusFun, Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero,
+            Matrix.cons_val_fin_one, Matrix.cons_val_one, add_neg_cancel, ↓reduceIte, A]
   intro x₁ x₂ y₁ y₂ hx hy
   obtain ⟨g₁, hg₁1, hg₁2⟩ := hto0 x₁ x₂ hx
   obtain ⟨g₂, hg₂1, hg₂2⟩ := hto0 y₁ y₂ hy
@@ -2890,9 +2942,11 @@ private theorem pgl2_hfpp {K : Type*} [Field K] [IsAlgClosed K] (g : PGL2 K) :
     have := hv.apply_eq_smul
     simpa [f] using this
   have h0 : A.val 0 0 * v 0 + A.val 0 1 * v 1 = c * v 0 := by
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using congrFun hAv 0
+    simpa only [Fin.isValue, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply,
+        smul_eq_mul] using congrFun hAv 0
   have h1 : A.val 1 0 * v 0 + A.val 1 1 * v 1 = c * v 1 := by
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using congrFun hAv 1
+    simpa only [Fin.isValue, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply,
+        smul_eq_mul] using congrFun hAv 1
   have hc0 : c ≠ 0 := by
     intro hc0
     rw [hc0, zero_smul] at hAv
@@ -2908,7 +2962,8 @@ private theorem pgl2_hfpp {K : Type*} [Field K] [IsAlgClosed K] (g : PGL2 K) :
       exact h1.resolve_right hv0'
     refine ⟨none, ?_⟩
     rw [← hA]
-    simp [mobiusHom, mobiusFun, h10]
+    simp only [mobiusHom, Matrix.coe_units_inv, MonoidHom.coe_mk, OneHom.coe_mk, Equiv.coe_fn_mk,
+        mobiusFun, Fin.isValue, h10, ↓reduceIte]
   · refine ⟨some (v 0 / v 1), ?_⟩
     rw [← hA]
     have hden : A.val 1 0 * (v 0 / v 1) + A.val 1 1 = c := by
@@ -2928,7 +2983,10 @@ private theorem pgl2_not_abelian {K : Type*} [Field K] :
   refine ⟨⟨mobiusHom K A, ⟨A, rfl⟩⟩, ⟨mobiusHom K B, ⟨B, rfl⟩⟩, fun h ↦ ?_⟩
   have hnone := congrArg (fun k : PGL2 K ↦ k.val none) h
   change mobiusFun A.val (mobiusFun B.val none) = mobiusFun B.val (mobiusFun A.val none) at hnone
-  simp [A, B, mkGL2, mobiusFun] at hnone
+  simp only [mobiusFun, mkGL2, mul_zero, mul_one, zero_sub, zero_div, ne_eq, neg_eq_zero,
+      one_ne_zero, not_false_eq_true, div_self, Fin.isValue, Matrix.cons_val',
+      Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one, ↓reduceIte, div_one,
+      sub_zero, neg_zero, zero_add, Option.some.injEq, B, A] at hnone
 
 private noncomputable abbrev pgl2Data (K : Type) [Field K] [Countable K] [Infinite K] :
     ActionData where
@@ -2969,7 +3027,10 @@ private noncomputable def pgl2TransSubgroup (K : Type) [Field K] [Countable K] [
     change a.val (b.val p) = _
     rw [hs, ht]
     cases p with
-    | none => simp [mkGL2, mobiusHom, mobiusFun]
+    | none => simp only [mobiusHom, Matrix.coe_units_inv, mkGL2, mul_one, mul_zero, sub_zero,
+        ne_eq, one_ne_zero, not_false_eq_true, div_self, div_one, neg_zero, MonoidHom.coe_mk,
+        OneHom.coe_mk, Equiv.coe_fn_mk, mobiusFun, Fin.isValue, Matrix.cons_val',
+        Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one, ↓reduceIte, neg_add_rev]
     | some x => simp [mkGL2, mobiusHom, mobiusFun]; ring
   one_mem' := ⟨0, by apply Equiv.ext; intro p; cases p <;> simp [mkGL2, mobiusHom, mobiusFun]⟩
   inv_mem' {a} := by
@@ -3004,7 +3065,11 @@ private theorem pgl2_qBar_not_torsion :
       rw [pow_succ']
       change g.val ((g ^ n).val (some 0)) = some ((n + 1 : ℕ) : QBar)
       rw [ih]
-      simp [g, A, mkGL2, mobiusHom, mobiusFun]
+      simp only [mobiusHom, Matrix.coe_units_inv, mkGL2, mul_one, mul_zero, sub_zero, ne_eq,
+          one_ne_zero, not_false_eq_true, div_self, div_one, neg_zero, MonoidHom.coe_mk,
+          OneHom.coe_mk, Equiv.coe_fn_mk, mobiusFun, Fin.isValue, Matrix.cons_val',
+          Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one, zero_mul, zero_add,
+          ↓reduceIte, one_mul, Nat.cast_add, Nat.cast_one, A, g]
   refine ⟨g, fun n hn heq ↦ ?_⟩
   have h0 := congrArg (fun k : (pgl2Data QBar).G ↦ k.val (some 0)) heq
   rw [hpow n] at h0
@@ -3054,7 +3119,7 @@ private noncomputable abbrev pgl2ProdData (K : Type) [Field K] [Countable K] [In
     let bad : Set (Option K) := ⋃ g ∈ F, {p : Option K | g.1.val p = p ∧ g.2.val p = p}
     have hbad : bad.Finite := F.finite_toSet.biUnion hfin
     have hgood : badᶜ.Infinite := by
-      simpa [compl_eq_univ_sdiff] using (infinite_univ (α := Option K)).sdiff hbad
+      simpa only [compl_eq_univ_sdiff] using (infinite_univ (α := Option K)).sdiff hbad
     have hinj : Injective (fun p : Option K ↦ (p, p)) := fun _ _ h ↦ congrArg Prod.fst h
     refine (hgood.image hinj.injOn).mono ?_
     rintro _ ⟨p, hp, rfl⟩ hmem
@@ -3120,13 +3185,16 @@ private theorem normVec_norm {K : Type} [Field K] {v : Fin 3 → K} (hv : v ≠ 
     normVec v 0 = 1 ∨ (normVec v 0 = 0 ∧ normVec v 1 = 1) ∨
       (normVec v 0 = 0 ∧ normVec v 1 = 0 ∧ normVec v 2 = 1) := by
   by_cases h0 : v 0 ≠ 0
-  · left; simp [normVec, h0]
+  · left; simp only [normVec, Fin.isValue, ne_eq, h0, not_false_eq_true, ↓reduceIte, Pi.smul_apply,
+      smul_eq_mul, inv_mul_cancel₀]
   · push Not at h0
     by_cases h1 : v 1 ≠ 0
-    · right; left; simp [normVec, h0, h1]
+    · right; left; simp only [normVec, Fin.isValue, h0, ne_eq, not_true_eq_false, ↓reduceIte, h1,
+        not_false_eq_true, Pi.smul_apply, smul_eq_mul, mul_zero, inv_mul_cancel₀, and_self]
     · push Not at h1
       have h2 : v 2 ≠ 0 := fun h2 ↦ hv (by ext i; fin_cases i <;> assumption)
-      right; right; simp [normVec, h0, h1, h2]
+      right; right; simp only [normVec, Fin.isValue, h0, ne_eq, not_true_eq_false, ↓reduceIte, h1,
+          Pi.smul_apply, smul_eq_mul, mul_zero, h2, not_false_eq_true, inv_mul_cancel₀, and_self]
 
 private theorem normVec_prop {K : Type} [Field K] {v : Fin 3 → K} (hv : v ≠ 0) :
     ∃ c : K, c ≠ 0 ∧ normVec v = c • v := by
@@ -3160,13 +3228,15 @@ private theorem normVec_smul {K : Type} [Field K] {c : K} (hc : c ≠ 0) (v : Fi
         congr 1; rw [mul_inv_rev, mul_assoc, inv_mul_cancel₀ hc, mul_one]
       · push Not at h2
         have hv0 : v = 0 := by ext i; fin_cases i <;> assumption
-        simp [hv0, normVec]
+        simp only [normVec, hv0, Fin.isValue, Pi.smul_apply, Pi.zero_apply, smul_eq_mul, mul_zero,
+            ne_eq, not_true_eq_false, ↓reduceIte, inv_zero, smul_zero]
 
 private theorem normVec_eq_self {K : Type} [Field K] (p : P2 K) : normVec p.val = p.val := by
   rcases p.norm with h0 | ⟨h0, h1⟩ | ⟨h0, h1, h2⟩
   · simp only [normVec, Fin.isValue, h0, ne_eq, one_ne_zero, not_false_eq_true, ↓reduceIte,
       inv_one, one_smul]
-  · simp [normVec, h0, h1]
+  · simp only [normVec, Fin.isValue, h0, ne_eq, not_true_eq_false, ↓reduceIte, h1, one_ne_zero,
+      not_false_eq_true, inv_one, one_smul]
   · simp only [normVec, Fin.isValue, h0, ne_eq, not_true_eq_false, ↓reduceIte, h1, h2, inv_one,
       one_smul]
 
@@ -3261,7 +3331,7 @@ private noncomputable def flCurve {K : Type} [Field K] (x : K) : Fl K :=
 private instance flInfinite {K : Type} [Field K] [Infinite K] : Infinite (Fl K) :=
   Infinite.of_injective flCurve fun x y h ↦ by
     have hpt := congrFun (congrArg (fun f : Fl K ↦ f.pt.val) h) 1
-    simpa [flCurve] using hpt
+    simpa only [flCurve, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero] using hpt
 
 private noncomputable def flagFun {K : Type} [Field K] (A : GL (Fin 3) K) (f : Fl K) : Fl K :=
   ⟨actP2 A f.pt, actP2 (glInvT A) f.ln, by
@@ -3329,20 +3399,30 @@ private theorem flagHom_eq_one_imp_scalar {K : Type} [Field K] (A : GL (Fin 3) K
     ⟨![0, 1, 0], by intro h; exact one_ne_zero (congrFun h 1),
       by simp [dotProduct, Fin.sum_univ_three]⟩
   have hcol0 : ∀ i : Fin 3, A.val i 0 = d0 * (![1, 0, 0] : Fin 3 → K) i := fun i ↦ by
-    have := congrFun he0 i; simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_three] using this
+    have := congrFun he0 i; simpa only [Fin.isValue, Matrix.mulVec, dotProduct, Fin.sum_univ_three,
+        Matrix.cons_val_zero, mul_one, Matrix.cons_val_one, mul_zero, add_zero, Matrix.cons_val,
+        Pi.smul_apply, smul_eq_mul] using this
   have hcol1 : ∀ i : Fin 3, A.val i 1 = d1 * (![0, 1, 0] : Fin 3 → K) i := fun i ↦ by
-    have := congrFun he1 i; simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_three] using this
+    have := congrFun he1 i; simpa only [Fin.isValue, Matrix.mulVec, dotProduct, Fin.sum_univ_three,
+        Matrix.cons_val_zero, mul_zero, Matrix.cons_val_one, mul_one, zero_add, Matrix.cons_val,
+        add_zero, Pi.smul_apply, smul_eq_mul] using this
   have hcol2 : ∀ i : Fin 3, A.val i 2 = d2 * (![0, 0, 1] : Fin 3 → K) i := fun i ↦ by
-    have := congrFun he2 i; simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_three] using this
+    have := congrFun he2 i; simpa only [Fin.isValue, Matrix.mulVec, dotProduct, Fin.sum_univ_three,
+        Matrix.cons_val_zero, mul_zero, Matrix.cons_val_one, add_zero, Matrix.cons_val, mul_one,
+        zero_add, Pi.smul_apply, smul_eq_mul] using this
   have hd01 : d0 = d1 := by
     have r0 := congrFun h01 0
     have r1 := congrFun h01 1
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three, hcol0, hcol1] at r0 r1
+    simp only [Matrix.mulVec, dotProduct, Fin.isValue, Fin.sum_univ_three, hcol0,
+        Matrix.cons_val_zero, mul_one, hcol1, mul_zero, Matrix.cons_val_one, add_zero,
+        Matrix.cons_val, Pi.smul_apply, smul_eq_mul, zero_add] at r0 r1
     exact r0.trans r1.symm
   have hd02 : d0 = d2 := by
     have r0 := congrFun h02 0
     have r2 := congrFun h02 2
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three, hcol0, hcol2] at r0 r2
+    simp only [Matrix.mulVec, dotProduct, Fin.isValue, Fin.sum_univ_three, hcol0,
+        Matrix.cons_val_zero, mul_one, Matrix.cons_val_one, mul_zero, add_zero, hcol2,
+        Matrix.cons_val, Pi.smul_apply, smul_eq_mul, zero_add] at r0 r2
     exact r0.trans r2.symm
   refine ⟨d0, hd0, ?_⟩
   ext i j
@@ -3541,7 +3621,7 @@ private theorem pgl3_noInvAut {K : Type} [Field K] [Infinite K] : NoInvolutionAu
     have hm3 : (Polynomial.X ^ 3 - Polynomial.C (1 : K)).Monic :=
       Polynomial.monic_X_pow_sub_C 1 (by decide)
     have hm : poly.Monic := by
-      simpa [poly] using (Polynomial.monic_X.mul hm2).mul hm3
+      simpa only [map_one] using (Polynomial.monic_X.mul hm2).mul hm3
     exact hm.ne_zero
   obtain ⟨lam, hlam_not⟩ :=
     ((infinite_univ (α := K)).sdiff poly.roots.toFinset.finite_toSet).nonempty
@@ -3598,7 +3678,8 @@ private theorem pgl3_noInvAut {K : Type} [Field K] [Infinite K] : NoInvolutionAu
         let d : Fin 3 → K := ![lam, lam⁻¹, 1]
         have hent : ∀ i j : Fin 3, d i * A.val i j = c * (A.val i j * d j) := fun i j ↦ by
           have := congrFun (congrFun hDA i) j
-          simpa [hDval, Matrix.diagonal_mul, Matrix.mul_diagonal] using this
+          simpa only [hDval, Nat.succ_eq_add_one, Nat.reduceAdd, Matrix.diagonal_mul,
+              Matrix.smul_apply, Matrix.mul_diagonal, smul_eq_mul] using this
         have hrow2 : ∃ j : Fin 3, A.val 2 j ≠ 0 := by
           by_contra hall; push Not at hall
           have hdet0 : A.val.det = 0 := by
@@ -3715,14 +3796,17 @@ private theorem pgl3_transitive {K : Type} [Field K] :
         (Matrix.of ![f.pt.val, v1, v2]).det ≠ 0 := by
       have hinc :
           f.pt.val 0 * f.ln.val 0 + f.pt.val 1 * f.ln.val 1 + f.pt.val 2 * f.ln.val 2 = 0 := by
-        simpa [dotProduct, Fin.sum_univ_three] using f.inc
+        simpa only [Fin.isValue, dotProduct, Fin.sum_univ_three] using f.inc
       rcases f.ln.norm with hl0 | ⟨hl0, hl1⟩ | ⟨hl0, hl1, hl2⟩
       · by_cases hp2 : f.pt.val 2 ≠ 0
         · refine ⟨![-f.ln.val 1, 1, 0], ![1, 0, 0],
             by simp [dotProduct, Fin.sum_univ_three, hl0],
             by simp [dotProduct, Fin.sum_univ_three, hl0], ?_⟩
           rw [Matrix.det_fin_three]
-          simpa using hp2
+          simpa only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Matrix.of_apply,
+              Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one,
+              mul_one, Matrix.cons_val, mul_zero, sub_self, mul_neg, add_zero, zero_sub, ne_eq,
+              neg_eq_zero] using hp2
         · push Not at hp2
           have hp1 : f.pt.val 1 ≠ 0 := by
             intro hp1
@@ -3733,13 +3817,19 @@ private theorem pgl3_transitive {K : Type} [Field K] :
             by simp [dotProduct, Fin.sum_univ_three, hl0],
             by simp [dotProduct, Fin.sum_univ_three, hl0], ?_⟩
           rw [Matrix.det_fin_three]
-          simpa using neg_ne_zero.mpr hp1
+          simpa only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Matrix.of_apply,
+              Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one,
+              mul_zero, Matrix.cons_val, mul_one, sub_self, mul_neg, zero_add, add_zero, sub_zero,
+              ne_eq, neg_eq_zero] using neg_ne_zero.mpr hp1
       · by_cases hp2 : f.pt.val 2 ≠ 0
         · refine ⟨![1, 0, 0], ![0, 1, 0],
             by simp [dotProduct, Fin.sum_univ_three, hl0],
             by simp [dotProduct, Fin.sum_univ_three, hl1], ?_⟩
           rw [Matrix.det_fin_three]
-          simpa using hp2
+          simpa only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Matrix.of_apply,
+              Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one,
+              mul_zero, Matrix.cons_val, mul_one, sub_self, add_zero, zero_add, sub_zero,
+              ne_eq] using hp2
         · push Not at hp2
           have hp0 : f.pt.val 0 ≠ 0 := by
             intro hp0
@@ -3750,7 +3840,10 @@ private theorem pgl3_transitive {K : Type} [Field K] :
             by simp [dotProduct, Fin.sum_univ_three, hl0, hl1],
             by simp [dotProduct, Fin.sum_univ_three, hl1], ?_⟩
           rw [Matrix.det_fin_three]
-          simpa using neg_ne_zero.mpr hp0
+          simpa only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Matrix.of_apply,
+              Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one,
+              mul_neg, Matrix.cons_val, mul_zero, mul_one, zero_sub, sub_zero, add_zero, ne_eq,
+              neg_eq_zero] using neg_ne_zero.mpr hp0
       · have hp2 : f.pt.val 2 = 0 := by
           rw [hl0, hl1, hl2] at hinc; linear_combination hinc
         by_cases hp1 : f.pt.val 1 ≠ 0
@@ -3758,7 +3851,10 @@ private theorem pgl3_transitive {K : Type} [Field K] :
             by simp [dotProduct, Fin.sum_univ_three, hl0],
             by simp [dotProduct, Fin.sum_univ_three, hl2], ?_⟩
           rw [Matrix.det_fin_three]
-          simpa [hp2] using neg_ne_zero.mpr hp1
+          simpa only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Matrix.of_apply,
+              Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one,
+              mul_zero, hp2, Matrix.cons_val, mul_one, sub_self, zero_sub, add_zero, sub_zero,
+              ne_eq, neg_eq_zero] using neg_ne_zero.mpr hp1
         · push Not at hp1
           have hp0 : f.pt.val 0 ≠ 0 := fun hp0 ↦
             f.pt.ne_zero (by ext i; fin_cases i <;> assumption)
@@ -3766,7 +3862,9 @@ private theorem pgl3_transitive {K : Type} [Field K] :
             by simp [dotProduct, Fin.sum_univ_three, hl1],
             by simp [dotProduct, Fin.sum_univ_three, hl2], ?_⟩
           rw [Matrix.det_fin_three]
-          simpa [hp2] using hp0
+          simpa only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Matrix.of_apply,
+              Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one,
+              mul_one, hp2, Matrix.cons_val, mul_zero, sub_zero, add_zero, ne_eq] using hp0
     obtain ⟨v1, v2, hv1, hv2, hdet⟩ := hbasis
     let M : Matrix (Fin 3) (Fin 3) K := (Matrix.of ![f.pt.val, v1, v2])ᵀ
     have hdetM : M.det ≠ 0 := by rw [Matrix.det_transpose]; exact hdet
@@ -3775,7 +3873,10 @@ private theorem pgl3_transitive {K : Type} [Field K] :
     · apply P2.ext'
       change normVec (M.mulVec ![1, 0, 0]) = f.pt.val
       have hMe0 : M.mulVec ![1, 0, 0] = f.pt.val := by
-        ext i; simp [M, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+        ext i; simp only [Matrix.mulVec, dotProduct, Matrix.transpose_of, Matrix.of_apply,
+            Matrix.cons_val', Matrix.cons_val_fin_one, Fin.sum_univ_three, Fin.isValue,
+            Matrix.cons_val_zero, mul_one, Matrix.cons_val_one, mul_zero, add_zero,
+            Matrix.cons_val, M]
       rw [hMe0, normVec_eq_self]
     · apply P2.ext'
       change normVec ((A⁻¹).valᵀ.mulVec ![0, 0, 1]) = f.ln.val
@@ -3833,8 +3934,12 @@ private theorem pgl3_not_bihomogeneous {K : Type} [Field K] :
       (normVec ((glInvT A).val.mulVec f₂.ln.val)) = _
     rw [h1v, h2v, smul_dotProduct, dotProduct_smul, dotProduct_mulVec_invT]
     simp only [smul_eq_mul, mul_assoc]
-  have hlhs : dotProduct f₂.pt.val f₁.ln.val = 0 := by simp [f₁, f₂, dotProduct, Fin.sum_univ_three]
-  have hrhs : dotProduct f₁.pt.val f₂.ln.val = 1 := by simp [f₁, f₂, dotProduct, Fin.sum_univ_three]
+  have hlhs : dotProduct f₂.pt.val f₁.ln.val = 0 := by simp only [dotProduct, Fin.sum_univ_three,
+      Fin.isValue, Matrix.cons_val_zero, mul_zero, Matrix.cons_val_one, add_zero, Matrix.cons_val,
+      mul_one, f₁, f₂]
+  have hrhs : dotProduct f₁.pt.val f₂.ln.val = 1 := by simp only [dotProduct, Fin.sum_univ_three,
+      Fin.isValue, Matrix.cons_val_zero, mul_one, Matrix.cons_val_one, mul_zero, add_zero,
+      Matrix.cons_val, f₁, f₂]
   rw [hlhs, hrhs, mul_one] at hdot
   exact mul_ne_zero hc₁ hc₂ hdot.symm
 
@@ -3969,10 +4074,10 @@ private noncomputable abbrev pgl3Data (K : Type) [Field K] [Countable K] [Infini
     have hbad : bad.Finite :=
       F.finite_toSet.biUnion fun g hg ↦ pgl3_fix_curve_finite g (hF g hg)
     have hgood : badᶜ.Infinite := by
-      simpa [compl_eq_univ_sdiff] using (infinite_univ (α := K)).sdiff hbad
+      simpa only [compl_eq_univ_sdiff] using (infinite_univ (α := K)).sdiff hbad
     have hinj : Injective (flCurve (K := K)) := fun x y h ↦ by
       have hpt := congrFun (congrArg (fun f : Fl K ↦ f.pt.val) h) 1
-      simpa [flCurve] using hpt
+      simpa only [flCurve, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero] using hpt
     refine (hgood.image hinj.injOn).mono ?_
     rintro _ ⟨x, hx, rfl⟩ hmem
     obtain ⟨g, hgF, hfix⟩ := mem_iUnion₂.mp hmem
@@ -4016,7 +4121,10 @@ private theorem pgl3_qBar_not_torsion :
   obtain ⟨c, _, hc⟩ := flagHom_eq_one_imp_scalar (A ^ n) h1'
   have h01 := congrFun (congrFun hc 0) 1
   rw [hpow n] at h01
-  have hnat : (n : QBar) = 0 := by simpa using h01
+  have hnat : (n : QBar) = 0 := by simpa only [Nat.cast_eq_zero, Nat.succ_eq_add_one,
+      Nat.reduceAdd, Fin.isValue, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_zero,
+      Matrix.cons_val_fin_one, Matrix.smul_apply, ne_eq, zero_ne_one, not_false_eq_true,
+      Matrix.one_apply_ne, smul_eq_mul, mul_zero] using h01
   have : n = 0 := Nat.cast_eq_zero.mp hnat
   omega
 
@@ -4085,7 +4193,11 @@ public theorem op6358 : HomeomorphismProfile00101011101110001001000 := by
   let b0 : pgl2TransSubgroup F2Bar := ⟨⟨mobiusHom F2Bar b0A, ⟨b0A, rfl⟩⟩, ⟨1, rfl⟩⟩
   have hb0 : b0.val ≠ 1 := fun h ↦ by
     have := congrArg (fun k : PGL2 F2Bar ↦ k.val (some 0)) h
-    simp [b0, b0A, mkGL2, mobiusHom, mobiusFun] at this
+    simp only [mobiusHom, Matrix.coe_units_inv, mkGL2, mul_one, mul_zero, sub_zero, ne_eq,
+        one_ne_zero, not_false_eq_true, div_self, div_one, neg_zero, MonoidHom.coe_mk,
+        OneHom.coe_mk, Equiv.coe_fn_mk, mobiusFun, Fin.isValue, Matrix.cons_val',
+        Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one, zero_add, ↓reduceIte,
+        OneMemClass.coe_one, Equiv.Perm.coe_one, id_eq, Option.some.injEq, b0A, b0] at this
   have hncog : ¬ CompactOpenHomeoGroup ((pgl2Data F2Bar).BU R) :=
     (pgl2Data F2Bar).bu_not_cog_of_abelian_cofinite_orbit R (pgl2TransSubgroup F2Bar)
       (fun a b ↦ by
@@ -4095,7 +4207,10 @@ public theorem op6358 : HomeomorphismProfile00101011101110001001000 := by
         change a.val.val (b.val.val p) = b.val.val (a.val.val p)
         rw [hs, ht]
         cases p with
-        | none => simp [mkGL2, mobiusHom, mobiusFun]
+        | none => simp only [mobiusHom, Matrix.coe_units_inv, mkGL2, mul_one, mul_zero, sub_zero,
+            ne_eq, one_ne_zero, not_false_eq_true, div_self, div_one, neg_zero, MonoidHom.coe_mk,
+            OneHom.coe_mk, Equiv.coe_fn_mk, mobiusFun, Fin.isValue, Matrix.cons_val',
+            Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one, ↓reduceIte]
         | some x => simp [mkGL2, mobiusHom, mobiusFun]; ring)
       b0 hb0 {none}
       (fun a x hx ↦ by

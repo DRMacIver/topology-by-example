@@ -105,7 +105,8 @@ private theorem three_mem_pick1_iff (A : Finset (Fin 4)) : (3 : Fin 4) ∈ pick1
   unfold pick1; split_ifs <;> simp_all
 
 private theorem one_mem_meet3 (A B C : Finset (Fin 4)) : (1 : Fin 4) ∈ meet3 A B C := by
-  simp [meet3]
+  simp only [meet3, Fin.isValue, Finset.singleton_union, Finset.insert_union, Finset.union_assoc,
+      Finset.mem_insert, Finset.mem_union, true_or]
 
 private theorem not_isSepSing_meet3 (A B C : Finset (Fin 4)) : ¬isSepSing (meet3 A B C) := by
   have h1 := one_mem_meet3 A B C
@@ -223,7 +224,7 @@ private def initState (H : BiHyperData) : H.State :=
     one_mem := Finset.mem_singleton_self 1
     val_one := by simp only [↓reduceIte, Fin.isValue]
     val_outside := fun x hx ↦ by
-      have hne : x ≠ 1 := by simpa using hx
+      have hne : x ≠ 1 := by simpa only [ne_eq, Finset.mem_singleton] using hx
       simp only [hne, ↓reduceIte, Fin.isValue]
     val_reserved := fun x hx ↦ by
       have hne : x ≠ 1 := fun h ↦ H.one_not_mem_reserved (h ▸ hx)
@@ -325,7 +326,8 @@ private theorem step_sep (H : BiHyperData) (st : H.State) {x y z : H.G}
   have hwz : z * w = w * z := hcomm z (by simp [T])
   let P : Finset H.G := T.image (· * w)
   have hPeq : P = {w * x, w * y, w * z} := by
-    ext u; simp [P, T, hwx, hwy, hwz]
+    ext u; simp only [Finset.image_insert, hwx, hwy, Finset.image_singleton, hwz,
+        Finset.mem_insert, Finset.mem_singleton, P, T]
   let newVal : H.G → Finset (Fin 4) := fun u ↦
     if u = w * x then {0} else if u = w * y then {2} else {3}
   have hne_xy : w * x ≠ w * y := fun h ↦ hxy (mul_left_cancel h)
@@ -383,7 +385,8 @@ private theorem step_t2 (H : BiHyperData) (st : H.State) {x y : H.G} (hxy : x �
   have hwx : x * w = w * x := hcomm x (by simp [T])
   have hwy : y * w = w * y := hcomm y (by simp [T])
   let P : Finset H.G := T.image (· * w)
-  have hPeq : P = {w * x, w * y} := by ext u; simp [P, T, hwx, hwy]
+  have hPeq : P = {w * x, w * y} := by ext u; simp only [Finset.image_insert, hwx,
+      Finset.image_singleton, hwy, Finset.mem_insert, Finset.mem_singleton, P, T]
   let newVal : H.G → Finset (Fin 4) := fun u ↦ if u = w * x then {0} else {2}
   have hne_xy : w * x ≠ w * y := fun h ↦ hxy (mul_left_cancel h)
   obtain ⟨st', hext, hdomP, hval⟩ := H.extend_isolated st P newVal
@@ -495,7 +498,8 @@ private theorem step_close (H : BiHyperData) (st : H.State) (z x : H.G) (S T : F
   classical
   let pre : Finset H.G := S.image (· * z) ∪ T.image (· * x)
   obtain ⟨st0, hext0, hpre, hval0⟩ := H.step_ensure st pre
-  have hmatch0 : MatchDominates st0.val z x T := by simpa [MatchDominates, hval0] using hmatch
+  have hmatch0 : MatchDominates st0.val z x T := by simpa only [MatchDominates, hval0,
+      Fin.isValue] using hmatch
   let U : Finset H.G := S ∪ T
   obtain ⟨w, _, hdisj, hres, h21, h12⟩ := H.avoid_comm st0.dom U
   let P : Finset H.G := U.image (· * w)
@@ -1292,7 +1296,8 @@ public theorem realizes_homeo_eq_mulLeft {τ : TopologicalSpace H.G} (hR : P.Rea
   let _ := τ
   let g := e 1
   let f : H.G ≃ₜ H.G := e.trans (P.realizesMulLeft hR g⁻¹)
-  have hf1 : f 1 = 1 := by simp [f, realizesMulLeft, g]
+  have hf1 : f 1 = 1 := by simp only [realizesMulLeft, inv_inv, Homeomorph.trans_apply,
+      Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, inv_mul_cancel, f, g]
   have hf_touch : ∀ x y z : H.G, H.Touch (f x) (f y) (f z) ↔ H.Touch x y z := by
     have fwd : ∀ (φ : H.G ≃ₜ H.G) (x y z : H.G), H.Touch x y z → H.Touch (φ x) (φ y) (φ z) := by
       intro φ x y z ht
@@ -1308,13 +1313,15 @@ public theorem realizes_homeo_eq_mulLeft {τ : TopologicalSpace H.G} (hR : P.Rea
     intro x y z
     refine ⟨fun h ↦ ?_, fwd f x y z⟩
     have := fwd f.symm (f x) (f y) (f z) h
-    simpa using this
+    simpa only [Homeomorph.symm_apply_apply] using this
   have hfid : f.toEquiv = Equiv.refl H.G := by
     by_contra hne
     obtain ⟨i, hi⟩ := H.catch_all f.toEquiv hf_touch hf1 hne
     obtain ⟨l, hlne, hlt⟩ := hR.kill_lim i
     have hU : IsOpen {x : H.G | P.c x ⊆ {0}} := hR.finer _ P.isOpen_zeroTest
-    have h1U : (1 : H.G) ∈ {x : H.G | P.c x ⊆ {0}} := by simp [P.val_one]
+    have h1U : (1 : H.G) ∈ {x : H.G | P.c x ⊆ {0}} := by simp only [Fin.isValue,
+        Finset.subset_singleton_iff, mem_ofPred_eq, P.val_one, Finset.singleton_nonempty,
+        Finset.Nonempty.ne_empty, or_true]
     have hft : Tendsto (fun T ↦ f (P.killW i T)) l (𝓝 (f 1)) :=
       (f.continuous.tendsto 1).comp hlt
     rw [hf1] at hft
@@ -1470,7 +1477,9 @@ public theorem realizes_not_admitsGroup {τ : TopologicalSpace H.G} (hR : P.Real
       group
     simpa only [Function.comp_def, hfun, inv_mul_cancel] using hcomp
   have hU : IsOpen {x : H.G | P.c x ⊆ {0}} := hR.finer _ P.isOpen_zeroTest
-  have h1U : (1 : H.G) ∈ {x : H.G | P.c x ⊆ {0}} := by simp [P.val_one]
+  have h1U : (1 : H.G) ∈ {x : H.G | P.c x ⊆ {0}} := by simp only [Fin.isValue,
+      Finset.subset_singleton_iff, mem_ofPred_eq, P.val_one, Finset.singleton_nonempty,
+      Finset.Nonempty.ne_empty, or_true]
   obtain ⟨D, hD⟩ := (hprod'.eventually (hU.mem_nhds h1U)).exists
   have hsub : P.c (P.disA D * P.disB D) ⊆ {0} := hD
   rw [P.dis_prod D] at hsub
@@ -1537,7 +1546,9 @@ public theorem coarse_compactOpenHomeoGroup :
       simp only [mem_singleton_iff, mem_preimage, mem_ofPred_eq]
       constructor
       · rintro rfl x (rfl | ⟨n, rfl⟩)
-        · simp [U, P.val_one]
+        · simp only [Fin.isValue, Finset.subset_singleton_iff, Homeomorph.toContinuousMap_refl,
+            ContinuousMap.id_apply, mem_ofPred_eq, P.val_one, Finset.singleton_nonempty,
+            Finset.Nonempty.ne_empty, or_true, U]
         · have h1m : (1 : H.G) ∈ (Finset.range (n + 1)).image P.enumG :=
             Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr (Nat.succ_pos n), P.enumG_zero⟩
           have hsub := P.conv_sub n 1 h1m
@@ -1752,7 +1763,9 @@ public theorem exists_thin_not_cohg :
   have h2 := hcomp_lim P.disB hthin_disB
   have hcomp := (hcog.continuous_comp.tendsto _).comp (h2.prodMk_nhds h1)
   rw [nhds_induced, tendsto_comap_iff] at hcomp
-  have h1U : (1 : H.G) ∈ {x : H.G | P.c x ⊆ {0}} := by simp [P.val_one]
+  have h1U : (1 : H.G) ∈ {x : H.G | P.c x ⊆ {0}} := by simp only [Fin.isValue,
+      Finset.subset_singleton_iff, mem_ofPred_eq, P.val_one, Finset.singleton_nonempty,
+      Finset.Nonempty.ne_empty, or_true]
   have hm := ContinuousMap.tendsto_nhds_compactOpen.mp hcomp {1} isCompact_singleton _ hU_thin
     (fun _ hy ↦ by obtain rfl := mem_singleton_iff.mp hy; exact h1U)
   obtain ⟨D, hD⟩ := hm.exists

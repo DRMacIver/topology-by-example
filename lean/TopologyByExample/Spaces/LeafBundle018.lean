@@ -124,7 +124,8 @@ private theorem isOpenEmbedding_bulkEmb (b : OmegaOne) :
   rw [PortAdjunction.isOpen_iff]
   constructor
   · have : PortAdjunction.spine ⁻¹' (bulkEmb hCH b '' U) = ∅ := by
-      ext z; simp [bulkEmb]
+      ext z; simp only [bulkEmb, mem_preimage, mem_image, reduceCtorEq, and_false, exists_false,
+          mem_empty_iff_false]
     rw [this]; exact isOpen_empty
   · intro b'
     by_cases hbb : b' = b
@@ -207,7 +208,8 @@ private theorem not_isCountablyGenerated_nhds_shared (q : PortBouquet.Other (p0 
     rw [PortAdjunction.isClosed_iff]
     constructor
     · have : PortAdjunction.spine ⁻¹' S = ∅ := by
-        ext w; simp [S, bulkEmb]
+        ext w; simp only [bulkEmb, mem_preimage, mem_range, reduceCtorEq, exists_const,
+            mem_empty_iff_false, S]
       rw [this]; exact isClosed_empty
     · intro b
       by_cases hb : ∃ n, emb n = b
@@ -560,29 +562,31 @@ private theorem word_q (i : ℕ) : (q i).toWord = [(i, false), (i, false)] := by
 
 private theorem p_inj : Function.Injective p := by
   intro i j h
-  simpa [word_p] using congrArg FreeGroup.toWord h
+  simpa only [word_p, List.cons.injEq, Prod.mk.injEq, and_true] using congrArg FreeGroup.toWord h
 
 private theorem q_inj : Function.Injective q := by
   intro i j h
-  simpa [word_q] using congrArg FreeGroup.toWord h
+  simpa only [word_q, List.cons.injEq, Prod.mk.injEq, and_true,
+      and_self] using congrArg FreeGroup.toWord h
 
 private theorem p_ne_q (i j : ℕ) : p i ≠ q j := by
   intro h
-  simpa [word_p, word_q] using congrArg FreeGroup.toWord h
+  simpa only [word_p, word_q, List.cons.injEq, Prod.mk.injEq, and_true, List.ne_cons_self,
+      and_false] using congrArg FreeGroup.toWord h
 
 private theorem q_ne_one (i : ℕ) : q i ≠ 1 := by
   intro h
-  simpa [word_q] using congrArg FreeGroup.toWord h
+  simpa only [word_q, toWord_one, reduceCtorEq] using congrArg FreeGroup.toWord h
 
 private theorem same_p (i : ℕ) : coord (p i) (q i) = 0 := by
-  simp [q, coord, word_p]
+  simp only [coord, q, inv_mul_cancel_left, word_p, List.head?_cons]
 
 private theorem at_one (i : ℕ) : coord (p i) 1 = i + 1 := by
   rw [show (1 : G) = star (p i) (i+1) by simp [p, BlockTrees.star], own]
 
 private theorem step_p {j g : G} {i : ℕ} (h : j ≠ g * p i) :
     coord j (g * p i) = coord j g := by
-  have he : star (g * p i) (i+1) = g := by simp [BlockTrees.star, p]
+  have he : star (g * p i) (i+1) = g := by simp only [BlockTrees.star, p, inv_mul_cancel_right]
   exact (away h (i+1)).symm.trans (congrArg (coord j) he)
 
 private theorem step_q {j g : G} {i : ℕ} (h : j ≠ g * q i) :
@@ -591,12 +595,12 @@ private theorem step_q {j g : G} {i : ℕ} (h : j ≠ g * q i) :
   exact step_p h
 
 private theorem other_p {i j : ℕ} (h : i ≠ j) : coord (p i) (p j) = i + 1 := by
-  have he : p i ≠ 1 * p j := by simpa using p_inj.ne h
-  simpa [at_one] using step_p he
+  have he : p i ≠ 1 * p j := by simpa only [one_mul, ne_eq] using p_inj.ne h
+  simpa only [one_mul, at_one] using step_p he
 
 private theorem other_q {i j : ℕ} (h : i ≠ j) : coord (p i) (q j) = i + 1 := by
-  have he : p i ≠ 1 * q j := by simpa using p_ne_q i j
-  simpa [other_p h] using step_q he
+  have he : p i ≠ 1 * q j := by simpa only [one_mul, ne_eq] using p_ne_q i j
+  simpa only [one_mul, other_p h] using step_q he
 
 private theorem eventual_ne (f : ℕ → G) (hf : Function.Injective f) (g j : G) :
     ∀ᶠ i in (cofinite : Filter ℕ), j ≠ g * f i := by
@@ -617,7 +621,7 @@ private theorem along_row {P : ℕ → Prop} (n : ℕ) (h : ∀ᶠ i in cofinite
     ∀ᶠ k in atTop, P (Nat.pair n k) := by
   have hi : Function.Injective (Nat.pair n) := by
     intro i j e
-    simpa using congrArg Nat.unpair e
+    simpa only [Nat.unpair_pair, Prod.mk.injEq, true_and] using congrArg Nat.unpair e
   rw [← Nat.cofinite_eq_atTop]
   exact hi.tendsto_cofinite.eventually h
 
@@ -681,7 +685,7 @@ private theorem open_projection (j : G) {U : Set ℕ} (hu : BlockOpen 0 U) :
   intro g hg n
   refine along_row (P := fun i ↦ pt (g * q i) ∈ (coord j ∘ pt.symm) ⁻¹' U) n ?_
   filter_upwards [eventual_q g j] with i hi
-  simpa [hi] using hg
+  simpa only [mem_preimage, Function.comp_apply, Equiv.symm_apply_apply, hi] using hg
 
 private theorem ray_image (f : Space ≃ₜ Space) (g : G) :
     ∃ j, ∀ n, f (ray g n) = ray j n := by
@@ -721,9 +725,11 @@ theorem translations (f : Space ≃ₜ Space) (x y : G) :
   let F (g : G) := pt.symm (f (pt g))
   have h (g : G) (n : ℕ) : F (g * of n) = F g * of n := by
     obtain ⟨j, hj⟩ := ray_image f g
-    have hh : F g = j := by simpa [F, ray, BlockTrees.star] using congrArg pt.symm (hj 0)
+    have hh : F g = j := by simpa only [ray, Function.comp_apply, BlockTrees.star,
+        Equiv.symm_apply_apply] using congrArg pt.symm (hj 0)
     rw [hh]
-    simpa [F, ray, BlockTrees.star] using congrArg pt.symm (hj (n+1))
+    simpa only [ray, Function.comp_apply, BlockTrees.star,
+        Equiv.symm_apply_apply] using congrArg pt.symm (hj (n + 1))
   apply pt.symm.injective
   rw [Equiv.symm_apply_apply]
   apply propagate (fun g ↦ F g = F x * x⁻¹ * g) _ (x := x) (by simp)
@@ -740,14 +746,18 @@ private theorem continuous_shift (a : G) : Continuous (pt ∘ (a * ·) ∘ pt.sy
     rw [← preimage_comp, he]
     exact hu.1 (a*g)
   intro g hg n
-  have h : pt (a*g) ∈ W := by simpa using hg
-  simpa [row, mul_assoc] using hu.2 _ h n
+  have h : pt (a*g) ∈ W := by simpa only [mem_preimage, Function.comp_apply,
+      Equiv.symm_apply_apply] using hg
+  simpa only [row, mem_preimage, Function.comp_apply, Equiv.symm_apply_apply, eventually_atTop,
+      mul_assoc] using hu.2 _ h n
 
 private def translate (a : G) : Space ≃ₜ Space where
   toFun := pt ∘ (a * ·) ∘ pt.symm
   invFun := pt ∘ (a⁻¹ * ·) ∘ pt.symm
-  left_inv := by intro x; simp
-  right_inv := by intro x; simp
+  left_inv := by intro x; simp only [Function.comp_apply, Equiv.symm_apply_apply,
+      inv_mul_cancel_left, Equiv.apply_symm_apply]
+  right_inv := by intro x; simp only [Function.comp_apply, Equiv.symm_apply_apply,
+      mul_inv_cancel_left, Equiv.apply_symm_apply]
   continuous_toFun := continuous_shift _
   continuous_invFun := continuous_shift _
 
@@ -760,7 +770,8 @@ theorem unique : UniquelyHomogeneousSpace Space := by
   refine ⟨translate (k * g⁻¹), by simp [translate], fun f he ↦ ?_⟩
   refine Homeomorph.ext fun z ↦ ?_
   obtain ⟨w, rfl⟩ := pt.surjective z
-  simpa [he, translate] using translations f g w
+  simpa only [translate, mul_inv_rev, inv_inv, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+      Function.comp_apply, Equiv.symm_apply_apply, he] using translations f g w
 
 private theorem trace_single (r : ℕ → G)
     (hs : ∀ i, coord (p i) (r i) = 0)
@@ -835,7 +846,8 @@ theorem diagonal (d : ℕ → ℕ) :
     filter_upwards [eventually_gt_atTop (d n)] with k hk
     rintro ⟨i, hi⟩
     have he := q_inj (mul_left_cancel (pt.injective hi))
-    have hf : (i, d i) = (n, k) := by simpa using congrArg Nat.unpair he
+    have hf : (i, d i) = (n, k) := by simpa only [Prod.mk.injEq,
+        Nat.unpair_pair] using congrArg Nat.unpair he
     obtain ⟨rfl, hh⟩ := Prod.mk.inj hf
     exact hk.ne hh
   rintro ⟨i, hi⟩
@@ -848,7 +860,7 @@ theorem not_four : ¬ Alpha.Space .four Space := by
     exact ⟨_, (diagonal d).1.mem_nhds (diagonal d).2, fun n h ↦ h (mem_range_self n)⟩
   intro i j m n he
   have h := q_inj (mul_left_cancel (pt.injective he))
-  simpa using congrArg Nat.unpair h
+  simpa only [Nat.unpair_pair, Prod.mk.injEq] using congrArg Nat.unpair h
 
 private def positive (j : G) := (coord j ∘ pt.symm) ⁻¹' {0}ᶜ
 private def negative (j : G) := (positive j)ᶜ ∩ {pt j}ᶜ
@@ -863,16 +875,26 @@ private theorem negative_open (j : G) : IsOpen (negative j) := by
     · subst g
       have ht : ∀ n, n ∉ ray j ⁻¹' negative j := by
         rintro (_ | n)
-        · simp [negative, ray, BlockTrees.star]
-        simp [negative, positive, ray, own]
+        · simp only [ray, negative, preimage_inter, preimage_compl, mem_inter_iff, mem_compl_iff,
+            mem_preimage, Function.comp_apply, BlockTrees.star, mem_singleton_iff,
+            not_true_eq_false, and_false, not_false_eq_true]
+        simp only [ray, negative, positive, preimage_compl, compl_compl, preimage_inter,
+            mem_inter_iff, mem_preimage, Function.comp_apply, Equiv.symm_apply_apply, own,
+            mem_singleton_iff, Nat.add_eq_zero_iff, one_ne_zero, and_false, mem_compl_iff,
+            EmbeddingLike.apply_eq_iff_eq, false_and, not_false_eq_true]
       exact ⟨fun n hn ↦ (ht n hn).elim, fun ⟨n, hn⟩ ↦ (ht n hn).elim⟩
     by_cases hk : coord j g = 0
     · apply cofinite_open
       have ht : ray g ⁻¹' negative j = ray g ⁻¹' {pt j}ᶜ := by
-        ext; simp [negative, positive, ray, away he, hk]
+        ext; simp only [ray, negative, positive, preimage_compl, compl_compl, preimage_inter,
+            mem_inter_iff, mem_preimage, Function.comp_apply, Equiv.symm_apply_apply, away he, hk,
+            mem_singleton_iff, mem_compl_iff, EmbeddingLike.apply_eq_iff_eq, true_and]
       rw [ht, preimage_compl, compl_compl]
       exact (finite_singleton _).preimage (arm_inj same g).injOn
-    have ht : ∀ n, n ∉ ray g ⁻¹' negative j := by simp [negative, positive, ray, away he, hk]
+    have ht : ∀ n, n ∉ ray g ⁻¹' negative j := by simp only [ray, negative, positive,
+        preimage_compl, compl_compl, preimage_inter, mem_inter_iff, mem_preimage,
+        Function.comp_apply, Equiv.symm_apply_apply, away he, mem_singleton_iff, hk, mem_compl_iff,
+        EmbeddingLike.apply_eq_iff_eq, false_and, not_false_eq_true, implies_true]
     exact ⟨fun n hn ↦ (ht n hn).elim, fun ⟨n, hn⟩ ↦ (ht n hn).elim⟩
   intro g hg n
   refine along_row (P := fun i ↦ pt (g * q i) ∈ negative j) n ?_
@@ -892,15 +914,19 @@ theorem not_locally_connected : ¬ LocallyConnectedSpace Space := by
   have hx : pt 1 ∈ (range (pt ∘ p))ᶜ := by
     rintro ⟨i, hi⟩
     have he : p i = 1 := pt.injective hi
-    simp [p] at he
+    simp only [p, inv_eq_one, of_ne_one] at he
   obtain ⟨V, ⟨hv, hv', hc⟩, hs⟩ :=
     (LocallyConnectedSpace.open_connected_basis (pt 1)).mem_iff.mp (ho.mem_nhds hx)
   obtain ⟨k, hk⟩ := (hv.2 1 hv' 0).exists
   let i := Nat.pair 0 k
-  have hm : pt (q i) ∈ V := by simpa [row, i] using hk
-  have hy : pt 1 ∈ positive (p i) := by simp [positive, at_one]
+  have hm : pt (q i) ∈ V := by simpa only [row, one_mul] using hk
+  have hy : pt 1 ∈ positive (p i) := by simp only [positive, preimage_compl, mem_compl_iff,
+      mem_preimage, Function.comp_apply, Equiv.symm_apply_apply, at_one, mem_singleton_iff,
+      Nat.add_eq_zero_iff, one_ne_zero, and_false, not_false_eq_true]
   have hz : pt (q i) ∈ negative (p i) := by
-    simp [negative, positive, same_p, Ne.symm (p_ne_q i i)]
+    simp only [negative, positive, preimage_compl, compl_compl, mem_inter_iff, mem_preimage,
+        Function.comp_apply, Equiv.symm_apply_apply, same_p, mem_singleton_iff, mem_compl_iff,
+        EmbeddingLike.apply_eq_iff_eq, Ne.symm (p_ne_q i i), not_false_eq_true, and_self]
   have hcov : V ⊆ positive (p i) ∪ negative (p i) := by
     intro z he
     refine (em (z ∈ positive (p i))).imp_right fun hh ↦ ⟨hh, ?_⟩
@@ -1006,7 +1032,7 @@ instance instTopologicalSpace : TopologicalSpace OmegaOneDoubledLimits where
   isOpen_sUnion S hS := by
     refine ⟨?_, fun l k h ↦ ?_⟩
     · have : {a : OmegaOne | ord a ∈ ⋃₀ S} = ⋃ s ∈ S, {a : OmegaOne | ord a ∈ s} := by
-        ext a; simp
+        ext a; simp only [mem_sUnion, mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [this]
       exact isOpen_biUnion fun s hs ↦ (hS s hs).1
     · obtain ⟨s, hs, hmem⟩ := mem_sUnion.1 h
@@ -1033,7 +1059,8 @@ theorem continuous_ord : Continuous ord :=
 
 theorem isOpen_image_ord {V : Set OmegaOne} (hV : IsOpen V) : IsOpen (ord '' V) := by
   refine ⟨?_, fun l k h ↦ by rcases h with ⟨_, -, h⟩; simp at h⟩
-  have : {a : OmegaOne | ord a ∈ ord '' V} = V := by ext a; simp
+  have : {a : OmegaOne | ord a ∈ ord '' V} = V := by ext a; simp only [mem_image, ord.injEq,
+      exists_eq_right, ofPred_mem_eq]
   rw [this]; exact hV
 
 theorem isOpenEmbedding_ord : IsOpenEmbedding ord :=
@@ -1051,8 +1078,8 @@ theorem chart_injective (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ) :
   simp only [chart] at h
   by_cases ha' : a = l.val <;> by_cases hb' : b = l.val
   · exact Subtype.ext (ha'.trans hb'.symm)
-  · simp [ha', hb'] at h
-  · simp [ha', hb'] at h
+  · simp only [ha', ↓reduceIte, hb', reduceCtorEq] at h
+  · simp only [ha', ↓reduceIte, hb', reduceCtorEq] at h
   · simp only [ha', hb', ↓reduceIte] at h
     injection h with hab
     exact Subtype.ext hab
@@ -1072,7 +1099,7 @@ theorem continuous_chart (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ) :
     rintro ⟨b, hb⟩ hαb
     simp only [mem_preimage, chart]
     by_cases hbl : b = l.val
-    · simpa [hbl] using hmem
+    · simpa only [hbl, ↓reduceIte] using hmem
     · simp only [hbl, ↓reduceIte]
       exact hsub b (mem_Ioi.1 hαb) (lt_of_le_of_ne (mem_Iic.1 hb) hbl)
   · simp only [chart, hal, ↓reduceIte] at hmem
@@ -1095,7 +1122,7 @@ theorem isOpen_image_chart (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ)
       · rintro ⟨⟨b, hb⟩, hbW, hEq⟩
         simp only [chart] at hEq
         by_cases hbl : b = l.val
-        · simp [hbl] at hEq
+        · simp only [hbl, ↓reduceIte, reduceCtorEq] at hEq
         · simp only [hbl, ↓reduceIte] at hEq
           injection hEq with hba
           subst hba
@@ -1119,7 +1146,7 @@ theorem isOpen_image_chart (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ)
       refine ⟨α, hαl, fun β hαβ hβl ↦ ?_⟩
       exact ⟨⟨β, mem_Iic.2 (le_of_lt hβl)⟩, hIoo ⟨hαβ, hβl.trans hlγ⟩,
         by simp [chart, ne_of_lt hβl]⟩
-    · simp [hbl] at hEq
+    · simp only [hbl, ↓reduceIte, reduceCtorEq] at hEq
 
 theorem isOpenEmbedding_chart (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ) :
     IsOpenEmbedding (chart l k) :=
@@ -1201,7 +1228,7 @@ theorem scatteredSpace : ScatteredSpace OmegaOneDoubledLimits := by
       rcases hyU with ⟨⟨b, hb⟩, rfl⟩
       simp only [chart] at hyS hne_y
       by_cases hbl : b = l.val
-      · simp [hbl] at hne_y
+      · simp only [hbl, ↓reduceIte, ne_eq, not_true_eq_false] at hne_y
       · simp only [hbl, ↓reduceIte] at hyS
         exact hord b hyS
 
@@ -1224,14 +1251,16 @@ theorem isSuccLimit_omegaPt : IsSuccLimit omegaPt := by
   rw [isSuccLimit_iff, not_isMin_iff, isSuccPrelimit_iff_succ_lt]
   refine ⟨⟨⊥, OmegaOne.toOrd_lt_toOrd.1 (by simp [omegaPt])⟩,
     fun b hlt ↦ ?_⟩
-  have hlt' : OmegaOne.toOrd b < ω := by simpa [omegaPt] using OmegaOne.toOrd_lt_toOrd.2 hlt
+  have hlt' : OmegaOne.toOrd b < ω := by simpa only [omegaPt,
+      OmegaOne.toOrd_mk] using OmegaOne.toOrd_lt_toOrd.2 hlt
   have hsucc_lt : Order.succ (OmegaOne.toOrd b) < ω := h1.succ_lt hlt'
   have hord_succ : OmegaOne.toOrd (Order.succ b) = Order.succ (OmegaOne.toOrd b) := by
     have hlt_s : Order.succ (OmegaOne.toOrd b) < ω₁ := hsucc_lt.trans omega0_lt_omega_one
     refine le_antisymm ?_ ?_
     · have hb_lt : b < OmegaOne.mk ⟨Order.succ (OmegaOne.toOrd b), hlt_s⟩ :=
         OmegaOne.toOrd_lt_toOrd.1 (by simp)
-      simpa using OmegaOne.toOrd_le_toOrd.2 (Order.succ_le_of_lt hb_lt)
+      simpa only [succ_eq_add_one, ge_iff_le,
+          OmegaOne.toOrd_mk] using OmegaOne.toOrd_le_toOrd.2 (Order.succ_le_of_lt hb_lt)
     · exact Order.succ_le_of_lt (OmegaOne.toOrd_lt_toOrd.2 (Order.lt_succ b))
   exact OmegaOne.toOrd_lt_toOrd.1 (by simpa [omegaPt, hord_succ] using hsucc_lt)
 
@@ -1280,7 +1309,7 @@ theorem not_collectionwiseHausdorffSpace :
       refine ⟨by
         have : {b : OmegaOne | ord b ∈ ({ord a} : Set OmegaOneDoubledLimits)ᶜ} =
             ({a} : Set OmegaOne)ᶜ := by
-          ext b; simp
+          ext b; simp only [mem_compl_iff, mem_singleton_iff, ord.injEq, mem_ofPred_eq]
         rw [this]; exact isClosed_singleton.isOpen_compl, fun m k _ ↦ ?_⟩
       by_cases ham : a < m.val
       · exact ⟨a, ham, fun β hβ _ hEq ↦ by injection hEq with h; exact (ne_of_gt hβ) h⟩
@@ -1289,7 +1318,8 @@ theorem not_collectionwiseHausdorffSpace :
     | dbl m k =>
       refine ⟨by
         have : {a : OmegaOne | ord a ∈ ({dbl m k} : Set OmegaOneDoubledLimits)ᶜ} = univ := by
-          ext a; simp
+          ext a; simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true,
+              ofPred_true, mem_univ]
         rw [this]; exact isOpen_univ,
         fun m' k' _ ↦ ⟨⊥, bot_lt_iff_ne_bot.2 (fun h0 ↦ m'.property.not_isMin (h0 ▸ isMin_bot)),
           fun β _ _ hEq ↦ by simp at hEq⟩⟩
@@ -1303,7 +1333,7 @@ theorem not_collectionwiseHausdorffSpace :
   let i₂ : D := ⟨dbl l 0, by simp [D]⟩
   have hne : i₁ ≠ i₂ := fun hEq ↦ by
     have := congrArg Subtype.val hEq
-    simp [i₁, i₂] at this
+    simp only [reduceCtorEq, i₁, i₂] at this
   exact not_disjoint_nhds_omegaPt (hUo i₁) (hUo i₂) (hUmem i₁) (hUmem i₂) (hUpair hne)
 
 /-! ### Failure of countable metacompactness (pressing-down argument) -/
@@ -1359,7 +1389,8 @@ theorem not_countablyMetacompactSpace : ¬ CountablyMetacompactSpace OmegaOneDou
       l.property.not_isMin (h0 ▸ isMin_bot)),
       fun β _ _ hF ↦ by rcases hF with ⟨_, _, _, hEq⟩; simp at hEq⟩⟩
     have : {a : OmegaOne | ord a ∈ (F n)ᶜ} = univ := by
-      ext a; simp [F]
+      ext a; simp only [Subtype.exists, mem_compl_iff, mem_ofPred_eq, reduceCtorEq, and_false,
+          exists_const, exists_false, not_false_eq_true, ofPred_true, mem_univ, F]
     rw [this]; exact isOpen_univ
   have hFm : Antitone F := by
     intro m n hmn x ⟨l, k, hnk, hEq⟩
@@ -1418,7 +1449,7 @@ theorem homeomorph_image_cbIter {X : Type*} [TopologicalSpace X] (e : X ≃ₜ X
       rw [← ih] at hzs
       rcases hzs with ⟨w, hw, rfl⟩
       refine ⟨w, ⟨?_, hw⟩, fun h ↦ hzy (by rw [h, e.apply_symm_apply])⟩
-      simpa using hzU
+      simpa only [mem_preimage, Homeomorph.symm_apply_apply] using hzU
 
 theorem homeomorph_mem_cbIter_univ {X : Type*} [TopologicalSpace X] (e : X ≃ₜ X)
     (n : ℕ) (x : X) : x ∈ cbIter n univ ↔ e x ∈ cbIter n univ := by
@@ -1437,7 +1468,7 @@ theorem ord_mem_cbIter_iff (n : ℕ) (a : OmegaOne) :
     ord a ∈ cbIter n (univ : Set OmegaOneDoubledLimits) ↔
       a ∈ cbIter n (univ : Set OmegaOne) := by
   induction n generalizing a with
-  | zero => simp [cbIter]
+  | zero => simp only [cbIter, mem_univ]
   | succ n ih =>
     simp only [cbIter, mem_ofPred_eq, accPt_iff_nhds]
     constructor
@@ -1453,7 +1484,8 @@ theorem ord_mem_cbIter_iff (n : ℕ) (a : OmegaOne) :
 theorem omega_pow_lt_omega1 (n : ℕ) : (ω : Ordinal.{0}) ^ (n : Ordinal.{0}) < ω₁ := by
   induction n with
   | zero =>
-    simpa using Ordinal.one_lt_omega0.trans omega0_lt_omega_one
+    simpa only [CharP.cast_eq_zero,
+        Ordinal.opow_zero] using Ordinal.one_lt_omega0.trans omega0_lt_omega_one
   | succ n ih =>
     rw [Nat.cast_succ, Ordinal.opow_add_one]
     have hlt_iff : ∀ x : Ordinal.{0}, x < ω₁ ↔ x.card < Cardinal.aleph 1 := fun x ↦ by
@@ -1497,7 +1529,8 @@ theorem exists_gap_of_mod_ne_zero (n : ℕ) {o : Ordinal.{0}}
   · have hm_pos : 0 < m := by
       by_contra hm0
       have hm0' : m = 0 := Nat.eq_zero_of_le_zero (le_of_not_gt hm0)
-      have : r = 0 := by rw [← hrdiv, hkm, hm0', hs0]; simp
+      have : r = 0 := by rw [← hrdiv, hkm, hm0', hs0]; simp only [CharP.cast_eq_zero, mul_zero,
+          add_zero]
       exact hr_ne this
     refine ⟨p1 * q + p * ((m - 1 : ℕ) : Ordinal.{0}), ?_, ?_⟩
     · rw [← hdiv, ← hrdiv, hkm, hs0, add_zero]
@@ -1540,7 +1573,8 @@ theorem mem_cbIter_omegaOne_iff (n : ℕ) (a : OmegaOne) :
         ∃ q : Ordinal.{0}, OmegaOne.toOrd a = (ω : Ordinal.{0}) ^ (n : Ordinal.{0}) * q := by
   induction n generalizing a with
   | zero =>
-    simp [cbIter]
+    simp only [cbIter, mem_univ, ne_eq, true_or, CharP.cast_eq_zero, Ordinal.opow_zero, one_mul,
+        exists_eq', and_self]
   | succ n ih =>
     constructor
     · intro ha
@@ -1647,7 +1681,8 @@ theorem mem_cbIter_omegaOne_iff (n : ℕ) (a : OmegaOne) :
                   ⨆ m : ℕ, (p * ω * q₀ + p * ((m + 1 : ℕ) : Ordinal.{0})) := by
                 rw [hmul, Ordinal.add_iSup]
               rw [hadd]
-              exact ciSup_le fun m ↦ by simpa [hp1_eq, p] using hle m
+              exact ciSup_le fun m ↦ by simpa only [Ordinal.opow_natCast, Nat.cast_add,
+                  Nat.cast_one, Ordinal.opow_add_one, p] using hle m
             exact not_lt_of_ge (hq.symm ▸ hle_sum) hα_lt
           obtain ⟨m, hm⟩ := hsup
           refine ⟨(ω : Ordinal.{0}) ^ ((n + 1 : ℕ) : Ordinal.{0}) * q₀ +
@@ -1693,7 +1728,8 @@ theorem not_finitelyManyOrbitsSpace : ¬ FinitelyManyOrbitsSpace OmegaOneDoubled
       refine ⟨Or.inr (fun hbot ↦ ?_), 1, by simp⟩
       have h0 : (ω : Ordinal.{0}) ^ (k : Ordinal.{0}) = 0 := by
         have := congrArg OmegaOne.toOrd hbot
-        simp at this
+        simp only [Ordinal.opow_natCast, OmegaOne.toOrd_mk, toOrd_bot, pow_eq_zero_iff',
+            Ordinal.omega0_ne_zero, ne_eq, false_and] at this
       exact (ne_of_gt (Ordinal.opow_pos _ Ordinal.omega0_pos)) h0
     have hnotmem : ∀ k j : ℕ, k < j →
         ord (OmegaOne.mk ⟨(ω : Ordinal.{0}) ^ (k : Ordinal.{0}), omega_pow_lt_omega1 k⟩) ∉
@@ -1841,7 +1877,7 @@ private theorem open_avoid (d : ℕ → ℕ) : IsOpen (avoid d) := by
   | apex =>
     refine ⟨0, fun y hy i he ↦ ?_⟩
     subst y
-    simp [ball, Link] at hy
+    simp only [ball, Link, zero_le, and_true, mem_ofPred_eq, reduceCtorEq, or_self] at hy
   | bridge i j =>
     refine ⟨d i + 1, fun y hy l he ↦ ?_⟩
     subst y

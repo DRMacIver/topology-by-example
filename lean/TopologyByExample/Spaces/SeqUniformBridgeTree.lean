@@ -291,15 +291,18 @@ theorem read_continuousOn {T : Type} [TopologicalSpace T] {D : Set I} (hD : D �
   refine ⟨fun w i ↦ ?_, fun w hw ↦ ?_⟩
   · have he (z : Z) : row w i z ∈ (apex '' D)ᶜ ↔ z ≠ q ∨ i ∉ D := by
       by_cases hz : z = q
-      · simp [hz, apex_injective.mem_set_image]
-      rw [row_ne _ _ hz]; simp [hz]
+      · simp only [hz, row_q, mem_compl_iff, apex_injective.mem_set_image, ne_eq,
+          not_true_eq_false, false_or]
+      rw [row_ne _ _ hz]; simp only [ne_eq, mem_compl_iff, mem_image, reduceCtorEq, and_false,
+          exists_const, not_false_eq_true, hz, true_or]
     by_cases hi : i ∈ D
     · have hpre : row w i ⁻¹' ((apex '' D)ᶜ ∩ read D a g ⁻¹' V) =
           if read D a g w ∈ V then {q}ᶜ else ∅ := by
         ext z
         rw [mem_preimage, mem_inter_iff, he]
         by_cases hz : z = q
-        · simp [hi, hz]
+        · simp only [hz, ne_eq, not_true_eq_false, hi, or_self, row_q, mem_preimage, false_and,
+            mem_ite_empty_right, mem_compl_iff, mem_singleton_iff, and_false]
         rw [row_ne _ _ hz]
         split <;> simp_all [read]
       rw [hpre]
@@ -310,9 +313,10 @@ theorem read_continuousOn {T : Type} [TopologicalSpace T] {D : Set I} (hD : D �
         ext z
         rw [mem_preimage, mem_inter_iff, he]
         by_cases hz : z = q
-        · simp [hz, hi, hq, read]
+        · simp only [hz, ne_eq, not_true_eq_false, hi, not_false_eq_true, or_true, row_q,
+            mem_preimage, read, true_and, hq]
         rw [row_ne _ _ hz]
-        simp [read, hi]
+        simp only [ne_eq, hi, not_false_eq_true, or_true, mem_preimage, read, ↓reduceIte, true_and]
       rw [hpre]
       exact hV.preimage (hg w i)
   · refine mem_of_superset hD fun i hi ↦ ?_
@@ -333,7 +337,8 @@ theorem isTotallyDisconnected_compl_apex {D : Set I} (hD : D ∈ ultra) :
   cases x with
   | apex j =>
     cases y with
-    | child _ _ _ => simp [depth] at hd
+    | child _ _ _ => simp only [depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero,
+        and_false] at hd
     | apex k =>
       let a (i : I) := if i = j then p else q
       let f := read D a (fun _ i _ ↦ a i)
@@ -343,7 +348,7 @@ theorem isTotallyDisconnected_compl_apex {D : Set I} (hD : D ∈ ultra) :
         (mem_image_of_mem f hx) (mem_image_of_mem f hy)
       by_contra hn
       have hk : k ≠ j := fun h ↦ hn (congrArg apex h.symm)
-      simp [a, hk, p_ne_q] at he
+      simp only [↓reduceIte, hk, p_ne_q, a] at he
   | child v j u =>
     let D' := D ∩ {i | i ≠ j}
     have hD' : D' ∈ ultra := ultra.inter_mem hD (large_ne j)
@@ -364,13 +369,14 @@ theorem isTotallyDisconnected_compl_apex {D : Set I} (hD : D ∈ ultra) :
       | child w i z ih =>
         have hlt : depth w < depth v := h
         have hw : w ≠ v := fun he ↦ (lt_irrefl _) (he ▸ hlt)
-        rw [step]; simp [g, hw, ih hlt.le]
+        rw [step]; simp only [ih hlt.le, ne_eq, hw, false_and, ↓reduceIte, ite_self, g]
     have hsub' : C ⊆ (apex '' D')ᶜ :=
       hsub.trans (compl_subset_compl.mpr (image_mono inter_subset_left))
     have he : f y = u.val := by
       have he' : f y = f (child v j u) := (hc.image f (hcont.mono hsub')).subsingleton
         (mem_image_of_mem f hy) (mem_image_of_mem f hx)
-      rw [he', step]; simp [D', g]
+      rw [he', step]; simp only [ne_eq, mem_inter_iff, mem_ofPred_eq, not_true_eq_false, and_false,
+          ↓reduceIte, and_self, D', g]
     cases y with
     | apex _ => exact (u.property he.symm).elim
     | child w i z =>
@@ -464,7 +470,8 @@ private theorem colour_row (hc : ∀ j, IsClosed (F j)) (hd : IsDiscreteFamily F
   · ext j
     change q ∈ V j ↔ apex i ∈ F j
     constructor
-    · intro h; by_contra hn; simp [V, hn] at h
+    · intro h; by_contra hn; simp only [hn, ↓reduceIte, Set.mem_sdiff, mem_singleton_iff,
+        not_true_eq_false, and_false, V] at h
     · intro h; exact hsub j (Or.inl (show row w i q ∈ F j by rwa [row_q]))
 
 instance : CollectionwiseNormalSpace Tree where
@@ -533,7 +540,7 @@ private theorem isDiscreteFamily_of_pieces {n : ℕ} {J : Set (Tree × I)}
     · by_cases h : ∃ hv : (w, i) ∈ J, (⟨(w, i), hv⟩ : J) ∈ S
       · obtain ⟨hv, hS⟩ := h
         have heq : row w i ⁻¹' H = K (w, i) := by
-          ext z; simp [hmem, hv, hS]
+          ext z; simp only [mem_preimage, hmem, hS, true_and, hv, exists_const]
         rw [heq]; exact hKcl _ hv
       · have heq : row w i ⁻¹' H = ∅ := eq_empty_of_forall_notMem fun z hz ↦ by
           obtain ⟨hv, hS, _⟩ := (hmem w i z).mp hz; exact h ⟨hv, hS⟩
@@ -593,7 +600,7 @@ instance : ParacompactSpace Tree := by
         fun _ ↦ hu₀, fun _ ↦ by simp, ?_⟩
       intro z hz
       have := hScov hz
-      simp [hSemp] at this
+      simp only [hSemp, mem_empty_iff_false, iUnion_of_empty, iUnion_empty] at this
     · obtain ⟨f, hf⟩ := hScnt.exists_eq_range hSne
       refine ⟨fun m ↦ closure (Vz (f m)), fun m ↦ uz (f m), fun _ ↦ isClosed_closure,
         fun m ↦ hVzq (f m), fun m ↦ huz (f m),
@@ -743,12 +750,13 @@ theorem isMeagre_univ : IsMeagre (Set.univ : Set Tree) := by
     · by_cases h : depth w < n
       · have heq : row w i ⁻¹' {x : Tree | depth x ≤ n} = Set.univ := by
           ext z; by_cases hz : z = q
-          · simp [hz, depth]
+          · simp only [preimage_ofPred_eq, hz, mem_ofPred_eq, row_q, depth, zero_le, mem_univ]
           · rw [mem_preimage, row_ne _ _ hz]; simp [depth]; omega
         rw [heq]; exact isClosed_univ
       · have heq : row w i ⁻¹' {x : Tree | depth x ≤ n} = {q} := by
           ext z; by_cases hz : z = q
-          · simp [hz, depth]
+          · simp only [preimage_ofPred_eq, hz, mem_ofPred_eq, row_q, depth, zero_le,
+              mem_singleton_iff]
           · rw [mem_preimage, row_ne _ _ hz]; simp [depth, hz]; omega
         rw [heq]; exact isClosed_singleton
     · refine mem_of_superset univ_mem fun i _ hmem ↦ ?_
@@ -805,7 +813,8 @@ theorem card_le : CardinalityAtMostTwoToContinuum Tree := by
       have hf : Function.Surjective f := fun ⟨x, hx⟩ ↦ by
         cases x with
         | apex i => exact ⟨i, rfl⟩
-        | child _ _ _ => simp [depth] at hx
+        | child _ _ _ => simp only [depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero,
+            and_false] at hx
       exact (Cardinal.mk_le_of_surjective hf).trans hI
     | succ n ih =>
       let f : {x : Tree // depth x ≤ n} ⊕
@@ -829,7 +838,7 @@ theorem card_le : CardinalityAtMostTwoToContinuum Tree := by
   rw [Cardinal.mk_sigma]
   calc Cardinal.sum (fun n : ℕ ↦ #{x : Tree // depth x ≤ n})
       ≤ Cardinal.sum (fun _ : ℕ ↦ (2 : Cardinal.{0}) ^ 𝔠) := Cardinal.sum_le_sum _ _ hdepth
-    _ = ℵ₀ * 2 ^ 𝔠 := by simp
+    _ = ℵ₀ * 2 ^ 𝔠 := by simp only [sum_const, lift_eq_id, mk_eq_aleph0, id_eq]
     _ = 2 ^ 𝔠 := Cardinal.mul_eq_right hinf hinf Cardinal.aleph0_ne_zero
 
 end Tree
@@ -955,8 +964,9 @@ instance : T1Space Rich where
         rw [h]; exact isClosed_empty, by
         have h : inr ⁻¹' {Rich.rimOff e} = {ErdosRim.Space.inl e} := by
           ext y; cases y with
-          | inl e' => simp [inr, rimOff_injective.eq_iff]
-          | inr n => simp [inr]
+          | inl e' => simp only [mem_preimage, inr, mem_singleton_iff, rimOff_injective.eq_iff,
+              ErdosRim.Space.inl.injEq]
+          | inr n => simp only [mem_preimage, inr, mem_singleton_iff, reduceCtorEq]
         rw [h]; exact isClosed_singleton⟩
 
 instance : NormalSpace Rich := ⟨fun A B hA hB hAB ↦ by
@@ -974,13 +984,13 @@ instance : NormalSpace Rich := ⟨fun A B hA hB hAB ↦ by
     | .inl e => if ErdosRim.Space.inl e ∈ AR then 0 else 1
   have hraw_A : ∀ y ∈ AR, raw y = 0 := fun y hy ↦ by
     cases y with
-    | inl e => simp [raw, hy]
+    | inl e => simp only [hy, ↓reduceIte, raw]
     | inr n => exact hfTA hy
   have hraw_B : ∀ y ∈ BR, raw y = 1 := fun y hy ↦ by
     cases y with
     | inl e =>
       have hnotA : ErdosRim.Space.inl e ∉ AR := fun ha ↦ Set.disjoint_left.mp hAB ha hy
-      simp [raw, hnotA]
+      simp only [hnotA, ↓reduceIte, raw]
     | inr n => exact hfTB hy
   have hcont_K : Continuous (fun y : K ↦ raw y.val) := by
     have h1 : ContinuousOn raw ErdosRim.rim := by
@@ -1486,7 +1496,7 @@ theorem large_apex {C : Set Rich} (hc : IsPreconnected C) (hn : ¬ C.Subsingleto
             simp only [mem_preimage, mem_inter_iff, mem_compl_iff, mem_image, inr, f]
             have hnot : (rimIdx n) ∉ D₁ := fun hd ↦ hd.2 ⟨n, rfl⟩
             have hft : fT (Tree.apex (rimIdx n)) = ErdosRim.Space.inr n := by
-              simp [fT, Tree.read, a, rimIdx]
+              simp only [rimIdx, Tree.read, ↓reduceIte, fT, a]
             rw [hft]
             refine ⟨fun h ↦ h.2, fun hv ↦ ⟨?_, hv⟩⟩
             rintro ⟨_, ⟨i, hi, rfl⟩, heq⟩
@@ -1511,8 +1521,8 @@ theorem large_apex {C : Set Rich} (hc : IsPreconnected C) (hn : ¬ C.Subsingleto
         unfold a; split_ifs <;> exact mem_range_self _
       | child w i z ih =>
         by_cases hi : i ∈ D₁
-        · simpa [fT, Tree.read, hi] using ih
-        · have heq : fT (Tree.child w i z) = a i := by simp [fT, Tree.read, hi]
+        · simpa only [Tree.read, hi, ↓reduceIte, ne_eq, fT] using ih
+        · have heq : fT (Tree.child w i z) = a i := by simp only [Tree.read, hi, ↓reduceIte, fT]
           rw [heq]; unfold a; split_ifs <;> exact mem_range_self _
     cases z₁ with
     | tree x =>
@@ -1573,8 +1583,10 @@ theorem secondCategory : ¬ IsMeagre (Set.univ : Set Rich) := by
   have hmr : IsMeagre (ErdosRim.rimᶜ : Set ErdosRim.Space) := by
     have heq : (ErdosRim.rimᶜ : Set ErdosRim.Space) = ErdosRim.Space.inl '' Set.univ := by
       ext y; cases y with
-      | inl e => simp [ErdosRim.rim]
-      | inr n => simp [ErdosRim.rim]
+      | inl e => simp only [ErdosRim.rim, mem_compl_iff, mem_range, reduceCtorEq, exists_const,
+          not_false_eq_true, image_univ, ErdosRim.Space.inl.injEq, exists_eq]
+      | inr n => simp only [ErdosRim.rim, mem_compl_iff, mem_range, ErdosRim.Space.inr.injEq,
+          exists_eq, not_true_eq_false, image_univ, reduceCtorEq, exists_const]
     rw [heq]
     exact ErdosRim.isOpenEmbedding_inl.isInducing.isMeagre_image hme
   exact ErdosRim.not_isMeagre_compl_rim hmr
@@ -2000,7 +2012,7 @@ theorem not_hasCountableDispersionSet : ¬ HasCountableDispersionSet BigMeagre :
   have hf_cont : Continuous f := PortProduct.cont_copy _ _ _
   have hf_inj : Function.Injective f := fun a b h ↦ by
     have := congrArg (PortProduct.proj (range Tree.apex) BigIdx) h
-    simpa [f] using this
+    simpa only [PortProduct.proj_copy, f] using this
   refine ⟨⟨f ⁻¹' D, hDc.preimage hf_inj, fun A hA hAc ↦ ?_⟩⟩
   have hss := hDt _ (by rintro _ ⟨x, hx, rfl⟩ hxD; exact hA hx hxD)
     (hAc.image f hf_cont.continuousOn)
@@ -2031,12 +2043,14 @@ theorem not_secondCategory : ¬ ¬ IsMeagre (Set.univ : Set BigMeagre) := by
     · by_cases h : Tree.depth w < n
       · have heq : Tree.row w i ⁻¹' {x : Tree | Tree.depth x ≤ n} = Set.univ := by
           ext z; by_cases hz : z = q
-          · simp [hz, Tree.depth]
+          · simp only [preimage_ofPred_eq, hz, mem_ofPred_eq, Tree.row_q, Tree.depth, zero_le,
+              mem_univ]
           · rw [mem_preimage, Tree.row_ne _ _ hz]; simp [Tree.depth]; omega
         rw [heq]; exact isClosed_univ
       · have heq : Tree.row w i ⁻¹' {x : Tree | Tree.depth x ≤ n} = {q} := by
           ext z; by_cases hz : z = q
-          · simp [hz, Tree.depth]
+          · simp only [preimage_ofPred_eq, hz, mem_ofPred_eq, Tree.row_q, Tree.depth, zero_le,
+              mem_singleton_iff]
           · rw [mem_preimage, Tree.row_ne _ _ hz]; simp [Tree.depth, hz]; omega
         rw [heq]; exact isClosed_singleton
     · refine mem_of_superset univ_mem fun i _ hmem ↦ ?_
@@ -2059,7 +2073,7 @@ theorem not_secondCategory : ¬ ¬ IsMeagre (Set.univ : Set BigMeagre) := by
       interior (PortProduct.proj (range Tree.apex) BigIdx ⁻¹' {x : Tree | Tree.depth x ≤ n}) ⊆
       {w : Tree | Tree.depth w ≤ n} := fun w hw ↦ by
     have := interior_subset hw
-    simpa [PortProduct.proj_glue] using this
+    simpa only [mem_ofPred_eq, ge_iff_le, preimage_ofPred_eq, PortProduct.proj_copy] using this
   have hstep : ∀ k : ℕ, ∀ w ∈ PortProduct.copy (range Tree.apex) BigIdx x ⁻¹'
       interior (PortProduct.proj (range Tree.apex) BigIdx ⁻¹' {x : Tree | Tree.depth x ≤ n}),
       ∃ w' ∈ PortProduct.copy (range Tree.apex) BigIdx x ⁻¹'
@@ -2121,7 +2135,7 @@ theorem not_hasCountableDispersionSet : ¬ HasCountableDispersionSet BigBaire :=
   have hf_cont : Continuous f := PortProduct.cont_copy _ _ _
   have hf_inj : Function.Injective f := fun a b h ↦ by
     have := congrArg (PortProduct.proj (range (Rich.inl ∘ Tree.apex)) BigIdx) h
-    simpa [f] using this
+    simpa only [PortProduct.proj_copy, f] using this
   refine ⟨⟨f ⁻¹' D, hDc.preimage hf_inj, fun A hA hAc ↦ ?_⟩⟩
   have hss := hDt _ (by rintro _ ⟨x, hx, rfl⟩ hxD; exact hA hx hxD)
     (hAc.image f hf_cont.continuousOn)
@@ -2163,8 +2177,10 @@ theorem secondCategory : ¬ IsMeagre (Set.univ : Set BigBaire) := by
   have hmr : IsMeagre (ErdosRim.rimᶜ : Set ErdosRim.Space) := by
     have heq : (ErdosRim.rimᶜ : Set ErdosRim.Space) = ErdosRim.Space.inl '' Set.univ := by
       ext y; cases y with
-      | inl e => simp [ErdosRim.rim]
-      | inr n => simp [ErdosRim.rim]
+      | inl e => simp only [ErdosRim.rim, mem_compl_iff, mem_range, reduceCtorEq, exists_const,
+          not_false_eq_true, image_univ, ErdosRim.Space.inl.injEq, exists_eq]
+      | inr n => simp only [ErdosRim.rim, mem_compl_iff, mem_range, ErdosRim.Space.inr.injEq,
+          exists_eq, not_true_eq_false, image_univ, reduceCtorEq, exists_const]
     rw [heq]
     exact ErdosRim.isOpenEmbedding_inl.isInducing.isMeagre_image hme
   exact ErdosRim.not_isMeagre_compl_rim hmr

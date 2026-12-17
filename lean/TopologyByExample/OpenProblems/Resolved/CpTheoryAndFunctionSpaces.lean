@@ -168,7 +168,7 @@ private lemma not_isSuccOrd_of_isLimOrd {α : OmegaOne} (h : IsLimOrd α) : ¬ I
 
 private lemma isClub_Ioi (α : OmegaOne) : IsClub (Ioi α) := by
   refine ⟨?_, fun ⟨M, hM⟩ => ?_⟩
-  · have heq : Ioi α = (Iic α)ᶜ := by ext x; simp
+  · have heq : Ioi α = (Iic α)ᶜ := by ext x; simp only [mem_Ioi, compl_Iic]
     rw [heq]
     exact (OmegaOne.isOpen_Iic α).isClosed_compl
   · obtain ⟨β, hβ⟩ := exists_gt (max α M)
@@ -239,13 +239,14 @@ private lemma isClub_limOrd : IsClub {α : OmegaOne | IsLimOrd α} := by
     simp only [mem_compl_iff, mem_ofPred_eq, IsLimOrd, not_and_or, not_not] at hα
     rcases hα with rfl | hnot
     · have hopen : IsOpen ({⊥} : Set OmegaOne) := by
-        have : ({⊥} : Set OmegaOne) = Iic ⊥ := by ext x; simp
+        have : ({⊥} : Set OmegaOne) = Iic ⊥ := by ext x; simp only [mem_singleton_iff, Iic_bot]
         rw [this]
         exact OmegaOne.isOpen_Iic ⊥
       refine Filter.mem_of_superset (hopen.mem_nhds rfl) ?_
       intro x hx
       rw [mem_singleton_iff.mp hx]
-      simp [IsLimOrd]
+      simp only [IsLimOrd, ne_eq, mem_compl_iff, mem_ofPred_eq, not_true_eq_false, not_lt_bot,
+          imp_self, implies_true, and_true, not_false_eq_true]
     · push Not at hnot
       rcases hnot with ⟨β, hβα, hle⟩
       have heq : Order.succ β = α := le_antisymm (Order.succ_le_of_lt hβα) hle
@@ -449,7 +450,7 @@ private structure YSpace : Type where
   prop : IsSuccOrd val ∨ val ∈ statA
 
 private lemma YSpace.ext_iff {x y : YSpace} : x = y ↔ x.val = y.val := by
-  cases x; cases y; simp
+  cases x; cases y; simp only [mk.injEq]
 
 private def yLim {α : OmegaOne} (hα : α ∈ statA) : YSpace :=
   ⟨α, Or.inr hα⟩
@@ -737,7 +738,7 @@ private lemma not_corsonCompactSpace_KSpace : ¬ CorsonCompactSpace KSpace := by
     intro γ hγ
     by_contra hboth
     simp only [mem_union, mem_ofPred_eq, not_or, not_not] at hboth
-    have : e' x γ = 0 := by simp [e', hboth.1, hboth.2]
+    have : e' x γ = 0 := by simp only [hboth.1, hboth.2, sub_self, e']
     exact hγ this
   have hpick : ∀ (α : OmegaOne) (hα : α ∈ statA),
       ∃ (γ : Γ) (N : ℕ), e' (OnePoint.some (yLim hα)) γ ≠ 0 ∧
@@ -986,7 +987,7 @@ private lemma hasCountableTightness_of_homeomorph {X Y : Type}
       ext z
       simp only [mem_image, mem_preimage]
       constructor
-      · rintro ⟨w, hw, rfl⟩; simpa using hw
+      · rintro ⟨w, hw, rfl⟩; simpa only [Homeomorph.apply_symm_apply] using hw
       · intro hz; exact ⟨e z, hz, e.symm_apply_apply z⟩
     exact heq ▸ hmem
   rcases hX (e ⁻¹' A) (e.symm y) hx with ⟨C, hCA, hCcnt, hxC⟩
@@ -1057,7 +1058,7 @@ private lemma isOpen_cpBox {X : Type} [TopologicalSpace X] {m d : ℕ}
     (x : Fin d → X) (I : Fin m → Fin d → ℚ × ℚ) : IsOpen (cpBox x I) := by
   have heq : cpBox x I = ⋂ j : Fin m, ⋂ l : Fin d,
       (fun f : Fin m → CpSpace X => (f j).val (x l)) ⁻¹' Ioo ((I j l).1 : ℝ) ((I j l).2 : ℝ) := by
-    ext f; simp [cpBox]
+    ext f; simp only [cpBox, mem_Ioo, mem_ofPred_eq, mem_iInter, mem_preimage]
   rw [heq]
   refine isOpen_iInter_of_finite fun j => isOpen_iInter_of_finite fun l => ?_
   have hcont : Continuous (fun f : Fin m → CpSpace X => (f j).val (x l)) :=
@@ -1127,7 +1128,7 @@ private lemma exists_cpBox_subset {X : Type} [TopologicalSpace X] {m : ℕ}
   let l : Fin d := Sall.equivFin ⟨y, hyAll⟩
   have hxl : x l = y := by
     dsimp only [x, l]
-    simp
+    simp only [Equiv.symm_apply_apply]
   rw [← hxl]
   exact hI_lt j l _ (hg j l)
 
@@ -1183,7 +1184,7 @@ private lemma hasCountableTightness_pi_fin_cpSpace {X : Type} [TopologicalSpace 
     have heq : U k n g = ⋂ j : Fin k, ⋂ i : Fin m,
         (fun x : Fin k → X => |(g.val i).val (x j) - (f i).val (x j)|) ⁻¹'
           Iio ((1 : ℝ) / ((n : ℝ) + 1)) := by
-      ext x; simp [U]
+      ext x; simp only [one_div, mem_ofPred_eq, mem_iInter, mem_preimage, mem_Iio, U]
     rw [heq]
     refine isOpen_iInter_of_finite fun j => isOpen_iInter_of_finite fun i => ?_
     have hcont : Continuous (fun x : Fin k → X => |(g.val i).val (x j) - (f i).val (x j)|) :=
@@ -1199,7 +1200,7 @@ private lemma hasCountableTightness_pi_fin_cpSpace {X : Type} [TopologicalSpace 
       have heq : W = ⋂ j : Fin k, ⋂ i : Fin m,
           (fun g : Fin m → CpSpace X => |(g i).val (x j) - (f i).val (x j)|) ⁻¹'
             Iio ((1 : ℝ) / ((n : ℝ) + 1)) := by
-        ext g; simp [W]
+        ext g; simp only [one_div, mem_ofPred_eq, mem_iInter, mem_preimage, mem_Iio, W]
       rw [heq]
       refine isOpen_iInter_of_finite fun j => isOpen_iInter_of_finite fun i => ?_
       have h1 : Continuous (fun g : Fin m → CpSpace X => (g i).val (x j)) :=
@@ -1371,7 +1372,7 @@ private lemma inSokolovClass_cpSpace {X : Type} [TopologicalSpace X]
       have heq : W = ⋂ j : Fin m, ⋂ l : Fin b.1.1,
           (fun z : Fin b.1.1 → X => (f j).val (z l)) ⁻¹'
             Ioo ((b.1.2 j l).1 : ℝ) ((b.1.2 j l).2 : ℝ) := by
-        ext z; simp [W]
+        ext z; simp only [mem_Ioo, mem_ofPred_eq, mem_iInter, mem_preimage, W]
       rw [heq]
       exact isOpen_iInter_of_finite fun j => isOpen_iInter_of_finite fun l =>
         isOpen_Ioo.preimage ((f j).property.comp (continuous_apply l))
@@ -1398,8 +1399,8 @@ private lemma hasCountableTightness_KSpace : HasCountableTightness KSpace := by
       have hST : OnePoint.some '' T = S := by
         ext z
         induction z using OnePoint.rec with
-        | infty => simp [hinf]
-        | coe y => simp [T]
+        | infty => simp only [mem_image, OnePoint.coe_ne_infty, and_false, exists_false, hinf]
+        | coe y => simp only [mem_image, mem_preimage, OnePoint.some_eq_iff, exists_eq_right, T]
       have hT_not_comp : ∀ K : Set YSpace, IsCompact K → ¬ T ⊆ K :=
         mem_closure_infty_iff.mp (hST.symm ▸ hx)
       by_cases hAinf : {y : YSpace | y ∈ T ∧ y.val ∈ statA}.Infinite
@@ -1696,8 +1697,8 @@ private lemma continuous_truncRetract {γ : OmegaOne} (hγ : γ ∉ statA) :
       ext y
       simp only [mem_compl_iff, mem_preimage, mem_inter_iff, Uγ, mem_ofPred_eq, truncRetract]
       split_ifs with hy
-      · simp [hy]
-      · simp [hinf, hy]
+      · simp only [hy, and_true]
+      · simp only [hinf, not_true_eq_false, hy, and_false]
     rw [heq]
     exact ⟨hK.1.inter hUγ_closed, hK.2.inter_right hUγ_closed⟩
   · have hVinf : (OnePoint.infty : KSpace) ∉ truncRetract γ ⁻¹' V := hinf
@@ -1708,8 +1709,8 @@ private lemma continuous_truncRetract {γ : OmegaOne} (hγ : γ ∉ statA) :
       ext y
       simp only [mem_preimage, mem_inter_iff, Uγ, mem_ofPred_eq, truncRetract]
       split_ifs with hy
-      · simp [hy]
-      · simp [hinf, hy]
+      · simp only [hy, and_true]
+      · simp only [hinf, hy, and_false]
     rw [heq]
     exact hW.inter hUγ_open
 
@@ -2482,7 +2483,7 @@ private theorem value_add (c d : Coeff) (a : Index) :
 
 private theorem clopen_cut (i : Index) : IsClopen {x : K | index x ≤ i} := by
   induction i using WithTop.recTopCoe with
-  | top => simpa using (isClopen_univ : IsClopen (univ : Set K))
+  | top => simpa only [le_top, ofPred_true] using (isClopen_univ : IsClopen (univ : Set K))
   | coe a =>
     have he : {x : K | index x ≤ (a : Index)} =
         ((↑) : OmegaOne → K) '' Iic a := by
@@ -2490,10 +2491,11 @@ private theorem clopen_cut (i : Index) : IsClopen {x : K | index x ≤ i} := by
       induction x using OnePoint.rec with
       | infty =>
         change (⊤ : Index) ≤ ↑a ↔ (∞ : K) ∈ _
-        simp
+        simp only [top_le_iff, WithTop.coe_ne_top, mem_image, mem_Iic, OnePoint.coe_ne_infty,
+            and_false, exists_const]
       | coe x =>
         change (↑x : Index) ≤ ↑a ↔ OnePoint.some x ∈ _
-        simp
+        simp only [WithTop.coe_le_coe, mem_image, mem_Iic, OnePoint.some_eq_iff, exists_eq_right]
     rw [he]
     exact ⟨((OmegaOne.isCompact_Iic a).image OnePoint.continuous_coe).isClosed,
       OnePoint.isOpenEmbedding_coe.isOpenMap _ (OmegaOne.isOpen_Iic a)⟩
@@ -2501,7 +2503,8 @@ private theorem clopen_cut (i : Index) : IsClopen {x : K | index x ≤ i} := by
 private theorem continuous_value (c : Coeff) :
     Continuous (fun x : K ↦ (value c (index x) : ℝ)) := by
   induction c using Finsupp.induction_linear with
-  | zero => simpa [value] using (continuous_const : Continuous (fun _ : K ↦ (0 : ℝ)))
+  | zero => simpa only [value, Finsupp.sum_zero_index,
+      Rat.cast_zero] using (continuous_const : Continuous (fun _ : K ↦ (0 : ℝ)))
   | add c d hc hd => simpa only [value_add, Rat.cast_add, Pi.add_def] using hc.add hd
   | single i q =>
     have he : (fun x : K ↦ (value (Finsupp.single i q) (index x) : ℝ)) =
@@ -2525,7 +2528,7 @@ private theorem interpolate (s : Finset Index) (r : Index → ℚ) :
     refine ⟨c + Finsupp.single a (r a - value c a), ?_⟩
     intro b hb
     rcases Finset.mem_insert.mp hb with rfl | hb
-    · rw [value_add, value_single]; simp
+    · rw [value_add, value_single]; simp only [Std.le_refl, ↓reduceIte, add_sub_cancel]
     · rw [value_add, value_single, ite_eq_right (not_le.mpr (ha b hb)), add_zero, hc b hb]
 
 private theorem dense_steps : Dense (range step) := by
@@ -2565,30 +2568,37 @@ private theorem readCoeff_step (i : Index) (c : Coeff) : readCoeff i (step c) = 
   | add c d hc hd =>
     induction i using WithTop.recTopCoe with
     | top =>
-      simpa [readCoeff, step, value_add] using congrArg₂ (· + ·) hc hd
+      simpa only [readCoeff, step, value_add, Rat.cast_add, WithTop.recTopCoe_top, Finsupp.coe_add,
+          Pi.add_apply] using congrArg₂ (· + ·) hc hd
     | coe a =>
-      simp [readCoeff, step, value_add] at hc hd ⊢
+      simp only [readCoeff, step, WithTop.recTopCoe_coe, value_add, Rat.cast_add, Finsupp.coe_add,
+          Pi.add_apply] at hc hd ⊢
       linarith
   | single j q =>
     induction i using WithTop.recTopCoe with
     | top =>
       change (value _ ⊤ : ℝ) = _
-      simp [value_single, Finsupp.single_apply]
+      simp only [value_single, top_le_iff, Finsupp.single_apply]
     | coe a =>
       change (value _ (↑a) : ℝ) - (value _ (↑(Order.succ a)) : ℝ) = _
       induction j using WithTop.recTopCoe with
-      | top => simp [value_single]
+      | top => simp only [value_single, le_top, ↓reduceIte, sub_self, ne_eq, WithTop.coe_ne_top,
+          not_false_eq_true, Finsupp.single_eq_of_ne, Rat.cast_zero]
       | coe b =>
         rcases lt_trichotomy a b with h | rfl | h
-        · simp [value_single, h.le, Order.succ_le_of_lt h, h.ne.symm]
-        · simp [value_single, not_le.mpr (Order.lt_succ a)]
+        · simp only [value_single, WithTop.coe_le_coe, h.le, ↓reduceIte, Order.succ_le_of_lt h,
+            sub_self, ne_eq, WithTop.coe_inj, h.ne.symm, not_false_eq_true,
+            Finsupp.single_eq_of_ne', Rat.cast_zero]
+        · simp only [value_single, Std.le_refl, ↓reduceIte, WithTop.coe_le_coe,
+            not_le.mpr (Order.lt_succ a), Rat.cast_zero, sub_zero, Finsupp.single_eq_same]
         · have hh : ¬ Order.succ a ≤ b := not_le.mpr (h.trans (Order.lt_succ a))
-          simp [value_single, not_le.mpr h, hh, h.ne]
+          simp only [value_single, WithTop.coe_le_coe, not_le.mpr h, ↓reduceIte, Rat.cast_zero, hh,
+              sub_self, ne_eq, WithTop.coe_inj, h.ne, not_false_eq_true, Finsupp.single_eq_of_ne']
 
 private def number (q : ℚ) : ℕ :=
   if q = 0 then 0 else Encodable.encode q + 1
 
-private theorem number_zero : number 0 = 0 := by simp [number]
+private theorem number_zero : number 0 = 0 := by simp only [number, ↓reduceIte]
 
 private theorem number_injective : Injective number := by
   intro q r h
@@ -2611,7 +2621,7 @@ private theorem closed_lowerValues (q : ℚ) : IsClosed (lowerValues q) := by
     (Rat.cast : ℚ → ℝ)).isClosed
 
 private theorem mem_lowerValues (q r : ℚ) : (r : ℝ) ∈ lowerValues q ↔ number r < number q := by
-  simp [lowerValues]
+  simp only [lowerValues, mem_image, mem_ofPred_eq, Rat.cast_inj, exists_eq_right]
 
 private abbrev D := range step
 
@@ -2631,7 +2641,8 @@ private theorem patch_iff (c d : Coeff) :
   · intro h i
     by_cases hi : i ∈ c.support
     · exact h i hi
-    · simp [encoded, Finsupp.notMem_support_iff.mp hi, number_zero]
+    · simp only [encoded, Finsupp.mapRange_apply, Finsupp.notMem_support_iff.mp hi, number_zero,
+        zero_le]
   · exact fun h i _ ↦ h i
 
 private theorem metacompact_steps : MetacompactSpace D := by
@@ -2727,7 +2738,7 @@ theorem isbell_le_co :
     refine ⟨hbfin.toFinset, by simpa using hb𝒰, ?_, ?_⟩
     · simp only [Finite.coe_toFinset]
       exact isOpen_sUnion fun V hV => h𝒰 V (hb𝒰 hV)
-    · simpa [sUnion_eq_biUnion] using hcover
+    · simpa only [Finite.coe_toFinset, sUnion_eq_biUnion, id_eq] using hcover
   · ext f
     simp only [mem_ofPred_eq, MapsTo]
     exact ⟨fun h => ⟨hU.preimage f.continuous, fun y hy => h hy⟩, fun h y hy => h.2 hy⟩
@@ -2815,7 +2826,7 @@ def seqMap (F : ℕ → C(SequentialFan, ℝ)) (f : C(SequentialFan, ℝ)) :
 theorem continuous_seqMap {F : ℕ → C(SequentialFan, ℝ)} {f : C(SequentialFan, ℝ)}
     (hF : Tendsto F atTop (𝓝 f)) : Continuous (seqMap F f) := by
   rw [OnePoint.continuous_iff_from_discrete]
-  simpa [Nat.cofinite_eq_atTop] using hF
+  simpa only [seqMap_coe, Nat.cofinite_eq_atTop, seqMap_infty] using hF
 
 /-- The neighbourhoods of `∞` in `OnePoint ℕ` contain a tail. -/
 theorem mem_nhds_infty_of {M0 : ℕ} :
@@ -2852,7 +2863,7 @@ theorem continuous_g {F : ℕ → C(SequentialFan, ℝ)} {f : C(SequentialFan, �
         refine ⟨?_, fun m => ?_⟩
         · intro x hx
           induction x using OnePoint.rec with
-          | infty => simpa using hε
+          | infty => simpa only [seqMap_infty, dist_self, gt_iff_lt] using hε
           | coe N =>
             have := hM0 N (hx N rfl)
             simp only [seqMap_coe]
@@ -3055,23 +3066,23 @@ def clopenInd (S : Set ArensFort) (hS : IsClopen S) : C(ArensFort, Bool) where
     intro b
     cases b
     · have heq : (fun y => @decide (y ∈ S) (Classical.propDecidable _)) ⁻¹' {false} = Sᶜ := by
-        ext y; simp
+        ext y; simp only [mem_preimage, mem_singleton_iff, decide_eq_false_iff_not, mem_compl_iff]
       rw [heq]
       exact hS.isClosed.isOpen_compl
     · have heq : (fun y => @decide (y ∈ S) (Classical.propDecidable _)) ⁻¹' {true} = S := by
-        ext y; simp
+        ext y; simp only [mem_preimage, mem_singleton_iff, decide_eq_true_eq]
       rw [heq]
       exact hS.isOpen
 
 @[simp]
 lemma clopenInd_eq_true_iff {S : Set ArensFort} {hS : IsClopen S} {y : ArensFort} :
     clopenInd S hS y = true ↔ y ∈ S := by
-  simp [clopenInd]
+  simp only [clopenInd, ContinuousMap.coe_mk, decide_eq_true_eq]
 
 @[simp]
 lemma clopenInd_eq_false_iff {S : Set ArensFort} {hS : IsClopen S} {y : ArensFort} :
     clopenInd S hS y = false ↔ y ∉ S := by
-  simp [clopenInd]
+  simp only [clopenInd, ContinuousMap.coe_mk, decide_eq_false_iff_not]
 
 /-- The complement of a finite subset of column `m` in `ArensFort`. -/
 def complColFinset (m : ℕ) (F : Finset ℕ) : Set ArensFort :=
@@ -3104,7 +3115,8 @@ lemma isClopen_colV (m₀ : ℕ) : IsClopen (colV m₀) := by
   have hne : m ≠ m₀ := by omega
   have hemp : {n : ℕ | ArensFort.pt m n ∉ colV m₀} = ∅ := by
     ext n
-    simp [colV, hne]
+    simp only [colV, ne_eq, mem_ofPred_eq, ArensFort.pt.injEq, hne, false_and, not_false_eq_true,
+        implies_true, not_true_eq_false, ofPred_false, mem_empty_iff_false]
   rw [hemp]
   exact finite_empty
 
@@ -3115,7 +3127,9 @@ lemma isClopen_colVUnion (m₀ : ℕ) (E : Finset ℕ) : IsClopen (colVUnion m�
   have hne : m ≠ m₀ := by omega
   have hemp : {n : ℕ | ArensFort.pt m n ∉ colVUnion m₀ E} = ∅ := by
     ext n
-    simp [colVUnion, colV, hne]
+    simp only [colVUnion, colV, ne_eq, mem_union, mem_ofPred_eq, ArensFort.pt.injEq, hne,
+        false_and, not_false_eq_true, implies_true, and_false, exists_const, or_false,
+        not_true_eq_false, ofPred_false, mem_empty_iff_false]
   rw [hemp]
   exact finite_empty
 
@@ -3179,7 +3193,8 @@ def constTrue : C(ArensFort, Bool) := ContinuousMap.const ArensFort true
 
 lemma constTrue_mem_openGH : constTrue ∈ openGH := by
   have heq : {y : ArensFort | constTrue y ∈ ({true} : Set Bool)} = univ := by
-    ext y; simp [constTrue]
+    ext y; simp only [constTrue, ContinuousMap.const_apply, mem_singleton_iff, ofPred_true,
+        mem_univ]
   rw [openGH, mem_ofPred_eq, heq]
   exact ⟨isOpen_univ, trivial, fun _ => ⟨0, trivial⟩⟩
 
@@ -3203,7 +3218,7 @@ private structure SpaceA where
 
 private instance : TopologicalSpace SpaceA where
   IsOpen W := SpaceA.mk none ∈ W → {m : ℕ | SpaceA.mk (some m) ∉ W}.Finite
-  isOpen_univ := fun _ => by simp
+  isOpen_univ := fun _ => by simp only [mem_univ, not_true_eq_false, ofPred_false, finite_empty]
   isOpen_inter U V hU hV h := by
     have hsub : {m : ℕ | SpaceA.mk (some m) ∉ U ∩ V} ⊆
         {m : ℕ | SpaceA.mk (some m) ∉ U} ∪ {m : ℕ | SpaceA.mk (some m) ∉ V} := by
@@ -3280,7 +3295,8 @@ private lemma stepA {t : TopologicalSpace C(ArensFort, Bool)} (hsplit : IsSplitt
           cases hEq
           exact hx' m' (le_refl m') rfl
     | some m =>
-      have hsing : IsOpen ({SpaceA.mk (some m)} : Set SpaceA) := fun h => by simp at h
+      have hsing : IsOpen ({SpaceA.mk (some m)} : Set SpaceA) := fun h => by simp only [
+          mem_singleton_iff, SpaceA.mk.injEq, reduceCtorEq] at h
       have hpre : IsOpen ((h m) ⁻¹' {h m y}) :=
         (h m).continuous.isOpen_preimage _ (isOpen_discrete _)
       refine continuousAt_of_eq_on_open (hsing.prod hpre) ⟨rfl, rfl⟩ (h m y) ?_
@@ -3395,7 +3411,8 @@ private lemma stepB {t : TopologicalSpace C(ArensFort, Bool)} (hsplit : IsSplitt
             exact Or.inr ⟨n, hx', rfl⟩
     | some E =>
       let fE := clopenInd (colVUnion m₀ E.val) (isClopen_colVUnion m₀ E.val)
-      have hsing : IsOpen ({SpaceB.mk (some E)} : Set (SpaceB F)) := fun h => by simp at h
+      have hsing : IsOpen ({SpaceB.mk (some E)} : Set (SpaceB F)) := fun h => by simp only [
+          mem_singleton_iff, SpaceB.mk.injEq, reduceCtorEq] at h
       have hpre : IsOpen (fE ⁻¹' {fE y}) := fE.continuous.isOpen_preimage _ (isOpen_discrete _)
       refine continuousAt_of_eq_on_open (hsing.prod hpre) ⟨rfl, rfl⟩ (fE y) ?_
       rintro ⟨⟨x'⟩, z⟩ ⟨hx', hz⟩
@@ -3503,7 +3520,8 @@ theorem not_regular_of_isSplitting_of_isOpen_openGH
             exact Finset.disjoint_left.mp (hE_disj F) hkE hx'
     | some F =>
       let fEF := clopenInd (colVUnion m₀ (E F)) (isClopen_colVUnion m₀ (E F))
-      have hsing : IsOpen ({SpaceC.mk (some F)} : Set SpaceC) := fun h => by simp at h
+      have hsing : IsOpen ({SpaceC.mk (some F)} : Set SpaceC) := fun h => by simp only [
+          mem_singleton_iff, SpaceC.mk.injEq, reduceCtorEq] at h
       have hpre : IsOpen (fEF ⁻¹' {fEF y}) := fEF.continuous.isOpen_preimage _ (isOpen_discrete _)
       refine continuousAt_of_eq_on_open (hsing.prod hpre) ⟨rfl, rfl⟩ (fEF y) ?_
       rintro ⟨⟨x'⟩, z⟩ ⟨hx', hz⟩
@@ -3682,7 +3700,7 @@ structure LindelofSpace where
 /-- The one-point Lindelöfization topology on `LindelofSpace`. -/
 instance : TopologicalSpace LindelofSpace where
   IsOpen U := ⟨none⟩ ∈ U → {a : Idx | ⟨some a⟩ ∉ U}.Countable
-  isOpen_univ _ := by simp
+  isOpen_univ _ := by simp only [mem_univ, not_true_eq_false, ofPred_false, countable_empty]
   isOpen_inter s t hs ht hmem := by
     have hsub : {a : Idx | ⟨some a⟩ ∉ s ∩ t} =
         {a : Idx | ⟨some a⟩ ∉ s} ∪ {a : Idx | ⟨some a⟩ ∉ t} := by
@@ -3710,7 +3728,8 @@ lemma isClosed_singleton_lindelof (y : LindelofSpace) : IsClosed ({y} : Set Lind
   · exact False.elim (h rfl)
   · have heq : {b : Idx | ⟨some b⟩ ∉ ({⟨some a⟩}ᶜ : Set LindelofSpace)} = {a} := by
       ext b
-      simp
+      simp only [mem_compl_iff, mem_singleton_iff, LindelofSpace.mk.injEq, Option.some.injEq,
+          not_not, ofPred_eq_eq_singleton]
     rw [heq]
     exact countable_singleton a
 
@@ -3750,7 +3769,7 @@ instance : CompletelyRegularSpace LindelofSpace where
         rw [this]; exact isOpen_empty
     · intro y hyK
       have hyV : y ∉ V := Set.disjoint_right.mp hdisj hyK
-      simp [hyV]
+      simp only [hyV, ↓reduceIte, Pi.one_apply]
 
 instance : T35Space LindelofSpace := ⟨⟩
 
@@ -3818,7 +3837,7 @@ lemma not_locallyCompactSpace : ¬ LocallyCompactSpace LindelofSpace := by
     exact (hUfin.preimage hinj.injOn).countable
   have huniv : (univ : Set Idx).Countable := by
     have heq : (univ : Set Idx) = {a : Idx | ⟨some a⟩ ∈ U} ∪ {a : Idx | ⟨some a⟩ ∉ U} := by
-      ext a; simp [em]
+      ext a; simp only [mem_univ, mem_union, mem_ofPred_eq, em]
     rw [heq]
     exact hin.union hcompl
   exact not_countable_idx (countable_univ_iff.mp huniv)
@@ -3944,7 +3963,7 @@ lemma compactOpen_le_tPointwise : ContinuousMap.compactOpen ≤ tPointwise := by
   have heq : (fun f : C(LindelofSpace, ℝ) ↦ f y) ⁻¹' W =
       {f : C(LindelofSpace, ℝ) | MapsTo (⇑f) {y} W} := by
     ext f
-    simp [MapsTo]
+    simp only [mem_preimage, MapsTo, mem_singleton_iff, forall_eq, mem_ofPred_eq]
   rw [heq]
   exact ContinuousMap.isOpen_setOfPred_mapsTo isCompact_singleton hW
 
@@ -4009,7 +4028,7 @@ lemma continuous_eval_on_sub {C : Set Idx} (hC : C.Countable) :
       (hsub_eval ⟨none⟩).isOpen_preimage _ (Metric.isOpen_ball (x := f.val ⟨none⟩) (ε := ε))
     have hUmem : f ∈ U := by
       change dist (f.val ⟨none⟩) (f.val ⟨none⟩) < ε
-      simpa using hε
+      simpa only [dist_self, gt_iff_lt] using hε
     rw [Filter.Eventually, @nhds_prod_eq _ _ tSub inferInstance]
     refine Filter.mem_of_superset
       (Filter.prod_mem_prod (@IsOpen.mem_nhds _ tSub f U hUo hUmem) (hVo.mem_nhds hVmem)) ?_
@@ -4029,7 +4048,7 @@ lemma continuous_eval_on_sub {C : Set Idx} (hC : C.Countable) :
       (hsub_eval ⟨some a⟩).isOpen_preimage _ (Metric.isOpen_ball (x := f.val ⟨some a⟩) (ε := ε))
     have hUmem : f ∈ U := by
       change dist (f.val ⟨some a⟩) (f.val ⟨some a⟩) < ε
-      simpa using hε
+      simpa only [dist_self, gt_iff_lt] using hε
     rw [Filter.Eventually, @nhds_prod_eq _ _ tSub inferInstance]
     refine Filter.mem_of_superset
       (Filter.prod_mem_prod (@IsOpen.mem_nhds _ tSub f U hUo hUmem)
@@ -4084,7 +4103,8 @@ lemma tPointwise_le_tSplit : tPointwise ≤ tSplit := by
     have hf₀V : f₀ ∈ V := by
       refine ⟨by simpa using (by positivity : (0 : ℝ) < 1 / ((n : ℝ) + 1)), ?_⟩
       refine mem_iInter₂.mpr fun a _ ↦ ?_
-      simpa using (by positivity : (0 : ℝ) < 1 / ((n : ℝ) + 1))
+      simpa only [one_div, mem_ofPred_eq, dist_self,
+          inv_pos] using (by positivity : (0 : ℝ) < 1 / ((n : ℝ) + 1))
     refine Filter.mem_of_superset (@IsOpen.mem_nhds _ tPointwise f₀ V hVo hf₀V) ?_
     intro g hgV
     by_contra hgO
@@ -4137,11 +4157,11 @@ lemma tPointwise_le_tSplit : tPointwise ≤ tSplit := by
     intro a ha
     obtain ⟨y, _, hy⟩ := Finset.mem_biUnion.mp ha
     rcases y with ⟨_ | b⟩
-    · simp at hy
+    · simp only [Finset.notMem_empty] at hy
     · by_cases hb : b ∈ Cω
       · simp only [hb, ↓reduceIte, Finset.mem_singleton] at hy
         exact hy ▸ hb
-      · simp [hb] at hy
+      · simp only [hb, ↓reduceIte, Finset.notMem_empty] at hy
   have hSk : ∃ k : ℕ, ∀ a ∈ S, a ∈ Cseq k := by
     choose kA hkA using fun a (ha : a ∈ S) ↦ mem_iUnion.mp (hSsub a ha)
     refine ⟨S.attach.sup (fun a ↦ kA a.val a.property), fun a ha ↦ ?_⟩

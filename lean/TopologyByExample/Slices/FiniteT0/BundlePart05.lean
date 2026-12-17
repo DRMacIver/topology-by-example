@@ -90,7 +90,7 @@ theorem exists_subdivision_subordinate {X : Type u} [TopologicalSpace X] {a b : 
   refine ⟨n, t, ht, ?_, ?_, fun k ↦ ?_⟩
   · apply Subtype.ext
     change ((0 : ℕ) : ℝ) / n = 0
-    simp
+    simp only [CharP.cast_eq_zero, zero_div]
   · apply Subtype.ext
     exact div_self hn.ne'
   obtain ⟨i, hi⟩ := hball (t k.castSucc) (mem_univ _)
@@ -107,8 +107,8 @@ theorem exists_subdivision_subordinate {X : Type u} [TopologicalSpace X] {a b : 
     _ = 1 / (n : ℝ) := by
       change ((k.val + 1 : ℕ) : ℝ) / n - (k.val : ℝ) / n = 1 / (n : ℝ)
       rw [← sub_div, Nat.cast_add]
-      simp
-    _ < δ := by simpa [n] using hm
+      simp only [Nat.cast_one, add_sub_cancel_left, one_div]
+    _ < δ := by simpa only [Nat.cast_add, Nat.cast_one, one_div, n] using hm
 
 /-- Every arrow of the fundamental groupoid is a composite of arrows represented by paths
 contained in members of an open cover. This formulation is the induction principle for
@@ -305,13 +305,15 @@ noncomputable def transport {x y : X} (γ : Path.Homotopic.Quotient x y) (g : G)
 /-- Transport along the identity is the identity. -/
 @[simp]
 theorem transport_refl (x : X) (g : G) : T.transport (.refl x) g = g := by
-  simp [transport, IsCoveringMap.monodromy_refl]
+  simp only [transport, FiberBundleCore.proj, IsCoveringMap.monodromy_refl, id_eq,
+      Equiv.apply_symm_apply]
 
 /-- Transport of a concatenation is composition of transports. -/
 theorem transport_trans {x y z : X} (γ : Path.Homotopic.Quotient x y)
     (δ : Path.Homotopic.Quotient y z) (g : G) :
     T.transport (γ.trans δ) g = T.transport δ (T.transport γ g) := by
-  simp [transport, IsCoveringMap.monodromy_trans_apply]
+  simp only [transport, FiberBundleCore.proj, IsCoveringMap.monodromy_trans_apply,
+      Equiv.symm_apply_apply]
 
 /-- Transport along a path within a chart changes only the coordinates at its endpoints. -/
 theorem transport_of_range_subset_chart {x y : X} (γ : Path x y) (i : ι)
@@ -353,7 +355,7 @@ theorem transport_eq_mul {x y : X} (γ : Path.Homotopic.Quotient x y) (g : G) :
     ?_ ?_ ?_ (f := FundamentalGroupoid.fromPath γ) g
   · intro x g
     change T.transport (.refl x.as) g = T.transport (.refl x.as) 1 * g
-    simp
+    simp only [transport_refl, one_mul]
   · intro x y z f g hf hg a
     rw [FundamentalGroupoid.comp_eq, T.transport_trans, T.transport_trans, hf a,
       hg (T.transport f 1 * a), hg (T.transport f 1), mul_assoc]
@@ -426,7 +428,7 @@ def deckAction : MulAction G T.bundle.TotalSpace where
   mul_smul g h e := by
     change (⟨e.proj, T.fiberValue e * (g * h)⁻¹⟩ : T.bundle.TotalSpace) =
       ⟨e.proj, T.fiberValue e * h⁻¹ * g⁻¹⟩
-    simp [mul_inv_rev, mul_assoc]
+    simp only [mul_inv_rev, mul_assoc]
 
 section
 
@@ -468,7 +470,7 @@ theorem isQuotientCoveringMap_bundle : IsQuotientCoveringMap T.bundle.proj G whe
       let b' : G := b
       refine ⟨a'⁻¹ * b', ?_⟩
       change (⟨x, b' * (a'⁻¹ * b')⁻¹⟩ : T.bundle.TotalSpace) = ⟨x, a'⟩
-      simp [mul_inv_rev]
+      simp only [mul_inv_rev, inv_inv, mul_inv_cancel_left]
     · rintro ⟨g, h⟩
       exact (congrArg T.bundle.proj h).symm
   disjoint e := by
@@ -595,7 +597,7 @@ noncomputable def transition (i j : ι) (x : X) : FundamentalGroup X b := by
 
 theorem transition_of_mem (i j : ι) {x : X} (hx : x ∈ A.chart i ∩ A.chart j) :
     A.transition b i j x = A.transitionAt b i j hx := by
-  simp [transition, hx]
+  simp only [transition, hx, ↓reduceDIte]
 
 theorem transitionAt_eq_of_joinedIn (i j : ι) {x y : X}
     (h : JoinedIn (A.chart i ∩ A.chart j) x y) :
@@ -611,7 +613,7 @@ theorem transitionAt_eq_of_joinedIn (i j : ι) {x y : X}
     (fun _ ⟨t, ht⟩ ↦ ht ▸ (hγ t).2)
   unfold transitionAt
   rw [← hi, ← hj]
-  simp [Groupoid.inv_eq_inv, IsIso.inv_comp]
+  simp only [Groupoid.inv_eq_inv, IsIso.inv_comp, Category.assoc, IsIso.hom_inv_id_assoc]
 
 /-- Chart coordinates for the universal cover are discrete transition data with fiber the
 fundamental group. -/
@@ -641,7 +643,7 @@ noncomputable def transitionSystem [LocallyPathConnectedSpace X] :
     change (A.chartRoute b i hx.1.1 ≫ Groupoid.inv (A.chartRoute b j hx.1.2)) ≫
       A.chartRoute b j hx.1.2 ≫ Groupoid.inv (A.chartRoute b k hx.2) =
       A.chartRoute b i hx.1.1 ≫ Groupoid.inv (A.chartRoute b k hx.2)
-    simp [Category.assoc, Groupoid.inv_eq_inv]
+    simp only [Groupoid.inv_eq_inv, Category.assoc, IsIso.inv_hom_id_assoc]
 
 /-- Route in the preferred chart, used to write the actual path transport. -/
 noncomputable def route (x : X) : FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk x :=
@@ -660,7 +662,7 @@ noncomputable def pathHolonomy : FundamentalGroupoid X ⥤ SingleObj (Fundamenta
     change A.route b x.as ≫ (f ≫ g) ≫ Groupoid.inv (A.route b z.as) =
       (A.route b x.as ≫ f ≫ Groupoid.inv (A.route b y.as)) ≫
         A.route b y.as ≫ g ≫ Groupoid.inv (A.route b z.as)
-    simp [Category.assoc, Groupoid.inv_eq_inv]
+    simp only [Groupoid.inv_eq_inv, Category.assoc, IsIso.inv_hom_id_assoc]
 
 variable [LocallyPathConnectedSpace X]
 
@@ -682,7 +684,7 @@ theorem holonomy_eq_pathHolonomy : (A.transitionSystem b).holonomy = A.pathHolon
     A.chartRoute b i hy ≫ Groupoid.inv (A.route b y) =
     A.route b x ≫ f ≫ Groupoid.inv (A.route b y)
   rw [← h]
-  simp [Category.assoc, Groupoid.inv_eq_inv, f]
+  simp only [Groupoid.inv_eq_inv, Category.assoc, IsIso.inv_hom_id_assoc, f]
 
 /-- The total space of the cover associated to the atlas. -/
 noncomputable abbrev TotalSpace := (A.transitionSystem b).bundle.TotalSpace
@@ -724,7 +726,8 @@ theorem pathConnectedSpace_totalSpace : PathConnectedSpace (A.TotalSpace b) wher
       change A.route b x ≫
         (Groupoid.inv (A.route b x) ≫ (h * g⁻¹).asHom ≫ A.route b y) ≫
           Groupoid.inv (A.route b y) = (h * g⁻¹).asHom
-      simp [Category.assoc, Groupoid.inv_eq_inv]
+      simp only [Groupoid.inv_eq_inv, End.mul_asHom, Category.assoc, IsIso.hom_inv_id,
+          Category.comp_id, IsIso.hom_inv_id_assoc]
     have ht := A.transport_eq_pathHolonomy_mul b (show Path.Homotopic.Quotient x y from f) g
     rw [hF, mul_assoc, inv_mul_cancel, mul_one] at ht
     let hp := A.isCoveringMap_proj b
@@ -1104,8 +1107,8 @@ private def circlePiSucc (r : ℕ) :
     refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp
   right_inv z := by
     ext
-    · simp
-    · simp
+    · simp only [Fin.cons_zero]
+    · simp only [Fin.cons_succ]
   continuous_toFun :=
     (continuous_apply 0).prodMk (continuous_pi fun i ↦ continuous_apply i.succ)
   continuous_invFun := continuous_pi fun i ↦ by
@@ -1413,7 +1416,7 @@ theorem retractionValue_id (u : C) : retractionValue x₀ (𝟙 u) = 1 := by
   by_cases h : Nonempty (x₀ ⟶ u)
   · rw [retractionValue_of_nonempty x₀ _ h]
     ext
-    simp
+    simp only [Category.id_comp, IsIso.hom_inv_id, End.one_asHom]
   · exact retractionValue_of_not_nonempty x₀ _ h
 
 /-- `retractionValue` is multiplicative, in the order of `Function.comp`. -/
@@ -1424,7 +1427,7 @@ theorem retractionValue_comp {u v w : C} (f : u ⟶ v) (g : v ⟶ w) :
     rw [retractionValue_of_nonempty x₀ _ hu, retractionValue_of_nonempty x₀ _ hu,
       retractionValue_of_nonempty x₀ _ hv]
     ext
-    simp
+    simp only [Category.assoc, End.mul_asHom, IsIso.inv_hom_id_assoc]
   · have hv : ¬ Nonempty (x₀ ⟶ v) := fun ⟨p⟩ ↦ hu ⟨p ≫ inv f⟩
     rw [retractionValue_of_not_nonempty x₀ _ hu, retractionValue_of_not_nonempty x₀ _ hu,
       retractionValue_of_not_nonempty x₀ _ hv, one_mul]
@@ -1450,8 +1453,9 @@ theorem eq_one_of_retractionValue_eq_one {h : x₀ ⟶ x₀} (h1 : retractionVal
   rw [retractionValue_self] at h1
   set s := (⟨𝟙 x₀⟩ : Nonempty (x₀ ⟶ x₀)).some
   have h2 : s ≫ h ≫ inv s = 𝟙 x₀ := congrArg End.asHom h1
-  calc h = inv s ≫ (s ≫ h ≫ inv s) ≫ s := by simp
-    _ = 𝟙 x₀ := by rw [h2]; simp
+  calc h = inv s ≫ (s ≫ h ≫ inv s) ≫ s := by simp only [Category.assoc, IsIso.inv_hom_id,
+      Category.comp_id, IsIso.inv_hom_id_assoc]
+    _ = 𝟙 x₀ := by rw [h2]; simp only [Category.id_comp, IsIso.inv_hom_id]
 
 end Retraction
 
@@ -1488,15 +1492,17 @@ def canonicalPath {a b : X} (h : a ≤ b) : Path a b where
   toFun := ({0} : Set I).piecewise (fun _ ↦ a) (fun _ ↦ b)
   continuous_toFun := isClosed_singleton.continuous_piecewise_of_specializes continuous_const
     continuous_const (fun _ ↦ Topology.IsUpperSet.specializes_iff_le.mpr h)
-  source' := by simp
-  target' := by simp
+  source' := by simp only [mem_singleton_iff, piecewise_eq_of_mem]
+  target' := by simp only [mem_singleton_iff, one_ne_zero, not_false_eq_true,
+      piecewise_eq_of_notMem]
 
 /-- The canonical path from `a` stays in `Ici a`. -/
 theorem range_canonicalPath_subset {a b : X} (h : a ≤ b) : range (canonicalPath h) ⊆ Ici a := by
   rintro _ ⟨t, rfl⟩
   by_cases ht : t = 0
-  · simp [canonicalPath, ht]
-  · simp [canonicalPath, ht, h]
+  · simp only [canonicalPath, ht, Path.source, mem_Ici, Std.le_refl]
+  · simp only [canonicalPath, Path.coe_mk', ContinuousMap.coe_mk, mem_singleton_iff, ht,
+      not_false_eq_true, piecewise_eq_of_notMem, mem_Ici, h]
 
 /-- Two paths with the same ends inside a principal upper set are homotopic. -/
 theorem homotopic_of_range_subset_Ici (c : X) {x y : X} (p q : Path x y) (hp : range p ⊆ Ici c)
@@ -1513,7 +1519,7 @@ def canonicalFunctor : X ⥤ FundamentalGroupoid X where
     refine Quotient.sound (homotopic_of_range_subset_Ici a _ _
       (range_canonicalPath_subset _) ?_)
     rw [Path.refl_range]
-    simp
+    simp only [singleton_subset_iff, mem_Ici, Std.le_refl]
   map_comp {a b c} f g := by
     change Path.Homotopic.Quotient.mk _ =
       Path.Homotopic.Quotient.mk ((canonicalPath f.le).trans (canonicalPath g.le))
@@ -1596,14 +1602,14 @@ def transitionSystem : DiscreteTransitionSystem X X (End x₀) where
   mem_chart_index z := le_refl z
   transition c c' z := (chartValue x₀ c' z)⁻¹ * chartValue x₀ c z
   transition_self _ _ _ := inv_mul_cancel _
-  transition_comp _ _ _ _ _ := by simp [mul_assoc]
+  transition_comp _ _ _ _ _ := by simp only [mul_assoc, mul_inv_cancel_left]
   continuousOn_transition c c' z hz := by
     apply ContinuousAt.continuousWithinAt
     refine (continuousAt_const (y := (chartValue x₀ c' z)⁻¹ * chartValue x₀ c z))
       |>.congr_of_eventuallyEq ?_
     filter_upwards [(isOpen_Ici_of_isUpperSet z).mem_nhds (le_refl z)] with z' hz'
     rw [chartValue_of_le_of_le x₀ hz.1 hz', chartValue_of_le_of_le x₀ hz.2 hz']
-    simp [mul_assoc]
+    simp only [mul_inv_rev, mul_assoc, inv_mul_cancel_left]
 
 /-- The holonomy of `transitionSystem` recovers `vertexRetraction`. -/
 theorem toFundamentalGroupoid_comp_holonomy :
@@ -1638,7 +1644,7 @@ theorem toFundamentalGroupoid_map_injective {a b : FreeGroupoid X} {f g : a ⟶ 
       CategoryTheory.Functor.map_id]
     rfl
   have h3 : f ≫ inv g = 𝟙 a := eq_one_of_retractionValue_eq_one a h1
-  calc f = (f ≫ inv g) ≫ g := by simp
+  calc f = (f ≫ inv g) ≫ g := by simp only [Category.assoc, IsIso.inv_hom_id, Category.comp_id]
     _ = g := by rw [h3, Category.id_comp]
 
 /-! ### The equivalence -/
@@ -1738,11 +1744,11 @@ the group `End c` (multiplication `f * g = g ≫ f`) by inversion. -/
 def vertexGroupMulEquivEnd (c : C) : (c ⟶ c) ≃* End c where
   toFun f := .of (Groupoid.inv f)
   invFun g := Groupoid.inv g.asHom
-  left_inv f := by simp
-  right_inv g := by ext; simp
+  left_inv f := by simp only [inv_eq_inv, IsIso.inv_inv]
+  right_inv g := by ext; simp only [inv_eq_inv, IsIso.inv_inv]
   map_mul' f g := by
     ext
-    simp [vertexGroup_mul]
+    simp only [vertexGroup_mul, inv_eq_inv, IsIso.inv_comp, End.mul_asHom]
 
 end CategoryTheory.Groupoid
 
@@ -1904,19 +1910,19 @@ theorem labelledTransition_self (i : ι) (x : X) : C.labelledTransition L i i x 
 theorem labelledTransition_of_lt {i j : ι} (hij : i < j) {x : X}
     (hx : x ∈ C.chart i ∩ C.chart j) :
     C.labelledTransition L i j x = L i j (C.edgeAt hij x hx) := by
-  simp [labelledTransition, hx, hij]
+  simp only [labelledTransition, hx, ↓reduceDIte, hij]
 
 theorem labelledTransition_of_gt {i j : ι} (hji : j < i) {x : X}
     (hx : x ∈ C.chart i ∩ C.chart j) :
     C.labelledTransition L i j x = (L j i (C.edgeAt hji x ⟨hx.2, hx.1⟩))⁻¹ := by
-  simp [labelledTransition, hx, hji, not_lt_of_ge hji.le]
+  simp only [labelledTransition, hx, ↓reduceDIte, not_lt_of_ge hji.le, hji]
 
 theorem labelledTransition_swap {i j : ι} {x : X} (hx : x ∈ C.chart i ∩ C.chart j) :
     C.labelledTransition L j i x = (C.labelledTransition L i j x)⁻¹ := by
   have hy : x ∈ C.chart j ∩ C.chart i := ⟨hx.2, hx.1⟩
   rcases lt_trichotomy i j with h | rfl | h
   · rw [C.labelledTransition_of_gt L h hy, C.labelledTransition_of_lt L h hx]
-  · simp
+  · simp only [labelledTransition_self, inv_one]
   · rw [C.labelledTransition_of_lt L h hy, C.labelledTransition_of_gt L h hx, inv_inv]
 
 theorem labelledTransition_comp {i j k : ι} {x : X}
@@ -1925,10 +1931,10 @@ theorem labelledTransition_comp {i j k : ι} {x : X}
       C.labelledTransition L i k x := by
   by_cases hij : i = j
   · subst j
-    simp
+    simp only [labelledTransition_self, mul_one]
   by_cases hjk : j = k
   · subst k
-    simp
+    simp only [labelledTransition_self, one_mul]
   have hik : i = k := by
     by_contra h
     exact C.not_mem_three hij h hjk hx.1.1 hx.1.2 hx.2
@@ -1942,7 +1948,7 @@ theorem labelledTransition_eq_of_joinedIn {i j : ι} {x y : X}
   · rw [C.labelledTransition_of_lt L hij h.source_mem,
       C.labelledTransition_of_lt L hij h.target_mem]
     exact congrArg _ (Subtype.ext (pathComponentIn_congr h).symm)
-  · simp
+  · simp only [labelledTransition_self]
   · rw [C.labelledTransition_swap L (i := j) (j := i) ⟨h.source_mem.2, h.source_mem.1⟩,
       C.labelledTransition_swap L (i := j) (j := i) ⟨h.target_mem.2, h.target_mem.1⟩]
     apply congrArg Inv.inv
@@ -2051,11 +2057,11 @@ noncomputable def overlapArrow (i j : C.ChartGroupoid) {x : X}
 theorem overlapArrow_swap (i j : C.ChartGroupoid) {x : X}
     (hx : x ∈ C.chart i ∩ C.chart j) :
     C.overlapArrow j i ⟨hx.2, hx.1⟩ = Groupoid.inv (C.overlapArrow i j hx) := by
-  simp [overlapArrow, Groupoid.inv_eq_inv, IsIso.inv_comp]
+  simp only [overlapArrow, Groupoid.inv_eq_inv, IsIso.inv_comp, IsIso.inv_inv]
 
 theorem overlapArrow_self (i : C.ChartGroupoid) {x : X} (hx : x ∈ C.chart i) :
     C.overlapArrow i i ⟨hx, hx⟩ = 𝟙 (C.obj i) := by
-  simp [overlapArrow]
+  simp only [overlapArrow, Groupoid.inv_eq_inv, IsIso.hom_inv_id]
 
 theorem overlapArrow_eq_of_joinedIn (i j : C.ChartGroupoid) {x y : X}
     (h : JoinedIn (C.chart i ∩ C.chart j) x y) :
@@ -2071,7 +2077,7 @@ theorem overlapArrow_eq_of_joinedIn (i j : C.ChartGroupoid) {x y : X}
     (fun _ ⟨t, ht⟩ ↦ ht ▸ (hγ t).2)
   unfold overlapArrow
   rw [← h₁, ← h₂]
-  simp [Groupoid.inv_eq_inv, IsIso.inv_comp]
+  simp only [Groupoid.inv_eq_inv, IsIso.inv_comp, Category.assoc, IsIso.hom_inv_id_assoc]
 
 /-- The ambient arrow represented by an oriented edge of the chart graph. -/
 noncomputable def edgeArrow {i j : C.ChartGroupoid} (e : C.Edge i j) : i ⟶ j :=
@@ -2096,7 +2102,7 @@ noncomputable def graphHolonomy : C.ChartGroupoid ⥤ SingleObj G where
     change a * Z.holonomy.map (C.chartFunctor.map (𝟙 i)) * a⁻¹ = 1
     rw [C.chartFunctor.map_id, Z.holonomy.map_id]
     change a * 1 * a⁻¹ = 1
-    simp
+    simp only [mul_one, mul_inv_cancel]
   map_comp {i j k} f g := by
     let Z := C.transitionSystem L
     let a (i : C.ChartGroupoid) := Z.transition (C.index (C.obj i).as) i (C.obj i).as
@@ -2105,7 +2111,7 @@ noncomputable def graphHolonomy : C.ChartGroupoid ⥤ SingleObj G where
       (a k * F.map g * (a j)⁻¹) * (a j * F.map f * (a i)⁻¹)
     rw [F.map_comp]
     change a k * ((F.map g : G) * F.map f) * (a i)⁻¹ = _
-    simp [mul_assoc]
+    simp only [mul_assoc, inv_mul_cancel_left]
 
 theorem graphHolonomy_map_overlapArrow (i j : C.ChartGroupoid) {x : X}
     (hx : x ∈ C.chart i ∩ C.chart j) :
@@ -2131,7 +2137,7 @@ theorem graphHolonomy_map_overlapArrow (i j : C.ChartGroupoid) {x : X}
   rw [overlapArrow, T.holonomy.map_comp, Groupoid.inv_eq_inv, T.holonomy.map_inv,
     SingleObj.comp_as_mul, SingleObj.inv_as_inv]
   rw [hi, hj, ← hc]
-  simp [mul_inv_rev, mul_assoc]
+  simp only [mul_inv_rev, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one]
 
 theorem graphHolonomy_map_edgeArrow (i j : C.ChartGroupoid) (e : C.Edge i j) :
     (C.graphHolonomy L).map (C.edgeArrow e) = L i j e := by
@@ -2157,7 +2163,7 @@ noncomputable def preferredChartFunctor : FundamentalGroupoid X ⥤ C.ChartGroup
     change C.spoke (C.index x.as) _ ≫ (f ≫ g) ≫ Groupoid.inv (C.spoke (C.index z.as) _) =
       (C.spoke (C.index x.as) _ ≫ f ≫ Groupoid.inv (C.spoke (C.index y.as) _)) ≫
         (C.spoke (C.index y.as) _ ≫ g ≫ Groupoid.inv (C.spoke (C.index z.as) _))
-    simp [Category.assoc, Groupoid.inv_eq_inv]
+    simp only [Groupoid.inv_eq_inv, Category.assoc, IsIso.inv_hom_id_assoc]
 
 omit [LinearOrder ι] [LocallyPathConnectedSpace X] in
 theorem preferredChartFunctor_map_of_range_subset (i : C.ChartGroupoid) {x y : X}
@@ -2173,7 +2179,7 @@ theorem preferredChartFunctor_map_of_range_subset (i : C.ChartGroupoid) {x y : X
       ≫ Groupoid.inv (C.spoke (C.index y) _) =
     C.overlapArrow (C.index x) i ⟨C.mem_chart_index x, hγ ⟨0, γ.source⟩⟩ ≫
       C.overlapArrow i (C.index y) ⟨hγ ⟨1, γ.target⟩, C.mem_chart_index y⟩
-  simp [overlapArrow, ← hspoke, Category.assoc, Groupoid.inv_eq_inv]
+  simp only [Groupoid.inv_eq_inv, overlapArrow, ← hspoke, Category.assoc, IsIso.inv_hom_id_assoc]
 
 omit [LocallyPathConnectedSpace X] in
 theorem overlapArrow_eq_edgeArrow (i j : C.ChartGroupoid) (hij : LT.lt (α := ι) i j) {x : X}
@@ -2491,7 +2497,8 @@ def wordRow (w : ℕ) : Slices.Row 23 := fun i ↦ w.testBit i
 /-- Every word of the list encodes a realised row. -/
 def AllRealised (l : List ℕ) : Prop := ∀ w ∈ l, wordRow w ∈ realisedProjections
 
-theorem AllRealised.nil : AllRealised [] := by simp [AllRealised]
+theorem AllRealised.nil : AllRealised [] := by simp only [AllRealised, List.not_mem_nil,
+    IsEmpty.forall_iff, implies_true]
 
 theorem AllRealised.cons {w : ℕ} {l : List ℕ} (hw : wordRow w ∈ realisedProjections)
     (hl : AllRealised l) : AllRealised (w :: l) :=
@@ -2689,7 +2696,7 @@ theorem not_orderFixedPointProperty_of_lists {g : List ℕ} (hg : c.isMapList g 
   rw [Nat.zero_add, ← List.getD_eq_getElem _ 0] at this
   have hv : g.getD x.val 0 = x.val := congrArg Space.val hx
   rw [hv] at this
-  simp at this
+  simp only [Nat.beq_refl, Bool.not_true, Bool.false_eq_true] at this
 
 /-- An order automorphism from a list checked to be a monotone and order-reflecting
 self-map. -/
@@ -2716,7 +2723,7 @@ theorem not_orderRigid_of_lists {g : List ℕ} (hg : c.isMapList g = true)
   rw [h σ hσ, List.getD_eq_getElem _ _ hi] at this
   simp only [Nat.zero_add] at hne
   rw [← this] at hne
-  simp at hne
+  simp only [Nat.beq_refl, Bool.not_true, Bool.false_eq_true] at hne
 
 /-- **Failure of the fixed-point property for automorphisms from an explicit automorphism
 without fixed points.** -/
@@ -2731,7 +2738,7 @@ theorem not_orderAutomorphismFixedPointProperty_of_lists {g : List ℕ}
     exact hg.1
   have := allIdx_eq_true.mp hfree x.val (hlen ▸ x.lt)
   rw [Nat.zero_add, ← List.getD_eq_getElem _ 0, ← hval, hx] at this
-  simp at this
+  simp only [Nat.beq_refl, Bool.not_true, Bool.false_eq_true] at this
 
 /-- **Failure of commutation from two explicit automorphisms that do not commute.** -/
 theorem not_orderAutomorphismsCommute_of_lists {g k : List ℕ}
@@ -2750,7 +2757,7 @@ theorem not_orderAutomorphismsCommute_of_lists {g k : List ℕ}
   rw [hσv, hτv, hτv, hσv] at hcomm
   simp only [Nat.zero_add, ← List.getD_eq_getElem _ 0 hi] at hne
   rw [hcomm] at hne
-  simp [x] at hne
+  simp only [List.getD_eq_getElem?_getD, Nat.beq_refl, Bool.not_true, Bool.false_eq_true, x] at hne
 
 /-- The empty space has no fixed-point property and every automorphism property but the
 fixed-point property for homeomorphisms. -/
@@ -2864,15 +2871,15 @@ theorem ClauseValid.of_poset {cl : List (Slices.Sparse.Literal 23)}
 theorem exists_mem_clause_cons {X : Type*} [TopologicalSpace X] (l : Slices.Sparse.Literal 23)
     (cl : List (Slices.Sparse.Literal 23)) :
     (∃ m ∈ l :: cl, LitHolds X m) ↔ LitHolds X l ∨ ∃ m ∈ cl, LitHolds X m := by
-  simp
+  simp only [List.mem_cons, exists_eq_or_imp, Prod.exists, Bool.exists_bool]
 
 theorem litHolds_true {X : Type*} [TopologicalSpace X] (i : Fin 23) :
     LitHolds X (i, true) ↔ (projected i).holds X := by
-  simp [LitHolds]
+  simp only [LitHolds, iff_true]
 
 theorem litHolds_false {X : Type*} [TopologicalSpace X] (i : Fin 23) :
     LitHolds X (i, false) ↔ ¬(projected i).holds X := by
-  simp [LitHolds]
+  simp only [LitHolds, Bool.false_eq_true, iff_false]
 
 /-- Turn the goal `∃ l ∈ cl, LitHolds α l` for an explicit clause `cl` into the disjunction of
 the named properties of its literals. -/
@@ -3711,7 +3718,8 @@ theorem clause_discrete_hfpp_sizeOne : ClauseValid [(0, false), (3, true), (20, 
     let e : Equiv.Perm α := (E.trans (finRotate (n + 2))).trans E.symm
     obtain ⟨x, hx⟩ := hfix e (preservesOrder_of_discrete e)
     have hE := congrArg E hx
-    simp [e] at hE
+    simp only [Equiv.trans_apply, finRotate_apply, Equiv.apply_symm_apply, add_eq_left,
+        one_ne_zero, e] at hE
 
 /-- A discrete finite T₀ space with an abelian homeomorphism group is uniquely homogeneous. -/
 theorem clause_discrete_abelian_uniquelyHomogeneous :

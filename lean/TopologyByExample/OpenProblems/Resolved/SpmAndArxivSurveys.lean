@@ -730,10 +730,12 @@ private theorem lists (hCH : continuum.{0} = ℵ₁) :
     ∃ (f : Index → ℕ → ℕ) (U : Index → ℕ → Set ℕ), Surjective f ∧ Surjective U := by
   obtain ⟨f⟩ : Nonempty (Index ≃ (ℕ → ℕ)) := by
     apply Cardinal.eq.1
-    simpa [Index, aleph0_power_aleph0] using hCH.symm
+    simpa only [Index, ord_aleph, mk_toType, Ordinal.card_omega, mk_pi, mk_eq_aleph0, prod_const,
+        lift_eq_id, id_eq, aleph0_power_aleph0] using hCH.symm
   obtain ⟨U⟩ : Nonempty (Index ≃ (ℕ → Set ℕ)) := by
     apply Cardinal.eq.1
-    simpa [Index, mk_set, two_power_aleph0, continuum_power_aleph0] using hCH.symm
+    simpa only [Index, ord_aleph, mk_toType, Ordinal.card_omega, mk_pi, mk_set, mk_eq_aleph0,
+        two_power_aleph0, prod_const, lift_eq_id, id_eq, continuum_power_aleph0] using hCH.symm
   exact ⟨f, U, f.surjective, U.surjective⟩
 
 private def Beats (f : ℕ → ℕ) (H : AddSubgroup Seq) : Prop :=
@@ -1064,7 +1066,8 @@ theorem xi_isHypotopology (C : Filter S)
       rw [← principal_singleton, disjoint_principal_left, mem_map]
       convert univ_mem (f := C)
       ext s
-      simp
+      simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, reduceCtorEq,
+          not_false_eq_true, mem_univ]
   · cases x with
     | some t => exact h₁.trans h₂
     | none => exact Disjoint.mono_left h₁ h₂
@@ -1206,7 +1209,9 @@ theorem eventually_misses (K : SmythCarrier Space) (b : B) :
 
 /-- There are more than countably many columns. -/
 theorem not_countable_columns : ¬ (univ : Set B).Countable := by
-  have he : Cardinal.mk B = Cardinal.continuum.{0} := by simp [B]
+  have he : Cardinal.mk B = Cardinal.continuum.{0} := by simp only [B, Cardinal.mk_pi,
+      Cardinal.mk_fintype, Fintype.card_bool, Nat.cast_ofNat, Cardinal.prod_const,
+      Cardinal.lift_eq_id, id_eq, Cardinal.mk_eq_aleph0, Cardinal.two_power_aleph0]
   intro h
   let := countable_univ_iff.mp h
   have hle : Cardinal.mk B ≤ Cardinal.aleph0 := Cardinal.mk_le_aleph0
@@ -1226,7 +1231,9 @@ private theorem finite_compl {V : Set Y} (hv : IsOpen V) (hi : range inner ⊆ V
   have hcov : Vᶜ ⊆ ⋃ z : ↥(Vᶜ : Set Y), ({z.val} : Set Y) := fun z hz =>
     mem_iUnion.mpr ⟨⟨z, hz⟩, rfl⟩
   obtain ⟨F, hf⟩ := hv.isClosed_compl.isCompact.elim_finite_subcover _ hopen hcov
-  exact (F.finite_toSet.image Subtype.val).subset fun z hz => by simpa using hf hz
+  exact (F.finite_toSet.image Subtype.val).subset fun z hz => by simpa only [mem_image,
+      SetLike.mem_coe, Subtype.exists, mem_compl_iff, exists_and_right, exists_eq_right,
+      iUnion_coe_set, mem_iUnion, mem_singleton_iff, exists_prop, exists_eq_right'] using hf hz
 
 /-- Every open neighborhood of the roof contains a compact slice missing at most n outer
 columns at height n. -/
@@ -1623,7 +1630,7 @@ lemma ht_injective {k j k' j' : ℕ} (h : ht k j = ht k' j') : k = k' ∧ j = j'
   unfold ht at h
   have h1 : (Nat.pair k j : ℝ) + 1 = Nat.pair k' j' + 1 := by
     have := congrArg (fun t : ℝ => t⁻¹) h
-    simpa [one_div] using this
+    simpa only [add_left_inj, Nat.cast_inj, Nat.pair_eq_pair, one_div, inv_inv] using this
   have h2 : Nat.pair k j = Nat.pair k' j' := by exact_mod_cast add_right_cancel h1
   have := congrArg Nat.unpair h2
   simp only [Nat.unpair_pair, Prod.mk.injEq] at this
@@ -1781,7 +1788,7 @@ lemma isSequentiallyQuotientMap_proj : IsSequentiallyQuotientMap proj := by
       refine Tendsto.prodMk_nhds ?_ ?_
       · have h1 : Tendsto (fun i => 1 / ((kk (i + N) : ℝ) + 1)) atTop (𝓝 0) :=
           (tendsto_one_div_add_atTop_nhds_zero_nat).comp (hkt.comp hshift)
-        simpa using (tendsto_const_nhds (x := (-1 : ℝ))).sub h1
+        simpa only [one_div, sub_zero] using (tendsto_const_nhds (x := (-1 : ℝ))).sub h1
       · refine (hv0.comp hshift).congr fun i => ?_
         simp only [comp_apply]
         rw [hkj _ (hN _ (Nat.le_add_left N i))]
@@ -1915,7 +1922,7 @@ variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 theorem specLe_map {f : X → Y} (hf : Continuous f) {x y : X} (h : SpecLe x y) :
     SpecLe (f x) (f y) := by
   have := image_closure_subset_closure_image hf ⟨x, h, rfl⟩
-  simpa [image_singleton] using this
+  simpa only [image_singleton] using this
 
 /-- Every point lies below itself in the specialization order. -/
 theorem specLe_refl (x : X) : SpecLe x x := subset_closure (mem_singleton x)
@@ -1961,7 +1968,7 @@ theorem preservesIrreducibleSup_of_continuous (hX : IsKBoundedSober X) {f : X �
     (hf : Continuous f) : PreservesIrreducibleSup f := by
   refine ⟨hf, fun F s hne hcl hirr hub hlub => ?_⟩
   have hs : s ∈ F := by
-    simpa [hcl.closure_eq] using mem_closure_of_isSup hX hne hirr hub hlub
+    simpa only [IsClosed.closure_eq] using mem_closure_of_isSup hX hne hirr hub hlub
   refine ⟨?_, fun w hw => hw (f s) (mem_image_of_mem f hs)⟩
   rintro _ ⟨x, hx, rfl⟩
   exact specLe_map hf (hub x hx)
@@ -2424,13 +2431,14 @@ theorem inter_biInter_nonempty_of_isPreirreducible {Y ι : Type*} [TopologicalSp
     (hU : ∀ i ∈ I, IsOpen (U i) ∧ (F ∩ U i).Nonempty) : (F ∩ ⋂ i ∈ I, U i).Nonempty := by
   classical
   induction I using Finset.induction_on with
-  | empty => simpa using hne
+  | empty => simpa only [Finset.notMem_empty, iInter_of_empty, iInter_univ, subset_univ,
+      inf_of_le_left] using hne
   | insert j I _ ih =>
     have ih' := ih fun i hi => hU i (Finset.mem_insert_of_mem hi)
     have hj := hU j (Finset.mem_insert_self j I)
     have hopen : IsOpen (⋂ i ∈ I, U i) :=
       isOpen_biInter_finset fun i hi => (hU i (Finset.mem_insert_of_mem hi)).1
-    simpa [Finset.set_biInter_insert] using hF _ _ hj.1 hopen hj.2 ih'
+    simpa only [Finset.mem_insert, iInter_iInter_eq_or_left] using hF _ _ hj.1 hopen hj.2 ih'
 
 variable {ι : Type} {X : ι → Type} [∀ i, TopologicalSpace (X i)]
 
@@ -3258,7 +3266,7 @@ lemma volume_digitSet_eq_zero (hq : 2 ≤ q) (D : Finset (ZMod q))
       Filter.atTop (nhds (ENNReal.ofReal (4 * 0))) :=
     ENNReal.tendsto_ofReal ((tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1).const_mul 4)
   have := ge_of_tendsto' hlim hbound
-  simpa using this
+  simpa only [mul_zero, ENNReal.ofReal_zero, nonpos_iff_eq_zero] using this
 
 /-- Points of the digit set lie in `[0, 1]`. -/
 lemma digitSet_subset_Icc (hq : 2 ≤ q) (D : Finset (ZMod q)) :
@@ -3288,7 +3296,8 @@ lemma exists_digits_residue {D : Finset (ZMod q)} (hD : ∀ z, ∃ a ∈ D, ∃ 
     obtain ⟨a, ha, -, -, -⟩ := hD 0
     refine ⟨fun _ ↦ a.val, fun _ ↦ a.val, fun _ ↦ mem_image_of_mem _ ha,
       fun _ ↦ mem_image_of_mem _ ha, fun _ _ ↦ rfl, -N, ?_⟩
-    simp
+    simp only [range_zero, ZMod.natCast_val, sub_self, zero_div, sum_const_zero, pow_zero, div_one,
+        Int.cast_neg, add_neg_cancel]
   | succ m ih =>
     obtain ⟨a', ha', b', hb', hab⟩ := hD (N : ZMod q)
     have hdvd : (q : ℤ) ∣ N - ((a'.val : ℤ) - b'.val) := by
@@ -3529,7 +3538,7 @@ theorem IsMinimalMeeting.preimage_homeomorph (g : Y ≃ₜ X) {𝒦 : Set (Set X
     exact ⟨g.symm x, by simpa using hxA, by simpa using hxK⟩
   have hC' : g.symm ⁻¹' C = A := by
     refine hA.2.2 _ (hC.preimage g.symm.continuous) (fun x hx ↦ ?_) fun K hK ↦ ?_
-    · simpa using hCA hx
+    · simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hCA hx
     · obtain ⟨y, hyC, hyK⟩ := hCK _ ⟨K, hK, rfl⟩
       exact ⟨g y, by simpa using hyC, hyK⟩
   ext y
@@ -3815,7 +3824,7 @@ private lemma lift_move
   have hJ : (e, n) ∉ J := fun h => hn (Finset.mem_image_of_mem _ h)
   refine ⟨FreeGroup.of (e, n) * b, ?_, ?_⟩
   · simp only [map_mul, project_of_notMem hJ, project_include, one_mul, b]
-  · simpa [act] using he
+  · simpa only [act, map_mul, FreeGroup.lift_apply_of, RelIso.coe_mul, Function.comp_apply] using he
 
 private lemma rightBounded [Nonempty L] (homog : ∀ x y : L, ∃ e : L ≃o L, e x = y)
     (coi : ∃ C : Set L, C.Countable ∧ ∀ x : L, ∃ c ∈ C, c ≤ x) :
@@ -3846,7 +3855,7 @@ private lemma rightBounded [Nonempty L] (homog : ∀ x y : L, ∃ e : L ≃o L, 
     simp only [map_mul, map_inv, map_one, RelIso.mul_apply, RelIso.one_apply]
     change act L g ((act L (a q)).symm p) ≤ p
     apply ((act L g).monotone (hpa.trans hcg)).trans
-    simpa [m] using S.min'_le p hpS
+    simpa only [OrderIso.apply_symm_apply] using S.min'_le p hpS
 
 private lemma not_leftBounded [Nonempty L] (homog : ∀ x y : L, ∃ e : L ≃o L, e x = y)
     (cf : ∀ S : Set L, S.Countable → ∃ x : L, ∀ s ∈ S, s < x) :
@@ -3862,7 +3871,7 @@ private lemma not_leftBounded [Nonempty L] (homog : ∀ x y : L, ∃ e : L ≃o 
   have hle := (act L a).monotone hp
   have heq : act L a (act L u p) = x := by
     rw [← RelIso.mul_apply, ← map_mul, ← hprod]
-    simpa [act] using he
+    simpa only [act, FreeGroup.lift_apply_of] using he
   rw [heq, map_one, RelIso.one_apply] at hle
   exact (hx _ (mem_image_of_mem _ ha)).not_ge hle
 
@@ -4139,7 +4148,7 @@ theorem isOpen_of_dOpen [T1Space M] {U V : Set M} (hU : IsOpen U) (h : DOpen U V
     IsOpen V := by
   rcases h with rfl | h | ⟨hVU, hfin⟩
   · exact isOpen_empty
-  · simpa using h.isClosed.isOpen_compl
+  · simpa only [compl_compl] using h.isClosed.isOpen_compl
   · rw [← sdiff_sdiff_cancel_left hVU]
     exact hU.sdiff hfin.isClosed
 
@@ -4199,7 +4208,7 @@ theorem preimage_wV (V : Idx M) :
   constructor
   · intro h
     have : m ∈ trace (wV V) V := h (pt_mem_kpt V m)
-    simpa [trace_wV] using this
+    simpa only [trace_wV, ↓reduceIte] using this
   · intro hm x hx
     rcases hx with rfl | ⟨U, rfl⟩
     · rintro ⟨_, _, h⟩

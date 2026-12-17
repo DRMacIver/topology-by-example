@@ -112,7 +112,8 @@ private theorem two_mem_pick1_iff (A : Finset (Fin 4)) : (2 : Fin 4) ∈ pick1 A
   unfold pick1; split_ifs <;> simp_all
 
 private theorem one_mem_meet2 (A B : Finset (Fin 4)) : (1 : Fin 4) ∈ meet2 A B := by
-  simp [meet2]
+  simp only [meet2, Fin.isValue, Finset.singleton_union, Finset.insert_union, Finset.union_assoc,
+      Finset.mem_insert, Finset.mem_union, true_or]
 
 private theorem not_isContactSing_meet2 (A B : Finset (Fin 4)) : ¬isContactSing (meet2 A B) := by
   have h1 := one_mem_meet2 A B
@@ -237,7 +238,7 @@ private def initState (H : GraphActionData) : H.State :=
     x0_mem := Finset.mem_singleton_self H.x0
     val_x0 := by simp only [↓reduceIte, Fin.isValue]
     val_outside := fun x hx ↦ by
-      have hne : x ≠ H.x0 := by simpa using hx
+      have hne : x ≠ H.x0 := by simpa only [ne_eq, Finset.mem_singleton] using hx
       simp only [hne, ↓reduceIte, Fin.isValue]
     legal := fun x ↦ by split_ifs; exacts [legal_sing0, legal_sing1]
     compat := fun p q _ _ hq _ ↦ by
@@ -455,7 +456,8 @@ private theorem step_close (H : GraphActionData) (st : H.State) (z x : H.X) (S T
   classical
   let pre : Finset H.X := S.image (· • z) ∪ T.image (· • x)
   obtain ⟨st0, hext0, hpre, hval0⟩ := H.step_ensure st pre
-  have hmatch0 : MatchDominates st0.val z x T := by simpa [MatchDominates, hval0] using hmatch
+  have hmatch0 : MatchDominates st0.val z x T := by simpa only [MatchDominates, hval0,
+      Fin.isValue] using hmatch
   let U : Finset H.G := S ∪ T
   obtain ⟨w, hdisj, hnoE, hinj, hedge⟩ := H.avoid_pt st0.dom U
   let P : Finset H.X := U.image (· • w)
@@ -1496,7 +1498,9 @@ private theorem coarse_compactOpenHomeoGroup :
       simp only [mem_singleton_iff, mem_preimage, mem_ofPred_eq]
       constructor
       · rintro rfl x (rfl | ⟨n, rfl⟩)
-        · simp [U, P.val_x0]
+        · simp only [Fin.isValue, Finset.subset_singleton_iff, Homeomorph.toContinuousMap_refl,
+            ContinuousMap.id_apply, mem_ofPred_eq, P.val_x0, Finset.singleton_nonempty,
+            Finset.Nonempty.ne_empty, or_true, U]
         · have h1m : (1 : H.G) ∈ (Finset.range (n + 1)).image P.enumG :=
             Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr (Nat.succ_pos n), P.enumG_zero⟩
           have hsub := P.conv_sub n 1 h1m
@@ -1686,7 +1690,9 @@ private theorem exists_thin_not_cohg :
   have htendB := hcomp_lim P.disB hthin_disB
   have hcomp := (hcohg.continuous_comp.tendsto _).comp (htendB.prodMk_nhds htendA)
   rw [nhds_induced, tendsto_comap_iff] at hcomp
-  have h0U : H.x0 ∈ {x : H.X | P.c x ⊆ {0}} := by simp [P.val_x0]
+  have h0U : H.x0 ∈ {x : H.X | P.c x ⊆ {0}} := by simp only [Fin.isValue,
+      Finset.subset_singleton_iff, mem_ofPred_eq, P.val_x0, Finset.singleton_nonempty,
+      Finset.Nonempty.ne_empty, or_true]
   have hm := ContinuousMap.tendsto_nhds_compactOpen.mp hcomp {H.x0} isCompact_singleton _ hU0
     (fun _ hy ↦ by obtain rfl := mem_singleton_iff.mp hy; exact h0U)
   obtain ⟨D, hD⟩ := hm.exists
@@ -1847,11 +1853,15 @@ private theorem isGen_ne_zero {s : Z3Vec} (h : IsGen s) : s ≠ 0 := by
   · have := congrArg (fun f : Z3Vec ↦ f n) hn
     simp only [Finsupp.coe_zero, Pi.zero_apply, e_apply_self, zero_ne_one] at this
   · have := congrArg (fun f : Z3Vec ↦ f n) hn
-    simp [e_apply_self] at this
+    simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_neg, Pi.neg_apply, e_apply_self,
+        zero_eq_neg, one_ne_zero] at this
   · have := congrArg (fun f : Z3Vec ↦ f i) hij'
-    simp [e_apply_self, e_apply_ne (natAdj_ne hij).symm] at this
+    simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_add, Pi.add_apply, e_apply_self,
+        e_apply_ne (natAdj_ne hij).symm, add_zero, zero_ne_one] at this
   · have := congrArg (fun f : Z3Vec ↦ f i) hij'
-    simp [e_apply_self, e_apply_ne (natAdj_ne hij).symm] at this
+    simp only [Finsupp.coe_zero, Pi.zero_apply, neg_add_rev, Finsupp.coe_add, Finsupp.coe_neg,
+        Pi.add_apply, Pi.neg_apply, e_apply_ne (natAdj_ne hij).symm, neg_zero, e_apply_self,
+        zero_add, zero_eq_neg, one_ne_zero] at this
 
 private theorem isGen_same_sign {s : Z3Vec} (h : IsGen s) :
     (∀ k, s k = 0 ∨ s k = 1) ∨ (∀ k, s k = 0 ∨ s k = -1) := by
@@ -1874,10 +1884,13 @@ private theorem isGen_same_sign {s : Z3Vec} (h : IsGen s) :
   · right; intro k
     have hne := natAdj_ne hij
     by_cases hi : i = k
-    · subst hi; right; simp [e_apply_self, e_apply_ne hne.symm]
+    · subst hi; right; simp only [neg_add_rev, Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply,
+        Pi.neg_apply, e_apply_ne hne.symm, neg_zero, e_apply_self, zero_add]
     · by_cases hj : j = k
-      · subst hj; right; simp [e_apply_self, e_apply_ne hi]
-      · left; simp [e_apply_ne hi, e_apply_ne hj]
+      · subst hj; right; simp only [neg_add_rev, Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply,
+          Pi.neg_apply, e_apply_self, e_apply_ne hi, neg_zero, add_zero]
+      · left; simp only [neg_add_rev, Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply, Pi.neg_apply,
+          e_apply_ne hj, neg_zero, e_apply_ne hi, add_zero]
 
 private theorem not_isGen_of_opp_signs {s : Z3Vec} {i j : ℕ} (hi : s i = 1) (hj : s j = -1) :
     ¬IsGen s := by
@@ -1925,9 +1938,11 @@ private theorem isGen_sum_pair_adj {n k : ℕ} (hnk : n ≠ k) (h : IsGen (e n +
     have h1 := congrArg (fun f : Z3Vec ↦ f n) hm
     have h2 := congrArg (fun f : Z3Vec ↦ f k) hm
     have hmn : m = n := by
-      by_contra hne; simp [e_apply_self, e_apply_ne hnk.symm, e_apply_ne hne] at h1
+      by_contra hne; simp only [Finsupp.coe_add, Pi.add_apply, e_apply_self, e_apply_ne hnk.symm,
+          add_zero, e_apply_ne hne, one_ne_zero] at h1
     have hmk : m = k := by
-      by_contra hne; simp [e_apply_self, e_apply_ne hnk, e_apply_ne hne] at h2
+      by_contra hne; simp only [Finsupp.coe_add, Pi.add_apply, e_apply_ne hnk, e_apply_self,
+          zero_add, e_apply_ne hne, one_ne_zero] at h2
     exact hnk (hmn.symm.trans hmk)
   · exfalso
     have h1 := congrArg (fun f : Z3Vec ↦ f n) hm
@@ -1939,11 +1954,13 @@ private theorem isGen_sum_pair_adj {n k : ℕ} (hnk : n ≠ k) (h : IsGen (e n +
   · have h1 : i = n ∨ j = n := by
       by_contra hno; push Not at hno
       have hv := congrArg (fun f : Z3Vec ↦ f n) hij'
-      simp [e_apply_self, e_apply_ne hnk.symm, e_apply_ne hno.1, e_apply_ne hno.2] at hv
+      simp only [Finsupp.coe_add, Pi.add_apply, e_apply_self, e_apply_ne hnk.symm, add_zero,
+          e_apply_ne hno.1, e_apply_ne hno.2, one_ne_zero] at hv
     have h2 : i = k ∨ j = k := by
       by_contra hno; push Not at hno
       have hv := congrArg (fun f : Z3Vec ↦ f k) hij'
-      simp [e_apply_self, e_apply_ne hnk, e_apply_ne hno.1, e_apply_ne hno.2] at hv
+      simp only [Finsupp.coe_add, Pi.add_apply, e_apply_ne hnk, e_apply_self, zero_add,
+          e_apply_ne hno.1, e_apply_ne hno.2, add_zero, one_ne_zero] at hv
     rcases h1 with rfl | rfl <;> rcases h2 with rfl | rfl
     · exact (hnk rfl).elim
     · exact hij
@@ -1985,7 +2002,7 @@ private theorem cnSet_e (n : ℕ) : cnSet (e n) = (cnFinE n : Set Z3Vec) := by
       · subst hkn; exact Or.inl rfl
       · right; left
         refine ⟨k, isGen_sum_pair_adj (Ne.symm hkn) ?_, rfl⟩
-        simpa [sub_neg_eq_add] using hsub
+        simpa only [sub_neg_eq_add] using hsub
     · have hne := natAdj_ne hij
       by_cases hni : n = i
       · subst hni; right; right; exact ⟨j, hij, rfl⟩
@@ -2025,12 +2042,14 @@ private theorem cnFinE_card (n : ℕ) : (cnFinE n).card = 1 + 2 * natDeg n := by
     intro k hk h
     have hne := natAdj_ne (mem_natNbrs.mp hk)
     have hv := congrArg (fun f : Z3Vec ↦ f k) h
-    simp [e_apply_self, e_apply_ne hne] at hv
+    simp only [Finsupp.coe_neg, Pi.neg_apply, e_apply_self, e_apply_ne hne, neg_zero, neg_eq_zero,
+        one_ne_zero] at hv
   have h2 : ∀ k ∈ natNbrs n, e n + e k ≠ -e n := by
     intro k hk h
     have hne := natAdj_ne (mem_natNbrs.mp hk)
     have hv := congrArg (fun f : Z3Vec ↦ f k) h
-    simp [e_apply_self, e_apply_ne hne] at hv
+    simp only [Finsupp.coe_add, Pi.add_apply, e_apply_ne hne, e_apply_self, zero_add,
+        Finsupp.coe_neg, Pi.neg_apply, neg_zero, one_ne_zero] at hv
   have h3 : Disjoint ((natNbrs n).image (fun k ↦ -e k))
       ((natNbrs n).image (fun k ↦ e n + e k)) := by
     rw [Finset.disjoint_left]
@@ -2044,7 +2063,8 @@ private theorem cnFinE_card (n : ℕ) : (cnFinE n).card = 1 + 2 * natDeg n := by
       simp only [Finsupp.coe_neg, Finsupp.coe_add, Pi.neg_apply, Pi.add_apply,
         e_apply_self, e_apply_ne hne.symm, add_zero] at hv
       exact z3_one_ne_neg_one hv
-    · simp [e_apply_self, e_apply_ne hne.symm, e_apply_ne hkn] at hv
+    · simp only [Finsupp.coe_add, Pi.add_apply, e_apply_self, e_apply_ne hne.symm, add_zero,
+        Finsupp.coe_neg, Pi.neg_apply, e_apply_ne hkn, neg_zero, one_ne_zero] at hv
   have hnot : -e n ∉ ((natNbrs n).image (fun k ↦ -e k)) ∪
       ((natNbrs n).image (fun k ↦ e n + e k)) := by
     simp only [Finset.mem_union, Finset.mem_image, not_or, not_exists, not_and]
@@ -2052,7 +2072,8 @@ private theorem cnFinE_card (n : ℕ) : (cnFinE n).card = 1 + 2 * natDeg n := by
   have hinj1 : Function.Injective (fun k : ℕ ↦ -e k) := by
     intro a b h; by_contra hne
     have hv := congrArg (fun f : Z3Vec ↦ f a) h
-    simp [e_apply_self, e_apply_ne (Ne.symm hne)] at hv
+    simp only [Finsupp.coe_neg, Pi.neg_apply, e_apply_self, e_apply_ne (Ne.symm hne), neg_zero,
+        neg_eq_zero, one_ne_zero] at hv
   have hinj2 : Function.Injective (fun k : ℕ ↦ e n + e k) := by
     intro a b h; by_contra hne
     have h' : e a = e b := add_left_cancel h
@@ -2179,10 +2200,12 @@ private theorem cnFinPair_card {i j : ℕ} (hij : natAdj i j) : (cnFinPair i j).
     simp only [e_apply_self, e_apply_ne hne.symm, one_ne_zero] at hv
   have h2 : e i ≠ -(e i + e j) := fun h ↦ by
     have hv := congrArg (fun f : Z3Vec ↦ f j) h
-    simp [e_apply_self, e_apply_ne hne] at hv
+    simp only [e_apply_ne hne, neg_add_rev, Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply,
+        Pi.neg_apply, e_apply_self, neg_zero, add_zero, zero_eq_neg, one_ne_zero] at hv
   have h3 : e j ≠ -(e i + e j) := fun h ↦ by
     have hv := congrArg (fun f : Z3Vec ↦ f i) h
-    simp [e_apply_self, e_apply_ne hne.symm] at hv
+    simp only [e_apply_ne hne.symm, neg_add_rev, Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply,
+        Pi.neg_apply, neg_zero, e_apply_self, zero_add, zero_eq_neg, one_ne_zero] at hv
   have hnot : e i ∉ ({e j, -(e i + e j)} : Finset Z3Vec) := by
     simp only [Finset.mem_insert, Finset.mem_singleton, not_or]; exact ⟨h1, h2⟩
   rw [cnFinPair, Finset.card_insert_of_notMem hnot, Finset.card_pair h3]
@@ -2304,7 +2327,7 @@ private theorem z3Edge_aut_zero_basis (f : Z3Vec ≃ Z3Vec)
   have hf_gen : ∀ s : Z3Vec, IsGen (f s) ↔ IsGen s := by
     intro s
     have := hf s 0
-    simpa [z3Edge, hf0] using this
+    simpa only [z3Edge, hf0, sub_zero] using this
   have hf_cn : ∀ s : Z3Vec, cnSet (f s) = f '' cnSet s := by
     intro s
     ext b
@@ -2313,7 +2336,8 @@ private theorem z3Edge_aut_zero_basis (f : Z3Vec ≃ Z3Vec)
     · intro ⟨hb1, hb2⟩
       refine ⟨f.symm b, ⟨?_, ?_⟩, f.apply_symm_apply b⟩
       · exact (hf_gen _).mp (by simpa using hb1)
-      · have h2 : z3Edge (f s) (f (f.symm b)) := by simpa [z3Edge] using hb2
+      · have h2 : z3Edge (f s) (f (f.symm b)) := by simpa only [z3Edge,
+          Equiv.apply_symm_apply] using hb2
         exact (hf s (f.symm b)).mp h2
     · rintro ⟨a, ⟨ha1, ha2⟩, rfl⟩
       exact ⟨(hf_gen a).mpr ha1, (hf s a).mpr ha2⟩
@@ -2407,12 +2431,12 @@ private theorem z3Edge_aut_zero (f : Z3Vec ≃ Z3Vec)
     · change f (e n + x) - f x = _ at h1
       rw [add_comm] at h1
       have := congrArg (· + f x) h1
-      simpa [sub_add_cancel, add_comm] using this
+      simpa only [add_comm, add_sub_cancel] using this
     · change f (-e n + x) - f x = _ at h2
       have hsub : -e n + x = x - e n := by abel
       rw [hsub] at h2
       have := congrArg (· + f x) h2
-      simpa [sub_add_cancel, add_comm] using this
+      simpa only [add_comm, add_sub_cancel] using this
   choose sgn hsgn using hloc
   have hsgn_step : ∀ (x : Z3Vec) (n : ℕ), sgn (x + e n) = sgn x := by
     intro x n
@@ -2430,7 +2454,8 @@ private theorem z3Edge_aut_zero (f : Z3Vec ≃ Z3Vec)
         Pi.neg_apply, e_apply_self] at hv
       have : (-1 : ZMod 3) = 0 := by
         have := congrArg (fun t ↦ t - f x n) hv
-        simp [add_assoc] at this
+        simp only [add_sub_cancel_left, add_assoc, add_neg_cancel, add_zero, sub_self, neg_eq_zero,
+            one_ne_zero] at this
       exact (z3_neg_one_ne_zero this).elim
     · rw [hs1, hs2] at hv
       simp only [Bool.false_eq_true, ↓reduceIte, Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply,
@@ -2447,7 +2472,7 @@ private theorem z3Edge_aut_zero (f : Z3Vec ≃ Z3Vec)
     | zero => rfl
     | single_add n a g _ _ ih =>
       rcases z3_cases a with rfl | rfl | rfl
-      · simpa using ih
+      · simpa only [Finsupp.single_zero, zero_add] using ih
       · rw [add_comm]; exact (hsgn_step g n).trans ih
       · have heq : Finsupp.single n (-1 : ZMod 3) + g = (g + e n) + e n := by
           rw [add_assoc, z3vec_add_self, add_comm]
@@ -2458,7 +2483,7 @@ private theorem z3Edge_aut_zero (f : Z3Vec ≃ Z3Vec)
   | zero => simp only [hf0, neg_zero, ite_self]
   | single_add n a g _ _ ih =>
     rcases z3_cases a with rfl | rfl | rfl
-    · simpa using ih
+    · simpa only [Finsupp.single_zero, zero_add] using ih
     · rw [add_comm]
       have hstep := (hsgn g n).1
       rw [hsgn_const g, ih] at hstep
@@ -2643,10 +2668,14 @@ private theorem not_isGen_block3_shift {x : Z3Vec} {N : ℕ} (hN : vecBound x �
       (by simp [block3_apply, hx2])
   · intro h0
     have hv := congrArg (fun v : Z3Vec ↦ v N) h0
-    simp [block3_apply, hx0] at hv
+    simp only [Finsupp.coe_add, Pi.add_apply, block3_apply, Nat.left_eq_add, one_ne_zero,
+        OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, hx0, add_zero, Finsupp.coe_zero,
+        Pi.zero_apply] at hv
   · intro h0
     have hv := congrArg (fun v : Z3Vec ↦ v N) h0
-    simp [block3_apply, hx0] at hv
+    simp only [Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply, Pi.neg_apply, block3_apply,
+        Nat.left_eq_add, one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, hx0,
+        add_zero, Finsupp.coe_zero, Pi.zero_apply, neg_eq_zero] at hv
 
 private theorem d3_discont_step (D : Finset Z3Vec) :
     ∃ a b : D3,
@@ -2759,7 +2788,9 @@ private theorem d3_discont_step (D : Finset Z3Vec) :
     simp only [D3.trans_mul, D3.trans_inv, D3.trans_smul, zero_add]
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
     · intro h; have hv := congrArg (fun f : Z3Vec ↦ f N) h
-      simp [u, block3_apply, hv_on_u N (by omega) (by omega), hD0 d hd N (by omega)] at hv
+      simp only [Finsupp.coe_add, Pi.add_apply, block3_apply, Nat.left_eq_add, one_ne_zero,
+          OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, hv_on_u N (by omega) (by omega),
+          add_zero, hD0 d hd N (by omega), u] at hv
     · intro h; have hv := congrArg (fun f : Z3Vec ↦ f (N + 3)) h
       simp [v, block3_apply, hu_on_v (N + 3) (by omega) (by omega),
         hD0 d hd (N + 3) (by omega)] at hv
@@ -2767,9 +2798,13 @@ private theorem d3_discont_step (D : Finset Z3Vec) :
       simp [v, block3_apply, hu_on_v (N + 3) (by omega) (by omega),
         hD0 d hd (N + 3) (by omega)] at hv
     · intro h; have hv := congrArg (fun f : Z3Vec ↦ f N) h
-      simp [u, block3_apply, hv_on_u N (by omega) (by omega), hD0 d hd N (by omega)] at hv
+      simp only [Finsupp.coe_add, Pi.add_apply, block3_apply, Nat.left_eq_add, one_ne_zero,
+          OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, hv_on_u N (by omega) (by omega),
+          add_zero, hD0 d hd N (by omega), u] at hv
     · intro h; have hv := congrArg (fun f : Z3Vec ↦ f N) h
-      simp [u, block3_apply, hv_on_u N (by omega) (by omega), hD0 d hd N (by omega)] at hv
+      simp only [Finsupp.coe_add, Pi.add_apply, block3_apply, Nat.left_eq_add, one_ne_zero,
+          OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, hv_on_u N (by omega) (by omega),
+          add_zero, Finsupp.coe_neg, hD0 d hd N (by omega), Pi.neg_apply, neg_zero, u] at hv
   · intro d₁ hd₁ d₂ hd₂
     simp only [D3.trans_inv, D3.trans_smul]
     have hdiff_u : ∀ k ≥ N, k < N + 3 → (d₁ - d₂) k = 0 := fun k h1 _ ↦ by
@@ -2862,12 +2897,14 @@ private def D3Data : GraphActionData where
       have h1 := apply_eq_zero_of_ge_bound (x := p) (k := N) (by omega)
       have h2 := apply_eq_zero_of_ge_bound (x := D3.trans (block3 N) • p) (k := N)
         (le_trans (Finset.le_sup (f := vecBound) hm) (by omega))
-      simp [D3.trans_smul, block3_apply, h1] at h2
+      simp only [D3.trans_smul, Finsupp.coe_add, Pi.add_apply, h1, block3_apply, Nat.left_eq_add,
+          one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, zero_add] at h2
     · intro hm
       have h1 := apply_eq_zero_of_ge_bound (x := q) (k := N) (by omega)
       have h2 := apply_eq_zero_of_ge_bound (x := D3.trans (block3 N) • q) (k := N)
         (le_trans (Finset.le_sup (f := vecBound) hm) (by omega))
-      simp [D3.trans_smul, block3_apply, h1] at h2
+      simp only [D3.trans_smul, Finsupp.coe_add, Pi.add_apply, h1, block3_apply, Nat.left_eq_add,
+          one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, zero_add] at h2
     · intro d hd
       have heq : D3.trans (block3 N) • p - d = block3 N + (p - d) := by
         rw [D3.trans_smul]; abel
@@ -2878,7 +2915,8 @@ private def D3Data : GraphActionData where
         have hle : (p - d).support.sup id ≤ max (p.support.sup id) (d.support.sup id) := by
           apply Finset.sup_le; intro k hk
           by_cases hp : p k = 0
-          · have hd' : d k ≠ 0 := fun h ↦ by simp [hp, h] at hk
+          · have hd' : d k ≠ 0 := fun h ↦ by simp only [Finsupp.mem_support_iff, Finsupp.coe_sub,
+              Pi.sub_apply, hp, h, sub_self, ne_eq, not_true_eq_false] at hk
             exact le_trans (Finset.le_sup (f := id) (Finsupp.mem_support_iff.mpr hd'))
               (le_max_right _ _)
           · exact le_trans (Finset.le_sup (f := id) (Finsupp.mem_support_iff.mpr hp))
@@ -2895,7 +2933,8 @@ private def D3Data : GraphActionData where
         have hle : (q - d).support.sup id ≤ max (q.support.sup id) (d.support.sup id) := by
           apply Finset.sup_le; intro k hk
           by_cases hq : q k = 0
-          · have hd' : d k ≠ 0 := fun h ↦ by simp [hq, h] at hk
+          · have hd' : d k ≠ 0 := fun h ↦ by simp only [Finsupp.mem_support_iff, Finsupp.coe_sub,
+              Pi.sub_apply, hq, h, sub_self, ne_eq, not_true_eq_false] at hk
             exact le_trans (Finset.le_sup (f := id) (Finsupp.mem_support_iff.mpr hd'))
               (le_max_right _ _)
           · exact le_trans (Finset.le_sup (f := id) (Finsupp.mem_support_iff.mpr hq))
@@ -3021,7 +3060,8 @@ private theorem d3_profile {τ : TopologicalSpace Z3Vec} {P : D3Data.Paint}
     have hcomm := congrArg (fun f : Z3Vec ≃ₜ Z3Vec ↦ (f 0) 0) (hab.out h1 h2)
     change (D3.refl 0 • (D3.trans (e 0) • (0 : Z3Vec))) 0 =
       (D3.trans (e 0) • (D3.refl 0 • (0 : Z3Vec))) 0 at hcomm
-    simp [D3.trans_smul, D3.refl_smul, e_apply_self] at hcomm
+    simp only [D3.trans_smul, zero_add, D3.refl_smul, add_zero, Finsupp.coe_neg, Pi.neg_apply,
+        e_apply_self, neg_zero] at hcomm
     exact z3_one_ne_neg_one hcomm.symm
   · refine ⟨fun h ↦ ?_⟩
     obtain ⟨g, hg⟩ := P.realizes_homeo_eq_smul hR h
@@ -3072,7 +3112,8 @@ private theorem d3_profile {τ : TopologicalSpace Z3Vec} {P : D3Data.Paint}
       simp only [↓reduceIte, neg_zero, zero_add] at g0 g1
       rw [g0, add_zero] at g1
       have hv := congrArg (fun v : Z3Vec ↦ v 0) g1
-      simp [e_apply_self, e_apply_ne (by omega : 1 ≠ 0)] at hv
+      simp only [Finsupp.coe_neg, Pi.neg_apply, e_apply_self, e_apply_ne (by omega : 1 ≠ 0),
+          neg_eq_zero, one_ne_zero] at hv
 
 /-- TBE-OP-6432: `D3 ↷ (ℕ →₀ ZMod 3)` with the coarse 2-way contact graph topology (`+COG`). -/
 public theorem tbe_op_6432 :
@@ -3642,28 +3683,28 @@ private theorem prodZ3Edge_aut_local (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec))
         Prod.ext (add_comm _ _) (zero_add _)
       simpa [fp, hsum] using h1
     have h' := congrArg (· + f p) h1'
-    simpa [sub_add_cancel, add_comm] using h'
+    simpa only [add_comm, add_sub_cancel] using h'
   · have h2' : f (p.1 - e n, p.2) - f p =
         (if sw then (0, if sx then e n else -e n) else (if sx then e n else -e n, 0)) := by
       have hsub : (-e n, (0 : Z3Vec)) + p = (p.1 - e n, p.2) :=
         Prod.ext (by change -e n + p.1 = p.1 - e n; abel) (zero_add _)
       simpa [fp, hsub] using h2
     have h' := congrArg (· + f p) h2'
-    simpa [sub_add_cancel, add_comm] using h'
+    simpa only [add_comm, add_sub_cancel] using h'
   · have h3' : f (p.1, p.2 + e n) - f p =
         (if sw then (if sy then -e n else e n, 0) else (0, if sy then -e n else e n)) := by
       have hsum : ((0 : Z3Vec), e n) + p = (p.1, p.2 + e n) :=
         Prod.ext (zero_add _) (add_comm _ _)
       simpa [fp, hsum] using h3
     have h' := congrArg (· + f p) h3'
-    simpa [sub_add_cancel, add_comm] using h'
+    simpa only [add_comm, add_sub_cancel] using h'
   · have h4' : f (p.1, p.2 - e n) - f p =
         (if sw then (if sy then e n else -e n, 0) else (0, if sy then e n else -e n)) := by
       have hsub : ((0 : Z3Vec), -e n) + p = (p.1, p.2 - e n) :=
         Prod.ext (zero_add _) (by change -e n + p.2 = p.2 - e n; abel)
       simpa [fp, hsub] using h4
     have h' := congrArg (· + f p) h4'
-    simpa [sub_add_cancel, add_comm] using h'
+    simpa only [add_comm, add_sub_cancel] using h'
 
 private theorem prodZ3Edge_aut_zero (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec))
     (hf : ∀ p q, prodZ3Edge (f p) (f q) ↔ prodZ3Edge p q) (hf0 : f (0, 0) = (0, 0)) :
@@ -3741,7 +3782,7 @@ private theorem prodZ3Edge_aut_zero (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec))
     | zero => exact ⟨rfl, rfl, rfl⟩
     | single_add n a g _ _ ih =>
       rcases z3_cases a with rfl | rfl | rfl
-      · simpa using ih
+      · simpa only [Finsupp.single_zero, zero_add] using ih
       · rw [add_comm]
         exact ⟨(hstepX (g, y) n).1.trans ih.1, (hstepX (g, y) n).2.trans ih.2.1,
           (hcross (g, y) n).1.trans ih.2.2⟩
@@ -3758,7 +3799,7 @@ private theorem prodZ3Edge_aut_zero (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec))
     | zero => exact ⟨rfl, rfl, rfl⟩
     | single_add n a g _ _ ih =>
       rcases z3_cases a with rfl | rfl | rfl
-      · simpa using ih
+      · simpa only [Finsupp.single_zero, zero_add] using ih
       · rw [add_comm]
         exact ⟨(hstepY (0, g) n).1.trans ih.1, (hcross (0, g) n).2.trans ih.2.1,
           (hstepY (0, g) n).2.trans ih.2.2⟩
@@ -3781,7 +3822,7 @@ private theorem prodZ3Edge_aut_zero (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec))
     | zero => cases sw (0, 0) <;> cases sy (0, 0) <;> simp [hf0]
     | single_add n a g _ _ ih =>
       rcases z3_cases a with rfl | rfl | rfl
-      · simpa using ih
+      · simpa only [Finsupp.single_zero, zero_add] using ih
       · rw [add_comm]
         have hs := (hstep (0, g) n).2.2.1
         rw [(hconst (0, g)).1, (hconst (0, g)).2.2, ih] at hs
@@ -3800,7 +3841,7 @@ private theorem prodZ3Edge_aut_zero (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec))
     cases sw (0, 0) <;> cases sx (0, 0) <;> cases sy (0, 0) <;> simp
   | single_add n a g _ _ ih =>
     rcases z3_cases a with rfl | rfl | rfl
-    · simpa using ih
+    · simpa only [Finsupp.single_zero, zero_add] using ih
     · rw [add_comm]
       have hs := (hstep (g, y) n).1
       rw [(hconst (g, y)).1, (hconst (g, y)).2.1, ih] at hs
@@ -3843,7 +3884,9 @@ private theorem ad3_far_point (D : Finset (Z3Vec × Z3Vec)) (T : Finset AD3) :
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro t ht hm
     have hv := hD1 _ hm N (by omega)
-    simp [w, AD3.smul_def, block3_apply, hT1 t ht N (by omega)] at hv
+    simp only [AD3.smul_def, Finsupp.coe_add, Pi.add_apply, block3_apply, Nat.left_eq_add,
+        one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, hT1 t ht N (by omega),
+        add_zero, w] at hv
   · intro t ht d hd he
     rcases he with ⟨hy, _⟩ | ⟨hx, _⟩
     · have hv := congrArg (fun v : Z3Vec ↦ v (N + 3)) hy
@@ -3853,7 +3896,9 @@ private theorem ad3_far_point (D : Finset (Z3Vec × Z3Vec)) (T : Finset AD3) :
         simp [w, AD3.smul_def, D3.smul_def, block3_apply,
           hT2 _ ht (N + 3) (by omega), hD2 d hd (N + 3) (by omega)] at hv
     · have hv := congrArg (fun v : Z3Vec ↦ v N) hx
-      simp [w, AD3.smul_def, block3_apply, hT1 t ht N (by omega), hD1 d hd N (by omega)] at hv
+      simp only [AD3.smul_def, Finsupp.coe_add, Pi.add_apply, block3_apply, Nat.left_eq_add,
+          one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, hT1 t ht N (by omega),
+          add_zero, hD1 d hd N (by omega), w] at hv
   · intro t₁ ht₁ t₂ ht₂ hne heq
     cases t₁ with | mk dx₁ dy₁ =>
     cases t₂ with | mk dx₂ dy₂ =>
@@ -4036,7 +4081,9 @@ private theorem ad3_discont_step (D : Finset (Z3Vec × Z3Vec)) :
     simp only [AD3.transX_mul, AD3.transX_inv, AD3.transX_smul]
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
     · intro h; have hv := congrArg (fun p : Z3Vec × Z3Vec ↦ p.1 N) h
-      simp [u, block3_apply, hv_on_u N (by omega) (by omega), hD1 d hd N (by omega)] at hv
+      simp only [zero_add, Finsupp.coe_add, Pi.add_apply, block3_apply, Nat.left_eq_add,
+          one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte,
+          hv_on_u N (by omega) (by omega), add_zero, hD1 d hd N (by omega), u] at hv
     · intro h; have hv := congrArg (fun p : Z3Vec × Z3Vec ↦ p.1 (N + 3)) h
       simp [v, block3_apply, hu_on_v (N + 3) (by omega) (by omega),
         hD1 d hd (N + 3) (by omega)] at hv
@@ -4044,9 +4091,14 @@ private theorem ad3_discont_step (D : Finset (Z3Vec × Z3Vec)) :
       simp [v, block3_apply, hu_on_v (N + 3) (by omega) (by omega),
         hD1 d hd (N + 3) (by omega)] at hv
     · intro h; have hv := congrArg (fun p : Z3Vec × Z3Vec ↦ p.1 N) h
-      simp [u, block3_apply, hv_on_u N (by omega) (by omega), hD1 d hd N (by omega)] at hv
+      simp only [zero_add, Finsupp.coe_add, Pi.add_apply, block3_apply, Nat.left_eq_add,
+          one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte,
+          hv_on_u N (by omega) (by omega), add_zero, hD1 d hd N (by omega), u] at hv
     · intro h; have hv := congrArg (fun p : Z3Vec × Z3Vec ↦ p.1 N) h
-      simp [u, block3_apply, hv_on_u N (by omega) (by omega), hD1 d hd N (by omega)] at hv
+      simp only [zero_add, Finsupp.coe_add, Pi.add_apply, block3_apply, Nat.left_eq_add,
+          one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte,
+          hv_on_u N (by omega) (by omega), add_zero, Finsupp.coe_neg, hD1 d hd N (by omega),
+          Pi.neg_apply, neg_zero, u] at hv
   · intro d₁ hd₁ d₂ hd₂
     simp only [AD3.transX_inv, AD3.transX_smul]
     have hbu : ∀ (c : ZMod 3), c ≠ 0 →
@@ -4072,22 +4124,34 @@ private theorem ad3_discont_step (D : Finset (Z3Vec × Z3Vec)) :
         simp [v, block3_apply, hD1 d₁ hd₁ k (by omega), hD1 d₂ hd₂ k (by omega)]; omega
     · exact hbu (-1) z3_neg_one_ne_zero _ _ fun k h1 h2 ↦ by
         have hk : k = N ∨ k = N + 1 ∨ k = N + 2 := by omega
-        simp [u, block3_apply, hk, hD1 d₁ hd₁ k h1, hD1 d₂ hd₂ k h1, z3_add_self]
+        simp only [Finsupp.coe_sub, Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply,
+            hD1 d₁ hd₁ k h1, block3_apply, hk, ↓reduceIte, zero_add, hD1 d₂ hd₂ k h1, Pi.neg_apply,
+            sub_neg_eq_add, z3_add_self, u]
     · exact hbu 1 z3_one_ne_zero _ _ fun k h1 h2 ↦ by
         have hk : k = N ∨ k = N + 1 ∨ k = N + 2 := by omega
-        simp [u, block3_apply, hk, hv_on_u k h1 h2, hD1 d₁ hd₁ k h1, hD1 d₂ hd₂ k h1]
+        simp only [Finsupp.coe_sub, Finsupp.coe_add, Pi.sub_apply, Pi.add_apply, hD1 d₁ hd₁ k h1,
+            block3_apply, hk, ↓reduceIte, zero_add, hD1 d₂ hd₂ k h1, hv_on_u k h1 h2, add_zero,
+            sub_zero, u]
     · exact hbu 1 z3_one_ne_zero _ _ fun k h1 h2 ↦ by
         have hk : k = N ∨ k = N + 1 ∨ k = N + 2 := by omega
-        simp [u, block3_apply, hk, hv_on_u k h1 h2, hD1 d₁ hd₁ k h1, hD1 d₂ hd₂ k h1]
+        simp only [Finsupp.coe_sub, Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply,
+            hD1 d₁ hd₁ k h1, block3_apply, hk, ↓reduceIte, zero_add, hD1 d₂ hd₂ k h1, Pi.neg_apply,
+            hv_on_u k h1 h2, neg_zero, add_zero, sub_zero, u]
     · exact hbu (-1) z3_neg_one_ne_zero _ _ fun k h1 h2 ↦ by
         have hk : k = N ∨ k = N + 1 ∨ k = N + 2 := by omega
-        simp [u, block3_apply, hk, hv_on_u k h1 h2, hD1 d₁ hd₁ k h1, hD1 d₂ hd₂ k h1]
+        simp only [Finsupp.coe_sub, Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply,
+            hD1 d₁ hd₁ k h1, Pi.neg_apply, block3_apply, hk, ↓reduceIte, zero_add, hD1 d₂ hd₂ k h1,
+            hv_on_u k h1 h2, add_zero, sub_zero, u]
     · exact hbu (-1) z3_neg_one_ne_zero _ _ fun k h1 h2 ↦ by
         have hk : k = N ∨ k = N + 1 ∨ k = N + 2 := by omega
-        simp [u, block3_apply, hk, hv_on_u k h1 h2, hD1 d₁ hd₁ k h1, hD1 d₂ hd₂ k h1]
+        simp only [Finsupp.coe_sub, Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply,
+            hD1 d₁ hd₁ k h1, Pi.neg_apply, block3_apply, hk, ↓reduceIte, zero_add, hD1 d₂ hd₂ k h1,
+            hv_on_u k h1 h2, neg_zero, add_zero, sub_zero, u]
     · exact hbv (-1) z3_neg_one_ne_zero _ _ fun k h1 h2 ↦ by
         have hk : k = N + 3 ∨ k = N + 4 ∨ k = N + 5 := by omega
-        simp [v, block3_apply, hk, hD1 d₁ hd₁ k (by omega), hD1 d₂ hd₂ k (by omega), z3_add_self]
+        simp only [Finsupp.coe_sub, Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply,
+            hD1 d₁ hd₁ k (by omega), block3_apply, hk, ↓reduceIte, zero_add,
+            hD1 d₂ hd₂ k (by omega), Pi.neg_apply, sub_neg_eq_add, z3_add_self, v]
   · intro d hd
     simp only [AD3.transX_mul, AD3.transX_inv, AD3.transX_smul]
     have hbu : ∀ p q : Z3Vec × Z3Vec, (∀ k ≥ N, k < N + 3 → (p.1 - q.1) k = 1) → ¬prodZ3Edge p q :=
@@ -4104,19 +4168,27 @@ private theorem ad3_discont_step (D : Finset (Z3Vec × Z3Vec)) :
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
     · exact hbu _ _ fun k h1 h2 ↦ by
         have hk : k = N ∨ k = N + 1 ∨ k = N + 2 := by omega
-        simp [u, block3_apply, hk, hv_on_u k h1 h2, hD1 d hd k h1]
+        simp only [zero_add, Finsupp.coe_sub, Finsupp.coe_add, Pi.sub_apply, Pi.add_apply,
+            block3_apply, hk, ↓reduceIte, hv_on_u k h1 h2, add_zero, hD1 d hd k h1, sub_zero, u]
     · exact hbv _ _ fun k h1 h2 ↦ by
         have hk : k = N + 3 ∨ k = N + 4 ∨ k = N + 5 := by omega
-        simp [v, block3_apply, hk, hu_on_v k h1 h2, hD1 d hd k (by omega)]
+        simp only [zero_add, Finsupp.coe_sub, Finsupp.coe_add, Pi.sub_apply, Pi.add_apply,
+            hu_on_v k h1 h2, block3_apply, hk, ↓reduceIte, hD1 d hd k (by omega), add_zero,
+            sub_zero, v]
     · exact hbv _ _ fun k h1 h2 ↦ by
         have hk : k = N + 3 ∨ k = N + 4 ∨ k = N + 5 := by omega
-        simp [v, block3_apply, hk, hu_on_v k h1 h2, hD1 d hd k (by omega)]
+        simp only [zero_add, Finsupp.coe_sub, Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply,
+            Pi.add_apply, hu_on_v k h1 h2, block3_apply, hk, ↓reduceIte, hD1 d hd k (by omega),
+            Pi.neg_apply, neg_zero, add_zero, sub_zero, v]
     · exact hbu _ _ fun k h1 h2 ↦ by
         have hk : k = N ∨ k = N + 1 ∨ k = N + 2 := by omega
-        simp [u, block3_apply, hk, hD1 d hd k h1]
+        simp only [zero_add, add_sub_add_right_eq_sub, Finsupp.coe_sub, Pi.sub_apply, block3_apply,
+            hk, ↓reduceIte, hD1 d hd k h1, sub_zero, u]
     · exact hbu _ _ fun k h1 h2 ↦ by
         have hk : k = N ∨ k = N + 1 ∨ k = N + 2 := by omega
-        simp [u, block3_apply, hk, hv_on_u k h1 h2, hD1 d hd k h1]
+        simp only [zero_add, Finsupp.coe_sub, Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply,
+            Pi.add_apply, block3_apply, hk, ↓reduceIte, hv_on_u k h1 h2, add_zero, hD1 d hd k h1,
+            Pi.neg_apply, neg_zero, sub_zero, u]
 
 private def AD3Data : GraphActionData where
   G := AD3
@@ -4164,9 +4236,13 @@ private def AD3Data : GraphActionData where
     have hq1 : ∀ k ≥ N, q.1 k = 0 := fun k hk ↦ apply_eq_zero_of_ge_bound (by omega)
     refine ⟨AD3.transX (block3 N), ?_, ?_, ?_, ?_⟩
     · intro hm; have hv := hD1 _ hm N (by omega)
-      simp [AD3.transX_smul, block3_apply, hp1 N (by omega)] at hv
+      simp only [AD3.transX_smul, Finsupp.coe_add, Pi.add_apply, hp1 N (by omega), block3_apply,
+          Nat.left_eq_add, one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte,
+          zero_add] at hv
     · intro hm; have hv := hD1 _ hm N (by omega)
-      simp [AD3.transX_smul, block3_apply, hq1 N (by omega)] at hv
+      simp only [AD3.transX_smul, Finsupp.coe_add, Pi.add_apply, hq1 N (by omega), block3_apply,
+          Nat.left_eq_add, one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte,
+          zero_add] at hv
     · intro d hd he
       rcases he with ⟨_, h1⟩ | ⟨h1, _⟩
       · exact not_isGen_of_three_nz (a := N) (b := N + 1) (c := N + 2)
@@ -4177,7 +4253,9 @@ private def AD3Data : GraphActionData where
           (by simp [AD3.transX_smul, block3_apply, hp1 (N + 2) (by omega),
             hD1 d hd (N + 2) (by omega)]) h1
       · have hv := congrArg (fun v : Z3Vec ↦ v N) h1
-        simp [AD3.transX_smul, block3_apply, hp1 N (by omega), hD1 d hd N (by omega)] at hv
+        simp only [AD3.transX_smul, Finsupp.coe_add, Pi.add_apply, hp1 N (by omega), block3_apply,
+            Nat.left_eq_add, one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte,
+            zero_add, hD1 d hd N (by omega)] at hv
     · intro d hd he
       rcases he with ⟨_, h1⟩ | ⟨h1, _⟩
       · exact not_isGen_of_three_nz (a := N) (b := N + 1) (c := N + 2)
@@ -4188,7 +4266,9 @@ private def AD3Data : GraphActionData where
           (by simp [AD3.transX_smul, block3_apply, hq1 (N + 2) (by omega),
             hD1 d hd (N + 2) (by omega)]) h1
       · have hv := congrArg (fun v : Z3Vec ↦ v N) h1
-        simp [AD3.transX_smul, block3_apply, hq1 N (by omega), hD1 d hd N (by omega)] at hv
+        simp only [AD3.transX_smul, Finsupp.coe_add, Pi.add_apply, hq1 N (by omega), block3_apply,
+            Nat.left_eq_add, one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte,
+            zero_add, hD1 d hd N (by omega)] at hv
   avoid_pt D T :=
     let N : ℕ := max (D.sup (fun p : Z3Vec × Z3Vec ↦ max (vecBound p.1) (vecBound p.2)))
       (T.sup (fun t : AD3 ↦ max (vecBound t.dx) (vecBound t.dy.shift))) + 1
@@ -4241,30 +4321,47 @@ private def AD3Data : GraphActionData where
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx
       rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
       · have hv := congrArg (fun f : Z3Vec ↦ f N) h1
-        simp [u, AD3.smul_def, block3_apply, hT1 t ht N (by omega)] at hv
+        simp only [Finsupp.coe_neg, Pi.neg_apply, block3_apply, Nat.left_eq_add, one_ne_zero,
+            OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, AD3.smul_def, Finsupp.coe_add,
+            Pi.add_apply, hT1 t ht N (by omega), add_zero, u] at hv
         exact z3_one_ne_neg_one hv.symm
       · have hv := congrArg (fun f : Z3Vec ↦ f N) h1
-        simp [u, AD3.smul_def, block3_apply, hT1 t ht N (by omega)] at hv
+        simp only [Finsupp.coe_neg, Pi.neg_apply, block3_apply, Nat.left_eq_add, one_ne_zero,
+            OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, AD3.smul_def, Finsupp.coe_add,
+            Pi.add_apply, hT1 t ht N (by omega), add_zero, u] at hv
         exact z3_one_ne_neg_one hv.symm
       · have hv := congrArg (fun f : Z3Vec ↦ f (N + 3)) h1
-        simp [u, v, AD3.smul_def, block3_apply, hT1 t ht (N + 3) (by omega)] at hv
+        simp only [block3_apply, Nat.add_left_cancel_iff, Nat.left_eq_add, one_ne_zero,
+            OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, AD3.smul_def, Finsupp.coe_add,
+            Pi.add_apply, Nat.add_eq_left, OfNat.ofNat_ne_one, Nat.succ_ne_self,
+            hT1 t ht (N + 3) (by omega), add_zero, v, u] at hv
       · have hv := congrArg (fun f : Z3Vec ↦ f (N + 3)) h1
-        simp [u, v, AD3.smul_def, block3_apply, hT1 t ht (N + 3) (by omega)] at hv
+        simp only [block3_apply, Nat.add_left_cancel_iff, Nat.left_eq_add, one_ne_zero,
+            OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte, AD3.smul_def, Finsupp.coe_add,
+            Pi.add_apply, Nat.add_eq_left, OfNat.ofNat_ne_one, Nat.succ_ne_self,
+            hT1 t ht (N + 3) (by omega), add_zero, v, u] at hv
       · have hv := congrArg (fun f : Z3Vec ↦ f (N + 3)) h1
-        simp [u, v, AD3.smul_def, block3_apply, hT1 t ht (N + 3) (by omega)] at hv
+        simp only [Finsupp.coe_neg, Pi.neg_apply, block3_apply, Nat.add_left_cancel_iff,
+            Nat.left_eq_add, one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte,
+            AD3.smul_def, Finsupp.coe_add, Pi.add_apply, Nat.add_eq_left, OfNat.ofNat_ne_one,
+            Nat.succ_ne_self, hT1 t ht (N + 3) (by omega), add_zero, neg_eq_zero, v, u] at hv
       · have hv := congrArg (fun f : Z3Vec ↦ f (N + 3)) h1
-        simp [u, v, AD3.smul_def, block3_apply, hT1 t ht (N + 3) (by omega)] at hv
+        simp only [Finsupp.coe_neg, Pi.neg_apply, block3_apply, Nat.add_left_cancel_iff,
+            Nat.left_eq_add, one_ne_zero, OfNat.ofNat_ne_zero, or_self, or_false, ↓reduceIte,
+            AD3.smul_def, Finsupp.coe_add, Pi.add_apply, Nat.add_eq_left, OfNat.ofNat_ne_one,
+            Nat.succ_ne_self, hT1 t ht (N + 3) (by omega), add_zero, neg_eq_zero, v, u] at hv
     · intro f hf
       simp only [Finset.mem_insert, Finset.mem_singleton]
       rcases hf with ⟨sy, h⟩ | ⟨sx, sy, h⟩
       · cases sy
-        · left; simpa using h (u, v)
-        · right; left; simpa using h (u, v)
+        · left; simpa only [Bool.false_eq_true, ↓reduceIte] using h (u, v)
+        · right; left; simpa only [↓reduceIte] using h (u, v)
       · cases sx <;> cases sy
-        · right; right; left; simpa using h (u, v)
-        · right; right; right; right; left; simpa using h (u, v)
-        · right; right; right; left; simpa using h (u, v)
-        · right; right; right; right; right; simpa using h (u, v)
+        · right; right; left; simpa only [Bool.false_eq_true, ↓reduceIte] using h (u, v)
+        · right; right; right; right; left; simpa only [↓reduceIte,
+            Bool.false_eq_true] using h (u, v)
+        · right; right; right; left; simpa only [Bool.false_eq_true, ↓reduceIte] using h (u, v)
+        · right; right; right; right; right; simpa only [↓reduceIte] using h (u, v)
 
 private theorem ad3_profile {τ : TopologicalSpace (Z3Vec × Z3Vec)} {P : AD3Data.Paint}
     (hR : P.Realizes τ) :
@@ -4289,7 +4386,8 @@ private theorem ad3_profile {τ : TopologicalSpace (Z3Vec × Z3Vec)} {P : AD3Dat
       (hab.out h1 h2)
     change (D3.refl 0 • (D3.trans (e 0) • (0 : Z3Vec))) 0 =
       (D3.trans (e 0) • (D3.refl 0 • (0 : Z3Vec))) 0 at hcomm
-    simp [D3.trans_smul, D3.refl_smul, e_apply_self] at hcomm
+    simp only [D3.trans_smul, zero_add, D3.refl_smul, add_zero, Finsupp.coe_neg, Pi.neg_apply,
+        e_apply_self, neg_zero] at hcomm
     exact z3_one_ne_neg_one hcomm.symm
   · refine ⟨fun h ↦ ?_⟩
     obtain ⟨g, hg⟩ := P.realizes_homeo_eq_smul hR h

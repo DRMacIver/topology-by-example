@@ -112,7 +112,7 @@ theorem zeroDimensional_secondCountable_t1_embeddableInRealLine
     obtain ⟨n, hxn, hn_sub⟩ := hUbas {y}ᶜ isClosed_singleton.isOpen_compl x hne
     have hyn : y ∉ U n := fun hy ↦ hn_sub hy rfl
     have heq : φ x n = φ y n := congrFun hxy n
-    simp [φ, hxn, hyn] at heq
+    simp only [hxn, decide_true, hyn, decide_false, Bool.true_eq_false, φ] at heq
   have hφ_ind : Topology.IsInducing φ := by
     refine Topology.IsInducing.mk ?_
     ext W
@@ -152,10 +152,10 @@ private theorem botCode_lt_topCode : botCode < topCode :=
   WithBot.bot_lt_coe _
 
 private theorem midCode_lt_midCode {z₁ z₂ : ℤ} : midCode z₁ < midCode z₂ ↔ z₁ < z₂ := by
-  simp [midCode]
+  simp only [midCode, WithBot.coe_lt_coe, WithTop.coe_lt_coe]
 
 private theorem midCode_inj {z₁ z₂ : ℤ} (h : midCode z₁ = midCode z₂) : z₁ = z₂ := by
-  simpa [midCode] using h
+  simpa only [midCode, WithBot.coe_inj, WithTop.coe_inj] using h
 
 private theorem botCode_le (a : HerrlichCode) : botCode ≤ a := bot_le
 
@@ -304,11 +304,11 @@ private noncomputable def CellSplitCore.code {U : ℕ → Set X} {n : ℕ} {C : 
 
 private theorem CellSplitCore.code_p {U : ℕ → Set X} {n : ℕ} {C : Set X}
     (D : CellSplitCore X U n C) : D.code D.p = botCode := by
-  simp [CellSplitCore.code]
+  simp only [code, ↓reduceDIte]
 
 private theorem CellSplitCore.code_q {U : ℕ → Set X} {n : ℕ} {C : Set X}
     (D : CellSplitCore X U n C) : D.code D.q = topCode := by
-  simp [CellSplitCore.code, D.hpq.symm]
+  simp only [code, D.hpq.symm, ↓reduceDIte]
 
 private theorem CellSplitCore.code_eq_bot {U : ℕ → Set X} {n : ℕ} {C : Set X}
     (D : CellSplitCore X U n C) (x : X) : D.code x = botCode ↔ x = D.p := by
@@ -355,11 +355,11 @@ private theorem CellSplitCore.code_lt_A {U : ℕ → Set X} {n : ℕ} {C : Set X
     D.code x < midCode (-2 * (k : ℤ)) ↔ x ∈ D.A k := by
   classical
   by_cases hxp : x = D.p
-  · subst hxp; simp [D.code_p, botCode_lt_midCode, D.hpA k]
+  · subst hxp; simp only [D.code_p, Int.reduceNeg, neg_mul, botCode_lt_midCode, D.hpA k]
   · by_cases hxq : x = D.q
     · subst hxq
       have hqnot : D.q ∉ D.A k := fun hq ↦ D.hq_notA0 (D.hA_anti (Nat.zero_le k) hq)
-      simp [D.code_q, hqnot, not_lt.2 (midCode_lt_topCode _).le]
+      simp only [D.code_q, Int.reduceNeg, neg_mul, not_lt.2 (midCode_lt_topCode _).le, hqnot]
     · by_cases hxA : x ∈ D.A 0
       · simp only [CellSplitCore.code, hxp, hxq, hxA, ↓reduceDIte, midCode_lt_midCode]
         have hmem := D.hidxA_mem x hxA hxp
@@ -381,7 +381,8 @@ private theorem CellSplitCore.code_lt_A {U : ℕ → Set X} {n : ℕ} {C : Set X
         · simp only [CellSplitCore.code, hxp, hxq, hxA, hxB, ↓reduceDIte, midCode_lt_midCode,
             hxnot, iff_false]
           by_cases hUn : x ∈ U n
-          · simp [hUn]
+          · simp only [hUn, ↓reduceIte, Int.reduceNeg, neg_mul, Int.neg_pos, not_lt,
+              Order.lt_two_iff, zero_le_one, mul_nonneg_iff_of_pos_left, Nat.cast_nonneg]
           · simp [hUn]; omega
 
 private theorem CellSplitCore.code_gt_B {U : ℕ → Set X} {n : ℕ} {C : Set X}
@@ -392,9 +393,9 @@ private theorem CellSplitCore.code_gt_B {U : ℕ → Set X} {n : ℕ} {C : Set X
   · subst hxp
     have hpnot : D.p ∉ D.B k := fun hp ↦
       Set.disjoint_left.1 D.hAB_disj (D.hpA 0) (D.hB_anti (Nat.zero_le k) hp)
-    simp [D.code_p, hpnot, not_lt.2 (botCode_lt_midCode _).le]
+    simp only [D.code_p, not_lt.2 (botCode_lt_midCode _).le, hpnot]
   · by_cases hxq : x = D.q
-    · subst hxq; simp [D.code_q, midCode_lt_topCode, D.hqB k]
+    · subst hxq; simp only [D.code_q, midCode_lt_topCode, D.hqB k]
     · by_cases hxA : x ∈ D.A 0
       · have hxnot : x ∉ D.B k := fun hxk ↦
           Set.disjoint_left.1 D.hAB_disj hxA (D.hB_anti (Nat.zero_le k) hxk)
@@ -419,7 +420,8 @@ private theorem CellSplitCore.code_gt_B {U : ℕ → Set X} {n : ℕ} {C : Set X
             hxnot, iff_false]
           by_cases hUn : x ∈ U n
           · simp [hUn]; omega
-          · simp [hUn]
+          · simp only [hUn, ↓reduceIte, add_lt_iff_neg_right, not_lt, Order.lt_two_iff,
+              zero_le_one, mul_nonneg_iff_of_pos_left, Nat.cast_nonneg]
 
 private theorem CellSplitCore.code_mid_clopen {U : ℕ → Set X} {n : ℕ} {C : Set X}
     (D : CellSplitCore X U n C) (hUn : IsClopen (U n)) (hCcl : IsClopen C) (z : ℤ) :
@@ -449,10 +451,10 @@ private theorem CellSplitCore.code_mid_clopen {U : ℕ → Set X} {n : ℕ} {C :
         by_cases hU : x ∈ U n
         · simp only [hU, ↓reduceIte, add_zero] at hzeq
           have : z % 2 = 0 := by omega
-          simp [paritySet, this, hU]
+          simp only [this, ↓reduceIte, hU, paritySet]
         · simp only [hU, ↓reduceIte] at hzeq
           have : z % 2 ≠ 0 := by omega
-          simp [paritySet, this, hU]
+          simp only [this, ↓reduceIte, mem_compl_iff, hU, not_false_eq_true, paritySet]
       · rintro ⟨⟨hxm, hxm1⟩, hxpar⟩
         have hxA : x ∈ D.A 0 := D.hA_anti (Nat.zero_le m) hxm
         have hxp : x ≠ D.p := fun h ↦ hxm1 (h ▸ D.hpA (m + 1))
@@ -488,10 +490,10 @@ private theorem CellSplitCore.code_mid_clopen {U : ℕ → Set X} {n : ℕ} {C :
           by_cases hU : x ∈ U n
           · simp only [hU, ↓reduceIte] at hzeq
             have : z % 2 = 0 := by omega
-            simp [paritySet, this, hU]
+            simp only [this, ↓reduceIte, hU, paritySet]
           · simp only [hU, ↓reduceIte] at hzeq
             have : z % 2 ≠ 0 := by omega
-            simp [paritySet, this, hU]
+            simp only [this, ↓reduceIte, mem_compl_iff, hU, not_false_eq_true, paritySet]
         · rintro ⟨⟨hxC, hxA, hxB⟩, hxpar⟩
           have hxp : x ≠ D.p := fun h ↦ hxA (h ▸ D.hpA 0)
           have hxq : x ≠ D.q := fun h ↦ hxB (h ▸ D.hqB 0)
@@ -526,10 +528,10 @@ private theorem CellSplitCore.code_mid_clopen {U : ℕ → Set X} {n : ℕ} {C :
           by_cases hU : x ∈ U n
           · simp only [hU, ↓reduceIte, add_zero] at hzeq
             have : z % 2 = 0 := by omega
-            simp [paritySet, this, hU]
+            simp only [this, ↓reduceIte, hU, paritySet]
           · simp only [hU, ↓reduceIte] at hzeq
             have : z % 2 ≠ 0 := by omega
-            simp [paritySet, this, hU]
+            simp only [this, ↓reduceIte, mem_compl_iff, hU, not_false_eq_true, paritySet]
         · rintro ⟨⟨hxm, hxm1⟩, hxpar⟩
           have hxB : x ∈ D.B 0 := D.hB_anti (Nat.zero_le m) hxm
           have hxA : x ∉ D.A 0 := Set.disjoint_right.1 D.hAB_disj hxB
@@ -621,16 +623,17 @@ private theorem CellSplitCore.code_sep_Un {U : ℕ → Set X} {n : ℕ} {C : Set
           ∃ z : ℤ, D.code a = midCode z ∧ (z % 2 = 0 ↔ a ∈ U n) := fun a hap haq ↦ by
         by_cases haA : a ∈ D.A 0
         · refine ⟨2 * -((D.idxA a haA hap : ℤ) + 1) + if a ∈ U n then 0 else 1, ?_, ?_⟩
-          · simp [CellSplitCore.code, hap, haq, haA]
+          · simp only [code, hap, ↓reduceDIte, haq, haA, neg_add_rev, Int.reduceNeg]
           · by_cases hUn : a ∈ U n <;> simp [hUn]
         · by_cases haB : a ∈ D.B 0
           · refine ⟨2 * ((D.idxB a haB haq : ℤ) + 1) + if a ∈ U n then 0 else 1, ?_, ?_⟩
-            · simp [CellSplitCore.code, hap, haq, haA, haB]
+            · simp only [code, hap, ↓reduceDIte, haq, haA, haB]
             · by_cases hUn : a ∈ U n
-              · simp [hUn]
-              · simp [hUn]
+              · simp only [hUn, ↓reduceIte, add_zero, Int.mul_emod_right]
+              · simp only [hUn, ↓reduceIte, Int.mul_add_emod_self_left, Int.one_emod_two,
+                  one_ne_zero]
           · refine ⟨if a ∈ U n then 0 else 1, ?_, ?_⟩
-            · simp [CellSplitCore.code, hap, haq, haA, haB]
+            · simp only [code, hap, ↓reduceDIte, haq, haA, haB]
             · by_cases hUn : a ∈ U n <;> simp [hUn]
       obtain ⟨zx, hzx, hpx⟩ := hpar x hxp hxq
       obtain ⟨zy, hzy, hpy⟩ := hpar y hyp hyq
@@ -737,7 +740,7 @@ private theorem herrlichPrefix_eq_iff [T1Space X] (U : ℕ → Set X)
     herrlichPrefix U hUcl hUbas n x = herrlichPrefix U hUcl hUbas n y ↔
       ∀ i < n, herrlichCode U hUcl hUbas x i = herrlichCode U hUcl hUbas y i := by
   induction n with
-  | zero => simp [herrlichPrefix]
+  | zero => simp only [herrlichPrefix, not_lt_zero, IsEmpty.forall_iff, implies_true]
   | succ n ih =>
     change Fin.snoc (α := fun _ ↦ HerrlichCode) (herrlichPrefix U hUcl hUbas n x)
         (herrlichCode U hUcl hUbas x n) =
@@ -747,9 +750,9 @@ private theorem herrlichPrefix_eq_iff [T1Space X] (U : ℕ → Set X)
     · intro h i hi
       rcases Nat.lt_succ_iff_lt_or_eq.1 hi with hlt | heq
       · have hprev : herrlichPrefix U hUcl hUbas n x = herrlichPrefix U hUcl hUbas n y := by
-          ext j; simpa [Fin.snoc_castSucc] using congrFun h j.castSucc
+          ext j; simpa only [Fin.snoc_castSucc] using congrFun h j.castSucc
         exact ih.1 hprev i hlt
-      · rw [heq]; simpa [Fin.snoc_last] using congrFun h (Fin.last n)
+      · rw [heq]; simpa only [Fin.snoc_last] using congrFun h (Fin.last n)
     · intro h
       have hprev := ih.2 fun i hi ↦ h i (Nat.lt_succ_of_lt hi)
       rw [hprev, h n (Nat.lt_succ_self n)]
@@ -797,7 +800,8 @@ private theorem herrlichCell_clopen [T1Space X] (U : ℕ → Set X)
     IsClopen (herrlichCell U hUcl hUbas n x) := by
   induction n with
   | zero =>
-    have heq : herrlichCell U hUcl hUbas 0 x = univ := by ext y; simp [herrlichCell, herrlichPrefix]
+    have heq : herrlichCell U hUcl hUbas 0 x = univ := by ext y; simp only [herrlichCell,
+        herrlichPrefix, ofPred_true, mem_univ]
     rw [heq]; exact isClopen_univ
   | succ n ih =>
     have hsub : herrlichCell U hUcl hUbas (n + 1) x ⊆ herrlichCell U hUcl hUbas n x := fun y hy ↦ by
@@ -902,7 +906,8 @@ private theorem herrlich_min_above [T1Space X] [LinearOrder X] (U : ℕ → Set 
         · rw [h0] at hge; exact absurd hge (not_le.2 (botCode_lt_midCode _))
         · rw [h1]; exact le_topCode _
         · rw [ht] at hge ⊢
-          have htz : z₀ ≤ t := by simpa [midCode] using hge
+          have htz : z₀ ≤ t := by simpa only [midCode, WithBot.coe_le_coe,
+              WithTop.coe_le_coe] using hge
           let k : ℕ := (t - z₀).toNat
           have hkmin : kmin ≤ k :=
             Nat.find_min' hSne ⟨y, hyC, (show z₀ + (k : ℤ) = t by omega).symm ▸ ht⟩
@@ -930,7 +935,8 @@ private theorem herrlich_min_above [T1Space X] [LinearOrder X] (U : ℕ → Set 
       · rw [h0] at hge; exact absurd hge (not_le.2 (botCode_lt_midCode _))
       · exact lt_irrefl _ (((D.code_eq_top y).1 h1) ▸ hyq)
       · rw [ht] at hge
-        have htz : z₀ ≤ t := by simpa [midCode] using hge
+        have htz : z₀ ≤ t := by simpa only [midCode, WithBot.coe_le_coe,
+            WithTop.coe_le_coe] using hge
         let k : ℕ := (t - z₀).toNat
         exact hSne ⟨k, y, hyC, (show z₀ + (k : ℤ) = t by omega).symm ▸ ht⟩
 
@@ -971,7 +977,8 @@ private theorem herrlich_max_below [T1Space X] [LinearOrder X] (U : ℕ → Set 
         · rw [h0]; exact botCode_le _
         · rw [h1] at hle; exact absurd hle (not_le.2 (midCode_lt_topCode _))
         · rw [ht] at hle ⊢
-          have htz : t ≤ z₀ := by simpa [midCode] using hle
+          have htz : t ≤ z₀ := by simpa only [midCode, WithBot.coe_le_coe,
+              WithTop.coe_le_coe] using hle
           let k : ℕ := (z₀ - t).toNat
           have hkmin : kmin ≤ k :=
             Nat.find_min' hTne ⟨y, hyC, (show z₀ - (k : ℤ) = t by omega).symm ▸ ht⟩
@@ -999,7 +1006,8 @@ private theorem herrlich_max_below [T1Space X] [LinearOrder X] (U : ℕ → Set 
       · exact lt_irrefl _ (((D.code_eq_bot y).1 h0) ▸ hpy)
       · rw [h1] at hle; exact absurd hle (not_le.2 (midCode_lt_topCode _))
       · rw [ht] at hle
-        have htz : t ≤ z₀ := by simpa [midCode] using hle
+        have htz : t ≤ z₀ := by simpa only [midCode, WithBot.coe_le_coe,
+            WithTop.coe_le_coe] using hle
         let k : ℕ := (z₀ - t).toNat
         exact hTne ⟨k, y, hyC, (show z₀ - (k : ℤ) = t by omega).symm ▸ ht⟩
 
@@ -1014,7 +1022,8 @@ private theorem herrlichCell_ordOpen [T1Space X] [LinearOrder X] (U : ℕ → Se
     @IsOpen X (Preorder.topology X) (herrlichCell U hUcl hUbas n x) := by
   induction n with
   | zero =>
-    have heq : herrlichCell U hUcl hUbas 0 x = univ := by ext y; simp [herrlichCell, herrlichPrefix]
+    have heq : herrlichCell U hUcl hUbas 0 x = univ := by ext y; simp only [herrlichCell,
+        herrlichPrefix, ofPred_true, mem_univ]
     rw [heq]; exact @isOpen_univ X (Preorder.topology X)
   | succ n ih =>
     have hopen_n := ih fun j hj ↦ hmid j (Nat.lt_succ_of_lt hj)
@@ -1279,8 +1288,8 @@ private noncomputable def mkDyadicLowerChain [LinearOrder X] [OrderTopology X]
         by_cases h : i.val = 0 <;> simp [h, ex.choose_spec.1, isOpen_Iio]
       isLower := fun i ↦ by
         by_cases h : i.val = 0 <;> simp [h, ex.choose_spec.2.1, IsLowerSet.Iio b]
-      mem_zero := by simpa using ex.choose_spec.2.2.1 (le_rfl : a ∈ Iic a)
-      top_eq := by simp
+      mem_zero := by simpa only [↓reduceIte] using ex.choose_spec.2.2.1 (le_rfl : a ∈ Iic a)
+      top_eq := by simp only [pow_zero, one_ne_zero, ↓reduceIte]
       step := fun k hk ↦ by
         have hk0 : k = 0 := by omega
         subst hk0; simpa using ex.choose_spec.2.2.2 }
@@ -1310,7 +1319,8 @@ private noncomputable def mkDyadicLowerChain [LinearOrder X] [OrderTopology X]
         dsimp only [f]; split_ifs with h
         · exact prev.isLower _
         · exact (hmid_spec (i.val / 2) (by rw [pow_succ] at i; omega)).2.1
-      mem_zero := by simpa [f] using prev.mem_zero
+      mem_zero := by simpa only [Fin.zero_eta, Fin.coe_ofNat_eq_mod, Nat.zero_mod, ↓reduceDIte,
+          Nat.zero_div, f] using prev.mem_zero
       top_eq := by
         have hpow : 2 ^ (n + 1) % 2 = 0 := by rw [pow_succ]; omega
         have hdiv : 2 ^ (n + 1) / 2 = 2 ^ n := by rw [pow_succ]; omega
@@ -1354,7 +1364,7 @@ private theorem mkDyadicLowerChain_dbl [LinearOrder X] [OrderTopology X]
   have hev : (2 * k) % 2 = 0 := by omega
   have hdiv : (2 * k) / 2 = k := by omega
   change (if h : (2 * k) % 2 = 0 then (mkDyadicLowerChain hab n).set ⟨(2 * k) / 2, _⟩ else _) = _
-  simp [hev, hdiv]
+  simp only [hev, ↓reduceDIte, hdiv]
 
 private theorem mkDyadicLowerChain_lift [LinearOrder X] [OrderTopology X]
     {a b : X} (hab : a < b) (n d k : ℕ) (hk : k ≤ 2 ^ n) :
@@ -1362,7 +1372,7 @@ private theorem mkDyadicLowerChain_lift [LinearOrder X] [OrderTopology X]
         ⟨k * 2 ^ d, Nat.lt_succ_of_le (by rw [pow_add]; exact Nat.mul_le_mul_right _ hk)⟩ =
       (mkDyadicLowerChain hab n).set ⟨k, Nat.lt_succ_of_le hk⟩ := by
   induction d with
-  | zero => simp
+  | zero => simp only [Nat.add_zero, pow_zero, mul_one]
   | succ d ih =>
     have hle : k * 2 ^ d ≤ 2 ^ (n + d) := by rw [pow_add]; exact Nat.mul_le_mul_right _ hk
     have h1 : k * 2 ^ (d + 1) = 2 * (k * 2 ^ d) := by ring
@@ -1470,7 +1480,8 @@ private theorem exists_continuous_monotone_zero_one [LinearOrder X] [OrderTopolo
         have hhi : ((k + 1 : ℕ) : ℝ) / (2 ^ n : ℝ) < g x := by
           rw [div_lt_iff₀ hpow_pos]
           have h1 : (k : ℝ) ≤ (g x - ε) * (2 ^ n : ℝ) + 1 := by
-            have : ((k - 1 : ℕ) : ℝ) + 1 = (k : ℝ) := by simp [k]
+            have : ((k - 1 : ℕ) : ℝ) + 1 = (k : ℝ) := by simp only [add_tsub_cancel_right,
+                Nat.cast_add, Nat.cast_one, k]
             linarith
           have h2 : 3 < ε * (2 ^ n : ℝ) := by
             have := (div_lt_iff₀ hpow_pos).1 hinv_lt; linarith
@@ -1618,8 +1629,10 @@ theorem secondCountable_linearlyOrderable_embeddableInRealLine
     rw [OrderTopology.topology_eq_generate_intervals (α := X)]
     refine le_generateFrom ?_
     rintro s ⟨a, rfl | rfl⟩
-    · refine ⟨Ioi (φ a), isOpen_Ioi, ?_⟩; ext x; simp [hφ_mono.lt_iff_lt]
-    · refine ⟨Iio (φ a), isOpen_Iio, ?_⟩; ext x; simp [hφ_mono.lt_iff_lt]
+    · refine ⟨Ioi (φ a), isOpen_Ioi, ?_⟩; ext x; simp only [mem_preimage, mem_Ioi,
+        hφ_mono.lt_iff_lt]
+    · refine ⟨Iio (φ a), isOpen_Iio, ?_⟩; ext x; simp only [mem_preimage, mem_Iio,
+        hφ_mono.lt_iff_lt]
 
 /-! ### Connected subspaces of the real line -/
 
@@ -1957,7 +1970,7 @@ private theorem nonempty_homeomorph_real_of_open_ordConnected {W : Set ℝ} (hWo
         invFun := fun t ↦ ⟨a + Real.exp t, by change a < a + Real.exp t; linarith [Real.exp_pos t]⟩
         left_inv := fun x ↦ Subtype.ext (by
           dsimp only; rw [Real.exp_log (sub_pos.2 x.property)]; ring)
-        right_inv := fun t ↦ by simp [Real.log_exp]
+        right_inv := fun t ↦ by simp only [add_sub_cancel_left, Real.log_exp]
         continuous_toFun := (continuous_subtypeVal.sub continuous_const).log
           (fun x : Ioi a ↦ (sub_pos.2 x.property).ne')
         continuous_invFun := (continuous_const.add Real.continuous_exp).subtype_mk
@@ -1983,7 +1996,7 @@ private theorem nonempty_homeomorph_real_of_open_ordConnected {W : Set ℝ} (hWo
         invFun := fun t ↦ ⟨b - Real.exp t, by change b - Real.exp t < b; linarith [Real.exp_pos t]⟩
         left_inv := fun x ↦ Subtype.ext (by
           dsimp only; rw [Real.exp_log (sub_pos.2 x.property)]; ring)
-        right_inv := fun t ↦ by simp [Real.log_exp]
+        right_inv := fun t ↦ by simp only [sub_sub_cancel, Real.log_exp]
         continuous_toFun := (continuous_const.sub continuous_subtypeVal).log
           (fun x : Iio b ↦ (sub_pos.2 x.property).ne')
         continuous_invFun := (continuous_const.sub Real.continuous_exp).subtype_mk
@@ -2004,7 +2017,7 @@ private theorem image_connectedComponent_homeomorph (e : X ≃ₜ X) (x : X) :
       have hsub := (isPreconnected_connectedComponent.image e.symm
         e.symm.continuous.continuousOn).subset_connectedComponent ⟨e x, mem_connectedComponent, rfl⟩
       have : e.symm y ∈ connectedComponent (e.symm (e x)) := hsub ⟨y, hy, rfl⟩
-      simpa using this
+      simpa only [Homeomorph.symm_apply_apply] using this
     exact ⟨e.symm y, h1, e.apply_symm_apply y⟩
 
 /-- In a homogeneous space embedded in `ℝ`, the image of any nontrivial connected component has no

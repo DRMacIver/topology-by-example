@@ -586,7 +586,7 @@ lemma preconnectedSpace_cone [Nonempty X] : PreconnectedSpace (Cone X) := by
         (continuous_const.prodMk ((continuous_subtypeVal.mul continuous_const).subtype_mk _))
       source' := by
         have h0 : mulI 0 = 0 := Subtype.ext (by simp [mulI])
-        simpa [h0] using coneMk_zero_eq x
+        simpa only [h0] using coneMk_zero_eq x
       target' := by
         have h1 : mulI 1 = t := Subtype.ext (by simp [mulI])
         simp [h1] }⟩
@@ -1548,7 +1548,7 @@ private lemma preconnectedSpace_cone [Nonempty X] : PreconnectedSpace (Cone X) :
         (continuous_const.prodMk ((continuous_subtypeVal.mul continuous_const).subtype_mk _))
       source' := by
         have h0 : mulI 0 = 0 := Subtype.ext (by simp [mulI])
-        simpa [h0] using coneMk_zero_eq x
+        simpa only [h0] using coneMk_zero_eq x
       target' := by
         have h1 : mulI 1 = t := Subtype.ext (by simp [mulI])
         simp [h1] }⟩
@@ -1905,8 +1905,10 @@ private lemma dSpace_nc : DSpace NatCofinite := by
   refine ⟨inferInstance, fun D ⟨d, hd⟩ hdir ↦ ?_⟩
   have hsing : ∀ a ∈ D, a = d := fun a ha ↦ by
     obtain ⟨c, _, hac, hdc⟩ := hdir a ha d hd
-    have h1 : a = c := by simpa [SpecLE] using hac
-    have h2 : d = c := by simpa [SpecLE] using hdc
+    have h1 : a = c := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+        IsClosed.closure_eq, mem_singleton_iff] using hac
+    have h2 : d = c := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+        IsClosed.closure_eq, mem_singleton_iff] using hdc
     exact h1.trans h2.symm
   refine ⟨d, ⟨fun a ha ↦ hsing a ha ▸ specLE_refl d, fun u hu ↦ hu d hd⟩, subset_closure hd⟩
 
@@ -1997,7 +1999,7 @@ private lemma t0Space_sum [T0Space X] [T0Space Y] : T0Space (X ⊕ Y) := by
       rw [inseparable_iff_forall_isOpen]
       intro U hUo
       have h := hab.mem_open_iff (isOpenMap_inl U hUo)
-      simpa using h
+      simpa only [mem_image, Sum.inl.injEq, exists_eq_right] using h
     | inr y =>
       have := (hab.mem_open_iff (isOpenMap_inl univ isOpen_univ)).mp ⟨x, trivial, rfl⟩
       simp only [image_univ, mem_range, reduceCtorEq, exists_false] at this
@@ -2012,7 +2014,7 @@ private lemma t0Space_sum [T0Space X] [T0Space Y] : T0Space (X ⊕ Y) := by
       rw [inseparable_iff_forall_isOpen]
       intro V hVo
       have h := hab.mem_open_iff (isOpenMap_inr V hVo)
-      simpa using h
+      simpa only [mem_image, Sum.inr.injEq, exists_eq_right] using h
 
 private lemma not_t1Space_sum_of_left (h : ¬T1Space X) : ¬T1Space (X ⊕ Y) :=
   fun _ ↦ h (IsEmbedding.inl (Y := Y)).t1Space
@@ -2121,8 +2123,10 @@ private lemma tdSpace_sum_iff : TDSpace (X ⊕ Y) ↔ TDSpace X ∧ TDSpace Y :=
           exists_false, and_self]
       | inl a =>
         have ha : a = x ↔ a ∈ U ∧ a ∈ F := by
-          simpa [Set.ext_iff] using congrFun (congrArg Membership.mem hEq) a
-        simpa [Sum.inl_injective.eq_iff] using ha
+          simpa only [mem_singleton_iff, mem_inter_iff,
+              eq_iff_iff] using congrFun (congrArg Membership.mem hEq) a
+        simpa only [mem_singleton_iff, Sum.inl_injective.eq_iff, mem_inter_iff, mem_image,
+            exists_eq_right] using ha
     | inr y =>
       obtain ⟨U, F, hUo, hFc, hEq⟩ := hY.isLocallyClosed_singleton y
       refine ⟨Sum.inr '' U, Sum.inr '' F, isOpenMap_inr U hUo, isClosedMap_inr (X := X) F hFc, ?_⟩
@@ -2132,8 +2136,10 @@ private lemma tdSpace_sum_iff : TDSpace (X ⊕ Y) ↔ TDSpace X ∧ TDSpace Y :=
           exists_false, and_self]
       | inr b =>
         have hb : b = y ↔ b ∈ U ∧ b ∈ F := by
-          simpa [Set.ext_iff] using congrFun (congrArg Membership.mem hEq) b
-        simpa [Sum.inr_injective.eq_iff] using hb
+          simpa only [mem_singleton_iff, mem_inter_iff,
+              eq_iff_iff] using congrFun (congrArg Membership.mem hEq) b
+        simpa only [mem_singleton_iff, Sum.inr_injective.eq_iff, mem_inter_iff, mem_image,
+            exists_eq_right] using hb
 
 private lemma dSpace_sum [T0Space X] [T0Space Y] (hX : DSpace X) (hY : DSpace Y) :
     DSpace (X ⊕ Y) := by
@@ -2654,7 +2660,8 @@ private lemma tdSpace_te_iff : TDSpace (TopExt X) ↔ TDSpace X := by
       | top => exact ⟨(by intro h; cases h), (by rintro ⟨_, _, _, h⟩; cases h)⟩
       | coe y =>
         have hy : y = x ↔ y ∈ U ∧ y ∈ F := by
-          simpa [Set.ext_iff] using congrFun (congrArg Membership.mem hEq) y
+          simpa only [mem_singleton_iff, mem_inter_iff,
+              eq_iff_iff] using congrFun (congrArg Membership.mem hEq) y
         constructor
         · intro h
           cases coe_injective h
@@ -2881,7 +2888,8 @@ private lemma coherentSpace_te (hC : CoherentSpace X) : CoherentSpace (TopExt X)
 
 private lemma compactSpace_of_te (h : CompactSpace (TopExt X)) : CompactSpace X := by
   rw [← isCompact_univ_iff]
-  simpa using (isCompact_te_iff (K := (univ : Set (TopExt X)))).mp h.isCompact_univ
+  simpa only [
+      preimage_univ] using (isCompact_te_iff (K := (univ : Set (TopExt X)))).mp h.isCompact_univ
 
 private lemma locallyCompact_of_te (hLC : LocallyCompactSpace (TopExt X)) :
     LocallyCompactSpace X := by
@@ -3732,14 +3740,17 @@ lemma containsBetaNat_tail : ContainsBetaNat BetaNatCocountableTail := by
     refine ⟨Sum.inl '' W ∪ range Sum.inr, Or.inr ⟨?_, ?_⟩, ?_⟩
     · convert hW using 1
       ext p
-      simp
+      simp only [preimage_union, preimage_inl_range_inr, empty_subset, sup_of_le_left,
+          mem_preimage, mem_image, Sum.inl.injEq, exists_eq_right]
     · have : (Sum.inr ⁻¹' (Sum.inl '' W ∪ range Sum.inr : Set BetaNatCocountableTail))ᶜ = ∅ := by
         ext r
-        simp
+        simp only [preimage_union, preimage_inr_image_inl, preimage_range, subset_univ,
+            sup_of_le_right, compl_univ, mem_empty_iff_false]
       rw [this]
       exact countable_empty
     · ext p
-      simp
+      simp only [preimage_union, preimage_inl_range_inr, empty_subset, sup_of_le_left,
+          mem_preimage, mem_image, Sum.inl.injEq, exists_eq_right]
   · rintro ⟨U, rfl | ⟨hUl, _⟩, rfl⟩
     · simp only [preimage_empty, isOpen_empty]
     · exact hUl
@@ -3824,9 +3835,13 @@ lemma sequentiallyDiscrete_tail : SequentiallyDiscreteSpace BetaNatCocountableTa
       intro W hWo hpW
       let U' : Set BetaNatCocountableTail := Sum.inl '' W ∪ range Sum.inr
       have hU'o : IsOpen U' := Or.inr ⟨by
-        have : Sum.inl ⁻¹' U' = W := by ext q; simp [U']
+        have : Sum.inl ⁻¹' U' = W := by ext q; simp only [preimage_union, preimage_inl_range_inr,
+            empty_subset, sup_of_le_left, mem_preimage, mem_image, Sum.inl.injEq, exists_eq_right,
+            U']
         rw [this]; exact hWo, by
-        have : (Sum.inr ⁻¹' U')ᶜ = ∅ := by ext r; simp [U']
+        have : (Sum.inr ⁻¹' U')ᶜ = ∅ := by ext r; simp only [preimage_union,
+            preimage_inr_image_inl, preimage_range, subset_univ, sup_of_le_right, compl_univ,
+            mem_empty_iff_false, U']
         rw [this]; exact countable_empty⟩
       have hpU' : Sum.inl p ∈ U' := Or.inl ⟨p, hpW, rfl⟩
       obtain ⟨K, hK⟩ := Filter.eventually_atTop.mp (hux (hU'o.mem_nhds hpU'))
@@ -3993,7 +4008,7 @@ private lemma omegaTwoIdx_nonempty : Nonempty OmegaTwoIdx := by
 private lemma mk_Iic_omegaOneIdx_le (α : OmegaOneIdx) :
     #(Set.Iic α) ≤ Cardinal.aleph0 := by
   have hlt : Ordinal.typein (· < · : OmegaOneIdx → OmegaOneIdx → Prop) α < κ₁.ord := by
-    simpa [OmegaOneIdx] using Ordinal.typein_lt_self α
+    simpa only [OmegaOneIdx, succ_aleph0, ord_aleph] using Ordinal.typein_lt_self α
   have hcard : #(Set.Iio α) < κ₁ := by
     have h := Cardinal.lt_ord.mp hlt
     change (Ordinal.type (Subrel (· < · : OmegaOneIdx → OmegaOneIdx → Prop) (· < α))).card < κ₁
@@ -4011,7 +4026,7 @@ private lemma mk_Iic_omegaOneIdx_le (α : OmegaOneIdx) :
 private lemma mk_Iic_omegaTwoIdx_le (β : OmegaTwoIdx) :
     #(Set.Iic β) ≤ κ₁ := by
   have hlt : Ordinal.typein (· < · : OmegaTwoIdx → OmegaTwoIdx → Prop) β < κ₂.ord := by
-    simpa [OmegaTwoIdx] using Ordinal.typein_lt_self β
+    simpa only [OmegaTwoIdx] using Ordinal.typein_lt_self β
   have hcard : #(Set.Iio β) < κ₂ := by
     have h := Cardinal.lt_ord.mp hlt
     change (Ordinal.type (Subrel (· < · : OmegaTwoIdx → OmegaTwoIdx → Prop) (· < β))).card < κ₂

@@ -416,7 +416,7 @@ theorem hasSequence [Infinite X] : HasNontrivialConvergentSequence (CofinitePoin
 private theorem point_seq {A : Set (CofinitePoint X)} (ha : point ∈ closure A) :
     point ∈ seqClosure A := by
   rcases A.finite_or_infinite with h | h
-  · have he : A = ⋃ a ∈ A, ({a} : Set (CofinitePoint X)) := by ext; simp
+  · have he : A = ⋃ a ∈ A, ({a} : Set (CofinitePoint X)) := by ext; simp only [biUnion_of_singleton]
     rw [he, h.closure_biUnion] at ha
     obtain ⟨x, hx⟩ := mem_iUnion.mp ha
     obtain ⟨hxA, hx⟩ := mem_iUnion.mp hx
@@ -483,7 +483,8 @@ theorem sequential_iff : SequentialSpace (CofinitePoint X) ↔ SequentialSpace X
         exact Or.inr ⟨x, ha hv ht, rfl⟩
     have he : base ⁻¹' insert point (base '' A) = A := by
       ext x
-      simp
+      simp only [mem_preimage, mem_insert_iff, reduceCtorEq, mem_image, base.injEq,
+          exists_eq_right, false_or]
     exact he ▸ hc.isClosed.preimage openEmbedding.continuous
   intro h
   constructor
@@ -581,7 +582,7 @@ private theorem close_of_support {p : X} {ε : ℝ} (hε : 0 < ε)
         by_contra hn
         exact hn (by rw [k.injective (hfix _ hn)]; exact hz)
       exact ⟨small (hU hk).1 (hU hz).1, small (hU hk).2 (hU hz).2⟩
-    · simp [hfix z hz, hε]
+    · simp only [hfix z hz, dist_self, hε, and_self]
   rw [Subtype.dist_eq, Prod.dist_eq, max_lt_iff]
   refine ⟨(ContinuousMap.dist_lt_iff hε).mpr fun z ↦ (bound (f z)).1,
     (ContinuousMap.dist_lt_iff hε).mpr fun z ↦ ?_⟩
@@ -592,7 +593,9 @@ private theorem dense_avoids [StronglyLocallyHomogeneousSpace X] {p : X}
     (hp : ¬IsOpen ({p} : Set X)) (n : ℕ) : Dense (avoids p n) := by
   induction n with
   | zero =>
-    have h : avoids p 0 = univ := by simp [avoids]
+    have h : avoids p 0 = univ := by simp only [avoids, nonpos_iff_eq_zero, one_ne_zero,
+        not_false_eq_true, Icc_eq_empty, mem_empty_iff_false, ne_eq, IsEmpty.forall_iff,
+        implies_true, ofPred_true]
     exact h.symm ▸ dense_univ
   | succ n ih =>
     apply dense_iff_inter_open.mpr
@@ -1238,7 +1241,7 @@ private theorem exists_embedded_arc_two_segments [T2Space E] {S : Set E}
     · subst hbx
       refine exists_injective_path_segment ha hb hab fun t ht ↦ ?_
       have := hsegA (1 - t) ⟨sub_nonneg.mpr ht.2, sub_le_self 1 ht.1⟩
-      simpa [sub_sub_cancel, add_comm] using this
+      simpa only [add_comm, sub_sub_cancel] using this
     · by_cases hcol : ∃ c : ℝ, 0 < c ∧ b - x₀ = c • (a - x₀)
       · obtain ⟨c, hcpos, hc⟩ := hcol
         have hcne : c ≠ 1 := by
@@ -1252,7 +1255,7 @@ private theorem exists_embedded_arc_two_segments [T2Space E] {S : Set E}
             have ht0 := t.property.1
             have ht1 := t.property.2
             by_cases h : t.val = 0
-            · simp [lam, h]
+            · simp only [h, sub_zero, zero_mul, add_zero, zero_lt_one, lam]
             · have : 0 < t.val := lt_of_le_of_ne ht0 (Ne.symm h)
               nlinarith
           by_cases hlam1 : lam ≤ 1
@@ -1287,9 +1290,9 @@ private theorem exists_embedded_arc_two_segments [T2Space E] {S : Set E}
               (continuous_subtypeVal.mul continuous_const)).smul continuous_const)).subtype_mk _
         refine ⟨⟨⟨f, hf⟩, Subtype.ext ?_, Subtype.ext ?_⟩, fun s t hst ↦ ?_⟩
         · change x₀ + ((1 - (0 : ℝ)) + 0 * c) • (a - x₀) = a
-          simp
+          simp only [sub_zero, zero_mul, add_zero, one_smul, add_sub_cancel]
         · change x₀ + ((1 - (1 : ℝ)) + 1 * c) • (a - x₀) = b
-          simp [← hc]
+          simp only [sub_self, one_mul, zero_add, ← hc, add_sub_cancel]
         · have hval : g s = g t := congrArg Subtype.val hst
           have hdiff : ((s.val - t.val) * (c - 1)) • (a - x₀) = 0 := by
             have h1 : ((s.val - t.val) * (c - 1)) • (a - x₀) = g s - g t := by
@@ -1333,7 +1336,8 @@ private theorem exists_embedded_arc_two_segments [T2Space E] {S : Set E}
         have hf : Continuous f := hg_cont.subtype_mk _
         refine ⟨⟨⟨f, hf⟩, Subtype.ext ?_, Subtype.ext ?_⟩, fun s t hst ↦ ?_⟩
         · change g 0 = a
-          simp [g]
+          simp only [one_div, Icc.coe_zero, inv_nonneg, Nat.ofNat_nonneg, ↓reduceIte, mul_zero,
+              zero_smul, sub_zero, one_smul, zero_add, g]
         · change g 1 = b
           have h1 : ¬ ((1 : ℝ) ≤ 1 / 2) := by norm_num
           have hcoe : (1 : unitInterval).val = 1 := rfl
@@ -1360,7 +1364,9 @@ private theorem exists_embedded_arc_two_segments [T2Space E] {S : Set E}
               exact sub_eq_zero.mp h1
             by_cases hs' : s.val = 1 / 2
             · rw [hs'] at hrel
-              have h0 : (2 * t.val - 1) • (b - x₀) = 0 := by simpa using hrel
+              have h0 : (2 * t.val - 1) • (b - x₀) = 0 := by simpa only [smul_eq_zero, one_div,
+                  ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, mul_inv_cancel₀, sub_self,
+                  zero_smul] using hrel
               rcases smul_eq_zero.mp h0 with h1 | h1
               · linarith
               · exact False.elim (hbx (sub_eq_zero.mp h1))
@@ -1383,7 +1389,9 @@ private theorem exists_embedded_arc_two_segments [T2Space E] {S : Set E}
               exact sub_eq_zero.mp h1
             by_cases ht' : t.val = 1 / 2
             · rw [ht'] at hrel
-              have h0 : (2 * s.val - 1) • (b - x₀) = 0 := by simpa using hrel
+              have h0 : (2 * s.val - 1) • (b - x₀) = 0 := by simpa only [smul_eq_zero, one_div,
+                  ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, mul_inv_cancel₀, sub_self,
+                  zero_smul] using hrel
               rcases smul_eq_zero.mp h0 with h1 | h1
               · linarith
               · exact False.elim (hbx (sub_eq_zero.mp h1))
@@ -1498,7 +1506,7 @@ private theorem eventually_ray_not_mem_compact [T2Space E] {p v : E} (hv : v ≠
     refine ⟨1, zero_lt_one, fun s _ hmem ↦ ?_⟩
     have hmem' : s • v ∈ K' := ⟨p + s • v, hmem, by simp⟩
     have := hcov hmem'
-    simp [hFe] at this
+    simp only [hFe, Finset.notMem_empty, iUnion_of_empty, iUnion_empty, mem_empty_iff_false] at this
 
 /-- In a Hausdorff real TVS, every nonzero ray `{p + s • v : s ≥ 0}` is closed. -/
 private theorem isClosed_ray [T2Space E] (p : E) {v : E} (hv : v ≠ 0) :
@@ -1687,7 +1695,7 @@ private theorem exists_embedded_arc_ray_to_infty [T2Space E] (p : E) {v : E} (hv
             field_simp
             ring
           rw [hreq, hinv_eq] at hlt
-          simpa [Metric.mem_ball, Subtype.dist_eq] using hlt
+          simpa only [Metric.mem_ball, Subtype.dist_eq, gt_iff_lt] using hlt
         · simp only [f, hr1, ↓reduceIte] at hr
           obtain ⟨w, -, hweq⟩ := hr
           exact False.elim (OnePoint.coe_ne_infty w hweq)
@@ -1702,7 +1710,8 @@ private theorem exists_embedded_arc_ray_to_infty [T2Space E] (p : E) {v : E} (hv
       have hWo : IsOpen W := by
         rw [isOpen_iff_of_mem (by simp [W])]
         have hpre : (((↑) : E → OnePoint E) ⁻¹' W)ᶜ = K := by
-          ext x; simp [W, OnePoint.coe_injective.eq_iff]
+          ext x; simp only [preimage_compl, compl_compl, mem_preimage, mem_image,
+              OnePoint.coe_injective.eq_iff, exists_eq_right, W]
         rw [hpre]
         exact ⟨hKcomp.isClosed, hKcomp⟩
       refine ⟨W, hWo.mem_nhds (by simp [W, f]), fun r hr ↦ hball ?_⟩
@@ -1729,9 +1738,10 @@ private theorem exists_embedded_arc_ray_to_infty [T2Space E] (p : E) {v : E} (hv
     change f t = _
     simp only [f, ht, ↓reduceIte]⟩
   · change f 0 = (p : OnePoint E)
-    simp [f]
+    simp only [unitInterval.coe_lt_one, zero_lt_one, ↓reduceIte, Icc.coe_zero, sub_zero, div_one,
+        zero_smul, add_zero, f]
   · change f 1 = ∞
-    simp [f]
+    simp only [unitInterval.coe_lt_one, lt_self_iff_false, ↓reduceIte, f]
 
 /-- Helper: two disjoint rays `p + s • v_p` and `q + s • v_q` (`s ≥ 0`) concatenate through `∞`
 to form an embedded arc from `p` to `q` in `OnePoint E`. -/
@@ -1931,10 +1941,10 @@ private theorem exists_embedded_arc_two_rays_via_infty [T2Space E]
   refine ⟨⟨⟨f, hf_cont⟩, ?_, ?_⟩, ⟨hf_ind, hf_inj⟩, hf_lt, hf_eq, hf_gt⟩
   · change f 0 = (p : OnePoint E)
     rw [hf_lt 0 (by norm_num)]
-    simp
+    simp only [Icc.coe_zero, mul_zero, sub_zero, div_one, zero_smul, add_zero]
   · change f 1 = (q : OnePoint E)
     rw [hf_gt 1 (by norm_num)]
-    simp
+    simp only [Icc.coe_one, sub_self, mul_zero, mul_one, zero_div, zero_smul, add_zero]
 
 /-- Helper: reverse an embedded path. -/
 private theorem isEmbedding_path_symm {Y : Type*} [TopologicalSpace Y] {a b : Y}
@@ -1976,7 +1986,7 @@ private theorem local_onePoint_tvs [T2Space E] (hnlc : ¬ LocallyCompactSpace E)
       have hcont : ContinuousAt (fun y : E ↦ x + y) 0 :=
         (continuous_const.add continuous_id).continuousAt
       apply hcont
-      simpa using hU0
+      simpa only [add_zero] using hU0
     obtain ⟨B, hBo, h0B, hBsub, hBbal⟩ := exists_balanced_open_nhds hU0'
     let V₀ : Set E := (fun y ↦ x + y) '' B
     have hV₀o : IsOpen V₀ := (Homeomorph.addLeft x).isOpenMap B hBo
@@ -2230,7 +2240,7 @@ private noncomputable def replaceSource {x y : X} (p : Path x y) : Path point (s
     intro U hU
     by_cases hp : point ∈ U
     · rw [eq_univ_of_isOpen_of_point_mem hU hp]
-      simp
+      simp only [preimage_univ, isOpen_univ]
     · have he : (fun t ↦ if t = 0 then point else some (p t)) ⁻¹' U =
           ({0} : Set unitInterval)ᶜ ∩ (fun t ↦ some (p t)) ⁻¹' U := by
         ext t
@@ -2238,8 +2248,8 @@ private noncomputable def replaceSource {x y : X} (p : Path x y) : Path point (s
       rw [he]
       exact isClosed_singleton.isOpen_compl.inter
         (hU.preimage (continuous_some.comp p.continuous))
-  source' := by simp
-  target' := by simp
+  source' := by simp only [↓reduceIte]
+  target' := by simp only [one_ne_zero, ↓reduceIte, Path.target]
 
 private theorem replaceSource_injective {x y : X} (p : Path x y)
     (hp : Function.Injective p) : Function.Injective (replaceSource p) := by
@@ -2251,10 +2261,10 @@ private theorem replaceSource_injective {x y : X} (p : Path x y)
   · subst s
     by_cases ht : t = 0
     · exact ht.symm
-    · simp [ht] at h
+    · simp only [↓reduceIte, ht, point_ne_some] at h
   by_cases ht : t = 0
   · subst t
-    simp [hs] at h
+    simp only [hs, ↓reduceIte, some_ne_point] at h
   exact hp (some_injective (by simpa [hs, ht] using h))
 
 private theorem exists_injective_path_from_point [InjectivelyPathConnectedSpace X] [Nontrivial X]

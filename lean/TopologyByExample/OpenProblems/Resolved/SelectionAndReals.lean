@@ -83,7 +83,7 @@ private theorem bairePos_strictMono (f : ℕ → ℕ) : StrictMono (bairePos f) 
 
 private theorem bairePos_ge (f : ℕ → ℕ) (n : ℕ) : n + 1 ≤ bairePos f n := by
   induction n with
-  | zero => simp [bairePos]
+  | zero => simp only [zero_add, bairePos, le_add_iff_nonneg_left, zero_le]
   | succ n ih => simp [bairePos]; omega
 
 private theorem bairePos_eq_of_eq_le {f g : ℕ → ℕ} {n : ℕ}
@@ -112,7 +112,7 @@ private theorem baireEmb_tail_le (f : ℕ → ℕ) (n : ℕ) :
   have hpos_step : ∀ k : ℕ, bairePos f n + 2 + k ≤ bairePos f (n + 1 + k) := by
     intro k
     induction k with
-    | zero => simp [bairePos]
+    | zero => simp only [add_zero, bairePos, add_le_add_iff_right, le_add_iff_nonneg_right, zero_le]
     | succ k ih =>
       have : n + 1 + (k + 1) = (n + 1 + k) + 1 := by omega
       rw [this, bairePos]
@@ -264,7 +264,7 @@ theorem exists_set_real_not_menger : ∃ Y : Set ℝ, ¬ IsMengerSpace Y := by
         rw [hfg, sub_self, abs_zero] at hsep
         have hpos : (0 : ℝ) < (1 / 3 : ℝ) ^ (bairePos f n) := by positivity
         linarith
-      simp [g] at hagree
+      simp only [g] at hagree
       omega
     · rintro _ ⟨m, rfl⟩
       exact hUopen n m
@@ -308,7 +308,7 @@ private theorem isMengerSpace_of_isRothbergerSpace {X : Type*} [TopologicalSpace
   obtain ⟨U, hUmem, hUcov⟩ := hR 𝒰 h𝒰
   refine ⟨fun n => {U n}, fun n => ⟨finite_singleton _, singleton_subset_iff.mpr (hUmem n)⟩, ?_⟩
   have heq : (⋃ n, ({U n} : Set (Set X))) = range U := by
-    ext S; simp [eq_comm]
+    ext S; simp only [iUnion_singleton_eq_range, mem_range, eq_comm]
   rwa [heq]
 
 /-- Every singleton subset of `ℝ` is vacuously Rothberger (and hence Menger). -/
@@ -319,7 +319,7 @@ private theorem isRothbergerSpace_singleton (x : ℝ) : IsRothbergerSpace ({x} :
     ext ⟨y, hy⟩
     have hyx : y = x := mem_singleton_iff.mp hy
     subst hyx
-    simpa using hxU
+    simpa only [mem_univ, iff_true] using hxU
   exact ((h𝒰 0).not_univ (hUuniv ▸ hUmem)).elim
 
 /-! ### 2. `add(S_fin(𝒪, 𝒪)) = max 𝔟 𝔤` under CH (TBE-OP-0575) -/
@@ -393,12 +393,12 @@ private theorem isMengerSpace_iUnion_nat (X : ℕ → Set ℝ) (hX : ∀ k, IsMe
       · subst hn; exact singleton_subset_iff.mpr hU0
       · exact empty_subset _
     · have hpair : Nat.pair n.unpair.1 n.unpair.2 = n := Nat.pair_unpair n
-      simpa [hpair] using (h𝒢fin n.unpair.1 n.unpair.2).2
+      simpa only [ge_iff_le, hpair] using (h𝒢fin n.unpair.1 n.unpair.2).2
   · rintro ⟨z, hz⟩
     obtain ⟨k, hzk⟩ := mem_iUnion.mp hz
     obtain ⟨m, U, hUm, hzU⟩ := h𝒢cov k ⟨z, hzk⟩
     refine ⟨U, mem_iUnion.mpr ⟨Nat.pair k m, Or.inr ?_⟩, hzU⟩
-    simpa [ℱ, Nat.unpair_pair] using hUm
+    simpa only [Nat.unpair_pair] using hUm
   · intro huniv
     obtain ⟨n, hUn⟩ := mem_iUnion.mp huniv
     rcases hUn with h0 | hg
@@ -541,7 +541,9 @@ private theorem nonempty_iInter_groupwiseDense (𝒢 : ℕ → Set (Set ℕ))
       exact (hIinf.image hf.injective.injOn).mono hsub
     have hA'mem : A' ∈ 𝒢 n :=
       (h𝒢 n).2.1 U hUmem A' hA'inf (by
-        have : A' \ U = ∅ := by ext x; simp [A']
+        have : A' \ U = ∅ := by ext x; simp only [Set.mem_sdiff, mem_inter_iff,
+            mem_empty_iff_false, iff_false, not_and, Decidable.not_not, and_imp, imp_self,
+            implies_true, A']
         rw [this]; exact finite_empty)
     exact ⟨A', hA'inf, inter_subset_left, hA'mem⟩
   let seq : ℕ → {A : Set ℕ // A.Infinite} :=
@@ -609,7 +611,7 @@ theorem addMengerEqualsMaxBAndGroupwiseDensity_of_ch (hCH : Cardinal.continuum.{
             have := Cardinal.mk_image_le
               (f := fun A : {A : Set ℕ // A.Infinite} =>
                 {C : Set ℕ | C.Infinite ∧ (A.val \ C).Infinite}) (s := univ)
-            simpa [𝒞] using this
+            simpa only [image_univ, ge_iff_le, Cardinal.mk_univ, 𝒞] using this
         _ ≤ #(Set ℕ) := Cardinal.mk_subtype_le _
         _ = Cardinal.continuum.{0} := Cardinal.mk_set_nat
         _ = ℵ₁ := hCH
@@ -621,7 +623,7 @@ theorem addMengerEqualsMaxBAndGroupwiseDensity_of_ch (hCH : Cardinal.continuum.{
     have h𝒞cnt : 𝒞.Countable :=
       Cardinal.le_aleph0_iff_set_countable.mp (Cardinal.lt_aleph_one_iff.mp (not_le.mp hlt))
     rcases 𝒞.eq_empty_or_nonempty with rfl | h𝒞ne
-    · have : (univ : Set ℕ) ∈ ⋂₀ (∅ : Set (Set (Set ℕ))) := by simp
+    · have : (univ : Set ℕ) ∈ ⋂₀ (∅ : Set (Set (Set ℕ))) := by simp only [sInter_empty, mem_univ]
       rw [h𝒞emp] at this
       exact this
     · have : Countable 𝒞 := h𝒞cnt.to_subtype
@@ -644,7 +646,7 @@ theorem addMengerEqualsMaxBAndGroupwiseDensity_of_ch (hCH : Cardinal.continuum.{
     obtain ⟨Y, hYnot⟩ := exists_set_real_not_menger
     let ℱ : Set (Set ℝ) := (fun y : ℝ => ({y} : Set ℝ)) '' Y
     have hUeq : ⋃₀ ℱ = Y := by
-      ext z; simp [ℱ]
+      ext z; simp only [sUnion_image, biUnion_of_singleton, ℱ]
     refine ⟨#ℱ, ⟨ℱ, ?_, hUeq.symm ▸ hYnot, rfl⟩, ?_⟩
     · rintro _ ⟨y, -, rfl⟩
       exact isMengerSpace_of_isRothbergerSpace (isRothbergerSpace_singleton y)
@@ -663,7 +665,7 @@ theorem addMengerEqualsMaxBAndGroupwiseDensity_of_ch (hCH : Cardinal.continuum.{
     · apply hℱnot
       intro 𝒰 h𝒰
       obtain ⟨U, hU⟩ := (h𝒰 0).nonempty
-      have hUuniv : U = univ := by ext ⟨x, hx⟩; simp at hx
+      have hUuniv : U = univ := by ext ⟨x, hx⟩; simp only [sUnion_empty, mem_empty_iff_false] at hx
       exact ((h𝒰 0).not_univ (hUuniv ▸ hU)).elim
     · have : Countable ℱ := hℱcnt.to_subtype
       have : Nonempty ℱ := hℱne.to_subtype
@@ -916,7 +918,7 @@ theorem isGammaSpace_union_countable {X D : Set ℝ} (hX : IsGammaSpace X) (hD :
       refine ⟨UI, fun n hn => ?_, fun x => ?_⟩
       · simp only [UI, dite_eq_left hn]
         have heq : e (Nat.count (· ∈ I) n) = n := Nat.nth_count hn
-        simpa [heq] using (hlift (Nat.count (· ∈ I) n)).choose_spec.1
+        simpa only [heq, Set.mem_sdiff] using (hlift (Nat.count (· ∈ I) n)).choose_spec.1
       · have hsub : {n ∈ I | incl x ∉ UI n} ⊆ e '' {k : ℕ | x ∉ V k} := by
           rintro n ⟨hnI, hxn⟩
           refine ⟨Nat.count (· ∈ I) n, ?_, Nat.nth_count hnI⟩
@@ -1123,7 +1125,8 @@ private theorem isNullReal_iUnion_nat (N : ℕ → Set ℝ) (hN : ∀ i, IsNullR
       have hgeom : ∀ m : ℕ, (Finset.range m).sum (fun i => ((1 / 2 : ℝ) ^ i)) =
           2 - 2 * (1 / 2 : ℝ) ^ m := fun m => by
         induction m with
-        | zero => simp
+        | zero => simp only [Finset.range_zero, one_div, inv_pow, Finset.sum_empty, pow_zero,
+            mul_one, sub_self]
         | succ m ih =>
           rw [Finset.sum_range_succ, ih, pow_succ]
           ring
@@ -1154,7 +1157,7 @@ theorem not_addNullStrictlyLessThanAddRothberger_of_ch (hCH : Cardinal.continuum
     obtain ⟨Y, hYnotM⟩ := exists_set_real_not_menger
     have hYnotR : ¬ IsRothbergerSpace Y := fun hR => hYnotM (isMengerSpace_of_isRothbergerSpace hR)
     let ℱ : Set (Set ℝ) := (fun y : ℝ => ({y} : Set ℝ)) '' Y
-    have hUeq : ⋃₀ ℱ = Y := by ext z; simp [ℱ]
+    have hUeq : ⋃₀ ℱ = Y := by ext z; simp only [sUnion_image, biUnion_of_singleton, ℱ]
     have hmem : #ℱ ∈ {κ : Cardinal.{0} | ∃ ℱ : Set (Set ℝ),
         (∀ X ∈ ℱ, IsRothbergerSpace X) ∧ ¬ IsRothbergerSpace ↥(⋃₀ ℱ) ∧ #ℱ = κ} :=
       ⟨ℱ, by rintro _ ⟨y, -, rfl⟩; exact isRothbergerSpace_singleton y, hUeq.symm ▸ hYnotR, rfl⟩
@@ -1169,7 +1172,8 @@ theorem not_addNullStrictlyLessThanAddRothberger_of_ch (hCH : Cardinal.continuum
     have hne : ({κ : Cardinal.{0} | ∃ ℱ : Set (Set ℝ),
         (∀ N ∈ ℱ, IsNullReal N) ∧ ¬ IsNullReal (⋃₀ ℱ) ∧ #ℱ = κ}).Nonempty := by
       let ℱ : Set (Set ℝ) := (fun x : ℝ => ({x} : Set ℝ)) '' univ
-      have hUeq : ⋃₀ ℱ = univ := by ext x; simp [ℱ]
+      have hUeq : ⋃₀ ℱ = univ := by ext x; simp only [image_univ, sUnion_range, mem_iUnion,
+          mem_singleton_iff, exists_eq', mem_univ, ℱ]
       refine ⟨#ℱ, ℱ, ?_, ?_, rfl⟩
       · rintro _ ⟨x, -, rfl⟩ ε hε
         refine ⟨fun n => if n = 0 then x - ε / 4 else 0,
@@ -1192,7 +1196,8 @@ theorem not_addNullStrictlyLessThanAddRothberger_of_ch (hCH : Cardinal.continuum
             have h0 : (Finset.range k').sum (fun m =>
                 (if m + 1 = 0 then x + ε / 4 else 0) -
                 (if m + 1 = 0 then x - ε / 4 else 0)) = 0 :=
-              Finset.sum_eq_zero fun m _ => by simp
+              Finset.sum_eq_zero fun m _ => by simp only [Nat.add_eq_zero_iff, one_ne_zero,
+                  and_false, ↓reduceIte, sub_self]
             rw [h0]
             simp only [zero_add, ↓reduceIte]
             linarith
@@ -1403,7 +1408,7 @@ private theorem indNat_injective : Injective indNat := by
   intro A B h
   ext n
   have hn := congrFun h n
-  simpa [indNat] using hn
+  simpa only [indNat, decide_eq_decide] using hn
 
 /-- The countable dense subset of finite-support sequences in `ℕ → Bool`. -/
 private def FinSub : Set (ℕ → Bool) := {x : ℕ → Bool | {n : ℕ | x n = true}.Finite}
@@ -1578,8 +1583,8 @@ private theorem galvinMiller_stage_step
       refine ⟨fun i => x i.val, Finset.mem_univ _, ?_⟩
       ext k
       by_cases hk : k < t + 1
-      · simp [hk]
-      · simp [hk, hx k (by omega)]
+      · simp only [hk, ↓reduceDIte]
+      · simp only [hk, ↓reduceDIte, hx k (by omega)]
     obtain ⟨m, htm, hm_gap⟩ := exists_gap_mem_open (S n j).property t hcov
     obtain ⟨t', ht'P, ht'ge⟩ := (hP.sdiff (finite_lt_nat m)).nonempty
     refine ⟨j, m, t', hjnot, fun k hkn => hjF (Finset.mem_coe.mpr (Finset.mem_union_right _
@@ -1645,7 +1650,7 @@ private theorem galvinMiller_stage_step
       · have hle : k ≤ K := hK ⟨hkA, hkT⟩
         have htn : n ≤ t n := ht_mono.id_le n
         omega
-    simp [indNat, hknA]
+    simp only [indNat, hknA, decide_false]
 
 /-- Every open `ω`-cover of a second-countable space contains a countable open `ω`-subcover. -/
 private theorem exists_countable_sub_omegaCover {X : Type} [TopologicalSpace X]
@@ -1657,7 +1662,8 @@ private theorem exists_countable_sub_omegaCover {X : Type} [TopologicalSpace X]
     intro k
     let W : 𝒰 → Set (Fin k → X) := fun U => {f | ∀ i : Fin k, f i ∈ U.val}
     have hWopen : ∀ U : 𝒰, IsOpen (W U) := fun U => by
-      have heq : W U = ⋂ i : Fin k, (fun f : Fin k → X => f i) ⁻¹' U.val := by ext f; simp [W]
+      have heq : W U = ⋂ i : Fin k, (fun f : Fin k → X => f i) ⁻¹' U.val := by ext f; simp only [
+          mem_ofPred_eq, mem_iInter, mem_preimage, W]
       rw [heq]
       exact isOpen_iInter_of_finite fun i =>
         (h𝒰.1.isOpen U.val U.property).preimage (continuous_apply i)
@@ -1888,7 +1894,8 @@ private theorem exists_gammaSet_cantor_of_ch (hCH : Cardinal.continuum.{0} = ℵ
       · have hA : ({n : ℕ | x.val n = true} \ T α).Finite := hxFin.subset sdiff_subset
         obtain ⟨N, hN⟩ := hj_tail {n : ℕ | x.val n = true} hA
         refine ⟨N, fun n hn => ?_⟩
-        have hx_eq : indNat {n : ℕ | x.val n = true} = x.val := by ext k; simp [indNat]
+        have hx_eq : indNat {n : ℕ | x.val n = true} = x.val := by ext k; simp only [indNat,
+            mem_ofPred_eq, Bool.decide_eq_true]
         rw [← hx_eq]; exact hN n hn
       · rcases lt_or_ge γ α with hlt | hge
         · rw [← hγ]; exact hj_prev (indNat (T γ)) ⟨⟨γ, hlt⟩, rfl⟩
@@ -1930,7 +1937,8 @@ private theorem isGammaSpace_of_homeomorph {X Y : Type} [TopologicalSpace X] [To
     · rintro ⟨U, hU, hEq⟩
       apply (h𝒰 n).1.not_univ
       have : U = univ := by
-        ext y; have h := Set.ext_iff.mp hEq (e.symm y); simpa using h
+        ext y; have h := Set.ext_iff.mp hEq (e.symm y); simpa only [mem_univ, iff_true,
+            mem_preimage, Homeomorph.apply_symm_apply] using h
       rwa [← this]
     · rintro _ ⟨U, hU, rfl⟩; exact ((h𝒰 n).1.isOpen U hU).preimage e.continuous
     · obtain ⟨U, hU⟩ := (h𝒰 n).1.nonempty; exact ⟨e ⁻¹' U, ⟨U, hU, rfl⟩⟩
@@ -1938,7 +1946,8 @@ private theorem isGammaSpace_of_homeomorph {X Y : Type} [TopologicalSpace X] [To
     · rintro ⟨U, hU, hEq⟩
       apply (h𝒰 n).1.not_univ
       have : U = univ := by
-        ext y; have h := Set.ext_iff.mp hEq (e.symm y); simpa using h
+        ext y; have h := Set.ext_iff.mp hEq (e.symm y); simpa only [mem_univ, iff_true,
+            mem_preimage, Homeomorph.apply_symm_apply] using h
       rwa [← this]
     · intro F
       obtain ⟨U, hU, hFU⟩ := (h𝒰 n).2.finite_subset (F.image e)
@@ -1967,8 +1976,8 @@ private theorem isGammaSpace_of_homeomorph {X Y : Type} [TopologicalSpace X] [To
       refine (hfin.image (fun W : Set X => e.symm ⁻¹' W)).subset ?_
       rintro _ ⟨⟨n, rfl⟩, hy⟩
       refine ⟨V n, ⟨⟨n, rfl⟩, fun h => hy ?_⟩, ?_⟩
-      · rw [← hUeq n] at h; simpa using h
-      · rw [← hUeq n]; ext z; simp
+      · rw [← hUeq n] at h; simpa only [mem_preimage, Homeomorph.apply_symm_apply] using h
+      · rw [← hUeq n]; ext z; simp only [mem_preimage, Homeomorph.apply_symm_apply]
 
 /-- Under CH (`𝔠 = ℵ₁`), there exists a `γ`-set `X ⊆ ℝ` of cardinality `ℵ₁`. -/
 private theorem exists_gammaSet_real_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁) :
@@ -2010,7 +2019,8 @@ theorem sfinOmegaOmegaSetOfRealsOfCardD_of_ch (hCH : Cardinal.continuum.{0} = �
   refine ⟨X, by rw [hXcard, dominatingNumber_eq_aleph_one_of_ch hCH], fun 𝒰 h𝒰 => ?_⟩
   obtain ⟨U, hUmem, hUgam⟩ := hXgam 𝒰 h𝒰
   refine ⟨fun n => {U n}, fun n => ⟨finite_singleton _, singleton_subset_iff.mpr (hUmem n)⟩, ?_⟩
-  have heq : (⋃ n : ℕ, ({U n} : Set (Set X))) = range U := by ext V; simp [eq_comm]
+  have heq : (⋃ n : ℕ, ({U n} : Set (Set X))) = range U := by ext V; simp only [
+      iUnion_singleton_eq_range, mem_range, eq_comm]
   rw [heq]
   exact gammaCovers_subset_omegaCovers hUgam
 
@@ -2034,14 +2044,15 @@ private theorem gammaCovers_preimage_homeomorph {X Y : Type} [TopologicalSpace X
     intro U V hUV
     ext y
     have h := Set.ext_iff.mp hUV (e.symm y)
-    simpa using h
+    simpa only [mem_preimage, Homeomorph.apply_symm_apply] using h
   refine mk_mem_gammaCovers (h𝒰.2.infinite.image hpre_inj.injOn) ?_ ?_ ?_
   · rintro _ ⟨U, hU, rfl⟩
     exact (h𝒰.1.isOpen U hU).preimage e.continuous
   · rintro ⟨U, hU, hEq⟩
     apply h𝒰.1.not_univ
     have : U = univ := by
-      ext y; have h := Set.ext_iff.mp hEq (e.symm y); simpa using h
+      ext y; have h := Set.ext_iff.mp hEq (e.symm y); simpa only [mem_univ, iff_true, mem_preimage,
+          Homeomorph.apply_symm_apply] using h
     rwa [← this]
   · intro x
     refine ((h𝒰.2.finite_missing (e x)).image (fun U : Set Y => e ⁻¹' U)).subset ?_
@@ -2119,7 +2130,7 @@ private theorem s1GammaGamma_thin_step {X : Type} [TopologicalSpace X] [T1Space 
         have hopen_inter : IsOpen (⋂ j ≤ n, (Subtype.val : Y → X) ⁻¹' (U j (base (n + k)))) := by
           have heq : (⋂ j ≤ n, (Subtype.val : Y → X) ⁻¹' (U j (base (n + k)))) =
               ⋂ j ∈ Finset.range (n + 1), (Subtype.val : Y → X) ⁻¹' (U j (base (n + k))) := by
-            ext y; simp
+            ext y; simp only [mem_iInter, mem_preimage, Finset.mem_range, Order.lt_add_one_iff]
           rw [heq]
           exact isOpen_biInter_finset fun j _ => (hUopen j _).preimage continuous_subtypeVal
         exact hopen_inter.sdiff isClosed_singleton
@@ -2205,11 +2216,11 @@ private theorem s1GammaGamma_of_homeomorph {X Y : Type} [TopologicalSpace X] [To
     · rintro ⟨n, rfl⟩
       refine ⟨V n, ⟨n, rfl⟩, ?_⟩
       rw [← hUeq n]
-      ext y; simp
+      ext y; simp only [mem_preimage, Homeomorph.apply_symm_apply]
     · rintro ⟨_, ⟨n, rfl⟩, rfl⟩
       refine ⟨n, ?_⟩
       rw [← hUeq n]
-      ext y; simp
+      ext y; simp only [mem_preimage, Homeomorph.apply_symm_apply]
   rw [himg]
   exact gammaCovers_preimage_homeomorph e.symm hVgam
 
@@ -2324,7 +2335,7 @@ private theorem exists_injective_selector_of_infinite {α : Type} (row : ℕ →
     have hget : (L j ++ [((hinf j).sdiff (List.finite_toSet (L j))).nonempty.choose])[j]'(by
         simp [hL_len j]) = ((hinf j).sdiff (List.finite_toSet (L j))).nonempty.choose := by
       rw [List.getElem_append_right (by rw [hL_len j])]
-      simp [hL_len j]
+      simp only [hL_len j, tsub_self, List.getElem_cons_zero]
     rw [hget]
     exact ((hinf j).sdiff (List.finite_toSet (L j))).nonempty.choose_spec.1
   · wlog hle : i ≤ j generalizing i j
@@ -2466,7 +2477,7 @@ private theorem not_s1GammaGamma_real : ¬ SelectionS1 (gammaCovers ℝ) (gammaC
     have heq : F n k =
         (⋂ m ∈ Finset.range k, {x : ℕ → Bool | x (pairNat n m) = false}) ∩
         {x : ℕ → Bool | x (pairNat n k) = true} := by
-      ext x; simp [F]
+      ext x; simp only [mem_ofPred_eq, Finset.mem_range, mem_inter_iff, mem_iInter, F]
     rw [heq]
     refine (isClosed_biInter fun m _ =>
       isClosed_eq (continuous_apply _) continuous_const).inter
@@ -2569,7 +2580,7 @@ theorem addS1GammaGammaEqualsB_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁) :
       exfalso
       exact (h𝒰 0).2.infinite (Set.toFinite _)
     · have huniv : ⋃₀ ℱ = (Set.univ : Set ℝ) := by
-        ext r; simp [ℱ]
+        ext r; simp only [sUnion_range, mem_iUnion, mem_singleton_iff, exists_eq', mem_univ, ℱ]
       intro hs1
       let e : ↥(⋃₀ ℱ) ≃ₜ ℝ :=
         { toFun := Subtype.val
@@ -2732,7 +2743,8 @@ private theorem exists_null_gdelta_superset {N : Set ℝ} (hN : volume N = 0) :
   have h2 : volume (U n) < ((n + 1 : ℕ) : ℝ≥0∞)⁻¹ := hUvol n
   have h3 : ((n + 1 : ℕ) : ℝ≥0∞)⁻¹ ≤ (n : ℝ≥0∞)⁻¹ := by
     by_cases hn0 : n = 0
-    · subst hn0; simp
+    · subst hn0; simp only [zero_add, Nat.cast_one, inv_one, CharP.cast_eq_zero, ENNReal.inv_zero,
+        le_top]
     · exact ENNReal.inv_le_inv.mpr (by exact_mod_cast Nat.le_succ n)
   exact h1.trans (h2.le.trans (h3.trans hn.le))
 
@@ -2787,7 +2799,8 @@ private theorem exists_sierpinski_pair_sum_irrational_of_ch (hch : (𝔠 : Cardi
     have hM₁ : volume M₁ = 0 := measure_iUnion_null fun β => (eN β.val).property.1
     have hM₂ : volume M₂ = 0 := by
       have h1 : M₂ = (fun x : ℝ => (-1 : ℝ) * x) ⁻¹' ((fun x : ℝ => x + r) ⁻¹' M₁) := by
-        ext x; simp [M₂, add_comm, sub_eq_add_neg]
+        ext x; simp only [sub_eq_add_neg, mem_preimage, neg_mul, one_mul, neg_preimage,
+            Set.mem_neg, add_comm, M₂]
       rw [h1, Real.volume_preimage_mul_left (by norm_num : (-1 : ℝ) ≠ 0),
         measure_preimage_add_right, hM₁, mul_zero]
     have hQ₀ : volume Q₀ = 0 :=
@@ -3023,7 +3036,7 @@ private theorem isHurewiczSpace_of_sierpinski {X : Set ℝ} (hX : IsSierpinskiIn
       have : (⟨x, hxX⟩ : ↥X) ∈ (∅ : Set ↥X) := by
         have := hcov_all ▸ mem_univ (⟨x, hxX⟩ : ↥X)
         rw [← h𝒞cov] at this
-        simp at this
+        simp only [mem_empty_iff_false, iUnion_of_empty, iUnion_empty] at this
       exact this
     have : Countable 𝒞 := h𝒞cnt.to_subtype
     have : Nonempty 𝒞 := h𝒞ne.to_subtype
@@ -3264,7 +3277,7 @@ private def gaussMap (x : IrrUnit) : IrrUnit :=
       have h1 : 1 / x.val = (Nat.floor (1 / x.val) : ℝ) := heq
       have h2 : x.val = (Nat.floor (1 / x.val) : ℝ)⁻¹ := by
         rw [← one_div, ← h1, one_div_one_div]
-      simpa using h2
+      simpa only [mem_ofPred_eq, one_div, Rat.cast_inv, Rat.cast_natCast] using h2
     exact x.property.2.2 ⟨(Nat.floor (1 / x.val) : ℚ)⁻¹, hxrat.symm⟩
   have hy0 : 0 < y := sub_pos.mpr (lt_of_le_of_ne (Nat.floor_le hpos.le) hnotint.symm)
   have hy1 : y < 1 := sub_lt_iff_lt_add'.mpr (Nat.lt_floor_add_one _)
@@ -3275,7 +3288,7 @@ private def gaussMap (x : IrrUnit) : IrrUnit :=
     have hxrat : x.val = (((q + (Nat.floor (1 / x.val) : ℚ))⁻¹ : ℚ) : ℝ) := by
       have : x.val = ((q : ℝ) + (Nat.floor (1 / x.val) : ℝ))⁻¹ := by
         rw [← one_div, ← hinv, one_div_one_div]
-      simpa using this
+      simpa only [mem_ofPred_eq, one_div, Rat.cast_inv, Rat.cast_add, Rat.cast_natCast] using this
     exact x.property.2.2 ⟨(q + (Nat.floor (1 / x.val) : ℚ))⁻¹, hxrat.symm⟩
   ⟨y, hy0, hy1, hyirr⟩
 
@@ -3297,7 +3310,7 @@ private theorem continuous_floor_inv_irrUnit :
           hfl ▸ Nat.floor_pos.mpr (one_le_one_div x.property.1 x.property.2.1.le)
         have : x.val = ((k : ℚ)⁻¹ : ℚ) := by
           have : x.val = (k : ℝ)⁻¹ := by rw [← one_div, heq, one_div_one_div]
-          simpa using this
+          simpa only [mem_ofPred_eq, Rat.cast_inv, Rat.cast_natCast] using this
         exact x.property.2.2 ⟨(k : ℚ)⁻¹, this.symm⟩
       exact ⟨lt_of_le_of_ne hle hne, hlt⟩
     · rintro ⟨hl, hr⟩
@@ -3355,7 +3368,7 @@ private theorem cfMap_dominates (g : ℕ → ℕ) :
   have hstep_tail : ∀ (k : ℕ) (t : ℝ), t ∈ Set.Ioo (0 : ℝ) 1 →
       Nat.floor (1 / step k t) = a k ∧ 1 / step k t - (Nat.floor (1 / step k t) : ℝ) = t := by
     intro k t ⟨ht0, ht1⟩
-    have h1 : 1 / step k t = (a k : ℝ) + t := by simp [step]
+    have h1 : 1 / step k t = (a k : ℝ) + t := by simp only [one_div, div_inv_eq_mul, one_mul, step]
     have hfl : Nat.floor (1 / step k t) = a k := by
       rw [h1]
       exact (Nat.floor_eq_iff (by positivity)).mpr ⟨by linarith, by linarith⟩
@@ -3568,7 +3581,7 @@ theorem cofCovMeagreLessThanCofAddMeagre_not_of_ch (hch : (𝔠 : Cardinal.{0}) 
     have hyx : y = x := Set.mem_singleton_iff.mp (interior_subset hy)
     have hmem : y + ε / 2 ∈ Metric.ball y ε := by
       rw [Metric.mem_ball, Real.dist_eq]
-      simp [abs_of_pos (half_pos hε), hε]
+      simp only [add_sub_cancel_left, abs_of_pos (half_pos hε), half_lt_self_iff, hε]
     have hEq : y + ε / 2 = x := Set.mem_singleton_iff.mp (interior_subset (hball hmem))
     linarith
   have huniv_not : ¬ IsMeagre (Set.univ : Set ℝ) :=
@@ -3584,7 +3597,7 @@ theorem cofCovMeagreLessThanCofAddMeagre_not_of_ch (hch : (𝔠 : Cardinal.{0}) 
       refine ⟨Set.range (fun x : ℝ => ({x} : Set ℝ)), ?_, ?_, ?_⟩
       · rintro _ ⟨x, rfl⟩
         exact (hsing x).isMeagre
-      · ext x; simp
+      · ext x; simp only [sUnion_range, mem_iUnion, mem_singleton_iff, exists_eq', mem_univ]
       · exact Cardinal.mk_range_eq _ Set.singleton_injective
     exact (csInf_le' hw).trans (by rw [Cardinal.mk_real, hch])
   have hcov_ge : ℵ₁ ≤ covMeagre := by
@@ -3608,7 +3621,8 @@ theorem cofCovMeagreLessThanCofAddMeagre_not_of_ch (hch : (𝔠 : Cardinal.{0}) 
         (∀ M ∈ ℱ, IsMeagre M) ∧ ¬ IsMeagre (⋃₀ ℱ) ∧ #ℱ = κ} := by
       refine ⟨Set.range (fun x : ℝ => ({x} : Set ℝ)), ?_, ?_, ?_⟩
       · rintro _ ⟨x, rfl⟩; exact (hsing x).isMeagre
-      · have heq : ⋃₀ Set.range (fun x : ℝ => ({x} : Set ℝ)) = Set.univ := by ext x; simp
+      · have heq : ⋃₀ Set.range (fun x : ℝ => ({x} : Set ℝ)) = Set.univ := by ext x; simp only [
+          sUnion_range, mem_iUnion, mem_singleton_iff, exists_eq', mem_univ]
         rw [heq]; exact huniv_not
       · exact Cardinal.mk_range_eq _ Set.singleton_injective
     exact (csInf_le' hw).trans (by rw [Cardinal.mk_real, hch])
@@ -3618,7 +3632,8 @@ theorem cofCovMeagreLessThanCofAddMeagre_not_of_ch (hch : (𝔠 : Cardinal.{0}) 
         (∀ M ∈ ℱ, IsMeagre M) ∧ ¬ IsMeagre (⋃₀ ℱ) ∧ #ℱ = κ}).Nonempty :=
       ⟨#ℝ, Set.range (fun x : ℝ => ({x} : Set ℝ)),
         by rintro _ ⟨x, rfl⟩; exact (hsing x).isMeagre,
-        by have heq : ⋃₀ Set.range (fun x : ℝ => ({x} : Set ℝ)) = Set.univ := by ext x; simp
+        by have heq : ⋃₀ Set.range (fun x : ℝ => ({x} : Set ℝ)) = Set.univ := by ext x; simp only [
+            sUnion_range, mem_iUnion, mem_singleton_iff, exists_eq', mem_univ]
            rw [heq]; exact huniv_not,
         Cardinal.mk_range_eq _ Set.singleton_injective⟩
     refine le_csInf hne ?_
@@ -3646,14 +3661,15 @@ theorem cofCovNullLessThanCofAddNull_not_of_ch (hch : (𝔠 : Cardinal.{0}) = �
     · rintro y rfl
       exact Set.mem_iUnion.mpr ⟨0, by dsimp only; simp only [ite_true]; constructor <;> linarith⟩
     · cases k with
-      | zero => simp [hε]
+      | zero => simp only [Finset.range_zero, Finset.sum_sub_distrib, Finset.sum_ite_eq',
+          Finset.notMem_empty, ↓reduceIte, sub_self, hε]
       | succ m =>
         have hsum : (Finset.range (m + 1)).sum
             (fun n => (if n = 0 then x + ε / 4 else 0) - (if n = 0 then x - ε / 4 else 0)) =
             ε / 2 := by
           rw [Finset.sum_eq_single 0]
           · simp; ring
-          · intro b _ hb; simp [hb]
+          · intro b _ hb; simp only [hb, ↓reduceIte, sub_self]
           · intro h0; exact (h0 (Finset.mem_range.mpr (Nat.zero_lt_succ m))).elim
         linarith
   have hnull_vol : ∀ N : Set ℝ, isNull N → volume N = 0 := fun N hN => by
@@ -3730,14 +3746,15 @@ theorem cofCovNullLessThanCofAddNull_not_of_ch (hch : (𝔠 : Cardinal.{0}) = �
           have hgeom : (Finset.range M).sum (fun m => (1 / 2 : ℝ) ^ (m + 1)) ≤ 1 := by
             clear h1 h2
             induction M with
-            | zero => simp
+            | zero => simp only [Finset.range_zero, one_div, inv_pow, Finset.sum_empty, zero_le_one]
             | succ r ih =>
               rw [Finset.sum_range_succ]
               have hexact : ∀ t : ℕ,
                   (Finset.range t).sum (fun m => (1 / 2 : ℝ) ^ (m + 1)) = 1 - (1 / 2 : ℝ) ^ t := by
                 intro t
                 induction t with
-                | zero => simp
+                | zero => simp only [Finset.range_zero, one_div, inv_pow, Finset.sum_empty,
+                    pow_zero, sub_self]
                 | succ s ihs =>
                   rw [Finset.sum_range_succ, ihs, pow_succ]
                   ring
@@ -3775,7 +3792,8 @@ theorem cofCovNullLessThanCofAddNull_not_of_ch (hch : (𝔠 : Cardinal.{0}) = �
       (∀ N ∈ ℱ, isNull N) ∧ ¬ isNull (⋃₀ ℱ) ∧ #ℱ = κ} :=
     ⟨Set.range (fun x : ℝ => ({x} : Set ℝ)),
       by rintro _ ⟨x, rfl⟩; exact hsing_null x,
-      by have heq : ⋃₀ Set.range (fun x : ℝ => ({x} : Set ℝ)) = Set.univ := by ext x; simp
+      by have heq : ⋃₀ Set.range (fun x : ℝ => ({x} : Set ℝ)) = Set.univ := by ext x; simp only [
+          sUnion_range, mem_iUnion, mem_singleton_iff, exists_eq', mem_univ]
          rw [heq]; exact huniv_not,
       Cardinal.mk_range_eq _ Set.singleton_injective⟩
   have hadd_le : sInf {κ : Cardinal.{0} | ∃ ℱ : Set (Set ℝ),
@@ -3828,10 +3846,10 @@ theorem realConvergenceNumberEqualsTowerNumber_of_ch (hch : (𝔠 : Cardinal.{0}
         hL.comp (tendsto_atTop_mono (fun m => show m ≤ 2 * m + 1 by omega) tendsto_id)
       have hev1 : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 L) := by
         refine hev.congr fun m => ?_
-        rw [hf (2 * m)]; simp [show (2 * m) % 2 = 0 by omega]
+        rw [hf (2 * m)]; simp only [show (2 * m) % 2 = 0 by omega, ↓reduceIte]
       have hod0 : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 L) := by
         refine hod.congr fun m => ?_
-        rw [hf (2 * m + 1)]; simp [show (2 * m + 1) % 2 = 1 by omega]
+        rw [hf (2 * m + 1)]; simp only [show (2 * m + 1) % 2 = 1 by omega, one_ne_zero, ↓reduceIte]
       have h10 : (1 : ℝ) = 0 :=
         (tendsto_nhds_unique tendsto_const_nhds hev1).trans
           (tendsto_nhds_unique tendsto_const_nhds hod0).symm
@@ -3960,8 +3978,8 @@ theorem isMengerSpace_iff_wins {X : Type*} [TopologicalSpace X] :
         ⟨univ, mem_iUnion.mpr ⟨i, by simp⟩, subset_univ s⟩⟩
       by_cases hn : n = i
       · subst n
-        simpa using hi
-      simp [hn]
+        simpa only [↓reduceIte, singleton_subset_iff, finite_singleton, and_true] using hi
+      simp only [hn, ↓reduceIte, empty_subset, finite_empty, and_self]
     choose! F hs hc using aux
     refine ⟨F, ?_, fun U hu ↦ ⟨hs U hu, hc U hu⟩⟩
     intro U V n he

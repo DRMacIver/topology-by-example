@@ -510,7 +510,8 @@ theorem level_succ (k : ℕ) (f : List Bool → ℝ) :
 theorem level_sum (k : ℕ) (μ : CantorProbMeasure) :
     (∑ s : Fin k → Bool, μ.val (List.ofFn s)) = 1 := by
   induction k with
-  | zero => simpa using μ.property.2.1
+  | zero => simpa only [Finset.univ_unique, List.ofFn_zero, Finset.sum_const,
+      Finset.card_singleton, one_smul] using μ.property.2.1
   | succ k ih =>
     rw [level_succ k μ.val]
     simpa only [← μ.property.2.2] using ih
@@ -665,7 +666,7 @@ private theorem Ranked.union {F G : I → Set X} (hf : Ranked F) (hg : Ranked G)
     · exact hg
   have eq : (fun i ↦ F i ∪ G i) = (fun i ↦ ⋃ b, S b i) := by
     ext i x
-    simp [S]
+    simp only [mem_union, mem_iUnion, Bool.exists_bool, Bool.false_eq_true, ↓reduceIte, S]
   exact eq.symm ▸ ranked_iUnion S hs
 
 private theorem Ranked.inter {F G : I → Set X} (hf : Ranked F) (hg : Ranked G) :
@@ -710,17 +711,19 @@ private theorem congr (h : Rect r) (he : ∀ i j, s i j ↔ r i j) : Rect s :=
 
 private theorem disj (hr : Rect r) (hs : Rect s) : Rect (fun i j ↦ r i j ∨ s i j) := by
   let t : Bool → I → J → Prop := fun b ↦ if b then s else r
-  refine (Rect.sup t ?_).congr fun i j ↦ by simp [t]
+  refine (Rect.sup t ?_).congr fun i j ↦ by simp only [Bool.exists_bool, Bool.false_eq_true,
+      ↓reduceIte, t]
   rintro (_ | _)
   · exact hr
   · exact hs
 
 private theorem conj (hr : Rect r) (hs : Rect s) : Rect (fun i j ↦ r i j ∧ s i j) :=
-  (hr.neg.disj hs.neg).neg.congr fun _ _ ↦ by simp
+  (hr.neg.disj hs.neg).neg.congr fun _ _ ↦ by simp only [not_or, not_not]
 
 private theorem all [Countable K] (t : K → I → J → Prop) (h : ∀ k, Rect (t k)) :
     Rect (fun i j ↦ ∀ k, t k i j) :=
-  (Rect.sup (fun k i j ↦ ¬ t k i j) fun k ↦ (h k).neg).neg.congr fun _ _ ↦ by simp
+  (Rect.sup (fun k i j ↦ ¬ t k i j) fun k ↦ (h k).neg).neg.congr fun _ _ ↦ by simp only [
+      not_exists, not_not]
 
 private theorem swap (hr : Rect r) : Rect (fun j i ↦ r i j) := by
   induction hr with
@@ -729,7 +732,8 @@ private theorem swap (hr : Rect r) : Rect (fun j i ↦ r i j) := by
   | sup t _ ih => exact Rect.sup (fun k j i ↦ t k i j) ih
 
 private theorem countable_right [Countable J] (r : I → J → Prop) : Rect r :=
-  (Rect.sup (fun k i j ↦ r i k ∧ j = k) fun k ↦ Rect.box _ _).congr fun _ _ ↦ by simp
+  (Rect.sup (fun k i j ↦ r i k ∧ j = k) fun k ↦ Rect.box _ _).congr fun _ _ ↦ by simp only [
+      ↓existsAndEq, and_true]
 
 /-- Equality of ordinal codes is a countable intersection of tests on individual bits. -/
 private theorem eq_code (f : I → OmegaOne) (g : J → OmegaOne) :
@@ -845,7 +849,7 @@ private theorem Rect.ranked {r : I → J → Prop} (h : Rect r) (E : J → Set X
     · simpa only [hi, true_and] using ha
     · have he : subunion E (fun j ↦ p i ∧ q j) = ∅ := by
         ext x
-        simp [subunion, hi]
+        simp only [subunion, hi, false_and, exists_false, ofPred_false, mem_empty_iff_false]
       change Level X a (subunion E fun j ↦ p i ∧ q j)
       rw [he]
       exact level_empty _
@@ -940,7 +944,8 @@ public theorem hasBoundedBorelClass [SecondCountableTopology X] [MetrizableSpace
     have hb (p : J n → Prop) : IsBorelSet (subunion (E n) p) := by
       have eq : subunion (E n) p = f ⁻¹' ⋃ U : J n, ⋃ _ : p U, U.val.val := by
         ext x
-        simp [subunion, E]
+        simp only [subunion, mem_preimage, mem_ofPred_eq, preimage_iUnion, mem_iUnion, exists_prop,
+            E]
       rw [eq]
       exact hf _ (isOpen_iUnion fun U ↦ isOpen_iUnion fun _ ↦
         hB.isOpen (mem_iUnion.mpr ⟨n, U.val.property⟩))
@@ -1309,7 +1314,7 @@ theorem orbit_iff (c d : Tables R) :
     refine ⟨e, ?_⟩
     funext q
     rcases q with ⟨⟨k, r⟩, a⟩
-    simpa [relabel, comp_def] using he k r (e.symm ∘ a)
+    simpa only [relabel, comp_def, Equiv.apply_symm_apply] using he k r (e.symm ∘ a)
 
 variable [Countable (Σ k, R k)]
 
@@ -1416,7 +1421,7 @@ private theorem cantor_uncountable : Uncountable (ℕ → Bool) := by
   intro f hf
   obtain ⟨n, hn⟩ := hf fun m => !(f m m)
   have h := congrFun hn n
-  simp at h
+  simp only [Bool.eq_not_self] at h
 
 private theorem no_cantor {P : Tables R → Prop}
     (thin : ¬ ∃ D : Set (Tables R), D.Nonempty ∧ Perfect D ∧ (∀ c ∈ D, P c) ∧
@@ -1466,7 +1471,7 @@ theorem not_vaught_of_thin {F : (Fin 0 → ℕ) → Tables R → Prop} (hf : Adm
   let act := fun (g : Equiv.Perm ℕ) (x : Shrink.{0} Y) =>
     e.symm ⟨relabel g (e x).val, hstable g (e x)⟩
   have hact (g : Equiv.Perm ℕ) (x : Shrink.{0} Y) :
-      (e (act g x)).val = relabel g (e x).val := by simp [act]
+      (e (act g x)).val = relabel g (e x).val := by simp only [Homeomorph.apply_symm_apply, act]
   have action : IsContinuousGroupAction act := by
     refine ⟨?_, ?_, ?_⟩
     · have hr : Continuous (uncurry (relabel (R := R))) := ha
@@ -1574,13 +1579,14 @@ private theorem opposite : ∃ x : X, (∀ k ∈ p.stem, x k = p.bits k) ∧
   · intro k hk
     have h : ¬∃ i, k ∈ p.block i :=
       fun ⟨i, hi⟩ ↦ Finset.disjoint_left.1 (p.free i) hk hi
-    simp [x, h]
+    simp only [h, ↓reduceDIte, x]
   · intro i k hk
     have h : ∃ j, k ∈ p.block j := ⟨i, hk⟩
     have he : h.choose = i := by
       by_contra hne
       exact Finset.disjoint_left.1 (p.sep hne) h.choose_spec hk
-    simp [x, h, he]
+    simp only [h, ↓reduceDIte, he, ne_eq, Bool.not_eq_eq_eq_not, Bool.eq_not_self,
+        not_false_eq_true, x]
 
 /-- Every pattern represents a nonempty set. -/
 theorem ne : p.body.Nonempty := by
@@ -1595,7 +1601,7 @@ theorem closed : IsClosed p.body := by
       (⋂ k ∈ p.stem, {x : X | x k = p.bits k}) ∩
         ⋂ i, ⋃ k ∈ p.block i, {x : X | x k ≠ p.word i k} := by
     ext x
-    simp [body]
+    simp only [body, ne_eq, mem_ofPred_eq, mem_inter_iff, mem_iInter, mem_iUnion, exists_prop]
   rw [he]
   refine IsClosed.inter (isClosed_iInter fun k ↦ isClosed_iInter fun _ ↦ ?_)
     (isClosed_iInter fun i ↦ isClosed_biUnion_finset fun k _ ↦ ?_)
@@ -1718,7 +1724,8 @@ private theorem merge (q : Pattern) (hl : p.label = q.label)
   have he : p.stem = q.stem := congrArg Prod.fst hl
   have hb (k) (hk : k ∈ p.stem) : p.bits k = q.bits k := by
     have h : k ∈ p.label.2 ↔ k ∈ q.label.2 := by rw [hl]
-    simpa [label, hk, show k ∈ q.stem from he ▸ hk] using h
+    simpa only [label, Finset.mem_filter, hk, true_and, show k ∈ q.stem from he ▸ hk,
+        Bool.coe_iff_coe] using h
   obtain ⟨B, hd, hs, hc⟩ := disjoint_halves p.block q.block p.sep q.sep
   have pos (i) : (B i).Nonempty := by
     rw [← Finset.card_pos, hc]
@@ -1898,12 +1905,15 @@ private theorem summable_steps (x : Torus) (b : BitSeq) (p : ℕ) (hp : 3 ≤ p)
     _ ≤ ∑ _ : Fin (m ^ 2) × Bool, (2 * π / m) ^ p :=
       Finset.sum_le_sum fun j _ => pow_le_pow_left₀ (abs_nonneg _) (step_estimate x b ⟨i, j⟩) p
     _ = (m : ℝ) ^ 2 * 2 * M / (m : ℝ) ^ p := by
-      simp [M, div_pow, ← mul_div_assoc]
+      simp only [div_pow, Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin,
+          Fintype.card_bool, nsmul_eq_mul, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat,
+          ← mul_div_assoc, M]
     _ ≤ (m : ℝ) ^ 2 * 2 * M / (m : ℝ) ^ 3 :=
       div_le_div_of_nonneg_left (by unfold M; positivity) (by positivity)
         (pow_le_pow_right₀ hm' hp)
     _ = 2 * M / 2 / 2 ^ i := by
-      have he : (m : ℝ) = 2 ^ i * 2 := by simp [m, width, pow_succ]
+      have he : (m : ℝ) = 2 ^ i * 2 := by simp only [width, pow_succ, Nat.cast_mul, Nat.cast_pow,
+          Nat.cast_ofNat, m]
       rw [he]
       field_simp
 
@@ -2066,7 +2076,7 @@ private def branch (t : ℝ) (k : ℕ) : Bool :=
 
 private theorem branch_walk (t : ℝ) (k : ℕ) : word k (branch μ t) = walk μ t k := by
   induction k with
-  | zero => simp [word, walk]
+  | zero => simp only [word, List.ofFn_zero, walk]
   | succ k ih => rw [word_succ, ih, walk, branch]
 
 private theorem branch_measurable : Measurable (branch μ) := by
@@ -2082,7 +2092,9 @@ private theorem branch_measurable : Measurable (branch μ) := by
       convert! ((Measurable.of_discrete (f := fun s : List Bool => s ++ [true])).comp ih).piecewise
         hm ((Measurable.of_discrete (f := fun s : List Bool => s ++ [false])).comp ih) using 1
       · ext t : 1
-        simp [walk, Set.piecewise, apply_ite, decide_eq_true_eq]
+        simp only [walk, piecewise, comp_apply, mem_ofPred_eq, apply_ite,
+            List.append_cancel_left_eq, List.cons.injEq, decide_eq_true_eq, and_true,
+            decide_eq_false_iff_not, not_le, ite_self_left, imp_self]
       · exact Classical.decPred _
   apply Measurable.of_eval
   intro k
@@ -2090,14 +2102,16 @@ private theorem branch_measurable : Measurable (branch μ) := by
     (measurable_id' : Measurable (fun t : ℝ => t))
   convert! (measurable_const (a := true)).piecewise hm (measurable_const (a := false)) using 1
   · ext t : 1
-    simp [branch, Set.piecewise]
+    simp only [branch, piecewise, comp_apply, mem_ofPred_eq, Bool.ite_false_right, Bool.and_true]
   · exact Classical.decPred _
 
 private theorem preimage_branch (s : List Bool) :
     branch μ ⁻¹' cell s ∩ Ico 0 1 = Ico (leftEnd μ s) (leftEnd μ s + μ.val s) := by
   induction s using List.reverseRecOn with
   | nil =>
-    simp [cell, leftEnd, μ.property.2.1]
+    simp only [cell, List.length_nil, Fin.getElem_fin, IsEmpty.forall_iff, ofPred_true,
+        preimage_univ, subset_univ, inf_of_le_right, leftEnd, List.reverseRec_nil, μ.property.2.1,
+        zero_add]
   | append_singleton s b ih =>
     ext t
     have ht := Set.ext_iff.mp ih t
@@ -2106,13 +2120,13 @@ private theorem preimage_branch (s : List Bool) :
     have he : word s.length (branch μ t) ++ [branch μ t s.length] = s ++ [b] ↔
         word s.length (branch μ t) = s ∧ branch μ t s.length = b := by
       refine ⟨fun h => ?_, ?_⟩
-      · simpa using List.append_inj h (word_length _ _)
+      · simpa only [List.cons.injEq, and_true] using List.append_inj h (word_length _ _)
       · rintro ⟨ha, hb⟩
         rw [ha, hb]
     rw [he, and_right_comm, ht]
     have hd : leftEnd μ (s ++ [b]) = leftEnd μ s +
         if b then μ.val (s ++ [false]) else 0 := by
-      simp [leftEnd]
+      simp only [leftEnd, List.reverseRec_concat]
     rw [hd]
     have hs := μ.property.2.2 s
     have hf := μ.property.1 (s ++ [false])
@@ -2121,7 +2135,7 @@ private theorem preimage_branch (s : List Bool) :
       fun h => (branch_walk μ t s.length).symm.trans (ht.mpr h).1
     have hi (h : leftEnd μ s ≤ t ∧ t < leftEnd μ s + μ.val s) :
         branch μ t s.length = decide (leftEnd μ s + μ.val (s ++ [false]) ≤ t) := by
-      simp [branch, hw h, splitAt]
+      simp only [branch, splitAt, hw h]
     cases b <;> simp only [Bool.false_eq_true, ite_false, ite_true, add_zero] <;>
       constructor
     all_goals
@@ -2148,7 +2162,8 @@ theorem coded_cell (s : List Bool) : coded μ (cell s) = ENNReal.ofReal (μ.val 
 
 instance : IsProbabilityMeasure (coded μ) where
   measure_univ := by
-    have h : cell [] = univ := by ext; simp [cell]
+    have h : cell [] = univ := by ext; simp only [cell, List.length_nil, Fin.getElem_fin,
+        IsEmpty.forall_iff, ofPred_true, mem_univ]
     rw [← h, coded_cell, μ.property.2.1, ENNReal.ofReal_one]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0568
@@ -2255,9 +2270,11 @@ theorem one_le_dist_indicatorPoint {S T : Set ℕ} (h : S ≠ T) :
   refine le_trans ?_ (dist_coe_le_dist n)
   by_cases hS : n ∈ S
   · have hT : n ∉ T := fun hT => hn ⟨fun _ => hT, fun _ => hS⟩
-    simp [indicatorPoint, hS, hT]
+    simp only [indicatorPoint, mkOfDiscrete_apply, hS, ↓reduceIte, hT, dist_zero_right, norm_one,
+        Std.le_refl]
   · have hT : n ∈ T := by tauto
-    simp [indicatorPoint, hS, hT]
+    simp only [indicatorPoint, mkOfDiscrete_apply, hS, ↓reduceIte, hT, dist_zero, norm_one,
+        Std.le_refl]
 
 /-- The space `ℓ^∞ = ℕ →ᵇ ℝ` is not separable. -/
 theorem not_separableSpace : ¬ SeparableSpace (ℕ →ᵇ ℝ) := by
@@ -2368,12 +2385,13 @@ private theorem padded {A : Set X} {ε : ℝ} (hε : 0 < ε)
       refine ((hasSum_geometric_of_lt_one (show 0 ≤ r by norm_num [r])
         (show r < 1 by norm_num [r])).mul_left (r ^ L)).congr_fun ?_
       intro n
-      simp [f, F, pow_add]
+      simp only [add_lt_iff_neg_right, not_lt_zero, ↓reduceIte, add_tsub_cancel_right,
+          Finset.card_range, pow_add, f, F]
     have hhead : ∑ i ∈ Finset.range K, f i = (K : ℝ) * r ^ s.card := by
       calc
         _ = ∑ _ ∈ Finset.range K, r ^ s.card :=
-          Finset.sum_congr rfl fun i hi ↦ by simp [f, F, Finset.mem_range.1 hi]
-        _ = _ := by simp
+          Finset.sum_congr rfl fun i hi ↦ by simp only [Finset.mem_range.1 hi, ↓reduceIte, f, F]
+        _ = _ := by simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     refine ⟨_, (hasSum_nat_add_iff (f := f) K).1 hsum, ?_⟩
     have htail : r ^ L * (1 - r)⁻¹ < ε / 2 := by
       rw [show (1 - r)⁻¹ = 2 by norm_num [r]]
@@ -2413,9 +2431,10 @@ private theorem row {A : Set X} {m k : ℕ} (slot : Fin k × Fin m → ℕ)
     refine ⟨fun i ↦ ⟨_, hn i⟩, ?_⟩
     intro a ha
     obtain ⟨b, -, rfl⟩ := Finset.mem_image.1 ha
-    simp [v, hi.extend_apply]
+    simp only [ne_eq, hi.extend_apply, Prod.mk.eta, v]
   · have hs : s.card = m * k := by
-      simp [s, Finset.card_image_of_injective _ hi, Fintype.card_prod, Nat.mul_comm]
+      simp only [Finset.card_image_of_injective _ hi, Finset.card_univ, Fintype.card_prod,
+          Fintype.card_fin, Nat.mul_comm, s]
     rw [count_words, Nat.cast_pow, Nat.cast_sub Nat.one_le_two_pow, Nat.cast_one, Nat.cast_pow,
       Nat.cast_ofNat, hs, pow_mul, inv_pow, div_eq_mul_inv, mul_pow]
 
@@ -2492,7 +2511,7 @@ theorem witness : ∃ p : Pattern, IsMeagre p.body ∧ Cheap p.body := by
       word := fun _ _ ↦ false
       pos := fun i ↦ Finset.card_pos.1 (by rw [hcard]; exact Nat.succ_pos _)
       sep := hsep
-      free := fun _ ↦ by simp
+      free := fun _ ↦ by simp only [Finset.disjoint_empty_left]
       grow := hgrow }
   have : Infinite p.I := Infinite.of_injective
     (fun n : ℕ ↦ (⟨n, ⟨0, (hk n).1⟩⟩ : I)) (fun _ _ h ↦ congrArg Sigma.fst h)
@@ -2554,11 +2573,11 @@ private def back (x : X) : X := fun k ↦ (b (σ.symm k)).symm (x (σ.symm k))
 
 private theorem back_act (x : X) : back σ b (act σ b x) = x := by
   ext k
-  simp [act, back]
+  simp only [back, act, Equiv.apply_symm_apply, Equiv.symm_apply_apply]
 
 private theorem act_back (x : X) : act σ b (back σ b x) = x := by
   ext k
-  simp [act, back]
+  simp only [act, back, Equiv.symm_apply_apply, Equiv.apply_symm_apply]
 
 private def pull (p : Pattern) : Pattern where
   stem := p.stem.image σ
@@ -2626,7 +2645,7 @@ theorem translate (y : X) (A : Set X) (ha : A ∈ system.small) :
   let c (i : ℕ) (a : Bool) := xor a (y i)
   have inv (i : ℕ) : Function.Involutive (c i) := by
     intro a
-    simp [c]
+    simp only [Bool.bne_self_right, c]
   exact invariant (Equiv.refl ℕ) (fun i ↦ ⟨c i, c i, inv i, inv i⟩) A ha
 
 end Pattern
@@ -2726,7 +2745,7 @@ private theorem cheap_cover {U : Set (ℕ → Bool)} (hU : IsOpen U) {ε : ℝ} 
     · by_cases hj : firstInside U (e j)
       · simpa [V, hi, hj] using firstInside_disjoint hi hj (e.injective.ne hij)
       · simp [V, hj]
-    · simp [V, hi]
+    · simp only [hi, ↓reduceIte, empty_disjoint, V]
   have hu : (⋃ i, V i) ⊆ U := by
     refine iUnion_subset fun i => ?_
     unfold V
@@ -2743,8 +2762,9 @@ private theorem cheap_cover {U : Set (ℕ → Bool)} (hU : IsOpen U) {ε : ℝ} 
       _ ≤ ∑' n, (coded μ (V n) + (δ n : ℝ≥0∞)) := by
         refine tsum_le_tsum fun n => ?_
         by_cases hn : firstInside U (e n)
-        · simp [s, V, hn, coded_cell]
-        · simpa [s, V, hn] using ENNReal.ofReal_le_ofReal (ha n)
+        · simp only [hn, ↓reduceIte, coded_cell, self_le_add_right, s, V]
+        · simpa only [hn, ↓reduceIte, measure_empty, zero_add, ENNReal.ofReal_le_coe,
+            ENNReal.ofReal_coe_nnreal, s, V] using ENNReal.ofReal_le_ofReal (ha n)
       _ = coded μ (⋃ i, V i) + ∑' n, (δ n : ℝ≥0∞) := by
         rw [tsum_add, measure_iUnion hv hm]
       _ < ENNReal.ofReal (ε / 2) + ENNReal.ofReal (ε / 2) :=
@@ -3230,7 +3250,7 @@ private theorem inner_le (k : ℕ) (μ ν : CantorProbMeasure) :
   · rw [measureReal_def, measureReal_def, coded_cell, coded_cell,
       ENNReal.toReal_ofReal (μ.property.1 _), ENNReal.toReal_ofReal (ν.property.1 _)]
     linarith [neg_le_abs (μ.val (List.ofFn s) - ν.val (List.ofFn s))]
-  · simp
+  · simp only [measureReal_empty, zero_add, abs_nonneg]
 
 /-- Variation controls discrepancies on open sets. -/
 theorem open_le_tv (hU : IsOpen U) (μ ν : CantorProbMeasure) :
@@ -3551,7 +3571,7 @@ theorem tv_shift {f : G → CantorProbMeasure}
     refine tendsto_order.mpr ⟨fun _ ha ↦ .of_forall fun _ ↦ ha.trans_le
       (tv_nonneg _ _), fun ε hε ↦ ?_⟩
     obtain ⟨i, hci⟩ := hc _ (he x) (ε / 2) (by positivity)
-    have hlt : g i (x + 0) < ε / 2 := by simpa [g] using hci
+    have hlt : g i (x + 0) < ε / 2 := by simpa only [add_zero] using hci
     filter_upwards [(hx i).eventually (gt_mem_nhds hlt)] with n hn
     refine (tv_triangle _ (c i) _).trans_lt ?_
     rw [tv_swap (c i)]
@@ -3679,7 +3699,7 @@ private theorem expect_eval (i : ℕ) (g : Bits (width i) → ℝ) :
     _ = ∫ b : BitSeq, (𝔼 u, g (b i + u)) ∂bitsProb := by
       simp only [Finset.expect_eq_sum_div_card, integral_div]
       rw [integral_finsetSum _ fun u _ ↦ hi u]
-    _ = _ := by simp [hv]
+    _ = _ := by simp only [hv, integral_const, probReal_univ, smul_eq_mul, one_mul]
 
 private theorem cont_steps : Continuous steps := by
   refine continuous_pi fun i ↦ ?_
@@ -3691,8 +3711,10 @@ private theorem steps_delta (b : BitSeq) (i : ℕ) (u : Bits (width i)) :
   funext j
   by_cases h : j = i
   · subst j
-    simp [steps, bitDelta, liftBlock]
-  · simp [steps, bitDelta, liftBlock, Pi.single_eq_of_ne h]
+    simp only [steps, bitDelta, Pi.add_apply, Pi.single_eq_same, liftBlock, AddMonoidHom.coe_mk,
+        ZeroHom.coe_mk, Pi.sub_apply, sub_self, zero_add]
+  · simp only [steps, bitDelta, Pi.add_apply, Pi.single_eq_of_ne h, add_zero, liftBlock,
+      AddMonoidHom.coe_mk, ZeroHom.coe_mk, Pi.sub_apply, sub_zero]
 
 variable (f : Torus → CantorProbMeasure)
 
@@ -3841,7 +3863,8 @@ private lemma half_series (j : ∀ i, Fin (width i ^ 2)) {φ : ℕ → ℕ} (hm 
       filter_upwards [eventually_gt_atTop k] with n hn
       dsimp only [z]
       rw [Finset.sum_apply, Finset.sum_eq_single_of_mem k (Finset.mem_range.mpr hn)]
-      · simp [a, b, liftBlock]
+      · simp only [mem_range, exists_apply_eq_apply, ↓reduceIte, liftBlock, AddMonoidHom.coe_mk,
+          ZeroHom.coe_mk, Pi.single_eq_same, a, b]
       · intro l _ hl
         exact Pi.single_eq_of_ne (M := fun i ↦ Block (width i))
           (hm.injective.ne hl.symm) _
@@ -3866,7 +3889,7 @@ private lemma cylinder_bound (μ : CantorProbMeasure) (s : List Bool) : ‖μ.va
 
 private lemma tv_self_zero (μ : CantorProbMeasure) : tv μ μ = 0 := by
   have h : Tendsto (fun k ↦ tvk k μ μ) atTop (𝓝 0) := by
-    simp [tvk]
+    simp only [tvk, sub_self, abs_zero, Finset.sum_const_zero, tendsto_const_nhds_iff]
   exact tendsto_nhds_unique (tv_tendsto _ _) h
 
 private lemma tv_of_coordinate_limit (f : ℕ → CantorProbMeasure) (μ : CantorProbMeasure)
@@ -3879,7 +3902,7 @@ private lemma tv_of_coordinate_limit (f : ℕ → CantorProbMeasure) (μ : Canto
   let T := ∑' k, d k
   have hsum (n m : ℕ) (hn : n ≤ m) : tv (f n) (f m) + S n ≤ S m := by
     induction m, hn using Nat.le_induction with
-    | base => simp [tv_self_zero]
+    | base => simp only [tv_self_zero, zero_add, Std.le_refl]
     | succ m _ ih =>
       have he : S (m + 1) = S m + tv (f m) (f (m + 1)) := Finset.sum_range_succ d m
       linarith [tv_triangle (f n) (f m) (f (m + 1))]
@@ -4100,7 +4123,7 @@ theorem proved : LovelandDoubleMidsetConjecture := by
     rw [hset]
     change Cardinal.toENat (#(midset a b)) = 2
     rw [hmid a b hab]
-    simp
+    simp only [Cardinal.toENat_ofNat]
   obtain ⟨e⟩ := TopologyByExample.DoubleMidset.theorem_A hdmp
   exact ⟨e.trans circleHomeomorphUnitSphereOne⟩
 

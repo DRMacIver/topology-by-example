@@ -140,17 +140,17 @@ private theorem arcJoined_escape {U : Set CompactComplement} {x y : U} (f : ℝ 
     rcases lt_trichotomy s 0 with hs | rfl | hs
     · apply (continuousAt_const (y := x.val)).congr
       filter_upwards [Iio_mem_nhds hs] with t ht
-      simp [g, (mem_Iio.mp ht).le]
+      simp only [(mem_Iio.mp ht).le, ↓reduceIte, g]
     · change Tendsto g (𝓝 0) (𝓝 (g 0))
       rw [← nhdsLE_sup_nhdsGT, tendsto_sup, show g 0 = x.val by simp [g]]
       constructor
       · apply tendsto_const_nhds.congr'
         filter_upwards [self_mem_nhdsWithin] with t ht
-        simp [g, mem_Iic.mp ht]
+        simp only [mem_Iic.mp ht, ↓reduceIte, g]
       · apply tendsto_nhds_of_tendsto_cocompact
         apply (hlim.comp tendsto_inv_nhdsGT_zero).congr'
         filter_upwards [self_mem_nhdsWithin] with t ht
-        simp [g, (mem_Ioi.mp ht).not_ge]
+        simp only [Function.comp_apply, (mem_Ioi.mp ht).not_ge, ↓reduceIte, toReal_ofReal, g]
     · apply (continuous_ofReal.continuousAt.comp (hf.continuousAt.comp
         (continuousAt_inv₀ hs.ne'))).congr
       filter_upwards [Ioi_mem_nhds hs] with t ht
@@ -619,7 +619,7 @@ private theorem sector_constant {f : KnasterKuratowskiFan → KnasterKuratowskiF
     refine Continuous.if ?_ (continuous_toFan.comp ?_) continuous_const
     · rw [show {x | foot x ∈ V} = foot ⁻¹' V from rfl,
         (hv.preimage continuous_foot).frontier_eq]
-      simp
+      simp only [mem_empty_iff_false, IsEmpty.forall_iff, implies_true]
     · unfold shrink
       fun_prop
   have hn (z : params) (ε : ℝ) (he : 0 < ε) :
@@ -636,7 +636,7 @@ private theorem sector_constant {f : KnasterKuratowskiFan → KnasterKuratowskiF
         linarith
       exact (dist_legPoint_apex_le (cantorSet_subset_unitInterval (shrink ha y).property.1)
         (shrink ha y).property.2.1.2.le).trans_lt (by linarith [shrink_le ha y])
-    simpa using he
+    simpa only [dist_self] using he
   have hsub : f '' insert apexPt (range g) ⊆ {apexPt}ᶜ := by
     rintro _ ⟨z, hz, rfl⟩
     rcases hz with rfl | ⟨w, rfl⟩
@@ -743,7 +743,7 @@ private theorem exists_peak {f : KnasterKuratowskiFan → KnasterKuratowskiFan}
     intro r hr
     by_contra! h
     have hh := closure_mono (bad_anti f h.le) (show c ∈ closure (bad f r) from hr)
-    simp [he] at hh
+    simp only [he, finite_empty, Finite.isClosed, IsClosed.closure_eq, mem_empty_iff_false] at hh
   refine ⟨sSup S, ?_, (csSup_le hn hub).trans_lt hb, ?_, ?_⟩
   · obtain ⟨x, ⟨hx, hne⟩, hfoot⟩ := hc
     obtain ⟨r, hr, hr'⟩ := exists_between hx
@@ -916,12 +916,13 @@ private theorem obstruction (f : E →L[ℝ] ℝ) {w : E} (hw : 0 < f w)
     · simp only [map_add, map_smul, smul_eq_mul]
       exact add_nonneg (mul_nonneg ha hu'.le) (mul_nonneg hb hy.2.1)
     · rcases ha.eq_or_lt with h | h
-      · simp [← h, show b = 1 by linarith, hy.2.2]
+      · simp only [← h, zero_smul, show b = 1 by linarith, one_smul, zero_add, ne_eq, hy.2.2,
+          not_false_eq_true]
       · intro heq
         have hpos : 0 < f (a • u + b • y) := by
           simp only [map_add, map_smul, smul_eq_mul]
           exact add_pos_of_pos_of_nonneg (mul_pos h hu') (mul_nonneg hb hy.2.1)
-        simp [heq] at hpos
+        simp only [heq, map_zero, lt_self_iff_false] at hpos
   have : ContractibleSpace P := hP.contractibleSpace
     ⟨u, hu, hu'.le, fun hz ↦ by simp [hz] at hu'⟩
   let g : P → half f := fun z ↦ ⟨z.val, z.property.2.1⟩
@@ -950,7 +951,8 @@ private theorem obstruction (f : E →L[ℝ] ℝ) {w : E} (hw : 0 < f w)
   obtain ⟨t, ht, ht'⟩ := exists_between hδ
   let j (z : sphere (0 : E) 1) := c + t • z.val
   have hj (z) : dist (j z) c = t := by
-    simp [j, dist_eq_norm, norm_smul, abs_of_pos ht, mem_sphere_zero_iff_norm.mp z.property]
+    simp only [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos ht,
+        mem_sphere_zero_iff_norm.mp z.property, mul_one, j]
   have htgt (z) : j z ∈ e.target := (hd ((mem_ball).mpr ((hj z).trans_lt ht'))).1
   let i : sphere (0 : E) 1 → P := fun z ↦ ⟨(e.symm (j z)).val,
     (hd ((mem_ball).mpr ((hj z).trans_lt ht'))).2, (e.symm (j z)).property, by
@@ -982,10 +984,11 @@ private theorem real_sphere : ¬ContractibleSpace (sphere (0 : ℝ) 1) := by
   intro h
   have hc : IsPreconnected (sphere (0 : ℝ) 1) := isPreconnected_iff_preconnectedSpace.mpr
     inferInstance
-  have hm : (-1 : ℝ) ∈ sphere (0 : ℝ) 1 := by simp
-  have hp : (1 : ℝ) ∈ sphere (0 : ℝ) 1 := by simp
+  have hm : (-1 : ℝ) ∈ sphere (0 : ℝ) 1 := by simp only [mem_sphere_iff_norm, sub_zero, norm_neg,
+      norm_one]
+  have hp : (1 : ℝ) ∈ sphere (0 : ℝ) 1 := by simp only [mem_sphere_iff_norm, sub_zero, norm_one]
   have hz := hc.Icc_subset hm hp (show (0 : ℝ) ∈ Icc (-1) 1 by norm_num)
-  simp at hz
+  simp only [mem_sphere_iff_norm, sub_self, norm_zero, zero_ne_one] at hz
 
 /-- A chart at the undoubled endpoint would give an open real interval
 there, impossible since the punctured interval has two components. -/
@@ -1391,7 +1394,7 @@ private theorem word_closed (x : Gustin) (k : ℕ) (s : Word)
   | inl w =>
     obtain ⟨t, ht, r, hr, h₁⟩ := hw'
     obtain ⟨u, hu, v, hv, h₂⟩ := hw
-    have he : u = s.val := by simpa [trunks] using hu
+    have he : u = s.val := by simpa only [trunks, Finset.mem_singleton] using hu
     subst u
     refine ⟨t, ht, ?_⟩
     rcases List.append_eq_append_iff.mp (hr.symm.trans hv) with ⟨a, ha, h'⟩ | ⟨a, ha, h'⟩
@@ -1551,7 +1554,7 @@ theorem opc (_ : T1Space X) (_ : AlmostDiscreteSpace X) : LocallyHausdorffSpace 
   induction x using OnePoint.rec with
   | infty => exact (hi rfl).elim
   | coe x =>
-    simpa using isOpen_image_coe.mpr (hp x (fun he ↦ hx (by rw [he])))
+    simpa only [image_singleton] using isOpen_image_coe.mpr (hp x (fun he ↦ hx (by rw [he])))
 
 omit [TopologicalSpace X] in
 /-- The exceptional pair consists of the two points at infinity. -/
@@ -1826,7 +1829,8 @@ theorem arcJoined_of_specializing_endpoints {X : Type*} [TopologicalSpace X]
   let p : Path x y :=
     { toFun := Function.update g 1 y
       continuous_toFun := continuous_update_of_specializes hg hgy
-      source' := by simp [g]
+      source' := by simp only [ne_eq, zero_ne_one, not_false_eq_true, Function.update_of_ne,
+          Function.update_self, g]
       target' := by simp }
   have hform (t : unitInterval) : p t = if t = 1 then y else if t = 0 then x else f t := by
     simp only [p, g, Path.coe_mk_mk, Function.update_apply]
@@ -1999,7 +2003,7 @@ private theorem arcJoined_infty (p : ConeLexicographicSquare) :
     let f (s : unitInterval) := ray p.1 (homeomorphUnitInterval.symm s)
     have hf : Continuous f := (continuous_ray _).comp homeomorphUnitInterval.symm.continuous
     have hi : Function.Injective f := fun s t he ↦ by
-      simpa [f] using congrArg height he
+      simpa only [height_ray, Homeomorph.apply_symm_apply, f] using congrArg height he
     have h := (arcJoined_unit p.2.val 1).map hf hi
     simp only [f, homeomorphUnitInterval_symm_coe, homeomorphUnitInterval_symm_one] at h
     exact h
@@ -2041,7 +2045,8 @@ private noncomputable def specializationStep {x z : X} (h : x ⤳ z) : Path x z 
   toFun := Set.piecewise {1} (fun _ ↦ z) (fun _ ↦ x)
   continuous_toFun := isClosed_singleton.continuous_piecewise_of_specializes
     continuous_const continuous_const fun _ ↦ h
-  source' := by simp
+  source' := by simp only [mem_singleton_iff, zero_ne_one, not_false_eq_true,
+      piecewise_eq_of_notMem]
   target' := by simp
 
 /-- An ultraconnected space times a nontrivial arc-connected space is arc connected. -/
@@ -2177,11 +2182,13 @@ theorem uniformCone_hereditarilyLindelofSpace_iff :
         | none =>
           change UniformCone.apex ∈ s ↔
             UniformCone.apex ∈ insert UniformCone.apex (UniformCone.of '' (UniformCone.of ⁻¹' s))
-          simp [ha]
+          simp only [ha, mem_insert_iff, mem_image, mem_preimage, Prod.exists, Subtype.exists,
+              mem_Ioc, true_or]
         | some p =>
           change UniformCone.of p ∈ s ↔
             UniformCone.of p ∈ insert UniformCone.apex (UniformCone.of '' (UniformCone.of ⁻¹' s))
-          simp [UniformCone.of_ne_apex, UniformCone.of_injective.eq_iff]
+          simp only [mem_insert_iff, UniformCone.of_ne_apex, mem_image, mem_preimage,
+              UniformCone.of_injective.eq_iff, exists_eq_right, false_or]
       rw [hseq]
       exact hof.insert UniformCone.apex
     · have hseq : s = UniformCone.of '' (UniformCone.of ⁻¹' s) := by
@@ -2190,11 +2197,11 @@ theorem uniformCone_hereditarilyLindelofSpace_iff :
         | none =>
           change UniformCone.apex ∈ s ↔
             UniformCone.apex ∈ UniformCone.of '' (UniformCone.of ⁻¹' s)
-          simp [ha, UniformCone.of_ne_apex]
+          simp only [ha, mem_image, mem_preimage, UniformCone.of_ne_apex, and_false, exists_false]
         | some p =>
           change UniformCone.of p ∈ s ↔
             UniformCone.of p ∈ UniformCone.of '' (UniformCone.of ⁻¹' s)
-          simp [UniformCone.of_injective.eq_iff]
+          simp only [mem_image, mem_preimage, UniformCone.of_injective.eq_iff, exists_eq_right]
       rw [hseq]
       exact hof
 
@@ -2230,7 +2237,7 @@ private theorem exists_embedded_arc_apex_of (p : X × ConeHeight) :
   let γ : Path (apex : UniformCone X) (of p) :=
     { toFun := fun s ↦ radial p.1 (h s)
       continuous_toFun := (continuous_radial p.1).comp hh
-      source' := by simp [h, radial]
+      source' := by simp only [radial, Icc.coe_zero, zero_mul, lt_self_iff_false, ↓reduceDIte, h]
       target' := by simp [h, radial, p.2.property.1] }
   refine ⟨γ, isEmbedding_of_continuous_leftInv γ.continuous (fun z ↦ height z / p.2.val)
     (continuous_height.div_const _) fun s ↦ ?_⟩
@@ -2258,7 +2265,8 @@ private theorem exists_embedded_arc_same_spine (x : X) (t₁ t₂ : ConeHeight) 
   let γ : Path (of (x, t₁)) (of (x, t₂)) :=
     { toFun := fun s ↦ radial x (h s)
       continuous_toFun := (continuous_radial x).comp hh
-      source' := by simp [h, radial, t₁.property.1]
+      source' := by simp only [radial, Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero,
+          t₁.property.1, ↓reduceDIte, Subtype.coe_eta, h]
       target' := by simp [h, radial, t₂.property.1] }
   refine ⟨γ, isEmbedding_of_continuous_leftInv γ.continuous
     (fun z ↦ (height z - t₁.val) / (t₂.val - t₁.val))

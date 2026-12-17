@@ -92,16 +92,16 @@ private def bitmask (l : List ℕ) : ℕ :=
 private theorem testBit_bitmask_aux (l : List ℕ) (acc k : ℕ) :
     (l.foldl (fun a j => a ||| 2 ^ j) acc).testBit k = (acc.testBit k || decide (k ∈ l)) := by
   induction l generalizing acc with
-  | nil => simp
+  | nil => simp only [List.foldl_nil, List.not_mem_nil, decide_false, Bool.or_false]
   | cons a t ih =>
     simp only [List.foldl_cons, ih, Nat.testBit_or, Nat.testBit_two_pow, List.mem_cons]
     by_cases hka : k = a
-    · subst hka; simp
-    · simp [hka, Ne.symm hka]
+    · subst hka; simp only [decide_true, Bool.or_true, Bool.true_or, true_or]
+    · simp only [Ne.symm hka, decide_false, Bool.or_false, hka, false_or]
 
 private theorem testBit_bitmask (l : List ℕ) (k : ℕ) :
     (bitmask l).testBit k = decide (k ∈ l) := by
-  simp [bitmask, testBit_bitmask_aux]
+  simp only [bitmask, testBit_bitmask_aux, Nat.zero_testBit, Bool.false_or]
 
 private theorem bitmask_lt_two_pow_aux (l : List ℕ) (M acc : ℕ)
     (hacc : acc < 2 ^ M) (hl : ∀ k ∈ l, k < M) :
@@ -188,12 +188,13 @@ private theorem exists_maximal_independent_family :
   have hbase_inf : base.Infinite := by
     have hinj : Function.Injective (fun k : ℕ => {n : ℕ | n.testBit k = true}) := by
       intro j k hjk
-      have hj : 2 ^ j ∈ {n : ℕ | n.testBit j = true} := by simp
+      have hj : 2 ^ j ∈ {n : ℕ | n.testBit j = true} := by simp only [mem_ofPred_eq,
+          Nat.testBit_two_pow_self]
       have hk : 2 ^ j ∈ {n : ℕ | n.testBit k = true} := by
         have hmem : (2 ^ j : ℕ) ∈ (fun m : ℕ => {n : ℕ | n.testBit m = true}) j := hj
         rw [hjk] at hmem
         exact hmem
-      simpa [Nat.testBit_two_pow] using hk
+      simpa only [mem_ofPred_eq, Nat.testBit_two_pow, decide_eq_true_eq] using hk
     exact infinite_range_of_injective hinj
   let Pfam : Set (Set (Set ℕ)) := {ℐ | base ⊆ ℐ ∧ IsIndependentFamily ℐ}
   obtain ⟨ℳ, hℳmem, hℳmax⟩ := zorn_subset Pfam fun c hcP hchain => by
@@ -378,7 +379,7 @@ theorem aleph_one_le_independenceNumber : ℵ₁ ≤ independenceNumber := by
           have hmem : a ∈ (Finset.univ.filter fun j : Fin m => σ j = true).image
               (fun j => (e j.val).val) := by
             refine Finset.mem_image.mpr ⟨⟨k, hkm⟩, ?_, ?_⟩
-            · simp [σ, hkF]
+            · simp only [decide_eq_true_eq, Finset.mem_filter, Finset.mem_univ, hkF, and_self, σ]
             · exact congrArg Subtype.val (e.apply_symm_apply ⟨a, hF' ha⟩)
           exact mem_iInter₂.mp hx.1 a hmem
         · let k := e.symm ⟨b, hG' hb⟩
@@ -396,7 +397,8 @@ theorem aleph_one_le_independenceNumber : ℵ₁ ≤ independenceNumber := by
           have hmem : b ∈ (Finset.univ.filter fun j : Fin m => σ j = false).image
               (fun j => (e j.val).val) := by
             refine Finset.mem_image.mpr ⟨⟨k, hkm⟩, ?_, ?_⟩
-            · simp [σ, hkNotF]
+            · simp only [decide_eq_false_iff_not, Finset.mem_filter, Finset.mem_univ, hkNotF,
+                not_false_eq_true, and_self, σ]
             · exact congrArg Subtype.val (e.apply_symm_apply ⟨b, hG' hb⟩)
           exact mem_iInter₂.mp hx.2 b hmem
       -- Show `(⋂ a ∈ F, a) ∩ (⋂ b ∈ G, bᶜ)` is infinite by splitting on whether `A ∈ F`.
@@ -476,7 +478,7 @@ theorem aleph_one_le_ultrafilterNumber : ℵ₁ ≤ ultrafilterNumber := by
       intro n
       have hmem : (⋂ i ≤ n, (e i).val) ∈ U := by
         have : (⋂ i ≤ n, (e i).val) = ⋂ i ∈ Finset.range (n + 1), (e i).val := by
-          ext x; simp
+          ext x; simp only [mem_iInter, Finset.mem_range, Order.lt_add_one_iff]
         rw [this]
         exact (Filter.biInter_finset_mem _).mpr fun i _ => hBU (e i).val (e i).property
       rw [Set.infinite_iff_exists_gt]
@@ -668,7 +670,7 @@ theorem realReapingNumberEqualsReapingNumber_of_ch (hCH : Cardinal.continuum.{0}
     refine ⟨φ K, ?_⟩
     rintro _ ⟨k, rfl⟩ hge
     have hKk : K ≤ k := hφmono.le_iff_le.mp hge
-    simpa [Real.dist_eq] using hK k hKk
+    simpa only [gt_iff_lt, comp_apply, Real.dist_eq] using hK k hKk
   refine le_antisymm ?_ ?_
   · calc sInf W ≤ #{A : Set ℕ | A.Infinite} := csInf_le' hInf_mem
       _ ≤ #(Set ℕ) := Cardinal.mk_subtype_le _
@@ -879,7 +881,7 @@ private theorem continuous_embOnePoint : Continuous embOnePoint := by
       exact ⟨isClosed_discrete _, (Finset.finite_toSet (Finset.range N)).isCompact⟩
     filter_upwards [hUopen.mem_nhds hinftyU] with y hy
     cases y with
-    | infty => simpa [embOnePoint] using hε
+    | infty => simpa only [embOnePoint, dist_self, gt_iff_lt] using hε
     | coe k =>
       have hk : N ≤ k := by
         by_contra hlt
@@ -893,7 +895,7 @@ private theorem continuous_embOnePoint : Continuous embOnePoint := by
     have hopen : IsOpen ({(n : OnePoint ℕ)} : Set (OnePoint ℕ)) := by
       have : ({(n : OnePoint ℕ)} : Set (OnePoint ℕ)) = ((↑) : ℕ → OnePoint ℕ) '' {n} := by
         ext y
-        simp
+        simp only [mem_singleton_iff, image_singleton]
       rw [this]
       exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (isOpen_discrete {n})
     change Filter.Tendsto embOnePoint (𝓝 (n : OnePoint ℕ)) (𝓝 (embOnePoint (n : OnePoint ℕ)))
@@ -925,7 +927,7 @@ private theorem isClosedEmbedding_embBox :
         Set.pi univ (fun n => embOnePoint ⁻¹' U n) := by
       ext f
       change (∀ n, embOnePoint (f n) ∈ U n) ↔ ∀ i ∈ univ, embOnePoint (f i) ∈ U i
-      simp
+      simp only [mem_univ, forall_const]
     rw [hpre]
     exact isOpen_generateFrom_of_mem
       ⟨fun n => embOnePoint ⁻¹' U n, fun n => (hUo n).preimage continuous_embOnePoint, rfl⟩
@@ -1297,7 +1299,7 @@ theorem not_generalizedSuslinHypothesisConsistent_of_binarySouslinTree
     have hβ' : eOrd.symm β < T.height x := by
       simpa [ht] using eOrd.symm.strictMono hβ
     obtain ⟨y, hyh, hypre⟩ := T.initial x (eOrd.symm β) hβ'.le
-    have hyht : ht y = β := by simp [ht, hyh]
+    have hyht : ht y = β := by simp only [hyh, OrderIso.apply_symm_apply, ht]
     refine ⟨y, ⟨(hlt_iff y x).mpr ⟨hypre, hyh ▸ hβ'⟩, hyht⟩, ?_⟩
     rintro z ⟨hzlt, hzh⟩
     have hzpre := ((hlt_iff z x).mp hzlt).1
@@ -1577,8 +1579,11 @@ private theorem countable_down (α : W1) : (down α).Countable := by
   have heq : down α = (range Sum.inl) ∪ (Sum.inr '' Iio α) := by
     ext x
     cases x with
-    | inl n => simp [down]
-    | inr γ => simp [down]
+    | inl n => simp only [down, mem_ofPred_eq, reduceCtorEq, IsEmpty.forall_iff, implies_true,
+        mem_union, mem_range, Sum.inl.injEq, exists_eq, mem_image, mem_Iio, and_false,
+        exists_const, or_false]
+    | inr γ => simp only [down, mem_ofPred_eq, Sum.inr.injEq, forall_eq', mem_union, mem_range,
+        reduceCtorEq, exists_const, mem_image, mem_Iio, exists_eq_right, false_or]
   rw [heq]
   exact (countable_range _).union
     (((TopologyByExample.OmegaOne.countable_Iic α).mono Iio_subset_Iic_self).image _)
@@ -1647,7 +1652,7 @@ private theorem exists_cofinal_seq_enum_of_ch (hCH : Cardinal.continuum.{0} = �
     exact not_lt_of_ge hle Cardinal.aleph0_lt_aleph_one
   obtain ⟨α, ⟨δ, rfl⟩, hnotle⟩ := not_subset.mp hS_not_sub
   refine ⟨e (β₀, δ), le_of_lt (lt_of_not_ge hnotle), ?_⟩
-  simp
+  simp only [Equiv.symm_apply_apply]
 
 /-! ### 2. Prefix topologies `prefixTop`, `prefixTopLe`, and `globalTop` on `Pt` -/
 
@@ -1834,7 +1839,7 @@ private theorem exists_clopen_compact_partition {p : Ultrafilter ℕ}
       intro hmem
       have hsing : {n} ∈ p := by
         convert hmem using 1
-        ext m; simp
+        ext m; simp only [mem_singleton_iff, mem_preimage, Sum.inl.injEq]
       exact hp_free n (Ultrafilter.eq_of_le (show (p : Filter ℕ) ≤ (pure n : Ultrafilter ℕ) from
         le_pure_iff.mpr hsing))
     | inr β =>
@@ -2027,7 +2032,8 @@ private theorem exists_stage_extension_noconv {p : Ultrafilter ℕ}
     · obtain ⟨r, -, hxr⟩ := mem_iUnion₂.mp hx
       exact down_subset_downEq α (hCsub _ hxr)
   · have heq : Sum.inl ⁻¹' (W 0) = Sum.inl ⁻¹' (⋃ r : ℕ, D r) := by
-      ext n; simp [W]
+      ext n; simp only [ge_iff_le, singleton_union, zero_le, iUnion_true, mem_preimage,
+          mem_insert_iff, reduceCtorEq, mem_iUnion, false_or, preimage_iUnion, W]
     rw [heq]; exact hD_notp
   · intro m γ hγ hmem
     have htail : Sum.inr γ ∈ ⋃ r ≥ m, D r := by
@@ -2151,7 +2157,8 @@ private theorem exists_stage_extension {p : Ultrafilter ℕ}
     refine ⟨W, fun _ => rfl, fun _ => Subset.rfl,
       fun _ x hx => by
         rw [mem_singleton_iff] at hx; subst hx; exact fun _ h => (Sum.inr.inj h).symm.le,
-      by have : Sum.inl ⁻¹' (W 0) = ∅ := by ext n; simp [W]
+      by have : Sum.inl ⁻¹' (W 0) = ∅ := by ext n; simp only [mem_preimage, mem_singleton_iff,
+          reduceCtorEq, mem_empty_iff_false, W]
          rw [this]; exact Ultrafilter.empty_notMem,
       fun _ γ hγ hmem => (ne_of_lt hγ (Sum.inr.inj (mem_singleton_iff.mp hmem))).elim,
       fun _ γ hγ _ => ⟨0, Set.disjoint_left.mpr fun x hx hxa => by
@@ -2402,7 +2409,8 @@ private theorem exists_seqCompact_factor_not_pCompact (hCH : Cardinal.continuum.
     | inl n =>
       have hmem_p : Sum.inl ⁻¹' ({Sum.inl n} : Set Pt) ∈ p :=
         hlim ((hinl_clopen n).2.mem_nhds rfl)
-      have hsing : ({n} : Set ℕ) ∈ p := by convert hmem_p using 1; ext m; simp
+      have hsing : ({n} : Set ℕ) ∈ p := by convert hmem_p using 1; ext m; simp only [
+          mem_singleton_iff, mem_preimage, Sum.inl.injEq]
       exact hp_free n (Ultrafilter.eq_of_le (show (p : Filter ℕ) ≤ (pure n : Ultrafilter ℕ) from
         le_pure_iff.mpr hsing))
     | inr α =>
@@ -2552,7 +2560,7 @@ private theorem isNowhereDense_singleton_real (x : ℝ) : IsNowhereDense ({x} : 
   have hyx : y = x := Set.mem_singleton_iff.mp (interior_subset hy)
   have hmem : y + ε / 2 ∈ Metric.ball y ε := by
     rw [Metric.mem_ball, Real.dist_eq]
-    simp [abs_of_pos (half_pos hε), hε]
+    simp only [add_sub_cancel_left, abs_of_pos (half_pos hε), half_lt_self_iff, hε]
   have hEq : y + ε / 2 = x := Set.mem_singleton_iff.mp (interior_subset (hball hmem))
   linarith
 
@@ -2564,7 +2572,7 @@ private theorem isMeagre_sUnion_countable {ℱ : Set (Set ℝ)} (hℱc : ℱ.Cou
 
 private theorem isMeagre_of_countable_real {A : Set ℝ} (hAc : A.Countable) : IsMeagre A := by
   have heq : A = ⋃ x : A, ({x.val} : Set ℝ) := by
-    ext y; simp
+    ext y; simp only [iUnion_singleton_eq_range, Subtype.range_coe_subtype, ofPred_mem_eq]
   rw [heq]
   have : Countable A := hAc.to_subtype
   exact isMeagre_iUnion fun x => (isNowhereDense_singleton_real x.val).isMeagre
@@ -2769,17 +2777,19 @@ theorem banakhProtasovUpDownCellLtNonMeagre_not_of_ch (hch : (𝔠 : Cardinal.{0
                 rcases hk with hx | hx
                 · exact (hdisj j k hne).1 (h1.symm.trans hx)
                 · exact (hdisj j k hne).2.1 (h1.symm.trans hx)
-              subst hjk; simp [h2]
+              subst hjk; simp only [Finset.coe_insert, Finset.coe_singleton, h2, mem_insert_iff,
+                  mem_singleton_iff, or_true]
             · have hjk : j = k := by
                 by_contra hne
                 rcases hk with hx | hx
                 · exact (hdisj j k hne).2.2.1 (h1.symm.trans hx)
                 · exact (hdisj j k hne).2.2.2 (h1.symm.trans hx)
-              subst hjk; simp [h2]
+              subst hjk; simp only [Finset.coe_insert, Finset.coe_singleton, h2, mem_insert_iff,
+                  mem_singleton_iff, true_or]
           · refine ⟨{x}, by simp, fun y hy => ?_⟩
             dsimp only [E, mem_ofPred_eq] at hy
             rcases hy with rfl | ⟨k, ⟨h1, _⟩ | ⟨h1, _⟩⟩
-            · simp
+            · simp only [Finset.coe_singleton, mem_singleton_iff]
             · exact (hex ⟨k, Or.inl h1⟩).elim
             · exact (hex ⟨k, Or.inr h1⟩).elim
         obtain ⟨s, hs, hsub⟩ := hsub
@@ -3076,7 +3086,7 @@ theorem finiteEvasionNumberEqualsNonMeagre_of_ch (hch : (𝔠 : Cardinal.{0}) = 
           l.pmap (fun k _ => f k) hl = l.map f := fun l hl => by
         induction l with
         | nil => rfl
-        | cons a t ih => simp [ih]
+        | cons a t ih => simp only [List.pmap_cons, ih, List.map_cons]
       have h1 : f n = (π ((List.range n).pmap (fun k hk => f k)
           (fun _ h => List.mem_range.mp h))).sup id + 1 := by
         conv_lhs => unfold f
@@ -3215,7 +3225,8 @@ private theorem exists_free_idempotent_ultrafilter :
     ∃ p : Ultrafilter ℕ, (∀ N : ℕ, Set.Ici N ∈ p) ∧ uadd p p = p := by
   let Free : Set (Ultrafilter ℕ) := {u | ∀ N : ℕ, Set.Ici N ∈ u}
   have hFree_closed : IsClosed Free := by
-    have heq : Free = ⋂ N : ℕ, {u : Ultrafilter ℕ | Set.Ici N ∈ u} := by ext u; simp [Free]
+    have heq : Free = ⋂ N : ℕ, {u : Ultrafilter ℕ | Set.Ici N ∈ u} := by ext u; simp only [
+        mem_ofPred_eq, mem_iInter, Free]
     rw [heq]
     exact isClosed_iInter fun N => ultrafilter_isClosed_basic (Set.Ici N)
   have hFree_ne : Free.Nonempty := by
@@ -3761,12 +3772,14 @@ private theorem two_pow_aleph_one_le_mk_of_compact_t2_not_seqCompact
             rcases lt_or_eq_of_le hle with hlt | hEq
             · exact ((ih β₂.val β₂.property).2 β₁.val hlt).subset
                 (Set.sdiff_subset_sdiff_left (hBsub β₂))
-            · have : β₁ = β₂ := Subtype.ext hEq; subst this; simp
+            · have : β₁ = β₂ := Subtype.ext hEq; subst this; simp only [_root_.sdiff_self,
+                bot_eq_empty, finite_empty]
           · refine ⟨β₁, by simp, ?_⟩
             rcases lt_or_eq_of_le hle with hlt | hEq
             · exact ((ih β₁.val β₁.property).2 β₂.val hlt).subset
                 (Set.sdiff_subset_sdiff_left (hBsub β₁))
-            · have : β₂ = β₁ := Subtype.ext hEq; subst this; simp
+            · have : β₂ = β₁ := Subtype.ext hEq; subst this; simp only [_root_.sdiff_self,
+                bot_eq_empty, finite_empty]
         have hex : ∃ D : Set ℕ, D.Infinite ∧
             ∀ β : Set.Iio α, (D \ child (node b β.val) (b β.val)).Finite :=
           exists_pseudoIntersection_of_chain B hBinf hBdir
@@ -4199,7 +4212,7 @@ private theorem exists_unpredicted_seq (π : ℕ → List ℕ → ℕ) :
   have hmap : ∀ n, (List.range n).map f = pref n := by
     intro n
     apply List.ext_getElem
-    · simp [hlen n]
+    · simp only [List.length_map, List.length_range, hlen n]
     · intro m hm1 hm2
       rw [List.getElem_map, List.getElem_range]
       exact (hget (by simpa [hlen n] using hm2)).symm

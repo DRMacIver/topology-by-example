@@ -144,10 +144,12 @@ theorem naturalsContinuumPower_not_countablyTightSpace :
     let f : NaturalsContinuumPower := fun r ↦ if r ∈ J then 0 else 1
     refine ⟨f, hsub fun r hr ↦ ?_, ?_⟩
     · have hr' : r ∈ J := hr
-      have : f r = z r := by simp [f, z, hr']
-      simpa [this] using (hV r hr).2
+      have : f r = z r := by simp only [hr', ↓reduceIte, f, z]
+      simpa only [this] using (hV r hr).2
     · change {r : unitInterval | f r = 0}.Finite
-      have heq : {r : unitInterval | f r = 0} = (J : Set unitInterval) := by ext r; simp [f]
+      have heq : {r : unitInterval | f r = 0} = (J : Set unitInterval) := by ext r; simp only [
+          ite_eq_left_iff, one_ne_zero, imp_false, Decidable.not_not, SetLike.setOfPred_mem_eq,
+          SetLike.mem_coe, f]
       rw [heq]
       exact J.finite_toSet
   obtain ⟨C, hCA, hCcnt, hzC⟩ := hct.out A z hzcl
@@ -201,7 +203,8 @@ theorem uncountableStar_not_hasCountableDispersionSet :
     have hconn : IsPreconnected ({t : I | (0 : ℝ) < t.val}) := by
       have heq : ({t : I | (0 : ℝ) < t.val}) =
           ((↑) : I → ℝ) ⁻¹' Ioc (0 : ℝ) 1 := by
-        ext t; simp [t.property.2]
+        ext t; simp only [unitInterval.coe_pos, mem_ofPred_eq, mem_preimage, mem_Ioc, t.property.2,
+            and_true]
       have hconv : Convex ℝ (Ioc (0 : ℝ) 1) := convex_Ioc 0 1
       have hpre : IsPreconnected (Ioc (0 : ℝ) 1) := hconv.isPreconnected
       have hsub : IsPreconnected ((Subtype.val : I → ℝ) '' {t : I | (0 : ℝ) < t.val}) := by
@@ -312,7 +315,8 @@ theorem realDirectSum_not_frechetUrysohnSpace : ¬FrechetUrysohnSpace RealDirect
     have hlt := hK K le_rfl
     rw [Real.dist_eq, sub_zero, humn K] at hlt
     have hu0 : pt (m K) (n K) 0 = 1 / ((m K : ℝ) + 1) := by
-      simp [pt]
+      simp only [one_div, RealDirectSum.add_apply, RealDirectSum.single_apply, ↓reduceIte,
+          Nat.add_eq_zero_iff, one_ne_zero, and_false, add_zero, pt]
     rw [hu0, abs_of_pos (by positivity)] at hlt
     have hge : 1 / ((M : ℝ) + 1) ≤ 1 / ((m K : ℝ) + 1) :=
       one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right (hbdd K) 1)
@@ -370,7 +374,8 @@ theorem twoLimitLattice_not_locallyCompactSpace : ¬LocallyCompactSpace TwoLimit
   have hUopen : IsOpen ({TwoLimitLattice.lim true}ᶜ : Set TwoLimitLattice) :=
     isClosed_singleton.isOpen_compl
   have hmemU : TwoLimitLattice.lim false ∈ ({TwoLimitLattice.lim true}ᶜ : Set TwoLimitLattice) := by
-    simp
+    simp only [mem_compl_iff, mem_singleton_iff, TwoLimitLattice.lim.injEq, Bool.false_eq_true,
+        not_false_eq_true]
   obtain ⟨K, hKnhds, hKU, hKcomp⟩ :=
     hlc.local_compact_nhds (TwoLimitLattice.lim false) _ (hUopen.mem_nhds hmemU)
   obtain ⟨N, _, hNK⟩ := (TwoLimitLattice.hasBasis_nhds_lim false).mem_iff.mp hKnhds
@@ -399,7 +404,8 @@ theorem twoLimitLattice_not_locallyCompactSpace : ¬LocallyCompactSpace TwoLimit
   obtain ⟨i, hiF, hiMem⟩ := mem_iUnion₂.mp (hFcov hptK)
   cases i with
   | none =>
-    simp [Ucov, TwoLimitLattice.limNhd, TwoLimitLattice.coord] at hiMem
+    simp only [TwoLimitLattice.limNhd, TwoLimitLattice.coord, Order.add_one_le_iff, mem_ofPred_eq,
+        lt_self_iff_false, Ucov] at hiMem
   | some p =>
     rcases p with ⟨m, n⟩
     simp only [Ucov, mem_singleton_iff, TwoLimitLattice.pt.injEq] at hiMem
@@ -511,14 +517,14 @@ theorem convergentRows_not_biconnectedSpace : ¬BiconnectedSpace ConvergentRows.
     · exact hn (Or.inr (Or.inl ⟨k, 0, by omega, rfl⟩))
     · exact hm (Or.inr (Or.inl ⟨k, 0, by omega, rfl⟩))
   have hdisj : Disjoint s t := Set.disjoint_left.mpr fun _ h1 h2 ↦ h2 h1
-  have hunion : s ∪ t = univ := by ext x; simp [s, t, em]
+  have hunion : s ∪ t = univ := by ext x; simp only [mem_union, mem_ofPred_eq, em, mem_univ, s, t]
   rcases hb.partition_subsingleton s t hs ht hdisj hunion with hsub | hsub
   · have := hsub (show ConvergentRows.Point.cell 0 0 ∈ s by simp [s, isEven])
       (show ConvergentRows.Point.cell 0 1 ∈ s by simp [s, isEven])
-    simp at this
+    simp only [ConvergentRows.Point.cell.injEq, zero_ne_one, and_false] at this
   · have := hsub (show ConvergentRows.Point.cell 1 0 ∈ t by simp [t, isEven])
       (show ConvergentRows.Point.cell 1 1 ∈ t by simp [t, isEven])
-    simp at this
+    simp only [ConvergentRows.Point.cell.injEq, zero_ne_one, and_false] at this
 
 /-! ### Batch 2: AlexandroffPlank, AlteredLongRay, LongLexicographicProduct, RadialInterval,
 RadialPlane, CompactComplement, OverlappingInterval, InterlockingInterval, ModifiedTelophase,
@@ -797,7 +803,7 @@ theorem radialInterval_not_hasCountableDispersionSet :
   let dir (s : ℝ) : ℂ := ⟨1, s⟩
   have hdir_ne : ∀ s : ℝ, dir s ≠ 0 := fun s h ↦ by
     have := congrArg Complex.re h
-    simp [dir] at this
+    simp only [Complex.zero_re, one_ne_zero, dir] at this
   refine not_hasCountableDispersionSet_of_disjoint_preconnected
     (fun s : ℝ ↦ RadialInterval.lineMap (dir s) '' Ioi (0 : ℝ)) ?_ ?_ ?_
   · intro s₁ s₂ hne
@@ -821,7 +827,9 @@ theorem radialInterval_not_hasCountableDispersionSet :
     have h2 : RadialInterval.lineMap (dir s) 2 ∈ RadialInterval.lineMap (dir s) '' Ioi 0 :=
       ⟨2, by norm_num, rfl⟩
     have hre := congrArg (fun z : RadialInterval ↦ (RadialInterval.toRI.symm z).re) (hsub h1 h2)
-    simp [RadialInterval.lineMap, dir] at hre
+    simp only [RadialInterval.lineMap, Complex.ofReal_one, one_mul, Equiv.symm_apply_apply,
+        Complex.ofReal_ofNat, Complex.mul_re, Complex.re_ofNat, mul_one, Complex.im_ofNat,
+        zero_mul, sub_zero, OfNat.one_ne_ofNat, dir] at hre
 
 /-- `RadialInterval` is Fréchet–Urysohn: at the origin every closure point is approached along
 some single line through the origin, and away from the origin each punctured line is open and
@@ -855,7 +863,8 @@ theorem radialInterval_frechetUrysohnSpace : FrechetUrysohnSpace RadialInterval 
               · rcases ht with h0 | ⟨v, r, hr, hvr⟩
                 · exfalso
                   have := congrArg RadialInterval.toRI.symm h0
-                  simp [RadialInterval.lineMap] at this
+                  simp only [RadialInterval.lineMap, Equiv.symm_apply_apply, mul_eq_zero,
+                      Complex.ofReal_eq_zero] at this
                   exact this.elim ht0 hu
                 · have hce : (t : ℂ) * u = (r : ℂ) * v.val := congrArg RadialInterval.toRI.symm hvr
                   have hr0 : r ≠ 0 := by
@@ -897,7 +906,7 @@ theorem radialInterval_frechetUrysohnSpace : FrechetUrysohnSpace RadialInterval 
         obtain ⟨s, hsA, hstend⟩ := mem_closure_iff_seq_limit.mp h0cl
         refine ⟨fun n ↦ RadialInterval.lineMap u (s n), fun n ↦ hsA n, ?_⟩
         have h0eq : RadialInterval.lineMap u 0 = RadialInterval.toRI 0 := by
-          simp [RadialInterval.lineMap]
+          simp only [RadialInterval.lineMap, Complex.ofReal_zero, zero_mul]
         rw [← h0eq]
         exact (RadialInterval.continuous_lineMap hu).tendsto 0 |>.comp hstend
     · -- Away from 0, `lineMap u '' {t | t ≠ 0}` is an open neighbourhood homeomorphic to `ℝ \ {0}`
@@ -954,7 +963,8 @@ theorem radialInterval_frechetUrysohnSpace : FrechetUrysohnSpace RadialInterval 
         exact ⟨s, hyA, lt_of_lt_of_le (by rwa [dist_comm]) (min_le_left _ _)⟩
       obtain ⟨s, hsA, hstend⟩ := mem_closure_iff_seq_limit.mp h1cl
       refine ⟨fun n ↦ RadialInterval.lineMap u (s n), fun n ↦ hsA n, ?_⟩
-      have h1eq : RadialInterval.lineMap u 1 = x := by simp [RadialInterval.lineMap, u]
+      have h1eq : RadialInterval.lineMap u 1 = x := by simp only [RadialInterval.lineMap,
+          Complex.ofReal_one, one_mul, Equiv.apply_symm_apply, u]
       rw [← h1eq]
       exact (RadialInterval.continuous_lineMap hu).tendsto 1 |>.comp hstend
 
@@ -971,7 +981,8 @@ theorem radialPlane_not_hasCountableDispersionSet :
     rw [Set.disjoint_left]
     rintro _ ⟨t₁, _, rfl⟩ ⟨t₂, _, heq⟩
     have hy := congrArg (fun p : RadialPlane ↦ (RadialPlane.toPlane p).2) heq
-    simp at hy
+    simp only [Prod.smul_mk, smul_eq_mul, mul_one, mul_zero, Prod.mk_add_mk, zero_add, add_zero,
+        RadialPlane.toPlane_ofPlane] at hy
     exact hne hy.symm
   · intro y
     exact isPreconnected_univ.image _ (RadialPlane.continuous_line (0, y) (1, 0)).continuousOn
@@ -981,7 +992,8 @@ theorem radialPlane_not_hasCountableDispersionSet :
     have h2 : RadialPlane.ofPlane ((0, y) + (1 : ℝ) • (1, 0)) ∈
         (fun t : ℝ ↦ RadialPlane.ofPlane ((0, y) + t • (1, 0))) '' univ := ⟨1, mem_univ _, rfl⟩
     have hx := congrArg (fun p : RadialPlane ↦ (RadialPlane.toPlane p).1) (hsub h1 h2)
-    simp at hx
+    simp only [zero_smul, add_zero, RadialPlane.toPlane_ofPlane, one_smul, Prod.mk_add_mk,
+        zero_add, zero_ne_one] at hx
 
 /-- `RadialPlane` is sequential: its topology is coinduced by the real line maps. -/
 theorem radialPlane_sequentialSpace : SequentialSpace RadialPlane where
@@ -1082,7 +1094,8 @@ theorem compactComplement_isCompact_iff (K : Set CompactComplement) :
       hall (1 / ((N : ℝ) + 1)) (by positivity)
     rw [Set.not_subset] at hnot
     obtain ⟨y, hyball, hyK⟩ := hnot
-    have hyK' : CompactComplement.ofReal y ∈ K := by simpa using hyK
+    have hyK' : CompactComplement.ofReal y ∈ K := by simpa only [mem_compl_iff, mem_preimage,
+        not_not] using hyK
     obtain ⟨n, hnF, hnMem⟩ := mem_iUnion₂.mp (hF hyK')
     apply hnMem
     refine ⟨y, ?_, rfl⟩
@@ -1170,7 +1183,7 @@ theorem compactComplement_locallyCompactSpace : LocallyCompactSpace CompactCompl
       rintro ⟨y, hyC, hyx⟩
       have hyr : y = r := by
         have := congrArg CompactComplement.toReal hyx
-        simpa [r] using this
+        simpa only [CompactComplement.toReal_ofReal] using this
       subst hyr
       exact hyC.2 (Metric.mem_ball_self (by positivity))
     have hOK : (CompactComplement.ofReal '' C)ᶜ ⊆ K := by
@@ -1443,7 +1456,8 @@ theorem countableComplementExtension_not_countablyTightSpace :
     rw [CountableComplementExtension.isOpen_iff]
     refine ⟨univ, isOpen_univ, CountableComplementExtension.toReal '' C, hCcnt.image _, ?_⟩
     ext x
-    simp
+    simp only [mem_compl_iff, preimage_sdiff, preimage_univ, Equiv.preimage_image, Set.mem_sdiff,
+        mem_univ, true_and]
   have hz0C : z0 ∈ Cᶜ := fun h ↦ hCA h rfl
   obtain ⟨y, hy1, hy2⟩ := mem_closure_iff.mp hzC Cᶜ hopen hz0C
   exact hy1 hy2
@@ -1532,7 +1546,7 @@ theorem weakHilbert_not_hasCountableDispersionSet :
     have heq : (fun t : ℝ ↦ f ((toWeakSpace ℝ WeakHilbert.H).symm (line r t))) =
         fun t : ℝ ↦ r * f (WeakHilbert.coords 0) + t * f (WeakHilbert.coords 1) := by
       ext t
-      simp [line, map_add, map_smul]
+      simp only [map_add, map_smul, LinearEquiv.symm_apply_apply, smul_eq_mul, line]
     change Continuous (fun t : ℝ ↦ f ((toWeakSpace ℝ WeakHilbert.H).symm (line r t)))
     rw [heq]
     fun_prop
@@ -1604,7 +1618,7 @@ theorem weakHilbert_countablyTightSpace : CountablyTightSpace WeakHilbert.Space 
             {y : Fin n → WeakHilbert.H |
               |@inner ℝ WeakHilbert.H _
                 ((toWeakSpace ℝ WeakHilbert.H).symm a.val - x₀) (y i)| < 1} := by
-          ext y; simp [U]
+          ext y; simp only [mem_ofPred_eq, mem_iInter, U]
         rw [heq]
         refine isOpen_iInter_of_finite fun i ↦ ?_
         have hcont : Continuous (fun y : Fin n → WeakHilbert.H ↦
@@ -1639,7 +1653,8 @@ theorem weakHilbert_countablyTightSpace : CountablyTightSpace WeakHilbert.Space 
             fun_prop
           exact isOpen_lt hsub continuous_const
         have hxV : x ∈ V := by
-          simp [V, x₀]
+          simp only [mem_iInter, mem_ofPred_eq, sub_self, inner_zero_left, abs_zero, zero_lt_one,
+              implies_true, V, x₀]
         obtain ⟨a, haV, haA⟩ := mem_closure_iff.mp hx V hVo hxV
         exact mem_iUnion.mpr ⟨⟨a, haA⟩, fun i ↦ mem_iInter.mp haV i⟩
       obtain ⟨t, htcnt, htcov⟩ := TopologicalSpace.isOpen_iUnion_countable U hUo
@@ -1673,7 +1688,7 @@ theorem weakHilbert_countablyTightSpace : CountablyTightSpace WeakHilbert.Space 
     obtain ⟨a, haC, ha⟩ := hCcov n y
     refine ⟨a, hUW (hU'U (hFV fun f hf ↦ ?_)), mem_iUnion.mpr ⟨n, haC⟩⟩
     let i : Fin n := e.symm ⟨f, hf⟩
-    have hei : (e i).val = f := by simp [i]
+    have hei : (e i).val = f := by simp only [Equiv.apply_symm_apply, i]
     rw [← hei]
     apply hεV i
     rw [Metric.mem_ball, Real.dist_eq]
@@ -1715,7 +1730,8 @@ theorem fortissimoSierpinski_hasCountableDispersionSet :
         intro _
         refine ⟨fun h ↦ hzq h.symm, ?_⟩
         have hsub : {a : OmegaOne | FortissimoSierpinski.pt a ∉ ({z}ᶜ : Set FortissimoSierpinski)} ⊆
-            FortissimoSierpinski.pt ⁻¹' {z} := fun a ha ↦ by simpa using ha
+            FortissimoSierpinski.pt ⁻¹' {z} := fun a ha ↦ by simpa only [mem_preimage,
+                mem_singleton_iff, mem_compl_iff, not_not, mem_ofPred_eq] using ha
         exact ((countable_singleton z).preimage fun _ _ h ↦ FortissimoSierpinski.pt.inj h).mono hsub
       obtain ⟨u, _, hu1, hu2⟩ := hconn {z} {z}ᶜ hUo hVo (by simp) ⟨z, hz, rfl⟩ ⟨w, hw, hwz⟩
       exact hu2 hu1
@@ -1749,7 +1765,8 @@ theorem fortissimoSierpinski_not_countablyTightSpace :
     · obtain ⟨a, ha⟩ := hCA hqC
       cases ha
     · have heq : {a : OmegaOne | FortissimoSierpinski.pt a ∉ Cᶜ} =
-          FortissimoSierpinski.pt ⁻¹' C := by ext a; simp
+          FortissimoSierpinski.pt ⁻¹' C := by ext a; simp only [mem_compl_iff, not_not,
+              mem_ofPred_eq, mem_preimage]
       rw [heq]
       exact hCcnt.preimage fun _ _ h ↦ FortissimoSierpinski.pt.inj h
   have hpnotC : FortissimoSierpinski.p ∈ Cᶜ := fun hp ↦ by
@@ -1968,7 +1985,8 @@ theorem deletedDieudonnePlank_not_countablyTightSpace :
     rw [Fortissimo.isOpen_iff]
     intro _
     have heq : (Fortissimo.some ⁻¹' U)ᶜ = S := by
-      ext a; simp [U]
+      ext a; simp only [preimage_compl, compl_compl, mem_preimage, mem_image, Fortissimo.some_inj,
+          exists_eq_right, U]
     rw [heq]; exact hScnt
   have hpU : Fortissimo.point ∈ U := by rintro ⟨a, _, ha⟩; cases ha
   let W : Set DeletedDieudonnePlank := (fun q : DeletedDieudonnePlank ↦ q.val.1) ⁻¹' U
@@ -2204,7 +2222,9 @@ theorem modifiedFort_not_coherentSpace : ¬CoherentSpace (ModifiedFort ℝ) := b
     rw [ModifiedFort.isOpen_iff]
     intro j _
     have heq : (ModifiedFort.some ⁻¹' K i)ᶜ = ∅ := by
-      ext r; simp [K]
+      ext r; simp only [singleton_union, mem_compl_iff, mem_preimage, mem_insert_iff,
+          ModifiedFort.some_ne_infty, mem_range, ModifiedFort.some_inj, exists_eq, or_true,
+          not_true_eq_false, mem_empty_iff_false, K]
     rw [heq]; exact finite_empty
   have hKcomp : ∀ i : Bool, IsCompact (K i) := fun i ↦ by
     refine isCompact_of_finite_subcover fun {ι} V hVo hcov ↦ ?_
@@ -2233,7 +2253,9 @@ theorem modifiedFort_not_coherentSpace : ¬CoherentSpace (ModifiedFort ℝ) := b
   have heq : K false ∩ K true = range ModifiedFort.some := by
     ext z
     cases z with
-    | coe r => simp [K]
+    | coe r => simp only [singleton_union, mem_inter_iff, mem_insert_iff,
+        ModifiedFort.some_ne_infty, mem_range, ModifiedFort.some_inj, exists_eq, or_true, and_self,
+        K]
     | infty b => cases b <;> simp [K]
   rw [heq] at hinter
   obtain ⟨F, hF⟩ := hinter.elim_finite_subcover (fun r : ℝ ↦ {ModifiedFort.some r})
@@ -2484,10 +2506,12 @@ theorem strongUltrafilter_anticompactSpace : AnticompactSpace StrongUltrafilter 
             intro F hF
             obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hF
             exact hgF j
-          calc Fintype.card (Fin m) = (Finset.univ : Finset (Fin m)).card := by simp
+          calc Fintype.card (Fin m) = (Finset.univ : Finset (Fin m)).card := by simp only [
+              Fintype.card_fin, Finset.card_univ]
             _ = (Finset.univ.image g).card := (Finset.card_image_of_injective _ hinj).symm
             _ ≤ Fset.card := Finset.card_le_card this
-        simp [m] at hcard
+        simp only [Fintype.card_fin, add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero,
+            m] at hcard
       obtain ⟨j₀, hj₀⟩ := hex
       -- `V₀` is open and covers `K \ nat '' piece j₀`
       let V₀ : Set StrongUltrafilter :=
@@ -2540,7 +2564,7 @@ theorem strongUltrafilter_anticompactSpace : AnticompactSpace StrongUltrafilter 
           have hidx : m * k₁ + j₀.val = m * k₂ + j₀.val := e.injective (Subtype.ext h)
           exact Nat.mul_left_cancel (Nat.succ_pos _) (Nat.add_right_cancel hidx)
         have hrange : range (fun k : ℕ ↦ (e (m * k + j₀.val)).val) = piece j₀ := by
-          ext n; simp [piece]
+          ext n; simp only [mem_range, mem_ofPred_eq, piece]
         rw [← hrange]
         exact Set.infinite_range_of_injective hinj
       exact hpiece_inf (Nset.finite_toSet.subset hpiece_sub)
@@ -2616,7 +2640,7 @@ theorem integerBroom_locallyCompactSpace : LocallyCompactSpace IntegerBroom wher
           have heq : Ici (WithUpper.toUpper (0 : ℕ)) = univ := by
             ext m
             obtain ⟨j, rfl⟩ := WithUpper.toUpper.surjective m
-            simp
+            simp only [mem_Ici, WithUpper.toUpper_le_toUpper, zero_le, mem_univ]
           rw [heq]; exact isOpen_univ
         | succ k =>
           have heq : Ici (WithUpper.toUpper (k + 1)) = Ioi (WithUpper.toUpper k) := by

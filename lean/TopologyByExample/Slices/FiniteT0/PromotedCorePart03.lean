@@ -156,7 +156,8 @@ theorem act_inv_act (h : R.check P = true) (l : ℕ) {i : ℕ} (hi : i < R.deg) 
       have hb2 : Nat.beq (inv l % 2) 0 = true := beq_true (by unfold inv; omega)
       simp only [hb1, hb2, Bool.cond_true, Bool.cond_false]
       exact this.2
-  · simp [hl]
+  · simp only [List.getD_eq_getElem?_getD, hl, not_false_eq_true, getElem?_neg, Option.getD_none,
+      cond_eq_ite, Nat.beq_eq, Nat.blt_eq, ↓reduceIte]
 
 /-- The permutation of `Fin deg` given by a letter. -/
 def permOf (h : R.check P = true) (l : ℕ) : Equiv.Perm (Fin R.deg) where
@@ -186,13 +187,14 @@ theorem lift_letter (h : R.check P = true) (l : ℕ) :
   · simp only [hl, dite_false, map_one]
     ext i
     simp only [Equiv.Perm.coe_one, id_eq, permOf_apply, act]
-    simp [show ¬ l / 2 < R.fwd.length by omega]
+    simp only [List.getD_eq_getElem?_getD, show ¬l / 2 < R.fwd.length by omega, not_false_eq_true,
+        getElem?_neg, Option.getD_none, cond_eq_ite, Nat.beq_eq, Nat.blt_eq, ↓reduceIte]
 
 theorem lift_evalWord_apply (h : R.check P = true) (w : List ℕ) (i : Fin R.deg) :
     (FreeGroup.lift (fun s : Fin P.gens => permOf h (2 * s.val)) (evalWord P.gens w) i).val =
       R.trace w i.val := by
   induction w with
-  | nil => simp [trace]
+  | nil => simp only [evalWord_nil, map_one, Equiv.Perm.coe_one, id_eq, trace, List.foldr_nil]
   | cons l w ih =>
     rw [evalWord_cons, map_mul, Equiv.Perm.mul_apply, lift_letter, permOf_apply, ih]
     rfl
@@ -216,7 +218,7 @@ theorem elem_ne_one (h : R.check P = true) {w : List ℕ} {i : ℕ} (hi : i < R.
   have := hom_elem_apply h w ⟨i, hi⟩
   rw [e, map_one] at this
   simp only [Equiv.Perm.coe_one, id_eq] at this
-  simp [← this] at hne
+  simp only [← this, Nat.beq_refl, Bool.true_eq_false] at hne
 
 /-- Two words not commuting at a point do not commute. -/
 theorem not_commute (h : R.check P = true) {u v : List ℕ} {i : ℕ} (hi : i < R.deg)
@@ -227,7 +229,8 @@ theorem not_commute (h : R.check P = true) {u v : List ℕ} {i : ℕ} (hi : i < 
   have h2 := hom_elem_apply h (v ++ u) ⟨i, hi⟩
   rw [Pres.elem_append] at h1 h2
   rw [e] at h1
-  simp [← h1, ← h2] at hne
+  simp only [← h1, map_mul, Equiv.Perm.coe_mul, Function.comp_apply, ← h2, Nat.beq_refl,
+      Bool.true_eq_false] at hne
 
 /-- A transitivity tree: for each point `j ≥ 1`, a parent below `j` and a letter moving the
 parent to `j`. -/
@@ -263,7 +266,8 @@ theorem le_card (h : R.check P = true) {tree : List (ℕ × ℕ)} (ht : R.treeCh
     intro j
     obtain ⟨w, hw⟩ := exists_trace_of_treeCheck ht j.val j.isLt
     exact ⟨P.elem w, Fin.ext (by simp only [f]; rw [hom_elem_apply]; exact hw)⟩
-  simpa using Nat.card_le_card_of_surjective f hf
+  simpa only [ge_iff_le, Nat.card_eq_fintype_card,
+      Fintype.card_fin] using Nat.card_le_card_of_surjective f hf
 
 /-- A nontrivial word (moving a point) with a trivial power shows torsion. -/
 theorem not_torsionFree (h : R.check P = true) {D : Derivation} (hD : D.check P = true)
@@ -313,7 +317,8 @@ theorem lift_evalWord (h : R.check P = true) (w : List ℕ) :
       (evalWord P.gens w) = Multiplicative.ofAdd (R.wordWeight w) := by
   simp only [check, Bool.and_eq_true, Nat.beq_eq] at h
   induction w with
-  | nil => simp [wordWeight]
+  | nil => simp only [List.getD_eq_getElem?_getD, evalWord_nil, map_one, wordWeight, List.map_nil,
+      List.sum_nil, ofAdd_zero]
   | cons l w ih =>
     rw [evalWord_cons, map_mul, ih]
     simp only [wordWeight, List.map_cons, List.sum_cons, ofAdd_add]
@@ -321,9 +326,12 @@ theorem lift_evalWord (h : R.check P = true) (w : List ℕ) :
     unfold letter weight
     by_cases hl : l / 2 < P.gens
     · rcases Nat.mod_two_eq_zero_or_one l with h2 | h2
-      · simp [hl, h2, h.1, FreeGroup.lift_apply_of]
-      · simp [hl, h2, h.1, FreeGroup.lift_apply_of]
-    · simp [hl, h.1]
+      · simp only [List.getD_eq_getElem?_getD, h.1, Fin.is_lt, getElem?_pos, Option.getD_some, hl,
+          ↓reduceDIte, h2, ↓reduceIte, FreeGroup.lift_apply_of]
+      · simp only [List.getD_eq_getElem?_getD, h.1, Fin.is_lt, getElem?_pos, Option.getD_some, hl,
+          ↓reduceDIte, h2, one_ne_zero, ↓reduceIte, map_inv, FreeGroup.lift_apply_of, ofAdd_neg]
+    · simp only [List.getD_eq_getElem?_getD, h.1, Fin.is_lt, getElem?_pos, Option.getD_some, hl,
+        ↓reduceDIte, map_one, ↓reduceIte, ofAdd_zero]
 
 /-- The homomorphism to `Multiplicative ℤ`. -/
 def hom (h : R.check P = true) : P.Group →* Multiplicative ℤ :=
@@ -344,7 +352,8 @@ theorem not_isOfFinOrder (h : R.check P = true) {w : List ℕ} (hw : R.wordWeigh
   intro hfin
   obtain ⟨n, hn, hpow⟩ := isOfFinOrder_iff_pow_eq_one.1 ((hom h).isOfFinOrder hfin)
   rw [hom_elem, ← ofAdd_nsmul] at hpow
-  have : (n : ℤ) * R.wordWeight w = 0 := by simpa using hpow
+  have : (n : ℤ) * R.wordWeight w = 0 := by simpa only [mul_eq_zero, Int.natCast_eq_zero,
+      Int.nsmul_eq_mul, ofAdd_eq_one] using hpow
   rcases mul_eq_zero.1 this with h0 | h0
   · omega
   · exact hw h0
@@ -438,9 +447,9 @@ theorem letterMat_mul_inv (h : R.check P = true) (l : ℕ) :
       Option.getD_some]
     rcases Nat.mod_two_eq_zero_or_one l with h2 | h2
     · have h2' : inv l % 2 = 1 := by unfold inv; omega
-      simp [h2, h2', this.1]
+      simp only [h2, Nat.beq_refl, cond_eq_ite, ↓reduceIte, h2', Nat.beq_eq, one_ne_zero, this.1]
     · have h2' : inv l % 2 = 0 := by unfold inv; omega
-      simp [h2, h2', this.2]
+      simp only [h2, cond_eq_ite, Nat.beq_eq, one_ne_zero, ↓reduceIte, h2', Nat.beq_refl, this.2]
   · have hb : Nat.blt (l / 2) R.fwd.length = false :=
       Bool.eq_false_iff.2 (by simpa [Nat.blt_eq] using hl)
     simp only [hb, Bool.cond_false]
@@ -478,13 +487,16 @@ theorem lift_letter (h : R.check P = true) (l : ℕ) :
   · simp only [hl, dite_false, map_one]
     ext : 1
     simp only [Units.val_one, unitOf, letterMat]
-    simp [show ¬ l / 2 < R.fwd.length by omega, M2.toMatrix_one]
+    simp only [List.getD_eq_getElem?_getD, show ¬l / 2 < R.fwd.length by omega, not_false_eq_true,
+        getElem?_neg, Option.getD_none, cond_eq_ite, Nat.beq_eq, Nat.blt_eq, ↓reduceIte,
+        M2.toMatrix_one]
 
 theorem lift_evalWord (h : R.check P = true) (w : List ℕ) :
     (FreeGroup.lift (fun s : Fin P.gens => unitOf h (2 * s.val)) (evalWord P.gens w) :
       Matrix (Fin 2) (Fin 2) ℤ) = (R.wordMat w).toMatrix := by
   induction w with
-  | nil => simp [wordMat, M2.toMatrix_one]
+  | nil => simp only [evalWord_nil, map_one, Units.val_one, wordMat, List.foldr_nil,
+      M2.toMatrix_one]
   | cons l w ih =>
     rw [evalWord_cons, map_mul, Units.val_mul, lift_letter, ih]
     simp only [wordMat, List.foldr_cons, M2.toMatrix_mul]
@@ -518,7 +530,7 @@ theorem pos_pow {A : Matrix (Fin 2) (Fin 2) ℤ} (hA : ∀ i j, 0 < A i j) :
   | zero => omega
   | succ n ih =>
     rcases Nat.eq_zero_or_pos n with rfl | hn'
-    · simpa using hA
+    · simpa only [zero_add, pow_one, Fin.forall_fin_two, Fin.isValue] using hA
     · rw [pow_succ]; exact pos_mul (ih hn') hA
 
 /-- A word whose matrix has all entries positive has infinite order. -/
@@ -534,7 +546,8 @@ theorem not_isOfFinOrder (h : R.check P = true) {w : List ℕ} (hw : (R.wordMat 
   simp only [Units.val_pow_eq_pow_val, hom_elem, Units.val_one] at this
   have hp := pos_pow hA n hn 0 1
   rw [this] at hp
-  simp at hp
+  simp only [Fin.isValue, ne_eq, zero_ne_one, not_false_eq_true, Matrix.one_apply_ne,
+      lt_self_iff_false] at hp
 
 /-- A word whose matrix has all entries positive shows that the group is infinite. -/
 theorem infinite (h : R.check P = true) {w : List ℕ} (hw : (R.wordMat w).pos = true) :
@@ -1678,7 +1691,7 @@ theorem exists_homeomorph_withUpperSet (X : Type u) [TopologicalSpace X] [Finite
   let o : PartialOrder (FinCarrier (Nat.card X)) := PartialOrder.lift e.symm e.symm.injective
   have he : ∀ x y : X, e x ≤ e y ↔ x ≤ y := fun x y ↦ by
     change e.symm (e x) ≤ e.symm (e y) ↔ x ≤ y
-    simp
+    simp only [Equiv.symm_apply_apply]
   refine ⟨Nat.card X, o, ⟨{
     toFun := fun x ↦ WithUpperSet.toUpperSet (e x)
     invFun := fun a ↦ e.symm (WithUpperSet.ofUpperSet a)
@@ -1742,7 +1755,7 @@ def hurewiczRule : ExclusionRule.{u} FiniteHurewiczAcyclic.{u} where
       simpa [Literal.holds, Property.holds] using hp (.acyclic, true) (by simp)
     have hs : SimplyConnectedSpace X := by
       simpa [Literal.holds, Property.holds] using hp (.simplyConnected, true) (by simp)
-    simpa [Literal.holds, Property.holds] using h X ha hs
+    simpa only [Literal.holds, ↓reduceIte, Property.holds] using h X ha hs
 
 end FinitePoset
 
@@ -2076,11 +2089,11 @@ noncomputable def retractFun (A : Set W) (p : W) (w : W) : W := if w ∈ A then 
 
 omit [TopologicalSpace W] in
 theorem retractFun_of_mem {w : W} (hw : w ∈ A) : retractFun A p w = w := by
-  simp [retractFun, hw]
+  simp only [retractFun, hw, ↓reduceIte]
 
 omit [TopologicalSpace W] in
 theorem retractFun_of_notMem {w : W} (hw : w ∉ A) : retractFun A p w = p := by
-  simp [retractFun, hw]
+  simp only [retractFun, hw, ↓reduceIte]
 
 theorem retractFun_of_mem_right (h : IsOpenWedge A B p) {w : W} (hw : w ∈ B) :
     retractFun A p w = p := by
@@ -2508,11 +2521,11 @@ def homotopyEquivGlueClosedRetraction {A B : Set X}
     X ≃ₕ B := by
   let H (p : I × X) : X := if h : p.2 ∈ A then (D (p.1, ⟨p.2, h⟩)).val else p.2
   have hHA (p : I × X) (hp : p.2 ∈ A) :
-      H p = (D (p.1, ⟨p.2, hp⟩)).val := by simp [H, hp]
+      H p = (D (p.1, ⟨p.2, hp⟩)).val := by simp only [hp, ↓reduceDIte, H]
   have hHB (p : I × X) (hp : p.2 ∈ B) : H p = p.2 := by
     by_cases ha : p.2 ∈ A
     · exact (hHA p ha).trans (congrArg Subtype.val (hfix _ _ hp))
-    · simp [H, ha]
+    · simp only [ha, ↓reduceDIte, H]
   let A' : Set (I × X) := Prod.snd ⁻¹' A
   let B' : Set (I × X) := Prod.snd ⁻¹' B
   have hA' : IsClosed A' := hA.preimage continuous_snd
@@ -2533,7 +2546,7 @@ def homotopyEquivGlueClosedRetraction {A B : Set X}
   have h₀ (x : X) : H (0, x) = x := by
     by_cases hx : x ∈ A
     · exact (hHA _ hx).trans (congrArg Subtype.val (D.apply_zero ⟨x, hx⟩))
-    · simp [H, hx]
+    · simp only [hx, ↓reduceDIte, H]
   have h₁ (x : X) : H (1, x) ∈ B := by
     by_cases hx : x ∈ B
     · rwa [hHB _ hx]
@@ -2657,7 +2670,7 @@ theorem left_lt_right_iff (a : α) (b : β) : left f a < right f b ↔ f a ≤ b
 
 @[simp]
 theorem right_lt_right_iff (b b' : β) : right f b < right f b' ↔ b < b' := by
-  simp [lt_iff_le_not_ge]
+  simp only [lt_iff_le_not_ge, right_le_right_iff]
 
 /-- The order-preserving retraction onto the target of the cylinder. -/
 def retract : OrderCylinder f →o β where
@@ -2856,15 +2869,16 @@ theorem sum_subtype_weights (s : Set α) [Fintype s] [DecidablePred (· ∈ s)] 
   classical
   have h : (Finset.subtype (· ∈ s) Finset.univ : Finset s) = Finset.univ := by
     ext a
-    simp
+    simp only [Finset.subtype_univ, Finset.mem_univ]
   rw [← h, Finset.sum_subtype_eq_sum_filter, Finset.sum_filter]
 
 /-- Extend the weights of a face by zero on the other vertices. -/
 def ofSupported (s : Set α) [Fintype s] (w : Realization s) : ↑(supported s) := by
   classical
   let g (a : α) : ℝ := if ha : a ∈ s then w.weight ⟨a, ha⟩ else 0
-  have hg (a : s) : g a.val = w.weight a := by simp [g, a.property]
-  have hg₀ (a : α) (ha : a ∉ s) : g a = 0 := by simp [g, ha]
+  have hg (a : s) : g a.val = w.weight a := by simp only [a.property, ↓reduceDIte, Subtype.coe_eta,
+      g]
+  have hg₀ (a : α) (ha : a ∉ s) : g a = 0 := by simp only [ha, ↓reduceDIte, g]
   refine ⟨⟨g, ?_, ?_, ?_⟩, hg₀⟩
   · intro a
     by_cases ha : a ∈ s
@@ -2887,7 +2901,7 @@ def ofSupported (s : Set α) [Fintype s] (w : Realization s) : ↑(supported s) 
 theorem ofSupported_weight (s : Set α) [Fintype s] (w : Realization s) (a : s) :
     ((ofSupported s w).val).weight a.val = w.weight a := by
   classical
-  simp [ofSupported, weight, a.property]
+  simp only [weight, ofSupported, a.property, ↓reduceDIte, Subtype.coe_eta]
 
 theorem continuous_ofSupported (s : Set α) [Fintype s] :
     Continuous (ofSupported s : Realization s → ↑(supported s)) := by
@@ -2908,7 +2922,7 @@ def toSupported (s : Set α) [Fintype s] (w : ↑(supported s)) : Realization s 
     convert w.val.sum_weight using 1
     refine Finset.sum_congr rfl fun a _ ↦ ?_
     by_cases ha : a ∈ s
-    · simp [ha]
+    · simp only [ha, ↓reduceIte]
     · simp [ha, w.property a ha], fun _ _ ↦ w.val.weight_comparable⟩
 
 /-- The order realization of an induced subposet is the subspace of the original
@@ -2966,7 +2980,7 @@ def vertexMass (s : Set α) (w : Realization α) : ℝ := by
 
 theorem vertexMass_nonneg (s : Set α) (w : Realization α) : 0 ≤ vertexMass s w := by
   classical
-  exact Finset.sum_nonneg fun a _ ↦ by simp [apply_ite, w.weight_nonneg]
+  exact Finset.sum_nonneg fun a _ ↦ by simp only [apply_ite, w.weight_nonneg, Std.le_refl, ite_self]
 
 theorem vertexMass_le_one (s : Set α) (w : Realization α) : vertexMass s w ≤ 1 := by
   classical
@@ -2990,8 +3004,8 @@ theorem vertexMass_of_supported {s : Set α} (w : ↑(supported s)) : vertexMass
   rw [← w.val.sum_weight]
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   by_cases ha : a ∈ s
-  · simp [ha]
-  · simp [ha, w.property _ ha]
+  · simp only [ha, ↓reduceIte]
+  · simp only [ha, ↓reduceIte, w.property _ ha]
 
 /-- Total mass is additive on disjoint vertex sets. -/
 theorem vertexMass_union {s t : Set α} (hst : Disjoint s t) (w : Realization α) :
@@ -3002,8 +3016,8 @@ theorem vertexMass_union {s t : Set α} (hst : Disjoint s t) (w : Realization α
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   by_cases hs : a ∈ s
   · have ht : a ∉ t := fun ht ↦ disjoint_left.mp hst hs ht
-    simp [hs, ht]
-  · simp [hs]
+    simp only [mem_union, hs, ht, or_false, ↓reduceIte, add_zero]
+  · simp only [mem_union, hs, false_or, ↓reduceIte, zero_add]
 
 /-- Normalize the restriction to a vertex set of positive total mass. -/
 def normalizeSupported {s : Set α} (w : Realization α) (h : 0 < vertexMass s w) :
@@ -3012,7 +3026,7 @@ def normalizeSupported {s : Set α} (w : Realization α) (h : 0 < vertexMass s w
   let g (a : α) := if a ∈ s then w.weight a / vertexMass s w else 0
   refine ⟨⟨g, ?_, ?_, ?_⟩, ?_⟩
   · intro a
-    simp [g, apply_ite, div_nonneg, w.weight_nonneg, h.le]
+    simp only [apply_ite, w.weight_nonneg, h.le, div_nonneg, Std.le_refl, ite_self, g]
   · change (∑ a, (if a ∈ s then w.weight a / vertexMass s w else 0)) = 1
     have heq : ∀ a : α, (if a ∈ s then w.weight a / vertexMass s w else 0) =
         (if a ∈ s then w.weight a else 0) / vertexMass s w := by
@@ -3024,17 +3038,17 @@ def normalizeSupported {s : Set α} (w : Realization α) (h : 0 < vertexMass s w
     have key (u : α) (hu : 0 < g u) : 0 < w.weight u := by
       by_cases hs : u ∈ s
       · exact (div_pos_iff_of_pos_right h).1 (by simpa [g, hs] using hu)
-      · simp [g, hs] at hu
+      · simp only [hs, ↓reduceIte, lt_self_iff_false, g] at hu
     exact w.weight_comparable (key _ ha) (key _ hb)
   · intro a ha
     change g a = 0
-    simp [g, ha]
+    simp only [ha, ↓reduceIte, g]
 
 theorem normalizeSupported_weight {s : Set α} (w : Realization α) (h : 0 < vertexMass s w)
     {a : α} (ha : a ∈ s) :
     (normalizeSupported w h).val.weight a = w.weight a / vertexMass s w := by
   classical
-  simp [normalizeSupported, weight, ha]
+  simp only [weight, normalizeSupported, ha, ↓reduceIte]
 
 /-- Join two supported points from vertex sets comparable across the two sides. -/
 def joinMap {s t : Set α} (hcomp : ∀ a ∈ s, ∀ b ∈ t, a ≤ b ∨ b ≤ a) :
@@ -3069,7 +3083,7 @@ def joinMap {s t : Set α} (hcomp : ∀ a ∈ s, ∀ b ∈ t, a ≤ b ∨ b ≤ 
     have hs (h : a ∈ s) : False := ha (Or.inl h)
     have ht (h : a ∈ t) : False := ha (Or.inr h)
     change g p a = 0
-    simp [g, p.2.1.property _ hs, p.2.2.property _ ht]
+    simp only [p.2.1.property _ hs, mul_zero, p.2.2.property _ ht, add_zero, g]
   · apply Continuous.subtype_mk
     apply continuous_of_weights
     intro a
@@ -3100,8 +3114,9 @@ theorem vertexMass_joinMap_right {s t : Set α} (hcomp : ∀ a ∈ s, ∀ b ∈ 
       (if a ∈ t then (joinMap hcomp (r, w, z)).val.weight a else 0) =
         (r : ℝ) * (if a ∈ t then z.val.weight a else 0) := by
     by_cases ha : a ∈ t
-    · simp [ha, joinMap_weight, w.property a (fun h ↦ disjoint_left.mp hst h ha)]
-    · simp [ha]
+    · simp only [ha, ↓reduceIte, joinMap_weight, w.property a (fun h ↦ disjoint_left.mp hst h ha),
+        mul_zero, zero_add]
+    · simp only [ha, ↓reduceIte, mul_zero]
   simp only [heq, ← Finset.mul_sum]
   exact congrArg ((r : ℝ) * ·) (vertexMass_of_supported z) |>.trans (mul_one _)
 
@@ -3116,14 +3131,14 @@ theorem exists_scaled_supported (s : Set α) [Nonempty ↑(supported s)] (w : Re
     by_cases ha : a ∈ s
     · rw [ite_eq_left ha, normalizeSupported_weight w h ha]
       field_simp
-    · simp [ha, (normalizeSupported w h).property a ha]
+    · simp only [(normalizeSupported w h).property a ha, mul_zero, ha, ↓reduceIte]
   · obtain ⟨z⟩ := ‹Nonempty ↑(supported s)›
     have hs : vertexMass s w = 0 := (le_of_not_gt h).antisymm (vertexMass_nonneg s w)
     refine ⟨z, fun a ↦ ?_⟩
     by_cases ha : a ∈ s
     · have hw := (weight_le_vertexMass w ha).trans (le_of_eq hs)
-      simp [hs, ha, hw.antisymm (w.weight_nonneg a)]
-    · simp [hs, ha]
+      simp only [hs, zero_mul, ha, ↓reduceIte, hw.antisymm (w.weight_nonneg a)]
+    · simp only [hs, zero_mul, ha, ↓reduceIte]
 
 /-- The convex parametrization covers the span of two nonempty faces when
 they are comparable across the two sides. -/
@@ -3146,10 +3161,10 @@ theorem joinMap_surjective {s t : Set α} [Nonempty ↑(supported s)] [Nonempty 
   rw [joinMap_weight, heq, hl, show (u : ℝ) = vertexMass t w.val from rfl, hr]
   by_cases hs : a ∈ s
   · have ht : a ∉ t := fun ht ↦ disjoint_left.mp hst hs ht
-    simp [hs, ht]
+    simp only [hs, ↓reduceIte, ht, add_zero]
   by_cases ht : a ∈ t
-  · simp [hs, ht]
-  · simp [hs, ht, w.property a (fun h ↦ h.elim hs ht)]
+  · simp only [hs, ↓reduceIte, ht, zero_add]
+  · simp only [hs, ↓reduceIte, ht, add_zero, w.property a (fun h ↦ h.elim hs ht)]
 
 /-- The only identifications in the parametrization of disjoint faces occur
 where one of the two masses vanishes. -/
@@ -3208,12 +3223,12 @@ theorem joinMap_eq_iff {s t : Set α} (hcomp : ∀ a ∈ s, ∀ b ∈ t, a ≤ b
     · rcases hl with h | h
       · change u = 1 at h
         subst u
-        simp
+        simp only [Icc.coe_one, sub_self, zero_mul]
       · rw [show l = l' from h]
     · rcases hr with h | h
       · change u = 0 at h
         subst u
-        simp
+        simp only [Icc.coe_zero, zero_mul]
       · rw [show r = r' from h]
 
 assert_standard_axioms joinMap
@@ -3297,12 +3312,12 @@ noncomputable def project (x : α) : CoverContraction h := by
 @[simp]
 theorem vertex_project_upper : (project h b).vertex = a := by
   classical
-  simp [project, vertex]
+  simp only [vertex, ne_eq, project, ↓reduceDIte]
 
 @[simp]
 theorem vertex_project_of_ne {x : α} (hx : x ≠ b) : (project h x).vertex = x := by
   classical
-  simp [project, vertex, hx]
+  simp only [vertex, ne_eq, project, hx, ↓reduceDIte]
 
 theorem project_surjective : Function.Surjective (project h) := by
   intro x
@@ -3342,14 +3357,14 @@ is the original principal lower ideal of that vertex. -/
 theorem preimage_Iic_of_not_le {y : CoverContraction h} (hy : ¬ a ≤ y.vertex) :
     project h ⁻¹' Iic y = Iic y.vertex := by
   ext x
-  simp [project_le_iff, hy]
+  simp only [mem_preimage, mem_Iic, project_le_iff, hy, and_false, or_false]
 
 /-- For a retained vertex above the lower endpoint, the inverse ideal is a union
 of two principal lower ideals in the original order. -/
 theorem preimage_Iic_of_le {y : CoverContraction h} (hy : a ≤ y.vertex) :
     project h ⁻¹' Iic y = Iic y.vertex ∪ Iic b := by
   ext x
-  simp [project_le_iff, hy]
+  simp only [mem_preimage, mem_Iic, project_le_iff, hy, and_true, mem_union]
 
 /-- If the upper endpoint already lies below a retained vertex, its inverse ideal
 is unchanged. -/
@@ -3373,21 +3388,22 @@ theorem le_project_iff (x : α) (y : CoverContraction h) :
 theorem preimage_Ici_project_upper :
     project h ⁻¹' Ici (project h b) = Ici a := by
   ext x
-  simp [le_project_iff]
+  simp only [mem_preimage, mem_Ici, le_project_iff, vertex_project_upper, or_iff_left_iff_imp,
+      and_imp, imp_self, implies_true]
 
 /-- A retained vertex outside the lower ideal of the upper endpoint has
 its original inverse upper filter. -/
 theorem preimage_Ici_of_not_le {y : CoverContraction h} (hy : ¬ y.vertex ≤ b) :
     project h ⁻¹' Ici y = Ici y.vertex := by
   ext x
-  simp [le_project_iff, hy]
+  simp only [mem_preimage, mem_Ici, le_project_iff, hy, false_and, or_false]
 
 /-- A retained vertex below the upper endpoint has an inverse upper filter
 given by a union of two principal filters. -/
 theorem preimage_Ici_of_le {y : CoverContraction h} (hy : y.vertex ≤ b) :
     project h ⁻¹' Ici y = Ici y.vertex ∪ Ici a := by
   ext x
-  simp [le_project_iff, hy]
+  simp only [mem_preimage, mem_Ici, le_project_iff, hy, true_and, mem_union]
 
 /-- If a retained vertex already lies below the lower endpoint, its
 inverse upper filter is unchanged. -/
@@ -3449,9 +3465,10 @@ theorem homotopic_of_comparison {X : Type v} [MetricSpace X] {p q : C(X, Realiza
   have hc₀ : IsClosed A₀ := isClosed_singleton.preimage continuous_fst
   have hc₁ : IsClosed A₁ := isClosed_singleton.preimage continuous_fst
   let L (t : I × X) : Realization α := if t.1 = 0 then p t.2 else q t.2
-  have h₀ (t : I × X) (ht : t ∈ A₀) : L t = p t.2 := by simp [L, show t.1 = 0 from ht]
+  have h₀ (t : I × X) (ht : t ∈ A₀) : L t = p t.2 := by simp only [show t.1 = 0 from ht,
+      ↓reduceIte, L]
   have h₁ (t : I × X) (ht : t ∈ A₁) : L t = q t.2 :=
-    by simp [L, show t.1 = 1 from ht]
+    by simp only [show t.1 = 1 from ht, one_ne_zero, ↓reduceIte, L]
   have hL : ContinuousOn L (A₀ ∪ A₁) :=
     ((p.continuous.comp continuous_snd).continuousOn.congr h₀).union_of_isClosed
       ((q.continuous.comp continuous_snd).continuousOn.congr h₁) hc₀ hc₁
@@ -3666,8 +3683,8 @@ theorem eq_supportedVertex_singleton (a : α) (w : ↑(supported ({a} : Set α))
     have hsum := w.val.sum_weight
     rw [← Finset.sum_eq_single a (fun b _ hb ↦ w.property b hb)
       (fun hh ↦ (hh (Finset.mem_univ a)).elim)]
-    simpa [supportedVertex, vertex_weight] using hsum
-  · simp [supportedVertex, vertex_weight, hb, w.property b hb]
+    simpa only [supportedVertex, vertex_weight, ↓reduceIte] using hsum
+  · simp only [w.property b hb, supportedVertex, vertex_weight, hb, ↓reduceIte]
 
 /-- The vertex link is contractible if the strict lower realization is. -/
 theorem contractibleSpace_supported_link_of_lower (a : α) [Fintype (Iio a)]
@@ -3701,7 +3718,8 @@ def homotopyEquivDeleteOfContractibleLink (a : α) [Fintype ↑(({a} : Set α)�
       · exact hw b (by simp [s, hb, hba])
     · intro hw
       refine ⟨fun b hb ↦ hw b (fun hbl ↦ hb (Or.inl hbl)), fun b hb ↦ ?_⟩
-      have hba : b = a := by simpa using hb
+      have hba : b = a := by simpa only [mem_compl_iff, mem_singleton_iff,
+          Decidable.not_not] using hb
       subst b
       exact hw a (by simp [l])
   have hcov : A ∪ B = univ := by
@@ -3735,7 +3753,7 @@ def homotopyEquivDeleteOfContractibleLink (a : α) [Fintype ↑(({a} : Set α)�
     exact hb.elim (fun h ↦ Or.inl h.le) (fun h ↦ Or.inr h.le)
   have hd : Disjoint l ({a} : Set α) := disjoint_left.mpr fun b hb hba ↦ by
     obtain rfl := hba
-    simp [l] at hb
+    simp only [mem_union, mem_Iio, lt_self_iff_false, mem_Ioi, or_self, l] at hb
   let P : C(I × ↑(A ∩ B), A) :=
     (joinMap hc).comp ⟨fun p ↦ (p.1, e p.2, z),
       continuous_fst.prodMk ((e.continuous.comp continuous_snd).prodMk continuous_const)⟩
@@ -3758,7 +3776,8 @@ def homotopyEquivDeleteOfContractibleLink (a : α) [Fintype ↑(({a} : Set α)�
     intro b
     rw [coneBase_apply]
     change (joinMap hc (0, e x, z)).val.weight b = x.val.weight b
-    simp [joinMap_weight, e, Homeomorph.setCongr]
+    simp only [Homeomorph.setCongr, Homeomorph.homeomorph_mk_coe, equivOfEq_apply, joinMap_weight,
+        Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, e]
   let certificate := exists_coneDeformation P hs hk
   let r := certificate.choose
   let hD := certificate.choose_spec.2

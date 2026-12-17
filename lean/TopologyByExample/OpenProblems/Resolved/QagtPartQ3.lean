@@ -101,7 +101,7 @@ private theorem firstCountable_of_topCharacter_le_aleph0 {X : Type} [Topological
     ⟨#{U : Set X | IsOpen U ∧ x ∈ U}, {U : Set X | IsOpen U ∧ x ∈ U},
       fun _ h => h, fun U hU hxU => ⟨U, ⟨hU, hxU⟩, Subset.rfl⟩, rfl⟩
   obtain ⟨ℬ, hℬopen, hℬbase, hℬcard⟩ := csInf_mem hS
-  have hℬle : #ℬ ≤ ℵ₀ := by simpa [topCharacterAt, hℬcard] using hxle
+  have hℬle : #ℬ ≤ ℵ₀ := by simpa only [hℬcard, topCharacterAt] using hxle
   have : Countable ℬ := (Cardinal.le_aleph0_iff_set_countable.mp hℬle).to_subtype
   have hhas : (𝓝 x).HasBasis (fun _ : ℬ => True) Subtype.val := by
     refine ⟨fun t => ⟨fun ht => ?_, fun ⟨U, _, hUt⟩ => ?_⟩⟩
@@ -137,7 +137,7 @@ private theorem topCharacter_le_topWeight {X : Type} [TopologicalSpace X] :
       exact ⟨V, ⟨hVB, hxV⟩, hVU⟩
     exact (csInf_le' hmem).trans (Cardinal.mk_le_mk_of_subset fun _ h => h.1)
   · have : IsEmpty X := not_nonempty_iff.mp hne
-    simp [topCharacter]
+    simp only [topCharacter, iSup_of_empty', csSup_empty, bot_eq_zero', zero_le]
 
 /-- Maximality of a MAD family: every infinite `B ⊆ ℕ` has infinite intersection with some
 `A ∈ 𝒜`. -/
@@ -172,7 +172,8 @@ private inductive PsiMad (𝒜 : Set (Set ℕ)) : Type
 `mad a` contain all but finitely many elements of `a`. -/
 private instance instTopologicalSpacePsiMad (𝒜 : Set (Set ℕ)) : TopologicalSpace (PsiMad 𝒜) where
   IsOpen U := ∀ a : 𝒜, PsiMad.mad a ∈ U → {n ∈ a.val | PsiMad.nat n ∉ U}.Finite
-  isOpen_univ _ _ := by simp
+  isOpen_univ _ _ := by simp only [mem_univ, not_true_eq_false, and_false, ofPred_false,
+      finite_empty]
   isOpen_inter U V hU hV a ha := by
     refine ((hU a ha.1).union (hV a ha.2)).subset ?_
     intro n hn
@@ -191,7 +192,7 @@ private def psiNbhd {𝒜 : Set (Set ℕ)} (a : 𝒜) (F : Finset ℕ) : Set (Ps
 private theorem isOpen_psiSing {𝒜 : Set (Set ℕ)} (n : ℕ) :
     IsOpen ({PsiMad.nat n} : Set (PsiMad 𝒜)) := by
   intro a ha
-  simp at ha
+  simp only [mem_singleton_iff, reduceCtorEq] at ha
 
 private theorem isOpen_psiNbhd {𝒜 : Set (Set ℕ)} (a : 𝒜) (F : Finset ℕ) :
     IsOpen (psiNbhd a F) := by
@@ -438,7 +439,8 @@ private theorem sequentialSpace_onePoint_psiMad {𝒜 : Set (Set ℕ)} (h𝒜 : 
     have hUopen : IsOpen U := by
       rw [OnePoint.isOpen_iff_of_mem (by simp [U])]
       have hpre : (OnePoint.some : PsiMad 𝒜 → OnePoint (PsiMad 𝒜)) ⁻¹' U = (psiBox F G)ᶜ := by
-        ext z; simp [U]
+        ext z; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_image,
+            OnePoint.some_eq_iff, exists_eq_right, U]
       rw [hpre, compl_compl]
       exact ⟨isClosed_psiBox h𝒜.2.1 F G, isCompact_psiBox F G⟩
     have hUS : Disjoint U S := by
@@ -534,7 +536,8 @@ private theorem not_frechetUrysohn_onePoint_psiMad {𝒜 : Set (Set ℕ)} (h𝒜
     have hUopen : IsOpen U := by
       rw [OnePoint.isOpen_iff_of_mem (by simp [U])]
       have hpre : (OnePoint.some : PsiMad 𝒜 → OnePoint (PsiMad 𝒜)) ⁻¹' U = (psiBox F ∅)ᶜ := by
-        ext z; simp [U]
+        ext z; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_image,
+            OnePoint.some_eq_iff, exists_eq_right, U]
       rw [hpre, compl_compl]
       exact ⟨isClosed_psiBox h𝒜.2.1 F ∅, isCompact_psiBox F ∅⟩
     obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp (hlim.eventually (hUopen.mem_nhds (by simp [U])))
@@ -547,7 +550,8 @@ private theorem not_frechetUrysohn_onePoint_psiMad {𝒜 : Set (Set ℕ)} (h𝒜
     have hUopen : IsOpen U := by
       rw [OnePoint.isOpen_iff_of_mem (by simp [U])]
       have hpre : (OnePoint.some : PsiMad 𝒜 → OnePoint (PsiMad 𝒜)) ⁻¹' U = (psiNbhd a ∅)ᶜ := by
-        ext z; simp [U]
+        ext z; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_image,
+            OnePoint.some_eq_iff, exists_eq_right, U]
       rw [hpre, compl_compl]
       exact ⟨isClosed_psiNbhd h𝒜.2.1 a ∅, isCompact_psiNbhd a ∅⟩
     obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp (hlim.eventually (hUopen.mem_nhds (by simp [U])))
@@ -582,7 +586,8 @@ private theorem topWeight_onePoint_psiMad_le {𝒜 : Set (Set ℕ)} (h𝒜 : IsA
       · exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (isOpen_psiNbhd a (Finset.range m))
       · rw [OnePoint.isOpen_iff_of_mem (by simp)]
         have hpre : (OnePoint.some : PsiMad 𝒜 → OnePoint (PsiMad 𝒜)) ⁻¹'
-            (OnePoint.some '' psiBox F G)ᶜ = (psiBox F G)ᶜ := by ext z; simp
+            (OnePoint.some '' psiBox F G)ᶜ = (psiBox F G)ᶜ := by ext z; simp only [preimage_compl,
+                mem_compl_iff, mem_preimage, mem_image, OnePoint.some_eq_iff, exists_eq_right]
         rw [hpre, compl_compl]
         exact ⟨isClosed_psiBox h𝒜 F G, isCompact_psiBox F G⟩
     · cases x with
@@ -918,7 +923,7 @@ theorem not_smallInd_of_chain : ∀ (k : ℕ) {β : Type} [PartialOrder β] [Top
     have : c 0 ∈ frontier V := by
       rw [mem_frontier_iff (isOpen_iff.1 hV), hVeq]
       exact ⟨hlt.not_ge, c 1, le_rfl, hlt.le⟩
-    simp [hfr] at this
+    simp only [hfr, Fin.isValue, mem_empty_iff_false] at this
   | k + 1, β, _, _, _, c, hc, hind => by
     obtain ⟨V, hV, hxV, hVU, hfr⟩ :=
       hind (c (Fin.last _)) (Ici (c (Fin.last _))) (isOpen_iff.2 (IsUpperSet.Ici _)) le_rfl
@@ -996,9 +1001,9 @@ theorem not_largeInd_of_config : ∀ (k : ℕ) {β : Type} [PartialOrder β] [To
     let p' : ℕ → S := fun i => if h : i ≤ k + 1 then ⟨p i, hpm i h⟩ else ⟨p 0, hpm 0 (by omega)⟩
     let q' : ℕ → S := fun j =>
       if h : 1 ≤ j ∧ j ≤ k + 1 then ⟨q j, hqm j h.1 h.2⟩ else ⟨p 0, hpm 0 (by omega)⟩
-    have hp' : ∀ i ≤ k + 1, (p' i : β) = p i := fun i hi => by simp [p', hi]
+    have hp' : ∀ i ≤ k + 1, (p' i : β) = p i := fun i hi => by simp only [hi, ↓reduceDIte, p']
     have hq' : ∀ j, 1 ≤ j → j ≤ k + 1 → (q' j : β) = q j := fun j h1 h2 => by
-      simp [q', h1, h2]
+      simp only [h1, h2, and_self, ↓reduceDIte, q']
     refine ih p' q' ⟨?_, ?_, ?_, ?_, ?_⟩ hfr
     · intro i hi a ha
       apply Subtype.ext
@@ -1049,7 +1054,7 @@ theorem coveringDimLe_of_cover (n : ℕ) (a : Fin (n + 1) → α) (ha : ∀ x, �
   intro k U hU hcov
   have hmem : ∀ j, ∃ i, a j ∈ U i := fun j => by
     have : a j ∈ ⋃ i, U i := hcov ▸ mem_univ _
-    simpa using this
+    simpa only [mem_iUnion] using this
   choose i hi using hmem
   refine ⟨n + 1, fun j => Ici (a j), fun j => ⟨isOpen_iff.2 (IsUpperSet.Ici _), i j,
     fun y hy => isOpen_iff.1 (hU _) hy (hi j)⟩, ?_, fun x => ?_⟩
@@ -1072,7 +1077,7 @@ theorem card_le_of_coveringDimLe {k : ℕ} (hk : CoveringDimLe k α) {r : ℕ} (
     exact ⟨i, fun j hj => hi hj⟩
   · exact hinj ((hmin j _ hj).symm.trans (hmin j' _ hj'))
   · have : a j ∈ ⋃ l, V l := hVcov ▸ mem_univ _
-    simpa using this
+    simpa only [mem_iUnion] using this
 
 /-- Quasi covering dimension `≤ n` for a finite order of width `≤ n + 1`. -/
 theorem quasiCoveringDimLe_of_width [Finite α] (n : ℕ)
@@ -1088,7 +1093,7 @@ theorem quasiCoveringDimLe_of_width [Finite α] (n : ℕ)
   let e := s.equivFin.symm
   have hmem : ∀ j, ∃ i, (e j : α) ∈ U i := fun j => by
     have : (e j : α) ∈ W := ((hMfin.mem_toFinset).1 (e j).property).prop
-    simpa [W] using this
+    simpa only [mem_iUnion, W] using this
   choose i hi using hmem
   refine ⟨s.card, fun j => Ici (e j : α), fun j => ⟨isOpen_iff.2 (IsUpperSet.Ici _), i j,
     fun y hy => isOpen_iff.1 (hU _) hy (hi j)⟩, ?_, fun x => ?_⟩
@@ -1100,9 +1105,9 @@ theorem quasiCoveringDimLe_of_width [Finite α] (n : ℕ)
     · intro hy
       obtain ⟨b, hby, hb⟩ := exists_minimal_le_of_wellFoundedLT (· ∈ W) y hy
       refine ⟨e.symm ⟨b, (hMfin.mem_toFinset).2 hb⟩, ?_⟩
-      simpa using hby
+      simpa only [Equiv.apply_symm_apply] using hby
   · calc _ ≤ (univ : Set (Fin s.card)).ncard := ncard_le_ncard (subset_univ _)
-      _ ≤ n + 1 := by simpa using hs
+      _ ≤ n + 1 := by simpa only [ncard_univ, Nat.card_eq_fintype_card, Fintype.card_fin] using hs
 
 /-- Lower bound for the quasi covering dimension: an antichain of `r` points whose upper
 closure is dense, all below one point, forces `r ≤ k + 1`. -/
@@ -1124,7 +1129,7 @@ theorem card_le_of_quasiCoveringDimLe {k : ℕ} (hk : QuasiCoveringDimLe k α) {
     exact ⟨i, fun j hj => hi hj⟩
   · exact (hanti i j hj).symm.trans (hanti i j' hj')
   · have : a j ∈ ⋃ l, V l := hVeq ▸ mem_iUnion.2 ⟨j, le_rfl⟩
-    simpa using this
+    simpa only [mem_iUnion] using this
 
 end TopologyByExample.OpenProblems.Solutions.AlexPoset
 
@@ -1258,10 +1263,10 @@ private theorem zero_parameter : ∃ t : Q → I, Continuous t ∧ ∀ x, t x = 
   constructor
   · intro h
     rcases le_total (Metric.infDist x core) 1 with h'|h'
-    · simpa [min_eq_left h'] using h
-    · simp [min_eq_right h'] at h
+    · simpa only [min_eq_left h'] using h
+    · simp only [min_eq_right h', one_ne_zero] at h
   · intro h
-    simp [h]
+    simp only [h, zero_le_one, inf_of_le_left]
 
 private def stretch (u : I) : ℝ := max 0 (min 1 (3 * u.val - 1))
 private def blend (t u : I) : I := ⟨(1 - t.val) * stretch u + t.val * u.val, by
@@ -1324,7 +1329,8 @@ theorem exists_embedding (c : I) (hc : 0 < c.val) :
       rw [h0] at hv
       change (1 - (0 : ℝ)) * stretch (x i) + 0 * _ = (1 - 0) * stretch (y i) + 0 * _ at hv
       rw [ex, ey] at hv
-      simp at hv
+      simp only [sub_zero, one_mul, zero_mul, add_zero, sub_left_inj, mul_eq_mul_left_iff,
+          OfNat.ofNat_ne_zero, or_false] at hv
       exact Subtype.ext (by linarith)
     · exact (blend_strict (lt_of_le_of_ne (t x).property.1
         (fun he ↦ h0 (Subtype.ext he.symm)))).injective hi
@@ -1348,7 +1354,7 @@ theorem exists_embedding (c : I) (hc : 0 < c.val) :
     apply Subtype.ext
     change (1 - (t x).val) * stretch (x i) + (t x).val * (x i).val = _
     rw [h0, stretch_on_core _ (hcore i)]
-    simp [x]
+    simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, x]
     ring
 
 private theorem compatible_group_on_range {G X : Type} [TopologicalSpace G] [Group G]
@@ -1495,7 +1501,7 @@ private lemma continuous_toEuc : Continuous toEuc :=
 private lemma toReal_symm_le_iff {a b : ℝ} :
     SorgenfreyLine.toReal.symm a ≤ SorgenfreyLine.toReal.symm b ↔ a ≤ b := by
   rw [← SorgenfreyLine.toReal_le_toReal]
-  simp
+  simp only [RingEquiv.apply_symm_apply]
 
 private lemma dense_image_homeo {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (e : X ≃ₜ Y) {s : Set X} (hs : Dense s) : Dense (e '' s) := by
@@ -1541,7 +1547,7 @@ private lemma dense_sorg_of_dense_euc {D : Set (ℝ × ℝ)} (hD : Dense D) :
     ⟨((a + b) / 2, (c + d) / 2), ⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
   obtain ⟨p, hp_rect, hpD⟩ := dense_iff_inter_open.mp hD _ hrect_open hrect_ne
   refine ⟨ofEuc p, hsub hp_rect, ?_⟩
-  simpa [mem_preimage, toEuc_ofEuc] using hpD
+  simpa only [mem_preimage, toEuc_ofEuc] using hpD
 
 /-- The rational grid `ℚ × ℚ` in `ℝ × ℝ`. -/
 private def D₁Euc : Set (ℝ × ℝ) :=
@@ -1644,7 +1650,7 @@ private lemma sorg_right_continuous {f : ℝₗ × ℝₗ → ℝₗ × ℝₗ} 
   have hyV : y ∈ V := by
     have hε_l : (0 : ℝₗ) < SorgenfreyLine.toReal.symm ε := by
       rw [← SorgenfreyLine.toReal_lt_toReal]
-      simpa using hε
+      simpa only [map_zero, RingEquiv.apply_symm_apply] using hε
     exact ⟨⟨le_rfl, lt_add_of_pos_right _ hε_l⟩, ⟨le_rfl, lt_add_of_pos_right _ hε_l⟩⟩
   have hpre : f ⁻¹' V ∈ 𝓝 (ofEuc p) := (hV_open.preimage hf).mem_nhds hyV
   have hbasis :=
@@ -1655,12 +1661,12 @@ private lemma sorg_right_continuous {f : ℝₗ × ℝₗ → ℝₗ × ℝₗ} 
   have hη₁ : 0 < SorgenfreyLine.toReal b₁ - p.1 := by
     have hb₁' : p.1 < SorgenfreyLine.toReal b₁ := by
       have := SorgenfreyLine.toReal_lt_toReal.mpr hb₁
-      simpa [ofEuc] using this
+      simpa only [gt_iff_lt, ofEuc, RingEquiv.apply_symm_apply] using this
     linarith
   have hη₂ : 0 < SorgenfreyLine.toReal b₂ - p.2 := by
     have hb₂' : p.2 < SorgenfreyLine.toReal b₂ := by
       have := SorgenfreyLine.toReal_lt_toReal.mpr hb₂
-      simpa [ofEuc] using this
+      simpa only [gt_iff_lt, ofEuc, RingEquiv.apply_symm_apply] using this
     linarith
   set η : ℝ := min (SorgenfreyLine.toReal b₁ - p.1) (SorgenfreyLine.toReal b₂ - p.2)
   refine ⟨η, lt_min hη₁ hη₂, ?_⟩
@@ -1672,17 +1678,19 @@ private lemma sorg_right_continuous {f : ℝₗ × ℝₗ → ℝₗ × ℝₗ} 
   have hq_mem : ofEuc q ∈ Ico (ofEuc p).1 b₁ ×ˢ Ico (ofEuc p).2 b₂ := by
     refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
     · exact toReal_symm_le_iff.mpr hq1l
-    · rw [← SorgenfreyLine.toReal_lt_toReal]; simpa [ofEuc] using h1u
+    · rw [← SorgenfreyLine.toReal_lt_toReal]; simpa only [ofEuc,
+        RingEquiv.apply_symm_apply] using h1u
     · exact toReal_symm_le_iff.mpr hq2l
-    · rw [← SorgenfreyLine.toReal_lt_toReal]; simpa [ofEuc] using h2u
+    · rw [← SorgenfreyLine.toReal_lt_toReal]; simpa only [ofEuc,
+        RingEquiv.apply_symm_apply] using h2u
   have hfq : f (ofEuc q) ∈ V := hsub hq_mem
   rcases hfq with ⟨⟨h1l, h1u'⟩, ⟨h2l, h2u'⟩⟩
   refine ⟨SorgenfreyLine.toReal_le_toReal.mpr h1l, ?_,
     SorgenfreyLine.toReal_le_toReal.mpr h2l, ?_⟩
   · have := SorgenfreyLine.toReal_lt_toReal.mpr h1u'
-    simpa [toEuc, y] using this
+    simpa only [toEuc, gt_iff_lt, map_add, RingEquiv.apply_symm_apply] using this
   · have := SorgenfreyLine.toReal_lt_toReal.mpr h2u'
-    simpa [toEuc, y] using this
+    simpa only [toEuc, gt_iff_lt, map_add, RingEquiv.apply_symm_apply] using this
 
 /-- Baire category local monotonicity: for every Sorgenfrey-continuous map `f : ℝₗ × ℝₗ → ℝₗ × ℝₗ`
 and every nonempty Euclidean open set `W ⊆ ℝ × ℝ`, there is a nonempty Euclidean open rectangle
@@ -1821,12 +1829,14 @@ private lemma no_sorg_homeo_D₂_to_D₁ (Φ : (ℝₗ × ℝₗ) ≃ₜ (ℝₗ
     (hΦ : Φ '' (toEuc ⁻¹' D₂Euc) = toEuc ⁻¹' D₁Euc) : False := by
   let F : ℝ × ℝ → ℝ × ℝ := fun p => toEuc (Φ (ofEuc p))
   let G : ℝ × ℝ → ℝ × ℝ := fun p => toEuc (Φ.symm (ofEuc p))
-  have hGF : ∀ p, G (F p) = p := fun p => by simp [F, G, ofEuc_toEuc, toEuc_ofEuc]
-  have hFG : ∀ p, F (G p) = p := fun p => by simp [F, G, ofEuc_toEuc, toEuc_ofEuc]
+  have hGF : ∀ p, G (F p) = p := fun p => by simp only [ofEuc_toEuc, Homeomorph.symm_apply_apply,
+      toEuc_ofEuc, G, F]
+  have hFG : ∀ p, F (G p) = p := fun p => by simp only [ofEuc_toEuc, Homeomorph.apply_symm_apply,
+      toEuc_ofEuc, F, G]
   have hG_mem_D₂ : ∀ w ∈ D₁Euc, G w ∈ D₂Euc := by
     intro w hw
     have hw_pre : ofEuc w ∈ toEuc ⁻¹' D₁Euc := by
-      simpa [mem_preimage, toEuc_ofEuc] using hw
+      simpa only [mem_preimage, toEuc_ofEuc] using hw
     rw [← hΦ] at hw_pre
     rcases hw_pre with ⟨x, hx, hΦx⟩
     have hx_eq : x = Φ.symm (ofEuc w) := by
@@ -1886,7 +1896,7 @@ private lemma no_sorg_homeo_D₂_to_D₁ (Φ : (ℝₗ × ℝₗ) ≃ₜ (ℝₗ
     have hx_p : x = ofEuc p := by
       have : Φ x = Φ (ofEuc p) := by simpa [F, ofEuc_toEuc] using hx_eq
       exact Φ.injective this
-    simpa [mem_preimage, hx_p, toEuc_ofEuc] using hx
+    simpa only [hx_p, mem_preimage, toEuc_ofEuc] using hx
   -- Order-isomorphism on `Q`: `p ≤ q ↔ F p ≤ F q` for `p, q ∈ Q`.
   have hQ_ord : ∀ p ∈ Q, ∀ q ∈ Q, p ≤ q ↔ F p ≤ F q := by
     intro p hp q hq
@@ -1987,8 +1997,10 @@ homogeneous, refuting Chatyrko–Karassev's question for `2 ≤ #ι < 𝔠`, `#�
 theorem disproved :
     ¬ QagtPartQ3.ChatyrkoKarassevSorgenfreyPowersBelowContinuumCdh := by
   intro h
-  have h2_le : (2 : Cardinal.{0}) ≤ #(Fin 2) := by simp
-  have h2_lt_aleph0 : #(Fin 2) < ℵ₀ := by simp
+  have h2_le : (2 : Cardinal.{0}) ≤ #(Fin 2) := by simp only [mk_fintype, Fintype.card_fin,
+      Nat.cast_ofNat, Std.le_refl]
+  have h2_lt_aleph0 : #(Fin 2) < ℵ₀ := by simp only [mk_fintype, Fintype.card_fin, Nat.cast_ofNat,
+      ofNat_lt_aleph0]
   have h2_lt_c : #(Fin 2) < Cardinal.continuum.{0} :=
     lt_trans h2_lt_aleph0 Cardinal.aleph0_lt_continuum
   have h2_ne_aleph0 : #(Fin 2) ≠ ℵ₀ := ne_of_lt h2_lt_aleph0
@@ -2014,7 +2026,8 @@ theorem disproved :
         exact ⟨x, hx, rfl⟩
     rw [hstep, hH]
     ext ⟨a, b⟩
-    simp
+    simp only [mem_image, Prod.exists, ↓existsAndEq, and_true, Homeomorph.apply_symm_apply,
+        Prod.mk.injEq, exists_eq_right_right, exists_eq_right]
   exact no_sorg_homeo_D₂_to_D₁ Φ hΦ
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0412
@@ -2073,7 +2086,7 @@ theorem finite_of_countable (H : Type*) [Group H] [TopologicalSpace H] [IsTopolo
     exact Set.Subset.antisymm interior_subset (Set.singleton_subset_iff.2 hy)
   have h1 : IsOpen ({1} : Set H) := by
     have := (Homeomorph.mulLeft x⁻¹).isOpenMap _ (hx' ▸ isOpen_interior : IsOpen ({x} : Set H))
-    simpa [Set.image_singleton] using this
+    simpa only [Homeomorph.coe_mulLeft, Set.image_singleton, inv_mul_cancel] using this
   have : DiscreteTopology H := discreteTopology_of_isOpen_singleton_one h1
   exact finite_of_compact_of_discrete
 
@@ -2159,15 +2172,15 @@ private theorem cap_cont : Continuous cap := by
   by_cases hi : i = 0
   · simpa [cap, hi] using
       (continuous_apply (0 : ℕ) (A := fun _ ↦ I)).min (continuous_const (y := half))
-  · simpa [cap, hi] using (continuous_apply i (A := fun _ ↦ I))
+  · simpa only [cap, hi, ↓reduceIte] using (continuous_apply i (A := fun _ ↦ I))
 
 private theorem cap_of_mem {x : Q} (hx : x ∈ slab) : cap x = x := by
   change x 0 ≤ half at hx
   funext i
   by_cases hi : i = 0
   · subst i
-    simp [cap, min_eq_left hx]
-  · simp [cap, hi]
+    simp only [cap, ↓reduceIte, min_eq_left hx]
+  · simp only [cap, hi, ↓reduceIte]
 
 private theorem no_group : ¬ IsGroupwiseEmbedded slab := by
   classical
@@ -2209,7 +2222,7 @@ private theorem no_group : ¬ IsGroupwiseEmbedded slab := by
     intro i
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_ge_atTop i] with n hn
-    simp [mask, topPoint, show i ≠ n + 1 by omega]
+    simp only [topPoint, show i ≠ n + 1 by omega, ↓reduceIte, mask]
   have hmask : ∀ᶠ n in atTop, mask n ∈ U := lim (hU.mem_nhds (hs (mem_singleton _)))
   obtain ⟨n, hn⟩ := hmask.exists
   let F (x : Q) : Q := (H (mask n, x)).val
@@ -2349,7 +2362,7 @@ theorem exists_absConvex_gauge_unbounded [IsTopologicalAddGroup V] [ContinuousSM
       exact (hM v hv).trans_lt hMk
     · refine mem_of_superset (IsOpen.mem_nhds ?_ ?_) hpt
       · exact (hO p.2).1.smul₀ (inv_ne_zero (by positivity))
-      · simpa using smul_mem_smul_set (a := ((p.1 : ℝ) + 1)⁻¹) (hO p.2).2
+      · simpa only [smul_zero] using smul_mem_smul_set (a := ((p.1 : ℝ) + 1)⁻¹) (hO p.2).2
   exact hb.isCountablyGenerated
 
 /-- The central construction: in a non-metrizable Hausdorff locally convex real topological
@@ -2945,7 +2958,7 @@ private lemma not_normal_countableBox : ¬ @NormalSpace G countableBoxTop := by
     exact ((hInv ξstar).2.2.2.2.1 _ hle).1 hmem
   -- Construct `g ∈ U ∩ V`.
   let g : G := fun α ↦ if α ∈ E ξstar then f ξstar α else y α
-  have hgU : g ∈ U := (hInv ξstar).2.2.2.2.2.2 fun α hα ↦ by simp [g, hα]
+  have hgU : g ∈ U := (hInv ξstar).2.2.2.2.2.2 fun α hα ↦ by simp only [hα, ↓reduceIte, g]
   have hgV : g ∈ V := by
     apply hF_sub
     intro α hαF
@@ -3252,7 +3265,7 @@ theorem exists_diag_list [Nonempty X] [FrechetUrysohnSpace (CpSpace X)]
     rw [← Nat.cofinite_eq_atTop]; exact e.injective.tendsto_cofinite
   have := hκ.comp he
   refine this.congr fun t => ?_
-  simp
+  simp only [comp_apply, Equiv.symm_apply_apply]
 
 /-- The moves of a tree of plays: `movesOf Ch d t` is the sequence of moves along the node `t`
 (the most recent choice is the head of `t`); after the first `t.length` entries it is junk. -/
@@ -3281,7 +3294,7 @@ theorem movesOf_path {α : Type*} (Ch : ℕ → (ℕ → α) → ℕ → α) (d 
     intro j hj
     rcases Nat.lt_succ_iff_lt_or_eq.1 hj with hj | rfl
     · rw [← ih j hj]
-      simp [path, movesOf, length_path, hj]
+      simp only [path, movesOf, length_path, hj, ↓reduceIte]
     · rfl
 
 /-- The open sets played: punctured open neighbourhoods of the zero function. -/
@@ -3349,7 +3362,7 @@ theorem not_isDiscretelyGSelective [Nonempty X] [FrechetUrysohnSpace (CpSpace X)
     exact congrσ (fun j => punct (M (path κ (n + 1)) j)) (length_path κ n).symm
   have hinj : Injective (path κ) := by
     intro a b hab
-    simpa [length_path] using congrArg List.length hab
+    simpa only [length_path] using congrArg List.length hab
   have hlim : Tendsto (fun n => σ n (fun i => U i.val)) atTop (𝓝 zeroCp) := by
     simp only [hpick]
     have := hκ.comp (hinj.tendsto_cofinite)
@@ -3416,7 +3429,7 @@ public theorem proved : TkachukFirstCountableLindelofExpOmegaCofinalCountableIWe
   have hB : #(range g) ≤ 𝔠 := by
     calc #(range g) ≤ #{p : X × X // p.1 ≠ p.2} := Cardinal.mk_range_le
       _ ≤ #(X × X) := Cardinal.mk_subtype_le _
-      _ = #X * #X := by simp [Cardinal.mk_prod]
+      _ = #X * #X := by simp only [mk_prod, lift_eq_id, id_eq]
       _ ≤ 𝔠 * 𝔠 := mul_le_mul' hcard hcard
       _ = 𝔠 := Cardinal.continuum_mul_self
   obtain ⟨A, hA, hBA⟩ := hExp (range g) hB
@@ -3744,7 +3757,7 @@ theorem not_isOpen_singleton_infty : ¬ IsOpen ({OnePoint.infty} : Set (OnePoint
   rintro ⟨-, h⟩
   have hu : ((↑) ⁻¹' ({OnePoint.infty} : Set (OnePoint ℕ)))ᶜ = (univ : Set ℕ) := by
     ext n
-    simp
+    simp only [OnePoint.coe_preimage_infty, compl_empty, mem_univ]
   rw [hu] at h
   exact noncompact_univ ℕ h
 
@@ -3768,8 +3781,10 @@ theorem not_isPSpace : ¬ IsPSpace (OnePoint ℕ) := by
   have hinter : (⋂ n : ℕ, ({(n : OnePoint ℕ)}ᶜ : Set (OnePoint ℕ))) = {OnePoint.infty} := by
     ext p
     induction p using OnePoint.rec with
-    | infty => simp
-    | coe m => simp
+    | infty => simp only [mem_iInter, mem_compl_iff, mem_singleton_iff, OnePoint.infty_ne_coe,
+        not_false_eq_true, implies_true]
+    | coe m => simp only [mem_iInter, mem_compl_iff, mem_singleton_iff, OnePoint.some_eq_iff,
+        forall_eq', OnePoint.coe_ne_infty]
   have hopen := h (fun n => ({(n : OnePoint ℕ)}ᶜ : Set (OnePoint ℕ)))
     (fun _ => isOpen_compl_singleton)
   rw [hinter] at hopen
@@ -3827,7 +3842,7 @@ theorem tendsto_of_mem_openSeq (x : ℕ → QagtPartQ3.CpUnitInterval (OnePoint 
   intro y
   rw [tendsto_subtype_rng]
   have hlow : Tendsto (fun n : ℕ => 1 - 1 / ((n : ℝ) + 1)) atTop (𝓝 1) := by
-    simpa using tendsto_one_div_add_atTop_nhds_zero_nat.const_sub (1 : ℝ)
+    simpa only [one_div, sub_zero] using tendsto_one_div_add_atTop_nhds_zero_nat.const_sub (1 : ℝ)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow tendsto_const_nhds ?_ ?_
   · induction y using OnePoint.rec with
     | infty => exact Eventually.of_forall fun n => (hx n).1.2.le
@@ -3952,9 +3967,11 @@ theorem exists_cp_eqOn [NormalSpace X] (g : CpUnitInterval X) {A B S : Set X} (h
     fun_prop
   refine ⟨⟨fun x ↦ ⟨φ x, hφ x⟩, hφc.subtype_mk _⟩, fun x hx ↦ ?_, fun x hx ↦ ?_, fun x hx ↦ ?_⟩
   · apply Subtype.ext
-    simp [hφ_def, hv1 hx]
-  · simp [hφ_def, hv0 (Or.inl hx), hu0 hx]
-  · simp [hφ_def, hv0 (Or.inr hx), hu1 hx]
+    simp only [hφ_def, hv1 hx, Pi.one_apply, one_mul, sub_self, zero_mul, add_zero]
+  · simp only [hφ_def, hv0 (Or.inl hx), Pi.zero_apply, zero_mul, sub_zero, hu0 hx, mul_zero,
+      add_zero]
+  · simp only [hφ_def, hv0 (Or.inr hx), Pi.zero_apply, zero_mul, sub_zero, hu1 hx, Pi.one_apply,
+      mul_one, zero_add]
 
 /-- In a `T₁` space, a set that meets some neighbourhood of every point in a finite set is closed
 and discrete. -/

@@ -118,11 +118,11 @@ theorem oneDim.aw_mulVec (h₀ : ∀ v, z (.inl v) = 0) (σ τ : (oneDim V E src
   rcases σ with a | a <;> rcases τ with b | b <;>
     simp [mulVec, dotProduct, oneDim.aw, Fintype.sum_sum_type, h₀]
   rw [Finset.sum_eq_single b (fun x _ hx ↦ by simp [Ne.symm hx]) (by simp)]
-  simp
+  simp only [↓reduceIte]
 
 theorem IsCycle.oneDim_inl {z : (oneDim V E src tgt).X → ℚ} (hz : IsCycle 𝒢 1 z) (v : V) :
     z (.inl v) = 0 :=
-  by_contra fun h ↦ by simpa using hz.deg _ h
+  by_contra fun h ↦ by simpa only [Sum.elim_inl, zero_ne_one] using hz.deg _ h
 
 theorem oneDim.cap_f (hz : IsCycle 𝒢 1 z) (σ τ : (oneDim V E src tgt).X) :
     (cap dimLE_oneDim oneDim.aw hz).f σ τ = match σ, τ with
@@ -160,7 +160,7 @@ theorem sum_ite_eq_add_one (a : Fin m) (f : Fin m → ℚ) :
     ∑ x, (if a = x + 1 then f x else 0) = f (a - 1) := by
   rw [Finset.sum_eq_single (a - 1)
     (fun x _ hx ↦ ite_eq_right fun h ↦ hx (by rw [h, add_sub_cancel_right])) (by simp)]
-  simp
+  simp only [sub_add_cancel, ↓reduceIte]
 
 /-- The fundamental cycle `Σ e` of `C_m`. -/
 def circle.z : (circle m).X → ℚ := Sum.elim 0 1
@@ -172,9 +172,13 @@ theorem circle.isCycle_z : IsCycle (circle m) 1 (circle.z m) where
     · have h : ∑ e : Fin m, (if v = e + 1 then (1 : ℚ) else 0) = 1 := by
         rw [Fintype.sum_equiv (Equiv.addRight 1) (fun e ↦ if v = e + 1 then (1 : ℚ) else 0)
           (fun e ↦ if v = e then 1 else 0) fun _ ↦ rfl]
-        simp
-      simp [mulVec, dotProduct, circle.z, h]
-    · simp [mulVec, dotProduct]
+        simp only [Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+      simp only [mulVec, dotProduct, id_eq, of_apply, z, Fintype.sum_sum_type, Sum.elim_inl,
+          Pi.zero_apply, mul_zero, Finset.sum_const_zero, Sum.elim_inr, Pi.one_apply, mul_one,
+          Finset.sum_sub_distrib, h, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, sub_self,
+          add_zero]
+    · simp only [mulVec, dotProduct, id_eq, of_apply, zero_mul, Finset.sum_const_zero,
+        Pi.zero_apply]
 
 /-- The circle cap `φ₀ = z ∩`: `e_k^* ↦ v_k`, `v_k^* ↦ e_{k-1}`. -/
 abbrev circle.cap : Hom ((circle m).dual 1 dimLE_oneDim) (circle m) :=
@@ -210,7 +214,8 @@ theorem circle.duality_inv_f : (circle.duality m).inv.f = circle.bMat m := rfl
 /-- For `m ≥ 2` the circle duality is cell-local (local for every cover by subcomplexes). -/
 theorem circle.isCellLocal_duality (hm : 2 ≤ m) : IsCellLocal (circle.duality m).hom.f := by
   refine (isCellLocal_cap (oneDim.isCellular_aw fun e h ↦ ?_) (circle.isCycle_z m)).sym_f
-  have h₁ : (0 : Fin m) = 1 := by simpa using congrArg (· - e) h
+  have h₁ : (0 : Fin m) = 1 := by simpa only [Fin.zero_eq_one_iff, id_eq, sub_self,
+      add_sub_cancel_left] using congrArg (· - e) h
   have := congrArg Fin.val h₁
   rw [Fin.val_zero, Fin.val_one', Nat.mod_eq_of_lt (by omega)] at this
   omega
@@ -230,15 +235,18 @@ section Interval
 theorem sum_ite_succ_eq {n : ℕ} (j : Fin (n + 1)) (f : Fin n → ℚ) :
     ∑ i : Fin n, (if j = i.succ then f i else 0) = if h : j = 0 then 0 else f (j.pred h) := by
   cases j using Fin.cases with
-  | zero => simp [(Fin.succ_ne_zero _).symm]
-  | succ a => simp [Fin.succ_inj]
+  | zero => simp only [(Fin.succ_ne_zero _).symm, ↓reduceIte, Finset.sum_const_zero, ↓reduceDIte]
+  | succ a => simp only [Fin.succ_inj, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte,
+      Fin.succ_ne_zero, ↓reduceDIte, Fin.pred_succ]
 
 theorem sum_ite_castSucc_eq {n : ℕ} (j : Fin (n + 1)) (f : Fin n → ℚ) :
     ∑ i : Fin n, (if j = i.castSucc then f i else 0) =
       if h : j = Fin.last n then 0 else f (j.castPred h) := by
   cases j using Fin.lastCases with
-  | last => simp [(Fin.castSucc_ne_last _).symm]
-  | cast a => simp [Fin.castSucc_inj, (Fin.castSucc_ne_last a)]
+  | last => simp only [(Fin.castSucc_ne_last _).symm, ↓reduceIte, Finset.sum_const_zero,
+      ↓reduceDIte]
+  | cast a => simp only [Fin.castSucc_inj, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte,
+      (Fin.castSucc_ne_last a), ↓reduceDIte, Fin.castPred_castSucc]
 
 variable (m : ℕ)
 
@@ -275,7 +283,8 @@ theorem interval.d_z_supp (σ : (interval (m + 1)).X)
     simp only [mulVec, dotProduct, Fintype.sum_sum_type, interval.z, Sum.elim_inl, Sum.elim_inr,
       Pi.zero_apply, Pi.one_apply, mul_zero, mul_one, Finset.sum_const_zero, zero_add, of_apply,
       Finset.sum_sub_distrib, h₁, h₂, sub_self]
-  · simp [mulVec, dotProduct] at h
+  · simp only [mulVec, dotProduct, of_apply, zero_mul, Finset.sum_const_zero, ne_eq,
+      not_true_eq_false] at h
 
 /-- The relative cap `F : C^{1-*}(I, ∂I) → C(I)`: `e_k^* ↦ v_k`, `v_j^* ↦ e_{j-1}`. -/
 def interval.capRel : Hom ((interval.rel m).dual 1 (interval.dimLE_rel m)) (interval (m + 1)) :=
@@ -297,7 +306,8 @@ def interval.g : Hom (interval (m + 1)) ((interval.rel m).dual 1 (interval.dimLE
   deg0 τ σ h := by
     simp only [of_apply, ne_eq, ite_eq_right_iff, Classical.not_imp] at h
     obtain ⟨h₁, h₂⟩ := h
-    have : (interval (m + 1)).deg σ = 0 := by by_contra h₀; simp [aug, h₀] at h₂
+    have : (interval (m + 1)).deg σ = 0 := by by_contra h₀; simp only [aug, h₀, ↓reduceIte,
+        not_true_eq_false] at h₂
     change ((1 - (interval (m + 1)).deg τ.1 : ℕ) : ℤ) = ((interval (m + 1)).deg σ : ℤ) + 0
     rw [h₁, this]; rfl
   comm := by
@@ -306,12 +316,12 @@ def interval.g : Hom (interval (m + 1)) ((interval.rel m).dual 1 (interval.dimLE
     · by_cases h : (τ : (interval (m + 1)).X) = .inr 0
       · simp only [of_apply, h, ite_true]
         exact (isAugmented_oneDim _ _ _ _ σ).symm
-      · simp [h]
+      · simp only [of_apply, h, ↓reduceIte, zero_mul, Finset.sum_const_zero]
     · intro κ _
       rw [dual_d_apply]
       simp only [of_apply, mul_ite, mul_zero]
       split_ifs with h
-      · simp [h]
+      · simp only [pow_one, h, Sum.elim_inr, submatrix_apply, of_apply, mul_zero, zero_mul]
       · rfl
 
 theorem interval.capRel_mul_g :
@@ -363,7 +373,7 @@ def interval.relDuality :
           simp only [Hom.comp_f, Matrix.mul_apply, interval.g, of_apply, ite_mul, zero_mul]
           split_ifs
           · exact sum_aug_mulVec oneDim.isLeftCounital_aw (interval.z m) σ
-          · simp
+          · simp only [Finset.sum_const_zero]
         rw [Matrix.sub_apply, Matrix.add_apply, e₃, Hom.id_f, restrict_dual_d dimLE_oneDim,
           mul_submatrix_apply, mul_submatrix_apply]
         rotate_left
@@ -427,7 +437,7 @@ abbrev CPcell : BasedComplex where
   deg i := 2 * i
   d := 0
   d_deg _ _ h := (h rfl).elim
-  d_d := by simp
+  d_d := by simp only [mul_zero]
 
 theorem CPcell.dimLE : CPcell.DimLE 4 := fun i ↦ by
   have := i.2; change 2 * (i : ℕ) ≤ 4; omega
@@ -443,16 +453,17 @@ def CPcell.diag : Diagonal CPcell where
     omega
   comm := by
     rw [tensor_d]
-    simp [CPcell]
+    simp only [CPcell, zero_mul, implies_true, kroneckerMap_zero_left, mul_zero,
+        kroneckerMap_zero_right, add_zero, Matrix.zero_mul, Matrix.mul_zero]
 
 /-- The complex fundamental class `z = e₄`. -/
 def CPcell.z : CPcell.X → ℚ := fun k ↦ if k = 2 then 1 else 0
 
 theorem CPcell.isCycle_z : IsCycle CPcell 4 CPcell.z where
   deg k h := by
-    have : k = 2 := by by_contra h'; simp [CPcell.z, h'] at h
+    have : k = 2 := by by_contra h'; simp only [z, h', ↓reduceIte, ne_eq, not_true_eq_false] at h
     subst this; rfl
-  cycle := by simp [CPcell]
+  cycle := by simp only [CPcell, zero_mulVec]
 
 /-- The cap `φ = z ∩ : e_{2i}^* ↦ e_{4-2i}`. -/
 def CPcell.φ : Hom (CPcell.dual 4 CPcell.dimLE) CPcell :=
@@ -461,7 +472,8 @@ def CPcell.φ : Hom (CPcell.dual 4 CPcell.dimLE) CPcell :=
 theorem CPcell.φ_f (i j : CPcell.X) : CPcell.φ.f i j = if (i : ℕ) + j = 2 then 1 else 0 := by
   rw [CPcell.φ, cap_f_apply, Finset.sum_eq_single (2 : Fin 3) (fun k _ hk ↦ by simp [CPcell.z, hk])
     (by simp)]
-  simp [CPcell.diag, CPcell.z]
+  simp only [diag, Fin.isValue, of_apply, Fin.coe_ofNat_eq_mod, Nat.mod_succ, z, ↓reduceIte,
+      mul_one]
 
 theorem CPcell.φ_mul_φ : CPcell.φ.f * CPcell.φ.f = 1 := by
   ext i j
@@ -502,7 +514,8 @@ theorem CPcell.middleForm_eq : middleForm CPcell.φ.f 2 = 1 := by
   have hi' : i = 1 := Fin.ext (by simp; omega)
   have hj' : j = 1 := Fin.ext (by simp; omega)
   subst hi' hj'
-  simp [middleForm, CPcell.φ_f]
+  simp only [middleForm, submatrix_apply, φ_f, Fin.coe_ofNat_eq_mod, Nat.one_mod, Nat.reduceAdd,
+      ↓reduceIte, one_apply_eq]
 
 theorem ratSignature_toBilin'_one (ι : Type) [Fintype ι] [DecidableEq ι] :
     ratSignature (Matrix.toBilin' (1 : Matrix ι ι ℚ)) = Fintype.card ι := by
@@ -514,7 +527,8 @@ theorem ratSignature_toBilin'_one (ι : Type) [Fintype ι] [DecidableEq ι] :
       Algebra.smul_def]
   have hb : ∀ x, bc x x = ∑ i, B.repr x i * B.repr x i := fun x ↦ by
     rw [← Matrix.toBilin_toMatrix B bc, hM]
-    simp [Matrix.toBilin_apply, Matrix.one_apply]
+    simp only [toBilin_apply, Matrix.one_apply, mul_ite, mul_one, mul_zero, ite_mul, zero_mul,
+        Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
   have hpos : PosDefOn bc ⊤ := fun x _ hx ↦ by
     rw [hb]
     obtain ⟨i, hi⟩ : ∃ i, B.repr x i ≠ 0 := by
@@ -531,7 +545,7 @@ theorem ratSignature_toBilin'_one (ι : Type) [Fintype ι] [DecidableEq ι] :
     rw [posIndex_eq_finrank isCompl_bot_top
       (fun x hx hx' ↦ (hx' ((Submodule.mem_bot ℝ).mp hx)).elim)
       (fun v hv hv₀ ↦ by simpa using hpos v hv hv₀), finrank_bot]
-  simp [ratSignature, signature, h₁, h₂, bc]
+  simp only [ratSignature, signature, h₁, h₂, CharP.cast_eq_zero, sub_zero, bc]
 
 /-- **`σ(CPcell) = 1`**: the signature of the middle form, computed over `ℝ` (Sylvester). -/
 theorem CPcell.ratSignature_middleForm :
@@ -608,7 +622,7 @@ theorem no_retraction_closedBall_sphere [FiniteDimensional ℝ E]
     exact (r y).2
   have hry : (r y : E) = y := by
     have := hr y hys
-    simpa using this
+    simpa only [Subtype.coe_eta] using this
   rw [hry] at hy'
   have h0 : (y : E) = 0 := by
     have : (2 : ℝ) • (y : E) = 0 := by rw [two_smul]; nth_rewrite 1 [← hy']; exact neg_add_cancel _
@@ -634,7 +648,7 @@ theorem false_of_homotopy_id_const_sphere [FiniteDimensional ℝ E] (q : sphere 
     by_cases h0 : y = 0
     · refine ⟨(1, q), ?_⟩
       ext1
-      simp [Φ, h0]
+      simp only [Icc.coe_one, sub_self, zero_smul, h0, Φ]
     · have hn : 0 < ‖y‖ := norm_pos_iff.mpr h0
       have hle : ‖y‖ ≤ 1 := mem_closedBall_zero_iff.mp hy
       refine ⟨(⟨1 - ‖y‖, by constructor <;> linarith⟩,
@@ -660,7 +674,7 @@ theorem false_of_homotopy_id_const_sphere [FiniteDimensional ℝ E] (q : sphere 
     by_cases ht : (t : ℝ) = 1
     · have ht' : t = 1 := Subtype.ext ht
       subst ht'
-      have h0 : (Φ (1, x) : E) = 0 := by simp [Φ]
+      have h0 : (Φ (1, x) : E) = 0 := by simp only [Icc.coe_one, sub_self, zero_smul, Φ]
       simp only [Function.comp_apply, r, dite_eq_left h0]
       exact (F.apply_one x).symm
     · have hpos : 0 < 1 - (t : ℝ) := sub_pos.mpr (lt_of_le_of_ne t.2.2 ht)
@@ -672,7 +686,7 @@ theorem false_of_homotopy_id_const_sphere [FiniteDimensional ℝ E] (q : sphere 
       simp only [Function.comp_apply, r, dite_eq_right h0]
       congr 1
       ext1
-      · simp [hnorm]
+      · simp only [hnorm, sub_sub_cancel, Subtype.coe_eta]
       · ext1
         simp only [hnorm]
         simp only [Φ, smul_smul, inv_mul_cancel₀ hpos.ne', one_smul]
@@ -681,7 +695,7 @@ theorem false_of_homotopy_id_const_sphere [FiniteDimensional ℝ E] (q : sphere 
     exact F.continuous
   refine no_retraction_closedBall_sphere ⟨r, hrc⟩ fun x hx => ?_
   have hx1 : ‖x‖ = 1 := mem_sphere_zero_iff_norm.mp hx
-  have h0 : x ≠ 0 := by rintro rfl; simp at hx1
+  have h0 : x ≠ 0 := by rintro rfl; simp only [norm_zero, zero_ne_one] at hx1
   change ((r ⟨x, _⟩ : sphere (0 : E) 1) : E) = x
   simp only [r, dite_eq_right h0, hx1, sub_self, inv_one, one_smul]
   have : F ((0 : I), (⟨x, hx⟩ : sphere (0 : E) 1)) = ⟨x, hx⟩ := F.apply_zero _
@@ -716,7 +730,7 @@ theorem homotopic_const_of_not_mem_range (f : C(sphere (0 : E) 1, sphere (0 : E)
       exact Continuous.inv₀ (by fun_prop) fun z => norm_ne_zero_iff.mpr (hne z.1 z.2)
     map_zero_left := fun x => by
       ext1
-      simp [norm_eq_of_mem_sphere (f x)]
+      simp only [Icc.coe_zero, sub_zero, one_smul, zero_smul, norm_eq_of_mem_sphere (f x), inv_one]
     map_one_left := fun x => by
       ext1
       simp [norm_eq_of_mem_sphere p] }⟩
@@ -740,7 +754,8 @@ theorem sphereSelfMapSurjective : SphereSelfMapSurjective := by
     have h := (ContinuousMap.Homotopic.refl eC).comp (hg.comp (ContinuousMap.Homotopic.refl eS))
     convert h using 1
     ext1 x
-    simp [eC, eS]
+    simp only [ContinuousMap.id_apply, ContinuousMap.id_comp, ContinuousMap.comp_apply,
+        ContinuousMap.coe_mk, Homeomorph.apply_symm_apply, eC, eS]
   have hmiss : e p ∉ range f := by
     rintro ⟨x, hx⟩
     refine hp ⟨e.symm x, ?_⟩

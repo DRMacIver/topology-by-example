@@ -83,7 +83,8 @@ theorem exists_compactOpenControl_of_compactOpenHomeoGroup_comp {X : Type*} [Top
       continuous_induced_dom).preimage hco.continuous_comp
   have hreflW : (Homeomorph.refl X, Homeomorph.refl X) ∈ W := by
     intro y hy
-    simpa [mem_singleton_iff.mp hy] using hxU₀
+    simpa only [Homeomorph.toContinuousMap_trans, Homeomorph.toContinuousMap_refl,
+        ContinuousMap.comp_id, mem_singleton_iff.mp hy, ContinuousMap.id_apply] using hxU₀
   obtain ⟨A, B, hAo, hBo, hA, hB, hAB⟩ := isOpen_prod_iff.mp hWo _ _ hreflW
   rw [isOpen_induced_iff] at hAo hBo
   obtain ⟨SA, hSAo, hSAW⟩ := hAo
@@ -195,13 +196,13 @@ private lemma rayPowerFun_of_mem {w : ℂ} (hw : ‖w‖ = 1) {α : ℝ} (hα : 
     {z : WheelWithoutHub} (hz : z ∈ radialInterval w 0 1) :
     val (rayPowerFun w hw α hα z) = (‖val z‖ ^ α) • w := by
   classical
-  simp [rayPowerFun, hz, val]
+  simp only [val, rayPowerFun, hz, ↓reduceDIte, Complex.real_smul]
 
 private lemma rayPowerFun_of_notMem {w : ℂ} (hw : ‖w‖ = 1) {α : ℝ} (hα : 0 < α)
     {z : WheelWithoutHub} (hz : z ∉ radialInterval w 0 1) :
     rayPowerFun w hw α hα z = z := by
   classical
-  simp [rayPowerFun, hz]
+  simp only [rayPowerFun, hz, ↓reduceDIte]
 
 private lemma rayPowerFun_mem_radialInterval {w : ℂ} (hw : ‖w‖ = 1) {α : ℝ} (hα : 0 < α)
     {z : WheelWithoutHub} :
@@ -212,7 +213,7 @@ private lemma rayPowerFun_mem_radialInterval {w : ℂ} (hw : ‖w‖ = 1) {α : 
     have hlt : ‖val z‖ < 1 := ((mem_radialInterval_iff hw le_rfl).mp hz).2.1
     exact ⟨‖val z‖ ^ α, Real.rpow_pos_of_pos hpos α, Real.rpow_lt_one hpos.le hlt hα,
       rayPowerFun_of_mem hw hα hz⟩
-  · simp [rayPowerFun_of_notMem hw hα hz, hz]
+  · simp only [rayPowerFun_of_notMem hw hα hz, hz]
 
 private lemma rayPowerFun_comp {w : ℂ} (hw : ‖w‖ = 1) {α : ℝ} (hα : 0 < α)
     (z : WheelWithoutHub) :
@@ -251,7 +252,8 @@ private lemma continuous_val_rayPowerFun {w : ℂ} (hw : ‖w‖ = 1) {α : ℝ}
   · by_cases hlt : ‖val z‖ < 1
     · let u : ℂ := (‖val z‖⁻¹ : ℝ) • val z
       have hu : ‖u‖ = 1 := by
-        simp [u, Complex.real_smul, Complex.norm_real, inv_mul_cancel₀ (norm_val_pos z).ne']
+        simp only [Complex.real_smul, Complex.ofReal_inv, Complex.norm_mul, norm_inv,
+            Complex.norm_real, norm_norm, inv_mul_cancel₀ (norm_val_pos z).ne', u]
       have hzu : z ∈ radialInterval u 0 1 := by
         refine ⟨‖val z‖, norm_val_pos z, hlt, ?_⟩
         simp only [u, Complex.real_smul, ← mul_assoc, ← Complex.ofReal_mul,
@@ -279,7 +281,8 @@ private lemma continuous_val_rayPowerFun {w : ℂ} (hw : ‖w‖ = 1) {α : ℝ}
         filter_upwards [hmem] with y hy
         by_cases hyw : y ∈ radialInterval w 0 1
         · rw [rayPowerFun_of_mem hw hα hyw]
-          have hdist : ‖val y - w‖ < η := by simpa [Metric.mem_ball, dist_eq_norm] using hy
+          have hdist : ‖val y - w‖ < η := by simpa only [mem_preimage, Metric.mem_ball,
+              dist_eq_norm] using hy
           have hdiff : |‖val y‖ - 1| < η := by
             have h1 : |‖val y‖ - ‖w‖| ≤ ‖val y - w‖ := abs_norm_sub_norm_le (val y) w
             rw [hw] at h1
@@ -288,7 +291,7 @@ private lemma continuous_val_rayPowerFun {w : ℂ} (hw : ‖w‖ = 1) {α : ℝ}
             have h := hη₀sub (show dist ‖val y‖ 1 < η₀ by
               rw [Real.dist_eq]
               exact lt_of_lt_of_le hdiff ((min_le_left _ _).trans (min_le_left _ _)))
-            simpa [Real.dist_eq, Real.one_rpow] using h
+            simpa only [gt_iff_lt, Real.one_rpow, Real.dist_eq] using h
           have heq' : (‖val y‖ ^ α) • w - w = (‖val y‖ ^ α - 1) • w := by
             rw [sub_smul, one_smul]
           rw [dist_eq_norm, heq', Complex.real_smul, norm_mul, Complex.norm_real,
@@ -352,7 +355,7 @@ private lemma continuous_rayPowerFun {w : ℂ} (hw : ‖w‖ = 1) {α : ℝ} (h�
             have h1 : a < ‖val z‖ ^ α ↔ a ^ α⁻¹ < ‖val z‖ := by
               by_cases ha0 : a = 0
               · subst ha0
-                simp [Real.zero_rpow (inv_pos.mpr hα).ne', hpow_pos, hpos]
+                simp only [hpow_pos, Real.zero_rpow (inv_pos.mpr hα).ne', hpos]
               · have hapos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
                 constructor
                 · intro h
@@ -404,7 +407,7 @@ private noncomputable def rayPowerHomeo (w : ℂ) (hw : ‖w‖ = 1) (α : ℝ) 
   left_inv := rayPowerFun_comp hw hα
   right_inv z := by
     have h := rayPowerFun_comp hw (inv_pos.mpr hα) z
-    simpa [inv_inv] using h
+    simpa only [inv_inv] using h
   continuous_toFun := continuous_rayPowerFun hw hα
   continuous_invFun := continuous_rayPowerFun hw (inv_pos.mpr hα)
 
@@ -418,11 +421,11 @@ radius `1 / 4`. -/
 theorem wheelWithoutHub_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup WheelWithoutHub := by
   intro hco
   let x₁ : WheelWithoutHub := ⟨1, by norm_num⟩
-  have hx₁_norm : ‖val x₁‖ = 1 := by simp [x₁, val]
+  have hx₁_norm : ‖val x₁‖ = 1 := by simp only [val, norm_one, x₁]
   let θ : ℕ → ℝ := fun n ↦ 1 / ((n : ℝ) + 3)
   let u : ℕ → ℂ := fun n ↦ Complex.exp ((θ n : ℂ) * Complex.I)
   have hu_norm : ∀ n, ‖u n‖ = 1 := fun n ↦ by
-    simp [u]
+    simp only [Complex.norm_exp_ofReal_mul_I, u]
   have hu_inj : Function.Injective u := by
     intro m n hmn
     have hre : Real.cos (θ m) = Real.cos (θ n) := by
@@ -466,7 +469,7 @@ theorem wheelWithoutHub_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup Whee
         tendsto_const_nhds
     have h2 : Tendsto (fun n ↦ Complex.exp ((θ n : ℂ) * Complex.I)) atTop (𝓝 (Complex.exp 0)) :=
       Complex.continuous_exp.continuousAt.tendsto.comp h1
-    simpa [u] using h2
+    simpa only [Complex.exp_zero] using h2
   have hp_tendsto : Tendsto p atTop (𝓝 x₁) := by
     refine tendsto_of_norm_eq_one hx₁_norm ?_
     have hr_t : Tendsto r atTop (𝓝 1) := by
@@ -504,7 +507,8 @@ theorem wheelWithoutHub_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup Whee
       linarith
     let w : ℂ := (‖val z‖⁻¹ : ℝ) • val z
     have hw : ‖w‖ = 1 := by
-      simp [w, Complex.real_smul, Complex.norm_real, inv_mul_cancel₀ hpos.ne']
+      simp only [Complex.real_smul, Complex.ofReal_inv, Complex.norm_mul, norm_inv,
+          Complex.norm_real, norm_norm, inv_mul_cancel₀ hpos.ne', w]
     refine mem_iUnion₂.mpr ⟨w, hw, ‖val z‖, hpos, hlt, ?_⟩
     simp only [w, Complex.real_smul, ← mul_assoc, ← Complex.ofReal_mul,
       mul_inv_cancel₀ hpos.ne', Complex.ofReal_one, one_mul]
@@ -518,7 +522,7 @@ theorem wheelWithoutHub_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup Whee
     exact Filter.eventually_atTop.mpr ⟨N + 1, fun n hn ↦ hN n (by omega)⟩
   have hev_u : ∀ᶠ n in atTop, ‖u n - 1‖ < ε / 4 := by
     filter_upwards [hu_tendsto (Metric.ball_mem_nhds 1 (by positivity : 0 < ε / 4))] with n hn
-    simpa [Metric.mem_ball, dist_eq_norm] using hn
+    simpa only [mem_preimage, Metric.mem_ball, dist_eq_norm] using hn
   have hev_θ : ∀ᶠ n in atTop, θ n < ε / 4 :=
     hθ_tendsto (Iio_mem_nhds (by positivity : 0 < ε / 4))
   obtain ⟨n, hnF, hnu, hnθ⟩ := (hev_avoid.and (hev_u.and hev_θ)).exists
@@ -596,7 +600,8 @@ theorem wheelWithoutHub_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup Whee
     norm_num⟩
   have hq_ray : q ∈ radialInterval (u n) 0 1 := ⟨1 / 4, by norm_num, by norm_num, rfl⟩
   have hq_norm : ‖val q‖ = 1 / 4 := by
-    simp [q, val, Complex.real_smul, hu_norm n]
+    simp only [val, one_div, Complex.real_smul, Complex.ofReal_inv, Complex.ofReal_ofNat,
+        Complex.norm_mul, norm_inv, Complex.norm_ofNat, hu_norm n, mul_one, q]
   have hhq : h q = p n := by
     apply val_injective
     change val (rayPowerFun (u n) (hu_norm n) α hα_pos q) = (r n) • u n
@@ -624,7 +629,7 @@ private noncomputable def bumpFun (u v w v' : ℝ) (x : ℝ) : ℝ :=
   else x
 
 private lemma bumpFun_of_le {u v w v' x : ℝ} (hx : x ≤ u) : bumpFun u v w v' x = x := by
-  simp [bumpFun, hx]
+  simp only [bumpFun, hx, ↓reduceIte]
 
 private lemma bumpFun_of_ge {u v w v' x : ℝ} (huv : u < v) (hvw : v < w) (hx : w ≤ x) :
     bumpFun u v w v' x = x := by
@@ -638,7 +643,7 @@ private lemma bumpFun_of_ge {u v w v' x : ℝ} (huv : u < v) (hvw : v < w) (hx :
   · have h1 : ¬ x ≤ u := not_le.mpr ((huv.trans hvw).trans hlt)
     have h2 : ¬ x ≤ v := not_le.mpr (hvw.trans hlt)
     have h3 : ¬ x ≤ w := not_le.mpr hlt
-    simp [bumpFun, h1, h2, h3]
+    simp only [bumpFun, h1, ↓reduceIte, h2, h3]
 
 private lemma bumpFun_at_mid {u v w v' : ℝ} (huv : u < v) : bumpFun u v w v' v = v' := by
   have h1 : ¬ v ≤ u := not_le.mpr huv
@@ -687,7 +692,7 @@ private lemma bumpFun_comp {u v w v' : ℝ} (huv : u < v) (hvw : v < w)
   · push Not at hxu
     by_cases hxv : x ≤ v
     · have hfx : bumpFun u v w v' x = u + (v' - u) / (v - u) * (x - u) := by
-        simp [bumpFun, not_le.mpr hxu, hxv]
+        simp only [bumpFun, not_le.mpr hxu, ↓reduceIte, hxv]
       rw [hfx]
       have hgt : u < u + (v' - u) / (v - u) * (x - u) := by
         have : 0 < (v' - u) / (v - u) * (x - u) := mul_pos (div_pos h1'pos h1pos) (sub_pos.mpr hxu)
@@ -702,7 +707,7 @@ private lemma bumpFun_comp {u v w v' : ℝ} (huv : u < v) (hvw : v < w)
     · push Not at hxv
       by_cases hxw : x ≤ w
       · have hfx : bumpFun u v w v' x = v' + (w - v') / (w - v) * (x - v) := by
-          simp [bumpFun, not_le.mpr (hxu), not_le.mpr hxv, hxw]
+          simp only [bumpFun, not_le.mpr (hxu), ↓reduceIte, not_le.mpr hxv, hxw]
         rw [hfx]
         have hgt1 : v' < v' + (w - v') / (w - v) * (x - v) := by
           have : 0 < (w - v') / (w - v) * (x - v) :=
@@ -730,7 +735,7 @@ private lemma strictMono_bumpFun {u v w v' : ℝ} (huv : u < v) (hvw : v < w)
   have hmem1 : ∀ {x}, u < x → x ≤ v → u < bumpFun u v w v' x ∧ bumpFun u v w v' x ≤ v' := by
     intro x hux hxv
     have hfx : bumpFun u v w v' x = u + (v' - u) / (v - u) * (x - u) := by
-      simp [bumpFun, not_le.mpr hux, hxv]
+      simp only [bumpFun, not_le.mpr hux, ↓reduceIte, hxv]
     rw [hfx]
     refine ⟨by nlinarith, ?_⟩
     have hratio : (x - u) / (v - u) ≤ 1 := (div_le_one h1pos).mpr (by linarith)
@@ -739,7 +744,7 @@ private lemma strictMono_bumpFun {u v w v' : ℝ} (huv : u < v) (hvw : v < w)
   have hmem2 : ∀ {x}, v < x → x ≤ w → v' < bumpFun u v w v' x ∧ bumpFun u v w v' x ≤ w := by
     intro x hvx hxw
     have hfx : bumpFun u v w v' x = v' + (w - v') / (w - v) * (x - v) := by
-      simp [bumpFun, not_le.mpr (huv.trans hvx), not_le.mpr hvx, hxw]
+      simp only [bumpFun, not_le.mpr (huv.trans hvx), ↓reduceIte, not_le.mpr hvx, hxw]
     rw [hfx]
     refine ⟨by nlinarith, ?_⟩
     have hratio : (x - v) / (w - v) ≤ 1 := (div_le_one h2pos).mpr (by linarith)
@@ -883,7 +888,7 @@ private noncomputable def liftHomeo (φ : ℝ ≃ₜ ℝ) {a b : ℝ} (ha : 0 < 
           =ᶠ[𝓝 q] id := by
         filter_upwards [hopen.mem_nhds hqmem] with r hr
         by_cases hr0 : r.val.1 = 0
-        · simp [hr0]
+        · simp only [hr0, ↓reduceDIte, id_eq]
         · simp only [hr0, ↓reduceDIte, id_eq]
           apply Subtype.ext
           have hrpos : 0 < r.val.1 :=
@@ -911,7 +916,7 @@ private noncomputable def liftHomeo (φ : ℝ ≃ₜ ℝ) {a b : ℝ} (ha : 0 < 
           =ᶠ[𝓝 q] (fun r : TopologistsSineCurve ↦ (ψ r.val.1, Real.sin (ψ r.val.1)⁻¹)) := by
         filter_upwards [hopen.mem_nhds hqpos] with r hr
         have hr0 : r.val.1 ≠ 0 := ne_of_gt hr
-        simp [hr0]
+        simp only [hr0, ↓reduceDIte]
       refine ContinuousAt.congr ?_ heq.symm
       have hψq : ContinuousAt (fun r : TopologistsSineCurve ↦ ψ r.val.1) q :=
         (ψ.continuous.comp (continuous_fst.comp continuous_subtypeVal)).continuousAt
@@ -924,7 +929,7 @@ private noncomputable def liftHomeo (φ : ℝ ≃ₜ ℝ) {a b : ℝ} (ha : 0 < 
       invFun := g
       left_inv := fun q ↦ by
         by_cases hq : q.val.1 = 0
-        · simp [f, g, hq]
+        · simp only [hq, ↓reduceDIte, g, f]
         · have hqpos : 0 < q.val.1 :=
             lt_of_le_of_ne (TopologistsSineCurve.fst_nonneg q.property) (Ne.symm hq)
           have hgr :=
@@ -937,7 +942,7 @@ private noncomputable def liftHomeo (φ : ℝ ≃ₜ ℝ) {a b : ℝ} (ha : 0 < 
           · dsimp only; rw [φ.symm_apply_apply q.val.1]; exact hgr.2.symm
       right_inv := fun q ↦ by
         by_cases hq : q.val.1 = 0
-        · simp [f, g, hq]
+        · simp only [hq, ↓reduceDIte, f, g]
         · have hqpos : 0 < q.val.1 :=
             lt_of_le_of_ne (TopologistsSineCurve.fst_nonneg q.property) (Ne.symm hq)
           have hgr :=
@@ -1079,7 +1084,7 @@ private noncomputable def zeroSeqPt (n : ℕ) : TopologistsSineCurve :=
 private lemma zeroSeqPt_snd (n : ℕ) : (zeroSeqPt n).val.2 = 0 := by
   change Real.sin (1 / (((n : ℝ) + 1) * Real.pi))⁻¹ = 0
   simp only [one_div, inv_inv]
-  simpa [Nat.cast_add, Nat.cast_one] using Real.sin_nat_mul_pi (n + 1)
+  simpa only [Nat.cast_add, Nat.cast_one] using Real.sin_nat_mul_pi (n + 1)
 
 private lemma tendsto_zeroSeqPt : Tendsto zeroSeqPt atTop (𝓝 TopologistsSineCurve.origin) := by
   rw [tendsto_subtype_rng]
@@ -1095,12 +1100,12 @@ private lemma liftHomeo_eq_self (φ : ℝ ≃ₜ ℝ) {a b : ℝ} (ha : 0 < a) (
     {q : TopologistsSineCurve} (hfix : q.val.1 = 0 ∨ φ q.val.1 = q.val.1) :
     liftHomeo φ ha hb hfix_le hfix_ge hmono q = q := by
   by_cases hq0 : q.val.1 = 0
-  · simp [liftHomeo, hq0]
+  · simp only [liftHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, hq0, ↓reduceDIte]
   · have hφ : φ q.val.1 = q.val.1 := hfix.resolve_left hq0
     apply Subtype.ext
     have hval : (liftHomeo φ ha hb hfix_le hfix_ge hmono q).val =
         (φ q.val.1, Real.sin (φ q.val.1)⁻¹) := by
-      simp [liftHomeo, hq0]
+      simp only [liftHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, hq0, ↓reduceDIte]
     rw [hval]
     have hqpos : 0 < q.val.1 :=
       lt_of_le_of_ne (TopologistsSineCurve.fst_nonneg q.property) (Ne.symm hq0)
@@ -1269,7 +1274,8 @@ theorem topologistsSineCurve_not_compactOpenHomeoGroup :
           rw [Metric.mem_ball, Subtype.dist_eq, Prod.dist_eq]
           have hq0 : q.val.1 ≠ 0 := hqpos.ne'
           have hval : (h q).val = (φ q.val.1, Real.sin (φ q.val.1)⁻¹) := by
-            simp [h, liftHomeo, hq0]
+            simp only [liftHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, hq0, ↓reduceDIte,
+                h]
           rw [hval]
           have h1 : dist (φ q.val.1) (0 : ℝ) < ε₀ := by
             rw [Real.dist_eq, sub_zero, abs_of_pos hφ_pos]
@@ -1296,7 +1302,8 @@ theorem topologistsSineCurve_not_compactOpenHomeoGroup :
     have hp0 : p ≠ 0 := (ha_pos.trans hap).ne'
     apply Subtype.ext
     have hval : (h peak).val = (φ p, Real.sin (φ p)⁻¹) := by
-      simp [h, liftHomeo, peak, hp0]
+      simp only [liftHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, hp0, ↓reduceDIte, h,
+          peak]
     rw [hval]
     apply Prod.ext
     · exact hφ_p
@@ -1393,14 +1400,14 @@ private lemma segHomeoFun_of_mem {k : ℕ} (hk : 2 ≤ k) (φ : ℝ ≃ₜ ℝ)
     (hq : q.val ∈ segment k ∧ q.val.1 ≤ 2) :
     (segHomeoFun k hk φ hmaps q).val = (φ q.val.1, 1 - φ q.val.1 / ((k : ℝ) + 2)) := by
   classical
-  simp [segHomeoFun, segPt, hq]
+  simp only [segHomeoFun, hq, and_self, ↓reduceDIte, segPt]
 
 private lemma segHomeoFun_of_notMem {k : ℕ} (hk : 2 ≤ k) (φ : ℝ ≃ₜ ℝ)
     (hmaps : ∀ x ∈ Icc (0 : ℝ) 2, φ x ∈ Icc (0 : ℝ) 2) {q : NestedAngles}
     (hq : ¬ (q.val ∈ segment k ∧ q.val.1 ≤ 2)) :
     segHomeoFun k hk φ hmaps q = q := by
   classical
-  simp [segHomeoFun, hq]
+  simp only [segHomeoFun, hq, ↓reduceDIte]
 
 private lemma continuous_segHomeoFun {k : ℕ} (hk : 2 ≤ k) (φ : ℝ ≃ₜ ℝ)
     (hmaps : ∀ x ∈ Icc (0 : ℝ) 2, φ x ∈ Icc (0 : ℝ) 2)
@@ -1446,8 +1453,8 @@ private lemma continuous_segHomeoFun {k : ℕ} (hk : 2 ≤ k) (φ : ℝ ≃ₜ �
       apply Prod.ext
       · rcases heq02 with h' | h' <;> simp [h', h0, h2]
       · rcases heq02 with h' | h'
-        · simp [h', h0, hS.1.2.2]
-        · simp [h', h2, hS.1.2.2]
+        · simp only [h', h0, zero_div, sub_zero, id_eq, hS.1.2.2]
+        · simp only [h', h2, id_eq, hS.1.2.2]
     · exact segHomeoFun_of_notMem hk φ hmaps hS
 
 private noncomputable def segHomeo {k : ℕ} (hk : 2 ≤ k) (φ : ℝ ≃ₜ ℝ)
@@ -1544,10 +1551,11 @@ theorem nestedAngles_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup NestedA
       have hden : Tendsto (fun m : ℕ ↦ (((m + 2 : ℕ) : ℝ) + 2)) atTop atTop :=
         (tendsto_natCast_atTop_atTop.atTop_add (tendsto_const_nhds (x := (4 : ℝ)))).congr
           fun m ↦ by push_cast; ring
-      simpa using hx_t.div_atTop hden
+      simpa only [one_div, Nat.cast_add, Nat.cast_ofNat] using hx_t.div_atTop hden
     have hy_t : Tendsto (fun m : ℕ ↦ 1 - (1 / ((m : ℝ) + 3)) / (((m + 2 : ℕ) : ℝ) + 2))
         atTop (𝓝 1) := by
-      simpa using tendsto_const_nhds.sub hdiv_t
+      simpa only [one_div, Nat.cast_add, Nat.cast_ofNat,
+          sub_zero] using tendsto_const_nhds.sub hdiv_t
     exact hx_t.prodMk_nhds hy_t
   let K₀ : Set NestedAngles := insert NestedAngles.apex (range pSeq)
   have hK₀ : IsCompact K₀ := hp_tendsto.isCompact_insert_range
@@ -1636,7 +1644,8 @@ theorem nestedAngles_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup NestedA
         apply hball
         rw [Metric.mem_ball, Subtype.dist_eq, Prod.dist_eq]
         have hval : (h q).val = (φ q.val.1, 1 - φ q.val.1 / ((k : ℝ) + 2)) := by
-          simp [h, segHomeo, segHomeoFun, segPt, hq]
+          simp only [segHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, segHomeoFun, hq,
+              and_self, ↓reduceDIte, segPt, h]
         rw [hval]
         have hφ_nonneg : 0 ≤ φ q.val.1 := (hφ_maps q.val.1 ⟨hq.1.1, hq.2⟩).1
         have h1 : dist (φ q.val.1) (0 : ℝ) < ε₀ := by
@@ -1652,7 +1661,8 @@ theorem nestedAngles_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup NestedA
         exact max_lt h1 h2
       exact ⟨hqV, hhqV⟩
     · left
-      simp [h, segHomeo, segHomeoFun, hq]
+      simp only [segHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, segHomeoFun, hq,
+          ↓reduceDIte, h]
   -- Yet `h.symm (pSeq m) = segPt k 1`, which has first coordinate `1 ≥ 1 / 2`.
   have hpm_K₀ : pSeq m ∈ K₀ := Or.inr ⟨m, rfl⟩
   have hsymm_mem : h.symm (pSeq m) ∈ U₀ := hmaps hpm_K₀

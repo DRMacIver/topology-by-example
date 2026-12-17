@@ -171,7 +171,7 @@ private theorem card_w1_Ioi (B : OmegaOne) : #(Set.Ioi B) = Cardinal.aleph 1 := 
       Cardinal.add_lt_of_lt (Cardinal.aleph0_le_aleph 1) hic hlt'
     have huniv : #OmegaOne ≤ #(Set.Iic B) + #(Set.Ioi B) := by
       have hsum_eq : #(Set.Iic B ⊕ Set.Ioi B) = #(Set.Iic B) + #(Set.Ioi B) := by
-        simp [Cardinal.mk_sum]
+        simp only [Cardinal.mk_sum, Cardinal.lift_eq_id, id_eq, Cardinal.add_mk_eq_max']
       rw [← hsum_eq]
       refine Cardinal.mk_le_of_injective (f := fun a : OmegaOne ↦
         if h : a ≤ B then Sum.inl ⟨a, h⟩ else Sum.inr ⟨a, lt_of_not_ge h⟩) ?_
@@ -430,11 +430,11 @@ private def initState (H : OmegaOneCogData) : H.State where
   val_one := by
     have h1 : (1 : H.G) ∈ H.A := H.A.one_mem
     have hg1 : H.Good0 ⟨1, h1⟩ := H.good0_one
-    simp [h1, hg1]
+    simp only [h1, ↓reduceDIte, hg1, ↓reduceIte, Fin.isValue]
   val_a := fun n ↦ by
     have ha : (H.a n).val ∈ H.A := (H.a n).property
     have hga : H.Good0 ⟨(H.a n).val, ha⟩ := H.good0_a n
-    simp [ha, hga]
+    simp only [ha, ↓reduceDIte, Subtype.coe_eta, hga, ↓reduceIte, Fin.isValue]
   val_outside := fun x hx ↦ by
     have hnot : x ∉ H.A := hx
     exact dite_eq_right_of_eq_false (eq_false hnot)
@@ -555,7 +555,7 @@ private theorem extend_right_cosets (H : OmegaOneCogData) (st : H.State) (T C : 
     exact congrArg target (huniq _ ht' t ht g' g hg' hg heq.symm).1
   have hval_old : ∀ v ∈ st.dom, newVal v = st.val v := fun v hv ↦ by
     have hnot : ¬hit v := by rintro ⟨t, ht, g, _, rfl⟩; exact hnotD t ht g hv
-    simp [newVal, hnot]
+    simp only [Subtype.exists, exists_and_right, hnot, ↓reduceDIte, newVal]
   have hval_nohit : ∀ v, ¬hit v → v ∉ st.dom → newVal v = {1} := fun v hnh hv ↦ by
     dsimp only [newVal]; rw [dite_eq_right_of_eq_false (eq_false hnh), st.val_outside v hv]
   have hval_C : ∀ v ∈ C, newVal v = {1} := fun v hv ↦ by
@@ -750,7 +750,7 @@ private theorem extend_left_cosets (H : OmegaOneCogData) (st : H.State) (T : Fin
     exact congrArg target (huniq _ hx' x hx g' g hg' hg heq.symm).1
   have hval_old : ∀ v ∈ st.dom, newVal v = st.val v := fun v hv ↦ by
     have hnot : ¬hit v := by rintro ⟨x, hx, g, _, rfl⟩; exact hnotD x hx g hv
-    simp [newVal, hnot]
+    simp only [Subtype.exists, exists_and_right, hnot, ↓reduceDIte, newVal]
   have hval_nohit : ∀ v, ¬hit v → v ∉ st.dom → newVal v = {1} := fun v hnh hv ↦ by
     dsimp only [newVal]; rw [dite_eq_right_of_eq_false (eq_false hnh), st.val_outside v hv]
   have hcompat : H.Compat newVal := by
@@ -1453,7 +1453,7 @@ private theorem exists_paint (H : OmegaOneCogData) : Nonempty (H.Paint) := by
   obtain ⟨seq, pre, hmono, hseq_adv, hpre_lt⟩ := H.exists_paint_chain sched
   have hcover : ∀ x : H.G, ∃ α : OmegaOne, x ∈ (seq α).dom := fun x ↦ by
     let α := sched.symm (.cover x, ⊥)
-    have hs : (sched α).1 = .cover x := by simp [α]
+    have hs : (sched α).1 = .cover x := by simp only [Equiv.apply_symm_apply, α]
     refine ⟨α, ?_⟩
     rw [hseq_adv α, hs]
     exact (H.step_cover (pre α) x).choose_spec.2.1
@@ -1488,7 +1488,7 @@ private theorem exists_paint (H : OmegaOneCogData) : Nonempty (H.Paint) := by
       ∃ t : H.G, c (t * x) = {0} ∧ c (t * y) = {2} ∧ c (t * z) = {3} := by
     intro x y z hxy hxz hyz hno
     let α := sched.symm (.sep x y z, ⊥)
-    have hs : (sched α).1 = .sep x y z := by simp [α]
+    have hs : (sched α).1 = .sep x y z := by simp only [Equiv.apply_symm_apply, α]
     let ex := H.step_sep (pre α) hxy hxz hyz hno
     have heq : seq α = ex.choose := by
       rw [hseq_adv α, hs]; dsimp only [paintAdvance]
@@ -1499,7 +1499,7 @@ private theorem exists_paint (H : OmegaOneCogData) : Nonempty (H.Paint) := by
   have ht2 : ∀ x y : H.G, x ≠ y → ∃ t : H.G, c (t * x) = {0} ∧ c (t * y) = {2} := by
     intro x y hxy
     let α := sched.symm (.t2 x y, ⊥)
-    have hs : (sched α).1 = .t2 x y := by simp [α]
+    have hs : (sched α).1 = .t2 x y := by simp only [Equiv.apply_symm_apply, α]
     let ex := H.step_t2 (pre α) hxy
     have heq : seq α = ex.choose := by
       rw [hseq_adv α, hs]; dsimp only [paintAdvance]; split_ifs; rfl
@@ -1509,7 +1509,7 @@ private theorem exists_paint (H : OmegaOneCogData) : Nonempty (H.Paint) := by
       ∃ z : H.G, ∀ t ∈ T, c (t * z) = meet3 (c (t * x)) (c (t * y)) (c (t * v)) := by
     intro x y v ht T
     let α := sched.symm (.meet x y v T, ⊥)
-    have hs : (sched α).1 = .meet x y v T := by simp [α]
+    have hs : (sched α).1 = .meet x y v T := by simp only [Equiv.apply_symm_apply, α]
     let ex := H.step_meet (pre α) ht T
     have heq : seq α = ex.choose := by
       rw [hseq_adv α, hs]; dsimp only [paintAdvance]; split_ifs; rfl
@@ -2076,7 +2076,7 @@ private theorem seq_not_countableHomeo : ¬@CountableHomeomorphismGroup H.G P.se
   rintro ⟨hcnt⟩
   have hinj : Injective (P.mulLeftHomeo : H.G → H.G ≃ₜ H.G) := fun g₁ g₂ h ↦ by
     have := congrArg (fun e : H.G ≃ₜ H.G ↦ e 1) h
-    simpa [mulLeftHomeo] using this
+    simpa only [mulLeftHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, mul_one] using this
   have hGcnt : Countable H.G := hinj.countable
   have := H.uncountable_G
   exact not_countable hGcnt
@@ -2103,7 +2103,7 @@ private theorem seq_homeo_torsion_iff :
   have hiter : ∀ (g : H.G) (k : ℕ) (z : H.G), (P.mulLeftHomeo g)^[k] z = g ^ k * z := by
     intro g k
     induction k with
-    | zero => intro z; simp
+    | zero => intro z; simp only [iterate_zero, id_eq, pow_zero, one_mul]
     | succ k ih =>
       intro z
       rw [Function.iterate_succ_apply', ih, pow_succ']
@@ -2233,7 +2233,7 @@ private theorem sumUnit_homeo_inl (e : @Homeomorph (H.G ⊕ Unit) (H.G ⊕ Unit)
   have hnot_iso_inl : ∀ x : H.G, ¬IsOpen ({Sum.inl x} : Set (H.G ⊕ Unit)) := fun x ho ↦ by
     rw [isOpen_sum_iff] at ho
     have hpre : Sum.inl ⁻¹' ({Sum.inl x} : Set (H.G ⊕ Unit)) = {x} := by
-      ext y; simp
+      ext y; simp only [mem_preimage, mem_singleton_iff, Sum.inl.injEq]
     exact P.seq_not_isOpen_singleton x (hpre ▸ ho.1)
   have he_inr : e (Sum.inr ()) = Sum.inr () := by
     cases h : e (Sum.inr ()) with
@@ -2241,7 +2241,7 @@ private theorem sumUnit_homeo_inl (e : @Homeomorph (H.G ⊕ Unit) (H.G ⊕ Unit)
     | inl x =>
       have ho : IsOpen ({Sum.inl x} : Set (H.G ⊕ Unit)) := by
         have := e.isOpenMap _ hiso_inr
-        simpa [h] using this
+        simpa only [image_singleton, h] using this
       exact (hnot_iso_inl x ho).elim
   have hres : ∀ x : H.G, ∃ y : H.G, e (Sum.inl x) = Sum.inl y := fun x ↦ by
     cases h : e (Sum.inl x) with
@@ -2301,14 +2301,14 @@ private theorem sumFin2_homeo_split (e : @Homeomorph (H.G ⊕ Fin 2) (H.G ⊕ Fi
     | inr j => exact ⟨j, rfl⟩
     | inl x =>
       have ho : IsOpen ({Sum.inl x} : Set (H.G ⊕ Fin 2)) := by
-        simpa [h] using e.isOpenMap _ (hiso_inr i)
+        simpa only [image_singleton, h] using e.isOpenMap _ (hiso_inr i)
       exact (hnot_iso_inl x ho).elim
   have hinr_inv : ∀ j : Fin 2, ∃ i : Fin 2, e.symm (Sum.inr j) = Sum.inr i := fun j ↦ by
     cases h : e.symm (Sum.inr j) with
     | inr i => exact ⟨i, rfl⟩
     | inl x =>
       have ho : IsOpen ({Sum.inl x} : Set (H.G ⊕ Fin 2)) := by
-        simpa [h] using e.symm.isOpenMap _ (hiso_inr j)
+        simpa only [image_singleton, h] using e.symm.isOpenMap _ (hiso_inr j)
       exact (hnot_iso_inl x ho).elim
   let σ : Equiv.Perm (Fin 2) :=
     { toFun := fun i ↦ (hinr i).choose
@@ -2483,7 +2483,7 @@ private theorem sumUnit_properties :
         (liftG g)^[k] (Sum.inl x) = Sum.inl (g ^ k * x) := by
       intro g k
       induction k with
-      | zero => intro x; simp
+      | zero => intro x; simp only [iterate_zero, id_eq, pow_zero, one_mul]
       | succ k ih =>
         intro x; rw [Function.iterate_succ_apply', ih, pow_succ']
         change Sum.inl (g * (g ^ k * x)) = Sum.inl (g * g ^ k * x); rw [mul_assoc]
@@ -2763,7 +2763,7 @@ private theorem sumFin2_properties :
         (liftGS g σ)^[k] (Sum.inl x) = Sum.inl (g ^ k * x) := by
       intro g σ k
       induction k with
-      | zero => intro x; simp
+      | zero => intro x; simp only [iterate_zero, id_eq, pow_zero, one_mul]
       | succ k ih =>
         intro x; rw [Function.iterate_succ_apply', ih, pow_succ']
         change Sum.inl (g * (g ^ k * x)) = Sum.inl (g * g ^ k * x); rw [mul_assoc]
@@ -2937,8 +2937,8 @@ private theorem ab_supp_e (h10 : (1 : R) ≠ 0) (α : OmegaOne) : (abE R α).sup
   ext δ
   simp only [Finsupp.mem_support_iff, abE, Finsupp.single_apply, Finset.mem_singleton]
   split_ifs with h
-  · simp [h, h10]
-  · simp [Ne.symm h]
+  · simp only [ne_eq, h10, not_false_eq_true, h]
+  · simp only [ne_eq, not_true_eq_false, Ne.symm h]
 
 private theorem ab_supp_neg_e (h10 : (1 : R) ≠ 0) (α : OmegaOne) :
     (-abE R α).support = {α} := by
@@ -2951,9 +2951,9 @@ private theorem ab_supp_sum2 (h10 : (1 : R) ≠ 0) {β γ : OmegaOne} (hβγ : �
   simp only [Finsupp.mem_support_iff, Finsupp.add_apply, abE, Finsupp.single_apply,
     Finset.mem_insert, Finset.mem_singleton]
   by_cases h1 : β = δ
-  · subst h1; simp [hβγ.ne', h10]
+  · subst h1; simp only [↓reduceIte, hβγ.ne', add_zero, ne_eq, h10, not_false_eq_true, true_or]
   · by_cases h2 : γ = δ
-    · subst h2; simp [hβγ.ne, h10]
+    · subst h2; simp only [hβγ.ne, ↓reduceIte, zero_add, ne_eq, h10, not_false_eq_true, or_true]
     · simp [h1, h2, Ne.symm h1, Ne.symm h2]
 
 private theorem ab_supp_sum3 (h10 : (1 : R) ≠ 0) {α β γ : OmegaOne} (hαβ : α < β) (hβγ : β < γ) :
@@ -3031,7 +3031,7 @@ private theorem abTouch_diff_cases (_h10 : (1 : R) ≠ 0) {v w : AbSumW1 R}
   have hvw' : v' ≠ w' := fun h ↦ hvw (Multiplicative.toAdd.injective h)
   have h0m : (0 : OmegaOne →₀ R) ∈
       ({g, g + abE R α, g + abE R α + abE R β + abE R γ} : Finset _) := by
-    rw [← heq]; simp
+    rw [← heq]; simp only [toAdd_one, Finset.mem_insert, Finset.mem_singleton, true_or]
   have hvm : v' ∈ ({g, g + abE R α, g + abE R α + abE R β + abE R γ} : Finset _) := by
     rw [← heq]; simp [v']
   have hwm : w' ∈ ({g, g + abE R α, g + abE R α + abE R β + abE R γ} : Finset _) := by
@@ -3482,7 +3482,7 @@ private theorem abTouch_rigid (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1)
       have hφs_touch : ∀ x y z, abTouch R (φ.symm x) (φ.symm y) (φ.symm z) ↔ abTouch R x y z :=
         fun x y z ↦ by
           have := hφ_touch (φ.symm x) (φ.symm y) (φ.symm z)
-          simpa using this.symm
+          simpa only [Equiv.apply_symm_apply] using this.symm
       have h0 := (hneg_char (Multiplicative.ofAdd (-abE R β))).mpr ⟨β, rfl⟩
       refine ⟨fun hcnt ↦ h0.1 ?_, ?_⟩
       · have hpre : {w | abTouch R 1 (Multiplicative.ofAdd (-abE R β)) w} =
@@ -3563,13 +3563,13 @@ private theorem abTouch_rigid (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1)
       Multiplicative.toAdd.injective (by simp)
     rw [hcancel] at h1
     have h2 := congrArg (· * Multiplicative.ofAdd (abE R α)) h1
-    simpa [mul_assoc, ← ofAdd_add] using h2.symm
+    simpa only [ofAdd_neg, mul_assoc, inv_mul_cancel, mul_one] using h2.symm
   have hstep_int : ∀ (k : ℤ) (g : AbSumW1 R) (α : OmegaOne),
       f (g * Multiplicative.ofAdd (Finsupp.single α (k : R))) =
         f g * Multiplicative.ofAdd (Finsupp.single α (k : R)) := by
     intro k
     induction k using Int.induction_on with
-    | zero => intro g α; simp
+    | zero => intro g α; simp only [Int.cast_zero, Finsupp.single_zero, ofAdd_zero, mul_one]
     | succ n ih =>
       intro g α
       have h1 : Finsupp.single α (((n : ℤ) + 1 : ℤ) : R) =
@@ -3592,7 +3592,7 @@ private theorem abTouch_rigid (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1)
           Multiplicative.ofAdd y * Multiplicative.ofAdd (Finsupp.single α (k : R)) := by
         rw [add_comm, ofAdd_add]
       rw [h1, hstep_int k, ih]
-  simpa using hadd (Multiplicative.toAdd x)
+  simpa only [Equiv.refl_apply, ofAdd_toAdd] using hadd (Multiplicative.toAdd x)
 
 /-! #### Rigidity of `abTouch` for `R = ZMod 2` (Boolean case, zero kill steps needed!) -/
 
@@ -3845,7 +3845,7 @@ private theorem b2Touch_struct_ge2 (φ : AbSumW1 (ZMod 2) ≃ AbSumW1 (ZMod 2))
     · intro h w hw
       have hw' : φ.symm w ∈ W α₂ := (hW_map α₂ (φ.symm w)).mp (by simpa using hw)
       have := (hW_map α₁ (φ.symm w)).mpr (h hw')
-      simpa using this
+      simpa only [Equiv.apply_symm_apply] using this
   have h01_eq : ∀ α : OmegaOne, max α (w1Nat 1) = w1Nat 1 ↔ α = w1Nat 0 ∨ α = w1Nat 1 := by
     intro α
     constructor
@@ -4075,7 +4075,7 @@ private theorem b2Touch_rigid {f : AbSumW1 (ZMod 2) ≃ AbSumW1 (ZMod 2)}
           Multiplicative.ofAdd y * Multiplicative.ofAdd (abE (ZMod 2) α) := by
         rw [add_comm, ofAdd_add]; rfl
       rw [h1, hstep, ih]
-  simpa using hadd (Multiplicative.toAdd x)
+  simpa only [Equiv.refl_apply, ofAdd_toAdd] using hadd (Multiplicative.toAdd x)
 
 /-! #### 4-Block Subgroup `abBlkSubgroup` and `AbSumW1CogData` -/
 
@@ -4104,7 +4104,7 @@ private theorem abBlkGen_apply (n : ℕ) (α : OmegaOne) :
           simp [hne 0 (by decide), hne 1 (by decide), hne 2 (by decide)]
         · have hnot : ¬∃ j : Fin 4, α = blk n j := by
             rintro ⟨j, rfl⟩; fin_cases j <;> simp_all
-          simp [h0, h1, h2, h3, hnot]
+          simp only [Fin.isValue, h0, ↓reduceIte, h1, add_zero, h2, h3, hnot]
 
 private def abBlkSubgroup : Subgroup (AbSumW1 R) where
   carrier := {x : AbSumW1 R |
@@ -4167,7 +4167,7 @@ private def abBlkA (n : ℕ) : abBlkSubgroup R :=
      · subst hmn
        have h1 : ∃ j' : Fin 4, blk m j = blk m j' := ⟨j, rfl⟩
        have h0 : ∃ j' : Fin 4, blk m 0 = blk m j' := ⟨0, rfl⟩
-       simp [h1, h0]
+       simp only [h1, ↓reduceIte, Fin.isValue, h0]
      · have h1 : ¬∃ j' : Fin 4, blk m j = blk n j' := by
          rintro ⟨j', heq⟩; exact hmn (blk_inj heq).1
        have h0 : ¬∃ j' : Fin 4, blk m 0 = blk n j' := by
@@ -4178,9 +4178,9 @@ private theorem abBlkA_apply (n m : ℕ) (j : Fin 4) :
     Multiplicative.toAdd (abBlkA R n).val (blk m j) = if m = n then (1 : R) else 0 := by
   simp only [abBlkA, toAdd_ofAdd, abBlkGen_apply]
   by_cases hmn : m = n
-  · subst hmn; simp
+  · subst hmn; simp only [exists_apply_eq_apply', ↓reduceIte]
   · have hnot : ¬∃ j' : Fin 4, blk m j = blk n j' := by rintro ⟨j', h⟩; exact hmn (blk_inj h).1
-    simp [hmn, hnot]
+    simp only [hnot, ↓reduceIte, hmn]
 
 private theorem abBlk_card_ge4 {g : abBlkSubgroup R} (hg : g ≠ 1) :
     4 ≤ (Multiplicative.toAdd g.val).support.card := by
@@ -4386,7 +4386,7 @@ private theorem abSumW1_avoid_right (h10 : (1 : R) ≠ 0) (D : Set (AbSumW1 R)) 
       · simp only [Subgroup.coe_mul, Subgroup.coe_inv, toAdd_mul, toAdd_inv, Finsupp.add_apply,
           Finsupp.neg_apply, abBlkA_apply]
         by_cases hmn : m = n
-        · subst hmn; simp [hgn1]
+        · subst hmn; simp only [Fin.isValue, hgn1, ↓reduceIte, add_neg_cancel, true_or]
         · simp only [hmn, ite_false, neg_zero, add_zero]; exact hg.2 m hm
       · have := congrArg (· * ((abBlkA R n).val)⁻¹) heq
         simpa [mul_assoc] using this
@@ -4401,10 +4401,10 @@ private theorem abSumW1_avoid_right (h10 : (1 : R) ≠ 0) (D : Set (AbSumW1 R)) 
           (lt_of_le_of_lt hm hnN).ne, ite_false, add_zero]
       · simp only [Subgroup.coe_mul, toAdd_mul, Finsupp.add_apply, abBlkA_apply]
         by_cases hmn : m = n
-        · subst hmn; simp [hgn0]
+        · subst hmn; simp only [Fin.isValue, hgn0, ↓reduceIte, zero_add, or_true]
         · simp only [hmn, ite_false, add_zero]; exact hg.2 m hm
       · have := congrArg (· * (abBlkA R n).val) heq
-        simpa [mul_assoc] using this
+        simpa only [Subgroup.coe_mul, mul_assoc] using this
   · constructor
     · by_contra hne
       have h1 := abTouch_diff_card_le3 R h10 htouch
@@ -4430,7 +4430,7 @@ private theorem abGood0_tail_lemma (h10 : (1 : R) ≠ 0) (g : abBlkSubgroup R) :
       simp only [Subgroup.coe_mul, toAdd_mul, Finsupp.add_apply, abBlkA_apply] at h1m
       by_cases hmn : m = n
       · subst hmn; exact Or.inl hgn
-      · simpa [hmn] using h1m
+      · simpa only [Fin.isValue, hmn, ↓reduceIte, add_zero] using h1m
     · have hm_lt : m < M0 := by
         by_contra hge; exact h10 (hm.symm.trans (hM0 m (not_lt.mp hge)))
       have h2m := h2 m
@@ -4445,7 +4445,7 @@ private theorem abGood0_tail_lemma (h10 : (1 : R) ≠ 0) (g : abBlkSubgroup R) :
     refine ⟨fun m ↦ ?_, fun m hm hlt ↦ ?_⟩
     · simp only [Subgroup.coe_mul, toAdd_mul, Finsupp.add_apply, abBlkA_apply]
       by_cases hmn : m = n
-      · subst hmn; simp [hgn]
+      · subst hmn; simp only [Fin.isValue, hgn, ↓reduceIte, zero_add, or_true]
       · simp only [hmn, ite_false, add_zero]; exact h1 m
     · simp only [Subgroup.coe_mul, toAdd_mul, Finsupp.add_apply, abBlkA_apply] at hm ⊢
       by_cases hmn : m = n
@@ -4497,7 +4497,7 @@ private def AbSumW1CogData [Countable R] (h10 : (1 : R) ≠ 0)
           P (u * Multiplicative.ofAdd (Finsupp.single α (k : R))) ↔ P u := by
         intro k
         induction k using Int.induction_on with
-        | zero => intro u α; simp
+        | zero => intro u α; simp only [Int.cast_zero, Finsupp.single_zero, ofAdd_zero, mul_one]
         | succ n ih =>
           intro u α
           have h1 : Finsupp.single α (((n : ℤ) + 1 : ℤ) : R) =
@@ -4539,7 +4539,7 @@ private def AbSumW1CogData [Countable R] (h10 : (1 : R) ≠ 0)
      fun m hm _ ↦ by
        simp only [abBlkA_apply] at hm ⊢
        split_ifs at hm with hmn
-       · subst hmn; simp
+       · subst hmn; simp only [Nat.add_eq_left, one_ne_zero, ↓reduceIte]
        · exact (h10 hm.symm).elim⟩
   good0_tail := abGood0_tail_lemma R h10
   good0_kill := fun g hne hg ↦ by
@@ -4591,7 +4591,7 @@ private def AbSumW1CogData [Countable R] (h10 : (1 : R) ≠ 0)
           (lt_of_le_of_lt hm hnN).ne, ite_false, add_zero]; exact h1 m hm
       · simp only [Subgroup.coe_mul, toAdd_mul, Finsupp.add_apply, abBlkA_apply]
         by_cases hmn : m = n
-        · subst hmn; simp [hgn]
+        · subst hmn; simp only [Fin.isValue, hgn, ↓reduceIte, zero_add, or_true]
         · simp only [hmn, ite_false, add_zero]; exact h2 m hm
   goodN_kill := fun N g hg hbad ↦ by
     have h0 := hbad.1 N le_rfl
@@ -4618,7 +4618,7 @@ private def AbSumW1CogData [Countable R] (h10 : (1 : R) ≠ 0)
         exact h8 x₁ hx₁ x₂ hx₂ x₃ hx₃ g₁ g₂ g₃ hg₁ hg₂ hg₃ ht⟩
   avoid_right := fun D hD _ T ↦ abSumW1_avoid_right R h10 D hD T
   KillIdx := Empty
-  card_kill := by simp
+  card_kill := by simp only [Cardinal.mk_eq_zero, zero_le]
   Kills := fun i _ ↦ i.elim
   catch_all := fun f hf hf1 hne ↦ (hne (hrigid f hf hf1)).elim
   kill_step := fun i _ _ _ _ ↦ i.elim
@@ -4644,10 +4644,10 @@ public theorem op6211 : HomeomorphismProfile00010110011100101101000 := by
     have hmul_n : ∀ k : ℕ, Multiplicative.toAdd (g ^ k) (⊥ : OmegaOne) = (k : ℤ) := by
       intro k
       induction k with
-      | zero => simp
+      | zero => simp only [pow_zero, toAdd_one, Finsupp.coe_zero, Pi.zero_apply, CharP.cast_eq_zero]
       | succ k ih =>
         rw [pow_succ, toAdd_mul, Finsupp.add_apply, ih]
-        simp [g, abE]
+        simp only [abE, toAdd_ofAdd, Finsupp.single_eq_same, Nat.cast_add, Nat.cast_one, g]
     have h1 := DFunLike.congr_fun (congrArg Multiplicative.toAdd hpow') (⊥ : OmegaOne)
     rw [hmul_n n, toAdd_one, Finsupp.zero_apply] at h1
     omega

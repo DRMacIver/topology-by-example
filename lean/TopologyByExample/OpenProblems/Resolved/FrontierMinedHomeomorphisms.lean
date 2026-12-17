@@ -232,16 +232,19 @@ private theorem subcost {i j : ℤ} (hi : 0 < i) (hj : 0 < j) :
   have h2i_pos : (0 : ℝ) < (2 : ℝ) ^ i := by positivity
   have h2i_ge1 : (1 : ℝ) ≤ (2 : ℝ) ^ i := by
     have := zpow_le_zpow_right₀ (show (1 : ℝ) ≤ 2 by norm_num) (show (0 : ℤ) ≤ i by omega)
-    simpa using this
+    simpa only [Nat.one_lt_ofNat, one_le_zpow_iff_right₀, ge_iff_le, zpow_ofNat,
+        pow_zero] using this
   have h4j_ge1 : (1 : ℝ) ≤ (4 : ℝ) ^ j := by
     have := zpow_le_zpow_right₀ (show (1 : ℝ) ≤ 4 by norm_num) (show (0 : ℤ) ≤ j by omega)
-    simpa using this
+    simpa only [Nat.one_lt_ofNat, one_le_zpow_iff_right₀, ge_iff_le, zpow_ofNat,
+        pow_zero] using this
   have h3j_ge1 : (1 : ℝ) ≤ (3 : ℝ) ^ j := by
     have := zpow_le_zpow_right₀ (show (1 : ℝ) ≤ 3 by norm_num) (show (0 : ℤ) ≤ j by omega)
-    simpa using this
+    simpa only [Nat.one_lt_ofNat, one_le_zpow_iff_right₀, ge_iff_le, zpow_ofNat,
+        pow_zero] using this
   have h23i : (2 : ℝ) ^ i ≤ (3 : ℝ) ^ i := by
     obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ i by omega)
-    simpa using pow_le_pow_left₀ (by norm_num) (show (2 : ℝ) ≤ 3 by norm_num) n
+    simpa only [zpow_natCast] using pow_le_pow_left₀ (by norm_num) (show (2 : ℝ) ≤ 3 by norm_num) n
   have h4pow : (4 : ℝ) ^ i = (2 : ℝ) ^ i * (2 : ℝ) ^ i := by
     rw [show (4 : ℝ) = 2 * 2 by norm_num, mul_zpow]
   have h4ij : (4 : ℝ) ^ (i + j) = (4 : ℝ) ^ i * (4 : ℝ) ^ j := zpow_add₀ (by norm_num) i j
@@ -328,8 +331,10 @@ private theorem cover_grade {x y : X} (h : Cover x y) : x.n < y.n := by
 private theorem map_cover (f : X ≃ₜ X) {x y : X} (h : Cover x y) : Cover (f x) (f y) := by
   refine ⟨mono_of_homeo f h.1, f.injective.ne h.2.1, ?_⟩
   intro z hxz hzy
-  have h₁ : x ≤ f.symm z := by simpa using mono_of_homeo f.symm hxz
-  have h₂ : f.symm z ≤ y := by simpa using mono_of_homeo f.symm hzy
+  have h₁ : x ≤ f.symm z := by simpa only [
+      Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hxz
+  have h₂ : f.symm z ≤ y := by simpa only [
+      Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hzy
   rcases h.2.2 _ h₁ h₂ with h | h
   · exact Or.inl (by simpa using congrArg f h)
   · exact Or.inr (by simpa using congrArg f h)
@@ -349,7 +354,7 @@ private theorem same_grade (f : X ≃ₜ X) {x y : X} (hn : x.n = y.n) : (f x).n
     apply le_antisymm (grades (mono_of_homeo f h))
     by_contra! hlt
     have hh := diff_grade f.symm (mono_of_homeo f h) hlt
-    simp [he] at hh
+    simp only [Homeomorph.symm_apply_apply, he, lt_self_iff_false] at hh
   rcases le_total x.r y.r with hr | hr
   · exact aux hn (Or.inl ⟨hn, hr⟩)
   · exact (aux hn.symm (Or.inl ⟨hn.symm, hr⟩)).symm
@@ -371,10 +376,10 @@ private def levels (f : X ≃ₜ X) : ℤ ≃o ℤ where
   invFun := level f.symm
   left_inv n := by
     have h := map_grade f.symm (f ⟨n, 0⟩)
-    simpa [level] using h.symm
+    simpa only [level, Homeomorph.symm_apply_apply] using h.symm
   right_inv n := by
     have h := map_grade f (f.symm ⟨n, 0⟩)
-    simpa [level] using h.symm
+    simpa only [level, Homeomorph.apply_symm_apply] using h.symm
   map_rel_iff' := (level_mono f).le_iff_le
 
 private def base : X := ⟨0, 0⟩
@@ -391,7 +396,7 @@ private theorem fix_height (f : X ≃ₜ X) (hf : f base = base) (x : X) : (f x)
   | succ n _ ih => rw [add, ih]
   | pred n _ ih =>
     have hh := add (n - 1)
-    simp at hh
+    simp only [sub_add_cancel] at hh
     omega
 
 private theorem boundary_eq {x y : X} (hc : Cover x y) :
@@ -430,7 +435,7 @@ private theorem rows_eq (f : X ≃ₜ X) (hf : f base = base) (n : ℤ) : row f 
   | succ n _ ih => rw [add, ih]
   | pred n _ ih =>
     have h := add (n - 1)
-    simp at h
+    simp only [sub_add_cancel] at h
     exact h.symm.trans ih
 
 private theorem row_cont (f : X ≃ₜ X) (hf : f base = base) : Continuous (row f 0) := by
@@ -456,7 +461,7 @@ private theorem fix_row (f : X ≃ₜ X) (hf : f base = base) : row f 0 = id := 
   let g := row f 0
   let H : AddSubgroup ℝ := {
     carrier := {d | ∀ t, g (t + d) = g t + d}
-    zero_mem' := by simp
+    zero_mem' := by simp only [mem_ofPred_eq, add_zero, implies_true]
     add_mem' := by
       intro d e hd he t
       change g (t + (d + e)) = g t + (d + e)
@@ -464,7 +469,7 @@ private theorem fix_row (f : X ≃ₜ X) (hf : f base = base) : row f 0 = id := 
     neg_mem' := by
       intro d hd t
       have hh := hd (t + -d)
-      simp at hh
+      simp only [neg_add_cancel_right] at hh
       linarith }
   have hc (k : ℤ) (hk : 0 < k) : cost k ∈ H := by
     intro t
@@ -498,7 +503,7 @@ private theorem fix_row (f : X ≃ₜ X) (hf : f base = base) : row f 0 = id := 
   intro t ht
   have hh := (show ∀ r, g (r + t) = g r + t from ht) 0
   have hg : g 0 = 0 := congrArg X.r hf
-  simpa [hg, g] using hh
+  simpa only [id_eq, zero_add, hg] using hh
 
 private theorem fixes (f : X ≃ₜ X) (hf : f base = base) (x : X) : f x = x := by
   apply extX (fix_height f hf x)
@@ -638,7 +643,8 @@ theorem exists_dirichlet_step (B N : ℕ) (_hB : 1 ≤ B) (hN : 1 ≤ N) :
         have h1 := Int.fract_lt_one (Real.sqrt 2 * ((i.val * B : ℕ) : ℝ))
         nlinarith
       exact (Nat.floor_lt (by positivity)).2 hlt⟩
-  have hcard : Fintype.card (Fin N) < Fintype.card (Fin (N + 1)) := by simp
+  have hcard : Fintype.card (Fin N) < Fintype.card (Fin (N + 1)) := by simp only [Fintype.card_fin,
+      lt_add_iff_pos_right, Order.lt_one_iff]
   obtain ⟨i, j, hij, hfeq⟩ := Fintype.exists_ne_map_eq_of_card_lt f hcard
   wlog hlt : i.val < j.val generalizing i j
   · exact this j i hij.symm hfeq.symm (by omega)
@@ -647,7 +653,7 @@ theorem exists_dirichlet_step (B N : ℕ) (_hB : 1 ≤ B) (hN : 1 ≤ N) :
   let q : ℕ := (j.val - i.val) * B
   have hqB : B ≤ q := by
     have : 1 ≤ j.val - i.val := by omega
-    simpa [q] using Nat.mul_le_mul_right B this
+    simpa only [ge_iff_le, one_mul] using Nat.mul_le_mul_right B this
   have hqeq : (q : ℝ) = (b : ℝ) - (a : ℝ) := by
     have hle : a ≤ b := Nat.mul_le_mul_right B hlt.le
     have : q = b - a := by dsimp [q, a, b]; exact Nat.sub_mul j.val i.val B
@@ -721,7 +727,7 @@ noncomputable def Rpt (j : ℕ) : ℝ := (tSeq j : ℝ) + (j : ℝ) + 1
 
 private theorem tSeq_ge_linear (j : ℕ) : 2 * j + 64 ≤ tSeq j := by
   induction j with
-  | zero => simpa using tSeq_zero_ge
+  | zero => simpa only [mul_zero, zero_add] using tSeq_zero_ge
   | succ k ih =>
     have hstep := tSeq_step_ge k
     omega
@@ -878,7 +884,8 @@ private theorem continuous_baseFn : Continuous baseFn := by
     by_cases hxj : x ∈ Ioo (Lpt j) (Rpt j)
     · rw [baseFn_eq_on hxj]
     · rw [baseFn_eq_one (fun i hxi ↦ hxj ((hj x hx i hxi) ▸ hxi))]
-      simp [g, tent_eq_zero_of_not_mem hxj]
+      simp only [Nat.cast_add, Nat.cast_ofNat, one_div, tent_eq_zero_of_not_mem hxj, sub_zero,
+          zero_mul, add_zero, g]
   · refine (continuousAt_const (y := (1 : ℝ))).congr ?_
     have hnb : Ioo (x₀ - 1) (x₀ + 1) ∈ 𝓝 x₀ :=
       isOpen_Ioo.mem_nhds (by constructor <;> linarith)
@@ -901,7 +908,7 @@ private theorem continuous_stepFn {g : ℝ → ℝ} (hg : Continuous g) : Contin
     by_cases hxj : x ∈ Ioo (Lpt j) (Rpt j)
     · rw [stepFn_eq_on g hxj]
     · rw [stepFn_eq_one g (fun i hxi ↦ hxj ((hj x hx i hxi) ▸ hxi))]
-      simp [f, tent_eq_zero_of_not_mem hxj]
+      simp only [tent_eq_zero_of_not_mem hxj, sub_zero, zero_mul, add_zero, f]
   · refine (continuousAt_const (y := (1 : ℝ))).congr ?_
     have hnb : Ioo (x₀ - 1) (x₀ + 1) ∈ 𝓝 x₀ :=
       isOpen_Ioo.mem_nhds (by constructor <;> linarith)
@@ -992,12 +999,12 @@ noncomputable def transAmb (s : ℝ) : Ambient ≃ₜ Ambient where
     cases p with | mk F uv =>
       cases uv with | mk u v =>
         refine Prod.ext (funext fun k ↦ ContinuousMap.ext fun x ↦ by simp) ?_
-        simp
+        simp only [add_sub_cancel_right]
   right_inv p := by
     cases p with | mk F uv =>
       cases uv with | mk u v =>
         refine Prod.ext (funext fun k ↦ ContinuousMap.ext fun x ↦ by simp) ?_
-        simp
+        simp only [sub_add_cancel]
   continuous_toFun := by
     refine Continuous.prodMk ?_ ?_
     · refine continuous_pi fun k ↦ ?_
@@ -1054,18 +1061,19 @@ private theorem transAmb_orbitPt (s : ℝ) (n : ℤ) (t : ℝ) :
   · refine Prod.ext ?_ ?_
     · change (0 + (t : AddCircle (1 : ℝ))) + (s : AddCircle (1 : ℝ)) =
         0 + ((t + s : ℝ) : AddCircle (1 : ℝ))
-      simp [QuotientAddGroup.mk_add]
+      simp only [zero_add, QuotientAddGroup.mk_add]
     · change (0 + ((Real.sqrt 2 * t : ℝ) : AddCircle (1 : ℝ))) +
           ((Real.sqrt 2 * s : ℝ) : AddCircle (1 : ℝ)) =
         0 + ((Real.sqrt 2 * (t + s) : ℝ) : AddCircle (1 : ℝ))
       have hmul : Real.sqrt 2 * (t + s) = Real.sqrt 2 * t + Real.sqrt 2 * s := by ring
       rw [hmul]
-      simp [QuotientAddGroup.mk_add]
+      simp only [zero_add, QuotientAddGroup.mk_add]
 
 private theorem shiftAmb_orbitPt (m n : ℤ) (t : ℝ) :
     shiftAmb m (orbitPt n t) = orbitPt (n + m) t := by
   refine Prod.ext (funext fun k ↦ ContinuousMap.ext fun x ↦ ?_) rfl
-  simp [shiftAmb, transAmb, orbitPt, baseAmb, sub_sub, add_comm]
+  simp only [shiftAmb, add_comm, orbitPt, transAmb, baseAmb, Homeomorph.homeomorph_mk_coe,
+      Equiv.coe_fn_mk, zero_add, sub_sub, ContinuousMap.coe_mk]
 
 /-- `Space` is homogeneous, being an orbit of ambient homeomorphisms. -/
 theorem homogeneous : HomogeneousSpace Space := by
@@ -1083,9 +1091,15 @@ theorem homogeneous : HomogeneousSpace Space := by
     refine ⟨n + (-(ny - nx)), t + (-(ty - tx)), ?_⟩
     have hinv : Φ.symm p.val = transAmb (-(ty - tx)) (shiftAmb (-(ny - nx)) p.val) := by
       refine Prod.ext (funext fun k ↦ ContinuousMap.ext fun z ↦ ?_) ?_
-      · simp [Φ, transAmb, shiftAmb, sub_eq_add_neg]
+      · simp only [transAmb, sub_eq_add_neg, QuotientAddGroup.mk_add, QuotientAddGroup.mk_neg,
+          neg_add_rev, neg_neg, shiftAmb, Homeomorph.symm_trans_apply,
+          Homeomorph.homeomorph_mk_coe_symm, Equiv.symm_mk, Equiv.coe_fn_mk, ContinuousMap.coe_mk,
+          Homeomorph.homeomorph_mk_coe, Φ]
       · refine Prod.ext ?_ ?_
-        · simp [Φ, transAmb, shiftAmb, sub_eq_add_neg, QuotientAddGroup.mk_neg]
+        · simp only [transAmb, sub_eq_add_neg, QuotientAddGroup.mk_add, QuotientAddGroup.mk_neg,
+            neg_add_rev, neg_neg, shiftAmb, Homeomorph.symm_trans_apply,
+            Homeomorph.homeomorph_mk_coe_symm, Equiv.symm_mk, Equiv.coe_fn_mk,
+            Homeomorph.homeomorph_mk_coe, Φ]
         · change p.val.2.2 - ((Real.sqrt 2 * (ty - tx) : ℝ) : AddCircle (1 : ℝ)) =
             p.val.2.2 + ((Real.sqrt 2 * -(ty - tx) : ℝ) : AddCircle (1 : ℝ))
           rw [mul_neg, QuotientAddGroup.mk_neg, sub_eq_add_neg]
@@ -1108,11 +1122,12 @@ noncomputable def mkSpace (n : ℤ) (t : ℝ) : Space :=
 
 private theorem orbitPt_eval_zero (n : ℤ) (t : ℝ) (k : ℤ) :
     (orbitPt n t).1 k 0 = F0 (k - n) t := by
-  simp [orbitPt, shiftAmb, transAmb, baseAmb]
+  simp only [orbitPt, shiftAmb, transAmb, baseAmb, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+      zero_add, ContinuousMap.coe_mk]
 
 private theorem F0_eq_zero_of_le {k : ℤ} (hk : k ≤ 0) (x : ℝ) : F0 k x = 0 := by
   have hnot : ¬(0 < k) := by omega
-  simp [F0, hnot]
+  simp only [F0, hnot, ↓reduceIte, ContinuousMap.zero_apply]
 
 private theorem F0_pos_of_pos {k : ℤ} (hk : 0 < k) (x : ℝ) : 0 < F0 k x := by
   simp only [F0, hk, ↓reduceIte, ContinuousMap.coe_mk]
@@ -1141,7 +1156,7 @@ private theorem exists_lift_addCircle (σ : unitInterval → AddCircle (1 : ℝ)
     intro h
     rw [eq_comm, QuotientAddGroup.eq_zero_iff] at h
     obtain ⟨m, hm⟩ := h
-    have h1 : (m : ℝ) = -1 / 2 := by simpa [zsmul_eq_mul] using hm
+    have h1 : (m : ℝ) = -1 / 2 := by simpa only [zsmul_eq_mul, mul_one] using hm
     have h2 : (2 * m : ℤ) = -1 := by
       have : ((2 * m : ℤ) : ℝ) = (-1 : ℤ) := by push_cast; linarith
       exact_mod_cast this
@@ -1155,7 +1170,7 @@ private theorem exists_lift_addCircle (σ : unitInterval → AddCircle (1 : ℝ)
       ∃ δ > 0, ∀ a b : unitInterval, |a.val - s.val| < δ → |b.val - s.val| < δ →
         σ b - σ a ≠ ((-1 / 2 : ℝ) : AddCircle (1 : ℝ)) := fun s ↦ by
     have hmem : diff (s, s) ∈ {x : AddCircle (1 : ℝ) | x ≠ ((-1 / 2 : ℝ) : AddCircle (1 : ℝ))} := by
-      simpa [diff] using hne_half
+      simpa only [ne_eq, sub_self, mem_ofPred_eq, diff] using hne_half
     have hpre := Metric.isOpen_iff.1 (hUopen.preimage hdiff_cont) (s, s) hmem
     obtain ⟨δ, hδ, hball⟩ := hpre
     refine ⟨δ, hδ, fun a b ha hb ↦ hball (a := (a, b)) ?_⟩
@@ -1166,7 +1181,7 @@ private theorem exists_lift_addCircle (σ : unitInterval → AddCircle (1 : ℝ)
   let balls : unitInterval → Set unitInterval := fun s ↦ {t | |t.val - s.val| < δf s / 2}
   have hbo : ∀ s, IsOpen (balls s) := fun s ↦ by
     have : balls s = Metric.ball s (δf s / 2) := by
-      ext t; simp [balls, Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
+      ext t; simp only [mem_ofPred_eq, Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, balls]
     rw [this]; exact Metric.isOpen_ball
   have hbcov : (univ : Set unitInterval) ⊆ ⋃ s, balls s := fun s _ ↦
     mem_iUnion.2 ⟨s, by simp [balls]; linarith [hδpos s]⟩
@@ -1197,7 +1212,7 @@ private theorem exists_lift_addCircle (σ : unitInterval → AddCircle (1 : ℝ)
     have hb : |b.val - s.val| < δf s := by
       have h1 : |a.val - s.val| < δf s / 2 := has
       have htri : |b.val - s.val| ≤ |b.val - a.val| + |a.val - s.val| := by
-        simpa [sub_add_sub_cancel] using abs_add_le (b.val - a.val) (a.val - s.val)
+        simpa only [sub_add_sub_cancel] using abs_add_le (b.val - a.val) (a.val - s.val)
       rw [abs_sub_comm] at hab
       linarith
     exact hδprop s a b ha hb
@@ -1344,13 +1359,15 @@ private theorem level_eq_of_joined {n₁ n₂ : ℤ} {t₁ t₂ : ℝ}
   obtain ⟨v, hv_cont, hv_eq⟩ := exists_lift_addCircle _ hσ2
   have hint1 : ∀ s : unitInterval, ∃ k₁ : ℤ, u s - t s = (k₁ : ℝ) := fun s ↦ by
     have h1 : (u s : AddCircle (1 : ℝ)) = (t s : AddCircle (1 : ℝ)) := by
-      rw [hu_eq s, hmt s]; simp [orbitPt, shiftAmb, transAmb, baseAmb]
+      rw [hu_eq s, hmt s]; simp only [orbitPt, shiftAmb, transAmb, baseAmb,
+          Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, zero_add]
     rw [← sub_eq_zero, ← QuotientAddGroup.mk_sub, QuotientAddGroup.eq_zero_iff] at h1
     obtain ⟨k₁, hk₁⟩ := h1
     exact ⟨k₁, by simpa [zsmul_eq_mul] using hk₁.symm⟩
   have hint2 : ∀ s : unitInterval, ∃ k₂ : ℤ, v s - Real.sqrt 2 * t s = (k₂ : ℝ) := fun s ↦ by
     have h2 : (v s : AddCircle (1 : ℝ)) = ((Real.sqrt 2 * t s : ℝ) : AddCircle (1 : ℝ)) := by
-      rw [hv_eq s, hmt s]; simp [orbitPt, shiftAmb, transAmb, baseAmb]
+      rw [hv_eq s, hmt s]; simp only [orbitPt, shiftAmb, transAmb, baseAmb,
+          Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, zero_add]
     rw [← sub_eq_zero, ← QuotientAddGroup.mk_sub, QuotientAddGroup.eq_zero_iff] at h2
     obtain ⟨k₂, hk₂⟩ := h2
     exact ⟨k₂, by simpa [zsmul_eq_mul] using hk₂.symm⟩
@@ -1396,7 +1413,7 @@ private theorem level_eq_of_joined {n₁ n₂ : ℤ} {t₁ t₂ : ℝ}
   obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn ht_cont.continuousOn
   let R : ℕ := Nat.ceil (max M 0)
   have ht_le : ∀ s : unitInterval, t s ≤ (R : ℝ) + 1 := fun s ↦ by
-    have h1 : |t s| ≤ M := by simpa using hM s (mem_univ s)
+    have h1 : |t s| ≤ M := by simpa only [Real.norm_eq_abs] using hM s (mem_univ s)
     have h2 : t s ≤ max M 0 := (le_abs_self _).trans (h1.trans (le_max_left M 0))
     have h3 : max M 0 ≤ (R : ℝ) := Nat.le_ceil _
     linarith
@@ -1524,7 +1541,7 @@ private theorem mkSpace_one_mem_closure_level_zero :
     filter_upwards [eventually_ge_atTop N0] with j hj x hxK
     have hxM : |x| ≤ M := by
       have := hM hxK
-      simpa [Metric.mem_closedBall, Real.dist_eq] using this
+      simpa only [ge_iff_le, Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs] using this
     have hxj : |x| ≤ (j : ℝ) := by
       have h1 : M ≤ max M 0 := le_max_left M 0
       have h2 : max M 0 ≤ (Nat.ceil (max M 0) : ℝ) := Nat.le_ceil _
@@ -1699,7 +1716,7 @@ theorem disproved :
     exact hz ⟨h.trans k.symm, by simp [hh]⟩
   obtain ⟨x₀, ⟨h, rfl⟩, hx₀⟩ := hOc.exists_closed_singleton ⟨y, Homeomorph.refl X, rfl⟩
   have := h.symm.isClosedMap _ hx₀
-  simpa [image_singleton] using this
+  simpa only [image_singleton, Homeomorph.symm_apply_apply] using this
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5053
 
@@ -1925,7 +1942,9 @@ private theorem not_hfpp : ¬HomeomorphismFixedPointProperty Sp := by
         exact hU (shiftOrder.symm.monotone hab) ha }
   obtain ⟨x, hx⟩ := h.out sh
   have h2 := congrArg (fun y : Sp ↦ (ofLex (WithUpperSet.ofUpperSet y)).2) hx
-  simp [sh, shiftOrder] at h2
+  simp only [shiftOrder, WithUpperSet.ofUpperSet_symm, Homeomorph.homeomorph_mk_coe,
+      Equiv.trans_apply, Equiv.coe_fn_mk, WithUpperSet.ofUpperSet_toUpperSet, ofLex_toLex,
+      add_eq_left, one_ne_zero, sh] at h2
 
 /-- Solution to TBE-OP-5054. -/
 theorem proved : HomeomorphismGroupsRowMUA3x041NotFinitelyManyOrbitsAndNotHomeomorphismFixHF6291A :=
@@ -2124,9 +2143,9 @@ private theorem specializes_iff {a b : Node} : a ⤳ b ↔ b ≤ a := by
     by_cases ht : t < b.height
     · obtain ⟨r, htr, hrb⟩ := exists_between ht
       have hm := Set.ext_iff.mp (lt_def.mp (hc r hrb)).2 t
-      simpa [cut, htr, ht] using hm
+      simpa only [mem_inter_iff, mem_Iio, ht, and_true, cut, htr] using hm
     · have hnb : t ∉ b.marks := fun htb ↦ ht (b.below htb)
-      simp [hnb, ht]
+      simp only [hnb, mem_inter_iff, mem_Iio, ht, and_false]
   · intro h U hU hbu
     obtain ⟨c, hc, hcu⟩ := open_iff.mp hU b hbu
     exact hcu (hc.trans_le h)
@@ -2279,7 +2298,7 @@ private theorem cone_move_global {a b c : Node} (hab : a < b) (hac : a < c) :
     have h₂ := Set.ext_iff.mp (lt_def.mp hac).2 t
     simp only [mem_inter_iff, hta, and_true] at h₁ h₂
     have he : t ∈ b'.marks ↔ t ∈ c.marks := h₁.symm.trans h₂
-    simp [D, symmDiff, he] at ht
+    simp only [symmDiff, mem_union, Set.mem_sdiff, he, and_not_self, or_self, D] at ht
   have hDb : D ⊆ Iio b'.height := by
     intro t ht
     exact (show t ∈ b'.marks \ c.marks ∨ t ∈ c.marks \ b'.marks from ht).elim
@@ -2320,7 +2339,7 @@ private theorem localMap_mono (e : Node ≃o Node) {a : Node} (ha : e a = a) :
         · exact (lt_or_eq_of_le h).elim (fun hlt ↦ (hx hlt).elim) (fun he ↦ he.symm.le)
       exact hxa.trans ((cone_mem_image_iff e ha y).mpr hy : a < e y).le
   · have hx : x ∉ cone a := fun hx ↦ hy ((show a < x from hx).trans_le hxy)
-    simpa [hx, hy] using hxy
+    simpa only [hx, ↓reduceIte, hy, ge_iff_le] using hxy
 
 private noncomputable def localIso (e : Node ≃o Node) {a : Node} (ha : e a = a) :
     Node ≃o Node := by
@@ -2328,12 +2347,14 @@ private noncomputable def localIso (e : Node ≃o Node) {a : Node} (ha : e a = a
   have hsa : e.symm a = a := e.symm_apply_eq.mpr ha.symm
   have hleft (x : Node) : localMap e.symm a (localMap e a x) = x := by
     by_cases hx : x ∈ cone a
-    · simp [localMap, hx, (cone_mem_image_iff e ha x).mpr hx]
-    · simp [localMap, hx]
+    · simp only [localMap, hx, ↓reduceIte, (cone_mem_image_iff e ha x).mpr hx,
+        OrderIso.symm_apply_apply]
+    · simp only [localMap, hx, ↓reduceIte]
   have hright (x : Node) : localMap e a (localMap e.symm a x) = x := by
     by_cases hx : x ∈ cone a
-    · simp [localMap, hx, (cone_mem_image_iff e.symm hsa x).mpr hx]
-    · simp [localMap, hx]
+    · simp only [localMap, hx, ↓reduceIte, (cone_mem_image_iff e.symm hsa x).mpr hx,
+        OrderIso.apply_symm_apply]
+    · simp only [localMap, hx, ↓reduceIte]
   exact {
     toFun := localMap e a
     invFun := localMap e.symm a
@@ -2354,9 +2375,9 @@ theorem slh : StronglyLocallyHomogeneousSpace Node := by
   obtain ⟨e, hea, heb⟩ := cone_move_global hb hc
   refine ⟨orderHomeo (localIso e hea), ?_, fun z hz ↦ ?_⟩
   · change localMap e a b = c
-    simp [localMap, hb, heb]
+    simp only [localMap, hb, ↓reduceIte, heb]
   · change localMap e a z = z
-    simp [localMap, hz]
+    simp only [localMap, hz, ↓reduceIte]
 
 private def branch (a : Node) (right : Bool) (d : ℚ) (hd : 0 < d) : Node :=
   ⟨a.height + d, a.marks ∪ (if right then {a.height} else ∅), by
@@ -2364,7 +2385,7 @@ private def branch (a : Node) (right : Bool) (d : ℚ) (hd : 0 < d) : Node :=
     rcases ht with h | h
     · exact (a.below h).trans (lt_add_of_pos_right _ hd)
     · by_cases hr : right
-      · have he : t = a.height := by simpa [hr] using h
+      · have he : t = a.height := by simpa only [hr, ↓reduceIte, mem_singleton_iff] using h
         exact he ▸ lt_add_of_pos_right _ hd
       · simp [hr] at h⟩
 
@@ -2396,10 +2417,10 @@ private theorem continuous_eval_joint :
   refine continuous_def.mpr fun U hU ↦ isOpen_iff_mem_nhds.mpr fun ⟨f, x⟩ hx ↦ ?_
   obtain ⟨a, ha, haU⟩ := open_iff.mp hU (f x) hx
   have hax : f.symm a < x := by
-    simpa using homeomorph_strictMono f.symm ha
+    simpa only [Homeomorph.symm_apply_apply] using homeomorph_strictMono f.symm ha
   obtain ⟨b, hab, hbx⟩ := node_between hax
   have hfab : a < f b := by
-    simpa using homeomorph_strictMono f hab
+    simpa only [Homeomorph.apply_symm_apply] using homeomorph_strictMono f hab
   refine mem_nhds_iff.mpr ⟨((fun g : Node ≃ₜ Node ↦ g b) ⁻¹' cone a) ×ˢ cone b, ?_,
     ((isOpen_cone a).preimage (continuous_eval b)).prod (isOpen_cone b), ⟨hfab, hbx⟩⟩
   intro ⟨g, y⟩ hy
@@ -2412,7 +2433,7 @@ private theorem continuous_inverse_eval_joint :
   refine continuous_def.mpr fun U hU ↦ isOpen_iff_mem_nhds.mpr fun ⟨f, x⟩ hx ↦ ?_
   obtain ⟨q, hq, hqU⟩ := open_iff.mp hU (f.symm x) hx
   have hfx : f q < x := by
-    simpa using homeomorph_strictMono f hq
+    simpa only [Homeomorph.apply_symm_apply] using homeomorph_strictMono f hq
   obtain ⟨a, hqa, hax⟩ := node_between hfx
   let left := branch a false 1 zero_lt_one
   let right := branch a true 1 zero_lt_one
@@ -2426,10 +2447,10 @@ private theorem continuous_inverse_eval_joint :
       (by norm_num : (1 : ℚ) < 2)
   have hql : q < l := by
     have h := hqa.trans ((lt_branch a false 1 zero_lt_one).trans hl)
-    simpa using homeomorph_strictMono f.symm h
+    simpa only [gt_iff_lt, Homeomorph.symm_apply_apply] using homeomorph_strictMono f.symm h
   have hqr : q < r := by
     have h := hqa.trans ((lt_branch a true 1 zero_lt_one).trans hr)
-    simpa using homeomorph_strictMono f.symm h
+    simpa only [gt_iff_lt, Homeomorph.symm_apply_apply] using homeomorph_strictMono f.symm h
   let L := (fun g : Node ≃ₜ Node ↦ g l) ⁻¹' cone left
   let R := (fun g : Node ≃ₜ Node ↦ g r) ⁻¹' cone right
   refine mem_nhds_iff.mpr ⟨(L ∩ R) ×ˢ cone a, ?_, ?_, ⟨⟨hl, hr⟩, hax⟩⟩
@@ -2448,7 +2469,8 @@ private theorem continuous_inverse_eval_joint :
       have hleft : a.height ∉ left.marks := by
         simp only [left, branch, Bool.false_eq_true, ite_eq_right, not_false_eq_true, union_empty]
         exact fun ha ↦ (lt_irrefl _ : ¬a.height < a.height) (a.below ha)
-      have hright : a.height ∈ right.marks := by simp [right, branch]
+      have hright : a.height ∈ right.marks := by simp only [branch, ↓reduceIte, union_singleton,
+          mem_insert_iff, true_or, right]
       have hfor : a.height < left.height := lt_add_of_pos_right _ zero_lt_one
       have hfrr : a.height < right.height := hfor
       simp only [mem_inter_iff, mem_Iio, hn, hfor, hfrr, and_true, hleft, hright,
@@ -2457,7 +2479,7 @@ private theorem continuous_inverse_eval_joint :
     have hga : g q ≤ a := lower_le hgl ((lt_branch a false 1 zero_lt_one).le.trans hll) hh
     have hgy : g q < y := hga.trans_lt hy.2
     change q < g.symm y
-    simpa using homeomorph_strictMono g.symm hgy
+    simpa only [Homeomorph.symm_apply_apply] using homeomorph_strictMono g.symm hgy
   · exact (((isOpen_cone left).preimage (continuous_eval l)).inter
       ((isOpen_cone right).preimage (continuous_eval r))).prod (isOpen_cone a)
 
@@ -2567,11 +2589,11 @@ instance instTopologicalSpace : TopologicalSpace Space where
       · rintro n ⟨c, hc⟩
         exact ⟨c, fun hmem ↦ hc ⟨U₀, hU₀ℱ, hmem⟩⟩
       · have heq : slice (⋃₀ ℱ) n = ⋃ U ∈ ℱ, slice U n := by
-          ext c; simp [slice]
+          ext c; simp only [slice, mem_sUnion, mem_ofPred_eq, mem_iUnion, exists_prop]
         rw [heq]
         refine isOpen_biUnion fun U hUℱ ↦ ?_
         rcases hℱ U hUℱ with rfl | ⟨_, hUs⟩
-        · simp [slice]
+        · simp only [slice, mem_empty_iff_false, ofPred_false, isOpen_empty]
         · exact hUs n
 
 /-- `Space` is `T1` (hence `T0`). -/
@@ -2586,7 +2608,8 @@ instance instT1Space : T1Space Space where
     · by_cases hn : n = x.row
       · subst hn
         have heq : slice ({x}ᶜ) x.row = ({x.col}ᶜ : Set Cantor) := by
-          cases x with | mk xr xc => ext c; simp [slice]
+          cases x with | mk xr xc => ext c; simp only [slice, mem_compl_iff, mem_singleton_iff,
+              Space.mk.injEq, true_and, mem_ofPred_eq]
         rw [heq]
         exact isClosed_singleton.isOpen_compl
       · have heq : slice ({x}ᶜ) n = univ := by
@@ -2650,9 +2673,9 @@ theorem homogeneous : HomogeneousSpace Space := by
   let f : Space → Space := fun z ↦ ⟨z.row + dx, g z.col⟩
   let finv : Space → Space := fun z ↦ ⟨z.row - dx, g z.col⟩
   have hf_left : LeftInverse finv f := fun z ↦ by
-    cases z with | mk n c => simp [f, finv, hg_invol c]
+    cases z with | mk n c => simp only [add_sub_cancel_right, hg_invol c, finv, f]
   have hf_right : RightInverse finv f := fun z ↦ by
-    cases z with | mk n c => simp [f, finv, hg_invol c]
+    cases z with | mk n c => simp only [sub_add_cancel, hg_invol c, f, finv]
   have hf_cont : Continuous f := by
     rw [continuous_def]
     intro U hUo
@@ -2722,9 +2745,11 @@ private theorem isClosed_slice_of_isCompact {K : Set Space} (hK : IsCompact K) (
         exact hc (Or.inl hne)
       · by_cases hm : m = n
         · subst hm
-          have heq : slice (W i) m = V i := by ext c; simp [slice, W]
+          have heq : slice (W i) m = V i := by ext c; simp only [slice, ne_eq, mem_ofPred_eq,
+              not_true_eq_false, false_or, ofPred_mem_eq, W]
           rw [heq]; exact hVo i
-        · have heq : slice (W i) m = univ := by ext c; simp [slice, W, hm]
+        · have heq : slice (W i) m = univ := by ext c; simp only [slice, ne_eq, mem_ofPred_eq, hm,
+            not_false_eq_true, true_or, ofPred_true, mem_univ, W]
           rw [heq]; exact isOpen_univ
     by_cases hι : Nonempty ι
     · obtain ⟨t, ht⟩ := hK.elim_finite_subcover W hWo (fun x hx ↦ by
@@ -2771,7 +2796,7 @@ private theorem isClopen_cylTrue (N : ℕ) : IsClopen (cylTrue N) := by
 
 private theorem isClopen_cylFalse (N : ℕ) : IsClopen (cylFalse N) := by
   have heq : cylFalse N = cyl N ∩ (fun c : Cantor ↦ c N) ⁻¹' {false} := by
-    ext c; simp [cylFalse, cyl]
+    ext c; simp only [cylFalse, mem_ofPred_eq, cyl, mem_inter_iff, mem_preimage, mem_singleton_iff]
   rw [heq]
   exact (isClopen_cyl N).inter
     ⟨(isClosed_discrete {false}).preimage (continuous_apply N),
@@ -2821,7 +2846,7 @@ private theorem continuous_betaInv (N : ℕ) : Continuous (betaInv N) :=
         (continuous_apply (j - (N + 1)))
 
 private theorem alphaFwd_mem {N : ℕ} {c : Cantor} : alphaFwd N c ∈ cyl N :=
-  fun j hj ↦ by simp [alphaFwd, hj]
+  fun j hj ↦ by simp only [alphaFwd, hj, ↓reduceIte]
 
 private theorem alphaInv_mem {N : ℕ} {c : Cantor} : alphaInv N c ∈ cylFalse N :=
   ⟨fun j hj ↦ by simp [alphaInv, hj], by simp [alphaInv]⟩
@@ -2830,39 +2855,39 @@ private theorem alphaInv_alphaFwd {N : ℕ} {c : Cantor} (hc : c ∈ cylFalse N)
     alphaInv N (alphaFwd N c) = c := by
   funext j
   by_cases hj : j < N
-  · simp [alphaInv, hj, hc.1 j hj]
+  · simp only [alphaInv, hj, ↓reduceIte, hc.1 j hj]
   · by_cases hje : j = N
-    · subst hje; simp [alphaInv, hc.2]
+    · subst hje; simp only [alphaInv, lt_self_iff_false, ↓reduceIte, hc.2]
     · have hgt : ¬j - 1 < N := by omega
       have hadd : j - 1 + 1 = j := by omega
-      simp [alphaInv, alphaFwd, hj, hje, hgt, hadd]
+      simp only [alphaInv, hj, ↓reduceIte, hje, alphaFwd, hgt, hadd]
 
 private theorem alphaFwd_alphaInv {N : ℕ} {c : Cantor} (hc : c ∈ cyl N) :
     alphaFwd N (alphaInv N c) = c := by
   funext j
   by_cases hj : j < N
-  · simp [alphaFwd, hj, hc j hj]
+  · simp only [alphaFwd, hj, ↓reduceIte, hc j hj]
   · have h1 : ¬j + 1 < N := by omega
     have h2 : j + 1 ≠ N := by omega
-    simp [alphaFwd, alphaInv, hj, h1, h2]
+    simp only [alphaFwd, hj, ↓reduceIte, alphaInv, h1, h2, add_tsub_cancel_right]
 
 private theorem betaInv_mem {N : ℕ} {d : Cantor} : betaInv N d ∈ cylTrue N :=
-  fun j hj ↦ by simp [betaInv, hj]
+  fun j hj ↦ by simp only [betaInv, hj, ↓reduceIte]
 
 private theorem betaInv_betaFwd {N : ℕ} {c : Cantor} (hc : c ∈ cylTrue N) :
     betaInv N (betaFwd N c) = c := by
   funext j
   by_cases hj : j ≤ N
-  · simp [betaInv, hj, hc j hj]
+  · simp only [betaInv, hj, ↓reduceIte, hc j hj]
   · have hadd : j - (N + 1) + N + 1 = j := by omega
-    simp [betaInv, betaFwd, hj, hadd]
+    simp only [betaInv, hj, ↓reduceIte, betaFwd, hadd, Bool.not_not]
 
 private theorem betaFwd_betaInv {N : ℕ} {d : Cantor} :
     betaFwd N (betaInv N d) = d := by
   funext j
   have h1 : ¬j + N + 1 ≤ N := by omega
   have h2 : j + N + 1 - (N + 1) = j := by omega
-  simp [betaFwd, betaInv, h1, h2]
+  simp only [betaFwd, betaInv, h1, ↓reduceIte, h2, Bool.not_not]
 
 open Classical in
 /-- Hilbert-hotel homeomorphism splitting `cyl N` at row `0` into rows `M, M + 1, ...` (`M > 0`). -/
@@ -2891,10 +2916,11 @@ private theorem hilbertHotel_left_inv (N : ℕ) {M : ℤ} (hM : 0 < M) :
     by_cases hn0 : n = 0
     · subst hn0
       by_cases hF : c ∈ cylFalse N
-      · simp [hilbertHotelFun, hilbertHotelInv, hF, alphaFwd_mem, alphaInv_alphaFwd hF]
+      · simp only [hilbertHotelInv, hilbertHotelFun, ↓reduceIte, hF, alphaFwd_mem,
+          alphaInv_alphaFwd hF]
       · by_cases hT : c ∈ cylTrue N
         · have hM0 : M ≠ 0 := ne_of_gt hM
-          simp [hilbertHotelFun, hilbertHotelInv, hF, hT, hM0, betaInv_betaFwd hT]
+          simp only [hilbertHotelInv, hilbertHotelFun, ↓reduceIte, hF, hT, hM0, betaInv_betaFwd hT]
         · have hC : c ∉ cyl N := fun hc ↦ by
             cases hN : c N
             · exact hF ⟨hc, hN⟩
@@ -2902,15 +2928,16 @@ private theorem hilbertHotel_left_inv (N : ℕ) {M : ℤ} (hM : 0 < M) :
                 rcases lt_or_eq_of_le hj with hlt | rfl
                 · exact hc j hlt
                 · exact hN
-          simp [hilbertHotelFun, hilbertHotelInv, hF, hT, hC]
+          simp only [hilbertHotelInv, hilbertHotelFun, ↓reduceIte, hF, hT, hC]
     · by_cases hle : M ≤ n
       · have h1 : n + 1 ≠ 0 := by omega
         have h2 : n + 1 ≠ M := by omega
         have h3 : M < n + 1 := by omega
-        simp [hilbertHotelFun, hilbertHotelInv, hn0, hle, h1, h2, h3]
+        simp only [hilbertHotelInv, hilbertHotelFun, hn0, ↓reduceIte, hle, h1, h2, h3,
+            add_sub_cancel_right]
       · have h1 : n ≠ M := by omega
         have h2 : ¬M < n := by omega
-        simp [hilbertHotelFun, hilbertHotelInv, hn0, hle, h1, h2]
+        simp only [hilbertHotelInv, hilbertHotelFun, hn0, ↓reduceIte, hle, h1, h2]
 
 private theorem hilbertHotel_right_inv (N : ℕ) {M : ℤ} (hM : 0 < M) :
     RightInverse (hilbertHotelInv N M) (hilbertHotelFun N M) := by
@@ -2919,22 +2946,24 @@ private theorem hilbertHotel_right_inv (N : ℕ) {M : ℤ} (hM : 0 < M) :
     by_cases hn0 : n = 0
     · subst hn0
       by_cases hC : c ∈ cyl N
-      · simp [hilbertHotelFun, hilbertHotelInv, hC, alphaInv_mem, alphaFwd_alphaInv hC]
+      · simp only [hilbertHotelFun, hilbertHotelInv, ↓reduceIte, hC, alphaInv_mem,
+          alphaFwd_alphaInv hC]
       · have hF : c ∉ cylFalse N := fun h ↦ hC h.1
         have hT : c ∉ cylTrue N := fun h ↦ hC fun j hj ↦ h j hj.le
-        simp [hilbertHotelFun, hilbertHotelInv, hC, hF, hT]
+        simp only [hilbertHotelFun, hilbertHotelInv, ↓reduceIte, hC, hF, hT]
     · by_cases hnM : n = M
       · subst hnM
         have hT : betaInv N c ∈ cylTrue N := betaInv_mem
         have hF : betaInv N c ∉ cylFalse N := fun h ↦ by
           have := hT N le_rfl; rw [h.2] at this; exact Bool.noConfusion this
-        simp [hilbertHotelFun, hilbertHotelInv, hn0, hT, hF, betaFwd_betaInv]
+        simp only [hilbertHotelFun, hilbertHotelInv, hn0, ↓reduceIte, hF, hT, betaFwd_betaInv]
       · by_cases hgt : M < n
         · have h1 : n - 1 ≠ 0 := by omega
           have h2 : M ≤ n - 1 := by omega
-          simp [hilbertHotelFun, hilbertHotelInv, hn0, hnM, hgt, h1, h2]
+          simp only [hilbertHotelFun, hilbertHotelInv, hn0, ↓reduceIte, hnM, hgt, h1, h2,
+              sub_add_cancel]
         · have hle : ¬M ≤ n := by omega
-          simp [hilbertHotelFun, hilbertHotelInv, hn0, hnM, hgt, hle]
+          simp only [hilbertHotelFun, hilbertHotelInv, hn0, ↓reduceIte, hnM, hgt, hle]
 
 private theorem continuous_hilbertHotelFun (N : ℕ) (M : ℤ) :
     Continuous (hilbertHotelFun N M) := by
@@ -2952,11 +2981,11 @@ private theorem continuous_hilbertHotelFun (N : ℕ) (M : ℤ) :
         · by_cases hle : M ≤ n
           · right
             have heq : hilbertHotelFun N M ⟨n, c⟩ = ⟨n + 1, c⟩ := by
-              simp [hilbertHotelFun, hn0, hle]
+              simp only [hilbertHotelFun, hn0, ↓reduceIte, hle]
             exact ⟨c, heq ▸ hc⟩
           · left; right
             have heq : hilbertHotelFun N M ⟨n, c⟩ = ⟨n, c⟩ := by
-              simp [hilbertHotelFun, hn0, hle]
+              simp only [hilbertHotelFun, hn0, ↓reduceIte, hle]
             exact ⟨c, heq ▸ hc⟩
       exact (((finite_singleton 0).union hUb).union
         (hUb.preimage (add_left_injective (1 : ℤ)).injOn)).subset hsub
@@ -2972,10 +3001,12 @@ private theorem continuous_hilbertHotelFun (N : ℕ) (M : ℤ) :
           · have hT : c ∉ cylTrue N := fun h ↦ by
               have := h N le_rfl; rw [hF.2] at this; exact Bool.noConfusion this
             have hC : c ∈ cyl N := hF.1
-            simp [hilbertHotelFun, hF, hT, hC]
+            simp only [hilbertHotelFun, ↓reduceIte, mem_ofPred_eq, hF, true_and, hT, false_and,
+                or_false, hC, not_true_eq_false]
           · by_cases hT : c ∈ cylTrue N
             · have hC : c ∈ cyl N := fun j hj ↦ hT j hj.le
-              simp [hilbertHotelFun, hF, hT, hC]
+              simp only [hilbertHotelFun, ↓reduceIte, mem_ofPred_eq, hF, hT, false_and, true_and,
+                  false_or, hC, not_true_eq_false, or_false]
             · have hC : c ∉ cyl N := fun hc ↦ by
                 cases hN : c N
                 · exact hF ⟨hc, hN⟩
@@ -2983,17 +3014,20 @@ private theorem continuous_hilbertHotelFun (N : ℕ) (M : ℤ) :
                     rcases lt_or_eq_of_le hj with hlt | rfl
                     · exact hc j hlt
                     · exact hN
-              simp [hilbertHotelFun, hF, hT, hC]
+              simp only [hilbertHotelFun, ↓reduceIte, mem_ofPred_eq, hF, hT, false_and, or_self,
+                  hC, not_false_eq_true, true_and, false_or]
         rw [heq]
         exact (((isClopen_cylFalse N).isOpen.inter ((hUs 0).preimage (continuous_alphaFwd N))).union
           ((isClopen_cylTrue N).isOpen.inter ((hUs M).preimage (continuous_betaFwd N)))).union
           ((isClopen_cyl N).isClosed.isOpen_compl.inter (hUs 0))
       · by_cases hle : M ≤ n
         · have heq : slice (hilbertHotelFun N M ⁻¹' U) n = slice U (n + 1) := by
-            ext c; simp [slice, hilbertHotelFun, hn0, hle]
+            ext c; simp only [slice, mem_preimage, hilbertHotelFun, hn0, ↓reduceIte, hle,
+                mem_ofPred_eq]
           rw [heq]; exact hUs (n + 1)
         · have heq : slice (hilbertHotelFun N M ⁻¹' U) n = slice U n := by
-            ext c; simp [slice, hilbertHotelFun, hn0, hle]
+            ext c; simp only [slice, mem_preimage, hilbertHotelFun, hn0, ↓reduceIte, hle,
+                mem_ofPred_eq]
           rw [heq]; exact hUs n
 
 private theorem continuous_hilbertHotelInv (N : ℕ) (M : ℤ) :
@@ -3014,11 +3048,11 @@ private theorem continuous_hilbertHotelInv (N : ℕ) (M : ℤ) :
           · by_cases hgt : M < n
             · right
               have heq : hilbertHotelInv N M ⟨n, c⟩ = ⟨n - 1, c⟩ := by
-                simp [hilbertHotelInv, hn0, hnM, hgt]
+                simp only [hilbertHotelInv, hn0, ↓reduceIte, hnM, hgt]
               exact ⟨c, heq ▸ hc⟩
             · left; right
               have heq : hilbertHotelInv N M ⟨n, c⟩ = ⟨n, c⟩ := by
-                simp [hilbertHotelInv, hn0, hnM, hgt]
+                simp only [hilbertHotelInv, hn0, ↓reduceIte, hnM, hgt]
               exact ⟨c, heq ▸ hc⟩
       exact (((((finite_singleton 0).union (finite_singleton M)).union hUb).union
         (hUb.preimage (sub_left_injective (b := (1 : ℤ))).injOn))).subset hsub
@@ -3034,15 +3068,18 @@ private theorem continuous_hilbertHotelInv (N : ℕ) (M : ℤ) :
       · by_cases hnM : n = M
         · have hM0 : M ≠ 0 := hnM ▸ hn0
           have heq : slice (hilbertHotelInv N M ⁻¹' U) n = betaInv N ⁻¹' slice U 0 := by
-            ext c; simp [slice, hilbertHotelInv, hnM, hM0]
+            ext c; simp only [slice, hnM, mem_preimage, hilbertHotelInv, hM0, ↓reduceIte,
+                mem_ofPred_eq, preimage_ofPred_eq]
           rw [heq]
           exact (hUs 0).preimage (continuous_betaInv N)
         · by_cases hgt : M < n
           · have heq : slice (hilbertHotelInv N M ⁻¹' U) n = slice U (n - 1) := by
-              ext c; simp [slice, hilbertHotelInv, hn0, hnM, hgt]
+              ext c; simp only [slice, mem_preimage, hilbertHotelInv, hn0, ↓reduceIte, hnM, hgt,
+                  mem_ofPred_eq]
             rw [heq]; exact hUs (n - 1)
           · have heq : slice (hilbertHotelInv N M ⁻¹' U) n = slice U n := by
-              ext c; simp [slice, hilbertHotelInv, hn0, hnM, hgt]
+              ext c; simp only [slice, mem_preimage, hilbertHotelInv, hn0, ↓reduceIte, hnM, hgt,
+                  mem_ofPred_eq]
             rw [heq]; exact hUs n
 
 /-- `Space` fails `CompactOpenHomeoGroup` (inversion is discontinuous at `id`). -/
@@ -3157,31 +3194,31 @@ theorem not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup Space := by
             exact Set.disjoint_left.1 hdisj (mem_iInter.1 (hcyl_sub hC) S') hxK
           have hmemV : alphaFwd N c ∈ Vc S' := mem_iInter.1 (hcyl_sub alphaFwd_mem) S'
           have : hilbertHotelFun N M ⟨0, c⟩ = ⟨0, alphaFwd N c⟩ := by
-            simp [hilbertHotelFun, hF]
+            simp only [hilbertHotelFun, ↓reduceIte, hF]
           change hilbertHotelFun N M ⟨0, c⟩ ∈ genU S hS
           rw [this]
           exact hVcIn S' hc1U hmemV
         · by_cases hT : c ∈ cylTrue N
           · have : hilbertHotelFun N M ⟨0, c⟩ = ⟨M, betaFwd N c⟩ := by
-              simp [hilbertHotelFun, hF, hT]
+              simp only [hilbertHotelFun, ↓reduceIte, hF, hT]
             change hilbertHotelFun N M ⟨0, c⟩ ∈ genU S hS
             rw [this]
             by_contra hnot
             exact hMfresh S' hUne M le_rfl ⟨betaFwd N c, hnot⟩
           · have : hilbertHotelFun N M ⟨0, c⟩ = ⟨0, c⟩ := by
-              simp [hilbertHotelFun, hF, hT]
+              simp only [hilbertHotelFun, ↓reduceIte, hF, hT]
             change hilbertHotelFun N M ⟨0, c⟩ ∈ genU S hS
             rw [this]
             exact hgenMaps S hS hxK
       · by_cases hle : M ≤ n
         · have : hilbertHotelFun N M ⟨n, c⟩ = ⟨n + 1, c⟩ := by
-            simp [hilbertHotelFun, hn0, hle]
+            simp only [hilbertHotelFun, hn0, ↓reduceIte, hle]
           change hilbertHotelFun N M ⟨n, c⟩ ∈ genU S hS
           rw [this]
           by_contra hnot
           exact hMfresh S' hUne (n + 1) (by omega) ⟨c, hnot⟩
         · have : hilbertHotelFun N M ⟨n, c⟩ = ⟨n, c⟩ := by
-            simp [hilbertHotelFun, hn0, hle]
+            simp only [hilbertHotelFun, hn0, ↓reduceIte, hle]
           change hilbertHotelFun N M ⟨n, c⟩ ∈ genU S hS
           rw [this]
           exact hgenMaps S hS hxK
@@ -3258,7 +3295,7 @@ theorem isOpen_singleton_of_finiteHomeo_openOrbits {X : Type} [TopologicalSpace 
     have : Finite (X ≃ₜ X) := FiniteHomeomorphismGroup.out
     convert finite_range (fun h : X ≃ₜ X ↦ h x) using 1
     ext y
-    simp [hO]
+    simp only [hO, mem_ofPred_eq, mem_range]
   have hsep : ∀ y ∈ O \ {x}, ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ y ∉ V := by
     rintro y ⟨⟨g, rfl⟩, hne⟩
     by_contra hcon
@@ -3429,12 +3466,12 @@ instance instNoMinOrder : NoMinOrder Space where
     · have hpos : (0 : ℚ) < (snd p).val := by
         have hp := p.pos
         rcases toLex.surjective p.val with ⟨⟨a, s⟩, heq⟩
-        have ha : a = ⊥ := by simpa [fst, ← heq] using h.symm
+        have ha : a = ⊥ := by simpa only [fst, ← heq, ofLex_toLex] using h.symm
         subst ha
         rw [← heq, pos_iff] at hp
         rcases hp with hlt | ⟨_, hq⟩
         · exact absurd hlt (lt_irrefl _)
-        · simpa [snd, ← heq] using hq
+        · simpa only [snd, ← heq, ofLex_toLex, gt_iff_lt] using hq
       let q' : Q0 := ⟨(snd p).val / 2, by linarith, by linarith [(snd p).property.2]⟩
       refine ⟨mkPair ⊥ q' (mk_pos_of_qpos ⊥ (by dsimp [q']; linarith)), ?_⟩
       rw [lt_iff]
@@ -3467,7 +3504,7 @@ instance instDenselyOrdered : DenselyOrdered Space where
         change (snd p).val < ((snd p).val + 1) / 2
         linarith [(snd p).property.2]
       · rw [lt_iff]; left
-        simpa [mkPair, fst] using hlt
+        simpa only [fst, mkPair, ofLex_toLex] using hlt
     · let s' : Q0 := ⟨((snd p).val + (snd q).val) / 2,
         by linarith [(snd p).property.1, (snd q).property.1],
         by linarith [(snd p).property.2, (snd q).property.2]⟩
@@ -3790,7 +3827,7 @@ theorem homogeneous : HomogeneousSpace Space := by
       map_rel_iff' := hmono.le_iff_le }
   refine ⟨e.toHomeomorph, ?_⟩
   change fwd x = y
-  simp [fwd]
+  simp only [lt_self_iff_false, ↓reduceDIte, fwd]
 
 /-- `Space` has the homeomorphism fixed-point property: every autohomeomorphism fixes `(λ, 0)` at
 some countable limit ordinal `λ < ω₁` closed under `h` and `h.symm`. -/
@@ -3987,7 +4024,7 @@ theorem not_compact : ¬CompactSpace SigmaCube := by
     have hsup : {i : Idx | f i ≠ basePt} = univ := by
       ext i
       have hi : f i = onePt := congrFun hfeq i
-      simp [hi, onePt_ne_basePt]
+      simp only [ne_eq, mem_ofPred_eq, hi, onePt_ne_basePt, not_false_eq_true, mem_univ]
     rw [hsup] at hf
     exact not_countable_idx hf
   have hp1_mem_clos : p1 ∈ closure (range (Subtype.val : SigmaCube → (Idx → Fiber))) := by
@@ -3999,11 +4036,11 @@ theorem not_compact : ¬CompactSpace SigmaCube := by
     have hg_cnt : {i : Idx | g i ≠ basePt}.Countable := by
       refine F.countable_toSet.mono fun i hi ↦ ?_
       by_contra hni
-      have hni' : i ∉ F := by simpa using hni
+      have hni' : i ∉ F := by simpa only [SetLike.mem_coe] using hni
       exact hi (by simp [g, hni'])
     refine ⟨g, hFV fun i hi ↦ ?_, ⟨⟨g, hg_cnt⟩, rfl⟩⟩
     change g i ∈ V i
-    have hi' : i ∈ F := by simpa using hi
+    have hi' : i ∈ F := by simpa only [SetLike.mem_coe] using hi
     rw [show g i = onePt by simp [g, hi']]
     exact (hV i hi').2
   exact hp1_not_mem (hrange_closed.closure_eq ▸ hp1_mem_clos)
@@ -4067,7 +4104,7 @@ private theorem isClosed_subcube (A : Set Idx) : IsClosed (subcube A) := by
   have heq : subcube A = ⋂ i : {i : Idx // i ∉ A},
       {z : SigmaCube | z.val i.val = basePt} := by
     ext z
-    simp [subcube]
+    simp only [subcube, ne_eq, mem_ofPred_eq, mem_iInter, Subtype.forall]
   rw [heq]
   exact isClosed_iInter fun i ↦
     isClosed_eq ((continuous_apply i.val).comp continuous_subtypeVal) continuous_const
@@ -4083,11 +4120,11 @@ noncomputable def subcubeEquiv (A : Set Idx) (hA : A.Countable) :
       simp [hni] at hi⟩,
       fun i hni ↦ by simp [hni]⟩
   invFun z i := z.val.val i.val
-  left_inv g := funext fun ⟨i, hi⟩ ↦ by simp [hi]
+  left_inv g := funext fun ⟨i, hi⟩ ↦ by simp only [hi, ↓reduceDIte]
   right_inv z := Subtype.ext <| Subtype.ext <| funext fun i ↦ by
     by_cases hi : i ∈ A
-    · simp [hi]
-    · simp [hi, z.property i hi]
+    · simp only [hi, ↓reduceDIte, ne_eq]
+    · simp only [hi, ↓reduceDIte, ne_eq, z.property i hi]
   continuous_toFun := by
     refine Continuous.subtype_mk (Continuous.subtype_mk (continuous_pi fun i ↦ ?_) _) _
     by_cases hi : i ∈ A
@@ -4116,7 +4153,7 @@ private theorem exists_countable_dense_subcube (A : Set Idx) (hA : A.Countable) 
     have hVne : ((Subtype.val ∘ e) ⁻¹' U).Nonempty := by
       refine ⟨e.symm ⟨z, hz⟩, ?_⟩
       change (e (e.symm ⟨z, hz⟩)).val ∈ U
-      simpa using hzU
+      simpa only [Homeomorph.apply_symm_apply] using hzU
     obtain ⟨g, hgU, hgD0⟩ := hD0d.inter_open_nonempty _ hVopen hVne
     exact ⟨e g, hgU, g, hgD0, rfl⟩
 
@@ -4130,7 +4167,7 @@ private theorem baseIdxSet_countable : baseIdxSet.Countable :=
 private theorem baseIdxSet_infinite : baseIdxSet.Infinite := by
   refine infinite_range_of_injective fun m n h ↦ ?_
   have hm : decide (m = m) = decide (m = n) := congrFun h m
-  simpa using hm
+  simpa only [decide_true, true_eq_decide_iff] using hm
 
 /-- `SigmaCube` has the fixed-point property (for all continuous self-maps). -/
 theorem fixedPointProperty : FixedPointProperty SigmaCube := by
@@ -4184,7 +4221,7 @@ theorem fixedPointProperty : FixedPointProperty SigmaCube := by
         (hA_cnt N).mono fun i hi ↦ by
           by_contra hni
           exact hi (by simp [hni])⟩
-    have hzN_sub : zN ∈ subcube (A N) := fun i hni ↦ by simp [zN, hni]
+    have hzN_sub : zN ∈ subcube (A N) := fun i hni ↦ by simp only [hni, ↓reduceIte, zN]
     have hzN_U : zN ∈ Subtype.val ⁻¹' W := by
       refine hFV fun i hiF ↦ ?_
       change zN.val i ∈ V i
@@ -4221,8 +4258,8 @@ theorem fixedPointProperty : FixedPointProperty SigmaCube := by
   let eProd : (ℕ → unitInterval) ≃ₜ (Ainf → Fiber) :=
     { toFun := fun g a n ↦ g (e3 (a, n))
       invFun := fun g k ↦ g (e3.symm k).1 (e3.symm k).2
-      left_inv := fun g ↦ funext fun k ↦ by simp
-      right_inv := fun g ↦ funext fun a ↦ funext fun n ↦ by simp
+      left_inv := fun g ↦ funext fun k ↦ by simp only [Prod.mk.eta, Equiv.apply_symm_apply]
+      right_inv := fun g ↦ funext fun a ↦ funext fun n ↦ by simp only [Equiv.symm_apply_apply]
       continuous_toFun := continuous_pi fun a ↦ continuous_pi fun n ↦ continuous_apply _
       continuous_invFun := continuous_pi fun k ↦
         (continuous_apply (e3.symm k).2).comp (continuous_apply (e3.symm k).1) }
@@ -4330,7 +4367,7 @@ theorem disproved :
   refine h1 ⟨fun y ↦ ?_⟩
   obtain ⟨x₀, -, hx₀⟩ := isClosed_univ.exists_closed_singleton ⟨y, mem_univ y⟩
   obtain ⟨h, rfl⟩ := hh.out x₀ y
-  simpa [image_singleton] using h.isClosedMap _ hx₀
+  simpa only [image_singleton] using h.isClosedMap _ hx₀
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5114
 

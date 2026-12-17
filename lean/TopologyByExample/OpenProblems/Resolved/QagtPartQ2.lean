@@ -108,7 +108,7 @@ theorem exists_omega_one_seq {α : Type u} (good : Set α → α → Prop)
   refine ⟨wellFounded_lt.fix F, fun β hβ => ?_⟩
   have hset : {a | ∃ p, ∃ hp : p < β, wellFounded_lt.fix F p = a} =
       wellFounded_lt.fix F '' Iio β := by
-    ext a; simp
+    ext a; simp only [exists_prop, mem_ofPred_eq, mem_image, mem_Iio]
   have hc : (wellFounded_lt.fix F '' Iio β).Countable :=
     (Cardinal.countable_Iio_of_lt_omega_one hβ).image _
   rw [wellFounded_lt.fix_eq]
@@ -368,7 +368,7 @@ theorem separableSpace_of_forall_not_obstruction [RegularSpace X]
     fun S hS _ hSd => hsep ⟨S, hS, dense_iff_closure_eq.mpr (univ_subset_iff.mp hSd)⟩
   refine hno Y ⟨idx, hcl, fun α => ?_, hcof⟩
   set T := {y : Y | α ≤ idx y}
-  have hT : IsOpen T := by simpa [compl_ofPred, not_lt] using (hcl α).isOpen_compl
+  have hT : IsOpen T := by simpa only [compl_ofPred, not_lt] using (hcl α).isOpen_compl
   have hK : ∀ t : Y, ∃ K : Set Y, t ∈ T → K ∈ 𝓝 t ∧ IsClosed K ∧ K ⊆ T := fun t => by
     by_cases ht : t ∈ T
     · obtain ⟨K, hK, hKc, hKT⟩ := exists_mem_nhds_isClosed_subset (hT.mem_nhds ht)
@@ -739,7 +739,7 @@ private lemma emb_injective : Function.Injective emb := by
   intro f g hfg
   funext α
   have h := congrFun (congrFun hfg (f α)) α
-  simpa [emb] using h
+  simpa only [emb, decide_true, true_eq_decide_iff] using h
 
 private lemma exists_finset_of_isOpen_mem_emb {U : Set (ℕ → CantorCube)}
     (hU : @IsOpen (ℕ → CantorCube) (@uniformBoxPowerTopology CantorCube cantorCubeUnif) U)
@@ -749,7 +749,7 @@ private lemma exists_finset_of_isOpen_mem_emb {U : Set (ℕ → CantorCube)}
   rcases exists_coordEnt_of_mem_uniformity hD with ⟨F, hFD⟩
   refine ⟨F, fun g hg => hDU (emb g) fun n => hFD ?_⟩
   intro α hα
-  simp [emb, hg α hα]
+  simp only [emb, hg α hα]
 
 /-- A. H. Stone's closed sets `H₀` and `H₁` in `ℕ^{ω₁}`: every value other than `b` appears at
 most once. -/
@@ -776,12 +776,12 @@ private lemma isClosed_image_stoneSet (b : ℕ) :
     have hg₁ : g α₁ = k := by
       have h := hy k α₁ (by simp)
       rw [hxf] at h
-      have h' : k = g α₁ := by simpa [emb, h₁] using h
+      have h' : k = g α₁ := by simpa only [emb, h₁, decide_true, true_eq_decide_iff] using h
       exact h'.symm
     have hg₂ : g α₂ = k := by
       have h := hy k α₂ (by simp)
       rw [hxf] at h
-      have h' : k = g α₂ := by simpa [emb, h₂] using h
+      have h' : k = g α₂ := by simpa only [emb, h₂, decide_true, true_eq_decide_iff] using h
       exact h'.symm
     exact hne (hg k hkb α₁ α₂ hg₁ hg₂)
   · push Not at hrep
@@ -876,11 +876,11 @@ private lemma not_normal_ubox_cantorCube :
       intro n hn α₁ α₂ h₁ h₂
       have hα₁ : α₁ ∈ st.F := by
         by_contra hc
-        simp [x, hc] at h₁
+        simp only [hc, ↓reduceIte, x] at h₁
         exact hn h₁.symm
       have hα₂ : α₂ ∈ st.F := by
         by_contra hc
-        simp [x, hc] at h₂
+        simp only [hc, ↓reduceIte, x] at h₂
         exact hn h₂.symm
       simp only [x, hα₁, hα₂, ↓reduceIte] at h₁ h₂
       exact st.inj hα₁ hα₂ (h₁.trans h₂.symm)
@@ -952,7 +952,7 @@ private lemma not_normal_ubox_cantorCube :
   have hgU : emb g ∈ U :=
     hstepU (st k) g fun α hα => by
       have hαE : α ∈ E := hα
-      simp [g, xk, hαE]
+      simp only [hαE, ↓reduceIte, g, xk]
   have hgV : emb g ∈ V := by
     apply hBV g
     intro α hα
@@ -964,7 +964,7 @@ private lemma not_normal_ubox_cantorCube :
       have hmemFk : α ∈ (st k).F := hBk α hα ⟨k + 1, hmemF⟩
       simp only [g, hE, ↓reduceIte, xk, hmemFk]
       exact (hy_eq k α hmemFk).symm
-    · simp [g, hE]
+    · simp only [hE, ↓reduceIte, g]
   exact Set.disjoint_left.1 hUV hgU hgV
 
 /-- **Disproof of TBE-OP-0545 (`NyikosWilliamsCompactUniformBoxPowerNormal`)**:
@@ -1099,7 +1099,7 @@ private theorem not_frechet : ¬ FrechetUrysohnSpace (∀ i, Factor i) := by
   rw [hmn] at hb hk
   have hm : m < N := pt_mem_initialSpines.mp hb
   have : decide (m = m) = false := hk m hm
-  simp at this
+  simp only [decide_true, Bool.true_eq_false] at this
 
 /-- Nyikos's Problem 18 admits an unconditional example with one sequential fan. -/
 theorem nyikosZfcCountableProductFrechetNotFrechet :
@@ -1219,7 +1219,7 @@ theorem closed_spots (f : Spaced I X) [Nonempty I] :
   refine ⟨⟨⟨rfl⟩, ?_⟩, ?_⟩
   · intro A B h
     exact Spot.ext (Set.image_injective.mpr f.inj (congrArg Subtype.val h))
-  have hc : IsClosed (range f.pt) := by simpa using f.closed univ
+  have hc : IsClosed (range f.pt) := by simpa only [image_univ] using f.closed univ
   have he : range (realize (f := f)) =
       ⋂ x : X, {A : VietorisHyperspace X | infDist x (range f.pt) ≤ infDist x A.val} := by
     ext A
@@ -1589,7 +1589,7 @@ def pre {α : Type*} (x : ℕ → α) (n : ℕ) : List α :=
 
 /-- The list `pre x n` has length `n`. -/
 @[simp] lemma length_pre {α : Type*} (x : ℕ → α) (n : ℕ) : (pre x n).length = n := by
-  simp [pre]
+  simp only [pre, List.length_ofFn]
 
 /-- Sequences with the same first `n` values agree below `n`. -/
 lemma apply_eq_of_pre_eq {α : Type*} {x y : ℕ → α} {n i : ℕ} (h : pre x n = pre y n)
@@ -1606,11 +1606,11 @@ def lenOf (k : ℕ) : ℕ :=
 
 /-- The node `node c n` codes a string of length `n`. -/
 @[simp] lemma lenOf_node (c : ℕ → Bool) (n : ℕ) : lenOf (node c n) = n := by
-  simp [lenOf, node]
+  simp only [lenOf, node, encodek, Option.map_some, length_pre, Option.getD_some]
 
 /-- Equal nodes lie on the same level. -/
 lemma eq_of_node_eq {c c' : ℕ → Bool} {n m : ℕ} (h : node c n = node c' m) : n = m := by
-  simpa using congrArg lenOf h
+  simpa only [lenOf_node] using congrArg lenOf h
 
 /-- Each branch meets each level in one node. -/
 lemma node_injective (c : ℕ → Bool) : Function.Injective (node c) :=
@@ -1721,7 +1721,7 @@ lemma mem_E_iff {c a : ℕ → Bool} {n : ℕ} :
     n ∈ E c {m | a m = true} ↔ a (lenOf n) = true ∧ node c (lenOf n) = n := by
   constructor
   · rintro ⟨m, hm, rfl⟩
-    simpa using hm
+    simpa only [lenOf_node, and_true, mem_ofPred_eq] using hm
   · exact fun h => ⟨lenOf n, h.1, h.2⟩
 
 /-- The ideal generated by the finite sets and the sets `E c a` for codes `(c, w, a) ∈ D`. -/
@@ -1739,7 +1739,7 @@ lemma key {c : ℕ → Bool} {A : Set ℕ} {H : Finset ℕ} {k : ℕ} {cs : Fin 
   · refine (H.finite_toSet.preimage (node_injective c).injOn).union
       (finite_iUnion fun j => ?_)
     by_cases hj : cs j = c
-    · simp [hj]
+    · simp only [hj, ne_eq, not_true_eq_false, and_true, ofPred_false, finite_empty]
     · obtain ⟨N, hN⟩ := exists_bound_of_ne (Ne.symm hj)
       exact (finite_Iic N).subset fun n hn => hN n hn.2
   · intro n hn
@@ -1757,7 +1757,7 @@ lemma biUnion_mem {J : Set (Set ℕ)} (hJ : IsIdealOnNat J) {ι : Type*} (s : Fi
     (f : ι → Set ℕ) (hf : ∀ i ∈ s, f i ∈ J) : (⋃ i ∈ s, f i) ∈ J := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using hJ.1
+  | empty => simpa only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty] using hJ.1
   | insert i s hi ih =>
     rw [Finset.set_biUnion_insert]
     exact hJ.2.2.1 _ (hf i (Finset.mem_insert_self i s)) _
@@ -1767,7 +1767,7 @@ lemma biUnion_mem {J : Set (Set ℕ)} (hJ : IsIdealOnNat J) {ι : Type*} (s : Fi
 lemma finite_mem {J : Set (Set ℕ)} (hJ : IsIdealOnNat J) {F : Set ℕ} (hF : F.Finite) :
     F ∈ J := by
   have := biUnion_mem hJ hF.toFinset (fun n => {n}) fun n _ => hJ.2.2.2.1 n
-  simpa using this
+  simpa only [Finite.mem_toFinset, biUnion_of_singleton] using this
 
 /-- Membership of a branch set in `universalIdeal`, for a code `c` of an analytic ideal. -/
 lemma E_mem_iff {J : Set (Set ℕ)} (hJ : IsIdealOnNat J) {c : ℕ → Bool}
@@ -1804,8 +1804,8 @@ lemma isIdealOnNat_universalIdeal : IsIdealOnNat universalIdeal := by
   · rintro A ⟨H, k, g, hg, hA⟩ B ⟨H', k', g', hg', hB⟩
     refine ⟨H ∪ H', k + k', Fin.append g g', fun j => ?_, ?_⟩
     · refine Fin.addCases (fun j => ?_) (fun j => ?_) j
-      · simpa using hg j
-      · simpa using hg' j
+      · simpa only [Fin.append_left] using hg j
+      · simpa only [Fin.append_right] using hg' j
     · rintro n (hn | hn)
       · rcases hA hn with h | h
         · exact Or.inl (by simp [h])
@@ -1820,7 +1820,7 @@ lemma isIdealOnNat_universalIdeal : IsIdealOnNat universalIdeal := by
   · rintro ⟨H, k, g, hg, hU⟩
     have : Infinite (ℕ → Bool) :=
       Infinite.of_injective (fun n m => decide (m = n)) fun n m h => by
-        simpa using congrFun h n
+        simpa only [decide_true, true_eq_decide_iff] using congrFun h n
     obtain ⟨b, hb⟩ := Infinite.exists_notMem_finset (Finset.univ.image fun j => (g j).1)
     obtain ⟨F, hF, hA⟩ := key (c := b) (A := univ) (fun x _ => hU (mem_univ x))
     refine infinite_univ (hF.subset fun n _ => ?_)
@@ -2030,7 +2030,7 @@ theorem not_baireSpace_wijsman {u : Y} {ρ : ℝ} (hρ : 0 < ρ) {F : ℕ → Se
       mem_iUnion₂.2 ⟨u, ρ, mem_iUnion.2 ⟨fun y hy => by rwa [dist_comm], ?_⟩⟩⟩
     change wdist _ u < ρ
     calc wdist _ u ≤ dist u u := wdist_le _ (mem_singleton u)
-      _ < ρ := by simpa using hρ
+      _ < ρ := by simpa only [dist_self] using hρ
   obtain ⟨A, hAO, hAG⟩ :=
     (dense_iInter_of_isOpen_nat hGo hGd).inter_open_nonempty O hOo hOne
   simp only [O, mem_iUnion] at hAO
@@ -2106,15 +2106,17 @@ private theorem cols_inj : Injective cols := by
   | inf =>
     cases q with
     | inf => rfl
-    | cell r c => simpa [cols, code, obs, keys] using he c
+    | cell r c => simpa only [reduceCtorEq, cols, code, obs, keys, Finset.notMem_empty, ↓reduceIte,
+        Finset.mem_insert, Finset.mem_singleton, or_true] using he c
   | cell r c =>
     have h := he c
     change obs (.inr c) (.cell r c) = obs (.inr c) q at h
-    have hleft : obs (.inr c) (.cell r c) = .cell r c := by simp [obs, keys]
+    have hleft : obs (.inr c) (.cell r c) = .cell r c := by simp only [obs, keys,
+        Finset.mem_insert, reduceCtorEq, Finset.mem_singleton, or_true, ↓reduceIte]
     rw [hleft] at h
     by_cases hk : Sum.inr c ∈ keys q
-    · simpa [obs, hk] using h
-    · simp [obs, hk] at h
+    · simpa only [obs, hk, ↓reduceIte] using h
+    · simp only [obs, hk, ↓reduceIte, reduceCtorEq] at h
 
 private theorem code_inj : Injective code :=
   fun _ _ h ↦ cols_inj (funext fun c ↦ congrFun h (.inr c))
@@ -2156,7 +2158,8 @@ private theorem nonmetric : ¬ MetrizableSpace Point := by
     have hb : k ≠ .inr c := fun e ↦ hc' (e ▸ hk)
     simp [obs,keys,ha,hb])
   have he := congrArg Label.val (hn hmem)
-  simp [code,obs,keys] at he
+  simp only [code, obs, keys, Finset.mem_insert, Finset.mem_singleton, reduceCtorEq, or_false,
+      ↓reduceIte, Finset.notMem_empty] at he
 
 private def kernel (k : Key) : Set (Point × Point) := {z | obs k z.1 = obs k z.2}
 
@@ -2180,7 +2183,7 @@ private theorem legal_entourages (x : ℕ → Point) :
   · intro n
     have spec (a b : Point) : (a,b) ∈ play n (fun j ↦ x j.val) ↔
         ∀ j : Fin n, ∀ k ∈ keys (x j.val), obs k a = obs k b := by
-      simp [play,kernel]
+      simp only [play, kernel, mem_iInter, mem_ofPred_eq, Sum.forall]
     exact ⟨fun a ↦ (spec a a).mpr (fun _ _ _ ↦ rfl),
       fun hab ↦ (spec _ _).mpr (fun j k hk ↦ ((spec _ _).mp hab j k hk).symm),
       fun hab hbc ↦ (spec _ _).mpr (fun j k hk ↦
@@ -2274,7 +2277,7 @@ theorem open_hits {O : Set Y} (hO : IsOpen O) :
   · intro F hF
     obtain ⟨z, hz, hz'⟩ := (infDist_lt_iff F.property.2).mp hF
     exact ⟨z, hz, hrO (by simpa [mem_ball, dist_comm] using hz')⟩
-  · simpa [infDist_zero_of_mem hy] using hr
+  · simpa only [mem_ofPred_eq, infDist_zero_of_mem hy, gt_iff_lt] using hr
 
 /-- Finite hit conditions and buffered lower distance bounds inside a neighborhood. -/
 structure Window (Y : Type) [MetricSpace Y] (A : VietorisHyperspace Y)
@@ -2714,7 +2717,8 @@ theorem singleton_target {Y P : Set X} (hY : IsClosed Y) (c : P → Y) (hc : Den
   let : TopologicalSpace (VietorisHyperspace X) := distanceTopology D
   let f (y : Y) := sing y.val
   let g (F : VietorisHyperspace X) (x : X) := sInf (D x '' F.val)
-  have eval (y : Y) (x : X) : g (f y) x = D x y := by simp [g, f, sing]
+  have eval (y : Y) (x : X) : g (f y) x = D x y := by simp only [sing, image_singleton,
+      csInf_singleton, g, f]
   have hsing : Continuous f := by
     apply continuous_induced_rng.mpr
     apply continuous_pi
@@ -2968,9 +2972,9 @@ def q (g : G) : Q := fun x ↦ g (Sum.inl x)
 /-- The subgroup of `G` of functions trivial on `ℝ ⊕ ℝ`, of order two. -/
 def H : Subgroup G where
   carrier := {g | ∀ x, g (Sum.inl x) = 1}
-  mul_mem' {a b} ha hb x := by simp [ha x, hb x]
+  mul_mem' {a b} ha hb x := by simp only [Pi.mul_apply, ha x, hb x, mul_one]
   one_mem' _ := rfl
-  inv_mem' {a} ha x := by simp [ha x]
+  inv_mem' {a} ha x := by simp only [Pi.inv_apply, ha x, inv_one]
 
 /-- The subgroup `H` is compact. -/
 theorem isCompact_H : IsCompact (H : Set G) := by
@@ -3145,7 +3149,7 @@ theorem not_isDugundjiCompact_image : ¬ IsDugundjiCompact (q '' F) := by
     have : {j : ℝ | ∃ n : ℕ, Sum.inr j ∈ S n} =
         ⋃ n : ℕ, Sum.inr ⁻¹' (S n : Set (ℝ ⊕ ℝ)) := by
       ext
-      simp
+      simp only [mem_ofPred_eq, mem_iUnion, mem_preimage, SetLike.mem_coe]
     rw [this]
     exact countable_iUnion fun n ↦
       ((S n).finite_toSet.preimage Sum.inr_injective.injOn).countable
@@ -3372,7 +3376,7 @@ lemma t35Space_omegaMod [CompactSpace K] [T2Space K] [ScatteredSpace K] :
         · exact @isOpen_empty K (omegaModTopology K)
     refine ⟨f, hfcont, by simp [f, hxH], fun y hyF ↦ ?_⟩
     have hyH : y ∉ H := fun hy ↦ hsub hy hyF
-    simp [f, hyH]
+    simp only [hyH, ↓reduceIte, Pi.one_apply, f]
   exact @T35Space.mk K (omegaModTopology K) hT0 hCR
 
 end ZeroDimAndOmegaMod
@@ -4017,7 +4021,7 @@ lemma exists_retraction_singleton_top
           rw [he] at hmemA
           obtain ⟨j, hj⟩ := hmemA
           have hxj := mem_iInter.mp hxG.2 j
-          simpa [V, hj] using hxj
+          simpa only [hj, V] using hxj
         exact hWsub F ⟨hℱcl F hFℱ, hpF⟩ hxW hxF
       · rw [hf_Sl j hxj]
         have hpr := sliceFamily_prop hScl hWcl ℱ (hSl_mem j)

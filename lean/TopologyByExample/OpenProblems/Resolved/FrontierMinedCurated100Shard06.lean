@@ -174,7 +174,7 @@ theorem empty_mem_of_mem_baseClosed {B : Set Pt} (hB : B ∈ baseClosed) : (∅ 
 theorem card_le_one_of_mem_baseClosed {B : Set Pt} (hB : B ∈ baseClosed) {x : Pt} (hx : x ∈ B) :
     x.card ≤ 1 := by
   rcases hB with rfl | ⟨p, rfl⟩
-  · rw [mem_singleton_iff.1 hx]; simp
+  · rw [mem_singleton_iff.1 hx]; simp only [Finset.card_empty, zero_le]
   · rcases hx with rfl | ⟨j, -, rfl⟩ <;> simp
 
 /-- Two "stars" `{x | (a ∆ x).card ≤ 1}` with different centres meet in a finite set. -/
@@ -241,7 +241,7 @@ theorem continuous_translate (g : Pt) : Continuous fun x : Pt ↦ g ∆ x := by
   rintro s ⟨a, B, hB, rfl⟩
   refine isOpen_generateFrom_of_mem ⟨a ∆ g, B, hB, ?_⟩
   ext x
-  simp [symmDiff_assoc]
+  simp only [preimage_compl, preimage_ofPred_eq, mem_compl_iff, mem_ofPred_eq, symmDiff_assoc]
 
 /-- Translation by `g` as a homeomorphism. -/
 def translate (g : Pt) : Pt ≃ₜ Pt where
@@ -316,14 +316,15 @@ theorem not_coreCompactSpace : ¬ CoreCompactSpace Pt := by
   intro h
   have hU : IsOpen ({∅}ᶜ : Set Pt) := by
     refine isOpen_generateFrom_of_mem ⟨∅, {∅}, Or.inl rfl, ?_⟩
-    ext x; simp
+    ext x; simp only [mem_compl_iff, mem_singleton_iff, Finset.ne_empty_iff_nonempty,
+        symmDiff_eq_left, Finset.bot_eq_empty, ofPred_eq_eq_singleton]
   obtain ⟨V, hVo, hxV, hVU, hway⟩ :=
     h.exists_wayBelowOpen _ hU {(0, 0)} (by simp)
   obtain ⟨i, M, hM⟩ := exists_arm_tail_of_mem_nhds hVo hxV
   let G : ℕ → Set Pt := fun n ↦ (armTail i n)ᶜ
   have hGo (n : ℕ) : IsOpen (G n) := by
     refine isOpen_generateFrom_of_mem ⟨∅, armTail i n, Or.inr ⟨(i, n), rfl⟩, ?_⟩
-    ext x; simp [G, emptySymmDiff]
+    ext x; simp only [mem_compl_iff, emptySymmDiff, ofPred_mem_eq, G]
   have hcov : ({∅}ᶜ : Set Pt) ⊆ ⋃₀ range G := by
     intro x hx
     by_cases hex : ∃ j, x = {(i, j)}
@@ -637,7 +638,8 @@ theorem escape {K : Set X} {M : ℝ} (hM : ∀ x ∈ K, (x.2 : ℝ) ≤ M) (t : 
   by_cases ht : (t : ℝ) < 1
   · have h' : (((x.1, ⟨push x.2 t, pushMem x.2.property (unitInterval.nonneg t) ht⟩) : X) : Space) ∈
         ((↑) : X → Space) '' K := by
-      simpa [homotopyFun, ht] using h
+      simpa only [mem_image, some_eq_iff, exists_eq_right, homotopyFun, ht, ↓reduceDIte,
+          elim_some] using h
     obtain ⟨y, hyK, hy⟩ := h'
     rw [OnePoint.coe_injective hy] at hyK
     have hb := hM _ hyK
@@ -646,7 +648,8 @@ theorem escape {K : Set X} {M : ℝ} (hM : ∀ x ∈ K, (x.2 : ℝ) ≤ M) (t : 
     have ht0 := unitInterval.nonneg t
     refine ⟨by nlinarith [mul_nonneg hs0 (sub_nonneg.2 ht.le)],
       by nlinarith [mul_nonneg ht0 (sub_nonneg.2 hs1.le)], ⟨_, hyK, rfl⟩⟩
-  · simp [homotopyFun, ht] at h
+  · simp only [homotopyFun, ht, ↓reduceDIte, elim_some, mem_image, coe_ne_infty, and_false,
+      exists_const] at h
 
 /-- A point outside `coe '' K` lies in the basic neighbourhood of `∞` determined by `K`. -/
 theorem memBasic {K : Set X} {w : Space} (hw : w ∉ ((↑) : X → Space) '' K) :
@@ -687,7 +690,8 @@ theorem continuousHomotopyFun : Continuous homotopyFun := by
     rintro ⟨t, p⟩ ⟨-, hp⟩
     refine memBasic fun hmem => ?_
     induction p using OnePoint.rec with
-    | infty => simp [homotopyFun] at hmem
+    | infty => simp only [homotopyFun, unitInterval.coe_lt_one, elim_infty, mem_image,
+        coe_ne_infty, and_false, exists_const] at hmem
     | coe x =>
       obtain ⟨-, hx2, hx1⟩ := escape hM t x hmem
       exact hp ⟨x, ⟨hx1, hx2⟩, rfl⟩
@@ -716,7 +720,8 @@ theorem continuousHomotopyFun : Continuous homotopyFun := by
       change ((G z : X) : Space) = homotopyFun (z.1, (z.2 : Space))
       simp only [homotopyFun, OnePoint.elim_some, hz1, dite_true, G, min_eq_left hz.le]
     · change Tendsto homotopyFun (𝓝 (t0, (x0 : Space))) (𝓝 (homotopyFun (t0, (x0 : Space))))
-      have hval : homotopyFun (t0, (x0 : Space)) = ∞ := by simp [homotopyFun, ht0]
+      have hval : homotopyFun (t0, (x0 : Space)) = ∞ := by simp only [homotopyFun, ht0,
+          ↓reduceDIte, elim_some]
       rw [hval]
       unfold Tendsto
       rw [OnePoint.le_nhds_infty]
@@ -730,7 +735,8 @@ theorem continuousHomotopyFun : Continuous homotopyFun := by
       rintro ⟨t, p⟩ hp
       refine memBasic fun hmem => ?_
       induction p using OnePoint.rec with
-      | infty => simp [homotopyFun] at hmem
+      | infty => simp only [homotopyFun, unitInterval.coe_lt_one, elim_infty, mem_image,
+          coe_ne_infty, and_false, exists_const] at hmem
       | coe x =>
         have := (escape hM t x hmem).1
         exact absurd hp (not_lt.2 this)
@@ -748,11 +754,12 @@ noncomputable def contraction :
         ContinuousMap.id_apply]
       congr 1
       refine Prod.ext rfl (Subtype.ext ?_)
-      simp [push]
+      simp only [push, sub_zero, mul_one, sub_sub_cancel]
   map_one_left x := by
     induction x using OnePoint.rec with
     | infty => rfl
-    | coe x => simp [homotopyFun]
+    | coe x => simp only [homotopyFun, Icc.coe_one, lt_self_iff_false, ↓reduceDIte, elim_some,
+        ContinuousMap.const_apply]
 
 /-- The witness is contractible. -/
 theorem contractible : ContractibleSpace Space :=
@@ -845,7 +852,7 @@ theorem continuous_rayFun (y : E) (m : ℕ) : Continuous (rayFun y m) := by
   by_cases hs : (s : ℝ) = 1
   · have hs1 : s = 1 := Subtype.ext hs
     subst hs1
-    have hval : rayFun y m 1 = ∞ := by simp [rayFun]
+    have hval : rayFun y m 1 = ∞ := by simp only [rayFun, Icc.coe_one, ↓reduceIte]
     rw [ContinuousAt, hval]
     refine (hasBasis_nhds_infty).tendsto_right_iff.2 fun C ⟨_, hCk⟩ ↦ ?_
     obtain ⟨B, hB⟩ := (hCk.image (continuous_apply m)).bddAbove
@@ -857,7 +864,8 @@ theorem continuous_rayFun (y : E) (m : ℕ) : Continuous (rayFun y m) := by
     filter_upwards [(continuous_subtypeVal.tendsto (1 : I)).eventually (lt_mem_nhds hc)]
       with s hs'
     by_cases h1 : (s : ℝ) = 1
-    · simp [rayFun, h1]
+    · simp only [union_singleton, rayFun, h1, ↓reduceIte, mem_insert_iff, mem_image, mem_compl_iff,
+        coe_ne_infty, and_false, exists_const, or_false]
     · refine Or.inl ⟨ray y m (stretch s), fun hC ↦ ?_, by simp [rayFun, h1]⟩
       have hle := hB ⟨_, hC, rfl⟩
       simp only [ray_apply_self] at hle
@@ -873,7 +881,7 @@ theorem continuous_rayFun (y : E) (m : ℕ) : Continuous (rayFun y m) := by
       (isClosed_singleton.preimage continuous_subtypeVal).isOpen_compl
     have heq : (fun t : I ↦ (↑(ray y m (stretch t)) : OnePoint E)) =ᶠ[𝓝 s] rayFun y m := by
       filter_upwards [hopen.mem_nhds hs] with t ht
-      simp [rayFun, ht]
+      simp only [rayFun, ht, ↓reduceIte]
     refine ContinuousAt.congr ?_ heq
     refine continuous_coe.continuousAt.comp ((continuous_ray y m).continuousAt.comp ?_)
     exact continuousAt_subtypeVal.div (continuousAt_const.sub continuousAt_subtypeVal)
@@ -883,8 +891,9 @@ theorem continuous_rayFun (y : E) (m : ℕ) : Continuous (rayFun y m) := by
 noncomputable def rayPath (y : E) (m : ℕ) : Path (↑y : OnePoint E) ∞ where
   toFun := rayFun y m
   continuous_toFun := continuous_rayFun y m
-  source' := by simp [rayFun, ray, stretch]
-  target' := by simp [rayFun]
+  source' := by simp only [rayFun, Icc.coe_zero, zero_ne_one, ↓reduceIte, ray, stretch, sub_zero,
+      div_one, add_zero, Function.update_eq_self]
+  target' := by simp only [rayFun, Icc.coe_one, ↓reduceIte]
 
 /-- A point outside a closed set has a neighbourhood, determined by finitely many coordinates,
 missing the set. -/
@@ -911,7 +920,7 @@ theorem joinedIn_infty {U : Set (OnePoint E)} (hUo : IsOpen U) (hU : ∞ ∈ U) 
   · rw [show rayFun y m (σ s) = ↑(ray y m (stretch (σ s))) from ite_eq_right hs]
     have := hJy (ray y m (stretch (σ s))) fun i hi ↦
       ray_apply_of_ne (fun (h : i = m) ↦ hm (h ▸ hi)) _
-    simpa using this
+    simpa only [coe_symm_eq, mem_compl_iff, mem_preimage, not_not] using this
 
 /-- The one-point compactification of `E` is locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace (OnePoint E) := by
@@ -953,7 +962,7 @@ theorem not_t2Space : ¬ T2Space (OnePoint E) := by
     rw [Pi.single_eq_of_ne (fun (h : i = n) ↦ hn (h ▸ hi))]
     exact mem_of_mem_nhds (ht i)
   have := hB ⟨_, hmem, rfl⟩
-  simp at this
+  simp only [Pi.single_eq_same, add_le_iff_nonpos_right] at this
   linarith
 
 /-- A compact space with KC square is Hausdorff. -/
@@ -1507,7 +1516,8 @@ theorem pushZero (x : OnePoint Y) : push (0, x) = x := by
   | infty => rfl
   | coe y =>
     rw [pushCoe]
-    simp [speed]
+    simp only [Icc.coe_zero, zero_lt_one, ↓reduceIte, speed, sub_zero, div_one, Real.toNNReal_zero,
+        add_zero, Prod.mk.eta]
 
 /-- At time `1` the push is constant at `∞`. -/
 theorem pushOne (x : OnePoint Y) : push (1, x) = ∞ := by
@@ -1515,7 +1525,7 @@ theorem pushOne (x : OnePoint Y) : push (1, x) = ∞ := by
   | infty => rfl
   | coe y =>
     rw [pushCoe]
-    simp
+    simp only [Icc.coe_one, lt_self_iff_false, ↓reduceIte]
 
 /-- The homotopy from the identity to the constant map at `∞`. -/
 noncomputable def contraction :
@@ -1872,7 +1882,8 @@ theorem existsLowerBound {C : Set I} (hC : C.Countable) : ∃ l : I, ∀ c ∈ C
     exact absurd (hβ.trans_le hγ) (not_lt.2 this)
   refine ⟨Finsupp.single β (-1), fun c hc => ⟨β, ?_, fun γ hγ => ?_⟩⟩
   · rw [hzero c hc β le_rfl]
-    simp
+    simp only [Int.reduceNeg, Finsupp.single_neg, Finsupp.coe_neg, Pi.neg_apply,
+        Finsupp.single_eq_same, Int.neg_neg_iff_pos, zero_lt_one]
   · rw [hzero c hc γ hγ.le, Finsupp.single_eq_of_ne hγ.ne']
 
 /-- The underlying set of the witness. -/
@@ -1923,12 +1934,12 @@ theorem homogeneous : HomogeneousSpace Space := by
     intro r
     change ((r : I × F).1 + c + -c, flip d (flip d (r : I × F).2)) = r
     refine Prod.ext (by simp) (funext fun s => ?_)
-    simp [flip]
+    simp only [flip, Bool.bne_self_right]
   have hinv' : ∀ r : Space, shift c d (shift (-c) d r) = r := by
     intro r
     change ((r : I × F).1 + -c + c, flip d (flip d (r : I × F).2)) = r
     refine Prod.ext (by simp) (funext fun s => ?_)
-    simp [flip]
+    simp only [flip, Bool.bne_self_right]
   refine ⟨⟨⟨shift c d, shift (-c) d, hinv, hinv'⟩, continuousShift c d, continuousShift (-c) d⟩,
     ?_⟩
   change ((p : I × F).1 + c, flip d (p : I × F).2) = q
@@ -1971,7 +1982,7 @@ theorem isEmbeddingIncl : IsEmbedding incl := by
       · exact ⟨Eventually.of_forall fun y => Or.inr hi, fun j y h => Or.inr (lexLtTrans hi h)⟩
     · ext y
       change ((0 : I) = 0 ∧ y ∈ V) ∨ LexLt 0 0 ↔ y ∈ V
-      simp [lexLtIrrefl]
+      simp only [true_and, lexLtIrrefl, or_false]
   · rintro ⟨U, hU, rfl⟩
     rw [isOpen_iff_mem_nhds]
     intro y hy
@@ -1986,16 +1997,17 @@ theorem isEmbeddingIndicator :
     cases b
     · have : (fun u : Ultrafilter ℕ ↦ decide (A ∈ u)) ⁻¹' {false} = {u | Aᶜ ∈ u} := by
         ext u
-        simp [Ultrafilter.compl_mem_iff_notMem]
+        simp only [mem_preimage, mem_singleton_iff, decide_eq_false_iff_not,
+            Ultrafilter.compl_mem_iff_notMem, mem_ofPred_eq]
       rw [this]
       exact ultrafilter_isOpen_basic _
     · have : (fun u : Ultrafilter ℕ ↦ decide (A ∈ u)) ⁻¹' {true} = {u | A ∈ u} := by
         ext u
-        simp
+        simp only [mem_preimage, mem_singleton_iff, decide_eq_true_eq, mem_ofPred_eq]
       rw [this]
       exact ultrafilter_isOpen_basic _
   · refine Ultrafilter.ext fun A ↦ ?_
-    simpa using congrFun h A
+    simpa only [decide_eq_decide] using congrFun h A
 
 /-- The witness contains a copy of `βℕ`. -/
 theorem containsBetaNat : ContainsBetaNat Space :=
@@ -2263,10 +2275,10 @@ def translate (k : CountableCocountable) : CountableCocountable ≃ₜ Countable
   invFun f := ⟨fun i ↦ xor (f.val i) (k.val i), xor_mem f.property k.property⟩
   left_inv f := by
     ext i
-    simp
+    simp only [Bool.bne_self_right]
   right_inv f := by
     ext i
-    simp
+    simp only [Bool.bne_self_right]
   continuous_toFun := by
     refine Continuous.subtype_mk (continuous_pi fun i ↦ ?_) _
     exact (continuous_of_discreteTopology (f := fun b : Bool ↦ xor b (k.val i))).comp
@@ -2280,7 +2292,8 @@ theorem homogeneousSpace : HomogeneousSpace CountableCocountable := by
   refine ⟨fun x y ↦ ⟨translate ⟨fun i ↦ xor (x.val i) (y.val i),
     xor_mem x.property y.property⟩, ?_⟩⟩
   ext i
-  simp [translate]
+  simp only [translate, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, Bool.bne_self_left,
+      Subtype.coe_eta]
 
 /-- A sequence all of whose terms take the value `b` only on a countable set has a convergent
 subsequence. -/
@@ -2299,7 +2312,8 @@ theorem exists_tendsto_of_forall (w : ℕ → CountableCocountable) (b : Bool)
   have hF : F ∈ countableCocountable := by
     have hsub : F ⁻¹' {b} ⊆ E := fun i hi ↦ by
       by_contra h
-      simp [F, h] at hi
+      simp only [mem_preimage, h, ↓reduceDIte, mem_singleton_iff, Bool.not_eq_eq_eq_not,
+          Bool.eq_not_self, F] at hi
     cases b
     · exact Or.inr (hE.mono hsub)
     · exact Or.inl (hE.mono hsub)
@@ -2311,7 +2325,7 @@ theorem exists_tendsto_of_forall (w : ℕ → CountableCocountable) (b : Bool)
     simpa [F, hi, Function.comp_def] using this
   · have : (fun n ↦ ((w ∘ φ) n).val i) = fun _ ↦ F i := by
       ext n
-      simp [F, hi, hoff _ i hi]
+      simp only [Function.comp_apply, hoff _ i hi, hi, ↓reduceDIte, F]
     simp only [Function.comp_def] at this ⊢
     rw [this]
     exact tendsto_const_nhds
@@ -2703,7 +2717,7 @@ theorem finite_minimalClosedSets [CompactSpace X] [PSpace X] : (minimalClosedSet
     fun y _ ↦ (hWo y).mem_nhds (hyW y)
   have : (univ : Set ℕ) ⊆ ⋃ y ∈ t, {n | m n ∈ W y} := by
     intro n _
-    simpa using hcover (mem_univ (m n))
+    simpa only [mem_iUnion, mem_ofPred_eq, exists_prop] using hcover (mem_univ (m n))
   exact infinite_univ ((t.finite_toSet.biUnion fun y _ ↦ (hWs y).finite).subset this)
 
 /-- In a compact P-space every connected component is open. -/
@@ -2914,13 +2928,14 @@ theorem exists_bound (f : C(H, ℝ)) : ∃ M : ℝ, ∀ h, |f h| ≤ M := by
     by_contra hiD
     simp only [Finset.coe_union, mem_union, Finset.mem_coe, not_or] at hiD
     exact hi (by simp [z, hiD.1, hiD.2]))
-  have h1 : |f ⟨z, hzH⟩| < |f h₀| + 1 := hD₀ ⟨z, hzH⟩ fun i hi ↦ by simp [z, hi, h₀]
+  have h1 : |f ⟨z, hzH⟩| < |f h₀| + 1 := hD₀ ⟨z, hzH⟩ fun i hi ↦ by simp only [Fin.isValue, hi,
+      ↓reduceIte, z, h₀]
   have h2 : (n : ℝ) < |f ⟨z, hzH⟩| := hD n ⟨z, hzH⟩ fun i hi ↦ by
     by_cases hi0 : i ∈ D₀
     · have hiC : i ∈ C := mem_iUnion.2 ⟨n, hi⟩
       simp only [z, hi0, ite_true, hl, hiC, dite_true]
       exact (hk1 i hi0 hiC).symm
-    · simp [z, hi0, hi]
+    · simp only [Fin.isValue, hi0, ↓reduceIte, hi, z]
   linarith
 
 /-- `H` is pseudocompact. -/
@@ -2937,7 +2952,8 @@ theorem one_notMem : (fun _ ↦ (1 : Fin 2)) ∉ H := by
   apply Cardinal.not_countable_real
   refine (hS.preimage (f := fun t : ℝ ↦ ((n, t) : I)) fun a b h ↦ (Prod.ext_iff.1 h).2).mono ?_
   intro t _
-  simp [ind, hn]
+  simp only [Fin.isValue, ind, ne_eq, left_eq_ite_iff, one_ne_zero, imp_false, Decidable.not_not,
+      preimage_ofPred_eq, hn, not_false_eq_true, ofPred_true, mem_univ]
 
 /-- `H` is not countably compact. -/
 theorem not_countablyCompactSpace : ¬ CountablyCompactSpace H := by
@@ -2949,7 +2965,7 @@ theorem not_countablyCompactSpace : ¬ CountablyCompactSpace H := by
     refine tendsto_pi_nhds.2 fun i ↦ ?_
     rw [nhds_discrete, tendsto_pure]
     refine (eventually_ge_atTop i.1).mono fun n hn ↦ ?_
-    simp [s, ind, Nat.lt_succ_of_le hn]
+    simp only [ind, Finset.mem_range, Nat.lt_succ_of_le hn, ↓reduceIte, Fin.isValue, s]
   have hcl : MapClusterPt a.val atTop (fun n ↦ (s n).val) :=
     ha.continuousAt_comp continuous_subtypeVal.continuousAt
   have := eq_of_nhds_neBot (hcl.clusterPt.mono hlim)
@@ -3450,7 +3466,7 @@ theorem exists_ne_of_mem_nhds {c : ℕ → Bool} {W : Set (ℕ → Bool)} (hW : 
   obtain ⟨n, hn⟩ := (hf.eventually hW).exists
   refine ⟨f n, hn, fun h ↦ ?_⟩
   have := congrFun h n
-  simp [f] at this
+  simp only [Function.update_self, Bool.not_eq_eq_eq_not, Bool.eq_not_self, f] at this
 
 theorem exists_ne_of_mem_nhds_prod {x : OnePoint OmegaOne} {c : ℕ → Bool}
     {V : Set (OnePoint OmegaOne × (ℕ → Bool))} (hV : V ∈ 𝓝 (x, c)) : ∃ d, (x, d) ∈ V ∧ d ≠ c :=
@@ -3633,7 +3649,8 @@ theorem exists_none : ∃ U : Set (Option Z), IsOpen U ∧ none ∈ U ∧ IsComp
   have hG : IsOpen (some '' {z : Z | z.1.val.2 ∈ A} : Set (Option Z)) :=
     isOpen_image_some (isOpen_compl_singleton.preimage continuous_row) hA fun _ hz ↦ hz
   have hU : IsOpen ({none} : Set (Option Z)) := by
-    have h : (some ⁻¹' ({none} : Set (Option Z)) : Set Z) = ∅ := by ext; simp
+    have h : (some ⁻¹' ({none} : Set (Option Z)) : Set Z) = ∅ := by ext; simp only [mem_preimage,
+        mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
     exact ⟨by rw [h]; exact isOpen_empty, by rw [h]; exact fun _ h ↦ h.elim, fun _ _ _ ↦ rfl⟩
   refine ⟨{none}, hU, rfl, isCompact_closure hG.isClosed_compl
     ((isCompact_range (continuous_some_comp (continuous_mk 0))).insert none) ?_ ?_⟩

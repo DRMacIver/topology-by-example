@@ -204,13 +204,13 @@ theorem cantorLe_iff_orderVal_le {x y : Cantor} :
 
 theorem isOpen_cantorLt_left (a : Cantor) : IsOpen {x : Cantor | cantorLt a x} := by
   have hEq : {x : Cantor | cantorLt a x} = cantorOrderVal ⁻¹' Ioi (cantorOrderVal a) := by
-    ext x; simp [cantorLt_iff_orderVal_lt]
+    ext x; simp only [cantorLt_iff_orderVal_lt, mem_ofPred_eq, mem_preimage, mem_Ioi]
   rw [hEq]
   exact isOpen_Ioi.preimage continuous_cantorOrderVal
 
 theorem isOpen_cantorLt_right (b : Cantor) : IsOpen {x : Cantor | cantorLt x b} := by
   have hEq : {x : Cantor | cantorLt x b} = cantorOrderVal ⁻¹' Iio (cantorOrderVal b) := by
-    ext x; simp [cantorLt_iff_orderVal_lt]
+    ext x; simp only [cantorLt_iff_orderVal_lt, mem_ofPred_eq, mem_preimage, mem_Iio]
   rw [hEq]
   exact isOpen_Iio.preimage continuous_cantorOrderVal
 
@@ -263,10 +263,12 @@ theorem bPt_injective : Function.Injective (fun p : ℕ × ℕ ↦ bPt p.1 p.2) 
     · rw [hprep k]
       simp only [markerTail]
       have h0 : k ≠ 0 := by omega
-      simp [h0, hk2]
+      simp only [h0, ↓reduceIte, hk2]
     · have h1 : L + c + 3 = L + (c + 3) := by omega
       rw [h1, hprep (c + 3)]
-      simp [markerTail]
+      simp only [markerTail, Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, and_false, ↓reduceIte,
+          add_le_add_iff_left, Nat.reduceLeDiff, Nat.reduceSubDiff, add_tsub_cancel_left,
+          Nat.mod_succ, one_ne_zero, decide_false]
     · intro ⟨hm1, hm2⟩
       have h1 : m = L + (m - L) := by omega
       have h2 : m + 1 = L + (m - L + 1) := by omega
@@ -275,7 +277,9 @@ theorem bPt_injective : Function.Injective (fun p : ℕ × ℕ ↦ bPt p.1 p.2) 
       by_cases hEq : m = L + c + 2
       · have hm1' : m - L + 1 = c + 3 := by omega
         rw [hm1'] at hm2
-        simp [markerTail] at hm2
+        simp only [markerTail, Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, and_false, ↓reduceIte,
+            add_le_add_iff_left, Nat.reduceLeDiff, Nat.reduceSubDiff, add_tsub_cancel_left,
+            Nat.mod_succ, one_ne_zero, decide_false, Bool.false_eq_true] at hm2
       · have hgt1 : ¬m - L ≤ c + 2 := by omega
         have hgt2 : ¬m - L + 1 ≤ c + 2 := by omega
         have hne1 : m - L ≠ 0 := by omega
@@ -386,12 +390,13 @@ theorem exists_bPt_lt_in_open (j : ℕ) {x : Cantor} (htrue : ∀ N, ∃ k ≥ N
     rw [h1]
     simp only [v]
     rw [List.getElem_append_left (by simp; omega), List.getElem_ofFn]
-  · have hkk : k < v.length := by simp [v]
+  · have hkk : k < v.length := by simp only [List.length_append, List.length_ofFn,
+      List.length_cons, List.length_nil, zero_add, lt_add_iff_pos_right, Order.lt_one_iff, v]
     have h1 : bPt j m k = v[k]'hkk := (hm ▸ bPt_mem_cylinder j m) ⟨k, hkk⟩
     rw [h1]
     simp only [v]
     rw [List.getElem_append_right (by simp)]
-    simp
+    simp only [List.length_ofFn, tsub_self, List.getElem_cons_zero]
 
 /-- Every point `x` with infinitely many `false` bits has elements of `BSet j` strictly to its
 right in every open neighborhood. -/
@@ -416,12 +421,13 @@ theorem exists_bPt_gt_in_open (j : ℕ) {x : Cantor} (hfalse : ∀ N, ∃ k ≥ 
     rw [h1]
     simp only [v]
     rw [List.getElem_append_left (by simp; omega), List.getElem_ofFn]
-  · have hkk : k < v.length := by simp [v]
+  · have hkk : k < v.length := by simp only [List.length_append, List.length_ofFn,
+      List.length_cons, List.length_nil, zero_add, lt_add_iff_pos_right, Order.lt_one_iff, v]
     have h1 : bPt j m k = v[k]'hkk := (hm ▸ bPt_mem_cylinder j m) ⟨k, hkk⟩
     rw [h1]
     simp only [v]
     rw [List.getElem_append_right (by simp)]
-    simp
+    simp only [List.length_ofFn, tsub_self, List.getElem_cons_zero]
 
 /-- The generic `G_δ` subset `G = Cantor \ ⋃ j, BSet j`. -/
 def GSet : Set Cantor :=
@@ -504,12 +510,12 @@ theorem baseL_eq_baseU_of_not_mem (j : ℕ) {x : Cantor} (hx : x ∉ BSet j) :
   refine tsum_congr fun n ↦ ?_
   have hne : bPt j n ≠ x := fun hEq ↦ hx ⟨n, hEq⟩
   have hiff : cantorLe (bPt j n) x ↔ cantorLt (bPt j n) x := by
-    simp [cantorLe, hne]
+    simp only [cantorLe, hne, false_or]
   by_cases h1 : cantorLt (bPt j n) x
   · have h2 : cantorLe (bPt j n) x := hiff.mpr h1
-    simp [baseLTerm, baseUTerm, h1, h2]
+    simp only [baseLTerm, h1, ↓reduceIte, one_div, baseUTerm, h2]
   · have h2 : ¬cantorLe (bPt j n) x := fun h ↦ h1 (hiff.mp h)
-    simp [baseLTerm, baseUTerm, h1, h2]
+    simp only [baseLTerm, h1, ↓reduceIte, baseUTerm, h2]
 
 theorem baseU_sub_baseL_at_bPt (j n : ℕ) :
     baseU j (bPt j n) - baseL j (bPt j n) = (1 : ℝ) / (2 : ℝ) ^ (n + 1) := by
@@ -518,16 +524,16 @@ theorem baseU_sub_baseL_at_bPt (j n : ℕ) :
   · have hle : cantorLe (bPt j n) (bPt j n) := Or.inl rfl
     have hlt : ¬cantorLt (bPt j n) (bPt j n) := by
       rw [cantorLt_iff_orderVal_lt]; exact lt_irrefl _
-    simp [baseUTerm, baseLTerm, hle, hlt]
+    simp only [baseUTerm, hle, ↓reduceIte, one_div, baseLTerm, hlt, sub_zero]
   · intro m hmn
     have hne : bPt j m ≠ bPt j n := fun hEq ↦ hmn (bPt_injective_right j hEq)
     have hiff : cantorLe (bPt j m) (bPt j n) ↔ cantorLt (bPt j m) (bPt j n) := by
-      simp [cantorLe, hne]
+      simp only [cantorLe, hne, false_or]
     by_cases h1 : cantorLt (bPt j m) (bPt j n)
     · have h2 : cantorLe (bPt j m) (bPt j n) := hiff.mpr h1
-      simp [baseUTerm, baseLTerm, h1, h2]
+      simp only [baseUTerm, h2, ↓reduceIte, one_div, baseLTerm, h1, sub_self]
     · have h2 : ¬cantorLe (bPt j m) (bPt j n) := fun h ↦ h1 (hiff.mp h)
-      simp [baseUTerm, baseLTerm, h1, h2]
+      simp only [baseUTerm, h2, ↓reduceIte, baseLTerm, h1, sub_self]
 
 theorem baseU_le_baseL_of_lt (j : ℕ) {x y : Cantor} (hxy : cantorLt x y) :
     baseU j x ≤ baseL j y := by
@@ -599,7 +605,8 @@ theorem isOpen_baseL_gt (j : ℕ) (r : ℝ) : IsOpen {x : Cantor | r < baseL j x
           split_ifs with h1 h2
           · exact le_rfl
           · exfalso
-            have hnS : n ∈ S := by simp [S, hn, h1]
+            have hnS : n ∈ S := by simp only [decide_eq_true_eq, Finset.mem_filter, hn, h1,
+                decide_true, and_self, S]
             exact h2 (mem_iInter₂.mp hy n hnS)
           · positivity
           · exact le_rfl
@@ -663,7 +670,8 @@ theorem isOpen_baseU_lt (j : ℕ) (r : ℝ) : IsOpen {x : Cantor | baseU j x < r
               rw [cantorLt_iff_orderVal_lt]
               rw [cantorLe_iff_orderVal_le] at h2
               exact lt_of_not_ge h2
-            have hnS : n ∈ S := by simp [S, hn, hlt_x]
+            have hnS : n ∈ S := by simp only [decide_eq_true_eq, Finset.mem_filter, hn, hlt_x,
+                decide_true, and_self, S]
             have hlt_y : cantorLt y (bPt j n) := mem_iInter₂.mp hy n hnS
             rw [cantorLt_iff_orderVal_lt] at hlt_y
             rw [cantorLe_iff_orderVal_le] at h1
@@ -702,7 +710,7 @@ def jumpScale : ℕ → ℝ
 
 theorem jumpScale_pos (j : ℕ) : 0 < jumpScale j := by
   cases j with
-  | zero => simp [jumpScale]
+  | zero => simp only [jumpScale, zero_lt_one]
   | succ j =>
     simp only [jumpScale]
     have h : (enumRatIoo j).val.1 < (enumRatIoo j).val.2 := (enumRatIoo j).property
@@ -794,7 +802,7 @@ theorem jumpOffset_mem_Ioo (j : ℕ) :
   have hEq : jumpOffset (j + 1) = chooseOffset j (jumpOffsetList (j + 1)) := by
     simp only [jumpOffset, jumpOffsetList]
     rw [List.getElem_append_right (by rw [length_jumpOffsetList])]
-    simp [length_jumpOffsetList]
+    simp only [length_jumpOffsetList, tsub_self, List.getElem_cons_zero]
   rw [hEq]
   exact (chooseOffset_spec j (jumpOffsetList (j + 1))).1
 
@@ -844,7 +852,7 @@ theorem MSet_subset_HSet (j : ℕ) : MSet j ⊆ HSet j := by
 
 theorem jumpL_eq_jumpU_of_not_mem (j : ℕ) {x : Cantor} (hx : x ∉ BSet j) :
     jumpL j x = jumpU j x := by
-  simp [jumpL, jumpU, baseL_eq_baseU_of_not_mem j hx]
+  simp only [jumpL, baseL_eq_baseU_of_not_mem j hx, jumpU]
 
 theorem jumpU_le_jumpL_of_lt (j : ℕ) {x y : Cantor} (hxy : cantorLt x y) :
     jumpU j x ≤ jumpL j y := by
@@ -894,7 +902,7 @@ theorem MSet_disjoint_HSet {i j : ℕ} (hij : i ≠ j) : Disjoint (MSet j) (HSet
     have hoff_eq : jumpOffset (m + 1) = chooseOffset m (jumpOffsetList (m + 1)) := by
       simp only [jumpOffset, jumpOffsetList]
       rw [List.getElem_append_right (by rw [length_jumpOffsetList])]
-      simp [length_jumpOffsetList]
+      simp only [length_jumpOffsetList, tsub_self, List.getElem_cons_zero]
     have hoff_i : (jumpOffsetList (m + 1))[i]'hi_lt = jumpOffset i :=
       jumpOffsetList_getElem (by omega)
     apply hspec
@@ -915,7 +923,7 @@ theorem MSet_disjoint_HSet {i j : ℕ} (hij : i ≠ j) : Disjoint (MSet j) (HSet
     have hoff_eq : jumpOffset (m + 1) = chooseOffset m (jumpOffsetList (m + 1)) := by
       simp only [jumpOffset, jumpOffsetList]
       rw [List.getElem_append_right (by rw [length_jumpOffsetList])]
-      simp [length_jumpOffsetList]
+      simp only [length_jumpOffsetList, tsub_self, List.getElem_cons_zero]
     have hoff_j : (jumpOffsetList (m + 1))[j]'hj_lt = jumpOffset j :=
       jumpOffsetList_getElem (by omega)
     apply hspec
@@ -1090,7 +1098,7 @@ theorem isGδ_ZSet : IsGδ ZSet := by
     have hcl : IsClosed {p : Cantor × ℝ | jumpL 0 p.1 ≤ p.2} := by
       rw [← isOpen_compl_iff]
       have : {p : Cantor × ℝ | jumpL 0 p.1 ≤ p.2}ᶜ = {p : Cantor × ℝ | p.2 < jumpL 0 p.1} := by
-        ext p; simp [not_le]
+        ext p; simp only [mem_compl_iff, mem_ofPred_eq, not_le]
       rw [this]
       exact isOpen_jumpL_lt_snd 0
     exact hcl.isGδ
@@ -1352,7 +1360,8 @@ private theorem exists_generic_lt_in_open {E : Set ZSpace} (hE : E.Finite)
   · have hik : i < v.length := by simp [v]; omega
     have h1 : y i = v[i]'hik := hyv ⟨i, hik⟩
     rw [h1]; simp only [v]; rw [List.getElem_append_left (by simp; omega), List.getElem_ofFn]
-  · have hkk : k < v.length := by simp [v]
+  · have hkk : k < v.length := by simp only [List.length_append, List.length_ofFn,
+      List.length_cons, List.length_nil, zero_add, lt_add_iff_pos_right, Order.lt_one_iff, v]
     have h1 : y k = v[k]'hkk := hyv ⟨k, hkk⟩
     rw [h1]; simp only [v]; rw [List.getElem_append_right (by simp)]; simp
 
@@ -1378,7 +1387,8 @@ private theorem exists_generic_gt_in_open {E : Set ZSpace} (hE : E.Finite)
   · have hik : i < v.length := by simp [v]; omega
     have h1 : y i = v[i]'hik := hyv ⟨i, hik⟩
     rw [h1]; simp only [v]; rw [List.getElem_append_left (by simp; omega), List.getElem_ofFn]
-  · have hkk : k < v.length := by simp [v]
+  · have hkk : k < v.length := by simp only [List.length_append, List.length_ofFn,
+      List.length_cons, List.length_nil, zero_add, lt_add_iff_pos_right, Order.lt_one_iff, v]
     have h1 : y k = v[k]'hkk := hyv ⟨k, hkk⟩
     rw [h1]; simp only [v]; rw [List.getElem_append_right (by simp)]; simp
 
@@ -1475,7 +1485,8 @@ private theorem strip_H_baire_rect {E : Set ZSpace} (hE : E.Finite)
       rw [hEq]
       exact IsGδ.biInter_of_isOpen hcnt fun y _ ↦ isClosed_singleton.isOpen_compl
     have hprod_gδ : IsGδ (G' ×ˢ (univ : Set ℝ)) := by
-      have hEq : G' ×ˢ (univ : Set ℝ) = Prod.fst ⁻¹' G' := by ext p; simp
+      have hEq : G' ×ˢ (univ : Set ℝ) = Prod.fst ⁻¹' G' := by ext p; simp only [mem_prod, mem_univ,
+          and_true, mem_preimage]
       rw [hEq]
       exact hG'_gδ.preimage continuous_fst
     exact isOpen_omegaSet.isGδ.inter hprod_gδ
@@ -1483,7 +1494,8 @@ private theorem strip_H_baire_rect {E : Set ZSpace} (hE : E.Finite)
   let Hsub : Set W := Subtype.val ⁻¹' H
   have hHsub_closed : IsClosed Hsub := by
     have hEq : Hsub = Subtype.val ⁻¹' (A false ∩ A true) := by
-      ext ⟨p, hpW⟩; simp [Hsub, H]
+      ext ⟨p, hpW⟩; simp only [preimage_inter, Subtype.coe_preimage_self, subset_univ,
+          inf_of_le_right, mem_inter_iff, mem_preimage, Hsub, H]
     rw [hEq]
     exact (isClosed_closure.inter isClosed_closure).preimage continuous_subtypeVal
   have : PolishSpace Hsub := hHsub_closed.polishSpace

@@ -4042,7 +4042,7 @@ private lemma fresh_leftSep_embed {Dp γ : ZFSet.{u}}
       dom s1 ∈ dom s2 → apply ι s1 ∈ apply ι s2 := by
     intro s1 hs1 s2 hs2 hlt
     have hs2Ne : s2 ≠ ∅ := fun h0 => by
-      have : dom s2 = ∅ := by ext x; simp [h0, mem_dom, ZFSet.notMem_empty]
+      have : dom s2 = ∅ := by ext x; simp only [h0, mem_dom, ZFSet.notMem_empty, exists_const]
       exact ZFSet.notMem_empty (dom s1) (this ▸ hlt)
     by_cases hs10 : s1 = ∅
     · rw [hs10, hι0, hιNe s2 hs2 hs2Ne]

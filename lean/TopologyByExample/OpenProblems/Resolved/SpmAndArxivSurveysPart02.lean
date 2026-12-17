@@ -191,8 +191,8 @@ theorem isClosed_colSet (m : ℕ) : IsClosed (colSet m) := by
   · simp only [j_le_j, JPt.fin_le_fin_iff] at hx
     obtain ⟨rfl, -⟩ := hx
     exact ⟨b, rfl⟩
-  · simp at hx
-  · simp at hx
+  · simp only [j_le_j, not_inf_le_fin] at hx
+  · simp only [not_top_le_j] at hx
 
 /-- A column is preirreducible in `PPt` (it is a chain). -/
 theorem isPreirreducible_colSet (m : ℕ) : IsPreirreducible (colSet m) := by
@@ -207,10 +207,11 @@ theorem isLUB_col (m : ℕ) :
   simp only [specLe_iff]
   refine ⟨?_, fun z hz => ?_⟩
   · rintro _ ⟨k, rfl⟩
-    simp
+    simp only [j_le_j, fin_le_inf_iff, true_or]
   · rcases z with (⟨a, b⟩ | a) | _
     · have := hz _ ⟨b + 1, rfl⟩
-      simp at this
+      simp only [j_le_j, fin_le_fin_iff, add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero,
+          and_false] at this
     · have := hz _ ⟨a + 1, rfl⟩
       simp only [j_le_j, JPt.fin_le_inf_iff] at this
       simp only [j_le_j, JPt.inf_le_inf_iff]
@@ -234,7 +235,7 @@ theorem exists_bound_of_directed {F : Set PPt} (htop : top ∉ F) (hne : F.Nonem
     refine ⟨inf m, fun x hx => ?_⟩
     obtain ⟨z, hz, hxz, hmz⟩ := hdir x hx _ hm
     rcases z with (⟨a, b⟩ | a) | _
-    · simp at hmz
+    · simp only [j_le_j, not_inf_le_fin] at hmz
     · simp only [j_le_j, JPt.inf_le_inf_iff] at hmz
       subst hmz
       exact hxz
@@ -352,10 +353,11 @@ theorem specLe_iff {x y : YPt} : SpecLe x y ↔ x ≤ y := by
 theorem isLUB_col (m : ℕ) : IsLUB (range fun k => j (fin m k)) (j (inf m)) := by
   refine ⟨?_, fun z hz => ?_⟩
   · rintro _ ⟨k, rfl⟩
-    simp
+    simp only [j_le_j, fin_le_inf_iff, true_or]
   · rcases z with (⟨a, b⟩ | a) | _ | _ | _
     · have := hz ⟨b + 1, rfl⟩
-      simp at this
+      simp only [j_le_j, fin_le_fin_iff, add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero,
+          and_false] at this
     · have := hz ⟨a + 1, rfl⟩
       simp only [j_le_j, JPt.fin_le_inf_iff] at this
       simp only [j_le_j, JPt.inf_le_inf_iff]
@@ -418,13 +420,13 @@ theorem mem_of_isLUB {F : Set YPt} (hne : F.Nonempty) (hcl : IsClosed F)
       have h₁ := hub x hx
       have h₂ := hne' x hx
       rcases x with _ | _ | _ | _ <;> simp at h₁ h₂ ⊢
-    simp at this
+    simp only [not_t1_le_t2] at this
   · -- `s = t2`: every point of `F` lies below `t1`
     have := hlub t1 fun x hx => by
       have h₁ := hub x hx
       have h₂ := hne' x hx
       rcases x with _ | _ | _ | _ <;> simp at h₁ h₂ ⊢
-    simp at this
+    simp only [not_t2_le_t1] at this
   · -- `s = t3`
     by_cases h₁ : t1 ∈ F
     · by_cases h₂ : t2 ∈ F
@@ -436,11 +438,11 @@ theorem mem_of_isLUB {F : Set YPt} (hne : F.Nonempty) (hcl : IsClosed F)
       · have := hlub t1 fun x hx => by
           rcases x with _ | _ | _ | _
           all_goals simp_all
-        simp at this
+        simp only [not_t3_le_t1] at this
     · have := hlub t2 fun x hx => by
         rcases x with _ | _ | _ | _
         all_goals simp_all
-      simp at this
+      simp only [not_t3_le_t2] at this
 
 /-- The Scott space `YPt` is `k`-bounded sober. -/
 theorem isKBoundedSober : IsKBoundedSober YPt := by
@@ -758,10 +760,12 @@ theorem not_isStrongDSpace_sq : ¬ IsStrongDSpace (Bool → L) := by
       | top n => exact ⟨n, rfl⟩
       | nat j =>
         have := (hz (j + 1)).1
-        simp [d, le_def, Le] at this
+        simp only [d, Bool.false_eq_true, ↓reduceIte, le_def, Le, add_le_iff_nonpos_right,
+            nonpos_iff_eq_zero, one_ne_zero] at this
       | an j =>
         have := (hz (j + 1)).1
-        simp [d, le_def, Le] at this
+        simp only [d, Bool.false_eq_true, ↓reduceIte, le_def, Le, add_le_iff_nonpos_right,
+            nonpos_iff_eq_zero, one_ne_zero] at this
       | _ => simp_all [d, le_def, Le]
     generalize hz1 : z true = z1 at hz hza
     cases z1 with
@@ -912,7 +916,7 @@ theorem not_isReflectionIn {R : Type} [TopologicalSpace R] (μ : Q → R) :
     | top e => exact e.elim
     | _ => rfl
   have := congrFun ((hext fun _ ↦ true).trans (hext fun _ ↦ false).symm) b
-  simp [hfb, map] at this
+  simp only [Function.comp_apply, map, hfb, top.injEq, Bool.true_eq_false] at this
 
 /-- **TBE-OP-3870** fails: the strong `d`-spaces are not reflective in `T₀` spaces, since the
 `T₀` space `Q` of Jin–Miao–Li's Example 3.5 has no strong `d`-reflection. -/
@@ -1110,7 +1114,7 @@ theorem continuous_competitor {R : Type} [TopologicalSpace R] {fb : R → YPt} (
   have hlow := IsScott.isLowerSet_of_isClosed hB
   by_cases h3 : YPt.t3 ∈ B
   · have : B = univ := eq_univ_of_forall fun y => hlow (YPt.le_t3 y) h3
-    simp [this]
+    simp only [this, preimage_univ, isClosed_univ]
   have hJc : ∀ x : JPt, YPt.j x ≤ c := fun x => by rcases hc with rfl | rfl <;> simp
   have hc3 : c ≠ .t3 := by rcases hc with rfl | rfl <;> simp
   have heq : competitor fb x₀ c ⁻¹' B =
@@ -1127,7 +1131,7 @@ theorem continuous_competitor {R : Type} [TopologicalSpace R] {fb : R → YPt} (
   by_cases hcB : c ∈ B
   · simp only [hcB, true_and]
     exact isClosed_closure
-  · simp [hcB]
+  · simp only [hcB, false_and, ofPred_false, isClosed_empty]
 
 /-- **TBE-OP-4380** fails: the Alexandroff space of Johnstone's dcpo with a top adjoined has no
 reflection into `k`-bounded sober spaces in `Top_k`. -/
@@ -1192,8 +1196,9 @@ theorem disproved : ¬ SpmAndArxivSurveys.XuZhaoKBSobReflectiveInTopK := by
     have hext : competitor fb x₀ c ∘ μ = PPt.toY .t3 := by
       funext p
       rcases p with x | _
-      · simp [competitor, hfbJ, YPt.isJ, PPt.toY]
-      · simp [competitor, hfbtop, YPt.isJ, hax₀, PPt.toY]
+      · simp only [Function.comp_apply, competitor, YPt.isJ, hfbJ, ↓reduceIte, PPt.toY]
+      · simp only [Function.comp_apply, competitor, YPt.isJ, hfbtop, Bool.false_eq_true,
+          ↓reduceIte, hax₀, PPt.toY]
     have heq := huniq _ ⟨preservesIrreducibleSup_of_continuous hR
       (continuous_competitor hfb.1 x₀ hc), hext⟩
     have hx := congrFun heq x₀
@@ -1547,7 +1552,7 @@ theorem IsStrongDSpace.of_homeomorph {X Y : Type*} [TopologicalSpace X] [Topolog
   rintro z ⟨hdz, hyz⟩
   have : e.symm z ∈ e ⁻¹' U :=
     hdU ⟨(h2 d z).2 (by simpa using hdz), (h1 y (e.symm z)).2 (by simpa using hyz)⟩
-  simpa using this
+  simpa only [mem_preimage, Homeomorph.apply_symm_apply] using this
 
 /-- The topology of pointwise convergence on `C(X, Y)`. -/
 abbrev pointwise (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] :
@@ -1736,7 +1741,7 @@ theorem exists_finite_basis_cover {B : Set (Set Y)} (hB : IsTopologicalBasis B) 
   obtain ⟨s, hs, hsf, hKs⟩ :=
     hK.elim_finite_subcover_image (fun v (hv : v ∈ {v ∈ B | v ⊆ U}) ↦ hB.isOpen hv.1) hcov
   refine ⟨s, fun v hv ↦ (hs hv).1, hsf, ?_, sUnion_subset fun v hv ↦ (hs hv).2⟩
-  simpa [sUnion_eq_biUnion] using hKs
+  simpa only [sUnion_eq_biUnion] using hKs
 
 /-- The countable family of boxes `□V`, `V` a finite union of members of `B`. -/
 def finiteUnionBoxes (B : Set (Set Y)) : Set (Set (SmythCarrier Y)) :=
@@ -1865,7 +1870,7 @@ theorem exists_cover_no_finite_subcover (W : Set (SmythCarrier ℚ)) (hW : IsOpe
     have h := Rat.interior_compact_eq_empty hc
     have : (0 : ℚ) ∈ interior C :=
       Metric.ball_subset_interior_closedBall (Metric.mem_ball_self (by linarith))
-    simp [h] at this
+    simp only [h, mem_empty_iff_false] at this
   obtain ⟨ι, O, hOo, hCO, hno⟩ : ∃ (ι : Type) (O : ι → Set ℚ), (∀ i, IsOpen (O i)) ∧
       C ⊆ ⋃ i, O i ∧ ∀ t : Finset ι, ¬ C ⊆ ⋃ i ∈ t, O i := by
     by_contra! H
@@ -2158,7 +2163,7 @@ theorem inter_mem_openFilter (hF : IsPreirreducible F) {U V : Set Y} (hU : U ∈
 theorem sInter_mem_openFilter (hF : IsIrreducible F) {s : Set (Set Y)} (hs : s.Finite)
     (hsH : s ⊆ openFilter F) : ⋂₀ s ∈ openFilter F := by
   induction s, hs using Set.Finite.induction_on with
-  | empty => simpa using univ_mem_openFilter hF.nonempty
+  | empty => simpa only [sInter_empty] using univ_mem_openFilter hF.nonempty
   | @insert V s _ _ ih =>
     rw [sInter_insert]
     exact inter_mem_openFilter hF.isPreirreducible (hsH (mem_insert _ _))
@@ -2311,14 +2316,14 @@ theorem proved : DikranjanImpieriFSigmaCharacterizedSubgroupCircleCountable := b
     change Tendsto (fun n => u n • x) atTop (𝓝 0) ↔ Tendsto (fun n => e x ^ (u n)) atTop (𝓝 1)
     have hcomp : (fun n => e x ^ (u n)) = e ∘ fun n => u n • x := by
       funext n
-      simp [he, AddCircle.toCircle_zsmul]
-    have h1 : (1 : Circle) = e 0 := by simp [he]
+      simp only [he, Function.comp_apply, AddCircle.toCircle_zsmul]
+    have h1 : (1 : Circle) = e 0 := by simp only [he, AddCircle.toCircle_zero]
     rw [hcomp, h1]
     exact e.isInducing.tendsto_nhds_iff
   have hH : charSet u = ⋃ m, e ⁻¹' F m := by rw [hpre, hA, preimage_iUnion]
   have hc := charSet_countable hu (fun m => (hF m).preimage e.continuous) hH
   rw [hpre] at hc
-  simpa [e.surjective.image_preimage] using hc.image e
+  simpa only [e.surjective.image_preimage] using hc.image e
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp2446
 

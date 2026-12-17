@@ -66,7 +66,7 @@ def IsStationary (S : Set OmegaOne) : Prop :=
 /-- Every tail `Ioi α` is a club in `OmegaOne`. -/
 private theorem isClub_Ioi (α : OmegaOne) : IsClub (Ioi α) := by
   refine ⟨?_, fun ⟨M, hM⟩ ↦ ?_⟩
-  · have heq : Ioi α = (Iic α)ᶜ := by ext x; simp
+  · have heq : Ioi α = (Iic α)ᶜ := by ext x; simp only [mem_Ioi, compl_Iic]
     rw [heq]
     exact (OmegaOne.isOpen_Iic α).isClosed_compl
   · obtain ⟨β, hβ⟩ := exists_gt (max α M)
@@ -166,7 +166,7 @@ theorem exists_ulam_partition :
     push Not at hall
     have hcnt : (Set.univ : Set OmegaOne).Countable := by
       have heq : (Set.univ : Set OmegaOne) = ⋃ n : ℕ, { α : OmegaOne | nOf α = n } := by
-        ext α; simp
+        ext α; simp only [mem_univ, mem_iUnion, mem_ofPred_eq, exists_eq']
       rw [heq]
       exact countable_iUnion fun n ↦ (hall n).countable
     exact not_countable_univ hcnt
@@ -175,10 +175,10 @@ theorem exists_ulam_partition :
   have hemb_inj : Injective (fun k : ℕ ↦ (emb k).val) := Subtype.val_injective.comp emb.injective
   refine ⟨U (emb 0).val n₀, fun k ↦ U (emb (k + 1)).val n₀, ?_, ?_, ?_, ?_⟩
   · have hEq : nOf (emb 0).val = n₀ := (emb 0).property
-    simpa [hEq] using hnOf (emb 0).val
+    simpa only [mem_ofPred_eq, hEq] using hnOf (emb 0).val
   · intro k
     have hEq : nOf (emb (k + 1)).val = n₀ := (emb (k + 1)).property
-    simpa [hEq] using hnOf (emb (k + 1)).val
+    simpa only [mem_ofPred_eq, hEq] using hnOf (emb (k + 1)).val
   · intro k
     exact hU_disj n₀ (hemb_inj.ne (Nat.zero_ne_add_one k))
   · intro i j hij
@@ -234,9 +234,10 @@ private theorem listIsPrefixOf_of_isPrefix {w₁ w₂ : List Bool} {c : ℕ → 
     (h12 : w₁ <+: w₂) (h2c : ListIsPrefixOf w₂ c) : ListIsPrefixOf w₁ c := by
   obtain ⟨t, rfl⟩ := h12
   intro i
-  have hi : i.val < (w₁ ++ t).length := by simp [i.isLt.trans_le (Nat.le_add_right _ _)]
+  have hi : i.val < (w₁ ++ t).length := by simp only [List.length_append,
+      i.isLt.trans_le (Nat.le_add_right _ _)]
   have := h2c ⟨i.val, hi⟩
-  simpa [List.getElem_append_left i.isLt] using this
+  simpa only [Fin.getElem_fin, List.getElem_append_left i.isLt] using this
 
 /-- Given a prefix `w : List Bool` and a countable set `S` of binary sequences, there exists a
 sequence extending `w` outside `S`. -/
@@ -263,7 +264,7 @@ theorem exists_seq_extending_avoiding (w : List Bool) {S : Set (ℕ → Bool)}
     rw [not_nonempty_iff_eq_empty, sdiff_eq_empty] at hempty
     exact huniv_not_cnt (hpre_cnt.mono hempty)
   refine ⟨emb g, fun i ↦ ?_, hg⟩
-  simp [emb, i.isLt]
+  simp only [i.isLt, ↓reduceDIte, Fin.getElem_fin, emb]
 
 /-- Target prefix assigned to `α : OmegaOne` via the Ulam pieces `statAk`. -/
 def tagOf (α : OmegaOne) : List Bool :=
@@ -424,7 +425,7 @@ private theorem list_prefix_comparable {w₁ w₂ : List Bool} {c : ℕ → Bool
     intro a b ha hb hlen
     refine ⟨b.drop a.length, ?_⟩
     apply List.ext_getElem
-    · simp [hlen]
+    · simp only [List.length_append, List.length_drop, hlen, add_tsub_cancel_of_le]
     · intro i hi1 hi2
       by_cases hia : i < a.length
       · rw [List.getElem_append_left hia]
@@ -433,7 +434,7 @@ private theorem list_prefix_comparable {w₁ w₂ : List Bool} {c : ℕ → Bool
         exact h1'.symm.trans h2'
       · have hi' : a.length ≤ i := not_lt.1 hia
         rw [List.getElem_append_right hi']
-        simp [Nat.add_sub_of_le hi']
+        simp only [List.getElem_drop, Nat.add_sub_of_le hi']
   rcases le_total w₁.length w₂.length with h | h
   · exact Or.inl (aux w₁ w₂ h1 h2 h)
   · exact Or.inr (aux w₂ w₁ h2 h1 h)
@@ -441,7 +442,7 @@ private theorem list_prefix_comparable {w₁ w₂ : List Bool} {c : ℕ → Bool
 private theorem list_prefix_comparable_of_prefix {w₁ w₂ w : List Bool}
     (h1 : w₁ <+: w) (h2 : w₂ <+: w) : w₁ <+: w₂ ∨ w₂ <+: w₁ := by
   let c : ℕ → Bool := fun n ↦ if h : n < w.length then w[n] else false
-  have hc : ListIsPrefixOf w c := fun i ↦ by simp [c, i.isLt]
+  have hc : ListIsPrefixOf w c := fun i ↦ by simp only [i.isLt, ↓reduceDIte, Fin.getElem_fin, c]
   exact list_prefix_comparable (listIsPrefixOf_of_isPrefix h1 hc)
     (listIsPrefixOf_of_isPrefix h2 hc)
 
@@ -516,12 +517,14 @@ def rightChild (t : T) : T := ⟨(t.val.1, t.val.2 ++ [true]), t.property⟩
 private theorem lt_leftChild (t : T) : t < leftChild t := by
   refine lt_of_le_of_ne (Or.inl ⟨rfl, List.prefix_append _ _⟩) fun h ↦ ?_
   have := congrArg (fun u : T ↦ u.val.2.length) h
-  simp [leftChild] at this
+  simp only [leftChild, List.length_append, List.length_cons, List.length_nil, zero_add,
+      Nat.left_eq_add, one_ne_zero] at this
 
 private theorem lt_rightChild (t : T) : t < rightChild t := by
   refine lt_of_le_of_ne (Or.inl ⟨rfl, List.prefix_append _ _⟩) fun h ↦ ?_
   have := congrArg (fun u : T ↦ u.val.2.length) h
-  simp [rightChild] at this
+  simp only [rightChild, List.length_append, List.length_cons, List.length_nil, zero_add,
+      Nat.left_eq_add, one_ne_zero] at this
 
 private theorem prefix_append_singleton_of_strict {w₁ w₂ : List Bool} (hpre : w₁ <+: w₂)
     (hne : w₁ ≠ w₂) : w₁ ++ [false] <+: w₂ ∨ w₁ ++ [true] <+: w₂ := by
@@ -556,7 +559,7 @@ private theorem lt_imp_left_or_right_le {t u : T} (h : t < u) :
       · have heq : k = t.val.2.length := by
           simp [leftChild] at hk; omega
         subst heq
-        simp [hb]
+        simp only [hb, Std.le_refl, List.getElem_append_right, tsub_self, List.getElem_cons_zero]
     · right
       refine Or.inr ⟨hi, hne, fun β hβ ↦ ?_⟩
       have hEq : β = β₀ := hβ.unique hβ₀
@@ -569,7 +572,7 @@ private theorem lt_imp_left_or_right_le {t u : T} (h : t < u) :
       · have heq : k = t.val.2.length := by
           simp [rightChild] at hk; omega
         subst heq
-        simp [hb]
+        simp only [hb, Std.le_refl, List.getElem_append_right, tsub_self, List.getElem_cons_zero]
 
 /-- The predecessors of any node `t : T` are well-ordered. -/
 private theorem wellFounded_lt_Iic (t : T) :
@@ -783,14 +786,14 @@ theorem isClosed_isPath : IsClosed { f : T → Bool | IsPath f } := by
        (⋂ t : T, { f : T → Bool |
           f t = true → f (leftChild t) = true ∨ f (rightChild t) = true })) := by
     ext f
-    simp [IsPath, and_assoc]
+    simp only [IsPath, mem_ofPred_eq, mem_inter_iff, mem_iInter, and_assoc]
   rw [heq]
   refine ((isClosed_iInter fun s ↦ isClosed_iInter fun t ↦ ?_).inter
       (isClosed_iInter fun s ↦ isClosed_iInter fun t ↦ ?_)).inter
     ((isClosed_eval_eq root true).inter (isClosed_iInter fun t ↦ ?_))
   · by_cases h : s ≤ t ∨ t ≤ s
     · have hset : { f : T → Bool | f s = true → f t = true → s ≤ t ∨ t ≤ s } = Set.univ := by
-        ext f; simp [h]
+        ext f; simp only [h, implies_true, ofPred_true, mem_univ]
       rw [hset]; exact isClosed_univ
     · have hset : { f : T → Bool | f s = true → f t = true → s ≤ t ∨ t ≤ s } =
           ({ f : T → Bool | f s = true } ∩ { f : T → Bool | f t = true })ᶜ := by
@@ -804,7 +807,7 @@ theorem isClosed_isPath : IsClosed { f : T → Bool | IsPath f } := by
       rw [hset]
       exact ((isOpen_eval_eq t true).inter (isOpen_eval_eq s false)).isClosed_compl
     · have hset : { f : T → Bool | f t = true → s ≤ t → f s = true } = Set.univ := by
-        ext f; simp [h]
+        ext f; simp only [h, IsEmpty.forall_iff, implies_true, ofPred_true, mem_univ]
       rw [hset]; exact isClosed_univ
   · have hset : { f : T → Bool | f t = true → f (leftChild t) = true ∨ f (rightChild t) = true } =
         ({ f : T → Bool | f t = true } ∩
@@ -853,7 +856,7 @@ private theorem isClopen_cone (t : T) : IsClopen (cone t) := by
 private theorem isClopen_slice (t w : T) : IsClopen (slice t w) := by
   have heq : slice t w = cone t ∩ (cone w)ᶜ := by
     ext x
-    simp [slice, cone]
+    simp only [slice, mem_ofPred_eq, cone, mem_inter_iff, mem_compl_iff, Bool.not_eq_true]
   rw [heq]
   exact (isClopen_cone t).inter (isClopen_cone w).compl
 
@@ -914,16 +917,18 @@ private def strictPrincipal (w : T) (hw : w.val.2 = []) (hwne : w.val.1.Nonempty
     · left
       refine decide_eq_true (lt_of_le_of_ne hL fun hEq ↦ ?_)
       have hlen := congrArg (fun x : T ↦ x.val.2.length) hEq
-      simp [leftChild, hw] at hlen
+      simp only [leftChild, List.length_append, List.length_cons, List.length_nil, zero_add, hw,
+          Nat.add_eq_zero_iff, List.length_eq_zero_iff, one_ne_zero, and_false] at hlen
     · right
       refine decide_eq_true (lt_of_le_of_ne hR fun hEq ↦ ?_)
       have hlen := congrArg (fun x : T ↦ x.val.2.length) hEq
-      simp [rightChild, hw] at hlen
+      simp only [rightChild, List.length_append, List.length_cons, List.length_nil, zero_add, hw,
+          Nat.add_eq_zero_iff, List.length_eq_zero_iff, one_ne_zero, and_false] at hlen
 
 private theorem strictPrincipal_apply (w : T) (hw : w.val.2 = []) (hwne : w.val.1.Nonempty)
     (u : T) : (strictPrincipal w hw hwne).val u = true ↔ u < w := by
   classical
-  simp [strictPrincipal]
+  simp only [strictPrincipal, decide_eq_true_eq]
 
 /-- Basic cylinder neighbourhood determined by a finite set of coordinates `S`. -/
 private def cyl (x : Space) (S : Finset T) : Set Space :=
@@ -931,7 +936,7 @@ private def cyl (x : Space) (S : Finset T) : Set Space :=
 
 private theorem isOpen_cyl (x : Space) (S : Finset T) : IsOpen (cyl x S) := by
   have heq : cyl x S = ⋂ t ∈ S, { y : Space | y.val t = x.val t } := by
-    ext y; simp [cyl]
+    ext y; simp only [cyl, mem_ofPred_eq, mem_iInter]
   rw [heq]
   refine isOpen_biInter_finset fun t _ ↦ ?_
   have heval : Continuous (fun y : Space ↦ y.val t) :=
@@ -1572,7 +1577,8 @@ private theorem exists_clopen_family_of_eberlein {Γ : Type} {e : Space → (Γ 
     obtain ⟨F, hFcov⟩ := hKc.isCompact.elim_finite_subcover (fun x : K ↦ cyl x.val (S x))
       (fun x ↦ isOpen_cyl x.val (S x)) hcov
     have hclopen_cyl : ∀ (x : Space) (S : Finset T), IsClopen (cyl x S) := fun x S ↦ by
-      have heq : cyl x S = ⋂ t ∈ S, { y : Space | y.val t = x.val t } := by ext y; simp [cyl]
+      have heq : cyl x S = ⋂ t ∈ S, { y : Space | y.val t = x.val t } := by ext y; simp only [cyl,
+          mem_ofPred_eq, mem_iInter]
       rw [heq]
       refine S.finite_toSet.isClopen_biInter fun t _ ↦ ?_
       have heval : Continuous (fun y : Space ↦ y.val t) :=
@@ -1610,9 +1616,10 @@ private theorem exists_clopen_family_of_eberlein {Γ : Type} {e : Space → (Γ 
       let σ : Bool := decide (0 < e a γ)
       have hv_pos : 0 < sgnVal σ a γ := by
         by_cases hpos : 0 < e a γ
-        · simp [sgnVal, σ, hpos]
+        · simp only [hpos, decide_true, ↓reduceIte, sgnVal, σ]
         · have hneg : e a γ < 0 := lt_of_le_of_ne (not_lt.1 hpos) ha_ne
-          simp [sgnVal, σ, hpos, hneg]
+          simp only [hpos, decide_false, Bool.false_eq_true, ↓reduceIte, Left.neg_pos_iff, hneg,
+              sgnVal, σ]
       have hvw_ne : sgnVal σ a γ ≠ sgnVal σ b γ := by
         cases hσ : σ
         · simp only [sgnVal, Bool.false_eq_true, ↓reduceIte]
@@ -1694,7 +1701,8 @@ private theorem pi_base_UA {W : Set Space} (hWo : IsOpen W) (hWne : W.Nonempty) 
         intro hEq
         subst hEq
         have h1 := hpref1 ⟨t.val.2.length, by simp [w']⟩
-        simp [w'] at h1
+        simp only [Fin.getElem_fin, Std.le_refl, List.getElem_append_right, tsub_self,
+            List.getElem_cons_zero, Bool.eq_not_self, w'] at h1
       let s : UA := ⟨insert β₁ t.val.1, insert_subset hβ₁A t.property.1,
         (t.property.2.union isClosed_singleton) |> fun h ↦ by rwa [union_singleton] at h⟩
       have hts : t ≤ toNode s :=
@@ -2256,8 +2264,8 @@ private theorem disjointify_slices {W : Set Space} {L₁ : Set T} {tL : L₁ →
   have hConn_symm : ∀ {w₁ w₂ : L₁}, Conn w₁ w₂ → Conn w₂ w₁ := by
     rintro w₁ w₂ ⟨n, f, h0, hn, hf⟩
     refine ⟨n, fun i ↦ f i.rev, ?_, ?_, fun i ↦ ?_⟩
-    · simpa [Fin.rev_zero] using hn
-    · simpa [Fin.rev_last] using h0
+    · simpa only [Fin.rev_zero] using hn
+    · simpa only [Fin.rev_last] using h0
     · have hi := hf ⟨n - 1 - i.val, by omega⟩
       have h1 : (⟨n - 1 - i.val, by omega⟩ : Fin n).castSucc = i.succ.rev := by
         apply Fin.ext; dsimp [Fin.rev]; omega
@@ -2271,7 +2279,7 @@ private theorem disjointify_slices {W : Set Space} {L₁ : Set T} {tL : L₁ →
     let h : Fin ((n + m) + 1) → L₁ := fun i ↦
       if hi : i.val ≤ n then f ⟨i.val, by omega⟩ else g ⟨i.val - n, by omega⟩
     refine ⟨n + m, h, ?_, ?_, fun i ↦ ?_⟩
-    · simp [h, hf0]
+    · simp only [Fin.coe_ofNat_eq_mod, Nat.zero_mod, zero_le, ↓reduceDIte, Fin.zero_eta, hf0, h]
     · dsimp [h]
       split_ifs with hi
       · have hm0 : m = 0 := by omega
@@ -2420,7 +2428,8 @@ private theorem open_subspace_paracompact (W : Set Space) (hWo : IsOpen W) :
     obtain ⟨V₀, hV₀o, hpre⟩ := isOpen_induced_iff.1 (h𝒰Wo u.val u.property)
     refine ⟨V₀ ∩ W, hV₀o.inter hWo, inter_subset_right, ?_⟩
     ext w
-    simp [← hpre]
+    simp only [preimage_inter, Subtype.coe_preimage_self, subset_univ, inf_of_le_left,
+        mem_preimage, ← hpre]
   choose U hUo hUW hUpre using hlift
   have hUcov : ∀ x ∈ W, ∃ u : 𝒰W, x ∈ U u := fun x hxW ↦ by
     have : (⟨x, hxW⟩ : W) ∈ ⋃₀ 𝒰W := h𝒰Wcov.symm ▸ mem_univ _
@@ -2832,11 +2841,13 @@ theorem not_preconnectedSpace : ¬PreconnectedSpace Space := by
     rcases y.property.1 (leftChild root) (rightChild root) hL hy with h | h
     · rcases h with ⟨_, hpre⟩ | ⟨_, hne, _⟩
       · obtain ⟨t, ht⟩ := hpre
-        simp [leftChild, rightChild] at ht
+        simp only [leftChild, List.append_assoc, List.cons_append, List.nil_append, rightChild,
+            List.append_cancel_left_eq, List.cons.injEq, Bool.false_eq_true, false_and] at ht
       · exact hne rfl
     · rcases h with ⟨_, hpre⟩ | ⟨_, hne, _⟩
       · obtain ⟨t, ht⟩ := hpre
-        simp [leftChild, rightChild] at ht
+        simp only [rightChild, List.append_assoc, List.cons_append, List.nil_append, leftChild,
+            List.append_cancel_left_eq, List.cons.injEq, Bool.true_eq_false, false_and] at ht
       · exact hne rfl
 
 /-- `Space` is nontrivial. -/
@@ -2848,11 +2859,13 @@ theorem nontrivial : Nontrivial Space := by
   rcases x.property.1 (leftChild root) (rightChild root) hx hR with h | h
   · rcases h with ⟨_, hpre⟩ | ⟨_, hne, _⟩
     · obtain ⟨t, ht⟩ := hpre
-      simp [leftChild, rightChild] at ht
+      simp only [leftChild, List.append_assoc, List.cons_append, List.nil_append, rightChild,
+          List.append_cancel_left_eq, List.cons.injEq, Bool.false_eq_true, false_and] at ht
     · exact hne rfl
   · rcases h with ⟨_, hpre⟩ | ⟨_, hne, _⟩
     · obtain ⟨t, ht⟩ := hpre
-      simp [leftChild, rightChild] at ht
+      simp only [rightChild, List.append_assoc, List.cons_append, List.nil_append, leftChild,
+          List.append_cancel_left_eq, List.cons.injEq, Bool.true_eq_false, false_and] at ht
     · exact hne rfl
 
 end TopologyByExample.FirstCountableCorsonNonEberlein
@@ -2884,7 +2897,8 @@ private theorem eberleinBox_isOpen {X Γ : Type u} [TopologicalSpace X] {e : X �
       ({ z : X | (1 : ℝ) / (3 * ((m : ℝ) + 1)) < |e z p.1| } ∩
        { z : X | |e z p.1 - (p.2.down : ℝ) / (4 * ((m : ℝ) + 1))| <
           (2 : ℝ) / ((m : ℝ) + 1) }) := by
-    ext z; simp [eberleinBox]
+    ext z; simp only [eberleinBox, one_div, mul_inv_rev, Prod.forall, ULift.forall, mem_ofPred_eq,
+        mem_iInter, mem_inter_iff]
   rw [heq]
   refine isOpen_biInter_finset fun p _ ↦ ?_
   have hcont : Continuous (fun z : X ↦ e z p.1) := (continuous_apply p.1).comp he
@@ -2899,7 +2913,8 @@ private theorem eberleinCell_isClosed {X Γ : Type u} [TopologicalSpace X] {e : 
         (1 : ℝ) / (4 * ((m : ℝ) + 1)) }) ∩
       (⋂ (γ : Γ) (_ : ∀ k : ULift.{u} ℤ, (γ, k) ∉ q),
         { y : X | |e y γ| ≤ (1 : ℝ) / ((m : ℝ) + 1) }) := by
-    ext y; simp [eberleinCell]
+    ext y; simp only [eberleinCell, one_div, mul_inv_rev, Prod.forall, ULift.forall, mem_ofPred_eq,
+        mem_inter_iff, mem_iInter]
   rw [heq]
   refine (isClosed_biInter fun p _ ↦ ?_).inter
     (isClosed_iInter fun γ ↦ isClosed_iInter fun _ ↦ ?_)

@@ -128,7 +128,7 @@ private theorem saturation_inl_singleton (x : X) :
   simp only [saturation_singleton_eq, mem_ofPred_eq, mem_image]
   cases z with
   | inl x' =>
-    simp [specLE_inl_inl_iff]
+    simp only [specLE_inl_inl_iff, Sum.inl.injEq, exists_eq_right]
   | inr y =>
     exact ⟨fun h ↦ (not_specLE_inl_inr x y h).elim,
       by rintro ⟨_, _, h⟩; exact (Sum.inl_ne_inr h).elim⟩
@@ -142,7 +142,7 @@ private theorem saturation_inr_singleton (y : Y) :
     exact ⟨fun h ↦ (not_specLE_inr_inl x y h).elim,
       by rintro ⟨_, _, h⟩; exact (Sum.inr_ne_inl h).elim⟩
   | inr y' =>
-    simp [specLE_inr_inr_iff]
+    simp only [specLE_inr_inr_iff, Sum.inr.injEq, exists_eq_right]
 
 private theorem isSaturated_sum_iff {S : Set (X ⊕ Y)} :
     IsSaturated S ↔ IsSaturated (Sum.inl ⁻¹' S) ∧ IsSaturated (Sum.inr ⁻¹' S) := by
@@ -208,7 +208,7 @@ private theorem directedOn_sum_cases {D : Set (X ⊕ Y)} (hDne : D.Nonempty)
       | inr y => exact (not_specLE_inl_inr a y hac).elim
     · ext z
       cases z with
-      | inl x => simp
+      | inl x => simp only [mem_image, mem_preimage, Sum.inl.injEq, exists_eq_right]
       | inr y =>
         simp only [mem_image, Sum.inl_ne_inr, and_false, exists_false, iff_false]
         intro hy
@@ -232,7 +232,7 @@ private theorem directedOn_sum_cases {D : Set (X ⊕ Y)} (hDne : D.Nonempty)
         cases c with
         | inl c₀ => exact not_specLE_inr_inl c₀ y₀ hy₀c
         | inr c₀ => exact not_specLE_inl_inr x c₀ hxc
-      | inr y => simp
+      | inr y => simp only [mem_image, mem_preimage, Sum.inr.injEq, exists_eq_right]
 
 /-- The disjoint sum of two $T_D$ spaces is $T_D$. -/
 instance [TDSpace X] [TDSpace Y] : TDSpace (X ⊕ Y) where
@@ -253,10 +253,10 @@ theorem tdSpace_sum_iff : TDSpace (X ⊕ Y) ↔ TDSpace X ∧ TDSpace Y := by
   refine ⟨fun h ↦ ⟨⟨fun x ↦ ?_⟩, ⟨fun y ↦ ?_⟩⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
   · have hpre := (h.isLocallyClosed_singleton (Sum.inl x)).preimage continuous_inl
     convert hpre using 1
-    ext x'; simp
+    ext x'; simp only [mem_singleton_iff, mem_preimage, Sum.inl.injEq]
   · have hpre := (h.isLocallyClosed_singleton (Sum.inr y)).preimage continuous_inr
     convert hpre using 1
-    ext y'; simp
+    ext y'; simp only [mem_singleton_iff, mem_preimage, Sum.inr.injEq]
 
 /-- The disjoint sum of two $d$-spaces is a $d$-space. -/
 instance [DSpace X] [DSpace Y] : DSpace (X ⊕ Y) := by
@@ -575,7 +575,7 @@ theorem bSpace_sum_iff : BSpace (X ⊕ Y) ↔ BSpace X ∧ BSpace Y := by
     rw [saturation_inl_singleton] at hopen hxz
     obtain ⟨x', hx', hEq⟩ := hxz
     refine ⟨y, hyU, ?_, Sum.inl_injective hEq ▸ hx'⟩
-    simpa [preimage_image_eq _ Sum.inl_injective] using hopen.preimage continuous_inl
+    simpa only [preimage_image_eq _ Sum.inl_injective] using hopen.preimage continuous_inl
   · obtain ⟨z, hz, hopen, hyz⟩ :=
       h.exists_open_saturation (Sum.inr '' U) (IsOpenEmbedding.inr.isOpenMap U hU)
         (Sum.inr y) ⟨y, hy, rfl⟩
@@ -583,7 +583,7 @@ theorem bSpace_sum_iff : BSpace (X ⊕ Y) ↔ BSpace X ∧ BSpace Y := by
     rw [saturation_inr_singleton] at hopen hyz
     obtain ⟨y', hy', hEq⟩ := hyz
     refine ⟨w, hwU, ?_, Sum.inr_injective hEq ▸ hy'⟩
-    simpa [preimage_image_eq _ Sum.inr_injective] using hopen.preimage continuous_inr
+    simpa only [preimage_image_eq _ Sum.inr_injective] using hopen.preimage continuous_inr
 
 /-- The disjoint sum of two $C$-spaces is a $C$-space. -/
 instance [CSpace X] [CSpace Y] : CSpace (X ⊕ Y) where
@@ -684,7 +684,7 @@ theorem coreCompactSpace_sum_iff :
       refine ⟨(preimage Sum.inl) '' ℱ', ?_, hℱ'fin.image _, fun a haV ↦ ?_⟩
       · rintro _ ⟨A, hA, rfl⟩
         obtain ⟨W, hW, rfl⟩ := hℱ'sub hA
-        simpa [preimage_image_eq _ Sum.inl_injective] using hW
+        simpa only [preimage_image_eq _ Sum.inl_injective] using hW
       · obtain ⟨A, hAℱ, haA⟩ := mem_sUnion.1 (hVcov haV)
         exact mem_sUnion.2 ⟨Sum.inl ⁻¹' A, ⟨A, hAℱ, rfl⟩, haA⟩
   · obtain ⟨V, hV, hyV, hVU, hwb⟩ :=
@@ -702,7 +702,7 @@ theorem coreCompactSpace_sum_iff :
       refine ⟨(preimage Sum.inr) '' ℱ', ?_, hℱ'fin.image _, fun a haV ↦ ?_⟩
       · rintro _ ⟨A, hA, rfl⟩
         obtain ⟨W, hW, rfl⟩ := hℱ'sub hA
-        simpa [preimage_image_eq _ Sum.inr_injective] using hW
+        simpa only [preimage_image_eq _ Sum.inr_injective] using hW
       · obtain ⟨A, hAℱ, haA⟩ := mem_sUnion.1 (hVcov haV)
         exact mem_sUnion.2 ⟨Sum.inr ⁻¹' A, ⟨A, hAℱ, rfl⟩, haA⟩
 
@@ -775,9 +775,9 @@ instance [KCSpace X] [KCSpace Y] : KCSpace (X ⊕ Y) where
 theorem kcSpace_sum_iff : KCSpace (X ⊕ Y) ↔ KCSpace X ∧ KCSpace Y := by
   refine ⟨fun h ↦ ⟨⟨fun K hK ↦ ?_⟩, ⟨fun K hK ↦ ?_⟩⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
   · have hcl := h.isClosed_of_isCompact (Sum.inl '' K) (hK.image continuous_inl)
-    simpa [preimage_image_eq _ Sum.inl_injective] using hcl.preimage continuous_inl
+    simpa only [preimage_image_eq _ Sum.inl_injective] using hcl.preimage continuous_inl
   · have hcl := h.isClosed_of_isCompact (Sum.inr '' K) (hK.image continuous_inr)
-    simpa [preimage_image_eq _ Sum.inr_injective] using hcl.preimage continuous_inr
+    simpa only [preimage_image_eq _ Sum.inr_injective] using hcl.preimage continuous_inr
 
 /-- The disjoint sum of two locally compact spaces is locally compact. -/
 instance [LocallyCompactSpace X] [LocallyCompactSpace Y] : LocallyCompactSpace (X ⊕ Y) where
@@ -846,12 +846,12 @@ private theorem specLE_some_some_iff {x y : X} : SpecLE (some x) (some y) ↔ Sp
 private theorem saturation_singleton_point :
     saturation ({point} : Set (OpenExtension X)) = univ := by
   ext z
-  simp [saturation_singleton_eq, specLE_point]
+  simp only [saturation_singleton_eq, specLE_point, ofPred_true, mem_univ]
 
 omit [TopologicalSpace X] in
 private theorem preimage_some_insert_point (s : Set (OpenExtension X)) :
     some ⁻¹' insert point s = some ⁻¹' s := by
-  ext; simp
+  ext; simp only [mem_preimage, mem_insert_iff, some_ne_point, false_or]
 
 private theorem saturation_singleton_some (x : X) :
     saturation ({some x} : Set (OpenExtension X)) = some '' saturation ({x} : Set X) := by
@@ -862,7 +862,7 @@ private theorem saturation_singleton_some (x : X) :
     exact ⟨fun h ↦ (not_specLE_some_point x h).elim,
       by rintro ⟨_, _, h⟩; exact (some_ne_point _ h).elim⟩
   | coe y =>
-    simp [specLE_some_some_iff]
+    simp only [specLE_some_some_iff, some_inj, exists_eq_right]
 
 private theorem isSaturated_iff {S : Set (OpenExtension X)} :
     IsSaturated S ↔ (point ∈ S → S = univ) ∧ IsSaturated (some ⁻¹' S) := by
@@ -903,7 +903,8 @@ instance [TDSpace X] : TDSpace (OpenExtension X) where
           fun _ ↦ mem_insert _ _⟩, ?_⟩
       ext z
       cases z with
-      | point => simp
+      | point => simp only [mem_singleton_iff, point_ne_some, mem_inter_iff, mem_image,
+          some_ne_point, and_false, exists_false, mem_insert_iff, or_false, and_true]
       | coe y =>
         simp only [mem_inter_iff, mem_image, some_inj, exists_eq_right, mem_insert_iff,
           some_ne_point, false_or, mem_singleton_iff]
@@ -915,7 +916,7 @@ theorem tdSpace_iff : TDSpace (OpenExtension X) ↔ TDSpace X := by
   refine ⟨fun h ↦ ⟨fun x ↦ ?_⟩, fun _ ↦ inferInstance⟩
   have hpre := (h.isLocallyClosed_singleton (some x)).preimage continuous_some
   convert hpre using 1
-  ext y; simp
+  ext y; simp only [mem_singleton_iff, mem_preimage, some_inj]
 
 /-- The open extension of a $d$-space is a $d$-space. -/
 instance [DSpace X] : DSpace (OpenExtension X) := by
@@ -1068,14 +1069,16 @@ instance [SoberSpace X] : SoberSpace (OpenExtension X) where
             fun _ ↦ mem_insert _ _⟩
         rcases (isPreirreducible_iff_isClosed_union_isClosed.1 hFirr.isPreirreducible) _ _
             hcl1 hcl2 hcov with h1 | h2
-        · exact Or.inl fun x hx ↦ by simpa using h1 hx
-        · exact Or.inr fun x hx ↦ by simpa using h2 hx
+        · exact Or.inl fun x hx ↦ by simpa only [mem_insert_iff, some_ne_point, mem_image,
+            some_inj, exists_eq_right, false_or] using h1 hx
+        · exact Or.inr fun x hx ↦ by simpa only [mem_insert_iff, some_ne_point, mem_image,
+            some_inj, exists_eq_right, false_or] using h2 hx
       obtain ⟨x, hxgen⟩ := QuasiSober.sober hF₀irr (isClosed_iff.1 hFcl).1
       refine ⟨some x, ?_⟩
       rw [IsGenericPoint]
       have hcl : some ⁻¹' closure ({some x} : Set (OpenExtension X)) = closure ({x} : Set X) := by
         rw [isOpenMap_some.preimage_closure_eq_closure_preimage continuous_some]
-        congr 1; ext y; simp
+        congr 1; ext y; simp only [mem_preimage, mem_singleton_iff, some_inj]
       ext z
       cases z with
       | point =>
@@ -1128,7 +1131,7 @@ theorem soberSpace_iff : SoberSpace (OpenExtension X) ↔ SoberSpace X := by
     have h1 := congrArg (preimage some) hzgen.def
     have hcl : some ⁻¹' closure ({some x} : Set (OpenExtension X)) = closure ({x} : Set X) := by
       rw [isOpenMap_some.preimage_closure_eq_closure_preimage continuous_some]
-      congr 1; ext y; simp
+      congr 1; ext y; simp only [mem_preimage, mem_singleton_iff, some_inj]
     rw [hcl, preimage_some_insert_point, preimage_some_image_some] at h1
     exact h1
 
@@ -1301,7 +1304,7 @@ theorem coreCompactSpace_iff : CoreCompactSpace (OpenExtension X) ↔ CoreCompac
     refine ⟨(preimage some) '' ℱ', ?_, hℱ'fin.image _, fun a haV ↦ ?_⟩
     · rintro _ ⟨A, hA, rfl⟩
       obtain ⟨W, hW, rfl⟩ := hℱ'sub hA
-      simpa using hW
+      simpa only [preimage_some_image_some] using hW
     · obtain ⟨A, hAℱ, haA⟩ := mem_sUnion.1 (hVcov haV)
       exact mem_sUnion.2 ⟨some ⁻¹' A, ⟨A, hAℱ, rfl⟩, haA⟩
 
@@ -1477,7 +1480,8 @@ private theorem specLE_some_some_iff {x y : X} : SpecLE (some x) (some y) ↔ Sp
 private theorem saturation_singleton_point :
     saturation ({point} : Set (ClosedExtension X)) = {point} := by
   ext z
-  simp [saturation_singleton_eq, specLE_point_left_iff]
+  simp only [saturation_singleton_eq, specLE_point_left_iff, ofPred_eq_eq_singleton,
+      mem_singleton_iff]
 
 private theorem saturation_singleton_some (x : X) :
     saturation ({some x} : Set (ClosedExtension X)) =
@@ -1485,8 +1489,8 @@ private theorem saturation_singleton_some (x : X) :
   ext z
   simp only [saturation_singleton_eq, mem_ofPred_eq, mem_insert_iff, mem_image]
   cases z with
-  | point => simp [specLE_point_right]
-  | coe y => simp [specLE_some_some_iff]
+  | point => simp only [specLE_point_right, some_ne_point, and_false, exists_false, or_false]
+  | coe y => simp only [specLE_some_some_iff, some_ne_point, some_inj, exists_eq_right, false_or]
 
 private theorem isSaturated_iff {S : Set (ClosedExtension X)} :
     IsSaturated S ↔ (S.Nonempty → point ∈ S) ∧ IsSaturated (some ⁻¹' S) := by
@@ -1521,15 +1525,17 @@ private theorem isCompact_iff {K : Set (ClosedExtension X)} :
     · have hEq : K = insert point (some '' (some ⁻¹' K)) := by
         ext z
         cases z with
-        | point => simp [hp]
-        | coe x => simp
+        | point => simp only [hp, mem_insert_iff, mem_image, mem_preimage, some_ne_point,
+            and_false, exists_false, or_false]
+        | coe x => simp only [mem_insert_iff, some_ne_point, mem_image, mem_preimage, some_inj,
+            exists_eq_right, false_or]
       rw [hEq]
       exact (hK.image continuous_some).insert point
     · have hEq : K = some '' (some ⁻¹' K) := by
         ext z
         cases z with
-        | point => simp [hp]
-        | coe x => simp
+        | point => simp only [hp, mem_image, mem_preimage, some_ne_point, and_false, exists_false]
+        | coe x => simp only [mem_image, mem_preimage, some_inj, exists_eq_right]
       rw [hEq]
       exact hK.image continuous_some
 
@@ -1566,7 +1572,8 @@ instance [TDSpace X] : TDSpace (ClosedExtension X) where
         isClosedEmbedding_some.isClosedMap F hF, ?_⟩
       ext z
       cases z with
-      | point => simp
+      | point => simp only [mem_singleton_iff, point_ne_some, mem_inter_iff, mem_insert_iff,
+          mem_image, some_ne_point, and_false, exists_false, or_false]
       | coe y =>
         simp only [mem_inter_iff, mem_insert_iff, some_ne_point, false_or, mem_image, some_inj,
           exists_eq_right, mem_singleton_iff]
@@ -1578,7 +1585,7 @@ theorem tdSpace_iff : TDSpace (ClosedExtension X) ↔ TDSpace X := by
   refine ⟨fun h ↦ ⟨fun x ↦ ?_⟩, fun _ ↦ inferInstance⟩
   have hpre := (h.isLocallyClosed_singleton (some x)).preimage continuous_some
   convert hpre using 1
-  ext y; simp
+  ext y; simp only [mem_singleton_iff, mem_preimage, some_inj]
 
 /-- The closed extension of a $d$-space is a $d$-space. -/
 instance [DSpace X] : DSpace (ClosedExtension X) := by
@@ -1677,12 +1684,14 @@ theorem wellFilteredSpace_iff : WellFilteredSpace (ClosedExtension X) ↔ WellFi
     | coe x =>
       refine mem_insert_of_mem _ ⟨x, hsub fun K hK ↦ ?_, rfl⟩
       have hmem := hz (insert point (some '' K)) ⟨K, hK, rfl⟩
-      simpa using hmem
+      simpa only [mem_insert_iff, some_ne_point, mem_image, some_inj, exists_eq_right,
+          false_or] using hmem
   obtain ⟨_, ⟨K, hK, rfl⟩, hKU⟩ := h.exists_subset_of_sInter_subset 𝒦' (h𝒦ne.image _) hdir'
     hprop' (insert point (some '' U)) (isOpen_insert_point_image hU) hsub'
   refine ⟨K, hK, fun x hx ↦ ?_⟩
   have hmem := hKU (mem_insert_of_mem _ ⟨x, hx, rfl⟩)
-  simpa using hmem
+  simpa only [mem_insert_iff, some_ne_point, mem_image, some_inj, exists_eq_right,
+      false_or] using hmem
 
 /-- The closed extension of a sober space is sober. -/
 instance [SoberSpace X] : SoberSpace (ClosedExtension X) where
@@ -1694,8 +1703,8 @@ instance [SoberSpace X] : SoberSpace (ClosedExtension X) where
     · have hEq : some '' (some ⁻¹' F) = F := by
         ext z
         cases z with
-        | point => simp [hp]
-        | coe x => simp
+        | point => simp only [mem_image, mem_preimage, some_ne_point, and_false, exists_false, hp]
+        | coe x => simp only [mem_image, mem_preimage, some_inj, exists_eq_right]
       have hF₀irr : IsIrreducible (some ⁻¹' F) := by
         refine ⟨?_, ?_⟩
         · obtain ⟨z, hz⟩ := hFirr.nonempty
@@ -1709,8 +1718,8 @@ instance [SoberSpace X] : SoberSpace (ClosedExtension X) where
           rcases (isPreirreducible_iff_isClosed_union_isClosed.1 hFirr.isPreirreducible) _ _
               (isClosedEmbedding_some.isClosedMap _ hZ₁)
               (isClosedEmbedding_some.isClosedMap _ hZ₂) hcov with h1 | h2
-          · exact Or.inl fun x hx ↦ by simpa using h1 hx
-          · exact Or.inr fun x hx ↦ by simpa using h2 hx
+          · exact Or.inl fun x hx ↦ by simpa only [mem_image, some_inj, exists_eq_right] using h1 hx
+          · exact Or.inr fun x hx ↦ by simpa only [mem_image, some_inj, exists_eq_right] using h2 hx
       obtain ⟨x, hxgen⟩ := QuasiSober.sober hF₀irr (hFcl.preimage continuous_some)
       refine ⟨some x, ?_⟩
       rw [IsGenericPoint, ← image_singleton, isClosedEmbedding_some.closure_image_eq, hxgen.def,
@@ -1763,7 +1772,8 @@ private theorem interior_saturation_singleton_some (x : X) :
         intro a ha
         have hmem : some a ∈ saturation ({some x} : Set (ClosedExtension X)) := interior_subset ha
         rw [saturation_singleton_some] at hmem
-        simpa using hmem
+        simpa only [mem_insert_iff, some_ne_point, mem_image, some_inj, exists_eq_right,
+            false_or] using hmem
       exact interior_maximal hsub
         (isOpen_interior : IsOpen (interior (saturation ({some x} : Set (ClosedExtension X))))).1 hz
   · refine interior_maximal ?_ (isOpen_insert_point_image isOpen_interior)
@@ -1854,7 +1864,7 @@ theorem coreCompactSpace_iff : CoreCompactSpace (ClosedExtension X) ↔ CoreComp
   · rintro _ ⟨A, ⟨hAℱ, hAne⟩, rfl⟩
     rcases mem_insert_iff.1 (hℱ'sub hAℱ) with hpt | ⟨W, hW, rfl⟩
     · exact (hAne hpt).elim
-    · simpa using hW
+    · simpa only [preimage_some_insert_point, preimage_some_image_some] using hW
   · obtain ⟨A, hAℱ, haA⟩ := mem_sUnion.1 (hVcov haV)
     have hAne : A ≠ {point} := fun hEq ↦ some_ne_point a (mem_singleton_iff.1 (hEq ▸ haA))
     exact mem_sUnion.2 ⟨some ⁻¹' A, ⟨A, ⟨hAℱ, hAne⟩, rfl⟩, haA⟩
@@ -1893,7 +1903,7 @@ theorem coherentSpace_iff : CoherentSpace (ClosedExtension X) ↔ CoherentSpace 
     ((hK₁.image continuous_some).insert point) (isSaturated_insert_point_image hS₁)
     ((hK₂.image continuous_some).insert point) (isSaturated_insert_point_image hS₂)
   have hpre := isCompact_iff.1 hc
-  simpa using hpre
+  simpa only [preimage_inter, preimage_some_insert_point, preimage_some_image_some] using hpre
 
 /-- The closed extension of a Noetherian space is Noetherian. -/
 instance [NoetherianSpace X] : NoetherianSpace (ClosedExtension X) :=
@@ -2021,7 +2031,8 @@ theorem scottTopologySpace_of_closedExtension [ScottTopologySpace (ClosedExtensi
             obtain ⟨d, hdD, hdpt⟩ := hptScott.2 D hDne hDdir point hs rfl
             exact (hpD (mem_singleton_iff.1 hdpt ▸ hdD)).elim
           | coe s₀ =>
-            have hs₀U : s₀ ∈ U := by simpa using hsU
+            have hs₀U : s₀ ∈ U := by simpa only [mem_insert_iff, some_ne_point, mem_image,
+                some_inj, exists_eq_right, false_or] using hsU
             have hD₀ne : (some ⁻¹' D).Nonempty := by
               obtain ⟨z, hz⟩ := hDne
               cases z with
@@ -2041,7 +2052,7 @@ theorem scottTopologySpace_of_closedExtension [ScottTopologySpace (ClosedExtensi
                   | coe x => exact specLE_some_some_iff.2 (hu x hd))⟩
             obtain ⟨d, hd, hdU⟩ := hdir (some ⁻¹' D) hD₀ne hD₀dir s₀ hlub hs₀U
             exact ⟨some d, hd, mem_insert_of_mem _ ⟨d, hdU, rfl⟩⟩
-      simpa using hU'open.1
+      simpa only [preimage_some_insert_point, preimage_some_image_some] using hU'open.1
 
 end Transfers
 
@@ -2072,7 +2083,7 @@ private theorem specLE_prod_iff {p q : X × Y} :
 private theorem saturation_singleton_prod (p : X × Y) :
     saturation ({p} : Set (X × Y)) = saturation ({p.1} : Set X) ×ˢ saturation ({p.2} : Set Y) := by
   ext ⟨a, b⟩
-  simp [saturation_singleton_eq, specLE_prod_iff]
+  simp only [saturation_singleton_eq, specLE_prod_iff, mem_ofPred_eq, mem_prod]
 
 private theorem isSaturated_prod {S : Set X} {T : Set Y} (hS : IsSaturated S) (hT : IsSaturated T) :
     IsSaturated (S ×ˢ T) :=
@@ -2112,10 +2123,12 @@ theorem tdSpace_prod_iff [Nonempty X] [Nonempty Y] : TDSpace (X × Y) ↔ TDSpac
   refine ⟨fun h ↦ ⟨⟨fun x ↦ ?_⟩, ⟨fun y ↦ ?_⟩⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
   · have hpre := (h.isLocallyClosed_singleton (x, Classical.arbitrary Y)).preimage
       (continuous_id.prodMk (continuous_const (y := Classical.arbitrary Y)))
-    convert hpre using 1; ext a; simp
+    convert hpre using 1; ext a; simp only [mem_singleton_iff, id_eq, mem_preimage, Prod.mk.injEq,
+        and_true]
   · have hpre := (h.isLocallyClosed_singleton (Classical.arbitrary X, y)).preimage
       ((continuous_const (y := Classical.arbitrary X)).prodMk continuous_id)
-    convert hpre using 1; ext b; simp
+    convert hpre using 1; ext b; simp only [mem_singleton_iff, id_eq, mem_preimage, Prod.mk.injEq,
+        true_and]
 
 /-- The product of two $d$-spaces is a $d$-space. -/
 instance [DSpace X] [DSpace Y] : DSpace (X × Y) := by
@@ -2221,14 +2234,15 @@ theorem soberSpace_prod_iff [Nonempty X] [Nonempty Y] :
     have hF'irr : IsIrreducible (F ×ˢ closure ({y₀} : Set Y)) := by
       rw [← hF'eq]
       have himg : (fun x : X ↦ (x, y₀)) '' F = F ×ˢ ({y₀} : Set Y) := by
-        ext ⟨a, b⟩; simp [eq_comm]
+        ext ⟨a, b⟩; simp only [mem_image, eq_comm, Prod.mk.injEq, ↓existsAndEq, true_and, mem_prod,
+            mem_singleton_iff]
       rw [← himg]
       exact (hFirr.image _ (continuous_id.prodMk continuous_const).continuousOn).closure
     obtain ⟨⟨x, y⟩, hgen⟩ := QuasiSober.sober hF'irr hF'cl
     refine ⟨x, ?_⟩
     rw [IsGenericPoint]
     have hEq : closure ({x} : Set X) ×ˢ closure ({y} : Set Y) = F ×ˢ closure ({y₀} : Set Y) := by
-      simpa [← singleton_prod_singleton, closure_prod_eq] using hgen.def
+      simpa only [← singleton_prod_singleton, closure_prod_eq] using hgen.def
     ext a
     constructor
     · intro ha
@@ -2246,14 +2260,15 @@ theorem soberSpace_prod_iff [Nonempty X] [Nonempty Y] :
     have hF'irr : IsIrreducible (closure ({x₀} : Set X) ×ˢ F) := by
       rw [← hF'eq]
       have himg : (fun y : Y ↦ (x₀, y)) '' F = ({x₀} : Set X) ×ˢ F := by
-        ext ⟨a, b⟩; simp [eq_comm, and_comm]
+        ext ⟨a, b⟩; simp only [mem_image, eq_comm, Prod.mk.injEq, and_comm, ↓existsAndEq, true_and,
+            mem_prod, mem_singleton_iff]
       rw [← himg]
       exact (hFirr.image _ (continuous_const.prodMk continuous_id).continuousOn).closure
     obtain ⟨⟨x, y⟩, hgen⟩ := QuasiSober.sober hF'irr hF'cl
     refine ⟨y, ?_⟩
     rw [IsGenericPoint]
     have hEq : closure ({x} : Set X) ×ˢ closure ({y} : Set Y) = closure ({x₀} : Set X) ×ˢ F := by
-      simpa [← singleton_prod_singleton, closure_prod_eq] using hgen.def
+      simpa only [← singleton_prod_singleton, closure_prod_eq] using hgen.def
     ext b
     constructor
     · intro hb
@@ -2284,7 +2299,7 @@ theorem bSpace_prod_iff [Nonempty X] [Nonempty Y] : BSpace (X × Y) ↔ BSpace X
     rw [saturation_singleton_prod] at hopen hmem
     have hpre : (fun a : X ↦ (a, y₀)) ⁻¹' (saturation ({x'} : Set X) ×ˢ saturation ({y'} : Set Y)) =
         saturation ({x'} : Set X) := by
-      ext a; simp [hmem.2]
+      ext a; simp only [hmem.2, mk_preimage_prod_left]
     exact ⟨x', hx'U, hpre ▸ hopen.preimage (continuous_id.prodMk continuous_const), hmem.1⟩
   · let x₀ : X := Classical.arbitrary X
     obtain ⟨⟨x', y'⟩, ⟨_, hy'V⟩, hopen, hmem⟩ :=
@@ -2292,7 +2307,7 @@ theorem bSpace_prod_iff [Nonempty X] [Nonempty Y] : BSpace (X × Y) ↔ BSpace X
     rw [saturation_singleton_prod] at hopen hmem
     have hpre : (fun b : Y ↦ (x₀, b)) ⁻¹' (saturation ({x'} : Set X) ×ˢ saturation ({y'} : Set Y)) =
         saturation ({y'} : Set Y) := by
-      ext b; simp [hmem.1]
+      ext b; simp only [hmem.1, mk_preimage_prod_right]
     exact ⟨y', hy'V, hpre ▸ hopen.preimage (continuous_const.prodMk continuous_id), hmem.2⟩
 
 /-- The product of two $C$-spaces is a $C$-space. -/
@@ -2386,7 +2401,7 @@ theorem coreCompactSpace_prod_iff [Nonempty X] [Nonempty Y] :
       fun a ha ↦ ?_⟩
     · rintro _ ⟨O, hO, rfl⟩
       obtain ⟨A, hA, rfl⟩ := hℱ'sub hO
-      simpa using hA
+      simpa only [mem_univ, mk_preimage_prod_left] using hA
     · obtain ⟨O, hOℱ, haO⟩ := mem_sUnion.1 (hWcov ha)
       exact mem_sUnion.2 ⟨(fun a ↦ (a, y₀)) ⁻¹' O, ⟨O, hOℱ, rfl⟩, haO⟩
   · let x₀ : X := Classical.arbitrary X
@@ -2404,7 +2419,7 @@ theorem coreCompactSpace_prod_iff [Nonempty X] [Nonempty Y] :
       fun b hb ↦ ?_⟩
     · rintro _ ⟨O, hO, rfl⟩
       obtain ⟨B, hB, rfl⟩ := hℱ'sub hO
-      simpa using hB
+      simpa only [mem_univ, mk_preimage_prod_right] using hB
     · obtain ⟨O, hOℱ, hbO⟩ := mem_sUnion.1 (hWcov hb)
       exact mem_sUnion.2 ⟨(fun b ↦ (x₀, b)) ⁻¹' O, ⟨O, hOℱ, rfl⟩, hbO⟩
 
@@ -2470,7 +2485,8 @@ instance [NoetherianSpace X] [NoetherianSpace Y] : NoetherianSpace (X × Y) := b
           have hfin : ∀ s : Finset ℬ₀, ((⋂ B ∈ s, A B) ∩ (F : Set X)).Nonempty := by
             intro s
             induction s using Finset.induction_on with
-            | empty => simpa using hFne
+            | empty => simpa only [Finset.notMem_empty, iInter_of_empty, iInter_univ, subset_univ,
+                inf_of_le_right] using hFne
             | @insert b s _ ihs =>
               have hopen_s : IsOpen (⋂ B ∈ s, A B) := isOpen_biInter_finset fun B _ ↦ hAopen B
               have h := hFirr.isPreirreducible (A b) (⋂ B ∈ s, A B) (hAopen b) hopen_s
@@ -2618,7 +2634,8 @@ theorem coherentSpace_prod_of_finite_right [CoherentSpace X] [Finite Y] :
     have hEq : K₁ ∩ K₂ =
         ⋃ y : Y, ({x : X | (x, y) ∈ K₁} ∩ {x : X | (x, y) ∈ K₂}) ×ˢ ({y} : Set Y) := by
       ext ⟨x, y⟩
-      simp
+      simp only [mem_inter_iff, mem_iUnion, mem_prod, mem_ofPred_eq, mem_singleton_iff,
+          exists_eq_right']
     rw [hEq]
     refine isCompact_iUnion fun y ↦ ?_
     have h1 := isCompact_slice_of_isCompact_isSaturated hK₁ hS₁ y
@@ -3113,7 +3130,7 @@ theorem scottTopologySpace_prod_of_finite_right [ScottTopologySpace X] [Finite Y
       have hsaty_open : IsOpen (saturation ({y} : Set Y)) := isOpen_sInter fun _ h ↦ h.1
       refine ⟨Wy ×ˢ saturation ({y} : Set Y), fun ⟨a, b⟩ ⟨haWy, hb⟩ ↦ ?_,
         hWyopen.prod hsaty_open, hxyW, mem_saturation_singleton y⟩
-      have hyb : SpecLE y b := by simpa [saturation_singleton_eq] using hb
+      have hyb : SpecLE y b := by simpa only [saturation_singleton_eq, mem_ofPred_eq] using hb
       exact isSaturated_iff_forall_specLE.1 hsat (a, y) haWy (a, b)
         (specLE_prod_iff.2 ⟨specLE_refl a, hyb⟩)
 
@@ -3130,7 +3147,7 @@ theorem kcSpace_of_prod_left [Nonempty Y] [KCSpace (X × Y)] : KCSpace X where
     have hcl := KCSpace.isClosed_of_isCompact (K ×ˢ ({y₀} : Set Y)) (hK.prod isCompact_singleton)
     have hpre := hcl.preimage (continuous_id.prodMk (continuous_const (y := y₀)))
     convert hpre using 1
-    ext x; simp
+    ext x; simp only [id_eq, mem_singleton_iff, mk_preimage_prod_left]
 
 /-- If `X × Y` is KC and `X` is nonempty, then `Y` is KC. -/
 theorem kcSpace_of_prod_right [Nonempty X] [KCSpace (X × Y)] : KCSpace Y := by
@@ -3215,8 +3232,9 @@ private theorem isClosed_of_isCompact_of_infty_notMem [T2Space X] {K : Set (OneP
   have hEq : ((↑) : X → OnePoint X) '' (((↑) : X → OnePoint X) ⁻¹' K) = K := by
     ext z
     induction z using _root_.OnePoint.rec with
-    | infty => simp [hinf]
-    | coe x => simp
+    | infty => simp only [mem_image, mem_preimage, OnePoint.coe_ne_infty, and_false, exists_false,
+        hinf]
+    | coe x => simp only [mem_image, mem_preimage, OnePoint.some_eq_iff, exists_eq_right]
   have hK₀ : IsCompact (((↑) : X → OnePoint X) ⁻¹' K) :=
     _root_.OnePoint.isOpenEmbedding_coe.isInducing.isCompact_iff.2 (hEq.symm ▸ hK)
   rw [← hEq]
@@ -3298,7 +3316,8 @@ theorem kcSpace_of_t2_of_firstCountable [T2Space X] [FirstCountableTopology X] :
         have hEq : (((↑) : X → OnePoint X) ⁻¹' K) ∩ C =
             ((↑) : X → OnePoint X) ⁻¹' (K ∩ ((↑) : X → OnePoint X) '' C) := by
           ext y
-          simp
+          simp only [mem_inter_iff, mem_preimage, preimage_inter, mem_image, OnePoint.some_eq_iff,
+              exists_eq_right]
         rw [hEq]
         exact hKC_cl.preimage _root_.OnePoint.continuous_coe
       have hmem : x ∈ (((↑) : X → OnePoint X) ⁻¹' K) ∩ C :=

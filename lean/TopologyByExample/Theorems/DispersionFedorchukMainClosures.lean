@@ -397,7 +397,7 @@ theorem cardinality_c (d : Diamond) : #(SmallFedorchuk.Space d) = 𝔠 := by
     · rw [Set.not_nonempty_iff_eq_empty] at htne
       refine ⟨∅, fun x hx ↦ ?_⟩
       have := htcov hx
-      simp [htne] at this
+      simp only [htne, mem_empty_iff_false, iUnion_of_empty, iUnion_empty] at this
   have : AnticompactSpace (SmallFedorchuk.Space d) := SmallFedorchuk.anticompactSpace d
   have hfin : (univ : Set (SmallFedorchuk.Space d)).Finite :=
     AnticompactSpace.finite_of_isCompact univ isCompact_univ
@@ -569,7 +569,7 @@ theorem withOrigins_totallyDisconnectedSpace {X : Type*} [TopologicalSpace X] [T
         obtain ⟨xz, iz, rfl⟩ := WithOrigins.exists_mk z
         have hxz : xz = p := by
           have := hproj (mem_image_of_mem _ hz) (mem_image_of_mem _ ha)
-          simpa [WithOrigins.proj_mk] using this
+          simpa only [WithOrigins.proj_mk] using this
         subst xz
         cases iz <;> simp
       have hdisj : Disjoint (s ∩ range (WithOrigins.chart (p := p) false))
@@ -578,13 +578,13 @@ theorem withOrigins_totallyDisconnectedSpace {X : Type*} [TopologicalSpace X] [T
         rintro z ⟨hzs, ⟨x₁, hx₁⟩⟩ ⟨_, ⟨x₂, hx₂⟩⟩
         have hxz : WithOrigins.proj z = p := by
           have := hproj (mem_image_of_mem _ hzs) (mem_image_of_mem _ ha)
-          simpa [WithOrigins.proj_mk] using this
+          simpa only [WithOrigins.proj_mk] using this
         have hx1p : x₁ = p := by
           have := congrArg WithOrigins.proj hx₁
-          simpa [WithOrigins.chart_apply, WithOrigins.proj_mk, hxz] using this
+          simpa only [WithOrigins.chart_apply, WithOrigins.proj_mk, hxz] using this
         have hx2p : x₂ = p := by
           have := congrArg WithOrigins.proj hx₂
-          simpa [WithOrigins.chart_apply, WithOrigins.proj_mk, hxz] using this
+          simpa only [WithOrigins.chart_apply, WithOrigins.proj_mk, hxz] using this
         subst x₁; subst x₂
         exact Bool.false_ne_true (WithOrigins.origin_injective (hx₁.trans hx₂.symm))
       have hcov : s ⊆ range (WithOrigins.chart (p := p) false) ∪
@@ -661,7 +661,7 @@ theorem withOrigins_not_semiregularSpace {X : Type*} [TopologicalSpace X] [T1Spa
   obtain ⟨x, hx⟩ := hUsub ht_int
   have hxp : x = p := by
     have := congrArg WithOrigins.proj hx
-    simpa [WithOrigins.chart_apply, WithOrigins.proj_mk] using this
+    simpa only [WithOrigins.chart_apply, WithOrigins.proj_mk] using this
   subst x
   exact Bool.false_ne_true (WithOrigins.origin_injective hx)
 
@@ -682,7 +682,8 @@ theorem withOrigins_t2Space_of_isOpen_singleton {X : Type*} [TopologicalSpace X]
         Set (WithOrigins X p Bool)) := fun i ↦ by
       have heq : ({WithOrigins.origin (X := X) (p := p) i} : Set (WithOrigins X p Bool)) =
           WithOrigins.chart (p := p) i '' {p} := by
-        ext z; simp [WithOrigins.origin, WithOrigins.chart_apply]
+        ext z; simp only [WithOrigins.origin, mem_singleton_iff, WithOrigins.chart_apply,
+            image_singleton]
       rw [heq]
       exact (WithOrigins.isOpenEmbedding_chart (p := p) i).isOpenMap _ hopen
     exact ⟨_, _, hopen_orig ia, hopen_orig ib, rfl, rfl, disjoint_singleton.mpr hxy⟩
@@ -699,7 +700,8 @@ theorem withOrigins_card_eq {X : Type*} [Infinite X] {p : X} :
       obtain ⟨x, i, rfl⟩ := WithOrigins.exists_mk y
       exact ⟨(x, i), rfl⟩
     calc #(WithOrigins X p Bool) ≤ #(X × Bool) := Cardinal.mk_le_of_surjective hsurj
-      _ = #X * 2 := by simp
+      _ = #X * 2 := by simp only [Cardinal.mk_prod, Cardinal.lift_uzero, Cardinal.mk_fintype,
+          Fintype.card_bool, Nat.cast_ofNat, Cardinal.lift_ofNat]
       _ = #X := Cardinal.mul_eq_left (Cardinal.aleph0_le_mk X)
           ((by norm_num : (2 : Cardinal) ≤ ℵ₀).trans (Cardinal.aleph0_le_mk X)) (by norm_num)
   · exact Cardinal.mk_le_of_injective (WithOrigins.chart_injective (p := p) false)
@@ -774,7 +776,9 @@ theorem cardinality_le_two_pow_c (d : Diamond) :
   obtain ⟨B, hBbasis, ⟨hBemb⟩⟩ := (Fedorchuk.weightAtMostContinuum (h := d)).out
   have hBcard : #B ≤ 𝔠 := by
     calc #B ≤ #(ULift.{0} ℕ → ULift.{0} (Fin 2)) := Cardinal.mk_le_of_injective hBemb.injective
-      _ = 2 ^ ℵ₀ := by simp
+      _ = 2 ^ ℵ₀ := by simp only [Cardinal.mk_pi, Cardinal.mk_fintype, Fintype.card_ulift,
+          Fintype.card_fin, Nat.cast_ofNat, Cardinal.prod_const, Cardinal.lift_eq_id, id_eq,
+          Cardinal.mk_eq_aleph0, Cardinal.two_power_aleph0]
       _ = 𝔠 := by rw [Cardinal.two_power_aleph0]
   have hinj : Injective (fun x : Fedorchuk.Space d ↦ {U : B | x ∈ U.val}) := by
     intro x y hxy
@@ -1179,12 +1183,12 @@ theorem not_coherentSpace : ¬CoherentSpace CircleDoubledSequence := by
       have hz10 : z₁ = CircleDoubledSequence.seqPt 0 := hEq
       subst hz10
       by_cases hz20 : z₂ = CircleDoubledSequence.seqPt 0
-      · simp [g, hz20] at hz₂
+      · simp only [hz20, ↓reduceIte, reduceCtorEq, g] at hz₂
       · simp only [g, hz20, ↓reduceIte] at hz₂
         exact hz20 (CircleDoubledSequence.pt.inj hz₂)
     · intro hz
       refine ⟨CircleDoubledSequence.pt z, ⟨⟨z, rfl⟩, ⟨z, ?_⟩⟩, rfl⟩
-      simp [g, mem_compl_singleton_iff.mp hz]
+      simp only [mem_compl_singleton_iff.mp hz, ↓reduceIte, g]
   have hcompl_comp : IsCompact ({CircleDoubledSequence.seqPt 0}ᶜ : Set Circle) := by
     rw [← himg]
     exact hInter.image CircleDoubledSequence.continuous_proj
@@ -1230,7 +1234,7 @@ private theorem seqPt_isolated (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
       dsimp [CircleDoubledSequence.seqAngle]; positivity
     have hle : CircleDoubledSequence.seqAngle n ≤ 1 := by
       dsimp [CircleDoubledSequence.seqAngle]; rw [div_le_one (by positivity)]; linarith
-    have h1 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp
+    have h1 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp only [Circle.exp_zero]
     exact hpos.ne' (Circle.exp_injOn_Icc hlt ⟨hpos.le, hle⟩ ⟨le_rfl, zero_le_one⟩
       (h.trans h1.symm))
   have h1 : Tendsto (fun m : ℕ ↦ (m : ℝ) + 4) atTop atTop :=
@@ -1240,7 +1244,7 @@ private theorem seqPt_isolated (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
       funext fun m ↦ one_div _
     rw [hfun]; exact tendsto_inv_atTop_zero.comp h1
   have hseq : Tendsto CircleDoubledSequence.seqPt atTop (𝓝 (1 : Circle)) := by
-    have h0 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp
+    have h0 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp only [Circle.exp_zero]
     rw [← h0]; exact (Circle.exp.continuous.tendsto 0).comp hang
   let r₀ : ℝ := dist (CircleDoubledSequence.seqPt n) 1 / 2
   have hr₀ : 0 < r₀ := half_pos (dist_pos.mpr hne1)
@@ -1400,12 +1404,12 @@ theorem locallyCompactSpace : LocallyCompactSpace CircleDoubledSequence := by
         have hwn : w ≠ CircleDoubledSequence.seqPt n :=
           fun h ↦ hyne (congrArg CircleDoubledSequence.pt h)
         refine ⟨w, (Metric.mem_ball.mp hyball).le.trans hδε, ?_⟩
-        simp [g, hwn]
+        simp only [hwn, ↓reduceIte, g]
       | twin m =>
         by_cases hmn : m = n
         · subst hmn
           refine ⟨CircleDoubledSequence.seqPt m, Metric.mem_closedBall_self (half_pos hε).le, ?_⟩
-          simp [g]
+          simp only [↓reduceIte, g]
         · have hge := hδsep m hmn
           have hlt : dist (CircleDoubledSequence.seqPt m) (CircleDoubledSequence.seqPt n) < δ :=
             Metric.mem_ball.mp hyball
@@ -1504,7 +1508,8 @@ theorem secondCategory : ¬IsMeagre (univ : Set CircleDoubledSequence) := by
         obtain ⟨V, hVo, rfl⟩ := isOpen_induced_iff.mp hs
         refine ⟨CircleDoubledSequence.proj ⁻¹' (V ∩ U),
           (hVo.inter hUo).preimage CircleDoubledSequence.continuous_proj, ?_⟩
-        ext ⟨z, hz⟩; simp [f, CircleDoubledSequence.proj, hz]
+        ext ⟨z, hz⟩; simp only [preimage_inter, mem_inter_iff, mem_preimage,
+            CircleDoubledSequence.proj, hz, and_true, f]
       · rintro ⟨W, hWo, rfl⟩
         exact hWo.preimage (CircleDoubledSequence.continuous_pt.comp continuous_subtypeVal)
     · have hrange : range f = CircleDoubledSequence.proj ⁻¹' U := by
@@ -1586,15 +1591,18 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet CircleDoubledSeque
       have hg_cont : ContinuousAt g (Circle.exp t) := by
         have hmul : Continuous (fun z : Circle ↦ ((z * (Circle.exp t)⁻¹ : Circle) : ℂ)) :=
           continuous_subtypeVal.comp (continuous_id.mul continuous_const)
-        have h1 : ((Circle.exp t * (Circle.exp t)⁻¹ : Circle) : ℂ) = 1 := by simp
+        have h1 : ((Circle.exp t * (Circle.exp t)⁻¹ : Circle) : ℂ) = 1 := by simp only [
+            mul_inv_cancel, Circle.coe_one]
         have harg : ContinuousAt Complex.arg ((Circle.exp t * (Circle.exp t)⁻¹ : Circle) : ℂ) := by
           rw [h1]; exact Complex.continuousAt_arg (Or.inl (by norm_num))
         exact ContinuousAt.comp (f := fun z : Circle ↦ ((z * (Circle.exp t)⁻¹ : Circle) : ℂ))
           harg hmul.continuousAt
-      have hgt : g (Circle.exp t) = 0 := by simp [g]
+      have hgt : g (Circle.exp t) = 0 := by simp only [Circle.coe_mul, Circle.coe_inv,
+          Circle.coe_exp, ne_eq, Complex.exp_ne_zero, not_false_eq_true, mul_inv_cancel₀,
+          Complex.arg_one, g]
       obtain ⟨r, hr, hrball⟩ := Metric.continuousAt_iff.mp hg_cont ε hε
       refine ⟨r, hr, fun z hz ↦ ?_⟩
-      have hgz : |g z| < ε := by simpa [hgt, Real.dist_eq] using hrball hz
+      have hgz : |g z| < ε := by simpa only [hgt, dist_zero_right, Real.norm_eq_abs] using hrball hz
       refine ⟨t + g z, hδV (by
         change dist (t + g z) t < δ
         rw [Real.dist_eq, add_sub_cancel_left]
@@ -1607,7 +1615,7 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet CircleDoubledSeque
         rw [Circle.norm_coe, Complex.ofReal_one, one_mul] at h
         exact h
       rw [hexpg]
-      simp
+      simp only [mul_inv_cancel_comm_assoc]
     have hU₁o : IsOpen U₁ := hexp_open _ isOpen_Ioo
     have hU₂o : IsOpen U₂ := hexp_open _ isOpen_Ioo
     have hdisj : Disjoint U₁ U₂ := by
@@ -1653,8 +1661,9 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet CircleDoubledSeque
           exact h
         dsimp only [t]
         split_ifs
-        · rw [Circle.exp_add, hexp_α]; simp
-        · rw [Circle.exp_add, Circle.exp_two_pi, mul_one, Circle.exp_add, hexp_α]; simp
+        · rw [Circle.exp_add, hexp_α]; simp only [mul_inv_cancel_comm_assoc]
+        · rw [Circle.exp_add, Circle.exp_two_pi, mul_one, Circle.exp_add, hexp_α]; simp only [
+            mul_inv_cancel_comm_assoc]
       have ht_lo : (q₁ : ℝ) < t := by
         have hle : (q₁ : ℝ) ≤ t := by
           dsimp only [t]; split_ifs with h
@@ -1858,7 +1867,9 @@ theorem not_lindelofSpace (hCH : 𝔠 = Cardinal.aleph 1) :
     exact (mem_singleton_iff.mp hab) ▸ hbt
   have hcount : Countable infiniteMADFamily := Set.countable_univ_iff.mp (htc.mono hsub)
   have hle : 𝔠 ≤ ℵ₀ := by
-    calc 𝔠 ≤ #(ℕ → Bool) := by simp [Cardinal.two_power_aleph0]
+    calc 𝔠 ≤ #(ℕ → Bool) := by simp only [Cardinal.mk_pi, Cardinal.mk_fintype, Fintype.card_bool,
+        Nat.cast_ofNat, Cardinal.prod_const, Cardinal.lift_eq_id, id_eq, Cardinal.mk_eq_aleph0,
+        Cardinal.two_power_aleph0, Std.le_refl]
       _ ≤ #infiniteMADFamily := Cardinal.mk_le_of_injective fun x y h ↦
           MADPsiSpace.injective_binaryPoint (congrArg PsiSpace.point h)
       _ ≤ ℵ₀ := Cardinal.mk_le_aleph0_iff.mpr hcount
@@ -2259,7 +2270,7 @@ private theorem fanSeq_tendsto : Tendsto fanSeq atTop (𝓝 KnasterDowkerBouquet
     have h2 : (fun n : ℕ ↦ (1 : ℝ) / ((n : ℝ) + 10)) = fun n : ℕ ↦ ((n : ℝ) + 10)⁻¹ :=
       funext fun n ↦ one_div _
     rw [h2]; exact tendsto_inv_atTop_zero.comp h1
-  simpa [KnasterDowkerBouquet.witnessParam] using tendsto_const_nhds.add h0
+  simpa only [one_div, KnasterDowkerBouquet.witnessParam, add_zero] using tendsto_const_nhds.add h0
 
 /-- Open embedding from `{q : KnasterKuratowski.params // q ≠ baseParam}` into
 `KnasterDowkerBouquet.KInner`. -/
@@ -2340,11 +2351,12 @@ private theorem card_kInner : #KnasterDowkerBouquet.KInner = 𝔠 := by
         by_cases h1 : q₁ = KnasterKuratowski.baseParam <;>
           by_cases h2 : q₂ = KnasterKuratowski.baseParam
         · exact h1.trans h2.symm
-        · simp [h1, h2] at hEq
-        · simp [h1, h2] at hEq
+        · simp only [h1, ↓reduceDIte, h2, ne_eq, reduceCtorEq] at hEq
+        · simp only [h1, ↓reduceDIte, ne_eq, h2, reduceCtorEq] at hEq
         · simp only [h1, h2, ↓reduceDIte] at hEq
           exact congrArg Subtype.val (isHomeomorph_paramsToKInner.injective (Sum.inl.inj hEq))
-      simpa [Cardinal.mk_sum] using Cardinal.mk_le_of_injective hf
+      simpa only [ge_iff_le, Cardinal.mk_sum, Cardinal.lift_eq_id, id_eq, Cardinal.mk_fintype,
+          Fintype.card_unique, Nat.cast_one] using Cardinal.mk_le_of_injective hf
     have hcard : #KnasterKuratowski.params = 𝔠 := by
       rw [← Cardinal.mk_congr KnasterKuratowski.paramsHomeomorph.toEquiv]
       exact FanCardinality.punctured
@@ -2383,7 +2395,7 @@ private theorem card_bouquet {D : Type} [Nonempty D] (hD : #D ≤ 𝔠) :
     have h1 : (1 : Cardinal) ≤ 𝔠 := Cardinal.one_le_aleph0.trans Cardinal.aleph0_le_continuum
     exact (add_le_add h1 h2).trans_eq (Cardinal.add_eq_self Cardinal.aleph0_le_continuum)
   · have hpos : (1 : Cardinal) ≤ #D := Cardinal.one_le_iff_ne_zero.mpr (Cardinal.mk_ne_zero D)
-    have hle : 𝔠 ≤ #D * 𝔠 := by simpa using mul_le_mul' hpos (le_refl 𝔠)
+    have hle : 𝔠 ≤ #D * 𝔠 := by simpa only [one_mul] using mul_le_mul' hpos (le_refl 𝔠)
     exact hle.trans (le_trans (le_add_left le_rfl) (le_add_left le_rfl))
 
 /-- `#OmegaOne ≤ 𝔠`. -/
@@ -2434,8 +2446,8 @@ private theorem card_pointAttachment {X : Type} [Infinite X] (p : X) :
       dsimp only [f] at hEq
       by_cases h1 : z₁ = PointAttachment.point p <;> by_cases h2 : z₂ = PointAttachment.point p
       · exact h1.trans h2.symm
-      · simp [h1, h2] at hEq
-      · simp [h1, h2] at hEq
+      · simp only [h1, ↓reduceIte, h2, reduceCtorEq] at hEq
+      · simp only [h1, ↓reduceIte, h2, reduceCtorEq] at hEq
       · simp only [h1, h2, ↓reduceIte] at hEq
         rcases PointAttachment.eq_base_or_point p z₁ with ⟨x₁, rfl⟩ | rfl
         · rcases PointAttachment.eq_base_or_point p z₂ with ⟨x₂, rfl⟩ | rfl
@@ -2443,7 +2455,8 @@ private theorem card_pointAttachment {X : Type} [Infinite X] (p : X) :
           · exact (h2 rfl).elim
         · exact (h1 rfl).elim
     calc #(PointAttachment p) ≤ #(X ⊕ PUnit.{1}) := Cardinal.mk_le_of_injective hf
-      _ = #X + 1 := by simp [Cardinal.mk_sum]
+      _ = #X + 1 := by simp only [Cardinal.mk_sum, Cardinal.lift_eq_id, id_eq, Cardinal.mk_fintype,
+          Fintype.card_unique, Nat.cast_one, Cardinal.aleph0_le_mk, Cardinal.add_one_of_aleph0_le]
       _ = #X := Cardinal.add_eq_left (Cardinal.aleph0_le_mk X)
           (Cardinal.one_le_aleph0.trans (Cardinal.aleph0_le_mk X))
   · exact Cardinal.mk_le_of_injective (f := PointAttachment.base p)
@@ -2778,7 +2791,7 @@ private theorem bouquet_not_pseudocompact_of_bounded {D : Type} [TopologicalSpac
           have heq : (g ∘ KnasterDowkerBouquet.petal d₀) =
               fun w : KnasterDowkerBouquet.KInner ↦
                 max 0 (r - dist w.val.val q) / dist w.val.val q := by
-            funext w; simp [g]
+            funext w; simp only [ne_eq, comp_apply, ↓reduceIte, g]
           rw [heq]
           exact ((continuous_const.max (continuous_const.sub
             ((continuous_subtypeVal.comp continuous_subtypeVal).dist
@@ -2790,7 +2803,7 @@ private theorem bouquet_not_pseudocompact_of_bounded {D : Type} [TopologicalSpac
         filter_upwards [(KnasterDowkerBouquet.isOpenEmbedding_petal d).isOpen_range.mem_nhds
           ⟨z, rfl⟩] with u hu
         obtain ⟨w, rfl⟩ := hu
-        simp [g, hdd]
+        simp only [ne_eq, hdd, ↓reduceIte, g]
   obtain ⟨M, hM⟩ := (hp.bddAbove_and_bddBelow_range ⟨g, hg_cont⟩).1
   let δ : ℝ := min (r / 2) (r / (2 * (max M 0 + 1)))
   have hδ : 0 < δ := lt_min (half_pos hr) (by positivity)
@@ -2888,7 +2901,7 @@ private theorem bouquet_not_pseudocompactSpace {D : Type} [TopologicalSpace D] [
             have heq : (g ∘ KnasterDowkerBouquet.petal d₀) =
                 fun w : KnasterDowkerBouquet.KInner ↦
                   max 0 (dist w.val.val KnasterDowkerBouquet.kApex.val - R) := by
-              funext w; simp [g]
+              funext w; simp only [ne_eq, comp_apply, ↓reduceIte, g]
             rw [heq]
             exact (continuous_const.max (((continuous_subtypeVal.comp continuous_subtypeVal).dist
               continuous_const).sub continuous_const)).continuousAt
@@ -2897,7 +2910,7 @@ private theorem bouquet_not_pseudocompactSpace {D : Type} [TopologicalSpace D] [
           filter_upwards [(KnasterDowkerBouquet.isOpenEmbedding_petal d).isOpen_range.mem_nhds
             ⟨z, rfl⟩] with u hu
           obtain ⟨w, rfl⟩ := hu
-          simp [g, hdd]
+          simp only [ne_eq, hdd, ↓reduceIte, g]
     obtain ⟨M, hM⟩ := (hp.bddAbove_and_bddBelow_range ⟨g, hg_cont⟩).1
     apply hbdd
     rw [Metric.isBounded_iff_subset_closedBall KnasterDowkerBouquet.kApex.val]
@@ -3385,7 +3398,7 @@ private theorem attached_bouquet_not_limitPointCompact {D : Type} [TopologicalSp
           R + (n : ℝ) ≤ dist (buildU n).val.val KnasterDowkerBouquet.kApex.val := by
         intro n
         induction n with
-        | zero => simpa using hU_ge0
+        | zero => simpa only [CharP.cast_eq_zero, add_zero, ne_eq] using hU_ge0
         | succ k ih => push_cast; linarith [hU_succ k]
       have hU_strict : StrictMono
           (fun n ↦ dist (buildU n).val.val KnasterDowkerBouquet.kApex.val) :=
@@ -3515,7 +3528,7 @@ private theorem omegaOne_not_sigmaLocallyFiniteBase : ¬SigmaLocallyFiniteBase O
     exact (hinf_idx.image hinj.injOn) (hVfin.subset hsub)
   have hcount : {U ∈ ⋃ n, B n | U.Nonempty}.Countable := by
     have heq : {U ∈ ⋃ n, B n | U.Nonempty} = ⋃ n, {U ∈ B n | U.Nonempty} := by
-      ext U; simp
+      ext U; simp only [mem_iUnion, mem_ofPred_eq, exists_and_right]
     rw [heq]
     exact countable_iUnion fun n ↦ (hfin n).countable
   have hbasis' : IsTopologicalBasis {U ∈ ⋃ n, B n | U.Nonempty} :=
@@ -3553,7 +3566,7 @@ private theorem omegaOne_not_sigmaLocallyFiniteBase : ¬SigmaLocallyFiniteBase O
     · rw [Set.not_nonempty_iff_eq_empty] at htne
       refine ⟨∅, fun x hx ↦ ?_⟩
       have := htcov hx
-      simp [htne] at this
+      simp only [htne, mem_empty_iff_false, iUnion_of_empty, iUnion_empty] at this
   exact OmegaOne.not_compactSpace this
 
 end KnasterHelpers
@@ -4543,7 +4556,8 @@ theorem not_countablyTightSpace : ¬CountablyTightSpace UltrafilterCap.fanPower 
     · have hsub : {t | g t = 0} ⊆ (I : Set unitInterval) := by
         intro t ht
         by_contra hnot
-        simp [g, hnot] at ht
+        simp only [ite_eq_left_iff, one_ne_zero, imp_false, Decidable.not_not,
+            SetLike.setOfPred_mem_eq, hnot, g] at ht
       exact I.finite_toSet.subset hsub
   obtain ⟨B, hBA, hBc, h0B⟩ := hct_pow.out A zeroFn h0cl
   have hunion_count : (⋃ g ∈ B, {t | g t = 0}).Countable :=

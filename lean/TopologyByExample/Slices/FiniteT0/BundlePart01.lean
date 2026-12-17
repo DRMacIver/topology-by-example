@@ -56,7 +56,7 @@ def SimplexBoundaryExtension (X : Type*) [TopologicalSpace X] : Prop :=
 /-- A standard simplex has closed boundary. -/
 theorem isClosed_simplexBoundary (n : ℕ) : IsClosed (simplexBoundary n) := by
   have heq : simplexBoundary n = ⋃ i : Fin (n + 1), {s : StdSimplex ℝ (Fin (n + 1)) |
-      s.weights i = 0} := by ext s; simp [simplexBoundary]
+      s.weights i = 0} := by ext s; simp only [simplexBoundary, mem_ofPred_eq, mem_iUnion]
   rw [heq]
   exact isClosed_iUnion_of_finite fun i ↦ isClosed_eq
     (StdSimplex.continuous_weights_apply ℝ i) continuous_const
@@ -75,20 +75,22 @@ private theorem eq_single_or_eq_single_of_mem_simplexBoundary_one
   fin_cases i
   · right
     have h0 : s.weights 0 = 0 := hi
-    have h1 : s.weights 1 = 1 := by simpa [h0] using s.total_fin_two
+    have h1 : s.weights 1 = 1 := by simpa only [Fin.isValue, h0, zero_add] using s.total_fin_two
     ext1
     ext j
     fin_cases j
-    · simpa [StdSimplex.single] using h0
-    · simpa [StdSimplex.single] using h1
+    · simpa only [Fin.zero_eta, Fin.isValue, StdSimplex.single, ne_eq, zero_ne_one,
+        not_false_eq_true, Finsupp.single_eq_of_ne] using h0
+    · simpa only [Fin.mk_one, Fin.isValue, StdSimplex.single, Finsupp.single_eq_same] using h1
   · left
     have h1 : s.weights 1 = 0 := hi
-    have h0 : s.weights 0 = 1 := by simpa [h1] using s.total_fin_two
+    have h0 : s.weights 0 = 1 := by simpa only [Fin.isValue, h1, add_zero] using s.total_fin_two
     ext1
     ext j
     fin_cases j
-    · simpa [StdSimplex.single] using h0
-    · simpa [StdSimplex.single] using h1
+    · simpa only [Fin.zero_eta, Fin.isValue, StdSimplex.single, Finsupp.single_eq_same] using h0
+    · simpa only [Fin.mk_one, Fin.isValue, StdSimplex.single, ne_eq, one_ne_zero,
+        not_false_eq_true, Finsupp.single_eq_of_ne] using h1
 
 /-- Every boundary map from the one-simplex to a path-connected space extends
 over the simplex. -/
@@ -164,7 +166,8 @@ private theorem weights_face_at {n : ℕ} (i : Fin (n + 2)) (t : Δ n) (j : Fin 
 private def dropFace {n : ℕ} (i : Fin (n + 2)) (t : Δ (n + 1))
     (h : t.weights i = 0) : Δ n where
   weights := Finsupp.equivFunOnFinite.symm (fun j ↦ t.weights (i.succAbove j))
-  nonneg j := by simp
+  nonneg j := by simp only [Finsupp.coe_zero, Pi.zero_apply,
+      Finsupp.equivFunOnFinite_symm_apply_apply, StdSimplex.weights_nonneg]
   total := by
     rw [Finsupp.sum_fintype _ _ (by simp)]
     simp only [Finsupp.equivFunOnFinite_symm_apply_apply]
@@ -255,7 +258,7 @@ private theorem continuousOn_finset_iUnion_closed {Z : Type*} [TopologicalSpace 
     ContinuousOn f (⋃ i ∈ s, U i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty => simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, continuousOn_empty]
   | insert i s hi ih =>
     rw [Finset.set_biUnion_insert]
     exact (hf _ (Finset.mem_insert_self _ _)).union_of_isClosed
@@ -446,7 +449,11 @@ private theorem concreteAugmentation_comp_boundary (R : Type) [CommRing R] :
     classical
     ext b
     by_cases h : a = b <;> simp [h]
-  simp [concreteBoundary_single, Fin.sum_univ_two, hmul]
+  simp only [Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+      concreteBoundary_single, Finsupp.smul_single, smul_eq_mul, Finsupp.single_mul,
+      Fin.sum_univ_two, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, pow_zero, hmul,
+      Nat.mod_succ, pow_one, Finsupp.single_neg, neg_mul, map_add, concreteAugmentation_single,
+      map_neg, add_neg_cancel, LinearMap.zero_comp, LinearMap.zero_apply]
 
 private theorem cone_face_last (hX : SimplexBoundaryExtension X) (x : X) (s : Simplex X 0) :
     face (cone hX x 0 s) (1 : Fin 2) = ContinuousMap.const _ x :=
@@ -470,7 +477,8 @@ theorem concreteBoundary_exact_augmentation (R : Type) [CommRing R]
     change (∑ i : Fin 2, (-1 : R) ^ i.val • Finsupp.single (face (cone hX x 0 s) i) r) +
         Finsupp.single (ContinuousMap.const _ x) r = Finsupp.single s r
     rw [Fin.sum_univ_two, cone_face_zero, cone_face_last]
-    simp
+    simp only [Nat.reduceAdd, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, pow_zero, one_smul,
+        Nat.mod_succ, pow_one, neg_smul, neg_add_cancel_right]
   intro c
   constructor
   · intro hc
@@ -591,10 +599,10 @@ private def collapseFn {A : Type u} (V : Set A) (a : A) : OnePoint V := by
 
 private theorem collapseFn_mem {A : Type u} {V : Set A} {a : A} (h : a ∈ V) :
     collapseFn V a = (↑(⟨a, h⟩ : V) : OnePoint V) := by
-  simp [collapseFn, h]
+  simp only [collapseFn, h, ↓reduceDIte]
 
 private theorem collapseFn_notMem {A : Type u} {V : Set A} {a : A} (h : a ∉ V) :
-    collapseFn V a = ∞ := by simp [collapseFn, h]
+    collapseFn V a = ∞ := by simp only [collapseFn, h, ↓reduceDIte]
 
 /-- Collapse the complement of an open subset to the point at infinity. -/
 def collapse {A : Type u} [TopologicalSpace A] [T2Space A]
@@ -835,7 +843,8 @@ private theorem inflation_projective [Finite F] (P : Rep.{u} ℚ G) [Projective 
     let avg : P →ₗ[ℚ] E :=
       (Fintype.card F : ℚ)⁻¹ • ∑ a : F, (E.ρ (1, a)).comp l.hom.toLinearMap
     have havg (x : P) : avg x = (Fintype.card F : ℚ)⁻¹ • ∑ a : F, E.ρ (1, a) (l.hom x) := by
-      simp [avg, LinearMap.sum_apply]
+      simp only [LinearMap.smul_apply, LinearMap.sum_apply, LinearMap.coe_comp,
+          IntertwiningMap.coe_toLinearMap, Function.comp_apply, avg]
     have hmix (a b : G × F) (y : E) : E.ρ a (E.ρ b y) = E.ρ (a * b) y := by
       rw [map_mul]
       rfl
@@ -1057,7 +1066,8 @@ theorem exists_epi_secondHomology_of_partial_resolution
   let M := F.mapHomologicalComplex (ComplexShape.down ℕ)
   let φ := (HomologicalComplex.shortComplexFunctor D (ComplexShape.down ℕ) 2).map (M.map m)
   have hm₂ : m.f 2 = 𝟙 _ := by
-    simp [m, completionMap, ChainComplex.mkHom, ChainComplex.mkHomAux]
+    simp only [completionMap, ChainComplex.mkHom, Nat.reduceAdd, ChainComplex.mkHomAux,
+        Nat.rec_zero, ↓reduceDIte, Category.comp_id, m]
   have h₂ : IsIso φ.τ₂ := by
     change IsIso (F.map (m.f 2))
     rw [hm₂, F.map_id]
@@ -1114,10 +1124,12 @@ private def deckPermutation : Representation R G (S →₀ R) where
   toFun g := Finsupp.lmapDomain R R (g • ·)
   map_one' := by
     refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext fun r ↦ ?_
-    simp
+    simp only [one_smul, LinearMap.coe_comp, Function.comp_apply, lsingle_apply, lmapDomain_apply,
+        mapDomain_single, FunLike.coe_one_eq_id, id_eq]
   map_mul' g h := by
     refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext fun r ↦ ?_
-    simp [mul_smul]
+    simp only [mul_smul, LinearMap.coe_comp, Function.comp_apply, lsingle_apply, lmapDomain_apply,
+        mapDomain_single, FunLike.coe_mul_eq_comp]
 
 @[simp]
 private theorem deckPermutation_single (g : G) (s : S) (r : R) :
@@ -1166,7 +1178,8 @@ private theorem coinvariantBasisMap_bijective :
       _ = _ := by rw [deckPermutation_single, hg]
   have hright : coinvariantBasisMap R q h_invariant ∘ₗ inv = LinearMap.id := by
     refine Finsupp.lhom_ext' fun t ↦ LinearMap.ext fun r ↦ ?_
-    simp [inv, coinvariantBasisMap, basisMap_single, h_lift t]
+    simp only [coinvariantBasisMap, LinearMap.coe_comp, Function.comp_apply, lsingle_apply,
+        basisMap_single, Representation.Coinvariants.lift_mk, h_lift t, LinearMap.id_comp, inv]
   exact ⟨(show Function.LeftInverse inv (coinvariantBasisMap R q h_invariant) from
     fun x ↦ LinearMap.congr_fun hleft x).injective,
     (show Function.RightInverse inv (coinvariantBasisMap R q h_invariant) from
@@ -1190,7 +1203,8 @@ private theorem deckPermutation_projective :
     let l : (S →₀ R) →ₗ[R] E :=
       Finsupp.lsum R fun s ↦ LinearMap.smulRight LinearMap.id (E.ρ (g s) (x (q s)))
     have hl (s : S) (r : R) : l (Finsupp.single s r) = r • E.ρ (g s) (x (q s)) := by
-      simp [l]
+      simp only [coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe, id_eq, zero_smul,
+          sum_single_index, l]
     let ff : Rep.of (deckPermutation R G S) ⟶ E := Rep.ofHom ⟨l, fun a ↦ by
       refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext fun r ↦ ?_
       simp [hl, hmul, h_invariant]⟩
@@ -1247,7 +1261,7 @@ private def simplexHomeomorph (n : ℕ) :
       exact congrArg (fun f : simplexCarrier n ↦ f.val i) h
     · rintro ⟨v, hv, hs⟩
       refine ⟨⟨Finsupp.equivFunOnFinite.symm v, fun i ↦ hv i, ?_⟩, rfl⟩
-      simpa [Finsupp.sum_fintype] using hs
+      simpa only [implies_true, sum_fintype, equivFunOnFinite_symm_apply_apply] using hs
   let e := Equiv.ofBijective F hF
   refine
     { toEquiv := e
@@ -1323,7 +1337,7 @@ private abbrev deckComplex : ChainComplex (Rep.{u} R G) ℕ where
   d i j := if h : j + 1 = i then eqToHom (by rw [h]) ≫ deckBoundary R j else 0
   shape i j hij := by
     have hh : ¬(j + 1 = i) := fun h ↦ hij h
-    simp [hh]
+    simp only [hh, ↓reduceDIte]
   d_comp_d' i j k hij hjk := by
     change j + 1 = i at hij
     change k + 1 = j at hjk
@@ -1371,7 +1385,8 @@ private theorem deckAug_comp :
     rw [concreteBoundary_single, Fin.sum_univ_two, map_add, map_smul, map_smul]
     rw [deckAug_single R (s.comp (stdFaceMap 0)) r,
       deckAug_single R (s.comp (stdFaceMap 1)) r]
-    simp
+    simp only [Nat.reduceAdd, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, pow_zero, one_smul,
+        Nat.mod_succ, pow_one, neg_smul, add_neg_cancel]
 
 private def deckToSingle : deckComplex (E := E) R ⟶
     (ChainComplex.single₀ (Rep.{u} R G)).obj (Rep.trivial R G (ULift.{u} R)) :=
@@ -1757,7 +1772,7 @@ private theorem cone_surjective (h : Nonempty (sphere (0 : E) 1)) :
   by_cases hx : (x : E) = 0
   · obtain ⟨z⟩ := h
     refine ⟨(1, z), Subtype.ext ?_⟩
-    simp [cone, hx]
+    simp only [cone, ContinuousMap.coe_mk, Icc.coe_one, sub_self, zero_smul, hx]
   · let t : I := ⟨1 - ‖(x : E)‖, sub_nonneg.mpr (norm_ball x), sub_le_self _ (norm_nonneg _)⟩
     let z : sphere (0 : E) 1 := ⟨‖(x : E)‖⁻¹ • (x : E), by
       rw [mem_sphere, dist_zero_right, norm_smul, Real.norm_eq_abs,
@@ -1891,7 +1906,8 @@ private def ofChart (n : ℕ) (p : chartSet n) : StdSimplex ℝ (Fin (n + 2)) wh
     · exact sub_nonneg.mpr p.property.2
     · exact p.property.1 j
   total := by
-    simpa [Finsupp.sum_fintype] using sum_omitted n p
+    simpa only [implies_true, Finsupp.sum_fintype,
+        Finsupp.equivFunOnFinite_symm_apply_apply] using sum_omitted n p
 
 private theorem ofChart_weights (n : ℕ) (p : chartSet n) (i : Fin (n + 2)) :
     (ofChart n p).weights i = omitted n p i := rfl
@@ -1923,7 +1939,7 @@ private def chart (n : ℕ) : StdSimplex ℝ (Fin (n + 2)) ≃ₜ chartSet n whe
 private theorem chartSet_closed (n : ℕ) : IsClosed (chartSet n) := by
   have he : chartSet n = (⋂ i, {p : E n | 0 ≤ p i}) ∩ {p : E n | total n p ≤ 1} := by
     ext p
-    simp [chartSet]
+    simp only [chartSet, mem_ofPred_eq, mem_inter_iff, mem_iInter]
   rw [he]
   exact (isClosed_iInter fun i ↦ isClosed_le continuous_const
     (PiLp.continuous_apply _ _ i)).inter (isClosed_le (continuous_total n) continuous_const)
@@ -1931,7 +1947,7 @@ private theorem chartSet_closed (n : ℕ) : IsClosed (chartSet n) := by
 private theorem chartPositive_open (n : ℕ) : IsOpen (chartPositive n) := by
   have he : chartPositive n = (⋂ i, {p : E n | 0 < p i}) ∩ {p : E n | total n p < 1} := by
     ext p
-    simp [chartPositive]
+    simp only [chartPositive, mem_ofPred_eq, mem_inter_iff, mem_iInter]
   rw [he]
   exact (isOpen_iInter_of_finite fun i ↦ isOpen_lt continuous_const
     (PiLp.continuous_apply _ _ i)).inter (isOpen_lt (continuous_total n) continuous_const)
@@ -1944,7 +1960,7 @@ private theorem chartSet_convex (n : ℕ) : Convex ℝ (chartSet n) := by
   calc
     a * total n p + b * total n q ≤ a * 1 + b * 1 :=
       add_le_add (mul_le_mul_of_nonneg_left hp.2 ha) (mul_le_mul_of_nonneg_left hq.2 hb)
-    _ = 1 := by simpa using hab
+    _ = 1 := by simpa only [mul_one] using hab
 
 private theorem chartSet_isBounded (n : ℕ) : Bornology.IsBounded (chartSet n) := by
   have hr : range (fun s ↦ ((chart n) s : E n)) = chartSet n := by
@@ -1988,14 +2004,16 @@ private theorem adjoint_interior (n : ℕ) : interior (chartSet n) = chartPositi
     obtain ⟨ε, hε, hpos⟩ := localTest (dir := dir)
     have hb := hε.1 i
     change 0 ≤ p i + ε * (-EuclideanSpace.single i 1 : E n) i at hb
-    simp [EuclideanSpace.single] at hb
+    simp only [EuclideanSpace.single, PiLp.neg_apply, PiLp.single_eq_same, mul_neg, mul_one,
+        le_add_neg_iff_add_le, zero_add] at hb
     linarith
   · by_contra! hh
     let dir : E n := EuclideanSpace.single 0 1
     obtain ⟨ε, hε, hpos⟩ := localTest (dir := dir)
     have hb := hε.2
     change ∑ i, (p i + ε * dir i) ≤ 1 at hb
-    have hd : ∑ i, dir i = 1 := by simp [dir, EuclideanSpace.single, PiLp.single_apply]
+    have hd : ∑ i, dir i = 1 := by simp only [EuclideanSpace.single, PiLp.single_apply,
+        Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, dir]
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, hd, mul_one] at hb
     exact (not_lt_of_ge hb) (by change 1 ≤ ∑ i, p i at hh; linarith)
 
@@ -2185,9 +2203,10 @@ theorem not_eulerZero_of_aspherical_free_nonabelian (comparison : AsphericalFree
     intro i _ hi
     have : Subsingleton (SingularHomology ℚ X i) :=
       ((comparison X ha free).2.1 i (by simp only [Finset.mem_range] at hi; omega)).2
-    simp [Module.finrank_zero_of_subsingleton]
+    simp only [Int.reduceNeg, Module.finrank_zero_of_subsingleton, CharP.cast_eq_zero, mul_zero]
   rw [Finset.sum_range_succ, Finset.sum_range_succ] at hsmall
-  simp [h0] at hsmall
+  simp only [Finset.range_zero, Int.reduceNeg, Finset.sum_empty, pow_zero, h0, Nat.cast_one,
+      mul_one, zero_add, pow_one, neg_mul, one_mul] at hsmall
   omega
 
 /-- A simply connected aspherical space has the homology of a point, by the graph comparison
@@ -2310,12 +2329,12 @@ end Decidable
 /-- On the whole type, the relative and absolute notions of down beat point agree. -/
 theorem isDownBeatPointIn_univ_iff [Fintype α] (x : α) :
     IsDownBeatPointIn Finset.univ x ↔ IsDownBeatPoint x := by
-  simp [IsDownBeatPointIn, IsDownBeatPoint]
+  simp only [IsDownBeatPointIn, Finset.mem_univ, forall_const, true_and, IsDownBeatPoint]
 
 /-- On the whole type, the relative and absolute notions of up beat point agree. -/
 theorem isUpBeatPointIn_univ_iff [Fintype α] (x : α) :
     IsUpBeatPointIn Finset.univ x ↔ IsUpBeatPoint x := by
-  simp [IsUpBeatPointIn, IsUpBeatPoint]
+  simp only [IsUpBeatPointIn, Finset.mem_univ, forall_const, true_and, IsUpBeatPoint]
 
 /-- On the whole type, the relative and absolute notions of beat point agree. -/
 theorem isBeatPointIn_univ_iff [Fintype α] (x : α) :
@@ -2407,26 +2426,27 @@ def orIdx (f : ℕ → ℕ → ℕ) (l : List ℕ) : ℕ → ℕ :=
 theorem allIdx_eq_true {f : ℕ → ℕ → Bool} {l : List ℕ} {k : ℕ} :
     allIdx f l k = true ↔ ∀ i (h : i < l.length), f (k + i) l[i] = true := by
   induction l generalizing k with
-  | nil => simp
+  | nil => simp only [allIdx_nil, List.length_nil, not_lt_zero, IsEmpty.forall_iff, implies_true]
   | cons a l ih =>
     simp only [allIdx_cons, Bool.and_eq_true, ih, List.length_cons]
     constructor
     · rintro ⟨h0, h⟩ i hi
       cases i with
-      | zero => simpa using h0
+      | zero => simpa only [add_zero, List.getElem_cons_zero] using h0
       | succ i =>
         have := h i (by omega)
-        simpa [Nat.add_assoc, Nat.add_comm 1 i] using this
+        simpa only [List.getElem_cons_succ, Nat.add_assoc, Nat.add_comm 1 i] using this
     · intro h
       refine ⟨by simpa using h 0 (by omega), fun i hi ↦ ?_⟩
       have := h (i + 1) (by omega)
-      simpa [Nat.add_assoc, Nat.add_comm 1 i] using this
+      simpa only [Nat.add_assoc, Nat.add_comm 1 i, List.getElem_cons_succ] using this
 
 /-- Specification of `anyIdx`. -/
 theorem anyIdx_eq_true {f : ℕ → ℕ → Bool} {l : List ℕ} {k : ℕ} :
     anyIdx f l k = true ↔ ∃ i, ∃ h : i < l.length, f (k + i) l[i] = true := by
   induction l generalizing k with
-  | nil => simp
+  | nil => simp only [anyIdx_nil, Bool.false_eq_true, List.length_nil, not_lt_zero,
+      IsEmpty.exists_iff, exists_const]
   | cons a l ih =>
     simp only [anyIdx_cons, Bool.or_eq_true, ih, List.length_cons]
     constructor
@@ -2444,7 +2464,8 @@ theorem testBit_orIdx {f : ℕ → ℕ → ℕ} {l : List ℕ} {k j : ℕ} :
     (orIdx f l k).testBit j = true ↔
       ∃ i, ∃ h : i < l.length, (f (k + i) l[i]).testBit j = true := by
   induction l generalizing k with
-  | nil => simp
+  | nil => simp only [orIdx_nil, Nat.zero_testBit, Bool.false_eq_true, List.length_nil,
+      not_lt_zero, IsEmpty.exists_iff, exists_const]
   | cons a l ih =>
     simp only [orIdx_cons, Nat.testBit_lor, Bool.or_eq_true, ih, List.length_cons]
     constructor
@@ -2468,7 +2489,7 @@ def bit (m j : ℕ) : Bool := Nat.beq (Nat.land (Nat.shiftRight m j) 1) 1
   rw [Nat.testBit, Nat.and_comm 1, Nat.and_one_is_mod]
   rcases Nat.mod_two_eq_zero_or_one (m >>> j) with h | h
   · simp [h]; rfl
-  · simp [h]
+  · simp only [h, Nat.beq_refl, Nat.reduceBNe]
 
 /-- Clearing the low bit removes exactly one element of the support. -/
 private theorem clear_low_bit (m : ℕ) (hm : m ≠ 0) :
@@ -2483,17 +2504,21 @@ private theorem clear_low_bit (m : ℕ) (hm : m ≠ 0) :
       have h : (m - 1).testBit 0 ≠ true := fun h ↦ by
         have := Nat.mod_two_eq_one_iff_testBit_zero.mpr h
         omega
-      simp [h]
+      simp only [Nat.testBit_zero, decide_eq_true_eq, h, Bool.false_eq_true, and_false, ne_eq,
+          not_true_eq_false, false_and]
     | succ i =>
       rw [Nat.testBit_succ, Nat.testBit_succ, show (m - 1) / 2 = m / 2 by omega]
-      simp
+      simp only [and_self, ne_eq, Nat.add_eq_zero_iff, one_ne_zero, and_false, not_false_eq_true,
+          true_and]
   · obtain ⟨j, hj, he⟩ := clear_low_bit (m / 2) (by omega)
     refine ⟨j + 1, by rwa [Nat.testBit_succ], ?_⟩
     rintro (_ | i)
-    · simp [odd]
+    · simp only [Nat.testBit_zero, Nat.and_mod_two_eq_one, odd, false_and, decide_false,
+        Bool.false_eq_true, ne_eq, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero, and_false,
+        not_false_eq_true]
     · rw [Nat.testBit_and, Nat.testBit_succ, Nat.testBit_succ,
         show (m - 1) / 2 = m / 2 - 1 by omega, ← Nat.testBit_and, he]
-      simp
+      simp only [ne_eq, Nat.add_right_cancel_iff]
 termination_by m
 
 /-- Count set bits by clearing one per step, up to the given fuel. -/
@@ -2508,8 +2533,10 @@ private theorem countBits_eq {s : Finset ℕ} {k m : ℕ} (hk : s.card ≤ k)
   | succ k ih =>
     change (bif Nat.beq m 0 then 0 else Nat.succ (countBits k (m &&& (m - 1)))) = _
     by_cases h : m = 0
-    · have : s = ∅ := by ext i; simp [hs, h]
-      simp [this, h]
+    · have : s = ∅ := by ext i; simp only [hs, h, Nat.zero_testBit, Bool.false_eq_true,
+        Finset.notMem_empty]
+      simp only [h, Nat.beq_refl, zero_tsub, Nat.and_self, Nat.succ_eq_add_one, cond_eq_ite,
+          ↓reduceIte, this, Finset.card_empty]
     rw [Bool.eq_false_iff.mpr (mt Nat.beq_eq.mp h), Bool.cond_false]
     obtain ⟨j, hj, he⟩ := clear_low_bit m h
     have hc := Finset.card_erase_add_one ((hs j).mpr hj)
@@ -2528,7 +2555,8 @@ theorem popc_eq_card (k m : ℕ) :
   · exact (Finset.card_filter_le _ _).trans (Finset.card_range k).le
   intro i
   change _ ↔ (m &&& (2 ^ k - 1)).testBit i = true
-  simp
+  simp only [Finset.mem_filter, Finset.mem_range, Nat.and_two_pow_sub_one_eq_mod,
+      Nat.testBit_mod_two_pow, Bool.and_eq_true, decide_eq_true_eq]
 
 /-! ### Mask lemmas -/
 
@@ -2584,7 +2612,7 @@ def down (i : Fin c.n) : ℕ := c.row i
 
 /-- The row of a label in range is the corresponding mask. -/
 theorem row_eq_getElem {i : ℕ} (h : i < c.rows.length) : c.row i = c.rows[i] := by
-  simp [row, List.getElem?_eq_getElem h]
+  simp only [row, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h, Option.getD_some]
 
 /-- The well-formedness conditions, for the labels of a code. -/
 theorem wf_spec {i : ℕ} (hi : i < c.n) :
@@ -2610,7 +2638,8 @@ theorem le_of_testBit_row {i j : ℕ} (hi : i < c.n) (h : (c.row i).testBit j = 
 
 /-- The row of an out-of-range label is empty. -/
 theorem row_of_le {i : ℕ} (hi : c.n ≤ i) : c.row i = 0 := by
-  simp [row, List.getElem?_eq_none (show c.rows.length ≤ i from hi)]
+  simp only [row, List.getD_eq_getElem?_getD,
+      List.getElem?_eq_none (show c.rows.length ≤ i from hi), Option.getD_none]
 
 /-- The bits of any row are labels of points. -/
 theorem lt_of_testBit_row {i j : ℕ} (h : (c.row i).testBit j = true) : j < c.n := by
@@ -2713,12 +2742,12 @@ theorem testBit_up_iff {x : c.Space} {j : ℕ} :
     · rw [Nat.testBit_two_pow, decide_eq_true_eq] at h
       subst h
       exact ⟨hi, by rw [le_iff_testBit]; simpa [c.row_eq_getElem hi] using hb⟩
-    · simp at h
+    · simp only [Nat.zero_testBit, Bool.false_eq_true] at h
   · rintro ⟨h, hx⟩
     refine ⟨j, h, ?_⟩
     rw [le_iff_testBit, c.row_eq_getElem h] at hx
     split_ifs with h'
-    · simp
+    · simp only [zero_add, Nat.testBit_two_pow_self]
     · exact absurd hx h'
 
 /-- Membership of a point in an up mask. -/
@@ -2756,7 +2785,7 @@ theorem land_full_eq_full_iff {m : ℕ} :
     rw [Nat.testBit_land, Nat.testBit_two_pow_sub_one]
     by_cases hj : j < c.n
     · simp [hj, h ⟨j, hj⟩]
-    · simp [hj]
+    · simp only [hj, decide_false, Bool.and_false]
 
 /-- `allIdx` over the masks of a code checks a condition at every point. -/
 theorem allIdx_points {f : ℕ → ℕ → Bool} {P : c.Space → Prop}
@@ -2792,7 +2821,7 @@ theorem popc_eq_card_filter {P : c.Space → Prop} [DecidablePred P] {m : ℕ}
   refine Finset.card_bij' (fun i hi ↦ ⟨i, by simpa using (Finset.mem_filter.mp hi).1⟩)
     (fun x _ ↦ x.val) (fun i hi ↦ ?_) (fun x hx ↦ ?_) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
   · simp only [Finset.mem_filter, Finset.mem_range] at hi
-    simpa using (hm _).mp hi.2
+    simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using (hm _).mp hi.2
   · simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
     simpa using ⟨x.lt, (hm x).mpr hx⟩
 
@@ -2873,7 +2902,7 @@ theorem continuous_clopen_ite {Y : Type*} [TopologicalSpace Y]
     (hf : ContinuousOn f s) (hg : ContinuousOn g sᶜ) :
     Continuous (fun x ↦ if x ∈ s then f x else g x) := by
   refine continuous_piecewise ?_ ?_ ?_
-  · simp [hs.frontier_eq]
+  · simp only [hs.frontier_eq, mem_empty_iff_false, IsEmpty.forall_iff, implies_true]
   · simpa only [hs.isClosed.closure_eq] using hf
   · simpa only [hs.compl.isClosed.closure_eq] using hg
 
@@ -2973,7 +3002,7 @@ noncomputable def hSpaceOfClopenSubtype {s : Set X} (hs : IsClopen s) (h : HSpac
   have hre : r e = h.e := clopenRetraction_apply_subtype hs h.e h.e
   refine ⟨⟨μ, hμ⟩, e, ?_, ?_, ?_⟩
   · change μ (e, e) = e
-    simp [μ, he, hre, h.hmul_e_e, e]
+    simp only [he, ↓reduceIte, hre, h.hmul_e_e, μ, e]
   · let F : I × X → X := fun p ↦ if p.2 ∈ s then (h.eHmul (p.1, r p.2) : X) else p.2
     have hF : Continuous F := continuous_clopen_ite (hs.preimage continuous_snd)
       (continuous_subtypeVal.comp ((map_continuous h.eHmul).comp
@@ -2982,20 +3011,23 @@ noncomputable def hSpaceOfClopenSubtype {s : Set X} (hs : IsClopen s) (h : HSpac
     refine ⟨⟨⟨F, hF⟩, ?_, ?_⟩, ?_⟩
     · intro x
       change F (0, x) = μ (e, x)
-      simp [F, μ, he, hre]
+      simp only [ContinuousMap.HomotopyWith.apply_zero, ContinuousMap.comp_apply,
+          ContinuousMap.prod_eval, ContinuousMap.const_apply, ContinuousMap.id_apply, he,
+          ↓reduceIte, hre, F, μ]
     · intro x
       change F (1, x) = x
       by_cases hx : x ∈ s
       · have hrx : r x = ⟨x, hx⟩ := clopenRetraction_apply_subtype hs h.e ⟨x, hx⟩
-        simp [F, hx, hrx]
-      · simp [F, hx]
+        simp only [hx, ↓reduceIte, hrx, ContinuousMap.HomotopyWith.apply_one,
+            ContinuousMap.id_apply, F]
+      · simp only [hx, ↓reduceIte, F]
     · intro t x hx
       obtain rfl : x = e := mem_singleton_iff.1 hx
       change F (t, e) = μ (e, e)
       rw [show μ (e, e) = e by simp [μ, he, hre, h.hmul_e_e, e]]
       have hrel : h.eHmul (t, h.e) = h.hmul (h.e, h.e) :=
         h.eHmul.prop' t h.e (mem_singleton _)
-      simp [F, he, hre, hrel, h.hmul_e_e, e]
+      simp only [he, ↓reduceIte, hre, hrel, h.hmul_e_e, F, e]
   · let F : I × X → X := fun p ↦ if p.2 ∈ s then (h.hmulE (p.1, r p.2) : X) else p.2
     have hF : Continuous F := continuous_clopen_ite (hs.preimage continuous_snd)
       (continuous_subtypeVal.comp ((map_continuous h.hmulE).comp
@@ -3004,20 +3036,23 @@ noncomputable def hSpaceOfClopenSubtype {s : Set X} (hs : IsClopen s) (h : HSpac
     refine ⟨⟨⟨F, hF⟩, ?_, ?_⟩, ?_⟩
     · intro x
       change F (0, x) = μ (x, e)
-      simp [F, μ, he, hre]
+      simp only [ContinuousMap.HomotopyWith.apply_zero, ContinuousMap.comp_apply,
+          ContinuousMap.prod_eval, ContinuousMap.id_apply, ContinuousMap.const_apply, he,
+          ↓reduceIte, hre, F, μ]
     · intro x
       change F (1, x) = x
       by_cases hx : x ∈ s
       · have hrx : r x = ⟨x, hx⟩ := clopenRetraction_apply_subtype hs h.e ⟨x, hx⟩
-        simp [F, hx, hrx]
-      · simp [F, hx]
+        simp only [hx, ↓reduceIte, hrx, ContinuousMap.HomotopyWith.apply_one,
+            ContinuousMap.id_apply, F]
+      · simp only [hx, ↓reduceIte, F]
     · intro t x hx
       obtain rfl : x = e := mem_singleton_iff.1 hx
       change F (t, e) = μ (e, e)
       rw [show μ (e, e) = e by simp [μ, he, hre, h.hmul_e_e, e]]
       have hrel : h.hmulE (t, h.e) = h.hmul (h.e, h.e) :=
         h.hmulE.prop' t h.e (mem_singleton _)
-      simp [F, he, hre, hrel, h.hmul_e_e, e]
+      simp only [he, ↓reduceIte, hre, hrel, h.hmul_e_e, F, e]
 
 /-- An Alexandrov space admits an H-space structure exactly when some path component does. -/
 theorem admitsHSpaceStructure_iff_pathComponent [AlexandrovDiscrete X] :
@@ -3268,7 +3303,7 @@ theorem rationalEulerSum_productOfCircles (r N : ℕ) (h : r < N) :
   have hz : (∑ n ∈ Finset.Ico (r + 1) N, (-1 : ℤ) ^ n * (r.choose n : ℤ)) = 0 :=
     Finset.sum_eq_zero fun n hn ↦ by
       rw [Nat.choose_eq_zero_of_lt (by have := (Finset.mem_Ico.mp hn).1; omega)]
-      simp
+      simp only [Int.reduceNeg, CharP.cast_eq_zero, mul_zero]
   rw [hz, add_zero]
   exact Int.alternating_sum_range_choose
 
@@ -3314,7 +3349,8 @@ theorem rationalBetti_iUnion_finset {ι X : Type*} [TopologicalSpace X]
   classical
   induction t using Finset.induction_on with
   | empty =>
-    have hempty : (⋃ i ∈ (∅ : Finset ι), part i) = ∅ := by simp
+    have hempty : (⋃ i ∈ (∅ : Finset ι), part i) = ∅ := by simp only [Finset.notMem_empty,
+        iUnion_of_empty, iUnion_empty]
     rw [hempty, Finset.sum_empty]
     let : Subsingleton (SingularHomology ℚ (∅ : Set X) n) :=
       isEmpty_singularHomology_subsingleton ℚ n
@@ -3323,7 +3359,7 @@ theorem rationalBetti_iUnion_finset {ι X : Type*} [TopologicalSpace X]
     let A : Set X := part i
     let B : Set X := ⋃ j ∈ t, part j
     let W : Set X := ⋃ j ∈ insert i t, part j
-    have heq : W = A ∪ B := by simp [W, A, B, Finset.set_biUnion_insert]
+    have heq : W = A ∪ B := by simp only [Finset.set_biUnion_insert, W, A, B]
     have ha : A ⊆ W := heq.symm ▸ subset_union_left
     have hb : B ⊆ W := heq.symm ▸ subset_union_right
     have hAB : Disjoint A B := Set.disjoint_left.mpr fun x hx hy ↦ by
@@ -3410,7 +3446,8 @@ theorem rationalEulerSum_eq_of_vanish {X : Type*} [TopologicalSpace X] {N M : �
     apply Finset.sum_eq_zero
     intro n hn
     let : Subsingleton (SingularHomology ℚ X n) := hv n (Finset.mem_Ico.mp hn).1
-    simp [rationalBetti, Module.finrank_eq_zero_of_subsingleton]
+    simp only [Int.reduceNeg, rationalBetti, Module.finrank_eq_zero_of_subsingleton,
+        CharP.cast_eq_zero, mul_zero]
   rw [hz, add_zero]
 
 /-- With the component Betti comparison, a finite T₀ H-space has nonzero Euler
@@ -3522,7 +3559,7 @@ theorem productOfCircles_fundamentalGroup (r : ℕ) (x : ProductOfCircles r) :
                 (Multiplicative.toAdd b.1) (Multiplicative.toAdd b.2) i)
           funext i
           refine Fin.cases ?_ (fun j ↦ ?_) i
-          · simp
+          · simp only [Prod.fst_mul, toAdd_mul, Prod.snd_mul, Fin.cons_zero]
           · simp }
     exact ⟨(CWComplexes.prodFundamentalGroupMulEquiv x y).trans
       ((eX.prodCongr eY).trans finish)⟩
@@ -3612,12 +3649,12 @@ private theorem homology_induction_iUnion {ι X : Type*} [TopologicalSpace X]
     (hpart : ∀ i ∈ t, P (part i)) : P (⋃ i ∈ t, part i) := by
   classical
   induction t using Finset.induction_on with
-  | empty => simpa using hzero
+  | empty => simpa only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty] using hzero
   | @insert i t hi ih =>
     let A : Set X := part i
     let B : Set X := ⋃ j ∈ t, part j
     let W : Set X := ⋃ j ∈ insert i t, part j
-    have heq : W = A ∪ B := by simp [W, A, B, Finset.set_biUnion_insert]
+    have heq : W = A ∪ B := by simp only [Finset.set_biUnion_insert, W, A, B]
     have ha : A ⊆ W := heq.symm ▸ subset_union_left
     have hb : B ⊆ W := heq.symm ▸ subset_union_right
     have hAB : Disjoint A B := Set.disjoint_left.mpr fun x hx hy ↦ by
@@ -3941,10 +3978,10 @@ theorem biconnectedSpace_iff [Finite X] :
       push Not at hv
       have hsub : (Finset.univ : Finset X) ⊆ {a, b, c} := fun v _ ↦ by
         by_cases h1 : v = a
-        · simp [h1]
+        · simp only [h1, Finset.mem_insert, Finset.mem_singleton, true_or]
         by_cases h2 : v = b
-        · simp [h2]
-        simp [hv v h1 h2]
+        · simp only [h2, Finset.mem_insert, Finset.mem_singleton, true_or, or_true]
+        simp only [hv v h1 h2, Finset.mem_insert, Finset.mem_singleton, or_true]
       have := (Finset.card_le_card hsub).trans Finset.card_le_three
       rw [Finset.card_univ, ← Nat.card_eq_fintype_card] at this
       omega
@@ -3976,7 +4013,9 @@ theorem biconnectedSpace_iff [Finite X] :
         exact ⟨x, y, ⟨hne, Or.inl hxy⟩, hx, hy⟩)
       hiso hfour x₀
     have hdisj : Disjoint ({a, b} : Set X) {c, d} := by
-      simp [Ne.symm hac, Ne.symm had, Ne.symm hbc, Ne.symm hbd]
+      simp only [disjoint_insert_right, mem_insert_iff, Ne.symm hac, mem_singleton_iff,
+          Ne.symm hbc, or_self, not_false_eq_true, disjoint_singleton_right, Ne.symm had,
+          Ne.symm hbd, and_self]
     obtain ⟨A', B', h1, h2, h3, h4', h5, h6⟩ := exists_preconnected_partition
       (isPreconnected_pair_of_le_or_le hab.2) (isPreconnected_pair_of_le_or_le hcd.2) hdisj
       (insert_nonempty a {b})

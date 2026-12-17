@@ -121,7 +121,7 @@ theorem not_ccc_of_uncountable_disjoint_open {X ι : Type*} [TopologicalSpace X]
     · rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ hij
       exact hdisj fun h ↦ hij (congrArg U h)
   have hcount_univ : (univ : Set ι).Countable := by
-    simpa [preimage_range] using hcount.preimage hU_inj
+    simpa only [preimage_range] using hcount.preimage hU_inj
   exact hι (countable_univ_iff.mp hcount_univ)
 
 /-! ## Section 1: Knaster–Kuratowski bouquets -/
@@ -211,7 +211,7 @@ theorem knasterBouquet_not_ccc {D : Type*} [TopologicalSpace D] (hD : ¬Countabl
       cases hz
       exact hne rfl
   have hcountD : (univ : Set D).Countable := by
-    simpa [preimage_range] using hcount.preimage hf_inj
+    simpa only [preimage_range] using hcount.preimage hf_inj
   exact hD (countable_univ_iff.mp hcountD)
 
 /-- A Knaster–Kuratowski bouquet over an uncountable space is not Lindelöf. -/
@@ -362,7 +362,8 @@ theorem knasterBouquet_cardinal_eq_continuum {D : Type} [TopologicalSpace D] [No
     calc #(KnasterDowkerBouquet D)
         ≤ #(Unit ⊕ D ⊕ (D × KInner)) := Cardinal.mk_le_of_injective e.injective
       _ = 1 + (#D + #D * #KInner) := by
-          simp [Cardinal.mk_sum, Cardinal.mk_prod]
+          simp only [mk_sum, lift_eq_id, mk_fintype, Fintype.card_unique, Nat.cast_one, id_eq,
+              mk_prod]
       _ ≤ 1 + (Cardinal.continuum + Cardinal.continuum * Cardinal.continuum) := by
           gcongr
           exact card_kInner_le_continuum
@@ -788,13 +789,14 @@ theorem solomonScattered_cardinal_eq_continuum : #SolomonScattered = Cardinal.co
           exact congrArg range heq
         calc #(Solomon.family r)
             ≤ #(ℕ → ℝ) := Cardinal.mk_le_of_injective hg_inj
-          _ = Cardinal.continuum ^ Cardinal.aleph0 := by simp [Cardinal.mk_real]
+          _ = Cardinal.continuum ^ Cardinal.aleph0 := by simp only [mk_pi, mk_real, prod_const,
+              lift_eq_id, id_eq, mk_eq_aleph0, continuum_power_aleph0]
           _ = Cardinal.continuum := Cardinal.continuum_power_aleph0
       calc #Solomon.system.Middle
           = Cardinal.sum (fun r : SolomonInterval ↦ #(Solomon.family r)) := Cardinal.mk_sigma _
         _ ≤ Cardinal.sum (fun _ : SolomonInterval ↦ Cardinal.continuum) :=
             Cardinal.sum_le_sum _ _ hfam
-        _ = #SolomonInterval * Cardinal.continuum := by simp
+        _ = #SolomonInterval * Cardinal.continuum := by simp only [sum_const, lift_eq_id, id_eq]
         _ = Cardinal.continuum * Cardinal.continuum := by rw [hIoo_card]
         _ = Cardinal.continuum := Cardinal.mul_eq_self Cardinal.aleph0_le_continuum
     let e : SolomonScattered ↪ Unit ⊕ SolomonInterval ⊕ Solomon.system.Middle :=
@@ -815,7 +817,8 @@ theorem solomonScattered_cardinal_eq_continuum : #SolomonScattered = Cardinal.co
     calc #SolomonScattered
         ≤ #(Unit ⊕ SolomonInterval ⊕ Solomon.system.Middle) :=
             Cardinal.mk_le_of_injective e.injective
-      _ = 1 + (#SolomonInterval + #Solomon.system.Middle) := by simp [Cardinal.mk_sum]
+      _ = 1 + (#SolomonInterval + #Solomon.system.Middle) := by simp only [mk_sum, lift_eq_id,
+          mk_fintype, Fintype.card_unique, Nat.cast_one, id_eq]
       _ ≤ 1 + (Cardinal.continuum + Cardinal.continuum) := by
           rw [hIoo_card]
           gcongr
@@ -904,7 +907,7 @@ theorem doubleSolomon_cardinal_eq_continuum :
   apply le_antisymm
   · calc #ScatteredDoubleSolomon.Space
         ≤ #(SolomonScattered × ℝ) := Cardinal.mk_le_of_injective Subtype.val_injective
-      _ = #SolomonScattered * #ℝ := by simp [Cardinal.mk_prod]
+      _ = #SolomonScattered * #ℝ := by simp only [mk_prod, lift_eq_id, id_eq]
       _ = Cardinal.continuum * Cardinal.continuum := by
           rw [solomonScattered_cardinal_eq_continuum, Cardinal.mk_real]
       _ = Cardinal.continuum := Cardinal.mul_eq_self Cardinal.aleph0_le_continuum
@@ -1290,10 +1293,10 @@ theorem hewittCondensedCorkscrew_not_hasCountableDispersionSet :
       intro t
       cases t with
       | pos =>
-        have : copy i .pos = u.val := by simp [i, f, copy]
+        have : copy i .pos = u.val := by simp only [copy, Equiv.apply_symm_apply, i, f]
         rw [this]; exact u.property
       | neg =>
-        have : copy i .neg = v.val.val := by simp [i, f, copy]
+        have : copy i .neg = v.val.val := by simp only [copy, Equiv.apply_symm_apply, i, f]
         rw [this]; exact v.val.property
       | point k y =>
         intro hmem
@@ -1345,7 +1348,7 @@ theorem hewittCondensedCorkscrew_not_hasCountableDispersionSet :
   have hconnD : IsPreconnected (Dᶜ : Set Space) := by
     have h1 := hconn.image Subtype.val continuous_subtypeVal.continuousOn
     have h2 : Subtype.val '' (Set.univ : Set (Dᶜ : Set Space)) = Dᶜ := by
-      ext x; simp
+      ext x; simp only [image_univ, Subtype.range_coe_subtype, mem_compl_iff, mem_ofPred_eq]
     rwa [h2] at h1
   have hsub := hDtd Dᶜ Subset.rfl hconnD
   obtain ⟨a, b, hab⟩ := hnt
@@ -1467,18 +1470,18 @@ theorem tychonoffCubeOmegaOne_not_hasCountableDispersionSet :
     if α = α₀ then x₀ else if α = α₁ then t else 0
   have hg_cont : Continuous g := continuous_pi fun α ↦ by
     by_cases h0 : α = α₀
-    · have : (fun t ↦ g t α) = fun _ ↦ x₀ := by funext t; simp [g, h0]
+    · have : (fun t ↦ g t α) = fun _ ↦ x₀ := by funext t; simp only [h0, ↓reduceIte, g]
       rw [this]; exact continuous_const
     · by_cases h1 : α = α₁
-      · have : (fun t ↦ g t α) = id := by funext t; simp [g, h1, hα_ne.symm]
+      · have : (fun t ↦ g t α) = id := by funext t; simp only [h1, hα_ne.symm, ↓reduceIte, id_eq, g]
         rw [this]; exact continuous_id
-      · have : (fun t ↦ g t α) = fun _ ↦ 0 := by funext t; simp [g, h0, h1]
+      · have : (fun t ↦ g t α) = fun _ ↦ 0 := by funext t; simp only [h0, ↓reduceIte, h1, g]
         rw [this]; exact continuous_const
   have hg_sub : range g ⊆ Dᶜ := by
     rintro _ ⟨t, rfl⟩ hmem
     exact hx₀ ⟨g t, hmem, by simp [g]⟩
   have hconn : IsPreconnected (range g) := by
-    simpa [image_univ] using isPreconnected_univ.image g hg_cont.continuousOn
+    simpa only [image_univ] using isPreconnected_univ.image g hg_cont.continuousOn
   have hsub := hDtd (range g) hg_sub hconn
   have heq := hsub (mem_range_self (0 : unitInterval)) (mem_range_self (1 : unitInterval))
   have hval := congrFun heq α₁
@@ -1547,7 +1550,7 @@ theorem rigidNowhereLocallyCompactPolish_not_hasCountableDispersionSet :
     exact hq (Or.inr ⟨emb z, hmem, rfl⟩)
   have _ : ConnectedSpace RigidDendrite := RigidDendrite.connectedSpace
   have hconn : IsPreconnected (range emb) := by
-    simpa [image_univ] using isPreconnected_univ.image emb hemb_cont.continuousOn
+    simpa only [image_univ] using isPreconnected_univ.image emb hemb_cont.continuousOn
   have hsub := hDtd (range emb) hsub_D hconn
   have hnt : Nontrivial RigidDendrite := by
     by_contra h
@@ -1593,7 +1596,7 @@ theorem rigidNowhereLocallyCompactPolish_not_locallyConnectedSpace :
       simpa [emb, hnot] using hk
     have hemb_mem : ∀ f, emb f ∈ U₁ := fun f ↦ hIsub fun k hk ↦ by
       have hlt : k < N := Nat.lt_succ_of_le (Finset.le_sup (f := id) hk)
-      simpa [emb, hlt] using (hu k hk).2
+      simpa only [hlt, ↓reduceIte, emb] using (hu k hk).2
     intro hcount
     have hB_count : Countable B :=
       countable_univ_iff.mp ((hcount.preimage hemb_inj).mono fun f _ ↦ hemb_mem f)
@@ -1747,7 +1750,7 @@ private theorem connectedOstaszewski_stage_path (h : Diamond)
         have hsp : (lift t).val β = splitMap D β (lift t).val :=
           hmem.resolve_left (hnotAg t)
         rw [hsp]
-        exact splitMap_sat D β fun γ hγ ↦ by simp [trunc, hγ]
+        exact splitMap_sat D β fun γ hγ ↦ by simp only [hγ, ↓reduceIte, trunc]
       rw [heq]
       rw [continuous_iff_continuousAt]
       intro t
@@ -1812,7 +1815,7 @@ theorem connectedOstaszewski_not_hasCountableDispersionSet (h : Diamond) :
     exact hOm_uncount (countable_univ_iff.mp (hhit_count.mono fun α _ ↦ hall α))
   have hsub_D : range (f α) ⊆ Dᶜ := fun x hx hxD ↦ hα ⟨x, hx, hxD⟩
   have hconn : IsPreconnected (range (f α)) := by
-    simpa [image_univ] using isPreconnected_univ.image (f α) (hf_cont α).continuousOn
+    simpa only [image_univ] using isPreconnected_univ.image (f α) (hf_cont α).continuousOn
   have hsub := hDtd (range (f α)) hsub_D hconn
   have heq := hsub (mem_range_self 0) (mem_range_self 1)
   have h0 := congrFun (congrArg Subtype.val heq) α
@@ -1844,10 +1847,10 @@ theorem connectedEberleinComb_pathPreconnectedSpace :
         by_cases hu : u = x.base
         · have : (fun t : unitInterval ↦ (emb ∘ γ) t (some u)) =
               fun t : unitInterval ↦ (1 - (t : ℝ)) * (x.height : ℝ) := by
-            funext t; simp [emb, γ, hu]
+            funext t; simp only [hu, comp_apply, emb, ↓reduceIte, γ]
           rw [this]; exact (continuous_const.sub continuous_subtypeVal).mul continuous_const
         · have : (fun t ↦ (emb ∘ γ) t (some u)) = fun _ ↦ (0 : ℝ) := by
-            funext t; simp [emb, γ, hu]
+            funext t; simp only [comp_apply, emb, hu, ↓reduceIte, γ]
           rw [this]; exact continuous_const
     exact ⟨⟨⟨γ, hcont⟩, by cases x; simp [γ], by simp [γ]⟩⟩
   have hhoriz (b₁ b₂ : unitInterval) : Joined (⟨b₁, 0⟩ : Space) ⟨b₂, 0⟩ := by
@@ -1867,7 +1870,7 @@ theorem connectedEberleinComb_pathPreconnectedSpace :
           (continuous_subtypeVal.mul continuous_const)
       | some u =>
         have heq : (fun t ↦ (emb ∘ γ) t (some u)) = fun _ ↦ (0 : ℝ) := by
-          funext t; simp [emb, γ]
+          funext t; simp only [comp_apply, emb, Icc.coe_zero, ite_self, γ]
         rw [heq]; exact continuous_const
     exact ⟨⟨⟨γ, hcont⟩, by simp [γ], by simp [γ]⟩⟩
   exact ⟨fun x y ↦ (hvert x).trans ((hhoriz x.base y.base).trans (hvert y).symm)⟩
@@ -1902,7 +1905,7 @@ private theorem connectedEberleinComb_isPathConnected_baseBox
           (continuous_subtypeVal.mul continuous_const)
       | some u =>
         have heq : (fun t ↦ (emb ∘ γ) t (some u)) = fun _ ↦ (0 : ℝ) := by
-          funext t; simp [emb, γ]
+          funext t; simp only [comp_apply, emb, Icc.coe_zero, ite_self, γ]
         rw [heq]; exact continuous_const
     refine ⟨⟨⟨γ, hcont⟩, by cases x; cases hx0'; simp [γ], by simp [γ]⟩, fun t ↦ ?_⟩
     simp only [Path.coe_mk_mk]
@@ -1921,8 +1924,8 @@ private theorem connectedEberleinComb_isPathConnected_baseBox
     cases o with
     | none => exact hbase_lt
     | some u =>
-      have ha : emb (γ t) (some u) = 0 := by simp [emb, γ]
-      have hb : emb x (some u) = 0 := by simp [emb, hx0]
+      have ha : emb (γ t) (some u) = 0 := by simp only [emb, Icc.coe_zero, ite_self, γ]
+      have hb : emb x (some u) = 0 := by simp only [emb, hx0, ite_self]
       rw [ha, hb, sub_self, abs_zero]
       exact hε₀_pos
   have h2 : JoinedIn B ⟨y.base, 0⟩ y := by
@@ -1942,10 +1945,10 @@ private theorem connectedEberleinComb_isPathConnected_baseBox
         by_cases hu : u = y.base
         · have : (fun t : unitInterval ↦ (emb ∘ γ) t (some u)) =
               fun t : unitInterval ↦ (t : ℝ) * (y.height : ℝ) := by
-            funext t; simp [emb, γ, hu]
+            funext t; simp only [hu, comp_apply, emb, ↓reduceIte, γ]
           rw [this]; exact continuous_subtypeVal.mul continuous_const
         · have : (fun t ↦ (emb ∘ γ) t (some u)) = fun _ ↦ (0 : ℝ) := by
-            funext t; simp [emb, γ, hu]
+            funext t; simp only [comp_apply, emb, hu, ↓reduceIte, γ]
           rw [this]; exact continuous_const
     refine ⟨⟨⟨γ, hcont⟩, by simp [γ], by cases y; simp [γ]⟩, fun t ↦ ?_⟩
     simp only [Path.coe_mk_mk]
@@ -1953,14 +1956,15 @@ private theorem connectedEberleinComb_isPathConnected_baseBox
     cases o with
     | none => exact hy.1
     | some u =>
-      have hxo : emb x (some u) = 0 := by simp [emb, hx0]
+      have hxo : emb x (some u) = 0 := by simp only [emb, hx0, ite_self]
       rw [hxo, sub_zero]
       by_cases hu : u = y.base
       · simp only [emb, γ, hu, ↓reduceIte, abs_mul, abs_of_nonneg t.property.1,
           abs_of_nonneg y.height.property.1]
         have hyu : (y.height : ℝ) < ε₀ := by
           have h := hy.2 (some u) ho
-          simpa [emb, hu, hx0, abs_of_nonneg y.height.property.1] using h
+          simpa only [gt_iff_lt, emb, hu, ↓reduceIte, hx0, ite_self, sub_zero,
+              abs_of_nonneg y.height.property.1] using h
         calc (t : ℝ) * (y.height : ℝ)
             ≤ 1 * (y.height : ℝ) := mul_le_mul_of_nonneg_right t.property.2 y.height.property.1
           _ = (y.height : ℝ) := one_mul _
@@ -2007,7 +2011,7 @@ theorem connectedEberleinComb_locallyPathConnectedSpace :
     have hB_base : ∀ y ∈ B, y.base = x.base := by
       intro y hy
       by_contra hne
-      have h0 : emb y (some x.base) = 0 := by simp [emb, Ne.symm hne]
+      have h0 : emb y (some x.base) = 0 := by simp only [emb, Ne.symm hne, ↓reduceIte]
       simp only [B, mem_ofPred_eq, h0, zero_sub, abs_neg, abs_of_pos hh] at hy
       exact (min_le_right ε₀ (x.height : ℝ)).not_gt hy
     have hBU : B ⊆ U := fun y hy ↦ hVU (hIsub fun o ho ↦ hr_sub ⟨o, ho⟩ (by
@@ -2021,10 +2025,10 @@ theorem connectedEberleinComb_locallyPathConnectedSpace :
         by_cases hu : u = x.base
         · subst hu
           have hy' : |(y.height : ℝ) - (x.height : ℝ)| < ε := by
-            simpa [B, emb, hbase] using hy
+            simpa only [emb, mem_ofPred_eq, hbase, ↓reduceIte, B] using hy
           have hlt : |(y.height : ℝ) - (x.height : ℝ)| < r ⟨some x.base, ho⟩ :=
             lt_of_lt_of_le hy' ((min_le_left _ _).trans (hε₀_le ⟨some x.base, ho⟩))
-          simpa [emb, hbase] using hlt
+          simpa only [emb, hbase, ↓reduceIte, gt_iff_lt] using hlt
         · simp only [emb, hu, hbase, ↓reduceIte, sub_self, abs_zero]
           exact hr_pos ⟨some u, ho⟩))
     have hBpc : IsPathConnected B := by
@@ -2049,12 +2053,12 @@ theorem connectedEberleinComb_locallyPathConnectedSpace :
           · have : (fun t : unitInterval ↦ (emb ∘ γ) t (some u)) =
                 fun t : unitInterval ↦
                   (1 - (t : ℝ)) * (x.height : ℝ) + (t : ℝ) * (y.height : ℝ) := by
-              funext t; simp [emb, γ, hu]
+              funext t; simp only [hu, comp_apply, emb, ↓reduceIte, γ]
             rw [this]
             exact ((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
               (continuous_subtypeVal.mul continuous_const)
           · have : (fun t ↦ (emb ∘ γ) t (some u)) = fun _ ↦ (0 : ℝ) := by
-              funext t; simp [emb, γ, hu]
+              funext t; simp only [comp_apply, emb, hu, ↓reduceIte, γ]
             rw [this]; exact continuous_const
       refine ⟨⟨⟨γ, hcont⟩, by cases x; simp [γ], by cases y; cases hbase; simp [γ]⟩, fun t ↦ ?_⟩
       simp only [Path.coe_mk_mk, B, mem_ofPred_eq, emb, γ, ↓reduceIte]
@@ -2083,7 +2087,7 @@ theorem connectedEberleinComb_locallyPathConnectedSpace :
             continuous_const
       have heq : B = {y : Space | |(y.base : ℝ) - (x.base : ℝ)| < ε₀} ∩
           (⋂ o ∈ (I : Set (Option unitInterval)), {y : Space | |emb y o - emb x o| < ε₀}) := by
-        ext y; simp [B]
+        ext y; simp only [mem_ofPred_eq, SetLike.mem_coe, mem_inter_iff, mem_iInter, B]
       rw [heq]
       exact h1.inter h2
     have hxB : x ∈ B := ⟨by simpa using hε₀_pos, fun o _ ↦ by simpa using hε₀_pos⟩
@@ -2120,16 +2124,16 @@ theorem connectedEberleinComb_not_hasCountableDispersionSet :
       by_cases hu : u = b
       · have : (fun t : unitInterval ↦ (emb ∘ hair) t (some u)) =
             fun t : unitInterval ↦ (t : ℝ) := by
-          funext t; simp [emb, hair, hu]
+          funext t; simp only [hu, comp_apply, emb, ↓reduceIte, hair]
         rw [this]; exact continuous_subtypeVal
       · have : (fun t ↦ (emb ∘ hair) t (some u)) = fun _ ↦ (0 : ℝ) := by
-          funext t; simp [emb, hair, hu]
+          funext t; simp only [comp_apply, emb, hu, ↓reduceIte, hair]
         rw [this]; exact continuous_const
   have hsub_D : range hair ⊆ Dᶜ := by
     rintro _ ⟨t, rfl⟩ hmem
     exact hb ⟨⟨b, t⟩, hmem, rfl⟩
   have hconn : IsPreconnected (range hair) := by
-    simpa [image_univ] using isPreconnected_univ.image hair hhair_cont.continuousOn
+    simpa only [image_univ] using isPreconnected_univ.image hair hhair_cont.continuousOn
   have hsub := hDtd (range hair) hsub_D hconn
   have heq := hsub (mem_range_self 0) (mem_range_self 1)
   exact zero_ne_one (congrArg (fun z : Space ↦ (z.height : ℝ)) heq)
@@ -2188,10 +2192,12 @@ theorem ultrafilterCofinite_not_sequentialSpace : ¬SequentialSpace UltrafilterC
         have hUopen : IsOpen U := fun k _ ↦ by
           refine ⟨by simp [U, preimage], ?_⟩
           have hpre : isolated ⁻¹' U = (range a)ᶜ := by
-            ext n; simp [U]
+            ext n; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_image, mem_range,
+                isolated.injEq, exists_eq_right, not_exists, U]
           rw [hpre]
           exact hyperfilter_le_cofinite hfin.compl_mem_cofinite
-        have hxm : core m ∈ U := by simp [U]
+        have hxm : core m ∈ U := by simp only [mem_compl_iff, mem_image, mem_range, reduceCtorEq,
+            and_false, exists_const, not_false_eq_true, U]
         obtain ⟨n, hn⟩ := (hlim.eventually (hUopen.mem_nhds hxm)).exists
         exact hn ⟨a n, mem_range_self n, ha n⟩
       -- Split the infinite set `range a` into two infinite disjoint subsets via an enumeration.
@@ -2215,7 +2221,8 @@ theorem ultrafilterCofinite_not_sequentialSpace : ¬SequentialSpace UltrafilterC
         let U : Set UltrafilterCofinite := (isolated '' B)ᶜ
         have hUopen : IsOpen U := fun k _ ↦ by
           refine ⟨by simp [U, preimage], ?_⟩
-          have hpre : isolated ⁻¹' U = Bᶜ := by ext n; simp [U]
+          have hpre : isolated ⁻¹' U = Bᶜ := by ext n; simp only [preimage_compl, mem_compl_iff,
+              mem_preimage, mem_image, isolated.injEq, exists_eq_right, U]
           rw [hpre]
           exact Ultrafilter.compl_mem_iff_notMem.mpr hB
         obtain ⟨N, hN⟩ :=
@@ -2243,9 +2250,11 @@ theorem ultrafilterCofinite_not_sequentialSpace : ¬SequentialSpace UltrafilterC
         exact Set.infinite_range_of_injective hinj
   have hclosed : IsClosed (range isolated) := hseq.isClosed
   have hopen : IsOpen (range isolated)ᶜ := hclosed.isOpen_compl
-  have h0 : core 0 ∈ (range isolated)ᶜ := by simp
+  have h0 : core 0 ∈ (range isolated)ᶜ := by simp only [mem_compl_iff, mem_range, reduceCtorEq,
+      exists_const, not_false_eq_true]
   have hmem : isolated ⁻¹' (range isolated)ᶜ ∈ hyperfilter ℕ := (hopen 0 h0).2
-  have hemp : isolated ⁻¹' (range isolated)ᶜ = ∅ := by ext n; simp
+  have hemp : isolated ⁻¹' (range isolated)ᶜ = ∅ := by ext n; simp only [preimage_compl,
+      preimage_range, compl_univ, mem_empty_iff_false]
   rw [hemp] at hmem
   exact Filter.empty_notMem _ hmem
 
@@ -2273,7 +2282,8 @@ theorem ultrafilterCofinite_not_locallyConnectedSpace :
   have hVconn : IsPreconnected V := isPreconnected_connectedComponentIn
   have h0V : core 0 ∈ V := mem_connectedComponentIn (mem_univ _)
   obtain ⟨n, hn⟩ := Ultrafilter.nonempty_of_mem (hVopen 0 h0V).2
-  have hiso_open : IsOpen ({isolated n} : Set UltrafilterCofinite) := fun _ h ↦ by simp at h
+  have hiso_open : IsOpen ({isolated n} : Set UltrafilterCofinite) := fun _ h ↦ by simp only [
+      mem_singleton_iff, reduceCtorEq] at h
   have hiso_clopen : IsClopen ({isolated n} : Set UltrafilterCofinite) :=
     ⟨isClosed_singleton, hiso_open⟩
   have hinter := hVconn {isolated n} {isolated n}ᶜ hiso_open hiso_clopen.isClosed.isOpen_compl
@@ -2296,7 +2306,8 @@ theorem ultrafilterCofinite_extremallyDisconnected :
         cases x with
         | core m => exact Or.inr (mem_range_self m)
         | isolated n =>
-          have hiso : IsOpen ({isolated n} : Set UltrafilterCofinite) := fun _ h ↦ by simp at h
+          have hiso : IsOpen ({isolated n} : Set UltrafilterCofinite) := fun _ h ↦ by simp only [
+              mem_singleton_iff, reduceCtorEq] at h
           obtain ⟨y, hy1, hy2⟩ := mem_closure_iff.mp hx {isolated n} hiso rfl
           exact Or.inl ((mem_singleton_iff.mp hy1) ▸ hy2)
       · refine union_subset subset_closure ?_
@@ -2381,7 +2392,8 @@ theorem ultrafilterCofinite_not_pseudocompactSpace : ¬PseudocompactSpace Ultraf
     intro x
     cases x with
     | isolated n =>
-      have hiso : IsOpen ({isolated n} : Set UltrafilterCofinite) := fun _ h ↦ by simp at h
+      have hiso : IsOpen ({isolated n} : Set UltrafilterCofinite) := fun _ h ↦ by simp only [
+          mem_singleton_iff, reduceCtorEq] at h
       have hnhds : 𝓝 (isolated n : UltrafilterCofinite) = pure (isolated n) :=
         le_antisymm (le_pure_iff.mpr (hiso.mem_nhds rfl)) (pure_le_nhds _)
       rw [ContinuousAt, hnhds, Filter.tendsto_pure_left]
@@ -2390,7 +2402,8 @@ theorem ultrafilterCofinite_not_pseudocompactSpace : ¬PseudocompactSpace Ultraf
       let U : Set UltrafilterCofinite := (isolated '' A)ᶜ
       have hUopen : IsOpen U := fun k _ ↦ by
         refine ⟨by simp [U, preimage], ?_⟩
-        have hpre : isolated ⁻¹' U = Aᶜ := by ext n; simp [U]
+        have hpre : isolated ⁻¹' U = Aᶜ := by ext n; simp only [preimage_compl, mem_compl_iff,
+            mem_preimage, mem_image, isolated.injEq, exists_eq_right, U]
         rw [hpre]
         exact Ultrafilter.compl_mem_iff_notMem.mpr hAnot
       refine (continuousAt_const (y := (0 : ℝ))).congr
@@ -2451,7 +2464,8 @@ theorem ultrafilterCofinite_paracompactSpace : ParacompactSpace UltrafilterCofin
   · intro x
     cases x with
     | isolated n =>
-      have hiso : IsOpen ({isolated n} : Set UltrafilterCofinite) := fun _ h ↦ by simp at h
+      have hiso : IsOpen ({isolated n} : Set UltrafilterCofinite) := fun _ h ↦ by simp only [
+          mem_singleton_iff, reduceCtorEq] at h
       refine ⟨{isolated n}, hiso.mem_nhds rfl, ?_⟩
       have hsub : {j : ι' | (t j ∩ {isolated n}).Nonempty} ⊆
           (Sum.inl '' (Set.univ : Set F)) ∪
@@ -2476,7 +2490,8 @@ theorem ultrafilterCofinite_paracompactSpace : ParacompactSpace UltrafilterCofin
       let W : Set UltrafilterCofinite := (isolated '' R)ᶜ
       have hWopen : IsOpen W := fun k _ ↦ by
         refine ⟨by simp [W, preimage], ?_⟩
-        have hpre : isolated ⁻¹' W = Rᶜ := by ext n; simp [W]
+        have hpre : isolated ⁻¹' W = Rᶜ := by ext n; simp only [preimage_compl, mem_compl_iff,
+            mem_preimage, mem_image, isolated.injEq, exists_eq_right, W]
         rw [hpre]
         exact Ultrafilter.compl_mem_iff_notMem.mpr hR_not
       refine ⟨W, hWopen.mem_nhds (by simp [W]), ?_⟩
@@ -2577,14 +2592,17 @@ theorem hartModifiedCocountable_kcSquare : KCSquare HartModifiedCocountable := b
     rw [isOpen_iff]
     intro _
     refine ⟨by simpa using (countable_range right).union (hC.mono sdiff_subset), ?_⟩
-    have : right ⁻¹' (range right ∪ (C \ {left r}))ᶜ = ∅ := by ext a; simp
+    have : right ⁻¹' (range right ∪ (C \ {left r}))ᶜ = ∅ := by ext a; simp only [compl_sup,
+        preimage_inter, preimage_compl, preimage_range, compl_univ, preimage_sdiff, empty_subset,
+        inf_of_le_left, mem_empty_iff_false]
     rw [this]; exact isOpen_empty
   have hslice1 (a : HartModifiedCocountable) : IsClosed {b | (a, b) ∈ K} := by
     have hcomp : IsCompact (K ∩ ({a} ×ˢ (Set.univ : Set HartModifiedCocountable))) :=
       hK.inter_right (isClosed_singleton.prod isClosed_univ)
     have himg : Prod.snd '' (K ∩ ({a} ×ˢ (Set.univ : Set HartModifiedCocountable))) =
         {b | (a, b) ∈ K} := by
-      ext b; simp
+      ext b; simp only [mem_image, mem_inter_iff, mem_prod, mem_singleton_iff, mem_univ, and_true,
+          Prod.exists, exists_eq_right, mem_ofPred_eq]
     rw [← himg]
     exact hKC.isClosed_of_isCompact _ (hcomp.image continuous_snd)
   have hslice2 (b : HartModifiedCocountable) : IsClosed {a | (a, b) ∈ K} := by
@@ -2592,7 +2610,8 @@ theorem hartModifiedCocountable_kcSquare : KCSquare HartModifiedCocountable := b
       hK.inter_right (isClosed_univ.prod isClosed_singleton)
     have himg : Prod.fst '' (K ∩ ((Set.univ : Set HartModifiedCocountable) ×ˢ {b})) =
         {a | (a, b) ∈ K} := by
-      ext a; simp
+      ext a; simp only [mem_image, mem_inter_iff, mem_prod, mem_univ, mem_singleton_iff, true_and,
+          Prod.exists, exists_and_right, ↓existsAndEq, and_true, exists_eq_right, mem_ofPred_eq]
     rw [← himg]
     exact hKC.isClosed_of_isCompact _ (hcomp.image continuous_fst)
   rcases x with r | a
@@ -2997,7 +3016,8 @@ private theorem realsCocountablePoint_isCompact_preimage_ofReal
     exact (t.finite_toSet.image _).subset hsub
   have huniv_fin : (univ : Set ℕ).Finite := by
     have : (univ : Set ℕ) = ⋃ r ∈ range v, {n : ℕ | v n = r} := by
-      ext n; simp
+      ext n; simp only [mem_univ, mem_range, iUnion_exists, iUnion_iUnion_eq', mem_iUnion,
+          mem_ofPred_eq, exists_apply_eq_apply']
     rw [this]
     exact hrange_fin.biUnion fun r _ ↦ hfin_pre r
   exact Set.infinite_univ huniv_fin
@@ -3016,11 +3036,16 @@ theorem realsCocountablePoint_coherentSpace : CoherentSpace RealsCocountablePoin
       ext p
       rcases eq_infty_or_exists p with rfl | ⟨x, rfl⟩
       · by_cases h : infty ∈ K ∩ L
-        · simp [h]
-        · simp [h, ofReal_ne_infty]
+        · simp only [h, ↓reduceIte, singleton_union, mem_insert_iff, mem_image, mem_inter_iff,
+            mem_preimage, true_or]
+        · simp only [h, ↓reduceIte, empty_subset, sup_of_le_right, mem_image, mem_inter_iff,
+            mem_preimage, ofReal_ne_infty, and_false, exists_const]
       · by_cases h : infty ∈ K ∩ L
-        · simp [h, ofReal_ne_infty, ofReal_injective.eq_iff]
-        · simp [h, ofReal_injective.eq_iff]
+        · simp only [mem_inter_iff, h, ↓reduceIte, singleton_union, mem_insert_iff,
+            ofReal_ne_infty, mem_image, mem_preimage, ofReal_injective.eq_iff, exists_eq_right,
+            false_or]
+        · simp only [mem_inter_iff, h, ↓reduceIte, empty_subset, sup_of_le_right, mem_image,
+            mem_preimage, ofReal_injective.eq_iff, exists_eq_right]
     rw [hsub]
     have hfin_comp :
         IsCompact (if infty ∈ K ∩ L then ({infty} : Set RealsCocountablePoint) else ∅) := by
@@ -3366,9 +3391,12 @@ theorem dispersionTailOnePointNat_not_coherentSpace :
   have heq : K₁ ∩ K₂ = range fun n : ℕ ↦ iso (n : OnePoint ℕ) n := by
     ext x
     cases x with
-    | apex => simp [K₁, K₂]
-    | lim r => simp [K₁, K₂]
-    | iso r n => simp [K₁, K₂]
+    | apex => simp only [mem_inter_iff, mem_ofPred_eq, mem_insert_iff, reduceCtorEq, mem_range,
+        exists_const, or_self, and_false, K₁, K₂]
+    | lim r => simp only [mem_inter_iff, mem_ofPred_eq, mem_insert_iff, DispersionTail.lim.injEq,
+        mem_range, reduceCtorEq, exists_const, or_false, false_and, K₁, K₂]
+    | iso r n => simp only [mem_inter_iff, mem_ofPred_eq, mem_insert_iff, reduceCtorEq, mem_range,
+        iso.injEq, exists_eq_right, false_or, true_and, K₁, K₂]
   rw [heq] at hinter_comp
   obtain ⟨t, ht⟩ := hinter_comp.elim_finite_subcover
     (fun n : ℕ ↦ ({iso (n : OnePoint ℕ) n} : Set DispersionTailOnePointNat))
@@ -4580,7 +4608,7 @@ private theorem codedCylinderSpace_root_meets {U V : Set CodedCylinderSpace.Poin
     (le_trans (le_max_right _ _) hd'_gt.le).trans (Nat.left_le_pair d' _)
   have hpy : p ∈ supp (word p d') :=
     ⟨fun _ ↦ rfl, Or.inr (Or.inl (by simp [p, not_lt.mpr hpos_ge]))⟩
-  have hht : height (word p d') = q := by simp [height, word, hlabel']
+  have hht : height (word p d') = q := by simp only [height, word, hlabel']
   refine ⟨word p d',
     hm _ (lt_of_le_of_lt ((le_max_left m n).trans (le_max_left _ _)) hd'_gt) hpy
       (hht ▸ (sub_lt_self _ zero_lt_one).le.trans (min_le_left _ _)),
@@ -4648,7 +4676,7 @@ theorem codedCylinderSpace_not_biconnectedSpace : ¬BiconnectedSpace CodedCylind
           apply hpne; funext i
           by_cases hi : i < z.depth
           · exact hall i hi
-          · simp [p, p0, hi]
+          · simp only [hi, ↓reduceDIte, p, p0]
         obtain ⟨i₀, hi₀, hpi₀⟩ := hdiff
         obtain ⟨m, hm⟩ := deep_in_nhds (show p ∈ supp root from ⟨fun i ↦ Fin.elim0 i, Or.inl rfl⟩)
           (hW₁.mem_nhds hrW₁)
@@ -4662,7 +4690,7 @@ theorem codedCylinderSpace_not_biconnectedSpace : ¬BiconnectedSpace CodedCylind
           (le_trans (le_max_right _ _) hd_gt.le).trans (Nat.left_le_pair d _)
         have hpw : p ∈ supp (word p d) :=
           ⟨fun _ ↦ rfl, Or.inr (Or.inl (by simp [p, not_lt.mpr hpos_ge]))⟩
-        have hht : height (word p d) = q := by simp [height, word, hlabel]
+        have hht : height (word p d) = q := by simp only [height, word, hlabel]
         refine ⟨word p d, fun hA ↦ ?_,
           hm _ (lt_of_le_of_lt ((le_max_left m n).trans (le_max_left _ _)) hd_gt) hpw
             (hht ▸ (sub_lt_self _ zero_lt_one).le.trans (min_le_left _ _)),
@@ -4682,7 +4710,7 @@ theorem codedCylinderSpace_not_biconnectedSpace : ¬BiconnectedSpace CodedCylind
       (show word p0 2 ∈ A from ⟨fun h ↦ by
         have := congrArg CodedCylinderSpace.Point.depth h; simp [word, root] at this, hp0_supp 2⟩)
     have := congrArg CodedCylinderSpace.Point.depth h
-    simp [word] at this
+    simp only [word, Fin.val_eq_zero, OfNat.one_ne_ofNat] at this
   · have h := hBsub
       (show root ∈ B from fun h ↦ h.1 rfl)
       (show word p1 1 ∈ B from fun h ↦ Bool.false_ne_true (h.2.1 ⟨0, Nat.zero_lt_one⟩))
@@ -4716,7 +4744,8 @@ theorem codedCylinderSpace_not_countablyParacompactSpace :
   obtain ⟨k, hk⟩ := (exists_surjective_nat (ℚ × ℚ × ℕ)).choose_spec ((N : ℚ), (N : ℚ), 0)
   let d : ℕ := Nat.pair k 0
   let x : CodedCylinderSpace.Point := word (fun _ ↦ false) d
-  have hht : height x = (N : ℚ) := by simp [height, x, word, label, labels, d, hk]
+  have hht : height x = (N : ℚ) := by simp only [height, label, labels, word, Nat.unpair_pair, hk,
+      x, d]
   have hxV : x ∈ ⋃₀ V := hVuniv ▸ mem_univ x
   obtain ⟨v, hvV, hxv⟩ := hxV
   have hle : bound ⟨v, hvV⟩ ≤ N := hN ⟨⟨v, hvV⟩, ⟨x, hxv⟩, rfl⟩
@@ -4807,8 +4836,9 @@ theorem bellLadder_card_eq_continuum : Cardinal.mk BoundedSpace = Cardinal.conti
           ⟨BellLadder.graph s, subset_closure (mem_range_self s), rfl⟩⟩
         change decide (d ∉ s) = g d
         cases hgd : g d
-        · simp [s, hd, hgd]
-        · simp [s, hgd]
+        · simp only [Finset.mem_filter, hd, hgd, and_self, not_true_eq_false, decide_false, s]
+        · simp only [Finset.mem_filter, hgd, Bool.true_eq_false, and_false, not_false_eq_true,
+            decide_true, s]
       have himg_univ : projection '' K = Set.univ := by
         rw [← himg_cl.closure_eq, hdense.closure_eq]
       intro g
@@ -4866,17 +4896,19 @@ theorem bellLadder_not_weaklyLocallyCompactSpace :
       have hlt : d.1 < N := Nat.lt_succ_of_le (Finset.le_sup (f := fun j : Index ↦ match j with
         | .inl p => p.1 | .inr (_, t) => t.sup Prod.fst) hi)
       have hne : d ≠ (N, 0) := fun h ↦ hlt.ne (congrArg Prod.fst h)
-      simp [BellLadder.graph, y0, cut, s, hne]
+      simp only [BellLadder.graph, Finset.mem_singleton, hne, not_false_eq_true, decide_true, cut,
+          Finset.notMem_empty, s, y0]
     | inr p =>
       obtain ⟨b, t⟩ := p
       have hnot_zero : ¬b < zeroLevel := by
         intro hlt
         have h0 : ordinalVal b < ordinalVal zeroLevel := Ordinal.ToType.mk.symm.lt_iff_lt.mpr hlt
-        have hz : ordinalVal zeroLevel = 0 := by unfold zeroLevel ordinalVal; simp
+        have hz : ordinalVal zeroLevel = 0 := by unfold zeroLevel ordinalVal; simp only [
+            OrderIso.symm_apply_apply]
         rw [hz] at h0
         exact not_lt_bot h0
       have hy0b : y0.val (.inr (b, t)) = false := by
-        simp [y0, cut, hnot_zero]
+        simp only [cut, hnot_zero, ↓reduceIte, y0]
       rw [hy0b]
       apply Bool.eq_false_iff.mpr
       intro hpos
@@ -4888,7 +4920,8 @@ theorem bellLadder_not_weaklyLocallyCompactSpace :
           match j with | .inl p => p.1 | .inr (_, u) => u.sup Prod.fst) hi)
         omega
       have heq := hag (N, 0) hmem_dom
-      simp [s, hnot_t] at heq
+      simp only [Finset.mem_singleton, not_true_eq_false, decide_false, hnot_t, not_false_eq_true,
+          decide_true, Bool.false_eq_true, s] at heq
   have hs_in_C : BellLadder.graph s ∈ C_cube := hsub_C ⟨hs_cyl, subset_closure (mem_range_self s)⟩
   obtain ⟨z, _, hz⟩ := hs_in_C
   obtain ⟨a, ha⟩ := z.property.2
@@ -4908,7 +4941,8 @@ theorem bellLadder_not_perfectlyNormalSpace : ¬PerfectlyNormalSpace BoundedSpac
   have hg_out : BellLadder.graph ∅ ∉ boundedSet := by
     rintro ⟨_, a, ha⟩
     exact ha a le_rfl ∅ ((graph_positive ∅ a ∅).mpr fun _ _ ↦ rfl)
-  have hzero_val : ordinalVal zeroLevel = 0 := by unfold zeroLevel ordinalVal; simp
+  have hzero_val : ordinalVal zeroLevel = 0 := by unfold zeroLevel ordinalVal; simp only [
+      OrderIso.symm_apply_apply]
   have hLim_closed : IsClosed Lim := by
     rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
     intro x hx
@@ -4930,7 +4964,7 @@ theorem bellLadder_not_perfectlyNormalSpace : ¬PerfectlyNormalSpace BoundedSpac
             rw [hzero_val, ha0] at h1
             exact lt_irrefl 0 h1
           change cut (BellLadder.graph ∅) a (.inr (zeroLevel, ∅)) = false
-          simp [cut, hnotlt]
+          simp only [cut, hnotlt, ↓reduceIte]
         refine mem_of_superset (hopen.mem_nhds hmem) ?_
         rintro _ hzf ⟨b, hblim, rfl⟩
         have hpos : zeroLevel < b := by
@@ -4958,7 +4992,8 @@ theorem bellLadder_not_perfectlyNormalSpace : ¬PerfectlyNormalSpace BoundedSpac
         have hba : b < a := by
           apply Ordinal.ToType.mk.symm.lt_iff_lt.mp
           change ordinalVal b < ordinalVal a
-          have hbval : ordinalVal b = β := by unfold b ordinalVal; simp
+          have hbval : ordinalVal b = β := by unfold b ordinalVal; simp only [
+              OrderIso.symm_apply_apply]
           rw [hbval, hβ]; exact Order.lt_succ β
         let U : Set BoundedSpace :=
           {z | z.val (.inr (b, ∅)) = true ∧ z.val (.inr (a, ∅)) = false}
@@ -4980,7 +5015,7 @@ theorem bellLadder_not_perfectlyNormalSpace : ¬PerfectlyNormalSpace BoundedSpac
         rintro _ ⟨hbt, haf⟩ ⟨d, hdlim, rfl⟩
         have hbd : b < d := by
           by_contra hnot
-          simp [c, cut, hnot] at hbt
+          simp only [cut, hnot, ↓reduceIte, Bool.false_eq_true, c] at hbt
         have hda : d ≤ a := by
           by_contra hnot
           have had : a < d := not_le.mp hnot
@@ -4988,7 +5023,8 @@ theorem bellLadder_not_perfectlyNormalSpace : ¬PerfectlyNormalSpace BoundedSpac
             simp only [c, cut, ite_eq_left had]
             exact (graph_positive ∅ a ∅).mpr fun _ _ ↦ rfl
           exact Bool.false_ne_true (haf.symm.trans htr)
-        have hbval : ordinalVal b = β := by unfold b ordinalVal; simp
+        have hbval : ordinalVal b = β := by unfold b ordinalVal; simp only [
+            OrderIso.symm_apply_apply]
         have hord_lt : β < ordinalVal d :=
           hbval ▸ Ordinal.ToType.mk.symm.lt_iff_lt.mpr hbd
         have hord_le : ordinalVal d ≤ Order.succ β :=
@@ -5014,7 +5050,7 @@ theorem bellLadder_not_perfectlyNormalSpace : ¬PerfectlyNormalSpace BoundedSpac
     have hmono : Monotone seq := hstrict.monotone
     let limLev : Level := supLevel seq
     have hlim_val : ordinalVal limLev = ⨆ k, ordinalVal (seq k) := by
-      unfold limLev supLevel ordinalVal; simp
+      unfold limLev supLevel ordinalVal; simp only [OrderIso.symm_apply_apply]
     have hlim_ord : Order.IsSuccLimit (ordinalVal limLev) := by
       rw [Order.isSuccLimit_iff]
       refine ⟨?_, fun α hα ↦ ?_⟩
@@ -5052,13 +5088,15 @@ theorem bellLadder_not_perfectlyNormalSpace : ¬PerfectlyNormalSpace BoundedSpac
   have hγa : γ = a := by
     by_contra hne
     rcases lt_or_gt_of_ne hne with hlt | hgt
-    · have h1 : (c γ).val (.inr (γ, ∅)) = false := by simp [c, cut]
+    · have h1 : (c γ).val (.inr (γ, ∅)) = false := by simp only [cut, lt_self_iff_false,
+        ↓reduceIte, c]
       have h2 : (c a).val (.inr (γ, ∅)) = true := by
         simp only [c, cut, ite_eq_left hlt]
         exact (graph_positive ∅ γ ∅).mpr fun _ _ ↦ rfl
       exact Bool.false_ne_true
         (h1.symm.trans ((congrArg (fun z : BoundedSpace ↦ z.val (.inr (γ, ∅))) hca).trans h2))
-    · have h1 : (c a).val (.inr (a, ∅)) = false := by simp [c, cut]
+    · have h1 : (c a).val (.inr (a, ∅)) = false := by simp only [cut, lt_self_iff_false,
+        ↓reduceIte, c]
       have h2 : (c γ).val (.inr (a, ∅)) = true := by
         simp only [c, cut, ite_eq_left hgt]
         exact (graph_positive ∅ a ∅).mpr fun _ _ ↦ rfl
@@ -5066,7 +5104,7 @@ theorem bellLadder_not_perfectlyNormalSpace : ¬PerfectlyNormalSpace BoundedSpac
         (h1.symm.trans ((congrArg (fun z : BoundedSpace ↦ z.val (.inr (a, ∅))) hca.symm).trans h2))
   subst hγa
   have hγ_ord : ordinalVal γ = Order.succ (ordinalVal (supLevel β)) := by
-    unfold γ nextLevel ordinalVal; simp
+    unfold γ nextLevel ordinalVal; simp only [Order.succ_eq_add_one, OrderIso.symm_apply_apply]
   exact Order.not_isSuccLimit_succ (ordinalVal (supLevel β)) (hγ_ord ▸ halim)
 
 end BellLadderClosures

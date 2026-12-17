@@ -74,16 +74,16 @@ namespace KleinGroup
 /-- The parity sign `(-1)^m ∈ {1, -1}` of an integer `m`. -/
 def sign (m : ℤ) : ℤ := if Even m then 1 else -1
 
-theorem sign_zero : sign 0 = 1 := by simp [sign]
+theorem sign_zero : sign 0 = 1 := by simp only [sign, Even.zero, ↓reduceIte]
 
-theorem sign_one : sign 1 = -1 := by simp [sign]
+theorem sign_one : sign 1 = -1 := by simp only [sign, Int.not_even_one, ↓reduceIte, Int.reduceNeg]
 
 theorem sign_add (m₁ m₂ : ℤ) : sign (m₁ + m₂) = sign m₁ * sign m₂ := by
   unfold sign
   by_cases h₁ : Even m₁ <;> by_cases h₂ : Even m₂ <;> simp [Int.even_add, h₁, h₂]
 
 theorem sign_neg (m : ℤ) : sign (-m) = sign m := by
-  simp [sign, even_neg]
+  simp only [sign, even_neg, Int.reduceNeg]
 
 theorem sign_mul_self (m : ℤ) : sign m * sign m = 1 := by
   unfold sign
@@ -133,7 +133,7 @@ instance : Group KleinGroup where
 
 theorem pow_fst (g : KleinGroup) (n : ℕ) : (g ^ n).fst = n * g.fst := by
   induction n with
-  | zero => simp
+  | zero => simp only [pow_zero, one_fst, CharP.cast_eq_zero, zero_mul]
   | succ n ih =>
     rw [pow_succ, mul_fst, ih]
     push_cast
@@ -142,7 +142,7 @@ theorem pow_fst (g : KleinGroup) (n : ℕ) : (g ^ n).fst = n * g.fst := by
 theorem pow_snd_of_fst_eq_zero {g : KleinGroup} (hg : g.fst = 0) (n : ℕ) :
     (g ^ n).snd = n * g.snd := by
   induction n with
-  | zero => simp
+  | zero => simp only [pow_zero, one_snd, CharP.cast_eq_zero, zero_mul]
   | succ n ih =>
     rw [pow_succ, mul_snd, pow_fst, hg, mul_zero, sign_zero, one_mul, ih]
     push_cast
@@ -162,10 +162,11 @@ theorem eq_one_of_pow_eq_one {g : KleinGroup} {n : ℕ} (hn : n ≠ 0) (hgn : g 
 /-- The homomorphism `(m, n) ↦ n mod 2` into `ZMod 2`. -/
 def mod2Hom : KleinGroup →* Multiplicative (ZMod 2) where
   toFun g := Multiplicative.ofAdd (g.snd : ZMod 2)
-  map_one' := by simp
+  map_one' := by simp only [one_snd, Int.cast_zero, ofAdd_zero]
   map_mul' g h := by
     apply Multiplicative.toAdd.injective
-    simp [sign_cast_zmod2]
+    simp only [mul_snd, Int.cast_add, Int.cast_mul, sign_cast_zmod2, one_mul, ofAdd_add, toAdd_mul,
+        toAdd_ofAdd]
 
 /-- The abelianization of `KleinGroup` has an element of order `2`. -/
 theorem exists_order_two_abelianization :
@@ -177,7 +178,8 @@ theorem exists_order_two_abelianization :
     have hval := congrArg (Group.Abelianization.lift mod2Hom) h
     have h10 : (1 : ZMod 2) = 0 := by
       have h1 := congrArg Multiplicative.toAdd hval
-      simp [mod2Hom, b] at h1
+      simp only [mod2Hom, Group.Abelianization.lift_apply_of, MonoidHom.coe_mk, OneHom.coe_mk,
+          Int.cast_one, toAdd_ofAdd, map_one, toAdd_one, one_ne_zero, b] at h1
     exact one_ne_zero h10
   · have hconj : a * b * a⁻¹ = b⁻¹ := by
       ext <;> simp [a, b, sign_one, sign_zero]
@@ -187,7 +189,8 @@ theorem exists_order_two_abelianization :
               (Group.Abelianization.of a)⁻¹ := by
             rw [mul_comm (Group.Abelianization.of a) (Group.Abelianization.of b),
               mul_assoc, mul_inv_cancel, mul_one]
-        _ = Group.Abelianization.of (a * b * a⁻¹) := by simp
+        _ = Group.Abelianization.of (a * b * a⁻¹) := by simp only [mul_inv_cancel_comm, map_mul,
+            map_inv]
         _ = Group.Abelianization.of b⁻¹ := by rw [hconj]
         _ = (Group.Abelianization.of b)⁻¹ := map_inv _ _
     rw [sq]
@@ -201,8 +204,9 @@ instance : MulAction KleinGroup (ℝ × ℝ) where
   smul g p := (p.1 + g.fst, (sign g.fst : ℝ) * p.2 + g.snd)
   one_smul p := by
     apply Prod.ext
-    · change p.1 + (0 : ℤ) = p.1; simp
-    · change (sign 0 : ℝ) * p.2 + (0 : ℤ) = p.2; simp [sign_zero]
+    · change p.1 + (0 : ℤ) = p.1; simp only [Int.cast_zero, add_zero]
+    · change (sign 0 : ℝ) * p.2 + (0 : ℤ) = p.2; simp only [sign_zero, Int.cast_one, one_mul,
+        Int.cast_zero, add_zero]
   mul_smul g h p := by
     apply Prod.ext
     · change p.1 + ((g.fst + h.fst : ℤ) : ℝ) = (p.1 + h.fst) + g.fst; push_cast; ring
@@ -220,7 +224,7 @@ theorem continuous_const_smul (g : KleinGroup) : Continuous (fun p : ℝ × ℝ 
 theorem dist_smul_smul (g : KleinGroup) (p q : ℝ × ℝ) : dist (g • p) (g • q) = dist p q := by
   rw [Prod.dist_eq, Prod.dist_eq]
   congr 1
-  · simp [smul_def, Real.dist_eq]
+  · simp only [smul_def, dist_add_right, Real.dist_eq]
   · simp only [smul_def, Real.dist_eq]
     rw [show (sign g.fst : ℝ) * p.2 + g.snd - ((sign g.fst : ℝ) * q.2 + g.snd) =
         (sign g.fst : ℝ) * (p.2 - q.2) by ring, abs_mul, sign_abs_real, one_mul]
@@ -365,12 +369,14 @@ instance : T2Space KleinBottle := by
   have hg_mem : g ∈ box := by
     have h1 : |(p.1 + g.fst) - q.1| < 1 := by
       have hmax : max (dist (g • p).1 q.1) (dist (g • p).2 q.2) < 1 := by
-        simpa [Prod.dist_eq] using hlt1
-      simpa [KleinGroup.smul_def, Real.dist_eq] using (le_max_left _ _).trans_lt hmax
+        simpa only [max_lt_iff, Prod.dist_eq] using hlt1
+      simpa only [gt_iff_lt, KleinGroup.smul_def,
+          Real.dist_eq] using (le_max_left _ _).trans_lt hmax
     have h2 : |(KleinGroup.sign g.fst : ℝ) * p.2 + g.snd - q.2| < 1 := by
       have hmax : max (dist (g • p).1 q.1) (dist (g • p).2 q.2) < 1 := by
-        simpa [Prod.dist_eq] using hlt1
-      simpa [KleinGroup.smul_def, Real.dist_eq] using (le_max_right _ _).trans_lt hmax
+        simpa only [max_lt_iff, Prod.dist_eq] using hlt1
+      simpa only [gt_iff_lt, KleinGroup.smul_def,
+          Real.dist_eq] using (le_max_right _ _).trans_lt hmax
     have hm_le : |(g.fst : ℝ)| ≤ (M : ℝ) := by
       have htri : |(g.fst : ℝ)| ≤ |(p.1 + g.fst) - q.1| + |q.1 - p.1| := by
         calc |(g.fst : ℝ)| = |((p.1 + g.fst) - q.1) + (q.1 - p.1)| := by congr 1; ring
@@ -471,7 +477,7 @@ theorem torsionFreeFundamentalGroupSpace : TorsionFreeFundamentalGroupSpace Klei
     rw [map_one]
     have hpow : (MulOpposite.unop (e g)) ^ n = 1 := by
       have h := congrArg (fun u ↦ MulOpposite.unop (e u)) hgn
-      simpa [map_pow, map_one, MulOpposite.unop_pow] using h
+      simpa only [map_pow, MulOpposite.unop_pow, map_one, MulOpposite.unop_one] using h
     have h1 := KleinGroup.eq_one_of_pow_eq_one hn hpow
     exact MulOpposite.unop_injective (by simpa using h1)⟩
 
@@ -484,14 +490,14 @@ theorem not_torsionFreeHomologySpace : ¬ TorsionFreeHomologySpace KleinBottle :
   let ψ : KleinGroup →* Multiplicative (SingularHomology ℤ KleinBottle 1) :=
     { toFun := fun g ↦ hurewiczH1 x₀
         (Group.Abelianization.of (e.symm (MulOpposite.op g)))
-      map_one' := by simp
+      map_one' := by simp only [MulOpposite.op_one, map_one]
       map_mul' := fun g h ↦ by
         rw [MulOpposite.op_mul, map_mul, map_mul, map_mul, mul_comm] }
   let χ : Group.Abelianization (FundamentalGroup KleinBottle x₀) →*
       Group.Abelianization KleinGroup :=
     Group.Abelianization.lift
       { toFun := fun γ ↦ Group.Abelianization.of (MulOpposite.unop (e γ))
-        map_one' := by simp
+        map_one' := by simp only [map_one, MulOpposite.unop_one]
         map_mul' := fun γ₁ γ₂ ↦ by
           rw [map_mul, MulOpposite.unop_mul, map_mul, mul_comm] }
   let z_mul : Multiplicative (SingularHomology ℤ KleinBottle 1) :=
@@ -511,7 +517,8 @@ theorem not_torsionFreeHomologySpace : ¬ TorsionFreeHomologySpace KleinBottle :
     intro w
     refine QuotientGroup.induction_on w fun g ↦ ?_
     change χ ((hurewiczH1 x₀).symm (ψ g)) = Group.Abelianization.of g
-    simp [ψ, χ]
+    simp only [MonoidHom.coe_mk, OneHom.coe_mk, MulEquiv.symm_apply_apply,
+        Group.Abelianization.lift_apply_of, MulEquiv.apply_symm_apply, MulOpposite.unop_op, χ, ψ]
   have hu1 : u = 1 := by
     have := hcomp u
     change χ ((hurewiczH1 x₀).symm z_mul) = u at this
@@ -581,7 +588,8 @@ private def cell0 : PartialEquiv (Fin 0 → ℝ) KleinBottle where
   map_source' _ _ := rfl
   map_target' _ _ := by
     rw [Metric.mem_ball, dist_zero_right]
-    have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp [Pi.norm_def]
+    have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+        Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
     linarith
   left_inv' v _ := by ext i; exact i.elim0
   right_inv' _ hx := hx.symm
@@ -594,7 +602,8 @@ private def cell1 (b : Bool) : PartialEquiv (Fin 1 → ℝ) KleinBottle where
     else mk '' {p : ℝ × ℝ | p.1 = 0 ∧ p.2 ∈ Ioo (0 : ℝ) 1}
   map_source' v hv := by
     have h1 : |v 0| < 1 := by
-      simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
+      simpa only [Fin.isValue,
+          Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
     have hr := rescale_mem_Ioo h1
     cases b
     · exact ⟨(0, rescale (v 0)), ⟨rfl, hr⟩, rfl⟩
@@ -615,7 +624,8 @@ private def cell1 (b : Bool) : PartialEquiv (Fin 1 → ℝ) KleinBottle where
       exact ⟨by linarith [hp1.1], by linarith [hp1.2]⟩
   left_inv' v hv := by
     have h1 : |v 0| < 1 := by
-      simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
+      simpa only [Fin.isValue,
+          Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
     have hr := rescale_mem_Ioo h1
     ext i; fin_cases i
     cases b
@@ -651,9 +661,11 @@ private def cell2 : PartialEquiv (Fin 2 → ℝ) KleinBottle where
   target := mk '' {p : ℝ × ℝ | p.1 ∈ Ioo (0 : ℝ) 1 ∧ p.2 ∈ Ioo (0 : ℝ) 1}
   map_source' v hv := by
     have h0 : |v 0| < 1 := by
-      simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
+      simpa only [Fin.isValue,
+          Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
     have h1 : |v 1| < 1 := by
-      simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 1).trans_lt (mem_ball_zero_iff.mp hv)
+      simpa only [Fin.isValue,
+          Real.norm_eq_abs] using (norm_le_pi_norm v 1).trans_lt (mem_ball_zero_iff.mp hv)
     exact ⟨(rescale (v 0), rescale (v 1)), ⟨rescale_mem_Ioo h0, rescale_mem_Ioo h1⟩, rfl⟩
   map_target' z hz := by
     obtain ⟨p, ⟨hp1, hp2⟩, rfl⟩ := hz
@@ -667,9 +679,11 @@ private def cell2 : PartialEquiv (Fin 2 → ℝ) KleinBottle where
       exact ⟨by linarith [hp2.1], by linarith [hp2.2]⟩
   left_inv' v hv := by
     have h0 : |v 0| < 1 := by
-      simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
+      simpa only [Fin.isValue,
+          Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
     have h1 : |v 1| < 1 := by
-      simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 1).trans_lt (mem_ball_zero_iff.mp hv)
+      simpa only [Fin.isValue,
+          Real.norm_eq_abs] using (norm_le_pi_norm v 1).trans_lt (mem_ball_zero_iff.mp hv)
     have hrep := rep_mk_eq (p := (rescale (v 0), rescale (v 1)))
       ⟨(rescale_mem_Ioo h0).1.le, (rescale_mem_Ioo h0).2⟩
       ⟨(rescale_mem_Ioo h1).1.le, (rescale_mem_Ioo h1).2⟩
@@ -697,29 +711,30 @@ private theorem continuousOn_cell1_symm (b : Bool) :
         rintro q hq ⟨r, ⟨hr1, hr2⟩, hmk⟩
         obtain ⟨g, hg⟩ := mk_eq_iff.mp hmk.symm
         have hq_dist : max (dist q.1 p.1) (dist q.2 p.2) < min (min p.2 (1 - p.2)) (1 / 2) := by
-          simpa [Prod.dist_eq] using hq
+          simpa only [one_div, lt_min_iff, max_lt_iff, mem_ball, Prod.dist_eq] using hq
         have hq1 : |q.1| < 1 / 2 := by
           have h1 : |q.1 - p.1| < 1 / 2 := by
             have := ((le_max_left _ _).trans_lt hq_dist).trans_le (min_le_right _ _)
-            simpa [Real.dist_eq] using this
-          simpa [hp1] using h1
+            simpa only [one_div, gt_iff_lt, Real.dist_eq] using this
+          simpa only [one_div, gt_iff_lt, hp1, sub_zero] using h1
         have hq2 : q.2 ∈ Ioo (0 : ℝ) 1 := by
           have h2 : |q.2 - p.2| < min p.2 (1 - p.2) := by
             have := ((le_max_right _ _).trans_lt hq_dist).trans_le (min_le_left _ _)
-            simpa [Real.dist_eq] using this
+            simpa only [lt_min_iff, Real.dist_eq] using this
           rcases abs_lt.mp h2 with ⟨hl, hr⟩
           exact ⟨by linarith [min_le_left p.2 (1 - p.2)],
             by linarith [min_le_right p.2 (1 - p.2)]⟩
         have hfst : g.fst = 0 := by
           have h1 : (g.fst : ℝ) = q.1 := by
             have := congrArg Prod.fst hg
-            simpa [KleinGroup.smul_def, hr1] using this
+            simpa only [KleinGroup.smul_def, hr1, zero_add] using this
           have : |(g.fst : ℝ)| < 1 := by rw [h1]; linarith [hq1]
           exact Int.abs_lt_one_iff.mp (by exact_mod_cast this)
         have hsnd : g.snd = 0 := by
           have h2 : r.2 + g.snd = q.2 := by
             have := congrArg Prod.snd hg
-            simpa [KleinGroup.smul_def, hfst, KleinGroup.sign_zero] using this
+            simpa only [KleinGroup.smul_def, hfst, Int.cast_zero, add_zero, KleinGroup.sign_zero,
+                Int.cast_one, one_mul] using this
           have : |(g.snd : ℝ)| < 1 := abs_lt.mpr
             ⟨by linarith [hr2.1, hr2.2, hq2.1, hq2.2], by linarith [hr2.1, hr2.2, hq2.1, hq2.2]⟩
           exact Int.abs_lt_one_iff.mp (by exact_mod_cast this)
@@ -735,30 +750,31 @@ private theorem continuousOn_cell1_symm (b : Bool) :
         rintro q hq ⟨r, ⟨hr1, hr2⟩, hmk⟩
         obtain ⟨g, hg⟩ := mk_eq_iff.mp hmk.symm
         have hq_dist : max (dist q.1 p.1) (dist q.2 p.2) < min (min p.1 (1 - p.1)) (1 / 2) := by
-          simpa [Prod.dist_eq] using hq
+          simpa only [one_div, lt_min_iff, max_lt_iff, mem_ball, Prod.dist_eq] using hq
         have hq1 : q.1 ∈ Ioo (0 : ℝ) 1 := by
           have h1 : |q.1 - p.1| < min p.1 (1 - p.1) := by
             have := ((le_max_left _ _).trans_lt hq_dist).trans_le (min_le_left _ _)
-            simpa [Real.dist_eq] using this
+            simpa only [lt_min_iff, Real.dist_eq] using this
           rcases abs_lt.mp h1 with ⟨hl, hr⟩
           exact ⟨by linarith [min_le_left p.1 (1 - p.1)],
             by linarith [min_le_right p.1 (1 - p.1)]⟩
         have hq2 : |q.2| < 1 / 2 := by
           have h2 : |q.2 - p.2| < 1 / 2 := by
             have := ((le_max_right _ _).trans_lt hq_dist).trans_le (min_le_right _ _)
-            simpa [Real.dist_eq] using this
-          simpa [hp2] using h2
+            simpa only [one_div, gt_iff_lt, Real.dist_eq] using this
+          simpa only [one_div, gt_iff_lt, hp2, sub_zero] using h2
         have hfst : g.fst = 0 := by
           have h1 : r.1 + g.fst = q.1 := by
             have := congrArg Prod.fst hg
-            simpa [KleinGroup.smul_def] using this
+            simpa only [KleinGroup.smul_def] using this
           have : |(g.fst : ℝ)| < 1 := abs_lt.mpr
             ⟨by linarith [hr1.1, hr1.2, hq1.1, hq1.2], by linarith [hr1.1, hr1.2, hq1.1, hq1.2]⟩
           exact Int.abs_lt_one_iff.mp (by exact_mod_cast this)
         have hsnd : g.snd = 0 := by
           have h2 : (g.snd : ℝ) = q.2 := by
             have := congrArg Prod.snd hg
-            simpa [KleinGroup.smul_def, hfst, KleinGroup.sign_zero, hr2] using this
+            simpa only [KleinGroup.smul_def, hfst, Int.cast_zero, add_zero, KleinGroup.sign_zero,
+                Int.cast_one, hr2, mul_zero, zero_add] using this
           have : |(g.snd : ℝ)| < 1 := by rw [h2]; linarith [hq2]
           exact Int.abs_lt_one_iff.mp (by exact_mod_cast this)
         have hg1 : g = 1 := by ext <;> assumption
@@ -921,7 +937,8 @@ private theorem cells_mapsTo (n : ℕ) (i : cellType n) :
   | 0, () =>
     refine ⟨fun _ ↦ ∅, fun v hv ↦ ?_⟩
     rw [Metric.mem_sphere, dist_zero_right] at hv
-    have : ‖v‖ = 0 := by simp [Pi.norm_def]
+    have : ‖v‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+        Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
     linarith
   | 1, b =>
     refine ⟨fun m ↦ match m with | 0 => {()} | _ + 1 => ∅, fun v hv ↦ ?_⟩
@@ -946,15 +963,17 @@ private theorem cells_mapsTo (n : ℕ) (i : cellType n) :
         exact mk_eq_iff.mpr ⟨⟨-1, 0⟩, by
           ext <;> simp [KleinGroup.smul_def, rescale, hpos]⟩
     · cases b
-      · change mk (0, 0) = mk (0, rescale (v 0)); simp [rescale, hneg]
-      · change mk (0, 0) = mk (rescale (v 0), 0); simp [rescale, hneg]
+      · change mk (0, 0) = mk (0, rescale (v 0)); simp only [rescale, Fin.isValue, hneg,
+          neg_add_cancel, zero_div]
+      · change mk (0, 0) = mk (rescale (v 0), 0); simp only [rescale, Fin.isValue, hneg,
+          neg_add_cancel, zero_div]
   | 2, () =>
     refine ⟨fun m ↦ match m with | 0 => {()} | 1 => {false, true} | _ + 2 => ∅, fun v hv ↦ ?_⟩
     have hv1 := mem_sphere_zero_iff_norm.mp hv
     have hle0 : |v 0| ≤ 1 := by
-      simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1
+      simpa only [Fin.isValue, Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1
     have hle1 : |v 1| ≤ 1 := by
-      simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 1).trans_eq hv1
+      simpa only [Fin.isValue, Real.norm_eq_abs] using (norm_le_pi_norm v 1).trans_eq hv1
     have hbdry : |v 0| = 1 ∨ |v 1| = 1 := by
       by_contra h
       push Not at h
@@ -966,7 +985,7 @@ private theorem cells_mapsTo (n : ℕ) (i : cellType n) :
     have hball1 (t : ℝ) (ht : |t| ≤ 1) :
         (fun _ : Fin 1 ↦ t) ∈ Metric.closedBall (0 : Fin 1 → ℝ) 1 := by
       rw [mem_closedBall_zero_iff, pi_norm_le_iff_of_nonneg zero_le_one]
-      intro _; simpa [Real.norm_eq_abs] using ht
+      intro _; simpa only [Real.norm_eq_abs] using ht
     rcases hbdry with h0 | h1
     · refine Set.mem_iUnion₂.mpr ⟨1, by omega,
         Set.mem_iUnion₂.mpr ⟨false, by simp, ?_⟩⟩
@@ -975,11 +994,12 @@ private theorem cells_mapsTo (n : ℕ) (i : cellType n) :
         change mk (0, rescale (-v 1)) = mk (rescale (v 0), rescale (v 1))
         exact mk_eq_iff.mpr ⟨⟨-1, 1⟩, by
           ext
-          · simp [KleinGroup.smul_def, rescale, hp0]
+          · simp only [Int.reduceNeg, rescale, Fin.isValue, hp0, add_self_div_two,
+              KleinGroup.smul_def, Int.cast_neg, Int.cast_one, add_neg_cancel]
           · simp [KleinGroup.smul_def, KleinGroup.sign_neg, KleinGroup.sign_one, rescale]; ring⟩
       · refine ⟨fun _ ↦ v 1, hball1 (v 1) hle1, ?_⟩
         change mk (0, rescale (v 1)) = mk (rescale (v 0), rescale (v 1))
-        simp [rescale, hn0]
+        simp only [rescale, Fin.isValue, hn0, neg_add_cancel, zero_div]
     · refine Set.mem_iUnion₂.mpr ⟨1, by omega,
         Set.mem_iUnion₂.mpr ⟨true, by simp, ?_⟩⟩
       rcases (abs_eq zero_le_one).mp h1 with hp1 | hn1
@@ -989,7 +1009,7 @@ private theorem cells_mapsTo (n : ℕ) (i : cellType n) :
           ext <;> simp [KleinGroup.smul_def, KleinGroup.sign_zero, rescale, hp1]⟩
       · refine ⟨fun _ ↦ v 0, hball1 (v 0) hle0, ?_⟩
         change mk (rescale (v 0), 0) = mk (rescale (v 0), rescale (v 1))
-        simp [rescale, hn1]
+        simp only [rescale, Fin.isValue, hn1, neg_add_cancel, zero_div]
 
 /-- The Klein bottle is a finite CW-complex (one 0-cell, two 1-cells, one 2-cell). -/
 theorem cwComplexSpace : CWComplexSpace KleinBottle := by
@@ -1038,7 +1058,8 @@ theorem not_abelianFundamentalGroupSpace : ¬ AbelianFundamentalGroupSpace Klein
   have h1 := congrArg (fun u ↦ (MulOpposite.unop (e u)).snd) hcomm
   simp only [a, b, map_mul, e.apply_symm_apply, MulOpposite.unop_mul, MulOpposite.unop_op] at h1
   change (1 : ℤ) + KleinGroup.sign 0 * 0 = 0 + KleinGroup.sign 1 * 1 at h1
-  simp [KleinGroup.sign_zero, KleinGroup.sign_one] at h1
+  simp only [KleinGroup.sign_zero, mul_zero, add_zero, KleinGroup.sign_one, Int.reduceNeg, mul_one,
+      zero_add, reduceCtorEq] at h1
 
 /-- The Klein bottle does not have finite fundamental group (`ℤ ⋊ ℤ` is infinite). -/
 theorem not_finiteFundamentalGroupSpace : ¬ FiniteFundamentalGroupSpace KleinBottle := by
@@ -1048,7 +1069,7 @@ theorem not_finiteFundamentalGroupSpace : ¬ FiniteFundamentalGroupSpace KleinBo
   have : Finite (FundamentalGroup KleinBottle x₀) := hFin.out x₀
   have hinj : Function.Injective (fun n : ℤ ↦ e.symm (MulOpposite.op ⟨n, 0⟩)) := fun m n h ↦ by
     have h' := congrArg (fun u ↦ (MulOpposite.unop (e u)).fst) h
-    simpa using h'
+    simpa only [MulEquiv.apply_symm_apply, MulOpposite.unop_op] using h'
   have : Finite ℤ := Finite.of_injective _ hinj
   exact _root_.not_finite ℤ
 
@@ -1071,14 +1092,14 @@ private theorem cos_pi_mul_add_int (x : ℝ) (m : ℤ) :
     have heq : Real.pi * (x + ((k + k : ℤ) : ℝ)) = Real.pi * x + (k : ℤ) * (2 * Real.pi) := by
       push_cast; ring
     rw [ite_eq_left ⟨k, rfl⟩, heq, Real.cos_add_int_mul_two_pi]
-    simp
+    simp only [Int.cast_one, one_mul]
   · have hodd : Odd m := Int.not_even_iff_odd.mp hm
     obtain ⟨k, rfl⟩ := hodd
     have heq : Real.pi * (x + ((2 * k + 1 : ℤ) : ℝ)) =
         (Real.pi * x + Real.pi) + (k : ℤ) * (2 * Real.pi) := by
       push_cast; ring
     rw [ite_eq_right hm, heq, Real.cos_add_int_mul_two_pi, Real.cos_add_pi]
-    simp
+    simp only [Int.reduceNeg, Int.cast_neg, Int.cast_one, neg_mul, one_mul]
 
 /-- Horizontal translation `(x, y) ↦ (x + a, y)` descends to an autohomeomorphism of `KleinBottle`.
 -/
@@ -1236,7 +1257,8 @@ private theorem mk_eq_iff (x y : B ⊕ (A × I)) :
 
 theorem incl_injective : Injective (incl f) := by
   intro b c h
-  simpa [level, foot] using (mk_eq_iff f (.inl b) (.inl c)).mp h
+  simpa only [level, Sum.elim_inl, Sum.inl.injEq, foot, id_eq, true_and, zero_ne_one, or_false,
+      or_self] using (mk_eq_iff f (.inl b) (.inl c)).mp h
 
 theorem cyl_eq_iff (x y : A × I) : cyl f x = cyl f y ↔
     x.2 = y.2 ∧ (x.1 = y.1 ∨ x.2 = 0 ∧ f x.1 = f y.1 ∨ x.2 = 1) := by
@@ -1245,7 +1267,8 @@ theorem cyl_eq_iff (x y : A × I) : cyl f x = cyl f y ↔
 
 theorem incl_eq_cyl_iff (b : B) (x : A × I) :
     incl f b = cyl f x ↔ x.2 = 0 ∧ b = f x.1 := by
-  simp [incl, cyl, mk_eq_iff, level, foot, eq_comm]
+  simp only [incl, cyl, mk_eq_iff, level, Sum.elim_inl, Sum.elim_inr, eq_comm, reduceCtorEq, foot,
+      id_eq, comp_apply, true_and, zero_ne_one, or_false, false_or]
 
 @[simp] theorem cyl_zero (a : A) : cyl f (a, 0) = incl f (f a) :=
   ((incl_eq_cyl_iff f _ _).mpr ⟨rfl, rfl⟩).symm
@@ -1350,7 +1373,7 @@ theorem continuousOn_proj : ContinuousOn (proj f) (lower f) := by
 theorem eq_incl_of_height_zero {z : MapCone f} (h : height f z = 0) :
     z = incl f (proj f z) := by
   induction z using inductionOn with
-  | hi b => simp
+  | hi b => simp only [proj_incl]
   | hc x =>
     change x.2 = 0 at h
     rw [proj_cyl f x (by rw [h]; exact zero_ne_one)]

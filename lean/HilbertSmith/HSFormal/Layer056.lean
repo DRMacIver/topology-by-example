@@ -265,7 +265,9 @@ lemma star_s_inv (X : A) : B.inv.star (L.s.iso.inv.app X) = L.s.iso.hom.app X :=
 /-- `s - 1 : ΔC ⟶ ΔC`, the differential of the line. -/
 def g (C : ChainComplex A ℤ) : L.Δ.mapC C ⟶ L.Δ.mapC C where
   f i := L.s.iso.hom.app (C.X i) - 𝟙 _
-  comm' i j _ := by simp [sub_comp, comp_sub]
+  comm' i j _ := by simp only [Functor.mapHomologicalComplex_obj_X,
+      Functor.mapHomologicalComplex_obj_d, sub_comp, id_comp, comp_sub, NatTrans.naturality,
+      comp_id]
 
 @[simp] lemma g_f (C : ChainComplex A ℤ) (i : ℤ) :
     (L.g C).f i = L.s.iso.hom.app (C.X i) - 𝟙 _ := rfl
@@ -275,7 +277,9 @@ abbrev cx (C : ChainComplex A ℤ) : ChainComplex B ℤ := cone (L.g C)
 
 lemma mapH_comp_g {C D : ChainComplex A ℤ} (f : C ⟶ D) :
     L.Δ.mapH f ≫ L.g D = L.g C ≫ L.Δ.mapH f := by
-  ext i; simp [sub_comp, comp_sub]
+  ext i; simp only [Functor.mapHomologicalComplex_obj_X, comp_f,
+      Functor.mapHomologicalComplex_map_f, g_f, comp_sub, NatTrans.naturality, comp_id, sub_comp,
+      id_comp]
 
 /-- A chain map acts diagonally on the line complexes. -/
 def map {C D : ChainComplex A ℤ} (f : C ⟶ D) : L.cx C ⟶ L.cx D :=
@@ -338,7 +342,8 @@ lemma map_neg {C D : ChainComplex A ℤ} (f : C ⟶ D) : L.map (-f) = -L.map f :
 def htpy {C D : ChainComplex A ℤ} {f f' : C ⟶ D} (H : Homotopy f f') :
     Homotopy (L.map f) (L.map f') :=
   coneMapHomotopy _ _ (L.Δ.F.mapHomotopy H) (L.Δ.F.mapHomotopy H) fun i k ↦ by
-    simp [sub_comp, comp_sub]
+    simp only [Functor.mapHomologicalComplex_obj_X, Functor.mapHomotopy_hom, g_f, comp_sub,
+        NatTrans.naturality, comp_id, sub_comp, id_comp]
 
 
 @[reassoc]
@@ -466,12 +471,14 @@ lemma mapC_dual_XIsoOfEq (C : ChainComplex A ℤ) {a b : ℤ} (h : a = b) :
 
 lemma map_eqToHom_X (C : ChainComplex A ℤ) {a b : ℤ} (h : a = b) :
     L.Δ.F.map (eqToHom (congrArg C.X h)) = ((L.Δ.mapC C).XIsoOfEq h).hom := by
-  subst h; simp
+  subst h; simp only [eqToHom_refl, CategoryTheory.Functor.map_id,
+      Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom]
 
 lemma mapC_dual_d (M : ℤ) (C : ChainComplex A ℤ) (r r' : ℤ) :
     (L.Δ.mapC (dualComplex A.inv M C)).d r r' =
       r.negOnePow • B.inv.star ((L.Δ.mapC C).d (M - r') (M - r)) := by
-  simp [Functor.map_units_smul, L.Δ.map_star]
+  simp only [Functor.mapHomologicalComplex_obj_X, dualComplex_X,
+      Functor.mapHomologicalComplex_obj_d, Functor.map_units_smul, L.Δ.map_star]
 
 
 @[reassoc]
@@ -729,8 +736,10 @@ lemma transposeHom_θs_map {C : ChainComplex A ℤ} {N : ℤ} (φ : dualComplex 
 lemma map_supportedIn {C : ChainComplex A ℤ} {p : C ⟶ C} {lo hi : ℤ}
     (hp : SupportedIn p lo hi) : SupportedIn (L.map p) lo (hi + 1) := fun r hr ↦ by
   apply ext_from_X (L.g C) (r - 1) r (by simp)
-  · simp [hp (r - 1) (by omega)]
-  · simp [hp r (by omega)]
+  · simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, inlX_map,
+      hp (r - 1) (by omega), Functor.map_zero, zero_comp, comp_zero]
+  · simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, inrX_map, hp r (by omega),
+      Functor.map_zero, zero_comp, comp_zero]
 
 /-- The inverse of `θ_1` is natural. -/
 @[reassoc]

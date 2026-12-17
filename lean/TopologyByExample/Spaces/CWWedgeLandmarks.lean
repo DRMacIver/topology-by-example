@@ -617,7 +617,8 @@ theorem finitelyManyOrbitsSpace : FinitelyManyOrbitsSpace (Bouquet ι) := by
       rw [intervalMidHomeo_half r,
         petal_of_mem_Ioo i₀ (t := ⟨r.val, r.property.1.le, r.property.2.le⟩)
           r.property.1 r.property.2]
-      simp [permHomeo]
+      simp only [permHomeo, Equiv.symm_swap, Subtype.coe_eta, Homeomorph.homeomorph_mk_coe,
+          Equiv.coe_fn_mk, Equiv.swap_apply_left]
 
 /-- When `ι` is nonempty, `Bouquet ι` is not rigid. -/
 theorem not_rigidSpace [Nonempty ι] : ¬RigidSpace (Bouquet ι) := by
@@ -1011,7 +1012,7 @@ def countableBouquetHomeomorph : CountableBouquet ≃ₜ Bouquet ℤ := by
         cases y with
         | center =>
           change realToBouquet 0 = Bouquet.center
-          simpa using hreal_int 0
+          simpa only [Int.cast_zero] using hreal_int 0
         | pt n r =>
           change realToBouquet ((n : ℝ) + r.val) = Bouquet.pt n r
           have hfl : ⌊(n : ℝ) + r.val⌋ = n :=
@@ -2100,12 +2101,12 @@ theorem cwComplexSpace : CWComplexSpace Tadpole := by
       rw [isClosed_iff]
       constructor
       · have hcl : IsClosed (F ∩ range loop) := by
-          simpa [mapCell, cwMap1_closedBall_false] using hF 1 false
+          simpa only [cwMap1_closedBall_false, mapCell] using hF 1 false
         have hpre : loop ⁻¹' (F ∩ range loop) = loop ⁻¹' F := by ext t; simp only [preimage_inter,
             preimage_range, subset_univ, inf_of_le_left, mem_preimage]
         rw [← hpre]; exact hcl.preimage continuous_loop
       · have hcl : IsClosed (F ∩ range stem) := by
-          simpa [mapCell, cwMap1_closedBall_true] using hF 1 true
+          simpa only [cwMap1_closedBall_true, mapCell] using hF 1 true
         have hpre : stem ⁻¹' (F ∩ range stem) = stem ⁻¹' F := by ext t; simp only [preimage_inter,
             preimage_range, subset_univ, inf_of_le_left, mem_preimage]
         rw [← hpre]; exact hcl.preimage continuous_stem)
@@ -2392,25 +2393,31 @@ theorem admitsHSpaceStructure : AdmitsHSpaceStructure Tadpole := by
       toContinuousMap := retractHomotopy.toContinuousMap
       map_zero_left := fun x ↦ by
         have hb : toCircle branch = 1 := rfl
-        simp [hmul, hb]
+        simp only [ContinuousMap.toFun_eq_coe, ContinuousMap.Homotopy.coe_toContinuousMap,
+            ContinuousMap.Homotopy.apply_zero, ContinuousMap.comp_apply, ContinuousMap.prod_eval,
+            ContinuousMap.const_apply, ContinuousMap.id_apply, ContinuousMap.coe_mk, hb, one_mul,
+            hmul]
       map_one_left := fun x ↦ retractHomotopy.map_one_left x
       prop' := fun s x hx ↦ by
         rw [mem_singleton_iff] at hx; subst hx
         have hb : toCircle branch = 1 := rfl
         change branch = hmul (branch, branch)
-        simpa [hmul, hb] using hbranch.symm
+        simpa only [ContinuousMap.coe_mk, hb, mul_one, hmul] using hbranch.symm
     }
     hmulE := {
       toContinuousMap := retractHomotopy.toContinuousMap
       map_zero_left := fun x ↦ by
         have hb : toCircle branch = 1 := rfl
-        simp [hmul, hb]
+        simp only [ContinuousMap.toFun_eq_coe, ContinuousMap.Homotopy.coe_toContinuousMap,
+            ContinuousMap.Homotopy.apply_zero, ContinuousMap.comp_apply, ContinuousMap.prod_eval,
+            ContinuousMap.id_apply, ContinuousMap.const_apply, ContinuousMap.coe_mk, hb, mul_one,
+            hmul]
       map_one_left := fun x ↦ retractHomotopy.map_one_left x
       prop' := fun s x hx ↦ by
         rw [mem_singleton_iff] at hx; subst hx
         have hb : toCircle branch = 1 := rfl
         change branch = hmul (branch, branch)
-        simpa [hmul, hb] using hbranch.symm
+        simpa only [ContinuousMap.coe_mk, hb, mul_one, hmul] using hbranch.symm
     }
   }⟩⟩
 
@@ -2486,7 +2493,8 @@ theorem eulerCharacteristicZeroSpace : EulerCharacteristicZeroSpace Tadpole := b
       rw [LinearEquiv.finrank_eq (singularHomologyCircleEquiv ℚ).1, Module.finrank_self]
     have h1 : Module.finrank ℚ (SingularHomology ℚ Circle 1) = 1 := by
       rw [LinearEquiv.finrank_eq (singularHomologyCircleEquiv ℚ).2.1, Module.finrank_self]
-    simp [Finset.sum_range_succ, h0, h1]
+    simp only [Int.reduceNeg, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
+        pow_zero, h0, Nat.cast_one, mul_one, pow_one, h1, add_neg_cancel]
 
 end Tadpole
 
@@ -3135,7 +3143,8 @@ theorem torsionFreeFundamentalGroupSpace : TorsionFreeFundamentalGroupSpace Tadp
   have hpow : (e g) ^ n = 1 := by rw [← map_pow, hgn, map_one]
   have hmul : (n : ℤ) * Multiplicative.toAdd (e g) = 0 := by
     have h1 : Multiplicative.toAdd ((e g) ^ n) = 0 := by rw [hpow]; rfl
-    simpa [toAdd_pow] using h1
+    simpa only [mul_eq_zero, Int.natCast_eq_zero, toAdd_eq_zero, EmbeddingLike.map_eq_one_iff,
+        toAdd_pow, Int.nsmul_eq_mul] using h1
   have h0 : Multiplicative.toAdd (e g) = 0 :=
     (mul_eq_zero.mp hmul).resolve_left (Nat.cast_ne_zero.mpr hn)
   exact Multiplicative.toAdd.injective (by simpa using h0)
@@ -3458,7 +3467,9 @@ private lemma singularHomology_compl_branch_one_subsingleton :
             · nlinarith [q.1.property.1, q.2.property.1],
           by nlinarith [q.1.property.1, q.1.property.2, q.2.property.2]⟩,
           Continuous.subtype_mk (by fun_prop) _⟩
-        map_zero_left := fun x ↦ by ext; simp [p1]
+        map_zero_left := fun x ↦ by ext; simp only [Icc.coe_zero, sub_zero, mul_one, zero_mul,
+            add_zero, Ioc.mk_one, ContinuousMap.const_one, ContinuousMap.comp_const,
+            ContinuousMap.one_apply, Ioc.coe_one, p1]
         map_one_left := fun x ↦ by ext; simp only [Icc.coe_one, sub_self, mul_one, one_mul,
             zero_add, ContinuousMap.id_apply]
       }⟩
@@ -3563,7 +3574,8 @@ theorem homeo_fixes_branch (h : Tadpole ≃ₜ Tadpole) : h branch = branch := b
     have hc0 : singularHomologyMap ℤ incl 1 c = 0 := Subsingleton.elim _ _
     have h1 : c = 0 := by
       have := congrArg (fun f : SingularHomology ℤ Circle 1 ⟶ _ ↦ f c) hmap
-      simpa [hc0] using this.symm
+      simpa only [ModuleCat.hom_id, LinearMap.id_coe, id_eq, ModuleCat.hom_comp,
+          LinearMap.coe_comp, Function.comp_apply, hc0, map_zero] using this.symm
     have hne : eC c = 1 := eC.apply_symm_apply 1
     rw [h1, map_zero] at hne
     exact zero_ne_one hne

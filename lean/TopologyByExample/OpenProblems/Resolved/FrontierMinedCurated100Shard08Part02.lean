@@ -253,7 +253,8 @@ private theorem isOpen_singleton_none :
     @IsOpen X instTopX {none} := by
   let _ : TopologicalSpace X := instTopX
   refine ⟨?_, fun h ↦ by cases h⟩
-  have : Option.some ⁻¹' ({none} : Set X) = ∅ := by ext; simp
+  have : Option.some ⁻¹' ({none} : Set X) = ∅ := by ext; simp only [mem_preimage,
+      mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
   rw [this]
   exact isOpen_empty
 
@@ -270,9 +271,9 @@ private theorem continuous_ret :
     @Continuous X S2 instTopX _ ret := by
   let _ : TopologicalSpace X := instTopX
   refine continuous_def.2 fun V hV ↦ ⟨?_, fun hx ↦ ?_⟩
-  · have : Option.some ⁻¹' (ret ⁻¹' V) = V := by ext; simp [ret]
+  · have : Option.some ⁻¹' (ret ⁻¹' V) = V := by ext; simp only [mem_preimage, ret]
     rwa [this]
-  · simpa [ret] using hx
+  · simpa only [mem_preimage, ret] using hx
 
 /-- The deformation retraction homotopy `H : I × X → X` from `some ∘ ret` (`t = 0`) to `id`
 (`t = 1`), fixing `some x` for all `x : S2`. -/
@@ -294,12 +295,14 @@ private theorem continuous_defRetract :
         | none =>
           simp only [defRetract, mem_preimage, mem_prod, mem_univ, true_and, hnone, iff_true]
           split_ifs <;> assumption
-        | some x => simp [defRetract]
+        | some x => simp only [mem_preimage, defRetract, mem_prod, mem_univ, true_and]
       rw [hpre]
       exact isOpen_univ.prod hU_open
     · have hU_sub : IsOpen (U \ {none}) := by
         refine ⟨?_, fun h ↦ (hx0 h.1).elim⟩
-        have : Option.some ⁻¹' (U \ {none}) = Option.some ⁻¹' U := by ext; simp
+        have : Option.some ⁻¹' (U \ {none}) = Option.some ⁻¹' U := by ext; simp only [
+            preimage_sdiff, mem_sdiff, mem_preimage, mem_singleton_iff, reduceCtorEq,
+            not_false_eq_true, and_true]
         rw [this]; exact hU.1
       have hpre : defRetract ⁻¹' U = (univ ×ˢ (U \ {none})) ∪ (({(0 : I)}ᶜ) ×ˢ {none}) := by
         ext ⟨t, z⟩
@@ -308,9 +311,11 @@ private theorem continuous_defRetract :
           simp only [defRetract, mem_preimage, mem_union, mem_prod, mem_univ, Set.mem_sdiff,
             mem_singleton_iff, not_true_eq_false, and_false, false_or, mem_compl_iff, and_true]
           split_ifs with ht
-          · simp [ht, hx0]
-          · simp [ht, hnone]
-        | some x => simp [defRetract]
+          · simp only [hx0, ht, not_true_eq_false]
+          · simp only [hnone, ht, not_false_eq_true]
+        | some x => simp only [mem_preimage, defRetract, mem_union, mem_prod, mem_univ, mem_sdiff,
+            mem_singleton_iff, reduceCtorEq, not_false_eq_true, and_true, true_and, mem_compl_iff,
+            and_false, or_false]
       rw [hpre]
       exact (isOpen_univ.prod hU_sub).union
         (isClosed_singleton.isOpen_compl.prod isOpen_singleton_none)
@@ -321,7 +326,7 @@ private theorem continuous_defRetract :
       | none =>
         simp only [defRetract, mem_preimage, mem_prod, mem_univ, true_and, hnone, iff_false]
         split_ifs <;> assumption
-      | some x => simp [defRetract]
+      | some x => simp only [mem_preimage, defRetract, mem_prod, mem_univ, true_and]
     rw [hpre]
     exact isOpen_univ.prod hU_open
 
@@ -337,7 +342,7 @@ private theorem simplyConnected_X : @SimplyConnectedSpace X instTopX := by
       refine ⟨{
         toFun := fun t ↦ defRetract (t, none)
         continuous_toFun := continuous_defRetract.comp (continuous_id.prodMk continuous_const)
-        source' := by simp [defRetract]
+        source' := by simp only [defRetract, ↓reduceIte]
         target' := by simp [defRetract] }⟩
   have hpc : PathConnectedSpace X :=
     ⟨⟨some x₀⟩, fun y z ↦ (hjoin y).symm.trans (hjoin z)⟩
@@ -871,7 +876,7 @@ theorem curated100Frontier11038 :
   let b : TychonoffCorkscrew.Space := .pos
   have hne : inj a a ≠ inj a b := fun h ↦ by
     have := congrFun (congrArg Subtype.val h) (a, 0)
-    simp [inj, a, b] at this
+    simp only [inj, update_eq_self, update_self, reduceCtorEq, a, b] at this
   obtain ⟨f, hf, hfa, hfb⟩ := hcr.completely_regular (inj a a) {inj a b} isClosed_singleton
     (by simpa using hne)
   have := TychonoffCorkscrew.ideal_values_eq (hf.comp (continuous_inj a))
@@ -1075,7 +1080,7 @@ private theorem not_contractible_X : ¬ ContractibleSpace X := by
       have hcl : IsClosed {s : unitInterval | leX (H (s, x)) x} :=
         (isClosed_downSet x).preimage (H.continuous.comp (continuous_id.prodMk continuous_const))
       have hsub : A ⊆ {s : unitInterval | leX (H (s, x)) x} := fun s hs ↦ by
-        simp [hs x, leX_refl]
+        simp only [mem_ofPred_eq, hs x, leX_refl]
       exact hcl.closure_subset_iff.2 hsub ht
     exact eq_of_lt_eq
       (fun hxy ↦ continuous_mono (H.continuous.comp (continuous_const.prodMk continuous_id)) hxy)
@@ -1174,8 +1179,8 @@ private noncomputable def pathOfLe {p q : X} (hle : leX p q) : Path q p where
           ext t; simp only [mem_preimage, mem_empty_iff_false, iff_false]
           split_ifs <;> assumption
         rw [hEq]; exact isOpen_empty
-  source' := by simp
-  target' := by simp
+  source' := by simp only [zero_ne_one, ↓reduceIte]
+  target' := by simp only [↓reduceIte]
 
 private def x0 : X := (2, false)
 
@@ -1270,8 +1275,8 @@ private def subPath {a b : X} (γ : Path a b) (s₀ s₁ : unitInterval) :
   continuous_toFun := by
     refine γ.continuous.comp (Continuous.subtype_mk ?_ _)
     fun_prop
-  source' := by simp
-  target' := by simp
+  source' := by simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, Subtype.coe_eta]
+  target' := by simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add, Subtype.coe_eta]
 
 private theorem subPath_trans_homotopic {a b : X} (γ : Path a b) (s₀ s₁ s₂ : unitInterval) :
     Path.Homotopic ((subPath γ s₀ s₁).trans (subPath γ s₁ s₂)) (subPath γ s₀ s₂) := by
@@ -1394,7 +1399,7 @@ private theorem simplyConnected_X : SimplyConnectedSpace X := by
           rw [Path.trans_apply, Path.trans_apply]
           split_ifs
           · change γ ⟨(1 - _) * (0 : unitInterval) + _ * pt 0 hk, _⟩ = x0
-            have h0 : (pt 0 hk : ℝ) = 0 := by simp [pt]
+            have h0 : (pt 0 hk : ℝ) = 0 := by simp only [CharP.cast_eq_zero, zero_div, pt]
             exact (congrArg γ (Subtype.ext (by simp [h0]))).trans γ.source
           · change canonPath (γ (pt 0 hk)) _ = Path.refl x0 _
             rw [hγ0]; rfl
@@ -1485,7 +1490,8 @@ private theorem simplyConnected_X : SimplyConnectedSpace X := by
       rw [Path.trans_apply, Path.trans_apply]
       split_ifs
       · dsimp [subPath, Path.cast]
-        have h1 : (pt N le_rfl : ℝ) = 1 := by simp [pt, Nat.cast_ne_zero.2 hNpos.ne']
+        have h1 : (pt N le_rfl : ℝ) = 1 := by simp only [ne_eq, Nat.cast_ne_zero.2 hNpos.ne',
+            not_false_eq_true, div_self, pt]
         exact congrArg γ (Subtype.ext (by simp [h1]))
       · change canonPath (γ (pt N le_rfl)) _ = Path.refl x0 _
         rw [hγN]; rfl
@@ -1653,8 +1659,8 @@ theorem isOpen_pathComponentIn [NoetherianSpace X] [QuasiSober X] (x : X) {U : S
     rw [← isClosed_compl_iff, hcompl]
     refine NoetherianSpace.finite_irreducibleComponents.isClosed_biUnion fun C hC ↦ ?_
     by_cases h : C ⊆ Sᶜ
-    · simpa [h] using isClosed_of_mem_irreducibleComponents C hC
-    · simp [h]
+    · simpa only [h, iUnion_true] using isClosed_of_mem_irreducibleComponents C hC
+    · simp only [h, iUnion_of_empty, isClosed_empty]
   have himage : (Subtype.val '' S : Set X) = pathComponentIn U x := by
     refine Subset.antisymm (by rintro _ ⟨y, hy, rfl⟩; exact hy) fun y hy ↦ ?_
     exact ⟨⟨y, pathComponentIn_subset hy⟩, hy, rfl⟩
@@ -2268,7 +2274,7 @@ theorem isNowhereDense_piece (q : ℚ) (n : ℕ) : IsNowhereDense (piece q n) :=
       have h1 := h0.mul_const w.val.2
       rw [← hw.1] at h1
       refine h1.congr fun k => ?_
-      simp [u]
+      simp only [one_div, Rat.cast_add, Rat.cast_inv, Rat.cast_natCast, Rat.cast_one, u]
     refine mem_closure_of_tendsto hu (Eventually.of_forall fun k hk => ?_)
     have h := hk.1
     simp only [u] at h
@@ -2444,7 +2450,8 @@ private theorem card_X : #X = 𝔠 := by
   · have h1 : #Xset ≤ #(range (pure : ℕ → Ultrafilter ℕ)) + #(range branchUltrafilter) :=
       Cardinal.mk_union_le _ _
     have h2 : #(range (pure : ℕ → Ultrafilter ℕ)) ≤ ℵ₀ := by
-      simpa using Cardinal.mk_range_le (f := (pure : ℕ → Ultrafilter ℕ))
+      simpa only [le_aleph0_iff_subtype_countable, mem_range,
+          mk_eq_aleph0] using Cardinal.mk_range_le (f := (pure : ℕ → Ultrafilter ℕ))
     have h3 : #(range branchUltrafilter) ≤ 𝔠 := mk_range_branchUltrafilter.le
     calc #X ≤ ℵ₀ + 𝔠 := h1.trans (add_le_add h2 h3)
       _ = 𝔠 := Cardinal.add_eq_right Cardinal.aleph0_le_continuum Cardinal.aleph0_le_continuum
@@ -2506,7 +2513,7 @@ private theorem not_countableDenseHomogeneous_X : ¬ CountableDenseHomogeneousSp
         exact Subtype.ext (hzm.trans hqn)
       · rintro rfl
         rw [← hqn]
-        simp
+        simp only [Ultrafilter.mem_pure, mem_singleton_iff]
     rw [← hpre]
     exact hopenβ.preimage continuous_subtypeVal
   have hp_iso : IsOpen ({p} : Set X) := by
@@ -2520,7 +2527,7 @@ private theorem not_countableDenseHomogeneous_X : ¬ CountableDenseHomogeneousSp
   have hmem : ({m} : Set ℕ) ∈ branchUltrafilter f₀ := by
     change ({m} : Set ℕ) ∈ p.val
     rw [← hm]
-    simp
+    simp only [Ultrafilter.mem_pure, mem_singleton_iff]
   exact notMem_branchUltrafilter_of_finite f₀ (finite_singleton m) hmem
 
 /-- Resolution of `TBE-OP-11100`: `ℕ ∪ range branchUltrafilter ⊆ βℕ` has cardinality `𝔠`, is
@@ -2872,9 +2879,12 @@ private theorem not_injectivelyPathConnected_tail {Y : Type*} [TopologicalSpace 
   let V : Set (Tail Y y₀) := {Tail.inr 0, Tail.inr 1}
   have hVopen : IsOpen V := by
     refine ⟨?_, ?_, ?_⟩
-    · have : (Tail.inl : Y → Tail Y y₀) ⁻¹' V = ∅ := by ext y; simp [V]
+    · have : (Tail.inl : Y → Tail Y y₀) ⁻¹' V = ∅ := by ext y; simp only [Fin.isValue,
+        mem_preimage, mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_self,
+        mem_empty_iff_false, V]
       rw [this]; exact isOpen_empty
-    · simp [V]
+    · simp only [Fin.isValue, mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_self,
+        Tail.inr.injEq, zero_ne_one, or_false, implies_true, V]
     · intro _; exact Or.inl rfl
   have hpre_open : IsOpen (p ⁻¹' V) := hVopen.preimage p.continuous
   have h0_mem : (0 : unitInterval) ∈ p ⁻¹' V := by
@@ -3400,16 +3410,18 @@ private local instance instTopX : TopologicalSpace X where
 private theorem isOpen_singleton_inl (n : ℕ) : IsOpen ({Sum.inl n} : Set X) := by
   left
   ext r
-  simp
+  simp only [mem_preimage, mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
 
 private theorem isOpen_compl_inl_of_mem (A : Set ℕ) (hA : Aᶜ ∈ p) :
     IsOpen ((Sum.inl '' A)ᶜ : Set X) := by
   right
   refine ⟨?_, ?_⟩
-  · have : (Sum.inr : ℝ → X) ⁻¹' ((Sum.inl : ℕ → X) '' A)ᶜ = univ := by ext r; simp
+  · have : (Sum.inr : ℝ → X) ⁻¹' ((Sum.inl : ℕ → X) '' A)ᶜ = univ := by ext r; simp only [
+      preimage_compl, preimage_inr_image_inl, compl_empty, mem_univ]
     rw [this, compl_univ]
     exact countable_empty
-  · have : (Sum.inl : ℕ → X) ⁻¹' ((Sum.inl : ℕ → X) '' A)ᶜ = Aᶜ := by ext n; simp
+  · have : (Sum.inl : ℕ → X) ⁻¹' ((Sum.inl : ℕ → X) '' A)ᶜ = Aᶜ := by ext n; simp only [
+      preimage_compl, mem_compl_iff, mem_preimage, mem_image, Sum.inl.injEq, exists_eq_right]
     rw [this]
     exact hA
 
@@ -3417,10 +3429,12 @@ private theorem isOpen_compl_inr_of_countable (S : Set ℝ) (hS : S.Countable) :
     IsOpen ((Sum.inr '' S)ᶜ : Set X) := by
   right
   refine ⟨?_, ?_⟩
-  · have : (Sum.inr : ℝ → X) ⁻¹' ((Sum.inr : ℝ → X) '' S)ᶜ = Sᶜ := by ext r; simp
+  · have : (Sum.inr : ℝ → X) ⁻¹' ((Sum.inr : ℝ → X) '' S)ᶜ = Sᶜ := by ext r; simp only [
+      preimage_compl, mem_compl_iff, mem_preimage, mem_image, Sum.inr.injEq, exists_eq_right]
     rw [this, compl_compl]
     exact hS
-  · have : (Sum.inl : ℕ → X) ⁻¹' ((Sum.inr : ℝ → X) '' S)ᶜ = univ := by ext n; simp
+  · have : (Sum.inl : ℕ → X) ⁻¹' ((Sum.inr : ℝ → X) '' S)ᶜ = univ := by ext n; simp only [
+      preimage_compl, preimage_inl_image_inr, compl_empty, mem_univ]
     rw [this]
     exact univ_mem
 
@@ -3436,7 +3450,9 @@ private theorem sequentiallyDiscrete_X : SequentiallyDiscreteSpace X := by
       ((countable_range u).preimage Sum.inr_injective).mono sdiff_subset
     have hU₁ : IsOpen ((Sum.inr '' S)ᶜ : Set X) := isOpen_compl_inr_of_countable S hS_cnt
     have hrU₁ : Sum.inr r ∈ ((Sum.inr '' S)ᶜ : Set X) := by
-      simp [S]
+      simp only [mem_compl_iff, mem_image, Set.mem_sdiff, mem_preimage, mem_range,
+          mem_singleton_iff, Sum.inr.injEq, exists_eq_right, not_true_eq_false, and_false,
+          not_false_eq_true, S]
     have hev₁ : ∀ᶠ k in atTop, u k ∈ ((Sum.inr '' S)ᶜ : Set X) :=
       hu.eventually (hU₁.mem_nhds hrU₁)
     -- Next rule out visiting `Sum.inl '' ℕ` infinitely often.
@@ -3814,7 +3830,7 @@ private abbrev BigSet : Type := Set (Set ℝ)
 
 private lemma not_card_bigSet_le : ¬(#BigSet ≤ 2 ^ Cardinal.continuum) := by
   have h1 : #BigSet = (2 : Cardinal) ^ ((2 : Cardinal) ^ Cardinal.continuum) := by
-    simp [BigSet, Cardinal.mk_set, Cardinal.mk_real]
+    simp only [BigSet, Cardinal.mk_set, Cardinal.mk_real]
   rw [h1, not_le]
   exact Cardinal.cantor (2 ^ Cardinal.continuum)
 

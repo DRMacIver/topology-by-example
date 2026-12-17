@@ -896,7 +896,7 @@ private theorem leftRayWedge_isOpen_with_ray {U : Set Y} (hUo : IsOpen U) (hyU :
   · have : WedgeAt.inl (X := LeftRay) (x₀ := ⊥) (y₀ := y₀) ⁻¹'
         (WedgeAt.inr (X := LeftRay) (x₀ := ⊥) (y₀ := y₀) '' U ∪
           range (WedgeAt.inl (X := LeftRay) (Y := Y) (x₀ := ⊥) (y₀ := y₀))) = univ := by
-      ext α; simp
+      ext α; simp only [preimage_union, preimage_range, subset_univ, sup_of_le_right, mem_univ]
     rw [this]; exact isOpen_univ
   · have : WedgeAt.inr (X := LeftRay) (x₀ := ⊥) (y₀ := y₀) ⁻¹'
         (WedgeAt.inr (X := LeftRay) (x₀ := ⊥) (y₀ := y₀) '' U ∪
@@ -1074,7 +1074,7 @@ theorem leftRayWedge_separableSpace [SeparableSpace Y] :
     have hUy : IsOpen (WedgeAt.inr (X := LeftRay) (x₀ := ⊥) (y₀ := y₀) ⁻¹' U) :=
       ((WedgeAt.isOpen_iff U).1 hUo).2
     have hyU : y.val ∈ WedgeAt.inr (X := LeftRay) (x₀ := ⊥) (y₀ := y₀) ⁻¹' U := by
-      simpa [WedgeAt.inr_of_ne y.property] using hz
+      simpa only [ne_eq, mem_preimage, WedgeAt.inr_of_ne y.property, Subtype.coe_eta] using hz
     obtain ⟨d, hdU, hdD⟩ := dense_iff_inter_open.1 hDd _ hUy ⟨y.val, hyU⟩
     exact ⟨WedgeAt.inr d, hdU, Or.inr ⟨d, hdD, rfl⟩⟩
 
@@ -1148,7 +1148,8 @@ theorem leftRayWedge_firstCountableTopology [T1Space Y] [FirstCountableTopology 
           · rintro rfl
             exact ⟨y₀, hyn, WedgeAt.inr_base.trans WedgeAt.inl_base.symm⟩
         rw [this]
-        have hbot : ({(⊥ : LeftRay)} : Set LeftRay) = Set.Iic ⊥ := by ext α; simp
+        have hbot : ({(⊥ : LeftRay)} : Set LeftRay) = Set.Iic ⊥ := by ext α; simp only [
+            mem_singleton_iff, Iic_bot]
         rw [hbot]
         exact Topology.IsLowerSet.isOpen_iff_isLowerSet.2 (IsLowerSet.Iic ⊥)
     exact hbasis.isCountablyGenerated
@@ -1222,7 +1223,8 @@ theorem leftRayWedge_firstCountableTopology_right
         · rw [WedgeAt.isOpen_iff]
           refine ⟨?_, ?_⟩
           · have : WedgeAt.inl (X := LeftRay) (x₀ := ⊥) (y₀ := y₀) ⁻¹'
-                (WedgeAt.inr '' V ∪ range WedgeAt.inl) = univ := by ext α; simp
+                (WedgeAt.inr '' V ∪ range WedgeAt.inl) = univ := by ext α; simp only [
+                    preimage_union, preimage_range, subset_univ, sup_of_le_right, mem_univ]
             rw [this]; exact isOpen_univ
           · have : WedgeAt.inr (X := LeftRay) (x₀ := ⊥) (y₀ := y₀) ⁻¹'
                 (WedgeAt.inr '' V ∪ range WedgeAt.inl) = V := by
@@ -1331,10 +1333,12 @@ instance : TopologicalSpace KPlane where
     ext p
     have hp1 : p ∈ U₁ ↔ p.toPlane ∈ V₁ ∨ (p.toPlane ∈ W₁ ∧ p.toPlane ∉ kSet) := by
       have := Set.ext_iff.1 heq₁ p
-      simpa [toPlane_injective.mem_set_image] using this
+      simpa only [Set.mem_preimage, toPlane_injective.mem_set_image, Set.preimage_union,
+          Set.preimage_sdiff, Set.mem_union, Set.mem_sdiff] using this
     have hp2 : p ∈ U₂ ↔ p.toPlane ∈ V₂ ∨ (p.toPlane ∈ W₂ ∧ p.toPlane ∉ kSet) := by
       have := Set.ext_iff.1 heq₂ p
-      simpa [toPlane_injective.mem_set_image] using this
+      simpa only [Set.mem_preimage, toPlane_injective.mem_set_image, Set.preimage_union,
+          Set.preimage_sdiff, Set.mem_union, Set.mem_sdiff] using this
     simp only [Set.mem_preimage, toPlane_injective.mem_set_image, Set.mem_inter_iff,
       Set.mem_union, Set.mem_sdiff, hp1, hp2]
     tauto
@@ -1370,11 +1374,13 @@ theorem isOpen_iff {U : Set KPlane} :
     refine ⟨V, W, hV, hW, ?_⟩
     ext p
     have := Set.ext_iff.1 heq p
-    simpa [toPlane_injective.mem_set_image] using this
+    simpa only [Set.preimage_union, Set.preimage_sdiff, Set.mem_union, Set.mem_preimage,
+        Set.mem_sdiff, toPlane_injective.mem_set_image] using this
   · rintro ⟨V, W, hV, hW, rfl⟩
     refine ⟨V, W, hV, hW, ?_⟩
     ext p
-    simp [toPlane_injective.mem_set_image]
+    simp only [Set.preimage_union, Set.preimage_sdiff, Set.mem_preimage,
+        toPlane_injective.mem_set_image, Set.mem_union, Set.mem_sdiff]
 
 /-- The identity map `KPlane → ℝ × ℝ` is continuous. -/
 theorem continuous_toPlane : Continuous toPlane := by
@@ -1422,7 +1428,8 @@ theorem secondCountableTopology : SecondCountableTopology KPlane := by
     have hVgen : TopologicalSpace.GenerateOpen B' (toPlane ⁻¹' V) := by
       rw [hBbasis.open_iff_eq_sUnion] at hVo
       obtain ⟨S, hSB, rfl⟩ := hVo
-      have heq : toPlane ⁻¹' (⋃₀ S) = ⋃₀ ((fun A ↦ toPlane ⁻¹' A) '' S) := by ext p; simp
+      have heq : toPlane ⁻¹' (⋃₀ S) = ⋃₀ ((fun A ↦ toPlane ⁻¹' A) '' S) := by ext p; simp only [
+          Set.preimage_sUnion, Set.mem_iUnion, Set.mem_preimage, exists_prop, Set.sUnion_image]
       rw [heq]
       refine .sUnion _ ?_
       rintro _ ⟨A, hAS, rfl⟩
@@ -1438,7 +1445,8 @@ theorem secondCountableTopology : SecondCountableTopology KPlane := by
       exact .basic _ (Or.inr ⟨A, hSB hAS, rfl⟩)
     have hunion : toPlane ⁻¹' (V ∪ (W \ kSet)) =
         ⋃₀ ({toPlane ⁻¹' V, toPlane ⁻¹' (W \ kSet)} : Set (Set KPlane)) := by
-      ext p; simp
+      ext p; simp only [Set.preimage_union, Set.preimage_sdiff, Set.mem_union, Set.mem_preimage,
+          Set.mem_sdiff, Set.sUnion_insert, Set.sUnion_singleton]
     rw [hunion]
     refine .sUnion _ ?_
     rintro _ (rfl | rfl)
@@ -1705,7 +1713,7 @@ private theorem isPreconnected_puncturedBall (ε : ℝ) (hε : 0 < ε) :
     have hy' : 0 < y.2 := hy
     rcases eq_or_lt_of_le ha with rfl | ha'
     · have hb1 : b = 1 := by linarith
-      rw [hb1]; simpa using hy'
+      rw [hb1]; simpa only [zero_mul, one_mul, zero_add, gt_iff_lt] using hy'
     · nlinarith
   have hHneg : IsPreconnected {p : ℝ × ℝ | p ∈ Metric.ball (0, (0 : ℝ)) ε ∧ p.2 < 0} := by
     refine isPreconnected_ball_half ε (fun p ↦ p.2 < 0) fun x hx y hy a b ha hb hab ↦ ?_
@@ -1714,7 +1722,7 @@ private theorem isPreconnected_puncturedBall (ε : ℝ) (hε : 0 < ε) :
     have hy' : y.2 < 0 := hy
     rcases eq_or_lt_of_le ha with rfl | ha'
     · have hb1 : b = 1 := by linarith
-      rw [hb1]; simpa using hy'
+      rw [hb1]; simpa only [zero_mul, one_mul, zero_add, gt_iff_lt] using hy'
     · nlinarith
   have hHleft : IsPreconnected {p : ℝ × ℝ | p ∈ Metric.ball (0, (0 : ℝ)) ε ∧ p.1 < 0} := by
     refine isPreconnected_ball_half ε (fun p ↦ p.1 < 0) fun x hx y hy a b ha hb hab ↦ ?_
@@ -1723,7 +1731,7 @@ private theorem isPreconnected_puncturedBall (ε : ℝ) (hε : 0 < ε) :
     have hy' : y.1 < 0 := hy
     rcases eq_or_lt_of_le ha with rfl | ha'
     · have hb1 : b = 1 := by linarith
-      rw [hb1]; simpa using hy'
+      rw [hb1]; simpa only [zero_mul, one_mul, zero_add, gt_iff_lt] using hy'
     · nlinarith
   let q₁ : ℝ × ℝ := (-ε / 2, ε / 2)
   let q₂ : ℝ × ℝ := (-ε / 2, -ε / 2)
@@ -1905,7 +1913,8 @@ theorem locallyConnectedSpace : LocallyConnectedSpace KPlane := by
       fun x hx hx0 ↦ h0notG (hx0 ▸ hεball hx)
     have hBimg : B = ofPlane '' Metric.ball p.toPlane ε := by
       ext ⟨q⟩
-      simp [B, ofPlane]
+      simp only [Set.mem_preimage, Metric.mem_ball, ofPlane, Set.mem_image, mk.injEq,
+          exists_eq_right, B]
     have hBconn : IsPreconnected B := by
       rw [hBimg]
       exact (convex_ball p.toPlane ε).isPreconnected.image ofPlane
@@ -2010,11 +2019,11 @@ private theorem omegaOneToOpenLongRay_of_ne_bot {α : OmegaOne} (h : α ≠ ⊥)
     omegaOneToOpenLongRay α =
       ⟨LongRay.ofOmegaOne α, LongRay.strictMono_ofOmegaOne (bot_lt_iff_ne_bot.2 h)⟩ := by
   classical
-  simp [omegaOneToOpenLongRay, h]
+  simp only [omegaOneToOpenLongRay, h, ↓reduceDIte]
 
 private theorem omegaOneToOpenLongRay_bot : omegaOneToOpenLongRay ⊥ = halfPt := by
   classical
-  simp [omegaOneToOpenLongRay]
+  simp only [omegaOneToOpenLongRay, ↓reduceDIte]
 
 private theorem isClosedEmbedding_omegaOneToLongCircle :
     Topology.IsClosedEmbedding omegaOneToLongCircle := by
@@ -2056,10 +2065,10 @@ private theorem isClosedEmbedding_omegaOneToLongCircle :
         have hopen : IsOpen ({((⊥ : OmegaOne) : OnePoint OmegaOne)} : Set (OnePoint OmegaOne)) := by
           have hbot : IsOpen ({(⊥ : OmegaOne)} : Set OmegaOne) := by
             have heq : ({(⊥ : OmegaOne)} : Set OmegaOne) = Set.Iio (Order.succ ⊥) := by
-              ext x; simp
+              ext x; simp only [Set.mem_singleton_iff, Order.Iio_succ, Set.Iic_bot]
             rw [heq]
             exact isOpen_Iio
-          simpa [Set.image_singleton] using OnePoint.isOpen_image_coe.2 hbot
+          simpa only [Set.image_singleton] using OnePoint.isOpen_image_coe.2 hbot
         rw [ContinuousAt, Filter.tendsto_def]
         intro U hU
         exact Filter.mem_of_superset (hopen.mem_nhds rfl) fun x hx ↦ by
@@ -2078,7 +2087,7 @@ private theorem isClosedEmbedding_omegaOneToLongCircle :
           have hβpos : ⊥ < LongRay.ofOmegaOne β := LongRay.strictMono_ofOmegaOne hβ
           change (omegaOneToOpenLongRay β : OnePoint OpenLongRay) = _
           rw [omegaOneToOpenLongRay_of_ne_bot hβne]
-          simp [hβpos]
+          simp only [hβpos, ↓reduceDIte]
         have hlim1 : Filter.Tendsto (fun β : OmegaOne ↦ LongRay.ofOmegaOne β) (nhds α)
             (nhds (LongRay.ofOmegaOne α)) := LongRay.continuous_ofOmegaOne.continuousAt
         have hlim2 : Filter.Tendsto (omegaOneToLongCircle ∘ ((↑) : OmegaOne → OnePoint OmegaOne))
@@ -2104,7 +2113,7 @@ private theorem isClosedEmbedding_omegaOneToLongCircle :
       rintro ⟨a, b⟩ _
       let γ : OmegaOne := Order.succ (ofLex b.val).1
       have hIicComp : IsCompact (Set.Iic γ) := by
-        have : Set.Iic γ = Set.Icc ⊥ γ := by ext x; simp
+        have : Set.Iic γ = Set.Icc ⊥ γ := by ext x; simp only [Set.mem_Iic, Set.Icc_bot]
         rw [this]
         exact isCompact_Icc
       have hnhd : (((↑) : OmegaOne → OnePoint OmegaOne) '' (Set.Iic γ)ᶜ ∪ {∞}) ∈
@@ -2306,7 +2315,8 @@ theorem locallyConnectedSpace : LocallyConnectedSpace PCompactConvex := by
     rintro U ⟨F, a, b, _, rfl⟩
     have heq : {y : PCompactConvex | ∀ r ∈ F, a r < (y.val r : ℝ) ∧ (y.val r : ℝ) < b r} =
         ⋂ r ∈ F, {y : PCompactConvex | a r < (y.val r : ℝ) ∧ (y.val r : ℝ) < b r} := by
-      ext y; simp
+      ext y; simp only [Subtype.forall, Set.mem_Icc, forall_and_index, Set.mem_ofPred_eq,
+          Set.iInter_coe_set, Set.mem_iInter]
     rw [heq]
     refine isOpen_biInter_finset fun r _ ↦ ?_
     have hc : Continuous (fun y : PCompactConvex ↦ (y.val r : ℝ)) :=
@@ -2333,9 +2343,9 @@ theorem locallyConnectedSpace : LocallyConnectedSpace PCompactConvex := by
       change a r < (1 - (t : ℝ)) * (x.val r : ℝ) + (t : ℝ) * (y.val r : ℝ) ∧
         (1 - (t : ℝ)) * (x.val r : ℝ) + (t : ℝ) * (y.val r : ℝ) < b r
       rcases eq_or_lt_of_le t.property.1 with ht0 | ht0
-      · rw [← ht0]; simp [hxr]
+      · rw [← ht0]; simp only [sub_zero, one_mul, zero_mul, add_zero, hxr, and_self]
       · rcases eq_or_lt_of_le t.property.2 with ht1 | ht1
-        · rw [ht1]; simp [hyr]
+        · rw [ht1]; simp only [sub_self, zero_mul, one_mul, zero_add, hyr, and_self]
         · constructor <;> nlinarith
     exact hpc.isConnected
   refine ⟨fun W ↦ ⟨fun hW ↦ ?_, fun ⟨U, ⟨hUo, hxU, _⟩, hUW⟩ ↦
@@ -2528,7 +2538,7 @@ private theorem exists_chart_eq (p : PruferHalf) :
   | upper x y hy => exact ⟨0, ((x - 0) / y, ⟨y, hy.le⟩), (mem_range_chart_upper 0 x y hy).symm⟩
   | bdy a u =>
     refine ⟨a, (u, ⟨0, le_rfl⟩), ?_⟩
-    simp [chart]
+    simp only [chart, lt_self_iff_false, ↓reduceDIte]
 
 /-- `PruferHalf` is first countable, being covered by open embeddings of `ℝ × [0, ∞)`. -/
 theorem firstCountableTopology : FirstCountableTopology PruferHalf := by
@@ -2595,7 +2605,7 @@ private theorem denseRange_chart_zero : DenseRange (chart 0) := by
   | bdy a u =>
     have hpre : IsOpen (chart a ⁻¹' V) := hVo a
     have hmem : (u, (⟨0, le_rfl⟩ : Set.Ici (0 : ℝ))) ∈ chart a ⁻¹' V := by
-      simpa [chart] using hpV
+      simpa only [Set.mem_preimage, chart, lt_self_iff_false, ↓reduceDIte] using hpV
     have hnhds : chart a ⁻¹' V ∈ nhds (u, (⟨0, le_rfl⟩ : Set.Ici (0 : ℝ))) := hpre.mem_nhds hmem
     rw [nhds_prod_eq] at hnhds
     obtain ⟨U₁, hU₁, U₂, hU₂, hsub⟩ := Filter.mem_prod_iff.1 hnhds
@@ -2609,7 +2619,7 @@ private theorem denseRange_chart_zero : DenseRange (chart 0) := by
       dsimp [y]; linarith))
     have hpt : chart a (u, y) ∈ V := hsub ⟨mem_of_mem_nhds hU₁, hyU₂⟩
     have hchart : chart a (u, y) = .upper (a + u * (y : ℝ)) (y : ℝ) hypos := by
-      simp [chart, dite_eq_left hypos]
+      simp only [chart, dite_eq_left hypos]
     refine ⟨chart a (u, y), hpt, ?_⟩
     rw [hchart, mem_range_chart_upper 0]
     exact ⟨_, rfl⟩
@@ -2642,21 +2652,25 @@ theorem t2Space : T2Space PruferHalf := by
       exact hsepChart 0 _ _ fun h ↦ hne (congrArg (chart 0) h)
     | bdy a u =>
       have h1 := mem_range_chart_upper a x₁ y₁ hy₁
-      have h2 : PruferHalf.bdy a u = chart a (u, ⟨0, le_rfl⟩) := by simp [chart]
+      have h2 : PruferHalf.bdy a u = chart a (u, ⟨0, le_rfl⟩) := by simp only [chart,
+          lt_self_iff_false, ↓reduceDIte]
       rw [h1, h2] at hne ⊢
       exact hsepChart a _ _ fun h ↦ hne (congrArg (chart a) h)
   | bdy a u =>
     cases p₂ with
     | upper x₂ y₂ hy₂ =>
-      have h1 : PruferHalf.bdy a u = chart a (u, ⟨0, le_rfl⟩) := by simp [chart]
+      have h1 : PruferHalf.bdy a u = chart a (u, ⟨0, le_rfl⟩) := by simp only [chart,
+          lt_self_iff_false, ↓reduceDIte]
       have h2 := mem_range_chart_upper a x₂ y₂ hy₂
       rw [h1, h2] at hne ⊢
       exact hsepChart a _ _ fun h ↦ hne (congrArg (chart a) h)
     | bdy b v =>
       by_cases hab : a = b
       · subst hab
-        have h1 : PruferHalf.bdy a u = chart a (u, ⟨0, le_rfl⟩) := by simp [chart]
-        have h2 : PruferHalf.bdy a v = chart a (v, ⟨0, le_rfl⟩) := by simp [chart]
+        have h1 : PruferHalf.bdy a u = chart a (u, ⟨0, le_rfl⟩) := by simp only [chart,
+            lt_self_iff_false, ↓reduceDIte]
+        have h2 : PruferHalf.bdy a v = chart a (v, ⟨0, le_rfl⟩) := by simp only [chart,
+            lt_self_iff_false, ↓reduceDIte]
         rw [h1, h2] at hne ⊢
         exact hsepChart a _ _ fun h ↦ hne (congrArg (chart a) h)
       · let δ : ℝ := |a - b|
@@ -2733,7 +2747,7 @@ theorem not_normalSpace : ¬NormalSpace PruferHalf := by
         apply h
         refine ⟨b, ?_⟩
         rw [hp]
-        simp [chart]
+        simp only [chart, lt_self_iff_false, ↓reduceDIte]
       · rintro h ⟨a, ha⟩
         apply h
         by_cases hp : 0 < (p.2 : ℝ)
@@ -3492,7 +3506,8 @@ theorem cofiniteNat_seqCompactSpace : SeqCompactSpace (CofiniteTopology ℕ) := 
     have hbadFin : (f ⁻¹' Uᶜ).Finite := by
       have hEq : f ⁻¹' Uᶜ = ⋃ a ∈ Uᶜ, {n : ℕ | f n = a} := by
         ext n
-        simp
+        simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_iUnion, mem_ofPred_eq,
+            exists_prop, exists_eq_right']
       rw [hEq]
       exact hcomplFin.biUnion fun a _ ↦ h a
     change ∀ᶠ n in atTop, f n ∈ U
@@ -3533,7 +3548,7 @@ private theorem connectedEberleinComb_continuous_hair (t : I) :
     by_cases hu : u = t
     · simpa [ConnectedEberleinComb.emb, hu] using
         (continuous_subtypeVal : Continuous (Subtype.val : I → ℝ))
-    · simpa [ConnectedEberleinComb.emb, hu] using continuous_const
+    · simpa only [comp_apply, ConnectedEberleinComb.emb, hu, ↓reduceIte] using continuous_const
 
 /-- Moving along the base line `[0, 1] × {0}` in `ConnectedEberleinComb.Space` is continuous. -/
 private theorem connectedEberleinComb_continuous_baseLine :
@@ -3545,7 +3560,7 @@ private theorem connectedEberleinComb_continuous_baseLine :
   | some u =>
     have hEq : (fun t : I ↦ ConnectedEberleinComb.emb ⟨t, 0⟩ (some u)) = fun _ ↦ (0 : ℝ) := by
       ext t
-      simp [ConnectedEberleinComb.emb]
+      simp only [ConnectedEberleinComb.emb, Icc.coe_zero, ite_self]
     change Continuous (fun t : I ↦ ConnectedEberleinComb.emb ⟨t, 0⟩ (some u))
     rw [hEq]
     exact continuous_const
@@ -3596,18 +3611,19 @@ theorem connectedEberleinComb_locallyPathConnectedSpace :
           (Continuous.subtype_mk
             ((continuous_const.sub continuous_subtypeVal).mul continuous_const) _)
       refine ⟨⟨⟨f, hfcont⟩, ?_, ?_⟩, fun u ↦ ?_⟩
-      · cases y; simp [f]
-      · simp [f]
+      · cases y; simp only [Icc.coe_zero, sub_zero, one_mul, Subtype.coe_eta, f]
+      · simp only [Icc.coe_one, sub_self, zero_mul, Icc.mk_zero, f]
       · intro γ hγ
         have hyγ : dist (ConnectedEberleinComb.emb y γ) (ConnectedEberleinComb.emb x γ) < ε₀ :=
           hy γ hγ
         cases γ with
-        | none => simpa [f, ConnectedEberleinComb.emb] using hyγ
+        | none => simpa only [ConnectedEberleinComb.emb, Path.coe_mk', ContinuousMap.coe_mk,
+            Metric.mem_ball, gt_iff_lt, f] using hyγ
         | some v =>
           rw [Metric.mem_ball, Real.dist_eq]
           rw [Real.dist_eq] at hyγ
           have hxγ : ConnectedEberleinComb.emb x (some v) = 0 := by
-            simp [ConnectedEberleinComb.emb, hh]
+            simp only [ConnectedEberleinComb.emb, hh, ite_self]
           rw [hxγ, sub_zero] at hyγ ⊢
           by_cases hv : v = y.base
           · simp only [Path.coe_mk_mk, f, ConnectedEberleinComb.emb, hv, ↓reduceIte] at hyγ ⊢
@@ -3619,7 +3635,8 @@ theorem connectedEberleinComb_locallyPathConnectedSpace :
                   mul_le_mul_of_nonneg_right (by linarith [u.property.1]) y.height.property.1
               _ = (y.height : ℝ) := one_mul _
               _ < ε₀ := hyγ
-          · simpa [Path.coe_mk_mk, f, ConnectedEberleinComb.emb, hv] using hε₀pos
+          · simpa only [ConnectedEberleinComb.emb, Path.coe_mk', ContinuousMap.coe_mk, hv,
+              ↓reduceIte, abs_zero, gt_iff_lt, f] using hε₀pos
     have h2 : JoinedIn U ⟨y.base, 0⟩ x := by
       let g : I → ConnectedEberleinComb.Space := fun u ↦
         ⟨⟨(1 - (u : ℝ)) * (y.base : ℝ) + (u : ℝ) * (x.base : ℝ),
@@ -3652,7 +3669,8 @@ theorem connectedEberleinComb_locallyPathConnectedSpace :
             _ < ε₀ := hynone
         | some v =>
           rw [Metric.mem_ball, Real.dist_eq]
-          simp [g, ConnectedEberleinComb.emb, hh, hε₀pos]
+          simp only [ConnectedEberleinComb.emb, Path.coe_mk', ContinuousMap.coe_mk, Icc.coe_zero,
+              ite_self, hh, sub_self, abs_zero, hε₀pos, g]
     exact (h1.trans h2).symm
   · have hhpos : 0 < (x.height : ℝ) := lt_of_le_of_ne x.height.property.1 (Ne.symm hh)
     let ε : ℝ := min ε₀ (x.height : ℝ)
@@ -3674,9 +3692,9 @@ theorem connectedEberleinComb_locallyPathConnectedSpace :
       rw [Metric.mem_ball, Real.dist_eq] at hmem
       by_contra hne
       have hy0 : ConnectedEberleinComb.emb y (some x.base) = 0 := by
-        simp [ConnectedEberleinComb.emb, Ne.symm hne]
+        simp only [ConnectedEberleinComb.emb, Ne.symm hne, ↓reduceIte]
       have hx1 : ConnectedEberleinComb.emb x (some x.base) = (x.height : ℝ) := by
-        simp [ConnectedEberleinComb.emb]
+        simp only [ConnectedEberleinComb.emb, ↓reduceIte]
       rw [hy0, hx1, zero_sub, abs_neg, abs_of_pos hhpos] at hmem
       exact (min_le_right ε₀ (x.height : ℝ)).not_gt hmem
     let f : I → ConnectedEberleinComb.Space := fun u ↦
@@ -3690,20 +3708,22 @@ theorem connectedEberleinComb_locallyPathConnectedSpace :
           (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
             (continuous_subtypeVal.mul continuous_const)) _)
     refine ⟨⟨⟨f, hfcont⟩, ?_, ?_⟩, fun u ↦ ?_⟩
-    · cases x; simp [f]
+    · cases x; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, Subtype.coe_eta, f]
     · cases y with | mk yb yh =>
         have hbase' : x.base = yb := hbase.symm
-        simp [f, hbase']
+        simp only [hbase', Icc.coe_one, sub_self, zero_mul, one_mul, zero_add, Subtype.coe_eta, f]
     · intro γ hγ
       cases γ with
       | none =>
         rw [Metric.mem_ball, Real.dist_eq]
-        simp [f, ConnectedEberleinComb.emb, hεpos]
+        simp only [ConnectedEberleinComb.emb, Path.coe_mk', ContinuousMap.coe_mk, sub_self,
+            abs_zero, hεpos, f]
       | some v =>
         by_cases hv : v = x.base
         · have hyh : |(y.height : ℝ) - (x.height : ℝ)| < ε := by
             have hmem := hy (some x.base) (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _))
-            simpa [ConnectedEberleinComb.emb, hbase, Real.dist_eq] using hmem
+            simpa only [gt_iff_lt, ConnectedEberleinComb.emb, ↓reduceIte, hbase, Metric.mem_ball,
+                Real.dist_eq] using hmem
           rw [Metric.mem_ball, Real.dist_eq]
           simp only [Path.coe_mk_mk, f, ConnectedEberleinComb.emb, hv, ↓reduceIte]
           have hEq : (1 - (u : ℝ)) * (x.height : ℝ) + (u : ℝ) * (y.height : ℝ) - (x.height : ℝ) =
@@ -3715,7 +3735,8 @@ theorem connectedEberleinComb_locallyPathConnectedSpace :
             _ = |(y.height : ℝ) - (x.height : ℝ)| := one_mul _
             _ < ε := hyh
         · rw [Metric.mem_ball, Real.dist_eq]
-          simpa [f, ConnectedEberleinComb.emb, hv] using hεpos
+          simpa only [ConnectedEberleinComb.emb, Path.coe_mk', ContinuousMap.coe_mk, hv,
+              ↓reduceIte, sub_self, abs_zero, f] using hεpos
 
 /-! ### 4. Local connectedness of `ClosedQuotient` and `HellyModDoubleArrow` -/
 
@@ -3935,10 +3956,10 @@ theorem locallyConnectedSpace : LocallyConnectedSpace SigmaUnitInterval := by
     exact ((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
       (continuous_subtypeVal.mul continuous_const)
   refine ⟨⟨⟨γ, hγcont⟩, ?_, ?_⟩, fun u α hα ↦ ?_⟩
-  · ext α; simp [γ]
-  · ext α; simp [γ]
+  · ext α; simp only [Icc.coe_zero, sub_zero, ne_eq, one_mul, zero_mul, add_zero, γ]
+  · ext α; simp only [Icc.coe_one, sub_self, ne_eq, zero_mul, one_mul, zero_add, γ]
   · have hyα : |(y.val α : ℝ) - (x.val α : ℝ)| < δ α := by
-      simpa [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hy α hα
+      simpa only [ne_eq, Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hy α hα
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
     change |(1 - (u : ℝ)) * (x.val α : ℝ) + (u : ℝ) * (y.val α : ℝ) - (x.val α : ℝ)| < δ α
     have hEq : (1 - (u : ℝ)) * (x.val α : ℝ) + (u : ℝ) * (y.val α : ℝ) - (x.val α : ℝ) =
@@ -3975,7 +3996,7 @@ theorem seqCompactSpace : SeqCompactSpace SigmaUnitInterval := by
       by_contra hne
       exact hα (mem_iUnion.2 ⟨φ k, hne⟩)
     have hEq : (fun k ↦ (f (φ k)).val α) = fun _ ↦ L.val α := funext fun k ↦ by
-      simp [L, hα, hzero k]
+      simp only [ne_eq, hzero k, hα, ↓reduceDIte, L]
     simpa only [Function.comp_def, hEq] using tendsto_const_nhds
 
 /-- `SigmaUnitInterval` is not weakly locally compact: any compact neighbourhood of `0` is closed
@@ -4003,15 +4024,15 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace SigmaUnitInt
           exact hα (by simp [hnot'])⟩
     have hyK : y ∈ K := hSK (hFt fun α hαF ↦ by
       have hnot : α ∉ G \ F := fun h ↦ (Finset.mem_sdiff.1 h).2 hαF
-      have hy0 : y.val α = 0 := by simp [y, hnot]
+      have hy0 : y.val α = 0 := by simp only [hnot, ↓reduceIte, y]
       rw [hy0]
       exact mem_of_mem_nhds (ht α))
     refine ⟨y.val, hGu fun α hαG ↦ ?_, ⟨y, hyK, rfl⟩⟩
     have hαG' : α ∈ G := Finset.mem_coe.1 hαG
     have hEq : y.val α = target α := by
       by_cases hαF : α ∈ F
-      · simp [y, target, hαF]
-      · simp [y, target, hαF, hαG']
+      · simp only [Finset.mem_sdiff, hαF, not_true_eq_false, and_false, ↓reduceIte, target, y]
+      · simp only [Finset.mem_sdiff, hαG', hαF, not_false_eq_true, and_self, ↓reduceIte, target, y]
     rw [hEq]
     exact mem_of_mem_nhds (hu α)
   have hclosed : IsClosed ((Subtype.val : SigmaUnitInterval → OmegaOne → I) '' K) :=
@@ -4022,7 +4043,7 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace SigmaUnitInt
   have hsub : (F : Set OmegaOne)ᶜ ⊆ {α : OmegaOne | target α ≠ 0} := fun α hα ↦ by
     have hα' : α ∉ F := hα
     change (if α ∈ F then (0 : I) else 1) ≠ 0
-    simp [hα']
+    simp only [hα', ↓reduceIte, ne_eq, one_ne_zero, not_false_eq_true]
   have hcompl_ct : ((F : Set OmegaOne)ᶜ).Countable := hct.mono hsub
   have huniv_ct : (univ : Set OmegaOne).Countable := by
     rw [← union_compl_self (F : Set OmegaOne)]
@@ -4117,7 +4138,7 @@ theorem not_normalSpace : ¬NormalSpace ContinuumCubePunctured := by
   have hfinj : Injective f := fun t₁ t₂ h ↦ by
     have hval := congrFun (congrArg Subtype.val h) t₁
     by_contra hne
-    simp [f, hne] at hval
+    simp only [↓reduceIte, hne, one_ne_zero, f] at hval
   let s : Set ContinuumCubePunctured := range f
   have hopen_coord : ∀ t : I, IsOpen {y : ContinuumCubePunctured | y.val t ≠ 0} := fun t ↦
     isClosed_singleton.isOpen_compl.preimage ((continuous_apply t).comp continuous_subtypeVal)
@@ -4148,7 +4169,7 @@ theorem not_normalSpace : ¬NormalSpace ContinuumCubePunctured := by
       exact hne (by simp [f, Ne.symm (fun h ↦ hut (Subtype.ext (congrArg f h)))])
     · intro hEq
       obtain rfl : u = t := hfinj (congrArg Subtype.val hEq)
-      simp [f]
+      simp only [↓reduceIte, ne_eq, one_ne_zero, not_false_eq_true, f]
   have hcard : 𝔠 ≤ #s := by
     rw [Cardinal.mk_range_eq f hfinj, Cardinal.mk_unitInterval]
   exact not_normalSpace_of_closed_discrete_continuum hsClosed hcard

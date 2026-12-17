@@ -93,7 +93,7 @@ theorem mem_classicSixPairs_of_unresolved (i j : Fin 8)
     refine ⟨i, List.mem_finRange i, ?_⟩
     rw [List.mem_filterMap]
     refine ⟨j, List.mem_finRange j, ?_⟩
-    simp [h1, h2]
+    simp only [h1, h2, Bool.or_self, Bool.false_eq_true, ↓reduceIte]
   obtain ⟨idx, hidx⟩ := List.get_of_mem hmem
   exact ⟨⟨idx.val, classicSixPairsList_length ▸ idx.isLt⟩, hidx⟩
 
@@ -297,7 +297,7 @@ theorem row_injective_of_valid {r₁ r₂ : Rank8}
       obtain ⟨k, hk⟩ := mem_classicSixPairs_of_unresolved i j ht' hf'
       have hfun := congrFun hrow k
       simp only [row, hk] at hfun
-      simpa using hfun
+      simpa only [decide_eq_decide] using hfun
 
 end Rank8
 
@@ -346,7 +346,7 @@ theorem denseRankCoord_lt_eight (v : Fin 8 → Cardinal.{0}) (i : Fin 8) :
       Set.ncard_lt_ncard hssub (Set.finite_range v)
     _ ≤ (Set.univ : Set (Fin 8)).ncard := by
       rw [← image_univ]; exact Set.ncard_image_le (Set.finite_univ)
-    _ = 8 := by simp
+    _ = 8 := by simp only [ncard_univ, Nat.card_eq_fintype_card, Fintype.card_fin]
 
 theorem denseRankCoord_surj_below (v : Fin 8 → Cardinal.{0}) :
     ∀ (k : Nat) (i : Fin 8), denseRankCoord v i = k → ∀ {m : Nat}, m < k →
@@ -415,11 +415,11 @@ theorem classicSixRow_eq_rank_row (X : Type) [TopologicalSpace X] :
   · have h' : denseRankCoord (classicEightVec X) (classicSixPairs k).1 ≤
         denseRankCoord (classicEightVec X) (classicSixPairs k).2 :=
       (denseRankCoord_le_iff _ _ _).mpr h
-    simp [h, h']
+    simp only [h, decide_true, h']
   · have h' : ¬ denseRankCoord (classicEightVec X) (classicSixPairs k).1 ≤
         denseRankCoord (classicEightVec X) (classicSixPairs k).2 := by
       rwa [denseRankCoord_le_iff]
-    simp [h, h']
+    simp only [h, decide_false, h']
 
 /-! ### Exact enumeration of all 2862 ZFC, 703 CH, and 306 GCH profiles -/
 
@@ -536,7 +536,7 @@ theorem mem_dense6List_of_valid (s : Rank6)
   refine ⟨card, mem_natRange.mpr ⟨max_le hdcard hLcard, by omega⟩, ?_⟩
   rw [List.mem_filterMap]
   refine ⟨w, mem_natRange.mpr ⟨max_le hdw (max_le hLw hchiw), le_min (by omega) hjoin⟩, ?_⟩
-  simp [Rank6.isDenseFast_eq, hdense]
+  simp only [Rank6.isDenseFast_eq, hdense, ↓reduceIte]
 
 /-- All `2854` ZFC-valid Classic Six dense weak-order profiles. -/
 def zfcCandidates : List Rank8 :=
@@ -668,7 +668,8 @@ theorem mem_zfcCandidates_of_valid (r : Rank8) (hdense : r.isDense = true)
   swap
   · -- Case 1: `r.cont` does NOT appear among `{c, d, w, L, chi, card}`.
     have hcont_not6 : r.cont ∉ [r.c, r.d, r.w, r.L, r.chi, r.card] := by
-      simpa [List.contains_eq_mem] using hunique
+      simpa only [List.mem_cons, List.not_mem_nil, or_false, not_or, List.contains_eq_mem,
+          Bool.decide_or, Bool.or_eq_false_iff, decide_eq_false_iff_not] using hunique
     let dec (x : Nat) : Nat := if r.cont < x then x - 1 else x
     let s : Rank6 := ⟨dec r.c, dec r.d, dec r.w, dec r.L, dec r.chi, dec r.card⟩
     have hdec_mono : ∀ {a b : Nat}, a ≤ b → dec a ≤ dec b := by
@@ -788,14 +789,15 @@ theorem mem_zfcCandidates_of_valid (r : Rank8) (hdense : r.isDense = true)
   · -- Case 2: `r.cont` appears among `{c, d, w, L, chi, card}`.
     let s : Rank6 := ⟨r.c, r.d, r.w, r.L, r.chi, r.card⟩
     have hcont_in_6 : r.cont ∈ [r.c, r.d, r.w, r.L, r.chi, r.card] := by
-      simpa [List.contains_eq_mem] using hshared
+      simpa only [List.mem_cons, List.not_mem_nil, or_false, List.contains_eq_mem, Bool.decide_or,
+          Bool.or_eq_true, decide_eq_true_eq] using hshared
     have htoList_eq : ∀ x, x ∈ r.toList ↔ x ∈ s.toList := by
       intro x
       simp only [Rank8.toList, Rank6.toList, s, ha0, List.mem_cons, List.not_mem_nil, or_false]
       constructor
       · rintro (rfl | rfl | hrest)
         · exact Or.inl rfl
-        · right; simpa [List.mem_cons] using hcont_in_6
+        · right; simpa only [List.mem_cons, List.not_mem_nil, or_false] using hcont_in_6
         · exact Or.inr hrest
       · rintro (rfl | hrest)
         · exact Or.inl rfl
@@ -1026,7 +1028,7 @@ theorem denseRank8_mem_gchCandidates (X : Type) [TopologicalSpace X] [T2Space X]
   have hch_mem := denseRank8_mem_chCandidates X hCH
   rw [chCandidates, List.mem_filter] at hch_mem
   have hcont1 : (denseRank8 (classicEightVec X)).cont = 1 := by
-    simpa [Rank8.isChRule] using hch_mem.2
+    simpa only [Rank8.isChRule, beq_iff_eq] using hch_mem.2
   let v := classicEightVec X
   have hno_between : ∀ (a b : Fin 8), (ℵ₀ : Cardinal.{0}) ≤ v a → v b ≤ (2 : Cardinal.{0}) ^ v a →
       ∀ u ∈ (denseRank8 v).toList, ¬ ((denseRank8 v).get a < u ∧ u < (denseRank8 v).get b) := by

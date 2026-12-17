@@ -191,7 +191,7 @@ theorem rothberger_isGδ_of_cardinal_lt_boundingNumber {Y C : Set (ℕ → ℤ)}
   have hUo : ∀ N, IsOpen (U N) := fun N ↦ isOpen_iUnion fun k ↦ isOpen_iUnion fun _ ↦ by
     have hEq : {z : ℕ → ℤ | ∀ m ≤ g k, z m = e k m} =
         ⋂ m ∈ Finset.Iic (g k), (fun z : ℕ → ℤ ↦ z m) ⁻¹' {e k m} := by
-      ext z; simp [Finset.mem_Iic]
+      ext z; simp only [mem_ofPred_eq, Finset.mem_Iic, mem_iInter, mem_preimage, mem_singleton_iff]
     rw [hEq]
     exact isOpen_biInter_finset fun m _ ↦
       (isOpen_discrete _).preimage (continuous_apply m)
@@ -297,7 +297,8 @@ theorem domSeq_dom (α : Iio boundingNumber.ord) (s : Finset (Iio boundingNumber
   let sA : Finset A := s.attach.map emb
   let c : A →₀ ℕ := Finsupp.onFinset sA (fun β ↦ if β.val ∈ s then k β.val else 0)
     (fun β hβ ↦ by
-      have hmem : β.val ∈ s := by by_contra h; simp [h] at hβ
+      have hmem : β.val ∈ s := by by_contra h; simp only [h, ↓reduceIte, ne_eq,
+          not_true_eq_false] at hβ
       exact Finset.mem_map.mpr ⟨⟨β.val, hmem⟩, Finset.mem_attach _ _, rfl⟩)
   rw [domSeq_eq]
   filter_upwards [nextDomFn_dom α (fun β _ ↦ domSeq β) (fun β _ n ↦ domSeq_pos β n) c] with n hn
@@ -308,14 +309,14 @@ theorem domSeq_dom (α : Iio boundingNumber.ord) (s : Finset (Iio boundingNumber
       Finsupp.sum_of_support_subset c (fun β hβ ↦ by
         have hmem : β.val ∈ s := by
           by_contra h
-          have : c β = 0 := by simp [c, h]
+          have : c β = 0 := by simp only [Finsupp.onFinset_apply, h, ↓reduceIte, c]
           exact Finsupp.mem_support_iff.mp hβ this
         exact Finset.mem_map.mpr ⟨⟨β.val, hmem⟩, Finset.mem_attach _ _, rfl⟩) _
         (fun _ _ ↦ by simp)
     rw [h1, Finset.sum_map, ← Finset.sum_attach s (fun β ↦ (k β : ℤ) * domSeq β n)]
     refine Finset.sum_congr rfl fun x _ ↦ ?_
     have hemb : (emb x).val = x.val := rfl
-    simp [c, hemb, x.property]
+    simp only [Finsupp.onFinset_apply, hemb, x.property, ↓reduceIte, c]
   rwa [hsum]
 
 theorem domSeq_injective : Function.Injective domSeq := by
@@ -339,10 +340,10 @@ def finSuppSubgroup : AddSubgroup (ℕ → ℤ) where
   zero_mem' := Eventually.of_forall fun _ ↦ rfl
   add_mem' {a b} ha hb := by
     filter_upwards [ha, hb] with n han hbn
-    simp [han, hbn]
+    simp only [Pi.add_apply, han, hbn, add_zero]
   neg_mem' {a} ha := by
     filter_upwards [ha] with n han
-    simp [han]
+    simp only [Pi.neg_apply, han, neg_zero]
 
 /-- **The Agostini–Medini–Zdomskyy $\lambda$-group** `X = Q + ⟨{f_α : α < 𝔟}⟩ ≤ ℤ^ω`. -/
 def amzGroup : AddSubgroup (ℕ → ℤ) :=
@@ -379,11 +380,11 @@ theorem amzGroup_dense : Dense (amzGroup : Set (ℕ → ℤ)) := by
     by_cases hIe : I.Nonempty
     · filter_upwards [eventually_gt_atTop (I.max' hIe)] with n hn
       have hnot : n ∉ I := fun hmem ↦ (Finset.le_max' I n hmem).not_gt hn
-      simp [q, hnot]
+      simp only [hnot, ↓reduceIte, q]
     · rw [Finset.not_nonempty_iff_eq_empty] at hIe
-      exact Eventually.of_forall fun n ↦ by simp [q, hIe]
+      exact Eventually.of_forall fun n ↦ by simp only [hIe, Finset.notMem_empty, ↓reduceIte, q]
   refine ⟨q, hsub fun i hi ↦ ?_, finSuppSubgroup_le_amzGroup hqQ⟩
-  have hqi : q i = x i := by simp [q, Finset.mem_coe.mp hi]
+  have hqi : q i = x i := by simp only [Finset.mem_coe.mp hi, ↓reduceIte, q]
   rw [hqi]
   exact (hV i hi).2
 
@@ -423,7 +424,8 @@ theorem amzGroup_card : #(amzGroup : Set (ℕ → ℤ)) = boundingNumber := by
       exact ⟨(⟨q, hq⟩, c), rfl⟩
     have h1 : Cardinal.lift.{1, 0} #(amzGroup : Set (ℕ → ℤ)) ≤
         #(finSuppSubgroup × (Iio boundingNumber.ord →₀ ℤ)) := by
-      simpa [Cardinal.mk_uLift] using Cardinal.mk_le_of_surjective hΦ_surj
+      simpa only [SetLike.coe_sort_coe, mk_prod, Cardinal.lift_uzero,
+          mk_uLift] using Cardinal.mk_le_of_surjective hΦ_surj
     have hQ : Cardinal.lift.{1, 0} #finSuppSubgroup ≤ ℵ₀ := by
       simpa [Cardinal.lift_aleph0] using
         Cardinal.lift_le.{1, 0}.mpr
@@ -522,14 +524,15 @@ private theorem domSeq_lt_abs_of_max_gt {q : ℕ → ℤ} (hq : q ∈ finSuppSub
       ∑ β ∈ s, (k β : ℤ) * domSeq β n := by
     have h1 : domSeq δ n = ∑ β ∈ s, ((if β = δ then (1 : ℕ) else 0) : ℤ) * domSeq β n := by
       rw [Finset.sum_eq_single δ]
-      · simp
-      · intro β _ hβδ; simp [hβδ]
+      · simp only [↓reduceIte, Nat.cast_one, one_mul]
+      · intro β _ hβδ; simp only [hβδ, ↓reduceIte, zero_mul]
       · intro hnot; exact absurd (Finset.mem_insert_self δ _) hnot
     have h2 : ∑ β ∈ c.support.erase α, ((c β).natAbs : ℤ) * domSeq β n =
         ∑ β ∈ s, ((if β ∈ c.support.erase α then (c β).natAbs else 0) : ℤ) * domSeq β n := by
       rw [← Finset.sum_subset (Finset.subset_insert δ (c.support.erase α))]
-      · refine Finset.sum_congr rfl fun β hβ ↦ by simp [hβ]
-      · intro β _ hβnot; simp [hβnot]
+      · refine Finset.sum_congr rfl fun β hβ ↦ by simp only [Nat.cast_natAbs, Int.cast_abs,
+          Int.cast_eq, hβ, ↓reduceIte]
+      · intro β _ hβnot; simp only [hβnot, ↓reduceIte, zero_mul]
     rw [h1, h2, ← Finset.sum_add_distrib]
     refine Finset.sum_le_sum fun β _ ↦ ?_
     simp only [k, Nat.cast_add, add_mul, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
@@ -613,7 +616,8 @@ theorem amzGroup_isLambdaSet (C : Set amzGroup) (hC : C.Countable) : IsGδ C := 
       have h1 : (cA.sum fun β v ↦ v * domSeq β.val n) =
           ∑ β ∈ sA, cA β * domSeq β.val n :=
         Finsupp.sum_of_support_subset cA (fun β hβ ↦ by
-          have hc0 : c β.val ≠ 0 := by simpa [cA] using Finsupp.mem_support_iff.mp hβ
+          have hc0 : c β.val ≠ 0 := by simpa only [ne_eq, Finsupp.onFinset_apply,
+              cA] using Finsupp.mem_support_iff.mp hβ
           exact Finset.mem_map.mpr
             ⟨⟨β.val, Finsupp.mem_support_iff.mpr hc0⟩, Finset.mem_attach _ _, rfl⟩) _
           (fun _ _ ↦ by simp)
@@ -621,7 +625,7 @@ theorem amzGroup_isLambdaSet (C : Set amzGroup) (hC : C.Countable) : IsGδ C := 
       rw [h1, Finset.sum_map, ← Finset.sum_attach c.support (fun β ↦ c β * domSeq β n)]
       refine Finset.sum_congr rfl fun x _ ↦ by
         have hemb : (emb x).val = x.val := rfl
-        simp [cA, hemb]
+        simp only [Finsupp.onFinset_apply, hemb, cA]
     have hA_card : #A < Cardinal.lift.{1, 0} boundingNumber := by
       have h1 : #A ≤ #(Iio (Order.succ δ.val)) := by
         refine Cardinal.mk_le_of_injective (f := fun x : A ↦
@@ -711,11 +715,11 @@ theorem amzGroup_no_isolated (x : amzGroup) : ¬ IsOpen ({x} : Set amzGroup) := 
   have he_m : e_m ∈ finSuppSubgroup := by
     change ∀ᶠ n in atTop, e_m n = 0
     filter_upwards [eventually_gt_atTop m] with n hn
-    simp [e_m, ne_of_gt hn]
+    simp only [ne_of_gt hn, ↓reduceIte, e_m]
   let y : amzGroup := ⟨x.val + e_m, amzGroup.add_mem x.property (finSuppSubgroup_le_amzGroup he_m)⟩
   have hyU : y.val ∈ U := hsub fun i hi ↦ by
     have him : i ≠ m := fun h ↦ hm_not (h ▸ hi)
-    simpa [y, e_m, him] using (hV i hi).2
+    simpa only [Pi.add_apply, him, ↓reduceIte, add_zero, e_m, y] using (hV i hi).2
   have hyx : y = x := by
     have : y ∈ ({x} : Set amzGroup) := hUeq ▸ (show y ∈ Subtype.val ⁻¹' U from hyU)
     exact this
@@ -746,13 +750,13 @@ theorem amzGroup_not_baireSpace : ¬ BaireSpace amzGroup := by
       by_cases hIe : I.Nonempty
       · filter_upwards [eventually_gt_atTop (I.max' hIe)] with n hn
         have hnot : n ∉ I := fun hmem ↦ (Finset.le_max' I n hmem).not_gt hn
-        simp [q, hnot]
+        simp only [hnot, ↓reduceIte, q]
       · rw [Finset.not_nonempty_iff_eq_empty] at hIe
-        exact Eventually.of_forall fun n ↦ by simp [q, hIe]
+        exact Eventually.of_forall fun n ↦ by simp only [hIe, Finset.notMem_empty, ↓reduceIte, q]
     refine ⟨⟨q, finSuppSubgroup_le_amzGroup hqQ⟩, ?_, hqQ⟩
     rw [← hU₀eq]
     refine hsub fun i hi ↦ ?_
-    have hqi : q i = x.val i := by simp [q, Finset.mem_coe.mp hi]
+    have hqi : q i = x.val i := by simp only [Finset.mem_coe.mp hi, ↓reduceIte, q]
     change q i ∈ V i
     rw [hqi]
     exact (hV i hi).2
@@ -838,7 +842,7 @@ theorem amzGroup_not_locallyPrecompact :
   have hzQ : z ∈ finSuppSubgroup := by
     change ∀ᶠ n in atTop, z n = 0
     filter_upwards [eventually_gt_atTop m] with n hn
-    simp [z, ne_of_gt hn]
+    simp only [ne_of_gt hn, ↓reduceIte, z]
   let zx : amzGroup := ⟨z, finSuppSubgroup_le_amzGroup hzQ⟩
   have hzxU : zx ∈ U := by
     apply hWU
@@ -891,7 +895,7 @@ theorem exists_homeo_sub_id_uncountable {G : Type*} [TopologicalSpace G] [AddGro
                   fun s ↦ Sum.elim Subtype.val (fun z ↦ -z.val) s).sum := by
               intro l
               induction l with
-              | nil => simp
+              | nil => simp only [List.map_nil, List.sum_nil, neg_zero, List.reverse_nil]
               | cons s t ih =>
                 simp only [List.reverse_cons, List.map_append, List.map_cons,
                   List.sum_append, List.sum_cons, neg_add_rev]
@@ -978,7 +982,8 @@ theorem exists_homeo_sub_id_uncountable {G : Type*} [TopologicalSpace G] [AddGro
       exact hz_int
     have hInter_dense : Dense (⋂ y ∈ range f, (f ⁻¹' {y})ᶜ) := by
       have hEq : (⋂ y ∈ range f, (f ⁻¹' {y})ᶜ) = ⋂₀ ((fun y ↦ (f ⁻¹' {y})ᶜ) '' range f) := by
-        ext z; simp
+        ext z; simp only [mem_range, iInter_exists, iInter_iInter_eq', mem_iInter, mem_compl_iff,
+            mem_preimage, mem_singleton_iff, sInter_image]
       rw [hEq]
       refine dense_sInter_of_isOpen ?_ (hcnt.image _) ?_
       · rintro _ ⟨y, -, rfl⟩; exact (hclosed y).isOpen_compl
@@ -999,7 +1004,7 @@ theorem exists_homeo_sub_id_uncountable {G : Type*} [TopologicalSpace G] [AddGro
   have hyD : y ∈ (D : Set G) := by
     have : y = -x₁ + h y := by
       rw [← hfy]
-      simp [sub_eq_add_neg]
+      simp only [sub_eq_add_neg, neg_add_rev, neg_neg, neg_add_cancel_right]
     rw [this]
     exact D.add_mem (D.neg_mem hx₁D) hhyD
   exact disjoint_left.mp hDE_disj hyD hyE
@@ -1056,7 +1061,8 @@ private theorem Height.small (h : Height) {ε : ℝ} (hε : 0 < ε) :
   obtain ⟨δ, hδ, hsub⟩ := Metric.isOpen_iff.mp (isOpen_Iio.preimage h.cont) 0
     (show h.f 0 < ε by rwa [h.zero])
   refine ⟨δ, hδ, fun p hp ↦ hsub ?_⟩
-  simpa [Metric.mem_ball, Real.dist_eq, abs_of_nonneg p.snd_nonneg] using hp
+  simpa only [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs,
+      abs_of_nonneg p.snd_nonneg] using hp
 
 private theorem Height.continuous_move (h : Height) : Continuous h.move := by
   refine continuous_iff_continuousAt.mpr fun p ↦
@@ -1522,8 +1528,10 @@ private theorem continuous_shift (r : ℚ) :
 def translation (r : ℚ) : Space ≃ₜ Space where
   toFun p := point (projection p + r)
   invFun p := point (projection p + (-r : ℚ))
-  left_inv := by intro p; simp [point_projection]
-  right_inv := by intro p; simp [point_projection]
+  left_inv := by intro p; simp only [projection_point, Rat.cast_neg, add_neg_cancel_right,
+      point_projection]
+  right_inv := by intro p; simp only [Rat.cast_neg, projection_point, neg_add_cancel_right,
+      point_projection]
   continuous_toFun := continuous_shift r
   continuous_invFun := continuous_shift (-r)
 
@@ -1532,7 +1540,7 @@ theorem not_homeomorphismFixedPointProperty : ¬HomeomorphismFixedPointProperty 
   intro h
   obtain ⟨p, hp⟩ := h.out (translation 1)
   have he : projection p + ((1 : ℚ) : ℝ) = projection p := congrArg projection hp
-  simp at he
+  simp only [Rat.cast_one, add_eq_left, one_ne_zero] at he
 
 end TopologyByExample.OscillatoryGraph
 
@@ -1641,7 +1649,8 @@ theorem isOpenAway [T1Space Y] (y : Y) :
   refine ⟨?_, fun _ ↦ ?_, fun z hz ↦ ⟨?_, ?_⟩⟩
   · have : (base ⁻¹' {p : Pt Y | p ≠ base y ∧ p ≠ shadow y}) = {y}ᶜ := by
       ext z
-      simp
+      simp only [ne_eq, preimage_ofPred_eq, base.injEq, reduceCtorEq, not_false_eq_true, and_true,
+          mem_ofPred_eq, mem_compl_iff, mem_singleton_iff]
     rw [this]
     exact isOpen_compl_singleton
   · refine (finite_singleton y).subset fun z hz ↦ ?_
@@ -1652,18 +1661,19 @@ theorem isOpenAway [T1Space Y] (y : Y) :
     intro h
     subst h
     exact hz.2 rfl
-  · simp
+  · simp only [ne_eq, reduceCtorEq, not_false_eq_true]
 
 /-- The complement of a shadow is open. -/
 theorem isOpenNotShadow (y : Y) : IsOpen ({p | p ≠ shadow y} : Set (Pt Y)) := by
   refine ⟨?_, fun _ ↦ ?_, fun z _ ↦ by simp⟩
   · have : (base ⁻¹' {p : Pt Y | p ≠ shadow y}) = Set.univ := by
       ext z
-      simp
+      simp only [ne_eq, preimage_ofPred_eq, reduceCtorEq, not_false_eq_true, ofPred_true, mem_univ]
     rw [this]
     exact isOpen_univ
   · refine (finite_singleton y).subset fun z hz ↦ ?_
-    simpa using hz
+    simpa only [mem_singleton_iff, ne_eq, preimage_ofPred_eq, shadow.injEq,
+        compl_ne_eq_singleton] using hz
 
 /-- The points of the closure of a point. -/
 theorem memClosureSingleton [T1Space Y] {x q : Pt Y} (h : x ∈ closure ({q} : Set (Pt Y))) :
@@ -1960,12 +1970,12 @@ theorem existsCoreMap (hcard : 𝔠 ≤ #Y) {S : Set Y} (hS : Sᶜ.Finite) {c d 
             exact ((hj s).2 hst).elim
           · simp only [hs0, hs1, ht0, ht1, ↓reduceIte] at hst
             exact j.injective (Subtype.ext hst)
-  · simp
+  · simp only [one_ne_zero, ↓reduceIte]
   · intro t
     by_cases h0 : t = 0
-    · simp [h0, hc]
+    · simp only [h0, ↓reduceIte, hc]
     · by_cases h1 : t = 1
-      · simp [h1, hd]
+      · simp only [h1, one_ne_zero, ↓reduceIte, hd]
       · simp only [h0, h1, ↓reduceIte]
         exact (j t).property.1
 
@@ -1985,7 +1995,7 @@ noncomputable def approach {a w : Y} (α : Path a w) : Path (base a) (shadow w :
         · subst ht
           simp only [mem_preimage, ↓reduceIte, Path.target]
           exact ⟨fun _ ↦ hO.2.2 w hw, fun _ ↦ hw⟩
-        · simp [ht]
+        · simp only [mem_preimage, ht, ↓reduceIte]
       rw [this]
       exact hO.1.preimage α.continuous
     · have : (fun t ↦ if t = 1 then (shadow w : Pt Y) else base (α t)) ⁻¹' O =
@@ -1993,12 +2003,14 @@ noncomputable def approach {a w : Y} (α : Path a w) : Path (base a) (shadow w :
         ext t
         by_cases ht : t = 1
         · subst ht
-          simp [hw]
-        · simp [ht]
+          simp only [mem_preimage, ↓reduceIte, hw, mem_inter_iff, Path.target, mem_compl_iff,
+              mem_singleton_iff, not_true_eq_false, and_false]
+        · simp only [mem_preimage, ht, ↓reduceIte, mem_inter_iff, mem_compl_iff, mem_singleton_iff,
+            not_false_eq_true, and_true]
       rw [this]
       exact (hO.1.preimage α.continuous).inter isOpen_compl_singleton
-  source' := by simp
-  target' := by simp
+  source' := by simp only [zero_ne_one, ↓reduceIte, Path.source]
+  target' := by simp only [↓reduceIte]
 
 /-- Values of an approach arc. -/
 theorem approachApply {a w : Y} (α : Path a w) (t : I) :
@@ -2007,8 +2019,8 @@ theorem approachApply {a w : Y} (α : Path a w) (t : I) :
   change (if t = 1 then shadow w else base (α t)) = shadow w ∨
     (if t = 1 then shadow w else base (α t)) = base (α t)
   by_cases ht : t = 1
-  · simp [ht]
-  · simp [ht]
+  · simp only [ht, ↓reduceIte, Path.target, reduceCtorEq, or_false]
+  · simp only [ht, ↓reduceIte, reduceCtorEq, or_true]
 
 /-- An approach arc meets the shadows only at its endpoint. -/
 theorem approachShadow {a w z : Y} (α : Path a w) {t : I} (h : approach α t = shadow z) :
@@ -2018,7 +2030,7 @@ theorem approachShadow {a w z : Y} (α : Path a w) {t : I} (h : approach α t = 
   by_cases ht : t = 1
   · simp only [ht, ↓reduceIte, Pt.shadow.injEq] at h
     exact ⟨ht, h.symm⟩
-  · simp [ht] at h
+  · simp only [ht, ↓reduceIte, reduceCtorEq] at h
 
 /-- An approach arc along an injective path is injective. -/
 theorem approachInjective {a w : Y} (α : Path a w) (hα : Injective α) :
@@ -2082,7 +2094,7 @@ theorem arcFromApproach {U : Set (Pt Y)} (hU : IsOpen U) {a w c : Y} (α : Path 
   let q : Path (shadow w : Pt Y) (shadow c) :=
     { toFun := fun t ↦ shadow (φ t)
       continuous_toFun := continuousShadow hφ
-      source' := by simp [hφ0]
+      source' := by simp only [hφ0]
       target' := by simp [hφ1] }
   have hq : Injective q := fun s t h ↦ hφ (shadowInjective h)
   refine ⟨(approach α).trans q, injectiveTrans _ _ (approachInjective α hα) hq ?_,
@@ -2112,7 +2124,7 @@ theorem injectivelyPathConnectedOfShadow {U : Set (Pt Y)} (hU : IsOpen U) {s : Y
       obtain ⟨φ, hφ, hφ0, hφ1, hφS⟩ := existsCoreMap hcard (hU.2.1 ⟨c, hy⟩) hx hy hbc
       exact ⟨{ toFun := fun t ↦ shadow (φ t)
                continuous_toFun := continuousShadow hφ
-               source' := by simp [hφ0]
+               source' := by simp only [hφ0]
                target' := by simp [hφ1] }, fun s t h ↦ hφ (shadowInjective h), hφS⟩
   refine injectivelyPathConnectedSpaceOf U fun x hx y hy hxy ↦ ?_
   cases y with
@@ -2253,7 +2265,7 @@ theorem preconnectedSpace : PreconnectedSpace Point := by
   by_cases h : mark 0 ∈ U
   · exact Or.inr (aux U hu h)
   · left
-    simpa using congrArg (·ᶜ) (aux _ hu.compl h)
+    simpa only [compl_compl, compl_univ] using congrArg (·ᶜ) (aux _ hu.compl h)
 
 end TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 

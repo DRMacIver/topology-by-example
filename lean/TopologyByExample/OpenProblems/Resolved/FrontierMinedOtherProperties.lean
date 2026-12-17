@@ -178,7 +178,7 @@ private noncomputable def cone (α : OmegaOne) : Set (OnePoint OmegaOne) :=
 
 private theorem isClopen_cone (α : OmegaOne) : IsClopen (cone α) := by
   have hIicComp : IsCompact (Set.Iic α) := by
-    have : Set.Iic α = Set.Icc ⊥ α := by ext x; simp
+    have : Set.Iic α = Set.Icc ⊥ α := by ext x; simp only [Set.mem_Iic, Set.Icc_bot]
     rw [this]
     exact isCompact_Icc
   have hIicOpen : IsOpen (Set.Iic α) := by
@@ -188,7 +188,7 @@ private theorem isClopen_cone (α : OmegaOne) : IsClopen (cone α) := by
 
 private theorem coe_mem_cone_iff {α β : OmegaOne} :
     (β : OnePoint OmegaOne) ∈ cone α ↔ β ≤ α := by
-  simp [cone, OnePoint.coe_injective.eq_iff]
+  simp only [cone, Set.mem_image, Set.mem_Iic, OnePoint.coe_injective.eq_iff, exists_eq_right]
 
 private theorem infty_notMem_cone (α : OmegaOne) : (∞ : OnePoint OmegaOne) ∉ cone α := by
   rintro ⟨_, _, h⟩
@@ -287,7 +287,7 @@ private theorem isClopen_pair_layers (V : Set Plank) (hV : IsClopen V) (m₁ m�
         linarith [le_max_left |m₁| |m₂|]
       · rw [h2] at hn
         linarith [le_max_right |m₁| |m₂|]
-    simp [this]
+    simp only [this, ↓reduceIte]
   · rw [hpre n]
     split_ifs
     · exact hV
@@ -324,17 +324,17 @@ private theorem exists_clopen_point_sep (k : ℤ) (y : Plank) (q : Corkscrew)
           by_cases hwH : w ∈ gluing.H
           · simp only [DoubleJones.Data.slot, hwH, ↓reduceIte] at hs
             have : n = 2 * k ∨ n = 2 * k + 1 := by omega
-            simp [this, hw'V]
+            simp only [this, ↓reduceIte, hw'V]
           · simp only [DoubleJones.Data.slot, hwH, hwK, ↓reduceIte] at hs
-            simp [hs, hw'V]
+            simp only [hs, left_eq_add, one_ne_zero, or_false, ↓reduceIte, hw'V]
         · obtain ⟨hs, rfl⟩ := DoubleJones.Space.point.inj h1
           have hwK : w ∉ gluing.K := hWdisjK w (hVW hw'V)
           by_cases hwH : w ∈ gluing.H
           · simp only [DoubleJones.Data.slot, hwH, ↓reduceIte] at hs
             have : n = 2 * k ∨ n = 2 * k + 1 := by omega
-            simp [this, hw'V]
+            simp only [this, ↓reduceIte, hw'V]
           · simp only [DoubleJones.Data.slot, hwH, hwK, ↓reduceIte] at hs
-            simp [hs, hw'V]
+            simp only [hs, add_eq_left, one_ne_zero, or_true, ↓reduceIte, hw'V]
       · split_ifs with hn
         · intro hwV
           rcases hn with rfl | rfl
@@ -379,17 +379,17 @@ private theorem exists_clopen_point_sep (k : ℤ) (y : Plank) (q : Corkscrew)
             by_cases hwK : w ∈ gluing.K
             · simp only [DoubleJones.Data.slot, hwH, hwK, ↓reduceIte] at hs
               have : n = 2 * k - 1 ∨ n = 2 * k := by omega
-              simp [this, hw'V]
+              simp only [this, ↓reduceIte, hw'V]
             · simp only [DoubleJones.Data.slot, hwH, hwK, ↓reduceIte] at hs
-              simp [hs, hw'V]
+              simp only [hs, sub_eq_self, one_ne_zero, or_false, ↓reduceIte, hw'V]
           · obtain ⟨hs, rfl⟩ := DoubleJones.Space.point.inj h1
             have hwH : w ∉ gluing.H := hWdisjH w (hVW hw'V)
             by_cases hwK : w ∈ gluing.K
             · simp only [DoubleJones.Data.slot, hwH, hwK, ↓reduceIte] at hs
               have : n = 2 * k - 1 ∨ n = 2 * k := by omega
-              simp [this, hw'V]
+              simp only [this, ↓reduceIte, hw'V]
             · simp only [DoubleJones.Data.slot, hwH, hwK, ↓reduceIte] at hs
-              simp [hs, hw'V]
+              simp only [hs, or_true, ↓reduceIte, hw'V]
         · split_ifs with hn
           · intro hwV
             rcases hn with rfl | rfl
@@ -439,7 +439,7 @@ private theorem exists_clopen_point_sep (k : ℤ) (y : Plank) (q : Corkscrew)
           have hwH : w ∉ gluing.H := hWdisjH w (hVW hw'V)
           have hwK : w ∉ gluing.K := hWdisjK w (hVW hw'V)
           simp only [DoubleJones.Data.slot, hwH, hwK, ↓reduceIte] at hs
-          simp [hs, hw'V]
+          simp only [hs, ↓reduceIte, hw'V]
         · split_ifs with hn
           · intro hwV; subst hn; exact ⟨w, hwV, rfl⟩
           · intro h; exact h.elim
@@ -448,7 +448,7 @@ private theorem exists_clopen_point_sep (k : ℤ) (y : Plank) (q : Corkscrew)
           (by rintro ⟨_, _, h⟩; cases h) (|k| + 1) (fun n hn ↦ ?_) fun n ↦ ?_
         · rw [hpre n]
           have : n ≠ k := fun h ↦ by subst h; linarith
-          simp [this]
+          simp only [this, ↓reduceIte]
         · rw [hpre n]
           split_ifs
           · exact hV
@@ -568,7 +568,7 @@ private theorem pathPreconnectedSpace_punctured : PathPreconnectedSpace Puncture
           congrArg Subtype.val (congrFun h r₀)
         have hle : (t : ℝ) * (f.val r₀ : ℝ) ≤ (f.val r₀ : ℝ) := by
           have := mul_le_mul_of_nonneg_right t.property.2 (f.val r₀).property.1
-          simpa using this
+          simpa only [ne_eq, ge_iff_le, one_mul] using this
         linarith⟩
       continuous_toFun := by
         refine Continuous.subtype_mk (continuous_pi fun r ↦ ?_) _
@@ -614,7 +614,7 @@ private theorem not_lindelofSpace_punctured : ¬LindelofSpace PuncturedCube := b
   let g : ContinuumCube := fun r ↦ if r = r₀ then 0 else 1
   have hgne : g ≠ fun _ ↦ (1 : unitInterval) := fun h ↦ by
     have := congrFun h r₀
-    simp [g] at this
+    simp only [↓reduceIte, zero_ne_one, g] at this
   obtain ⟨r, hrS, hgr⟩ := Set.mem_iUnion₂.1 (hScov (Set.mem_univ ⟨g, hgne⟩))
   have hrr₀ : r ≠ r₀ := fun h ↦ hr₀ (h ▸ hrS)
   exact hgr (by simp [g, hrr₀])
@@ -1210,7 +1210,9 @@ private theorem not_pathPreconnectedSpace :
 
 private theorem not_regularSpace : ¬RegularSpace ScatteredOmegaOneInterval := fun _ ↦ by
   have hopen : IsOpen ({⟨0, ⊥⟩} : Set ScatteredOmegaOneInterval) := by
-    simpa using ScatteredOmegaOneInterval.isOpen_singleton_union_lt 0 ⊥
+    simpa only [not_lt_bot, Set.ofPred_false, Set.subset_singleton_iff, Set.mem_empty_iff_false,
+        IsEmpty.forall_iff, implies_true,
+        sup_of_le_left] using ScatteredOmegaOneInterval.isOpen_singleton_union_lt 0 ⊥
   obtain ⟨F, ⟨hFnhd, hFcl⟩, hFsub⟩ :=
     (closed_nhds_basis (⟨0, ⊥⟩ : ScatteredOmegaOneInterval)).mem_iff.1 (hopen.mem_nhds rfl)
   have hFnot : (⟨0, Order.succ ⊥⟩ : ScatteredOmegaOneInterval) ∉ F := fun h ↦ by
@@ -1344,8 +1346,8 @@ private theorem ofFR_injective : Function.Injective ofFR := by
   · simp only [ofFR, real.injEq] at hab
     have hmn : (m : ℝ) = (n : ℝ) := congrArg _root_.CofiniteTopology.of.symm hab
     exact congrArg Sum.inl (Nat.cast_injective hmn)
-  · simp [ofFR] at hab
-  · simp [ofFR] at hab
+  · simp only [ofFR, reduceCtorEq] at hab
+  · simp only [ofFR, reduceCtorEq] at hab
   · simp only [ofFR, idx.injEq] at hab
     exact congrArg Sum.inr hab
 
@@ -1355,10 +1357,13 @@ private theorem t1Space : T1Space FRCofinite := by
   refine ⟨?_, ?_⟩
   · rcases p with r | i
     · have heq : real ⁻¹' ({real r}ᶜ : Set FRCofinite) = {r}ᶜ := by
-        ext x; simp [real_injective.eq_iff]
+        ext x; simp only [Set.preimage_compl, Set.mem_compl_iff, Set.mem_preimage,
+            Set.mem_singleton_iff, real_injective.eq_iff]
       rw [heq]
       exact isClosed_singleton.isOpen_compl
-    · have heq : real ⁻¹' ({idx i}ᶜ : Set FRCofinite) = Set.univ := by ext x; simp
+    · have heq : real ⁻¹' ({idx i}ᶜ : Set FRCofinite) = Set.univ := by ext x; simp only [
+        Set.preimage_compl, Set.mem_compl_iff, Set.mem_preimage, Set.mem_singleton_iff,
+        reduceCtorEq, not_false_eq_true, Set.mem_univ]
       rw [heq]
       exact isOpen_univ
   · have hsub : (ofFR ⁻¹' ({p} : Set FRCofinite)).Subsingleton := fun a ha b hb ↦
@@ -1387,9 +1392,11 @@ private theorem separableSpace : TopologicalSpace.SeparableSpace FRCofinite :=
 private theorem seqCompactSpace : SeqCompactSpace FRCofinite := by
   have : SeqCompactSpace (_root_.CofiniteTopology ℝ) := CofiniteReal.seqCompactSpace
   have h1 : IsSeqCompact (Set.range real) :=
-    isSeqCompact_univ.image continuous_real.seqContinuous |> fun h ↦ by simpa using h
+    isSeqCompact_univ.image continuous_real.seqContinuous |> fun h ↦ by simpa only [
+        Set.image_univ] using h
   have h2 : IsSeqCompact (Set.range ofFR) :=
-    isSeqCompact_univ.image continuous_ofFR.seqContinuous |> fun h ↦ by simpa using h
+    isSeqCompact_univ.image continuous_ofFR.seqContinuous |> fun h ↦ by simpa only [
+        Set.image_univ] using h
   have huniv : (Set.univ : Set FRCofinite) = Set.range real ∪ Set.range ofFR := by
     ext p
     rcases p with r | i
@@ -1413,7 +1420,8 @@ private theorem ofFR_preimage_range_real :
 private theorem isOpen_openPatch (i : FranklinRajagopalan.Index) : IsOpen (openPatch i) := by
   refine ⟨?_, ?_⟩
   · have heq : real ⁻¹' openPatch i = Set.univ := by
-      ext r; simp [openPatch]
+      ext r; simp only [openPatch, Set.preimage_union, Set.preimage_range, Set.subset_univ,
+          sup_of_le_left, Set.mem_univ]
     rw [heq]
     exact isOpen_univ
   · rw [openPatch, Set.preimage_union, ofFR_preimage_range_real, ofFR_injective.preimage_image]
@@ -1428,7 +1436,8 @@ private theorem weaklyLocallyCompactSpace : WeaklyLocallyCompactSpace FRCofinite
   rcases p with r | i
   · have hopen : IsOpen (Set.range real) := by
       refine ⟨?_, ?_⟩
-      · have heq : real ⁻¹' Set.range real = Set.univ := by ext x; simp
+      · have heq : real ⁻¹' Set.range real = Set.univ := by ext x; simp only [Set.preimage_range,
+          Set.mem_univ]
         rw [heq]
         exact isOpen_univ
       · rw [ofFR_preimage_range_real]
@@ -1758,9 +1767,11 @@ private theorem exists_mem_inter_of_mem_closure
     (.of_forall fun k ↦ ?_), hB.mem_of_tendsto (b := atTop) (hz.comp (f := fun k ↦ 2 * k + 1) ?_)
     (.of_forall fun k ↦ ?_)⟩
   · exact StrictMono.tendsto_atTop fun a b h ↦ by omega
-  · simpa [even_two_mul] using hptC (2 * k) (δ (2 * k))
+  · simpa only [Function.comp_apply, even_two, Even.mul_right,
+      ↓reduceIte] using hptC (2 * k) (δ (2 * k))
   · exact StrictMono.tendsto_atTop fun a b h ↦ by omega
-  · simpa [Nat.not_even_two_mul_add_one] using hptC (2 * k + 1) (δ (2 * k + 1))
+  · simpa only [Function.comp_apply, Nat.not_even_bit1,
+      ↓reduceIte] using hptC (2 * k + 1) (δ (2 * k + 1))
 
 private theorem normalSpace_witness : NormalSpace ((ℕ → LongRay) × LexicographicSquare) :=
   Continuous.normalSpace_of_disjoint_closure_image
@@ -1992,7 +2003,8 @@ private theorem isClopen_old_Iic_prod {α : OmegaOne} {U : Set (OnePoint ℕ)} (
   rw [← isOpen_compl_iff, isOpen_iff]
   refine ⟨?_, fun i _ ↦ ⟨α, fun p hp ↦ ?_⟩⟩
   · have heq : Pt.old ⁻¹' (Pt.old '' (Set.Iic α ×ˢ U))ᶜ = (Set.Iic α ×ˢ U)ᶜ := by
-      ext p; simp [old_injective.eq_iff]
+      ext p; simp only [Set.preimage_compl, Set.mem_compl_iff, Set.mem_preimage, Set.mem_image,
+          Set.mem_prod, Set.mem_Iic, old_injective.eq_iff, exists_eq_right, not_and]
     rw [heq]
     exact hprod.isClosed.isOpen_compl
   · rintro ⟨q, hq, hqp⟩
@@ -2189,7 +2201,7 @@ private theorem locallyConnectedSpace_sigmaProdI : LocallyConnectedSpace SigmaPr
     rintro U ⟨F, a, b, _, rfl⟩
     have heq : {y : SigmaProdI | ∀ α ∈ F, a α < (y.val α : ℝ) ∧ (y.val α : ℝ) < b α} =
         ⋂ α ∈ F, {y : SigmaProdI | a α < (y.val α : ℝ) ∧ (y.val α : ℝ) < b α} := by
-      ext y; simp
+      ext y; simp only [ne_eq, Set.mem_ofPred_eq, Set.mem_iInter]
     rw [heq]
     refine isOpen_biInter_finset fun α _ ↦ ?_
     have hc : Continuous (fun y : SigmaProdI ↦ (y.val α : ℝ)) :=
@@ -2222,7 +2234,7 @@ private theorem locallyConnectedSpace_sigmaProdI : LocallyConnectedSpace SigmaPr
             apply Subtype.ext
             have hx0 : (x.val α : ℝ) = 0 := congrArg Subtype.val hx0'
             have hy0 : (y.val α : ℝ) = 0 := congrArg Subtype.val hy0'
-            simp [seg, hx0, hy0]
+            simp only [ne_eq, hx0, mul_zero, hy0, add_zero, Set.Icc.coe_zero, seg]
           exact (x.property.union y.property).mono hsub⟩
       have hcont : Continuous γfun := by
         refine Continuous.subtype_mk (continuous_pi fun α ↦ Continuous.subtype_mk ?_ _) _
@@ -2239,9 +2251,9 @@ private theorem locallyConnectedSpace_sigmaProdI : LocallyConnectedSpace SigmaPr
       change a α < (1 - (t : ℝ)) * (x.val α : ℝ) + (t : ℝ) * (y.val α : ℝ) ∧
         (1 - (t : ℝ)) * (x.val α : ℝ) + (t : ℝ) * (y.val α : ℝ) < b α
       rcases eq_or_lt_of_le t.property.1 with ht0 | ht0
-      · rw [← ht0]; simp [hxα]
+      · rw [← ht0]; simp only [sub_zero, ne_eq, one_mul, zero_mul, add_zero, hxα, and_self]
       · rcases eq_or_lt_of_le t.property.2 with ht1 | ht1
-        · rw [ht1]; simp [hyα]
+        · rw [ht1]; simp only [sub_self, ne_eq, zero_mul, one_mul, zero_add, hyα, and_self]
         · constructor <;> nlinarith
     exact isPreconnected_iff_subset_of_disjoint.1 hpc.isConnected.isPreconnected
   have hbasis : (nhds x).HasBasis (fun U ↦ U ∈ B) id := by
@@ -2295,7 +2307,7 @@ private theorem seqCompactSpace_sigmaProdI : SeqCompactSpace SigmaProdI := by
   · have hzero : ∀ k : ℕ, (u (φ k)).val α = 0 := fun k ↦ by
       by_contra hne
       exact hα (Set.mem_iUnion.2 ⟨φ k, hne⟩)
-    simp [g, hα, hzero]
+    simp only [ne_eq, Function.comp_apply, hzero, hα, ↓reduceDIte, tendsto_const_nhds_iff, g]
 
 private theorem not_weaklyLocallyCompactSpace_sigmaProdI :
     ¬WeaklyLocallyCompactSpace SigmaProdI := by
@@ -2441,7 +2453,8 @@ private instance [TopologicalSpace X] : TopologicalSpace (ReverseNatTail X) wher
 
 private theorem isOpen_upTo [TopologicalSpace X] (n : ℕ) : IsOpen (upTo (X := X) n) := by
   refine ⟨?_, fun m hm p hp ↦ ?_⟩
-  · have : inl ⁻¹' upTo (X := X) n = Set.univ := by ext x; simp [upTo]
+  · have : inl ⁻¹' upTo (X := X) n = Set.univ := by ext x; simp only [upTo, Set.preimage_ofPred_eq,
+      Set.ofPred_true, Set.mem_univ]
     rw [this]
     exact isOpen_univ
   · rcases p with x | k
@@ -2596,13 +2609,13 @@ private theorem completelyNormalSpace [TopologicalSpace X] [CompletelyNormalSpac
       have hAsub : A = inl '' (inl ⁻¹' A) := by
         ext p
         rcases p with x | n
-        · simp [inl_injective.eq_iff]
-        · simp [hA n]
+        · simp only [Set.mem_image, Set.mem_preimage, inl_injective.eq_iff, exists_eq_right]
+        · simp only [hA n, Set.mem_image, Set.mem_preimage, reduceCtorEq, and_false, exists_false]
       have hBsub : B = inl '' (inl ⁻¹' B) := by
         ext p
         rcases p with x | n
-        · simp [inl_injective.eq_iff]
-        · simp [hB n]
+        · simp only [Set.mem_image, Set.mem_preimage, inl_injective.eq_iff, exists_eq_right]
+        · simp only [hB n, Set.mem_image, Set.mem_preimage, reduceCtorEq, and_false, exists_false]
       have h1 : Disjoint (closure (inl ⁻¹' A)) (inl ⁻¹' B) :=
         Set.disjoint_left.2 fun x hx1 hx2 ↦
           Set.disjoint_left.1 hAB (isOpenEmbedding_inl.continuous.closure_preimage_subset A hx1)

@@ -92,7 +92,7 @@ private theorem finite_choices (D : Set (CpSpace X)) (hd : Dense D) (g : CpSpace
     have hg' : g' ∈ V := by
       constructor
       · change g.val x + 1 < g.val x + bump (x.val i)
-        simp [bump, hx]
+        simp only [hx, ↓reduceIte, add_lt_add_iff_left, Nat.one_lt_ofNat, bump]
       · apply mem_iInter.mpr
         intro j
         change closeAt g' g m (face a (v j))
@@ -136,7 +136,8 @@ private def marked (a : I) (prev : (j : I) → j < a → I × I) (i : I) : X := 
     exact of_decide_eq_true hj⟩
 
 private theorem marked_self (a : I) (prev : (j : I) → j < a → I × I) (i : I) :
-    (marked a prev i).val i = true := by classical simp [marked]
+    (marked a prev i).val i = true := by classical simp only [marked, mem_insert_iff, mem_range,
+        Subtype.exists, mem_Iio, Bool.decide_or, decide_true, Bool.true_or]
 
 /-- A single ambient point whose extended evaluation oscillates in every finite-coordinate
 neighbourhood of the specified member of a dense subspace. -/
@@ -194,7 +195,7 @@ theorem exists_bad_point (D : Set (CpSpace X)) (hd : Dense D) (g : CpSpace X)
     apply Subtype.ext
     funext k
     by_cases hk : k ≤ a
-    · simp [face, v, hk]
+    · simp only [face, dite_eq_ite, Bool.ite_false_right, hk, decide_true, Bool.true_and, v]
     · simp only [face, hk, ↓reduceDIte]
       exact (hbound (e j).val k ((ha (mem_image_of_mem bound (e j).property)).trans_lt
         (lt_of_not_ge hk))).symm
@@ -202,7 +203,7 @@ theorem exists_bad_point (D : Set (CpSpace X)) (hd : Dense D) (g : CpSpace X)
   refine ⟨f, hf, ?_, fun x hx ↦ ?_⟩
   · rwa [← eval_eq a f hfb, ← eval_eq a g (spec a).2.2.1]
   · obtain ⟨j, hj⟩ := e.surjective (⟨x, hx⟩ : s)
-    simpa [hv, hj] using hfj j
+    simpa only [gt_iff_lt, one_div, hv, hj] using hfj j
 
 end TopologyByExample.OpenProblems.Solutions.SigmaTightness
 
@@ -529,13 +530,13 @@ variable (c : Omega2 → Omega2 → ℕ)
 def coord (i j : Omega2) : Plane → Plane :=
   if i = j then id else if i < j then (sample (c i j)).val else fun _ ↦ 0
 
-theorem coord_self (i) : coord c i i = id := by simp [coord]
+theorem coord_self (i) : coord c i i = id := by simp only [coord, ↓reduceIte]
 
 theorem coord_above {i j} (h : i < j) : coord c i j = (sample (c i j)).val := by
-  simp [coord, h.ne, h]
+  simp only [coord, h.ne, ↓reduceIte, h, mem_ofPred_eq]
 
 theorem coord_below {i j} (h : j < i) : coord c i j = fun _ ↦ 0 := by
-  simp [coord, h.ne', h.not_gt]
+  simp only [coord, h.ne', ↓reduceIte, h.not_gt]
 
 theorem coord_continuous (i j) : Continuous (coord c i j) := by
   rcases lt_trichotomy i j with h | rfl | h
@@ -853,7 +854,8 @@ theorem catalogue_properties : PseudocompactSpace CW ∧ Infinite CW := by
       rintro ⟨n, hn⟩
       have h := hu (finite_singleton n).compl_mem_cofinite
       rw [← hn] at h
-      simp at h
+      simp only [Ultrafilter.coe_pure, mem_pure, mem_compl_iff, mem_singleton_iff,
+          not_true_eq_false] at h
   exact (heq ▸ H : P target)
 
 /-- Some countable subset of the weak P-points of the natural number remainder
@@ -936,7 +938,7 @@ noncomputable def rank (p : BetaOmegaOne) : OmegaOne := by
 /-- Outside `tail`, an initial segment `Iio β` belongs to `p` exactly when `rank p ≤ β`. -/
 theorem mem_iff_rank_le {p : BetaOmegaOne} (hp : p ∉ tail) {β : OmegaOne} :
     Iio β ∈ p ↔ rank p ≤ β := by
-  have h : ∃ β, Iio β ∈ p := by simpa [tail] using hp
+  have h : ∃ β, Iio β ∈ p := by simpa only [tail, mem_ofPred_eq, not_forall, not_not] using hp
   simp only [rank, h, ↓reduceDIte]
   exact ⟨fun hβ ↦ not_lt.1 (wellFounded_lt.not_lt_min {β | Iio β ∈ p} (x := β) hβ),
     fun hle ↦ mem_of_superset (wellFounded_lt.min_mem {β | Iio β ∈ p} h) (Iio_subset_Iio hle)⟩
@@ -956,7 +958,7 @@ theorem isClosed_vanish : IsClosed vanish := by
 /-- Each `neOneBelow b` is open. -/
 theorem isOpen_neOneBelow (b : OmegaOne) : IsOpen (neOneBelow b) := by
   have : neOneBelow b = ⋃ i ∈ Iio b, {g | g.val (pure i) ≠ 1} := by
-    ext g; simp [neOneBelow]
+    ext g; simp only [neOneBelow, ne_eq, mem_ofPred_eq, mem_Iio, mem_iUnion, exists_prop]
   rw [this]
   exact isOpen_biUnion fun i _ ↦ isOpen_ne_fun (TbeOp3534.continuous_eval _) continuous_const
 
@@ -965,7 +967,7 @@ theorem chi_mem_vanish {A : Set OmegaOne} {c : OmegaOne} (hA : A ⊆ Iio c) : ch
   classical
   intro p hp
   have : A ∉ p := fun h ↦ hp c (mem_of_superset h hA)
-  rw [chi_apply]; simp [this]
+  rw [chi_apply]; simp only [this, ↓reduceIte]
 
 /-- The value of `chi A` at the principal ultrafilter `pure i`. -/
 theorem chi_apply_pure (A : Set OmegaOne) (i : OmegaOne) [Decidable (i ∈ A)] :
@@ -988,7 +990,8 @@ theorem tail_nonempty : tail.Nonempty := by
   refine ⟨Ultrafilter.of atTop, fun α hα ↦ ?_⟩
   have h2 : Ici α ∈ Ultrafilter.of (atTop : Filter OmegaOne) :=
     Ultrafilter.of_le _ (Ici_mem_atTop α)
-  simpa [Iio_inter_Ici] using inter_mem hα h2
+  simpa only [Iio_inter_Ici, lt_self_iff_false, not_false_eq_true, Ico_eq_empty,
+      empty_notMem] using inter_mem hα h2
 
 /-- The sets `neOneBelow b` and the complement of `vanish` cover `C_p(βω₁)`. -/
 theorem sUnion_cover : ⋃₀ (range neOneBelow ∪ {vanishᶜ}) = univ := by
@@ -1060,7 +1063,7 @@ theorem isOpen_bad (e : CpSpace B ≃ₜ CpSpace A) (g : CpSpace B) : IsOpen (ba
 theorem isOpen_small (R : Finset B) (δ : ℝ) : IsOpen (small (R : Set B) δ) := by
   have h : small (R : Set B) δ = ⋂ y ∈ R, {g : CpSpace B | |g.val y| < δ} := by
     ext g
-    simp [small]
+    simp only [small, SetLike.mem_coe, mem_ofPred_eq, mem_iInter]
   rw [h]
   exact isOpen_biInter_finset fun y _ ↦ isOpen_lt (continuous_eval y).abs continuous_const
 
@@ -1104,7 +1107,8 @@ theorem cutoff [T35Space B] (D : Finset B) (U : Set B) (hU : IsOpen U) (hD : ↑
   · intro x hx
     exact Finset.prod_eq_zero hx (by simp [h0 x hx])
   · intro x hx
-    exact Finset.prod_eq_one fun d hd ↦ by simp [h1 d hd (show x ∈ Uᶜ from hx)]
+    exact Finset.prod_eq_one fun d hd ↦ by simp only [h1 d hd (show x ∈ Uᶜ from hx), Pi.one_apply,
+        Icc.coe_one]
 
 /-- For a fixed finite set of input readings there is a finite set of target points
 outside whose arbitrary open neighborhood a single test can be made to fail. -/
@@ -1123,7 +1127,7 @@ theorem finite_control [T35Space A] (e : CpSpace B ≃ₜ CpSpace A) (hδ : 0 < 
   refine ⟨f, hf, fun b hb ↦ ?_⟩
   change 1 < |(e f).val b - (e (zero B)).val b|
   rw [hfg]
-  simp [g, ho b hb]
+  simp only [ho b hb, mul_one, add_sub_cancel_left, Nat.abs_ofNat, Nat.one_lt_ofNat, g]
 
 /-- At a failed test, one can force a reading in any prescribed neighborhood of
 a finite set of extra coordinates. -/
@@ -1778,8 +1782,8 @@ public theorem resolution [T35Space Y] {q : (ℕ → ℕ) → Y} (hq : Continuou
       refine hhigh x f fun z hz ↦ ?_
       by_cases hzx : z = x
       · subst z
-        simp [f, h₀]
-      · simp [f, hcut z hz hzx]
+        simp only [h₀, mul_zero, f]
+      · simp only [hcut z hz hzx, zero_mul, f]
     have hlo := hlow y f (by simpa [f, h₁] using hy)
     obtain ⟨t, hT, hpt⟩ := ht p le_rfl
     have hx' := hx t hT p hpt
@@ -1858,7 +1862,7 @@ private theorem test_ne_zero (i j) : test c i (proj c j) ≠ 0 ↔ i = j := by
     rw [coord_self]
     norm_num [area]
   · rw [area_eq_zero (coord_onLine c h)]
-    simp [h]
+    simp only [ne_eq, not_true_eq_false, h]
 
 /-- The square contains a discrete set of size `ℵ₂`, for every coloring. -/
 theorem spread_square : ℵ₁ < topSpread (CpSpace (carrier c) × CpSpace (carrier c)) := by
@@ -1935,7 +1939,7 @@ private theorem cylinder (f : CpSpace (carrier c)) (B : Basic ℝ) (x : carrier 
   · intro j
     by_cases hj : j ∈ s
     · simpa only [hj, ↓reduceIte] using hu j hj
-    · simp [hj]
+    · simp only [hj, ↓reduceIte, isOpen_univ, mem_univ, and_self]
   · intro y hy
     change y ∈ f.val ⁻¹' B.val
     rw [← he]
@@ -2104,7 +2108,7 @@ theorem finite_of_bounded_extenders {X : Type} [TopologicalSpace X] [T35Space X]
   · intro n m hnm
     change (E (v n)).val (e m).val - (E z).val (e m).val = _
     rw [hext, hext]
-    simp [v, z, hnm]
+    simp only [Homeomorph.symm_apply_apply, hnm, ↓reduceIte, sub_zero, v, z]
 
 /-- The countable-subspace extender property fails for the weak P-points even
 when only bounded real input functions are required. -/
@@ -2260,8 +2264,8 @@ theorem not_isSubmetacompact : ¬ IsSubmetacompact (CpSpace BetaOmegaOne) := by
   have hS : S.Infinite := by
     refine Set.infinite_of_injective_forall_mem (f := fun m ↦ Nat.pair n m) ?_ fun m ↦ ?_
     · intro m m' h
-      simpa using congrArg (fun k ↦ (Nat.unpair k).2) h
-    · simp [S, sch]
+      simpa only [Nat.unpair_pair] using congrArg (fun k ↦ (Nat.unpair k).2) h
+    · simp only [mem_ofPred_eq, Nat.unpair_pair, S, sch]
   have hinj : InjOn (fun j ↦ V (α j) n) S := by
     have key : ∀ j ∈ S, ∀ l ∈ S, j < l → V (α j) n ≠ V (α l) n := by
       intro j hj l hl hjl heq
@@ -2468,7 +2472,8 @@ theorem character_cp (X : Type) [TopologicalSpace X] (hk : ℵ₀ ≤ κ) (hx : 
   · intro s
     refine ⟨?_, s.property⟩
     have he : cpBox s.val = ⋂ t ∈ s.val, (fun g : CpSpace X ↦ g.val t.1) ⁻¹'
-        Ioo (t.2.1 : ℝ) t.2.2 := by ext g; simp [cpBox]
+        Ioo (t.2.1 : ℝ) t.2.2 := by ext g; simp only [cpBox, mem_ofPred_eq, Prod.forall,
+            mem_iInter, mem_preimage, mem_Ioo]
     change IsOpen (cpBox s.val)
     rw [he]
     exact isOpen_biInter_finset fun t _ ↦ isOpen_Ioo.preimage (continuous_eval t.1)
@@ -2554,7 +2559,8 @@ theorem compact_supported [T35Space A] [Nonempty B] (e : CpSpace B ≃ₜ CpSpac
   obtain ⟨a, ha⟩ := has_limit p D (by
     intro U hu hd
     obtain ⟨g, hg, hg'⟩ := hD U hu hd
-    have hs : g ∈ small (range z) δ := by simpa using hg
+    have hs : g ∈ small (range z) δ := by simpa only [Finset.coe_image, Finset.coe_univ,
+        image_univ] using hg
     exact (ht g hs).mono fun b hb ↦ by_contra fun hn ↦ hb (hg' b hn))
   refine ⟨a, ⟨z, hz, fun g hg hbad ↦ ?_⟩, ha⟩
   have he : ∀ᶠ b in (p : Filter A), b ∈ bad e g := ha ((isOpen_bad e g).mem_nhds hbad)
@@ -2679,8 +2685,8 @@ theorem open_patch {q : Index} (F : Finset Index) (p : Finset (Iio q)) :
   refine isOpen_iUnion fun i => isOpen_iUnion fun _ =>
     (open_initial i).inter (isOpen_biInter_finset fun a _ => ?_)
   by_cases h : a.val < i
-  · simpa [h, Ioi] using (isOpen_Ioi (a := a.val))
-  simp [h]
+  · simpa only [h, forall_const, Ioi] using (isOpen_Ioi (a := a.val))
+  simp only [h, IsEmpty.forall_iff, ofPred_true, isOpen_univ]
 
 theorem mem_patch {q i : Index} {F : Finset Index} (p : Finset (Iio q)) (hi : i ∈ F) :
     i ∈ patch F p :=
@@ -2853,7 +2859,7 @@ private theorem closed_shrinking (x : M) (K : ℕ → Set M) (hk : ∀ n, IsClos
     rintro z ⟨hz, hz'⟩
     change r < dist z x at hz'
     rcases hz with rfl | hz
-    · simp [hr.not_gt] at hz'
+    · simp only [dist_self, hr.not_gt] at hz'
     obtain ⟨n, hn⟩ := mem_iUnion.mp hz
     refine mem_iUnion₂.mpr ⟨n, show n < N from lt_of_not_ge fun hle ↦ ?_, hn⟩
     exact hz'.not_ge ((Metric.mem_ball.mp (hsub n hn)).le.trans (hN n hle).le)
@@ -2910,7 +2916,7 @@ private theorem good_step {x : M} (hx : x ∈ R) {n : ℕ} (s : Fin n → ℕ)
       ∀ p, initial n p = s → p n = k → ¬ D ⊆ C p := by
     by_contra! hbad
     let p : ℕ → ℕ := fun i ↦ if hi : i < n then s ⟨i, hi⟩ else k
-    have hp : initial n p = s := by ext i; simp [initial, p]
+    have hp : initial n p = s := by ext i; simp only [initial, Fin.is_lt, ↓reduceDIte, Fin.eta, p]
     refine hn ⟨p, hp, _, hv.inter Metric.isOpen_ball,
       ⟨hxv, Metric.mem_ball_self (show 0 < 1 / ((k : ℝ) + 1) by positivity)⟩, ?_⟩
     intro D hd hs
@@ -3284,7 +3290,7 @@ theorem bump [DecidableEq X] (a : X →ᵇ ℝ) (x : X) (F : Finset X) {r : ℝ}
   change a y + r * (1 - (v y : ℝ)) = _
   by_cases h : y = x
   · subst y
-    simp [h0]
+    simp only [h0, Icc.coe_zero, sub_zero, mul_one, update_self]
   · simp [h, h1 (show y ∈ (↑(F.erase x) : Set X) from Finset.mem_erase.mpr ⟨h, hy⟩)]
 
 /-- A member of a countable cover has all single-coordinate perturbations
@@ -3363,8 +3369,10 @@ theorem finite_of_sigma [SigmaCompactSpace (CpSpace X)] : Finite X := by
       ext y
       by_cases hy : y = x
       · subst y
-        simpa [hb] using half_lt_self hr
-      · simp [hb, hy, (half_pos hr).le]
+        simpa only [mem_singleton_iff, hb, mem_ofPred_eq, update_self, add_lt_add_iff_left,
+            half_lt_self_iff, true_iff] using half_lt_self hr
+      · simp only [mem_singleton_iff, hy, hb, mem_ofPred_eq, ne_eq, not_false_eq_true,
+          update_of_ne, add_lt_iff_neg_left, false_iff, not_lt, (half_pos hr).le]
     rw [he]
     exact isOpen_lt (a.property.add continuous_const) b.property
   by_contra hn
@@ -3450,7 +3458,8 @@ theorem approx_finite (hz : z ∈ closure A) {r : ℝ} (hr : 0 < r) (D : Finset 
   let U := ⋂ x ∈ D, {f | err z f x < r}
   have ho : IsOpen U := isOpen_biInter_finset fun x _ =>
     isOpen_lt (eval_continuous _ _) continuous_const
-  have hu : z ∈ U := mem_iInter₂.mpr fun x _ => by simp [err, hr]
+  have hu : z ∈ U := mem_iInter₂.mpr fun x _ => by simp only [err, mem_ofPred_eq, sub_self,
+      abs_zero, hr]
   obtain ⟨f, hf, ha⟩ := mem_closure_iff.mp hz U ho hu
   exact ⟨f, ha, mem_iInter₂.mp hf⟩
 
@@ -4131,16 +4140,19 @@ theorem missing_projection {J E T : Type} [TopologicalSpace E] [ZeroDimensionalS
   have hw : IsClopen W := by
     have he : W = (u ∘ v) ⁻¹' {1} := by
       ext t
-      simp [W, u, Set.indicator]
+      simp only [mem_preimage, comp_apply, indicator, mem_singleton_iff, ite_eq_left_iff,
+          zero_ne_one, imp_false, Decidable.not_not, W, u]
     have he' : W = (u ∘ v) ⁻¹' {0}ᶜ := by
       ext t
-      simp [W, u, Set.indicator]
+      simp only [mem_preimage, preimage_compl, mem_compl_iff, comp_apply, indicator,
+          mem_singleton_iff, ite_eq_right_iff, one_ne_zero, imp_false, Decidable.not_not, W, u]
     exact ⟨he ▸ isClosed_singleton.preimage hcv,
       he' ▸ isClosed_singleton.isOpen_compl.preimage hcv⟩
   have haw : a ∈ W := by
     have eq : u (v a) = u f := h.eq (ha ▸ hv' a)
     by_contra hna
-    simp [u, indicator_of_notMem (show v a ∉ C from hna), hfc] at eq
+    simp only [indicator_of_notMem (show v a ∉ C from hna), hfc, indicator_of_mem, zero_ne_one,
+        u] at eq
   have hbw : v b ∈ C := show b ∈ W by rw [hw.eq_univ ⟨a, haw⟩]; trivial
   have hlt : ρ (v b) p < 1 := hc' hbw
   rw [hv b (mem_insert p D)] at hlt

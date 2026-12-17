@@ -149,28 +149,38 @@ def j : (P.sum Q b).C ⟶ D X Z :=
   sumFst b ≫ X.j ≫ sumInl (bD X Z) + sumSnd b ≫ Z.j ≫ sumInr (bD X Z)
 
 @[reassoc (attr := simp)]
-lemma inl_j : sumInl b ≫ j X Z b = X.j ≫ sumInl (bD X Z) := by simp [j]
+lemma inl_j : sumInl b ≫ j X Z b = X.j ≫ sumInl (bD X Z) := by simp only [j, comp_add,
+    sumInl_sumFst_assoc, sumInl_sumSnd_assoc, zero_comp, add_zero]
 
 @[reassoc (attr := simp)]
-lemma inr_j : sumInr b ≫ j X Z b = Z.j ≫ sumInr (bD X Z) := by simp [j]
+lemma inr_j : sumInr b ≫ j X Z b = Z.j ≫ sumInr (bD X Z) := by simp only [j, comp_add,
+    sumInr_sumFst_assoc, zero_comp, sumInr_sumSnd_assoc, zero_add]
 
 @[reassoc (attr := simp)]
-lemma j_fst : j X Z b ≫ sumFst (bD X Z) = sumFst b ≫ X.j := by simp [j]
+lemma j_fst : j X Z b ≫ sumFst (bD X Z) = sumFst b ≫ X.j := by simp only [j, add_comp, assoc,
+    sumInl_sumFst, comp_id, sumInr_sumFst, comp_zero, add_zero]
 
 @[reassoc (attr := simp)]
-lemma j_snd : j X Z b ≫ sumSnd (bD X Z) = sumSnd b ≫ Z.j := by simp [j]
+lemma j_snd : j X Z b ≫ sumSnd (bD X Z) = sumSnd b ≫ Z.j := by simp only [j, add_comp, assoc,
+    sumInl_sumSnd, comp_zero, sumInr_sumSnd, comp_id, zero_add]
 
 @[reassoc]
-lemma inl_pD : sumInl (bD X Z) ≫ pD X Z = X.pD ≫ sumInl (bD X Z) := by simp [pD]
+lemma inl_pD : sumInl (bD X Z) ≫ pD X Z = X.pD ≫ sumInl (bD X Z) := by simp only [pD, comp_add,
+    sumInl_sumFst_assoc, sumInl_sumSnd_assoc, zero_comp, add_zero]
 
 @[reassoc]
-lemma inr_pD : sumInr (bD X Z) ≫ pD X Z = Z.pD ≫ sumInr (bD X Z) := by simp [pD]
+lemma inr_pD : sumInr (bD X Z) ≫ pD X Z = Z.pD ≫ sumInr (bD X Z) := by simp only [pD, comp_add,
+    sumInr_sumFst_assoc, zero_comp, sumInr_sumSnd_assoc, zero_add]
 
 lemma pD_idem : pD X Z ≫ pD X Z = pD X Z := by
-  simp [pD, add_comp, comp_add]
+  simp only [pD, comp_add, add_comp, assoc, sumInl_sumFst_assoc, PairOn.pD_idem'_assoc,
+      sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero, sumInl_sumSnd_assoc,
+      sumInr_sumSnd_assoc, zero_add]
 
 lemma j_kar : (P.sum Q b).p ≫ j X Z b ≫ pD X Z = j X Z b := by
-  simp [j, pD, add_comp, comp_add]
+  simp only [j, pD, comp_add, add_comp, assoc, sumInl_sumFst_assoc, PairOn.j_comp_pD_assoc,
+      sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero, sumInl_sumSnd_assoc,
+      sumInr_sumSnd_assoc, zero_add, PairOn.p_comp_j_assoc]
 
 @[reassoc (attr := simp)]
 lemma inl_j_f (r : ℤ) : (sumInl b).f r ≫ (j X Z b).f r = X.j.f r ≫ (sumInl (bD X Z)).f r := by
@@ -196,7 +206,9 @@ def δφ : Homotopy (dualHom J N (j X Z b) ≫ (P.sum Q b).φ ≫ j X Z b) 0 :=
 lemma δφ_hom (r r' : ℤ) : (δφ X Z b).hom r r' =
     ((X.δφ.compRight (sumInl (bD X Z))).compLeft (dualHom J N (sumInl (bD X Z)))).hom r r' +
       ((Z.δφ.compRight (sumInr (bD X Z))).compLeft (dualHom J N (sumInr (bD X Z)))).hom r r' := by
-  simp [δφ]
+  simp only [dualComplex_X, sumComplex_X, SymPoincare.sum_φ, δφ, homotopyCongr_hom,
+      Homotopy.add_hom, Homotopy.compLeft_hom, dualHom_f, sumInl_f, BinaryBiproduct.bicone_inl,
+      Homotopy.compRight_hom, sumInr_f, BinaryBiproduct.bicone_inr]
 
 lemma δφ_kar (r r' : ℤ) :
     (dualHom J N (pD X Z)).f r ≫ (δφ X Z b).hom r r' ≫ (pD X Z).f r' = (δφ X Z b).hom r r' := by
@@ -212,7 +224,9 @@ lemma δφ_symm : IsSymmHomotopy J N (δφ X Z b) := by
 
 lemma pD_support : SupportedIn (pD X Z) 0 (N + 1) := by
   intro r hr
-  simp [pD, X.support r hr, Z.support r hr]
+  simp only [sumComplex_X, pD, add_f_apply, comp_f, sumFst_f, BinaryBiproduct.bicone_fst,
+      X.support r hr, sumInl_f, BinaryBiproduct.bicone_inl, zero_comp, comp_zero, sumSnd_f,
+      BinaryBiproduct.bicone_snd, Z.support r hr, sumInr_f, BinaryBiproduct.bicone_inr, add_zero]
 
 /-- The idempotent of `Cone(j_X ⊕ j_Z)`. -/
 abbrev cS : cone (j X Z b) ⟶ cone (j X Z b) :=
@@ -317,7 +331,7 @@ theorem poincare :
     (square_left X Z b) (square_right X Z b) X.poincare Z.poincare
   · rw [← dualHom_comp, ← dualHom_comp, q₀_comm]
   · rw [← dualHom_comp, ← dualHom_comp, i₀_comm]
-  · simp [pD]
+  · simp only [pD, add_comp, assoc, sumInl_sumSnd, comp_zero, sumInr_sumSnd, comp_id, zero_add]
   · exact kar_right (pD_idem X Z) (j_kar X Z b)
 
 end PairSum
@@ -355,16 +369,21 @@ def BdSplit.ofSum (A B : SymPoincare J N) (b : ∀ r, BinaryBicone (A.C.X r) (B.
   ιB := B.p ≫ sumInr b
   πA := sumFst b ≫ A.p
   πB := sumSnd b ≫ B.p
-  ιA_kar := by simp
-  ιB_kar := by simp
-  πA_kar := by simp [add_comp]
-  πB_kar := by simp [add_comp]
-  ιA_πA := by simp
-  ιB_πB := by simp
-  ιA_πB := by simp
-  ιB_πA := by simp
-  total := by simp
-  φ_eq := by simp
+  ιA_kar := by simp only [comp_add, assoc, sumInl_sumFst_assoc, SymPoincare.p_idem_assoc,
+      sumInl_sumSnd_assoc, zero_comp, comp_zero, add_zero]
+  ιB_kar := by simp only [comp_add, assoc, sumInr_sumFst_assoc, zero_comp, comp_zero,
+      sumInr_sumSnd_assoc, SymPoincare.p_idem_assoc, zero_add]
+  πA_kar := by simp only [assoc, SymPoincare.p_idem, add_comp, sumInl_sumFst_assoc,
+      sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero]
+  πB_kar := by simp only [assoc, SymPoincare.p_idem, add_comp, sumInl_sumSnd_assoc, zero_comp,
+      comp_zero, sumInr_sumSnd_assoc, zero_add]
+  ιA_πA := by simp only [assoc, sumInl_sumFst_assoc, SymPoincare.p_idem]
+  ιB_πB := by simp only [assoc, sumInr_sumSnd_assoc, SymPoincare.p_idem]
+  ιA_πB := by simp only [assoc, sumInl_sumSnd_assoc, zero_comp, comp_zero]
+  ιB_πA := by simp only [assoc, sumInr_sumFst_assoc, zero_comp, comp_zero]
+  total := by simp only [assoc, SymPoincare.p_idem_assoc]
+  φ_eq := by simp only [dualHom_comp, SymPoincare.φ_comp_p_assoc, assoc,
+      SymPoincare.dualHom_p_comp_φ_assoc]
 
 variable [Linear ℚ V]
 
@@ -389,16 +408,17 @@ def BdSplit.ofRight (B Z : SymPoincare J N) (hZ : Z.p = 0) : BdSplit B Z B where
   ιB := B.p
   πA := 0
   πB := B.p
-  ιA_kar := by simp
-  ιB_kar := by simp
-  πA_kar := by simp
-  πB_kar := by simp
-  ιA_πA := by simp [hZ]
-  ιB_πB := by simp
-  ιA_πB := by simp
-  ιB_πA := by simp
-  total := by simp
-  φ_eq := by simp
+  ιA_kar := by simp only [zero_comp, comp_zero]
+  ιB_kar := by simp only [SymPoincare.p_idem]
+  πA_kar := by simp only [zero_comp, comp_zero]
+  πB_kar := by simp only [SymPoincare.p_idem]
+  ιA_πA := by simp only [comp_zero, hZ]
+  ιB_πB := by simp only [SymPoincare.p_idem]
+  ιA_πB := by simp only [zero_comp]
+  ιB_πA := by simp only [comp_zero]
+  total := by simp only [comp_zero, SymPoincare.p_idem, zero_add]
+  φ_eq := by simp only [dualHom_zero, comp_zero, SymPoincare.φ_comp_p,
+      SymPoincare.dualHom_p_comp_φ, zero_add]
 
 /-- **The union of two Poincaré pairs along their common boundary** (Ran80I §3): for pairs
 `(f : C ⟶ D, (δφ, φ))` and `(f' : C ⟶ D', (δφ', -φ))`, the closed `(N+1)`-dimensional Poincaré

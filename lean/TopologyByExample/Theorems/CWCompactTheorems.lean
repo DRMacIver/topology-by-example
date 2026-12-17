@@ -259,7 +259,7 @@ def puncturedBallHomotopyEquivSphere (k : ℕ) :
       map_zero_left := fun v ↦ by
         apply Subtype.ext; apply Subtype.ext
         change scale (0, v) • v.val.val = (1 / 2 : ℝ) • (‖v.val.val‖⁻¹ • v.val.val)
-        simp [scale, smul_smul]
+        simp only [one_div, ne_eq, Icc.coe_zero, sub_zero, one_mul, add_zero, smul_smul, scale]
       map_one_left := fun v ↦ by
         apply Subtype.ext; apply Subtype.ext
         change scale (1, v) • v.val.val = v.val.val
@@ -288,7 +288,8 @@ theorem ball_fin_contractibleSpace (d : ℕ) :
       continuous_toFun := Continuous.subtype_mk
         ((continuous_subtypeVal.comp continuous_fst).smul
           (continuous_subtypeVal.comp continuous_snd)) _
-      map_zero_left := fun v ↦ by apply Subtype.ext; simp [z]
+      map_zero_left := fun v ↦ by apply Subtype.ext; simp only [Icc.coe_zero, zero_smul,
+          ContinuousMap.comp_const, ContinuousMap.const_apply, z]
       map_one_left := fun v ↦ by apply Subtype.ext; simp }⟩
     right_inv := ⟨ContinuousMap.Homotopy.refl _⟩ }⟩⟩
 
@@ -421,7 +422,7 @@ theorem radialPush_ne {k : ℕ} (t : unitInterval) {v : Fin (k + 1) → ℝ} (hn
 theorem radialPush_one_sphere {k : ℕ} {v : Fin (k + 1) → ℝ} (hne : v ≠ 0) :
     radialPush (1, v) ∈ Metric.sphere (0 : Fin (k + 1) → ℝ) 1 := by
   rw [Metric.mem_sphere, dist_zero_right, radialPush_norm 1 hne]
-  simp
+  simp only [Icc.coe_one, sub_self, zero_mul, zero_add]
 
 /-- `radialPush` fixes points of the unit sphere. -/
 theorem radialPush_sphere_fix {k : ℕ} (t : unitInterval) {v : Fin (k + 1) → ℝ}
@@ -434,7 +435,7 @@ theorem radialPush_sphere_fix {k : ℕ} (t : unitInterval) {v : Fin (k + 1) → 
 /-- At `t = 0`, `radialPush` is the identity. -/
 theorem radialPush_zero {k : ℕ} (v : Fin (k + 1) → ℝ) : radialPush (0, v) = v := by
   change ((1 - (0 : ℝ)) + (0 : ℝ) / ‖v‖) • v = v
-  simp
+  simp only [sub_zero, zero_div, add_zero, one_smul]
 
 /-- A point of `({ca.center}ᶜ \ A)` corresponds to a nonzero vector in the open ball. -/
 theorem CellAttach.eBall_symm_ne_zero {Y : Type u} [TopologicalSpace Y] {A : Set Y}
@@ -518,7 +519,8 @@ theorem CellAttach.puncturedDeformationFun_continuousOn_outer {Y : Type u}
   let K : Set Y := O_halfᶜ
   have hK_sub_U : K ⊆ U := fun y hyK hc ↦ hyK <| by
     have h0 : (⟨0, Metric.mem_ball_self zero_lt_one⟩ : Metric.ball (0 : Fin (k + 1) → ℝ) 1) ∈
-        {v : Metric.ball (0 : Fin (k + 1) → ℝ) 1 | ‖v.val‖ < (1 / 2 : ℝ)} := by simp
+        {v : Metric.ball (0 : Fin (k + 1) → ℝ) 1 | ‖v.val‖ < (1 / 2 : ℝ)} := by simp only [one_div,
+            mem_ofPred_eq, norm_zero, inv_pos, Nat.ofNat_pos]
     refine ⟨ca.eBall ⟨0, Metric.mem_ball_self zero_lt_one⟩, ⟨_, h0, rfl⟩, ?_⟩
     exact (ca.eBall_eq ⟨0, Metric.mem_ball_self zero_lt_one⟩).trans hc.symm
   have hU₂_sub_K : ∀ u : (U : Set Y), u ∈ U₂ → u.val ∈ K := fun u hu hO ↦ by
@@ -593,7 +595,8 @@ theorem CellAttach.puncturedDeformationFun_continuousOn_outer {Y : Type u}
     refine IsClosed.union ?_ ?_
     · have hA_cont : Continuous (H_K ∘ inclA) := by
         have heqA : H_K ∘ inclA = fun p : unitInterval × A ↦ p.2.val := by
-          ext ⟨t, a⟩; simp [H_K, inclA, CellAttach.puncturedDeformationFun, a.property]
+          ext ⟨t, a⟩; simp only [puncturedDeformationFun, Function.comp_apply, a.property,
+              ↓reduceDIte, H_K, inclA]
         rw [heqA]
         exact continuous_subtypeVal.comp continuous_snd
       have hclA : IsClosed ((H_K ∘ inclA) ⁻¹' F) := hFc.preimage hA_cont
@@ -769,7 +772,8 @@ def CellAttach.puncturedStrongDeformationRetract {Y : Type u} [TopologicalSpace 
     · exact ca.sphere_subset _ (radialPush_one_sphere (ca.eBall_symm_ne_zero u hA))
   · intro t u huA
     apply Subtype.ext
-    simp [Hfun, CellAttach.puncturedDeformationFun, huA]
+    simp only [puncturedDeformationFun, ContinuousMap.coe_mk, huA, ↓reduceDIte, Subtype.coe_eta,
+        Hfun]
 
 /-- In a compact Hausdorff cell attachment `ca : CellAttach Y A (k + 1)`, the open set
 `U = {ca.center}ᶜ` is homotopy equivalent to `A`. -/
@@ -792,7 +796,8 @@ def CellAttach.puncturedHomotopyEquiv {Y : Type u} [TopologicalSpace Y] [T2Space
         ((unitInterval.continuous_symm.comp continuous_fst).prodMk continuous_snd)
       map_zero_left := fun u ↦ by
         apply Subtype.ext
-        simp [toFun, invFun]
+        simp only [unitInterval.symm_zero, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+            Subtype.coe_eta, invFun, toFun]
       map_one_left := fun u ↦ by
         simpa using h0 u }⟩
     right_inv := by
@@ -1006,7 +1011,7 @@ theorem module_finite_prod {R : Type*} [CommRing R] {A₁ A₂ : Type*}
     refine Submodule.span_mono ?_ hmap
     rintro _ ⟨y, hy, rfl⟩
     exact Finset.mem_coe.mpr (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hy))
-  simpa using Submodule.add_mem _ ha hb
+  simpa only [Prod.mk_add_mk, add_zero, zero_add] using Submodule.add_mem _ ha hb
 
 /-- Surjective image of a product of two finitely generated modules is finitely generated
 (matching `Prod.instModule` on the domain). -/
@@ -1360,7 +1365,7 @@ theorem singularHomology_zero_torsionFree {X : Type u} [TopologicalSpace X]
       rw [← Finsupp.mapDomain_comp]
       rfl
     have hψ0 : ψ c = 0 := by rw [hψ_eq, hc, map_zero]
-    simpa [hψ0] using hdiff c
+    simpa only [Nat.reduceAdd, LinearMap.mem_range, hψ0, sub_zero] using hdiff c
   -- Transport along `singularHomologyZeroEquivConcreteH0` and `Φbar`.
   let e := singularHomologyZeroEquivConcreteH0 X
   apply e.injective
@@ -1659,14 +1664,14 @@ private theorem optV_trans_inV {Y : Type u} [TopologicalSpace Y] {V : Set Y} {a 
     {p : Path.Homotopic.Quotient a b} {q : Path.Homotopic.Quotient b c}
     (hp : PathClassIn V p) (hq : OptV V q) : PathClassIn V (p.trans q) := by
   rcases hq with ⟨rfl, rfl⟩ | hqV
-  · simpa using hp
+  · simpa only [Path.Homotopic.Quotient.trans_refl] using hp
   · exact pathClassIn_trans hp hqV
 
 private theorem inV_trans_optV {Y : Type u} [TopologicalSpace Y] {V : Set Y} {a b c : Y}
     {p : Path.Homotopic.Quotient a b} {q : Path.Homotopic.Quotient b c}
     (hp : OptV V p) (hq : PathClassIn V q) : PathClassIn V (p.trans q) := by
   rcases hp with ⟨rfl, rfl⟩ | hpV
-  · simpa using hq
+  · simpa only [Path.Homotopic.Quotient.refl_trans] using hq
   · exact pathClassIn_trans hpV hq
 
 /-- Every `IsUVFactored` path between points of `U` satisfies `GoodU` (merging consecutive
@@ -1702,11 +1707,11 @@ private theorem goodU_of_isUVFactored {Y : Type u} [TopologicalSpace Y] {U V : S
         · exact Or.inl (pathClassIn_trans hpV hqV)
         · refine Or.inr ⟨u₂, v₂, hu₂, hv₂, p.trans q₁, m₂, q₂,
             Or.inr (optV_trans_inV hpV hq₁), hm₂, hq₂, ?_⟩
-          simp [Path.Homotopic.Quotient.trans_assoc]
+          simp only [Path.Homotopic.Quotient.trans_assoc]
       · rcases ihq with hqV | ⟨u₂, v₂, hu₂, hv₂, q₁, m₂, q₂, hq₁, hm₂, hq₂, rfl⟩
         · refine Or.inr ⟨u₁, v₁, hu₁, hv₁, p₁, m₁, p₂.trans q, hp₁, hm₁,
             Or.inr (inV_trans_optV hp₂ hqV), ?_⟩
-          simp [Path.Homotopic.Quotient.trans_assoc]
+          simp only [Path.Homotopic.Quotient.trans_assoc]
         · have hmid : GoodU U V (p₂.trans q₁) ∨
               ∃ h : v₁ = u₂, p₂.trans q₁ = h ▸ Path.Homotopic.Quotient.refl v₁ := by
             rcases hp₂ with ⟨rfl, rfl⟩ | hp₂V
@@ -1717,14 +1722,15 @@ private theorem goodU_of_isUVFactored {Y : Type u} [TopologicalSpace Y] {U V : S
           rcases hmid with hmidG | ⟨rfl, hmidR⟩
           · refine Or.inr ⟨u₁, v₂, hu₁, hv₂, p₁, (m₁.trans (p₂.trans q₁)).trans m₂, q₂,
               hp₁, GoodU.trans (GoodU.trans hm₁ hmidG) hm₂, hq₂, ?_⟩
-            simp [Path.Homotopic.Quotient.trans_assoc]
+            simp only [Path.Homotopic.Quotient.trans_assoc]
           · refine Or.inr ⟨u₁, v₂, hu₁, hv₂, p₁, m₁.trans m₂, q₂, hp₁, GoodU.trans hm₁ hm₂, hq₂, ?_⟩
             calc ((p₁.trans m₁).trans p₂).trans ((q₁.trans m₂).trans q₂)
                 = ((p₁.trans m₁).trans ((p₂.trans q₁).trans m₂)).trans q₂ := by
-                  simp [Path.Homotopic.Quotient.trans_assoc]
-              _ = ((p₁.trans m₁).trans m₂).trans q₂ := by rw [hmidR]; simp
+                  simp only [Path.Homotopic.Quotient.trans_assoc]
+              _ = ((p₁.trans m₁).trans m₂).trans q₂ := by rw [hmidR]; simp only [
+                  Path.Homotopic.Quotient.refl_trans, Path.Homotopic.Quotient.trans_assoc]
               _ = (p₁.trans (m₁.trans m₂)).trans q₂ := by
-                  simp [Path.Homotopic.Quotient.trans_assoc]
+                  simp only [Path.Homotopic.Quotient.trans_assoc]
   rcases hmain hf with hpV | ⟨u, v, hu, hv, p₁, m, p₂, hp₁, hm, hp₂, rfl⟩
   · exact GoodU.ofV p ha hb hpV
   · have hG1 : GoodU U V p₁ := by
@@ -1742,7 +1748,8 @@ private theorem quotient_symm_trans {Y : Type u} [TopologicalSpace Y] {a b c : Y
     (p : Path.Homotopic.Quotient a b) (q : Path.Homotopic.Quotient b c) :
     (p.trans q).symm = q.symm.trans p.symm := by
   calc (p.trans q).symm
-      = (p.trans q).symm.trans (Path.Homotopic.Quotient.refl a) := by simp
+      = (p.trans q).symm.trans (Path.Homotopic.Quotient.refl a) := by simp only [
+          Path.Homotopic.Quotient.trans_refl]
     _ = (p.trans q).symm.trans ((p.trans q).trans (q.symm.trans p.symm)) := by
         have h : (p.trans q).trans (q.symm.trans p.symm) = Path.Homotopic.Quotient.refl a := by
           rw [Path.Homotopic.Quotient.trans_assoc, ← Path.Homotopic.Quotient.trans_assoc q,
@@ -1769,8 +1776,10 @@ private def pathSubinterval {Y : Type u} [TopologicalSpace Y] {x y : Y} (γ : Pa
   continuous_toFun := γ.continuous.comp <| Continuous.subtype_mk
     (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
       (continuous_subtypeVal.mul continuous_const)) _
-  source' := by congr 1; apply Subtype.ext; simp
-  target' := by congr 1; apply Subtype.ext; simp
+  source' := by congr 1; apply Subtype.ext; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul,
+      add_zero]
+  target' := by congr 1; apply Subtype.ext; simp only [Icc.coe_one, sub_self, zero_mul, one_mul,
+      zero_add]
 
 /-- `pathSubinterval γ a c` is homotopic rel endpoints to
 `(pathSubinterval γ a b).trans (pathSubinterval γ b c)`. -/
@@ -1820,21 +1829,23 @@ private theorem pathSubinterval_trans_homotopic {Y : Type u} [TopologicalSpace Y
       rw [Path.trans_apply]
       split_ifs with h
       · refine congrArg γ (Subtype.ext ?_)
-        have ht : (t : ℝ) ≤ 1 / 2 := by simpa using h
+        have ht : (t : ℝ) ≤ 1 / 2 := by simpa only [one_div] using h
         simp only [g, f₀, ht, ↓reduceIte]
-        simp
+        simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
       · refine congrArg γ (Subtype.ext ?_)
-        have ht : ¬ (t : ℝ) ≤ 1 / 2 := by simpa using h
+        have ht : ¬ (t : ℝ) ≤ 1 / 2 := by simpa only [one_div, not_le] using h
         simp only [g, f₀, ht, ↓reduceIte]
-        simp
+        simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
     map_one_left := fun t ↦ by
       exact congrArg γ (Subtype.ext (by simp [g, f₁]))
     prop' := fun s t ht ↦ by
       rcases ht with rfl | rfl
       · change γ (g (s, 0)) = ((pathSubinterval γ a b).trans (pathSubinterval γ b c)) 0
         rw [Path.source]
-        have hf0 : f₀ 0 = a := by simp [f₀]
-        have hf1 : f₁ 0 = a := by simp [f₁]
+        have hf0 : f₀ 0 = a := by simp only [one_div, Icc.coe_zero, inv_nonneg, Nat.ofNat_nonneg,
+            ↓reduceIte, mul_zero, sub_zero, one_mul, zero_mul, add_zero, f₀]
+        have hf1 : f₁ 0 = a := by simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero,
+            f₁]
         exact congrArg γ (Subtype.ext (by simp only [g, hf0, hf1]; ring))
       · change γ (g (s, 1)) = ((pathSubinterval γ a b).trans (pathSubinterval γ b c)) 1
         rw [Path.target]
@@ -1843,7 +1854,7 @@ private theorem pathSubinterval_trans_homotopic {Y : Type u} [TopologicalSpace Y
           split_ifs with h1
           · norm_num at h1
           · norm_num
-        have hf1 : f₁ 1 = c := by simp [f₁]
+        have hf1 : f₁ 1 = c := by simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add, f₁]
         exact congrArg γ (Subtype.ext (by simp only [g, hf0, hf1]; ring)) }⟩
 
 /-- Every path in a space covered by two open sets `U, V` satisfies `IsUVFactored U V`. -/
@@ -1909,7 +1920,8 @@ private theorem isUVFactored_of_openCover {Y : Type u} [TopologicalSpace Y] {U V
           rw [hdiff, abs_of_nonneg (mul_nonneg t.property.1 (by positivity))]
           have hle : (t : ℝ) * (1 / ((N + 1 : ℕ) : ℝ)) ≤ 1 / ((N + 1 : ℕ) : ℝ) := by
             nlinarith [t.property.2, show (0 : ℝ) ≤ 1 / ((N + 1 : ℕ) : ℝ) by positivity]
-          have hN' : 1 / ((N + 1 : ℕ) : ℝ) < δ := by simpa [Nat.cast_add, Nat.cast_one] using hN
+          have hN' : 1 / ((N + 1 : ℕ) : ℝ) < δ := by simpa only [Nat.cast_add, Nat.cast_one,
+              one_div] using hN
           linarith
         fin_cases i
         · exact IsUVFactored.ofU _ ⟨pathSubinterval γ (pt j hj') (pt (j + 1) hj),
@@ -1937,11 +1949,12 @@ private theorem isUVFactored_of_openCover {Y : Type u} [TopologicalSpace Y] {U V
     apply Quotient.sound
     refine ⟨(Path.Homotopy.refl γ).cast rfl ?_⟩
     ext t
-    simp [pathSubinterval, h1]
+    simp only [pathSubinterval, Icc.coe_zero, mul_zero, h1, Icc.coe_one, mul_one, zero_add,
+        Subtype.coe_eta, Path.cast_coe, Path.coe_mk', ContinuousMap.coe_mk]
   have hcast : ∀ {a' b' : Y} (ha : a = a') (hb : b = b') (q : Path.Homotopic.Quotient a' b'),
       IsUVFactored U V q → IsUVFactored U V (q.cast ha hb) := by
     rintro a' b' rfl rfl q hq
-    simpa [Path.Homotopic.Quotient.cast_rfl_rfl] using hq
+    simpa only [Path.Homotopic.Quotient.cast_rfl_rfl] using hq
   rw [hfinal]
   exact hcast ha' hb' _ hfull
 
@@ -1999,11 +2012,15 @@ private theorem cellAttach_punctured_fg_pi1 {Y : Type u} [TopologicalSpace Y] [T
       continuous_toFun := H.continuous.comp
         ((unitInterval.continuous_symm.comp continuous_fst).prodMk
           (γ.continuous.comp continuous_snd))
-      map_zero_left := fun t ↦ by apply Subtype.ext; simp [incl, γA]
-      map_one_left := fun t ↦ by simpa using h0 (γ t)
+      map_zero_left := fun t ↦ by apply Subtype.ext; simp only [unitInterval.symm_zero,
+          ContinuousMap.coe_mk, Path.coe_toContinuousMap, Path.map_coe, Path.coe_mk',
+          Function.comp_apply, Subtype.coe_eta, incl, γA]
+      map_one_left := fun t ↦ by simpa only [unitInterval.symm_one,
+          Path.coe_toContinuousMap] using h0 (γ t)
       prop' := fun s t ht ↦ by
         rcases ht with rfl | rfl
-        · simpa [γ.source, incl, γA] using hfix (unitInterval.symm s) (incl a) a.property
+        · simpa only [ContinuousMap.coe_mk, γ.source, Path.coe_toContinuousMap, Path.source, incl,
+            γA] using hfix (unitInterval.symm s) (incl a) a.property
         · simpa [γ.target, incl, γA] using hfix (unitInterval.symm s) (incl a) a.property }⟩
   intro u
   let a : A := ⟨(H (1, u)).val, h1 u⟩
@@ -2025,7 +2042,7 @@ private theorem cellAttach_fg_pi1_zero {Y : Type u} [TopologicalSpace Y] [T2Spac
   have hVeq : Aᶜ = {ca.center} := ca.compl_eq_singleton_zero
   have hAo : IsOpen A := by
     have hVc : IsClosed Aᶜ := by rw [hVeq]; exact isClosed_singleton
-    simpa using hVc.isOpen_compl
+    simpa only [compl_compl] using hVc.isOpen_compl
   by_cases hyA : y ∈ A
   · have : Group.FG (FundamentalGroup A ⟨y, hyA⟩) := hA ⟨y, hyA⟩
     refine Group.fg_of_surjective
@@ -2035,7 +2052,7 @@ private theorem cellAttach_fg_pi1_zero {Y : Type u} [TopologicalSpace Y] [T2Spac
     have hγA : ∀ t, γ t ∈ A := fun t ↦ by
       have hpre : IsClopen (γ ⁻¹' A) :=
         ⟨ca.isClosed_A.preimage γ.continuous, hAo.preimage γ.continuous⟩
-      have h0 : (0 : unitInterval) ∈ γ ⁻¹' A := by simpa [γ.source] using hyA
+      have h0 : (0 : unitInterval) ∈ γ ⁻¹' A := by simpa only [mem_preimage, γ.source] using hyA
       have huniv : γ ⁻¹' A = Set.univ := hpre.eq_univ ⟨0, h0⟩
       have ht : t ∈ γ ⁻¹' A := by rw [huniv]; trivial
       exact ht
@@ -2266,7 +2283,8 @@ private theorem fg_pi1_one_same_comp {Y : Type u} [TopologicalSpace Y] {U V : Se
     have hmem := (hInd hG (JoinedIn.refl aNeg.property.1)).2
       (.refl aNeg.val) (.refl aNeg.val)
       (pathClassIn_refl aNeg.property.1) (pathClassIn_refl aNeg.property.1)
-    simpa [quotient_refl_symm] using hmem
+    simpa only [Path.Homotopic.Quotient.refl_trans, quotient_refl_symm,
+        Path.Homotopic.Quotient.trans_refl] using hmem
   rw [Group.fg_def, ← htop]
   exact hG_fg
 
@@ -2355,7 +2373,7 @@ private theorem fg_pi1_one_diff_comp {Y : Type u} [TopologicalSpace Y] {U V : Se
       · have heq : ((qτ.trans u₁).trans p).trans (qτ.trans u₂).symm =
             (qτ.trans ((u₁.trans p).trans u₂.symm)).trans qτ.symm := by
           rw [quotient_symm_trans qτ u₂]
-          simp [Path.Homotopic.Quotient.trans_assoc]
+          simp only [Path.Homotopic.Quotient.trans_assoc]
         rw [heq]
         exact hmem2 _
           (pathClassIn_trans (pathClassIn_trans hu₁ hp) (pathClassIn_symm hu₂))
@@ -2386,7 +2404,7 @@ private theorem fg_pi1_one_diff_comp {Y : Type u} [TopologicalSpace Y] {U V : Se
           · have heq : (c₁.trans ((q₁.trans qτ).trans q₂)).trans (qτ.trans u₂).symm =
                 (c₁.trans q₁).trans ((qτ.trans (q₂.trans u₂.symm)).trans qτ.symm) := by
               rw [quotient_symm_trans qτ u₂]
-              simp [Path.Homotopic.Quotient.trans_assoc]
+              simp only [Path.Homotopic.Quotient.trans_assoc]
             rw [heq]
             exact hEnd_trans _ _ (hmem1 _ (pathClassIn_trans hc₁U hq₁))
               (hmem2 _ (pathClassIn_trans hq₂ (pathClassIn_symm hu₂)))
@@ -2398,7 +2416,7 @@ private theorem fg_pi1_one_diff_comp {Y : Type u} [TopologicalSpace Y] {U V : Se
         · rcases hc₂ with hc₂U | ⟨u₂, hu₂, rfl⟩
           · have heq : ((qτ.trans u₁).trans ((q₁.trans qτ.symm).trans q₂)).trans c₂.symm =
                 ((qτ.trans (u₁.trans q₁)).trans qτ.symm).trans (q₂.trans c₂.symm) := by
-              simp [Path.Homotopic.Quotient.trans_assoc]
+              simp only [Path.Homotopic.Quotient.trans_assoc]
             rw [heq]
             exact hEnd_trans _ _ (hmem2 _ (pathClassIn_trans hu₁ hq₁))
               (hmem1 _ (pathClassIn_trans hq₂ (pathClassIn_symm hc₂U)))
@@ -2433,7 +2451,8 @@ private theorem fg_pi1_one_diff_comp {Y : Type u} [TopologicalSpace Y] {U V : Se
       (.refl aNeg.val) (.refl aNeg.val)
       (Or.inl (pathClassIn_refl aNeg.property.1))
       (Or.inl (pathClassIn_refl aNeg.property.1))
-    simpa [quotient_refl_symm] using hmem
+    simpa only [Path.Homotopic.Quotient.refl_trans, quotient_refl_symm,
+        Path.Homotopic.Quotient.trans_refl] using hmem
   rw [Group.fg_def, ← htop]
   exact hG_fg
 
@@ -2458,7 +2477,7 @@ private theorem puncturedBall1_join_side
       have h1 : 0 ≤ (1 - (t : ℝ)) * (c - a) :=
         mul_nonneg (sub_nonneg.mpr t.property.2) (by linarith)
       by_cases ht : (t : ℝ) = 0
-      · simp [ht, ha]
+      · simp only [ht, sub_zero, one_mul, zero_mul, add_zero, ha]
       · have h2 : 0 < (t : ℝ) * (c - b) :=
           mul_pos (lt_of_le_of_ne t.property.1 (Ne.symm ht)) (by linarith)
         linarith
@@ -2482,7 +2501,9 @@ private theorem puncturedBall1_join_side
   exact ⟨{
     toFun := line
     continuous_toFun := hline_cont
-    source' := by apply Subtype.ext; apply Subtype.ext; ext i; fin_cases i; simp [line, v0]
+    source' := by apply Subtype.ext; apply Subtype.ext; ext i; fin_cases i; simp only [
+        Icc.coe_zero, sub_zero, ne_eq, Fin.isValue, one_mul, zero_mul, add_zero, Fin.zero_eta, v0,
+        line]
     target' := by apply Subtype.ext; apply Subtype.ext; ext i; fin_cases i; simp [line, s] }⟩
 
 /-- `1`-cell case of `cellAttach_finitelyGeneratedFundamentalGroup`. -/
@@ -2701,7 +2722,7 @@ theorem cw_compact_finitelyGeneratedFundamentalGroup {X : Type u} [TopologicalSp
       intro S hcard _
       have hS : S = ∅ := Finset.card_eq_zero.mp hcard
       refine ⟨fun ⟨x, hx⟩ ↦ ?_⟩
-      simp [hS] at hx
+      simp only [hS, Finset.notMem_empty, iUnion_of_empty, iUnion_empty, mem_empty_iff_false] at hx
     | succ k ih =>
       intro S hcard hSclosed
       have hSne : S.Nonempty := Finset.card_pos.mp (by omega)
@@ -2904,7 +2925,7 @@ def cellAttachHepRetraction {Y : Type u} [TopologicalSpace Y] [T2Space Y]
         exact congrArg Subtype.val (ca.eBall.apply_symm_apply ⟨y, hA⟩)
       · rfl
   have hρ_A : ∀ (a : A) (t : unitInterval), ρfun (a.val, t) = (a.val, t) := fun a t ↦ by
-    simp [ρfun, a.property]
+    simp only [a.property, ↓reduceDIte, ρfun]
   -- Step 2: Apply `RA` on `A × I` and the identity on `Y × {0}`.
   let B₀ : Set (Y × unitInterval) := Set.univ ×ˢ ({0} : Set unitInterval)
   let B₁ : Set (Y × unitInterval) := A ×ˢ Set.univ
@@ -2968,7 +2989,7 @@ def cellAttachHepRetraction {Y : Type u} [TopologicalSpace Y] [T2Space Y]
   · intro t
     dsimp only [RY, ContinuousMap.coe_mk, Function.comp_apply]
     rw [hρ_A e t]
-    simp [Qfun, e.property, hRA_e t]
+    simp only [e.property, ↓reduceDIte, Subtype.coe_eta, hRA_e t, Qfun]
 
 /-- Every nonempty compact CW-complex `X` has a `0`-cell `e : X` such that `(X, {e})` admits a
 HEP retraction `R : C(X × I, X × I)` onto `(X × {0}) ∪ ({e} × I)`. -/
@@ -3006,9 +3027,9 @@ theorem cw_compact_zeroCell_hepRetraction {X : Type u} [TopologicalSpace X]
       rw [Pi.norm_def]
       have : Finset.univ.sup (fun i : Fin cMin.1 ↦ ‖v i‖₊) = 1 := by
         apply le_antisymm
-        · exact Finset.sup_le fun _ _ ↦ by simp [v]
+        · exact Finset.sup_le fun _ _ ↦ by simp only [nnNorm_one, Std.le_refl, v]
         · exact Finset.le_sup_of_le (Finset.mem_univ ⟨0, by omega⟩) (by simp [v])
-      simp [this]
+      simp only [this, NNReal.coe_one]
     have hfr : hCW.map cMin.1 cMin.2 v ∈
         Topology.RelCWComplex.cellFrontier (C := (Set.univ : Set X)) cMin.1 cMin.2 :=
       ⟨v, hvs, rfl⟩
@@ -3051,7 +3072,7 @@ theorem cw_compact_zeroCell_hepRetraction {X : Type u} [TopologicalSpace X]
         · intro hcS
           by_contra hne
           have : c ∈ S.erase cMin := Finset.mem_erase.mpr ⟨hne, hcS⟩
-          simp [hemp] at this
+          simp only [hemp, Finset.notMem_empty] at this
         · rintro rfl; exact hcMinS
       refine ⟨ContinuousMap.id _, fun p ↦ Or.inr ?_, fun _ ↦ rfl, fun _ ↦ rfl⟩
       have hx := p.1.property
@@ -3215,7 +3236,7 @@ theorem admitsHSpaceStructure_of_contractible_hep {X : Type u} [TopologicalSpace
     { toFun := fun q ↦ (R (q.2, q.1)).1
       continuous_toFun :=
         continuous_fst.comp (R.continuous.comp (continuous_snd.prodMk continuous_fst))
-      map_zero_left := fun x ↦ by simp [hR_zero]
+      map_zero_left := fun x ↦ by simp only [hR_zero, ContinuousMap.id_apply]
       map_one_left := fun _ ↦ rfl
       prop' := fun s x hx ↦ by
         rw [Set.mem_singleton_iff] at hx

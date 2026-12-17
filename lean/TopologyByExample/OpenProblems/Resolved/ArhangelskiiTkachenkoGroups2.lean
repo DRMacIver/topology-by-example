@@ -118,7 +118,7 @@ private theorem box_mem (x : X → ℝ) (s : Finset X) (n : ℕ) : x ∈ box x s
 private theorem box_open (x : X → ℝ) (s : Finset X) (n : ℕ) : IsOpen (box x s n) := by
   have he : box x s n =
       ⋂ t ∈ s, {y : X → ℝ | |y t - x t| < 1 / (n + 1 : ℝ)} := by
-    ext; simp [box]
+    ext; simp only [box, one_div, mem_ofPred_eq, mem_iInter]
   rw [he]
   exact isOpen_biInter_finset fun t _ ↦
     isOpen_lt ((continuous_apply t).sub continuous_const).abs continuous_const
@@ -489,7 +489,8 @@ private def bounded : Subgroup (OmegaOne → Circle) where
   mul_mem' := by
     rintro x y ⟨a, ha⟩ ⟨b, hb⟩
     refine ⟨max a b, fun i hi => ?_⟩
-    simp [ha i ((le_max_left a b).trans_lt hi), hb i ((le_max_right a b).trans_lt hi)]
+    simp only [Pi.mul_apply, ha i ((le_max_left a b).trans_lt hi),
+        hb i ((le_max_right a b).trans_lt hi), mul_one]
   inv_mem' := by
     rintro x ⟨a, ha⟩
     exact ⟨a, fun i hi => by simp [ha i hi]⟩
@@ -581,8 +582,9 @@ private theorem label_injective : Injective label := by
     apply congrArg (Sigma.mk a)
     funext i
     have he := congrArg (fun z : G => z.2.val i.val) h
-    simpa [label, extend, show i.val ≤ a from i.property] using he
-  · simp [e, mark_ne] at hab
+    simpa only [label, extend, show i.val ≤ a from i.property, ↓reduceDIte,
+        Subtype.coe_eta] using he
+  · simp only [↓reduceIte, e, mark_ne] at hab
 
 private def model : D ≃ₜ range label where
   toEquiv := Equiv.ofInjective label label_injective
@@ -610,8 +612,8 @@ private def model : D ≃ₜ range label where
       rw [Equiv.symm_apply_apply]
       congr 1
       funext i
-      simp [extend, show i.val ≤ a from i.property]
-    · simp [pulse, he] at hne
+      simp only [extend, show i.val ≤ a from i.property, ↓reduceDIte, Subtype.coe_eta]
+    · simp only [pulse, he, ↓reduceIte, ne_eq, not_true_eq_false] at hne
 
 private theorem metric_range : MetrizableSpace (range label) := by
   have (a : OmegaOne) : Countable (Iic a) := (OmegaOne.countable_Iic a).to_subtype
@@ -637,7 +639,7 @@ theorem disproved : ¬ CountablyCompactGroupGeneratedByTwoMetrizableIsMetrizable
     Subgroup.subset_closure (Or.inr ⟨_, mem_range_self _, rfl⟩)
   have hone (a : OmegaOne) : extend a (fun _ => 1) = 1 := by
     ext i
-    simp [extend]
+    simp only [extend, dite_eq_ite, ite_self, Circle.coe_one, OneMemClass.coe_one, Pi.one_apply]
   have second (x : S) : (1, x) ∈ H := by
     obtain ⟨a, h⟩ := x.property
     have h₁ := ha a (fun _ => 1)
@@ -645,7 +647,8 @@ theorem disproved : ¬ CountablyCompactGroupGeneratedByTwoMetrizableIsMetrizable
     change (pulse a, extend a _) ∈ H at h₁ h₂
     rw [hone] at h₁
     rw [extend_eq a x h] at h₂
-    simpa using H.mul_mem (H.inv_mem h₁) h₂
+    simpa only [Prod.inv_mk, inv_one, Prod.mk_mul_mk, inv_mul_cancel,
+        one_mul] using H.mul_mem (H.inv_mem h₁) h₂
   have first (x : S) : (x, 1) ∈ H := by
     obtain ⟨a, h⟩ := x.property
     have h₁ := hb a (fun _ => 1)
@@ -653,8 +656,10 @@ theorem disproved : ¬ CountablyCompactGroupGeneratedByTwoMetrizableIsMetrizable
     change (extend a _, pulse a) ∈ H at h₁ h₂
     rw [hone] at h₁
     rw [extend_eq a x h] at h₂
-    simpa using H.mul_mem (H.inv_mem h₁) h₂
-  simpa using H.mul_mem (first z.1) (second z.2)
+    simpa only [Prod.inv_mk, inv_one, Prod.mk_mul_mk, one_mul,
+        inv_mul_cancel] using H.mul_mem (H.inv_mem h₁) h₂
+  simpa only [Prod.mk_mul_mk, mul_one, one_mul,
+      Prod.mk.eta] using H.mul_mem (first z.1) (second z.2)
 
 end TopologyByExample.OpenProblems.Solutions.CountablyCompactGenerators
 
@@ -790,7 +795,7 @@ theorem hasCountableNetwork_range_curry {f : X × Y → ℝ} (hf : IsSepCnwFacto
     rw [← range_comp]
     congr 1
     funext x y
-    simp [ψ, hfac]
+    simp only [hfac, comp_apply, ψ]
   rw [hrange]
   exact hasCountableNetwork_image hX' hψ _
 
@@ -1088,11 +1093,14 @@ theorem baseCode_injective : Injective baseCode := by
         Encodable.encode_injective (by simpa [baseCode, hn] using he)
       cases hpair
       rfl
-    · simp [baseCode, hn] at he
+    · simp only [baseCode, Encodable.encode_prod_val, ↓reduceIte, hn, Nat.add_eq_zero_iff,
+        one_ne_zero, and_false] at he
   · have he := congrArg (fun p : Branch × Branch ↦ p.2 s.length) h
-    simp [baseCode] at he
+    simp only [baseCode, Encodable.encode_prod_val, ↓reduceIte, Nat.add_eq_zero_iff, one_ne_zero,
+        and_false] at he
   · have he := congrArg (fun p : Branch × Branch ↦ p.2 s'.length) h
-    simp [baseCode] at he
+    simp only [baseCode, Encodable.encode_prod_val, ↓reduceIte, Nat.right_eq_add,
+        Nat.add_eq_zero_iff, one_ne_zero, and_false] at he
   · exact congrArg Place.endPt (congrArg Prod.fst h)
 
 /-- Both rays above one branch converge to its code in the ordinary metrizable product. -/
@@ -1102,10 +1110,11 @@ theorem baseCode_converges (r : Branch) (side : Bool) :
   apply Filter.Tendsto.prodMk_nhds <;> apply tendsto_pi_nhds.mpr <;> intro k
   · apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop k] with n hn
-    simp [initialSegment, hn]
+    simp only [initialSegment, List.length_ofFn, hn, getElem?_pos, List.getElem_ofFn,
+        Option.getD_some]
   · apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop k] with n hn
-    simp [initialSegment, hn.ne]
+    simp only [initialSegment, List.length_ofFn, hn.ne, ↓reduceIte]
 
 end
 
@@ -1219,7 +1228,7 @@ theorem orbit_nhds [SecondCountableTopology G] [CompactSpace X] [T2Space X]
     apply closure_minimal _ (isClosed_closure.preimage (continuous_const_smul _))
     rintro _ ⟨b, hb, rfl⟩
     exact subset_closure ⟨a⁻¹ * b, hAB (a := (a, b)) ⟨ha.1, hb.2⟩, mul_smul _ _ _⟩
-  simpa using hcl (interior_subset hy)
+  simpa only [mem_preimage, inv_smul_smul] using hcl (interior_subset hy)
 
 /-- In an equivariant Hausdorff factor, the image of a small move-closure contains
 a neighborhood relative to the compact orbit. -/
@@ -1365,12 +1374,12 @@ theorem isLeftSeparated_of_finite_support {X : Type*} [TopologicalSpace X] (h : 
   · refine IsOpen.inter ?_ ?_
     · have : {y | ∀ i ∈ S z, h y i ≠ 1} = ⋂ i ∈ S z, {y | h y i ≠ 1} := by
         ext y
-        simp
+        simp only [ne_eq, mem_ofPred_eq, mem_iInter]
       rw [this]
       exact isOpen_biInter_finset fun i _ => isOpen_ne_fun (hcont i) continuous_const
     · have : {y | ∀ w ∈ P, y ≠ w} = ⋂ w ∈ P, {y | y ≠ w} := by
         ext y
-        simp
+        simp only [ne_eq, mem_ofPred_eq, mem_iInter]
       rw [this]
       exact hPfin.isOpen_biInter fun w _ => hne w
   · refine ⟨fun i hi => (hS z i).1 hi, fun w hw hzw => ?_⟩
@@ -1543,9 +1552,9 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp2820
 /-- Sequences of signs that are eventually `1`. -/
 def eventuallyOne : Subgroup (ℕ → ℤˣ) where
   carrier := {d | ∀ᶠ n in atTop, d n = 1}
-  mul_mem' ha hb := (ha.and hb).mono fun n h => by simp [h.1, h.2]
+  mul_mem' ha hb := (ha.and hb).mono fun n h => by simp only [Pi.mul_apply, h.1, h.2, mul_one]
   one_mem' := Eventually.of_forall fun _ => rfl
-  inv_mem' ha := ha.mono fun n h => by simp [h]
+  inv_mem' ha := ha.mono fun n h => by simp only [Pi.inv_apply, h, inv_one]
 
 /-- The subgroup of `ℝ → ℕ → ℤˣ` of points whose coordinates are all eventually `1`. -/
 def coordEventuallyOne : Subgroup (ℝ → ℕ → ℤˣ) where
@@ -1576,7 +1585,7 @@ def stair (k : ℕ) : ℕ → ℤˣ := fun m => if m < k then -1 else 1
 
 /-- The stair sequences are eventually `1`. -/
 theorem stair_mem (k : ℕ) : stair k ∈ eventuallyOne :=
-  (eventually_ge_atTop k).mono fun m hm => by simp [stair, not_lt.2 hm]
+  (eventually_ge_atTop k).mono fun m hm => by simp only [stair, not_lt.2 hm, ↓reduceIte]
 
 /-- The first `1` of `stair k` is at position `k`. -/
 theorem firstOne_stair (k : ℕ) : firstOne ⟨stair k, stair_mem k⟩ = k := by
@@ -1888,17 +1897,20 @@ theorem factor_some (a : α) (b : Bool) : factor (some a, b) = cond b (of a) (of
 
 /-- A factor `none` is trivial. -/
 theorem factor_none (b : Bool) : factor ((none : Option α), b) = 1 := by
-  simp [factor, one_eq_mk]
+  simp only [factor, Option.toList_none, List.map_nil, one_eq_mk]
 
 /-- The product of the factors is the class of the word of nontrivial factors. -/
 theorem prod_map_factor (ys : List (Option α × Bool)) :
     (ys.map factor).prod = mk (factorWord ys) := by
   induction ys with
-  | nil => simp [factorWord, one_eq_mk]
+  | nil => simp only [List.map_nil, List.prod_nil, one_eq_mk, factorWord, List.filterMap_nil]
   | cons p ys ih =>
     rcases p with ⟨_ | a, b⟩
-    · simp [factorWord, factor, ih]
-    · simp [factorWord, factor, ih, mul_mk]
+    · simp only [List.map_cons, factor, Option.toList_none, List.map_nil, List.prod_cons, ih,
+        factorWord, mul_mk, List.nil_append, Option.map_none, List.filterMap_cons_none]
+    · simp only [List.map_cons, factor, Option.toList_some, List.map_nil, List.prod_cons, ih,
+        factorWord, mul_mk, List.cons_append, List.nil_append, Option.map_some, Option.some.injEq,
+        List.filterMap_cons_some]
 
 /-- The word of nontrivial factors is no longer than the list of factors. -/
 theorem length_factorWord_le (ys : List (Option α × Bool)) :
@@ -1951,7 +1963,7 @@ theorem list_prod_map_eq_of_forall_ne {M β : Type*} [Monoid M] (g : β → M) (
         List.prod_eq_one fun x hx => by
           obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
           exact h y (List.mem_cons_of_mem _ hy) fun e => hl.1 (e ▸ hy)
-      simp [this]
+      simp only [List.map_cons, List.prod_cons, this, mul_one]
     · rw [List.map_cons, List.prod_cons, h b List.mem_cons_self hba, one_mul]
       exact list_prod_map_eq_of_forall_ne g a l hl.2 ((List.mem_cons.1 ha).resolve_left
         (Ne.symm hba)) fun c hc => h c (List.mem_cons_of_mem _ hc)
@@ -2044,13 +2056,13 @@ theorem exists_isolating [T2Space X] [CompletelyRegularSpace X] (D : ℕ → Set
     · have h0 := (f a x).property.1
       have h1 := (f a x).property.2
       constructor <;> linarith
-    · simp
-  · simp [ha, hfa a]
+    · simp only [Std.le_refl, zero_le_one, and_self]
+  · simp only [ha, ↓reduceIte, hfa a, Icc.coe_zero, sub_zero]
   · by_contra hxO
     have : f a x = 1 := hfO a hxO
     dsimp only at hx
     split_ifs at hx
-    · simp [this] at hx
+    · simp only [this, Icc.coe_one, sub_self, lt_self_iff_false] at hx
     · exact lt_irrefl _ hx
 
 end Topology
@@ -2155,7 +2167,7 @@ theorem exists_hom_preimage_subset [T35Space G] (hR : IsTychRFactorizableParatop
     hπ, isOpen_Iio.preimage hg, ?_, ?_⟩
   · have := hfac 1
     simp only [map_one, hf1, Set.Icc.coe_zero] at this
-    simp [← this]
+    simp only [one_div, mem_preimage, ← this, mem_Iio, inv_pos, Nat.ofNat_pos]
   · intro x hx
     by_contra hxU
     have h := hfac x
@@ -2191,7 +2203,7 @@ theorem isCEmbedded_of_isTychRFactorizableParatop (hG : IsParatopologicalGroup G
   have key : ∀ (n : ℕ) (a b : H), p n ((a : G)⁻¹ * b) ∈ V n → (φ a)⁻¹ * φ b ∈ W n := by
     intro n a b hab
     have := hUW n (a⁻¹ * b) (hVU n hab)
-    simpa using this
+    simpa only [map_mul, map_inv] using this
   -- `φ` is trivial on the common kernel of the `pₙ`
   have triv : ∀ a b : H, (∀ n, p n a = p n b) → φ a = φ b := by
     intro a b hab
@@ -2229,9 +2241,9 @@ theorem isCEmbedded_of_isTychRFactorizableParatop (hG : IsParatopologicalGroup G
         ((hVo n).mem_nhds (by simpa using hV1 n))
     refine Filter.mem_map.mpr (Filter.mem_of_superset hnb fun x hx => ?_)
     have hx' : p n ((s g : G)⁻¹ * s x) ∈ V n := by
-      simpa [map_mul, map_inv, hs g n, hs x n] using hx
+      simpa only [map_mul, map_inv, hs g n, hs x n, mem_preimage] using hx
     have := hn (key n (s g) (s x) hx')
-    simpa [hFdef] using this
+    simpa only [hFdef, mem_preimage, mul_inv_cancel_left] using this
   refine ⟨⟨fun x => h (F x), hh.comp hFc⟩, fun a => ?_⟩
   change h (F a) = f a
   rw [hFH a, hfac a]
@@ -2342,7 +2354,7 @@ lemma isBounded_seqSet : IsBoundedSubset seqSet := by
   obtain ⟨M, hM⟩ := hc.isBounded.subset_closedBall (0 : ℝ)
   refine ⟨M, fun x hx ↦ ?_⟩
   have hmem : f x ∈ Metric.closedBall (0 : ℝ) M := hM ⟨x, hx, rfl⟩
-  simpa [Metric.mem_closedBall, Real.dist_eq] using hmem
+  simpa only [ge_iff_le, Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs] using hmem
 
 /-- The `n`-th half-open interval `[-1 / (n + 1), -1 / (n + 2))` in `ℝₗ`. -/
 def stepInterval (n : ℕ) : Set ℝₗ :=
@@ -2359,7 +2371,7 @@ lemma stepInterval_disjoint {m n : ℕ} (hmn : m ≠ n) :
   have hinv : (1 : ℝₗ) / ((n : ℝₗ) + 1) ≤ (1 : ℝₗ) / ((m : ℝₗ) + 2) :=
     one_div_le_one_div_of_le (by positivity) hle
   have hneg : -(1 : ℝₗ) / ((m : ℝₗ) + 2) ≤ -(1 : ℝₗ) / ((n : ℝₗ) + 1) := by
-    simpa [neg_div] using neg_le_neg hinv
+    simpa only [neg_div, one_div, neg_le_neg_iff] using neg_le_neg hinv
   exact not_lt_of_ge (hneg.trans hxn.1) hxm.2
 
 /-- A locally constant function on `ℝₗ` taking value `n` on `[-1 / (n + 1), -1 / (n + 2))`. -/
@@ -2387,7 +2399,7 @@ lemma witnessFun_eq_zero_of_lt_neg_one {x : ℝₗ} (hx : x < (-1 : ℝₗ)) : w
         exact_mod_cast this
       exact this
     have hle : (-1 : ℝₗ) ≤ -(1 : ℝₗ) / ((n : ℝₗ) + 1) := by
-      simpa [neg_div] using neg_le_neg h1
+      simpa only [neg_div, one_div, neg_le_neg_iff] using neg_le_neg h1
     exact not_lt_of_ge (hle.trans hn.1) hx
   simp only [witnessFun, dite_eq_right hnot]
 
@@ -2397,7 +2409,7 @@ lemma witnessFun_eq_zero_of_nonneg {x : ℝₗ} (hx : (0 : ℝₗ) ≤ x) : witn
     rintro ⟨n, hn⟩
     have hneg : -(1 : ℝₗ) / ((n : ℝₗ) + 2) < 0 := by
       have hpos : (0 : ℝₗ) < (1 : ℝₗ) / ((n : ℝₗ) + 2) := by positivity
-      simpa [neg_div] using neg_lt_zero.mpr hpos
+      simpa only [neg_div, one_div, Left.neg_neg_iff, inv_pos, gt_iff_lt] using neg_lt_zero.mpr hpos
     exact not_lt_of_ge hx (lt_trans hn.2 hneg)
   simp only [witnessFun, dite_eq_right hnot]
 
@@ -2432,7 +2444,7 @@ lemma continuous_witnessFun : Continuous witnessFun := by
       have hupper : x < -(1 : ℝₗ) / ((n : ℝₗ) + 2) := Nat.find_spec hex
       have hlower : -(1 : ℝₗ) / ((n : ℝₗ) + 1) ≤ x := by
         cases hn : n with
-        | zero => simpa using hge
+        | zero => simpa only [CharP.cast_eq_zero, zero_add, div_one] using hge
         | succ m =>
           have hmin := Nat.find_min hex (show m < n by omega)
           push Not at hmin
@@ -2457,7 +2469,7 @@ lemma not_isBounded_inv_seqSet :
     right
     refine ⟨n, ?_⟩
     change (1 : ℝₗ) / (n + 1) = -(-(1 : ℝₗ) / (n + 1))
-    simp [neg_div]
+    simp only [one_div, neg_div, neg_neg]
   have hxI : x ∈ stepInterval n := by
     refine ⟨le_rfl, ?_⟩
     have hlt : (1 : ℝₗ) / ((n : ℝₗ) + 2) < (1 : ℝₗ) / ((n : ℝₗ) + 1) := by
@@ -2557,7 +2569,7 @@ theorem nhds_rayTopology (S T : Set α) (x : S) :
   refine iInf_congr fun t => iInf_congr fun _ => ?_
   congr 1
   ext y
-  simp
+  simp only [mem_preimage, mem_singleton_iff, decide_eq_decide, mem_ofPred_eq]
 
 /-- The ray topology is the topology generated by the subspace topology and the rays
 `{y ∈ S | y ≤ t}`, `t ∈ T`. -/
@@ -2576,11 +2588,12 @@ theorem rayTopology_eq_inf_generateFrom (S T : Set α) :
     refine continuous_iff_le_induced.1 (continuous_discrete_rng.2 fun b => ?_)
     cases b
     · have : (fun x : S => decide ((x : α) ≤ t)) ⁻¹' {false} = {y : S | t < y.val} := by
-        ext; simp
+        ext; simp only [mem_preimage, mem_singleton_iff, decide_eq_false_iff_not, not_le,
+            mem_ofPred_eq]
       rw [this]
       exact IsOpen.mono (isOpen_induced_iff.2 ⟨Ioi t, isOpen_Ioi, rfl⟩) inf_le_left
     · have : (fun x : S => decide ((x : α) ≤ t)) ⁻¹' {true} = {y : S | y.val ≤ t} := by
-        ext; simp
+        ext; simp only [mem_preimage, mem_singleton_iff, decide_eq_true_eq, mem_ofPred_eq]
       rw [this]
       exact IsOpen.mono (isOpen_generateFrom_of_mem
         (g := {U | ∃ t ∈ T, U = {y : S | y.val ≤ t}}) ⟨t, ht, rfl⟩) inf_le_right
@@ -2943,7 +2956,8 @@ theorem zeroDimensionalSpace_onePoint : ZeroDimensionalSpace (OnePoint D) := by
     have hfin : ((((↑) : D → OnePoint D) ⁻¹' O)ᶜ).Finite := hK.2.finite_of_discrete
     refine ⟨(((↑) : D → OnePoint D) '' (((↑) : D → OnePoint D) ⁻¹' O)ᶜ)ᶜ,
       (hclopen _ hfin).compl, ?_, ?_⟩
-    · simp
+    · simp only [mem_compl_iff, mem_image, mem_preimage, OnePoint.coe_ne_infty, and_false,
+        exists_false, not_false_eq_true]
     · intro y hy
       induction y using OnePoint.rec with
       | infty => exact hx
@@ -3010,7 +3024,7 @@ theorem not_isSigmaBoundedSpace [Uncountable D]
   rintro ⟨B, hB, hcover⟩
   have : (univ : Set D) ⊆ ⋃ n, {d : D | (ι d)⁻¹ ∈ B n} := fun d _ => by
     have : (ι d)⁻¹ ∈ ⋃ n, B n := hcover ▸ mem_univ _
-    simpa using this
+    simpa only [mem_iUnion, mem_ofPred_eq] using this
   exact not_countable_univ <| (countable_iUnion fun n =>
     (finite_of_isBoundedSubset hG (hB n)).countable).mono this
 
@@ -3193,7 +3207,8 @@ theorem factorizes_of_contains_sigma {G : Subgroup (I → M)} (h : sigmaProduct 
   obtain ⟨H, _, _, π, g, _, _, _, hπ, _, hg, he⟩ :=
     rFactorizableGroup (f ∘ inc) (hf.comp hinc)
   obtain ⟨U, hU, hker⟩ := (((IsGδ.singleton (1 : H)).preimage hπ).eq_iInter_nat)
-  have h1 : (1 : sigmaProduct I M) ∈ ⋂ n, U n := by rw [← hker]; simp
+  have h1 : (1 : sigmaProduct I M) ∈ ⋂ n, U n := by rw [← hker]; simp only [mem_preimage, map_one,
+      mem_singleton_iff]
   have hfin (n : ℕ) : ∃ F : Finset I, ∀ x : sigmaProduct I M,
       (∀ i ∈ F, x.val i = 1) → x ∈ U n := by
     obtain ⟨V, hV, heq⟩ := isOpen_induced_iff.mp (hU n)
@@ -3481,16 +3496,17 @@ theorem node_tendsto (tw : Branch → Sheet) (r : Branch) (side : Bool) (g : She
     have hne : u ≠ initialSegment r n := by
       intro he
       have hl := congrArg List.length he
-      simp [initialSegment] at hl
+      simp only [initialSegment, List.length_ofFn] at hl
       omega
-    simp [label, hne]
+    simp only [label, hne, and_false, ↓reduceIte]
   | endPt v =>
     by_cases h : r = v
     · subst v
-      exact Eventually.of_forall fun n ↦ by simp [label, initialSegment]
+      exact Eventually.of_forall fun n ↦ by simp only [label, ↓reduceIte, mul_ite, mul_one,
+          initialSegment, List.length_ofFn, Fin.val_cast]
     · filter_upwards [eventually_initialSegment_ne h] with n hn
-      have hl : (initialSegment r n).length = n := by simp [initialSegment]
-      simp [label, Ne.symm h, hl, hn]
+      have hl : (initialSegment r n).length = n := by simp only [initialSegment, List.length_ofFn]
+      simp only [label, Ne.symm h, ↓reduceIte, hl, hn]
 
 end
 
@@ -3559,8 +3575,9 @@ theorem ratCircleToRealCircle_injective : Function.Injective ratCircleToRealCirc
     have h : ((r : ℝ) : AddCircle (1 : ℝ)) = 0 := hq
     obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).1 h
     refine (AddCircle.coe_eq_zero_iff (p := (1 : ℚ))).2 ⟨n, ?_⟩
-    have hn' : ((n : ℚ) : ℝ) = (r : ℝ) := by simpa using hn
-    simpa using (Rat.cast_injective hn' : (n : ℚ) = r)
+    have hn' : ((n : ℚ) : ℝ) = (r : ℝ) := by simpa only [Rat.cast_intCast, zsmul_eq_mul,
+        mul_one] using hn
+    simpa only [zsmul_eq_mul, mul_one] using (Rat.cast_injective hn' : (n : ℚ) = r)
 
 /-- A character of `C` nonzero at `c` when `c ≠ 0`. -/
 noncomputable def separatingCharacter {C : Type*} [AddCommGroup C] (c : C) :
@@ -3578,8 +3595,8 @@ theorem separatingCharacter_apply_self {C : Type*} [AddCommGroup C] {c : C} (h :
 /-- An abelian group `C` maps to `C → ℝ ⧸ ℤ` by evaluating the separating characters. -/
 noncomputable def toCirclePower (C : Type*) [AddCommGroup C] : C →+ (C → AddCircle (1 : ℝ)) where
   toFun x c := ratCircleToRealCircle (separatingCharacter c x)
-  map_zero' := funext fun c => by simp
-  map_add' x y := funext fun c => by simp
+  map_zero' := funext fun c => by simp only [map_zero, Pi.zero_apply]
+  map_add' x y := funext fun c => by simp only [map_add, Pi.add_apply]
 
 /-- The map `toCirclePower` is injective. -/
 theorem toCirclePower_injective (C : Type*) [AddCommGroup C] :
@@ -3601,7 +3618,7 @@ theorem exists_precompact_t2_frechetUrysohn (G : Type*) [CommGroup G] :
     CountableDecomposition.exists_injective_directSum (Additive G)
   let E : Additive G →+ ∀ i, (C i → AddCircle (1 : ℝ)) :=
     { toFun := fun a i => toCirclePower (C i) (f a i)
-      map_zero' := funext fun i => by simp
+      map_zero' := funext fun i => by simp only [map_zero, DirectSum.zero_apply, Pi.zero_apply]
       map_add' := fun a b => funext fun i => by simp }
   have hE : Function.Injective E := by
     rw [injective_iff_map_eq_zero]
@@ -3611,7 +3628,7 @@ theorem exists_precompact_t2_frechetUrysohn (G : Type*) [CommGroup G] :
     ext i
     have h1 : toCirclePower (C i) (f a i) = 0 := congr_fun ha i
     rw [map_eq_zero_iff _ (toCirclePower_injective (C i))] at h1
-    simp [h1]
+    simp only [h1, DirectSum.zero_apply]
   have hsupp : ∀ g : G, {i | E (Additive.ofMul g) i ≠ 0}.Finite := by
     intro g
     refine (DFinsupp.finite_support (show Π₀ i, C i from f (Additive.ofMul g))).subset ?_
@@ -4199,7 +4216,7 @@ theorem evalHom_pulseMap_self (haO : ∀ a ∈ A, a ∈ O a) (hua : ∀ a ∈ A,
   classical
   rw [evalHom_pulseMap, list_prod_map_eq_of_forall_ne _ a _ A.nodup_toList
     (Finset.mem_toList.2 ha) fun b hb hba => ?_]
-  · simp [hua a ha, ht.1, ht.2]
+  · simp only [ht.1, hua a ha, min_self, zero_le_one, sup_of_le_right, ht.2, and_self, ↓reduceIte]
   · by_contra hgb
     exact Set.disjoint_left.1 (hdisj (Finset.mem_coe.2 ha)
       (Finset.mem_coe.2 (Finset.mem_toList.1 hb)) (Ne.symm hba)) (haO a ha)
@@ -4235,7 +4252,8 @@ theorem proved : SigmaDiscreteSpaceFreeGroupSigmaDiscrete := by
       (w.map fun p => cond p.2 (evalHom _ t (f p.1)) (evalHom _ t (f p.1))⁻¹).prod := by
     intro t w
     have hcomp : (evalHom _ t).comp (Φ.comp (lift ι)) = lift fun x => evalHom _ t (f x) :=
-      FreeGroup.ext_hom _ _ fun x => by simp [hΦ]
+      FreeGroup.ext_hom _ _ fun x => by simp only [MonoidHom.coe_comp, Function.comp_apply,
+          lift_apply_of, hΦ, evalHom_apply]
     rw [← lift_mk (f := fun x => evalHom _ t (f x)), ← hcomp]
     rfl
   -- The value at `L` itself.
@@ -4266,7 +4284,7 @@ theorem proved : SigmaDiscreteSpaceFreeGroupSigmaDiscrete := by
         cond_factor]
     rw [hprod, prod_map_factor] at heq'
     have hlen : L'.length = L.length := by
-      simpa using congrArg List.length hpat
+      simpa only [List.length_map] using congrArg List.length hpat
     have hword := eq_map_of_mk_factorWord hLred heq' (by simpa using hlen)
     have hLL : L' = L := by
       refine List.ext_getElem hlen fun i h1 h2 => ?_

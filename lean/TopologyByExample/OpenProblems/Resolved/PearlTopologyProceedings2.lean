@@ -250,7 +250,9 @@ theorem mem_SL_l {a a' ε : ℝ} : l a' ∈ SL a ε ↔ a' = a ∧ 0 < ε := by
   simp only [SL, mem_inter_iff, mem_ofPred_eq, coord]; split_ifs <;> norm_num <;> grind
 
 /-- No right vertex lies in a left star. -/
-theorem r_notMem_SL {a b ε : ℝ} : r b ∉ SL a ε := by simp [SL, coord]
+theorem r_notMem_SL {a b ε : ℝ} : r b ∉ SL a ε := by simp only [SL, one_div, coord, ne_eq,
+    mem_inter_iff, mem_ofPred_eq, inv_neg'', not_and, not_lt, isEmpty_Prop, Nat.ofNat_nonneg,
+    IsEmpty.forall_iff]
 
 /-- An edge lies in a left star when it starts at the centre and is short enough. -/
 theorem mem_SL_e {a a' b ε : ℝ} {h : a' ≠ b} : e a' b h ∈ SL a ε ↔ a' = a ∧ |a' - b| < ε := by
@@ -261,7 +263,9 @@ theorem mem_SR_r {b b' ε : ℝ} : r b' ∈ SR b ε ↔ b' = b ∧ 0 < ε := by
   simp only [SR, mem_inter_iff, mem_ofPred_eq, coord]; split_ifs <;> norm_num <;> grind
 
 /-- No left vertex lies in a right star. -/
-theorem l_notMem_SR {a b ε : ℝ} : l a ∉ SR b ε := by simp [SR, coord]
+theorem l_notMem_SR {a b ε : ℝ} : l a ∉ SR b ε := by simp only [SR, one_div, coord, ne_eq,
+    mem_inter_iff, mem_ofPred_eq, inv_neg'', not_and, not_lt, isEmpty_Prop, Nat.ofNat_nonneg,
+    IsEmpty.forall_iff]
 
 /-- An edge lies in a right star when it ends at the centre and is short enough. -/
 theorem mem_SR_e {a b b' ε : ℝ} {h : a ≠ b'} : e a b' h ∈ SR b ε ↔ b' = b ∧ |a - b'| < ε := by
@@ -283,7 +287,8 @@ theorem exists_SL_subset {a : ℝ} {W : Set Pt} (hW : W ∈ 𝓝 (l a)) : ∃ ε
   obtain ⟨I, hI, u, hu, hIu⟩ := ht
   obtain ⟨δ, hδ, hδu⟩ := Metric.mem_nhds_iff.1 (hu (s : OnePoint Coord))
   set B : Set ℝ := (fun b : ℝ => ((R b : Coord) : OnePoint Coord)) ⁻¹' I
-  have hB : B.Finite := hI.preimage fun x _ y _ hxy => by simpa using hxy
+  have hB : B.Finite := hI.preimage fun x _ y _ hxy => by simpa only [OnePoint.some_eq_iff,
+      R.injEq] using hxy
   obtain ⟨ε', hε', hball⟩ :=
     Metric.isOpen_iff.1 (hB.sdiff (t := {a})).isClosed.isOpen_compl a (by simp)
   refine ⟨min δ ε', lt_min hδ hε', ?_⟩
@@ -297,7 +302,7 @@ theorem exists_SL_subset {a : ℝ} {W : Set Pt} (hW : W ∈ 𝓝 (l a)) : ∃ ε
     | infty => exact mem_of_mem_nhds (hu OnePoint.infty)
     | coe c =>
     rcases c with c | c | _
-    · have h1 : F (e a' b' h) (L c) = F (l a') (L c) := by simp [coord]
+    · have h1 : F (e a' b' h) (L c) = F (l a') (L c) := by simp only [F_coe, coord]
       rw [h1]
       exact mem_of_mem_nhds (hu _)
     · by_cases hc : c = b'
@@ -305,7 +310,8 @@ theorem exists_SL_subset {a : ℝ} {W : Set Pt} (hW : W ∈ 𝓝 (l a)) : ∃ ε
         refine absurd (⟨hk, fun h' => h h'.symm⟩ : c ∈ B \ {a'}) (hball ?_)
         rw [Metric.mem_ball, Real.dist_eq, abs_sub_comm]
         exact lt_of_lt_of_le hab (min_le_right _ _)
-      · have h1 : F (e a' b' h) (R c) = F (l a') (R c) := by simp [coord, hc]
+      · have h1 : F (e a' b' h) (R c) = F (l a') (R c) := by simp only [F_coe, coord, hc,
+          ↓reduceIte]
         rw [h1]
         exact mem_of_mem_nhds (hu _)
     · apply hδu
@@ -320,7 +326,8 @@ theorem exists_SR_subset {b : ℝ} {W : Set Pt} (hW : W ∈ 𝓝 (r b)) : ∃ ε
   obtain ⟨I, hI, u, hu, hIu⟩ := ht
   obtain ⟨δ, hδ, hδu⟩ := Metric.mem_nhds_iff.1 (hu (s : OnePoint Coord))
   set A : Set ℝ := (fun a : ℝ => ((L a : Coord) : OnePoint Coord)) ⁻¹' I
-  have hA : A.Finite := hI.preimage fun x _ y _ hxy => by simpa using hxy
+  have hA : A.Finite := hI.preimage fun x _ y _ hxy => by simpa only [OnePoint.some_eq_iff,
+      L.injEq] using hxy
   obtain ⟨ε', hε', hball⟩ :=
     Metric.isOpen_iff.1 (hA.sdiff (t := {b})).isClosed.isOpen_compl b (by simp)
   refine ⟨min δ ε', lt_min hδ hε', ?_⟩
@@ -339,10 +346,11 @@ theorem exists_SR_subset {b : ℝ} {W : Set Pt} (hW : W ∈ 𝓝 (r b)) : ∃ ε
         refine absurd (⟨hk, h⟩ : c ∈ A \ {b'}) (hball ?_)
         rw [Metric.mem_ball, Real.dist_eq]
         exact lt_of_lt_of_le hab (min_le_right _ _)
-      · have h1 : F (e a' b' h) (L c) = F (r b') (L c) := by simp [coord, hc]
+      · have h1 : F (e a' b' h) (L c) = F (r b') (L c) := by simp only [F_coe, coord, hc,
+          ↓reduceIte]
         rw [h1]
         exact mem_of_mem_nhds (hu _)
-    · have h1 : F (e a' b' h) (R c) = F (r b') (R c) := by simp [coord]
+    · have h1 : F (e a' b' h) (R c) = F (r b') (R c) := by simp only [F_coe, coord]
       rw [h1]
       exact mem_of_mem_nhds (hu _)
     · apply hδu
@@ -353,7 +361,9 @@ theorem exists_SR_subset {b : ℝ} {W : Set Pt} (hW : W ∈ 𝓝 (r b)) : ∃ ε
 theorem isClosed_lefts : IsClosed (range l) := by
   have : (range l)ᶜ = ⋃ b, {x | 1 / 2 < coord x (R b)} := by
     ext (a | b | ⟨a, b, h⟩)
-    · simp [coord]
+    · simp only [mem_compl_iff, mem_range, l.injEq, exists_eq, not_true_eq_false, one_div, coord,
+        ne_eq, mem_iUnion, mem_ofPred_eq, inv_neg'', exists_const, false_iff, not_lt,
+        Nat.ofNat_nonneg]
     · simp only [mem_compl_iff, mem_range, reduceCtorEq, exists_false, not_false_eq_true,
         mem_iUnion, true_iff]
       exact ⟨b, by norm_num [coord]⟩
@@ -370,7 +380,9 @@ theorem isClosed_rights : IsClosed (range r) := by
     · simp only [mem_compl_iff, mem_range, reduceCtorEq, exists_false, not_false_eq_true,
         mem_iUnion, true_iff]
       exact ⟨a, by norm_num [coord]⟩
-    · simp [coord]
+    · simp only [mem_compl_iff, mem_range, r.injEq, exists_eq, not_true_eq_false, one_div, coord,
+        ne_eq, mem_iUnion, mem_ofPred_eq, inv_neg'', exists_const, false_iff, not_lt,
+        Nat.ofNat_nonneg]
     · simp only [mem_compl_iff, mem_range, reduceCtorEq, exists_false, not_false_eq_true,
         mem_iUnion, true_iff]
       exact ⟨a, by norm_num [coord]⟩
@@ -422,7 +434,7 @@ theorem metacompactSpace : MetacompactSpace Pt := by
   refine ⟨fun U hUo hU => ?_⟩
   have hmem : ∀ x, ∃ u ∈ U, x ∈ u := fun x => by
     have : x ∈ ⋃₀ U := hU ▸ mem_univ x
-    simpa using this
+    simpa only [mem_sUnion] using this
   have hL : ∀ a, ∃ ε > 0, ∃ u ∈ U, SL a ε ⊆ u := fun a => by
     obtain ⟨u, hu, hau⟩ := hmem (l a)
     obtain ⟨ε, hε, h⟩ := exists_SL_subset ((hUo u hu).mem_nhds hau)
@@ -451,20 +463,20 @@ theorem metacompactSpace : MetacompactSpace Pt := by
         · obtain ⟨rfl, -⟩ := mem_SL_l.1 hx
           exact rfl
         · exact absurd hx l_notMem_SR
-        · simp at hx
+        · simp only [mem_singleton_iff, reduceCtorEq] at hx
       · refine ⟨{SR b (εR b)}, toFinite _, ?_⟩
         rintro v (⟨a', rfl⟩ | ⟨b', rfl⟩ | ⟨a', b', h', rfl⟩) hx
         · exact absurd hx r_notMem_SL
         · obtain ⟨rfl, -⟩ := mem_SR_r.1 hx
           exact rfl
-        · simp at hx
+        · simp only [mem_singleton_iff, reduceCtorEq] at hx
       · refine ⟨{SL a (εL a), SR b (εR b), ({e a b h} : Set Pt)}, toFinite _, ?_⟩
         rintro v (⟨a', rfl⟩ | ⟨b', rfl⟩ | ⟨a', b', h', rfl⟩) hx
         · obtain ⟨rfl, -⟩ := mem_SL_e.1 hx
           exact Or.inl rfl
         · obtain ⟨rfl, -⟩ := mem_SR_e.1 hx
           exact Or.inr (Or.inl rfl)
-        · obtain ⟨rfl, rfl⟩ : a = a' ∧ b = b' := by simpa using hx
+        · obtain ⟨rfl, rfl⟩ : a = a' ∧ b = b' := by simpa only [mem_singleton_iff, e.injEq] using hx
           exact Or.inr (Or.inr rfl)
     obtain ⟨S, hS, hSV⟩ := key
     refine (hS.preimage Subtype.val_injective.injOn).subset ?_
@@ -512,14 +524,14 @@ theorem hasUniformBase : HasUniformBase Pt := by
     · obtain ⟨rfl, -⟩ := mem_SL_l.1 hxv
       exact ⟨n, fun hn => hvW ((SL_mono hn.le).trans hεW), rfl⟩
     · exact absurd hxv l_notMem_SR
-    · simp at hxv
+    · simp only [mem_singleton_iff, reduceCtorEq] at hxv
   · obtain ⟨ε, hε, hεW⟩ := exists_SR_subset (hW.mem_nhds hx)
     refine ((finite_not_lt hε).image fun n : ℕ => SR b (1 / ((n : ℝ) + 1))).subset ?_
     rintro v ⟨⟨a', n, rfl⟩ | ⟨b', n, rfl⟩ | ⟨a', b', h', rfl⟩, hxv, hvW⟩
     · exact absurd hxv r_notMem_SL
     · obtain ⟨rfl, -⟩ := mem_SR_r.1 hxv
       exact ⟨n, fun hn => hvW ((SR_mono hn.le).trans hεW), rfl⟩
-    · simp at hxv
+    · simp only [mem_singleton_iff, reduceCtorEq] at hxv
   · have hδ : 0 < |a - b| := abs_sub_pos.2 h
     refine ((((finite_singleton ({e a b h} : Set Pt)).union
       ((finite_not_lt hδ).image fun n : ℕ => SL a (1 / ((n : ℝ) + 1)))).union
@@ -529,7 +541,7 @@ theorem hasUniformBase : HasUniformBase Pt := by
       exact Or.inl (Or.inr ⟨n, not_lt.2 hlt.le, rfl⟩)
     · obtain ⟨rfl, hlt⟩ := mem_SR_e.1 hxv
       exact Or.inr ⟨n, not_lt.2 hlt.le, rfl⟩
-    · obtain ⟨rfl, rfl⟩ : a = a' ∧ b = b' := by simpa using hxv
+    · obtain ⟨rfl, rfl⟩ : a = a' ∧ b = b' := by simpa only [mem_singleton_iff, e.injEq] using hxv
       exact Or.inl (Or.inl rfl)
 
 end TopologyByExample.OpenProblems.Solutions.EgUniformBase
@@ -816,7 +828,7 @@ lemma isRay : TopologyByExample.OpenProblems.PearlTopologyProceedings2.IsRayComp
   refine ⟨⟨⟨?_, ?_, ?_, ?_⟩, ?_⟩, e, isEmbedding_e, dense_range_e, isOpen_range_e⟩
   · refine ⟨e ⟨0, show (0:ℝ) ≤ 0 from le_rfl⟩, e ⟨1, show (0:ℝ) ≤ 1 from zero_le_one⟩, fun h => ?_⟩
     have := congrArg (fun x : X => x.val.2) h
-    simp [e, E] at this
+    simp only [e, E, neg_zero, Real.exp_zero] at this
     have h1 : Real.exp (-1) < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
     linarith
   · exact isCompact_iff_compactSpace.mp isCompact_Xs
@@ -884,7 +896,7 @@ lemma c_ne : c 0 ≠ c (1 / 2) := by
   simp only [c, l, pow_zero, div_one] at this
   rw [AddCircle.coe_eq_coe_iff_of_mem_Ico (a := 0)] at this
   · norm_num at this
-  · simp
+  · simp only [zero_add, mem_Ico, Std.le_refl, zero_lt_one, and_self]
   · constructor <;> norm_num
 
 lemma not_arc : ¬ Nonempty (X ≃ₜ unitInterval) := by
@@ -907,7 +919,7 @@ lemma not_arc : ¬ Nonempty (X ≃ₜ unitInterval) := by
   obtain ⟨s', hs'⟩ := hsub ht
   have : c s' = e t := hψi hs'
   have h2 := congrArg (fun x : X => x.val.2) this
-  simp [c, e, E] at h2
+  simp only [c, e, E] at h2
   exact (Real.exp_pos _).ne' h2.symm
 
 open TopologyByExample.OpenProblems.PearlTopologyProceedings2 in
@@ -1330,7 +1342,7 @@ lemma neg_eq_image (s : Set (ℝ × ℝ)) : -s = Neg.neg '' s := by
   ext r
   constructor
   · intro h; exact ⟨-r, h, neg_neg r⟩
-  · rintro ⟨y, hy, rfl⟩; simpa [Set.mem_neg] using hy
+  · rintro ⟨y, hy, rfl⟩; simpa only [Set.mem_neg, neg_neg] using hy
 
 lemma preconn_neg {s : Set (ℝ × ℝ)} (h : IsPreconnected s) : IsPreconnected (-s) := by
   rw [neg_eq_image]; exact h.image _ continuous_neg.continuousOn
@@ -1364,14 +1376,14 @@ lemma zero_mem_L : (0 : ℝ × ℝ) ∈ L := by
   rw [← pt_zero_zero]; exact pt_mem_Lc ⟨by norm_num, le_rfl⟩ zero_mem_S
 
 lemma zero_mem_negL : (0 : ℝ × ℝ) ∈ -L := by
-  simpa [Set.mem_neg] using zero_mem_L
+  simpa only [Set.mem_neg, neg_zero] using zero_mem_L
 
 lemma A_mem_L : A ∈ L := by
   rw [← pt_neg_one 0]; exact pt_mem_Lc ⟨le_rfl, by norm_num⟩ zero_mem_S
 
 lemma Xs_neg {r : ℝ × ℝ} (h : r ∈ Xs) : -r ∈ Xs := by
   rcases h with h | h
-  · right; simpa [Set.mem_neg] using h
+  · right; simpa only [Set.mem_neg, neg_neg] using h
   · left; exact h
 
 lemma L_sub_Xs : L ⊆ Xs := subset_union_left
@@ -1621,14 +1633,14 @@ lemma hu_L {C1 C2 : Set (ℝ × ℝ)} (hC1 : IsClosed C1) (hp1 : IsPreconnected 
 lemma neg_sub_L {C : Set (ℝ × ℝ)} (h : C ⊆ -L) : -C ⊆ L := by
   intro r hr
   have := h (Set.mem_neg.1 hr)
-  simpa [Set.mem_neg] using this
+  simpa only [Set.mem_neg, neg_neg] using this
 
 lemma hu_negL {C1 C2 : Set (ℝ × ℝ)} (hC1 : IsClosed C1) (hp1 : IsPreconnected C1)
     (hL1 : C1 ⊆ -L) (hC2 : IsClosed C2) (hp2 : IsPreconnected C2) (hL2 : C2 ⊆ -L) :
     IsPreconnected (C1 ∩ C2) := by
   have := hu_L (closed_neg hC1) (preconn_neg hp1) (neg_sub_L hL1) (closed_neg hC2)
     (preconn_neg hp2) (neg_sub_L hL2)
-  have e : C1 ∩ C2 = -(-C1 ∩ -C2) := by ext r; simp
+  have e : C1 ∩ C2 = -(-C1 ∩ -C2) := by ext r; simp only [mem_inter_iff, inter_neg, neg_neg]
   rw [e]; exact preconn_neg this
 
 lemma split_of_zero_not_mem {C : Set (ℝ × ℝ)} (hpc : IsPreconnected C) (hCX : C ⊆ Xs)
@@ -1692,14 +1704,14 @@ lemma continuous_ρL : Continuous ρL := by
 lemma ρL_L {r : ℝ × ℝ} (h : r ∈ L) : ρL r = r := by
   obtain ⟨-, a, b⟩ := L_bounds h
   ext
-  · simp [ρL, a]
-  · simp [ρL, b]
+  · simp only [ρL, a, inf_of_le_left]
+  · simp only [ρL, b, sup_of_le_left]
 
 lemma ρL_negL {r : ℝ × ℝ} (h : r ∈ -L) : ρL r = 0 := by
   obtain ⟨a, -, b⟩ := negL_bounds h
   ext
-  · simp [ρL, a]
-  · simp [ρL, b]
+  · simp only [ρL, a, inf_of_le_right, Prod.fst_zero]
+  · simp only [ρL, b, sup_of_le_right, Prod.snd_zero]
 
 lemma inter_L_preconn {C : Set (ℝ × ℝ)} (hpc : IsPreconnected C) (hCX : C ⊆ Xs) :
     IsPreconnected (C ∩ L) := by
@@ -1726,12 +1738,13 @@ lemma inter_L_preconn {C : Set (ℝ × ℝ)} (hpc : IsPreconnected C) (hCX : C �
 lemma neg_sub_Xs {C : Set (ℝ × ℝ)} (h : C ⊆ Xs) : -C ⊆ Xs := by
   intro r hr
   have := Xs_neg (h (Set.mem_neg.1 hr))
-  simpa using this
+  simpa only [neg_neg] using this
 
 lemma inter_negL_preconn {C : Set (ℝ × ℝ)} (hpc : IsPreconnected C) (hCX : C ⊆ Xs) :
     IsPreconnected (C ∩ -L) := by
   have := inter_L_preconn (preconn_neg hpc) (neg_sub_Xs hCX)
-  have e : C ∩ -L = -(-C ∩ L) := by ext r; simp [Set.mem_neg]
+  have e : C ∩ -L = -(-C ∩ L) := by ext r; simp only [mem_inter_iff, Set.mem_neg, inter_neg,
+      neg_neg]
   rw [e]; exact preconn_neg this
 
 lemma hu_Xs {C1 C2 : Set (ℝ × ℝ)} (hC1 : IsClosed C1) (hp1 : IsPreconnected C1)
@@ -1781,7 +1794,7 @@ instance : ConnectedSpace X :=
 instance : Nontrivial X := by
   refine ⟨⟨⟨A, A_mem_Xs⟩, ⟨0, zero_mem_Xs⟩, fun h => ?_⟩⟩
   have := congrArg (fun z : X => (z : ℝ × ℝ).1) h
-  simp [A] at this
+  simp only [A, Prod.fst_zero, neg_eq_zero, one_ne_zero] at this
 
 lemma val_image_preconn {C : Set X} :
     IsPreconnected (((↑) : X → ℝ × ℝ) '' C) ↔ IsPreconnected C :=
@@ -1805,7 +1818,8 @@ lemma L_starConvex : StarConvex ℝ A L := by
   obtain rfl : a = 1 - b := by linarith
   have e : (1 - b) • A + b • pt x t = pt (-(1 - b) + b * x) t := by
     ext
-    · simp [A, pt, smul_eq_mul]
+    · simp only [A, Prod.smul_mk, smul_eq_mul, mul_neg, mul_one, neg_sub, mul_zero, pt,
+        Prod.mk_add_mk, zero_add]
     · simp [A, pt, smul_eq_mul]; ring
   rw [e]
   refine pt_mem_Lc ⟨?_, ?_⟩ ht
@@ -1890,7 +1904,7 @@ lemma not_mem_T_right {z w : X} {d : ℝ} (hd : 0 ≤ d) (hz : d < (z : ℝ × �
     · exact absurd (L_bounds hL).2.1 (not_le.2 (lt_of_le_of_lt hd hrV))
     · obtain ⟨x, hx, t, ht, he⟩ := mem_Lc.1 (Set.mem_neg.1 hN)
       have hx' : x = -r.1 := by
-        have := congrArg Prod.fst he; simpa using this
+        have := congrArg Prod.fst he; simpa only [pt_fst, Prod.fst_neg] using this
       apply Set.mem_neg.2
       rw [← he]
       refine pt_mem_Lc ⟨hx.1, ?_⟩ ht
@@ -1924,9 +1938,9 @@ lemma offbase_L {z w : X} (hzL : (z : ℝ × ℝ) ∈ L) (hx : (z : ℝ × ℝ).
     (hzw : z ≠ w) (h2 : (z : ℝ × ℝ).2 ≠ 0) : z ∉ JonesT ({w} : Set X) := by
   obtain ⟨x, hx', s, hs, hzpt⟩ := mem_Lc.1 hzL
   have hs0 : s ≠ 0 := by
-    rintro rfl; apply h2; rw [← hzpt]; simp
+    rintro rfl; apply h2; rw [← hzpt]; simp only [pt_snd, mul_zero]
   have hx1 : x ≠ -1 := by
-    rintro rfl; apply h2; rw [← hzpt]; simp
+    rintro rfl; apply h2; rw [← hzpt]; simp only [pt_snd, add_neg_cancel, zero_mul]
   obtain ⟨n, rfl⟩ := S_eq_tn hs hs0
   refine not_mem_T (leg (tn n)) (leg_compact _) (leg_preconnected _)
     ((leg_sub_L (tn_mem_S n)).trans L_sub_Xs) (U n) (U_open n) ?_ ?_ ?_
@@ -1936,7 +1950,7 @@ lemma offbase_L {z w : X} (hzL : (z : ℝ × ℝ) ∈ L) (hx : (z : ℝ × ℝ).
     apply hzw
     apply Subtype.ext
     rw [(mem_leg hw).1, ← hx, ← hzpt]
-    simp
+    simp only [pt_fst]
 
 lemma offbase (z w : X) (hx : (z : ℝ × ℝ).1 = (w : ℝ × ℝ).1)
     (hzw : z ≠ w) (h2 : (z : ℝ × ℝ).2 ≠ 0) : z ∉ JonesT ({w} : Set X) := by
@@ -1970,7 +1984,7 @@ lemma offbase (z w : X) (hx : (z : ℝ × ℝ).1 = (w : ℝ × ℝ).1)
       simp only [Prod.fst_neg]
       congr 1
       have := congrArg Prod.fst hzpt
-      simp at this
+      simp only [pt_fst, Prod.fst_neg] at this
       linarith
 
 lemma spta : ∀ p q : X, p ≠ q → p ∈ JonesT ({q} : Set X) → q ∉ JonesT ({p} : Set X) := by
@@ -2120,7 +2134,7 @@ lemma cut {C : Set (ℝ × ℝ)} (hpc : IsPreconnected C) (hCX : C ⊆ Xs) {r0 :
     subst h0
     obtain ⟨e, -, -⟩ := mem_leg hl
     have := congrArg Prod.snd e
-    simp at this
+    simp only [Prod.snd_zero, Prod.fst_zero, pt_snd, add_zero, one_mul] at this
     exact tn_ne_zero n this.symm
   obtain ⟨r, hr, hru, hrv⟩ := hpc _ _ (U_open n) hv hcover hCu hCv
   exact hrv (U_inter_Xs (hCX hr) hru)
@@ -2187,7 +2201,7 @@ public theorem disproved : ¬ Lewis157BellamyDendroidStrictPointTAsymmetryImplie
       _ ⟨hc1, hc2, hpL, zero_mem_L⟩ ?_ (hp s a hs)
     intro hA
     have := (L_bounds hA).2.1
-    simp [A] at this
+    simp only [A, Prod.neg_mk, neg_neg, neg_zero] at this
     linarith
   · -- `p` in the right fan: legs of the left fan converge to the origin through `A`
     have hsX : ∀ n, pt 0 (tn n) ∈ Xs := fun n => Or.inl (pt_tn_mem_L n)
@@ -2201,7 +2215,7 @@ public theorem disproved : ¬ Lewis157BellamyDendroidStrictPointTAsymmetryImplie
       _ ⟨hc1, hc2, hpN, zero_mem_negL⟩ ?_ (hp s a hs)
     intro hA
     have := (negL_bounds hA).1
-    simp [A] at this
+    simp only [A, Left.nonneg_neg_iff] at this
     linarith
 
 end
@@ -2406,7 +2420,7 @@ def prefixCodes (x : ℕ → Bool) : Set ℕ :=
 /-- Each set `prefixCodes x` is infinite. -/
 theorem prefixCodes_infinite (x : ℕ → Bool) : (prefixCodes x).Infinite := by
   refine infinite_range_of_injective fun n m h ↦ ?_
-  simpa using congrArg List.length (Encodable.encode_injective h)
+  simpa only [List.length_ofFn] using congrArg List.length (Encodable.encode_injective h)
 
 /-- For distinct `x` and `y`, `prefixCodes x` and `prefixCodes y` have finite intersection. -/
 theorem prefixCodes_inter_finite {x y : ℕ → Bool} (hxy : x ≠ y) :
@@ -2417,7 +2431,7 @@ theorem prefixCodes_inter_finite {x y : ℕ → Bool} (hxy : x ≠ y) :
   rintro _ ⟨⟨n, rfl⟩, ⟨m, hm⟩⟩
   refine ⟨n, ?_, rfl⟩
   have h := Encodable.encode_injective hm
-  have hnm : m = n := by simpa using congrArg List.length h
+  have hnm : m = n := by simpa only [List.length_ofFn] using congrArg List.length h
   subst hnm
   have hfun := List.ofFn_injective h
   simp only [Finset.coe_range, mem_Iio]
@@ -2489,7 +2503,8 @@ theorem continuum_le_mk_of_isEmbedding {ι : Type} [Infinite ι] {e : BetaNatRem
     refine not_mem_and_mem_of_inter_finite (prefixCodes_inter_finite hne) (u x) ⟨?_, ?_⟩
     · exact hsub x (hu x)
     · exact hsub y (show e (u x) ∈ cylinder (g y) from hxy ▸ hu x)
-  calc 𝔠 = #(ℕ → Bool) := by simp
+  calc 𝔠 = #(ℕ → Bool) := by simp only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat,
+      prod_const, lift_eq_id, id_eq, mk_eq_aleph0, two_power_aleph0]
     _ ≤ #(Finset (ι × Bool)) := mk_le_of_injective hinj
     _ = #ι := by
       rw [mk_finset_of_infinite, mk_prod, lift_id, lift_id, mk_bool]
@@ -2619,13 +2634,15 @@ theorem not_generates_of_finite {γ : Set (Set Y)} (hγ : γ.Finite) (hγc : ∀
   have hR_symm : ∀ {x y}, R x y → R y x := fun h U hU ↦ (h U hU).symm
   have hcls : ∀ x, IsOpen {y | R x y} := by
     intro x
-    have : {y | R x y} = ⋂ U ∈ γ, {y | x ∈ U ↔ y ∈ U} := by ext y; simp [R]
+    have : {y | R x y} = ⋂ U ∈ γ, {y | x ∈ U ↔ y ∈ U} := by ext y; simp only [mem_ofPred_eq,
+        mem_iInter, R]
     rw [this]
     refine hγ.isOpen_biInter fun U hU ↦ ?_
     by_cases hx : x ∈ U
-    · have : {y | x ∈ U ↔ y ∈ U} = U := by ext; simp [hx]
+    · have : {y | x ∈ U ↔ y ∈ U} = U := by ext; simp only [hx, true_iff, ofPred_mem_eq]
       rw [this]; exact (hγc U hU).isOpen
-    · have : {y | x ∈ U ↔ y ∈ U} = Uᶜ := by ext; simp [hx]
+    · have : {y | x ∈ U ↔ y ∈ U} = Uᶜ := by ext; simp only [hx, false_iff, mem_ofPred_eq,
+        mem_compl_iff]
       rw [this]; exact (hγc U hU).isClosed.isOpen_compl
   have hopen : ∀ S ∈ ℬ, IsOpen S := by
     intro S hS
@@ -2651,13 +2668,15 @@ theorem aleph0_le_of_split [Nonempty Y]
   have hγ : γ.Finite := Cardinal.lt_aleph0_iff_set_finite.1 (not_le.1 h)
   obtain ⟨x⟩ := ‹Nonempty Y›
   have hO : IsOpen {y | ∀ U ∈ γ, (x ∈ U ↔ y ∈ U)} := by
-    have : {y | ∀ U ∈ γ, (x ∈ U ↔ y ∈ U)} = ⋂ U ∈ γ, {y | x ∈ U ↔ y ∈ U} := by ext y; simp
+    have : {y | ∀ U ∈ γ, (x ∈ U ↔ y ∈ U)} = ⋂ U ∈ γ, {y | x ∈ U ↔ y ∈ U} := by ext y; simp only [
+        mem_ofPred_eq, mem_iInter]
     rw [this]
     refine hγ.isOpen_biInter fun U hU ↦ ?_
     by_cases hx : x ∈ U
-    · have : {y | x ∈ U ↔ y ∈ U} = U := by ext; simp [hx]
+    · have : {y | x ∈ U ↔ y ∈ U} = U := by ext; simp only [hx, true_iff, ofPred_mem_eq]
       rw [this]; exact (hγc U hU).isOpen
-    · have : {y | x ∈ U ↔ y ∈ U} = Uᶜ := by ext; simp [hx]
+    · have : {y | x ∈ U ↔ y ∈ U} = Uᶜ := by ext; simp only [hx, false_iff, mem_ofPred_eq,
+        mem_compl_iff]
       rw [this]; exact (hγc U hU).isClosed.isOpen_compl
   obtain ⟨C, hC, ⟨a, ha, haC⟩, ⟨b, hb, hbC⟩⟩ :=
     hsplit {y | ∀ U ∈ γ, (x ∈ U ↔ y ∈ U)} hO ⟨x, fun U _ ↦ Iff.rfl⟩
@@ -2758,7 +2777,7 @@ theorem map_A_iff (f : X) (j : ℕ ⊕ ℕ) (b : Bool) :
       refine RegularOpenStone.map_eq_of_val_eq f ?_
       change fib j false = interior (fib j true)ᶜ
       rw [(isClopen_fib j true).isClosed.isOpen_compl.interior_eq]
-      ext q; simp [fib]
+      ext q; simp only [fib, mem_ofPred_eq, mem_compl_iff, Bool.not_eq_true]
     rw [this, RegularOpenStone.map_compl]
     cases f.val (A j true) <;> simp
 
@@ -2767,7 +2786,8 @@ def cell (q₀ : Q) (J : Set (ℕ ⊕ ℕ)) : Set Q := {q | ∀ j ∈ J, P j q =
 
 /-- Cells are closed. -/
 theorem isClosed_cell (q₀ : Q) (J : Set (ℕ ⊕ ℕ)) : IsClosed (cell q₀ J) := by
-  have : cell q₀ J = ⋂ j ∈ J, {q | P j q = P j q₀} := by ext; simp [cell]
+  have : cell q₀ J = ⋂ j ∈ J, {q | P j q = P j q₀} := by ext; simp only [cell, Sum.forall,
+      mem_ofPred_eq, mem_iInter]
   rw [this]
   exact isClosed_biInter fun j _ ↦ isClosed_eq (continuous_P j) continuous_const
 
@@ -2807,7 +2827,7 @@ theorem cell_J (q₀ : Q) (F : Finset ℕ) :
     refine ⟨D.ext (funext fun n ↦ h (.inl n) (Or.inl ⟨n, rfl⟩)), fun i hi ↦
       h (.inr i) (Or.inr ⟨i, hi, rfl⟩)⟩
   · rintro ⟨h1, h2⟩ j (⟨n, rfl⟩ | ⟨i, hi, rfl⟩)
-    · simp [P, h1]
+    · simp only [P, h1]
     · exact h2 i hi
 
 /-- The cells `cell q₀ (J F)` are clopen. -/
@@ -2844,7 +2864,7 @@ theorem exists_cell_subset {U : Set Q} (hU : IsOpen U) {q : Q} (hq : q ∈ U) :
 
 /-- A regular open set contained in some point of `X` is nonempty. -/
 theorem nonempty_val_of_map {f : X} {U : RegOpen Q} (h : f.val U = true) : U.val.Nonempty := by
-  simpa using RegularOpenStone.nonempty_of_map f h h
+  simpa only [Std.le_refl, inf_of_le_left] using RegularOpenStone.nonempty_of_map f h h
 
 /-- Every nonempty open set of `X` contains the basic set of some cell. -/
 theorem exists_basic_N_subset {W : Set X} (hW : IsOpen W) {f : X} (hf : f ∈ W) :
@@ -2935,11 +2955,12 @@ theorem edAlgebraicWeight_of_isOpenEmbedding {Y : Type} [TopologicalSpace Y] [No
         | true =>
           left
           refine ⟨_, ⟨j, rfl⟩, ?_⟩
-          ext y; simp [gen, RegularOpenStone.basic, hb]
+          ext y; simp only [gen, RegularOpenStone.basic, preimage_ofPred_eq, mem_ofPred_eq, hb]
         | false =>
           right
           refine ⟨_, ⟨j, rfl⟩, ?_⟩
-          ext y; simp [gen, RegularOpenStone.basic, hb]
+          ext y; simp only [gen, RegularOpenStone.basic, preimage_ofPred_eq, mem_ofPred_eq, hb,
+              mem_compl_iff, Bool.not_eq_false]
       · rw [N, basic_cell_eq, he.isOpenMap.preimage_interior_eq_interior_preimage he.continuous]
         congr 1
         rw [sInter_image, biInter_image, preimage_iInter₂]
@@ -2970,10 +2991,10 @@ theorem aleph0_lt_topCellularity : ℵ₀ < topCellularity X := by
     obtain ⟨r, hr1, hr2⟩ := RegularOpenStone.nonempty_of_map g ha hb
     have e1 : r.1 = d := by
       have h : r ∈ cell (d, z₀) (J ∅) := hr1
-      rw [cell_J] at h; simpa using h.1
+      rw [cell_J] at h; simpa only [mem_preimage, mem_singleton_iff] using h.1
     have e2 : r.1 = d' := by
       have h : r ∈ cell (d', z₀) (J ∅) := hr2
-      rw [cell_J] at h; simpa using h.1
+      rw [cell_J] at h; simpa only [mem_preimage, mem_singleton_iff] using h.1
     exact hdd (e1.symm.trans e2)
   have hinj : Function.Injective U := by
     intro d d' h
@@ -2995,7 +3016,8 @@ theorem aleph0_lt_topCellularity : ℵ₀ < topCellularity X := by
   have hD : #D = #(ℕ → Bool) :=
     Cardinal.mk_congr ⟨D.val, D.mk, fun _ ↦ rfl, fun _ ↦ rfl⟩
   calc ℵ₀ < 2 ^ ℵ₀ := Cardinal.cantor _
-    _ = #D := by rw [hD]; simp
+    _ = #D := by rw [hD]; simp only [two_power_aleph0, mk_pi, mk_fintype, Fintype.card_bool,
+        Nat.cast_ofNat, prod_const, lift_eq_id, id_eq, mk_eq_aleph0]
     _ = #(range U) := (Cardinal.mk_range_eq U hinj).symm
     _ ≤ topCellularity X := le_csSup hbdd hmem
 
@@ -3179,7 +3201,8 @@ theorem disproved : ¬ Lewis14FiniteToOneOpenMapChainableLocalHomeoDecomposition
     exact hne (by simpa [he] using (hK i).2.2)
   have hnow := IsNowhereDense.iUnion
     (fun i ↦ knaster_indecomposable.isNowhereDense (hK i).1 (hK i).2.1.2 (hproper i))
-  simp [IsNowhereDense, hcov] at hnow
+  simp only [IsNowhereDense, hcov, isClosed_univ, IsClosed.closure_eq, interior_univ,
+      univ_nonempty, Nonempty.ne_empty] at hnow
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4484
 
@@ -3503,7 +3526,7 @@ theorem exists_dist_lt_of_forall_lt_eq {Y : Type*} [MetricSpace Y] [CompactSpace
     isClosed_iInter fun n ↦ isClosed_iInter fun _ ↦
       isClosed_eq ((hp n).comp continuous_fst) ((hp n).comp continuous_snd)
   have hmemC {N : ℕ} {q : Y × Y} : q ∈ C N ↔ ∀ n < N, p n q.1 = p n q.2 := by
-    simp [C]
+    simp only [mem_iInter, mem_ofPred_eq, C]
   have hdir : Directed (· ⊇ ·) C := fun a b ↦
     ⟨max a b, fun q hq ↦ hmemC.2 fun n hn ↦ hmemC.1 hq n (hn.trans_le (le_max_left a b)),
       fun q hq ↦ hmemC.2 fun n hn ↦ hmemC.1 hq n (hn.trans_le (le_max_right a b))⟩

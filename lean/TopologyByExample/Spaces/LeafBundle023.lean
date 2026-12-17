@@ -229,7 +229,7 @@ theorem pVal_le_third (n : ℕ) : pVal n ≤ 1 / 3 := by
   unfold pVal
   have h1 : ((3 : ℝ)⁻¹) ^ (n + 1) ≤ ((3 : ℝ)⁻¹) ^ 1 :=
     pow_le_pow_of_le_one (by positivity) (by norm_num) (Nat.succ_le_succ (Nat.zero_le n))
-  simpa using h1
+  simpa only [inv_pow, one_div, ge_iff_le, pow_one] using h1
 
 theorem mVal_lt_one (n : ℕ) : mVal n < 1 := by
   unfold mVal
@@ -529,7 +529,7 @@ private theorem semiHausdorff_zero {x y : IntervalAbsorbingTails} (hxy' : ofX x 
   refine ⟨U, isRegularOpen_of_closed_sandwich hUopen hFclosed
     (fun z (hz : |(ofX z).val| < η) ↦ le_of_lt hz) hint, ?_, ?_⟩
   · change |(ofX x).val| < η
-    rw [hx0]; simpa [zeroPt] using hη_pos
+    rw [hx0]; simpa only [zeroPt, abs_zero] using hη_pos
   · intro hyU
     have : |(ofX y).val| < η := hyU
     linarith
@@ -852,7 +852,7 @@ private theorem semiHausdorff_other {x y : IntervalAbsorbingTails} (hxy' : ofX x
         linarith
   refine ⟨U, isRegularOpen_of_closed_sandwich hUopen hFclosed
     (fun z (hz : |(ofX z).val - (ofX x).val| < r) ↦ Or.inl (le_of_lt hz)) hint, ?_, ?_⟩
-  · change |(ofX x).val - (ofX x).val| < r; simpa using hr
+  · change |(ofX x).val - (ofX x).val| < r; simpa only [sub_self, abs_zero] using hr
   · intro hyU
     change |(ofX y).val - (ofX x).val| < r at hyU
     exact absurd (lt_trans hyU hry) (lt_irrefl _)
@@ -979,7 +979,7 @@ private theorem exists_tail_to_m_path {n : ℕ} {ε δ : ℝ} (hε : 0 < ε) (h�
       · nlinarith [hu1, ht]
       · nlinarith [hu1, hu2, t.property.1]
     · left
-      simp [mPt, hε]
+      simp only [mPt, sub_self, abs_zero, hε]
   have hf_cont : Continuous (fun t ↦ toX (f t)) := by
     rw [continuous_iff_continuousAt]
     intro t
@@ -1003,7 +1003,7 @@ private theorem exists_tail_to_m_path {n : ℕ} {ε δ : ℝ} (hε : 0 < ε) (h�
       obtain ⟨O, hOW, hOopen, hmO⟩ := mem_nhds_iff.1 hW
       have hmO' : mPt n ∈ toX ⁻¹' O := by
         have hft : f t = mPt n := by dsimp only [f]; exact ite_eq_right_iff.2 fun h ↦ (ht h).elim
-        simpa [hft] using hmO
+        simpa only [mem_preimage, hft] using hmO
       obtain ⟨δ', hδ', htail⟩ := (isOpen_iff.1 hOopen).2 n hmO'
       let cut : ℝ := 1 - δ' / (u.val - pVal n)
       have hcut_lt : cut < (t : ℝ) := by
@@ -1020,10 +1020,11 @@ private theorem exists_tail_to_m_path {n : ℕ} {ε δ : ℝ} (hε : 0 < ε) (h�
           have h2 : (1 - (s : ℝ)) * (u.val - pVal n) < δ' := (lt_div_iff₀ (sub_pos.2 hu1)).1 h1
           linarith
       · have hfs : f s = mPt n := by dsimp only [f]; exact ite_eq_right_iff.2 fun h ↦ (hs1 h).elim
-        simpa [hfs] using hmO'
+        simpa only [hfs, mem_preimage] using hmO'
   have hf0 : (f 0).val = u.val := by
     have h01 : ((0 : unitInterval) : ℝ) < 1 := by norm_num
-    dsimp only [f]; rw [ite_eq_left_iff.2 fun h ↦ (h h01).elim]; simp
+    dsimp only [f]; rw [ite_eq_left_iff.2 fun h ↦ (h h01).elim]; simp only [Icc.coe_zero, sub_zero,
+        one_mul, add_sub_cancel]
   have hf1 : (f 1).val = (mPt n).val := by
     have h11 : ¬ (((1 : unitInterval) : ℝ) < 1) := by norm_num
     dsimp only [f]; rw [ite_eq_right_iff.2 fun h ↦ (h11 h).elim]
@@ -1112,12 +1113,12 @@ private theorem locallyArc_zero {x : IntervalAbsorbingTails} {U : Set IntervalAb
       _ < α * η + β * η := by
           rcases eq_or_lt_of_le hα with rfl | hαpos
           · have hβ1 : β = 1 := by linarith
-            subst hβ1; simpa using htb
+            subst hβ1; simpa only [zero_mul, one_mul, zero_add, gt_iff_lt] using htb
           · nlinarith [hta, htb]
       _ = η := by nlinarith
   refine ⟨V, hVopen, ?_, hVU, ⟨fun a b hab ↦ exists_straight_path_in hVconv hab⟩⟩
   change |(ofX x).val| < η
-  rw [hx0]; simpa [zeroPt] using hη_pos
+  rw [hx0]; simpa only [zeroPt, abs_zero] using hη_pos
 
 private theorem locallyArc_mPt {x : IntervalAbsorbingTails} {U : Set IntervalAbsorbingTails}
     (hU : IsOpen U) (hxU : x ∈ U) {n : ℕ} (hxn : ofX x = mPt n) :
@@ -1187,7 +1188,7 @@ private theorem locallyArc_mPt {x : IntervalAbsorbingTails} {U : Set IntervalAbs
         _ < α * ε + β * ε := by
             rcases eq_or_lt_of_le hα with rfl | hαpos
             · have hβ1 : β = 1 := by linarith
-              subst hβ1; simpa using ht₂
+              subst hβ1; simpa only [zero_mul, one_mul, zero_add, gt_iff_lt] using ht₂
             · nlinarith [ht₁, ht₂]
         _ = ε := by nlinarith
     have hV₂_conv : Convex ℝ ((fun t : Base ↦ t.val) '' (toX ⁻¹' V₂)) := by
@@ -1200,7 +1201,7 @@ private theorem locallyArc_mPt {x : IntervalAbsorbingTails} {U : Set IntervalAbs
       change pVal n < α * t₁.val + β * t₂.val ∧ α * t₁.val + β * t₂.val < pVal n + δ
       rcases eq_or_lt_of_le hα with rfl | hαpos
       · have hβ1 : β = 1 := by linarith
-        subst hβ1; simpa using ht₂
+        subst hβ1; simpa only [zero_mul, one_mul, zero_add] using ht₂
       · exact ⟨by nlinarith [ht₁.1, ht₂.1], by nlinarith [ht₁.2, ht₂.2]⟩
     have hjoin_21 : ∀ (u v : V), (pVal n < (ofX u.val).val ∧ (ofX u.val).val < pVal n + δ) →
         |(ofX v.val).val - mVal n| < ε → ∃ p : Path u v, Function.Injective p := by
@@ -1232,7 +1233,7 @@ private theorem locallyArc_mPt {x : IntervalAbsorbingTails} {U : Set IntervalAbs
             else
               p₂V ⟨2 * (t : ℝ) - 1, by constructor <;> linarith [t.property.2, not_le.1 hle]⟩ := by
           intro t
-          simp [Path.trans_apply]
+          simp only [mem_ofPred_eq, WithTopology.toTopology_ofTopology, Path.trans_apply, one_div]
         rw [htrans_eval t₁, htrans_eval t₂] at h
         split_ifs at h with h1 h2 h2
         · have heq := hp₁_inj h
@@ -1327,7 +1328,7 @@ private theorem locallyArc_other {x : IntervalAbsorbingTails} {U : Set IntervalA
       _ < α * r + β * r := by
           rcases eq_or_lt_of_le hα with rfl | hαpos
           · have hβ1 : β = 1 := by linarith
-            subst hβ1; simpa using htb
+            subst hβ1; simpa only [zero_mul, one_mul, zero_add, gt_iff_lt] using htb
           · nlinarith [hta, htb]
       _ = r := by nlinarith
   refine ⟨V, hVopen, by change |(ofX x).val - (ofX x).val| < r; simpa using hr, hVU,
@@ -1551,8 +1552,8 @@ theorem no_embedded_arc_between (n : ℕ) (γ : Path (toX (aPt n)) (toX (bPt n))
   obtain ⟨u, v, hu, hv, ht₁u, ht₀v, huv⟩ := t2_separation ht₁_ne
   obtain ⟨U, hU, rfl⟩ := hγ.isInducing.isOpen_iff.1 hu
   obtain ⟨V, hV, rfl⟩ := hγ.isInducing.isOpen_iff.1 hv
-  have hpU : pPt n ∈ toX ⁻¹' U := by simpa [ht₁] using ht₁u
-  have hmV : mPt n ∈ toX ⁻¹' V := by simpa [ht₀] using ht₀v
+  have hpU : pPt n ∈ toX ⁻¹' U := by simpa only [mem_preimage, ht₁] using ht₁u
+  have hmV : mPt n ∈ toX ⁻¹' V := by simpa only [mem_preimage, ht₀] using ht₀v
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 (isOpen_iff.1 hU).1 (pPt n) hpU
   obtain ⟨δ, hδ, htail⟩ := (isOpen_iff.1 hV).2 n hmV
   obtain ⟨z, ⟨t, _, rfl⟩, hz1, hz2⟩ := hC₁_tail (min ε δ) (lt_min hε hδ)
@@ -1711,8 +1712,8 @@ noncomputable def ptTop (r : ℝ) (b : Bool) : Path (pt r) (top b) where
         have ht' : ¬ (t : ℝ) < 1 := ht
         change (if (t : ℝ) < 1 then pt (r + t) else top b) = _
         simp only [ht', ite_false]⟩)
-  source' := by simp
-  target' := by simp
+  source' := by simp only [Icc.coe_zero, zero_lt_one, ↓reduceIte, add_zero]
+  target' := by simp only [Icc.coe_one, lt_self_iff_false, ↓reduceIte]
 
 /-- The arc from a point of the line to an extra point is injective. -/
 theorem injectivePtTop (r : ℝ) (b : Bool) : Injective (ptTop r b) := by
@@ -1739,8 +1740,8 @@ noncomputable def topTop (b c : Bool) : Path (top b) (top c) where
     · exact ⟨b, by simp [h0]⟩
     · have h1 : ¬ (t : ℝ) < 1 := fun h1 ↦ ht ⟨lt_of_le_of_ne t.property.1 (Ne.symm h0), h1⟩
       exact ⟨c, by simp [h0, h1]⟩
-  source' := by simp
-  target' := by simp
+  source' := by simp only [Icc.coe_zero, ↓reduceIte]
+  target' := by simp only [Icc.coe_one, one_ne_zero, ↓reduceIte, lt_self_iff_false]
 
 /-- The arc between two distinct extra points is injective. -/
 theorem injectiveTopTop {b c : Bool} (hbc : b ≠ c) : Injective (topTop b c) := by
@@ -1750,7 +1751,7 @@ theorem injectiveTopTop {b c : Bool} (hbc : b ≠ c) : Injective (topTop b c) :=
     intro u
     change θ (if (u : ℝ) = 0 then top b else if (u : ℝ) < 1 then pt u else top c) = u
     split_ifs with h0 h1
-    · change (if b = b then (0 : ℝ) else 1) = u; simp [h0]
+    · change (if b = b then (0 : ℝ) else 1) = u; simp only [↓reduceIte, h0]
     · rfl
     · change (if c = b then (0 : ℝ) else 1) = u
       simp only [Ne.symm hbc, ite_false]
@@ -1762,8 +1763,8 @@ theorem injectiveTopTop {b c : Bool} (hbc : b ≠ c) : Injective (topTop b c) :=
 noncomputable def seg (r s : ℝ) : Path (pt r) (pt s) where
   toFun u := pt (r + (u : ℝ) * (s - r))
   continuous_toFun := continuousPt.comp (by fun_prop)
-  source' := by simp
-  target' := by simp
+  source' := by simp only [Icc.coe_zero, zero_mul, add_zero]
+  target' := by simp only [Icc.coe_one, one_mul, add_sub_cancel]
 
 /-- A segment between distinct points is injective. -/
 theorem injectiveSeg {r s : ℝ} (h : r ≠ s) : Injective (seg r s) := by
@@ -1794,7 +1795,8 @@ theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSp
       obtain ⟨a, ha, rfl⟩ := hx
       obtain ⟨c, hc, rfl⟩ := hy
       refine ⟨seg a c, injectiveSeg fun h ↦ hxy (h ▸ rfl), fun u ↦ ⟨_, ?_, rfl⟩⟩
-      simpa [smul_eq_mul] using (convex_Ioo (r - ε) (r + ε)).add_smul_sub_mem ha hc u.property
+      simpa only [mem_Ioo,
+          smul_eq_mul] using (convex_Ioo (r - ε) (r + ε)).add_smul_sub_mem ha hc u.property
   · rw [hU.2 ⟨b, hx⟩]
     exact ⟨univ, isOpen_univ, mem_univ _, subset_rfl, injectivelyPathConnectedSpaceUniv⟩
 
@@ -1925,14 +1927,14 @@ private theorem open_agreement (F G : Schedule) : IsOpen {t | branch F t = branc
     by_cases hu : u ≤ t
     · left
       have hh := congrFun (congrArg Space.hist (show branch F t = branch G t from ht)) u
-      simpa [branch, hu] using hh
+      simpa only [branch, hu, ↓reduceIte] using hh
     by_cases h : u ≤ z
     · have h' := lt_min_iff.mp (h.trans_lt hz)
       exact Or.inl ((hf u ⟨lt_of_not_ge hu, h'.1⟩).trans (hg u ⟨lt_of_not_ge hu, h'.2⟩).symm)
     exact Or.inr (lt_of_not_ge h)
   rcases he with he | he
-  · simp [branch, he]
-  · simp [branch, he.not_ge]
+  · simp only [branch, he]
+  · simp only [branch, he.not_ge, ↓reduceIte]
 
 /-- Each schedule gives an open embedding of the real line. -/
 theorem embedding (F : Schedule) : IsOpenEmbedding (branch F) := by
@@ -2044,7 +2046,7 @@ private theorem fusion (s : ℕ → State) (h : ∀ i, Next (s i) (s (i + 1)).x)
     have hn : L ≤ v := not_lt.mp hv
     refine ⟨v+1, by linarith, fun u hu' ↦ ?_⟩
     have he := hn.trans_lt hu'.1
-    simp [f, he.not_gt, he.ne']
+    simp only [he.not_gt, ↓reduceIte, he.ne', f]
   exact ⟨L, fun r ↦ ⟨f r, gaps r⟩, tendsto_atTop_ciSup hm.monotone hbd,
     fun i ↦ ⟨hl i, hu i⟩, fun r ↦ by simp [f], agrees⟩
 

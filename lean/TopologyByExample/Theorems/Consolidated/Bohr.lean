@@ -175,7 +175,8 @@ private theorem slots {n W J : ℕ} (x : ℕ) (hx : 2 * n + 2 ≤ x) (j : Fin n)
   have hs : (∑ i : S, 2 * (w i.val) ^ 2) ≤ n * (2 * (x ^ W) ^ 2) := by
     apply (Finset.sum_le_sum (g := fun _ ↦ 2 * (x ^ W) ^ 2)
       (fun i _ ↦ Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left (h i.val i.property) 2))).trans
-    simpa using Nat.mul_le_mul_right (2 * (x ^ W) ^ 2) hS
+    simpa only [Finset.sum_const, Finset.card_univ,
+        Nat.nsmul_eq_mul] using Nat.mul_le_mul_right (2 * (x ^ W) ^ 2) hS
   rw [hJ, pow_add x (2 * W) 2, mul_comm 2 W, pow_mul x W 2]
   nlinarith [Nat.mul_le_mul_left ((x ^ W) ^ 2) h3]
 
@@ -190,7 +191,7 @@ private theorem total {n : ℕ} (b : Fin n → ℕ) (x : ℕ) (hx : 2 * n + 2 �
     refine (Finset.prod_le_prod (g := fun _ ↦ 2 ^ (2 * x ^ 2))
       (fun i _ ↦ Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left 2
         (Nat.pow_le_pow_left (h i) 2)))).trans ?_
-    simp
+    simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, Std.le_refl]
   refine lt_of_le_of_lt (Nat.mul_le_mul Nat.lt_two_pow_self.le h4) ?_
   rw [← pow_mul, ← pow_add, mul_comm _ n]
   exact Nat.pow_lt_pow_right (by decide) (h3.trans_le (Nat.pow_le_pow_right h1 (by omega)))
@@ -362,7 +363,7 @@ private theorem positive {x : Pair} (hx : x ≠ 0) : 0 < sizeQ x := by
   unfold sizeQ
   by_cases h : x.1 = 0
   · have h' : x.2 ≠ 0 := fun e => hx (Prod.ext h e)
-    simpa [h] using normSq_pos.mpr h'
+    simpa only [h, map_zero, zero_add, normSq_pos, ne_eq] using normSq_pos.mpr h'
   exact add_pos_of_pos_of_nonneg (normSq_pos.mpr h) (normSq_nonneg _)
 
 private theorem bar_left (x : Pair) : barQ x ⊙ x = ((sizeQ x : ℂ), 0) := by
@@ -373,11 +374,13 @@ private theorem bar_right (x : Pair) : x ⊙ barQ x = ((sizeQ x : ℂ), 0) := by
 
 private theorem prodQ_ne {x y : Pair} (hx : x ≠ 0) (hy : y ≠ 0) : x ⊙ y ≠ 0 := by
   intro e
-  have h : barQ x ⊙ (x ⊙ y) = 0 := by rw [e]; simp [prodQ]
+  have h : barQ x ⊙ (x ⊙ y) = 0 := by rw [e]; simp only [prodQ, Prod.fst_zero, mul_zero,
+      Prod.snd_zero, map_zero, sub_self, add_zero, Prod.mk_eq_zero, and_self]
   rw [← prodQ_assoc, bar_left] at h
   have ne := (positive hx).ne'
   apply hy
-  simpa [prodQ, ne, Prod.ext_iff] using h
+  simpa only [Prod.ext_iff, Prod.fst_zero, Prod.snd_zero, prodQ, zero_mul, sub_zero, add_zero,
+      mul_eq_zero, ofReal_eq_zero, ne, false_or] using h
 
 private theorem prodQ_cont : Continuous (fun p : Pair × Pair => p.1 ⊙ p.2) := by
   unfold prodQ
@@ -407,30 +410,35 @@ private theorem A_ne {q : Pair} (hq : q ≠ 0) {s : ℝ} (hs : s < 1) : A q s �
   have hne : (1 - s + s * (conj q.2 - q.2) : ℂ) ≠ 0 := by
     intro he
     have hh := congrArg Complex.re he
-    simp at hh
+    simp only [add_re, sub_re, one_re, ofReal_re, mul_re, conj_re, sub_self, mul_zero, ofReal_im,
+        sub_im, conj_im, zero_mul, add_zero, zero_re] at hh
     linarith
   have he : q.1 = 0 := (mul_eq_zero.mp (show q.1 * _ = 0 from h1)).resolve_right hne
   apply hq
   apply Prod.ext he
-  simpa [A, he] using h2
+  simpa only [Prod.snd_zero, A, he, zero_mul, map_zero, ofReal_zero, mul_zero, add_zero, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true, pow_eq_zero_iff, map_eq_zero] using h2
 
 private theorem p_ne {z : ℂ} (hz : z ≠ 0) (s : ℝ) : p z s ≠ 0 := by
   intro h
-  have hs : s = 0 := by simpa [p] using congrArg Prod.fst h
+  have hs : s = 0 := by simpa only [p, Prod.fst_zero, ofReal_eq_zero] using congrArg Prod.fst h
   exact hz (by simpa [p, hs] using congrArg Prod.snd h)
 
 private theorem B_ne {q : Pair} (hq : q ≠ 0) (s : ℝ) : B q s ≠ 0 := by
-  have hb : barQ q ≠ 0 := by simpa [barQ, Prod.ext_iff] using hq
+  have hb : barQ q ≠ 0 := by simpa only [barQ, ne_eq, Prod.ext_iff, Prod.fst_zero, map_eq_zero,
+      Prod.snd_zero, neg_eq_zero, not_and] using hq
   exact prodQ_ne (prodQ_ne (prodQ_ne (prodQ_ne (p_ne one_ne_zero _) hb)
     (p_ne I_ne_zero _)) hb) (p_ne (neg_ne_zero.mpr I_ne_zero) _)
 
 private theorem B_one (q : Pair) : q ⊙ B q 1 ⊙ q = (((sizeQ q : ℂ) ^ 2), 0) := by
-  have h (z : ℂ) : p z 1 = oneQ := by simp [p, oneQ]
-  have hl (x : Pair) : oneQ ⊙ x = x := by simp [prodQ, oneQ]
-  have hr (x : Pair) : x ⊙ oneQ = x := by simp [prodQ, oneQ]
+  have h (z : ℂ) : p z 1 = oneQ := by simp only [p, ofReal_one, sub_self, zero_mul, oneQ]
+  have hl (x : Pair) : oneQ ⊙ x = x := by simp only [prodQ, oneQ, one_mul, zero_mul, sub_zero,
+      add_zero, Prod.mk.eta]
+  have hr (x : Pair) : x ⊙ oneQ = x := by simp only [prodQ, oneQ, mul_one, map_zero, mul_zero,
+      sub_zero, map_one, zero_add, Prod.mk.eta]
   simp only [B, h, hl, hr, prodQ_assoc, bar_left]
   rw [← prodQ_assoc, bar_right]
-  simp [prodQ, pow_two]
+  simp only [prodQ, map_zero, mul_zero, sub_zero, conj_ofReal, zero_mul, add_zero, pow_two]
 
 private def middle (q : Pair) (s : ℝ) : Pair :=
   if s ≤ 1 then A q s else B q (s - 1)
@@ -504,7 +512,7 @@ theorem turn_cont : Continuous turn :=
 theorem turn_six (x : Pair) : turn (turn (turn (turn (turn (turn x))))) = x := by
   have hw : ω ^ 6 = 1 := by rw [show 6 = 3 * 2 from rfl, pow_mul, ω_cube, one_pow]
   apply Prod.ext
-  · simp [turn]
+  · simp only [turn, neg_neg]
   · change ω * (ω * (ω * (ω * (ω * (ω * x.2))))) = x.2
     linear_combination x.2 * hw
 
@@ -552,7 +560,8 @@ private theorem rotate_ne (a : Label) {x : Pair} (hx : x ≠ 0) : rotate a x ≠
   have he (n : ℕ) : turn^[n] 0 = 0 := by
     induction n with
     | zero => rfl
-    | succ n ih => rw [Function.iterate_succ_apply', ih]; simp [turn]
+    | succ n ih => rw [Function.iterate_succ_apply', ih]; simp only [turn, Prod.fst_zero, neg_zero,
+        Prod.snd_zero, mul_zero, Prod.mk_eq_zero, and_self]
   intro h
   apply hx
   have e := rotate_cancel (-a) x
@@ -584,7 +593,7 @@ private def dot (x y : Pair) : ℝ :=
 
 private theorem dot_turn {x : Pair} (hx : x ≠ 0) : dot x (turn x) < 0 := by
   have he : dot x (turn x) = -normSq x.1 - normSq x.2 / 2 := by
-    simp [dot, turn, ω, Complex.normSq_apply]
+    simp only [dot, turn, ω, neg_re, mul_neg, neg_im, mul_re, mul_im, normSq_apply, neg_add_rev]
     ring
   rw [he]
   have hp := positive hx
@@ -618,7 +627,7 @@ private def combine (a : Labels n) (x : Weights n) : List (Fin n) → Pair
 private theorem combine_ne (a : Labels n) (x : Weights n) (l : List (Fin n)) :
     combine a x l ≠ 0 := by
   induction l with
-  | nil => simp [combine]
+  | nil => simp only [combine, ne_eq, Prod.mk_eq_zero, one_ne_zero, and_true, not_false_eq_true]
   | cons _ _ ih => exact step_ne _ ih _
 
 private theorem combine_cont (a : Labels n) (l : List (Fin n)) :
@@ -631,7 +640,7 @@ private theorem combine_turn (a b : Labels n) (x : Weights n)
     (h : ∀ i, x i ≠ 0 → b i = a i + 1) (l : List (Fin n))
     (h1 : ∃ i ∈ l, x i = 1) : combine b x l = turn (combine a x l) := by
   induction l with
-  | nil => simp at h1
+  | nil => simp only [List.not_mem_nil, false_and, exists_false] at h1
   | cons i l ih =>
     simp only [combine]
     by_cases hi : x i = 1
@@ -804,7 +813,7 @@ private theorem preserve (u : Stage k) {q : ℤ} (hq : 0 < q) (ho : Odd q)
     change (x + u.p * q + s) / (2 * u.p) = (x + u.p * q) / (2 * u.p)
     rw [h1, ← add_assoc, add_right_comm, Int.add_mul_ediv_left _ _ hp,
       Int.add_mul_ediv_left _ _ hp, h]
-  · simpa [extend, add_right_comm x s u.p, h] using e
+  · simpa only [extend, add_right_comm x s u.p, h, ne_eq, add_left_inj] using e
 
 private def periodic (u : Stage k) : Prop :=
   ∀ x t, u.left (x + 2 * u.p * t) = u.left x ∧ u.right (x + 2 * u.p * t) = u.right x
@@ -928,7 +937,7 @@ private theorem red_norm (x : Vec d) : ‖red x‖ ≤ ‖x‖ := by
   apply le_trans _ (norm_le_pi_norm x i)
   change ‖(x i : UnitAddCircle)‖ ≤ ‖x i‖
   rw [UnitAddCircle.norm_eq, Real.norm_eq_abs]
-  simpa using round_le (x i) 0
+  simpa only [Int.cast_zero, sub_zero] using round_le (x i) 0
 
 private theorem red_lift (x : Tor d) : ∃ v : Vec d, red v = x ∧ ‖v‖ ≤ ‖x‖ := by
   have hv (i : Fin d) : ∃ t : ℝ, (t : UnitAddCircle) = x i ∧ |t| = ‖x i‖ := by
@@ -952,7 +961,8 @@ private theorem rounding (H : AddSubgroup (Tor d)) {ε : ℝ} (he : 0 < ε) (v :
   obtain ⟨B, hs, heq, hi⟩ := exists_linearIndependent ℝ (lattice H ε)
   have hf := hi.finite
   let _ := Fintype.ofFinite B
-  have hcard : Fintype.card B ≤ d := by simpa [Vec] using hi.fintype_card_le_finrank
+  have hcard : Fintype.card B ≤ d := by simpa only [Vec, fintypeCard_eq_ncard,
+      Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using hi.fintype_card_le_finrank
   rw [← heq] at hv
   obtain ⟨f, h⟩ := Submodule.mem_span_iff_of_fintype.mp hv
   let u := ∑ b : B, round (f b) • b.val
@@ -1008,10 +1018,11 @@ private theorem span_small (H : AddSubgroup (Tor d)) {ε : ℝ} (he : 0 < ε) (x
     · linarith [ub m]
   have hp : (m : ℝ) • u 1 ∈ P := by
     rw [Nat.cast_smul_eq_nsmul]
-    simpa using P.add_mem (all m) hm''
+    simpa only [nsmul_eq_mul, sub_add_cancel] using P.add_mem (all m) hm''
   refine ⟨u 1, ?_, ?_⟩
   · have hn : (m : ℝ) ≠ 0 := by positivity
-    simpa [smul_smul, hn] using P.smul_mem (m : ℝ)⁻¹ hp
+    simpa only [smul_smul, ne_eq, hn, not_false_eq_true, inv_mul_cancel₀,
+        one_smul] using P.smul_mem (m : ℝ)⁻¹ hp
   · rw [hu, one_smul, sub_sub_cancel]
     exact ha _
 
@@ -1215,7 +1226,7 @@ private theorem slow_growth (a : ℕ → ℕ) (n k : ℕ) (hn : 0 < n) (hk : k �
     have block (t : ℕ) (ht : t ≤ n) :
         n * a (j*n) + t * a (j*n) ≤ n * a (j*n + t) := by
       induction t with
-      | zero => simp
+      | zero => simp only [zero_mul, add_zero, Std.le_refl]
       | succ t ih =>
         have hl := ih (by omega)
         have hm : a (j*n) ≤ a (j*n+t) :=
@@ -1227,7 +1238,7 @@ private theorem slow_growth (a : ℕ → ℕ) (n k : ℕ) (hn : 0 < n) (hk : k �
           omega))
     apply Nat.le_of_mul_le_mul_left _ hn
     rw [Nat.succ_mul j]
-    simpa [two_mul, Nat.mul_add] using block n le_rfl
+    simpa only [two_mul, Nat.mul_add] using block n le_rfl
   have exp (i : ℕ) (hi : i ≤ n * k) : 2 ^ i ≤ a (i * n) := by
     induction i with
     | zero => simp only [pow_zero, Nat.zero_mul]; exact ha
@@ -1343,8 +1354,8 @@ private theorem cover (R : X → X → Prop) (n k r : ℕ)
     refine ⟨Fin.cons V C, ?_, ?_⟩
     · intro i
       cases i using Fin.cases with
-      | zero => simpa
-      | succ i => simpa using hc i
+      | zero => simpa only [Fin.cons_zero]
+      | succ i => simpa only [Fin.cons_succ] using hc i
     intro x hx
     by_cases h : x ∈ V
     · exact ⟨0, by simpa⟩
@@ -1373,7 +1384,7 @@ private theorem weight (R : X → X → Prop) (r : ℕ) (hr : 0 < r) (U : Finset
       (div_le_one hp).mpr (sub_le_self _ (by positivity))⟩
   · intro x hx
     have hz : d x = 0 := Nat.eq_zero_of_le_zero (Nat.find_min' (ex x) (Or.inl ⟨x, hx, rfl⟩))
-    simp [w, hz, hp.ne']
+    simp only [hz, CharP.cast_eq_zero, sub_zero, ne_eq, hp.ne', not_false_eq_true, div_self, w]
   · intro x hx
     obtain ⟨u, hu, he⟩ := (hs x).resolve_right (by intro h; simp [w, h] at hx)
     exact ⟨u, hu, he.mono (hd x)⟩
@@ -1576,7 +1587,7 @@ private theorem wave_coins (x : UnitAddCircle) :
 
 private theorem binom (n : ℕ) : (n+1) * (Nat.centralBinom n)^2 ≤ (4^n)^2 := by
   induction n with
-  | zero => simp
+  | zero => simp only [zero_add, Nat.centralBinom_zero, one_pow, mul_one, pow_zero, Std.le_refl]
   | succ n ih =>
     have h : (n+1+1) * (2*(2*n+1))^2 ≤ (n+1)^2 * 4^2 * (n+1) := by
       nlinarith
@@ -1605,7 +1616,7 @@ private theorem card_near (k H : ℕ) (a : ℝ) :
   by_cases h : T.Nonempty
   swap
   · change T.card ≤ _
-    simp [not_nonempty_iff_eq_empty.mp h]
+    simp only [not_nonempty_iff_eq_empty.mp h, card_empty, zero_le]
   obtain ⟨s,hs,hmin⟩ := exists_min_image T card h
   let I := Icc s.card (s.card + 2*H)
   let U := fun r => powersetCard r (univ : Finset (Fin (2*k)))
@@ -1624,7 +1635,7 @@ private theorem card_near (k H : ℕ) (a : ℝ) :
   refine (sum_le_sum hle).trans_eq ?_
   rw [sum_const,smul_eq_mul]
   congr 1
-  simp [I]
+  simp only [Nat.card_Icc, I]
   omega
 
 
@@ -1771,7 +1782,7 @@ private def walks (R : X → X → Prop) [DecidableRel R] : ℕ → X → Finset
 private theorem walk_count (hd : ∀ x, Nat.card {y // x = y ∨ R x y} ≤ D) (x : X) :
     (walks R m x).card ≤ D ^ m := by
   induction m generalizing x with
-  | zero => simp [walks]
+  | zero => simp only [walks, card_singleton, pow_zero, Std.le_refl]
   | succ m ih =>
     rw [walks]
     refine card_biUnion_le.trans ((sum_le_sum (g := fun _ ↦ D ^ m)
@@ -1845,14 +1856,14 @@ public theorem connected_sets {X : Type} [Fintype X] (R : X → X → Prop) {D T
   refine ⟨U, ?_, ?_, ?_⟩
   · refine (card_filter_le ..).trans (card_biUnion_le.trans ?_)
     refine (sum_le_sum (g := fun _ ↦ D ^ (2 * T)) (fun x _ ↦ walk_count hd x)).trans ?_
-    simp
+    simp only [sum_const, card_univ, Nat.nsmul_eq_mul, Std.le_refl]
   · intro s h
     obtain ⟨hw,he⟩ := mem_filter.mp h
     obtain ⟨x,_,hx⟩ := mem_biUnion.mp hw
     exact ⟨he,fun _ ha _ hb ↦ ⟨_, (visited hx ha).symm.trans (visited hx hb)⟩⟩
   intro P r hr hU u
   by_contra! h
-  have one : ({u} : Finset X).card ≤ T := by simpa
+  have one : ({u} : Finset X).card ≤ T := by simpa only [card_singleton]
   obtain ⟨y,hy,m,hm⟩ := outside h one
   obtain ⟨a,ha,_,_,_,hp,_⟩ := crossing hs P hr (mem_singleton_self u) hm hy
   obtain rfl := mem_singleton.mp ha
@@ -1864,7 +1875,7 @@ public theorem connected_sets {X : Type} [Fintype X] (R : X → X → Prop) {D T
       change {a} ∈ walks R (1 + 1) a
       have loop (j : ℕ) : ({a} : Finset X) ∈ walks R j a := by
         induction j with
-        | zero => simp [walks]
+        | zero => simp only [walks, mem_singleton]
         | succ j ih =>
           rw [walks]
           exact mem_biUnion.mpr ⟨a,mem_filter.mpr ⟨mem_univ _,Or.inl rfl⟩,
@@ -1992,7 +2003,7 @@ public theorem ball_size [∀ i, Finite (V i)]
   let R := IntervalEdge B a b
   induction r with
   | zero =>
-    simp [Nat.card_eq_fintype_card,Reach]
+    simp only [Reach, Nat.card_eq_fintype_card, Fintype.card_unique, pow_zero, Std.le_refl]
   | succ r ih =>
     let I := univ.filter (Reach R r x)
     let S (y : (j : Fin n) → V j) := univ.filter (Adj R y)
@@ -2237,8 +2248,9 @@ private theorem replaceSlot_other (ω : Omega V Y) (i : Fin n) (x : State V) (b 
     replaceSlot ω i x b j y = ω j y := by
   classical
   by_cases h : j = i
-  · subst j; simp [replaceSlot,Ne.symm hn]
-  simp [replaceSlot,h]
+  · subst j; simp only [replaceSlot, update_self, ne_eq, Ne.symm hn, not_false_eq_true,
+      update_of_ne]
+  simp only [replaceSlot, ne_eq, h, not_false_eq_true, update_of_ne]
 
 private theorem resample (E : Finset (Omega V Y)) (i : Fin n) (x : State V)
     (hs : ∀ ω ∈ E, ∀ b, replaceSlot ω i x b ∈ E) (U : Finset (Y i))
@@ -2254,7 +2266,7 @@ private theorem resample (E : Finset (Omega V Y)) (i : Fin n) (x : State V)
     obtain ⟨h1,h2⟩ := Prod.mk.inj e
     have h3 : replaceSlot ω i x b = replaceSlot τ i x c := congrArg Subtype.val h1
     have h4 : ω i x = τ i x := congrArg Subtype.val h2
-    have he : b = c := by simpa [replaceSlot] using congrFun (congrFun h3 i) x
+    have he : b = c := by simpa only [replaceSlot, update_self] using congrFun (congrFun h3 i) x
     have hωτ : ω = τ := by
       funext j y
       have hy := congrFun (congrFun h3 j) y
@@ -2262,8 +2274,8 @@ private theorem resample (E : Finset (Omega V Y)) (i : Fin n) (x : State V)
       · subst j
         by_cases hh : y = x
         · subst y; exact h4
-        simpa [replaceSlot,hh] using hy
-      simpa [replaceSlot,h] using hy
+        simpa only [replaceSlot, update_self, ne_eq, hh, not_false_eq_true, update_of_ne] using hy
+      simpa only [replaceSlot, ne_eq, h, not_false_eq_true, update_of_ne] using hy
     subst c
     subst τ
     rfl
@@ -2284,7 +2296,7 @@ private theorem fixed_outside (j : Fin n) (hj : j.val < a ∨ b ≤ j.val)
   have he (u v : State V) (huv : IntervalEdge B a b u v) : u j = v j := by
     obtain ⟨i,h1,h2,s,_,rfl⟩ := huv
     have hne : j ≠ i := by omega
-    simp [hne]
+    simp only [Pi.add_apply, ne_eq, hne, not_false_eq_true, Pi.single_eq_of_ne, add_zero]
   induction r generalizing y with
   | zero => exact congrFun (show x=y from h) j
   | succ r ih =>
@@ -2308,7 +2320,7 @@ private theorem distinct_keys {k i j : Fin n} {z w : State V} (hne : x ≠ y)
   · rw [fixed_outside l (.inl hl) hz, fixed_outside l (.inl hl) hw]
     have e₁ : l.val < i.val + 1 := by omega
     have e₂ : l.val < j.val + 1 := by omega
-    simpa [key,e₁,e₂] using congrFun e l
+    simpa only [key, e₁, ↓reduceIte, e₂] using congrFun e l
   clear e hz hw hne
   induction r generalizing y with
   | zero => exact congrFun (show x=y from hxy) l
@@ -2330,8 +2342,8 @@ private theorem union_bound {α β : Type} [DecidableEq α]
     m * C.card ≤ P := by
   by_cases hI : I.Nonempty
   swap
-  · simp [not_nonempty_iff_eq_empty.mp hI] at hC
-    simp [hC]
+  · simp only [not_nonempty_iff_eq_empty.mp hI, biUnion_empty, subset_empty] at hC
+    simp only [hC, card_empty, mul_zero, zero_le]
   apply Nat.le_of_mul_le_mul_left _ (card_pos.mpr hI)
   rw [← mul_assoc]
   refine (Nat.mul_le_mul_left _ ((card_le_card hC).trans card_biUnion_le)).trans ?_
@@ -2510,7 +2522,8 @@ public theorem choose_waves {L T : ℕ} (w D : Fin n → ℕ)
   have hs (k : Fin n) (x : State V) (i : Fin n) (hi : k.val ≤ i.val + 1) (z : State V) :
       Nat.card {u // Reach (IntervalEdge B k.val (i.val + 1)) n x u} * (n * (2 * (D k) ^ 2)) *
         Nat.card {b // |f i z b| < (n : ℝ) * R} ≤ Fintype.card (Y i) := by
-    have he : (n : ℝ) * R = (H : ℝ) := by simp [H,R]
+    have he : (n : ℝ) * R = (H : ℝ) := by simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, R,
+        H]
     have hle :
         w i * Nat.card {b // |f i z b| < (n : ℝ) * R} ≤ (2 * H + 1) * Fintype.card (Y i) := by
       rw [he,Nat.card_eq_fintype_card,Fintype.card_subtype]
@@ -2591,7 +2604,7 @@ private theorem word_count (S : Finset G) (n : ℕ) :
     rw [two_mul]
     exact Nat.add_le_add card_image_le card_image_le
   induction n with
-  | zero => simp [words]
+  | zero => simp only [words, card_singleton, pow_zero, Std.le_refl]
   | succ n ih =>
     unfold words
     refine card_image_le.trans ?_
@@ -2600,7 +2613,7 @@ private theorem word_count (S : Finset G) (n : ℕ) :
 
 private theorem word_zero (S : Finset G) (n : ℕ) : 0 ∈ words S n := by
   induction n with
-  | zero => simp [words]
+  | zero => simp only [words, mem_singleton]
   | succ n ih =>
     exact (mem_words S n 0).mpr ⟨0,ih,0,(mem_letters S 0).mpr (.inl rfl), (zero_add _).symm⟩
 
@@ -2611,7 +2624,7 @@ private theorem word_sub {S : Finset G} {x y : Letter G} {m n : ℕ}
   induction n generalizing y with
   | zero =>
     simp only [words,mem_singleton] at hy
-    simpa [hy]
+    simpa only [add_zero, hy, sub_zero]
   | succ n ih =>
     obtain ⟨y,hy0,v,hv,rfl⟩ := (mem_words S n _).mp hy
     refine (mem_words S (m+n) _).mpr ⟨x-y, ih hy0, -v, ?_, by abel⟩
@@ -2660,11 +2673,12 @@ public def Balanced (S : Finset G) (g : ℕ) :=
 public theorem balanced_empty (g : ℕ) : Balanced (∅ : Finset G) g := by
   have h (k : ℕ) (x : Letter G) (hx : x ∈ words ∅ k) : x = 0 := by
     induction k generalizing x with
-    | zero => simpa [words] using hx
+    | zero => simpa only [words, mem_singleton] using hx
     | succ n ih =>
       obtain ⟨u,hu,v,hv,rfl⟩ := (mem_words _ _ _).mp hx
       rw [ih u hu,zero_add]
-      simpa [mem_letters] using hv
+      simpa only [mem_letters, notMem_empty, false_and, exists_const, Prod.neg_mk, or_self,
+          or_false] using hv
   intro x hx _
   rw [h _ _ hx]
   rfl
@@ -2856,7 +2870,7 @@ private theorem patch_small [Finite X] {A P : X → X → Prop} {n : ℕ} {x : X
   have hS : Fintype.card S ≤ T := by rwa [← Nat.card_eq_fintype_card]
   refine (Set.ncard_iUnion_le_of_fintype (fun u : S ↦ {y | Reach P n u.val y})).trans ?_
   refine (Finset.sum_le_sum (g := fun _ ↦ T) (fun i _ ↦ hb i.val)).trans ?_
-  simpa using Nat.mul_le_mul_right T hS
+  simpa only [Finset.sum_const, Finset.card_univ, Nat.nsmul_eq_mul] using Nat.mul_le_mul_right T hS
 
 private theorem restrict_lift (h : LocalLift E p) (S : Set X) :
     LocalLift (fun x y : S ↦ E x.val y.val) p := by
@@ -2926,7 +2940,7 @@ public theorem colour_slices (hn : 0 < n) (B : ∀ i, Finset (V i))
   rcases lt_or_gt_of_ne hne with hi | hi
   · apply hsgn v w heq ⟨i,hi,i.isLt,s,hsi,rfl⟩
     rw [← heq] at hbit
-    simpa using hbit
+    simpa only [decide_eq_decide] using hbit
   have hk : 0 < (t v).val := by omega
   obtain ⟨h1,h2⟩ := hu v hk
   obtain ⟨h3,h4⟩ := hu w (heq ▸ hk)

@@ -588,7 +588,7 @@ theorem isQuotientCoveringMap_ofSphere :
           · refine ⟨Multiplicative.ofAdd (1 : ZMod 2), ?_⟩
             apply Subtype.ext
             change (if (1 : ZMod 2) = 0 then e₂.val else -e₂.val) = e₁.val
-            simpa using h.symm
+            simpa only [Nat.reduceAdd, one_ne_zero, ↓reduceIte] using h.symm
         · rintro ⟨g, hg⟩
           rcases zmod2_eq_zero_or_one (Multiplicative.toAdd g) with h0 | h1
           · left
@@ -667,7 +667,7 @@ theorem euclSphere_not_aspherical (n : ℕ) (hn : 2 ≤ n) : ¬AsphericalSpace (
     apply euclSphereCellMap_eq_southPole_of_mem_sphere
     rw [Metric.mem_sphere, dist_zero_right]
     apply le_antisymm
-    · simpa [Metric.mem_closedBall, dist_zero_right] using htoBox_closed u
+    · simpa only [mem_closedBall, dist_zero_right] using htoBox_closed u
     · calc (1 : ℝ) = |toBox u i| := by
             rcases hi with hi | hi
             · simp only [hi, Icc.coe_zero, mul_zero, zero_sub, abs_neg, abs_one, toBox]
@@ -806,8 +806,8 @@ homotopic in the ambient space `X`. -/
 private lemma path_homotopic_of_subset_simplyConnected {X : Type u} [TopologicalSpace X]
     {W : Set X} [SimplyConnectedSpace W] {a b : X} (p q : Path a b)
     (hpW : ∀ t : I, p t ∈ W) (hqW : ∀ t : I, q t ∈ W) : p.Homotopic q := by
-  have haW : a ∈ W := by simpa [p.source] using hpW 0
-  have hbW : b ∈ W := by simpa [p.target] using hpW 1
+  have haW : a ∈ W := by simpa only [p.source] using hpW 0
+  have hbW : b ∈ W := by simpa only [p.target] using hpW 1
   let pW : Path (⟨a, haW⟩ : W) ⟨b, hbW⟩ :=
     { toFun := fun t ↦ ⟨p t, hpW t⟩
       continuous_toFun := p.continuous.subtype_mk hpW
@@ -983,8 +983,8 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
       cases b with
       | true =>
         have hsegU : ∀ t : I, seg t ∈ U := fun t ↦ hb (hseg_ball t)
-        have hstartU : δ (pt m hm') ∈ U := by simpa [seg.source] using hsegU 0
-        have hendU : δ (pt (m + 1) hm) ∈ U := by simpa [seg.target] using hsegU 1
+        have hstartU : δ (pt m hm') ∈ U := by simpa only [seg.source] using hsegU 0
+        have hendU : δ (pt (m + 1) hm) ∈ U := by simpa only [seg.target] using hsegU 1
         refine Quotient.sound (path_homotopic_of_subset_simplyConnected (W := U) _ _ ?_
           (hα_in_U _ hendU))
         intro t; simp only [Path.trans_apply]; split_ifs
@@ -992,8 +992,8 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
         · exact hsegU _
       | false =>
         have hsegV : ∀ t : I, seg t ∈ V := fun t ↦ hb (hseg_ball t)
-        have hstartV : δ (pt m hm') ∈ V := by simpa [seg.source] using hsegV 0
-        have hendV : δ (pt (m + 1) hm) ∈ V := by simpa [seg.target] using hsegV 1
+        have hstartV : δ (pt m hm') ∈ V := by simpa only [seg.source] using hsegV 0
+        have hendV : δ (pt (m + 1) hm) ∈ V := by simpa only [seg.target] using hsegV 1
         refine Quotient.sound (path_homotopic_of_subset_simplyConnected (W := V) _ _ ?_
           (hα_in_V _ hendV))
         intro t; simp only [Path.trans_apply]; split_ifs
@@ -1148,7 +1148,7 @@ lemma continuousOn_projHemi (n k : ℕ) (hk : k ≤ n) :
   have hval : ContinuousOn (fun v : Fin k → ℝ ↦ (projHemi n k hk v).val)
       (Metric.closedBall 0 1) := by
     refine (hcont.comp (boxToBallHomeomorph k).continuous).continuousOn.congr fun v hv ↦ ?_
-    have hv1 : ‖v‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_zero_right] using hv
+    have hv1 : ‖v‖ ≤ 1 := by simpa only [mem_closedBall, dist_zero_right] using hv
     simp [projHemi, projHemiAux, hv1]
   exact continuousOn_iff_continuous_domRestrict.mpr
     ((continuousOn_iff_continuous_domRestrict.mp hval).subtype_mk _)
@@ -1212,7 +1212,7 @@ def antipodalQuotientCellMap {n : ℕ} {X : Type} (q : EuclSphere n → X) (hq_s
     have hM_q := antipodalQuotientProj_apply q hq_surj hq_eq
     have hv1 : ‖boxToBallHomeomorph k v‖ < 1 := by
       rw [boxToBallHomeomorph_norm]
-      simpa [Metric.mem_ball, dist_zero_right] using hv
+      simpa only [mem_ball, dist_zero_right] using hv
     have h1 : 0 < 1 - ‖boxToBallHomeomorph k v‖ ^ 2 := by
       nlinarith [norm_nonneg (boxToBallHomeomorph k v)]
     refine ⟨?_, fun j hj ↦ ?_⟩
@@ -1271,7 +1271,7 @@ def antipodalQuotientCellMap {n : ℕ} {X : Type} (q : EuclSphere n → X) (hq_s
     have hM_q := antipodalQuotientProj_apply q hq_surj hq_eq
     have hv1 : ‖boxToBallHomeomorph k v‖ < 1 := by
       rw [boxToBallHomeomorph_norm]
-      simpa [Metric.mem_ball, dist_zero_right] using hv
+      simpa only [mem_ball, dist_zero_right] using hv
     set w := boxToBallHomeomorph k v
     have h1w : 0 < 1 - ‖w‖ ^ 2 := by nlinarith [norm_nonneg w]
     have hspos : 0 < Real.sqrt (1 - ‖w‖ ^ 2) := Real.sqrt_pos.mpr h1w
@@ -1416,7 +1416,7 @@ def cwComplexOfAntipodalQuotient {n : ℕ} {X : Type} [TopologicalSpace X] [T2Sp
       refine ⟨fun m ↦ if hm : m ≤ n then {PLift.up hm} else ∅, fun v hv ↦ ?_⟩
       have hv1 : ‖boxToBallHomeomorph k v‖ = 1 := by
         rw [boxToBallHomeomorph_norm]
-        simpa [Metric.mem_sphere, dist_zero_right] using hv
+        simpa only [mem_sphere_iff_norm, sub_zero] using hv
       set x := projHemi n k c.down v
       obtain ⟨m, hmx, hmmax⟩ := exists_max_nonzero_coord x
       have hmk : m.val < k := by
@@ -2070,7 +2070,7 @@ def addCircleToRP2 : AddCircle (2 * Real.pi) → RealProjectivePlane :=
         QuotientAddGroup.leftRel_apply.mp hab
       obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.mp hsub
       have hb : b = a + k * (2 * Real.pi) := by
-        have hk' : (k : ℝ) * (2 * Real.pi) = -a + b := by simpa [zsmul_eq_mul] using hk
+        have hk' : (k : ℝ) * (2 * Real.pi) = -a + b := by simpa only [zsmul_eq_mul] using hk
         linarith
       have hper : Function.Periodic
           (fun t : ℝ ↦ Projectivization.mk ℝ (rp2HalfAngleVec t) (rp2HalfAngleVec_ne_zero t))
@@ -2785,7 +2785,7 @@ theorem realProjectivePlane_rationallyAcyclic : RationallyAcyclicSpace RealProje
     have hy0 : y = 0 := by
       have h1 : ((2 : ℚ)⁻¹ : ℚ) • ((2 : ℚ) • y) = 0 := by rw [h2y, smul_zero]
       rw [smul_smul] at h1
-      simpa using h1
+      simpa only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, inv_mul_cancel₀, one_smul] using h1
     have hc0 : c = 0 := by
       rw [← rp2InterToCircle_left_inv_homology ℚ 1 c]
       change singularHomologyMap ℚ circleToRP2Inter 1 y = 0
@@ -3439,7 +3439,7 @@ noncomputable def rp3InterHomotopyEquivSphere2 :
       have h := mem_sphere_zero_iff_norm.mp z.property
       have hsq : ‖z.val‖ ^ 2 = 1 := by rw [h]; norm_num
       rw [PiLp.norm_sq_eq_of_L2, Fin.sum_univ_three] at hsq
-      simpa [Real.norm_eq_abs, sq_abs] using hsq
+      simpa only [Nat.reduceAdd, Fin.isValue, Real.norm_eq_abs, sq_abs] using hsq
     simp only [eucl3ToSphere3, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
     have hfact :
@@ -3857,7 +3857,7 @@ lemma pi1_zmod2_properties {X : Type} [TopologicalSpace X] [PathConnectedSpace X
           apply Multiplicative.toAdd.injective; decide
         rw [h1, map_one]
       have h := congrArg Multiplicative.toAdd hsq
-      simpa [y] using h
+      simpa only [toAdd_pow, toAdd_one] using h
     exact hy_ne (hTF.out 1 y 2 (by norm_num) h2y)
   have hnotAc : ¬AcyclicSpace X := fun _ ↦ hnotH1 acyclic_trivialFirstHomology
   exact ⟨hnotSC, hAb, hFin, hFG, hnotTFpi1, hnotH1, hnotTFH, hnotAc⟩
@@ -3870,7 +3870,7 @@ lemma torsionFree_of_linearEquiv_int_prod {M : Type*} [AddCommGroup M] [Module �
   rw [map_zero]
   have hpair : k • e x = 0 := by
     have := congrArg e hkx
-    simpa [map_nsmul] using this
+    simpa only [nsmul_eq_mul, map_nsmul, map_zero] using this
   have h1 : (k : ℤ) * (e x).1 = 0 := by
     have := congrArg Prod.fst hpair; simpa [nsmul_eq_mul] using this
   have h2 : (k : ℤ) * (e x).2 = 0 := by
@@ -4235,7 +4235,7 @@ theorem realLine_cwComplexSpace : CWComplexSpace ℝ := by
       let U : Set ℝ := Set.Ioo ((k : ℝ) - 1) ((k : ℝ) + 2)
       have hxU : x ∈ U := ⟨by linarith [Int.floor_le x], by linarith [Int.lt_floor_add_one x]⟩
       have hcl : ∀ m : ℤ, IsClosed (A ∩ Set.Icc (m : ℝ) ((m : ℝ) + 1)) := fun m ↦ by
-        simpa [realCell1Map_image_closedBall] using hA 1 m
+        simpa only [realCell1Map_image_closedBall] using hA 1 m
       let F : Set ℝ := (A ∩ Set.Icc ((k - 1 : ℤ) : ℝ) (((k - 1 : ℤ) : ℝ) + 1)) ∪
         (A ∩ Set.Icc (k : ℝ) ((k : ℝ) + 1)) ∪
         (A ∩ Set.Icc ((k + 1 : ℤ) : ℝ) (((k + 1 : ℤ) : ℝ) + 1))
@@ -4414,7 +4414,7 @@ theorem ici_cwComplexSpace : CWComplexSpace (Set.Ici (0 : ℝ)) := by
       let k : ℕ := ⌊x.val⌋₊
       have hcl : ∀ m : ℕ,
           IsClosed (A ∩ {y : Set.Ici (0 : ℝ) | (m : ℝ) ≤ y.val ∧ y.val ≤ (m : ℝ) + 1}) :=
-        fun m ↦ by simpa [iciCell1Map_image_closedBall] using hA 1 m
+        fun m ↦ by simpa only [iciCell1Map_image_closedBall] using hA 1 m
       let U : Set (Set.Ici (0 : ℝ)) := {y | y.val < (k : ℝ) + 2}
       have hU_open : IsOpen U := isOpen_lt continuous_subtypeVal continuous_const
       have hxU : x ∈ U := by

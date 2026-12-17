@@ -183,7 +183,7 @@ theorem extent_cohen : ℵ₁ ≤ extent CohenModifiedPlank := by
   · apply isDiscrete_iff_forall_mem_exists_isOpen.mpr
     rintro _ ⟨a, rfl⟩
     refine ⟨{f a}, CohenModifiedPlank.isOpen_singleton WithTop.coe_ne_top, ?_⟩
-    simp
+    simp only [singleton_subset_iff, mem_range, exists_apply_eq_apply, inf_of_le_left]
 
 end Cohen
 
@@ -338,7 +338,7 @@ theorem successorGaps_nodup : successorGaps.Nodup :=
 
 theorem successorGaps_not_ch {r : Rank8} (hr : r ∈ successorGaps) : r.isChRule = false := by
   have h : successorGaps.all (fun r ↦ !r.isChRule) = true := by decide
-  simpa using List.all_eq_true.mp h r hr
+  simpa only [Bool.not_eq_eq_eq_not, Bool.not_true] using List.all_eq_true.mp h r hr
 
 /-- All six profiles occur under the large-continuum hypothesis. -/
 theorem successorGaps_realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0}))
@@ -401,7 +401,7 @@ private theorem mergeKeys_perm (n : Nat) (xs ys : List Nat) :
     | nil => exact List.Perm.refl _
     | cons x xs =>
       cases ys with
-      | nil => simp [mergeKeys]
+      | nil => simp only [mergeKeys, List.append_nil, List.Perm.refl]
       | cons y ys =>
         rw [mergeKeys]
         split
@@ -447,7 +447,7 @@ private def fastMerge : List Nat → List Nat → List Nat
 private theorem fastMergeGo_perm (x : Nat) (xs : List Nat) (cont : List Nat → List Nat)
     (hcont : ∀ ys, (cont ys).Perm (xs ++ ys)) :
     ∀ ys, (fastMergeGo x xs cont ys).Perm (x :: xs ++ ys)
-  | [] => by simp [fastMergeGo]
+  | [] => by simp only [fastMergeGo, List.append_nil, List.Perm.refl]
   | y :: ys => by
     unfold fastMergeGo
     split
@@ -494,21 +494,24 @@ private def mergeBalanced : Nat → List (List Nat) → List Nat
 
 private theorem mergeBalanced_perm : ∀ (n : Nat) (xss : List (List Nat)),
     (mergeBalanced n xss).Perm xss.flatten
-  | _, [] => by simp [mergeBalanced]
-  | _, [xs] => by simp [mergeBalanced]
+  | _, [] => by simp only [mergeBalanced, List.flatten_nil, List.Perm.refl]
+  | _, [xs] => by simp only [mergeBalanced, List.flatten_cons, List.flatten_nil, List.append_nil,
+      List.Perm.refl]
   | 0, xss => by
     cases xss with
-    | nil => simp [mergeBalanced]
+    | nil => simp only [mergeBalanced, List.flatten_nil, List.Perm.refl]
     | cons a t =>
       cases t with
-      | nil => simp [mergeBalanced]
+      | nil => simp only [mergeBalanced, List.flatten_cons, List.flatten_nil, List.append_nil,
+          List.Perm.refl]
       | cons b rest => exact List.Perm.refl _
   | n + 1, xss => by
     cases xss with
-    | nil => simp [mergeBalanced]
+    | nil => simp only [mergeBalanced, List.flatten_nil, List.Perm.refl]
     | cons a t =>
       cases t with
-      | nil => simp [mergeBalanced]
+      | nil => simp only [mergeBalanced, List.flatten_cons, List.flatten_nil, List.append_nil,
+          List.Perm.refl]
       | cons b rest =>
         exact (mergeBalanced_perm n (mergePairs (a :: b :: rest))).trans
           (mergePairs_perm (a :: b :: rest))
@@ -521,7 +524,8 @@ private theorem sortNatList_perm (xs : List Nat) : (sortNatList xs).Perm xs := b
   have hflat : (xs.map fun x ↦ [x]).flatten = xs := by
     induction xs with
     | nil => rfl
-    | cons a l ih => simp [ih]
+    | cons a l ih => simp only [List.map_cons, List.flatten_cons, ih, List.cons_append,
+        List.nil_append]
   exact (mergeBalanced_perm 11 (xs.map fun x ↦ [x])).trans (by rw [hflat])
 
 private def violatesSchFast (r : Rank8) : Bool :=
@@ -529,7 +533,8 @@ private def violatesSchFast (r : Rank8) : Bool :=
 
 private theorem violatesSchFast_eq (r : Rank8) : violatesSchFast r = r.violatesSch := by
   apply Bool.eq_iff_iff.mpr
-  simp [violatesSchFast, Rank8.violatesSch, Nat.blt_eq, and_assoc]
+  simp only [violatesSchFast, Bool.and_eq_true, Nat.beq_eq, Nat.blt_eq, and_assoc,
+      Rank8.violatesSch, Bool.decide_and, decide_eq_true_eq]
 
 /-- Extract `Rank8.key` and verify `!violatesSchFast` in a single kernel pass. -/
 private def keysIfNoSch : List Rank8 → Option (List Nat)
@@ -549,11 +554,11 @@ private theorem keysIfNoSch_eq_some : ∀ (rs : List Rank8) (ks : List Nat),
   | r :: rs, ks, h => by
     simp only [keysIfNoSch] at h
     cases hv : violatesSchFast r with
-    | true => simp [hv] at h
+    | true => simp only [hv, ↓reduceIte, reduceCtorEq] at h
     | false =>
       simp only [hv, Bool.false_eq_true, ↓reduceIte] at h
       cases hrec : keysIfNoSch rs with
-      | none => simp [hrec] at h
+      | none => simp only [hrec, reduceCtorEq] at h
       | some ks' =>
         simp only [hrec, Option.some.injEq] at h
         obtain ⟨hm, ha⟩ := keysIfNoSch_eq_some rs ks' hrec
@@ -580,19 +585,19 @@ private theorem collectKeysIfNoSch_eq_some : ∀ (xss : List (Bool × List Rank8
   | (doSort, rs) :: rest, kss, h => by
     simp only [collectKeysIfNoSch] at h
     cases hk : keysIfNoSch rs with
-    | none => simp [hk] at h
+    | none => simp only [hk, reduceCtorEq] at h
     | some ks =>
       simp only [hk] at h
       cases hr : collectKeysIfNoSch rest with
-      | none => simp [hr] at h
+      | none => simp only [hr, reduceCtorEq] at h
       | some kss' =>
         simp only [hr, Option.some.injEq] at h
         obtain ⟨hm, ha⟩ := keysIfNoSch_eq_some rs ks hk
         obtain ⟨hperm, hall⟩ := collectKeysIfNoSch_eq_some rest kss' hr
         have hhead : (if doSort then sortNatList ks else ks).Perm (rs.map Rank8.key) := by
           cases doSort
-          · simp [hm]
-          · simpa [hm] using sortNatList_perm ks
+          · simp only [Bool.false_eq_true, ↓reduceIte, hm, List.Perm.refl]
+          · simpa only [↓reduceIte, hm] using sortNatList_perm ks
         refine ⟨?_, ?_⟩
         · simp only [← h, List.flatten_cons, List.map_cons]
           exact hhead.append hperm
@@ -610,7 +615,7 @@ private theorem checkAllKeysAndSch_sound (xss : List (Bool × List Rank8))
       ((xss.map Prod.snd).flatten.all fun r ↦ !violatesSchFast r) = true := by
   unfold checkAllKeysAndSch at h
   cases hc : collectKeysIfNoSch xss with
-  | none => simp [hc] at h
+  | none => simp only [hc, Bool.false_eq_true] at h
   | some kss =>
     simp only [hc] at h
     obtain ⟨hperm, hall⟩ := collectKeysIfNoSch_eq_some xss kss hc
@@ -699,15 +704,16 @@ theorem condWitnessRanks_append_gapSums_nodup : (condWitnessRanks ++ gapSums).No
 /-- Every member has a rank strictly between the first rank and that of the continuum. -/
 theorem gapRanks_not_ch {r : Rank8} (hr : r ∈ gapRanks) : r.isChRule = false := by
   rcases mem_gapRanks.mp hr with hr | hr | hr | hr | hr | hr | hr
-  · simpa using List.all_eq_true.mp condWitnessRanks_summary.2.2 r hr
+  · simpa only [Bool.not_eq_eq_eq_not,
+      Bool.not_true] using List.all_eq_true.mp condWitnessRanks_summary.2.2 r hr
   · exact gapSums_not_ch hr
   · have h : RankedCube.gaps.all (fun r ↦ !r.isChRule) = true := by decide +kernel
-    simpa using List.all_eq_true.mp h r hr
+    simpa only [Bool.not_eq_eq_eq_not, Bool.not_true] using List.all_eq_true.mp h r hr
   · exact branchGaps_not_ch hr
   · exact successorGaps_not_ch hr
   · exact topGaps_not_ch hr
   · have h : IndependentCube.gaps.all (fun r ↦ !r.isChRule) = true := by decide +kernel
-    simpa using List.all_eq_true.mp h r hr
+    simpa only [Bool.not_eq_eq_eq_not, Bool.not_true] using List.all_eq_true.mp h r hr
 
 /-- All the profiles occur among infinite Hausdorff spaces when the continuum is large. -/
 theorem gapRanks_realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0}))
@@ -873,10 +879,10 @@ theorem twoGaps_of_model (h : (𝔠 : Cardinal.{0}) = aleph 7 ∧
   rw [h.1]
   have he (n : ℕ) : (Order.succ^[n]) (aleph.{0} 7) = aleph (7 + n : ℕ) := by
     induction n with
-    | zero => simp
+    | zero => simp only [Function.iterate_zero, id_eq, add_zero, Nat.cast_ofNat]
     | succ n ih =>
       rw [Function.iterate_succ_apply', ih, Cardinal.succ_aleph]
-      simp [add_assoc]
+      simp only [Nat.cast_add, Nat.cast_ofNat, add_assoc, Nat.cast_one]
   rw [he]
   exact aleph_lt_aleph.mpr (Ordinal.natCast_lt_omega0 _)
 
@@ -984,10 +990,10 @@ theorem plateau_of_model (h : (𝔠 : Cardinal.{0}) = aleph 7 ∧
   rw [h.1]
   have he (n : ℕ) : (Order.succ^[n]) (aleph.{0} 7) = aleph (7 + n : ℕ) := by
     induction n with
-    | zero => simp
+    | zero => simp only [Function.iterate_zero, id_eq, add_zero, Nat.cast_ofNat]
     | succ n ih =>
       rw [Function.iterate_succ_apply', ih, Cardinal.succ_aleph]
-      simp [add_assoc]
+      simp only [Nat.cast_add, Nat.cast_ofNat, add_assoc, Nat.cast_one]
   rw [he]
   exact aleph_lt_aleph.mpr (Ordinal.natCast_lt_omega0 _)
 

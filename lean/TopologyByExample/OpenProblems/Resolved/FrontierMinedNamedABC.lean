@@ -203,7 +203,7 @@ private theorem isClopen_irrat_box {r : ℚ} (hr : 0 < r) (hδ : (r : ℝ) * √
           have htri : |w.val.x - 1 / 8| ≤ |v.val.x - w.val.x| + |v.val.x - 1 / 8| := by
             have := abs_add_le (w.val.x - v.val.x) (v.val.x - 1 / 8)
             rw [abs_sub_comm w.val.x v.val.x] at this
-            simpa [sub_add_sub_cancel] using this
+            simpa only [one_div, ge_iff_le, sub_add_sub_cancel] using this
           linarith [hv.1, hvU.1]
         · set η : ℝ := |w.val.y - 1 / 2| - δ
           have hη : 0 < η := sub_pos.2 hgt
@@ -214,7 +214,7 @@ private theorem isClopen_irrat_box {r : ℚ} (hr : 0 < r) (hδ : (r : ℝ) * √
           have htri : |w.val.y - 1 / 2| ≤ |v.val.y - w.val.y| + |v.val.y - 1 / 2| := by
             have := abs_add_le (w.val.y - v.val.y) (v.val.y - 1 / 2)
             rw [abs_sub_comm w.val.y v.val.y] at this
-            simpa [sub_add_sub_cancel] using this
+            simpa only [one_div, ge_iff_le, sub_add_sub_cancel] using this
           linarith [hv.2.1, hvU.2]
   exact ⟨hclosed, hopen⟩
 
@@ -664,8 +664,10 @@ theorem proved : FrontierMined.PartialMatchClosedRayOmegaOneHasRigid := by
   let e : OmegaOne ≃o OmegaOne :=
     { toFun := fun a ↦ WithUpperSet.ofUpperSet (h (WithUpperSet.toUpperSet a))
       invFun := fun a ↦ WithUpperSet.ofUpperSet (h.symm (WithUpperSet.toUpperSet a))
-      left_inv := fun a ↦ by simp
-      right_inv := fun a ↦ by simp
+      left_inv := fun a ↦ by simp only [WithUpperSet.toUpperSet_ofUpperSet,
+          Homeomorph.symm_apply_apply, WithUpperSet.ofUpperSet_toUpperSet]
+      right_inv := fun a ↦ by simp only [WithUpperSet.toUpperSet_ofUpperSet,
+          Homeomorph.apply_symm_apply, WithUpperSet.ofUpperSet_toUpperSet]
       map_rel_iff' := fun {a b} ↦ by
         simp only [Equiv.coe_fn_mk, WithUpperSet.ofUpperSet_le_ofUpperSet,
           h.isInducing.specializes_iff, WithUpperSet.toUpperSet_specializes_toUpperSet] }
@@ -872,7 +874,7 @@ private theorem isBranchPoint_map (h : CombSpace ≃ₜ CombSpace) (x : CombSpac
     rw [← image_union, ← image_union, hcov, image_univ, e.surjective.range_eq]
   refine ⟨fun hx ↦ ?_, hfwd h x⟩
   have := hfwd h.symm (h x) hx
-  simpa using this
+  simpa only [Homeomorph.symm_apply_apply] using this
 
 /-- The foot `(1 / (n + 1), 0)` of the `n`-th tooth. -/
 private noncomputable def foot (n : ℕ) : CombSpace :=
@@ -1128,7 +1130,7 @@ private theorem foot_split (n : ℕ) (hn : 1 ≤ n) :
     have h' := isPreconnected_puncture (x := x) (S := {p ∈ comb | p.1 < 1 / ((n : ℝ) + 1)})
       (fun _ hp ↦ hp.1) (fun hmem ↦ lt_irrefl _ hmem.2) h
     convert h' using 1
-    ext z; simp [U]
+    ext z; simp only [ne_eq, one_div, mem_ofPred_eq, Subtype.coe_prop, true_and, U]
   have hVc : IsPreconnected V := by
     have hlt1 : 1 / ((n : ℝ) + 1) < 1 := by
       rw [div_lt_one (by positivity)]
@@ -1137,7 +1139,7 @@ private theorem foot_split (n : ℕ) (hn : 1 ≤ n) :
     have h' := isPreconnected_puncture (x := x) (S := {p ∈ comb | 1 / ((n : ℝ) + 1) < p.1})
       (fun _ hp ↦ hp.1) (fun hmem ↦ lt_irrefl _ hmem.2) h
     convert h' using 1
-    ext z; simp [V]
+    ext z; simp only [ne_eq, one_div, mem_ofPred_eq, Subtype.coe_prop, true_and, V]
   have hWc : IsPreconnected W := by
     let S : Set (ℝ × ℝ) := ({1 / ((n : ℝ) + 1)} : Set ℝ) ×ˢ Ioc (0 : ℝ) 1
     have hSconn : IsPreconnected S :=
@@ -1285,7 +1287,7 @@ private theorem isBranchPoint_iff (x : CombSpace) :
           (fun h ↦ lt_irrefl (0 : ℝ) (hx0 ▸ h.2))
           (isPathConnected_comb_gt zero_lt_one).isConnected.2
         convert h' using 1
-        ext z; simp
+        ext z; simp only [ne_eq, mem_ofPred_eq, Subtype.coe_prop, true_and]
       have hcl : (univ : Set {w : CombSpace // w ≠ x}) ⊆
           closure {z : {w : CombSpace // w ≠ x} | 0 < z.val.val.1} := by
         intro z _
@@ -1333,7 +1335,7 @@ private theorem isBranchPoint_iff (x : CombSpace) :
               (fun _ hp ↦ hp.1) (fun h ↦ lt_irrefl (1 : ℝ) (hx1 ▸ h.2))
               (isPathConnected_comb_lt zero_lt_one).isConnected.2
             convert h' using 1
-            ext z; simp
+            ext z; simp only [ne_eq, mem_ofPred_eq, Subtype.coe_prop, true_and]
           let S : Set (ℝ × ℝ) := ({1} : Set ℝ) ×ˢ Ioc (0 : ℝ) 1
           have hB : IsPreconnected {z : {w : CombSpace // w ≠ x} | z.val.val ∈ S} :=
             isPreconnected_puncture (fun p ⟨hp1, hp2⟩ ↦
@@ -1384,13 +1386,13 @@ private theorem isBranchPoint_iff (x : CombSpace) :
               (fun _ hp ↦ hp.1) (fun h ↦ lt_irrefl _ h.2)
               (isPathConnected_comb_lt hx1_pos).isConnected.2
             convert h' using 1
-            ext z; simp
+            ext z; simp only [ne_eq, mem_ofPred_eq, Subtype.coe_prop, true_and]
           have hB : IsPreconnected {z : {w : CombSpace // w ≠ x} | x.val.1 < z.val.val.1} := by
             have h' := isPreconnected_puncture (x := x) (S := {p ∈ comb | x.val.1 < p.1})
               (fun _ hp ↦ hp.1) (fun h ↦ lt_irrefl _ h.2)
               (isPathConnected_comb_gt hxlt1).isConnected.2
             convert h' using 1
-            ext z; simp
+            ext z; simp only [ne_eq, mem_ofPred_eq, Subtype.coe_prop, true_and]
           refine not_isBranchPoint_of_two_preconnected hA hB ?_ hx
           ext z
           simp only [mem_union, mem_ofPred_eq, mem_univ, iff_true]
@@ -1448,7 +1450,7 @@ private theorem hasFiniteBranchComp_map (h : CombSpace ≃ₜ CombSpace) (x : Co
       rw [heq, Set.ncard_image_of_injective _ e.injective, hScard]
   refine ⟨fun hx ↦ ?_, hfwd h x⟩
   have := hfwd h.symm (h x) hx
-  simpa using this
+  simpa only [Homeomorph.symm_apply_apply] using this
 
 /-- For `n ≥ 2` and `k ≥ 1`, `hasFiniteBranchComp (foot n) k` holds iff `k = n - 1`. -/
 private theorem hasFiniteBranchComp_foot_iff {n k : ℕ} (hn : 2 ≤ n) (hk : 1 ≤ k) :
@@ -1645,7 +1647,8 @@ theorem locallyCompactSpace : LocallyCompactSpace CompactComplement := by
     refine isOpen_iff.2 (Or.inr ?_)
     convert hclOc using 1
     ext r
-    simp [t]
+    simp only [preimage_compl, preimage_ofPred_eq, toReal_ofReal, mem_compl_iff, mem_ofPred_eq,
+        not_not, t]
   have hxt : x ∈ t := fun h ↦ hclO h rfl
   refine ⟨s, mem_of_superset (ht.mem_nhds hxt) fun y hy h ↦ hy (subset_closure h), ?_, ?_⟩
   · intro y hy
@@ -1655,7 +1658,7 @@ theorem locallyCompactSpace : LocallyCompactSpace CompactComplement := by
   · refine isCompact_of_isClosed ?_
     convert hO.isClosed_compl using 1
     ext r
-    simp [s]
+    simp only [preimage_ofPred_eq, toReal_ofReal, mem_ofPred_eq, mem_compl_iff, s]
 
 /-- TBE-OP-5566: the compact complement topology is locally compact. -/
 theorem proved : FrontierMined.PartialMatchCompactComplementHasLocallyCompact :=
@@ -1706,10 +1709,11 @@ private theorem mem_uIcc_unit {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) 1) (hb : b �
   simp only [mem_Icc] at ha hb ⊢
   rcases hc with h | h <;> constructor <;> linarith [h.1, h.2]
 
-private theorem emb_some_self (y : Space) : emb y (some y.base) = y.height := by simp [emb]
+private theorem emb_some_self (y : Space) : emb y (some y.base) = y.height := by simp only [emb,
+    ↓reduceIte]
 
 private theorem emb_some_of_ne {y : Space} {u : I} (hu : u ≠ y.base) : emb y (some u) = 0 := by
-  simp [emb, hu]
+  simp only [emb, hu, ↓reduceIte]
 
 private theorem emb_some_of_height {y : Space} (u : I) (hy : (y.height : ℝ) = 0) :
     emb y (some u) = 0 := by
@@ -1861,7 +1865,7 @@ theorem joined_of_continuous_unitInterval {Y : Type*} [TopologicalSpace Y] {f : 
     (hf : Continuous f) (a b : I) : Joined (f a) (f b) := by
   have h := (PathConnectedSpace.joined (a : ℝ) (b : ℝ)).map
     (hf.comp (continuous_projIcc (h := zero_le_one)))
-  simpa [Function.comp_def, Set.projIcc_val] using h
+  simpa only [Function.comp_apply, Set.projIcc_val] using h
 
 /-- TBE-OP-5575: the connected Eberlein comb is path connected. -/
 theorem proved : FrontierMined.PartialMatchConnectedEberleinCombHasPathConnected := by
@@ -2036,7 +2040,8 @@ private theorem compact_off_plane (i : ℕ) (a : A) : IsCompact (plane i a)ᶜ :
   let s : ℕ → Set A := fun j ↦ if j = i then {a}ᶜ else univ
   have eq : (plane i a)ᶜ = univ.pi s := by
     ext x
-    simp [s, plane, Set.mem_pi]
+    simp only [plane, mem_compl_iff, mem_ofPred_eq, Set.mem_pi, mem_univ, mem_ite_univ_right,
+        mem_singleton_iff, forall_const, forall_eq, s]
   exact eq ▸ isCompact_univ_pi fun j ↦ CofiniteTopology.isCompact (s j)
 
 private theorem same_of_le_planes {i j : ℕ} {a b : A} (h : plane i a ⊆ plane j b) :
@@ -2047,7 +2052,7 @@ private theorem same_of_le_planes {i j : ℕ} {a b : A} (h : plane i a ⊆ plane
     by_contra! ne
     obtain ⟨a', ha'⟩ := exists_ne a
     let x : P := fun k ↦ if k = j then a' else a
-    have hi : x ∈ plane i a := by simp [x, plane, ne]
+    have hi : x ∈ plane i a := by simp only [plane, mem_ofPred_eq, ne, ↓reduceIte, x]
     have hj := h hi
     exact ha' (by simpa [x, plane] using hj)
   subst j
@@ -2062,12 +2067,13 @@ private theorem tends_diag {x : P} {i : ℕ} {a : A} (hx : x ∈ plane i a) :
   intro j
   by_cases h : j = i
   · subst j
-    simp [diag, show x i = a from hx]
+    simp only [diag, ↓reduceIte, show x i = a from hx, tendsto_const_nhds_iff]
   · apply tendsto_of_avoids
     intro b _
     have hfinite : {n : ℕ | _root_.CofiniteTopology.of n = b}.Finite :=
       (finite_singleton b).preimage _root_.CofiniteTopology.of.injective.injOn
-    simpa [diag, h, ← Nat.cofinite_eq_atTop] using hfinite.compl_mem_cofinite
+    simpa only [diag, h, ↓reduceIte, ne_eq, ← Nat.cofinite_eq_atTop, eventually_cofinite,
+        Decidable.not_not, mem_cofinite, compl_compl] using hfinite.compl_mem_cofinite
 
 private theorem image_within_plane (h : P ≃ₜ P) (i : ℕ) (a : A) :
     ∃ j b, h '' plane i a ⊆ plane j b := by
@@ -2094,11 +2100,11 @@ private theorem pre_plane (h : P ≃ₜ P) {s : Set P} (hs : IsPlane s) : IsPlan
   obtain ⟨k, c, hc⟩ := image_within_plane h j b
   have back : plane i a ⊆ plane k c := fun x hx ↦ by
     have := hc (mem_image_of_mem h (hb (mem_image_of_mem h.symm hx)))
-    simpa using this
+    simpa only [mem_ofPred_eq, Homeomorph.apply_symm_apply] using this
   have eq := same_of_le_planes back
   refine ⟨j, b, Subset.antisymm ?_ ?_⟩
   · intro x hx
-    simpa using hb (mem_image_of_mem h.symm hx)
+    simpa only [mem_ofPred_eq, Homeomorph.symm_apply_apply] using hb (mem_image_of_mem h.symm hx)
   · intro x hx
     exact eq ▸ hc (mem_image_of_mem h hx)
 
@@ -2165,11 +2171,12 @@ theorem proved :
     have ht := eventually_agree h (pre_plane h.symm hs)
     filter_upwards [ht] with g hg
     change g.symm ⁻¹' s = h.symm ⁻¹' s
-    have hh : h ⁻¹' (h.symm ⁻¹' s) = s := by ext x; simp
+    have hh : h ⁻¹' (h.symm ⁻¹' s) = s := by ext x; simp only [mem_preimage,
+        Homeomorph.symm_apply_apply]
     rw [hh] at hg
     calc
       g.symm ⁻¹' s = g.symm ⁻¹' (g ⁻¹' (h.symm ⁻¹' s)) := congrArg (g.symm ⁻¹' ·) hg.symm
-      _ = h.symm ⁻¹' s := by ext x; simp
+      _ = h.symm ⁻¹' s := by ext x; simp only [mem_preimage, Homeomorph.apply_symm_apply]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5584
 
@@ -2210,7 +2217,9 @@ private theorem perm_ne (n : ℕ) : perm n ≠ n := by
   have h' : (Equiv.prodCongr (Equiv.swap true false) (Equiv.refl ℕ))
       (Equiv.boolProdNatEquivNat.symm n) = Equiv.boolProdNatEquivNat.symm n := by
     apply Equiv.boolProdNatEquivNat.injective
-    simpa [perm] using h
+    simpa only [Equiv.boolProdNatEquivNat_symm_apply, Equiv.prodCongr_apply, Equiv.coe_refl,
+        Prod.map_apply, id_eq, Equiv.boolProdNatEquivNat_apply, Function.uncurry_apply_pair,
+        Nat.bit_bodd_div2, perm, Equiv.trans_apply] using h
   rcases hb : (Equiv.boolProdNatEquivNat.symm n) with ⟨b, m⟩
   rw [hb] at h'
   cases b <;> simp at h'
@@ -2311,7 +2320,7 @@ theorem disproved : ¬ FrontierMined.PartialMatchCountableSumSierpinskiHasOpenOr
     exact this.preimage g.continuous
   have hmem : g ((0 : ℕ), True) = ((0 : ℕ), True) := hspec.mem_open hU hg
   have := g.injective (hmem.trans hg.symm)
-  simp at this
+  simp only [Prod.mk.injEq, eq_iff_iff, iff_false, not_true_eq_false, and_false] at this
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5590
 
@@ -2404,7 +2413,7 @@ theorem disproved : ¬FrontierMined.PartialMatchAppertSpaceHasAbelianHomeomorphi
   have h2 := ofNat_injective h1
   rw [Equiv.swap_apply_def, Equiv.swap_apply_def, Equiv.swap_apply_def,
     Equiv.swap_apply_def] at h2
-  simp at h2
+  simp only [↓reduceIte, Nat.reduceAdd, OfNat.one_ne_ofNat, Nat.succ_ne_self] at h2
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5518
 
@@ -2442,13 +2451,13 @@ noncomputable def pairSwap (S : Set ℕ) (n : ℕ) : ℕ :=
 /-- `pairSwap S` fixes `0`. -/
 theorem pairSwap_zero (S : Set ℕ) : pairSwap S 0 = 0 := by
   unfold pairSwap
-  simp
+  simp only [↓reduceIte]
 
 /-- On a pair whose index lies in `S`, `pairSwap S` exchanges the two elements. -/
 theorem pairSwap_of_mem (S : Set ℕ) {n : ℕ} (hn : n ≠ 0) (h : (n - 1) / 2 ∈ S) :
     pairSwap S n = if n % 2 = 1 then n + 1 else n - 1 := by
   unfold pairSwap
-  simp [hn, h]
+  simp only [hn, ↓reduceIte, h]
 
 /-- On a pair whose index does not lie in `S`, `pairSwap S` is the identity. -/
 theorem pairSwap_of_notMem (S : Set ℕ) {n : ℕ} (h : (n - 1) / 2 ∉ S) : pairSwap S n = n := by
@@ -2501,9 +2510,11 @@ theorem pairHomeo_injective : Function.Injective pairHomeo := by
   by_cases hS : k ∈ S <;> by_cases hT : k ∈ T
   · exact iff_of_true hS hT
   · rw [pairSwap_of_mem S hne (by rwa [hk]), pairSwap_of_notMem T (by rwa [hk])] at h
-    simp at h
+    simp only [Nat.mul_add_mod_self_left, Nat.mod_succ, ↓reduceIte, Nat.add_eq_left,
+        one_ne_zero] at h
   · rw [pairSwap_of_notMem S (by rwa [hk]), pairSwap_of_mem T hne (by rwa [hk])] at h
-    simp at h
+    simp only [Nat.mul_add_mod_self_left, Nat.mod_succ, ↓reduceIte, Nat.left_eq_add,
+        one_ne_zero] at h
   · exact iff_of_false hS hT
 
 /-- TBE-OP-5520 fails: Appert space does not have a countable homeomorphism group. -/
@@ -2566,7 +2577,7 @@ def zigzagPerm : Equiv.Perm ℕ where
 theorem zigzagPerm_zero : zigzagPerm 0 = 0 := by
   change zigzag 0 = 0
   unfold zigzag
-  simp
+  simp only [↓reduceIte]
 
 /-- The homeomorphism of Appert space given by `zigzag`. -/
 def zigzagHomeo : TopologyByExample.Appert ≃ₜ TopologyByExample.Appert :=
@@ -2830,7 +2841,7 @@ theorem disproved :
   obtain ⟨k, hk, hid⟩ := h.out motion
   have := congrFun hid (cell 0 0)
   rw [iterate_motion] at this
-  simp at this
+  simp only [id_eq, cell.injEq, Int.natCast_eq_zero, true_and] at this
   omega
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5570
@@ -3089,7 +3100,7 @@ private theorem fixes_point (h : Appert ≃ₜ Appert) : h Appert.point = Appert
   apply Appert.not_isOpen_singleton_point
   have heq : ({Appert.point} : Set Appert) = h ⁻¹' {h Appert.point} := by
     ext z
-    simp [h.injective.eq_iff]
+    simp only [mem_singleton_iff, mem_preimage, h.injective.eq_iff]
   rw [heq]
   exact (Appert.isOpen_singleton_of_ne hne).preimage h.continuous
 
@@ -3102,7 +3113,7 @@ theorem proved : FrontierMined.PartialMatchAppertSpaceHasCompactOpenHomeoGroup :
   · subst hx
     have heq : {h : Appert ≃ₜ Appert | h Appert.point = h₀ Appert.point} = univ := by
       ext h
-      simp [fixes_point]
+      simp only [fixes_point, ofPred_true, mem_univ]
     rw [heq]
     exact isOpen_univ
   · have hne : h₀ x ≠ Appert.point := fun h ↦ hx (h₀.injective (h.trans (fixes_point h₀).symm))
@@ -3110,7 +3121,8 @@ theorem proved : FrontierMined.PartialMatchAppertSpaceHasCompactOpenHomeoGroup :
         Homeomorph.toContinuousMap ⁻¹'
           {f : C(Appert, Appert) | MapsTo f {x} {h₀ x}} := by
       ext h
-      simp [MapsTo]
+      simp only [mem_ofPred_eq, MapsTo, mem_singleton_iff, forall_eq, preimage_ofPred_eq,
+          Homeomorph.coe_toContinuousMap]
     rw [heq]
     exact (ContinuousMap.isOpen_setOfPred_mapsTo isCompact_singleton
       (Appert.isOpen_singleton_of_ne hne)).preimage continuous_induced_dom

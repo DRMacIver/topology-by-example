@@ -223,14 +223,15 @@ noncomputable def xSubInsertHomeomorph {κ : Cardinal.{0}} {A : Set (Row κ)} (h
           have hyG : yt.val.1 ∈ G i := yt.property i hsi
           have hsat : (r.formula i).eval (extendBlank yt.val.1.val) := (hrG i _).mpr hyG
           have hcongr : (s.val.formula i).eval (extendBlank yt.val.1.val) := by
-            simpa [hsr] using hsat
+            simpa only [hsr] using hsat
           refine (Formula.eval_congr (s.val.formula i) ?_).mp hcongr
           intro u hu
           have huA : u ∈ A := by
             have : u ∈ r.deps := mem_iUnion.mpr ⟨i, by simpa [hsr] using hu⟩
             exact hrDeps this
           have hur : u ≠ r := fun h => hrA (h ▸ huA)
-          simp [extendBlank_of_mem _ huA, extendBlank_of_mem _ (subset_insert r A huA), hur]
+          simp only [extendBlank_of_mem _ huA, extendBlank_of_mem _ (subset_insert r A huA), hur,
+              ↓reduceDIte]
         · have hsr : s.val ≠ r := fun h => hrA (h ▸ hsA)
           simp only [hsr, ↓reduceDIte] at hsi
           have hsat := yt.val.1.property ⟨s.val, hsA⟩ i hsi
@@ -248,14 +249,14 @@ noncomputable def xSubInsertHomeomorph {κ : Cardinal.{0}} {A : Set (Row κ)} (h
     · ext ⟨s, hs⟩
       dsimp [toF, invF, restrictSub]
       by_cases hsr : s = r
-      · subst hsr; simp
-      · simp [hsr]
+      · subst hsr; simp only [↓reduceDIte]
+      · simp only [hsr, ↓reduceDIte]
     · apply Subtype.ext
       apply Prod.ext
       · ext ⟨s, hs⟩
         have hsr : s ≠ r := fun h => hrA (h ▸ hs)
-        simp [toF, invF, restrictSub, hsr]
-      · simp [toF, invF]
+        simp only [restrictSub, Subtype.coe_eta, dite_eq_ite, hsr, ↓reduceIte, invF, toF]
+      · simp only [↓reduceDIte, invF, toF]
   exact homeoOfContinuousBijective toF hcont hbij
 
 @[simp]
@@ -327,8 +328,8 @@ theorem realizeIsolatedPair {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
   let bitPerm : ValIdx κ → Set (XSub κ A) := fun i => if i = j then G j else ∅
   have hBitPerm : ∀ i, IsClopen (bitPerm i) := fun i => by
     by_cases hij : i = j
-    · simp [bitPerm, hij, hG j]
-    · simp [bitPerm, hij, isClopen_empty]
+    · simp only [hij, ↓reduceIte, hG j, bitPerm]
+    · simp only [hij, ↓reduceIte, isClopen_empty, bitPerm]
   obtain ⟨b, hbE, hbDeps, hbG⟩ := exists_fresh_row hκ hE bitPerm hBitPerm
   have hbA : b ∉ A := fun h => hbE (hAE h)
   have hAb : IsClosedSet (insert b A) := isClosedSet_insert hA hbDeps
@@ -347,10 +348,11 @@ theorem realizeIsolatedPair {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
         refine (Formula.eval_congr (b.formula i) ?_).mp hsat
         intro s hs
         have hsA : s ∈ A := hbDeps (mem_iUnion.mpr ⟨i, hs⟩)
-        simp [restrictSub, extendBlank_of_mem _ hsA, extendBlank_of_mem _ (subset_insert b A hsA)]
+        simp only [extendBlank_of_mem _ (subset_insert b A hsA), restrictSub,
+            extendBlank_of_mem _ hsA]
       have hmem : restrictSub hA (subset_insert b A) x ∈ bitPerm i := (hbG i _).mp hsat'
       have hne : i ≠ j := fun h => hij (by rw [h])
-      simp [bitPerm, hne] at hmem
+      simp only [hne, ↓reduceIte, mem_empty_iff_false, bitPerm] at hmem
   have hb_mem_Gj : ∀ x : XSub κ (insert b A),
       x.val ⟨b, mem_insert b A⟩ = BlankOr.val j → restrictSub hA (subset_insert b A) x ∈ G j := by
     intro x hxj
@@ -382,7 +384,7 @@ theorem realizeIsolatedPair {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
       exact h2.inter h1.compl
   have hp_in_O : restrictFromFull hAb p ∈ O := by
     by_cases hpb : p.val b = BlankOr.val j
-    · simp [O, hpb, restrictFromFull]
+    · simp only [hpb, ↓reduceIte, restrictFromFull, mem_ofPred_eq, O]
     · simp only [O, hpb, ↓reduceIte, mem_ofPred_eq, restrictFromFull]
       exact ⟨hpG, hpb⟩
   have hO_sub_Gj : ∀ x ∈ O, restrictSub hA (subset_insert b A) x ∈ G j := by
@@ -403,7 +405,7 @@ theorem realizeIsolatedPair {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
     else {x | restrictSub hA (subset_insert b A) x ∈ G i} ∩ Oᶜ
   have huPerm : ∀ i, IsClopen (uPerm i) := fun i => by
     by_cases hij : i = j
-    · simp [uPerm, hij, isClopen_empty]
+    · simp only [hij, ↓reduceIte, isClopen_empty, uPerm]
     · simp only [uPerm, hij, ↓reduceIte]
       exact ((hG i).preimage (continuous_restrictSub hA (subset_insert b A))).inter hO_clopen.compl
   obtain ⟨u, huEb, huDeps, huG⟩ := exists_fresh_row hκ hEb uPerm huPerm
@@ -436,7 +438,7 @@ theorem realizeIsolatedPair {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
           extendBlank_of_mem _ (subset_insert u _ hsAb)]
       have hmem := (huG i _).mp hsat'
       by_cases hij : i = j
-      · simp [uPerm, hij] at hmem
+      · simp only [hij, ↓reduceIte, mem_empty_iff_false, uPerm] at hmem
       · simp only [uPerm, hij, ↓reduceIte, mem_inter_iff, mem_compl_iff] at hmem
         exact hmem.2 hxO
   -- Helper: `x_u` can never be `val j`.
@@ -451,7 +453,7 @@ theorem realizeIsolatedPair {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
       simp [projAb, restrictSub, extendBlank_of_mem _ hsAb,
         extendBlank_of_mem _ (subset_insert u _ hsAb)]
     have hmem := (huG j _).mp hsat'
-    simp [uPerm] at hmem
+    simp only [↓reduceIte, mem_empty_iff_false, uPerm] at hmem
   -- Step 4: Define the decoding map `Φ : XSub κ (insert u (insert b A)) → PermExt G`.
   let toF : XSub κ (insert u (insert b A)) → PermExt G := fun x =>
     ⟨(projA x, if projAb x ∈ O then BlankOr.val j else x.val ⟨u, mem_insert u _⟩),
@@ -471,7 +473,7 @@ theorem realizeIsolatedPair {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
               extendBlank_of_mem _ (subset_insert u _ hsAb)]
           have hmem := (huG i _).mp hsat'
           by_cases hij : i = j
-          · simp [uPerm, hij] at hmem
+          · simp only [hij, ↓reduceIte, mem_empty_iff_false, uPerm] at hmem
           · simp only [uPerm, hij, ↓reduceIte, mem_inter_iff] at hmem
             exact hmem.1⟩
   have hcont : Continuous toF := by
@@ -540,7 +542,7 @@ theorem realizeIsolatedPair {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
         by_cases h1 : projAb x₁ ∈ O
         · exact (hu_blank_of_O x₁ h1).trans (hu_blank_of_O x₂ (hO_iff.mp h1)).symm
         · have h2 : projAb x₂ ∉ O := fun h => h1 (hO_iff.mpr h)
-          simpa [h1, h2] using hT_eq
+          simpa only [h1, ↓reduceIte, h2] using hT_eq
       ext ⟨s, hs⟩
       rcases mem_insert_iff.mp hs with rfl | hs'
       · exact hu_eq
@@ -594,7 +596,7 @@ theorem realizeIsolatedPair {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
         · simp only [ht, iff_true]
           have hyG : yt.val.1 ∈ G j := yt.property j ht
           by_cases hpb : p.val b = BlankOr.val j
-          · simp [O, hpb, hxb_b, bVal, ht]
+          · simp only [hpb, ↓reduceIte, mem_ofPred_eq, hxb_b, ht, O, bVal]
           · simp only [O, hpb, ↓reduceIte, mem_ofPred_eq, hxb_A, hxb_b, bVal, ht]
             exact ⟨hyG, BlankOr.blank_ne_val j⟩
         · simp only [ht, iff_false]
@@ -604,7 +606,7 @@ theorem realizeIsolatedPair {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
           · simp only [O, hpb, ↓reduceIte, mem_ofPred_eq, hxb_A, hxb_b, bVal, ht, not_and,
               not_not]
             intro hyG
-            simp [hyG]
+            simp only [hyG, ↓reduceIte]
       -- Now build `x : XSub κ (insert u (insert b A))` via `xSubInsertHomeomorph`
       have hxu_mem : ∀ i : ValIdx κ, uVal = BlankOr.val i → xb ∈ uPerm i := by
         intro i hi
@@ -633,8 +635,8 @@ theorem realizeIsolatedPair {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
       · dsimp only [toF]
         rw [hx_Ab, hx_u]
         by_cases ht : yt.val.2 = BlankOr.val j
-        · simp [hxb_O_iff, ht]
-        · simp [hxb_O_iff, ht, uVal]
+        · simp only [hxb_O_iff, ht, ↓reduceIte]
+        · simp only [hxb_O_iff, ht, ↓reduceIte, uVal]
   let Φ : XSub κ (insert u (insert b A)) ≃ₜ PermExt G :=
     homeoOfContinuousBijective toF hcont hbij
   refine ⟨b, u, hbE, huE, hub, hbDeps, huDeps, Φ, fun x => rfl, ?_⟩
@@ -668,7 +670,7 @@ theorem extendIsolated {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace
     refine (Formula.eval_congr (r.formula j) ?_).mp hsat
     intro s hs
     have hsA : s ∈ φ.A := hrDeps (mem_iUnion.mpr ⟨j, hs⟩)
-    simp [restrictFromFull, extendBlank_of_mem _ hsA]
+    simp only [restrictFromFull, extendBlank_of_mem _ hsA]
   obtain ⟨b, u, hbB, huB, hub, hbDeps, huDeps, Φ, hΦ_proj, hΦ_q⟩ :=
     realizeIsolatedPair hκ φ.hB Subset.rfl hB_lt G_B hG_B q j hqG
   let eL : XSub κ (insert r φ.A) ≃ₜ PermExt G_A :=
@@ -710,7 +712,7 @@ theorem extendIsolated {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace
       _ ≤ 2 := by
         calc #({u, b} : Set (Row κ))
             ≤ #({b} : Set (Row κ)) + 1 := Cardinal.mk_insert_le
-          _ = 1 + 1 := by simp
+          _ = 1 + 1 := by simp only [mk_fintype, Fintype.card_unique, Nat.cast_one]
           _ = 2 := one_add_one_eq_two
 
 /-- Helper: picking a `ValIdx κ`-indexed family of disjoint fresh pairs `(b i, u i)` on the left
@@ -768,7 +770,7 @@ private theorem pickInjectiveFromFamilies {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ 
     rcases lt_or_gt_of_ne hwne with hlt | hgt
     · exact (hg'_spec (e.symm i₂)).2.1 (e.symm i₁) hlt h.symm
     · exact (hg'_spec (e.symm i₁)).2.1 (e.symm i₂) hgt h
-  · simpa using (hg'_spec (e.symm i)).2.2
+  · simpa only [Equiv.apply_symm_apply] using (hg'_spec (e.symm i)).2.2
 
 set_option linter.longDeclaration false in
 /-- **Lemma 2**: If `r ∉ φ.A` has `r.deps ⊆ φ.A`, there is an extension `ψ` of `φ` with `r ∈ ψ.A`,
@@ -863,7 +865,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
         refine (Formula.eval_congr ((a i).formula (j i)) ?_).mp hsat
         intro s hs
         have hsB : s ∈ φ.B := haDeps i (mem_iUnion.mpr ⟨j i, hs⟩)
-        simp [restrictFromFull, extendBlank_of_mem _ hsB]
+        simp only [restrictFromFull, extendBlank_of_mem _ hsB]
       -- Enlarge right side by `range a`, then add diagonal row `d`.
       let B₁ : Set (Row κ) := φ.B ∪ range a
       have hB₁_closed : IsClosedSet B₁ := by
@@ -898,7 +900,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
             refine (Formula.eval_congr (d.formula i) ?_).mp hsat
             intro s hs
             have hsB₁ : s ∈ B₁ := hdDeps (mem_iUnion.mpr ⟨i, hs⟩)
-            simp [restrictFromFull, extendBlank_of_mem _ hsB₁]
+            simp only [restrictFromFull, extendBlank_of_mem _ hsB₁]
           have hmem := (hdG i _).mp hsat'
           exact hmem.2 (hj i)
       -- On the left: `A₁ = insert r φ.A` with `h₁ : XSub κ A₁ ≃ₜ PermExt G_B`.
@@ -926,11 +928,11 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
           have heq : H i k =
               {x : XSub κ A₁ | φ.h (restrictSub φ.hA (subset_insert r φ.A) x) ∈ G_B k} ∩
               {x : XSub κ A₁ | x.val ⟨r, mem_insert r φ.A⟩ ≠ BlankOr.val i} := by
-            ext x; simp [H, hkj]
+            ext x; simp only [ne_eq, hkj, forall_const, mem_ofPred_eq, mem_inter_iff, H]
           rw [heq]; exact h1.inter h2
         · have heq : H i k =
               {x : XSub κ A₁ | φ.h (restrictSub φ.hA (subset_insert r φ.A) x) ∈ G_B k} := by
-            ext x; simp [H, hkj]
+            ext x; simp only [ne_eq, hkj, IsEmpty.forall_iff, and_true, mem_ofPred_eq, H]
           rw [heq]; exact h1
       have hp_H : ∀ i : ValIdx κ, restrictFromFull hA₁_closed p ∈ H i (j i) := by
         intro i
@@ -945,8 +947,8 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
         if k = j i then H i (j i) else ∅
       have hBitP : ∀ i k, IsClopen (bitP i k) := fun i k => by
         by_cases h : k = j i
-        · simp [bitP, h, hH_clopen]
-        · simp [bitP, h, isClopen_empty]
+        · simp only [h, ↓reduceIte, hH_clopen, bitP]
+        · simp only [h, ↓reduceIte, isClopen_empty, bitP]
       have hF_b : ∀ i, ∃ f : CopyIdx κ → Row κ, Function.Injective f ∧
           ∀ c, (f c).deps ⊆ A₁ ∧
             ∀ k (x : XSub κ A₁), ((f c).formula k).eval (extendBlank x.val) ↔ x ∈ bitP i k :=
@@ -977,7 +979,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
             restrictSub hA₁_closed (subset_insert (b i) A₁) x ∈ H i (j i)} :=
           (hH_clopen i (j i)).preimage (continuous_restrictSub hA₁_closed (subset_insert (b i) A₁))
         by_cases hpb : p.val (b i) = BlankOr.val (j i)
-        · simpa [O, hpb] using h1
+        · simpa only [ne_eq, hpb, ↓reduceIte, O] using h1
         · simp only [O, hpb, ↓reduceIte]
           exact h2.inter h1.compl
       -- Step C: Pick `u : ValIdx κ → Row κ` injective outside `A₁ ∪ range b`.
@@ -993,7 +995,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
         else {x | restrictSub hA₁_closed (subset_insert (b i) A₁) x ∈ H i k} ∩ (O i)ᶜ
       have huP : ∀ i k, IsClopen (uP i k) := fun i k => by
         by_cases hkj : k = j i
-        · simp [uP, hkj, isClopen_empty]
+        · simp only [hkj, ↓reduceIte, isClopen_empty, uP]
         · simp only [uP, hkj, ↓reduceIte]
           exact ((hH_clopen i k).preimage
             (continuous_restrictSub hA₁_closed (subset_insert (b i) A₁))).inter (hO_clopen i).compl
@@ -1040,7 +1042,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
               extendBlank_of_mem _ (subset_insert (b i) A₁ hsA₁)]
           have hmem := (hbG i k _).mp hsat'
           have hne : k ≠ j i := fun h => hkj (by rw [h])
-          simp [bitP, hne] at hmem
+          simp only [hne, ↓reduceIte, mem_empty_iff_false, bitP] at hmem
       have hb_mem_H : ∀ (i : ValIdx κ) (x : XSub κ (insert (b i) A₁)),
           x.val ⟨b i, mem_insert _ _⟩ = BlankOr.val (j i) →
           restrictSub hA₁_closed (subset_insert _ _) x ∈ H i (j i) := by
@@ -1071,7 +1073,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
         refine (Formula.eval_congr ((u i).formula k) ?_).mp hsat
         intro s hs
         have hsAb : s ∈ insert (b i) A₁ := huDeps i (mem_iUnion.mpr ⟨k, hs⟩)
-        simp [restrictSub, extendBlank_of_mem _ hsAb, extendBlank_of_mem _ (hPairSub i hsAb)]
+        simp only [extendBlank_of_mem _ (hPairSub i hsAb), restrictSub, extendBlank_of_mem _ hsAb]
       -- Decoding coordinate for each `i`:
       let dec : ValIdx κ → XSub κ A' → BlankOr (ValIdx κ) := fun i x =>
         if restrictSub (hAb i) (hPairSub i) x ∈ O i then BlankOr.val (j i)
@@ -1088,7 +1090,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
         · simp only [dec, hxO, ↓reduceIte] at hk
           have hmem := hu_eval i x k hk
           by_cases hkj : k = j i
-          · simp [uP, hkj] at hmem
+          · simp only [hkj, ↓reduceIte, mem_empty_iff_false, uP] at hmem
           · simp only [uP, hkj, ↓reduceIte, mem_inter_iff] at hmem
             exact hmem.1
       have hu_blank_of_O : ∀ (i : ValIdx κ) (x : XSub κ A'),
@@ -1101,14 +1103,14 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
           exfalso
           have hmem := hu_eval i x k hxu
           by_cases hkj : k = j i
-          · simp [uP, hkj] at hmem
+          · simp only [hkj, ↓reduceIte, mem_empty_iff_false, uP] at hmem
           · simp only [uP, hkj, ↓reduceIte, mem_inter_iff, mem_compl_iff] at hmem
             exact hmem.2 hxO
       have hu_ne_j : ∀ (i : ValIdx κ) (x : XSub κ A'),
           x.val ⟨u i, Or.inr ⟨i, rfl⟩⟩ ≠ BlankOr.val (j i) := by
         intro i x hxj
         have hmem := hu_eval i x (j i) hxj
-        simp [uP] at hmem
+        simp only [↓reduceIte, mem_empty_iff_false, uP] at hmem
       -- Define `toF : XSub κ A' → XSub κ B'`!
       let projA : XSub κ A' → XSub κ φ.A :=
         restrictSub φ.hA ((subset_insert r φ.A).trans (subset_union_left.trans subset_union_left))
@@ -1126,12 +1128,12 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
           dec hsA.choose x
       have toF_raw_d : ∀ x, toF_raw x ⟨d, mem_insert d B₁⟩ =
           x.val ⟨r, Or.inl (Or.inl (mem_insert r φ.A))⟩ := fun x => by
-        simp [toF_raw]
+        simp only [↓reduceDIte, toF_raw]
       have toF_raw_B : ∀ x (s : φ.B),
           toF_raw x ⟨s.val, mem_insert_of_mem d (Or.inl s.property)⟩ = (φ.h (projA x)).val s := by
         intro x s
         have hsd : s.val ≠ d := fun h => hdB₁ (Or.inl (h ▸ s.property))
-        simp [toF_raw, hsd, s.property]
+        simp only [hsd, ↓reduceDIte, s.property, Subtype.coe_eta, toF_raw]
       have toF_raw_a : ∀ x (i : ValIdx κ),
           toF_raw x ⟨a i, mem_insert_of_mem d (Or.inr ⟨i, rfl⟩)⟩ = dec i x := by
         intro x i
@@ -1189,7 +1191,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
                   have hsat : ((a i).formula m).eval (extendBlank (φ.h (projA x)).val) :=
                     (haG i m (φ.h (projA x))).mpr hHm.1
                   have hsat' : (t.val.formula m).eval (extendBlank (φ.h (projA x)).val) := by
-                    simpa [hti] using hsat
+                    simpa only [hti] using hsat
                   refine (Formula.eval_congr (t.val.formula m) ?_).mp hsat'
                   intro w hw
                   have hwB : w ∈ φ.B := haDeps i (mem_iUnion.mpr ⟨m, by simpa [hti] using hw⟩)
@@ -1203,11 +1205,13 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
                 rwa [this]
               · simpa [y₁, toF_raw_a] using hdec_ne
             have hsat_d : (d.formula k).eval (extendBlank y₁.val) := (hdG k y₁).mpr hy₁_d
-            have hsat_s : (s.val.formula k).eval (extendBlank y₁.val) := by simpa [hsd] using hsat_d
+            have hsat_s : (s.val.formula k).eval (extendBlank y₁.val) := by simpa only [
+                hsd] using hsat_d
             refine (Formula.eval_congr (s.val.formula k) ?_).mp hsat_s
             intro w hw
             have hwB₁ : w ∈ B₁ := hdDeps (mem_iUnion.mpr ⟨k, by simpa [hsd] using hw⟩)
-            simp [y₁, extendBlank_of_mem _ hwB₁, extendBlank_of_mem _ (mem_insert_of_mem d hwB₁)]
+            simp only [extendBlank_of_mem _ hwB₁, extendBlank_of_mem _ (mem_insert_of_mem d hwB₁),
+                y₁]
           · -- `s ∈ φ.B`
             have hEq : toF_raw x s = (φ.h (projA x)).val ⟨s.val, hsB⟩ := toF_raw_B x ⟨s.val, hsB⟩
             rw [hEq] at hsk
@@ -1227,7 +1231,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
             have hsat : ((a i).formula k).eval (extendBlank (φ.h (projA x)).val) :=
               (haG i k (φ.h (projA x))).mpr hHk.1
             have hsat' : (s.val.formula k).eval (extendBlank (φ.h (projA x)).val) := by
-              simpa [hsi] using hsat
+              simpa only [hsi] using hsat
             refine (Formula.eval_congr (s.val.formula k) ?_).mp hsat'
             intro w hw
             have hwB : w ∈ φ.B := haDeps i (mem_iUnion.mpr ⟨k, by simpa [hsi] using hw⟩)
@@ -1379,7 +1383,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
               intro w hw
               have hwB : w ∈ φ.B := haDeps i (mem_iUnion.mpr ⟨k, hw⟩)
               have hwB' : w ∈ B' := mem_insert_of_mem d (Or.inl hwB)
-              simp [yB, restrictSub, extendBlank_of_mem _ hwB, extendBlank_of_mem _ hwB']
+              simp only [extendBlank_of_mem _ hwB', restrictSub, extendBlank_of_mem _ hwB, yB]
             · rw [hxA₁_r] at hxr
               have hsat := y.property ⟨d, mem_insert d B₁⟩ i hxr
               have hsat' : (d.formula i).eval
@@ -1412,7 +1416,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
                 · exact h
               uVal hsU.choose
           have hxRaw_A₁ : ∀ s : A₁, xRaw ⟨s.val, Or.inl (Or.inl s.property)⟩ = xA₁.val s := by
-            intro s; simp [xRaw, s.property]
+            intro s; simp only [mem_range, s.property, ↓reduceDIte, Subtype.coe_eta, xRaw]
           have hxRaw_b : ∀ i, xRaw ⟨b i, Or.inl (Or.inr ⟨i, rfl⟩)⟩ = bVal i := by
             intro i
             simp only [xRaw, hbA₁ i, ↓reduceDIte, mem_range, exists_apply_eq_apply]
@@ -1462,7 +1466,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
                   · simp only [bVal, hzi, hxH, ↓reduceIte] at hsk
                     exact (BlankOr.blank_ne_val k hsk).elim
               have hsat : (s.val.formula k).eval (extendBlank xA₁.val) := by
-                simpa [hsbi] using (hbG i k xA₁).mpr hbit
+                simpa only [hsbi] using (hbG i k xA₁).mpr hbit
               refine (Formula.eval_congr (s.val.formula k) ?_).mp hsat
               intro w hw
               have hwA₁ : w ∈ A₁ := hbDeps i (mem_iUnion.mpr ⟨k, by simpa [hsbi] using hw⟩)
@@ -1496,11 +1500,11 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
                           · simp only [bVal, hzi, hxH, hpb, ↓reduceIte] at hwm
                             have hmj : j i = m := BlankOr.val_injective hwm
                             subst hmj
-                            simpa [bitP] using hxH
+                            simpa only [↓reduceIte, bitP] using hxH
                         · simp only [bVal, hzi, hxH, ↓reduceIte] at hwm
                           exact (BlankOr.blank_ne_val m hwm).elim
                       have hsat : (w.val.formula m).eval (extendBlank xA₁.val) := by
-                        simpa [hwb] using (hbG i m xA₁).mpr hbit
+                        simpa only [hwb] using (hbG i m xA₁).mpr hbit
                       refine (Formula.eval_congr (w.val.formula m) ?_).mp hsat
                       intro v hv
                       have hvA₁ : v ∈ A₁ := hbDeps i (mem_iUnion.mpr ⟨m, by simpa [hwb] using hv⟩)
@@ -1525,18 +1529,18 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
                   · simp only [O, hpb, ↓reduceIte, mem_ofPred_eq, hxbi_A₁, hxbi_b, bVal, hzi,
                       not_and, not_not]
                     intro hxH
-                    simp [hxH]
+                    simp only [hxH, ↓reduceIte]
                 have hmem : xbi ∈ uP i k := by
                   simp only [uP, hkj, ↓reduceIte, mem_inter_iff, mem_compl_iff, mem_ofPred_eq,
                     hxbi_A₁]
                   exact ⟨hz_H i k hsk, hxbi_not_O⟩
                 have hsat : (s.val.formula k).eval (extendBlank xbi.val) := by
-                  simpa [hsui] using (huG i k xbi).mpr hmem
+                  simpa only [hsui] using (huG i k xbi).mpr hmem
                 refine (Formula.eval_congr (s.val.formula k) ?_).mp hsat
                 intro v hv
                 have hvAb : v ∈ insert (b i) A₁ :=
                   huDeps i (mem_iUnion.mpr ⟨k, by simpa [hsui] using hv⟩)
-                simp [xbi, extendBlank_of_mem _ hvAb, extendBlank_of_mem _ (hPairSub i hvAb)]
+                simp only [extendBlank_of_mem _ hvAb, extendBlank_of_mem _ (hPairSub i hvAb), xbi]
           let x : XSub κ A' := ⟨xRaw, hx_valid⟩
           refine ⟨x, ?_⟩
           have hx_A : projA x = xA := by
@@ -1565,7 +1569,7 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
               by_cases hzi : z i = BlankOr.val (j i)
               · simp only [hzi, iff_true]
                 by_cases hpb : p.val (b i) = BlankOr.val (j i)
-                · simp [O, hpb, hxbi_b, bVal, hzi]
+                · simp only [ne_eq, hpb, ↓reduceIte, mem_ofPred_eq, hxbi_b, hzi, O, bVal]
                 · simp only [O, hpb, ↓reduceIte, mem_ofPred_eq, hxbi_A₁, hxbi_b, bVal, hzi]
                   exact ⟨hz_H i (j i) hzi, BlankOr.blank_ne_val (j i)⟩
               · simp only [hzi, iff_false]
@@ -1574,11 +1578,11 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
                   split_ifs <;> exact BlankOr.blank_ne_val (j i)
                 · simp only [O, hpb, ↓reduceIte, mem_ofPred_eq, hxbi_A₁, hxbi_b, bVal, hzi,
                     not_and, not_not]
-                  intro hxH; simp [hxH]
+                  intro hxH; simp only [hxH, ↓reduceIte]
             by_cases hzi : z i = BlankOr.val (j i)
-            · simp [dec, hxbi_O_iff, hzi, z]
+            · simp only [hxbi_O_iff, hzi, ↓reduceIte, dec, z]
             · simp only [dec, hxbi_O_iff, hzi, ↓reduceIte]
-              simp [x, hxRaw_u i, uVal, hzi, z]
+              simp only [hxRaw_u i, hzi, ↓reduceIte, uVal, z, x]
       -- Build the homeomorphism `hNew : XSub κ A' ≃ₜ XSub κ B'` and verify all properties!
       let hNew : XSub κ A' ≃ₜ XSub κ B' :=
         homeoOfContinuousBijective toF hcont hbij
@@ -1606,10 +1610,10 @@ theorem extendStep {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpace κ}
           have hp_in_Oi :
               restrictSub (hAb i) (hPairSub i) (restrictFromFull hA'_closed p) ∈ O i := by
             by_cases hpb : p.val (b i) = BlankOr.val (j i)
-            · simp [O, hpb, restrictSub, restrictFromFull]
+            · simp only [restrictSub, ne_eq, hpb, ↓reduceIte, restrictFromFull, mem_ofPred_eq, O]
             · simp only [O, hpb, ↓reduceIte, mem_ofPred_eq, restrictSub, restrictFromFull]
               exact ⟨hp_H i, hpb⟩
-          simp [dec, hp_in_Oi]
+          simp only [hp_in_Oi, ↓reduceIte, dec]
       let ψ : PartialIso κ p q := ⟨A', B', hA'_closed, hB'_closed, hNew, hpq'⟩
       refine ⟨ψ, ?_, Or.inl (Or.inl (mem_insert r φ.A)), ?_, ?_⟩
       · refine ⟨(subset_insert r φ.A).trans (subset_union_left.trans subset_union_left),

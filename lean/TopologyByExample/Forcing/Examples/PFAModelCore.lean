@@ -221,7 +221,8 @@ private theorem pair_mem_vStageIn {κ a b : ZFSet.{u}} (hκM : κ ∈ M)
     ZFSet.pair a b ∈ vStageIn M κ := by
   have h1 := singleton_mem_vStageIn hκM hWκ hκCard ha
   have h2 := insert_mem_vStageIn hκM hWκ hκCard ha (singleton_mem_vStageIn hκM hWκ hκCard hb)
-  have hEq : ZFSet.pair a b = insert {a} { {a, b} } := by ext z; simp [ZFSet.pair]
+  have hEq : ZFSet.pair a b = insert {a} { {a, b} } := by ext z; simp only [ZFSet.pair,
+      ZFSet.mem_insert_iff, ZFSet.mem_singleton]
   rw [hEq]
   exact insert_mem_vStageIn hκM hWκ hκCard h1 (singleton_mem_vStageIn hκM hWκ hκCard h2)
 
@@ -522,7 +523,8 @@ theorem trivForcedPosetData (M : CTM.{u}) (P : ForcingPoset M.carrier) (hOne : P
   exact isCountableIn_of_subset hAM
     (TransitiveModel.singleton_mem (TransitiveModel.empty_mem MG)) hASub
     (isCountableIn_of_isFiniteIn (TransitiveModel.singleton_mem (TransitiveModel.empty_mem MG))
-      (by have hEq : ({∅} : ZFSet.{u}) = insert ∅ ∅ := by ext z; simp
+      (by have hEq : ({∅} : ZFSet.{u}) = insert ∅ ∅ := by ext z; simp only [ZFSet.mem_singleton,
+          insert_empty_eq]
           rw [hEq]; exact isFiniteIn_insert (TransitiveModel.empty_mem MG)
             (TransitiveModel.empty_mem MG) isFiniteIn_empty))
 
@@ -1158,7 +1160,8 @@ theorem pfaIterSpec_allProper (M : CTM.{u}) {κ f : ZFSet.{u}}
     exact isCountableIn_of_subset hAM
       (TransitiveModel.singleton_mem (TransitiveModel.empty_mem MG)) hASub
       (isCountableIn_of_isFiniteIn (TransitiveModel.singleton_mem (TransitiveModel.empty_mem MG))
-        (by have hEq : ({∅} : ZFSet.{u}) = insert ∅ ∅ := by ext z; simp
+        (by have hEq : ({∅} : ZFSet.{u}) = insert ∅ ∅ := by ext z; simp only [ZFSet.mem_singleton,
+            insert_empty_eq]
             rw [hEq]; exact isFiniteIn_insert (TransitiveModel.empty_mem MG)
               (TransitiveModel.empty_mem MG) isFiniteIn_empty))
 
@@ -2198,7 +2201,7 @@ private theorem pfaIter_stage_kappa_eq_of_lt (M : CTM.{u}) {κ f lam U : ZFSet.{
         ext z; rw [ZFSet.mem_union]
         exact ⟨fun h => h.elim (fun hz => (hκOrd.mem hακ).isTransitive.mem_trans hz hlt) id, Or.inr⟩
       rw [hE]; exact hακ
-    · have hE : α' ∪ α = α' := by subst hEq; ext z; simp
+    · have hE : α' ∪ α = α' := by subst hEq; ext z; simp only [ZFSet.mem_union, or_self]
       rw [hE]; exact hα'κ
     · have hE : α' ∪ α = α' := by
         ext z; rw [ZFSet.mem_union]
@@ -2344,18 +2347,21 @@ theorem pfaIter_ultrapower_eq (M : CTM.{u}) {κ f lam U : ZFSet.{u}}
   have hTrivQPV : trivQP ∈ vStageIn M.carrier κ := by
     have hEq : trivQP = {ZFSet.pair ∅ ∅} := by
       ext z; change z ∈ check (∅ : ZFSet.{u}) {∅} ↔ _; rw [mem_check, ZFSet.mem_singleton]
-      have h0 : check (∅ : ZFSet.{u}) ∅ = ∅ := by ext w; simp [mem_check]
+      have h0 : check (∅ : ZFSet.{u}) ∅ = ∅ := by ext w; simp only [mem_check, ZFSet.notMem_empty,
+          false_and, exists_const]
       refine ⟨fun ⟨y, hy, hE⟩ => ?_, fun hE => ⟨∅, ZFSet.mem_singleton.mpr rfl, ?_⟩⟩
       · rw [ZFSet.mem_singleton.mp hy, h0] at hE; exact hE
       · rw [h0]; exact hE
     rw [hEq]; exact singleton_mem_vStageIn hκM hWκ hκCard (pair_mem_vStageIn hκM hWκ hκCard h0V h0V)
   have hTrivQleV : trivQle ∈ vStageIn M.carrier κ := by
-    have hChk0 : check (∅ : ZFSet.{u}) ∅ = ∅ := by ext w; simp [mem_check]
+    have hChk0 : check (∅ : ZFSet.{u}) ∅ = ∅ := by ext w; simp only [mem_check, ZFSet.notMem_empty,
+        false_and, exists_const]
     have hChkSing : ∀ a, check (∅ : ZFSet.{u}) {a} = {ZFSet.pair (check ∅ a) ∅} := fun a => by
       ext z; rw [mem_check, ZFSet.mem_singleton]
       exact ⟨fun ⟨y, hy, hE⟩ => (ZFSet.mem_singleton.mp hy) ▸ hE,
         fun hE => ⟨a, ZFSet.mem_singleton.mpr rfl, hE⟩⟩
-    have hPair0 : ZFSet.pair (∅ : ZFSet.{u}) ∅ = { {∅} } := by ext z; simp [ZFSet.pair]
+    have hPair0 : ZFSet.pair (∅ : ZFSet.{u}) ∅ = { {∅} } := by ext z; simp only [ZFSet.pair,
+        ZFSet.pair_eq_singleton, ZFSet.mem_singleton]
     unfold trivQle; rw [hChkSing, hPair0, hChkSing, hChkSing, hChk0]
     have h1 := pair_mem_vStageIn hκM hWκ hκCard h0V h0V
     have h2 := pair_mem_vStageIn hκM hWκ hκCard (singleton_mem_vStageIn hκM hWκ hκCard h1) h0V
@@ -2843,7 +2849,8 @@ theorem subset_mem_ultrapower_extension (M : CTM.{u}) (poset : ForcingPoset M.ca
     have hR := (truth_lemma hH (ZFFormula.subset 0 1) hρM hρN).mpr ⟨r, hrH, hrF⟩
     rw [realize_subset (isTransitiveClass_genericExtension (TransitiveModel.trans (M := M.carrier))
       poset.P H) ⟨σ, hσM, hσN, rfl⟩] at hR
-    simpa [ρ, val_check hH.one_mem] using hR
+    simpa only [ge_iff_le, Function.comp_apply, envCons_zero, envCons_succ, val_check hH.one_mem,
+        ρ] using hR
   obtain ⟨τ, hτPool, hτEq⟩ := exists_subCheckPool_eq M poset hAM (hG'_M.subset hrG') hσM hσN hrSub
   have hτH : τ ∈ heredCardLtIn M.carrier (cardSuccIn M.carrier lam) :=
     subCheckPool_subset_heredCardLtIn poset hθM hθReg hWθ hPH hAH τ hτPool
@@ -4381,7 +4388,7 @@ theorem csIter_extend_tail_generic {N : CTM.{u}} {κ' β : ZFSet.{u}}
     else r
   let seq : ℕ → ZFSet.{u} := Nat.rec ∅ step
   have hRestr0 : restrict (∅ : ZFSet.{u}) β = ∅ := by
-    ext pr; rw [mem_restrict]; simp
+    ext pr; rw [mem_restrict]; simp only [ZFSet.notMem_empty, false_and]
   have hSeqInv : ∀ n, seq n ∈ Pfull.P ∧ restrict (seq n) β ∈ G_β := by
     intro n; induction n with
     | zero => exact ⟨Pfull.one_mem_P, hRestr0.symm ▸ hG_β.one_mem⟩
@@ -5620,7 +5627,8 @@ def collOmega1Poset (M : Set ZFSet.{u}) [TransitiveModel M]
     rw [mem_cntPartialFunsIn aleph1In_mem hBM]
     refine ⟨TransitiveModel.empty_mem M, fun _ h => (ZFSet.notMem_empty _ h).elim,
       ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ _ _ h => (ZFSet.notMem_empty _ h).elim⟩, ?_⟩
-    have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp [mem_dom]
+    have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp only [mem_dom, ZFSet.notMem_empty,
+        exists_const]
     rw [hdom0]; exact isCountableIn_empty
   le_subset := ZFSet.sep_subset
   le_refl := fun p hp =>
@@ -5638,7 +5646,8 @@ def collOmega1Poset (M : Set ZFSet.{u}) [TransitiveModel M]
       refine ⟨TransitiveModel.empty_mem M, fun _ h => (ZFSet.notMem_empty _ h).elim,
         ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ _ _ h => (ZFSet.notMem_empty _ h).elim⟩,
         ?_⟩
-      have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp [mem_dom]
+      have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp only [mem_dom, ZFSet.notMem_empty,
+          exists_const]
       rw [hdom0]; exact isCountableIn_empty
     exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, h0⟩, p, hp, ∅, h0, rfl,
       fun _ h => (ZFSet.notMem_empty _ h).elim⟩
@@ -5725,7 +5734,7 @@ theorem collOmega1Poset_isSigmaClosed {M : Set ZFSet.{u}} [TransitiveModel M]
       refine ⟨fun ⟨p, _, hnp, hd⟩ => by rw [hd, apply_eq_of_mem hsFn hnp], fun hd => ?_⟩
       have hpair := pair_apply_mem hsFn (hsDom ▸ hn)
       exact ⟨apply s (ρ 0), mem_ran.mpr ⟨ρ 0, hpair⟩, hpair, hd⟩
-    · simp [hn]
+    · simp only [hn, mem_ran, false_and, not_false_eq_true, true_and, false_or, ↓reduceIte]
   obtain ⟨F, hFM, hFFn, hFdom, hFapp⟩ := mkFuncIn_mem hW (fun n hn => by
     dsimp only [domAt]; split_ifs; exact dom_mem (apply_mem hsM (hTrans hW hn))) hDomAtDef
   have hdomq : dom q = ZFSet.sUnion (ran F) := by
@@ -5891,7 +5900,7 @@ theorem pfaIter_collapses_lt_kappa (M : CTM.{u}) {κ f μ : ZFSet.{u}}
           ((ZFFormula.realize_isFunc hTransMG (dom_mem hqMG) hμMG hqMG).mpr hqFunc)
         rw [ZFFormula.realize_isFunc hTransN (hLiftMem _ (dom_mem hqMG))
           (hLiftMem _ hμMG) (hLiftMem _ hqMG)] at hR
-        simpa [hLiftμ] using hR
+        simpa only [Function.comp_apply, envCons_zero, envCons_succ, hLiftμ] using hR
       have hjDomSub : liftEmb (dom q) ⊆ aleph1In MG :=
         hLiftω₁ ▸ hLiftSub _ (dom_mem hqMG) _ aleph1In_mem hqDomSub
       exact ⟨isFunction_of_isFunc hjFunc, fun z hz => by
@@ -5975,7 +5984,7 @@ theorem pfaIter_collapses_lt_kappa (M : CTM.{u}) {κ f μ : ZFSet.{u}}
       rw [realize_ex]
       refine ⟨eN, heNN, (realize_isInjectionF hTransN
         (by simpa [hLiftμ] using hμN) (by simpa [hLiftω₁] using hω₁N) heNN).mpr ?_⟩
-      simpa [hLiftμ, hLiftω₁] using heNInj
+      simpa only [envCons_succ, Function.comp_apply, envCons_zero, hLiftμ, hLiftω₁] using heNInj
     have hRealMG := (hLiftElem (.ex (ZFFormula.isInjectionF 1 2 0))
       (envCons μ (envCons (aleph1In MG) (fun _ => ∅)))
       (fun | 0 => hμMG | 1 => aleph1In_mem | _ + 2 => TransitiveModel.empty_mem MG)).mpr hRealN

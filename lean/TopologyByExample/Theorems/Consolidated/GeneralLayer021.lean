@@ -77,7 +77,7 @@ theorem isClosed_A (t₀ : TopologicalSpace G) (ht : @IsTopologicalGroup G t₀ 
     if h : ∃ j, a (n, j) ∈ U then Finsupp.single h.choose 1 else 0
   have hit {n j : ℕ} (h : a (n, j) ∈ U) : t n j = 1 := by
     have he : ∃ k, a (n, k) ∈ U := ⟨j, h⟩
-    simp [t, he, unique he.choose_spec h]
+    simp only [he, ↓reduceDIte, unique he.choose_spec h, Finsupp.single_eq_same, t]
   have miss (i : I) (hi : i ∈ x.p.1.support) : t i.1 i.2 = 0 := by
     rcases i with ⟨n, j⟩
     dsimp [t]
@@ -85,7 +85,7 @@ theorem isClosed_A (t₀ : TopologicalSpace G) (ht : @IsTopologicalGroup G t₀ 
     · have hne : j ≠ h.choose := by
         rintro rfl
         exact h.choose_spec.2 ⟨_, hi, rfl⟩
-      simp [Finsupp.single_eq_of_ne hne]
+      simp only [Finsupp.single_eq_of_ne hne]
     · rfl
   let E : Set G := {y | tester t * y ≠ marker * (y * tester t)}
   have hE : IsOpen E := isOpen_ne_fun (continuous_const.mul continuous_id)
@@ -100,7 +100,7 @@ theorem isClosed_A (t₀ : TopologicalSpace G) (ht : @IsTopologicalGroup G t₀ 
   rintro _ ⟨hu', he'⟩ ⟨⟨n, j⟩, rfl⟩
   apply he'
   apply (tester_pair _ _).mpr
-  simp [a, hit hu']
+  simp only [a, Finsupp.linearCombination_single, hit hu', smul_eq_mul, mul_one]
 
 end
 end TopologyByExample.OpenProblems.Solutions.MarkovWitness
@@ -250,7 +250,8 @@ private lemma cover.thicken {M : AddSubgroup X} {T U : Set X}
   obtain ⟨F, hf, hh⟩ := h
   refine ⟨F, hf, fun x hx => ?_⟩
   have ht : Tendsto (fun y : X => x - y) (𝓝 x) (𝓝 0) := by
-    simpa using (continuous_const (y := x) |>.tendsto x).sub (tendsto_id (x := 𝓝 x))
+    simpa only [id_eq,
+        sub_self] using (continuous_const (y := x) |>.tendsto x).sub (tendsto_id (x := 𝓝 x))
   obtain ⟨y, hy, hym⟩ := (mem_closure_iff_nhds.mp hx) _ (ht hV)
   obtain ⟨f, hF, _, ⟨u, hu, t, ht', rfl⟩, he⟩ := hh hym
   change f + (u + t) = y at he
@@ -368,17 +369,17 @@ private lemma family [T2Space X] :
   · push Not at h
     obtain ⟨V, hV, hv⟩ := h
     refine ⟨fun _ => ⊥, antitone_const, fun _ => ?_, fun _ => ⟨V, hV, ?_⟩, ?_⟩
-    · simp
+    · simp only [AddSubgroup.coe_bot, finite_singleton, Finite.isClosed]
     · intro k hk
       by_cases hk' : k = 0
       · subst k
         rintro _ ⟨x, rfl⟩
         change (0 : ℤ) • x ∈ (⊥ : AddSubgroup X)
-        simp
+        simp only [zero_smul, zero_mem]
       · apply (hv k hk' (hk.mono Subset.rfl ?_)).elim
         rintro _ ⟨v, hv', z, hz, rfl⟩
         have he : z = 0 := hz
-        simpa [he] using hv'
+        simpa only [he, add_zero] using hv'
     · intro U hU
       refine ⟨0, {0}, finite_singleton _, fun x hx => ?_⟩
       exact ⟨x, hx, 0, mem_of_mem_nhds hU, add_zero _⟩
@@ -406,7 +407,7 @@ private lemma converges (H : ℕ → AddSubgroup X) (hc : ∀ j, IsClosed (H j :
     apply mem_of_superset (ha.prod_mk ha)
     rintro ⟨x, y⟩ ⟨hx, hy⟩
     change x - y ∈ U
-    simpa using hv (sub_mem_sub hx hy)
+    simpa only [sub_sub_sub_cancel_right] using hv (sub_mem_sub hx hy)
   obtain ⟨x, hx⟩ := cauchy_iff_exists_le_nhds.mp hca
   exact ⟨x, AddSubgroup.mem_iInf.mpr fun i => (hc i).mem_of_tendsto
     (tendsto_id.mono_right hx) (hp i), hx⟩
@@ -426,7 +427,7 @@ private lemma approach (H : ℕ → AddSubgroup X) (hH : Antitone H)
     exact hH hi (hx i)
   obtain ⟨y, hy, hl⟩ := converges H hc hb p hp
   have ht : Tendsto (fun z : X => z - y) (𝓝 y) (𝓝 0) := by
-    simpa using (tendsto_id (x := 𝓝 y)).sub (tendsto_const_nhds (x := y))
+    simpa only [id_eq, sub_self] using (tendsto_id (x := 𝓝 y)).sub (tendsto_const_nhds (x := y))
   have he : ∀ᶠ i in (Ultrafilter.of (atTop : Filter ℕ) : Filter ℕ), x i - y ∈ U := hl (ht hU)
   obtain ⟨i, hi⟩ := he.exists
   exact hn i ⟨_, hi, y, hy, sub_add_cancel _ _⟩
@@ -540,7 +541,7 @@ theorem advance {δ : Ω} (hEq : Step e L A B Eq δ) (hGt : Step e L A B (· > �
     cases hx₁ : (L₁.sort (· ≤ ·)).getLast? with
     | none => exact absurd (List.getLast?_eq_none_iff.1 hx₁) (sort_ne_nil hL₁ne)
     | some x₁ =>
-    have hx₁L : x₁ ∈ L₁ := by simpa using List.mem_of_getLast? hx₁
+    have hx₁L : x₁ ∈ L₁ := by simpa only [Finset.mem_sort] using List.mem_of_getLast? hx₁
     have hy₂L : y₂ ∈ L₂ := by
       rw [← Finset.mem_sort (· ≤ ·), hr₂]
       exact List.mem_cons_self
@@ -750,7 +751,7 @@ lemma exists_seq_of_isMeagre {α : Type*} [TopologicalSpace α] {M : Set α} (hM
   obtain ⟨S, hSn, hSc, hMS⟩ := isMeagre_iff_countable_union_isNowhereDense.1 hM
   rcases S.eq_empty_or_nonempty with h | h
   · refine ⟨fun _ => ∅, fun _ => isClosed_empty, fun _ => isNowhereDense_empty, ?_⟩
-    simpa [h] using hMS
+    simpa only [iUnion_empty, subset_empty_iff, h, sUnion_empty] using hMS
   · obtain ⟨F, hF⟩ := hSc.exists_eq_range h
     refine ⟨fun n => closure (F n), fun n => isClosed_closure, fun n => ?_, ?_⟩
     · exact (hSn _ (hF ▸ mem_range_self n)).closure
@@ -799,7 +800,7 @@ theorem exists_rotation {X : Set ℝ} (hX : IsMeagre X) (hX01 : X ⊆ Icc 0 1) :
     refine mem_iUnion.2 ⟨n, mem_iUnion.2 ⟨b, mem_iUnion.2 ⟨k, ?_⟩⟩⟩
     change (k : ℝ) / 2 ^ b - t ∈ F n
     rw [← heq]
-    simpa using hr
+    simpa only [add_sub_cancel_right] using hr
 
 /-- The grid `2^{-b} ℤ` is closed. -/
 lemma isClosed_grid (b : ℕ) : IsClosed (range fun k : ℤ => (k : ℝ) / 2 ^ b) := by
@@ -853,8 +854,8 @@ theorem gap {x w : ℕ → Bool} {r u : ℝ} {a len c : ℕ} (hx : IsExp x r) (h
   set W : ℤ := (blk w 0 b : ℤ) with hW
   obtain ⟨hx1, hx2⟩ := hx b
   obtain ⟨hw1, hw2⟩ := hw b
-  have hAr : ((blk x 0 b : ℕ) : ℝ) = (A : ℝ) := by simp [hA]
-  have hWr : ((blk w 0 b : ℕ) : ℝ) = (W : ℝ) := by simp [hW]
+  have hAr : ((blk x 0 b : ℕ) : ℝ) = (A : ℝ) := by simp only [hA, Int.cast_natCast]
+  have hWr : ((blk w 0 b : ℕ) : ℝ) = (W : ℝ) := by simp only [hW, Int.cast_natCast]
   rw [hAr] at hx1 hx2
   rw [hWr] at hw1 hw2
   -- distance of `P r` from the integers `A` and `A + 1`
@@ -902,7 +903,7 @@ lemma isMeagre_Mgap {a : ℕ → ℕ} (ha : StrictMono a) (c : ℕ → ℕ) : Is
   let E : ℕ → Set ℝ := fun j => {d | ∀ m : ℤ, ((1 : ℝ) / 2) ^ c j ≤ |d - m / 2 ^ a j|}
   have hE : ∀ j, IsClosed (E j) := fun j => by
     have : E j = ⋂ m : ℤ, {d : ℝ | ((1 : ℝ) / 2) ^ c j ≤ |d - m / 2 ^ a j|} := by
-      ext d; simp [E]
+      ext d; simp only [one_div, inv_pow, mem_ofPred_eq, mem_iInter, E]
     rw [this]
     exact isClosed_iInter fun m => isClosed_le continuous_const
       ((continuous_id.sub continuous_const).abs)
@@ -983,7 +984,7 @@ theorem isMeagre_xorSet_Yrot {X : Set ℝ}
   have hlen : e j + (e (j + 1) - e j) = e (j + 1) := by
     have := he (Nat.lt_succ_self j); omega
   refine gap (len := e (j + 1) - e j) hx (isExp_val z) ⟨i - e j, by omega, ?_⟩ ?_
-  · have hmi : m i = true := by simpa [zeroSeq] using hi₃
+  · have hmi : m i = true := by simpa only [zeroSeq, ne_eq, Bool.not_eq_false] using hi₃
     rw [show e j + (i - e j) = i by omega, hz i, hmi]
     cases x i <;> simp
   · intro k
@@ -1173,7 +1174,7 @@ open Set
 theorem isMeagre_of_countable_real {s : Set ℝ} (hs : s.Countable) : IsMeagre s := by
   have : IsMeagre (⋃ x ∈ s, ({x} : Set ℝ)) :=
     isMeagre_biUnion hs fun x _ => IsNowhereDense.isMeagre (by simp [IsNowhereDense])
-  simpa using this
+  simpa only [biUnion_of_singleton] using this
 
 namespace NptData
 
@@ -1429,12 +1430,12 @@ def seqSubgroup (u : ℕ → ℤ) : AddSubgroup (ℕ →ᵇ UnitAddCircle) where
     refine ⟨fun k => ?_, ?_⟩
     · rw [FunLike.coe_add, Pi.add_apply, Pi.add_apply, hf.1 k, hg.1 k, smul_add]
     · change Tendsto (fun n => (f + g) n) atTop (𝓝 0)
-      simpa using hf.2.add hg.2
+      simpa only [add_apply, add_zero] using hf.2.add hg.2
   neg_mem' := fun {f} hf => by
     refine ⟨fun k => ?_, ?_⟩
     · rw [FunLike.coe_neg, Pi.neg_apply, Pi.neg_apply, hf.1 k, smul_neg]
     · change Tendsto (fun n => (-f) n) atTop (𝓝 0)
-      simpa using hf.2.neg
+      simpa only [neg_apply, neg_zero] using hf.2.neg
 
 /-- Membership in `S`. -/
 theorem mem_seqSubgroup {u : ℕ → ℤ} {f : ℕ →ᵇ UnitAddCircle} :
@@ -1446,7 +1447,7 @@ theorem isClosed_seqSubgroup (u : ℕ → ℤ) :
     IsClosed (seqSubgroup u : Set (ℕ →ᵇ UnitAddCircle)) := by
   have h : (seqSubgroup u : Set (ℕ →ᵇ UnitAddCircle)) =
       (⋂ k, {f : ℕ →ᵇ UnitAddCircle | f k = coef u k • f 0}) ∩ {f | Tendsto (⇑f) atTop (𝓝 0)} := by
-    ext f; simp [mem_seqSubgroup]
+    ext f; simp only [SetLike.mem_coe, mem_seqSubgroup, mem_inter_iff, mem_iInter, mem_ofPred_eq]
   rw [h]
   exact (isClosed_iInter fun k => isClosed_eq (continuous_eval_const k)
     ((continuous_zsmul (coef u k)).comp (continuous_eval_const 0))).inter
@@ -1512,7 +1513,7 @@ theorem exists_small_ne_zero {u : ℕ → ℤ}
     have := hg.2 k hkm
     linarith
   calc ρ / 3 + ρ / 3 ≤ ‖f k - g k‖ := by linarith
-    _ = dist (φ f ⟨k, hkm⟩) (φ g ⟨k, hkm⟩) := by simp [φ, dist_eq_norm]
+    _ = dist (φ f ⟨k, hkm⟩) (φ g ⟨k, hkm⟩) := by simp only [dist_eq_norm, φ]
     _ ≤ dist (φ f) (φ g) := dist_le_pi_dist _ _ _
 
 /-- Baire step: if the characterized subgroup is a countable union of closed sets `F m`, then
@@ -1884,11 +1885,11 @@ theorem chart_two_mul_sub_one_eq_of_mem_K (k : ℤ) {p : Y} (hp : p ∈ d.K) :
 
 /-- A point of a level is never one of the two ends. -/
 theorem chart_ne_neg (n : ℤ) (p : Y) : d.chart n p ≠ Space.neg := by
-  simp [Data.chart]
+  simp only [Data.chart, ne_eq, reduceCtorEq, not_false_eq_true]
 
 /-- A point of a level is never one of the two ends. -/
 theorem chart_ne_pos (n : ℤ) (p : Y) : d.chart n p ≠ Space.pos := by
-  simp [Data.chart]
+  simp only [Data.chart, ne_eq, reduceCtorEq, not_false_eq_true]
 
 /-- The set made of the two ends and, on each level `n`, of a compact set `C n`, is compact
 in the two-ended sum. -/

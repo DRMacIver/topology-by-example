@@ -186,15 +186,15 @@ private def shift : B →* MulAut A where
   toFun g := {
     toFun := fun f i j => f i (j * g.val i)
     invFun := fun f i j => f i (j * (g.val i)⁻¹)
-    left_inv := fun f => by funext i j; simp
-    right_inv := fun f => by funext i j; simp
+    left_inv := fun f => by funext i j; simp only [inv_mul_cancel_right]
+    right_inv := fun f => by funext i j; simp only [mul_inv_cancel_right]
     map_mul' := fun _ _ => rfl }
   map_one' := by
     apply MulEquiv.ext
     intro f
     funext i j
     change f i (j * 1) = f i j
-    simp
+    simp only [mul_one]
   map_mul' g h := by
     apply MulEquiv.ext
     intro f
@@ -748,7 +748,7 @@ private theorem pass_step (x : ℕ → R) (t : R) (ht : ∀ i, step x i t) (a : 
     have hv := ht j (-u)
     rw [hk j hj] at hv
     exact lo.trans_le hv
-  · simp
+  · simp only [Finset.card_empty, zero_le]
 
 private theorem pass_closed (C : ℕ) : IsClosed {z | passes C z} := by
   have eq : {z | passes C z} =
@@ -875,7 +875,7 @@ private theorem outside {z : R} {a : ℕ} (hz : 3 * z = 2 ^ a) :
     refine hc k s ?_ ?_
     · intro i hi
       obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hi
-      simp [f]
+      simp only [Nat.unpair_pair, f]
     · intro i hi
       obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hi
       have hi : a + j ≤ f j := Nat.right_le_pair _ _
@@ -906,14 +906,14 @@ private theorem dense : Dense (H : Set A) := by
         exact hl.not_ge (one_div_le_one_div_of_le (by positivity) (by exact_mod_cast hN.le))
       · rw [abs_of_pos (by positivity), abs_one, Nat.cast_one]
         exact one_div_le_one_div_of_le (by norm_num) (by exact_mod_cast hp)
-    simp [hs]
+    simp only [hs, Finset.card_empty, one_mul, zero_le]
   have hd : DenseRange (fun n : ℕ ↦ Multiplicative.ofAdd (n : R)) := PadicInt.denseRange_natCast
   apply hd.mono
   rintro _ ⟨n, rfl⟩
   have he : Multiplicative.ofAdd (n : R) = Multiplicative.ofAdd (1 : R) ^ n := by
     apply Multiplicative.toAdd.injective
     change (n : R) = n • (1 : R)
-    simp
+    simp only [nsmul_eq_mul, mul_one]
   change Multiplicative.ofAdd (n : R) ∈ H
   rw [he]
   exact H.pow_mem h1 n
@@ -1027,7 +1027,7 @@ private theorem large_failure : ¬ IsMinimalGroup (R → H) := by
       calc
         t * b = (↑(PadicInt.unitCoeff ht) * (2 : R) ^ t.valuation) * b := by
           exact congrArg (· * b) (by simpa using PadicInt.unitCoeff_spec ht)
-        _ = _ := by rw [mul_right_comm]; simp [b]
+        _ = _ := by rw [mul_right_comm]; simp only [Units.mul_inv, one_mul, b]
     have h3 : IsUnit (3 : R) := PadicInt.isUnit_iff.mpr (by
       simpa using (PadicInt.norm_natCast_eq_one_iff (p := 2) (n := 3)).mpr (by decide))
     obtain ⟨c, hc⟩ := isUnit_iff_dvd_one.mp h3
@@ -1188,11 +1188,11 @@ private lemma pi_surj : Surjective π := by
   obtain ⟨a, rfl⟩ := QuotientAddGroup.mk_surjective y
   let f : ℚ →+ T :=
     { toFun := fun r => ↑((r : ℝ) * a)
-      map_zero' := by simp
+      map_zero' := by simp only [Rat.cast_zero, zero_mul, QuotientAddGroup.mk_zero]
       map_add' := by intros; simp [add_mul] }
   refine ⟨⟨_, f, rfl⟩, ?_⟩
   change (↑(((1 : ℚ) : ℝ) * a) : T) = (↑a : T)
-  simp
+  simp only [Rat.cast_one, one_mul]
 
 private lemma torsion_free (x : S) (n : ℕ) (hn : n ≠ 0) (he : n • x = 0) : x = 0 := by
   obtain ⟨y, f, rfl⟩ := x
@@ -1329,8 +1329,8 @@ private lemma isNowhereDense_singleton_real (x : ℝ) : IsNowhereDense ({x} : Se
     have : y + ε / 2 - y = ε / 2 := by ring
     rw [this, abs_of_pos (half_pos hε)]
     linarith
-  have h2 : y + ε / 2 = x := by simpa using interior_subset (hball h1)
-  have h3 : y = x := by simpa using interior_subset hy
+  have h2 : y + ε / 2 = x := by simpa only [mem_singleton_iff] using interior_subset (hball h1)
+  have h3 : y = x := by simpa only [mem_singleton_iff] using interior_subset hy
   linarith
 
 private lemma isMeagre_of_countable_real {A : Set ℝ} (hA : A.Countable) : IsMeagre A := by
@@ -1340,7 +1340,7 @@ private lemma isMeagre_of_countable_real {A : Set ℝ} (hA : A.Countable) : IsMe
 
 private lemma not_isMeagre_univ_real : ¬ IsMeagre (univ : Set ℝ) := by
   intro hm
-  have h0 : (∅ : Set ℝ) ∈ residual ℝ := by simpa [IsMeagre] using hm
+  have h0 : (∅ : Set ℝ) ∈ residual ℝ := by simpa only [IsMeagre, compl_univ] using hm
   obtain ⟨x, hx⟩ := (dense_of_mem_residual h0).nonempty
   exact hx
 
@@ -1477,11 +1477,11 @@ private def choice (f : ℕ → ℕ) (n : ℕ) : Option (ℕ × List Bool) :=
 
 private lemma card_used_le (f : ℕ → ℕ) (n : ℕ) : (used f n).card ≤ n := by
   induction n with
-  | zero => simp [used]
+  | zero => simp only [used, Finset.card_empty, Std.le_refl]
   | succ n ih =>
     simp only [used]
     cases hpick : pickFrom f (used f n) n with
-    | none => simpa [hpick] using Nat.le_succ_of_le ih
+    | none => simpa only [Nat.succ_eq_add_one] using Nat.le_succ_of_le ih
     | some p =>
       exact le_trans (Finset.card_insert_le _ _) (by omega)
 
@@ -1498,11 +1498,12 @@ private lemma choice_notMem_used {f : ℕ → ℕ} {n : ℕ} {p : ℕ × List Bo
     (h : choice f n = some p) : p.1 ∉ used f n := by
   simp only [choice, pickFrom] at h
   cases hd : Encodable.decode (α := List (ℕ × List Bool)) (f n) with
-  | none => simp [hd] at h
+  | none => simp only [hd, reduceCtorEq] at h
   | some L =>
     simp only [hd] at h
     have hsat := List.find?_some h
-    simpa using hsat
+    simpa only [decide_not, Bool.not_eq_eq_eq_not, Bool.not_true,
+        decide_eq_false_iff_not] using hsat
 
 private lemma choice_mem_used_succ {f : ℕ → ℕ} {n : ℕ} {p : ℕ × List Bool}
     (h : choice f n = some p) : p.1 ∈ used f (n + 1) := by
@@ -1688,7 +1689,7 @@ private lemma exists_eventually_ne_of_mk_lt_nonMeagre {F : Set (ℕ → ℕ)} (h
   have hZ_le_F : #Z ≤ #F := by
     calc #Z ≤ #Y := Cardinal.mk_image_le
       _ ≤ #(F × F) := Cardinal.mk_range_le
-      _ = #F * #F := by simp
+      _ = #F * #F := by simp only [mk_prod, lift_eq_id, id_eq]
       _ = #F := Cardinal.mul_eq_self haleph
   have hnon_le_Z : nonMeagre ≤ #Z :=
     csInf_le (OrderBot.bddBelow _) ⟨Z, hZ_not_meagre, rfl⟩
@@ -1765,7 +1766,7 @@ private lemma exists_avoid_slaloms {h : ℕ → ℕ} (hh : ∀ n, 1 ≤ h n)
     rw [List.getElem?_eq_getElem hjL, hj_eq]
     simp only [g, Encodable.encodek]
     have hj_len : j < (List.ofFn (fun j' : Fin (h n) => t (blockStart h n + j'.val))).length := by
-      simpa using hj_lt
+      simpa only [List.length_ofFn] using hj_lt
     rw [List.getElem?_eq_getElem hj_len]
     simp only [Option.getD_some, List.getElem_ofFn]
     rfl
@@ -1812,9 +1813,10 @@ private lemma nonMeagre_le_base_mk {ℰ ℬ : Set (Set (ℕ × ℕ))}
               have := hrow_card B k
               have := hcol_card B k
               omega
-        _ = (n + 1) * (2 * bound B) := by simp
+        _ = (n + 1) * (2 * bound B) := by simp only [Finset.sum_const, Finset.card_range,
+            Nat.nsmul_eq_mul]
         _ ≤ (n + 1) ^ 2 := by nlinarith
-    · simp
+    · simp only [Finset.card_empty, zero_le]
   let ψ : ℕ → Finset ℕ := fun n => Finset.range (n + 1)
   have hψ_card : ∀ n, (ψ n).card ≤ h n := fun n => by
     simp only [ψ, h, Finset.card_range]
@@ -1914,7 +1916,7 @@ public theorem disproved : ¬ BanakhProtasovStrictInequalitiesDeltaSigma := by
   rcases S.eq_empty_or_nonempty with hEmpty | hNonempty
   · have hzero : deltaCoarseCard = 0 := by
       change sInf S = 0
-      simp [hEmpty]
+      simp only [hEmpty, Cardinal.sInf_empty]
     rw [hzero] at hpos
     exact lt_irrefl 0 hpos
   · have hge : nonMeagre ≤ deltaCoarseCard := by
@@ -2118,7 +2120,7 @@ theorem compact_subset (K : Set Y) (hK : IsCompact K) : ∃ k, K ⊆ (U k)ᶜ :=
         exact (Nat.lt_floor_add_one _).le
       · rw [hidef, min_eq_right h, Nat.cast_sub hN1]
         have : (z0 : ℝ) * N ≤ N := by nlinarith [hz0.2]
-        simpa using this
+        simpa only [Nat.cast_one, sub_add_cancel, ge_iff_le] using this
     have hzl : (i : ℝ) / N ≤ z0 := by rw [div_le_iff₀ hNpos]; exact hi1
     have hzr : (z0 : ℝ) ≤ ((i : ℝ) + 1) / N := by rw [le_div_iff₀ hNpos]; exact hi2
     have hsplit : ((i : ℝ) + 1) / N = i / N + 1 / N := by ring
@@ -2228,7 +2230,7 @@ theorem hasBanakhProp_cpSpace [T35Space X] [FirstCountableTopology X] [Pseudocom
   have hUo : ∀ k, IsOpen (U k) := by
     intro k
     have : U k = ⋃ n, ⋂ y ∈ S n, {f : CpSpace X | (k : ℝ) < f.val y} := by
-      ext f; simp [U]
+      ext f; simp only [mem_ofPred_eq, mem_iUnion, mem_iInter, U]
     rw [this]
     exact isOpen_iUnion fun n => isOpen_biInter_finset fun y _ =>
       isOpen_lt continuous_const (continuous_eval y)
@@ -2576,7 +2578,8 @@ theorem proved : QagtPartQ3.BeshimovUniversalNormalSpaceBoundedWeakDensity := by
       ℵ₀ ≤ τ := hτ
       _ = #K := hKcard.symm
       _ ≤ (2 : Cardinal.{0}) ^ #K := le_of_lt (Cardinal.cantor #K)
-      _ = #J := by simp [J]
+      _ = #J := by simp only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const,
+          lift_eq_id, id_eq, J]
   obtain ⟨D, hDdense, hDcard⟩ := exists_dense_subset_cube (K := K)
   refine ⟨J → unitInterval, inferInstance, inferInstance, inferInstance,
     hasWeakDensityLe_of_dense hDdense (hKcard ▸ hDcard), ?_⟩
@@ -2612,7 +2615,8 @@ theorem proved : QagtPartQ3.BeshimovUniversalNormalSpaceBoundedWeakDensity := by
       #(RegOpen X) ≤ #(Set ι) := Cardinal.mk_le_of_injective hΦinj
       _ = (2 : Cardinal.{0}) ^ #ι := Cardinal.mk_set
       _ ≤ (2 : Cardinal.{0}) ^ #K := Cardinal.power_le_power_left (by norm_num) (hKcard ▸ hιcard)
-      _ = #J := by simp [J]
+      _ = #J := by simp only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const,
+          lift_eq_id, id_eq, J]
   exact exists_isEmbedding_cube_of_mk_regOpen_le hRegCard
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4553
@@ -2730,7 +2734,7 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp4776
 theorem proved : GeorgiouAlexandroffT0ExactLargeIndAndCoveringDim := by
   intro m n hm hmn
   let ℓ : ℕ → ℕ := fun i => i - (n - m) - 1
-  have h0 : ℓ 0 = 0 := by simp [ℓ]
+  have h0 : ℓ 0 = 0 := by simp only [zero_tsub, zero_le, Nat.sub_eq_zero_of_le, ℓ]
   refine ⟨Comb (n + 1) m ℓ, inferInstance, isAlexandroffSpace, inferInstance,
     ⟨⟨Comb.p 0⟩, ?_, Or.inr ?_⟩, Comb.dim_exact n hm h0 fun i hi => by simp only [ℓ]; omega⟩
   · have := Comb.largeInd_le (b := m) (m - 1) (Nat.succ_pos n) h0
@@ -2982,7 +2986,7 @@ theorem rank_le_of_mem_frontier {F : Set (Tail m c)} (hF : IsClosed F) {y : Tail
   obtain ⟨hyW, v, hv, hyv⟩ := (mem_frontier_iff (upperClosure F).upper).1 hy
   obtain ⟨a, ha, hav⟩ := mem_upperClosure.1 hv
   cases y with
-  | p _ => simp [rank]
+  | p _ => simp only [rank, zero_le]
   | q j =>
     simp only [rank]
     by_contra hcon
@@ -3010,7 +3014,7 @@ theorem frontier_upperClosure_eq_empty {F : Set (Tail m c)} (hF : IsClosed F)
     obtain ⟨i, hi⟩ := exists_p_mem hF (ne_empty_iff_nonempty.1 hne)
     exact h i hi
   subst this
-  simp
+  simp only [upperClosure_empty, UpperSet.coe_top, frontier_empty]
 
 /-- The frontier of the upper closure of a closed set containing the tooth `p i` has
 `Ind ≤ h` whenever `i - 1 ≤ h`. -/
@@ -3162,8 +3166,10 @@ theorem isClosed_zOn {f : OmegaOne → X → ℝ} {S : Set OmegaOne}
     simp only [zOn, mem_iInter]
     refine forall₂_congr fun ξ _ ↦ ?_
     by_cases h : ξ ≤ β
-    · simp [h, not_lt.2 h]
-    · simp [h, not_le.1 h]
+    · simp only [h, forall_const, not_lt.2 h, IsEmpty.forall_iff, and_true, ↓reduceIte,
+        mem_preimage, mem_singleton_iff]
+    · simp only [h, IsEmpty.forall_iff, not_le.1 h, forall_const, true_and, ↓reduceIte,
+        mem_preimage, mem_singleton_iff]
   rw [heq]
   refine isClosed_biInter fun ξ hξ ↦ ?_
   split_ifs
@@ -3264,7 +3270,7 @@ theorem good_seqF [CompactSpace X] [T2Space X] {x : X} (hND : ¬ HasDisjointLoca
   induction α using WellFoundedLT.induction with
   | _ α ih =>
     have hcongr : ∀ k, Good x (extend α fun ξ _ ↦ seqF x ξ) α k ↔ Good x (seqF x) α k :=
-      fun k ↦ good_congr fun ξ hξ ↦ by simp [extend, hξ]
+      fun k ↦ good_congr fun ξ hξ ↦ by simp only [extend, hξ, ↓reduceDIte]
     obtain ⟨k, hk⟩ := exists_good hND ih
     have hex : ∃ k, Good x (extend α fun ξ _ ↦ seqF x ξ) α k := ⟨k, (hcongr k).2 hk⟩
     rw [seqF_eq, step]

@@ -79,7 +79,7 @@ theorem row_eq_two_pow_iff (x : c.Space) : c.row x.val = 2 ^ x.val ↔ IsMin x :
     rw [Nat.testBit_two_pow]
     by_cases hj : x.val = j
     · subst hj
-      simp [(c.wf_spec x.lt).1]
+      simp only [(c.wf_spec x.lt).1, decide_true]
     · simp only [hj, decide_false]
       by_contra hb
       rw [Bool.not_eq_false] at hb
@@ -95,8 +95,8 @@ theorem testBit_minMask (x : c.Space) : c.minMask.testBit x.val = true ↔ IsMin
     split_ifs at h with he
     · rw [Nat.testBit_two_pow, decide_eq_true_eq] at h
       rw [← Space.ext h]
-      simpa using he
-    · simp at h
+      simpa only using he
+    · simp only [Nat.zero_testBit, Bool.false_eq_true] at h
   · intro h
     exact ⟨x, by simp [h]⟩
 
@@ -108,14 +108,15 @@ theorem testBit_nonMaxMask (x : c.Space) : c.nonMaxMask.testBit x.val = true ↔
     rw [Nat.testBit_xor, Nat.testBit_two_pow] at h
     by_cases hyx : y.val = x.val
     · rw [Space.ext hyx] at h
-      simp [(c.wf_spec x.lt).1] at h
+      simp only [(c.wf_spec x.lt).1, decide_true, bne_self_eq_false, Bool.false_eq_true] at h
     · simp only [hyx, decide_false, Bool.xor_false] at h
       exact ⟨y, lt_of_le_of_ne h fun e ↦ hyx (congrArg Space.val e).symm⟩
   · rintro ⟨y, hxy⟩
     refine ⟨y, ?_⟩
     have hne : y.val ≠ x.val := fun e ↦ hxy.ne (Space.ext e).symm
     rw [Nat.testBit_xor, Nat.testBit_two_pow]
-    simp [hne, show (c.row y.val).testBit x.val = true from hxy.le]
+    simp only [show (c.row y.val).testBit x.val = true from hxy.le, hne, decide_false,
+        Bool.bne_false]
 
 /-- The bits of `maxMask` are the maximal points. -/
 theorem testBit_maxMask (x : c.Space) : c.maxMask.testBit x.val = true ↔ IsMax x := by
@@ -124,7 +125,7 @@ theorem testBit_maxMask (x : c.Space) : c.maxMask.testBit x.val = true ↔ IsMax
   constructor
   · rintro ⟨y, h⟩
     split_ifs at h with hm
-    · simp at h
+    · simp only [Nat.zero_testBit, Bool.false_eq_true] at h
     · rw [Nat.testBit_two_pow, decide_eq_true_eq] at h
       rw [← Space.ext h]
       by_contra hy
@@ -132,7 +133,7 @@ theorem testBit_maxMask (x : c.Space) : c.maxMask.testBit x.val = true ↔ IsMax
   · intro hx
     refine ⟨x, ?_⟩
     have hn : ¬c.nonMaxMask.testBit x.val = true := fun h ↦ (testBit_nonMaxMask x).mp h hx
-    simp [hn]
+    simp only [hn, Bool.false_eq_true, ↓reduceIte, Nat.testBit_two_pow_self]
 
 /-! ### Cardinality tests -/
 
@@ -188,7 +189,8 @@ theorem checkAlmostDiscrete_eq_true_iff :
     popc_eq_card_filter testBit_nonMaxMask, Finset.card_eq_one]
   constructor
   · rintro ⟨p, hp⟩
-    have hmem : ∀ x, ¬IsMax x ↔ x = p := fun x ↦ by simpa using Finset.ext_iff.mp hp x
+    have hmem : ∀ x, ¬IsMax x ↔ x = p := fun x ↦ by simpa only [not_isMax_iff, Finset.mem_filter,
+        Finset.mem_univ, true_and, Finset.mem_singleton] using Finset.ext_iff.mp hp x
     exact ⟨p, (hmem p).mpr rfl, fun x hx ↦ not_not.mp fun h ↦ hx ((hmem x).mp h)⟩
   · rintro ⟨p, hp, h⟩
     refine ⟨p, Finset.ext fun x ↦ ?_⟩
@@ -297,7 +299,7 @@ theorem testBit_outerMask (x y : c.Space) :
   refine exists_congr fun z ↦ ?_
   rw [← testBit_closureMask]
   split_ifs with h
-  · simp [h]
+  · simp only [Nat.zero_testBit, Bool.false_eq_true, h, not_true_eq_false, and_false]
   · exact ⟨fun hz ↦ ⟨hz, by simp_all⟩, fun hz ↦ hz.1⟩
 
 /-- The mask records which points fail to lie below some strict upper bound. -/
@@ -314,13 +316,14 @@ theorem testBit_excludedMask (y x : c.Space) :
   · rw [Bool.eq_false_iff.mpr (mt zero.mp (not_not.mpr hy)), Bool.cond_false]
     by_cases e : z.val = y.val
     · rw [Nat.beq_eq.mpr e, Bool.cond_true, Space.ext e]
-      simp
+      simp only [Nat.zero_testBit, Bool.false_eq_true, lt_self_iff_false, false_and]
     · have lt := lt_of_le_of_ne hy (fun eq ↦ e (congrArg Space.val eq.symm))
       rw [Bool.eq_false_iff.mpr (mt Nat.beq_eq.mp e), Bool.cond_false,
         Nat.testBit_xor, Nat.testBit_two_pow_sub_one, decide_eq_true x.lt]
-      simp [lt, le_iff_testBit]
+      simp only [Bool.true_bne, Bool.not_eq_eq_eq_not, Bool.not_true, lt, le_iff_testBit,
+          Bool.not_eq_true, true_and]
   · rw [zero.mpr hy, Bool.cond_true]
-    simp [show ¬ y < z from fun h ↦ hy h.le]
+    simp only [Nat.zero_testBit, Bool.false_eq_true, show ¬y < z from fun h ↦ hy h.le, false_and]
 
 /-- If every point above `y` has a common upper bound with `x`, a maximal point
 above `y` failing to dominate `x` cannot be maximal in the whole order. Its strict
@@ -447,10 +450,10 @@ theorem testBit_step_of_le_or_le {S : ℕ} {x y : c.Space} (hx : S.testBit x.val
         have := congrArg (fun m ↦ m.testBit x.val) h0
         simp only [Nat.testBit_land, Nat.zero_testBit] at this
         rw [show (c.row y.val).testBit x.val = true from hxy, hx] at this
-        simp at this
+        simp only [Bool.and_self, Bool.true_eq_false] at this
       simp only [Nat.beq_eq]
       split_ifs
-      simp
+      simp only [Nat.testBit_two_pow_self]
 
 /-- A property of points that propagates along comparabilities, holding at every point of a
 set, holds at every point added by `step`. -/
@@ -463,7 +466,7 @@ theorem step_sound {S : ℕ} {Q : c.Space → Prop} (hQ : ∀ a b, Q a → (a �
   · exact hS y hy
   · split_ifs at hw with h1 h2
     · exact hQ w y (hS w h1) (Or.inr hw)
-    · simp at hw
+    · simp only [Nat.zero_testBit, Bool.false_eq_true] at hw
     · rw [Nat.testBit_two_pow, decide_eq_true_eq] at hw
       rw [← Space.ext hw]
       obtain ⟨k, hk⟩ : ∃ k, (c.row w.val &&& S).testBit k = true := by
@@ -594,7 +597,7 @@ theorem isStarAt_eq_true_iff (p : c.Space) :
     have hval (a b : c.Space) : a.val = b.val ↔ a = b := ⟨Space.ext, congrArg _⟩
     simp only [hval]
     by_cases hy : y = p
-    · simp [hy]
+    · simp only [hy, or_self, true_or, ne_eq, not_true_eq_false, IsEmpty.forall_iff]
     · simp only [hy, false_or, ne_eq, not_false_eq_true, true_imp_iff]
       exact forall₂_congr fun x _ ↦ by rw [eq_comm (a := y), eq_comm (a := p)]
   · constructor
@@ -664,7 +667,8 @@ theorem contractibleSpace_of_forall_specializes {X : Type u} [TopologicalSpace X
     toFun := S.piecewise (fun _ ↦ a) Prod.snd
     continuous_toFun := hS.continuous_piecewise_of_specializes continuous_const
       continuous_snd (fun x ↦ h x.2)
-    map_zero_left := fun x ↦ by simp [S, Set.piecewise]
+    map_zero_left := fun x ↦ by simp only [piecewise, mem_preimage, mem_singleton_iff, zero_ne_one,
+        ↓reduceIte, ContinuousMap.id_apply, S]
     map_one_left := fun x ↦ by simp [S, Set.piecewise] }⟩⟩
 
 /-- Every principal upper set in an upper set topology is contractible. -/
@@ -753,7 +757,9 @@ theorem subsingleton_of_abelianization_torsion_of_isFreeGroup (G : Type u) [Grou
   let φ : Group.Abelianization G →* Multiplicative ℤ := Group.Abelianization.lift f
   let _ : IsEmpty (IsFreeGroup.Generators G) := ⟨fun i ↦ by
     let a : Group.Abelianization G := Group.Abelianization.of (e (FreeGroup.of i))
-    have ha : φ a = Multiplicative.ofAdd 1 := by simp [a, φ, f]
+    have ha : φ a = Multiplicative.ofAdd 1 := by simp only [MulEquiv.toMonoidHom_eq_coe,
+        Group.Abelianization.lift_apply_of, MonoidHom.coe_comp, MonoidHom.coe_ofClass,
+        Function.comp_apply, MulEquiv.symm_apply_apply, FreeGroup.lift_apply_of, φ, f, a]
     have hpow : φ a ^ orderOf a = 1 := by rw [← map_pow, pow_orderOf_eq_one, map_one]
     have heq : φ a = 1 :=
       pow_left_injective (Nat.ne_of_gt (h a).orderOf_pos) (by simpa only [one_pow] using hpow)
@@ -880,7 +886,7 @@ private theorem clopen_homology_injective (R : Type) [CommRing R] {U : Set X}
   change (singularHomologyMap R (incl U) n ≫
       singularHomologyMap R (clopenRetraction' hU x) n) a =
     (singularHomologyMap R (incl U) n ≫ singularHomologyMap R (clopenRetraction' hU x) n) b at h
-  simpa [he] using h
+  simpa only [he, ModuleCat.hom_id, LinearMap.id_coe, id_eq] using h
 
 /-- Inclusion of a clopen subset is injective on the fundamental group. -/
 private theorem clopen_fundamentalGroup_injective {U : Set X} (hU : IsClopen U) (x : U) :
@@ -926,7 +932,8 @@ private noncomputable def abelianizationEquiv {G H : Type*} [Group G] [Group H] 
     left_inv := by
       intro x
       obtain ⟨g, rfl⟩ := Group.Abelianization.surjective_of G x
-      simp
+      simp only [OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, Group.Abelianization.map_of,
+          MonoidHom.coe_ofClass, MulEquiv.symm_apply_apply]
     right_inv := by
       intro x
       obtain ⟨h, rfl⟩ := Group.Abelianization.surjective_of H x
@@ -1100,7 +1107,7 @@ theorem trivialFirstHomology_of_finiteFundamentalGroup_of_torsionFreeHomology
         have hc : mayerVietorisBoundary ℤ hU.2 hV.2 hUV 0 c = 0 := hUVH0.elim _ _
         obtain ⟨p, hp⟩ := (mayerVietoris_exact_right ℤ hU.2 hV.2 hUV 0 c).mp hc
         have hp₀ : p = 0 := Prod.ext (hU₁.elim _ _) (hV₁.elim _ _)
-        simpa [hp₀] using hp.symm
+        simpa only [Nat.reduceAdd, hp₀, map_zero] using hp.symm
       rw [zero_of a, zero_of b]
 
 section RationalCoefficients
@@ -1528,7 +1535,8 @@ theorem fundamentalGroupMulEquiv_petal (i : ι) :
     exact CayleyTree.proj_edge 1 i t
   have h0 : edge 0 = CayleyTree.vertex 1 := CayleyTree.edge_zero 1 i
   have h1 : edge 1 = FreeGroup.of i • CayleyTree.vertex 1 := by
-    simp [edge, CayleyTree.edge_one, CayleyTree.smul_vertex]
+    simp only [ContinuousMap.coe_mk, CayleyTree.edge_one, one_mul, CayleyTree.smul_vertex, mul_one,
+        edge]
   let b : (CayleyTree.proj (ι := ι)) ⁻¹' {center} := ⟨CayleyTree.vertex 1, rfl⟩
   have he :=
     CayleyTree.isQuotientCoveringMap_proj.fundamentalGroupToMulOpposite_apply_mk_eq
@@ -1614,7 +1622,8 @@ theorem exists_map_inducing_fundamentalGroup_equiv
   have he := DFunLike.congr_fun h (b g)
   change FundamentalGroup.mapOfEq (mapLoops loops) (mapLoops_center loops)
     (b.symm (b g)) = e (b g) at he
-  simpa using he
+  simpa only [MulEquiv.toMonoidHom_eq_coe, MulEquiv.toMonoidHom_trans, MonoidHom.coe_comp,
+      MonoidHom.coe_ofClass, Function.comp_apply, MulEquiv.symm_apply_apply] using he
 
 end TopologyByExample.Bouquet
 
@@ -1843,14 +1852,14 @@ theorem sum_alternating_finrank_of_exact
       push_cast
       ring
   cases N with
-  | zero => simp
+  | zero => simp only [Finset.range_zero, Int.reduceNeg, Finset.sum_empty]
   | succ M =>
     rw [key]
     have : r M = 0 := by
       have h1 : r M ≤ finrank K (C (M + 1)) := (d M).finrank_range_le
       rw [finrank_zero_of_subsingleton] at h1
       omega
-    simp [this]
+    simp only [Int.reduceNeg, this, CharP.cast_eq_zero, mul_zero]
 
 end ExactSequence
 
@@ -1898,7 +1907,8 @@ theorem ratEulerSum_of_contractible (X : Type u) [TopologicalSpace X] [Contracti
   have hpos (n : ℕ) : finrank ℚ (SingularHomology ℚ X (n + 1)) = 0 := by
     have := contractible_singularHomology_subsingleton ℚ (X := X) (n := n + 1) (by omega)
     exact finrank_zero_of_subsingleton
-  simp [h0, hpos]
+  simp only [Int.reduceNeg, hpos, CharP.cast_eq_zero, mul_zero, Finset.sum_const_zero, pow_zero,
+      h0, Nat.cast_one, mul_one, zero_add]
 
 /-- The rational Euler sum vanishes on any space whose homology vanishes below the bound. -/
 theorem ratEulerSum_of_subsingleton (X : Type u) [TopologicalSpace X] (N : ℕ)
@@ -1906,7 +1916,7 @@ theorem ratEulerSum_of_subsingleton (X : Type u) [TopologicalSpace X] (N : ℕ)
   unfold ratEulerSum
   refine Finset.sum_eq_zero fun n _ ↦ ?_
   have := h n
-  simp [finrank_zero_of_subsingleton]
+  simp only [Int.reduceNeg, finrank_zero_of_subsingleton, CharP.cast_eq_zero, mul_zero]
 
 /-! ### Finite-dimensionality of rational homology -/
 
@@ -2005,7 +2015,8 @@ noncomputable def chainSum (r : α → α → Prop) (s : Finset α) : ℤ :=
 /-- The empty set has only the empty chain. -/
 @[simp]
 theorem chainSum_empty (r : α → α → Prop) : chainSum r ∅ = 1 := by
-  simp [chainSum, IsChain]
+  simp only [chainSum, Finset.powerset_empty, IsChain, Int.reduceNeg, Finset.sum_singleton,
+      Finset.coe_empty, pairwise_empty, ↓reduceIte, Finset.card_empty, pow_zero]
 
 /-- One minus the chain sum is the alternating count of the nonempty chains, a chain with `k`
 points counting `(-1) ^ (k + 1)`. -/
@@ -2022,7 +2033,8 @@ theorem one_sub_chainSum_eq (r : α → α → Prop) (s : Finset α) [DecidableP
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun t _ ↦ ?_
     rcases t.eq_empty_or_nonempty with rfl | ht
-    · simp [IsChain]
+    · simp only [IsChain, Finset.coe_empty, pairwise_empty, ↓reduceIte, Int.reduceNeg,
+        Finset.card_empty, pow_zero, Finset.not_nonempty_empty, and_true, add_zero]
     · have hne : (∅ : Finset α) ≠ t := ht.ne_empty.symm
       by_cases hc : IsChain r (t : Set α) <;> simp [hc, ht, hne, pow_succ]
   rw [Finset.sum_ite_eq, ite_eq_left (Finset.empty_mem_powerset s)] at hsum
@@ -2141,7 +2153,8 @@ theorem eulerNumber_removal {X : Type u} [TopologicalSpace X] [Finite X]
     chainSum_eq_erase _ (Finset.mem_univ b) (fun x _ h ↦ hb x
       (Topology.IsUpperSet.specializes_iff_le.mp h))]
   have h1 : Finset.univ.filter (· ∈ ({b}ᶜ : Set X)) = Finset.univ.erase b := by
-    ext x; simp
+    ext x; simp only [mem_compl_iff, mem_singleton_iff, Finset.mem_filter, Finset.mem_univ,
+        true_and, Finset.mem_erase, ne_eq, and_true]
   have h2 : Finset.univ.filter (· ∈ (Ici b ∩ {b}ᶜ : Set X)) =
       (Finset.univ.erase b).filter fun x ↦ x ⤳ b := by
     ext x
@@ -2208,7 +2221,7 @@ private theorem ratEulerSum_eq_of_vanish {X : Type u} [TopologicalSpace X] {N M 
   symm
   refine Finset.sum_subset (Finset.range_subset_range.mpr hNM) fun n _ hn ↦ ?_
   have := h n (by simpa using hn)
-  simp [finrank_zero_of_subsingleton]
+  simp only [Int.reduceNeg, finrank_zero_of_subsingleton, CharP.cast_eq_zero, mul_zero]
 
 /-- **Euler characteristic of a finite T₀ space.** A finite T₀ space has vanishing Euler
 characteristic if and only if the alternating count of the nonempty chains of its specialization
@@ -2251,7 +2264,8 @@ theorem one_sub_chainSum_eq_sum [DecidableRel (α := α) (· < ·)]
   induction s using Finset.strongInduction with
   | H s ih =>
   rcases s.eq_empty_or_nonempty with rfl | hne
-  · simp
+  · simp only [chainSum_empty, sub_self, Finset.filter_empty, Finset.sum_const, Finset.card_empty,
+      zero_nsmul]
   obtain ⟨b, hb, hmin⟩ := s.exists_minimal hne
   have hmin' (x : α) (hx : x ∈ s) (hxb : x ≤ b) : x = b := le_antisymm hxb (hmin hx hxb)
   have hrem := chainSum_eq_erase (fun x y : α ↦ y ≤ x) hb (fun x hx h ↦ hmin' x hx h)
@@ -2378,7 +2392,8 @@ def euler (c : Code) : ℤ := (eulerHeights c.rows 0).sum
 private theorem sum_map_range' (h : ℕ → ℤ) (m d : ℕ) :
     ((List.range' m d).map h).sum = ∑ j ∈ Finset.Ico m (m + d), h j := by
   induction d generalizing m with
-  | zero => simp
+  | zero => simp only [List.range'_zero, List.map_nil, List.sum_nil, add_zero, Std.le_refl,
+      Finset.Ico_eq_empty_of_le, Finset.sum_empty]
   | succ d ih =>
     rw [List.range'_succ, List.map_cons, List.sum_cons, ih, show m + (d + 1) = m + 1 + d by omega,
       Finset.sum_eq_sum_Ico_succ_bot (show m < m + 1 + d by omega)]
@@ -2564,10 +2579,11 @@ theorem exists_comp_comp_eq {V W : Type*} [AddCommGroup V] [Module K V] [AddComm
   refine ⟨r ∘ₗ l, LinearMap.ext fun x ↦ ?_⟩
   have h1 : l (f x) = f.rangeRestrict x := by
     have := congr($hl (f.rangeRestrict x))
-    simpa using this
+    simpa only [coe_comp, Submodule.coe_subtype, Function.comp_apply, codRestrict_apply, id_coe,
+        id_eq] using this
   have h2 : f.rangeRestrict (r (f.rangeRestrict x)) = f.rangeRestrict x := congr($hr _)
   have h3 := congrArg Subtype.val h2
-  simpa [h1] using h3
+  simpa only [coe_comp, Function.comp_apply, h1, codRestrict_apply] using h3
 
 variable {V : ℕ → Type*} [∀ n, AddCommGroup (V n)] [∀ n, Module K (V n)]
   [∀ n, FiniteDimensional K (V n)]
@@ -2632,18 +2648,18 @@ theorem sum_alternating_trace_eq_zero (d : ∀ n, V (n + 1) →ₗ[K] V n)
   have key (M : ℕ) : ∑ n ∈ Finset.range (M + 1), (-1 : K) ^ n * trace K (V n) (φ n) =
       (-1) ^ M * a M := by
     induction M with
-    | zero => simp [h₀]
+    | zero => simp only [zero_add, Finset.range_one, Finset.sum_singleton, pow_zero, h₀, one_mul]
     | succ M ih =>
       rw [Finset.sum_range_succ, ih, hsucc, pow_succ]
       ring
   cases N with
-  | zero => simp
+  | zero => simp only [Finset.range_zero, Finset.sum_empty]
   | succ M =>
     rw [key]
     have : a M = 0 := by
       have h0 : φ (M + 1) ∘ₗ σ M ∘ₗ d M = 0 := Subsingleton.elim _ _
       simp only [a, h0, map_zero]
-    simp [this]
+    simp only [this, mul_zero]
 
 end TopologyByExample.FiniteT0.Lefschetz
 
@@ -2781,12 +2797,12 @@ open Classical in
 theorem boundary_single {k : ℕ} (s : Chain α (k + 1)) :
     boundary α k (Finsupp.single s 1) =
       ∑ x ∈ s.carrier, sign s.carrier x • vec k (s.carrier.erase x) := by
-  simp [boundary]
+  simp only [boundary, Finsupp.linearCombination_single, one_smul]
 
 open Classical in
 theorem chainMap_single (f : α → α) {k : ℕ} (s : Chain α k) :
     chainMap f k (Finsupp.single s 1) = vec k (s.carrier.image f) := by
-  simp [chainMap]
+  simp only [chainMap, Finsupp.linearCombination_single, one_smul]
 
 open Classical in
 theorem chainMap_vec (f : α → α) {k : ℕ} {t : Finset α}
@@ -2816,7 +2832,7 @@ theorem sign_erase {s : Finset α} {x y : α} (hx : x ∈ s) :
     rw [Finset.card_erase_of_mem hmem]
     obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_lt (Finset.card_pos.mpr ⟨x, hmem⟩)
     rw [hm]
-    simp [pow_succ]
+    simp only [zero_add, add_tsub_cancel_right, pow_succ, mul_neg, mul_one, neg_neg]
   · rw [Finset.erase_eq_of_notMem (s := s.filter (· < y)) (a := x)
       (fun h' ↦ h (Finset.mem_filter.mp h').2)]
 
@@ -2843,7 +2859,7 @@ theorem boundary_boundary_single {k : ℕ} (s : Chain α (k + 2)) :
     simp only [G]
     by_cases hxy : y = x
     · subst hxy
-      simp
+      simp only [↓reduceIte, neg_zero]
     rw [ite_eq_right hxy, ite_eq_right (Ne.symm hxy), sign_erase hx, sign_erase hy,
       Finset.erase_right_comm]
     rcases s.isChain.total hx hy with h | h
@@ -3044,7 +3060,7 @@ theorem trace_chainMap (f : α → α) (k : ℕ) :
   rw [Finset.sum_boole]
   congr 2
   ext s
-  simp [eq_comm]
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, eq_comm]
 
 /-- A monotone map sending a nonempty chain onto itself has a fixed point: the least point of the
 chain. -/
@@ -3119,7 +3135,8 @@ theorem OrderComplexAcyclic.of_homotopy (h : ∀ k, ChainSpace α k →ₗ[ℚ] 
     refine ⟨h (k + 1) x, ?_⟩
     have := congr($(hsucc k) x)
     rw [LinearMap.mem_ker] at hx
-    simpa [hx] using this
+    simpa only [LinearMap.add_apply, LinearMap.coe_comp, Function.comp_apply, hx, map_zero,
+        add_zero, LinearMap.id_coe, id_eq] using this
 
 /-- There are no chains with more points than the partial order. -/
 theorem isEmpty_chain_of_lt [Fintype α] {k : ℕ} (hk : Fintype.card α < k) :
@@ -3471,7 +3488,7 @@ theorem sign_map (f : P ↪o Q) (s : Finset P) (x : P) :
   rw [Finset.filter_map, Finset.card_map]
   congr 1
   ext y
-  simp [f.lt_iff_lt]
+  simp only [RelEmbedding.coe_toEmbedding, Function.comp_apply, f.lt_iff_lt, Finset.mem_filter]
 
 /-- The map of chain spaces induced by an order embedding. -/
 def mapChainSpace (f : P ↪o Q) (k : ℕ) : ChainSpace P k →ₗ[ℚ] ChainSpace Q k :=
@@ -3515,12 +3532,16 @@ theorem orderChainMap_comp {R : Type u} [PartialOrder R] (f : P ↪o Q) (g : Q �
     orderChainMap f ≫ orderChainMap g = orderChainMap (f.trans g) := by
   refine HomologicalComplex.hom_ext _ _ fun n ↦ ModuleCat.hom_ext ?_
   refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-  simp [orderChainMap_f, mapChainSpace_single, Chain.map_map]
+  simp only [HomologicalComplex.comp_f, orderChainMap_f, ModuleCat.hom_comp,
+      ConcreteCategory.hom_ofHom, LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+      mapChainSpace_single, Chain.map_map]
 
 theorem orderChainMap_refl : orderChainMap (RelEmbedding.refl (α := P) (· ≤ ·)) = 𝟙 _ := by
   refine HomologicalComplex.hom_ext _ _ fun n ↦ ModuleCat.hom_ext ?_
   refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-  simp [orderChainMap_f, mapChainSpace_single, Chain.map_refl]
+  simp only [orderChainMap_f, ConcreteCategory.hom_ofHom, LinearMap.coe_comp, Function.comp_apply,
+      Finsupp.lsingle_apply, mapChainSpace_single, Chain.map_refl, HomologicalComplex.id_f,
+      ModuleCat.hom_id, LinearMap.id_comp]
 
 end Complex
 
@@ -3737,7 +3758,7 @@ theorem quasiIsoAt_zero_of_bijective {K L : ChainComplex (ModuleCat.{u} ℚ) ℕ
   have hp (M : ChainComplex (ModuleCat.{u} ℚ) ℕ) (x : M.X 0) :
       M.pOpcycles 0 x = 0 ↔ x ∈ LinearMap.range (M.d 1 0).hom := by
     have h := (M.sc 0).moduleCat_pOpcycles_eq_zero_iff x
-    have hprev : (ComplexShape.down ℕ).prev 0 = 1 := by simp
+    have hprev : (ComplexShape.down ℕ).prev 0 = 1 := by simp only [ChainComplex.prev, zero_add]
     change _ ↔ x ∈ LinearMap.range (M.d ((ComplexShape.down ℕ).prev 0) 0).hom at h
     rwa [hprev] at h
   have hcomm (x : K.X 0) : HomologicalComplex.opcyclesMap φ 0 (K.pOpcycles 0 x) =
@@ -3775,13 +3796,17 @@ def augmentation : (ι →₀ ℚ) →ₗ[ℚ] ℚ := Finsupp.linearCombination 
 
 theorem augmentation_single {ι : Type*} (i : ι) (r : ℚ) :
     augmentation ι (Finsupp.single i r) = r := by
-  simp [augmentation]
+  simp only [augmentation, Finsupp.linearCombination_single, smul_eq_mul, mul_one]
 
 theorem augmentation_concreteBoundary_zero {X : Type u} [TopologicalSpace X]
     (c : ConcreteChain ℚ X 1) : augmentation _ (concreteBoundary ℚ X 0 c) = 0 := by
   have : augmentation _ ∘ₗ concreteBoundary ℚ X 0 = 0 := by
     refine Finsupp.lhom_ext' fun σ ↦ LinearMap.ext_ring ?_
-    simp [concreteBoundary_single, augmentation_single, Fin.sum_univ_two]
+    simp only [Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+        concreteBoundary_single, Finsupp.smul_single, smul_eq_mul, mul_one, Fin.sum_univ_two,
+        Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, pow_zero, Nat.mod_succ, pow_one,
+        Finsupp.single_neg, map_add, augmentation_single, map_neg, add_neg_cancel,
+        LinearMap.zero_comp, LinearMap.zero_apply]
   exact congr($this c)
 
 theorem boundary_zero_single (s : Chain P 1) :
@@ -3797,7 +3822,8 @@ theorem boundary_zero_apply (x : ChainSpace P 1) :
   have : boundary P 0 = LinearMap.toSpanSingleton ℚ (ChainSpace P 0) (Finsupp.single default 1)
       ∘ₗ augmentation (Chain P 1) := by
     refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-    simp [boundary_zero_single, augmentation_single]
+    simp only [Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+        boundary_zero_single, augmentation_single, LinearMap.toSpanSingleton_apply, one_smul]
   exact congr($this x)
 
 theorem exactAt_orderChainComplex_succ (h : OrderComplexAcyclic P) (m : ℕ) :
@@ -3815,7 +3841,8 @@ theorem augmentation_compareChain_zero (x : ChainSpace P 1) :
     augmentation _ (compareChain P 0 x) = augmentation _ x := by
   have : augmentation _ ∘ₗ compareChain P 0 = augmentation _ := by
     refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-    simp [compareChain_single, augmentation_single]
+    simp only [Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+        compareChain_single, augmentation_single]
   exact congr($this x)
 
 theorem simplex_zero_apply (s : Chain P 1) (t : StdSimplex ℝ (Fin 1)) :

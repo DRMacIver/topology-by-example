@@ -90,11 +90,11 @@ theorem joint_of_single {f g : (ℕ → A) →+ A} (p q : ℕ)
   obtain ⟨y', hy'⟩ := hq (y - g (Pi.single p x'))
   refine ⟨Pi.single p x' + Pi.single q y', ?_⟩
   simp only at hx' hy'
-  simp [map_add, hx', hy', hf]
+  simp only [map_add, hx', hf, add_zero, hy', add_sub_cancel]
 
 theorem ell_inl_single_of_ne {i q : ℕ} (h : q ≠ i) (y : A) :
     L.ell (.inl i) (Pi.single q y) = 0 := by
-  simp [Ne.symm h]
+  simp only [ell_inl, ne_eq, Ne.symm h, not_false_eq_true, Pi.single_eq_of_ne]
 
 theorem ell_inl_single_surj (i : ℕ) :
     Function.Surjective (fun y : A => L.ell (.inl i) (Pi.single i y)) :=
@@ -102,7 +102,8 @@ theorem ell_inl_single_surj (i : ℕ) :
 
 theorem ell_inr_single_of_notMem {k q : ℕ} (h1 : q ≠ (L.edge k).1) (h2 : q ≠ (L.edge k).2)
     (y : A) : L.ell (.inr k) (Pi.single q y) = 0 := by
-  simp [Ne.symm h1, Ne.symm h2]
+  simp only [ell_inr, ne_eq, Ne.symm h1, not_false_eq_true, Pi.single_eq_of_ne, Ne.symm h2,
+      map_zero, add_zero]
 
 theorem ell_inr_single_fst_surj (k : ℕ) :
     Function.Surjective (fun y : A => L.ell (.inr k) (Pi.single (L.edge k).1 y)) :=
@@ -269,7 +270,8 @@ theorem cadj_iff (a b : ℕ) : (∃ k, cedge k = (a, b) ∨ cedge k = (b, a)) �
       rcases k with _ | k
       · decide
       · change k + 8 ∈ nbrs (k + 7)
-        simp
+        simp only [nbrs_add_seven, List.mem_cons, Nat.add_left_cancel_iff, Nat.reduceEqDiff,
+            List.not_mem_nil, or_false, or_true]
     · rcases k with _ | _ | _ | _ | _ | _ | _ | _ | k <;>
         simp only [cedge, Prod.mk.injEq] at hk <;>
         obtain ⟨rfl, rfl⟩ := hk <;> simp [nbrs]
@@ -332,7 +334,8 @@ theorem nbrs_key1 (w u : ℕ) (hw : w ∈ nbrs 1) (hu : u ∈ nbrs w) (h0 : 0 �
   · simp only [nbrs, List.mem_cons, List.not_mem_nil, or_false] at hu
     rcases hu with rfl | rfl
     · exact hu1 rfl
-    · simp [nbrs] at h0
+    · simp only [nbrs, zero_add, List.mem_cons, OfNat.zero_ne_ofNat, List.not_mem_nil,
+        or_self] at h0
 
 /-- Lemma 1.1: the concrete graph has no nontrivial automorphism. -/
 theorem nbrs_asym (π : ℕ ≃ ℕ) (h : ∀ a b, b ∈ nbrs a → π b ∈ nbrs (π a)) :
@@ -650,9 +653,10 @@ theorem ell_single_of_not_mem {m : ℕ} {X : ℕ ⊕ ℕ} (h : ¬ L.Mem m X) (c 
     L.ell X (Pi.single m c) = 0 := by
   rcases X with i | k
   · simp only [mem_inl] at h
-    simp [Ne.symm h]
+    simp only [ell_inl, ne_eq, Ne.symm h, not_false_eq_true, Pi.single_eq_of_ne]
   · simp only [mem_inr, not_or] at h
-    simp [Ne.symm h.1, Ne.symm h.2]
+    simp only [ell_inr, ne_eq, Ne.symm h.1, not_false_eq_true, Pi.single_eq_of_ne, Ne.symm h.2,
+        map_zero, add_zero]
 
 theorem eq_zero_of_ell_single {m : ℕ} {X : ℕ ⊕ ℕ} (h : L.Mem m X) {c : A}
     (hc : L.ell X (Pi.single m c) = 0) : c = 0 := by
@@ -660,11 +664,13 @@ theorem eq_zero_of_ell_single {m : ℕ} {X : ℕ ⊕ ℕ} (h : L.Mem m X) {c : A
   rcases X with i | k
   · simp only [mem_inl] at h
     subst h
-    simpa using hc
+    simpa only [ell_inl, Pi.single_eq_same] using hc
   · simp only [mem_inr] at h
     rcases h with rfl | rfl
-    · simpa [Pi.single_apply, Ne.symm (hne k)] using hc
-    · simpa [Pi.single_apply, hne k] using hc
+    · simpa only [ell_inr, Pi.single_eq_same, ne_eq, Ne.symm (hne k), not_false_eq_true,
+        Pi.single_eq_of_ne, map_zero, add_zero] using hc
+    · simpa only [ell_inr, ne_eq, hne k, not_false_eq_true, Pi.single_eq_of_ne, Pi.single_eq_same,
+        zero_add, EmbeddingLike.map_eq_zero_iff] using hc
 
 theorem exists_ell_single {m : ℕ} {X : ℕ ⊕ ℕ} (h : L.Mem m X) (t : A) :
     ∃ d : A, L.ell X (Pi.single m d) = t := by
@@ -813,7 +819,7 @@ theorem sub_of_isTriple {X Y Z : ℕ ⊕ ℕ} (hXY : X ≠ Y) (hXZ : X ≠ Z) (h
   have hY := hmem Y (by simp)
   have hZ := hmem Z (by simp)
   have hk : ∀ v : ℕ → A, L.ell (.inr k) v = v i + L.lab k (v j) := by
-    intro v; simp [he]
+    intro v; simp only [ell_inr, he]
   rcases hX with rfl | rfl | rfl <;> rcases hY with rfl | rfl | rfl <;>
     rcases hZ with rfl | rfl | rfl <;>
     first
@@ -874,7 +880,7 @@ theorem mem_coset {X : Gen} {c v : ι → A} : v ∈ S.coset X c ↔ S.ell X (v 
 
 omit [DiscreteTopology A] in
 theorem neg_mem_coset (X : Gen) (c : ι → A) : -c ∈ S.coset X c := by
-  simp [mem_coset]
+  simp only [mem_coset, neg_add_cancel, map_zero]
 
 omit [DiscreteTopology A] in
 theorem ell_eq_of_mem_coset {X : Gen} {c d v : ι → A} (hc : v ∈ S.coset X c)
@@ -939,7 +945,7 @@ omit [DiscreteTopology A] in
 theorem coset_eq_preimage (X : Gen) (c : ι → A) :
     S.coset X c = S.ell X ⁻¹' {-S.ell X c} := by
   ext v
-  simp [mem_coset, map_add, eq_neg_iff_add_eq_zero]
+  simp only [mem_coset, map_add, mem_preimage, mem_singleton_iff, eq_neg_iff_add_eq_zero]
 
 /-- Cosets of generators are open for the product topology. -/
 theorem isOpen_coset (X : Gen) (c : ι → A) : IsOpen (S.coset X c) := by
@@ -995,7 +1001,7 @@ theorem exists_mem_eq_of_coset_subset [Infinite A] (X : Gen) (c : ι → A)
   have hcov : ⋃ i ∈ (Finset.univ : Finset T'), g i +ᵥ (H i : Set K) = univ := by
     refine eq_univ_of_forall fun k => ?_
     have hk : (k : ι → A) - c ∈ S.coset X c := by
-      simpa [mem_coset] using (AddMonoidHom.mem_ker).mp k.property
+      simpa only [mem_coset, sub_add_cancel] using (AddMonoidHom.mem_ker).mp k.property
     obtain ⟨p, hp, hkp⟩ := hT' _ hk
     refine mem_iUnion₂.mpr ⟨⟨p, hp⟩, Finset.mem_univ _, ?_⟩
     rw [mem_leftAddCoset_iff]
@@ -1107,7 +1113,7 @@ theorem coset_ne_univ [Nontrivial A] [Nontrivial Gen] (X : Gen) (c : ι → A) :
   obtain ⟨v, hv, -⟩ := S.exists_ell_eq hY.symm a 0
   intro h
   have : v - c ∈ S.coset X c := h ▸ mem_univ _
-  simp [mem_coset, hv, ha] at this
+  simp only [mem_coset, sub_add_cancel, hv, ha] at this
 
 /-- The maximal elements among the irreducible proper τ-closed sets. -/
 def IsMaxIrr (B : Set (Tau S)) : Prop :=
@@ -1124,7 +1130,7 @@ theorem isMaxIrr_iff [Nontrivial A] [Infinite A] [Nontrivial Gen] (B : Set (Tau 
         (S.isIrreducible_coset X c) (S.coset_ne_univ X c) hB)⟩
     · exfalso
       obtain ⟨X⟩ := (inferInstance : Nonempty Gen)
-      have hx : x ∈ S.coset X (-x) := by simp [mem_coset]
+      have hx : x ∈ S.coset X (-x) := by simp only [mem_coset, add_neg_cancel, map_zero]
       have := hmax _ (S.isClosed_coset_tau X (-x)) (S.isIrreducible_coset X (-x))
         (S.coset_ne_univ X (-x)) (singleton_subset_iff.mpr hx)
       exact S.coset_infinite X (-x) ((finite_singleton x).subset this)
@@ -1145,7 +1151,7 @@ theorem IsMaxIrr.image {B : Set (Tau S)} (hB : S.IsMaxIrr B) (f : Tau S ≃ₜ T
     apply hB'
     refine eq_univ_of_forall fun y => ?_
     have : f.symm y ∈ f ⁻¹' B' := h ▸ mem_univ _
-    simpa using this
+    simpa only [mem_preimage, Homeomorph.apply_symm_apply] using this
   refine ⟨f.isClosed_image.mpr hc, hi.image f f.continuous.continuousOn, ?_, ?_⟩
   · intro h
     apply hne
@@ -1189,7 +1195,8 @@ theorem exists_phi_gen [Nontrivial A] [Infinite A] [Nontrivial Gen] (f : Tau S �
     exact ⟨fun h => ⟨v, h, rfl⟩, fun ⟨w, hw, he⟩ => f.injective he ▸ hw⟩
   have hinj : Function.Injective (fun X => ψ X 0) := by
     intro X X' h
-    have h0 : ∀ Y : Gen, (0 : ι → A) ∈ S.coset Y 0 := fun Y => by simp [mem_coset]
+    have h0 : ∀ Y : Gen, (0 : ι → A) ∈ S.coset Y 0 := fun Y => by simp only [mem_coset, add_zero,
+        map_zero]
     have e1 := (key X 0 0).mp (h0 X)
     have e2 := (key X' 0 0).mp (h0 X')
     simp only at h
@@ -1291,7 +1298,7 @@ theorem dSub_inr {k : ℕ} {Y Z : ℕ ⊕ ℕ} (h : L.DSub (.inr k) Y Z) :
   obtain ⟨k', i, j, he, hW⟩ := L.isTriple_iff_mem.1 ht
   have hk : k = k' := by
     have := (hW (.inr k)).1 (Or.inl rfl)
-    simpa using this
+    simpa only [reduceCtorEq, Sum.inr.injEq, false_or] using this
   subst hk
   have hY := (hW Y).1 (Or.inr (Or.inl rfl))
   have hZ := (hW Z).1 (Or.inr (Or.inr rfl))
@@ -1309,10 +1316,13 @@ theorem dSub_inl_inl_inr {a b k : ℕ} (h : L.DSub (.inl a) (.inl b) (.inr k)) :
     L.edge k = (a, b) ∨ L.edge k = (b, a) := by
   obtain ⟨h1, -, -, ht⟩ := (L.dSub_iff _ _ _).1 h
   obtain ⟨k', i, j, he, hW⟩ := L.isTriple_iff_mem.1 ht
-  have hk : k = k' := by simpa using (hW (.inr k)).1 (Or.inr (Or.inr rfl))
+  have hk : k = k' := by simpa only [reduceCtorEq, Sum.inr.injEq,
+      false_or] using (hW (.inr k)).1 (Or.inr (Or.inr rfl))
   subst hk
-  have ha : a = i ∨ a = j := by simpa using (hW (.inl a)).1 (Or.inl rfl)
-  have hb : b = i ∨ b = j := by simpa using (hW (.inl b)).1 (Or.inr (Or.inl rfl))
+  have ha : a = i ∨ a = j := by simpa only [Sum.inl.injEq, reduceCtorEq,
+      or_false] using (hW (.inl a)).1 (Or.inl rfl)
+  have hb : b = i ∨ b = j := by simpa only [Sum.inl.injEq, reduceCtorEq,
+      or_false] using (hW (.inl b)).1 (Or.inr (Or.inl rfl))
   have hab : a ≠ b := fun e => h1 (by rw [e])
   rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
   · exact absurd rfl hab
@@ -1357,8 +1367,9 @@ theorem not_uniqTriple_inl (i : ℕ) : ¬ L.UniqTriple (.inl i) := by
 
 theorem uniqTriple_iff (X : ℕ ⊕ ℕ) : L.UniqTriple X ↔ X.isRight := by
   cases X with
-  | inl i => simpa using L.not_uniqTriple_inl i
-  | inr k => simpa using L.uniqTriple_inr k
+  | inl i => simpa only [Sum.isRight_inl, Bool.false_eq_true,
+      iff_false] using L.not_uniqTriple_inl i
+  | inr k => simpa only [Sum.isRight_inr, iff_true] using L.uniqTriple_inr k
 
 section Preserve
 
@@ -1388,18 +1399,20 @@ theorem uniqTriple_map (X : ℕ ⊕ ℕ) : L.UniqTriple (ψ X) ↔ L.UniqTriple 
 theorem isRight_map (X : ℕ ⊕ ℕ) : (ψ X).isRight = X.isRight := by
   have := uniqTriple_map hψ X
   rw [L.uniqTriple_iff, L.uniqTriple_iff] at this
-  simpa using this
+  simpa only [Bool.coe_iff_coe] using this
 
 theorem exists_map_inl (i : ℕ) : ∃ j, ψ (.inl i) = .inl j := by
   have := isRight_map hψ (.inl i)
   cases h : ψ (.inl i) with
   | inl j => exact ⟨j, rfl⟩
-  | inr k => rw [h] at this; simp at this
+  | inr k => rw [h] at this; simp only [Sum.isRight_inr, Sum.isRight_inl,
+      Bool.true_eq_false] at this
 
 theorem exists_map_inr (k : ℕ) : ∃ k', ψ (.inr k) = .inr k' := by
   have := isRight_map hψ (.inr k)
   cases h : ψ (.inr k) with
-  | inl j => rw [h] at this; simp at this
+  | inl j => rw [h] at this; simp only [Sum.isRight_inl, Sum.isRight_inr,
+      Bool.false_eq_true] at this
   | inr k' => exact ⟨k', rfl⟩
 
 theorem adj_map {f : ℕ → ℕ} (hf : ∀ i, ψ (.inl i) = .inl (f i)) {a b : ℕ} (h : L.Adj a b) :
@@ -1514,15 +1527,15 @@ theorem coords (hb : ∀ a : A, a + a = 0) (f : (ℕ → A) → (ℕ → A))
   have hcoord : ∀ v i, f v i = g i (v i) := by
     intro v i
     have := (hE (.inl i) (Pi.single i (v i)) v).1 (by simp)
-    simpa [hg] using this
+    simpa only [hg, ell_inl] using this
   have hg0 : ∀ i, g i 0 = 0 := by
     intro i
-    simp [hg, hf0]
+    simp only [hg, Pi.single_zero, hf0, Pi.zero_apply]
   have hbij : ∀ i, Function.Bijective (g i) := by
     intro i
     refine ⟨fun a b hab => ?_, fun y => ?_⟩
     · have := (hE (.inl i) (Pi.single i b) (Pi.single i a)).2 (by simpa [hg] using hab)
-      simpa using this
+      simpa only [ell_inl, Pi.single_eq_same] using this
     · obtain ⟨v, hv⟩ := hf.2 (Pi.single i y)
       exact ⟨v i, by rw [← hcoord, hv]; simp⟩
   -- the edge relation
@@ -1534,15 +1547,17 @@ theorem coords (hb : ∀ a : A, a + a = 0) (f : (ℕ → A) → (ℕ → A))
     set u : A → A → ℕ → A := fun a b =>
       Pi.single (L.edge k).1 a + Pi.single (L.edge k).2 b with hu
     have hu1 : ∀ a b, u a b (L.edge k).1 = a := by
-      intro a b; simp [hu, hne]
+      intro a b; simp only [hu, Pi.add_apply, Pi.single_eq_same, ne_eq, hne, not_false_eq_true,
+          Pi.single_eq_of_ne, add_zero]
     have hu2 : ∀ a b, u a b (L.edge k).2 = b := by
-      intro a b; simp [hu, hne.symm]
+      intro a b; simp only [hu, Pi.add_apply, ne_eq, hne.symm, not_false_eq_true,
+          Pi.single_eq_of_ne, Pi.single_eq_same, zero_add]
     have := (hE (.inr k) (u a' b') (u a b)).1 (by simp [hu1, hu2, hab])
-    simpa [hcoord, hu1, hu2] using this
+    simpa only [ell_inr, hcoord, hu1, hu2] using this
   have hlab : ∀ k x, L.lab k (g (L.edge k).2 x) = g (L.edge k).1 (L.lab k x) := by
     intro k x
     have := hK k (L.lab k x) 0 0 x (by simp)
-    simpa [hg0] using this.symm
+    simpa only [hg0, zero_add, map_zero, add_zero] using this.symm
   -- additivity at the first endpoint of every edge
   have hadd1 : ∀ k a b, g (L.edge k).1 (a + b) = g (L.edge k).1 a + g (L.edge k).1 b := by
     intro k a b
@@ -1631,7 +1646,7 @@ variable {S}
 theorem translate_injective : Function.Injective S.translate := by
   intro g g' hgg
   have := congrArg (fun f : Tau S ≃ₜ Tau S => f 0) hgg
-  simpa [translate_apply] using this
+  simpa only [translate_apply, zero_add] using this
 
 theorem uniquelyHomogeneous (h : S.Rigid) : UniquelyHomogeneousSpace (Tau S) := by
   refine ⟨fun x y => ⟨S.translate (y - x), by
@@ -1708,7 +1723,7 @@ theorem not_compactOpenHomeoGroup [Infinite A] [Nontrivial Gen] (h : S.Rigid) :
       ((continuous_translate_compactOpen.comp continuous_fst).prodMk
         (continuous_translate_compactOpen.comp continuous_snd)))
     convert this using 2 with p
-    simp [translate_apply]
+    simp only [Function.comp_apply, Homeomorph.trans_apply, translate_apply, zero_add]
   have := t1 S
   apply not_t2 S
   rw [t2_iff_isClosed_diagonal]
@@ -1737,7 +1752,7 @@ theorem not_cdh [Infinite A] [Nontrivial Gen] [Countable ι] [Countable A] (h : 
   apply hx
   have hff : f '' (f '' Q) = Q := by
     rw [image_image]
-    simp [h.apply_apply f]
+    simp only [h.apply_apply f, image_id']
   rw [← hff, hf]
   exact image_mono (subset_insert x Q) (hf ▸ mem_insert x Q)
 
@@ -1768,20 +1783,21 @@ namespace ConcreteAlg
 
 /-- `Sh` in coordinates. -/
 theorem Sh_apply (p : LA) (m : ℤ) : Sh p m = p (m - 1) := by
-  simp [Sh, Finsupp.domCongr_apply, Finsupp.equivMapDomain_apply]
+  simp only [Sh, Finsupp.domCongr_apply, Finsupp.equivMapDomain_apply, Equiv.addRight_symm,
+      Int.reduceNeg, Equiv.coe_addRight]
   rfl
 
 /-- `Sw` in coordinates. -/
 theorem Sw_apply (p : LA) (m : ℤ) : Sw p m = p (Equiv.swap (0 : ℤ) 1 m) := by
-  simp [Sw, Finsupp.domCongr_apply, Finsupp.equivMapDomain_apply]
+  simp only [Sw, Finsupp.domCongr_apply, Finsupp.equivMapDomain_apply, Equiv.symm_swap]
 
 /-- `Sh` on monomials. -/
 theorem Sh_single (n : ℤ) : Sh (Finsupp.single n 1) = Finsupp.single (n + 1) 1 := by
-  simp [Sh, Finsupp.domCongr_apply, Finsupp.equivMapDomain_single]
+  simp only [Sh, Finsupp.domCongr_apply, Finsupp.equivMapDomain_single, Equiv.coe_addRight]
 
 /-- `Sw` on `x⁰`. -/
 theorem Sw_single0 : Sw (Finsupp.single 0 1) = Finsupp.single 1 1 := by
-  simp [Sw, Finsupp.domCongr_apply, Finsupp.equivMapDomain_single]
+  simp only [Sw, Finsupp.domCongr_apply, Finsupp.equivMapDomain_single, Equiv.swap_apply_left]
 
 /-- A nonzero `p` with `Sw p = Sh p` is `x⁰`. -/
 theorem eq_single_of_Sw_eq_Sh (p : LA) (hp : p ≠ 0) (h : Sw p = Sh p) :
@@ -1792,7 +1808,7 @@ theorem eq_single_of_Sw_eq_Sh (p : LA) (hp : p ≠ 0) (h : Sw p = Sh p) :
     intro m hm1
     obtain ⟨k, rfl⟩ : ∃ k : ℕ, m = 1 + k := ⟨(m - 1).toNat, by omega⟩
     induction k with
-    | zero => simp
+    | zero => simp only [CharP.cast_eq_zero, add_zero]
     | succ n ih =>
       have := hm (1 + (n + 1 : ℕ))
       rw [Equiv.swap_apply_of_ne_of_ne (by omega) (by omega)] at this
@@ -1814,7 +1830,7 @@ theorem eq_single_of_Sw_eq_Sh (p : LA) (hp : p ≠ 0) (h : Sw p = Sh p) :
     intro m hm'
     obtain ⟨k, rfl⟩ : ∃ k : ℕ, m = -1 - k := ⟨(-1 - m).toNat, by omega⟩
     induction k with
-    | zero => simpa using hm1
+    | zero => simpa only [Int.reduceNeg, CharP.cast_eq_zero, sub_zero] using hm1
     | succ n ih =>
       have := hm (-1 - n)
       rw [Equiv.swap_apply_of_ne_of_ne (by omega) (by omega)] at this
@@ -1831,16 +1847,16 @@ theorem eq_single_of_Sw_eq_Sh (p : LA) (hp : p ≠ 0) (h : Sw p = Sh p) :
       apply hp
       ext m
       by_cases hm0 : m = 0
-      · subst hm0; simpa using h0'
-      · simpa using hz m hm0
+      · subst hm0; simpa only [Finsupp.coe_zero, Pi.zero_apply] using h0'
+      · simpa only [Finsupp.coe_zero, Pi.zero_apply] using hz m hm0
     generalize p 0 = c at this
     fin_cases c
     · exact absurd rfl this
     · rfl
   ext m
   by_cases hm0 : m = 0
-  · subst hm0; simp [h0]
-  · simp [hz m hm0, Ne.symm hm0]
+  · subst hm0; simp only [h0, Finsupp.single_eq_same]
+  · simp only [hz m hm0, ne_eq, Ne.symm hm0, not_false_eq_true, Finsupp.single_eq_of_ne']
 
 /-- A single additive bijection commuting with `Sh` and `Sw` is the identity. -/
 theorem eq_id_of_comm (f : LA → LA) (hinj : Function.Injective f)
@@ -1882,7 +1898,7 @@ theorem coords_id (g : ℕ → LA → LA) (hbij : ∀ i, Function.Bijective (g i
   have e : ∀ k x, clab k (g (cedge k).2 x) = g (cedge k).1 (clab k x) := hlab
   have eq : ∀ k, k ≠ 4 → k ≠ 6 → g (cedge k).2 = g (cedge k).1 := fun k h4 h6 => by
     funext x
-    simpa [clab, h4, h6] using e k x
+    simpa only [clab, h6, ↓reduceIte, h4, AddEquiv.refl_apply] using e k x
   have h01 := eq 0 (by decide) (by decide)
   have h12 := eq 1 (by decide) (by decide)
   have h23 := eq 2 (by decide) (by decide)
@@ -1909,9 +1925,9 @@ theorem coords_id (g : ℕ → LA → LA) (hbij : ∀ i, Function.Bijective (g i
     | 5 => rw [← h50]
     | k + 6 => exact ray k
   have hSh : ∀ x, Sh (g 0 x) = g 0 (Sh x) := fun x => by
-    simpa [clab, cedge, hall 3] using e 6 x
+    simpa only [clab, ↓reduceIte, cedge, hall 3] using e 6 x
   have hSw : ∀ x, Sw (g 0 x) = g 0 (Sw x) := fun x => by
-    simpa [clab, cedge, hall 4, hall 5] using e 4 x
+    simpa only [clab, Nat.reduceEqDiff, ↓reduceIte, cedge, hall 5, hall 4] using e 4 x
   intro i a
   rw [hall i]
   exact ConcreteAlg.eq_id_of_comm (g 0) (hbij 0).1 (h0 0) (hadd 0) hSh hSw a
@@ -1960,7 +1976,7 @@ theorem concrete_rigid : concrete.setup.Rigid := by
     intro X w
     have := hφ X 0 w
     rw [show f' (0 : ℕ → LA) = (0 : Tau concrete.setup) from hf'0] at this
-    simpa using this
+    simpa only [LGraph.setup_ell, add_zero] using this
   have hsub : ∀ X Y Z, concrete.Sub X Y Z ↔ concrete.Sub (φ X) (φ Y) (φ Z) := by
     intro X Y Z
     constructor
@@ -1976,7 +1992,7 @@ theorem concrete_rigid : concrete.setup.Rigid := by
     intro X c w
     have := hφ X c w
     rw [hφ1] at this
-    simpa using this
+    simpa only [map_add, LGraph.setup_ell, Equiv.refl_apply] using this
   obtain ⟨g, hg, hbij, h0, hadd, hlab⟩ :=
     concrete.coords LA_boolean (fun w => f' w) f'.bijective hf'0 h
   have hid : f' v = v := by
