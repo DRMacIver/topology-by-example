@@ -289,6 +289,7 @@ jobs:
             python3 tools/lean_ci_shards.py record-speed \
               --plan /tmp/lean-shard-plan.json \
               --shard "$shard" \
+              --wave 0 \
               --log /tmp/w0-build.log \
               --wall-s "$w0_wall"
             python3 tools/lean_ci_shards.py pack \
@@ -325,12 +326,21 @@ jobs:
             --plan /tmp/lean-shard-plan.json \
             --lean-dir lean \
             --build-dir lean/.lake/build \
+            --after-wave 0 \
             --out /tmp/lean-shard-plan.json
           shard="w1-${{ matrix.worker }}"
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 1 \
               && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
-            (cd lean && lake build --wfail --fail-fast $targets)
+            t0=$SECONDS
+            (cd lean && lake build --wfail --fail-fast $targets) 2>&1 | tee /tmp/w1-build.log
+            w1_wall=$((SECONDS - t0))
+            python3 tools/lean_ci_shards.py record-speed \
+              --plan /tmp/lean-shard-plan.json \
+              --shard "$shard" \
+              --wave 1 \
+              --log /tmp/w1-build.log \
+              --wall-s "$w1_wall"
             python3 tools/lean_ci_shards.py pack \
               --plan /tmp/lean-shard-plan.json \
               --shard "$shard" \
@@ -350,7 +360,7 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-      - name: Wave 2 build & pack
+      - name: Sync wave 1, rebalance & Wave 2 build
         id: w2
         env:
           GH_TOKEN: ${{ github.token }}
@@ -366,10 +376,25 @@ jobs:
             --wave 1 \
             --build-dir lean/.lake/build \
             --skip-shard "w1-${{ matrix.worker }}"
+          python3 tools/lean_ci_shards.py rebalance \
+            --plan /tmp/lean-shard-plan.json \
+            --lean-dir lean \
+            --build-dir lean/.lake/build \
+            --after-wave 1 \
+            --out /tmp/lean-shard-plan.json
           shard="w2-${{ matrix.worker }}"
-          if python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 2 \
+              && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
-            (cd lean && lake build --wfail --fail-fast $targets)
+            t0=$SECONDS
+            (cd lean && lake build --wfail --fail-fast $targets) 2>&1 | tee /tmp/w2-build.log
+            w2_wall=$((SECONDS - t0))
+            python3 tools/lean_ci_shards.py record-speed \
+              --plan /tmp/lean-shard-plan.json \
+              --shard "$shard" \
+              --wave 2 \
+              --log /tmp/w2-build.log \
+              --wall-s "$w2_wall"
             python3 tools/lean_ci_shards.py pack \
               --plan /tmp/lean-shard-plan.json \
               --shard "$shard" \
@@ -389,7 +414,7 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-      - name: Wave 3 build & pack
+      - name: Sync wave 2, rebalance & Wave 3 build
         id: w3
         env:
           GH_TOKEN: ${{ github.token }}
@@ -405,8 +430,15 @@ jobs:
             --wave 2 \
             --build-dir lean/.lake/build \
             --skip-shard "w2-${{ matrix.worker }}"
+          python3 tools/lean_ci_shards.py rebalance \
+            --plan /tmp/lean-shard-plan.json \
+            --lean-dir lean \
+            --build-dir lean/.lake/build \
+            --after-wave 2 \
+            --out /tmp/lean-shard-plan.json
           shard="w3-${{ matrix.worker }}"
-          if python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
+          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 3 \
+              && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
             (cd lean && lake build --wfail --fail-fast $targets)
             python3 tools/lean_ci_shards.py pack \
@@ -794,8 +826,8 @@ jobs:
         working-directory: lean
         run: lake build --wfail --fail-fast
 
-      # Run post-build checks across 3 balanced buckets (at most 2 heavy Lean processes at once:
-      # bucket A = catalogue, bucket B = sequential awards/rank/merge-lint, bucket C = compiled-claims).
+      # Run post-build checks across 2 balanced buckets to stay well within 16 GiB RAM:
+      # bucket A = catalogue (~44s), bucket B = awards + counterexamples + rank + merge-lint + compiled-claims (~46s).
       - name: Check claims, awards, rank data, and Counterexamples declarations
         if: env.LIBRARY == 'true'
         run: |
@@ -814,7 +846,6 @@ jobs:
           pid_a=$!
 
           pid_b=
-          pid_c=
           if [ "$BUILD" = "true" ]; then
             (
               set -euo pipefail
@@ -831,19 +862,14 @@ jobs:
                   (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
                 fi
               fi
+              echo "=== Running compiled-claims ==="
+              .venv/bin/pytest -n 2 tests/test_compiled_claims.py
             ) > /tmp/check-worker-b.log 2>&1 &
             pid_b=$!
-
-            (
-              set -euo pipefail
-              echo "=== Running compiled-claims ==="
-              .venv/bin/pytest -n 1 tests/test_compiled_claims.py
-            ) > /tmp/check-worker-c.log 2>&1 &
-            pid_c=$!
           fi
 
           failed=0
-          for entry in "A:$pid_a:/tmp/check-worker-a.log" "B:$pid_b:/tmp/check-worker-b.log" "C:$pid_c:/tmp/check-worker-c.log"; do
+          for entry in "A:$pid_a:/tmp/check-worker-a.log" "B:$pid_b:/tmp/check-worker-b.log"; do
             label=${entry%%:*}
             rest=${entry#*:}
             pid=${rest%%:*}

@@ -16,7 +16,7 @@ public import TopologyByExample.Spaces.SparseTwin024
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
+public import TopologyByExample.Theorems.PolishSpacesAtlasBase
 public import TopologyByExample.Theorems.PolishSpacesOperators
 public import TopologyByExample.Theorems.SparseTwin031
 

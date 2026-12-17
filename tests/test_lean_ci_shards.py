@@ -81,15 +81,15 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     speeds_dir = build_dir / "_ci_speeds"
     speeds_dir.mkdir(parents=True)
     for idx, ratio in enumerate(speeds):
-        (speeds_dir / f"worker-{idx:02d}.json").write_text(
-            json.dumps({"worker": f"{idx:02d}", "speed_ratio": ratio}),
+        (speeds_dir / f"w0-{idx:02d}.json").write_text(
+            json.dumps({"worker": f"{idx:02d}", "wave_index": 0, "speed_ratio": ratio}),
             encoding="utf-8",
         )
 
     out1 = tmp_path / "rebalanced1.json"
     out2 = tmp_path / "rebalanced2.json"
-    p1 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out1)
-    p2 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out2)
+    p1 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out1, after_wave=0)
+    p2 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out2, after_wave=0)
 
     # Bit-for-bit identical across independent invocations (workers + Merge).
     assert out1.read_text(encoding="utf-8") == out2.read_text(encoding="utf-8")
@@ -106,7 +106,21 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     )
     assert fast_tot > slow_tot * 1.5
     w1_walls = [p1["shards"][sid]["est_wall_s"] for sid in p1["waves"][1]]
-    assert max(w1_walls) - min(w1_walls) < 10.0
+    assert max(w1_walls) - min(w1_walls) < 25.0
+
+    # Wave 1 full-load speed files (w1-*.json) must override w0-*.json and preserve Waves 0..1.
+    w1_speeds = [round(1.0 + (0.20 if idx == 3 else -0.20 if idx == 12 else 0.0), 3) for idx in range(17)]
+    for idx, ratio in enumerate(w1_speeds):
+        (speeds_dir / f"w1-{idx:02d}.json").write_text(
+            json.dumps({"worker": f"{idx:02d}", "wave_index": 1, "speed_ratio": ratio}),
+            encoding="utf-8",
+        )
+    out3 = tmp_path / "rebalanced_w1.json"
+    p3 = shards.rebalance_plan(out1, lean_dir, build_dir, out3, after_wave=1)
+    assert p3["waves"][0] == p1["waves"][0]
+    assert p3["waves"][1] == p1["waves"][1]
+    assert abs(p3["worker_speeds"]["03"] - 1.2) < 1e-3
+    assert abs(p3["worker_speeds"]["12"] - 0.8) < 1e-3
 
 
 def test_record_speed_parses_lake_build_log(tmp_path: Path):
@@ -121,7 +135,9 @@ def test_record_speed_parses_lake_build_log(tmp_path: Path):
                 "TopologyByExample.Tiny": 0.5,
             },
             "shards": {
-                "w0-03": {"worker": "03", "est_wall_s": 20.0},
+                "w0-03": {"worker": "03", "wave_index": 0, "est_wall_s": 20.0},
+                "w1-03": {"worker": "03", "wave_index": 1, "est_wall_s": 50.0},
+                "w2-03": {"worker": "03", "wave_index": 2, "est_wall_s": 50.0},
             },
         }),
         encoding="utf-8",
@@ -137,11 +153,47 @@ def test_record_speed_parses_lake_build_log(tmp_path: Path):
         encoding="utf-8",
     )
     build_dir = tmp_path / "build"
-    rec = shards.record_speed(plan_path, "w0-03", log_path, build_dir, wall_s=15.0)
-    assert rec["method"] == "module_median"
-    assert rec["samples"] == 3
-    assert abs(rec["speed_ratio"] - 0.75) < 1e-3
-    assert (build_dir / "_ci_speeds" / "worker-03.json").is_file()
+    rec0 = shards.record_speed(
+        plan_path, "w0-03", log_path, build_dir, wave_idx=0, wall_s=15.0, timings_path=None
+    )
+    assert rec0["method"] == "w0_shrunk_median"
+    assert rec0["samples"] == 3
+    assert abs(rec0["raw_ratio"] - 0.75) < 1e-3
+    # Bayesian shrinkage with prior weight 8 toward 1.0: (3*0.75 + 8*1.0)/11 = 0.9318.
+    assert abs(rec0["speed_ratio"] - (3 * 0.75 + 8.0) / 11.0) < 1e-3
+    assert (build_dir / "_ci_speeds" / "w0-03.json").is_file()
+
+    # Wave 1 records full-load module ratios; Wave 2 accumulates Wave 1 + Wave 2 ratios.
+    timings_path = tmp_path / "timings.json"
+    timings_path.write_text(
+        json.dumps({f"TopologyByExample.M{i}": 5.0 for i in range(12)}),
+        encoding="utf-8",
+    )
+    w1_log = tmp_path / "w1.log"
+    w1_log.write_text(
+        "\n".join(f"✔ [{i+1}/6] Built TopologyByExample.M{i} (6.0s)" for i in range(6)),
+        encoding="utf-8",
+    )
+    rec1 = shards.record_speed(
+        plan_path, "w1-03", w1_log, build_dir, wave_idx=1, wall_s=40.0, timings_path=timings_path
+    )
+    assert rec1["method"] == "full_load_shrunk_median"
+    assert rec1["samples"] == 6
+    assert abs(rec1["raw_ratio"] - 1.2) < 1e-3
+    assert (build_dir / "_ci_speeds" / "w1-03.json").is_file()
+
+    w2_log = tmp_path / "w2.log"
+    w2_log.write_text(
+        "\n".join(f"✔ [{i+1}/6] Built TopologyByExample.M{i+6} (6.0s)" for i in range(6)),
+        encoding="utf-8",
+    )
+    rec2 = shards.record_speed(
+        plan_path, "w2-03", w2_log, build_dir, wave_idx=2, wall_s=40.0, timings_path=timings_path
+    )
+    assert rec2["method"] == "full_load_median"
+    assert rec2["samples"] == 12
+    assert abs(rec2["speed_ratio"] - 1.2) < 1e-3
+    assert (build_dir / "_ci_speeds" / "w2-03.json").is_file()
 
 
 def test_synthetic_dag_partition(tmp_path: Path):

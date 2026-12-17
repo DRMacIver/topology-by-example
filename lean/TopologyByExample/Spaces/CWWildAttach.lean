@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CWThetaProductsStick
 public import TopologyByExample.Spaces.CWWildOrbits
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
+public import TopologyByExample.Theorems.PolishSpacesAtlasBase
 import Mathlib.Tactic.Lemma
 
 /-!

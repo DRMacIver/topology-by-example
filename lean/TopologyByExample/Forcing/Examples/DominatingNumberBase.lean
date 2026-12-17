@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
+public import TopologyByExample.Forcing.AxiomConsistency
+public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 import Mathlib.Tactic.TypeStar
 
 /-!

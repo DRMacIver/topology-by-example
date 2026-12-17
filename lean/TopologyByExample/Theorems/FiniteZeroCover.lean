@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-import all TopologyByExample.Theorems.PolishSpacesAtlasV3
+public import TopologyByExample.Theorems.PolishSpacesAtlasBase
+import all TopologyByExample.Theorems.PolishSpacesAtlasBase
 
 /-!
 # Finite covers by zero-dimensional subspaces

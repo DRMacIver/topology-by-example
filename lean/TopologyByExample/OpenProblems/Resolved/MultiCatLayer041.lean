@@ -5,7 +5,7 @@ Authors: Deklan Webster, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
+public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.Layer012
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer040
 

@@ -8,7 +8,7 @@ module
 public import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.PiLex
 public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
+public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.Examples.NSVGammaNModel
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum.Abs

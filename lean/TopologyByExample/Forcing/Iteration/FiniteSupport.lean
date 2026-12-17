@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer018
+public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # Finite-Support CCC Iteration of Length `ω₂`
@@ -89,19 +89,6 @@ theorem empty_mem_fsDomain {α : ZFSet.{u}} (hαM : α ∈ M) : (∅ : ZFSet.{u}
     ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ _ _ h => (ZFSet.notMem_empty _ h).elim⟩, ?_⟩
   have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp [mem_dom]
   rw [hdom0]; exact isFiniteIn_empty
-
-/-- The set of countable subsets of `P` in `M`. -/
-def cntSubsetsIn (M : Set ZFSet.{u}) [TransitiveModel M] (P : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun A => IsCountableIn M A) (TransitiveModel.powersetIn M P)
-
-theorem mem_cntSubsetsIn {P A : ZFSet.{u}} (hPM : P ∈ M) :
-    A ∈ cntSubsetsIn M P ↔ A ∈ M ∧ A ⊆ P ∧ IsCountableIn M A := by
-  unfold cntSubsetsIn
-  rw [ZFSet.mem_sep, TransitiveModel.mem_powersetIn hPM]
-  exact ⟨fun ⟨⟨h1, h2⟩, h3⟩ => ⟨h1, h2, h3⟩, fun ⟨h1, h2, h3⟩ => ⟨⟨h1, h2⟩, h3⟩⟩
-
-theorem cntSubsetsIn_mem {P : ZFSet.{u}} (hPM : P ∈ M) : cntSubsetsIn M P ∈ M :=
-  TransitiveModel.sep_mem_of_definable definable1_isCountableIn (TransitiveModel.powersetIn_mem hPM)
 
 /-- The set of nice names for subsets of `ω₁^M` over `fsDomain M ω₂^M`. -/
 def fsCntFuns (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
@@ -1046,13 +1033,6 @@ theorem restrict_eq_self_of_mem_fsDomain {α p : ZFSet.{u}} (hαM : α ∈ M) (h
   · intro hz
     obtain ⟨γ, hγ, ξ, _, rfl⟩ := ZFSet.mem_prod.mp (hpSub hz)
     exact mem_restrict.mpr ⟨hz, γ, hγ, ξ, rfl⟩
-
-theorem restrict_restrict_of_subset {p α β : ZFSet.{u}} (hsub : β ⊆ α) :
-    restrict (restrict p α) β = restrict p β := by
-  ext z; simp only [mem_restrict]
-  constructor
-  · rintro ⟨⟨hzp, _⟩, γ, hγβ, ξ, rfl⟩; exact ⟨hzp, γ, hγβ, ξ, rfl⟩
-  · rintro ⟨hzp, γ, hγβ, ξ, rfl⟩; exact ⟨⟨hzp, γ, hsub hγβ, ξ, rfl⟩, γ, hγβ, ξ, rfl⟩
 
 private theorem isFunction_wfRecGraph (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (x : ZFSet.{u}) :
     IsFunction (wfRecGraph G x) :=
@@ -2003,94 +1983,6 @@ theorem fsIter_generic_extend (M : CTM.{u}) {book α β p₀ : ZFSet.{u}}
     · exact hq1k
 
 /-! ### Section 3: Semantic Equivalence and CCC Preservation (`fsIter_hasCCC`) -/
-
-/-- Every set `a ∈ M` is in bijection with some ordinal `θ ∈ M` inside `M`. -/
-theorem exists_hasBijectionIn_ordinal {a : ZFSet.{u}} (ha : a ∈ M) :
-    ∃ θ ∈ M, ZFSet.IsOrdinal θ ∧ HasBijectionIn M θ a := by
-  obtain ⟨γ, hγM, hγOrd, e, heM, heFunc, heSurj⟩ := TransitiveModel.choice ha
-  obtain ⟨f, hfM, hfInj⟩ := hasInjectionIn_of_hasSurjectionIn ha hγM ⟨e, heM, heFunc, heSurj⟩
-  let S := ran f
-  have hSM : S ∈ M := ran_mem hfM
-  have hSSub : S ⊆ γ := fun y hy => by
-    obtain ⟨x, hxy⟩ := mem_ran.mp hy; exact (ZFSet.pair_mem_prod.mp (hfInj.1.1 hxy)).2
-  have hSExt : IsExtensionalIn {z | z ∈ S} := fun x hx y hy hEq => by
-    rcases ZFSet.IsOrdinal.mem_trichotomous (hγOrd.mem (hSSub hx)) (hγOrd.mem (hSSub hy)) with
-      hlt | heq | hgt
-    · exact (ZFSet.mem_irrefl x ((hEq x hx).mpr hlt)).elim
-    · exact heq
-    · exact (ZFSet.mem_irrefl y ((hEq y hy).mp hgt)).elim
-  have hColM := mostowskiCollapseGraph_mem (M := M) hSM
-  let col := mostowskiCollapseGraph S
-  let θ := ran col
-  have hθM : θ ∈ M := ran_mem hColM
-  have hColMem : ∀ p, p ∈ col ↔ ∃ x ∈ S, p = ZFSet.pair x (mostowskiCollapse {z | z ∈ S} x) := by
-    intro p; simp only [col, mostowskiCollapseGraph, mem_wfRecGraph]
-    exact exists_congr fun x => and_congr_right fun _ => by rw [wfRec_collapseStep_eq S x]
-  have hColOrd : ∀ x ∈ S, ZFSet.IsOrdinal (mostowskiCollapse {z | z ∈ S} x) := by
-    intro x hx
-    refine ZFSet.mem_wf.induction
-      (C := fun y => y ∈ S → ZFSet.IsOrdinal (mostowskiCollapse {z | z ∈ S} y))
-      x (fun y ih hy => ?_) hx
-    refine ZFSet.isOrdinal_iff_forall_mem_isOrdinal.mpr ⟨fun a ha b hb => ?_, fun a ha => ?_⟩
-    · obtain ⟨u, huS, huy, rfl⟩ := mem_mostowskiCollapse.mp ha
-      obtain ⟨v, hvS, hvu, rfl⟩ := mem_mostowskiCollapse.mp hb
-      exact mem_mostowskiCollapse.mpr
-        ⟨v, hvS, (hγOrd.mem (hSSub hy)).isTransitive _ huy hvu, rfl⟩
-    · obtain ⟨u, huS, huy, rfl⟩ := mem_mostowskiCollapse.mp ha; exact ih u huy huS
-  have hθOrd : ZFSet.IsOrdinal θ := by
-    refine ZFSet.isOrdinal_iff_forall_mem_isOrdinal.mpr ⟨fun a ha b hb => ?_, fun a ha => ?_⟩
-    · obtain ⟨x, hx⟩ := mem_ran.mp ha
-      obtain ⟨x', hx'S, hp⟩ := (hColMem _).mp hx; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      obtain ⟨y, hyS, _, rfl⟩ := mem_mostowskiCollapse.mp hb
-      exact mem_ran.mpr ⟨y, (hColMem _).mpr ⟨y, hyS, rfl⟩⟩
-    · obtain ⟨x, hx⟩ := mem_ran.mp ha
-      obtain ⟨x', hx'S, hp⟩ := (hColMem _).mp hx; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      exact hColOrd x hx'S
-  -- Combine `col⁻¹ : θ ↔ S` and `f⁻¹ : S ↔ a` into `g : θ ↔ a`.
-  let g := ZFSet.sep (fun pr => ∃ ξ ∈ θ, ∃ x ∈ a, pr = ZFSet.pair ξ x ∧
-      ∃ y ∈ S, ZFSet.pair x y ∈ f ∧ ZFSet.pair y ξ ∈ col) (ZFSet.prod θ a)
-  have hgM : g ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ ξ ∈ ρ 1, ∃ x ∈ ρ 2, ρ 0 = ZFSet.pair ξ x ∧
-          ∃ y ∈ ρ 3, ZFSet.pair x y ∈ ρ 4 ∧ ZFSet.pair y ξ ∈ ρ 5) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-        (PureDelta0.bex 5 ((PureDelta0.pair_mem 1 0 7).and (PureDelta0.pair_mem 0 2 8)))))
-    have hD1 := hRaw.toDefinable1 (M := M) [θ, a, S, f, col] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl | rfl | rfl <;> assumption)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList,
-        List.getD_cons_zero, List.getD_cons_succ]) (TransitiveModel.prod_mem hθM ha)
-  have hgFunc : ZFSet.IsFunc θ a g := by
-    refine ⟨fun pr hpr => (ZFSet.mem_sep.mp hpr).1, fun ξ hξ => ?_⟩
-    obtain ⟨y, hycol⟩ := mem_ran.mp hξ
-    obtain ⟨y', hy'S, hp⟩ := (hColMem _).mp hycol; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-    obtain ⟨x, hxy⟩ := mem_ran.mp hy'S
-    have hxa : x ∈ a := (ZFSet.pair_mem_prod.mp (hfInj.1.1 hxy)).1
-    refine ⟨x, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hxa⟩,
-      _, hξ, x, hxa, rfl, y, hy'S, hxy, hycol⟩, fun x' hx' => ?_⟩
-    obtain ⟨_, _, _, _, _, hp', y'', hy''S, hx'y'', hy''col⟩ := ZFSet.mem_sep.mp hx'
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp'
-    obtain ⟨y₂, hy₂S, hp₂⟩ := (hColMem _).mp hy''col; obtain ⟨rfl, hEqC⟩ := ZFSet.pair_inj.mp hp₂
-    have hyEq : y'' = y := mostowskiCollapse_injOn hSExt hy₂S hy'S hEqC.symm
-    exact hfInj.2 x' (ZFSet.pair_mem_prod.mp (hfInj.1.1 hx'y'')).1 x hxa y (hSSub hy'S)
-      (hyEq ▸ hx'y'') hxy
-  refine ⟨θ, hθM, hθOrd, g, hgM, ⟨hgFunc, fun ξ₁ _ ξ₂ _ x _ h1 h2 => ?_⟩, hgFunc, fun x hxa => ?_⟩
-  · obtain ⟨_, _, _, _, _, hp1, y₁, _, hxy₁, hy₁col⟩ := ZFSet.mem_sep.mp h1
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1
-    obtain ⟨_, _, _, _, _, hp2, y₂, _, hxy₂, hy₂col⟩ := ZFSet.mem_sep.mp h2
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp2
-    have hyEq : y₁ = y₂ := (isFunction_of_isFunc hfInj.1).2 x y₁ y₂ hxy₁ hxy₂
-    obtain ⟨_, _, hp1'⟩ := (hColMem _).mp hy₁col; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1'
-    obtain ⟨_, _, hp2'⟩ := (hColMem _).mp hy₂col; obtain ⟨hEqY, rfl⟩ := ZFSet.pair_inj.mp hp2'
-    rw [hyEq, hEqY]
-  · obtain ⟨y, hxy, _⟩ := hfInj.1.2 x hxa
-    have hyS : y ∈ S := mem_ran.mpr ⟨x, hxy⟩
-    have hcol : ZFSet.pair y (mostowskiCollapse {z | z ∈ S} y) ∈ col :=
-      (hColMem _).mpr ⟨y, hyS, rfl⟩
-    have hξθ : mostowskiCollapse {z | z ∈ S} y ∈ θ := mem_ran.mpr ⟨y, hcol⟩
-    exact ⟨_, hξθ, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξθ, hxa⟩,
-      _, hξθ, x, hxa, rfl, y, hyS, hxy, hcol⟩⟩
 
 /-- Every uncountable set `a ∈ M` receives an injection from `ω₁^M` inside `M`. -/
 theorem hasInjectionIn_aleph1_of_not_isCountableIn {a : ZFSet.{u}} (ha : a ∈ M)

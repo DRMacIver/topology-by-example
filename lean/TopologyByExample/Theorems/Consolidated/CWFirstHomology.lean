@@ -11,7 +11,8 @@ public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.SparseTwin017
 public import TopologyByExample.Theorems.CWCompactTheorems
-import TopologyByExample.Theorems.PolishSpacesAtlasV3
+import TopologyByExample.Theorems.CompactParacompactTransfers
+import TopologyByExample.Theorems.PolishSpacesAtlasBase
 import Mathlib.Tactic.TypeStar
 
 /-!

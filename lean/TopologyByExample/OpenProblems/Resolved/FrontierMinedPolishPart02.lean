@@ -31,7 +31,7 @@ public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
+public import TopologyByExample.Theorems.PolishSpacesAtlasBase
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesClassic2

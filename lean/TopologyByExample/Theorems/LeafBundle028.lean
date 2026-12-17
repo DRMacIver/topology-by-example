@@ -21,7 +21,8 @@ public import TopologyByExample.Spaces.SparseTwin025
 import all TopologyByExample.Spaces.SparseTwin025
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Theorems.TinyBundle063
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
+public import TopologyByExample.Theorems.KCSquare
+public import TopologyByExample.Theorems.PolishSpacesAtlasBase
 public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 import Mathlib.Tactic.Lemma
 

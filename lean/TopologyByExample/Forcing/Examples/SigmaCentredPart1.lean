@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
+public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
+public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 public import TopologyByExample.Forcing.Examples.NSVGammaNModel
 
 /-!

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosureComplementClosure
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
+public import TopologyByExample.Spaces.UniversalDendrite
 public import TopologyByExample.Theorems.BinaryCW
 public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.DimensionPairs
