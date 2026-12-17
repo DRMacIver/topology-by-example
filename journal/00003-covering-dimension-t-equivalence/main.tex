@@ -2,16 +2,16 @@
 \input{preamble.tex}
 
 \title[Covering Dimension Under $t$-Equivalence]{Preservation of Covering Dimension Under $t$-Equivalence}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that if two Tychonoff spaces $X$ and $Y$ are $t$-equivalent—that is, their spaces $\Cp{X}$ and $\Cp{Y}$ of continuous real-valued functions with the topology of pointwise convergence are homeomorphic—then they have the same covering dimension. From any continuous map $H : \Cp{X} \to \Cp{Y}$ admitting a continuous right inverse $G : \Cp{Y} \to \Cp{X}$ between compact metrizable spaces, we extract a countable family of closed relations $R_j \subseteq Y \times X$ that are single-valued in both coordinates and whose projections cover $Y$. Compactness makes both projections closed embeddings, so the countable closed sum theorem transfers every finite dimension bound $\dim Y \le \dim X$. In particular, $\Cp{\I}$ is not homeomorphic to $\Cp{\I^2}$ or $\Cp{2^\omega}$. For general Tychonoff spaces, countable compact coordinate models—compact metrizable continuous images of $\beta X$ and $\beta Y$—detect each prescribed finite cozero cover of $Y$ while preserving the covering dimension bound on $X$, extending the invariance theorem to all Tychonoff spaces.
 \end{abstract}
-\JournalMasthead{TBE-J-00003}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00003}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof by GPT-6, contributed by Evgenii Pavlov (\texttt{ep599}). Settles \texttt{TBE-OP-0015}, \texttt{0007}, \texttt{0026}, \texttt{0027}, \texttt{0056}, and \texttt{0641}. Article page: \url{https://topologybyexample.com/journal/00003/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof by GPT-6, contributed by Evgenii Pavlov (\texttt{ep599}). Settles \texttt{TBE-OP-0015}, \texttt{0007}, \texttt{0026}, \texttt{0027}, \texttt{0056}, and \texttt{0641}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00003/}. CC BY 4.0.}
 
 \section{Introduction}
 

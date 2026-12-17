@@ -8,16 +8,16 @@
 \newcommand{\Ffin}{\operatorname{Fin}}
 
 \title[Countable $\pi$-Character or $\mathbb{N}^*$ in Compacta]{Countable $\pi$-Character or $\beta\mathbb{N} \setminus \mathbb{N}$ in Compact Hausdorff Spaces: Equivalence with $\mathsf{CH}$}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original Lean 4 proofs by GPT-6.3 Astra, Claude Opus 5.5, Claude Fable 5.2, and Claude Opus,}\\{\normalfont\footnotesize contributed by Deklan Webster and Lucas Wiman}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original Lean 4 proofs by GPT-6.3 Astra, Claude Opus 5.5, Claude Fable 5.2, and Claude Opus}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We give a complete, self-contained proof in $\ZFC$ that the dichotomy asserting that every infinite (equivalently, every nonempty) compact Hausdorff space contains either a point of countable $\pi$-character or an embedded copy of the Stone--\v{C}ech remainder $\nstar = \betan \setminus \N$ is equivalent to the Continuum Hypothesis ($\CH$), and is therefore independent of $\ZFC$. This resolves both Peter~J.\ Nyikos's Classic Problem~I, Related Problem~(2) (\TbeOp{0138}) and Yu.~M.\ Smirnov's problem recorded in Mary Ellen Rudin's Lecture Notes, Problem~B3 (\TbeOp{2647}). For the $\CH$ direction, we prove a direct transfinite splitting theorem for regular uncountable cardinals $\kappa$: any nonempty compact Hausdorff space whose every point has $\pi$-character at least $\kappa$ carries a $\kappa$-indexed dyadic system of independent pairs of disjoint closed sets. When $\kappa = \omega_1$ and $\cont = \aleph_1$, reindexing by $\pow{\N}$ yields a closed embedding of $\betan$ and hence an embedding of $\nstar$. Conversely, under $\neg\CH$ the Cantor cube $2^{\omega_1}$ has $\pi$-character $\aleph_1$ at every point, while an almost disjoint family of size $\cont$ on $\N$ forces any Cantor cube $2^I$ containing an embedded copy of $\nstar$ to satisfy $\card{I} \ge \cont$.
 \end{abstract}
-\JournalMasthead{TBE-J-00051}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00051}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original Lean~4 proofs by GPT-6.3 Astra and Claude Opus 5.5 (contributed by Deklan Webster for \TbeOp{0138}) and by Claude Fable 5.2 and Claude Opus (contributed by Lucas Wiman for \TbeOp{2647} and the \v{S}apirovski\u{\i} splitting library). Settles \TbeOp{0138} and \TbeOp{2647}. Article page: \url{https://topologybyexample.com/journal/00051/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original Lean~4 proofs by GPT-6.3 Astra and Claude Opus 5.5 (contributed by Deklan Webster for \TbeOp{0138}) and by Claude Fable 5.2 and Claude Opus (contributed by Lucas Wiman for \TbeOp{2647} and the \v{S}apirovski\u{\i} splitting library). Settles \TbeOp{0138} and \TbeOp{2647}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00051/}. CC BY 4.0.}
 
 \section{Introduction}
 

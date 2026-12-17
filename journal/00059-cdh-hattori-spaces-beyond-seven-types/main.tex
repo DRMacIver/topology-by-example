@@ -21,16 +21,16 @@
 \newcommand{\fdiff}{\operatorname{fd}}
 
 \title[CDH Hattori spaces beyond the seven types]{Countably Dense Homogeneous Hattori Spaces Beyond the Seven Classical Types}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}\\{\normalfont\footnotesize building on earlier formalisation by Claude Fable 5.2 and Claude Opus, contributed by Lucas Wiman}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra and Claude Opus 5.5}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 For a subset $A \subseteq \R$, the Hattori space $H(A)$ is the real line endowed with Euclidean neighbourhoods at points of $A$ and Sorgenfrey half-open intervals $[x, y)$ at points of $\R \setminus A$; its ordered compactification $K(A)$ splits each point of $\R \setminus A$ into a lexicographic pair and adjoins endpoints $-\infty$ and $+\infty$. Chatyrko and Karassev (2021) asked whether every countably dense homogeneous (CDH) Hattori space is homeomorphic to one of the seven spaces $\R$, $\Irr$, $\Sorg$, $\R \oplus \Sorg$, $\R \oplus \Irr$, $\Sorg \oplus \Irr$, or $\R \oplus \Sorg \oplus \Irr$ (Question~2.13), conjectured that a CDH Hattori space with $\card{A} = \cont$ and uncountable dense complement $\R \setminus A$ must be homeomorphic to $\Sorg \oplus \Irr$ (Conjecture~2.22), and asked whether the Cantor set $\Cset$ is the only CDH space of the form $K(A)$ (Question~3.5). We settle all three in $\ZFC$ by constructing a single subset $A \subseteq \R$ such that both $H(A)$ and $K(A)$ are CDH, $K(A)$ is nonmetrizable, every nonempty open subset of $H(A)$ meets $\R \setminus A$ in an uncountable set (ruling out any nonempty second-countable open subspace), and $A$ contains a homeomorphic copy of $\Cset$ inside $H(A)$ (ruling out $\Sorg$ and giving $\card{A} = \cont$). Starting from an uncountable tail-saturated $\lambda'$-set $Y \subseteq \Cset$ without eventually constant sequences (built from a Hausdorff gap), we identify the split Cantor space $X(Y)$ of Hern\'andez-Guti\'errez, Hru\v{s}\'ak, and van Mill (2014) with $K(A)$ via binary evaluation, and refine the back-and-forth fan-swap matching argument so that every finite stage and its coordinatewise limit preserve the right-hand section corresponding to $H(A)$.
 \end{abstract}
-\JournalMasthead{TBE-J-00059}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00059}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster, building on earlier formalisation of the split Cantor space and Hausdorff gap by Claude Fable 5.2 and Claude Opus, contributed by Lucas Wiman. Settles \TbeOp{0607}, \TbeOp{1364}, and \TbeOp{1792}. Article page: \url{https://topologybyexample.com/journal/00059/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster, building on earlier formalisation of the split Cantor space and Hausdorff gap by Claude Fable 5.2 and Claude Opus, contributed by Lucas Wiman. Settles \TbeOp{0607}, \TbeOp{1364}, and \TbeOp{1792}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00059/}. CC BY 4.0.}
 
 \section{Introduction}
 

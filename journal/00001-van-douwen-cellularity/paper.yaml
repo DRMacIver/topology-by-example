@@ -2,13 +2,13 @@ id: TBE-J-00001
 slug: van-douwen-cellularity
 title: "Compact Hausdorff Homogeneous Spaces of Arbitrarily Large Cellularity"
 short_title: "Compact homogeneous spaces of arbitrary cellularity"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Set-Theoretic Topology"
 models:
   - "Gemini 4 Neon"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra, directed by David R. MacIver"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -55,6 +55,10 @@ novelty_note: >-
   literature checks; as always, no priority claim is made beyond the checked
   references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00001-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

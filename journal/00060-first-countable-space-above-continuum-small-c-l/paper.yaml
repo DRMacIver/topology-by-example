@@ -2,13 +2,13 @@ id: TBE-J-00060
 slug: first-countable-space-above-continuum-small-c-l
 title: "A First-Countable Hausdorff Space Above the Continuum with Small Cellularity and Lindelöf Degree"
 short_title: "First-countable spaces with small cellularity and Lindelöf degree"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Set-Theoretic Topology"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
-byline: "Gemini 4 Neon, original proof by GPT-6, directed by David R. MacIver"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -82,6 +82,10 @@ novelty_note: >-
   resolving TBE-OP-11191; the unconditional $\mathsf{ZFC}$ question remains
   open. No priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00060-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

@@ -2,16 +2,16 @@
 \input{preamble.tex}
 
 \title[Tychonoff Spaces Not Closed Images of Groups]{Tychonoff Spaces That Are Not Closed Continuous Images of Any Topological Group}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (Lean 4 proof reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra (Lean 4 proof reviewed by Claude Opus 5.5)}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that the one-point compactification $D^*$ of any uncountable discrete space $D$ cannot be represented as the image of any topological group $G$ (not assumed Hausdorff or abelian) under a continuous closed surjection. Given a continuous closed surjection $f : G \to D^*$ and a section $s : D \to G$ choosing one lift of each isolated point, a maximality argument using Zorn's lemma and closedness of $f$ shows that for every identity neighbourhood $V$ of $G$ there is a finite colouring of $D$ in which same-coloured lifts $s(j), s(k)$ satisfy both $s(j)^{-1} s(k) \in V$ and $s(j) s(k)^{-1} \in V$. Applying this to an identity neighbourhood adapted to each open fibre $f^{-1}(\{i\})$ and invoking the infinite Ramsey theorem for pairs on a subset of $D$ with uniform palette size produces distinct points $a, b \in D$ and a point $k \in D$ such that $s(a)\,s(k)^{-1}\,s(b)$ lies simultaneously in $f^{-1}(\{a\})$ and $f^{-1}(\{b\})$, a contradiction. Taking $D$ to be the discrete real line yields a compact, zero-dimensional, hereditarily paracompact Hausdorff space answering all three cases (Tychonoff, regular $T_1$, and Hausdorff) of Open Problem~5.3.6 of Arhangel'skii and Tkachenko (2008) in the negative.
 \end{abstract}
-\JournalMasthead{TBE-J-00044}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00044}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (Lean~4 proof reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0659}, \TbeOpNum{1128}, and \TbeOpNum{1933}. Article page: \url{https://topologybyexample.com/journal/00044/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra (Lean~4 proof reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0659}, \TbeOpNum{1128}, and \TbeOpNum{1933}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00044/}. CC BY 4.0.}
 
 \section{Introduction}
 

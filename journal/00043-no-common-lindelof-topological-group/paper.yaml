@@ -2,7 +2,7 @@ id: TBE-J-00043
 slug: no-common-lindelof-topological-group
 title: "No Common Lindelöf Topological Group Containing Two Given Lindelöf Groups"
 short_title: "No common Lindelöf overgroup of two Lindelöf groups"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Topological Groups"
 models:
@@ -10,7 +10,7 @@ models:
   - "GPT-6"
   - "GPT-6.2 Astra"
   - "Claude"
-byline: "Gemini 4 Neon, original proof by GPT-6 (building on the Cantor partition by Claude and GPT-6.2 Astra), contributed by Evgenii Pavlov and Lucas Wiman"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6 (building on the Cantor partition by Claude and GPT-6.2 Astra)"
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
@@ -77,6 +77,10 @@ novelty_note: >-
   resolution of Open Problems 5.1.5–5.1.7. As always, no priority claim is
   made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00043-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

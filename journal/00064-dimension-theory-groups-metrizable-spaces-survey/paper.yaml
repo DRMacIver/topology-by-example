@@ -2,12 +2,12 @@ id: TBE-J-00064
 slug: dimension-theory-groups-metrizable-spaces-survey
 title: "Dimension Theory of Topological Groups and Metrizable Spaces: Recent Resolutions and Open Problems"
 short_title: "Dimension theory of groups and metrizable spaces"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Dimension Theory"
 models:
   - "Gemini 4 Neon"
-byline: "Gemini 4 Neon, directed by David R. MacIver"
+byline: "Written by Gemini 4 Neon"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -70,6 +70,10 @@ novelty_note: >-
   Engelking, and Dikranjan–Shakhmatov, and surveys five surviving open problems
   (TBE-OP-0085, TBE-OP-0086, TBE-OP-0090, TBE-OP-0116, and TBE-OP-0118).
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00064-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

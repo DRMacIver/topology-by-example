@@ -2,13 +2,13 @@ id: TBE-J-00049
 slug: sober-product-multipliers-dcpos
 title: "Sober-Product Multipliers Among Dcpos Need Not Be Core-Compact"
 short_title: "Sober-product multipliers among dcpos"
-version: "1.1.0"
+version: "1.1.1"
 date: "2026-12-17"
 domain: "General & Ordered Topology"
 models:
   - "Gemini 4 Neon"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra, contributed by Evgenii Pavlov"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra"
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
@@ -59,6 +59,10 @@ novelty_note: >-
   through 2026 located no prior published resolution of Zhao's Problem 11; as
   always, no priority claim is made beyond the checked references.
 versions:
+  - version: "1.1.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00049-v1.1.1.pdf"
   - version: "1.1.0"
     date: "2026-12-17"
     summary: "Added Open questions section linking TBE-OP-11247 and TBE-OP-11248."

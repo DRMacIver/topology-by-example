@@ -14,16 +14,16 @@
 \newcommand{\dec}{\operatorname{dec}}
 
 \title[Comfort's Space and Group Preorders Differ]{Comfort's Space Preorder and Group Preorder on $\wstar$ Differ}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 For free ultrafilters $p, q \in \wstar = \bN \setminus \N$, Comfort's space preorder $p \leCS q$ asserts that every $q$-compact Tychonoff space is $p$-compact, while Comfort's group preorder $p \leCG q$ asserts that every $q$-compact Hausdorff topological group is $p$-compact. We prove in $\ZFC$ that these two preorders differ: there exist a weak $P$-point $p \in \wstar$ and a free ultrafilter $q \in \wstar$ such that $p \leCG q$ yet $p \nleCS q$. To capture the group preorder, we construct a single compact Hausdorff topological group $B$ as the closure of the diagonal image of the countable free group $F(\N)$ inside a product of compact completions of counterexample groups, together with a generator sequence $s$ and a dense word sequence $d$ repeating every word infinitely often; whenever $s$ and $d$ share their respective $p$-limit and $q$-limit in $B$, we have $p \leCG q$. Using a maximal filter of subsets of $\N$ with dense image under $d$, we obtain a section $r : B \to \wstar$ whose level sets lie in the closure of their interiors, and average $r$ along left translates of a single ultrafilter $u$ on $B$ converging to the identity and containing all dense open sets. This excludes at most $\cont$ weak $P$-points from all Rudin--Keisler projections simultaneously, producing a weak $P$-point $p$ such that every point of $B$ is a $q$-limit of $d$ for some $q \in \wstar$ admitting no Rudin--Keisler map to $p$. Taking $q$ for the $p$-limit of $s$ gives $p \leCG q$, while $\bN \setminus \{p\}$ is a $q$-compact Tychonoff space that is not $p$-compact and therefore does not embed as a closed subspace of any $q$-compact Hausdorff topological group. This refutes Comfort's Questions~1A.4 and~1A.5 in $\ZFC$ and resolves Question~1A.6 vacuously.
 \end{abstract}
-\JournalMasthead{TBE-J-00052}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00052}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0689}, \TbeOp{2448}, and \TbeOp{3260}. Article page: \url{https://topologybyexample.com/journal/00052/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0689}, \TbeOp{2448}, and \TbeOp{3260}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00052/}. CC BY 4.0.}
 
 \section{Introduction}
 

@@ -2,13 +2,13 @@ id: TBE-J-00032
 slug: regular-connected-irresolvable-space
 title: "An Infinite Regular Connected Irresolvable Space in $\\mathsf{ZFC}$"
 short_title: "An infinite regular connected irresolvable space"
-version: "1.0.1"
+version: "1.0.2"
 date: "2026-12-17"
 domain: "General & Ordered Topology"
 models:
   - "Gemini 4 Neon"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra, contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -58,6 +58,10 @@ novelty_note: >-
   conclusion; as always, no priority claim is made beyond the checked
   references.
 versions:
+  - version: "1.0.2"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00032-v1.0.2.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Added link to follow-up open problem TBE-OP-11246 (normal connected irresolvable space in ZFC)."

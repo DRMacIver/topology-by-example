@@ -9,16 +9,16 @@
 \newcommand{\inset}{\operatorname{in}}
 
 \title[An Idempotent Homogeneous Free Filter]{An Idempotent Homogeneous Free Filter on $\N$}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We construct in $\ZFC$ a proper free filter $\F$ on $\N$ that is both idempotent (isomorphic to its Fubini square $\F^2$ on $\N \times \N$) and homogeneous (isomorphic to its restriction $\F \upharpoonright H$ on every $\F$-positive subset $H \subseteq \N$). Identifying subsets of $\N$ with matrices via the Szudzik pairing bijection $\pi : \N \times \N \to \N$, we define $\Idl$ to be the least ideal on $\N$ containing all finite sets and closed under taking sets whose rows lie in $\Idl$ outside an exceptional set of indices in $\Idl$. The dual filter $\F$ is immediately proper, free, and isomorphic to $\F^2$ via $\pi^{-1}$. To prove homogeneity, we define by strong recursion a family of injections $f_A : \N \to A$ indexed by all $\Idl$-positive sets $A$, whose row and column components away from $\{0, 1\}$ belong to the same family. Structural induction on $\Idl$ shows that each $f_A$ preserves and reflects membership in $\Idl$, and the pointwise Cantor--Bernstein construction upgrades $f_A$ to a bijection $\N \to A$ with the same property. This provides a self-contained affirmative answer to Question~1.3 of Stepr\=ans (1990).
 \end{abstract}
-\JournalMasthead{TBE-J-00050}{1.1.0}{2026-12-17}
+\JournalMasthead{TBE-J-00050}{1.1.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0738}. Article page: \url{https://topologybyexample.com/journal/00050/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0738}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00050/}. CC BY 4.0.}
 
 \section{Introduction}
 

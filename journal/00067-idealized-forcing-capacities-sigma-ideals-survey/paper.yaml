@@ -2,12 +2,12 @@ id: TBE-J-00067
 slug: idealized-forcing-capacities-sigma-ideals-survey
 title: "Idealized Forcing, Choquet Capacities, and Borel $\\sigma$-Ideals: Recent Counterexamples and Open Problems"
 short_title: "Idealized forcing, capacities, and Borel $\\sigma$-ideals"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Descriptive Set Theory & Forcing"
 models:
   - "Gemini 4 Neon"
-byline: "Gemini 4 Neon, directed by David R. MacIver"
+byline: "Written by Gemini 4 Neon"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -66,6 +66,10 @@ novelty_note: >-
   TBE-OP-0996, TBE-OP-1764, and TBE-OP-2613). No new theorems are claimed beyond
   the cited anchor papers and checked literature.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00067-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

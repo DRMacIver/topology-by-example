@@ -4,16 +4,16 @@
 \newcommand{\indfn}[1]{\mathbf{1}_{#1}}
 
 \title[Metacompactness of $\Cp{\omega_1 + 1}$]{Metacompactness of $\Cp{\omega_1 + 1}$ and Metacompact Non-Lindel\"of Function Spaces}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original metacompactness and non-realcompactness proofs by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster\\(with step-function $\sigma$-metacompactness proof by GPT-6.2 Astra, contributed by Lucas Wiman)}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original metacompactness and non-realcompactness proofs by GPT-6.3 Astra and Claude Opus 5.5}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that for every compact well-ordered space $K$, the pointwise function space $\Cp{K}$ is metacompact; in particular, $\Cp{\omega_1 + 1}$ is metacompact. More generally, for any compact linearly ordered space $K$ in which every non-maximal element has an immediate successor, finite pointwise cut tests shrink every countable open cover of $\Cp{K}$ to a point-finite open refinement, upgrading $\sigma$-metacompactness of $\Cp{K}$ to metacompactness. Combined with hereditary $\sigma$-metacompactness of $\Cp{K}$ for compact well-ordered $K$ (a special case of a theorem of Dow, Junnila, and Pelant, for which we also provide a self-contained step-function proof), this yields metacompactness of $\Cp{\omega_1 + 1}$. Because $\omega_1 + 1$ is a zero-dimensional compact Hausdorff space of uncountable tightness and $\Cp{\omega_1 + 1}$ is neither Lindel\"of nor realcompact, this settles in $\ZFC$ nine open problems of V.\ V.\ Tkachuk (2007, 2011, 2014) on metacompactness in function spaces.
 \end{abstract}
-\JournalMasthead{TBE-J-00015}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00015}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original metacompactness, non-realcompactness, and binary-valued function space proofs and Lean~4 formalisations by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster; self-contained step-function proof of hereditary $\sigma$-metacompactness and non-Lindel\"ofness by GPT-6.2 Astra, contributed by Lucas Wiman. Settles \TbeOp{0223}, \TbeOpNum{0111}, \TbeOpNum{0304}, \TbeOpNum{0628}, \TbeOpNum{1857}, \TbeOpNum{2718}, \TbeOpNum{2747}, \TbeOpNum{3111}, and \TbeOpNum{3196}. Article page: \url{https://topologybyexample.com/journal/00015/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original metacompactness, non-realcompactness, and binary-valued function space proofs and Lean~4 formalisations by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster; self-contained step-function proof of hereditary $\sigma$-metacompactness and non-Lindel\"ofness by GPT-6.2 Astra, contributed by Lucas Wiman. Settles \TbeOp{0223}, \TbeOpNum{0111}, \TbeOpNum{0304}, \TbeOpNum{0628}, \TbeOpNum{1857}, \TbeOpNum{2718}, \TbeOpNum{2747}, \TbeOpNum{3111}, and \TbeOpNum{3196}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00015/}. CC BY 4.0.}
 
 \section{Introduction}
 

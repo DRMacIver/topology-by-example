@@ -2,14 +2,14 @@ id: TBE-J-00039
 slug: weak-p-points-locally-compact-remainders
 title: "Failure of Weak $P$-Points in Stone–Čech Remainders of Locally Compact Non-Compact Spaces"
 short_title: "Weak $P$-points in locally compact remainders"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Stone–Čech Remainders & Ultrafilters"
 models:
   - "Gemini 4 Neon"
   - "Claude Opus 5.5"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proofs by Claude Opus 5.5 and GPT-6.3 Astra, contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proofs by Claude Opus 5.5 and GPT-6.3 Astra"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -63,6 +63,10 @@ novelty_note: >-
   1984). No priority claim is made; the contribution here is a self-contained,
   elementary, and machine-checked treatment of both sides of the dichotomy.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00039-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

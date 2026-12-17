@@ -13,16 +13,16 @@
 \newcommand{\down}{\operatorname{down}}
 
 \title[Undetermined Point-Picking Games in ZFC]{Undetermined Point-Picking Games $G_1(\Dense, \Dense)$ in $\ZFC$}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original game-undeterminacy proof by GPT-6, contributed by Evgenii Pavlov (building on the formalisation of Dow's space by Claude Fable 5.2 and Claude Opus, contributed by Lucas Wiman)}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original game-undeterminacy proof by GPT-6}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that there exists a countable, crowded, zero-dimensional regular $T_1$ (hence Tychonoff) Fr\'echet--Urysohn space $X$ in which neither player has a winning strategy in the dense-selection point-picking game $G_1(\Dense, \Dense)$. The underlying space is Alan Dow's $\ZFC$ countable regular Fr\'echet--Urysohn space of uncountable $\pi$-weight (2014), constructed on $\Seq$ from a bounding scale of length $\bb$. First, in any countable space of uncountable $\pi$-weight, a winning strategy for Player~II would generate a countable $\pi$-base from the interiors of its reply sets across all finite histories, so Player~II has no winning strategy. Second, against any strategy for Player~I on Dow's space, a uniform diagonalisation across all countably many finite histories of moves produces a single cut $\mu < \bb$ in the bounding scale that controls every subbasic open set $U(g_\beta)$ simultaneously---via sequential continuity thresholds for $\beta < \mu$ and via an index-bound criterion for $\beta \ge \mu$---forcing the legal play to hit every nonempty open set. This answers affirmatively in $\ZFC$ both the Berner--Juh\'asz problem surveyed by Scheepers (\emph{Open Problems in Topology~II}, Ch.~8, Problem~1) and Scheepers--Tsaban's Problem~13.1 (2003).
 \end{abstract}
-\JournalMasthead{TBE-J-00033}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00033}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original game-undeterminacy proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov; Lean~4 formalisation of Dow's 2014 space by Claude Fable 5.2 and Claude Opus, contributed by Lucas Wiman. Settles \TbeOp{0200} and \TbeOpNum{2636}. Article page: \url{https://topologybyexample.com/journal/00033/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original game-undeterminacy proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov; Lean~4 formalisation of Dow's 2014 space by Claude Fable 5.2 and Claude Opus, contributed by Lucas Wiman. Settles \TbeOp{0200} and \TbeOpNum{2636}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00033/}. CC BY 4.0.}
 
 \section{Introduction}
 

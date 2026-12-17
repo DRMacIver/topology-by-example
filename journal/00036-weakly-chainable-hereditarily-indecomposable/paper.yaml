@@ -2,13 +2,13 @@ id: TBE-J-00036
 slug: weakly-chainable-hereditarily-indecomposable
 title: "Weakly Chainable Hereditarily Indecomposable Continua Are Chainable"
 short_title: "Weakly chainable hereditarily indecomposable continua"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Continua & Dimension Theory"
 models:
   - "Gemini 4 Neon"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra, contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -60,6 +60,10 @@ novelty_note: >-
   published proof answering Lewis's Question 2 in full generality; as always,
   no priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00036-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

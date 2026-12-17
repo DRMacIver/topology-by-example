@@ -2,13 +2,13 @@ id: TBE-J-00026
 slug: k-sigma-delta-cp-non-sigma-compact
 title: 'Non-$\sigma$-Compact Spaces with $K_{\sigma\delta}$ Function Spaces $C_p(X)$'
 short_title: 'Non-$\sigma$-compact spaces with $K_{\sigma\delta}$ function spaces'
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: '$C_p$-Theory & Function Spaces'
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
-byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6"
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
@@ -65,6 +65,10 @@ novelty_note: >-
   Problem 4.1.4; as always, no priority claim is made beyond the checked
   references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00026-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."
