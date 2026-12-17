@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,992 |
+| Unconditional witness | 6,999 |
 | Excluded in ZFC | 1,121 |
 | Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,112 |
-| Unresolved | 306 |
+| Unresolved | 299 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 306
+## Progress from 784 to 299
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -424,6 +424,25 @@ the PFA cases retain the stronger consistency assumption described in the README
     - Harvesting witnessed **4** rows (`310 → 306`): `7745, 7747, 7949, 7951`. Full ledger replay
       passes: `6992 witnessed, 1533 excluded, 1112 open, 306 remaining`
       (`220 direct, 86 conditional, 0 cyclic`).
+23. **Batch 6A: iterated hairy colimit of the long circle and rigid-branch ultrafilter sequence space (`HairyLongCircle`, `UltrafilterSequenceRigid`; `306 → 299`).**
+    - Formalised [HairyLongCircle](../../../../lean/TopologyByExample/Spaces/HairyLongCircle.lean),
+      instantiating `HairyColimit.Space` on `OnePoint OpenLongRay` with `[0, 1]` hairs and proving
+      `CompletelyNormalSpace`, meagreness, `¬CCC`, `LocallyConnectedSpace`,
+      `InjectivelyPathConnectedSpace`, `¬LocallyPathConnectedSpace` (via continuous retraction onto
+      the long circle), `¬CountablyTightSpace`, and cardinality $\mathfrak{c}$.
+    - Formalised [UltrafilterSequenceRigid](../../../../lean/TopologyByExample/Spaces/UltrafilterSequenceRigid.lean),
+      replacing each isolated point $d \in D$ of `UltrafilterSequence` by a clopen copy of
+      `RigidTreeLayer.X`, proving zero-dimensionality, Lindelöfness, separability, countable
+      tightness, anticompactness, meagreness, `¬CompletelyNormalSpace`, `¬ExtremallyDisconnected`,
+      and cardinality $\mathfrak{c}$.
+    - Registered [hairy-colimit-long-circle](../../../../content/spaces/hairy-colimit-long-circle/index.md)
+      and [ultrafilter-sequence-rigid-branches](../../../../content/spaces/ultrafilter-sequence-rigid-branches/index.md).
+      `lake build --wfail TopologyByExample`, `runLinter` on both modules,
+      `topology_by_example.catalogue spaces` (16,877 claims, 0 failures), `content check`, and
+      `tools/check_no_wip_imports.py` all pass.
+    - Harvesting witnessed **7** rows (`306 → 299`): `8608, 8609, 8960, 8961, 9366, 9367, 9883`.
+      Full ledger replay passes: `6999 witnessed, 1533 excluded, 1112 open, 299 remaining`
+      (`219 direct, 80 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 

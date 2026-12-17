@@ -297,6 +297,7 @@ public import TopologyByExample.Spaces.GroupsAndActions.Bundle06
 public import TopologyByExample.Spaces.GroupsAndActions.Bundle07
 public import TopologyByExample.Spaces.GroupsAndActions.Bundle08
 public import TopologyByExample.Spaces.HairyColimitSpaces
+public import TopologyByExample.Spaces.HairyLongCircle
 public import TopologyByExample.Spaces.HairyGatedCompact
 public import TopologyByExample.Spaces.HalfOpenLexCube
 public import TopologyByExample.Spaces.HighDimDispersionPartition
@@ -446,6 +447,7 @@ public import TopologyByExample.Spaces.UltrafilterChain
 public import TopologyByExample.Spaces.UltrafilterCubeExtension
 public import TopologyByExample.Spaces.UltrafilterGraph
 public import TopologyByExample.Spaces.UltrafilterSequence
+public import TopologyByExample.Spaces.UltrafilterSequenceRigid
 public import TopologyByExample.Spaces.UniformAttachment
 public import TopologyByExample.Spaces.UniformAttachmentFans
 public import TopologyByExample.Spaces.UniformBridgeTree
