@@ -1,0 +1,467 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\title[Metrizable Spaces with Arbitrary Dimension Gap]{Metrizable Spaces with $\ind(X) = 0$ and Arbitrary Finite $\dim(X) = \Ind(X) = n$}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Lucas Wiman}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+For every positive integer $n$, we construct in $\ZFC$ a metrizable space $X_n$ with small inductive dimension $\ind(X_n) = 0$ and covering and large inductive dimensions $\dim(X_n) = \Ind(X_n) = n$. Starting from the unit $n$-cube $\I^n$, we lift along $2n$ separated sequences of open supports---two per coordinate---whose relatively clopen cuts separate points of $\I^n$ and within each sequence satisfy $\bd U_i \cap \cl{U_j} = \emptyset$ for all $i < j$. Each lifting step adjoins countably many labels from a metrizable zero-dimensional sequence space $C = W^\N$ together with $\ell^1(C)$-valued recording vectors whose norms vanish precisely outside the corresponding open support, making individual label sheets clopen over each support. A diagonal subset $B \subseteq C$ constructed in $\ZFC$ avoids every base-indexed family of closed relations in $C \times C^\N$; combined with the separation of frontiers from later closures, this yields a continuous ambient section avoiding any closed obstacle disjoint from the lifted space, preserving the lower bound $\dim(X_n) \ge \dim(\I^n) = n$. Simultaneously, the lift preserves a cover of $\I^n$ by $n + 1$ subspaces embeddable in countable powers of discrete spaces, yielding the matching upper bound $\dim(X_n) \le \Ind(X_n) \le n$. Taking $n = 2$ gives a $\ZFC$ metrizable space with $\dim(X) - \ind(X) > 1$, settling the longstanding dimension-gap problems of Roy, Pol, and Kulesza.
+\end{abstract}
+\JournalMasthead{TBE-J-00005}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof by GPT-6, contributed by Lucas Wiman (\texttt{lucaswiman}). Settles \TbeOp{0030} and \TbeOp{0084}. Article page: \url{https://topologybyexample.com/journal/00005/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For separable metrizable spaces, the three classical topological dimension functions---the small inductive dimension $\ind(X)$, the large inductive dimension $\Ind(X)$, and the Lebesgue covering dimension $\dim(X)$---always coincide~\cite{Engelking1995}. For general (non-separable) metrizable spaces, the foundational theorem of Kat\v{e}tov~\cite{Katetov1952} and Morita~\cite{Morita1954} establishes that $\dim(X) = \Ind(X)$ still holds universally, while $\ind(X) \le \Ind(X)$.
+
+Prabir Roy~\cite{Roy1962,Roy1968} famously showed that $\ind$ and $\dim$ need not coincide on non-separable metrizable spaces by constructing a complete metric space $\Delta$ with $\ind(\Delta) = 0$ and $\dim(\Delta) = \Ind(\Delta) = 1$; a simpler construction with the same dimensions was later given by Kulesza~\cite{Kulesza1990}. However, constructing metrizable spaces with $\dim(X) - \ind(X) > 1$ proved far more elusive. Conditional examples with $\ind(X) = 0$ and $\dim(X) = n$ for arbitrary finite $n \ge 2$ were obtained by Mr\'owka~\cite{Mrowka1997} and Kulesza~\cite{Kulesza2001} using additional set-theoretic axioms such as Mr\'owka's principle $S(\cont)$. Consequently, the $\ZFC$ existence of a metrizable space with $\dim(X) - \ind(X) > 1$ (\TbeOp{0030}) and of metrizable spaces with $\ind(X) = 0$ and $\Ind(X) = n$ for every integer $n \ge 2$ (\TbeOp{0084}) remained prominent open problems in dimension theory; see Pol~\cite{Pol1990} (Questions~1 and~1.1, pp.~281--282) and Kulesza, Levy, and Matveev~\cite{OPIT2} (Ch.~67, Question~1, p.~727).
+
+In this paper we settle both problems affirmatively in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+For every positive integer $n$, there exists in $\ZFC$ a metrizable space $X_n$ such that
+\[
+  \ind(X_n) = 0 \qquad\text{and}\qquad \dim(X_n) = \Ind(X_n) = n.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:gap}
+There exists in $\ZFC$ a metrizable space $X$ with $\ind(X) = 0$ and $\dim(X) = 2$ (in particular, $\dim(X) - \ind(X) > 1$), and for every integer $n \ge 2$ there exists in $\ZFC$ a metrizable space $X_n$ with $\ind(X_n) = 0$ and $\Ind(X_n) = n$.
+\end{corollary}
+
+The two-topology label mechanism and the use of continuous ambient sections in neighbourhoods of the lifted space are inspired by Kulesza~\cite{Kulesza2001}, \S1. The decisive new ingredients that eliminate all set-theoretic assumptions are (i) requiring that within each sequence of open supports $(U_k)_{k \in \N}$, every frontier $\bd U_i$ is disjoint from every later closure $\cl{U_j}$ ($i < j$), and (ii) drawing labels from a sufficiently large discrete-sequence space $C = W^\N$ equipped with a $\ZFC$ diagonal subset $B \subseteq C$ that avoids arbitrary base-indexed families of closed relations in $C \times C^\N$. Together, these allow a recursive choice of labels in ordinary order $k = 0, 1, 2, \dots$ to produce an ambient section avoiding any closed obstacle disjoint from the lifted space.
+
+\begin{remark}[Literature status]
+No prior $\ZFC$ construction of a metrizable space with $\dim(X) - \ind(X) > 1$ was located in our literature checks. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Preliminaries: dimensions and discrete-sequence codes}
+
+We recall the definitions of the three dimension functions for a topological space $X$ and $n \in \N$:
+\begin{itemize}
+  \item $\ind(X) \le 0$ if for every $x \in X$ and open $U \ni x$ there exists an open $V$ with $x \in V \subseteq U$ and $\bd V = \emptyset$ (i.e., $X$ has a basis of clopen sets); inductively, $\ind(X) \le n + 1$ if for every $x \in X$ and open $U \ni x$ there exists an open $V$ with $x \in V \subseteq U$ and $\ind(\bd V) \le n$.
+  \item $\Ind(X) \le 0$ if for every closed $F \subseteq X$ and open $U \supseteq F$ there exists an open $V$ with $F \subseteq V \subseteq U$ and $\bd V = \emptyset$; inductively, $\Ind(X) \le n + 1$ if for every closed $F \subseteq X$ and open $U \supseteq F$ there exists an open $V$ with $F \subseteq V \subseteq U$ and $\Ind(\bd V) \le n$.
+  \item $\dim(X) \le n$ if every finite open cover $(U_i)_{i=1}^k$ of $X$ admits a finite open refinement $(V_j)_{j=1}^m$ of order at most $n + 1$, meaning $|\{j : x \in V_j\}| \le n + 1$ for every $x \in X$.
+\end{itemize}
+We write $\ind(X) = 0$ for $\ind(X) \le 0$ (on a nonempty space), and for $n \ge 1$ we write $\dim(X) = n$ (respectively, $\Ind(X) = n$) if $\dim(X) \le n$ and $\dim(X) \not\le n - 1$ (respectively, $\Ind(X) \le n$ and $\Ind(X) \not\le n - 1$).
+
+To establish the sharp upper bound $\Ind(X_n) \le n$, we track covers by subspaces embeddable in countable powers of discrete spaces.
+
+\begin{definition}[Discrete-sequence codes]
+A topological space $X$ is \emph{coded} if there exist a discrete space $D$ and a topological embedding $f : X \hookrightarrow D^\N$ (where $D^\N$ carries the product topology). For $m \in \N$, a \emph{coded $m$-cover} of $X$ is a family $(S_i)_{i=1}^m$ of subspaces covering $X$ such that each $S_i$ is coded.
+\end{definition}
+
+Note that any subspace of a coded space is coded, and any countable product $D^\N$ of a discrete space $D$ is metrizable and zero-dimensional.
+
+\begin{lemma}[Detection criterion for coded spaces]\label{lem:hascode-detects}
+Let $X$ be a $T_1$ space, $I$ a countable nonempty index set, $D$ a set, and $(z_i : X \to D)_{i \in I}$ a family of maps such that:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $i \in I$ and $d \in D$, the fibre $\{x \in X : z_i(x) = d\}$ is open in $X$;
+  \item for every filter $\mathcal{F}$ on $X$ and every $x \in X$, if $\{y \in X : z_i(y) = z_i(x)\} \in \mathcal{F}$ for all $i \in I$, then $\mathcal{F} \to x$.
+\end{enumerate}
+Then $X$ is coded.
+\end{lemma}
+
+\begin{proof}
+Endow $D$ with the discrete topology. Choose a surjection $e : \N \to I$ and define $f : X \to D^\N$ by $f(x)(n) = z_{e(n)}(x)$. By~(i), each coordinate map $x \mapsto f(x)(n)$ is continuous into discrete $D$, so $f$ is continuous. Conversely, fix $x \in X$ and let $\mathcal{F} = f^{-1}(\mathcal{N}_{f(x)})$ be the pullback of the neighbourhood filter of $f(x)$ in $D^\N$. For every $i \in I$, choose $n \in \N$ with $e(n) = i$; then $\{y \in X : z_i(y) = z_i(x)\} = f^{-1}(\{g \in D^\N : g(n) = f(x)(n)\}) \in \mathcal{F}$. By~(ii), $\mathcal{F} \to x$, so $\mathcal{N}_x = f^{-1}(\mathcal{N}_{f(x)})$ for every $x \in X$. Since $X$ is $T_1$, if $f(x) = f(y)$ then $\mathcal{N}_x = \mathcal{N}_y$ and therefore $x = y$, so $f$ is a topological embedding.
+\end{proof}
+
+\begin{lemma}[Clopen exhaustion of open sets]\label{lem:exists-gates}
+If $X$ is a coded space and $U \subseteq X$ is open, then there exists a sequence $(G_n)_{n \in \N}$ of clopen subsets of $X$ such that $U = \bigcup_{n \in \N} G_n$.
+\end{lemma}
+
+\begin{proof}
+Let $f : X \hookrightarrow D^\N$ be an embedding with $D$ discrete. For $x \in X$ and $n \in \N$, set
+\[
+  B(x, n) = \{y \in X : \forall k < n,\; f(y)(k) = f(x)(k)\}.
+\]
+Each $B(x, n)$ is open, contains $x$, and satisfies $y \in B(x, n) \implies B(y, n) = B(x, n)$. Define $G_n = \{x \in X : B(x, n) \subseteq U\}$. Whenever $y \in B(x, n)$, we have $B(y, n) = B(x, n)$ and hence $y \in G_n \iff x \in G_n$. Thus both $G_n$ and $X \setminus G_n$ are unions of open sets $B(x, n)$, so each $G_n$ is clopen. Clearly $G_n \subseteq U$ since $x \in B(x, n)$, and because the cylinders $\{g \in D^\N : \forall k < n,\; g(k) = f(x)(k)\}$ form a neighbourhood basis at $f(x)$, every $x \in U$ satisfies $B(x, n) \subseteq U$ for some $n \in \N$. Therefore $U = \bigcup_{n \in \N} G_n$.
+\end{proof}
+
+\begin{proposition}[Coded cover of the unit cube]\label{prop:cube-pieces}
+For every $k \in \N$, the unit cube $\I^k$ admits a coded $(k + 1)$-cover.
+\end{proposition}
+
+\begin{proof}
+For each $j \in \{0, 1, \dots, k\}$, let $D_j = \{q + j\sqrt{2} : q \in \Q\} \subseteq \R$. Each $D_j$ is countable and dense in $\R$. The sets $D_0, \dots, D_k$ are pairwise disjoint: if $p + i\sqrt{2} = q + j\sqrt{2}$ with $p, q \in \Q$ and $i \neq j$, then $\sqrt{2} = (q - p)/(i - j) \in \Q$, contradicting the irrationality of $\sqrt{2}$.
+
+Define $S_j = \{x \in \I^k : \forall i \in \{1, \dots, k\},\; x_i \notin D_j\}$. For any $x \in \I^k$, each coordinate $x_i$ belongs to at most one $D_j$, so the $k$ coordinates of $x$ can meet at most $k$ of the $k + 1$ sets $D_0, \dots, D_k$; hence $x \in S_j$ for some $j$, and $\I^k = \bigcup_{j=0}^k S_j$.
+
+Fix $j$ and enumerate $D_j = \{c_n : n \in \N\}$. Endow $\{0, 1\}^k$ with the discrete topology and define $f : S_j \to (\{0, 1\}^k)^\N$ by $f(x)(n)_i = 1$ if $x_i < c_n$ and $0$ otherwise. For every $x \in S_j$, $n \in \N$, and $i \in \{1, \dots, k\}$, we have $x_i \neq c_n$, so $y \mapsto f(y)(n)_i$ is locally constant on $S_j$; hence $f$ is continuous. Conversely, let $\mathcal{F} = f^{-1}(\mathcal{N}_{f(x)})$ for $x \in S_j$. For each $i \in \{1, \dots, k\}$ and any $a < x_i$, density of $D_j$ yields $n \in \N$ with $a < c_n < x_i$; since $f(y)(n)_i = f(x)(n)_i = 0$ eventually along $\mathcal{F}$, we have $y_i \ge c_n > a$ eventually. Symmetrically, for any $b > x_i$, choosing $c_m \in (x_i, b)$ yields $y_i < c_m < b$ eventually along $\mathcal{F}$. Thus $y_i \to x_i$ for each $i$, so $\mathcal{F} \to x$ in $S_j$. As $S_j$ is Hausdorff, $f$ is an embedding, so $S_j$ is coded.
+\end{proof}
+
+\section{A diagonal-avoidance alphabet in \texorpdfstring{$\ZFC$}{ZFC}}
+
+\begin{definition}[Avoidance property]
+Let $X$ be a set, $C$ a topological space, and $B \subseteq C$. We say that $(C, B)$ has the \emph{$X$-avoidance property} if for every family $(R_x)_{x \in X}$ of closed subsets of $C \times C^\N$ satisfying
+\[
+  \forall x \in X,\; \forall (c, k) \in R_x, \qquad c \notin B,
+\]
+there exists $c \in C \setminus B$ such that $(c, k) \notin R_x$ for all $x \in X$ and all $k \in C^\N$.
+\end{definition}
+
+\begin{theorem}[Existence of a diagonal-avoidance alphabet]\label{thm:alphabet}
+For every set $X$, there exist a discrete set $W$ and a subset $B \subseteq C = W^\N$ such that $C$ is metrizable, zero-dimensional, and coded, and $(C, B)$ has the $X$-avoidance property.
+\end{theorem}
+
+\begin{proof}
+Define a sequence of sets $(L_n)_{n \in \N}$ recursively by $L_0 = X \sqcup \N$ and $L_{n+1} = \pow{L_n}$. Set $W = \bigsqcup_{n \in \N} L_n$ with the discrete topology, and put $C = W^\N$ with the product topology. Then $C$ is metrizable, zero-dimensional, and coded (via the identity map).
+
+Define $\mathrm{pack} : \pow{W} \to C$ by
+\[
+  \mathrm{pack}(A)(n) = \bigl(n + 1,\; \{w \in L_n : (n, w) \in A\}\bigr) \in \{n + 1\} \times L_{n+1} \subseteq W.
+\]
+Clearly $\mathrm{pack}$ is injective: if $\mathrm{pack}(A) = \mathrm{pack}(A')$, then for every $n \in \N$ and $w \in L_n$, $(n, w) \in A \iff (n, w) \in A'$, so $A = A'$.
+
+Let $\mathrm{Axis} = (\{\ast\} \sqcup \N) \times \N$, and define the homeomorphism $\Phi : C \times C^\N \xrightarrow{\sim} W^{\mathrm{Axis}}$ by
+\[
+  \Phi(c, k)(\ast, n) = c(n), \qquad \Phi(c, k)(i, n) = k(i)(n) \qquad (i, n \in \N).
+\]
+For any family $R = (R_x)_{x \in X}$ of subsets of $C \times C^\N$, let $\mathrm{List}(\mathrm{Axis} \times W)$ be the set of finite lists of elements of $\mathrm{Axis} \times W$, and define the \emph{code} of $R$ by
+\[
+  \mathrm{code}(R) = \bigl\{(x, \ell) \in X \times \mathrm{List}(\mathrm{Axis} \times W) : \exists p \in R_x,\; \forall (\alpha, w) \in \ell,\; \Phi(p)(\alpha) = w\bigr\}.
+\]
+We claim that if $R = (R_x)_{x \in X}$ and $S = (S_x)_{x \in X}$ are families of subsets of $C \times C^\N$ such that every $S_x$ is closed and $\mathrm{code}(R) \subseteq \mathrm{code}(S)$, then $R_x \subseteq S_x$ for all $x \in X$. Indeed, suppose $p \in R_x \setminus S_x$. Since $\Phi$ is a homeomorphism onto $W^{\mathrm{Axis}}$ with $W$ discrete and $S_x$ is closed, there exists a finite set $F \subseteq \mathrm{Axis}$ such that
+\[
+  \{q \in C \times C^\N : \forall \alpha \in F,\; \Phi(q)(\alpha) = \Phi(p)(\alpha)\} \cap S_x = \emptyset.
+\]
+Form a finite list $\ell \in \mathrm{List}(\mathrm{Axis} \times W)$ enumerating $\{(\alpha, \Phi(p)(\alpha)) : \alpha \in F\}$. Then $(x, \ell) \in \mathrm{code}(R) \subseteq \mathrm{code}(S)$, so there exists $q \in S_x$ with $\Phi(q)(\alpha) = \Phi(p)(\alpha)$ for all $\alpha \in F$, a contradiction.
+
+Because $X \sqcup \N = L_0$ injects into $W$, we have $|X| \le |W|$ and $\aleph_0 \le |W|$. Since $\mathrm{Axis}$ is countable, $|\mathrm{Axis} \times W| = \aleph_0 \cdot |W| = |W|$, whence $|\mathrm{List}(\mathrm{Axis} \times W)| \le |W|$ and therefore
+\[
+  |X \times \mathrm{List}(\mathrm{Axis} \times W)| \;\le\; |W| \cdot |W| \;=\; |W|.
+\]
+Fix an injection $e : X \times \mathrm{List}(\mathrm{Axis} \times W) \hookrightarrow W$, and define $\mathrm{label}(R) = \mathrm{pack}(e(\mathrm{code}(R))) \in C$ for every family $R = (R_x)_{x \in X}$. If $R$ and $S$ are two families of closed subsets of $C \times C^\N$ with $\mathrm{label}(R) = \mathrm{label}(S)$, then injectivity of $\mathrm{pack}$ and $e$ implies $\mathrm{code}(R) = \mathrm{code}(S)$, so the claim above gives $R_x = S_x$ for all $x \in X$, i.e., $R = S$.
+
+Finally, define the diagonal set
+\[
+  \begin{aligned}
+    B = \bigl\{c \in C :\; &\exists R = (R_x)_{x \in X},\; (\forall x,\, R_x \text{ is closed}) \land \mathrm{label}(R) = c \\
+    &\land \exists x \in X,\; \exists k \in C^\N,\; (c, k) \in R_x\bigr\}.
+  \end{aligned}
+\]
+Let $R = (R_x)_{x \in X}$ be any family of closed subsets of $C \times C^\N$ such that $(c, k) \in R_x \implies c \notin B$, and set $c^* = \mathrm{label}(R)$. If $(c^*, k) \in R_x$ for some $x \in X$ and $k \in C^\N$, then $R$ witnesses $c^* \in B$, contradicting $(c^*, k) \in R_x \implies c^* \notin B$. Thus $(c^*, k) \notin R_x$ for all $x \in X$ and $k \in C^\N$. Moreover, $c^* \notin B$: if $c^* \in B$, some closed family $S$ satisfies $\mathrm{label}(S) = c^* = \mathrm{label}(R)$ and $(c^*, k) \in S_x$ for some $x, k$; by uniqueness of labels for closed families, $S = R$, contradicting $(c^*, k) \notin R_x$. Hence $c^* \in C \setminus B$ witnesses the $X$-avoidance property.
+\end{proof}
+
+\section{The single-step labeled extension}
+
+\begin{definition}[Separated support system]
+Let $X$ be a metrizable space. A \emph{separated sequence of open supports} on $X$ is a sequence $(U_n)_{n \in \N}$ of open subsets of $X$ such that
+\[
+  \bd U_i \cap \cl{U_j} = \emptyset \qquad \text{for all } i < j.
+\]
+\end{definition}
+
+Because $X$ is metrizable, for each $n \in \N$ there exists a continuous function $d_n : X \to \R$ such that $d_n(x) \neq 0 \iff x \in U_n$ (fixing a compatible metric on $X$, take $d_n(x) = \dist(x, X \setminus U_n)$ if $U_n \neq X$, and $d_n \equiv 1$ if $U_n = X$).
+
+\begin{construction}[The labeled extension $M$]\label{const:model}
+Let $X$ be a metrizable space with a separated sequence of open supports $(U_n)_{n \in \N}$ and continuous detecting functions $(d_n)_{n \in \N}$. Let $C$ be a metrizable space and $B \subseteq C$. Let $\ell^1(C)$ denote the Banach space of absolutely summable functions $C \to \R$ with norm $\|v\|_1 = \sum_{c \in C} |v(c)|$; for each $c \in C$ and $t \in \R$, let $t e_c \in \ell^1(C)$ denote the vector taking value $t$ at $c$ and $0$ elsewhere. Form the metrizable ambient product space
+\[
+  E \;=\; X \times C^\N \times (\ell^1(C))^\N.
+\]
+For $x \in X$ and $z \in C^\N$, define $\iota(x, z) \in E$ by
+\[
+  \iota(x, z) \;=\; \bigl(x,\; z,\; (d_n(x)\, e_{z(n)})_{n \in \N}\bigr).
+\]
+A pair $(x, z) \in X \times C^\N$ is \emph{allowed} if for every $n \in \N$:
+\[
+  x \in U_n \implies z(n) \notin B \qquad\text{and}\qquad x \in \bd U_n \implies z(n) \in B.
+\]
+Define the \emph{labeled extension} $M \subseteq E$ to be the subspace
+\[
+  M \;=\; \bigl\{\iota(x, z) : (x, z) \in X \times C^\N \text{ is allowed}\bigr\}.
+\]
+Let $\pi_X : E \to X$ be the first-coordinate projection, let $p = \pi_X|_M : M \to X$ be the base projection, and for each $n \in \N$ let $\lambda_n : M \to C$ be the $n$-th label projection $\lambda_n(\iota(x, z)) = z(n)$.
+\end{construction}
+
+Note that $M$ is metrizable (as a subspace of the metrizable space $E$), $p$ and each $\lambda_n$ are continuous, and for every fixed $z \in C^\N$ the map $x \mapsto \iota(x, z)$ from $X$ to $E$ is continuous (since $t \mapsto t e_c$ is an isometry $\R \to \ell^1(C)$ and each $d_n$ is continuous).
+
+We also introduce a convenient notion for tracking the topology of iterated extensions.
+
+\begin{definition}[Relative clopen extension]
+A continuous map $p : Y \to X$ is a \emph{relative clopen extension} if for every filter $\mathcal{F}$ on $Y$ and every $y \in Y$, whenever $p(\mathcal{F}) \to p(y)$ in $X$ and every clopen neighbourhood of $y$ in $Y$ belongs to $\mathcal{F}$, we have $\mathcal{F} \to y$ in $Y$.
+\end{definition}
+
+Clearly the identity map $\mathrm{id}_X : X \to X$ is a relative clopen extension, and the composition $p \circ q : Z \to X$ of two relative clopen extensions $q : Z \to Y$ and $p : Y \to X$ is again a relative clopen extension (since if every clopen neighbourhood of $z \in Z$ lies in $\mathcal{F}$, then by continuity of $q$ every clopen neighbourhood of $q(z)$ in $Y$ lies in $q(\mathcal{F})$).
+
+\begin{lemma}[Clopen sheets and convergence in $M$]\label{lem:sheets-convergence}
+In \cref{const:model}, assume $C$ is $T_1$.
+\begin{enumerate}[label=(\roman*)]
+  \item For every $n \in \N$ and every $c \in C \setminus B$, the sheet
+  \[
+    S_{n, c} = \{u \in M : p(u) \in U_n \text{ and } \lambda_n(u) = c\}
+  \]
+  is clopen in $M$.
+  \item A filter $\mathcal{F}$ on $M$ converges to $y \in M$ whenever $p(\mathcal{F}) \to p(y)$ in $X$, $\lambda_n(\mathcal{F}) \to \lambda_n(y)$ in $C$ for every $n \in \N$, and for every $n \in \N$ with $p(y) \in U_n$ we have $\{u \in M : \lambda_n(u) = \lambda_n(y)\} \in \mathcal{F}$.
+  \item If $C$ is zero-dimensional, then $p : M \to X$ is a relative clopen extension.
+  \item For any $n \in \N$ and any disjoint open sets $V, W \subseteq X$ with $V \cup W = U_n$, every $y \in M$ with $p(y) \in V$ admits a clopen set $S \subseteq M$ with $y \in S \subseteq p^{-1}(V)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For $u = \iota(x, z) \in M$, the continuous coordinate functional $g(u) = (d_n(x) e_{z(n)})(c) \in \R$ is nonzero if and only if $z(n) = c$ and $d_n(x) \neq 0$, which holds if and only if $\lambda_n(u) = c$ and $p(u) \in U_n$. Hence $S_{n, c} = g^{-1}(\R \setminus \{0\})$ is open in $M$. On the other hand, we claim
+\[
+  S_{n, c} = p^{-1}(\cl{U_n}) \cap \lambda_n^{-1}(\{c\}).
+\]
+The inclusion $\subseteq$ is immediate. Conversely, if $u \in M$ has $p(u) \in \cl{U_n}$ and $\lambda_n(u) = c$, then $p(u)$ cannot belong to $\bd U_n = \cl{U_n} \setminus U_n$, because admissibility of $u$ would force $c = \lambda_n(u) \in B$, contradicting $c \notin B$; thus $p(u) \in U_n$. Since $C$ is $T_1$, $\{c\}$ is closed, so $S_{n, c}$ is closed in $M$.
+
+(ii) By definition of the product topology on $E$, it remains only to verify that for each $n \in \N$, the $n$-th $\ell^1(C)$ coordinate $v_n(u) = d_n(p(u)) e_{\lambda_n(u)}$ converges to $v_n(y)$ along $\mathcal{F}$. Since $d_n$ is continuous, $d_n(p(\mathcal{F})) \to d_n(p(y))$. If $p(y) \in U_n$, then $\lambda_n(u) = \lambda_n(y)$ eventually along $\mathcal{F}$, so $v_n(u) = d_n(p(u)) e_{\lambda_n(y)} \to d_n(p(y)) e_{\lambda_n(y)} = v_n(y)$ by continuity of $t \mapsto t e_{\lambda_n(y)}$. If $p(y) \notin U_n$, then $d_n(p(y)) = 0$, so $v_n(y) = 0$ and $\|v_n(u)\|_1 = |d_n(p(u))| \to |d_n(p(y))| = 0$, whence $v_n(\mathcal{F}) \to 0 = v_n(y)$.
+
+(iii) Let $\mathcal{F}$ be a filter on $M$ and $y \in M$ such that $p(\mathcal{F}) \to p(y)$ and every clopen neighbourhood of $y$ belongs to $\mathcal{F}$. For each $n \in \N$ and every clopen neighbourhood $O$ of $\lambda_n(y)$ in $C$, $\lambda_n^{-1}(O)$ is a clopen neighbourhood of $y$ in $M$ and hence lies in $\mathcal{F}$; since $C$ is zero-dimensional, $\lambda_n(\mathcal{F}) \to \lambda_n(y)$. If $p(y) \in U_n$, then $c = \lambda_n(y) \notin B$ by admissibility, so $S_{n, c}$ is a clopen neighbourhood of $y$ by~(i); hence $S_{n, c} \in \mathcal{F}$, which implies $\{u \in M : \lambda_n(u) = c\} \in \mathcal{F}$. By~(ii), $\mathcal{F} \to y$.
+
+(iv) Since $p(y) \in V \subseteq U_n$, we have $c = \lambda_n(y) \notin B$, so $T = S_{n, c}$ is clopen in $M$ and contains $y$. Set $S = T \cap p^{-1}(V)$. Then $y \in S \subseteq p^{-1}(V)$ and $S$ is open in $M$. Because $p(T) \subseteq U_n = V \cup W$ and $V \cap W = \emptyset$, we have $T \cap p^{-1}(V) = T \cap p^{-1}(X \setminus W)$, which is closed in $M$ since $T$ is closed and $W$ is open.
+\end{proof}
+
+\begin{lemma}[Preservation of coded covers]\label{lem:coded-preimage}
+In \cref{const:model}, assume $C$ is coded. Then for every coded subspace $S \subseteq X$, the preimage $T = p^{-1}(S) \subseteq M$ is coded. Consequently, if $X$ admits a coded $m$-cover, then so does $M$.
+\end{lemma}
+
+\begin{proof}
+Note that $X$ and $C$ are metrizable, hence $T_1$. Fix embeddings $e : S \hookrightarrow D_1^\N$ and $g : C \hookrightarrow D_2^\N$ with $D_1, D_2$ discrete. For each $n \in \N$, $U_n \cap S$ is open in $S$, so \cref{lem:exists-gates} provides clopen sets $(G_{n, k})_{k \in \N}$ in $S$ with $U_n \cap S = \bigcup_{k \in \N} G_{n, k}$. For each $n, k \in \N$, define $a_{n, k} : T \to C \sqcup \{\ast\}$ by
+\[
+  a_{n, k}(u) =
+  \begin{cases}
+    \lambda_n(u) & \text{if } p(u) \in G_{n, k}, \\
+    \ast & \text{if } p(u) \notin G_{n, k}.
+  \end{cases}
+\]
+We verify that $a_{n, k}$ is locally constant on $T$. Fix $u \in T$. If $p(u) \in G_{n, k}$, then $p(u) \in U_n$, so $c = \lambda_n(u) \notin B$; by \cref{lem:sheets-convergence}(i), $(p|_T)^{-1}(G_{n, k}) \cap (S_{n, c} \cap T)$ is an open neighbourhood of $u$ in $T$ on which $a_{n, k}$ takes the constant value $c$. If $p(u) \notin G_{n, k}$, then $(p|_T)^{-1}(S \setminus G_{n, k})$ is an open neighbourhood of $u$ in $T$ on which $a_{n, k}$ takes the constant value $\ast$.
+
+Consider the countable family of maps from $T$ to $D = D_1 \sqcup D_2 \sqcup (C \sqcup \{\ast\})$ consisting of $u \mapsto e(p(u))(i)$ ($i \in \N$), $u \mapsto g(\lambda_n(u))(i)$ ($n, i \in \N$), and $u \mapsto a_{n, k}(u)$ ($n, k \in \N$). Every fibre of every map in this family is open in $T$. Suppose a filter $\mathcal{F}$ on $T$ eventually agrees with $u \in T$ on all maps in this family. Then $e(p(\mathcal{F})) \to e(p(u))$ in $D_1^\N$, so $p(\mathcal{F}) \to p(u)$ in $S$ (hence in $X$); similarly $g(\lambda_n(\mathcal{F})) \to g(\lambda_n(u))$ in $D_2^\N$, so $\lambda_n(\mathcal{F}) \to \lambda_n(u)$ in $C$ for every $n \in \N$. Moreover, if $p(u) \in U_n$, choose $k \in \N$ with $p(u) \in G_{n, k}$; since $p(\mathcal{F}) \to p(u)$ and $G_{n, k}$ is open in $S$, eventually $p(v) \in G_{n, k}$ and $a_{n, k}(v) = a_{n, k}(u)$, which forces $\lambda_n(v) = \lambda_n(u)$. By \cref{lem:sheets-convergence}(ii), $\mathcal{F} \to u$ in $T$. \Cref{lem:hascode-detects} now implies that $T$ is coded. If $(S_i)_{i=1}^m$ is a coded $m$-cover of $X$, then $(p^{-1}(S_i))_{i=1}^m$ is a coded $m$-cover of $M$.
+\end{proof}
+
+\begin{lemma}[Continuous ambient sections avoiding closed obstacles]\label{lem:sections}
+In \cref{const:model}, assume that $(C, B)$ has the $X$-avoidance property. Then for every closed set $F \subseteq E$ disjoint from $M$, there exists a continuous map $f : X \to E$ such that $\pi_X(f(x)) = x$ and $f(x) \notin F$ for all $x \in X$.
+\end{lemma}
+
+\begin{proof}
+For any $n \in \N$, any sequence $a : \N \to C \setminus B$, and any $(c, k) \in C \times C^\N$, define the spliced sequence $\mathrm{fill}_n(a, c, k) \in C^\N$ by
+\[
+  \mathrm{fill}_n(a, c, k)(j) \;=\;
+  \begin{cases}
+    a(j) & \text{if } j < n, \\
+    c & \text{if } j = n, \\
+    k(j) & \text{if } j > n.
+  \end{cases}
+\]
+Fix $n \in \N$, $a : \N \to C \setminus B$, and a point $x \in \bd U_n$. We establish two facts:
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{The map $(c, k) \mapsto \iota(x, \mathrm{fill}_n(a, c, k))$ from $C \times C^\N$ to $E$ is continuous.} The $X$-coordinate is constant $x$, and each $C$-coordinate is either constant or a projection. For the $j$-th $\ell^1(C)$-coordinate $d_j(x) e_{\mathrm{fill}_n(a, c, k)(j)}$: if $j < n$, it is the constant $d_j(x) e_{a(j)}$; if $j = n$, then $x \in \bd U_n = \cl{U_n} \setminus U_n$ implies $x \notin U_n$ and hence $d_n(x) = 0$; if $j > n$, the separation property $\bd U_n \cap \cl{U_j} = \emptyset$ implies $x \notin U_j$ and hence $d_j(x) = 0$. Thus every $\ell^1(C)$-coordinate is constant, so the map is continuous.
+  \item \emph{For every $c \in B$ and $k \in C^\N$, we have $\iota(x, \mathrm{fill}_n(a, c, k)) \in M$.} We check admissibility at every index $j \in \N$:
+  \begin{itemize}
+    \item for $j < n$, $\mathrm{fill}_n(a, c, k)(j) = a(j) \notin B$, and $x \notin \bd U_j$ because $\bd U_j \cap \cl{U_n} = \emptyset$ while $x \in \bd U_n \subseteq \cl{U_n}$;
+    \item for $j = n$, $x \notin U_n$ (since $U_n$ is open and $x \in \bd U_n$) and $\mathrm{fill}_n(a, c, k)(n) = c \in B$;
+    \item for $j > n$, $x \notin \cl{U_j}$ by separation, so $x \notin U_j$ and $x \notin \bd U_j$.
+  \end{itemize}
+\end{enumerate}
+
+Now let $F \subseteq E$ be closed and disjoint from $M$. Given $n \in \N$ and $a : \N \to C \setminus B$, define for each $x \in X$ the subset
+\[
+  R_x = \bigl\{(c, k) \in C \times C^\N : x \in \bd U_n \text{ and } \iota(x, \mathrm{fill}_n(a, c, k)) \in F\bigr\}.
+\]
+If $x \notin \bd U_n$, then $R_x = \emptyset$ is closed; if $x \in \bd U_n$, then $R_x$ is closed by~(a) since $F$ is closed. Furthermore, whenever $(c, k) \in R_x$, we must have $c \notin B$: otherwise~(b) gives $\iota(x, \mathrm{fill}_n(a, c, k)) \in F \cap M = \emptyset$. By the $X$-avoidance property of $(C, B)$, there exists $\mathrm{next}_n(a) \in C \setminus B$ such that
+\[
+  \forall x \in \bd U_n,\; \forall k \in C^\N, \qquad \iota\bigl(x, \mathrm{fill}_n(a, \mathrm{next}_n(a), k)\bigr) \notin F.
+\]
+
+Applying $X$-avoidance to the empty family $R_x = \emptyset$ yields some $c_0 \in C \setminus B$. Define a sequence of functions $a_n : \N \to C \setminus B$ recursively by setting $a_0 \equiv c_0$ and letting $a_{n+1}$ agree with $a_n$ everywhere except at $n$, where $a_{n+1}(n) = \mathrm{next}_n(a_n)$. By induction on $n$, $a_n(j) = \mathrm{next}_j(a_j)$ whenever $j < n$. Define $z \in (C \setminus B)^\N$ by $z(n) = \mathrm{next}_n(a_n)$ and set $f(x) = \iota(x, z)$ for $x \in X$. Then $f : X \to E$ is continuous and $\pi_X(f(x)) = x$.
+
+To verify that $f(x) \notin F$ for every $x \in X$: if $x \in \bd U_n$ for some $n \in \N$, then $z = \mathrm{fill}_n(a_n, \mathrm{next}_n(a_n), z)$ (since $a_n(j) = z(j)$ for all $j < n$), so $f(x) = \iota(x, \mathrm{fill}_n(a_n, \mathrm{next}_n(a_n), z)) \notin F$ by definition of $\mathrm{next}_n(a_n)$. If instead $x \notin \bigcup_{n \in \N} \bd U_n$, then since $z(n) \notin B$ for every $n \in \N$, the pair $(x, z)$ is allowed, so $f(x) \in M$ and hence $f(x) \notin F$.
+\end{proof}
+
+\begin{proposition}[Covering-dimension transfer from ambient sections]\label{prop:dim-transfer}
+Let $E$ be a metrizable space, $M \subseteq E$ a subspace, $X$ a topological space, and $\pi : E \to X$ a continuous map. Suppose that for every closed set $F \subseteq E$ disjoint from $M$, there exists a continuous map $f : X \to E$ such that $\pi(f(x)) = x$ and $f(x) \notin F$ for all $x \in X$. Then for every $d \in \N$, $\dim(M) \le d$ implies $\dim(X) \le d$.
+\end{proposition}
+
+\begin{proof}
+Let $(U_1, \dots, U_k)$ be a finite open cover of $X$, and put $q = \pi|_M : M \to X$. Then $(q^{-1}(U_i))_{i=1}^k$ is a finite open cover of $M$. Since $\dim(M) \le d$, it admits a finite open refinement $(V_j)_{j=1}^m$ in $M$ of order at most $d + 1$. For each $j \in \{1, \dots, m\}$, choose an index $u(j) \in \{1, \dots, k\}$ with $V_j \subseteq q^{-1}(U_{u(j)})$ and an open set $W_j \subseteq E$ with $V_j = W_j \cap M$.
+
+Put $A_j = W_j \cap \pi^{-1}(U_{u(j)})$ for each $j$, and set $D = \bigcup_{j=1}^m A_j$. Then each $A_j$ is open in $E$, $D$ is open in $E$, and $M \subseteq D$. Because $E$ is metrizable, the subspace $D$ is normal; applying the finite shrinking lemma in the normal space $D$ to the open cover $(A_j)_{j=1}^m$, we obtain open sets $(T_j)_{j=1}^m$ in $D$ covering $D$ such that $\cl{T_j}^D \subseteq A_j$ for each $j$. (Recall that in any normal space, finite shrinking follows by induction on $j$: at step $j$, the closed set $D \setminus (\bigcup_{r < j} T_r \cup \bigcup_{r > j} A_r)$ lies inside the open set $A_j$, so normality yields an open $T_j$ containing it with $\cl{T_j}^D \subseteq A_j$.)
+
+Define
+\[
+  G \;=\; \bigl\{y \in D : |\{j : y \in \cl{T_j}^D\}| \le d + 1\bigr\}.
+\]
+We claim that $G$ is open in $D$ (hence open in $E$). Indeed, for any $y \in G$, the finite intersection $\bigcap_{j : y \notin \cl{T_j}^D} (D \setminus \cl{T_j}^D)$ is an open neighbourhood of $y$ in $D$, and any $z$ in this neighbourhood satisfies $\{j : z \in \cl{T_j}^D\} \subseteq \{j : y \in \cl{T_j}^D\}$ and hence $z \in G$. Moreover, $M \subseteq G$: for any $a \in M \subseteq D$, if $a \in \cl{T_j}^D$ then $a \in A_j \cap M \subseteq W_j \cap M = V_j$, and at most $d + 1$ indices $j$ satisfy $a \in V_j$.
+
+Set $F = E \setminus G$. Then $F$ is closed in $E$ and disjoint from $M$, so by hypothesis there exists a continuous map $f : X \to E$ with $\pi \circ f = \mathrm{id}_X$ and $f(X) \subseteq G \subseteq D$. Consider the finite family $(f^{-1}(T_j))_{j=1}^m$ of open subsets of $X$:
+\begin{itemize}
+  \item for each $j$ and each $x \in f^{-1}(T_j)$, we have $f(x) \in T_j \subseteq \cl{T_j}^D \subseteq A_j \subseteq \pi^{-1}(U_{u(j)})$, whence $x = \pi(f(x)) \in U_{u(j)}$; thus $f^{-1}(T_j) \subseteq U_{u(j)}$;
+  \item since $f(X) \subseteq D = \bigcup_{j=1}^m T_j$, the sets $f^{-1}(T_j)$ cover $X$;
+  \item for every $x \in X$, since $f(x) \in G$, we have $|\{j : x \in f^{-1}(T_j)\}| \le |\{j : f(x) \in \cl{T_j}^D\}| \le d + 1$.
+\end{itemize}
+Thus $(f^{-1}(T_j))_{j=1}^m$ is a finite open refinement of $(U_i)_{i=1}^k$ of order at most $d + 1$, proving $\dim(X) \le d$.
+\end{proof}
+
+Combining \cref{thm:alphabet}, \cref{const:model}, \cref{lem:sheets-convergence}, \cref{lem:coded-preimage}, \cref{lem:sections}, and \cref{prop:dim-transfer} yields the single-step lifting theorem.
+
+\begin{corollary}[Single lifting step]\label{cor:lift-step}
+Let $X$ be a metrizable space and $(U_n)_{n \in \N}$ a separated sequence of open supports on $X$. Then there exist a metrizable space $Y$ and a continuous map $p : Y \to X$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $p$ is a relative clopen extension;
+  \item for every $n \in \N$, every pair of disjoint open sets $V, W \subseteq X$ with $V \cup W = U_n$, and every $y \in Y$ with $p(y) \in V$, there exists a clopen set $S \subseteq Y$ with $y \in S \subseteq p^{-1}(V)$;
+  \item for every $d \in \N$, $\dim(Y) \le d$ implies $\dim(X) \le d$;
+  \item for every $m \in \N$, if $X$ admits a coded $m$-cover, then so does $Y$.
+\end{enumerate}
+\end{corollary}
+
+\section{Interval supports and iterating the lift on \texorpdfstring{$\I^n$}{the unit cube}}
+
+\begin{lemma}[Two separated support sequences on $\I$]\label{lem:interval-system}
+There exist two separated sequences of open supports $(U_{0, n})_{n \in \N}$ and $(U_{1, n})_{n \in \N}$ on $\I$ such that for every pair of distinct points $x, y \in \I$, there exist $b \in \{0, 1\}$, $n \in \N$, and disjoint open sets $V, W \subseteq \I$ with $V \cup W = U_{b, n}$, $x \in V$, and $y \notin \cl{V}$.
+\end{lemma}
+
+\begin{proof}
+Let $(J_n)_{n \in \N}$ be an enumeration of a countable basis of nonempty open subsets of $\I$. We construct by recursion on $n \in \N$ pairs of disjoint closed nowhere dense sets $(K_{0, n}, K_{1, n})$ in $\I$, starting with $K_{0, 0} = K_{1, 0} = \emptyset$, together with open sets $U_{0, n}, U_{1, n} \subseteq \I$ such that for all $n \in \N$ and $b \in \{0, 1\}$:
+\begin{enumerate}[label=(\alph*)]
+  \item $K_{b, n} \subseteq K_{b, n+1}$ and $\bd U_{b, n} \subseteq K_{b, n+1}$;
+  \item $K_{b, n} \cap \cl{U_{b, n}} = \emptyset$;
+  \item $U_{0, n} \cup U_{1, n} = \I$, and there exists $t \in J_n$ with $t \notin U_{b, n}$.
+\end{enumerate}
+Given disjoint closed nowhere dense sets $K_0 = K_{0, n}$ and $K_1 = K_{1, n}$: since $\I \setminus K_1$ is dense and $J_n$ is nonempty open, pick $t \in J_n \setminus K_1$. Because $\I$ is connected and infinite, no nonempty finite subset of $\I$ is open, so $J_n \setminus \{t\}$ is nonempty open; since $\I \setminus K_0$ is dense, pick $u \in (J_n \setminus \{t\}) \setminus K_0$. Then $K_0 \cup \{t\}$ and $K_1 \cup \{u\}$ are disjoint closed subsets of the normal space $\I$. Choose open $V_0 \supseteq K_0 \cup \{t\}$ with $\cl{V_0} \cap (K_1 \cup \{u\}) = \emptyset$, and then open $V_1 \supseteq K_1 \cup \{u\}$ with $\cl{V_1} \cap \cl{V_0} = \emptyset$. Set $C_0 = \cl{V_0}$ and $C_1 = \cl{V_1}$. Then $C_0$ and $C_1$ are disjoint closed sets satisfying $K_b \subseteq \Int(C_b)$ for $b \in \{0, 1\}$, $t \in C_0 \cap J_n$, and $u \in C_1 \cap J_n$.
+
+Define $U_{b, n} = \I \setminus C_b$ and $K_{b, n+1} = K_b \cup \bd C_b$ for $b \in \{0, 1\}$. Then each $U_{b, n}$ is open, $U_{0, n} \cup U_{1, n} = \I \setminus (C_0 \cap C_1) = \I$, $t \in J_n \setminus U_{0, n}$, and $u \in J_n \setminus U_{1, n}$. Since $\bd U_{b, n} = \bd C_b$, property~(a) holds. Since $\cl{U_{b, n}} = \I \setminus \Int(C_b)$ and $K_b \subseteq \Int(C_b)$, property~(b) holds. Finally, each $\bd C_b$ is closed and nowhere dense (as $C_b$ is closed), so $\I \setminus K_{b, n+1} = (\I \setminus K_b) \cap (\I \setminus \bd C_b)$ is the intersection of two dense open sets and hence dense; moreover $K_{b, n+1} \subseteq C_b$, so $K_{0, n+1}$ and $K_{1, n+1}$ are disjoint. This completes the recursion.
+
+By~(a) and~(b), for any $i < j$ we have $\bd U_{b, i} \subseteq K_{b, i+1} \subseteq K_{b, j}$ and $K_{b, j} \cap \cl{U_{b, j}} = \emptyset$, so $\bd U_{b, i} \cap \cl{U_{b, j}} = \emptyset$; thus each sequence $(U_{b, n})_{n \in \N}$ is separated.
+
+Now let $x, y \in \I$ with $x \neq y$. Suppose first that $x < y$. Choose $n \in \N$ with $J_n \subseteq (x, y)$. By~(c), pick $b \in \{0, 1\}$ with $x \in U_{b, n}$, and pick $t \in J_n \setminus U_{b, n}$; then $x < t < y$. Set $V = U_{b, n} \cap [0, t)$ and $W = U_{b, n} \cap (t, 1]$. Since $t \notin U_{b, n}$, $V$ and $W$ are disjoint open subsets of $\I$ with $V \cup W = U_{b, n}$, $x \in V$, and $\cl{V} \subseteq [0, t] \not\ni y$. The case $y < x$ is symmetric, taking $J_n \subseteq (y, x)$, $V = U_{b, n} \cap (t, 1]$, and $W = U_{b, n} \cap [0, t)$.
+\end{proof}
+
+\begin{lemma}[Clopen basis over a compact base]\label{lem:ind-zero-compact}
+Let $X$ be a compact space and $p : Y \to X$ a relative clopen extension. Suppose that for every $y \in Y$ and $x \in X$ with $p(y) \neq x$, there exist a clopen set $S \subseteq Y$ and a set $V \subseteq X$ such that $y \in S \subseteq p^{-1}(V)$ and $x \notin \cl{V}$. Then $\ind(Y) \le 0$.
+\end{lemma}
+
+\begin{proof}
+Fix $y \in Y$ and an open neighbourhood $U$ of $y$ in $Y$. Let $\mathcal{F}_y$ be the filter on $Y$ generated by all clopen neighbourhoods of $y$. Clearly every clopen neighbourhood of $y$ lies in $\mathcal{F}_y$. We claim that $p(\mathcal{F}_y) \to p(y)$ in $X$. Since $X$ is compact, it suffices to show that $p(y)$ is the only cluster point of $p(\mathcal{F}_y)$. Suppose $x \in X$ is a cluster point of $p(\mathcal{F}_y)$ with $x \neq p(y)$. By hypothesis, choose clopen $S \subseteq Y$ and $V \subseteq X$ with $y \in S \subseteq p^{-1}(V)$ and $x \notin \cl{V}$. Since $X \setminus \cl{V}$ is an open neighbourhood of $x$ and $x$ is a cluster point of $p(\mathcal{F}_y)$, every member of $\mathcal{F}_y$ must meet $p^{-1}(X \setminus \cl{V})$. Yet $S \in \mathcal{F}_y$ and $p(S) \subseteq V \subseteq \cl{V}$, a contradiction.
+
+Thus $p(\mathcal{F}_y) \to p(y)$. Since $p$ is a relative clopen extension, $\mathcal{F}_y \to y$, so $U \in \mathcal{F}_y$. By definition of $\mathcal{F}_y$, there exists a clopen set $S \subseteq Y$ with $y \in S \subseteq U$, proving $\ind(Y) \le 0$.
+\end{proof}
+
+\begin{theorem}[Lifting the $n$-cube]\label{thm:cube-lift}
+For every $n \in \N$, there exists a metrizable space $X_n$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $\ind(X_n) \le 0$;
+  \item $X_n$ admits a coded $(n + 1)$-cover;
+  \item for every $d \in \N$, $\dim(X_n) \le d$ implies $\dim(\I^n) \le d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $(U_{0, k})_{k \in \N}$ and $(U_{1, k})_{k \in \N}$ be the two separated sequences on $\I$ from \cref{lem:interval-system}. For each $i \in \{1, \dots, n\}$, let $\pi_i : \I^n \to \I$ be the $i$-th coordinate projection, and for each $\alpha = (i, b) \in \{1, \dots, n\} \times \{0, 1\}$ and $k \in \N$, set $B_{\alpha, k} = \pi_i^{-1}(U_{b, k})$. Because $\pi_i$ is continuous, $\bd(\pi_i^{-1}(A)) \subseteq \pi_i^{-1}(\bd A)$ and $\cl{\pi_i^{-1}(A)} \subseteq \pi_i^{-1}(\cl{A})$ for any $A \subseteq \I$, so each sequence $(B_{\alpha, k})_{k \in \N}$ is a separated sequence of open supports on $\I^n$.
+
+Enumerate $\{1, \dots, n\} \times \{0, 1\}$ as $\alpha_1, \dots, \alpha_{2n}$. Set $Y_0 = \I^n$ and $p_0 = \mathrm{id}_{\I^n}$. Recursively for $r = 1, \dots, 2n$, given a metrizable space $Y_{r-1}$ and a continuous map $p_{r-1} : Y_{r-1} \to \I^n$, the pulled-back sequence $(p_{r-1}^{-1}(B_{\alpha_r, k}))_{k \in \N}$ is a separated sequence of open supports on $Y_{r-1}$ (again because $p_{r-1}$ is continuous). Apply \cref{cor:lift-step} to obtain a metrizable space $Y_r$ and a continuous map $q_r : Y_r \to Y_{r-1}$, and put $p_r = p_{r-1} \circ q_r : Y_r \to \I^n$.
+
+Inductively, for each $r \in \{0, \dots, 2n\}$:
+\begin{itemize}
+  \item $p_r : Y_r \to \I^n$ is a relative clopen extension (since relative clopen extensions compose);
+  \item for every $s \in \{1, \dots, r\}$, every $k \in \N$, every pair of disjoint open sets $V, W \subseteq \I^n$ with $V \cup W = B_{\alpha_s, k}$, and every $y \in Y_r$ with $p_r(y) \in V$, there is a clopen set $S \subseteq Y_r$ with $y \in S \subseteq p_r^{-1}(V)$ (for $s = r$ this comes from \cref{cor:lift-step}(ii) applied to $p_{r-1}^{-1}(V)$ and $p_{r-1}^{-1}(W)$; for $s < r$ it follows by pulling back the clopen set from $Y_{r-1}$ along the continuous map $q_r$);
+  \item for every $d \in \N$, $\dim(Y_r) \le d$ implies $\dim(\I^n) \le d$;
+  \item $Y_r$ admits a coded $(n + 1)$-cover (starting from \cref{prop:cube-pieces} at $r = 0$).
+\end{itemize}
+Set $X_n = Y_{2n}$ and $p = p_{2n} : X_n \to \I^n$. Properties~(ii) and~(iii) hold immediately.
+
+To verify~(i), let $y \in X_n$ and $x \in \I^n$ with $p(y) \neq x$. Choose a coordinate $i \in \{1, \dots, n\}$ such that $p(y)_i \neq x_i$. By \cref{lem:interval-system}, there exist $b \in \{0, 1\}$, $k \in \N$, and disjoint open sets $V, W \subseteq \I$ with $V \cup W = U_{b, k}$, $p(y)_i \in V$, and $x_i \notin \cl{V}$. Then $\pi_i^{-1}(V)$ and $\pi_i^{-1}(W)$ are disjoint open sets in $\I^n$ with union $B_{(i, b), k}$ such that $p(y) \in \pi_i^{-1}(V)$ and $x \notin \cl{\pi_i^{-1}(V)} \subseteq \pi_i^{-1}(\cl{V})$. By the lifted-cut property above for $\alpha = (i, b)$, there exists a clopen set $S \subseteq X_n$ with $y \in S \subseteq p^{-1}(\pi_i^{-1}(V))$. Since $\I^n$ is compact, \cref{lem:ind-zero-compact} yields $\ind(X_n) \le 0$.
+\end{proof}
+
+\section{Dimension upper bounds and proof of the main theorem}
+
+To deduce $\dim(X_n) \le \Ind(X_n) \le n$ from the coded $(n + 1)$-cover of $X_n$, we prove the upper bound on $\Ind$ from a finite coded cover and the standard inequality $\dim \le \Ind$ for normal spaces.
+
+\begin{lemma}[Large inductive dimension of coded spaces]\label{lem:coded-Ind-zero}
+Every coded space $X$ satisfies $\Ind(X) \le 0$.
+\end{lemma}
+
+\begin{proof}
+Let $f : X \hookrightarrow D^\N$ be an embedding with $D$ discrete, and write $B(x, k) = \{y \in X : \forall j < k,\; f(y)(j) = f(x)(j)\}$. Note the nestedness property: whenever $m \le k$ and $z \in B(x, m) \cap B(y, k)$, we have $f(y)(j) = f(z)(j) = f(x)(j)$ for all $j < m$, so $y \in B(x, m)$.
+
+Let $F \subseteq X$ be closed and $U \subseteq X$ be open with $F \subseteq U$. Define
+\[
+  V = \bigcup \{B(y, k) : y \in F,\; k \in \N,\; B(y, k) \subseteq U\}.
+\]
+Then $V$ is open, $F \subseteq V$ (since the sets $B(y, k)$ form a neighbourhood basis at $y$), and $V \subseteq U$. We claim that $X \setminus V$ is also open. Fix $x \in X \setminus V$. Since $x \notin F$ and $F$ is closed, choose $m \in \N$ such that $B(x, m) \cap F = \emptyset$. We verify $B(x, m) \cap V = \emptyset$: suppose $z \in B(x, m) \cap B(y, k)$ for some $y \in F$ with $B(y, k) \subseteq U$. If $m \le k$, nestedness yields $y \in B(x, m)$, contradicting $B(x, m) \cap F = \emptyset$; if $k \le m$, nestedness yields $x \in B(y, k) \subseteq V$, contradicting $x \notin V$. Thus $V$ is clopen, i.e., $\bd V = \emptyset$.
+\end{proof}
+
+\begin{proposition}[Upper bound on $\Ind$ from a coded cover]\label{prop:coded-cover-Ind}
+If a metrizable space $X$ admits a coded $(n + 1)$-cover, then $\Ind(X) \le n$.
+\end{proposition}
+
+\begin{proof}
+We prove more generally by induction on $m \ge 1$ that if a metrizable space $X$ is covered by $m$ subspaces $S_1, \dots, S_m$ each of which is hereditarily $\Ind \le 0$ (meaning $\Ind(T) \le 0$ for every $T \subseteq S_i$), then $\Ind(X) \le m - 1$. For a coded $(n + 1)$-cover, every subspace of a coded space is coded and hence has $\Ind \le 0$ by \cref{lem:coded-Ind-zero}, so the proposition follows with $m = n + 1$.
+
+For $m = 1$, we have $X = S_1$, so $\Ind(X) \le 0$. Now suppose $m \ge 2$ and the claim holds for $m - 1$. Let $F \subseteq X$ be closed and $U \subseteq X$ be open with $F \subseteq U$. Set $S = S_1$. We first construct an open set $V \subseteq X$ with $F \subseteq V \subseteq U$ and $\bd V \cap S = \emptyset$:
+\begin{itemize}
+  \item By normality of $X$, choose an open set $W \subseteq X$ with $F \subseteq W \subseteq \cl{W} \subseteq U$.
+  \item Since $\Ind(S) \le 0$, $\cl{W} \cap S$ is closed in $S$, and $U \cap S$ is open in $S$, there exists a relatively clopen set $C \subseteq S$ with $\cl{W} \cap S \subseteq C \subseteq U \cap S$.
+  \item Because $C$ and $S \setminus C$ are both relatively closed in $S$, we have $\cl{C}^X \cap (S \setminus C) = \emptyset$ and $C \cap \cl{S \setminus C}^X = \emptyset$. Since every metrizable space is completely (hereditarily) normal, there exist disjoint open sets $A, B \subseteq X$ with $C \subseteq A$ and $S \setminus C \subseteq B$.
+  \item Set $V = W \cup (A \cap U)$. Then $V$ is open and $F \subseteq W \subseteq V \subseteq U$. For any $x \in S$: if $x \in C$, then $x \in A \cap U \subseteq V$, so $x \notin \bd V = \cl{V} \setminus V$; if $x \in S \setminus C$, then $x \in B \setminus \cl{W}$ (since $\cl{W} \cap S \subseteq C$), and $B \setminus \cl{W}$ is an open neighbourhood of $x$ disjoint from $V$ (as $A \cap B = \emptyset$), so $x \notin \cl{V}$ and hence $x \notin \bd V$. Thus $\bd V \cap S = \emptyset$.
+\end{itemize}
+Now $\bd V$ is a metrizable space covered by the $m - 1$ subspaces $S_2 \cap \bd V, \dots, S_m \cap \bd V$, each hereditarily $\Ind \le 0$. By the induction hypothesis, $\Ind(\bd V) \le m - 2$, proving $\Ind(X) \le m - 1$.
+\end{proof}
+
+\begin{proposition}[Covering dimension bounded by large inductive dimension]\label{prop:dim-le-Ind}
+For every normal space $X$ and every $n \in \N$, $\Ind(X) \le n$ implies $\dim(X) \le n$.
+\end{proposition}
+
+\begin{proof}
+Call a subset $Z \subseteq X$ \emph{$n$-shrinkable} if for every finite family $(U_i)_{i=1}^m$ of open subsets of $X$ covering $Z$, there exist open sets $(V_i)_{i=1}^m$ in $X$ covering $Z$ with $V_i \subseteq U_i$ and $|\{i : x \in V_i\}| \le n$ for all $x \in X$.
+
+\emph{Step 1: Every closed $Z \subseteq X$ with $\dim(Z) \le n$ is $(n + 1)$-shrinkable.}
+Let $(U_i)_{i=1}^m$ be open in $X$ covering $Z$. Because $\dim(Z) \le n$, the open cover $(U_i \cap Z)_{i=1}^m$ of $Z$ admits a finite open refinement of order at most $n + 1$; grouping its members according to which $U_i \cap Z$ they lie in yields an open cover $(R_i)_{i=1}^m$ of $Z$ with $R_i \subseteq U_i \cap Z$ and $|\{i : z \in R_i\}| \le n + 1$ for all $z \in Z$. Since $Z$ is closed in the normal space $X$, $Z$ is normal, so the finite shrinking lemma produces closed sets $L_i \subseteq R_i$ covering $Z$. Each $L_i$ is closed in $X$ with $L_i \subseteq U_i$, and every $x \in X$ belongs to at most $n + 1$ of the sets $L_i$.
+
+We swell $(L_i)_{i=1}^m$ to open sets $(V_i)_{i=1}^m$ with $L_i \subseteq V_i \subseteq \cl{V_i} \subseteq U_i$ and $|\{i : x \in \cl{V_i}\}| \le n + 1$ for all $x \in X$. Proceed by induction on $r = 0, \dots, m$, maintaining closed sets $B_1, \dots, B_m$ (with $B_i = \cl{V_i}$ for $i \le r$ and $B_i = L_i$ for $i > r$) of order at most $n + 1$ on $X$. At step $r + 1$, let
+\[
+  K = \bigcup_{\substack{J \subseteq \{1, \dots, m\} \setminus \{r + 1\} \\ |J| = n + 1}} \bigcap_{j \in J} B_j.
+\]
+Then $K$ is closed and disjoint from $L_{r+1}$ (by the order bound on $B_1, \dots, B_m$). Since $L_{r+1} \subseteq U_{r+1} \setminus K$ and $X$ is normal, choose open $V_{r+1}$ with $L_{r+1} \subseteq V_{r+1} \subseteq \cl{V_{r+1}} \subseteq U_{r+1} \setminus K$. Replacing $B_{r+1} = L_{r+1}$ by $\cl{V_{r+1}}$ preserves the order bound at every $x \in X$ (any point in $\cl{V_{r+1}}$ lies outside $K$ and hence in at most $n$ of the remaining $B_j$). At $r = m$, the open sets $(V_i)_{i=1}^m$ cover $Z$ with $V_i \subseteq U_i$ and order at most $n + 1$ on $X$.
+
+\emph{Step 2: Shrinking one member of a cover.}
+Suppose that for every closed $F \subseteq X$ and open $U \supseteq F$ there exists an open $V$ with $F \subseteq V \subseteq U$ such that $\bd V$ is $n$-shrinkable. We claim that for any finite open cover $(U_i)_{i=1}^m$ of $X$ and any index $a \in \{1, \dots, m\}$, there exists an open cover $(W_i)_{i=1}^m$ of $X$ with $W_i \subseteq U_i$ such that $|\{i : x \in W_i\}| \le n + 1$ for every $x \in W_a$. Indeed, put $F = X \setminus \bigcup_{i \neq a} U_i$; then $F$ is closed and $F \subseteq U_a$, so choose open $V$ with $F \subseteq V \subseteq U_a$ whose frontier $\bd V$ is $n$-shrinkable. Since $\bd V \subseteq X \setminus V \subseteq \bigcup_{i \neq a} U_i$, $n$-shrinkability provides open sets $(T_i)_{i \neq a}$ covering $\bd V$ with $T_i \subseteq U_i$ and $|\{i \neq a : x \in T_i\}| \le n$ for all $x \in X$. Define $W_a = V$ and $W_i = (U_i \setminus \cl{V}) \cup T_i$ for $i \neq a$. Each $W_i$ is open and $W_i \subseteq U_i$. The sets $(W_i)_{i=1}^m$ cover $X$: every $x \in V$ lies in $W_a$, every $x \in \bd V$ lies in some $T_i \subseteq W_i$, and every $x \notin \cl{V}$ lies in $X \setminus V \subseteq \bigcup_{i \neq a} U_i$ and hence in some $U_i \setminus \cl{V} \subseteq W_i$. Moreover, if $x \in W_a = V$, then $x \notin U_i \setminus \cl{V}$ for all $i \neq a$, so $x \in W_i$ ($i \neq a$) implies $x \in T_i$; hence $|\{i : x \in W_i\}| \le 1 + |\{i \neq a : x \in T_i\}| \le n + 1$.
+
+Iterating Step~2 over $a = 1, \dots, m$ (noting that each subsequent shrinking $W'_i \subseteq W_i$ preserves the order bound on previously processed members) shrinks any finite open cover $(U_i)_{i=1}^m$ to an open cover of order at most $n + 1$ everywhere on $X$, giving $\dim(X) \le n$.
+
+\emph{Step 3: Induction on $n$.}
+For $n = 0$, $\Ind(X) \le 0$ gives open $V$ with $\bd V = \emptyset$, which is trivially $0$-shrinkable, so Step~2 yields $\dim(X) \le 0$. For the inductive step from $n$ to $n + 1$, if $\Ind(X) \le n + 1$ then every closed $F$ and open $U \supseteq F$ admit an open $V$ with $F \subseteq V \subseteq U$ and $\Ind(\bd V) \le n$; since $\bd V$ is closed in $X$ (hence normal), the induction hypothesis gives $\dim(\bd V) \le n$, Step~1 implies $\bd V$ is $(n + 1)$-shrinkable, and Step~2 yields $\dim(X) \le n + 1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Fix a positive integer $n$, and let $X_n$ be the metrizable space provided by \cref{thm:cube-lift}. By \cref{thm:cube-lift}(i), $\ind(X_n) \le 0$ (and $X_n$ is nonempty by \cref{thm:cube-lift}(iii) since $\dim(\I^n) \not\le 0$, so $\ind(X_n) = 0$). By \cref{thm:cube-lift}(ii) and \cref{prop:coded-cover-Ind}, $\Ind(X_n) \le n$. Since $X_n$ is metrizable, hence normal, \cref{prop:dim-le-Ind} gives $\dim(X_n) \le \Ind(X_n) \le n$.
+
+For the lower bound, the classical Brouwer--Lebesgue theorem~\cite{Engelking1995} states that $\dim(\I^n) = n$, so $\dim(\I^n) \not\le n - 1$. By \cref{thm:cube-lift}(iii), this forces $\dim(X_n) \not\le n - 1$, and by \cref{prop:dim-le-Ind} it also forces $\Ind(X_n) \not\le n - 1$. Therefore $\ind(X_n) = 0$ and $\dim(X_n) = \Ind(X_n) = n$.
+\end{proof}
+
+\begin{thebibliography}{10}
+\bibitem{Engelking1995}
+R.\ Engelking, \emph{Theory of Dimensions Finite and Infinite}, Sigma Series in Pure Mathematics, vol.~10, Heldermann Verlag, Lemgo, 1995.
+
+\bibitem{Katetov1952}
+M.\ Kat\v{e}tov, \emph{On the dimension of non-separable spaces.\ I} (in Russian), Czechoslovak Math.\ J.\ \textbf{2} (1952), no.~4, 333--368.
+
+\bibitem{Kulesza1990}
+J.\ S.\ Kulesza, \emph{An example in the dimension theory of metrizable spaces}, Topology Appl.\ \textbf{35} (1990), no.~2--3, 109--120.
+
+\bibitem{Kulesza2001}
+J.\ S.\ Kulesza, \emph{On metrizable spaces in dimension theory}, RIMS K\^oky\^uroku \textbf{1188} (2001), 62--68.
+
+\bibitem{Morita1954}
+K.\ Morita, \emph{Normal families and dimension theory for metric spaces}, Math.\ Ann.\ \textbf{128} (1954), 350--362.
+
+\bibitem{Mrowka1997}
+S.\ Mr\'owka, \emph{Small inductive dimension of completions of metric spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{125} (1997), no.~5, 1545--1554.
+
+\bibitem{OPIT2}
+E.\ Pearl (ed.), \emph{Open Problems in Topology~II}, Elsevier, Amsterdam, 2007.
+
+\bibitem{Pol1990}
+R.\ Pol, \emph{Questions in dimension theory}, in \emph{Open Problems in Topology} (J.\ van Mill and G.\ M.\ Reed, eds.), North-Holland, Amsterdam, 1990, pp.~279--291.
+
+\bibitem{Roy1962}
+P.\ Roy, \emph{Failure of equivalence of dimension concepts for metric spaces}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{68} (1962), no.~6, 609--613.
+
+\bibitem{Roy1968}
+P.\ Roy, \emph{Nonequality of dimensions for metric spaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{134} (1968), 117--132.
+\end{thebibliography}
+
+\end{document}

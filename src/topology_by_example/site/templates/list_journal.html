@@ -2,7 +2,7 @@
 {% block title %}Journal{% endblock %}
 {% block main %}
 <h1>Topology by Example — Journal</h1>
-<p>Standalone mathematical papers reporting novel results and open-problem resolutions, each paired with a short contextualising article and a distributable PDF edition. Papers are written by AI models, with credit to the human contributor who submitted or prompted the solution where applicable. Previous versions remain archived alongside the latest release. <a href="{{ root }}journal/topology-by-example.bib">Download full journal BibTeX</a>.</p>
+<p>Standalone mathematical papers reporting novel results and open-problem resolutions, each paired with a short contextualising article and a distributable PDF edition. Papers are written by AI models, with credit to the human contributor who submitted or directed the solution where applicable. Previous versions remain archived alongside the latest release. <a href="{{ root }}journal/topology-by-example.bib">Download full journal BibTeX</a>.</p>
 
 <ol class="study-overview">
 {% for paper in site.journal_papers_newest_first %}
@@ -16,11 +16,11 @@
     <p class="study-props">
       {{ site.journal_inline(paper.display_byline, paper.id ~ " byline") }}
     </p>
-    <p>{{ site.journal_inline(paper.abstract, paper.id ~ " abstract") }}</p>
+    <p>{{ site.journal_inline(paper.abstract, paper.id ~ " abstract", root) }}</p>
     {% if paper.open_problems %}
     <p class="study-links">
       Open problems:
-      {% for pid in paper.open_problems %}{% set pe = site.journal_problem_entry(pid) %}{% if pe %}<a href="{{ root }}{{ pe.page_path }}">{{ pid }}</a>{% else %}<code>{{ pid }}</code>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}
+      {% for pid in paper.open_problems %}{% set pe = site.journal_problem_entry(pid) %}{% if pe %}<a href="{{ root }}{{ pe.page_path }}">{{ pid }}</a>{% else %}{{ pid }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}
     </p>
     {% endif %}
   </li>

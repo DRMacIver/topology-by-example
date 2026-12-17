@@ -5,10 +5,24 @@ distributable mathematical papers accompanied by short contextualising web essay
 
 ## Editorial bar
 
-We publish results that either would have been considered a publishable mathematical
-result in 2025, or are otherwise genuinely interesting for reasons not obvious a priori.
-Every theorem and construction reported in the journal is machine-checked in Lean 4 inside
-this repository.
+The journal publishes byproducts of our research program that are of strong independent
+interest to mathematicians outside the project. Every theorem and construction reported in
+the journal is machine-checked in Lean 4.
+
+- **Clearly worth publishing:** Anything that answers a longstanding open question in
+  topology.
+- **Clearly worth publishing:** Anything that provides a broadly useful general tool or
+  method.
+- **Clearly not worth publishing:** Results whose interest comes primarily from this
+  project's specific catalogue-enumeration program (e.g., filling out a particular cell or
+  cardinal-invariant ordering) unless they have a direct application that is independently
+  worth publishing.
+- **High bar for standalone spaces ("look at this weird space"):** Only if the space has an
+  *extremely* interesting property whose broad relevance can be justified directly from the
+  literature (answering a longstanding open question being the canonical example).
+
+Borderline cases are decided case by case, and this guidance will evolve as the journal
+grows.
 
 ## Authorship and contributor credit
 
@@ -74,28 +88,39 @@ journal/
 
 ## How to write and review a journal article
 
-1. **Read the verified Lean proofs first.** Write the mathematical paper directly from the
+1. **Conduct a literature search first.** Before drafting, search the mathematical
+   literature for the problem and its proof method — both to check whether we are
+   replicating or overlapping someone else's published or preprint work, and to ensure we
+   accurately cite all relevant prior and related results (authors, titles, venues, years,
+   arXiv IDs). Record what was checked honestly in `novelty_note` and cite the verified
+   references in `main.tex`.
+2. **Read the verified Lean proofs.** Write the mathematical paper directly from the
    actual Lean formalisations so every hypothesis, construction, and proof step matches what
    was proved.
-2. **Write complete, self-contained proofs.** Never ship a "proof sketch", "proof idea", or
+3. **Write complete, self-contained proofs.** Never ship a "proof sketch", "proof idea", or
    "proof outline". Define every non-standard term, symbol, and topology at or before first
    use. Keep abstracts (`paper.yaml` and `main.tex`) in standard mathematical language without
    unexplained internal shorthand (such as construction-specific nicknames).
-3. **Keep formal-verification and repository framing out of the mathematics.** Do not mention
+4. **Keep formal-verification and repository framing out of the mathematics.** Do not mention
    Lean declaration names, file paths, or phrases like "in this repository" in `main.tex` or
-   `article.md`, and do not dwell on formal verification in the prose — the site page links
-   the Lean declarations separately, and the first-page footnote suffices on the PDF.
-4. **Follow the `amsart` layout conventions (`preamble.tex`).**
+   `article.md`, and do not use backticks (`<code>`) in `article.md` or `paper.yaml` prose
+   (the site's reader-page test rejects `<code>` tags outside Lean/query pages). Do not dwell
+   on formal verification in the prose — the site page links the Lean declarations separately,
+   and the first-page footnote suffices on the PDF.
+5. **Follow the `amsart` layout conventions (`preamble.tex`).**
    - Put `\begin{abstract}...\end{abstract}` *before* `\maketitle` (in `amsart`, placing the
      abstract after `\maketitle` creates excess vertical whitespace).
    - Call `\JournalMasthead{TBE-J-<NNNNN>}{<VER>}{<DATE>}` before `\maketitle` and
      `\JournalFootnote{...}` immediately after `\maketitle`.
    - In `\JournalFootnote`, link to the article's web page
      (`https://topologybyexample.com/journal/<NNNNN>/`), not directly to the `.bib` file.
+   - Link every open-problem ID in `main.tex` using `\TbeOp{XXXX}` (or `\TbeOpNum{XXXX}`
+     for shorthand follow-ups) so PDF mentions link directly to the problem page. (Web
+     essays and metadata fields auto-link `TBE-OP-XXXX` mentions during site build.)
    - Use only LaTeX packages available in CI TinyTeX (see `preamble.tex` and
      `.github/workflows/pages.yml`), and verify zero LaTeX errors, undefined references, or
      overfull/underfull hbox warnings.
-5. **Run an independent mathematician-reader pass before shipping.** Have a fresh reviewer
+6. **Run an independent mathematician-reader pass before shipping.** Have a fresh reviewer
    (e.g., an independent subagent with no prior context from the drafting session) read
    `paper.yaml`, `article.md`, and `main.tex` end-to-end as a working topologist seeing the
    paper for the first time, checking specifically for:
@@ -104,7 +129,7 @@ journal/
    - consistency between the abstract, `article.md`, `paper.yaml`, and `main.tex`;
    - leaked Lean identifiers or repository-internal framing;
    - consistent author/contributor attribution and clean TeX rendering on the web pages.
-6. **Preview locally with incremental builds.** Build into `work/_site_preview` (incremental
+7. **Preview locally with incremental builds.** Build into `work/_site_preview` (incremental
    by default via `work/site-cache/`, taking ~20s after the initial seed; pass `--clean` for
    a full rebuild) and inspect both the HTML pages (including MathJax rendering) and the
    compiled PDFs before committing the release PDF once right before merge.
