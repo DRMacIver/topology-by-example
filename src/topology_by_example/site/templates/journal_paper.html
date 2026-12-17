@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}{{ paper.id }}: {{ paper.short_title }}{% endblock %}
+{% block main %}
+{{ m.crumb("journal/index.html", "Journal") }}
+<h1>{{ site.journal_inline(paper.title, paper.id) }}</h1>
+<p class="monograph-meta">
+  <strong>{{ paper.id }}</strong> · Version {{ paper.version }} · {{ paper.date }} · {{ site.journal_inline(paper.domain, paper.id) }}
+  {% if paper.pdf_href %} · <a href="{{ root }}{{ paper.pdf_href }}"><strong>Download PDF (v{{ paper.version }})</strong></a>{% endif %}
+  · <a href="{{ root }}{{ paper.bib_href }}">BibTeX</a>
+</p>
+<p class="muted">
+  {{ site.journal_inline(paper.display_byline, paper.id ~ " byline") }}
+</p>
+
+<section aria-labelledby="abstract-h">
+  <h2 id="abstract-h">Abstract</h2>
+  <div class="prose">
+    <p>{{ site.journal_inline(paper.abstract, paper.id ~ " abstract") }}</p>
+  </div>
+</section>
+
+<section aria-labelledby="context-h">
+  <h2 id="context-h">Context and overview</h2>
+  <div class="prose">
+    {{ site.journal_article_body(paper, root) }}
+  </div>
+</section>
+
+<section aria-labelledby="formalisation-h">
+  <h2 id="formalisation-h">Related entries</h2>
+  {% if paper.open_problems %}
+  <h3>Open problems</h3>
+  <ul class="item-list">
+  {% for pid in paper.open_problems %}
+    {% set pe = site.journal_problem_entry(pid) %}
+    <li>{% if pe %}<a href="{{ root }}{{ pe.page_path }}"><strong>{{ pid }}</strong></a> — {{ pe.title|notation }}{% else %}{{ pid }}{% endif %}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+  {% if paper.spaces %}
+  <h3>Spaces in the catalogue</h3>
+  <ul class="item-list">
+  {% for sid in paper.spaces %}
+    <li>{% if sid in site.c.spaces %}{{ site.link("space", sid, root) }}{% else %}{{ sid }}{% endif %}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+  {% if paper.lean_declarations %}
+  <div class="proof-refs">
+    <h3>Lean declarations</h3>
+    <ul class="item-list">
+    {% for decl in paper.lean_declarations %}
+      {% set href = site.journal_lean_href(decl, root) %}
+      <li>{% if href %}<a href="{{ href }}">{{ decl }}</a>{% else %}{{ decl }}{% endif %}</li>
+    {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+
+{% if paper.novelty_note %}
+<section aria-labelledby="literature-h">
+  <h2 id="literature-h">Literature and novelty note</h2>
+  <div class="prose">
+    <p>{{ site.journal_inline(paper.novelty_note, paper.id ~ " novelty") }}</p>
+  </div>
+</section>
+{% endif %}
+
+<section aria-labelledby="versions-h">
+  <h2 id="versions-h">Versions</h2>
+  <p>Published PDFs are immutable; previous versions remain available here.</p>
+  <table>
+    <thead>
+      <tr><th>Version</th><th>Date</th><th>Notes</th><th>PDF</th><th>BibTeX</th></tr>
+    </thead>
+    <tbody>
+    {% for rel in paper.versions %}
+      <tr>
+        <td>v{{ rel.version }}{% if loop.first %} <span class="item-note">(latest)</span>{% endif %}</td>
+        <td>{{ rel.date }}</td>
+        <td>{{ rel.summary }}</td>
+        <td>{% if rel.pdf_src is not none %}<a href="{{ root }}{{ rel.pdf_href }}">{{ paper.id }}-v{{ rel.version }}.pdf</a>{% else %}<span class="muted">Not yet built</span>{% endif %}</td>
+        <td><a href="{{ root }}{{ rel.bib_href }}">.bib</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="cite-h">
+  <h2 id="cite-h">Cite this article</h2>
+  <p>{{ paper.plain_citation() }}</p>
+  <p><a href="{{ root }}{{ paper.bib_href }}"><strong>Download canonical BibTeX ({{ paper.id }}.bib)</strong></a></p>
+  <pre class="op-pre">{{ paper.bibtex() }}</pre>
+</section>
+
+{% set src_url = site.journal_source_url(paper) %}
+{% if src_url %}
+<p class="muted"><a href="{{ src_url }}">View paper LaTeX source on GitHub</a>.</p>
+{% endif %}
+{% endblock %}

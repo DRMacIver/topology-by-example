@@ -1,0 +1,134 @@
+# The *Topology by Example* Journal
+
+This directory holds the articles of the *Topology by Example* journal: standalone,
+distributable mathematical papers accompanied by short contextualising web essays.
+
+## Editorial bar
+
+We publish results that either would have been considered a publishable mathematical
+result in 2025, or are otherwise genuinely interesting for reasons not obvious a priori.
+Every theorem and construction reported in the journal is machine-checked in Lean 4 inside
+this repository.
+
+## Authorship and contributor credit
+
+- **Model authorship:** Every paper states explicitly (on both the web page and the PDF)
+  that it was written by AI models, naming the text-authoring model alongside the original
+  proof model(s) (with no harness names such as `Codex` in `models`, `byline`, or
+  `novelty_note`).
+- **Contributor credit:** Where a paper presents the resolution of a named open problem
+  submitted by a leaderboard contributor, or a construction directed by an external
+  contributor, that person is credited prominently on both the web page and the PDF using
+  consistent wording (`directed by …` or `contributed by …`, matching the other entries;
+  avoid casual phrasing like `prompted by …`).
+- **Honest novelty statements:** Per [`AGENTS.md`](../AGENTS.md), no paper claims priority
+  beyond what was checked in a literature search; each paper records an honest
+  `novelty_note` describing its literature context and any dependencies on recent preprints.
+
+## Preferred citation format & canonical BibTeX
+
+Each article uses its paper ID (`TBE-J-00001`) as its canonical BibTeX citation key, lists
+the AI models and human contributors (with role tags) as individually braced entries in
+`author` (e.g. `author = {{GPT-6} and {Evgenii Pavlov (contributor)}}`), and records Lean 4
+verification and full attribution details in `note`.
+
+The site build automatically publishes canonical `.bib` files generated from `paper.yaml`:
+- `/journal/<NNNNN>/TBE-J-<NNNNN>.bib` — latest version of the article
+- `/journal/<NNNNN>/TBE-J-<NNNNN>-v<MAJOR.MINOR.PATCH>.bib` — version-pinned BibTeX
+- `/journal/topology-by-example.bib` — combined bibliography for the entire journal
+
+## Identifiers, versioning, and immutable releases
+
+- **Article ID:** Sequential numbered identifiers `TBE-J-00001`, `TBE-J-00002`, …, published at
+  `/journal/00001/`, `/journal/00002/`, ….
+- **Directory name:** `journal/<NNNNN>-<slug>/` matching the ID number and `slug` in `paper.yaml`.
+- **Semantic Versioning (`MAJOR.MINOR.PATCH`):**
+  - `1.0.0` — initial published release.
+  - `MAJOR` — substantial restructuring or change to theorem statements.
+  - `MINOR` — mathematical strengthening, new theorems/sections, or simplified proofs.
+  - `PATCH` — editorial, typographical, citation, or formatting fixes.
+- **Branch rule:** Do **not** bump version numbers repeatedly during development on a branch.
+  Keep the version number stable throughout branch development and bump it at most once for
+  a merge to `main`.
+- **Immutable archived PDFs:** Each published version is checked in under
+  `journal/<NNNNN>-<slug>/releases/TBE-J-<NNNNN>-v<MAJOR.MINOR.PATCH>.pdf` **once, right before
+  merge**. Old release PDFs are never modified or deleted; every historical version remains
+  downloadable from the paper's web page. CI enforces this via
+  `uv run python journal/build.py --check-releases --base <ref>`.
+
+## Directory layout
+
+```text
+journal/
+  README.md          this file
+  preamble.tex       shared amsart / arXiv-style LaTeX preamble
+  build.py           PDF compiler, metadata validator, and release-immutability guard
+  00001-<slug>/
+    paper.yaml       structured metadata (id, version, models, contributors, Lean decls, versions)
+    article.md       short contextualising web essay rendered at /journal/00001/
+    main.tex         full mathematical paper source
+    references.bib   optional BibTeX bibliography
+    releases/
+      TBE-J-00001-v1.0.0.pdf
+```
+
+## How to write and review a journal article
+
+1. **Read the verified Lean proofs first.** Write the mathematical paper directly from the
+   actual Lean formalisations so every hypothesis, construction, and proof step matches what
+   was proved.
+2. **Write complete, self-contained proofs.** Never ship a "proof sketch", "proof idea", or
+   "proof outline". Define every non-standard term, symbol, and topology at or before first
+   use. Keep abstracts (`paper.yaml` and `main.tex`) in standard mathematical language without
+   unexplained internal shorthand (such as construction-specific nicknames).
+3. **Keep formal-verification and repository framing out of the mathematics.** Do not mention
+   Lean declaration names, file paths, or phrases like "in this repository" in `main.tex` or
+   `article.md`, and do not dwell on formal verification in the prose — the site page links
+   the Lean declarations separately, and the first-page footnote suffices on the PDF.
+4. **Follow the `amsart` layout conventions (`preamble.tex`).**
+   - Put `\begin{abstract}...\end{abstract}` *before* `\maketitle` (in `amsart`, placing the
+     abstract after `\maketitle` creates excess vertical whitespace).
+   - Call `\JournalMasthead{TBE-J-<NNNNN>}{<VER>}{<DATE>}` before `\maketitle` and
+     `\JournalFootnote{...}` immediately after `\maketitle`.
+   - In `\JournalFootnote`, link to the article's web page
+     (`https://topologybyexample.com/journal/<NNNNN>/`), not directly to the `.bib` file.
+   - Use only LaTeX packages available in CI TinyTeX (see `preamble.tex` and
+     `.github/workflows/pages.yml`), and verify zero LaTeX errors, undefined references, or
+     overfull/underfull hbox warnings.
+5. **Run an independent mathematician-reader pass before shipping.** Have a fresh reviewer
+   (e.g., an independent subagent with no prior context from the drafting session) read
+   `paper.yaml`, `article.md`, and `main.tex` end-to-end as a working topologist seeing the
+   paper for the first time, checking specifically for:
+   - undefined or opaque terms and notation;
+   - logical gaps, missing hypotheses, or handwaved proof steps;
+   - consistency between the abstract, `article.md`, `paper.yaml`, and `main.tex`;
+   - leaked Lean identifiers or repository-internal framing;
+   - consistent author/contributor attribution and clean TeX rendering on the web pages.
+6. **Preview locally with incremental builds.** Build into `work/_site_preview` (incremental
+   by default via `work/site-cache/`, taking ~20s after the initial seed; pass `--clean` for
+   a full rebuild) and inspect both the HTML pages (including MathJax rendering) and the
+   compiled PDFs before committing the release PDF once right before merge.
+
+## Building locally
+
+```sh
+# Validate all paper.yaml manifests and check release PDFs exist
+uv run python journal/build.py --check
+
+# Compile all papers in work/journal-build/ (without modifying releases/)
+uv run python journal/build.py --all
+
+# Compile a single paper and write its release PDF (run once right before merge)
+uv run python journal/build.py 00001 --release
+
+# Preview locally (incremental rebuilds via work/site-cache/; pass --clean for full rebuild)
+uv run python -m topology_by_example.site build --strict --out work/_site_preview
+
+# Verify release immutability and version bumps against main (run in CI on PRs)
+uv run python journal/build.py --check-releases --base origin/main
+```
+
+## Licence
+
+- Paper prose, web essays, and compiled PDFs: CC BY 4.0.
+- Build scripts (`build.py`): Apache-2.0.

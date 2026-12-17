@@ -106,6 +106,16 @@ jobs:
           git fetch --no-tags --depth=1 origin "$base"
           uv run tools/check_solution_points.py --base "$base"
 
+      - name: Validate journal manifests and release PDFs
+        run: uv run python journal/build.py --check
+
+      - name: Check journal release immutability and version bumps
+        if: github.event_name == 'pull_request'
+        run: |
+          base=$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -n 1)
+          git fetch --no-tags --depth=1 origin "$base"
+          uv run python journal/build.py --check-releases --base "$base"
+
   lean:
     name: Lean (lake build --wfail, lake lint)
     runs-on: ubuntu-latest

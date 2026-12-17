@@ -175,6 +175,9 @@ data/sources/              source layers: the book (steen-seebach-2e), the π-Ba
 data/crosswalks/           book ↔ π-Base, book ↔ Mathlib, pinned differences of content/ from the sources
 content/                   the canonical layer: properties, spaces, families, operators, theorems,
                            axioms, slices (studies), open problems (schema: content/README.md)
+journal/                   the Topology by Example journal: numbered papers, LaTeX sources,
+                           contextualising web articles, and immutable release PDFs (journal/README.md)
+monographs/                the monograph series (monographs/README.md)
 staging/                   spaces and families being prepared, outside content/ (tools/new_space.py)
 lean/                      the Lean library TopologyByExample on pinned Mathlib (lean/README.md);
                            lean/TopologyByExample/Wip/ is the holding directory for work in progress
@@ -271,6 +274,12 @@ Details, the worker's conditions and the hand-back format: [`docs/agents/working
   work continues. Record the commit/run links and last observed status honestly, including
   pending at handoff. Batch plan-only follow-ups into the next substantial pull request rather than
   triggering fresh full CI for each instruction edit.
+- **Versioning (monographs and journal papers).** Never bump a monograph's or journal paper's version
+  number repeatedly during development on a branch. Keep the version number stable throughout branch
+  development and bump it at most once for a merge to `main`. For journal papers, do not commit built
+  release PDFs (`journal/<dir>/releases/<ID>-v<VER>.pdf`) mid-development; build and commit the release
+  PDF once right before merge. Existing release PDFs on `main` are immutable and must never be modified
+  or deleted (`journal/build.py --check-releases --base <ref>` guards this in CI).
 - Never force-push `main`. Do not create other repositories or contact upstream projects.
 - Never commit anything under `work/` or `references/`.
 
