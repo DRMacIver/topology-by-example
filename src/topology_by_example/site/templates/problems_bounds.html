@@ -47,7 +47,7 @@
   <div class="bounds-chart-wrap">
     {{ site.bounds_svg("all") if latest.all_props else site.bounds_svg("main") }}
   </div>
-  <p class="chart-caption">All historical points are plotted in the current {{ pb.n_props }}-property space: each property not yet tracked on an earlier date contributes 1 bit of uncertainty to that date's upper bound, so adding an unconstrained property leaves the upper curve flat while theorems and forcing results push it downward and constructed spaces and operator closures push the lower curve upward. Dashed vertical markers note when batches of new properties entered the catalogue.</p>
+  <p class="chart-caption">Historical points are evaluated in the full {{ pb.n_props }}-property space and seeded from the start with pre-existing Lean-verified π-Base implication constraints, so the upper curves track genuine theorem and forcing progress beyond π-Base without property-import jumps while constructed spaces and operator closures push the lower curve upward. Any future property addition automatically adds 1 bit of prior uncertainty to earlier upper bounds.</p>
   {% if latest.all_props and latest.main %}
   <details class="bounds-secondary-details">
     <summary>Core {{ latest.main.n_props }}-property subset (<code>main</code>) — {{ "%.2f"|format(latest.main.remaining_bits) }} eff. bits remaining</summary>
