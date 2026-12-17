@@ -153,7 +153,8 @@ def diskBoundaryHomeomorph (n : ℕ) :
     TopCat.diskBoundary.{u} n ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (ULift.{u} (Fin n))) 1 :=
   Homeomorph.ulift.trans <|
     (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.ulift.{u}.symm : Fin n ≃ ULift.{u} (Fin n)))
-      |>.toHomeomorph.subtype fun x ↦ by simp
+      |>.toHomeomorph.subtype fun x ↦ by simp only [mem_sphere_iff_norm, sub_zero,
+          LinearIsometryEquiv.coe_toHomeomorph, norm_map]
 
 /-- The dimension of the Euclidean space `EuclideanSpace ℝ (ULift (Fin n))`. -/
 lemma finrank_euclideanSpace_ulift_fin (n : ℕ) :
@@ -228,7 +229,8 @@ lemma toChainHomotopy_hom_comm (H : Homotopy f g) (H' : Homotopy f' g') (u : X �
     exact congrArg _ (Finset.sum_congr rfl fun i _ ↦ by rw [hu])
   · dsimp only [toChainHomotopy]
     rw [ToChainHomotopy.hom_eq_zero _ _ _ h, ToChainHomotopy.hom_eq_zero _ _ _ h]
-    simp
+    simp only [alternatingFaceMapComplex_obj_X, alternatingFaceMapComplex_map_f, comp_zero,
+        zero_comp]
 
 end CategoryTheory.SimplicialObject.Homotopy
 
@@ -1037,7 +1039,7 @@ def ιHomology₀ (x : X _⦋0⦌) : R ⟶ X.homology R 0 :=
 lemma ιHomology₀_homology₀Iso_hom (x : X _⦋0⦌) :
     ιHomology₀ R x ≫ (X.homology₀Iso R).hom =
       Sigma.ι (fun _ : _root_.SSet.π₀ X ↦ R) (_root_.SSet.π₀.mk x) := by
-  simp [ιHomology₀]
+  simp only [ιHomology₀, Category.assoc, SSet.liftCycles_ιChainComplex_homologyπ_homology₀Iso_hom]
 
 /-- Vertex classes generate zeroth homology. -/
 @[ext]
@@ -1066,7 +1068,7 @@ lemma ιHomology₀_homologyMap (f : X ⟶ Y) (x : X _⦋0⦌) :
 @[reassoc (attr := simp)]
 lemma ιHomology₀_homology₀ε (x : X _⦋0⦌) :
     ιHomology₀ R x ≫ X.homology₀ε R = 𝟙 R := by
-  simp [ιHomology₀]
+  simp only [ιHomology₀, Category.assoc, SSet.liftCycles_ιChainComplex_homologyπ_homology₀ε]
 
 /-- The augmentation of zeroth homology commutes with maps of simplicial sets. -/
 @[reassoc (attr := simp)]
@@ -1074,7 +1076,7 @@ lemma homologyMap_homology₀ε (f : X ⟶ Y) :
     _root_.SSet.homologyMap f R 0 ≫ Y.homology₀ε R = X.homology₀ε R := by
   apply homology₀_hom_ext
   intro x
-  simp
+  simp only [ιHomology₀_homologyMap_assoc, ιHomology₀_homology₀ε]
 
 end TauCeti.SSet
 
@@ -1873,7 +1875,7 @@ def reducedSingularHomologyFunctor : ℕ → TopCat.{w} ⥤ C
     { obj X := kernel (X.singularHomology₀ε R)
       map {X Y} f := kernel.map _ _ (((singularHomologyFunctor C 0).obj R).map f)
         (𝟙 R) (by simp)
-      map_id X := by simp
+      map_id X := by simp only [CategoryTheory.Functor.map_id, kernel.map_id]
       map_comp f g := by ext; simp }
   | n + 1 => (singularHomologyFunctor C (n + 1)).obj R
 
@@ -2018,7 +2020,7 @@ private def singularHomology₀Splitting {X : TopCat.{w}} (x : X) :
     apply (cancel_mono (kernel.ι (X.singularHomology₀ε R))).1
     simp [Preadditive.comp_sub]
   s_g := singularHomology₀Section_singularHomology₀ε R x
-  id := by simp
+  id := by simp only [kernel.lift_ι, sub_add_cancel]
 
 variable [HasBinaryBiproducts C]
 
@@ -2899,7 +2901,7 @@ lemma sum_sign_face_succ_eq_zero (F : (Fin (n + 1) → StdSimplex ℝ (Fin (n + 
       funext i
       exact vertex_mul_swap π k (Fin.succAbove_ne _ _)
     rw [hv, Perm.sign_mul, Perm.sign_swap k.castSucc_lt_succ.ne]
-    simp
+    simp only [mul_neg, mul_one, Units.neg_smul, add_neg_cancel]
   · rw [Ne, mul_eq_left, swap_eq_one_iff]
     exact k.castSucc_lt_succ.ne
 
@@ -2917,7 +2919,7 @@ lemma sum_sign_face_zero (F : (Fin (n + 1) → StdSimplex ℝ (Fin (n + 2))) →
       StdSimplex.map j.succAbove ∘ vertex π :=
     funext (vertex_decomposeFin'Symm_succ j π)
   rw [Perm.decomposeFin'_symm, hv, Perm.sign_decomposeFin'Symm, mul_smul]
-  simp [Units.smul_def]
+  simp only [Units.smul_def, Units.val_pow_eq_pow_val, Units.val_neg, Units.val_one, Int.reduceNeg]
 
 /-- **Boundary formula for the barycentric subdivision of the standard simplex.** The signed
 sum of the faces of the subdivision simplices of `Δⁿ⁺¹` equals the signed sum, over the facets of
@@ -3088,7 +3090,8 @@ def boundary (k : ℕ) : ((Fin (k + 2) → E) →₀ ℤ) →ₗ[ℤ] ((Fin (k +
 lemma boundary_single {k : ℕ} (v : Fin (k + 2) → E) (a : ℤ) :
     boundary E k (single v a) =
       ∑ i : Fin (k + 2), single (v ∘ i.succAbove) (a * (-1 : ℤ) ^ (i : ℕ)) := by
-  simp [boundary, Finset.smul_sum, smul_single]
+  simp only [boundary, Int.reduceNeg, linearCombination_single, Finset.smul_sum, smul_single,
+      Int.zsmul_eq_mul]
 
 private lemma succ_succAbove_comp_succAbove {k : ℕ} {i j : Fin (k + 2)} (h : i ≤ j) :
     j.succ.succAbove ∘ i.succAbove = i.castSucc.succAbove ∘ j.succAbove :=
@@ -3153,11 +3156,12 @@ def map (f : E → F) (k : ℕ) : ((Fin (k + 1) → E) →₀ ℤ) →ₗ[ℤ] (
 @[simp]
 lemma map_single (f : E → F) {k : ℕ} (v : Fin (k + 1) → E) (a : ℤ) :
     map f k (single v a) = single (f ∘ v) a := by
-  simp [map]
+  simp only [map, lmapDomain_apply, mapDomain_single]
 
 lemma map_comp (g : F → G) (f : E → F) (k : ℕ) : map (g ∘ f) k = map g k ∘ₗ map f k := by
   ext v
-  simp [Function.comp_assoc]
+  simp only [LinearMap.coe_comp, Function.comp_apply, lsingle_apply, map_single,
+      Function.comp_assoc]
 
 @[simp]
 lemma map_id (k : ℕ) : map (id : E → E) k = LinearMap.id := by
@@ -3167,9 +3171,10 @@ lemma map_id (k : ℕ) : map (id : E → E) k = LinearMap.id := by
 lemma map_boundary (f : E → F) {k : ℕ} (c : (Fin (k + 2) → E) →₀ ℤ) :
     map f k (boundary E k c) = boundary F k (map f (k + 1) c) := by
   induction c using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero]
   | add c d hc hd => simp only [map_add, hc, hd]
-  | single v a => simp [Function.comp_assoc]
+  | single v a => simp only [boundary_single, Int.reduceNeg, map_sum, map_single,
+      Function.comp_assoc]
 
 /-- The cone from a vertex `b`: the vertex `b` is put in front of every vertex tuple. -/
 def cone (b : E) (k : ℕ) : ((Fin (k + 1) → E) →₀ ℤ) →ₗ[ℤ] ((Fin (k + 2) → E) →₀ ℤ) :=
@@ -3178,14 +3183,14 @@ def cone (b : E) (k : ℕ) : ((Fin (k + 1) → E) →₀ ℤ) →ₗ[ℤ] ((Fin 
 @[simp]
 lemma cone_single (b : E) {k : ℕ} (v : Fin (k + 1) → E) (a : ℤ) :
     cone b k (single v a) = single (Fin.cons b v) a := by
-  simp [cone]
+  simp only [cone, lmapDomain_apply, mapDomain_single]
 
 /-- The boundary of a cone of a chain of positive degree is the chain minus the cone of its
 boundary. -/
 lemma boundary_cone (b : E) (k : ℕ) (c : (Fin (k + 2) → E) →₀ ℤ) :
     boundary E (k + 1) (cone b (k + 1) c) = c - cone b k (boundary E k c) := by
   induction c using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero, sub_self]
   | add c d hc hd => simp only [map_add, hc, hd]; abel
   | single v a =>
     have h (j : Fin (k + 2)) : j.removeNth v = v ∘ j.succAbove := funext (j.removeNth_apply v)
@@ -3209,7 +3214,7 @@ lemma subdivision_single {k : ℕ} (v : Fin (k + 1) → E) (a : ℤ) :
     subdivision E k (single v a) = ∑ π : Perm (Fin (k + 1)),
       single (StdSimplex.affineMapMk (R := ℝ) v ∘ BarycentricSubdivision.vertex π)
         (a * π.sign) := by
-  simp [subdivision, Finset.smul_sum, smul_single]
+  simp only [subdivision, linearCombination_single, Finset.smul_sum, smul_single, Int.zsmul_eq_mul]
 
 /-- The subdivision of `0`-chains is the identity. -/
 @[simp]
@@ -3237,7 +3242,7 @@ lemma boundary_subdivision (k : ℕ) :
   have hv (j : Fin (k + 2)) : ⇑(StdSimplex.affineMapMk (R := ℝ) (v ∘ j.succAbove)) =
       ⇑(StdSimplex.affineMapMk (R := ℝ) v) ∘ StdSimplex.map j.succAbove := by
     funext x
-    simp [StdSimplex.affineMapMk_apply]
+    simp only [StdSimplex.affineMapMk_apply, Function.comp_apply, iConvexComb_map]
   simp only [Finset.smul_sum, Units.smul_def, smul_single, smul_eq_mul, mul_one] at h
   simp only [hv, Function.comp_assoc]
   exact h
@@ -3246,7 +3251,7 @@ lemma boundary_subdivision (k : ℕ) :
 lemma map_subdivision (f : ConvexSpace.AffineMap ℝ E F) {k : ℕ} (c : (Fin (k + 1) → E) →₀ ℤ) :
     map f k (subdivision E k c) = subdivision F k (map f k c) := by
   induction c using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero]
   | add c d hc hd => simp only [map_add, hc, hd]
   | single v a => simp [← Function.comp_assoc, ← StdSimplex.comp_affineMapMk]
 
@@ -3262,7 +3267,7 @@ lemma map_affineMapMk_simplex {k : ℕ} (v : Fin (k + 1) → E) :
   rw [simplex, map_single]
   congr 1
   funext i
-  simp
+  simp only [Function.comp_apply, StdSimplex.affineMapMk_single]
 
 end Subdivision
 
@@ -3287,7 +3292,7 @@ lemma singularChain_single {m : ℕ} (σ : C(StdSimplex ℝ (Fin (m + 1)), X)) {
     (v : Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) (a : ℤ) :
     singularChain R σ k (single v a) = a • (TopCat.toSSet.obj X).ιChainComplex
       ((X.toSSetObjEquiv _).symm (σ.comp (StdSimplex.continuousAffineMapMk v))) := by
-  simp [singularChain]
+  simp only [singularChain, linearCombination_single]
 
 /-- Pushing affine chains forward along a singular simplex commutes with the boundary. -/
 lemma singularChain_boundary {m : ℕ} (σ : C(StdSimplex ℝ (Fin (m + 1)), X)) {k : ℕ}
@@ -3295,7 +3300,7 @@ lemma singularChain_boundary {m : ℕ} (σ : C(StdSimplex ℝ (Fin (m + 1)), X))
     singularChain R σ k (boundary _ k c) =
       singularChain R σ (k + 1) c ≫ ((TopCat.toSSet.obj X).chainComplex R).d (k + 1) k := by
   induction c using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero, zero_comp]
   | add c d hc hd => simp only [map_add, hc, hd, Preadditive.add_comp]
   | single v a =>
     simp [Finset.smul_sum, mul_smul, SSet.ιChainComplex_d]
@@ -3307,7 +3312,7 @@ lemma singularChain_δ {m : ℕ} (σ : TopCat.toSSet.obj X _⦋m + 1⦌) (j : Fi
     singularChain R (X.toSSetObjEquiv _ ((TopCat.toSSet.obj X).δ j σ)) k c =
       singularChain R (X.toSSetObjEquiv _ σ) k (map (StdSimplex.map j.succAbove) k c) := by
   induction c using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero]
   | add c d hc hd => simp only [map_add, hc, hd]
   | single v a =>
     simp only [singularChain_single, map_single]
@@ -3332,7 +3337,7 @@ lemma singularChain_subdivision {m : ℕ} (σ : C(StdSimplex ℝ (Fin (m + 1)), 
     singularChain R σ k (subdivision _ k c) =
       singularChain R σ k c ≫ singularSubdivisionX R X k := by
   induction c using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero, zero_comp]
   | add c d hc hd => simp only [map_add, hc, hd, Preadditive.add_comp]
   | single v a =>
     have hv (π : Perm (Fin (k + 1))) :
@@ -3353,10 +3358,12 @@ lemma singularChain_subdivision_iterate {m k n : ℕ}
       singularChain R σ k c ≫
         ((CategoryTheory.End.of (singularSubdivisionChainMap R X)) ^ n).asHom.f k := by
   induction n with
-  | zero => simp
+  | zero => simp only [Function.iterate_zero, id_eq, pow_zero, End.one_asHom,
+      HomologicalComplex.id_f, Category.comp_id]
   | succ n ih =>
     rw [Function.iterate_succ_apply', singularChain_subdivision, ih, pow_succ']
-    simp [Category.assoc]
+    simp only [Category.assoc, End.mul_asHom, HomologicalComplex.comp_f,
+        singularSubdivisionChainMap_f]
 
 /-- Pushing the subdivision of the standard simplex forward along a singular simplex gives the
 barycentric subdivision of that singular simplex. -/
@@ -3371,7 +3378,7 @@ lemma singularChain_comp_map {m : ℕ} (σ : C(StdSimplex ℝ (Fin (m + 1)), X))
     singularChain R σ k c ≫ (SSet.chainComplexMap (TopCat.toSSet.map f) R).f k =
       singularChain R ((ConcreteCategory.hom f).comp σ) k c := by
   induction c using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero, zero_comp]
   | add c d hc hd => simp only [map_add, Preadditive.add_comp, hc, hd]
   | single v a => simp [SSet.ι_chainComplexMap_f]
 
@@ -3461,12 +3468,12 @@ def prism (k : ℕ) : ((Fin (k + 1) → E) →₀ ℤ) →ₗ[ℤ] ((Fin (k + 2)
 lemma prism_single {k : ℕ} (v : Fin (k + 1) → E) (a : ℤ) :
     prism E k (single v a) =
       a • map (StdSimplex.affineMapMk (R := ℝ) v) (k + 1) (prismModel k) := by
-  simp [prism]
+  simp only [prism, linearCombination_single]
 
 lemma prism_simplex (k : ℕ) : prism _ k (simplex k) = prismModel k := by
   have : ⇑(StdSimplex.affineMapMk (R := ℝ) (StdSimplex.single : Fin (k + 1) → _)) = id := by
     funext x
-    simp [StdSimplex.affineMapMk_apply]
+    simp only [StdSimplex.affineMapMk_apply, StdSimplex.iConvexComb_single, id_eq]
   rw [simplex_def, prism_single, this, map_id, one_smul, LinearMap.id_apply]
 
 lemma prism_boundary_simplex (k : ℕ) :
@@ -3486,7 +3493,7 @@ lemma prism_boundary_simplex (k : ℕ) :
 lemma map_prism (f : ConvexSpace.AffineMap ℝ E F) {k : ℕ} (c : (Fin (k + 1) → E) →₀ ℤ) :
     map f (k + 1) (prism E k c) = prism F k (map f k c) := by
   induction c using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero]
   | add c d hc hd => simp only [map_add, hc, hd]
   | single v a =>
     simp only [prism_single, map_single, map_zsmul, ← LinearMap.comp_apply, ← map_comp,
@@ -3530,7 +3537,7 @@ private lemma boundary_prism_add_prism_boundary_of (k : ℕ)
     boundary E (k + 1) (prism E (k + 1) c) + prism E k (boundary E k c) =
       c - subdivision E (k + 1) c := by
   induction c using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero, add_zero, sub_self]
   | add c d hc hd => simp only [map_add]; rw [← sub_add_sub_comm, ← hc, ← hd]; abel
   | single v a =>
     rw [← smul_single_one, map_zsmul, map_zsmul, map_zsmul, map_zsmul, map_zsmul, ← smul_add,
@@ -3589,7 +3596,7 @@ lemma ιChainComplex_singularPrismX {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌
 @[simp]
 lemma singularPrismX_zero : singularPrismX R X 0 = 0 := by
   ext σ
-  simp
+  simp only [Nat.reduceAdd, ιChainComplex_singularPrismX, prismModel_zero, map_zero, comp_zero]
 
 /-- The prism operator is natural in the space. -/
 @[reassoc]
@@ -4064,7 +4071,7 @@ lemma smallSingularChain_single {m k : ℕ}
           ((X.toSSetObjEquiv _ σ.val).comp (StdSimplex.continuousAffineMapMk v)), by
           obtain ⟨i, hi⟩ := σ.property
           exact ⟨i, fun _ ⟨z, hz⟩ ↦ hi ⟨StdSimplex.continuousAffineMapMk v z, hz⟩⟩⟩ := by
-  simp [smallSingularChain]
+  simp only [smallSingularChain, linearCombination_single]
 
 /-- The small-chain push-forward agrees with the ordinary push-forward after inclusion. -/
 @[reassoc (attr := simp)]
@@ -4075,7 +4082,7 @@ lemma smallSingularChain_ι {m k : ℕ}
         (SSet.chainComplexMap (X.smallSingularSubcomplex U).ι R).f k =
       singularChain R (X.toSSetObjEquiv _ σ.val) k c := by
   induction c using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero, zero_comp]
   | add c d hc hd => simp only [map_add, Preadditive.add_comp, hc, hd]
   | single v a => simp
 
@@ -4230,12 +4237,13 @@ lemma smallSingularPrismX_ι (n : ℕ) :
 @[simp]
 lemma smallSingularPrismX_zero : smallSingularPrismX R U 0 = 0 := by
   ext σ
-  simp
+  simp only [Nat.reduceAdd, ιChainComplex_smallSingularPrismX, prismModel_zero, map_zero, comp_zero]
 
 @[simp]
 lemma smallSingularSubdivisionX_zero : smallSingularSubdivisionX R U 0 = 𝟙 _ := by
   apply (cancel_mono ((SSet.chainComplexMap (X.smallSingularSubcomplex U).ι R).f 0)).1
-  simp
+  simp only [smallSingularSubdivisionX_ι, singularSubdivisionX_zero, Category.comp_id,
+      Category.id_comp]
 
 /-- The prism homotopy formula holds inside the small-chain complex. -/
 lemma smallSingularPrismX_boundary_add_boundary_smallSingularPrismX (n : ℕ) :
@@ -4606,7 +4614,7 @@ lemma mem_smallSingularChains_ιChainComplex_comp_idPow_hom_sub {n : ℕ}
       ∑ k ∈ Finset.Ico m' m,
         (End.of (singularSubdivisionChainMap R X) ^ k).asHom.f n ≫ singularPrismX R X n := by
     rw [Finset.sum_Ico_eq_sub _ hmm]
-    simp
+    simp only [Homotopy.idPow_hom, singularSubdivisionHomotopy_hom]
   rw [hsum, Preadditive.comp_sum]
   refine AddSubgroup.sum_mem _ fun k hk ↦ ?_
   rw [← Category.assoc]

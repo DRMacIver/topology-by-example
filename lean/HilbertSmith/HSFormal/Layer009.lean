@@ -244,7 +244,7 @@ theorem multiset_sum_eq_sum_count_pow {n : ℕ} [NeZero n] {ζ : ℂ} (hζ : IsP
   refine ⟨?_, ?_⟩
   · rw [Finset.sum_multiset_count_of_subset s _ fun r hr => hmem r (Multiset.mem_toFinset.mp hr),
       Finset.sum_image hinj]
-    simp [nsmul_eq_mul]
+    simp only [nsmul_eq_mul]
   · rw [← Multiset.sum_count_eq_card hmem, Finset.sum_image hinj]
 
 /-- The trace of a real operator `A` with `A ^ n = 1` is `∑ j, m j * ζ ^ j` for natural
@@ -298,7 +298,7 @@ theorem prime_dvd_signature (d : SignatureDecomposition ρ b) {p k : ℕ} (hp : 
   · simp only [character, posChar, negChar, Complex.ofReal_sub, hm₁, hm₂] at h
     rw [← h, ← Finset.sum_sub_distrib]
     push_cast
-    simp [sub_mul]
+    simp only [sub_mul, Finset.sum_sub_distrib]
 
 end SignatureDecomposition
 
@@ -342,15 +342,17 @@ theorem exists_signatureDecomposition_of_inner {E : Type*} [NormedAddCommGroup E
       (sub_ne_zero.mpr hj.symm)
   have hzero : ∀ v, (∀ i, e.repr v i = 0) → v = 0 := fun v hv => by
     rw [← e.sum_repr v]
-    simp [hv]
+    simp only [hv, zero_smul, Finset.sum_const_zero]
   have hμ : ∀ i, μ i ≠ 0 := by
     intro i hi
     refine e.orthonormal.ne_zero i (hnd.1 _ fun w => ?_)
     rw [hb_eq]
     exact Finset.sum_eq_zero fun j _ => by
       by_cases hij : j = i
-      · simp [hij, hi]
-      · simp [e.repr_self, hij]
+      · simp only [hij, hi, OrthonormalBasis.repr_self, PiLp.single_apply, ↓reduceIte, one_mul,
+          zero_mul]
+      · simp only [e.repr_self, ne_eq, hij, not_false_eq_true, PiLp.single_eq_of_ne, zero_mul,
+          mul_zero]
   -- the subspace where the coordinates with eigenvalue in `S` vanish
   let Q : (ℝ → Prop) → Submodule ℝ E := fun S =>
     ⨅ (i) (_ : S (μ i)), LinearMap.ker (e.toBasis.coord i)
@@ -362,14 +364,14 @@ theorem exists_signatureDecomposition_of_inner {E : Type*} [NormedAddCommGroup E
     rw [hQ]
     intro j hj
     have hji : j ≠ i := fun h => hi (h ▸ hj)
-    simp [e.repr_self, hji]
+    simp only [e.repr_self, ne_eq, hji, not_false_eq_true, PiLp.single_eq_of_ne]
   have hQinv : ∀ S g, Q S ≤ (Q S).comap (ρ g) := by
     intro S g v hv
     rw [Submodule.mem_comap, hQ]
     intro i hi
     have hw : T (ρ g⁻¹ (e i)) = μ i • ρ g⁻¹ (e i) := by
       rw [hcomm, hTs.apply_eigenvectorBasis]
-      simp
+      simp only [RCLike.ofReal_real_eq_id, id_eq, map_smul]
       rfl
     rw [e.repr_apply_apply, ← hρ g⁻¹, ρ.inv_self_apply, ← e.sum_inner_mul_inner]
     refine Finset.sum_eq_zero fun j _ => ?_
@@ -402,7 +404,7 @@ theorem exists_signatureDecomposition_of_inner {E : Type*} [NormedAddCommGroup E
     rw [hb_eq]
     refine Finset.sum_pos' (fun j _ => ?_) ⟨i, Finset.mem_univ _, ?_⟩
     · rcases le_or_gt (μ j) 0 with h | h
-      · simp [hv j h]
+      · simp only [hv j h, mul_zero, Std.le_refl]
       · exact mul_nonneg h.le (mul_self_nonneg _)
     · have h : 0 < μ i := lt_of_not_ge fun h => hi (hv i h)
       exact mul_pos h (mul_self_pos.mpr hi)
@@ -414,7 +416,7 @@ theorem exists_signatureDecomposition_of_inner {E : Type*} [NormedAddCommGroup E
     rw [LinearMap.neg_apply, LinearMap.neg_apply, hb_eq, ← Finset.sum_neg_distrib]
     refine Finset.sum_pos' (fun j _ => ?_) ⟨i, Finset.mem_univ _, ?_⟩
     · rcases le_or_gt 0 (μ j) with h | h
-      · simp [hv j h]
+      · simp only [hv j h, mul_zero, neg_zero, Std.le_refl]
       · nlinarith [mul_self_nonneg (e.repr v j)]
     · have h : μ i < 0 := lt_of_not_ge fun h => hi (hv i h)
       nlinarith [mul_self_pos.mpr hi]
@@ -424,8 +426,8 @@ theorem exists_signatureDecomposition_of_inner {E : Type*} [NormedAddCommGroup E
     rw [hb_eq]
     refine Finset.sum_eq_zero fun j _ => ?_
     rcases le_total (μ j) 0 with h | h
-    · simp [hv j h]
-    · simp [hw j h]
+    · simp only [hv j h, zero_mul, mul_zero]
+    · simp only [hw j h, mul_zero]
 
 /-- Existence of an invariant signature decomposition for a finite group: average an inner
 product over `G`, then take spectral subspaces of the `b`-operator. -/
@@ -454,10 +456,12 @@ theorem exists_signatureDecomposition [Finite G] {V : Type*} [AddCommGroup V] [M
     exact B.repr.injective (by ext i; simp [h2])
   let core : InnerProductSpace.Core ℝ V :=
     { inner := q
-      conj_inner_symm := fun v w => by simp [q, mul_comm]
+      conj_inner_symm := fun v w => by simp only [mul_comm, map_sum, conj_trivial, q]
       re_inner_nonneg := fun v => by simpa using hq_nonneg v
-      add_left := fun u v w => by simp [q, add_mul, Finset.sum_add_distrib]
-      smul_left := fun u v r => by simp [q, Finset.mul_sum, mul_assoc]
+      add_left := fun u v w => by simp only [map_add, Finsupp.coe_add, Pi.add_apply, add_mul,
+          Finset.sum_add_distrib, q]
+      smul_left := fun u v r => by simp only [map_smul, Finsupp.coe_smul, Pi.smul_apply,
+          smul_eq_mul, mul_assoc, conj_trivial, Finset.mul_sum, q]
       definite := hq_def }
   let : NormedAddCommGroup V := @InnerProductSpace.Core.toNormedAddCommGroup ℝ V _ _ _ core
   let : InnerProductSpace ℝ V := InnerProductSpace.ofCore core.toCore
@@ -519,7 +523,8 @@ theorem baseChange_invariant {ρ : Representation ℚ G V} {b : BilinForm ℚ V}
   induction x using TensorProduct.inductionOn with
   | tmul a v =>
     induction y using TensorProduct.inductionOn with
-    | tmul a' w => simp [hinv]
+    | tmul a' w => simp only [realRep_apply, LinearMap.baseChange_tmul, BilinForm.baseChange_tmul,
+        hinv]
     | add y y' hy hy' => simp only [map_add, hy, hy']
   | add x x' hx hx' => simp only [map_add, LinearMap.add_apply, hx, hx']
 

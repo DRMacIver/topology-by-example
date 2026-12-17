@@ -211,8 +211,8 @@ def prodChainComplexHomologyEquiv {R : Type} [CommRing R]
     (prodChainComplex K L).homology n ≃ₗ[R] K.homology n × L.homology n where
   toFun x := (HomologicalComplex.homologyMap (prodChainFst K L) n x,
     HomologicalComplex.homologyMap (prodChainSnd K L) n x)
-  map_add' x y := by simp
-  map_smul' r x := by simp
+  map_add' x y := by simp only [map_add, Prod.mk_add_mk]
+  map_smul' r x := by simp only [map_smul, RingHom.id_apply, Prod.smul_mk]
   invFun p := HomologicalComplex.homologyMap (prodChainInl K L) n p.1 +
     HomologicalComplex.homologyMap (prodChainInr K L) n p.2
   left_inv x := by
@@ -816,7 +816,7 @@ theorem mayerVietoris_surjective_zero (R : Type) [CommRing R] {X : Type u} [Topo
     (HomologicalComplex.shortExact_iff_degreewise_shortExact S).mp hS 0 |>.epi_g
   have : Epi (HomologicalComplex.opcyclesMap S.g 0) := by
     have hcomp : S.X₂.pOpcycles 0 ≫ HomologicalComplex.opcyclesMap S.g 0 =
-        S.g.f 0 ≫ S.X₃.pOpcycles 0 := by simp
+        S.g.f 0 ≫ S.X₃.pOpcycles 0 := by simp only [HomologicalComplex.p_opcyclesMap]
     have : Epi (S.X₂.pOpcycles 0 ≫ HomologicalComplex.opcyclesMap S.g 0) := by
       rw [hcomp]; infer_instance
     exact epi_of_epi (S.X₂.pOpcycles 0) (HomologicalComplex.opcyclesMap S.g 0)
@@ -826,7 +826,8 @@ theorem mayerVietoris_surjective_zero (R : Type) [CommRing R] {X : Type u} [Topo
     ShortComplex.isIso_homologyι (S.X₃.sc 0) (S.X₃.shape 0 _ (by simp))
   have : Epi (HomologicalComplex.homologyMap S.g 0) := by
     have hcomp : HomologicalComplex.homologyMap S.g 0 ≫ S.X₃.homologyι 0 =
-        S.X₂.homologyι 0 ≫ HomologicalComplex.opcyclesMap S.g 0 := by simp
+        S.X₂.homologyι 0 ≫ HomologicalComplex.opcyclesMap S.g 0 := by simp only [
+            HomologicalComplex.homologyι_naturality]
     have h' : HomologicalComplex.homologyMap S.g 0 =
         S.X₂.homologyι 0 ≫ HomologicalComplex.opcyclesMap S.g 0 ≫
           inv (S.X₃.homologyι 0) := by
@@ -1019,8 +1020,9 @@ def mayerVietorisH1OfBoolInter (R : Type) [CommRing R]
     exact ⟨fun ⟨ha, _⟩ ↦ h1.mp ha, fun hr ↦ ⟨h1.mpr hr, h2.mpr hr⟩⟩
   let eKer : LinearMap.ker (mayerVietorisIn R U V 0) ≃ₗ[R] R :=
     { toFun := fun x ↦ (eUV.symm x.val).1
-      map_add' := fun x y ↦ by simp
-      map_smul' := fun r x ↦ by simp
+      map_add' := fun x y ↦ by simp only [Submodule.coe_add, map_add, Prod.fst_add]
+      map_smul' := fun r x ↦ by simp only [SetLike.val_smul, map_smul, Prod.smul_fst, smul_eq_mul,
+          RingHom.id_apply]
       invFun := fun r ↦ ⟨eUV (r, -r), (hmem r (-r)).mpr (add_neg_cancel r)⟩
       left_inv := fun ⟨x, hx⟩ ↦ by
         apply Subtype.ext
@@ -1078,7 +1080,7 @@ def euclSphereZeroHomeomorphBool : EuclSphere 0 ≃ₜ Bool where
     ext i
     fin_cases i
     rcases hcases with h1 | h2
-    · simp [h1]
+    · simp only [Nat.reduceAdd, Fin.isValue, h1, zero_le_one, decide_true, ↓reduceIte, Fin.zero_eta]
     · simp [h2]
   right_inv b := by cases b <;> simp
   continuous_toFun := by
@@ -1304,12 +1306,14 @@ theorem euclSphereLower_contractible (k : ℕ) :
       continuous_toFun := hH_cont
       map_zero_left := fun x ↦ by
         apply Subtype.ext; apply Subtype.ext
-        have hw0 : w (0, x) = x.val.val := by simp [w]
+        have hw0 : w (0, x) = x.val.val := by simp only [Icc.coe_zero, sub_zero, one_smul,
+            zero_smul, add_zero, w]
         change ‖w (0, x)‖⁻¹ • w (0, x) = x.val.val
         rw [hw0, mem_sphere_zero_iff_norm.mp x.val.property, inv_one, one_smul]
       map_one_left := fun x ↦ by
         apply Subtype.ext; apply Subtype.ext
-        have hw1 : w (1, x) = (euclSphereSouthPole k).val := by simp [w]
+        have hw1 : w (1, x) = (euclSphereSouthPole k).val := by simp only [Icc.coe_one, sub_self,
+            zero_smul, one_smul, zero_add, w]
         change ‖w (1, x)‖⁻¹ • w (1, x) = (euclSphereSouthPole k).val
         rw [hw1, mem_sphere_zero_iff_norm.mp (euclSphereSouthPole k).property, inv_one, one_smul] }
   refine ⟨⟨{
@@ -1411,7 +1415,7 @@ def euclSphereInterHomotopyEquiv (k : ℕ) :
     ext y
     have hp : proj (invFun y) = y.val := by
       ext i
-      simp [proj, invFun]
+      simp only [ContinuousMap.coe_mk, Fin.snoc_castSucc, invFun, proj]
     change (‖proj (invFun y)‖⁻¹ • proj (invFun y)) _ = y.val _
     rw [hp, mem_sphere_zero_iff_norm.mp y.property, inv_one, one_smul]
   -- Deformation retraction `invFun.comp toFun ≃ id` via shrinking the last coordinate.
@@ -1483,15 +1487,16 @@ def euclSphereInterHomotopyEquiv (k : ℕ) :
         have hv0 : v (0, x) = x.val.val := by
           ext i
           refine Fin.lastCases ?_ (fun j ↦ ?_) i
-          · simp [v]
-          · simp [v]
+          · simp only [Icc.coe_zero, sub_zero, one_mul, Fin.snoc_last, v]
+          · simp only [Icc.coe_zero, sub_zero, one_mul, Fin.snoc_castSucc, v]
         change ‖v (0, x)‖⁻¹ • v (0, x) = x.val.val
         rw [hv0, mem_sphere_zero_iff_norm.mp x.val.property, inv_one, one_smul]
       map_one_left := fun x ↦ by
         apply Subtype.ext; apply Subtype.ext
         have hv1_norm : ‖v (1, x)‖ = ‖proj x‖ := by
           have hsq : ‖v (1, x)‖ ^ 2 = ‖proj x‖ ^ 2 := by
-            rw [hv_norm_sq (1, x)]; simp
+            rw [hv_norm_sq (1, x)]; simp only [Icc.coe_one, sub_self, zero_mul, ne_eq,
+                OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero]
           nlinarith [norm_nonneg (v (1, x)), norm_nonneg (proj x)]
         ext i
         refine Fin.lastCases ?_ (fun j ↦ ?_) i
@@ -1543,11 +1548,12 @@ theorem euclSphere_pathConnected (k : ℕ) : PathConnectedSpace (EuclSphere (k +
   have hzU : z ∈ euclSphereLower k := by
     have h0ne : (0 : Fin (k + 2)) ≠ Fin.last (k + 1) := by
       intro h; have := congrArg Fin.val h; simp at this
-    simp [euclSphereLower, z, h0ne.symm]
+    simp only [euclSphereLower, mem_ofPred_eq, h0ne.symm, ↓reduceIte, zero_lt_one, z]
   have hzV : z ∈ euclSphereUpper k := by
     have h0ne : (0 : Fin (k + 2)) ≠ Fin.last (k + 1) := by
       intro h; have := congrArg Fin.val h; simp at this
-    simp [euclSphereUpper, z, h0ne.symm]
+    simp only [euclSphereUpper, mem_ofPred_eq, h0ne.symm, ↓reduceIte, Left.neg_neg_iff,
+        zero_lt_one, z]
   have hjoin : ∀ x : EuclSphere (k + 1), Joined z x := by
     intro x
     have hx : x ∈ euclSphereLower k ∨ x ∈ euclSphereUpper k := by
@@ -1985,7 +1991,8 @@ def singularHomologyCircleProdSuccEquiv (R : Type) [CommRing R]
       have hδeq : mayerVietorisBoundary R hU hV hUV n z = eUV n (a, b) := by
         rw [← hab, LinearEquiv.apply_symm_apply]
       have ha0 : a = 0 := by
-        have hq : qMap z = a := by simp [qMap, hab]
+        have hq : qMap z = a := by simp only [LinearMap.coe_comp, LinearMap.coe_fst,
+            LinearEquiv.coe_toLinearMap, Function.comp_apply, hab, qMap]
         rw [← hq, hq0]
       have hin0 : mayerVietorisIn R U V n (eUV n (a, b)) = 0 := by
         rw [← hδeq]
@@ -2053,8 +2060,9 @@ def singularHomologyTorusEquiv (R : Type) [CommRing R] :
     ⟨(singularHomologyCircleProdSuccEquiv R Circle 0).trans (eC.2.1.prodCongr eC.1),
       ⟨(singularHomologyCircleProdSuccEquiv R Circle 1).trans
           ({ toFun := fun p ↦ eC.2.1 p.2
-             map_add' := fun p q ↦ by simp
-             map_smul' := fun r p ↦ by simp
+             map_add' := fun p q ↦ by simp only [Nat.reduceAdd, Prod.snd_add, map_add]
+             map_smul' := fun r p ↦ by simp only [Nat.reduceAdd, Prod.smul_snd, map_smul,
+                 smul_eq_mul, RingHom.id_apply]
              invFun := fun r ↦ (0, eC.2.1.symm r)
              left_inv := fun ⟨a, b⟩ ↦ by
                have : Subsingleton (SingularHomology R Circle 2) := eC.2.2 2 le_rfl

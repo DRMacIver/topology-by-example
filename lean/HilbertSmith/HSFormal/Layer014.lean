@@ -132,13 +132,13 @@ def dual (C : BasedComplex) (N : ℕ) (hN : C.DimLE N) : BasedComplex where
     rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, ← Matrix.mul_assoc, Matrix.mul_assoc _ C.sgn,
       sgn_mul_d_transpose, Matrix.mul_neg, Matrix.neg_mul, ← Matrix.mul_assoc,
       ← transpose_mul, C.d_d, Matrix.mul_assoc, sgn_mul_sgn]
-    simp
+    simp only [transpose_zero, mul_one, neg_zero, smul_zero]
 
 theorem dual_d (hN : C.DimLE N) : (C.dual N hN).d = (-1 : ℚ) ^ N • (C.dᵀ * C.sgn) := rfl
 
 theorem dual_d_apply (hN : C.DimLE N) (σ τ : C.X) :
     (C.dual N hN).d σ τ = (-1) ^ N * ((-1) ^ C.deg τ * C.d τ σ) := by
-  simp [sgn, mul_diagonal, mul_comm]
+  simp only [sgn, Matrix.smul_apply, mul_diagonal, transpose_apply, mul_comm, smul_eq_mul]
 
 theorem dimLE_dual (hN : C.DimLE N) : (C.dual N hN).DimLE N := fun _ ↦ Nat.sub_le _ _
 
@@ -147,7 +147,7 @@ theorem dual_sgn (hN : C.DimLE N) : (C.dual N hN).sgn = (-1 : ℚ) ^ N • C.sgn
   simp only [sgn, Matrix.smul_apply, diagonal_apply, smul_eq_mul]
   split_ifs with h
   · subst h; exact neg_one_pow_sub (hN σ)
-  · simp
+  · simp only [mul_zero]
 
 theorem dual_aug (hN : C.DimLE N) (σ : C.X) :
     (C.dual N hN).aug σ = if C.deg σ = N then 1 else 0 := by
@@ -160,7 +160,7 @@ theorem dual_aug (hN : C.DimLE N) (σ : C.X) :
 /-- Every diagonal matrix has degree `0`. -/
 theorem hasDeg_diagonal (v : C.X → ℚ) : HasDeg C C 0 (diagonal v) := fun σ τ h ↦ by
   by_cases hs : σ = τ
-  · simp [hs]
+  · simp only [hs, add_zero]
   · exact (h (diagonal_apply_ne _ hs)).elim
 
 theorem HasDeg.transpose {k : ℤ} {u : Matrix D.X C.X ℚ} (hC : C.DimLE N) (hD : D.DimLE N)
@@ -307,7 +307,7 @@ def bidual (C : BasedComplex) (N : ℕ) (hN : C.DimLE N) :
     ext σ τ
     simp only [eps, mul_diagonal, diagonal_mul, Matrix.smul_apply, smul_eq_mul]
     by_cases h : C.d σ τ = 0
-    · simp [h]
+    · simp only [h, zero_mul, mul_zero]
     · rw [C.d_deg σ τ h, pow_succ]; ring
 
 /-- The inverse bidual map, again multiplication by `ε`. -/
@@ -324,7 +324,7 @@ def bidualInv (C : BasedComplex) (N : ℕ) (hN : C.DimLE N) :
     ext σ τ
     simp only [eps, mul_diagonal, diagonal_mul, Matrix.smul_apply, smul_eq_mul]
     by_cases h : C.d σ τ = 0
-    · simp [h]
+    · simp only [h, zero_mul, mul_zero]
     · have := neg_one_pow_mul_self (N + 1)
       rw [C.d_deg σ τ h, pow_succ ((-1 : ℚ) ^ (N + 1)) (C.deg σ)]
       linear_combination (C.d σ τ * ((-1 : ℚ) ^ (N + 1)) ^ C.deg σ) * this
@@ -349,7 +349,7 @@ theorem transpose_f (hC : C.DimLE N) (hD : D.DimLE N) (φ : Hom (C.dual N hC) D)
 theorem transpose_f_apply (hC : C.DimLE N) (hD : D.DimLE N) (φ : Hom (C.dual N hC) D)
     (σ : C.X) (τ : D.X) :
     (transpose hC hD φ).f σ τ = ((-1 : ℚ) ^ (N + 1)) ^ C.deg σ * φ.f τ σ := by
-  simp [transpose_f, eps, diagonal_mul]
+  simp only [transpose_f, eps, diagonal_mul, transpose_apply]
 
 /-- `T² = 1`. -/
 @[simp]
@@ -358,7 +358,7 @@ theorem transpose_transpose (hC : C.DimLE N) (hD : D.DimLE N) (φ : Hom (C.dual 
   ext σ τ
   rw [transpose_f_apply, transpose_f_apply, ← mul_assoc]
   by_cases h : φ.f σ τ = 0
-  · simp [h]
+  · simp only [h, mul_zero]
   · have := φ.deg0 σ τ h
     have := hC τ
     rw [eps_pow_mul_eps_pow (a := D.deg σ) (b := C.deg τ) (by simp only [dual] at *; omega),
@@ -382,7 +382,7 @@ theorem transpose_comp {C₁ D₁ : BasedComplex} (hC : C.DimLE N) (hD : D.DimLE
     ext σ τ
     simp only [eps, diagonal_mul, mul_diagonal]
     by_cases h : a.f σ τ = 0
-    · simp [h]
+    · simp only [h, mul_zero, zero_mul]
     · rw [show C₁.deg σ = C.deg τ by have := a.deg0 σ τ h; omega]; ring
   apply Hom.ext
   simp only [transpose_f, Hom.comp_f, Hom.dual_f, transpose_mul, Matrix.transpose_transpose,
@@ -502,7 +502,7 @@ theorem sgn_mul_slant {t : C.X × C.X → ℚ} (ht : IsHomog C N t) :
   ext σ τ
   simp only [sgn, diagonal_mul, mul_diagonal, slant_apply, Matrix.smul_apply, smul_eq_mul]
   by_cases h : t (σ, τ) = 0
-  · simp [h]
+  · simp only [h, mul_zero, zero_mul]
   · rw [← ht σ τ h, pow_add]
     have := neg_one_pow_mul_self (C.deg τ)
     linear_combination (-(-1 : ℚ) ^ C.deg σ * t (σ, τ)) * this
@@ -544,7 +544,7 @@ theorem transpose_slantHom (t : C.X × C.X → ℚ) (ht : IsHomog C N t)
   ext σ τ
   rw [transpose_f_apply, slant_apply, flipT, slantHom_f, slant_apply]
   by_cases h : t (τ, σ) = 0
-  · simp [h]
+  · simp only [h, mul_zero]
   · congr 1
     rw [← pow_mul]
     refine neg_one_pow_eq_of_zmod ?_
@@ -590,7 +590,7 @@ theorem sum_aug_mulVec {Δ : Diagonal C} (hΔ : IsLeftCounital Δ) (z : C.X → 
   simp_rw [mulVec, dotProduct, Finset.mul_sum, ← mul_assoc]
   rw [Finset.sum_comm]
   simp_rw [← Finset.sum_mul, hΔ τ]
-  simp
+  simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
 
 /-- `ε ∘ (z ∩) = ⟨-, z⟩` (the degree-0 augmentation of (8.6)). -/
 theorem aug_cap {Δ : Diagonal C} (hΔ : IsLeftCounital Δ) {z : C.X → ℚ} (hz : IsCycle C N z)
@@ -605,11 +605,11 @@ theorem aug_transpose_cap {Δ : Diagonal C} (hΔ : IsRightCounital Δ) {z : C.X 
     rw [transpose_f_apply]
     by_cases h : C.deg σ = 0
     · rw [h, pow_zero, one_mul]
-    · simp [aug, h]
+    · simp only [aug, h, ↓reduceIte, zero_mul]
   simp_rw [h, cap_f_apply, Finset.mul_sum, ← mul_assoc]
   rw [Finset.sum_comm]
   simp_rw [← Finset.sum_mul, hΔ τ]
-  simp
+  simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
 
 theorem aug_sym_cap {Δ : Diagonal C} (hΔ : IsLeftCounital Δ) (hΔ' : IsRightCounital Δ)
     {z : C.X → ℚ} (hz : IsCycle C N z) (τ : C.X) :
@@ -663,20 +663,20 @@ def dualTensor :
     simp only [Matrix.add_apply, kronecker_apply, Matrix.smul_apply, smul_eq_mul, sgn, diagonal_apply,
       Matrix.one_apply, mul_diagonal, transpose_apply]
     by_cases hc : c' = c <;> by_cases hd : d' = d
-    · subst hc hd; simp [d_self]
+    · subst hc hd; simp only [d_self, zero_mul, mul_zero, ↓reduceIte, mul_one, add_zero]
     · subst hc
       simp only [ite_true, ite_eq_right hd, ite_eq_right (Ne.symm hd), mul_zero, zero_add]
       by_cases h : D.d d d' = 0
-      · simp [h]
+      · simp only [h, zero_mul, mul_zero]
       · rw [D.d_deg d d' h]
         linear_combination D.d d d' * sign_dual_tensor₂ N M (C.deg c') (D.deg d)
     · subst hd
       simp only [ite_true, ite_eq_right hc, ite_eq_right (Ne.symm hc), mul_zero, add_zero, mul_one, zero_mul]
       by_cases h : C.d c c' = 0
-      · simp [h]
+      · simp only [h, zero_mul, mul_zero]
       · rw [C.d_deg c c' h]
         linear_combination C.d c c' * sign_dual_tensor₁ N M (C.deg c) (D.deg d')
-    · simp [hc, hd, Ne.symm hc, Ne.symm hd]
+    · simp only [hd, ↓reduceIte, mul_zero, hc, zero_mul, add_zero, Ne.symm hd, Ne.symm hc]
 
 /-- `C^{N-*} ⊗ D^{M-*} → (C ⊗ D)^{N+M-*}`, the inverse Koszul isomorphism. -/
 def tensorDual :
@@ -753,7 +753,7 @@ theorem IsCycle.tensor {z : C.X → ℚ} {z' : D.X → ℚ} (hz : IsCycle C N z)
     rw [hz.deg _ (left_ne_zero_of_mul h), hz'.deg _ (right_ne_zero_of_mul h)]
   cycle := by
     rw [tensor_d, add_mulVec, kronecker_mulVec_tmul, kronecker_mulVec_tmul, hz.cycle, hz'.cycle]
-    ext; simp
+    ext; simp only [Pi.zero_apply, one_mulVec, zero_mul, mul_zero, Pi.add_apply, add_zero]
 
 /-- `ε ∘ φ_{C⊗D} = ⟨-, z ⊗ z'⟩` when `ε ∘ φ_C = ⟨-, z⟩` and `ε ∘ φ_D = ⟨-, z'⟩`. -/
 theorem SymDuality.aug_tensor (P : SymDuality C N hC) (Q : SymDuality D M hD) {z : C.X → ℚ}
@@ -769,7 +769,7 @@ theorem SymDuality.aug_tensor (P : SymDuality C N hC) (Q : SymDuality D M hD) {z
       (-1) ^ (C.deg c' * (D.deg d' + M)) := fun _ _ ↦ by ring
   simp only [e, ← Finset.sum_mul, ← Finset.mul_sum, hP, hQ]
   by_cases h : z c' * z' d' = 0
-  · simp [h]
+  · simp only [h, zero_mul]
   · rw [hz.deg _ (left_ne_zero_of_mul h), hz'.deg _ (right_ne_zero_of_mul h), ← two_mul,
       mul_left_comm, pow_mul]
     norm_num
@@ -788,7 +788,7 @@ theorem slant_shuffle {t : C.X × C.X → ℚ} {t' : D.X × D.X → ℚ} (ht' : 
   ext ⟨c₁, d₁⟩ ⟨c₂, d₂⟩
   simp only [slant_apply, shuffle, koszul, mul_diagonal, kronecker_apply]
   by_cases h : t' (d₁, d₂) = 0
-  · simp [h]
+  · simp only [h, mul_zero, zero_mul]
   · rw [← ht' d₁ d₂ h, mul_comm]
     congr 1
     refine neg_one_pow_eq_of_zmod ?_
@@ -844,7 +844,7 @@ variable {p : ℕ} [Fact p.Prime] {X : Type*} [AddAction ℤ_[p] X]
 theorem iterate_vadd_one (k : ℕ) (x : X) :
     (fun y : X => (1 : ℤ_[p]) +ᵥ y)^[k] x = (k : ℤ_[p]) +ᵥ x := by
   induction k with
-  | zero => simp
+  | zero => simp only [Function.iterate_zero, id_eq, CharP.cast_eq_zero, zero_vadd]
   | succ k ih =>
     rw [Function.iterate_succ_apply', ih, vadd_vadd, Nat.cast_succ, add_comm]
 

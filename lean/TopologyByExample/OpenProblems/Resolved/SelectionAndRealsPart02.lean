@@ -74,11 +74,11 @@ private def takeSeq (x : Cantor) (n : ℕ) : List Bool :=
   List.ofFn (fun i : Fin n => x i)
 
 private lemma takeSeq_length (x : Cantor) (n : ℕ) : (takeSeq x n).length = n := by
-  simp [takeSeq]
+  simp only [takeSeq, List.length_ofFn]
 
 private lemma takeSeq_getElem (x : Cantor) (n i : ℕ) (h : i < (takeSeq x n).length) :
     (takeSeq x n)[i] = x i := by
-  simp [takeSeq]
+  simp only [takeSeq, List.getElem_ofFn]
 
 private lemma cyl_takeSeq (x : Cantor) (n : ℕ) : cyl (takeSeq x n) = PiNat.cylinder x n := by
   ext y
@@ -97,20 +97,21 @@ private lemma self_mem_cyl_takeSeq (x : Cantor) (n : ℕ) : x ∈ cyl (takeSeq x
 private lemma isOpen_cyl (s : List Bool) : IsOpen (cyl s) := by
   have heq : cyl s = ⋂ i : Fin s.length, (fun x : Cantor => x i.val) ⁻¹' {s[i.val]} := by
     ext x
-    simp [cyl, Fin.forall_iff]
+    simp only [cyl, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, Fin.forall_iff]
   rw [heq]
   exact isOpen_iInter_of_finite fun i => (isOpen_discrete _).preimage (continuous_apply i.val)
 
 private lemma isClosed_cyl (s : List Bool) : IsClosed (cyl s) := by
   have heq : cyl s = ⋂ i : Fin s.length, (fun x : Cantor => x i.val) ⁻¹' {s[i.val]} := by
     ext x
-    simp [cyl, Fin.forall_iff]
+    simp only [cyl, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, Fin.forall_iff]
   rw [heq]
   exact isClosed_iInter fun i => (isClosed_discrete _).preimage (continuous_apply i.val)
 
 private lemma cyl_nil : cyl [] = univ := by
   ext x
-  simp [cyl]
+  simp only [cyl, List.length_nil, not_lt_zero, IsEmpty.forall_iff, implies_true, ofPred_true,
+      mem_univ]
 
 private lemma cyl_antitone_prefix {s t : List Bool} (h : s <+: t) : cyl t ⊆ cyl s := by
   obtain ⟨u, rfl⟩ := h
@@ -148,10 +149,10 @@ private lemma isNowhereDense_singleton_cantor (x : Cantor) :
   refine ⟨fun i => if i < L then y i else !x i, ?_, ?_⟩
   · rw [PiNat.mem_cylinder_iff]
     intro i hi
-    simp [hi]
+    simp only [hi, ↓reduceIte]
   · intro hmem
     have hL := congr_fun hmem L
-    simp at hL
+    simp only [lt_self_iff_false, ↓reduceIte, Bool.not_eq_eq_eq_not, Bool.eq_not_self] at hL
 
 private lemma not_isMeagre_of_open_nonempty {X : Type*} [TopologicalSpace X] [BaireSpace X]
     {U : Set X} (hU : IsOpen U) (hne : U.Nonempty) : ¬ IsMeagre U := by
@@ -175,7 +176,7 @@ private lemma covNdC_set_nonempty :
   · rintro _ ⟨x, rfl⟩
     exact ⟨isClosed_singleton, isNowhereDense_singleton_cantor x⟩
   · ext x
-    simp
+    simp only [sUnion_range, mem_iUnion, mem_singleton_iff, exists_eq', mem_univ]
 
 private lemma exists_cover_covNdC :
     ∃ ℱ : Set (Set Cantor),
@@ -228,7 +229,7 @@ private lemma covMeagre_set_nonempty :
     have h2 : x + ε / 2 = r := interior_subset (hball hmem)
     linarith
   · ext r
-    simp
+    simp only [sUnion_range, mem_iUnion, mem_singleton_iff, exists_eq', mem_univ]
 
 private lemma exists_cover_covMeagre :
     ∃ ℱ : Set (Set ℝ), (∀ M ∈ ℱ, IsMeagre M) ∧ ⋃₀ ℱ = univ ∧ #ℱ = covMeagre :=
@@ -266,7 +267,7 @@ private lemma countable_eventuallyConst : eventuallyConst.Countable := by
       (⋃ N : ℕ, {x : Cantor | ∀ n ≥ N, x n = false}) ∪
       (⋃ N : ℕ, {x : Cantor | ∀ n ≥ N, x n = true}) := by
     ext x
-    simp [eventuallyConst]
+    simp only [eventuallyConst, ge_iff_le, mem_ofPred_eq, mem_union, mem_iUnion]
   rw [heq]
   exact (hconst false).union (hconst true)
 
@@ -338,7 +339,8 @@ private lemma eq_of_val_eq_of_notMem_eventuallyConst {x y : Cantor}
     have hbx : blk x 0 (n + 1) = 2 * blk x 0 n + 1 := by
       rw [blk_succ, zero_add, hxn]; simp [bit]
     have hby : blk y 0 (n + 1) = 2 * blk x 0 n := by
-      rw [blk_succ, zero_add, hyn, ← hblk]; simp [bit]
+      rw [blk_succ, zero_add, hyn, ← hblk]; simp only [bit, Bool.false_eq_true, ↓reduceIte,
+          add_zero]
     have hyub : val y ≤ (blk x 0 (n + 1) : ℝ) / 2 ^ (n + 1) := by
       have h1 := (isExp_val y (n + 1)).2
       rw [hby] at h1
@@ -351,7 +353,7 @@ private lemma eq_of_val_eq_of_notMem_eventuallyConst {x y : Cantor}
       have hidx : k - (n + 1) + (n + 1) = k := Nat.sub_add_cancel hk
       have hterm : term (k - (n + 1) + (n + 1)) (x (k - (n + 1) + (n + 1))) =
           ((1 : ℝ) / 2) ^ (k + 1) := by
-        rw [hidx, hxk']; simp [term]
+        rw [hidx, hxk']; simp only [term, ↓reduceIte, one_div, inv_pow]
       rw [hterm] at hle
       have hpos : (0 : ℝ) < ((1 : ℝ) / 2) ^ (k + 1) := by positivity
       linarith
@@ -375,12 +377,12 @@ private lemma isNowhereDense_val_image {F : Set Cantor} (hFc : IsClosed F)
   have ha0 : 0 ≤ r - ε / 2 := by
     obtain ⟨x, -, hx⟩ := hsub ⟨le_rfl, by linarith⟩
     have := (isExp_val x 0).1
-    simp [blk] at this
+    simp only [blk, CharP.cast_eq_zero, pow_zero, one_mul] at this
     linarith
   have hb1 : r + ε / 2 ≤ 1 := by
     obtain ⟨x, -, hx⟩ := hsub ⟨by linarith, le_rfl⟩
     have := (isExp_val x 0).2
-    simp [blk] at this
+    simp only [pow_zero, one_mul, blk, CharP.cast_eq_zero, zero_add] at this
     linarith
   have hlen : 0 < (r + ε / 2) - (r - ε / 2) := by linarith
   obtain ⟨L, hL⟩ := pow_unbounded_of_one_lt (2 / ((r + ε / 2) - (r - ε / 2)))
@@ -426,7 +428,7 @@ private lemma isNowhereDense_val_image {F : Set Cantor} (hFc : IsClosed F)
   have hm_union : IsMeagre (F ∪ eventuallyConst) := by
     have hD : IsMeagre eventuallyConst := by
       have : eventuallyConst = ⋃ x ∈ eventuallyConst, ({x} : Set Cantor) := by
-        ext x; simp
+        ext x; simp only [biUnion_of_singleton]
       rw [this]
       exact isMeagre_biUnion countable_eventuallyConst fun x _ =>
         (isNowhereDense_singleton_cantor x).isMeagre
@@ -526,12 +528,12 @@ private lemma walk_succ_true {P : Type} [Preorder P] (e : ℕ → P) (p₀ : P) 
     walk e p₀ x (n + 1) =
       (if Classical.propDecidable (e (walk e p₀ x n).2 ≤ (walk e p₀ x n).1) |>.decide
         then e (walk e p₀ x n).2 else (walk e p₀ x n).1, 0) := by
-  simp [walk, hx]
+  simp only [walk, hx, ↓reduceIte, decide_eq_true_eq]
 
 private lemma walk_succ_false {P : Type} [Preorder P] (e : ℕ → P) (p₀ : P) (x : Cantor) (n : ℕ)
     (hx : x n = false) :
     walk e p₀ x (n + 1) = ((walk e p₀ x n).1, (walk e p₀ x n).2 + 1) := by
-  simp [walk, hx]
+  simp only [walk, hx, Bool.false_eq_true, ↓reduceIte]
 
 private lemma walk_congr {P : Type} [Preorder P] (e : ℕ → P) (p₀ : P) {x y : Cantor} :
     ∀ n, (∀ i < n, x i = y i) → walk e p₀ x n = walk e p₀ y n
@@ -551,7 +553,7 @@ private lemma walk_fst_antitone {P : Type} [Preorder P] (e : ℕ → P) (p₀ : 
     · rw [@decide_eq_true _ (Classical.propDecidable _) hle]
       simpa using hle
     · rw [@decide_eq_false _ (Classical.propDecidable _) hle]
-      simp
+      simp only [Bool.false_eq_true, ↓reduceIte, Std.le_refl]
 
 /-- Miller's Lemma 2: for any countable nonempty preorder `P` and `< covNdC` dense subsets of `P`,
 there is an antitone sequence in `P` meeting every dense subset. -/
@@ -595,7 +597,7 @@ private lemma exists_antitone_meets_dense {P : Type} [Preorder P] [Nonempty P] [
     have hw_cyl : w ∈ PiNat.cylinder x L := by
       rw [PiNat.mem_cylinder_iff]
       intro i hi
-      simp [w, hi]
+      simp only [Bool.ite_true_right, Bool.or_false, Bool.ite_true_left, hi, ↓reduceIte, w]
     have hwL : walk e p₀ w L = walk e p₀ x L :=
       walk_congr e p₀ L (fun i hi => by simp [w, hi])
     have hwL_true : w L = true := by simp [w]
@@ -997,7 +999,7 @@ public theorem disproved : ¬ CofCovMeagreCanBeCountable := by
     induction n with
     | zero =>
       have heq : I_n 0 = {i : I | (f i).1 = 0} := by
-        ext i; simp [I_n]
+        ext i; simp only [nonpos_iff_eq_zero, mem_ofPred_eq, I_n]
       rw [heq]
       exact lt_of_le_of_lt (hlayer_le 0) (hμ_lt 0)
     | succ n ih =>
@@ -1019,7 +1021,7 @@ public theorem disproved : ¬ CofCovMeagreCanBeCountable := by
         x₁, ⟨fun i hi => by simp [x₁, hi], trivial⟩, ?_⟩
       intro heq
       have h := congr_fun heq s.length
-      simp [x₀, x₁] at h
+      simp only [lt_self_iff_false, ↓reduceDIte, Bool.false_eq_true, x₀, x₁] at h
     · intro i s _
       by_contra hall
       push Not at hall

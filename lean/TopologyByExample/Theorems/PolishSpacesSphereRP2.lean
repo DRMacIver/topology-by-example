@@ -112,7 +112,7 @@ private theorem finiteDimensional_of_finite_open_closed_cover {X : Type*} [Topol
   · intro x
     have heq : {i : Fin m | x ∈ ⋃ k, G k i} = ⋃ k : Fin d, {i : Fin m | x ∈ G k i} := by
       ext i
-      simp
+      simp only [mem_iUnion, mem_ofPred_eq]
     rw [heq]
     have hcard : (⋃ k : Fin d, {i : Fin m | x ∈ G k i}).ncard ≤
         ∑ k : Fin d, {i : Fin m | x ∈ G k i}.ncard := by
@@ -130,7 +130,8 @@ private theorem finiteDimensional_of_finite_open_closed_cover {X : Type*} [Topol
     calc (⋃ k : Fin d, {i : Fin m | x ∈ G k i}).ncard
         ≤ ∑ k : Fin d, {i : Fin m | x ∈ G k i}.ncard := hcard
       _ ≤ ∑ _k : Fin d, (N + 1) := Finset.sum_le_sum fun k _ ↦ hGord k x
-      _ = d * (N + 1) := by simp
+      _ = d * (N + 1) := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+          Nat.nsmul_eq_mul]
       _ ≤ d * (N + 1) + 1 := Nat.le_succ _
 
 /-- Radial tent bump function `max 0 (1 - ‖z - q₀‖ / r)` on `ℝ × ℝ`. -/
@@ -219,7 +220,8 @@ private def planeBumpHomeomorph (q₀ : ℝ × ℝ) (r : ℝ) (hr : 0 < r) (v : 
 private lemma planeBumpHomeomorph_self (q₀ : ℝ × ℝ) (r : ℝ) (hr : 0 < r) (v : ℝ × ℝ)
     (hv : ‖v‖ ≤ r / 2) : planeBumpHomeomorph q₀ r hr v hv q₀ = q₀ + v := by
   change q₀ + planeBump q₀ r q₀ • v = q₀ + v
-  simp [planeBump]
+  simp only [planeBump, sub_self, norm_zero, zero_div, sub_zero, zero_le_one, sup_of_le_right,
+      one_smul]
 
 private lemma planeBumpHomeomorph_eq_self (q₀ : ℝ × ℝ) (r : ℝ) (hr : 0 < r) (v : ℝ × ℝ)
     (hv : ‖v‖ ≤ r / 2) {z : ℝ × ℝ} (hz : z ∉ Metric.ball q₀ r) :
@@ -228,7 +230,7 @@ private lemma planeBumpHomeomorph_eq_self (q₀ : ℝ × ℝ) (r : ℝ) (hr : 0 
   rw [Metric.mem_ball, dist_eq_norm, not_lt] at hz
   have h1 : 1 ≤ ‖z - q₀‖ / r := (one_le_div hr).2 hz
   have h0 : planeBump q₀ r z = 0 := max_eq_left (by linarith)
-  simp [h0]
+  simp only [h0, zero_smul, add_zero]
 
 /-- Glue a map that is continuous on an open set `W` and equals the identity outside a closed
 subset `K ⊆ W` into a globally continuous map. -/
@@ -297,27 +299,27 @@ private theorem cdh_of_locally_plane {X : Type*} [TopologicalSpace X]
     by_cases hzW : z ∈ W
     · have hnotball : e ⟨z, hzW⟩ ∉ Metric.ball q₀ r := fun hmem ↦
         hzK ⟨⟨z, hzW⟩, ⟨e ⟨z, hzW⟩, Metric.ball_subset_closedBall hmem, by simp⟩, rfl⟩
-      simp [fwd, hzW, hb_fix _ hnotball]
-    · simp [fwd, hzW]
+      simp only [hzW, ↓reduceDIte, hb_fix _ hnotball, Homeomorph.symm_apply_apply, fwd]
+    · simp only [hzW, ↓reduceDIte, fwd]
   have hbwd_supp : ∀ z ∉ K, bwd z = z := by
     intro z hzK
     by_cases hzW : z ∈ W
     · have hnotball : e ⟨z, hzW⟩ ∉ Metric.ball q₀ r := fun hmem ↦
         hzK ⟨⟨z, hzW⟩, ⟨e ⟨z, hzW⟩, Metric.ball_subset_closedBall hmem, by simp⟩, rfl⟩
-      simp [bwd, hzW, hb_symm_fix _ hnotball]
-    · simp [bwd, hzW]
+      simp only [hzW, ↓reduceDIte, hb_symm_fix _ hnotball, Homeomorph.symm_apply_apply, bwd]
+    · simp only [hzW, ↓reduceDIte, bwd]
   have hfwd_contW : ContinuousOn fwd W := by
     rw [continuousOn_iff_continuous_domRestrict]
     refine (continuous_subtypeVal.comp
       (e.symm.continuous.comp (hb.continuous.comp e.continuous))).congr fun z ↦ ?_
     change (e.symm (hb (e z))).val = fwd z.val
-    simp [fwd, z.property]
+    simp only [z.property, ↓reduceDIte, Subtype.coe_eta, fwd]
   have hbwd_contW : ContinuousOn bwd W := by
     rw [continuousOn_iff_continuous_domRestrict]
     refine (continuous_subtypeVal.comp
       (e.symm.continuous.comp (hb.symm.continuous.comp e.continuous))).congr fun z ↦ ?_
     change (e.symm (hb.symm (e z))).val = bwd z.val
-    simp [bwd, z.property]
+    simp only [z.property, ↓reduceDIte, Subtype.coe_eta, bwd]
   have hfwd_cont : Continuous fwd :=
     continuous_of_eq_id_outside_closed hWo hKc hKW hfwd_contW hfwd_supp
   have hbwd_cont : Continuous bwd :=
@@ -332,7 +334,7 @@ private theorem cdh_of_locally_plane {X : Type*} [TopologicalSpace X]
       have hsub : (⟨fwd z, hmemW⟩ : W) = e.symm (hb (e ⟨z, hzW⟩)) :=
         Subtype.ext (by simp [fwd, hzW])
       rw [hsub, e.apply_symm_apply, hb.symm_apply_apply, e.symm_apply_apply]
-    · simp [fwd, bwd, hzW]
+    · simp only [hzW, ↓reduceDIte, bwd, fwd]
   have hright : RightInverse bwd fwd := by
     intro z
     by_cases hzW : z ∈ W
@@ -343,7 +345,7 @@ private theorem cdh_of_locally_plane {X : Type*} [TopologicalSpace X]
       have hsub : (⟨bwd z, hmemW⟩ : W) = e.symm (hb.symm (e ⟨z, hzW⟩)) :=
         Subtype.ext (by simp [bwd, hzW])
       rw [hsub, e.apply_symm_apply, hb.apply_symm_apply, e.symm_apply_apply]
-    · simp [fwd, bwd, hzW]
+    · simp only [hzW, ↓reduceDIte, fwd, bwd]
   let h : X ≃ₜ X :=
     { toFun := fwd
       invFun := bwd
@@ -413,7 +415,8 @@ private lemma one_add_X_sq_cube_ne_sq (P : ℝ[X]) : ((1 : ℝ[X]) + X ^ 2) ^ 3 
       _ = Q ^ 2 := hC
   have hne1 : (X - C Complex.I : ℂ[X]) ^ 3 ≠ 0 := pow_ne_zero 3 (X_sub_C_ne_zero Complex.I)
   have hne2 : (X + C Complex.I : ℂ[X]) ^ 3 ≠ 0 := by
-    have hX : (X + C Complex.I : ℂ[X]) = X - C (-Complex.I) := by simp [sub_neg_eq_add]
+    have hX : (X + C Complex.I : ℂ[X]) = X - C (-Complex.I) := by simp only [map_neg,
+        sub_neg_eq_add]
     rw [hX]
     exact pow_ne_zero 3 (X_sub_C_ne_zero (-Complex.I))
   have hQne : Q ≠ 0 := by
@@ -936,7 +939,7 @@ theorem hairy_ball_sphere2 (v : S² → E₃) (hv : Continuous v)
     intro t ht
     have hve := hvol_eq t (abs_lt.2 ht)
     have hPeval : P.eval t = 1 + (c₁ / V) * t + (c₂ / V) * t ^ 2 + (c₃ / V) * t ^ 3 := by
-      simp [P]
+      simp only [map_one, eval_add, eval_one, eval_mul, eval_C, eval_X, eval_pow, P]
     have hdiv : (Real.sqrt (1 + t ^ 2)) ^ 3 = P.eval t := by
       rw [hPeval]
       have hVne : V ≠ 0 := hV_pos.ne'
@@ -949,7 +952,7 @@ theorem hairy_ball_sphere2 (v : S² → E₃) (hv : Continuous v)
       calc (1 + t ^ 2) ^ 3 = (Real.sqrt (1 + t ^ 2) ^ 2) ^ 3 := by
             rw [Real.sq_sqrt (by positivity)]
         _ = (Real.sqrt (1 + t ^ 2) ^ 3) ^ 2 := by ring
-    simp [IsRoot.def, hsq]
+    simp only [IsRoot.def, eval_sub, eval_pow, eval_add, eval_one, eval_X, hsq, sub_self]
   have hQ0 : ((1 : ℝ[X]) + X ^ 2) ^ 3 - P ^ 2 = 0 := by
     by_contra hne
     have hfin : ({t : ℝ | (((1 : ℝ[X]) + X ^ 2) ^ 3 - P ^ 2).IsRoot t}).Finite :=
@@ -1123,7 +1126,7 @@ theorem realProjectivePlane_bihomogeneous : BihomogeneousSpace RealProjectivePla
       change Projectivization.mk ℝ (householder ((x : E₃) - (y : E₃)) (x : E₃)) _ =
         Projectivization.mk ℝ (y : E₃) _
       refine (Projectivization.mk_eq_mk_iff' ℝ _ _ _ _).2 ⟨1, ?_⟩
-      simp [householder_swap_left hxy]
+      simp only [one_smul, householder_swap_left hxy]
     refine ⟨rp2Reflection hd, h1, ?_⟩
     have hinvol : ∀ p, rp2Reflection hd (rp2Reflection hd p) = p := fun p ↦
       (rp2Reflection hd).left_inv p
@@ -1327,7 +1330,7 @@ theorem sphere_not_contractible : ¬ContractibleSpace S² := by
                   inv_mul_cancel₀ (norm_ne_zero_iff.2 (htoE_ne (Y q') h))]⟩ : S²)) q := by
             refine hval.congr ?_
             filter_upwards [hne_nhds] with q' hq'
-            simp [hq']
+            simp only [comp_apply, hq', ↓reduceDIte]
           exact Topology.IsInducing.subtypeVal.continuousAt_iff.2 hval'
         exact H.continuous.continuousAt.comp (ht_cont.prodMk hu_cont)
       refine hrAux_cont.congr ?_
@@ -1374,7 +1377,7 @@ theorem sphere_not_contractible : ¬ContractibleSpace S² := by
     linarith
   have hy_norm : ‖y‖ = 1 := by
     have heq : y = (-(infNorm (r q))⁻¹) • (fun i : Fin 3 ↦ (r q : E₃) i) := by
-      ext i; simp [hy_eq i, div_eq_inv_mul]
+      ext i; simp only [hy_eq i, div_eq_inv_mul, Pi.smul_apply, smul_eq_mul, neg_mul]
     rw [heq, norm_smul, Real.norm_eq_abs, abs_neg, abs_of_pos (inv_pos.2 (hinfNorm_pos (r q))),
       inv_mul_cancel₀ (hinfNorm_pos (r q)).ne']
   have hy_ne : y ≠ 0 := norm_ne_zero_iff.1 (by linarith)
@@ -1393,7 +1396,7 @@ theorem sphere_not_contractible : ¬ContractibleSpace S² := by
   have hinf_eq : infNorm (r q) = ‖toE y‖⁻¹ := by
     dsimp [infNorm]
     have hfn : (fun i : Fin 3 ↦ (r q : E₃) i) = ‖toE y‖⁻¹ • y := by
-      ext i; simp [hrq_eq, toE]
+      ext i; simp only [hrq_eq, PiLp.smul_apply, smul_eq_mul, Pi.smul_apply, toE]
     rw [hfn, norm_smul, Real.norm_of_nonneg (inv_nonneg.2 (norm_nonneg _)), hy_norm, mul_one]
   have hy_neg : y = -y := by
     ext i
@@ -1449,7 +1452,7 @@ theorem sphere_countableDenseHomogeneous : CountableDenseHomogeneousSpace S² :=
     | some q => q
   have hg_left : LeftInverse g f := fun q ↦ by
     dsimp [g, f]
-    simp
+    simp only [Homeomorph.symm_apply_apply]
   have hg_right : RightInverse g f := fun z ↦ by
     apply Subtype.ext
     dsimp [g, f]
@@ -1670,7 +1673,7 @@ private def rp2ChartHomeomorph (i : Fin 3) : rp2ChartDomain i ≃ₜ (ℝ × ℝ
       intro h0
       have hpos : 0 < RealProjectivePlane.proj (Projectivization.mk ℝ v hv) i i := hp
       rw [RealProjectivePlane.proj_mk] at hpos
-      simp [RealProjectivePlane.projMatrix, h0] at hpos
+      simp only [RealProjectivePlane.projMatrix, h0, mul_zero, zero_div, lt_self_iff_false] at hpos
     have hnorm : ‖v‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 hv)
     have hratio : ∀ j : Fin 3,
         RealProjectivePlane.proj (Projectivization.mk ℝ v hv) i j /
@@ -1830,7 +1833,7 @@ private lemma abs_projIcc_sub_le (a b : ℝ) :
       |a - b| := by
   have hmin : ∀ x y : ℝ, |min 1 x - min 1 y| ≤ |x - y| := fun x y ↦ by
     rcases le_total 1 x with hx | hx <;> rcases le_total 1 y with hy | hy
-    · simp [min_eq_left hx, min_eq_left hy]
+    · simp only [min_eq_left hx, min_eq_left hy, sub_self, abs_zero, abs_nonneg]
     · rw [min_eq_left hx, min_eq_right hy, abs_of_nonneg (by linarith),
         abs_of_nonneg (by linarith)]; linarith
     · rw [min_eq_right hx, min_eq_left hy, abs_of_nonpos (by linarith),
@@ -1938,7 +1941,7 @@ private theorem exists_continuous_homotopy_lift {K : Type*} [MetricSpace K] [Com
           inv_mul_cancel₀ (norm_ne_zero_iff.2 (hne x))]).congr fun x ↦ ?_
       apply Subtype.ext
       change _ = (liftStep (g k x) (H (gridT (k + 1), x)) : E₃)
-      simp [liftStep, hne x]
+      simp only [liftStep, ne_eq, hne x, not_false_eq_true, ↓reduceDIte]
   -- Define `Hlift (t, x)` on `[k/N, (k+1)/N] × K` via `liftStep (g k x) (H (t, x))`.
   let idx (t : unitInterval) : ℕ := min (N - 1) ⌊(t : ℝ) * (N : ℝ)⌋₊
   let Hlift : unitInterval × K → S² := fun p ↦ liftStep (g (idx p.1) p.2) (H p)
@@ -1970,7 +1973,7 @@ private theorem exists_continuous_homotopy_lift {K : Type*} [MetricSpace K] [Com
     rcases p with ⟨t, x⟩
     have hbi := hidx_bounds t
     by_cases heq : idx t = k
-    · simp [Hlift, heq]
+    · simp only [heq, Hlift]
     · rcases lt_or_gt_of_ne heq with hlt | hgt
       · have hcast : ((idx t : ℝ) + 1) / (N : ℝ) ≤ (k : ℝ) / (N : ℝ) :=
           div_le_div_of_nonneg_right (by exact_mod_cast (hlt : idx t + 1 ≤ k)) hNpos.le
@@ -2040,7 +2043,8 @@ private theorem exists_continuous_homotopy_lift {K : Type*} [MetricSpace K] [Com
       fun p ↦ ?_) _
     change _ = (Hlift p.val : E₃)
     rw [hpiece_eq k.val p.val p.property.1 p.property.2]
-    simp [liftStep, hne p.val p.property]
+    simp only [domRestrict_apply, liftStep, ne_eq, hne p.val p.property, not_false_eq_true,
+        ↓reduceDIte]
   have hcov : (⋃ k : Fin N, S k) = univ := eq_univ_of_forall fun p ↦ by
     have hN1 : 1 ≤ N := le_max_left 1 N₀
     have hle : idx p.1 ≤ N - 1 := min_le_left _ _
@@ -2050,7 +2054,8 @@ private theorem exists_continuous_homotopy_lift {K : Type*} [MetricSpace K] [Com
     refine ofSphere_liftStep_of_ne (projApply_ne_zero_of_proj_close ?_)
     rw [(hg_props (idx p.1)).2 p.2]
     exact hgridT_close (idx p.1) p.1 hbi.1 hbi.2 p.2
-  · have hidx0 : idx 0 = 0 := by simp [idx]
+  · have hidx0 : idx 0 = 0 := by simp only [Icc.coe_zero, zero_mul, Nat.floor_zero, zero_le,
+      inf_of_le_right, idx]
     change liftStep (g (idx 0) x) (H (0, x)) = h₀ x
     rw [hidx0, ← hinit x]
     exact liftStep_ofSphere_self (h₀ x)
@@ -2304,7 +2309,7 @@ theorem exists_continuous_lift_ofSphere (g : S² → RealProjectivePlane) (hg : 
           · have heq0 : (x : E₃) 2 = 0 := le_antisymm hle h0
             rwa [hg_agree x heq0] at hneg
       · have hle : (x : E₃) 2 ≤ 0 := le_of_not_ge h0
-        simp [glift, h0, hle]
+        simp only [Fin.isValue, h0, ↓reduceIte, false_and, hle, true_and, false_or, glift]
     rw [heq]
     exact (hHpos_c.inter (hCc.preimage hgPos_cont)).union (hHneg_c.inter (hCc.preimage hgNeg'_cont))
   refine ⟨glift, hglift_cont, fun x ↦ ?_⟩
