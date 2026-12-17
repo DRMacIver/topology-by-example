@@ -5,6 +5,7 @@ Authors: Lucas Wiman, Deklan Webster, Heather Macbeth, Alexander Bentkamp, Evgen
 -/
 module
 
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.InnerProductSpace.Adjoint

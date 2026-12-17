@@ -5,6 +5,8 @@ Authors: Evgenii Pavlov, Deklan Webster, Lucas Wiman
 -/
 module
 
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Topology.Category.LightProfinite.Sequence
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.Consolidated.DoubleMidset
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
