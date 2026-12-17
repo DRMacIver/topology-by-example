@@ -991,9 +991,11 @@ def discover_symbolic_reductions(
 ) -> list[SymbolicReduction]:
     """Automatically discover and SAT-verify Kolmogorov symbolic row reductions on ``target_props``.
 
-    Uses Lean-verified ``kolmogorov-quotient`` paired with ``single-point-blowup`` and
-    ``indiscrete-double``. Refines each guard cube automatically from SAT mismatch
-    diagnostics so the broadest verified guard is returned for any target property set.
+    Uses Lean-verified ``kolmogorov-quotient`` paired with the 10 Kolmogorov inverse
+    operators (``single-point-blowup``, ``indiscrete-double``,
+    ``indiscrete-{countable,continuum,power,super}-prod``, and
+    ``single-point-{countable,continuum,power,super}-blowup``). Refines each guard
+    cube automatically from SAT mismatch diagnostics and prunes subsumed guards.
     """
     th = engine.theory
     if "kolmogorov-quotient" not in engine.operators or "t0" not in th.var:
@@ -1007,10 +1009,34 @@ def discover_symbolic_reductions(
     canon_lit = ("t0", True)
     results: list[SymbolicReduction] = []
 
-    # Candidate inverse operators and smart refinement strategies when a property mismatches
+    prod_ops = {
+        "indiscrete-double",
+        "indiscrete-countable-prod",
+        "indiscrete-continuum-prod",
+        "indiscrete-power-prod",
+        "indiscrete-super-prod",
+    }
+    inf_ops = {
+        "indiscrete-countable-prod",
+        "indiscrete-continuum-prod",
+        "indiscrete-power-prod",
+        "indiscrete-super-prod",
+        "single-point-countable-blowup",
+        "single-point-continuum-blowup",
+        "single-point-power-blowup",
+        "single-point-super-blowup",
+    }
+    blowup_ops = {
+        "single-point-blowup",
+        "single-point-countable-blowup",
+        "single-point-continuum-blowup",
+        "single-point-power-blowup",
+        "single-point-super-blowup",
+    }
+
     # Maps mismatching property -> list of guard literal(s) to try adding to resolve it
     refinements: dict[str, list[tuple[tuple[str, bool], ...]]] = {
-        "anticompact": [(("anticompact", True),)],
+        "anticompact": [(("anticompact", True),), (("anticompact", False),)],
         "limit-point-compact": [(("limit-point-compact", True),), (("limit-point-compact", False),)],
         "biconnected": [(("biconnected", False),)],
         "has-dispersion-point": [(("has-dispersion-point", False),)],
@@ -1020,10 +1046,12 @@ def discover_symbolic_reductions(
         ],
         "arc-connected": [
             (("path-connected", False),),
+            (("arc-connected", True),),
             (("arc-connected", False),),
         ],
         "locally-arc-connected": [
             (("locally-path-connected", False),),
+            (("locally-arc-connected", True),),
             (("locally-arc-connected", False),),
         ],
         "countable": [(("countable", True),)],
@@ -1032,26 +1060,50 @@ def discover_symbolic_reductions(
         "cardinality-at-most-2-to-c": [(("countable", True),)],
     }
 
+    proj = None if len(target_props) == th.nvars else target_props
+    # Avoid slow per-guard modelcount calls on large projections when pyganak is unavailable
+    do_per_guard_count = count_collapsed and (_pyganak is not None or len(target_props) <= 28)
+    u_base_cache: list[int | None] = [None]
+    verified_guard_sets: list[frozenset[tuple[str, bool]]] = []
+
+    def is_subsumed(guard_lits: Sequence[tuple[str, bool]]) -> bool:
+        gs = frozenset(guard_lits)
+        return any(prev.issubset(gs) for prev in verified_guard_sets)
+
     def try_refine(inv_op: str, start_guard: list[tuple[str, bool]]) -> SymbolicReduction | None:
+        if any(p not in th.var for p, _ in start_guard):
+            return None
+        if is_subsumed(start_guard):
+            return None
         guard = list(start_guard)
         seen_props = {p for p, _ in guard}
-        proj = None if len(target_props) == th.nvars else target_props
-        u_base: int | None = None
-        for _step in range(12):
+        for _step in range(14):
             ok, mismatches, det_fwd = verify_symbolic_reduction(
                 engine, target_props, "kolmogorov-quotient", inv_op, guard, canon_lit, ambient
             )
             if ok:
                 g_tuple = tuple(dict.fromkeys(guard))
+                if is_subsumed(g_tuple):
+                    return None
                 b_clause = _guard_to_blocking_clause(th, g_tuple)
                 collapsed: int | None = None
-                if count_collapsed:
-                    if u_base is None:
-                        u_base, _ = th.count_zfc(proj, ambient=ambient)
+                if do_per_guard_count:
+                    if u_base_cache[0] is None:
+                        u_base_cache[0], _ = th.count_zfc(proj, ambient=ambient)
                     u_after, _ = th.count_zfc(proj, ambient=ambient, extra_clauses=[b_clause])
-                    collapsed = u_base - u_after
+                    collapsed = u_base_cache[0] - u_after
                     if collapsed <= 0:
                         return None
+                else:
+                    # Quick SAT check that guard is actually satisfiable under ambient
+                    amb_u = th.ambient_units(ambient)
+                    g_u = [(th.lit(p, v),) for p, v in g_tuple]
+                    with Solver(
+                        name="g4",
+                        bootstrap_with=[list(cl) for cl in (*th.zfc_clauses, *amb_u, *g_u)],
+                    ) as sg:
+                        if not sg.solve():
+                            return None
                 return SymbolicReduction(
                     canonical_op="kolmogorov-quotient",
                     inverse_op=inv_op,
@@ -1068,7 +1120,6 @@ def discover_symbolic_reductions(
                 for m in mismatches
             ):
                 return None
-            # Pick first mismatch and refine
             progressed = False
             for m in mismatches:
                 if m.startswith("<inv_nondet:"):
@@ -1077,24 +1128,37 @@ def discover_symbolic_reductions(
                     return None
                 else:
                     m_prop = m
-                # Special handling for cardinality / dispersion mismatches
                 cands = refinements.get(m_prop, [])
-                if m_prop == "limit-point-compact":
+                if m_prop == "anticompact":
+                    cands = (
+                        [(("anticompact", False),)]
+                        if inv_op in inf_ops
+                        else [(("anticompact", True),)]
+                    )
+                elif m_prop == "limit-point-compact":
                     cands = (
                         [(("limit-point-compact", False),)]
-                        if inv_op == "single-point-blowup"
+                        if inv_op in blowup_ops
                         else [(("limit-point-compact", True),)]
                     )
-                elif m_prop == "has-countable-dispersion-set" and inv_op == "indiscrete-double":
-                    # On indiscrete-double, has-countable-dispersion-set <-> countable
-                    cands = [
-                        (("countable", False), ("has-countable-dispersion-set", False)),
-                        (("countable", True),),
-                    ]
+                elif m_prop == "has-countable-dispersion-set":
+                    if inv_op in ("indiscrete-double", "indiscrete-countable-prod"):
+                        cands = [
+                            (("countable", False), ("has-countable-dispersion-set", False)),
+                            (("countable", True),),
+                        ]
+                    elif inv_op in (
+                        "indiscrete-continuum-prod",
+                        "indiscrete-power-prod",
+                        "indiscrete-super-prod",
+                        "single-point-continuum-blowup",
+                        "single-point-power-blowup",
+                        "single-point-super-blowup",
+                    ):
+                        cands = [(("has-countable-dispersion-set", False),)]
                 for add_lits in cands:
                     if any(p not in th.var for p, _ in add_lits):
                         continue
-                    # Don't contradict existing guard literals
                     conflict = False
                     for p, v in add_lits:
                         if any(gp == p and gv != v for gp, gv in guard):
@@ -1117,12 +1181,13 @@ def discover_symbolic_reductions(
                 return None
         return None
 
-    # Candidate starts for each available inverse operator
+    # Build candidate starts in order from broadest to most specific
     candidates: list[tuple[str, list[tuple[str, bool]]]] = []
+
+    # 1. Broad single-point-blowup & indiscrete-double (immediately wins entire ~t0 on smaller slices!)
     if "single-point-blowup" in engine.operators:
         candidates.append(("single-point-blowup", [("t0", False)]))
     if "indiscrete-double" in engine.operators:
-        # Try both general (uncountable, ~has-countable-dispersion-set) and countable branches
         if "limit-point-compact" in th.var:
             candidates.append(("indiscrete-double", [("t0", False), ("limit-point-compact", True)]))
             if "countable" in t_set and "has-countable-dispersion-set" in t_set:
@@ -1135,13 +1200,86 @@ def discover_symbolic_reductions(
         else:
             candidates.append(("indiscrete-double", [("t0", False)]))
 
-    seen_guards: set[frozenset[tuple[str, bool]]] = set()
+    # 2. Countable-dispersion-set branch on uncountable spaces (via KQ cardinality preservation!)
+    if "has-countable-dispersion-set" in t_set and "countable" in t_set:
+        if "single-point-countable-blowup" in engine.operators:
+            candidates.append(
+                (
+                    "single-point-countable-blowup",
+                    [
+                        ("t0", False),
+                        ("countable", False),
+                        ("has-countable-dispersion-set", True),
+                        ("anticompact", False),
+                        ("limit-point-compact", False),
+                    ],
+                )
+            )
+            candidates.append(
+                (
+                    "single-point-countable-blowup",
+                    [("t0", False), ("countable", True), ("anticompact", False), ("limit-point-compact", False)],
+                )
+            )
+        if "single-point-blowup" in engine.operators:
+            candidates.append(
+                (
+                    "single-point-blowup",
+                    [
+                        ("t0", False),
+                        ("countable", False),
+                        ("has-countable-dispersion-set", True),
+                        ("anticompact", True),
+                        ("limit-point-compact", False),
+                    ],
+                )
+            )
+        if "indiscrete-countable-prod" in engine.operators:
+            candidates.append(
+                (
+                    "indiscrete-countable-prod",
+                    [("t0", False), ("countable", True), ("anticompact", False), ("limit-point-compact", True)],
+                )
+            )
+
+    # 3. Uncountable cardinal bands (~has-countable-dispersion-set, ~anticompact)
+    card_bands: list[tuple[str, str, list[tuple[str, bool]]]] = [
+        ("indiscrete-continuum-prod", "single-point-continuum-blowup", [("cardinality-c", True)]),
+        (
+            "indiscrete-power-prod",
+            "single-point-power-blowup",
+            [("cardinality-less-than-c", False), ("cardinality-c", False), ("cardinality-at-most-2-to-c", True)],
+        ),
+        ("indiscrete-super-prod", "single-point-super-blowup", [("cardinality-at-most-2-to-c", False)]),
+    ]
+    arc_branches: list[list[tuple[str, bool]]] = [[]]
+    if "arc-connected" in t_set or "locally-arc-connected" in t_set:
+        arc_opts = [[("arc-connected", True)], [("path-connected", False)]] if "arc-connected" in t_set else [[]]
+        larc_opts = (
+            [[("locally-arc-connected", True)], [("locally-path-connected", False)]]
+            if "locally-arc-connected" in t_set
+            else [[]]
+        )
+        arc_branches = [a + b for a in arc_opts for b in larc_opts]
+
+    has_card = any(
+        p in t_set for p in ("countable", "cardinality-less-than-c", "cardinality-c", "cardinality-at-most-2-to-c")
+    )
+    if has_card:
+        for p_op, b_op, card_g in card_bands:
+            base_common = [("t0", False), ("anticompact", False), ("has-countable-dispersion-set", False)] + card_g
+            if p_op in engine.operators:
+                for ab in arc_branches:
+                    candidates.append((p_op, base_common + [("limit-point-compact", True)] + ab))
+            if b_op in engine.operators:
+                candidates.append((b_op, base_common + [("limit-point-compact", False)]))
+
     for inv_op, start_g in candidates:
         red = try_refine(inv_op, start_g)
         if red is not None:
             g_key = frozenset(red.guard)
-            if g_key not in seen_guards:
-                seen_guards.add(g_key)
+            if not any(prev.issubset(g_key) for prev in verified_guard_sets):
+                verified_guard_sets.append(g_key)
                 results.append(red)
 
     return results
@@ -1300,6 +1438,194 @@ def compile_bitwise_sum(
     )
 
 
+@dataclass(frozen=True)
+class CompiledBitwiseUnary:
+    """SAT-verified bitwise partial evaluator for a unary operator on nonempty inputs.
+
+    Every rule is verified by exact SAT against the Lean-verified transfer clauses.
+    If any bit falls on an undetermined LUT entry for a given input ``a``,
+    ``apply(a)`` returns ``None`` (soundness guaranteed).
+    """
+
+    op_id: str
+    target_props: tuple[str, ...]
+    const_zero_mask: int
+    const_one_mask: int
+    copy_mask: int
+    #: Pairs ``(target_bit, source_bit)`` where ``result[target_bit] <-> arg1[source_bit]``.
+    copy_from: tuple[tuple[int, int], ...]
+    #: Partial LUT rules ``(target_bit, dep_bits, lut)`` with values in ``{0, 1, -1}``.
+    table_rules: tuple[tuple[int, tuple[int, ...], dict[int, int]], ...]
+    #: Bits not compiled into a bitwise/partial-LUT rule (if non-empty, ``apply`` returns ``None``).
+    uncompiled_bits: tuple[int, ...]
+
+    @property
+    def is_usable(self) -> bool:
+        return len(self.uncompiled_bits) == 0
+
+    def apply(self, a: ProfileBits) -> ProfileBits | None:
+        if self.uncompiled_bits:
+            return None
+        res = self.const_one_mask | (a & self.copy_mask)
+        for dst, src in self.copy_from:
+            if (a >> src) & 1:
+                res |= 1 << dst
+        for bit_i, deps, lut in self.table_rules:
+            sa = 0
+            for k, d in enumerate(deps):
+                if (a >> d) & 1:
+                    sa |= 1 << k
+            val = lut.get(sa, -1)
+            if val < 0:
+                return None
+            if val:
+                res |= 1 << bit_i
+        return res
+
+
+def compile_bitwise_unary(
+    engine: OperatorEngine,
+    op_id: str,
+    target_props: Sequence[str],
+) -> CompiledBitwiseUnary | None:
+    """Compile a unary operator into a SAT-verified bitwise partial evaluator on nonempty inputs."""
+    if op_id not in engine.operators:
+        return None
+    op = engine.operators[op_id]
+    if op.arity != 1:
+        return None
+    th = engine.theory
+    if "empty-space-property" not in th.var:
+        return None
+    t_props = tuple(target_props)
+    idx_of = {p: i for i, p in enumerate(t_props)}
+    solver = engine._solver(op_id)
+
+    emp_var = th.var["empty-space-property"]
+    base_assumps = [op.lit_for("arg1", emp_var, False)]
+
+    const_zero_mask = 0
+    const_one_mask = 0
+    copy_mask = 0
+    copy_from: list[tuple[int, int]] = []
+    table_rules: list[tuple[int, tuple[int, ...], dict[int, int]]] = []
+    uncompiled: list[int] = []
+
+    card_cluster = tuple(
+        idx_of[p]
+        for p in ("countable", "cardinality-less-than-c", "cardinality-c", "cardinality-at-most-2-to-c")
+        if p in idx_of
+    )
+    # Known cross-property correspondences to check before falling back to small LUTs
+    cross_sources: dict[str, tuple[str, ...]] = {
+        "arc-connected": ("path-connected",),
+        "locally-arc-connected": ("locally-path-connected",),
+        "has-countable-dispersion-set": ("countable",),
+        "t1": ("r0",),
+        "t2": ("r1",),
+    }
+
+    for i, p in enumerate(t_props):
+        v = th.var[p]
+        a1 = op.var_for("arg1", v)
+        r = op.var_for("result", v)
+
+        # 1. Always False?
+        if not solver.solve(assumptions=base_assumps + [r]):
+            const_zero_mask |= 1 << i
+            continue
+        # 2. Always True?
+        if not solver.solve(assumptions=base_assumps + [-r]):
+            const_one_mask |= 1 << i
+            continue
+        # 3. r <-> a1?
+        if not solver.solve(assumptions=base_assumps + [a1, -r]) and not solver.solve(
+            assumptions=base_assumps + [-a1, r]
+        ):
+            copy_mask |= 1 << i
+            continue
+        # 4. Cross-property exact copy?
+        matched_cross = False
+        for src_p in cross_sources.get(p, ()):
+            if src_p in idx_of:
+                j = idx_of[src_p]
+                aj = op.var_for("arg1", th.var[src_p])
+                if not solver.solve(assumptions=base_assumps + [aj, -r]) and not solver.solve(
+                    assumptions=base_assumps + [-aj, r]
+                ):
+                    copy_from.append((i, j))
+                    matched_cross = True
+                    break
+        if matched_cross:
+            continue
+
+        # 5. Small partial LUT (accepts partial determination: at least 1 determined entry!)
+        dep_cands: list[tuple[int, ...]] = []
+        if i in card_cluster and card_cluster:
+            dep_cands.append(card_cluster)
+            if "has-countable-dispersion-set" in idx_of and idx_of["has-countable-dispersion-set"] not in card_cluster:
+                dep_cands.append(card_cluster + (idx_of["has-countable-dispersion-set"],))
+        elif p == "arc-connected" and "path-connected" in idx_of:
+            dep_cands.append((i, idx_of["path-connected"]))
+        elif p == "locally-arc-connected" and "locally-path-connected" in idx_of:
+            dep_cands.append((i, idx_of["locally-path-connected"]))
+        elif p in ("limit-point-compact", "anticompact"):
+            deps_l = [idx_of[q] for q in (p, "anticompact", "compact", "countable") if q in idx_of]
+            if deps_l:
+                dep_cands.append(tuple(dict.fromkeys(deps_l)))
+        elif p == "biconnected" and "connected" in idx_of:
+            dep_cands.append((i, idx_of["connected"]))
+        elif p == "has-dispersion-point" and "biconnected" in idx_of:
+            dep_cands.append((i, idx_of["biconnected"]))
+        else:
+            dep_cands.append((i,))
+
+        compiled_bit = False
+        best_lut: tuple[tuple[int, ...], dict[int, int], int] | None = None
+        for deps in dep_cands:
+            lut: dict[int, int] = {}
+            det_count = 0
+            dep_vars = [th.var[t_props[d]] for d in deps]
+            for sa in range(1 << len(deps)):
+                ass = base_assumps + [
+                    op.lit_for("arg1", dep_vars[k], bool((sa >> k) & 1))
+                    for k in range(len(deps))
+                ]
+                can_t = solver.solve(assumptions=ass + [r])
+                can_f = solver.solve(assumptions=ass + [-r])
+                if not can_t and not can_f:
+                    lut[sa] = -1  # unsatisfiable input state
+                elif can_t and not can_f:
+                    lut[sa] = 1
+                    det_count += 1
+                elif can_f and not can_t:
+                    lut[sa] = 0
+                    det_count += 1
+                else:
+                    lut[sa] = -1
+            if det_count > 0:
+                if best_lut is None or det_count > best_lut[2]:
+                    best_lut = (deps, lut, det_count)
+                if det_count == (1 << len(deps)):
+                    break
+        if best_lut is not None:
+            table_rules.append((i, best_lut[0], best_lut[1]))
+            compiled_bit = True
+        if not compiled_bit:
+            uncompiled.append(i)
+
+    return CompiledBitwiseUnary(
+        op_id=op_id,
+        target_props=t_props,
+        const_zero_mask=const_zero_mask,
+        const_one_mask=const_one_mask,
+        copy_mask=copy_mask,
+        copy_from=tuple(copy_from),
+        table_rules=tuple(table_rules),
+        uncompiled_bits=tuple(uncompiled),
+    )
+
+
 def fast_global_closure(
     c: Content,
     target_props: Sequence[str],
@@ -1351,11 +1677,27 @@ def fast_global_closure(
                     nonempty_realised.add(bits)
         details["named_complete_zfc"] = len(realised)
 
-        # 1. All unary operators applied to full named ZFC rows (even partial ones whose image is complete!)
-        unary_ops = sorted(oid for oid, op in eng.operators.items() if op.arity == 1)
+        # 1. Core (non-blowup) unary operators applied to full named ZFC rows first,
+        #    so the bitwise sum fixpoint stays compact and fast; blow-up unary operators
+        #    are applied in full after the sum fixpoint (and seeded on named spaces too).
+        blowup_unary_set = {
+            "indiscrete-double",
+            "indiscrete-countable-prod",
+            "indiscrete-continuum-prod",
+            "indiscrete-power-prod",
+            "indiscrete-super-prod",
+            "single-point-blowup",
+            "single-point-countable-blowup",
+            "single-point-continuum-blowup",
+            "single-point-power-blowup",
+            "single-point-super-blowup",
+        }
+        core_unary_ops = sorted(
+            oid for oid, op in eng.operators.items() if op.arity == 1 and oid not in blowup_unary_set
+        )
         for _sid, vals in zfc_full_rows:
             is_emp = vals.get("empty-space-property", False)
-            for op_id in unary_ops:
+            for op_id in core_unary_ops:
                 img = eng.evaluate_edge_on_slice(op_id, vals, t_props)
                 if img is not None:
                     realised.add(img)
@@ -1363,8 +1705,6 @@ def fast_global_closure(
                         if not ((img >> emp_idx) & 1):
                             nonempty_realised.add(img)
                     elif not is_emp:
-                        # Nonempty input stays nonempty under all our standard unary ops when image != empty
-                        # Check explicitly via forced empty-space-property if available
                         forced_emp = eng.forced_result_literals(
                             op_id, vals, check_props=("empty-space-property",)
                         )
@@ -1435,38 +1775,81 @@ def fast_global_closure(
             realised |= nonempty_realised
             details["after_sum_fixpoint"] = len(realised)
 
-            # 4. Post-sum unary pass (especially indiscrete-double, single-point-blowup, kolmogorov-quotient,
-            #    alexandroff-duplicate, countable-power) on a sample of newly generated rows!
+            # 4. Post-sum unary pass (all Kolmogorov/blow-up operators + alexandroff-duplicate
+            #    + countable-power) on sum-generated rows!
             high_yield_unary = [
                 oid
                 for oid in (
                     "kolmogorov-quotient",
                     "single-point-blowup",
                     "indiscrete-double",
+                    "indiscrete-countable-prod",
+                    "indiscrete-continuum-prod",
+                    "indiscrete-power-prod",
+                    "indiscrete-super-prod",
+                    "single-point-countable-blowup",
+                    "single-point-continuum-blowup",
+                    "single-point-power-blowup",
+                    "single-point-super-blowup",
                     "alexandroff-duplicate",
                     "countable-power",
                 )
                 if oid in eng.operators
             ]
+            # 4. Fast SAT-verified bitwise unary pass across ALL realised rows!
             if high_yield_unary and len(realised) < closure_cap:
                 post_unary_new: set[ProfileBits] = set()
-                sample_pool = sorted(nonempty_realised)[:max_unary_eval]
-                for bits in sample_pool:
-                    row_vals = decode_profile(bits, t_props)
-                    row_vals["empty-space-property"] = False
-                    for op_id in high_yield_unary:
-                        img = eng.evaluate_edge_on_slice(op_id, row_vals, t_props)
+                compiled_unaries = []
+                fallback_unaries = []
+                for op_id in high_yield_unary:
+                    cu = compile_bitwise_unary(eng, op_id, t_props)
+                    if cu is not None and cu.is_usable:
+                        compiled_unaries.append(cu)
+                    else:
+                        fallback_unaries.append(op_id)
+                details["compiled_unary_ops"] = len(compiled_unaries)
+
+                # Apply bitwise-compiled unary operators across the ENTIRE pool (blazing fast!)
+                for bits in sorted(nonempty_realised):
+                    for cu in compiled_unaries:
+                        img = cu.apply(bits)
                         if img is not None and img not in realised:
                             post_unary_new.add(img)
                     if len(realised) + len(post_unary_new) >= closure_cap:
                         break
+
+                # Fallback SAT evaluation only on a small sample for any non-bitwise unary ops
+                if fallback_unaries and len(realised) + len(post_unary_new) < closure_cap:
+                    sample_pool = sorted(nonempty_realised)[: min(max_unary_eval, 1000)]
+                    for bits in sample_pool:
+                        row_vals = decode_profile(bits, t_props)
+                        row_vals["empty-space-property"] = False
+                        for op_id in fallback_unaries:
+                            img = eng.evaluate_edge_on_slice(op_id, row_vals, t_props)
+                            if img is not None and img not in realised:
+                                post_unary_new.add(img)
+                        if len(realised) + len(post_unary_new) >= closure_cap:
+                            break
+
                 nonempty_realised |= post_unary_new
                 realised |= post_unary_new
                 details["after_post_sum_unary"] = len(realised)
 
                 if post_unary_new and len(nonempty_realised) < closure_cap:
-                    _run_sum_fixpoint(nonempty_realised, base_generators, 2)
-                    realised |= nonempty_realised
+                    # Only run 1 fast sum round from newly discovered unary rows against base generators
+                    new_sum: set[ProfileBits] = set()
+                    for a in post_unary_new:
+                        for b in base_generators:
+                            c_bits = compiled_sum.apply(a, b)
+                            if c_bits not in nonempty_realised:
+                                new_sum.add(c_bits)
+                        if len(nonempty_realised) + len(new_sum) >= closure_cap:
+                            break
+                    if len(nonempty_realised) + len(new_sum) > closure_cap:
+                        keep = closure_cap - len(nonempty_realised)
+                        new_sum = set(sorted(new_sum)[:keep])
+                    nonempty_realised |= new_sum
+                    realised |= new_sum
                     details["after_second_sum_fixpoint"] = len(realised)
         else:
             details["sum_compiled_bits"] = (
@@ -2220,7 +2603,9 @@ def assess_global_bounds(
 
     try:
         if run_symbolic_reductions and eng is not None:
-            reductions = discover_symbolic_reductions(eng, t_props, count_collapsed=True)
+            reductions = discover_symbolic_reductions(
+                eng, t_props, count_collapsed=(len(t_props) <= 100)
+            )
             if reductions:
                 extra_blocks = [r.blocking_clause for r in reductions]
                 u_zfc_reduced, _ = th.count_zfc(proj, extra_clauses=extra_blocks)
