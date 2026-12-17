@@ -1,0 +1,394 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Seq}{\N^{<\omega}}
+\newcommand{\bb}{\mathfrak{b}}
+\newcommand{\Dense}{\mathcal{D}}
+\newcommand{\ext}[2]{#1^\frown\langle #2\rangle}
+\newcommand{\pref}{\sqsubseteq}
+\newcommand{\npref}{\not\sqsubseteq}
+\newcommand{\piw}{\pi w}
+\newcommand{\Conv}{\operatorname{Conv}_0}
+\newcommand{\Lim}{\operatorname{Lim}_0}
+\newcommand{\down}{\operatorname{down}}
+
+\title[Undetermined Point-Picking Games in ZFC]{Undetermined Point-Picking Games $G_1(\Dense, \Dense)$ in $\ZFC$}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original game-undeterminacy proof by GPT-6, contributed by Evgenii Pavlov (building on the formalisation of Dow's space by Claude Fable 5.2 and Claude Opus, contributed by Lucas Wiman)}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that there exists a countable, crowded, zero-dimensional regular $T_1$ (hence Tychonoff) Fr\'echet--Urysohn space $X$ in which neither player has a winning strategy in the dense-selection point-picking game $G_1(\Dense, \Dense)$. The underlying space is Alan Dow's $\ZFC$ countable regular Fr\'echet--Urysohn space of uncountable $\pi$-weight (2014), constructed on $\Seq$ from a bounding scale of length $\bb$. First, in any countable space of uncountable $\pi$-weight, a winning strategy for Player~II would generate a countable $\pi$-base from the interiors of its reply sets across all finite histories, so Player~II has no winning strategy. Second, against any strategy for Player~I on Dow's space, a uniform diagonalisation across all countably many finite histories of moves produces a single cut $\mu < \bb$ in the bounding scale that controls every subbasic open set $U(g_\beta)$ simultaneously---via sequential continuity thresholds for $\beta < \mu$ and via an index-bound criterion for $\beta \ge \mu$---forcing the legal play to hit every nonempty open set. This answers affirmatively in $\ZFC$ both the Berner--Juh\'asz problem surveyed by Scheepers (\emph{Open Problems in Topology~II}, Ch.~8, Problem~1) and Scheepers--Tsaban's Problem~13.1 (2003).
+\end{abstract}
+\JournalMasthead{TBE-J-00033}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original game-undeterminacy proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov; Lean~4 formalisation of Dow's 2014 space by Claude Fable 5.2 and Claude Opus, contributed by Lucas Wiman. Settles \TbeOp{0200} and \TbeOpNum{2636}. Article page: \url{https://topologybyexample.com/journal/00033/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $X$ be a topological space and let $\Dense$ denote the family of all dense subsets of $X$. The infinite dense-selection game $G_1(\Dense, \Dense)$ on $X$ is played by two players, Player~I and Player~II, over $\N = \{0, 1, 2, \dots\}$ innings: in inning $n$, Player~I chooses a dense subset $D_n \in \Dense$ and Player~II picks a point $x_n \in D_n$. Player~II wins the play $(D_0, x_0, D_1, x_1, \dots)$ if the set $\{x_n : n \in \N\}$ is dense in $X$; otherwise Player~I wins. The game $G_1(\Dense, \Dense)$ is \emph{undetermined} if neither player has a winning strategy.
+
+Point-picking games of this kind were introduced by Berner and Juh\'asz~\cite{BernerJuhasz1984} and placed within the general framework of selection principles by Scheepers~\cite{Scheepers1999} (see also~\cite{BBM2009,BarmanDow2011,Clontz2019}). Recall that a space $X$ is \emph{crowded} if it has no isolated points, and its \emph{$\pi$-weight} $\piw(X)$ is the smallest cardinality of a \emph{$\pi$-base}, that is, a family $\mathcal{P}$ of nonempty open subsets of $X$ such that every nonempty open set contains some member of $\mathcal{P}$. Two prominent open problems asked whether an undetermined instance of $G_1(\Dense, \Dense)$ exists purely in $\ZFC$:
+\begin{itemize}
+  \item \emph{Berner--Juh\'asz problem} (Scheepers~\cite[Ch.~8, Problem~1]{Scheepers2007}, \TbeOp{0200}): Does there exist in $\ZFC$ a regular $T_1$ crowded space $X$ for which neither player has a winning strategy in $G_1(\Dense, \Dense)$?
+  \item \emph{Scheepers--Tsaban Problem~13.1}~\cite{Tsaban2003} (\TbeOp{2636}): Does there exist in $\ZFC$ a Tychonoff space $X$ for which $G_1(\Dense, \Dense)$ is undetermined?
+\end{itemize}
+Consistent examples were known under additional set-theoretic axioms such as $\diamondsuit$, $\mathfrak{p} = \cont$, or $\operatorname{cov}(\mathcal{M}) > \aleph_1$~\cite{BernerJuhasz1984,Scheepers2007}, leaving the $\ZFC$ existence question open.
+
+In this paper we answer both problems affirmatively in $\ZFC$ by showing that $G_1(\Dense, \Dense)$ is undetermined on the countable regular Fr\'echet--Urysohn space of uncountable $\pi$-weight constructed in $\ZFC$ by Alan Dow~\cite[Theorem~3.5]{Dow2014}.
+
+\begin{theorem}\label{thm:main}
+In $\ZFC$, there exists a countable, crowded, zero-dimensional regular $T_1$ (hence Tychonoff) Fr\'echet--Urysohn space $X$ in which neither player has a winning strategy in $G_1(\Dense, \Dense)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:problems}
+Both the Berner--Juh\'asz problem (\cite[Ch.~8, Problem~1]{Scheepers2007}, \TbeOp{0200}) and Scheepers--Tsaban's Problem~13.1 (\cite{Tsaban2003}, \TbeOp{2636}) have positive answers in $\ZFC$.
+\end{corollary}
+
+\begin{remark}[Literature status]
+The underlying space $X$ is Dow's countable regular Fr\'echet--Urysohn space of uncountable $\pi$-weight~\cite[Theorem~3.5]{Dow2014}. That Player~II cannot win $G_1(\Dense, \Dense)$ on a countable space of uncountable $\pi$-weight is the countable-space case of Scheepers's $\pi$-weight criterion~\cite{Scheepers1999} (cf.~\cite{BernerJuhasz1984}). Barman and Dow~\cite{BarmanDow2011} showed that every separable Fr\'echet--Urysohn space is selectively separable ($S_{\mathrm{fin}}(\Dense, \Dense)$); our \cref{thm:no-one} strengthens this on Dow's space to the game-theoretic statement that Player~I has no winning strategy in the single-selection game $G_1(\Dense, \Dense)$. Note that $G_1(\Dense, \Dense)$ is distinct from the open-point picking game $G_\omega^P(X)$ of~\cite{BernerJuhasz1984} (where OPEN plays nonempty open sets and POINT picks points), which is not treated here. Literature searches through 2026 located no prior published proof that $G_1(\Dense, \Dense)$ is undetermined on Dow's space or on any regular $T_1$ crowded space in $\ZFC$. No priority claim is made beyond the checked references.
+\end{remark}
+
+To make the paper completely self-contained, \cref{sec:dow} presents Dow's space together with complete proofs of all its properties needed here (including the idempotence of the sequential derived set, \cref{lem:lim0-idem}). \Cref{sec:no-two} proves that Player~II has no winning strategy in $G_1(\Dense, \Dense)$ on any countable space of uncountable $\pi$-weight, and \cref{sec:no-one} proves via a uniform bounding-scale diagonalisation that Player~I has no winning strategy on Dow's space.
+
+\section{Dow's countable regular Fr\'echet--Urysohn space}\label{sec:dow}
+
+Let $\N = \{0, 1, 2, \dots\}$ and let $\Seq$ be the set of all finite sequences of natural numbers, with $\emptyset$ denoting the empty sequence. For $s, t \in \Seq$ and $a \in \N$, we write $\ext{t}{a}$ for the one-step extension of $t$ by $a$, and $s \pref t$ if $s$ is an initial segment of $t$. The \emph{cone} above $s \in \Seq$ is
+\[
+  [s] \;=\; \{x \in \Seq : s \pref x\}.
+\]
+For $S \subseteq \Seq$, let $\down(S) = \{u \in \Seq : \exists x \in S,\; u \pref x\}$ be the set of all initial segments of members of $S$. Every finite set $S$ has finite $\down(S)$.
+
+Fix a bijection $\langle \cdot, \cdot \rangle : \N \times \N \to \N$ satisfying $a \le \langle a, b \rangle$ and $b \le \langle a, b \rangle$ for all $a, b \in \N$ (for example, the Cantor pairing function $\langle a, b\rangle = \frac{1}{2}(a+b)(a+b+1) + b$), with coordinate projections $\pi_1, \pi_2 : \N \to \N$. Define an index map $\iota : \Seq \to \N$ recursively by
+\[
+  \iota(\emptyset) \;=\; 0, \qquad \iota(\ext{t}{a}) \;=\; \langle a, \iota(t) \rangle + 1.
+\]
+Directly from the definition, $\iota$ is injective, satisfies $a < \iota(\ext{t}{a})$ and $\iota(t) < \iota(\ext{t}{a})$ for all $t \in \Seq$ and $a \in \N$, is monotone along initial segments ($s \pref t \implies \iota(s) \le \iota(t)$), and has finite sublevel sets $\{x \in \Seq : \iota(x) < N\}$ for every $N \in \N$.
+
+\subsection{Bounding scales}
+
+For $f, g \in \N^\N$, write $f \le^* g$ if $f(k) \le g(k)$ for all sufficiently large $k \in \N$. Let $\bb$ be the \emph{bounding number}, the smallest cardinality of a subset of $\N^\N$ unbounded under $\le^*$. In $\ZFC$, $\bb$ is an uncountable regular cardinal, and there exists a well-ordered family $\mathcal{G} = \{g_\alpha : \alpha < \bb\} \subseteq \N^\N$ (a \emph{bounding scale}) satisfying:
+\begin{enumerate}[label=(S\arabic*)]
+  \item each $g_\alpha : \N \to \N$ is nondecreasing ($k_1 \le k_2 \implies g_\alpha(k_1) \le g_\alpha(k_2)$);
+  \item if $\alpha \le \beta < \bb$, then $g_\alpha \le^* g_\beta$;
+  \item $\mathcal{G}$ is unbounded under $\le^*$;
+  \item for every $\alpha < \bb$ and every family $\{f_\beta : \beta < \alpha\} \subseteq \N^\N$, there exists $F \in \N^\N$ such that $f_\beta \le^* F$ for all $\beta < \alpha$.
+\end{enumerate}
+(Such a scale is constructed by standard transfinite recursion of length $\bb$ starting from any unbounded family of size $\bb$, replacing each function by its running maximum to ensure~(S1).)
+
+We record two elementary consequences of~(S1)--(S4).
+
+\begin{lemma}\label{lem:scale-basics}
+Let $\mathcal{G} = \{g_\alpha : \alpha < \bb\}$ satisfy \textup{(S1)--(S4)}.
+\begin{enumerate}[label=(\roman*)]
+  \item Every cofinal subset $\Gamma \subseteq \bb$ has $\{g_\alpha : \alpha \in \Gamma\}$ unbounded under $\le^*$. Every countable subset of $\bb$ has an upper bound in $\bb$, and every sequence $(\alpha_n)_{n \in \N}$ in $\bb$ has a least upper bound $\mu < \bb$ such that for every $\beta < \mu$ there exists $m \in \N$ with $\beta < \alpha_m$.
+  \item For every infinite set $L \subseteq \N$, every injective $k : \N \to \N$, and every $H : \N \to \N$, there exists $\alpha < \bb$ such that $\{n \in L : H(n) \le g_\alpha(k(n))\}$ is infinite.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $h \in \N^\N$ dominated $\{g_\alpha : \alpha \in \Gamma\}$, then by~(S2) and cofinality it would dominate all of $\mathcal{G}$, contradicting~(S3). Since any countable family of functions in $\N^\N$ is bounded under $\le^*$, no countable subset of $\bb$ can be cofinal; thus every countable subset has an upper bound in $\bb$, and because $\bb$ is well-ordered, any sequence $(\alpha_n)_{n \in \N}$ has a least upper bound $\mu < \bb$.
+
+(ii) Suppose towards a contradiction that $E_\alpha = \{n \in L : H(n) \le g_\alpha(k(n))\}$ is finite for every $\alpha < \bb$. Because $L$ is infinite and $k$ is injective, $k(L)$ is infinite, so for each $m \in \N$ we may choose $n_m \in L$ with $m < k(n_m)$. Define $h(m) = H(n_m)$. Given any $\alpha < \bb$, let $B_\alpha \in \N$ bound the finite set $k(E_\alpha)$. For every $m \ge B_\alpha$ we have $k(n_m) > m \ge B_\alpha$, so $n_m \notin E_\alpha$, and therefore by~(S1)
+\[
+  g_\alpha(m) \;\le\; g_\alpha(k(n_m)) \;<\; H(n_m) \;=\; h(m).
+\]
+Hence $g_\alpha \le^* h$ for every $\alpha < \bb$, contradicting~(S3).
+\end{proof}
+
+\subsection{The forbidden-step sets \texorpdfstring{$U(g)$}{U(g)}}
+
+For any function $g : \N \to \N$, define
+\[
+  W(g) \;=\; \bigcup_{u \in \Seq} \bigl[\ext{u}{g(\iota(u)) + 1}\bigr], \qquad
+  U(g) \;=\; \Seq \setminus W(g).
+\]
+Thus $x \in U(g)$ if and only if $x$ contains no initial segment of the form $\ext{u}{g(\iota(u)) + 1}$. Clearly $\emptyset \in U(g)$, $U(g)$ is closed under initial segments, and $\ext{t}{g(\iota(t)) + 1} \notin U(g)$ for every $t \in \Seq$. The following index-bound criterion is the key mechanism of Dow's construction.
+
+\begin{lemma}\label{lem:mem-U}
+Let $g : \N \to \N$ be nondecreasing, let $t, y \in \Seq$, and let $j \in \N$. If $t \in U(g)$, $j \neq g(\iota(t)) + 1$, $\ext{t}{j} \pref y$, and $\iota(y) < g(\iota(\ext{t}{j}))$, then $y \in U(g)$.
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that $y \in W(g)$, so $\ext{u}{g(\iota(u)) + 1} \pref y$ for some $u \in \Seq$. Since $\ext{u}{g(\iota(u)) + 1}$ and $\ext{t}{j}$ are both initial segments of $y$, one is an initial segment of the other.
+\begin{itemize}
+  \item If $\ext{u}{g(\iota(u)) + 1} \pref \ext{t}{j}$, then equality is ruled out by $j \neq g(\iota(t)) + 1$, so $\ext{u}{g(\iota(u)) + 1} \pref t$, contradicting $t \in U(g)$.
+  \item If $\ext{t}{j} \pref \ext{u}{g(\iota(u)) + 1}$, then again equality is impossible, so $\ext{t}{j} \pref u$. Hence $\iota(\ext{t}{j}) \le \iota(u)$, and by monotonicity of $g$,
+  \[
+    g(\iota(\ext{t}{j})) \;\le\; g(\iota(u)) \;<\; g(\iota(u)) + 1 \;<\; \iota(\ext{u}{g(\iota(u)) + 1}) \;\le\; \iota(y),
+  \]
+  contradicting $\iota(y) < g(\iota(\ext{t}{j}))$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{The topology \texorpdfstring{$\tau$}{tau} and idempotence of \texorpdfstring{$\Lim$}{Lim\_0}}
+
+Fix a bounding scale $\mathcal{G} = \{g_\alpha : \alpha < \bb\}$. For a subset $I \subseteq \Seq$ and a node $t \in \Seq$, write $\Conv(I, t)$ if:
+\begin{enumerate}[label=(C\arabic*)]
+  \item for every $s \in \Seq$ with $s \pref t$, the set $I \setminus [s]$ is finite;
+  \item for every $s \in \Seq$ with $s \npref t$, the set $I \cap [s]$ is finite;
+  \item for every $\alpha < \bb$ with $t \in U(g_\alpha)$, the set $I \setminus U(g_\alpha)$ is finite.
+\end{enumerate}
+For any $A \subseteq \Seq$, define its sequential derived set
+\[
+  \Lim(A) \;=\; A \cup \bigl\{t \in \Seq : \text{there exists an infinite } I \subseteq A \text{ with } \Conv(I, t)\bigr\},
+\]
+and put
+\[
+  W_A \;=\; \bigcup_{s \in \Lim(A)} [s], \qquad U_A \;=\; \Seq \setminus W_A.
+\]
+Now define \emph{Dow's space} $X = (\Seq, \tau)$ to be the set $\Seq$ endowed with the topology $\tau$ generated by the subbase
+\[
+  \mathcal{S} \;=\; \bigl\{[s] : s \in \Seq\bigr\} \;\cup\; \bigl\{\Seq \setminus [s] : s \in \Seq\bigr\} \;\cup\; \bigl\{U(g_\alpha) : \alpha < \bb\bigr\} \;\cup\; \bigl\{U_A : A \subseteq \Seq\bigr\}.
+\]
+
+\begin{lemma}\label{lem:basic-dow}
+Dow's space $X$ is countable, zero-dimensional, regular, $T_1$, and Tychonoff.
+\end{lemma}
+
+\begin{proof}
+Countability is immediate since $X = \Seq$. Every member of $\mathcal{S}$ is clopen: cones $[s]$ and their complements are complementary members of $\mathcal{S}$, while $\Seq \setminus U(g_\alpha) = W(g_\alpha)$ and $\Seq \setminus U_A = W_A$ are unions of cones and hence open. Thus $X$ has a base of clopen sets, so it is zero-dimensional and regular. Given distinct $x, y \in \Seq$, if $x \npref y$ then $[x]$ is an open neighbourhood of $x$ avoiding $y$, while if $x \pref y$ then $\Seq \setminus [y]$ is an open neighbourhood of $x$ avoiding $y$; hence $X$ is $T_1$. Every zero-dimensional $T_1$ space is Tychonoff.
+\end{proof}
+
+We now prove Dow's key idempotence lemma~\cite[Lemma~3.4]{Dow2014}. First note three easy facts:
+\begin{itemize}
+  \item If $\Conv(I, t)$, then $\Conv(\down(I), t)$: for $s \pref t$, any $u \in \down(I) \setminus [s]$ is either a proper initial segment of $t$ (finitely many) or an initial segment of some $x \in I \setminus [t]$ (finitely many); for $s \npref t$, every $u \in \down(I) \cap [s]$ is an initial segment of some $x \in I \cap [s]$; and for $t \in U(g_\alpha)$, every $u \in \down(I) \setminus U(g_\alpha)$ is an initial segment of some $x \in I \setminus U(g_\alpha)$ because $U(g_\alpha)$ is closed under initial segments.
+  \item For every $t \in \Seq$, the set of immediate successors $C_t = \{\ext{t}{j} : j \in \N\}$ satisfies $\Conv(C_t, t)$: indeed $C_t \subseteq [s]$ whenever $s \pref t$; $|C_t \cap [s]| \le 1$ whenever $s \npref t$; and for $t \in U(g_\alpha)$, $C_t \setminus U(g_\alpha) \subseteq \{\ext{t}{g_\alpha(\iota(t)) + 1}\}$.
+  \item If $A \subseteq [s]$, then $\Lim(A) \subseteq [s]$: if $t \in \Lim(A) \setminus [s]$ then $s \npref t$, so any infinite $I \subseteq A \subseteq [s]$ has $I \cap [s] = I$ infinite, violating~(C2).
+\end{itemize}
+
+\begin{lemma}\label{lem:branches}
+Let $A \subseteq \Seq$ and $t \in \Seq$. Suppose $(j_n)_{n \in \N}$ is an injective sequence in $\N$ and $(I_n)_{n \in \N}$ is a sequence of infinite subsets of $A$ such that $I_n \subseteq [\ext{t}{j_n}]$ for every $n \in \N$, and for every $\alpha < \bb$ with $t \in U(g_\alpha)$ the set $I_n \setminus U(g_\alpha)$ is finite for all sufficiently large $n$. Then there exists an infinite set $J \subseteq A$ with $\Conv(J, t)$.
+\end{lemma}
+
+\begin{proof}
+Set $k(n) = \iota(\ext{t}{j_n})$; since $j_n$ and $\iota$ are injective, $k : \N \to \N$ is injective. For each $\beta < \bb$ and $n \in \N$, choose $f_\beta(n) \in \N$ such that whenever $I_n \setminus U(g_\beta)$ is finite, every $y \in I_n$ with $\iota(y) \ge f_\beta(n)$ lies in $U(g_\beta)$ (possible because $I_n \setminus U(g_\beta)$ has bounded index). By~(S4), for each $\alpha < \bb$ choose $F_\alpha \in \N^\N$ such that $f_\beta \le^* F_\alpha$ for all $\beta < \alpha$.
+
+We construct by recursion a sequence of ordinals $(\alpha_m)_{m \in \N}$ in $\bb$ and a decreasing chain $\N = L_0 \supseteq L_1 \supseteq L_2 \supseteq \cdots$ of infinite subsets of $\N$ such that for every $m \in \N$ and every $n \in L_{m+1}$, there exists $y \in I_n$ with
+\[
+  F_{\alpha_m}(n) \;\le\; \iota(y) \;<\; g_{\alpha_{m+1}}(k(n)).
+\]
+Start with $\alpha_0 = 0$ and $L_0 = \N$. Given $\alpha_m$ and an infinite set $L_m \subseteq \N$: since each $I_n$ is infinite and $\iota$ has finite sublevel sets, pick $y_n \in I_n$ with $\iota(y_n) \ge F_{\alpha_m}(n)$. Applying \cref{lem:scale-basics}(ii) to $L_m$, $k$, and $H(n) = \iota(y_n) + 1$ produces $\alpha_{m+1} < \bb$ such that $L_{m+1} = \{n \in L_m : \iota(y_n) < g_{\alpha_{m+1}}(k(n))\}$ is infinite, completing the step.
+
+Choose a strictly increasing sequence $(n_\ell)_{\ell \in \N}$ with $n_\ell \in L_\ell$ for all $\ell \in \N$, and let $\mu < \bb$ be the least upper bound of $\{\alpha_m : m \in \N\}$ (\cref{lem:scale-basics}(i)). For each $\ell \in \N$, if the finite set $\{y \in I_{n_\ell} : \iota(y) < g_\mu(k(n_\ell))\}$ is nonempty, let $e_\ell$ be an element of it of maximal index $\iota(e_\ell)$; otherwise pick an arbitrary $e_\ell \in I_{n_\ell}$.
+
+Since $e_\ell \in I_{n_\ell} \subseteq [\ext{t}{j_{n_\ell}}]$ and the $j_{n_\ell}$ are pairwise distinct, the points $e_\ell$ are pairwise distinct, so $J = \{e_\ell : \ell \in \N\} \subseteq A$ is infinite. Note that for every fixed $m \in \N$, since $\alpha_{m+1} \le \mu$ and $k(n_\ell) \to \infty$, for all sufficiently large $\ell \ge m + 1$ we have $n_\ell \in L_{m+1}$ and $g_{\alpha_{m+1}}(k(n_\ell)) \le g_\mu(k(n_\ell))$; hence there is $y \in I_{n_\ell}$ with $F_{\alpha_m}(n_\ell) \le \iota(y) < g_\mu(k(n_\ell))$, and maximality of $\iota(e_\ell)$ gives
+\begin{equation}\label{eq:branch-sandwich}
+  F_{\alpha_m}(n_\ell) \;\le\; \iota(e_\ell) \;<\; g_\mu(k(n_\ell)).
+\end{equation}
+
+We verify $\Conv(J, t)$. For $s \pref t$, $s \pref \ext{t}{j_{n_\ell}} \pref e_\ell$ for all $\ell$, so $J \setminus [s] = \emptyset$. For $s \npref t$, if $t \npref s$ then $J \cap [s] = \emptyset$, while if $t \pref s$ then $\ext{t}{b} \pref s$ for a unique $b \in \N$, so $e_\ell \in [s]$ forces $j_{n_\ell} = b$, which occurs for at most one $\ell$. Finally, let $\beta < \bb$ with $t \in U(g_\beta)$:
+\begin{itemize}
+  \item If $\beta < \mu$, choose $m \in \N$ with $\beta < \alpha_m$. For all sufficiently large $\ell$, \eqref{eq:branch-sandwich} gives $F_{\alpha_m}(n_\ell) \le \iota(e_\ell)$, $f_\beta(n_\ell) \le F_{\alpha_m}(n_\ell)$, and $I_{n_\ell} \setminus U(g_\beta)$ is finite; thus $\iota(e_\ell) \ge f_\beta(n_\ell)$, so $e_\ell \in U(g_\beta)$.
+  \item If $\beta \ge \mu$, then $g_\mu \le^* g_\beta$. For all sufficiently large $\ell$, \eqref{eq:branch-sandwich} (with $m = 0$) gives $\iota(e_\ell) < g_\mu(k(n_\ell)) \le g_\beta(\iota(\ext{t}{j_{n_\ell}}))$, and since $j_{n_\ell}$ is injective, $j_{n_\ell} \neq g_\beta(\iota(t)) + 1$ for all sufficiently large $\ell$. By \cref{lem:mem-U}, $e_\ell \in U(g_\beta)$.
+\end{itemize}
+Hence $J \setminus U(g_\beta)$ is finite, proving $\Conv(J, t)$.
+\end{proof}
+
+\begin{lemma}[Dow~\cite{Dow2014}, Lemma~3.4]\label{lem:lim0-idem}
+For every $A \subseteq \Seq$, $\Lim(\Lim(A)) = \Lim(A)$.
+\end{lemma}
+
+\begin{proof}
+Let $t \in \Lim(\Lim(A))$. If $t \in \Lim(A)$ we are done, so assume there is an infinite $J \subseteq \Lim(A)$ with $\Conv(J, t)$. If $J \cap A$ is infinite, then $\Conv(J \cap A, t)$ gives $t \in \Lim(A)$. Assume therefore that $J \cap A$ is finite, and put $J_1 = (J \cap [t]) \setminus (A \cup \{t\})$. Since $J \setminus [t]$ is finite, $J_1$ is infinite. Every $x \in J_1$ lies in $\Lim(A) \setminus A$, so we may choose an infinite set $I_x \subseteq A$ with $\Conv(I_x, x)$.
+
+Each $x \in J_1$ is a proper extension of $t$, so $x \in [\ext{t}{c(x)}]$ for a unique $c(x) \in \N$. By~(C2) applied to $J$ at each $\ext{t}{j}$, each fibre $\{x \in J_1 : c(x) = j\}$ is finite. Hence $c(J_1) \subseteq \N$ is infinite, and we may select a sequence $(x_n)_{n \in \N}$ in $J_1$ whose values $j_n = c(x_n)$ are pairwise distinct. For each $n$, set $I_n = I_{x_n} \cap [x_n] \subseteq A \cap [\ext{t}{j_n}]$; by~(C1) for $\Conv(I_{x_n}, x_n)$, $I_n$ is infinite.
+
+Now let $\alpha < \bb$ with $t \in U(g_\alpha)$. Since $\Conv(J, t)$, all but finitely many $x_n$ lie in $U(g_\alpha)$; for each such $x_n$, $\Conv(I_{x_n}, x_n)$ implies that $I_n \setminus U(g_\alpha) \subseteq I_{x_n} \setminus U(g_\alpha)$ is finite. Applying \cref{lem:branches} yields an infinite set $J' \subseteq A$ with $\Conv(J', t)$, so $t \in \Lim(A)$.
+\end{proof}
+
+\begin{proposition}[Dow~\cite{Dow2014}, Theorem~3.5]\label{prop:dow-props}
+Dow's space $X = (\Seq, \tau)$ has the following properties:
+\begin{enumerate}[label=(\roman*)]
+  \item Whenever $\Conv(I, t)$ and $V$ is a $\tau$-open neighbourhood of $t$, the set $I \setminus V$ is finite.
+  \item $X$ is Fr\'echet--Urysohn.
+  \item For every $\tau$-open $V \subseteq X$ and $t \in V$, the set $\{j \in \N : \ext{t}{j} \notin V\}$ is finite; in particular, $X$ is crowded.
+  \item $\piw(X) > \aleph_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) It suffices to check that $I \setminus V$ is finite for every subbasic set $V \in \mathcal{S}$ containing $t$. For $V = [s]$, $V = \Seq \setminus [s]$, and $V = U(g_\alpha)$, this is directly~(C1)--(C3). For $V = U_A$ with $t \in U_A$, we first claim that $F = \down(I) \cap \Lim(A)$ is finite: if $F$ were infinite, then since $\Conv(\down(I), t)$ we would have $\Conv(F, t)$, whence $t \in \Lim(\Lim(A)) = \Lim(A)$ by \cref{lem:lim0-idem}, contradicting $t \in U_A$. Moreover, no $s \in F$ can satisfy $s \pref t$ (else $t \in [s] \subseteq W_A$, contradicting $t \in U_A$), so $I \cap [s]$ is finite for every $s \in F$ by~(C2). Since every $x \in I \setminus U_A = I \cap W_A$ lies in $[s]$ for some $s \in \Lim(A)$ with $s \pref x$ (hence $s \in F$), we have $I \setminus U_A \subseteq \bigcup_{s \in F} (I \cap [s])$, which is finite.
+
+(ii) Let $A \subseteq X$ and $t \in \cl{A} \setminus A$. Put $A' = A \cap [t]$; since $[t]$ is open, $t \in \cl{A'}$. If $t \notin \Lim(A')$, then for any $s \in \Lim(A')$ we have $s \in [t]$ (since $A' \subseteq [t]$) and $s \neq t$, so $s \npref t$; thus $t \in U_{A'}$. As $U_{A'}$ is open and $t \in \cl{A'}$, there exists $y \in A' \cap U_{A'}$, contradicting $A' \subseteq \Lim(A') \subseteq W_{A'}$. Hence $t \in \Lim(A') \setminus A'$, so there exists an infinite $I \subseteq A'$ with $\Conv(I, t)$. Any injective enumeration of $I$ converges to $t$ in $X$ by~(i).
+
+(iii) Apply~(i) to $C_t = \{\ext{t}{j} : j \in \N\}$, which satisfies $\Conv(C_t, t)$. Since $\ext{t}{j} \neq t$ for all $j$, no singleton $\{t\}$ is open, so $X$ is crowded.
+
+(iv) Suppose towards a contradiction that $\mathcal{P}$ is a countable $\pi$-base for $X$. For each $\alpha < \bb$, since $U(g_\alpha)$ is open and nonempty ($\emptyset \in U(g_\alpha)$), choose $V_\alpha \in \mathcal{P}$ with $V_\alpha \subseteq U(g_\alpha)$. Because $\mathcal{P}$ is countable and no countable subset of $\bb$ is cofinal (\cref{lem:scale-basics}(i)), some single $V \in \mathcal{P}$ has $\Gamma = \{\alpha < \bb : V_\alpha = V\}$ cofinal in $\bb$. By \cref{lem:scale-basics}(i), $\{g_\alpha : \alpha \in \Gamma\}$ is unbounded under $\le^*$; hence there exists $k \in \N$ such that $\{g_\alpha(k) : \alpha \in \Gamma\}$ is unbounded in $\N$.
+
+Pick $t_0 \in V$. By~(iii), there exists $B \in \N$ such that $\ext{t_0}{j} \in V$ for all $j > B$. Set $t = \ext{t_0}{\max(k, B + 1)} \in V$; then $k \le \max(k, B + 1) < \iota(t)$. Applying~(iii) again at $t$ yields $B' \in \N$ such that $\ext{t}{j} \in V$ for all $j > B'$. Choose $\alpha \in \Gamma$ with $g_\alpha(k) > B'$. By~(S1), $g_\alpha(\iota(t)) + 1 > g_\alpha(k) > B'$, so $\ext{t}{g_\alpha(\iota(t)) + 1} \in V \subseteq U(g_\alpha)$, contradicting $\ext{t}{g_\alpha(\iota(t)) + 1} \notin U(g_\alpha)$.
+\end{proof}
+
+\section{Player~II has no winning strategy}\label{sec:no-two}
+
+We make strategies in $G_1(\Dense, \Dense)$ completely explicit. A \emph{strategy for Player~I} is a family of maps $\sigma = (\sigma_n)_{n \in \N}$ with $\sigma_n : X^n \to \Dense$; it is \emph{winning} if for every sequence $x : \N \to X$ satisfying $x_n \in \sigma_n(x_0, \dots, x_{n-1})$ for all $n \in \N$, the set $\{x_n : n \in \N\}$ is not dense in $X$. A \emph{strategy for Player~II} is a family of maps $\tau = (\tau_n)_{n \in \N}$ with $\tau_n : \pow{X}^{n+1} \to X$; it is \emph{winning} if for every sequence $(D_n)_{n \in \N}$ in $\Dense$, we have $\tau_n(D_0, \dots, D_n) \in D_n$ for every $n \in \N$ and the set $\{\tau_n(D_0, \dots, D_n) : n \in \N\}$ is dense in $X$.
+
+\begin{theorem}\label{thm:no-two}
+Let $X$ be a countable topological space with $\piw(X) > \aleph_0$. Then Player~II has no winning strategy in $G_1(\Dense, \Dense)$.
+\end{theorem}
+
+\begin{proof}
+Suppose towards a contradiction that $\tau = (\tau_n)_{n \in \N}$ is a winning strategy for Player~II. For any $n \in \N$ and any $n$-tuple $p = (D_0, \dots, D_{n-1}) \in \Dense^n$, let
+\[
+  R(p) \;=\; \bigl\{\tau_n(D_0, \dots, D_{n-1}, D) : D \in \Dense\bigr\} \;\subseteq\; X
+\]
+be the set of all replies of $\tau$ after history $p$.
+
+\emph{Claim: $\Int(R(p)) \neq \emptyset$ for every $p \in \Dense^n$.}
+Indeed, if $\Int(R(p)) = \emptyset$, then $D = X \setminus R(p)$ is dense in $X$, so $D \in \Dense$. Extending the finite legal play $(D_0, \dots, D_{n-1}, D)$ arbitrarily by $D_k = X$ for $k > n$ yields a legal sequence of dense moves for Player~I; by legality of $\tau$, $\tau_n(D_0, \dots, D_{n-1}, D) \in D = X \setminus R(p)$, contradicting the definition of $R(p)$.
+
+Now define recursively, for every finite tuple $s = (x_0, \dots, x_{n-1}) \in X^n$, a canonical history $p(s) \in \Dense^n$: set $p(\emptyset) = \emptyset$, and for $s' = (x_0, \dots, x_{n-1}, x_n)$, let $p = p(x_0, \dots, x_{n-1})$ and set $p(s') = (p_0, \dots, p_{n-1}, D)$, where if $x_n \in R(p)$ we choose $D \in \Dense$ with $\tau_n(p_0, \dots, p_{n-1}, D) = x_n$, and otherwise we take $D = X$.
+
+Consider the family of nonempty open sets
+\[
+  \mathcal{P} \;=\; \bigl\{\Int(R(p(s))) : s \in X^{<\omega}\bigr\}.
+\]
+Because $X$ is countable, $X^{<\omega}$ is countable, and hence $\mathcal{P}$ is countable. Since $\piw(X) > \aleph_0$, $\mathcal{P}$ is not a $\pi$-base for $X$, so there exists a nonempty open set $V \subseteq X$ containing no member of $\mathcal{P}$. Thus for every $s \in X^{<\omega}$, $\Int(R(p(s))) \not\subseteq V$, and we may choose a point
+\[
+  m(s) \;\in\; \Int(R(p(s))) \setminus V \;\subseteq\; R(p(s)) \setminus V.
+\]
+
+Define a sequence $(x_n)_{n \in \N}$ in $X$ recursively by $x_n = m(x_0, \dots, x_{n-1})$, and put $p_n = p(x_0, \dots, x_{n-1}) \in \Dense^n$. Since $x_n \in R(p_n)$ for every $n \in \N$, the defining recursion for $p$ chooses a dense set $A_n \in \Dense$ such that $p_{n+1} = (p_n, A_n)$ and $\tau_n(p_n, A_n) = x_n$. By induction on $n$, $p_n = (A_0, \dots, A_{n-1})$ for all $n \in \N$, and hence
+\[
+  \tau_n(A_0, \dots, A_n) \;=\; x_n \qquad \text{for all } n \in \N.
+\]
+Since $(A_n)_{n \in \N}$ is a sequence in $\Dense$ and $\tau$ is a winning strategy for Player~II, the set $\{x_n : n \in \N\}$ must be dense in $X$, and hence must intersect the nonempty open set $V$. This contradicts $x_n = m(x_0, \dots, x_{n-1}) \notin V$ for all $n \in \N$.
+\end{proof}
+
+\section{Player~I has no winning strategy on Dow's space}\label{sec:no-one}
+
+We now show that on Dow's space $X = (\Seq, \tau)$ of \cref{sec:dow}, every strategy for Player~I can be defeated. The proof hinges on a single uniform diagonalisation in the bounding scale $\mathcal{G} = \{g_\alpha : \alpha < \bb\}$ across a countable set of rows $R$.
+
+\begin{lemma}\label{lem:beat}
+Let $R$ be a countable set, let $k : R \times \N \to \N$ be such that $j \mapsto k(r, j)$ is injective for every $r \in R$, and let $H : R \times \N \to \N$. Then there exists $\alpha < \bb$ such that for every $r \in R$, the set $\{j \in \N : H(r, j) < g_\alpha(k(r, j))\}$ is infinite.
+\end{lemma}
+
+\begin{proof}
+For each $r \in R$, \cref{lem:scale-basics}(ii) applied to $L = \N$, $j \mapsto k(r, j)$, and $j \mapsto H(r, j) + 1$ gives $\beta_r < \bb$ such that $\{j \in \N : H(r, j) < g_{\beta_r}(k(r, j))\}$ is infinite. Since $R$ is countable, \cref{lem:scale-basics}(i) gives an upper bound $\alpha < \bb$ for $\{\beta_r : r \in R\}$. For each $r \in R$, since $g_{\beta_r} \le^* g_\alpha$ and $j \mapsto k(r, j)$ is injective, $g_{\beta_r}(k(r, j)) \le g_\alpha(k(r, j))$ holds for all but finitely many $j \in \N$, so $\{j \in \N : H(r, j) < g_\alpha(k(r, j))\}$ remains infinite.
+\end{proof}
+
+\begin{lemma}[Uniform diagonalisation]\label{lem:diagonal}
+Let $R$ be a countable set, let $k : R \times \N \to \N$ be injective in its second argument for each $r \in R$, let $c : R \times \N \times \N \to \N$, and let $f : \bb \times R \times \N \to \N$. Then there exist an ordinal $\mu < \bb$ and functions $j, l : \N \times R \to \N$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $n \le j(n, r)$ and $n \le k(r, j(n, r))$ for all $n \in \N$ and $r \in R$;
+  \item $c(r, j(n, r), l(n, r)) < g_\mu(k(r, j(n, r)))$ for all $n \in \N$ and $r \in R$;
+  \item for every $\beta < \mu$, there exists $N \in \N$ such that $f(\beta, r, j(n, r)) \le l(n, r)$ for all $n \ge N$ and all $r \in R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix an injection $e : R \times \N \to \N$. For each $\beta < \bb$, define $T_\beta : \N \to \N$ by $T_\beta(e(r, i)) = f(\beta, r, i)$ and $T_\beta(m) = 0$ for $m \notin e(R \times \N)$. By~(S4), for every $\alpha < \bb$ choose $F_\alpha : \N \to \N$ such that $T_\beta \le^* F_\alpha$ for all $\beta < \alpha$. By \cref{lem:beat}, for every function $u : \N \to \N$ choose $\alpha(u) < \bb$ such that for all $r \in R$,
+\[
+  S(u, r) \;=\; \bigl\{i \in \N : c(r, i, u(e(r, i))) < g_{\alpha(u)}(k(r, i))\bigr\}
+\]
+is infinite.
+
+Define a sequence of functions $b_n : \N \to \N$ recursively by $b_0(m) = 0$ and
+\[
+  b_{n+1}(m) \;=\; \max\bigl(b_n(m),\, F_{\alpha(b_n)}(m)\bigr) \qquad (m \in \N).
+\]
+Then $b_n(m) \le b_{n'}(m)$ whenever $n \le n'$. Let $\mu < \bb$ be the least upper bound of $\{\alpha(b_n) : n \in \N\}$ (\cref{lem:scale-basics}(i)).
+
+Fix $n \in \N$ and $r \in R$. Since $\alpha(b_n) \le \mu$, there exists $m \in \N$ such that $g_{\alpha(b_n)}(t) \le g_\mu(t)$ for all $t \ge m$. Because $i \mapsto k(r, i)$ and $i \mapsto e(r, i)$ are injective, only finitely many $i \in \N$ violate $i \ge n$, $k(r, i) \ge \max(n, m)$, or $e(r, i) \ge n$. Since $S(b_n, r)$ is infinite, we may pick $j(n, r) \in S(b_n, r)$ satisfying all three inequalities, and set $l(n, r) = b_n(e(r, j(n, r)))$.
+
+Then~(i) holds immediately, and~(ii) follows because $k(r, j(n, r)) \ge m$ gives
+\[
+  c(r, j(n, r), l(n, r)) \;<\; g_{\alpha(b_n)}(k(r, j(n, r))) \;\le\; g_\mu(k(r, j(n, r))).
+\]
+For~(iii), let $\beta < \mu$. By definition of the least upper bound, there exists $m \in \N$ with $\beta < \alpha(b_m)$. Since $T_\beta \le^* F_{\alpha(b_m)}$, there exists $N_0 \in \N$ such that $T_\beta(i) \le F_{\alpha(b_m)}(i)$ for all $i \ge N_0$. Put $N = \max(m + 1, N_0)$. For any $n \ge N$ and any $r \in R$, setting $i = e(r, j(n, r))$ we have $i \ge n \ge N_0$ and $n \ge m + 1$, whence
+\[
+  f(\beta, r, j(n, r)) \;=\; T_\beta(i) \;\le\; F_{\alpha(b_m)}(i) \;\le\; b_{m+1}(i) \;\le\; b_n(i) \;=\; l(n, r). \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:hits}
+Let $q \in X$, let $(e_n)_{n \in \N}$ be a sequence in $X$, and let $(J_n)_{n \in \N}$ be a sequence in $\N$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $n \le J_n$ for all $n \in \N$;
+  \item $\ext{q}{J_n} \pref e_n$ for all $n \in \N$;
+  \item for every $\beta < \bb$ with $q \in U(g_\beta)$, $e_n \in U(g_\beta)$ for all sufficiently large $n \in \N$.
+\end{enumerate}
+Then every $\tau$-open neighbourhood $V$ of $q$ contains $e_n$ for some $n \in \N$.
+\end{lemma}
+
+\begin{proof}
+Put $E = \{e_n : n \in \N\}$. We check $\Conv(E, q)$:
+\begin{itemize}
+  \item If $s \pref q$, then $s \pref \ext{q}{J_n} \pref e_n$ for every $n \in \N$, so $E \setminus [s] = \emptyset$.
+  \item If $s \npref q$: when $q \npref s$, no $e_n$ can lie in $[s]$ because $q \pref e_n$ and $s \pref e_n$ would force $q$ and $s$ to be comparable; when $q \pref s$, there is a unique $b \in \N$ with $\ext{q}{b} \pref s$, and then $e_n \in [s]$ forces $J_n = b$, which by~(i) holds only for $n \le b$. In either case $E \cap [s]$ is finite.
+  \item If $\beta < \bb$ and $q \in U(g_\beta)$, then $E \setminus U(g_\beta)$ is finite by~(iii).
+\end{itemize}
+By \cref{prop:dow-props}(i), $E \setminus V$ is finite. Let $N \in \N$ be an upper bound for $\{\iota(x) : x \in E \setminus V\}$ (taking $N = 0$ if $E \setminus V = \emptyset$). By~(i) and~(ii),
+\[
+  N \;\le\; J_N \;<\; \iota(\ext{q}{J_N}) \;\le\; \iota(e_N),
+\]
+so $e_N \notin E \setminus V$, and therefore $e_N \in V$.
+\end{proof}
+
+\begin{theorem}\label{thm:no-one}
+Player~I has no winning strategy in $G_1(\Dense, \Dense)$ on Dow's space $X$.
+\end{theorem}
+
+\begin{proof}
+Let $\sigma = (\sigma_n)_{n \in \N}$ be any strategy for Player~I, so $\sigma_n(h)$ is dense in $X$ for every $n \in \N$ and $h \in X^n$. Fix a surjection $v : \N \to \Seq$ and define the scheduled target node at inning $n$ by $t_n = v(\pi_1(n))$, where $\pi_1$ is the first projection of our pairing bijection $\langle \cdot, \cdot \rangle$.
+
+Let $R = \bigcup_{n \in \N} (\{n\} \times X^n)$ be the set of all finite histories of Player~II's moves; since $X = \Seq$ is countable, $R$ is countable. For each row $r = (n, h) \in R$ and each $i \in \N$, set $z(r, i) = \ext{t_n}{i}$. Because $[z(r, i)]$ is open in $X$ and $\sigma_n(h)$ is dense, $z(r, i)$ lies in the closure of $\sigma_n(h) \cap [z(r, i)]$. By the Fr\'echet--Urysohn property (\cref{prop:dow-props}(ii)), choose a sequence $(y(r, i, a))_{a \in \N}$ in $\sigma_n(h) \cap [z(r, i)]$ converging to $z(r, i)$ in $X$.
+
+For each $\beta < \bb$, $r \in R$, and $i \in \N$, since $U(g_\beta)$ is open in $X$, choose a threshold $f(\beta, r, i) \in \N$ such that whenever $z(r, i) \in U(g_\beta)$ we have $y(r, i, a) \in U(g_\beta)$ for all $a \ge f(\beta, r, i)$ (setting $f(\beta, r, i) = 0$ if $z(r, i) \notin U(g_\beta)$).
+
+Apply \cref{lem:diagonal} to $R$ with $k(r, i) = \iota(z(r, i))$ (injective in $i$ since $\iota$ is injective), $c(r, i, a) = \iota(y(r, i, a))$, and $f$. This produces $\mu < \bb$ and functions $j, l : \N \times R \to \N$ satisfying \cref{lem:diagonal}(i)--(iii).
+
+Now define a sequence $(x_n)_{n \in \N}$ in $X$ recursively: given $h_n = (x_0, \dots, x_{n-1}) \in X^n$, put $r_n = (n, h_n) \in R$ and set
+\[
+  x_n \;=\; y\bigl(r_n,\, j(n, r_n),\, l(n, r_n)\bigr).
+\]
+By choice of $y$, $x_n \in \sigma_n(x_0, \dots, x_{n-1})$ for every $n \in \N$, so $(x_n)_{n \in \N}$ is a legal play against $\sigma$.
+
+We verify that $\{x_n : n \in \N\}$ is dense in $X$. Let $V \subseteq X$ be nonempty and open, and pick $q \in V$. Choose $a \in \N$ with $v(a) = q$, and define $p(m) = \langle a, m \rangle$ for $m \in \N$. Then $t_{p(m)} = v(\pi_1(\langle a, m\rangle)) = v(a) = q$ and $m \le p(m)$ for all $m \in \N$. Set $J_m = j(p(m), r_{p(m)})$ and $e_m = x_{p(m)}$. We check hypotheses~(i)--(iii) of \cref{lem:hits} for $q$, $(e_m)_{m \in \N}$, and $(J_m)_{m \in \N}$:
+\begin{enumerate}[label=(\roman*)]
+  \item By \cref{lem:diagonal}(i), $m \le p(m) \le J_m$.
+  \item Since $z(r_{p(m)}, J_m) = \ext{q}{J_m}$ and $e_m \in [z(r_{p(m)}, J_m)]$, we have $\ext{q}{J_m} \pref e_m$.
+  \item Let $\beta < \bb$ with $q \in U(g_\beta)$. Put $M_0 = g_\beta(\iota(q)) + 2$. For every $m \ge M_0$ we have $J_m \ge m > g_\beta(\iota(q)) + 1$, so $J_m \neq g_\beta(\iota(q)) + 1$; together with $q \in U(g_\beta)$, this implies $\ext{q}{J_m} \in U(g_\beta)$. We now consider two cases:
+  \begin{itemize}
+    \item If $\beta < \mu$, \cref{lem:diagonal}(iii) provides $N \in \N$ such that $f(\beta, r, j(n, r)) \le l(n, r)$ for all $n \ge N$ and all $r \in R$. For every $m \ge \max(M_0, N)$, we have $p(m) \ge m \ge N$, so $l(p(m), r_{p(m)}) \ge f(\beta, r_{p(m)}, J_m)$, and since $z(r_{p(m)}, J_m) = \ext{q}{J_m} \in U(g_\beta)$, the definition of $f$ yields $e_m \in U(g_\beta)$.
+    \item If $\beta \ge \mu$, then $g_\mu \le^* g_\beta$, so there exists $N \in \N$ such that $g_\mu(s) \le g_\beta(s)$ for all $s \ge N$. For every $m \ge \max(M_0, N)$, \cref{lem:diagonal}(i) gives $k(r_{p(m)}, J_m) \ge p(m) \ge m \ge N$, and hence \cref{lem:diagonal}(ii) yields
+    \[
+      \iota(e_m) \;=\; c\bigl(r_{p(m)}, J_m, l(p(m), r_{p(m)})\bigr) \;<\; g_\mu\bigl(k(r_{p(m)}, J_m)\bigr) \;\le\; g_\beta\bigl(\iota(\ext{q}{J_m})\bigr).
+    \]
+    Since $q \in U(g_\beta)$, $J_m \neq g_\beta(\iota(q)) + 1$, and $\ext{q}{J_m} \pref e_m$, \cref{lem:mem-U} implies $e_m \in U(g_\beta)$.
+  \end{itemize}
+\end{enumerate}
+By \cref{lem:hits}, there exists $m \in \N$ such that $x_{p(m)} = e_m \in V$. Therefore $\{x_n : n \in \N\}$ is dense in $X$, so $\sigma$ is not a winning strategy for Player~I.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main} and \cref{cor:problems}]
+By \cref{lem:basic-dow} and \cref{prop:dow-props}, Dow's space $X$ is a countable, crowded, zero-dimensional regular $T_1$ (hence Tychonoff) Fr\'echet--Urysohn space with $\piw(X) > \aleph_0$. By \cref{thm:no-two} and \cref{thm:no-one}, neither Player~II nor Player~I has a winning strategy in $G_1(\Dense, \Dense)$ on $X$. This proves \cref{thm:main}, and \cref{cor:problems} follows immediately.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BarmanDow2011}
+D.\ Barman and A.\ Dow, \emph{Selective separability and $\mathrm{SS}^+$}, Topology Proc.\ \textbf{37} (2011), 181--204.
+
+\bibitem{BBM2009}
+A.\ Bella, M.\ Bonanzinga, and M.\ Matveev, \emph{Variations of selective separability}, Topology Appl.\ \textbf{156} (2009), no.~7, 1241--1252.
+
+\bibitem{BernerJuhasz1984}
+A.\ J.\ Berner and I.\ Juh\'asz, \emph{Point-picking games and HFD's}, in \emph{Models and Sets} (G.\ H.\ M\"uller and M.\ M.\ Richter, eds.), Lecture Notes in Mathematics, vol.~1103, Springer, Berlin, 1984, pp.~53--66.
+
+\bibitem{Clontz2019}
+S.\ Clontz, \emph{Relating games of Menger, countable fan tightness, and selective separability}, Topology Appl.\ \textbf{258} (2019), 215--228.
+
+\bibitem{Dow2014}
+A.\ Dow, \emph{$\pi$-weight and the Fr\'echet--Urysohn property}, Topology Appl.\ \textbf{174} (2014), 56--61.
+
+\bibitem{Scheepers1999}
+M.\ Scheepers, \emph{Combinatorics of open covers VI: Selectors for sequences of dense sets}, Quaest.\ Math.\ \textbf{22} (1999), no.~1, 109--130.
+
+\bibitem{Scheepers2007}
+M.\ Scheepers, \emph{Topological games and Ramsey theory}, in \emph{Open Problems in Topology II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~61--90.
+
+\bibitem{Tsaban2003}
+B.\ Tsaban, \emph{Selection principles in mathematics: A milestone of open problems}, Note Mat.\ \textbf{22} (2003/2004), no.~2, 179--208; \href{https://arxiv.org/abs/math/0312182}{arXiv:math/0312182}.
+\end{thebibliography}
+
+\end{document}

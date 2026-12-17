@@ -1,0 +1,340 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\Strip}{\operatorname{Strip}}
+\newcommand{\id}{\mathrm{id}}
+
+\title[Countably Compact Homogeneous Non-Pseudocompact Square]{A \texorpdfstring{$\ZFC$}{ZFC} Countably Compact Homogeneous Space Whose Square Is Not Pseudocompact}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that every countably compact Tychonoff space $Y$ is a continuous retract of a countably compact homogeneous Tychonoff space $X$. Given a nonempty countably compact Hausdorff space $Y$, we construct by transfinite recursion along $\omega_1$ a labelling $f : G \to Y$ of a free group $G$ whose translation orbit $X = \{x \mapsto f(gx) : g \in G\} \subseteq Y^G$ is homogeneous under left shifts and contains $Y$ as a continuous retract via evaluation at the identity. The recursion maintains a pairwise finite-avoidance condition across columns of $f$, allowing countable compactness of $Y$ to supply a simultaneous free-ultrafilter limit for every sequence of rows; each requested limit is realised by a new generator at a higher countable ordinal stage. Applying this retract theorem to Nov\'ak's countably compact Tychonoff space whose square is not pseudocompact yields in $\ZFC$ a countably compact (hence pseudocompact) homogeneous Tychonoff space whose square fails to be pseudocompact. This answers affirmatively Questions~1B.3, 1B.4(b), and~1B.6 of W.\ W.\ Comfort in \emph{Open Problems in Topology} (1990).
+\end{abstract}
+\JournalMasthead{TBE-J-00034}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0781}, \TbeOpNum{0897}, and \TbeOpNum{3985}. Article page: \url{https://topologybyexample.com/journal/00034/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Classical examples of Terasaka~\cite{Terasaka1952} and Nov\'ak~\cite{Novak1953} show that countable compactness and pseudocompactness are not preserved by finite products: there exists in $\ZFC$ a countably compact Tychonoff space $Y$ whose square $Y \times Y$ is not even pseudocompact. In striking contrast, the Comfort--Ross theorem~\cite{ComfortRoss1966} establishes that every product of pseudocompact topological groups is pseudocompact. Because every topological group is homogeneous, a natural problem is whether homogeneity alone already enforces the productivity of pseudocompactness, or whether the Comfort--Ross phenomenon genuinely relies on the group structure.
+
+In his survey in \emph{Open Problems in Topology}~\cite[pp.~323--324]{Comfort1990}, W.\ W.\ Comfort posed three closely related $\ZFC$ problems (see also Comfort and van Mill~\cite{ComfortVanMill1985} for background on products of homogeneous spaces and homogeneous envelopes):
+\begin{itemize}
+  \item \emph{Question~1B.3} (\TbeOp{0897}): Does there exist in $\ZFC$ a pseudocompact homogeneous Tychonoff space $X$ whose square $X \times X$ is not pseudocompact?
+  \item \emph{Question~1B.4(b)} (\TbeOp{0781}): Does there exist in $\ZFC$ a countably compact homogeneous Tychonoff space $X$ whose square $X \times X$ is not pseudocompact?
+  \item \emph{Question~1B.6} (\TbeOp{3985}): Is every countably compact Tychonoff space a continuous retract of some countably compact homogeneous Tychonoff space?
+\end{itemize}
+Recall that a space $X$ is \emph{homogeneous} if for all $x, y \in X$ there is a homeomorphism $h : X \to X$ with $h(x) = y$; \emph{countably compact} if every countable open cover has a finite subcover (equivalently, every sequence in $X$ has a cluster point); and \emph{pseudocompact} if every continuous function $X \to \R$ is bounded. A space $Y$ is a \emph{continuous retract} of $X$ if there exist continuous maps $i : Y \to X$ and $r : X \to Y$ such that $r \circ i = \id_Y$.
+
+In this paper we answer all three questions affirmatively in $\ZFC$.
+
+\begin{theorem}\label{thm:retract}
+Every countably compact Tychonoff space $Y$ is a continuous retract of a countably compact homogeneous Tychonoff space $X$.
+\end{theorem}
+
+\begin{corollary}\label{cor:square}
+There exists in $\ZFC$ a countably compact (hence pseudocompact) homogeneous Tychonoff space $X$ whose square $X \times X$ is not pseudocompact.
+\end{corollary}
+
+\begin{proof}[Proof of \cref{cor:square} from \cref{thm:retract}]
+Let $Y$ be Nov\'ak's countably compact Tychonoff space whose square $Y \times Y$ is not pseudocompact~\cite{Novak1953}. By \cref{thm:retract}, there exist a countably compact homogeneous Tychonoff space $X$ and continuous maps $i : Y \to X$ and $r : X \to Y$ with $r \circ i = \id_Y$. Then $r$ is surjective, so the product map $r \times r : X \times X \to Y \times Y$ is a continuous surjection. If $X \times X$ were pseudocompact, then for any continuous function $\varphi : Y \times Y \to \R$, the composition $\varphi \circ (r \times r) : X \times X \to \R$ would be bounded, making $\varphi$ bounded and contradicting the non-pseudocompactness of $Y \times Y$. Thus $X \times X$ is not pseudocompact. Finally, $X$ is pseudocompact because every countably compact space is pseudocompact: for any continuous $\psi : X \to \R$, the countable open cover $\{\psi^{-1}((-n, n)) : n \in \N\}$ admits a finite subcover, so $\psi$ is bounded.
+\end{proof}
+
+\begin{remark}[Literature context]
+By the Comfort--Ross theorem~\cite{ComfortRoss1966}, the space $X$ of \cref{cor:square} admits no compatible topological group structure. For countable compactness of products of topological groups (Question~1B.4(a) of~\cite{Comfort1990}), consistent counterexamples were constructed by van Douwen~\cite{vanDouwen1980} (two countably compact groups under Martin's Axiom whose product is not countably compact) and by Hart and van Mill~\cite{HartVanMill1991} (a single countably compact group under $\mathsf{MA}_{\mathrm{countable}}$ whose square is not countably compact). Literature searches through 2026 located no prior published $\ZFC$ resolution of Questions~1B.3, 1B.4(b), or~1B.6 of~\cite{Comfort1990}. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Translation orbits in product spaces}
+
+The space $X$ in \cref{thm:retract} is realised as the translation orbit of a single function $f : G \to Y$ on a group $G$, embedded in the product space $Y^G$.
+
+\begin{definition}\label{def:orbit}
+Let $G$ be a group, let $Y$ be a topological space, and let $f : G \to Y$ be a function. For each $g \in G$, define the \emph{row} $\rho_f(g) \in Y^G$ by
+\[
+  \rho_f(g)(x) \;=\; f(gx) \qquad (x \in G).
+\]
+Let $X_f = \{\rho_f(g) : g \in G\} \subseteq Y^G$, equipped with the subspace topology inherited from the product topology on $Y^G$.
+\end{definition}
+
+\begin{proposition}\label{prop:orbit-homogeneous}
+For every group $G$, Tychonoff space $Y$, and function $f : G \to Y$, the space $X_f$ is Tychonoff and homogeneous.
+\end{proposition}
+
+\begin{proof}
+Since Tychonoffness is preserved by arbitrary products and subspaces, $X_f \subseteq Y^G$ is Tychonoff. For each $k \in G$, define the shift map $T_k : X_f \to X_f$ by
+\[
+  \bigl(T_k(z)\bigr)(x) \;=\; z(kx) \qquad (z \in X_f,\; x \in G).
+\]
+This map is well-defined into $X_f$: if $z = \rho_f(g)$, then $(T_k(z))(x) = f(g(kx)) = f((gk)x) = \rho_f(gk)(x)$ for all $x \in G$, so $T_k(\rho_f(g)) = \rho_f(gk) \in X_f$. Each coordinate map $z \mapsto (T_k(z))(x) = z(kx)$ is the restriction of the coordinate projection on $Y^G$ at $kx$, so $T_k$ is continuous. Moreover, $(T_{k^{-1}} \circ T_k)(z)(x) = z(k(k^{-1}x)) = z(x)$ and $(T_k \circ T_{k^{-1}})(z)(x) = z(k^{-1}(kx)) = z(x)$, so $T_k$ is a homeomorphism of $X_f$ with inverse $T_{k^{-1}}$. Given any two points $\rho_f(g), \rho_f(h) \in X_f$, setting $k = g^{-1}h$ yields $T_k(\rho_f(g)) = \rho_f(g g^{-1} h) = \rho_f(h)$, proving homogeneity.
+\end{proof}
+
+Recall that an ultrafilter $p$ on $\N$ is \emph{free} if no singleton $\{n\}$ belongs to $p$, or equivalently if every cofinite subset of $\N$ belongs to $p$. A point $z$ in a topological space $X$ is a cluster point of a sequence $(z_n)_{n \in \N}$ if and only if there exists a free ultrafilter $p$ on $\N$ along which $z_n \to z$ (denoted $\lim_{n \to p} z_n = z$).
+
+\begin{lemma}\label{lem:orbit-criteria}
+Let $Y$ be a topological space, let $G$ be a group, and suppose there exist a function $f : G \to Y$ and a map $s : Y \to G$ satisfying:
+\begin{enumerate}[label=(\alph*)]
+  \item $f(s(y)) = y$ for all $y \in Y$;
+  \item $f(s(y)x) = f(x)$ for all $y \in Y$ and all $x \in G \setminus \{1\}$;
+  \item for every sequence $(v_n)_{n \in \N}$ in $G$, there exist a free ultrafilter $p$ on $\N$ and an element $g \in G$ such that $\lim_{n \to p} f(v_n x) = f(gx)$ in $Y$ for every $x \in G$.
+\end{enumerate}
+Then $X_f$ is countably compact, and $Y$ is a continuous retract of $X_f$.
+\end{lemma}
+
+\begin{proof}
+To prove countable compactness of $X_f$, let $(z_n)_{n \in \N}$ be any sequence in $X_f$. For each $n \in \N$, choose $v_n \in G$ with $z_n = \rho_f(v_n)$. By~(c), there exist a free ultrafilter $p$ on $\N$ and an element $g \in G$ such that for every $x \in G$,
+\[
+  z_n(x) \;=\; f(v_n x) \;\longrightarrow\; f(gx) \;=\; \rho_f(g)(x) \qquad \text{along } p.
+\]
+By the definition of the product topology on $Y^G$ and the subspace topology on $X_f$, it follows that $z_n \to \rho_f(g)$ in $X_f$ along $p$. Since $p$ is free, $\rho_f(g)$ is a cluster point of $(z_n)$. Hence every sequence in $X_f$ has a cluster point, so $X_f$ is countably compact.
+
+To show that $Y$ is a continuous retract of $X_f$, define $i : Y \to X_f$ by $i(y) = \rho_f(s(y))$ and $r : X_f \to Y$ by evaluation at the identity, $r(z) = z(1)$. Clearly $r$ is continuous, and by~(a),
+\[
+  r(i(y)) \;=\; \rho_f(s(y))(1) \;=\; f(s(y)\cdot 1) \;=\; f(s(y)) \;=\; y \qquad (y \in Y).
+\]
+To check continuity of $i$, it suffices to check continuity of each coordinate $y \mapsto i(y)(x) = f(s(y)x)$ for $x \in G$. For $x = 1$, this map is $\id_Y$ by~(a); for $x \neq 1$, it is the constant map with value $f(x)$ by~(b). In both cases the coordinate map is continuous, so $i$ is continuous and $r \circ i = \id_Y$.
+\end{proof}
+
+\section{Simultaneous ultrafilter limits}
+
+To achieve condition~(c) of \cref{lem:orbit-criteria} across all columns $x \in G$ simultaneously, we use a pairwise finite-avoidance criterion.
+
+\begin{lemma}\label{lem:row-limits}
+Let $Y$ be a countably compact space, let $G$ be a group, let $F : G \to Y$ be a function, and let $(v_n)_{n \in \N}$ be a sequence in $G$. Suppose that for all distinct $x, y \in G$ there exists a finite set $E \subseteq Y$ such that
+\[
+  \forall n \in \N, \qquad F(v_n x) \in E \quad\text{or}\quad F(v_n y) \in E.
+\]
+Then there exists a free ultrafilter $p$ on $\N$ such that for every $x \in G$, the sequence $n \mapsto F(v_n x)$ converges in $Y$ along $p$.
+\end{lemma}
+
+\begin{proof}
+For each $x \in G$, write $a_x(n) = F(v_n x)$. Observe first that for any ultrafilter $q$ on $\N$ and any sequence $a : \N \to Y$, if there is a finite set $E \subseteq Y$ such that $\{n \in \N : a(n) \in E\} \in q$, then $a$ converges in $Y$ along $q$: indeed, $\{n \in \N : a(n) \in E\} = \bigcup_{e \in E} a^{-1}(\{e\})$ is a finite union, so $a^{-1}(\{e\}) \in q$ for some $e \in E$, whence $a(n) \to e$ along $q$.
+
+\emph{Case~1: $a_x(\N)$ is finite for every $x \in G$.} Choose any free ultrafilter $p$ on $\N$ (by extending the cofinite filter). Then every $a_x$ takes values in a finite set, so every $a_x$ converges along $p$.
+
+\emph{Case~2: There exists $x \in G$ such that $a_x(\N)$ is infinite.} Choose a sequence $u : \N \to \N$ such that the values $a_x(u(n))$ ($n \in \N$) are pairwise distinct; in particular, $u$ is injective. Because $Y$ is countably compact, the sequence $a_x \circ u$ has a cluster point $b \in Y$, so there is a free ultrafilter $q$ on $\N$ along which $a_x \circ u \to b$. Let $p = u_*(q)$ be the pushforward ultrafilter on $\N$, defined by $A \in p \iff u^{-1}(A) \in q$. Since $u$ is injective, $u^{-1}(C)$ is finite for every finite set $C \subseteq \N$, so $\N \setminus C \in p$ for every finite $C \subseteq \N$; thus $p$ is a free ultrafilter on $\N$.
+
+By definition of pushforward, $a_x$ converges to $b$ along $p$. Now let $z \in G$ with $z \neq x$. By hypothesis, there exists a finite set $E \subseteq Y$ such that $a_x(n) \in E$ or $a_z(n) \in E$ for all $n \in \N$. Since $a_x \circ u$ is injective and $E$ is finite, the set $\{n \in \N : a_x(u(n)) \in E\}$ is finite, so its complement belongs to the free ultrafilter $q$. For every $n$ in this complement we have $a_x(u(n)) \notin E$ and therefore $a_z(u(n)) \in E$. Hence $u^{-1}(\{m \in \N : a_z(m) \in E\}) \in q$, which means $\{m \in \N : a_z(m) \in E\} \in p$. By our initial observation, $a_z$ converges along $p$.
+\end{proof}
+
+\section{Extending labellings on free groups}
+
+Let $A$ be a set and let $F(A)$ denote the free group on $A$. We identify each element $w \in F(A)$ with its unique reduced word over the alphabet $A^{\pm 1} = \{s, s^{-1} : s \in A\}$, writing $1$ for the empty word. When we write $w = u v$ \emph{without cancellation}, we mean that $u$ and $v$ are reduced words whose concatenation is already reduced (no inverse pair meets at the boundary).
+
+\begin{lemma}[Boundary cancellation]\label{lem:split}
+For any two reduced words $u, v \in F(A)$, there exist reduced words $a, b, c \in F(A)$ such that $u = a c^{-1}$ without cancellation, $v = c b$ without cancellation, and the reduced form of $uv$ is $ab$ without cancellation.
+\end{lemma}
+
+\begin{proof}
+We induct on the length of $u$. If $u = 1$, take $a = 1$, $b = v$, and $c = 1$. Otherwise write $u = t u'$ without cancellation, where $t \in A^{\pm 1}$ is the first letter of $u$. By the induction hypothesis applied to $u'$ and $v$, there exist reduced words $a', b', c'$ with $u' = a' (c')^{-1}$, $v = c' b'$, and $u'v = a' b'$ all without cancellation.
+\begin{itemize}
+  \item If $a' \neq 1$, then the first letter $y$ of $a'$ is also the first letter of $u'$. Since $t u'$ is reduced, $t \neq y^{-1}$, so $t a'$ and $t a' b'$ are reduced; take $a = t a'$, $b = b'$, $c = c'$.
+  \item If $a' = 1$ and $b' = 1$, take $a = t$, $b = 1$, $c = c'$.
+  \item If $a' = 1$ and $b' = y b''$ without cancellation ($y \in A^{\pm 1}$), then either $t = y^{-1}$, in which case $u = t (c')^{-1} = (c' y)^{-1}$ and $v = (c' y) b''$ and $uv = b''$ without cancellation (take $a = 1$, $b = b''$, $c = c' y$), or $t \neq y^{-1}$, in which case take $a = t$, $b = b'$, $c = c'$. \qedhere
+\end{itemize}
+\end{proof}
+
+Fix a subset $A_0 \subseteq A$ of \emph{old} generators. We call a word $w \in F(A)$ \emph{old} (with respect to $A_0$) if every letter occurring in the reduced form of $w$ belongs to $A_0^{\pm 1}$, and \emph{new} otherwise. Clearly the old words form the subgroup $\langle A_0 \rangle \le F(A)$, a word $w$ is old if and only if $w^{-1}$ is old, and a reduced concatenation $uv$ (without cancellation) is old if and only if both $u$ and $v$ are old.
+
+\begin{definition}[Extension of a labelling]\label{def:extend}
+Let $A_0 \subseteq A$, let $f : F(A) \to Y$, and let $H = (H_s)_{s \in A}$ be a family of functions $H_s : F(A) \to Y$. Define $\widehat{f} = \ext_{A_0}(f, H) : F(A) \to Y$ on each reduced word $w \in F(A)$ as follows:
+\begin{itemize}
+  \item if $w$ is old, set $\widehat{f}(w) = f(w)$;
+  \item if $w$ is new, write its reduced form uniquely without cancellation as $w = u \cdot t \cdot v$, where $t \in (A \setminus A_0)^{\pm 1}$ is the rightmost new letter of $w$ and $v$ is old, and set
+  \[
+    \widehat{f}(w) \;=\; \begin{cases}
+      H_s(v) & \text{if } t = s \text{ with } s \in A \setminus A_0, \\
+      f(v)   & \text{if } t = s^{-1} \text{ with } s \in A \setminus A_0.
+    \end{cases}
+  \]
+\end{itemize}
+\end{definition}
+
+Observe immediately that $\widehat{f}$ is \emph{suffix-invariant on new suffixes}: whenever $w = ab$ without cancellation and $b$ is new, the rightmost new letter of $w$ lies in $b$ with the same old suffix, so $\widehat{f}(ab) = \widehat{f}(b)$.
+
+\begin{definition}[Strip condition]\label{def:strip}
+For $A_0 \subseteq A$ and functions $f, h : F(A) \to Y$, we say that $\Strip_{A_0}(f, h)$ holds if for every $\delta \in \langle A_0 \rangle \setminus \{1\}$ and every $g \in \langle A_0 \rangle$,
+\[
+  h(g\delta) = f(\delta) \quad\text{or}\quad h(g) = f(\delta^{-1}).
+\]
+\end{definition}
+
+We now record the algebraic properties of $\widehat{f} = \ext_{A_0}(f, H)$.
+
+\begin{lemma}\label{lem:extend-props}
+Let $A_0 \subseteq A$, $f : F(A) \to Y$, $H = (H_s)_{s \in A}$, and $\widehat{f} = \ext_{A_0}(f, H)$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $g \in F(A)$ is old, then $\widehat{f}(g) = f(g)$.
+  \item If $g \in F(A)$ is old and $z \in F(A)$ is new, then $\widehat{f}(gz) = \widehat{f}(z)$.
+  \item For every $s \in A$ and every new $z \in F(A)$, $\widehat{f}(sz) = \widehat{f}(z)$.
+  \item If $s \in A \setminus A_0$ and $z \in F(A)$ is old, then $\widehat{f}(sz) = H_s(z)$.
+  \item If $\delta \in F(A)$ is new, then for every $g \in F(A)$,
+  \[
+    \widehat{f}(g\delta) = \widehat{f}(\delta) \quad\text{or}\quad \widehat{f}(g) = \widehat{f}(\delta^{-1}).
+  \]
+  \item If $\Strip_{A_0}(f, f)$ holds and $\Strip_{A_0}(f, H_s)$ holds for every $s \in A$, then for every $\delta \in F(A) \setminus \{1\}$ and every $g \in F(A)$,
+  \[
+    \widehat{f}(g\delta) = \widehat{f}(\delta) \quad\text{or}\quad \widehat{f}(g) = \widehat{f}(\delta^{-1}).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) is immediate from \cref{def:extend}.
+
+For~(ii), apply \cref{lem:split} to write $g = ac^{-1}$, $z = cb$, and $gz = ab$ without cancellation. Because $g$ is old, $c^{-1}$ and hence $c$ are old. Because $z = cb$ is new, $b$ must be new. Suffix-invariance applied to $gz = ab$ and $z = cb$ gives $\widehat{f}(gz) = \widehat{f}(b) = \widehat{f}(z)$.
+
+For~(iii), since $z$ is new we have $z \neq 1$, so $z = t l$ without cancellation for some first letter $t \in A^{\pm 1}$ and reduced word $l$. If $t \neq s^{-1}$, then $sz = s \cdot z$ without cancellation, and suffix-invariance yields $\widehat{f}(sz) = \widehat{f}(z)$. Suppose instead that $t = s^{-1}$, so $sz = l$ in reduced form. If $l$ is new, suffix-invariance applied to $z = s^{-1} l$ gives $\widehat{f}(z) = \widehat{f}(l) = \widehat{f}(sz)$. If $l$ is old, then because $z = s^{-1} l$ is new we must have $s \notin A_0$; \cref{def:extend} then gives $\widehat{f}(z) = \widehat{f}(s^{-1} l) = f(l) = \widehat{f}(l) = \widehat{f}(sz)$.
+
+For~(iv), since $z$ is old and $s \notin A_0$, the first letter of $z$ cannot be $s^{-1}$. Thus $sz = s \cdot z$ without cancellation has rightmost new letter $s$ and old suffix $z$, so $\widehat{f}(sz) = H_s(z)$ by \cref{def:extend}.
+
+For~(v), apply \cref{lem:split} to write $g = ac^{-1}$, $\delta = cb$, and $g\delta = ab$ without cancellation. If $b$ is new, suffix-invariance gives $\widehat{f}(g\delta) = \widehat{f}(b) = \widehat{f}(\delta)$. If $b$ is old, then since $\delta = cb$ is new, $c$ and hence $c^{-1}$ are new; moreover $\delta^{-1} = b^{-1} c^{-1}$ without cancellation, so suffix-invariance gives $\widehat{f}(g) = \widehat{f}(c^{-1}) = \widehat{f}(\delta^{-1})$.
+
+For~(vi), if $\delta$ is new we are done by~(v). Assume $\delta \in \langle A_0 \rangle \setminus \{1\}$, so $\delta$ and $\delta^{-1}$ are old and $\widehat{f}(\delta) = f(\delta)$, $\widehat{f}(\delta^{-1}) = f(\delta^{-1})$ by~(i). If $g$ is also old, then $g\delta$ is old, so $\widehat{f}(g\delta) = f(g\delta)$ and $\widehat{f}(g) = f(g)$, and the claim is precisely $\Strip_{A_0}(f, f)$. Suppose finally that $g$ is new, and write $g = ac^{-1}$, $\delta = cb$, $g\delta = ab$ without cancellation (\cref{lem:split}). Since $\delta = cb$ is old, $c$, $c^{-1}$, and $b$ are all old. Since $g = ac^{-1}$ is new, $a$ must be new; decompose $a = u \cdot t \cdot v$ without cancellation, where $t \in (A \setminus A_0)^{\pm 1}$ is the rightmost new letter of $a$ and $v$ is old. Then
+\[
+  g \;=\; u \cdot t \cdot (v c^{-1}) \qquad\text{and}\qquad g\delta \;=\; u \cdot t \cdot (v b)
+\]
+are reduced decompositions with rightmost new letter $t$ and old suffixes $x = v c^{-1}$ and $v b$. Note that $x \in \langle A_0 \rangle$ and $x\delta = (v c^{-1})(c b) = v b$ in $F(A)$. Setting $h = H_s$ if $t = s \in A \setminus A_0$ and $h = f$ if $t = s^{-1}$, \cref{def:extend} gives $\widehat{f}(g) = h(x)$ and $\widehat{f}(g\delta) = h(x\delta)$. Since $\Strip_{A_0}(f, h)$ holds by hypothesis, either $h(x\delta) = f(\delta)$ or $h(x) = f(\delta^{-1})$, which says $\widehat{f}(g\delta) = \widehat{f}(\delta)$ or $\widehat{f}(g) = \widehat{f}(\delta^{-1})$.
+\end{proof}
+
+Next, we combine \cref{lem:row-limits} with Hausdorffness of $Y$ to select limit rows that preserve the strip condition.
+
+\begin{lemma}\label{lem:select-row}
+Let $Y$ be a countably compact Hausdorff space, let $A_0 \subseteq A$, and let $f : F(A) \to Y$ satisfy $\Strip_{A_0}(f, f)$. Then for every sequence $(v_n)_{n \in \N}$ in $\langle A_0 \rangle$, there exist a function $h : F(A) \to Y$ and a free ultrafilter $p$ on $\N$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $\Strip_{A_0}(f, h)$ holds; and
+  \item $\lim_{n \to p} f(v_n x) = h(x)$ in $Y$ for every $x \in \langle A_0 \rangle$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Define $F : F(A) \to Y$ by $F(x) = f(x)$ if $x \in \langle A_0 \rangle$ and $F(x) = f(1)$ otherwise. Because $v_n \in \langle A_0 \rangle$ for all $n \in \N$, we have $v_n x \in \langle A_0 \rangle$ if and only if $x \in \langle A_0 \rangle$.
+
+We verify the hypothesis of \cref{lem:row-limits} for $F$ and $(v_n)$. Let $x, y \in F(A)$ be distinct. If $x \notin \langle A_0 \rangle$, then $F(v_n x) = f(1) \in \{f(1)\}$ for all $n$. Similarly, if $y \notin \langle A_0 \rangle$, then $F(v_n y) = f(1) \in \{f(1)\}$ for all $n$. If both $x, y \in \langle A_0 \rangle$, put $\delta = x^{-1} y \in \langle A_0 \rangle \setminus \{1\}$ and $E = \{f(\delta), f(\delta^{-1})\}$. For every $n \in \N$, $v_n x \in \langle A_0 \rangle$ and $(v_n x)\delta = v_n y$, so $\Strip_{A_0}(f, f)$ yields $f(v_n y) = f(\delta) \in E$ or $f(v_n x) = f(\delta^{-1}) \in E$.
+
+By \cref{lem:row-limits}, there exists a free ultrafilter $p$ on $\N$ such that for every $x \in F(A)$, the sequence $n \mapsto F(v_n x)$ converges along $p$ to some point $h(x) \in Y$. For every $x \in \langle A_0 \rangle$, $F(v_n x) = f(v_n x)$, establishing~(ii).
+
+To verify~(i), let $\delta \in \langle A_0 \rangle \setminus \{1\}$ and $g \in \langle A_0 \rangle$. Since $v_n g \in \langle A_0 \rangle$, $\Strip_{A_0}(f, f)$ implies that for every $n \in \N$, the pair $(f(v_n g \delta), f(v_n g))$ belongs to
+\[
+  C \;=\; \bigl\{(y_1, y_2) \in Y \times Y : y_1 = f(\delta) \;\text{ or }\; y_2 = f(\delta^{-1})\bigr\}.
+\]
+Because $Y$ is Hausdorff, singletons are closed in $Y$, so $C = (\{f(\delta)\} \times Y) \cup (Y \times \{f(\delta^{-1})\})$ is closed in $Y \times Y$. By~(ii), $(f(v_n g \delta), f(v_n g)) \to (h(g\delta), h(g))$ along $p$ in $Y \times Y$, whence $(h(g\delta), h(g)) \in C$. Thus $h(g\delta) = f(\delta)$ or $h(g) = f(\delta^{-1})$, proving $\Strip_{A_0}(f, h)$.
+\end{proof}
+
+\section{Transfinite construction and proof of \cref{thm:retract}}
+
+We now assemble the free group $G$ and its labelling $f : G \to Y$ by transfinite recursion over the countable ordinals $\omega_1$.
+
+\begin{lemma}[Coding space]\label{lem:codes}
+For any nonempty set $Y$, there exist a nonempty set $K$, a surjection $\mathrm{base} : K \to Y$, and a surjection $\mathrm{code} : K \to F(\omega_1 \times K)^\N$.
+\end{lemma}
+
+\begin{proof}
+Set $K = (\omega_1 \times Y)^\N$. Since $Y$ is nonempty, $K$ is nonempty, $|K| \ge |\omega_1| \ge \aleph_0$, and
+\[
+  |K|^{\aleph_0} \;=\; \bigl(|\omega_1 \times Y|^{\aleph_0}\bigr)^{\aleph_0} \;=\; |\omega_1 \times Y|^{\aleph_0 \cdot \aleph_0} \;=\; |K|.
+\]
+In particular $|\omega_1 \times K| = |\omega_1| \cdot |K| = |K| \ge \aleph_0$, so the free group $G = F(\omega_1 \times K)$ has cardinality $|G| = |K|$, and therefore $|G^\N| = |G|^{\aleph_0} = |K|^{\aleph_0} = |K|$. Thus there exists a bijection (hence surjection) $\mathrm{code} : K \to G^\N$. Define $\mathrm{base} : K \to Y$ by $\mathrm{base}(k) = \pi_2(k(0))$, the $Y$-coordinate of the $0$-th term of $k$; clearly $\mathrm{base}$ is surjective.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:retract}]
+If $Y = \emptyset$, we take $X = \emptyset$ and $i = r = \id_\emptyset$. Assume henceforth that $Y$ is a nonempty countably compact Tychonoff space (in particular Hausdorff), and fix a basepoint $d \in Y$.
+
+Choose $K$, $\mathrm{base} : K \to Y$, and $\mathrm{code} : K \to G^\N$ as in \cref{lem:codes}, where $G = F(\omega_1 \times K)$ is the free group on the alphabet $A = \omega_1 \times K$. For each word $x \in G$, define its \emph{rank} $\rk(x) < \omega_1$ to be the maximum of the ordinal coordinates $\alpha$ of all letters $(\alpha, k)^{\pm 1}$ appearing in the reduced form of $x$, with $\rk(1) = 0$. Clearly:
+\begin{itemize}
+  \item $\rk(1) = 0$ and $\rk((\alpha, k)) = \alpha$ for all $(\alpha, k) \in \omega_1 \times K$;
+  \item $\rk(xy) \le \max(\rk(x), \rk(y))$ and $\rk(x^{-1}) = \rk(x)$ for all $x, y \in G$.
+\end{itemize}
+For each $\alpha < \omega_1$, let $A_{<\alpha} = \{(\beta, k) \in \omega_1 \times K : \beta < \alpha\}$ be the set of generators from strictly earlier stages. Note that:
+\begin{itemize}
+  \item for $\alpha > 0$, a word $x \in G$ is $A_{<\alpha}$-old if and only if $\rk(x) < \alpha$;
+  \item for $\alpha = 0$, $A_{<0} = \emptyset$, so $x \in G$ is $A_{<0}$-old if and only if $x = 1$;
+  \item every $x \in G \setminus \{1\}$ is $A_{<\rk(x)}$-new.
+\end{itemize}
+
+By transfinite recursion on $\alpha < \omega_1$, we construct functions $f_\alpha : G \to Y$ as follows. Suppose $f_\beta : G \to Y$ has been defined for all $\beta < \alpha$. Define $f_{<\alpha} : G \to Y$ by
+\[
+  f_{<\alpha}(x) \;=\; \begin{cases}
+    f_{\rk(x)}(x) & \text{if } \rk(x) < \alpha, \\
+    d & \text{otherwise.}
+  \end{cases}
+\]
+Next, define a family $H^{(\alpha)} = (H^{(\alpha)}_s)_{s \in A}$ of functions $G \to Y$ for $s = (\gamma, k) \in \omega_1 \times K$:
+\begin{itemize}
+  \item if $\alpha = 0$, let $H^{(0)}_{(\gamma, k)}(x) = \mathrm{base}(k)$ for all $x \in G$;
+  \item if $\alpha > 0$, $\Strip_{A_{<\alpha}}(f_{<\alpha}, f_{<\alpha})$ holds, and the sequence $v = \mathrm{code}(k)$ satisfies $\rk(v_n) < \alpha$ for all $n \in \N$, apply \cref{lem:select-row} to choose a function $H^{(\alpha)}_{(\gamma, k)} : G \to Y$ and a free ultrafilter $p_{\alpha, k}$ on $\N$ such that $\Strip_{A_{<\alpha}}(f_{<\alpha}, H^{(\alpha)}_{(\gamma, k)})$ holds and $\lim_{n \to p_{\alpha, k}} f_{<\alpha}(v_n x) = H^{(\alpha)}_{(\gamma, k)}(x)$ for every $x \in \langle A_{<\alpha} \rangle$;
+  \item in all remaining cases, let $H^{(\alpha)}_{(\gamma, k)} = f_{<\alpha}$.
+\end{itemize}
+Finally, set
+\[
+  f_\alpha \;=\; \ext_{A_{<\alpha}}\bigl(f_{<\alpha},\, H^{(\alpha)}\bigr).
+\]
+Having completed the recursion, define the global labelling $f : G \to Y$ by
+\[
+  f(x) \;=\; f_{\rk(x)}(x) \qquad (x \in G).
+\]
+
+We verify five properties of $f$ in turn.
+
+\emph{Claim~1 (Stability): For all $x \in G$ and $\alpha < \omega_1$ with $\rk(x) \le \alpha$, we have $f_\alpha(x) = f(x)$. Consequently, if $\beta < \alpha$ and $\rk(x) \le \beta$, then $f_{<\alpha}(x) = f_\beta(x)$.}
+If $\rk(x) = \alpha$, then $f_\alpha(x) = f(x)$ by definition. If $\rk(x) < \alpha$, then $\alpha > 0$ and $x$ is $A_{<\alpha}$-old, so \cref{lem:extend-props}(i) gives $f_\alpha(x) = f_{<\alpha}(x) = f_{\rk(x)}(x) = f(x)$. For the second assertion, $\rk(x) \le \beta < \alpha$ gives $f_{<\alpha}(x) = f_{\rk(x)}(x) = f(x) = f_\beta(x)$.
+
+\emph{Claim~2 (Inductive strip condition): For every $\alpha < \omega_1$, $\Strip_{A_{<\alpha}}(f_{<\alpha}, f_{<\alpha})$ holds.}
+We proceed by transfinite induction on $\alpha < \omega_1$. Assume $\Strip_{A_{<\beta}}(f_{<\beta}, f_{<\beta})$ holds for all $\beta < \alpha$, and let $\delta \in \langle A_{<\alpha} \rangle \setminus \{1\}$ and $g \in \langle A_{<\alpha} \rangle$. Since $\delta \neq 1$ is $A_{<\alpha}$-old, we must have $\alpha > 0$, whence $\rk(\delta) < \alpha$ and $\rk(g) < \alpha$. Put $\beta = \max(\rk(g), \rk(\delta)) < \alpha$. Then $g$, $\delta$, $\delta^{-1}$, and $g\delta$ all have rank at most $\beta$, so by Claim~1 the function $f_{<\alpha}$ agrees with $f_\beta$ at all four elements. By the induction hypothesis, $\Strip_{A_{<\beta}}(f_{<\beta}, f_{<\beta})$ holds; moreover, $\Strip_{A_{<\beta}}(f_{<\beta}, H^{(\beta)}_s)$ holds for every $s \in A$ (vacuously when $\beta = 0$ since $\langle A_{<0} \rangle = \{1\}$, and by \cref{lem:select-row} or the induction hypothesis when $\beta > 0$). Applying \cref{lem:extend-props}(vi) to $f_\beta = \ext_{A_{<\beta}}(f_{<\beta}, H^{(\beta)})$ yields $f_\beta(g\delta) = f_\beta(\delta)$ or $f_\beta(g) = f_\beta(\delta^{-1})$, and therefore $f_{<\alpha}(g\delta) = f_{<\alpha}(\delta)$ or $f_{<\alpha}(g) = f_{<\alpha}(\delta^{-1})$.
+
+\emph{Claim~3 (Left-invariance on higher-rank columns):
+\begin{enumerate}[label=(\alph*)]
+  \item If $g, z \in G$ satisfy $\rk(g) < \rk(z)$, then $f(gz) = f(z)$.
+  \item If $s = (\gamma, k) \in \omega_1 \times K$ and $z \in G \setminus \{1\}$ satisfy $\gamma \le \rk(z)$, then $f(sz) = f(z)$.
+\end{enumerate}}
+For~(a), put $\alpha = \rk(z) > 0$. Then $z \neq 1$, $\rk(gz) \le \alpha$, $g$ is $A_{<\alpha}$-old, and $z$ is $A_{<\alpha}$-new. By Claim~1 and \cref{lem:extend-props}(ii), $f(gz) = f_\alpha(gz) = f_\alpha(z) = f(z)$.
+For~(b), put $\alpha = \rk(z)$. Then $\rk(sz) \le \max(\gamma, \alpha) = \alpha$ and $z$ is $A_{<\alpha}$-new. By Claim~1 and \cref{lem:extend-props}(iii), $f(sz) = f_\alpha(sz) = f_\alpha(z) = f(z)$.
+
+\emph{Claim~4 (Section at stage~$0$): There exists $s : Y \to G$ such that $f(s(y)) = y$ for all $y \in Y$ and $f(s(y)x) = f(x)$ for all $y \in Y$ and $x \in G \setminus \{1\}$.}
+Since $\mathrm{base} : K \to Y$ is surjective, choose for each $y \in Y$ an element $k_y \in K$ with $\mathrm{base}(k_y) = y$, and set $s(y) = (0, k_y) \in G$. Then $\rk(s(y)) = 0$, $s(y) \notin A_{<0}$, and $1 \in \langle A_{<0} \rangle$, so \cref{lem:extend-props}(iv) at $\alpha = 0$ gives
+\[
+  f(s(y)) \;=\; f_0\bigl((0, k_y)\cdot 1\bigr) \;=\; H^{(0)}_{(0, k_y)}(1) \;=\; \mathrm{base}(k_y) \;=\; y.
+\]
+For any $x \in G \setminus \{1\}$, we have $0 \le \rk(x)$, so Claim~3(b) gives $f(s(y)x) = f(x)$.
+
+\emph{Claim~5 (Sequence limits): For every sequence $v = (v_n)_{n \in \N}$ in $G$, there exist a free ultrafilter $p$ on $\N$ and an element $g \in G$ such that $\lim_{n \to p} f(v_n x) = f(gx)$ in $Y$ for every $x \in G$.}
+Since $\mathrm{code} : K \to G^\N$ is surjective, pick $k \in K$ with $\mathrm{code}(k) = v$. Because $\omega_1$ has uncountable cofinality, there exists a countable ordinal $\alpha$ with $0 < \alpha < \omega_1$ and $\rk(v_n) < \alpha$ for every $n \in \N$. By Claim~2, $\Strip_{A_{<\alpha}}(f_{<\alpha}, f_{<\alpha})$ holds, so the second branch of the definition of $H^{(\alpha)}_{(\alpha, k)}$ applies and provides a free ultrafilter $p = p_{\alpha, k}$ on $\N$ such that
+\[
+  \lim_{n \to p} f_{<\alpha}(v_n x) \;=\; H^{(\alpha)}_{(\alpha, k)}(x) \qquad \text{for all } x \in \langle A_{<\alpha} \rangle.
+\]
+Set $g = (\alpha, k) \in G$, and let $x \in G$ be arbitrary.
+\begin{itemize}
+  \item If $\rk(x) < \alpha$, then $x \in \langle A_{<\alpha} \rangle$ and $\rk(gx) \le \alpha$. Since $(\alpha, k) \notin A_{<\alpha}$, Claim~1 and \cref{lem:extend-props}(iv) give $f(gx) = f_\alpha((\alpha, k) x) = H^{(\alpha)}_{(\alpha, k)}(x)$. Meanwhile, for every $n \in \N$, $\rk(v_n x) \le \max(\rk(v_n), \rk(x)) < \alpha$, so $f_{<\alpha}(v_n x) = f(v_n x)$. Therefore $\lim_{n \to p} f(v_n x) = H^{(\alpha)}_{(\alpha, k)}(x) = f(gx)$.
+  \item If $\rk(x) \ge \alpha$, then $x \neq 1$ (since $\alpha > 0$). By Claim~3(b) we have $f(gx) = f((\alpha, k) x) = f(x)$, while for every $n \in \N$ we have $\rk(v_n) < \alpha \le \rk(x)$ and hence $f(v_n x) = f(x)$ by Claim~3(a). Thus the sequence $n \mapsto f(v_n x)$ is identically equal to $f(gx)$, and in particular converges to $f(gx)$ along $p$.
+\end{itemize}
+
+Combining Claims~4 and~5 with \cref{prop:orbit-homogeneous} and \cref{lem:orbit-criteria}, the translation orbit $X = X_f \subseteq Y^G$ is a countably compact homogeneous Tychonoff space containing $Y$ as a continuous retract.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Comfort1990}
+W.\ W.\ Comfort, \emph{Problems on topological groups and other homogeneous spaces}, in \emph{Open Problems in Topology} (J.\ van Mill and G.\ M.\ Reed, eds.), North-Holland, Amsterdam, 1990, pp.~313--347.
+
+\bibitem{ComfortRoss1966}
+W.\ W.\ Comfort and K.\ A.\ Ross, \emph{Pseudocompactness and uniform continuity in topological groups}, Pacific J.\ Math.\ \textbf{16} (1966), no.~3, 483--496.
+
+\bibitem{ComfortVanMill1985}
+W.\ W.\ Comfort and J.\ van Mill, \emph{On the product of homogeneous spaces}, Topology Appl.\ \textbf{21} (1985), no.~3, 297--308.
+
+\bibitem{vanDouwen1980}
+E.\ K.\ van Douwen, \emph{The product of two countably compact topological groups}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{262} (1980), no.~2, 417--427.
+
+\bibitem{HartVanMill1991}
+K.\ P.\ Hart and J.\ van Mill, \emph{A countably compact topological group $H$ such that $H \times H$ is not countably compact}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{323} (1991), no.~2, 811--821.
+
+\bibitem{Novak1953}
+J.\ Nov\'ak, \emph{On the Cartesian product of two compact spaces}, Fund.\ Math.\ \textbf{40} (1953), 106--112.
+
+\bibitem{Terasaka1952}
+H.\ Terasaka, \emph{On Cartesian product of compact spaces}, Osaka Math.\ J.\ \textbf{4} (1952), no.~1, 11--15.
+\end{thebibliography}
+
+\end{document}

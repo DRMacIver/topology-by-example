@@ -1,0 +1,316 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lim}{\Lambda}
+
+\title[A $\ZFC$ Metrizable Consonant Non-Complete Space]{A $\ZFC$ Metrizable Consonant Space That Is Not Completely Metrizable}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ a metrizable consonant topological space that is not completely metrizable, settling Problem~11 of Georgiou, Iliadis, and Mynard (\emph{Open Problems in Topology~II}, 2007). Let $\omega_1$ carry the discrete topology, let $P = \omega_1^{\N}$ be its countable product, and for each nonzero countable limit ordinal $\alpha < \omega_1$ fix a cofinal sequence $\ell_\alpha \in \omega_1^{\N}$ strictly below $\alpha$. We prove that the subspace $Y = P \setminus \{\ell_\alpha : \alpha < \omega_1 \text{ limit}\}$ is metrizable, consonant, and not completely metrizable. Failure of complete metrizability follows from the $G_\delta$-characterization of completely metrizable subspaces together with Fodor's pressing-down lemma, which forces a nonempty perfect subset---and hence an uncountable compact subset---into the set of deleted ladders, whereas every compact set of ladders is countable. Consonance is proved directly by arranging clopen refinements with finite initial coordinate projections into a tree indexed by finite histories of avoided ladders, taking a countable limit ordinal closed under the resulting coordinate bounds, and extracting a decreasing sequence of clopen sets whose intersection is a compact subset of $Y$ generating the given Scott-open family.
+\end{abstract}
+\JournalMasthead{TBE-J-00040}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original construction, proof, and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0224}. Article page: \url{https://topologybyexample.com/journal/00040/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $Y$ be a topological space and let $\mathcal{O}(Y)$ denote the lattice of all open subsets of $Y$. A family $\mathcal{H} \subseteq \mathcal{O}(Y)$ is \emph{Scott-open} if:
+\begin{enumerate}[label=(\roman*)]
+  \item $\mathcal{H}$ is upward-closed in $\mathcal{O}(Y)$: whenever $U \in \mathcal{H}$ and $V \in \mathcal{O}(Y)$ satisfy $U \subseteq V$, we have $V \in \mathcal{H}$; and
+  \item $\mathcal{H}$ is finitary on open unions: whenever $\mathcal{U} \subseteq \mathcal{O}(Y)$ satisfies $\bigcup \mathcal{U} \in \mathcal{H}$, there exists a finite subfamily $\mathcal{F} \subseteq \mathcal{U}$ such that $\bigcup \mathcal{F} \in \mathcal{H}$.
+\end{enumerate}
+(Under~(i), condition~(ii) is equivalent to inaccessibility by directed unions, the standard order-theoretic definition of Scott-openness.) A space $Y$ is called \emph{consonant} if every Scott-open family $\mathcal{H} \subseteq \mathcal{O}(Y)$ is \emph{compactly generated}: for every $U \in \mathcal{H}$, there exists a compact subset $K \subseteq Y$ with $K \subseteq U$ such that every open set $V \in \mathcal{O}(Y)$ containing $K$ belongs to $\mathcal{H}$.
+
+Consonance was introduced by Dolecki, Greco, and Lechicki~\cite{DGL1995}, who showed that $Y$ is consonant if and only if the upper Kuratowski topology and the co-compact topology coincide on the hyperspace of closed subsets of $Y$, and that every consonant space satisfies the coincidence of the compact-open and Isbell topologies on every function space $C(Y, Z)$. They also proved that every \v{C}ech-complete space---in particular, every completely metrizable space---is consonant. Conversely, Costantini and Watson~\cite{CW1998} proved that many classical incomplete metrizable spaces, including the rational line $\Q$, fail to be consonant.
+
+Nogura and Shakhmatov~\cite{NS1996} asked whether every consonant metrizable space must be completely metrizable. For separable analytic metrizable spaces, Bouziad~\cite{Bouziad1999} proved a striking dichotomy: every separable co-analytic consonant metrizable space is Polish, whereas the statement that every analytic metrizable consonant space is completely metrizable is independent of $\ZFC$. This left open whether a non-completely metrizable consonant metrizable space exists outright in $\ZFC$, recorded as Problem~11 of Georgiou, Iliadis, and Mynard~\cite[Ch.~3, p.~19]{GIM2007} (\TbeOp{0224}):
+\begin{quote}
+\emph{Is there in $\ZFC$ a metrizable consonant topological space which is not completely metrizable?}
+\end{quote}
+
+In this paper we answer this question affirmatively in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+In $\ZFC$, there exists a metrizable (hence Tychonoff) consonant topological space that is not completely metrizable.
+\end{theorem}
+
+The construction adapts an example of Jean Saint Raymond described by Bouziad, Hol\'a, and Zsilinszky~\cite[before Theorem~4.9]{BHZ2001} in their proof that there exists in $\ZFC$ a non-completely metrizable space whose Vietoris hyperspace of compact subsets is hereditarily Baire. Working in the full countable product $\omega_1^{\N}$ of discrete copies of $\omega_1$, we delete one cofinal ladder below each countable limit ordinal. Stationarity and Fodor's pressing-down lemma obstruct complete metrizability, while a club-closure argument on trees of clopen refinements with finite initial coordinate projections yields compact generators for every Scott-open family.
+
+\begin{remark}[Literature status]
+Literature searches through 2026 checked~\cite{DGL1995,NS1996,CW1998,Bouziad1999,BHZ2001,GIM2007} and related work on consonance and hyperspace topologies, and located no prior published $\ZFC$ resolution of Problem~11 of~\cite{GIM2007}. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{The space and basic notation}
+
+Let $\omega_1$ be the first uncountable ordinal, equipped with the discrete topology, and let
+\[
+  P \;=\; \omega_1^{\N}
+\]
+be the countable product of copies of $\omega_1$ with the product topology. For $x \in P$ and $n \in \N$, let
+\[
+  C(x, n) \;=\; \{y \in P : y(i) = x(i) \text{ for all } i < n\}
+\]
+be the basic cylinder of length $n$ around $x$. The cylinders $\{C(x, n) : x \in P,\, n \in \N\}$ form a basis of clopen sets for $P$. Defining $d : P \times P \to \R$ by $d(x, x) = 0$ and
+\[
+  d(x, y) \;=\; 2^{-\min\{i \in \N \,:\, x(i) \neq y(i)\}} \qquad (x \neq y)
+\]
+gives a complete metric compatible with the product topology on $P$: every open ball of radius $2^{-(n-1)}$ around $x$ is $C(x, n)$, and every $d$-Cauchy sequence in $P$ is eventually constant in each coordinate and therefore converges. For $i \in \N$, write $\pi_i : P \to \omega_1$ for the $i$-th coordinate projection $\pi_i(x) = x(i)$.
+
+Let $\Lim \subseteq \omega_1$ denote the set of all nonzero countable limit ordinals. For every $\alpha \in \Lim$, the ordinal $\alpha$ is countable and has no largest element; hence in $\ZFC$ we may fix a sequence $\ell_\alpha \in P$ that is \emph{cofinal below $\alpha$}, meaning:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\ell_\alpha(n) < \alpha$ for every $n \in \N$; and
+  \item for every $\beta < \alpha$, there exists $i \in \N$ such that $\beta < \ell_\alpha(i)$.
+\end{enumerate}
+Set
+\[
+  D \;=\; \{\ell_\alpha : \alpha \in \Lim\} \;\subseteq\; P, \qquad Y \;=\; P \setminus D.
+\]
+Endow $Y$ with the subspace topology inherited from $P$. Since $P$ is metrizable, $Y$ is metrizable (and therefore Tychonoff).
+
+\begin{lemma}\label{lem:ladder-ne}
+If $\alpha, \beta \in \Lim$ satisfy $\alpha < \beta$, then $\ell_\beta \neq \ell_\alpha$.
+\end{lemma}
+
+\begin{proof}
+By cofinality of $\ell_\beta$ below $\beta$, there exists $i \in \N$ with $\alpha < \ell_\beta(i)$. On the other hand, $\ell_\alpha(i) < \alpha$, so $\ell_\beta(i) \neq \ell_\alpha(i)$.
+\end{proof}
+
+\section{Failure of complete metrizability}
+
+Recall that a subset $C \subseteq \omega_1$ is a \emph{club} (closed and unbounded) if $C$ is unbounded in $\omega_1$ and $\sup E \in C$ for every nonempty countable subset $E \subseteq C$, and that a subset $S \subseteq \omega_1$ is \emph{stationary} if $S \cap C \neq \emptyset$ for every club $C \subseteq \omega_1$. We use the standard facts that $\Lim$ is a club, that every countable intersection of clubs is a club (hence if a countable union $\bigcup_{n \in \N} S_n$ is stationary then some $S_n$ is stationary), and Fodor's pressing-down lemma~\cite{Fodor1956}: if $S \subseteq \omega_1$ is stationary and $g : S \to \omega_1$ satisfies $g(\alpha) < \alpha$ for all $\alpha \in S$, then there exists $\gamma < \omega_1$ such that $\{\alpha \in S : g(\alpha) = \gamma\}$ is stationary.
+
+\begin{lemma}\label{lem:fixed-prefix}
+For every $n \in \N$ and every stationary subset $S \subseteq \Lim$, there exists a stationary subset $T \subseteq S$ such that $\ell_\beta \in C(\ell_\alpha, n)$ for all $\alpha, \beta \in T$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $n$. For $n = 0$, take $T = S$, since $C(\ell_\alpha, 0) = P$. Suppose the claim holds for $n$, and let $T \subseteq S$ be stationary such that $\ell_\beta \in C(\ell_\alpha, n)$ for all $\alpha, \beta \in T$. Because $T \subseteq \Lim$, the function $\alpha \mapsto \ell_\alpha(n)$ on $T$ satisfies $\ell_\alpha(n) < \alpha$ for all $\alpha \in T$. By Fodor's pressing-down lemma, there exists $\gamma < \omega_1$ such that
+\[
+  T' \;=\; \{\alpha \in T : \ell_\alpha(n) = \gamma\}
+\]
+is stationary. Then $T' \subseteq S$, and for all $\alpha, \beta \in T'$ we have $\ell_\beta(i) = \ell_\alpha(i)$ for every $i < n$ (by the induction hypothesis) and $\ell_\beta(n) = \gamma = \ell_\alpha(n)$, whence $\ell_\beta \in C(\ell_\alpha, n + 1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:preperfect}
+For every stationary subset $S \subseteq \Lim$, there exists a nonempty subset $A \subseteq \{\ell_\alpha : \alpha \in S\}$ with no isolated points in $P$.
+\end{lemma}
+
+\begin{proof}
+For each $\alpha \in S$ and $n \in \N$, define
+\[
+  H(\alpha, n) \;=\; \{\beta \in S : \ell_\beta \in C(\ell_\alpha, n)\}, \qquad
+  B_n \;=\; \{\alpha \in S : H(\alpha, n) \text{ is not stationary}\}.
+\]
+We claim that $B = \bigcup_{n \in \N} B_n$ is not stationary. Suppose otherwise; then some $B_n$ is stationary. Since $B_n \subseteq \Lim$, \cref{lem:fixed-prefix} yields a stationary subset $T \subseteq B_n$ such that $\ell_\beta \in C(\ell_\alpha, n)$ for all $\alpha, \beta \in T$. Choose any $\alpha \in T$. Then $T \subseteq H(\alpha, n)$, so $H(\alpha, n)$ is stationary, contradicting $\alpha \in B_n$.
+
+Because $B$ is not stationary, there exists a club $C \subseteq \omega_1$ disjoint from $B$. The intersection $S \cap C$ is stationary: for any club $E \subseteq \omega_1$, the set $C \cap E$ is a club and therefore intersects $S$. Set
+\[
+  A \;=\; \{\ell_\alpha : \alpha \in S \cap C\}.
+\]
+Since $S \cap C$ is stationary, it is nonempty, so $A$ is nonempty. To verify that $A$ has no isolated points, fix $\alpha \in S \cap C$ and an open neighbourhood $U$ of $\ell_\alpha$ in $P$. Choose $n \in \N$ such that $C(\ell_\alpha, n) \subseteq U$. Because $\alpha \in C$ and $C \cap B = \emptyset$, we have $\alpha \notin B_n$, so $H(\alpha, n)$ is stationary. Since $C \cap (\alpha, \omega_1)$ is a club, there exists $\beta \in H(\alpha, n) \cap C$ with $\alpha < \beta$. Then $\ell_\beta \in C(\ell_\alpha, n) \subseteq U$, $\ell_\beta \in A$, and $\ell_\beta \neq \ell_\alpha$ by \cref{lem:ladder-ne}. Thus every neighbourhood of $\ell_\alpha$ meets $A \setminus \{\ell_\alpha\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:countable-compact}
+Every compact subset $K \subseteq D$ of $P$ is countable.
+\end{lemma}
+
+\begin{proof}
+For each $i \in \N$, the image $\pi_i(K)$ is a compact subset of the discrete space $\omega_1$, and is therefore finite. Hence $\bigcup_{i \in \N} \pi_i(K)$ is a countable subset of $\omega_1$, so there exists $\beta < \omega_1$ strictly greater than every ordinal in $\bigcup_{i \in \N} \pi_i(K)$.
+
+If $\ell_\alpha \in K$ with $\alpha \in \Lim$, then necessarily $\alpha \le \beta$: otherwise $\beta < \alpha$, so by cofinality of $\ell_\alpha$ there is $i \in \N$ with $\beta < \ell_\alpha(i) \in \pi_i(K)$, contradicting the choice of $\beta$. Therefore
+\[
+  K \;\subseteq\; \{\ell_\alpha : \alpha \in \Lim,\; \alpha \le \beta\},
+\]
+which is countable because $\{\alpha < \omega_1 : \alpha \le \beta\}$ is countable.
+\end{proof}
+
+\begin{lemma}\label{lem:no-perfect}
+The set $D$ contains no nonempty perfect subset of $P$ (that is, no nonempty closed subset of $P$ without isolated points).
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that $K \subseteq D$ is nonempty, closed in $P$, and has no isolated points. We embed the Cantor space $\{0, 1\}^{\N}$ continuously and injectively into $K$. Write $\{0, 1\}^{<\omega}$ for the set of finite binary sequences. By recursion on the length $|s|$ of $s \in \{0, 1\}^{<\omega}$, we construct points $x_s \in K$ and integers $m_s \in \N$ with $m_s \ge |s|$ such that for every $s \in \{0, 1\}^{<\omega}$:
+\begin{enumerate}[label=(\alph*)]
+  \item $C(x_{s^\frown 0}, m_{s^\frown 0}) \subseteq C(x_s, m_s)$ and $C(x_{s^\frown 1}, m_{s^\frown 1}) \subseteq C(x_s, m_s)$;
+  \item $C(x_{s^\frown 0}, m_{s^\frown 0}) \cap C(x_{s^\frown 1}, m_{s^\frown 1}) = \emptyset$.
+\end{enumerate}
+For the empty sequence $\emptyset$, choose any $x_\emptyset \in K$ and set $m_\emptyset = 0$. Given $x_s \in K$ and $m_s \ge |s|$, since $K$ has no isolated points and $C(x_s, m_s)$ is an open neighbourhood of $x_s$, there exists $y \in K \cap C(x_s, m_s)$ with $y \neq x_s$. Let $j = \min\{i \in \N : y(i) \neq x_s(i)\}$; then $j \ge m_s$. Setting $x_{s^\frown 0} = x_s$, $x_{s^\frown 1} = y$, and $m_{s^\frown 0} = m_{s^\frown 1} = j + 1 \ge |s| + 1$ gives~(a) and~(b).
+
+For each $\sigma \in \{0, 1\}^{\N}$, write $\sigma{\upharpoonright}n \in \{0, 1\}^n$ for the prefix of length $n$. By~(a), for all $r \ge n$ we have $x_{\sigma{\upharpoonright}r} \in C(x_{\sigma{\upharpoonright}n}, m_{\sigma{\upharpoonright}n})$, so $d(x_{\sigma{\upharpoonright}n}, x_{\sigma{\upharpoonright}r}) \le 2^{-m_{\sigma{\upharpoonright}n}} \le 2^{-n}$. Thus $(x_{\sigma{\upharpoonright}n})_{n \in \N}$ is Cauchy in the complete metric space $(P, d)$ and converges to a unique point $g(\sigma) \in K$ (as $K$ is closed). Because each cylinder $C(x_{\sigma{\upharpoonright}n}, m_{\sigma{\upharpoonright}n})$ is closed, $g(\sigma) \in C(x_{\sigma{\upharpoonright}n}, m_{\sigma{\upharpoonright}n})$ for every $n \in \N$.
+
+The map $g : \{0, 1\}^{\N} \to K$ is continuous: if $\sigma, \tau \in \{0, 1\}^{\N}$ agree on their first $n$ coordinates, then $g(\sigma), g(\tau) \in C(x_{\sigma{\upharpoonright}n}, m_{\sigma{\upharpoonright}n})$, so $d(g(\sigma), g(\tau)) \le 2^{-n}$. It is also injective: if $\sigma \neq \tau$ and $n$ is least with $\sigma(n) \neq \tau(n)$, then $g(\sigma)$ and $g(\tau)$ lie in the disjoint cylinders corresponding to $(\sigma{\upharpoonright}n)^\frown \sigma(n)$ and $(\sigma{\upharpoonright}n)^\frown \tau(n)$. Consequently, $g(\{0, 1\}^{\N})$ is a compact subset of $K \subseteq D$ of cardinality $2^{\aleph_0} > \aleph_0$, contradicting \cref{lem:countable-compact}.
+\end{proof}
+
+\begin{proposition}\label{prop:not-complete}
+The space $Y$ is not completely metrizable.
+\end{proposition}
+
+\begin{proof}
+Suppose towards a contradiction that $Y$ is completely metrizable. By the classical theorem of Alexandroff and Hausdorff, every completely metrizable subspace of a metrizable space is a $G_\delta$ subset, so there exist open sets $U_n \subseteq P$ ($n \in \N$) such that $Y = \bigcap_{n \in \N} U_n$. For each $n \in \N$, set
+\[
+  S_n \;=\; \{\alpha \in \Lim : \ell_\alpha \notin U_n\}.
+\]
+Because $\ell_\alpha \notin Y$ for every $\alpha \in \Lim$, we have $\Lim = \bigcup_{n \in \N} S_n$. Since $\Lim$ is stationary, some $S_n$ is stationary. By \cref{lem:preperfect}, there exists a nonempty subset $A \subseteq \{\ell_\alpha : \alpha \in S_n\}$ with no isolated points in $P$.
+
+Let $K = \cl{A}$ be the closure of $A$ in $P$. Then $K$ is nonempty, closed in $P$, and has no isolated points (every open neighbourhood of a point $x \in \cl{A}$ meets $A$ at some point $a$, and if $a = x$ then it meets $A \setminus \{x\}$ because $A$ has no isolated points). Moreover, $A \subseteq P \setminus U_n$ and $P \setminus U_n$ is closed in $P$, so
+\[
+  K \;=\; \cl{A} \;\subseteq\; P \setminus U_n \;\subseteq\; P \setminus Y \;=\; D,
+\]
+contradicting \cref{lem:no-perfect}.
+\end{proof}
+
+\section{Consonance}
+
+We now prove that $Y$ is consonant. Throughout this section, fix a Scott-open family $\mathcal{H} \subseteq \mathcal{O}(Y)$. For any subset $A \subseteq P$, write
+\[
+  \tr(A) \;=\; A \cap Y
+\]
+for its trace on $Y$. Call a subset $A \subseteq P$ \emph{$\mathcal{H}$-good} if $A$ is clopen in $P$ and $\tr(A) \in \mathcal{H}$. For $m \in \N$, call a subset $V \subseteq P$ \emph{$m$-narrow} if the projection $\pi_i(V)$ is finite for every $i < m$. Observe that every basic cylinder $C(x, m)$ is clopen in $P$ and $m$-narrow, since $\pi_i(C(x, m)) = \{x(i)\}$ for all $i < m$.
+
+\begin{lemma}[Open refinement]\label{lem:refine-open}
+Let $W \subseteq P$ be an open set with $\tr(W) \in \mathcal{H}$, and let $m \in \N$. Then there exists an $\mathcal{H}$-good, $m$-narrow set $A \subseteq W$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{G}$ be the collection of all clopen, $m$-narrow subsets $V \subseteq W$, and set $\mathcal{U} = \{\tr(V) : V \in \mathcal{G}\} \subseteq \mathcal{O}(Y)$. We claim that $\bigcup \mathcal{U} = \tr(W)$. The inclusion $\bigcup \mathcal{U} \subseteq \tr(W)$ is immediate because $V \subseteq W$ for every $V \in \mathcal{G}$. Conversely, if $x \in \tr(W) = W \cap Y$, then since $W$ is open in $P$ there exists $k \in \N$ with $C(x, k) \subseteq W$. Setting $r = \max(k, m)$, the cylinder $V = C(x, r)$ is clopen, $m$-narrow, and contained in $C(x, k) \subseteq W$; thus $V \in \mathcal{G}$ and $x \in \tr(V) \in \mathcal{U}$.
+
+Because $\bigcup \mathcal{U} = \tr(W) \in \mathcal{H}$ and $\mathcal{H}$ is Scott-open, there exists a finite subfamily $\mathcal{F} \subseteq \mathcal{U}$ such that $\bigcup \mathcal{F} \in \mathcal{H}$. For each $F \in \mathcal{F}$, choose $V_F \in \mathcal{G}$ with $\tr(V_F) = F$, and put
+\[
+  A \;=\; \bigcup_{F \in \mathcal{F}} V_F.
+\]
+As a finite union of clopen, $m$-narrow subsets of $W$, the set $A$ is clopen, $m$-narrow, and contained in $W$. Furthermore, $\tr(A) = \bigcup_{F \in \mathcal{F}} \tr(V_F) = \bigcup \mathcal{F} \in \mathcal{H}$, so $A$ is $\mathcal{H}$-good.
+\end{proof}
+
+\begin{lemma}[Ladder-avoiding refinement]\label{lem:refine-step}
+For every $m \in \N$, every $\alpha < \omega_1$, and every $\mathcal{H}$-good set $A \subseteq P$, there exists an $\mathcal{H}$-good, $m$-narrow set $B \subseteq A$ such that if $\alpha \in \Lim$ then $\ell_\alpha \notin B$.
+\end{lemma}
+
+\begin{proof}
+If $\alpha \in \Lim$, put $V = A \setminus \{\ell_\alpha\}$. Since $P$ is Hausdorff, $V$ is open in $P$, and since $\ell_\alpha \notin Y$, we have $\tr(V) = \tr(A) \in \mathcal{H}$. Applying \cref{lem:refine-open} to $V$ and $m$ yields an $\mathcal{H}$-good, $m$-narrow set $B \subseteq V \subseteq A$, which automatically satisfies $\ell_\alpha \notin B$. If $\alpha \notin \Lim$, apply \cref{lem:refine-open} directly to $A$ and $m$.
+\end{proof}
+
+Write $\omega_1^{<\omega}$ for the set of all finite sequences of countable ordinals (including the empty sequence $\emptyset$).
+
+\begin{lemma}[Club closure of history bounds]\label{lem:close-histories}
+Let $f : \N \times \omega_1^{<\omega} \to \omega_1$ be any function. Then there exist ordinals $\beta < \delta < \omega_1$ with $\delta \in \Lim$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $f(k, \emptyset) < \beta$ for all $k \in \N$; and
+  \item for all $k \in \N$ and every finite sequence $l \in \omega_1^{<\omega}$ whose entries all lie strictly below some $\gamma < \delta$, we have $f(k, l) < \delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\{f(k, \emptyset) : k \in \N\}$ is countable, choose $\beta < \omega_1$ strictly above $f(k, \emptyset)$ for all $k \in \N$. For each $\gamma < \omega_1$, the set $\N \times \gamma^{<\omega}$ of pairs $(k, l)$ with all entries of $l$ strictly below $\gamma$ is countable; hence we may choose an ordinal $d(\gamma) < \omega_1$ such that $f(k, l) < d(\gamma)$ for all $k \in \N$ and $l \in \gamma^{<\omega}$.
+
+Consider the set
+\[
+  C \;=\; \{\delta < \omega_1 : d(\gamma) < \delta \text{ for all } \gamma < \delta\}.
+\]
+We verify that $C$ is a club in $\omega_1$. To see that $C$ is closed under countable suprema, let $E \subseteq C$ be nonempty and countable and set $\delta = \sup E < \omega_1$. If $\gamma < \delta$, then $\gamma < \eta$ for some $\eta \in E$, whence $d(\gamma) < \eta \le \delta$; thus $\delta \in C$. To see that $C$ is unbounded, given any $\alpha_0 < \omega_1$, recursively define $\alpha_{n+1} < \omega_1$ strictly above $\alpha_n$ and strictly above $d(\gamma)$ for all $\gamma < \alpha_n$ (possible because $\alpha_n$ is countable); then $\delta = \sup_{n \in \N} \alpha_n$ satisfies $\delta \ge \alpha_0$ and $\delta \in C$.
+
+Because $\Lim$, $C$, and $(\beta, \omega_1)$ are all clubs in $\omega_1$, their intersection is nonempty. Choose $\delta \in \Lim \cap C \cap (\beta, \omega_1)$. Then $\beta < \delta$, $\delta \in \Lim$, and~(i) holds by choice of $\beta$. For~(ii), if all entries of $l$ lie strictly below some $\gamma < \delta$, then $f(k, l) < d(\gamma) < \delta$ because $\delta \in C$.
+\end{proof}
+
+\begin{proposition}\label{prop:nested-steps}
+Let $W \subseteq P$ be an open set with $\tr(W) \in \mathcal{H}$. Then there exists a decreasing sequence $A_0 \supseteq A_1 \supseteq A_2 \supseteq \cdots$ of $\mathcal{H}$-good subsets of $P$ such that:
+\begin{enumerate}[label=(\alph*)]
+  \item $A_0 \subseteq W$;
+  \item $A_{n+1}$ is $(n+1)$-narrow for every $n \in \N$; and
+  \item $\bigcap_{n \in \N} A_n \subseteq Y$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Using \cref{lem:refine-open}, for each $k \in \N$ choose an $\mathcal{H}$-good, $(k+1)$-narrow set $S_k \subseteq W$. Using \cref{lem:refine-step}, choose a function $R$ assigning to each $m \in \N$, each $\alpha < \omega_1$, and each $\mathcal{H}$-good set $A \subseteq P$ an $\mathcal{H}$-good, $m$-narrow subset $R(m, \alpha, A) \subseteq A$ such that $\ell_\alpha \notin R(m, \alpha, A)$ whenever $\alpha \in \Lim$.
+
+Define a tree of $\mathcal{H}$-good sets $T(k, l)$ for $k \in \N$ and $l \in \omega_1^{<\omega}$ by recursion on the length of $l$:
+\[
+  T(k, \emptyset) \;=\; S_k, \qquad
+  T(k, l^\frown \alpha) \;=\; R\bigl(|l| + 1,\, \alpha,\, T(k, l)\bigr),
+\]
+where $l^\frown \alpha$ denotes the sequence obtained by appending $\alpha$ to $l$. Define the designated coordinate $c(k, l) \in \N$ by
+\[
+  c(k, \emptyset) \;=\; k, \qquad
+  c(k, l^\frown \alpha) \;=\; |l|.
+\]
+Notice that for every $(k, l)$, the projection $\pi_{c(k, l)}(T(k, l))$ is finite: for $l = \emptyset$, $T(k, \emptyset) = S_k$ is $(k+1)$-narrow and $c(k, \emptyset) = k < k + 1$; for $l' = l^\frown \alpha$, $T(k, l')$ is $(|l| + 1)$-narrow and $c(k, l') = |l| < |l| + 1$. Therefore we may choose a function $f : \N \times \omega_1^{<\omega} \to \omega_1$ such that
+\begin{equation}\label{eq:coord-bound}
+  x\bigl(c(k, l)\bigr) \;<\; f(k, l) \qquad \text{for all } k \in \N,\; l \in \omega_1^{<\omega},\text{ and } x \in T(k, l).
+\end{equation}
+
+Apply \cref{lem:close-histories} to $f$ to obtain ordinals $\beta < \delta < \omega_1$ with $\delta \in \Lim$ satisfying~(i) and~(ii) of that lemma. Because $\beta < \delta$ and $\delta \in \Lim$, cofinality of $\ell_\delta$ yields an index $k \in \N$ such that $\beta < \ell_\delta(k)$. Fix this $k$. Since $\delta$ is a countable nonzero ordinal, choose a surjection $e : \N \to \delta$. For each $n \in \N$, let $h_n = (e(0), \dots, e(n-1)) \in \omega_1^{<\omega}$ (with $h_0 = \emptyset$), and define
+\[
+  A_n \;=\; T(k, h_n).
+\]
+Then $A_0 = S_k \subseteq W$, each $A_n$ is $\mathcal{H}$-good, and $A_{n+1} = R(n + 1, e(n), A_n)$ is an $(n + 1)$-narrow subset of $A_n$. Thus the sequence $(A_n)_{n \in \N}$ is decreasing and satisfies~(a) and~(b).
+
+It remains to verify~(c), namely that $\ell_\alpha \notin \bigcap_{n \in \N} A_n$ for every $\alpha \in \Lim$. Suppose towards a contradiction that $\ell_\alpha \in \bigcap_{n \in \N} A_n$ for some $\alpha \in \Lim$. We consider three cases:
+\begin{itemize}
+  \item \emph{Case 1: $\alpha < \delta$.} Because $e : \N \to \delta$ is surjective, there exists $n \in \N$ with $e(n) = \alpha$. Then $\ell_\alpha \notin R(n + 1, \alpha, A_n) = A_{n+1}$, contradicting $\ell_\alpha \in A_{n+1}$.
+  \item \emph{Case 2: $\alpha = \delta$.} Since $\ell_\delta \in A_0 = T(k, \emptyset)$ and $c(k, \emptyset) = k$, \eqref{eq:coord-bound} and \cref{lem:close-histories}(i) give $\ell_\delta(k) < f(k, \emptyset) < \beta$, contradicting $\beta < \ell_\delta(k)$.
+  \item \emph{Case 3: $\alpha > \delta$.} By cofinality of $\ell_\alpha$ below $\alpha$, there exists $i \in \N$ with $\delta < \ell_\alpha(i)$. The finite sequence $h_{i+1} = (e(0), \dots, e(i))$ has all its entries strictly below the limit ordinal $\delta$, so $\gamma = \max\{e(0), \dots, e(i)\} + 1$ satisfies $\gamma < \delta$ and bounds every entry of $h_{i+1}$ strictly from above. By \cref{lem:close-histories}(ii), $f(k, h_{i+1}) < \delta$. Since $\ell_\alpha \in A_{i+1} = T(k, h_{i+1})$ and $c(k, h_{i+1}) = |h_i| = i$, \eqref{eq:coord-bound} gives $\ell_\alpha(i) < f(k, h_{i+1}) < \delta$, contradicting $\delta < \ell_\alpha(i)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:compact-capture}
+Let $A_0 \supseteq A_1 \supseteq A_2 \supseteq \cdots$ be a decreasing sequence of closed subsets of $P$ such that $A_{n+1}$ is $(n+1)$-narrow for every $n \in \N$, and set $K = \bigcap_{n \in \N} A_n$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $K$ is compact in $P$; and
+  \item for every open set $Z \subseteq P$ with $K \subseteq Z$, there exists $n \in \N$ such that $A_n \subseteq Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), set $F_i = \pi_i(A_{i+1})$ for each $i \in \N$. Since $A_{i+1}$ is $(i+1)$-narrow, each $F_i$ is finite, so the product $\prod_{i \in \N} F_i$ is compact by Tychonoff's theorem. Because $K$ is a closed subset of $P$ contained in $\prod_{i \in \N} F_i$, it is compact.
+
+For~(ii), suppose towards a contradiction that $A_n \not\subseteq Z$ for every $n \in \N$, and pick $x_n \in A_n \setminus Z$. For each $i \in \N$, define
+\[
+  R_i \;=\; \pi_i(A_{i+1}) \;\cup\; \{x_n(i) : n \le i\}.
+\]
+Each $R_i$ is finite, so the product $Q = \prod_{i \in \N} R_i$ is compact and metrizable (hence sequentially compact). We check that $x_n \in Q$ for every $n \in \N$: for any $i \in \N$, if $n \le i$ then $x_n(i) \in R_i$ directly, whereas if $n > i$ then $n \ge i + 1$, so $x_n \in A_n \subseteq A_{i+1}$ and hence $x_n(i) \in \pi_i(A_{i+1}) \subseteq R_i$.
+
+Choose a strictly increasing sequence $(n_j)_{j \in \N}$ such that $(x_{n_j})_{j \in \N}$ converges in $P$ to some point $a \in P$. Since $P \setminus Z$ is closed and $x_{n_j} \in P \setminus Z$ for all $j$, we have $a \notin Z$. On the other hand, for every $m \in \N$ and every $j \ge m$, we have $n_j \ge j \ge m$ and thus $x_{n_j} \in A_{n_j} \subseteq A_m$; because $A_m$ is closed, it follows that $a \in A_m$. Hence $a \in \bigcap_{m \in \N} A_m = K \subseteq Z$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:consonant}
+The space $Y$ is consonant.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{H} \subseteq \mathcal{O}(Y)$ be a Scott-open family and let $U \in \mathcal{H}$. Choose an open set $W \subseteq P$ such that $U = \tr(W) = W \cap Y$. By \cref{prop:nested-steps}, there exists a decreasing sequence $(A_n)_{n \in \N}$ of $\mathcal{H}$-good subsets of $P$ with $A_0 \subseteq W$, $A_{n+1}$ $(n+1)$-narrow for every $n \in \N$, and $K = \bigcap_{n \in \N} A_n \subseteq Y$.
+
+By \cref{lem:compact-capture}(i), $K$ is compact in $P$; since $K \subseteq Y$, $K$ is a compact subset of $Y$, and $K \subseteq A_0 \cap Y \subseteq W \cap Y = U$. Finally, let $V \in \mathcal{O}(Y)$ satisfy $K \subseteq V$, and choose an open set $Z \subseteq P$ with $V = Z \cap Y$. Then $K \subseteq Z$, so \cref{lem:compact-capture}(ii) yields $n \in \N$ with $A_n \subseteq Z$. Consequently, $\tr(A_n) \subseteq Z \cap Y = V$. Since $\tr(A_n) \in \mathcal{H}$ and $\mathcal{H}$ is upward-closed in $\mathcal{O}(Y)$, we conclude that $V \in \mathcal{H}$. Thus $\mathcal{H}$ is compactly generated, and $Y$ is consonant.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+The subspace $Y = \omega_1^{\N} \setminus D$ is metrizable (hence Tychonoff), is not completely metrizable by \cref{prop:not-complete}, and is consonant by \cref{prop:consonant}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Bouziad1999}
+A.\ Bouziad, \emph{Consonance and topological completeness in analytic spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{127} (1999), no.~12, 3733--3737.
+
+\bibitem{BHZ2001}
+A.\ Bouziad, \v{L}.\ Hol\'a, and L.\ Zsilinszky, \emph{On hereditary Baireness of the Vietoris topology}, Topology Appl.\ \textbf{115} (2001), no.~3, 247--258.
+
+\bibitem{CW1998}
+C.\ Costantini and S.\ Watson, \emph{On the dissonance of some metrizable spaces}, Topology Appl.\ \textbf{84} (1998), no.~1--3, 259--268.
+
+\bibitem{DGL1995}
+S.\ Dolecki, G.\ H.\ Greco, and A.\ Lechicki, \emph{When do the upper Kuratowski topology (homeomorphically, Scott topology) and the co-compact topology coincide?}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{347} (1995), no.~8, 2869--2884.
+
+\bibitem{Fodor1956}
+G.\ Fodor, \emph{Eine Bemerkung zur Theorie der regressiven Funktionen}, Acta Sci.\ Math.\ (Szeged) \textbf{17} (1956), no.~3--4, 139--142.
+
+\bibitem{GIM2007}
+D.\ N.\ Georgiou, S.\ D.\ Iliadis, and F.\ Mynard, \emph{Function space topologies}, in \emph{Open Problems in Topology~II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~15--22.
+
+\bibitem{NS1996}
+T.\ Nogura and D.\ Shakhmatov, \emph{When does the Fell topology on a hyperspace of closed sets coincide with the meet of the upper Kuratowski and the lower Vietoris topologies?}, Topology Appl.\ \textbf{70} (1996), no.~2--3, 213--243.
+\end{thebibliography}
+
+\end{document}

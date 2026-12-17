@@ -1,0 +1,71 @@
+id: TBE-J-00035
+slug: monotonically-monolithic-compacta
+title: "Dense Metrizable Subspaces and Metrizability of CCC Monotonically Monolithic Compacta"
+short_title: "Dense metrizable subspaces in monotonically monolithic compacta"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Compacta & Homogeneity"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 proof for monotonically monolithic and Collins–Roscoe compacta"
+open_problems:
+  - TBE-OP-0648
+  - TBE-OP-0851
+  - TBE-OP-1791
+  - TBE-OP-2197
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0648.dense_metrizable
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0648.dense_metrizable_cp
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0648.collinsRoscoe_dense_metrizable
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0648.ccc_metrizable
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that every monotonically monolithic compact Hausdorff
+  space $X$ contains a dense $G_\delta$ metrizable subspace, and that if in addition
+  $X$ satisfies the countable chain condition, then $X$ is metrizable. Using
+  Gruenhage's finite-subset external network characterization of monotone
+  monolithicity, we recursively build a sequence of pairwise disjoint open families
+  with dense union, each cell carrying a finite set of marked points inherited from
+  its parent, such that the closures of children at stage $n$ decide the first
+  $n + 1$ closed network sets indexed by subsets of the parent's marks. Compactness
+  forces the cells containing a point of the dense $G_\delta$ intersection $D$ of
+  the level unions to form a local neighbourhood base at that point. Consequently,
+  recording the unique cell at each level embeds $D$ into a countable product of
+  discrete spaces, showing that $D$ is metrizable. Under the countable chain
+  condition every level is countable, so the collection of all marks forms a
+  countable dense subset of $X$; the resulting countable closed network separates
+  points by Urysohn functions and embeds $X$ into a countable product of real
+  lines. Because every Collins–Roscoe space is monotonically monolithic, this
+  simultaneously answers in the affirmative three open problems of V. V. Tkachuk
+  (2013, 2016, 2017) on dense metrizable subspaces of Collins–Roscoe and
+  monotonically monolithic compacta and on the metrizability of ccc monotonically
+  monolithic compacta.
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ Questions 4.8, 4.9, and 4.10 of V. V. Tkachuk,
+  *Lifting the Collins–Roscoe property by condensations*, Topology Proc. 42 (2013),
+  1–15, repeated as Open Problems 4.7.6 (TBE-OP-0851) and 4.7.7 (TBE-OP-0648) in
+  Tkachuk, *A $C_p$-Theory Problem Book: Functional Equivalencies* (Springer, 2016,
+  p. 663) and as Problems 11 (TBE-OP-1791), 12 (corresponding to TBE-OP-0648), and
+  18 (TBE-OP-2197) in Tkachuk, *Sixteen years of $C_p$-theory*, Questions Answers
+  Gen. Topology 35 (2017), no. 1, 1–48. Monotonically monolithic spaces were
+  introduced by Tkachuk (2009), and Gruenhage (2012) established both their
+  finite-subset external network characterization and the fact that every
+  Collins–Roscoe space (Collins and Roscoe 1984) is monotonically monolithic and
+  every monotonically monolithic compactum is Corson compact. Because Todorčević
+  (1984) constructed a Corson compactum with no dense metrizable subspace, the
+  present results cannot be deduced from Corson compactness alone. Literature
+  searches through 2026 across Topology Proceedings, Topology and its Applications,
+  Questions and Answers in General Topology, and arXiv located no prior published
+  resolution of Questions 4.8–4.10; as always, no priority claim is made beyond
+  the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00035-v1.0.0.pdf"

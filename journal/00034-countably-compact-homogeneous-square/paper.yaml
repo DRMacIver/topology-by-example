@@ -1,0 +1,61 @@
+id: TBE-J-00034
+slug: countably-compact-homogeneous-square
+title: "A $\\mathsf{ZFC}$ Countably Compact Homogeneous Space Whose Square Is Not Pseudocompact"
+short_title: "Countably compact homogeneous non-pseudocompact square"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Compacta & Homogeneity"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the Lean 4 proof of the homogeneous retract theorem and non-pseudocompact square construction"
+open_problems:
+  - TBE-OP-0781
+  - TBE-OP-0897
+  - TBE-OP-3985
+spaces:
+  - novak-space
+  - novak-space-square
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op3985
+  - TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op0781
+  - TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op0897
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that every countably compact Tychonoff space $Y$ is a
+  continuous retract of a countably compact homogeneous Tychonoff space $X$. Given a
+  nonempty countably compact Hausdorff space $Y$, we construct by transfinite recursion
+  along $\omega_1$ a labelling $f : G \to Y$ of a free group $G$ whose translation orbit
+  $X = \{x \mapsto f(gx) : g \in G\} \subseteq Y^G$ is homogeneous under left shifts and
+  contains $Y$ as a continuous retract via evaluation at the identity. The recursion
+  maintains a pairwise finite-avoidance condition across columns of the Cayley table of $f$,
+  allowing countable compactness of $Y$ to supply a simultaneous free-ultrafilter limit for
+  every sequence of rows; each requested limit is adjoined as a new generator at the next
+  countable ordinal stage. Applying this retract theorem to Novák's countably compact
+  Tychonoff space whose square fails to be pseudocompact yields in $\mathsf{ZFC}$ a
+  countably compact (hence pseudocompact) homogeneous Tychonoff space whose square is not
+  pseudocompact. This simultaneously answers in the affirmative three questions of W. W.
+  Comfort from *Open Problems in Topology* (1990): Questions 1B.3, 1B.4(b), and 1B.6.
+novelty_note: >-
+  This settles Questions 1B.3 (TBE-OP-0897), 1B.4(b) (TBE-OP-0781), and 1B.6
+  (TBE-OP-3985) from W. W. Comfort, *Problems on topological groups and other
+  homogeneous spaces*, in *Open Problems in Topology* (J. van Mill and G. M. Reed,
+  eds., North-Holland, 1990, pp. 323–324), in $\mathsf{ZFC}$. By the Comfort–Ross
+  theorem (1966), every product of pseudocompact topological groups is pseudocompact,
+  so any counterexample to Questions 1B.3 and 1B.4(b) must be homogeneous without
+  admitting a compatible topological group structure. For countable compactness of
+  squares of topological groups (Question 1B.4(a)), consistent examples were
+  constructed earlier by van Douwen (1980) for pairs of groups under Martin's Axiom
+  and by Hart and van Mill (1991) for a single group under $\mathsf{MA}_{\mathrm{countable}}$.
+  Comfort and van Mill (1985) studied products of homogeneous spaces and homogeneous
+  envelopes, motivating Comfort's Questions 1B.3–1B.6. Literature searches through
+  2026 located no prior published $\mathsf{ZFC}$ resolution of Questions 1B.3,
+  1B.4(b), or 1B.6; as always, no priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00034-v1.0.0.pdf"
