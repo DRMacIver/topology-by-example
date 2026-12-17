@@ -1,0 +1,309 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Idl}{\mathcal{I}}
+\newcommand{\Pos}{\mathcal{P}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\outset}{\operatorname{out}}
+\newcommand{\inset}{\operatorname{in}}
+
+\title[An Idempotent Homogeneous Free Filter]{An Idempotent Homogeneous Free Filter on $\N$}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ a proper free filter $\F$ on $\N$ that is both idempotent (isomorphic to its Fubini square $\F^2$ on $\N \times \N$) and homogeneous (isomorphic to its restriction $\F \upharpoonright H$ on every $\F$-positive subset $H \subseteq \N$). Identifying subsets of $\N$ with matrices via the Szudzik pairing bijection $\pi : \N \times \N \to \N$, we define $\Idl$ to be the least ideal on $\N$ containing all finite sets and closed under taking sets whose rows lie in $\Idl$ outside an exceptional set of indices in $\Idl$. The dual filter $\F$ is immediately proper, free, and isomorphic to $\F^2$ via $\pi^{-1}$. To prove homogeneity, we define by strong recursion a family of injections $f_A : \N \to A$ indexed by all $\Idl$-positive sets $A$, whose row and column components away from $\{0, 1\}$ belong to the same family. Structural induction on $\Idl$ shows that each $f_A$ preserves and reflects membership in $\Idl$, and the pointwise Cantor--Bernstein construction upgrades $f_A$ to a bijection $\N \to A$ with the same property. This provides a self-contained affirmative answer to Question~1.3 of Stepr\=ans (1990).
+\end{abstract}
+\JournalMasthead{TBE-J-00050}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0738}. Article page: \url{https://topologybyexample.com/journal/00050/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $\N = \{0, 1, 2, \dots\}$. A filter $\F$ on $\N$ is \emph{proper} if $\emptyset \notin \F$, and \emph{free} if every cofinite subset of $\N$ belongs to $\F$ (equivalently, $\bigcap \F = \emptyset$). Given a filter $\F$ on $\N$, its \emph{Fubini square} $\F^2$ is the filter on $\N \times \N$ consisting of all subsets $R \subseteq \N \times \N$ such that
+\[
+  \bigl\{a \in \N : \{b \in \N : (a, b) \in R\} \in \F\bigr\} \in \F.
+\]
+Two filters $\F_1$ on $X_1$ and $\F_2$ on $X_2$ are \emph{isomorphic} if there exists a bijection $e : X_1 \to X_2$ such that $S \in \F_1 \iff e(S) \in \F_2$ for every $S \subseteq X_1$. A filter $\F$ on $\N$ is \emph{idempotent} if $\F$ is isomorphic to $\F^2$, i.e., there exists a bijection $e : \N \to \N \times \N$ such that for all $S \subseteq \N$,
+\[
+  S \in \F \;\Longleftrightarrow\; \bigl\{a \in \N : \{b \in \N : (a, b) \in e(S)\} \in \F\bigr\} \in \F.
+\]
+A subset $H \subseteq \N$ is \emph{$\F$-positive} if $H \cap F \neq \emptyset$ for every $F \in \F$, or equivalently $\N \setminus H \notin \F$. For an $\F$-positive set $H$, the \emph{restriction} $\F \upharpoonright H$ is the proper filter on $H$ defined by $\F \upharpoonright H = \{F \cap H : F \in \F\}$; writing $A = \N \setminus H$, a subset $T \subseteq H$ belongs to $\F \upharpoonright H$ if and only if $T \cup A \in \F$. A filter $\F$ on $\N$ is \emph{homogeneous} if $\F$ is isomorphic to $\F \upharpoonright (\N \setminus A)$ for every $A \subseteq \N$ with $A \notin \F$, i.e., for every $A \notin \F$ there exists a bijection $e : \N \to \N \setminus A$ such that
+\[
+  S \in \F \;\Longleftrightarrow\; e(S) \cup A \in \F \qquad\text{for all } S \subseteq \N.
+\]
+
+In his chapter of \emph{Open Problems in Topology}~\cite[Question~1.3, p.~16]{Steprans1990}, J.\ Stepr\=ans asked whether there exists a proper free filter on $\N$ that is simultaneously idempotent and homogeneous (\TbeOp{0738}). The question arose alongside the Toronto problem~\cite[Question~1.1, p.~15]{Steprans1990} (\TbeOp{0035}) and countable scattered analogues of Cantor--Bendixson rank $\omega$: self-similar neighbourhood filters on $\N$ provide natural building blocks for scattered spaces homeomorphic to their full-rank subspaces. Products of filters and filters isomorphic to their Fubini products were studied systematically by Kat\v{e}tov~\cite{Katetov1968}, while Gruenhage and Moore~\cite{GruenhageMoore2000} later constructed countable $\alpha$-Toronto spaces for all $\alpha \le \omega$ in $\ZFC$ using homogeneous filters on $\omega$.
+
+In this paper we give a short, completely self-contained $\ZFC$ construction answering Stepr\=ans's question in the affirmative.
+
+\begin{theorem}\label{thm:main}
+There exists a proper free filter $\F$ on $\N$ that is both idempotent and homogeneous.
+\end{theorem}
+
+\begin{remark}[Literature status]
+In the closing remark of~\cite{GruenhageMoore2000}, Gruenhage and Moore credit Stepr\=ans with an unpublished $\ZFC$ solution to Question~1.3 of~\cite{Steprans1990}. Literature searches through 2026 confirmed this reference to Stepr\=ans's unpublished note and located no published self-contained proof of Question~1.3. We make no priority claim and present the following elementary construction as a complete, self-contained proof.
+\end{remark}
+
+\section{The pairing bijection and the minimal Fubini-closed ideal}
+
+We begin with the Szudzik pairing function $\pi : \N \times \N \to \N$, defined by
+\[
+  \pi(a, b) \;=\; \begin{cases}
+    b^2 + a & \text{if } a < b, \\
+    a^2 + a + b & \text{if } a \ge b.
+  \end{cases}
+\]
+
+\begin{lemma}\label{lem:pairing}
+The map $\pi : \N \times \N \to \N$ is a bijection. Writing $\pi^{-1}(n) = (\pi_1(n), \pi_2(n))$ for $n \in \N$, we have $\pi_1(n) < n$ and $\pi_2(n) < n$ whenever $n \ge 2$.
+\end{lemma}
+
+\begin{proof}
+For each $m \in \N$, consider the set $L_m = \{(a, b) \in \N \times \N : \max(a, b) = m\}$. The pairs $(a, m)$ with $0 \le a < m$ map bijectively under $\pi$ to $\{m^2, m^2 + 1, \dots, m^2 + m - 1\}$, while the pairs $(m, b)$ with $0 \le b \le m$ map bijectively to $\{m^2 + m, m^2 + m + 1, \dots, m^2 + 2m\}$. Hence $\pi$ maps $L_m$ bijectively onto the integer interval $[m^2, (m+1)^2 - 1]$. Since the sets $L_m$ ($m \in \N$) partition $\N \times \N$ and the intervals $[m^2, (m+1)^2 - 1]$ ($m \in \N$) partition $\N$, the map $\pi$ is a bijection.
+
+Now let $n \ge 2$ and write $(a, b) = \pi^{-1}(n)$, so $\pi(a, b) = n$.
+\begin{itemize}
+  \item If $a < b$, then $n = b^2 + a$. We cannot have $b = 0$ (since $a < b$), nor $b = 1$ (which would force $a = 0$ and $n = 1 < 2$). Hence $b \ge 2$, so $a < b < b^2 \le b^2 + a = n$.
+  \item If $a \ge b$, then $n = a^2 + a + b$. We cannot have $a = 0$ (which would force $b = 0$ and $n = 0 < 2$). Hence $a \ge 1$, so $b \le a < a^2 + a \le a^2 + a + b = n$. \qedhere
+\end{itemize}
+\end{proof}
+
+Using $\pi$, we view each subset $A \subseteq \N$ as a matrix indexed by $\N \times \N$: for $x \in \N$, the \emph{$x$-th row} of $A$ is
+\[
+  A_x \;=\; \{y \in \N : \pi(x, y) \in A\}.
+\]
+Since $y \mapsto \pi(x, y)$ is injective for each fixed $x \in \N$, every row $A_x$ of a finite set $A \subseteq \N$ is finite.
+
+\begin{definition}\label{def:ideal}
+Let $\Idl \subseteq \pow{\N}$ be the least family of subsets of $\N$ satisfying the following two closure rules:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{(Finite rule)} Every finite subset $A \subseteq \N$ belongs to $\Idl$.
+  \item \emph{(Matrix rule)} If $A \subseteq \N$ and there exists $U \in \Idl$ such that $A_i \in \Idl$ for every $i \in \N \setminus U$, then $A \in \Idl$.
+\end{enumerate}
+\end{definition}
+
+Concretely, $\Idl$ is the intersection of all subfamilies of $\pow{\N}$ that contain all finite subsets of $\N$ and are closed under rule~(2). Consequently, to prove that a property $Q(A)$ holds for every $A \in \Idl$, it suffices by structural induction to verify that $Q(A)$ holds for every finite $A \subseteq \N$, and that $Q(A)$ holds whenever there exists $U \in \Idl$ with $Q(U)$ such that $A_i \in \Idl$ and $Q(A_i)$ hold for all $i \in \N \setminus U$.
+
+\begin{proposition}\label{prop:ideal}
+The family $\Idl$ is a proper free ideal on $\N$:
+\begin{enumerate}[label=(\roman*)]
+  \item Every $A \in \Idl$ is a proper subset of $\N$; in particular, $\N \notin \Idl$.
+  \item If $A \in \Idl$ and $B \subseteq A$, then $B \in \Idl$.
+  \item If $A, B \in \Idl$, then $A \cup B \in \Idl$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) We prove by induction on $A \in \Idl$ that there exists $x \in \N \setminus A$. If $A$ is finite, then $\N \setminus A$ is infinite and hence nonempty. If $A$ arises from the matrix rule via $U \in \Idl$, then the induction hypothesis gives $i \in \N \setminus U$; since $A_i \in \Idl$, the induction hypothesis then gives $j \in \N \setminus A_i$, whence $\pi(i, j) \notin A$.
+
+(ii) We prove by induction on $A \in \Idl$ that every $B \subseteq A$ lies in $\Idl$. If $A$ is finite, then $B$ is finite and hence in $\Idl$. If $A$ arises from the matrix rule via $U \in \Idl$, then for every $i \in \N \setminus U$ we have $B_i \subseteq A_i$, so $B_i \in \Idl$ by the induction hypothesis; applying the matrix rule with the same $U$ gives $B \in \Idl$.
+
+(iii) First, we show by induction on $A \in \Idl$ that $A \cup B \in \Idl$ for every finite $B \subseteq \N$. If $A$ is finite, then $A \cup B$ is finite and lies in $\Idl$. If $A$ arises from the matrix rule via $U \in \Idl$, then for every $i \in \N \setminus U$ the row $B_i$ is finite and $(A \cup B)_i = A_i \cup B_i \in \Idl$ by the induction hypothesis; hence $A \cup B \in \Idl$ by the matrix rule with $U$.
+
+Now we prove by induction on $A \in \Idl$ that $A \cup B \in \Idl$ for every $B \in \Idl$. If $A$ is finite, then $A \cup B = B \cup A \in \Idl$ by the finite-union claim just proved. Suppose $A$ arises from the matrix rule via $U \in \Idl$. If $B$ is finite, then $A \cup B \in \Idl$ again by the finite-union claim. Otherwise $B$ arises from the matrix rule via some $V \in \Idl$. By the induction hypothesis on $U$, we have $U \cup V \in \Idl$. For every $i \in \N \setminus (U \cup V)$, we have $i \notin U$ and $i \notin V$, so $A_i \in \Idl$ and $B_i \in \Idl$, and therefore $(A \cup B)_i = A_i \cup B_i \in \Idl$ by the induction hypothesis on $A_i$. Applying the matrix rule with $U \cup V$ yields $A \cup B \in \Idl$.
+\end{proof}
+
+For any $A \subseteq \N$, define the set of its positive row indices by
+\[
+  \pos(A) \;=\; \{i \in \N : A_i \notin \Idl\}.
+\]
+
+\begin{lemma}\label{lem:fubini-ideal}
+For every $A \subseteq \N$, we have $A \in \Idl$ if and only if $\pos(A) \in \Idl$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $A \in \Idl$. If $A$ is finite, then $A_i$ is finite (hence in $\Idl$) for every $i \in \N$, so $\pos(A) = \emptyset \in \Idl$. If $A$ arises from the matrix rule via $U \in \Idl$, then $A_i \in \Idl$ for all $i \notin U$, so $\pos(A) \subseteq U$ and hence $\pos(A) \in \Idl$ by \cref{prop:ideal}(ii).
+
+Conversely, suppose $\pos(A) \in \Idl$. By definition of $\pos(A)$, we have $A_i \in \Idl$ for every $i \notin \pos(A)$, so $A \in \Idl$ by the matrix rule with $U = \pos(A)$.
+\end{proof}
+
+Define the dual filter $\F$ on $\N$ by
+\[
+  \F \;=\; \{S \subseteq \N : \N \setminus S \in \Idl\}.
+\]
+
+\begin{proposition}\label{prop:idempotent}
+The family $\F$ is a proper free filter on $\N$, and $\pi^{-1} : \N \to \N \times \N$ witnesses that $\F$ is isomorphic to its Fubini square $\F^2$.
+\end{proposition}
+
+\begin{proof}
+Since $\Idl$ is a proper ideal containing all finite subsets of $\N$ (\cref{prop:ideal}), its dual $\F$ is a proper free filter on $\N$. Let $S \subseteq \N$. For each $x \in \N$,
+\[
+  \{y \in \N : (x, y) \in \pi^{-1}(S)\} \;=\; \{y \in \N : \pi(x, y) \in S\} \;=\; S_x,
+\]
+and $\N \setminus S_x = (\N \setminus S)_x$. Therefore, using \cref{lem:fubini-ideal},
+\begin{align*}
+  \bigl\{x \in \N : S_x \in \F\bigr\} \in \F
+  &\;\Longleftrightarrow\; \bigl\{x \in \N : (\N \setminus S)_x \in \Idl\bigr\} \in \F \\
+  &\;\Longleftrightarrow\; \bigl\{x \in \N : (\N \setminus S)_x \notin \Idl\bigr\} \in \Idl \\
+  &\;\Longleftrightarrow\; \pos(\N \setminus S) \in \Idl
+  \;\Longleftrightarrow\; \N \setminus S \in \Idl
+  \;\Longleftrightarrow\; S \in \F. \qedhere
+\end{align*}
+\end{proof}
+
+\section{Recursive embeddings into positive sets}
+
+Let $\Pos = \pow{\N} \setminus \Idl$ be the collection of $\Idl$-positive subsets of $\N$ (equivalently, $\F$-positive subsets). Every $A \in \Pos$ is infinite by Definition~\ref{def:ideal}(1). For each $A \in \Pos$, fix two distinct elements $a_0(A), a_1(A) \in A$ (for instance, the two least elements of $A$), and define the tail
+\[
+  A' \;=\; A \setminus \{a_0(A), a_1(A)\}.
+\]
+Because $\{a_0(A), a_1(A)\}$ is finite and $A \subseteq A' \cup \{a_0(A), a_1(A)\}$, \cref{prop:ideal} implies that $A' \in \Pos$. By \cref{lem:fubini-ideal}, the set of positive rows of $A'$ is again positive, so we may define
+\[
+  \outset(A) \;=\; \pos(A') \;\in\; \Pos,
+\]
+and for each $i \in \N$ we define
+\[
+  \inset(A, i) \;=\; \begin{cases}
+    (A')_i & \text{if } i \in \outset(A), \\
+    \N & \text{if } i \notin \outset(A).
+  \end{cases}
+\]
+By definition of $\outset(A) = \pos(A')$ and \cref{prop:ideal}(i), we have $\inset(A, i) \in \Pos$ for every $A \in \Pos$ and every $i \in \N$.
+
+\begin{construction}\label{con:embed}
+Define a family of maps $f_A : \N \to \N$ simultaneously for all $A \in \Pos$ by strong recursion on $n \in \N$:
+\[
+  f_A(n) \;=\; \begin{cases}
+    a_0(A) & \text{if } n = 0, \\
+    a_1(A) & \text{if } n = 1, \\
+    \pi\bigl(i,\; f_{\inset(A, i)}(\pi_2(n))\bigr) & \text{if } n \ge 2, \text{ where } i = f_{\outset(A)}(\pi_1(n)).
+  \end{cases}
+\]
+\end{construction}
+
+By \cref{lem:pairing}, $\pi_1(n) < n$ and $\pi_2(n) < n$ for every $n \ge 2$, so the recursion is well-founded and defines $f_A(n)$ uniquely for all $n \in \N$ and $A \in \Pos$. In particular, for all $x, y \in \N$ with $\pi(x, y) \ge 2$,
+\begin{equation}\label{eq:f-pair}
+  f_A(\pi(x, y)) \;=\; \pi\Bigl(f_{\outset(A)}(x),\; f_{\inset(A,\, f_{\outset(A)}(x))}(y)\Bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:embed-inj}
+For every $A \in \Pos$:
+\begin{enumerate}[label=(\roman*)]
+  \item $f_A(n) \in A$ for all $n \in \N$, and $f_A(n) \in A'$ for all $n \ge 2$;
+  \item $f_A : \N \to \N$ is injective.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We prove simultaneously for all $A \in \Pos$ by strong induction on $n \in \N$ that $f_A(n) \in A$, and that $f_A(n) \in A'$ when $n \ge 2$. For $n = 0$ and $n = 1$, $f_A(0) = a_0(A) \in A$ and $f_A(1) = a_1(A) \in A$. Now suppose $n \ge 2$ and write $(x, y) = \pi^{-1}(n)$. Since $x < n$ and $y < n$ by \cref{lem:pairing}, the induction hypothesis applied to $\outset(A)$ gives $i = f_{\outset(A)}(x) \in \outset(A)$, so $\inset(A, i) = (A')_i$. Applying the induction hypothesis to $\inset(A, i)$ then gives $f_{\inset(A, i)}(y) \in (A')_i$. By definition of $(A')_i$, this means $f_A(n) = \pi(i, f_{\inset(A, i)}(y)) \in A' \subseteq A$.
+
+(ii) We prove by strong induction on $n \in \N$ that for every $A \in \Pos$ and every $m \in \N$, if $f_A(n) = f_A(m)$ then $n = m$. By part~(i), $f_A(k) \notin \{a_0(A), a_1(A)\}$ whenever $k \ge 2$, whereas $f_A(0) = a_0(A)$ and $f_A(1) = a_1(A)$ are distinct.
+
+If $n < 2$, then $f_A(m) = f_A(n) \in \{a_0(A), a_1(A)\}$ forces $m < 2$, and since $a_0(A) \neq a_1(A)$ we conclude $n = m$.
+
+If $n \ge 2$, then $f_A(m) = f_A(n) \notin \{a_0(A), a_1(A)\}$ forces $m \ge 2$. Write $(x_1, y_1) = \pi^{-1}(n)$ and $(x_2, y_2) = \pi^{-1}(m)$. By \eqref{eq:f-pair} and injectivity of $\pi$, the equality $f_A(n) = f_A(m)$ yields
+\[
+  f_{\outset(A)}(x_1) \;=\; f_{\outset(A)}(x_2)
+  \qquad\text{and}\qquad
+  f_{\inset(A, i)}(y_1) \;=\; f_{\inset(A, i)}(y_2),
+\]
+where $i = f_{\outset(A)}(x_1) = f_{\outset(A)}(x_2)$. Since $x_1 < n$ and $y_1 < n$, the induction hypothesis gives $x_1 = x_2$ and $y_1 = y_2$, and hence $n = \pi(x_1, y_1) = \pi(x_2, y_2) = m$.
+\end{proof}
+
+The crucial feature of Construction~\ref{con:embed} is that $f_A$ both preserves and reflects membership in $\Idl$.
+
+\begin{lemma}\label{lem:small-image-preimage}
+For every $D \in \Idl$ and every $A \in \Pos$, both $f_A(D) \in \Idl$ and $f_A^{-1}(D) \in \Idl$.
+\end{lemma}
+
+\begin{proof}
+We first prove $f_A(D) \in \Idl$ for all $A \in \Pos$ by induction on $D \in \Idl$.
+
+Observe that for any subset $D \subseteq \N$, any $A \in \Pos$, and any $i, y \in \N$, if $y \in \bigl(f_A(D \setminus \{0, 1\})\bigr)_i$, then there exists $x \in \N$ such that $f_{\outset(A)}(x) = i$ and $y \in f_{\inset(A, i)}(D_x)$. Indeed, $\pi(i, y) = f_A(n)$ for some $n \in D \setminus \{0, 1\}$. Since $n \ge 2$, writing $(x, z) = \pi^{-1}(n)$ gives $z \in D_x$ and
+\[
+  \pi(i, y) \;=\; \pi\Bigl(f_{\outset(A)}(x),\; f_{\inset(A,\, f_{\outset(A)}(x))}(z)\Bigr),
+\]
+so injectivity of $\pi$ gives $f_{\outset(A)}(x) = i$ and $y = f_{\inset(A, i)}(z) \in f_{\inset(A, i)}(D_x)$.
+
+Now proceed by induction on $D \in \Idl$:
+\begin{itemize}
+  \item If $D$ is finite, then $f_A(D)$ is finite and hence in $\Idl$.
+  \item Suppose $D$ arises from the matrix rule via $U \in \Idl$, so $D_x \in \Idl$ for every $x \notin U$. Set $V = f_{\outset(A)}(U)$ and $E = f_A(D \setminus \{0, 1\})$. By the induction hypothesis on $U$, we have $V \in \Idl$. Consider any $i \in \N \setminus V$:
+  \begin{itemize}
+    \item If $i$ is not in the range of $f_{\outset(A)}$, then by the row observation above, $E_i = \emptyset \in \Idl$.
+    \item If $i = f_{\outset(A)}(x)$ for some $x \in \N$, then $x \notin U$ (since $i \notin f_{\outset(A)}(U)$), and $x$ is unique by injectivity of $f_{\outset(A)}$ (\cref{lem:embed-inj}(ii)). The row observation therefore yields $E_i \subseteq f_{\inset(A, i)}(D_x)$. Since $D_x \in \Idl$, the induction hypothesis gives $f_{\inset(A, i)}(D_x) \in \Idl$, so $E_i \in \Idl$ by \cref{prop:ideal}(ii).
+  \end{itemize}
+  Thus $E \in \Idl$ by the matrix rule with $V$. Since $f_A(D) \subseteq E \cup f_A(\{0, 1\})$ and $f_A(\{0, 1\})$ is finite, \cref{prop:ideal} yields $f_A(D) \in \Idl$.
+\end{itemize}
+
+Next, we prove $f_A^{-1}(D) \in \Idl$ for all $A \in \Pos$ by induction on $D \in \Idl$:
+\begin{itemize}
+  \item If $D$ is finite, then $f_A^{-1}(D)$ is finite because $f_A$ is injective (\cref{lem:embed-inj}(ii)), so $f_A^{-1}(D) \in \Idl$.
+  \item Suppose $D$ arises from the matrix rule via $U \in \Idl$, so $D_j \in \Idl$ for every $j \notin U$. Set $W = f_{\outset(A)}^{-1}(U)$ and $E = f_A^{-1}(D) \setminus \{0, 1\}$. By the induction hypothesis on $U$, we have $W \in \Idl$. Take any $i \in \N \setminus W$, and put $j = f_{\outset(A)}(i)$; then $j \notin U$, so $D_j \in \Idl$. For every $y \in E_i$, we have $\pi(i, y) \in f_A^{-1}(D) \setminus \{0, 1\}$, hence $\pi(i, y) \ge 2$ and by \eqref{eq:f-pair},
+  \[
+    \pi\bigl(j,\; f_{\inset(A, j)}(y)\bigr) \;=\; f_A(\pi(i, y)) \;\in\; D,
+  \]
+  which means $f_{\inset(A, j)}(y) \in D_j$, i.e., $y \in f_{\inset(A, j)}^{-1}(D_j)$. Thus $E_i \subseteq f_{\inset(A, j)}^{-1}(D_j)$. By the induction hypothesis on $D_j$, we have $f_{\inset(A, j)}^{-1}(D_j) \in \Idl$, so $E_i \in \Idl$ by \cref{prop:ideal}(ii). Applying the matrix rule with $W$ gives $E \in \Idl$, and since $f_A^{-1}(D) \subseteq E \cup \{0, 1\}$, \cref{prop:ideal} yields $f_A^{-1}(D) \in \Idl$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Cantor--Bernstein and homogeneity}
+
+To upgrade the injection $f_H : \N \to H$ to a bijection preserving and reflecting $\Idl$, we use the classical Cantor--Bernstein bijection between $\N$ and a subset $H \subseteq \N$ in its explicit pointwise form.
+
+\begin{proposition}\label{prop:bijection}
+For every $H \in \Pos$, there exists a bijection $k : \N \to H$ such that for all $D \subseteq \N$,
+\[
+  D \in \Idl \;\Longleftrightarrow\; k(D) \in \Idl.
+\]
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:embed-inj}, $f_H$ is an injection from $\N$ into $H$. Define sets $C_m \subseteq \N$ ($m \in \N$) inductively by
+\[
+  C_0 \;=\; \N \setminus H, \qquad C_{m+1} \;=\; f_H(C_m) \quad (m \in \N),
+\]
+and set $C = \bigcup_{m=0}^{\infty} C_m$. Define $k : \N \to H$ by
+\[
+  k(n) \;=\; \begin{cases}
+    f_H(n) & \text{if } n \in C, \\
+    n & \text{if } n \in \N \setminus C.
+  \end{cases}
+\]
+We verify that $k$ is a well-defined bijection onto $H$:
+\begin{itemize}
+  \item \emph{Well-defined:} If $n \in C$, then $f_H(n) \in H$ by \cref{lem:embed-inj}(i). If $n \notin C$, then in particular $n \notin C_0 = \N \setminus H$, so $n \in H$.
+  \item \emph{Injective:} Suppose $k(n) = k(m)$. If $n, m \in C$, then $f_H(n) = f_H(m)$ implies $n = m$ by \cref{lem:embed-inj}(ii). If $n, m \notin C$, then $n = m$ immediately. We cannot have $n \in C$ and $m \notin C$, for then $m = f_H(n) \in f_H(C) = \bigcup_{r=0}^{\infty} C_{r+1} \subseteq C$, a contradiction; symmetrically, $n \notin C$ and $m \in C$ is impossible.
+  \item \emph{Surjective:} Let $h \in H$. If $h \notin C$, then $k(h) = h$. If $h \in C$, then since $h \notin C_0 = \N \setminus H$, there exists $m \in \N$ with $h \in C_{m+1} = f_H(C_m)$, so $h = f_H(n) = k(n)$ for some $n \in C_m \subseteq C$.
+\end{itemize}
+
+By definition, $k(n) \in \{f_H(n), n\}$ for every $n \in \N$. Let $D \subseteq \N$.
+\begin{itemize}
+  \item If $D \in \Idl$, then $k(D) \subseteq f_H(D) \cup D$. Since $f_H(D) \in \Idl$ by \cref{lem:small-image-preimage}, \cref{prop:ideal} yields $k(D) \in \Idl$.
+  \item Conversely, suppose $k(D) \in \Idl$. For every $n \in D$, we have $k(n) \in k(D)$; if $k(n) = f_H(n)$ then $n \in f_H^{-1}(k(D))$, while if $k(n) = n$ then $n \in k(D)$. Thus $D \subseteq f_H^{-1}(k(D)) \cup k(D)$. Since $f_H^{-1}(k(D)) \in \Idl$ by \cref{lem:small-image-preimage}, \cref{prop:ideal} yields $D \in \Idl$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{prop:idempotent}, the dual filter $\F = \{S \subseteq \N : \N \setminus S \in \Idl\}$ is proper, free, and idempotent. To verify homogeneity, let $A \subseteq \N$ satisfy $A \notin \F$, and put $H = \N \setminus A$. Then $H \notin \Idl$, so $H \in \Pos$. Let $k : \N \to H$ be the bijection given by \cref{prop:bijection}. For every $S \subseteq \N$, because $k$ is a bijection from $\N$ onto $H = \N \setminus A$, we have
+\[
+  \N \setminus \bigl(k(S) \cup A\bigr) \;=\; H \setminus k(S) \;=\; k(\N \setminus S).
+\]
+Applying \cref{prop:bijection} to $D = \N \setminus S$, we conclude that
+\[
+  S \in \F
+  \;\Longleftrightarrow\; \N \setminus S \in \Idl
+  \;\Longleftrightarrow\; k(\N \setminus S) \in \Idl
+  \;\Longleftrightarrow\; \N \setminus \bigl(k(S) \cup A\bigr) \in \Idl
+  \;\Longleftrightarrow\; k(S) \cup A \in \F.
+\]
+Hence $k$ is an isomorphism from $\F$ onto $\F \upharpoonright H$, and $\F$ is homogeneous.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{GruenhageMoore2000}
+G.\ Gruenhage and J.\ T.\ Moore, \emph{Countable Toronto spaces}, Fund.\ Math.\ \textbf{163} (2000), no.~2, 143--162; \href{https://arxiv.org/abs/math/9902071}{arXiv:math/9902071}.
+
+\bibitem{Katetov1968}
+M.\ Kat\v{e}tov, \emph{Products of filters}, Comment.\ Math.\ Univ.\ Carolin.\ \textbf{9} (1968), no.~1, 173--189.
+
+\bibitem{Steprans1990}
+J.\ Stepr\=ans, \emph{Stepr\=ans' problems}, in \emph{Open Problems in Topology} (J.\ van Mill and G.\ M.\ Reed, eds.), North-Holland, Amsterdam, 1990, pp.~13--20.
+\end{thebibliography}
+
+\end{document}
