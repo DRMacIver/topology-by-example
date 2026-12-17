@@ -62,8 +62,16 @@ jobs:
         with:
           node-version: lts/*
 
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
       - name: Install dependencies
         run: uv sync --locked
+
+      - name: Rust unit tests
+        run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core
 
       # The importer test reproduces the committed pi-Base snapshot from a clone at the snapshot's
       # commit (it skips without one). Only that commit is fetched; nothing in it is executed.
@@ -693,6 +701,13 @@ jobs:
             pyproject.toml
             uv.lock
 
+      - if: env.LIBRARY == 'true'
+        uses: dtolnay/rust-toolchain@stable
+      - if: env.LIBRARY == 'true'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
       - name: Restore Lean toolchain and Mathlib dependencies (SquashFS)
         id: restore-deps
         if: env.LIBRARY == 'true'
@@ -984,6 +999,13 @@ jobs:
 
       - if: steps.scope.outputs.run == 'true'
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - if: steps.scope.outputs.run == 'true'
+        uses: dtolnay/rust-toolchain@stable
+      - if: steps.scope.outputs.run == 'true'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
 
       - name: Install Python dependencies
         if: steps.scope.outputs.run == 'true'

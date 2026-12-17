@@ -420,6 +420,14 @@ def test_references_sections_match_record_references(built, content):
 _EXEMPT = ("about.html", "bibliography.html", "errata.html")
 
 
+def _is_query_tool_page(rel: Path) -> bool:
+    """True for the interactive query tool and its handbook pages, which render query-language
+    syntax examples in ``<code>`` elements (still scanned below for Lean identifiers)."""
+    return rel.as_posix() in ("find.html", "query.html") or (
+        bool(rel.parts) and rel.parts[0] == "query-guide"
+    )
+
+
 def _is_open_problems_desk_page(rel: Path) -> bool:
     """True for the formalized open-problems desk pages (index, leaderboard, resolved log, FAQ,
     domains, and TBE-OP-* problem pages), while leaving curated ``content/problems/*.md`` pages checked."""
@@ -460,7 +468,8 @@ def test_no_lean_identifiers_on_reader_pages(built, content):
                 or _is_open_problems_desk_page(Path(rel))):
             continue
         html = (built.out / rel).read_text(encoding="utf-8")
-        assert "<code>" not in html.split('<main id="main" tabindex="-1">', 1)[1], rel
+        if not _is_query_tool_page(Path(rel)):
+            assert "<code>" not in html.split('<main id="main" tabindex="-1">', 1)[1], rel
         text = _reader_text(html)
         for r in rules:
             m = r.search(text)

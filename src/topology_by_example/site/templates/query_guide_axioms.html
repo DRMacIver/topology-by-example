@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% from "_query_guide.html" import try_example with context %}
+{% block title %}Axioms, models &amp; answers · Query language handbook{% endblock %}
+{% block main %}
+<h1>3. Axioms, models &amp; understanding answers</h1>
+<div class="prose">
+<p>Many questions in general topology cannot be settled in ZFC alone. Rather than introducing separate modal operators into the query syntax, the query engine treats every query as being asked inside a single ambient set-theoretic model of ZFC (optionally constrained by <code>assuming ... :</code>).</p>
+
+<h2>The four answer statuses</h2>
+<table class="qg-table">
+  <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><strong><code>YES</code></strong></td><td>Provably true in every model satisfying your base assumptions (ZFC by default). Accompanied by an English proof, a Lean&nbsp;4 proof, and witness assignments for top-level existentials.</td></tr>
+    <tr><td><strong><code>NO</code></strong></td><td>Provably false in every model satisfying your base assumptions. Accompanied by a refutation proof (or a counterexample witness for a universal query).</td></tr>
+    <tr><td><strong><code>INDEPENDENT</code></strong></td><td>Provably neither a theorem nor a refutation of your base assumptions: the engine found two certified consistent extensions of ZFC (one yielding <code>YES</code> and one yielding <code>NO</code>), and displays both branches with proofs.</td></tr>
+    <tr><td><strong><code>UNKNOWN</code></strong></td><td>Neither proved nor refuted from the current verified library. When one direction is proved in a certified consistent extension, the verdict is highlighted as <strong><code>UNKNOWN — PARTIAL ANSWER (CONSISTENT YES)</code></strong> or <strong><code>(CONSISTENT NO)</code></strong>, keeping the question honestly open while surfacing the verified consistency witness.</td></tr>
+  </tbody>
+</table>
+
+<h2>Independence in action</h2>
+<p>Without any <code>assuming</code> prefix, the query engine evaluates in ZFC first and — when the checkbox <em>Check consistent axiom extensions on Unknown</em> is enabled — sweeps certified consistent axiom regimes (such as CH, ¬CH, ◊, PFA, OCA, MA, and cardinal-characteristic regimes) whose consistency is backed by our <a href="{{ root }}axioms/index.html">forcing library</a>:</p>
+
+{{ try_example(
+  "|omega_1| < |I|",
+  "Returns INDEPENDENT: NO under CH (since 𝔠 = ℵ₁) and YES under ¬CH (since ℵ₁ < 𝔠)."
+) }}
+
+{{ try_example(
+  "exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))",
+  "The Efimov problem: returns UNKNOWN — PARTIAL ANSWER (CONSISTENT YES), exhibiting a verified Efimov space under CH (and noting the open problem in ZFC)."
+) }}
+
+<p>When a consistency branch uses a large-cardinal assumption (such as PFA or OCA), the branch header explicitly states <em>relative to large cardinals</em>.</p>
+
+<h2>Fixing axioms or cardinal arithmetic in the ambient model</h2>
+<p>Use <code>assuming ... :</code> to restrict attention to models satisfying extra set-theoretic axioms or cardinal inequalities. You can mix named axioms, negations, and cardinal comparisons freely:</p>
+
+{{ try_example(
+  "assuming ch: |omega_1| = |I|",
+  "Fixes CH in the ambient model -> YES."
+) }}
+
+{{ try_example(
+  "assuming c = aleph_2: |omega_1| < |I|",
+  "Canonicalizes c = ℵ₂ into the corresponding verified axiom -> YES."
+) }}
+
+{{ try_example(
+  "assuming b < d: b < c",
+  "Combines your custom model assumption b < d with the ZFC inequality d ≤ c -> YES."
+) }}
+
+{{ try_example(
+  "assuming ~ch: exists(x, compact(x) & t2(x) & separable(x) & ~metrizable(x) & w(x) = aleph_1)",
+  "Evaluates only under models of ¬CH."
+) }}
+
+<h2>Axioms as inline propositions</h2>
+<p>Any known axiom identifier can also appear directly as a 0-ary proposition inside a formula, letting you ask implication questions between axioms and topological statements:</p>
+
+{{ try_example(
+  "diamond -> ch",
+  "Proves that Jensen’s diamond principle implies CH."
+) }}
+
+{{ try_example(
+  "ch -> |omega_1| = |I|",
+  "Proves that CH implies the cardinality of ω₁ equals that of the unit interval."
+) }}
+
+<h2>Open-problem impact</h2>
+<p>When a query returns <code>UNKNOWN</code>, the engine checks whether settling it to <code>YES</code> or <code>NO</code> would resolve any entry in the <a href="{{ root }}problems/index.html">open-problems catalogue</a>, and lists matching problems under <strong>Open-problem impact</strong>.</p>
+
+<h2>Search depth and performance tips</h2>
+<ul>
+  <li><strong>Construction depth (1–3):</strong> controls how deeply the engine searches compound constructions (such as products, sums, and powers) when no single named space satisfies an existential query. Depth&nbsp;2 is a good default; raise it to&nbsp;3 only when looking for deeper compound counterexamples.</li>
+  <li><strong>Axiom sweep toggle:</strong> uncheck <em>Check consistent axiom extensions on Unknown</em> if you only want the pure ZFC answer as fast as possible.</li>
+  <li><strong>Lean&nbsp;4 verification:</strong> every space, theorem, and axiom linked from an answer has its own formal statement and proof on its catalogue page (and the Python/CLI interface can emit standalone Lean&nbsp;4 proof scripts with <code>--lean</code>).</li>
+</ul>
+
+<nav class="qg-pager" aria-label="Handbook navigation">
+  <a href="{{ root }}query-guide/syntax.html">← 2. Language reference</a>
+  <a href="{{ root }}query-guide/examples.html">Next: 4. Worked examples →</a>
+</nav>
+</div>
+{% endblock %}

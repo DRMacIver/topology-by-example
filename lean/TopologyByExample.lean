@@ -1924,6 +1924,7 @@ public import TopologyByExample.Theorems.UniformConeFixedPoint
 public import TopologyByExample.Theorems.UniformConeSequentialLimits
 public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.UniversalSpaces
 public import TopologyByExample.Theorems.UniqueSequentialPaths
 public import TopologyByExample.Theorems.UniversalDendriteNonRigid
 public import TopologyByExample.Theorems.UpperRayLinearOrder
