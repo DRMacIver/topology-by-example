@@ -2,18 +2,22 @@
 
 [![Checks][checks-badge]][checks] [![Pages][pages-badge]][pages]
 
-A formalised, modernised and vastly expanded successor to Steen & Seebach's *Counterexamples in
+A formalised, modernised, and expanded successor to Steen & Seebach's *Counterexamples in
 Topology*. [Lean 4](https://lean-lang.org) and [Mathlib](https://github.com/leanprover-community/mathlib4)
-verify the original claims. Python derives the grid and checks study witnesses against SAT
-enumeration. The [verification guide](docs/verification.md) explains what each check establishes.
+verify the formal statements and proofs. Python derives the grid and checks study witnesses against
+SAT enumeration. The [verification guide](docs/verification.md) explains what each check
+establishes — and what it does not.
 
-What began as a formalised counterexample catalogue has grown into a multi-volume mathematical
-library and research programme spanning **731 topological spaces**, **302 properties**, **3,250
-theorems**, **13 Lean-backed LaTeX monographs**, a **187,000-line countable-transitive-model
-forcing and independence library** (15 models of ZFC, including Gödel's $L$, Laver, and
-Baumgartner's $\mathsf{PFA}$ model), a **cardinal-functions classification library**, a public
-**6,600-problem formalized open-problems desk** (1,678 recorded solutions), and **two full
-formalised textbooks** (Engelking's *General Topology* and Halbeisen's *Combinatorial Set Theory*).
+What began as a formalised counterexample catalogue has grown into a library, toolset, and
+research programme spanning **1,124 topological spaces** (plus **14 parameterised families**),
+**305 properties**, **5,482 theorems**, **13 Lean-backed LaTeX monographs**, an interactive
+browser-based **first-order query engine** (`Find & query`), a **Journal** of standalone
+human-readable mathematical papers (`journal/`), a **countable-transitive-model forcing library**
+(15 models of ZFC, including Gödel's $L$, Laver, and Baumgartner's $\mathsf{PFA}$ model), a
+**cardinal-functions classification library**, a public **open-problems desk** (**11,188**
+formalised entries: **4,888** sourced from the topology literature and **6,289** classification-frontier
+conjectures, with **6,691** recorded resolutions), and **two experimental Tier-2 bulk textbook
+formalisations** (Engelking's *General Topology* Ch. 1–8 and 1,113 of Halbeisen's 1,898 items).
 
 It builds on two earlier works: Steen & Seebach's book, and [π-Base](https://topology.pi-base.org),
 the community database of topological spaces, properties and theorems by the pi-Base Community,
@@ -29,9 +33,9 @@ and trace each inference to its π-Base ID.
 
 **Read it at the [published site][site].**
 
-Contributions are welcome — including Lean 4 proofs for any of the 4,900+ remaining open problems
-on the [Open Problems desk](https://topologybyexample.com/problems/). See
-[Contributing](#contributing) below.
+Contributions are welcome — including Lean 4 proofs, statement audits, missing literature
+citations, and human-readable proofs for the remaining open problems on the
+[Open Problems desk](https://topologybyexample.com/problems/). See [Contributing](#contributing) below.
 
 <!--
   Repository-name placeholder. The links below are the only place the repository name appears in
@@ -45,22 +49,33 @@ on the [Open Problems desk](https://topologybyexample.com/problems/). See
 
 ## Aims
 
-The long-term aim is a machine-checked "complete theory" of topology over chosen collections of
-properties and cardinal invariants: for any combination of properties (either over arbitrary
-topological spaces or inside focused categories such as compact Hausdorff spaces, Polish spaces,
-or $T_0$ / domain-theoretic spaces), the project provides either a verified example space
-realising it, a proof that no such space exists, a conditional resolution under explicit
-set-theoretic axioms backed by formal forcing consistency, or an honestly documented open
-frontier.
+The long-term aim is twofold:
 
-The real product is three interlocking bodies of verified knowledge:
+1. **Map what is possible and surface new open problems.** Over chosen collections of topological
+   properties and cardinal invariants (either over arbitrary spaces or inside focused categories
+   such as compact Hausdorff spaces, Polish spaces, or $T_0$ / domain-theoretic spaces), the
+   project systematically distinguishes combinations realised by a verified example, combinations
+   ruled out by an exclusion theorem, conditional regimes under explicit set-theoretic axioms, and
+   genuinely unresolved combinations — generating new, concrete open questions alongside working
+   through existing ones from the literature.
+2. **Give mathematicians better tools for exploring the landscape.** Through the interactive
+   [Find & query](https://topologybyexample.com/find.html) first-order engine, the verified
+   implication and example graph, versioned LaTeX monographs, and standalone human-readable papers
+   in the [Journal](https://topologybyexample.com/journal/), mathematicians can test conjectures,
+   search for counterexamples and obstructions, check axiom dependencies, and discover new research
+   directions.
+
+The real product is four interlocking bodies of work:
 - **studies of individual spaces and constructions:** which properties hold, with proofs, and
-  for a property independent of ZFC, exactly which set-theoretic conditions decide it;
+  for a property decided differently by different set-theoretic axioms, which axioms decide it;
 - **theorems relating properties and cardinal invariants:** each with the set-theoretic axioms it
-  needs, backed by formal forcing models certifying consistency and independence;
-- **focused monographs and an open-problems desk:** versioned, data-backed LaTeX volumes paired
-  with interactive web companions, and a kernel-checked catalogue of open problems in pure
-  topology.
+  needs, backed by formal forcing models certifying consistency of the underlying axiom sentences;
+- **monographs, interactive query tools, and a journal:** versioned, data-backed LaTeX monographs
+  paired with interactive web tools (`Find & query`, cardinal-function explorers), and standalone
+  human-readable papers in `journal/` writing up flagship open-problem resolutions and novel
+  constructions;
+- **an open-problems desk:** a kernel-checked catalogue of literature open problems and
+  classification-frontier conjectures in pure topology.
 
 The familiar space × property table (true / false / independent / currently unknown) is an index
 derived from these, not the end product.
@@ -73,11 +88,11 @@ Self-contained, semantically versioned LaTeX monographs whose tables, diagrams, 
 and bibliographies are generated directly from the verified data and built into PDFs on every
 deployment to the site (`monographs/README.md`):
 
-- **Volume 1 — *Separation, Connectedness, and Covering*** (`01-separation-connectedness-covering`,
-  v0.3.3): **Complete** classification of 30 central properties of general topology. 104 exclusion
-  theorems reduce the space of profiles to 1,467 realisable combinations — **1,448 realised in
-  ZFC** and **19 conditional** under $\mathsf{CH}$ or a normal binary Souslin tree.
-- **Volume 2 — *Compact Hausdorff Spaces*** (`02-compact-hausdorff`, v0.17.3): Ambient compact
+- **Volume 1 — [*Separation, Connectedness, and Covering*](monographs/01-separation-connectedness-covering/):**
+  Complete classification of 30 central properties of general topology. 104 exclusion theorems
+  reduce the space of profiles to 1,467 realisable combinations — **1,448 realised in ZFC** and
+  **19 conditional** under $\mathsf{CH}$ or a normal binary Souslin tree.
+- **Volume 2 — [*Compact Hausdorff Spaces*](monographs/02-compact-hausdorff/):** Ambient compact
   Hausdorff classification of 28 cardinal, convergence, hereditary, Banach-space (Corson,
   Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and
   structural properties. Unconditional ZFC implications leave 598 candidates: **462 (77.3%)
@@ -92,71 +107,91 @@ deployment to the site (`monographs/README.md`):
   orders of the Classic Six on infinite Hausdorff spaces. Exactly 304 occur under GCH,
   with 303 unconditional constructions. The [web companion](https://topologybyexample.com/cardinals/)
   compares individual spaces and indexes orders by hypotheses, examples and exclusions.
-- **Companion Work — *Set Theory by Example*** (`companions/set-theory-by-example`, v0.5.0):
+- **Companion Work — [*Set Theory by Example*](monographs/companions/set-theory-by-example/):**
   Develops cardinal characteristics and van Douwen's diagram ($\mathfrak{p}, \mathfrak{t},
   \mathfrak{b}, \mathfrak{d}, \mathfrak{s}, \mathfrak{r}, \mathfrak{a}$), $\Delta$-systems,
   $\diamondsuit$-to-Souslin, $\mathsf{MA}$, Ketonen's $P$-point theorem, Luzin sets, internal
   $H(\theta)$, Axiom A, Laver forcing, countable-support iterated proper forcing with Shelah's
-  preservation theorem, and internal ultrapowers with Laver's diamond. Constructs **15 flagship
-  countable transitive models of ZFC** (including Gödel's $L$ with $\diamondsuit_{\mathrm{stat}}$,
-  the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner's full
-  $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257/330 cells** of their
-  simultaneous-satisfiability matrix, proves syntactic ZFC independence for **19 core axioms**, and
-  certifies **all 16 joint consistency regimes** in `content/consistency.yaml`, including the
-  joint PFA and tower-number regime relative to a supercompact cardinal.
+  preservation theorem, and internal ultrapowers with Laver's diamond. Constructs **15 countable
+  transitive models of ZFC** (within Lean's ambient universe hierarchy, including Gödel's $L$ with
+  $\diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV model, the Laver
+  model, and Baumgartner's $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257/330
+  cells** of their simultaneous-satisfiability matrix, establishes unprovability in the library's
+  first-order ZFC calculus (proved sound for transitive models) for **19 core axiom sentences**,
+  and certifies **all 16 joint consistency regimes** in `content/consistency.yaml`, including the
+  joint PFA and tower-number regime relative to a supercompact cardinal (see
+  `Forcing/Bridge/Basic.lean` for the exact scope of these certificates).
 - **Work-in-progress monographs (`monographs/wip/`):**
-  - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, v0.7.1): 23
-    properties of $T_0$ spaces (1,426 / 1,510 candidates witnessed in ZFC, 0 unresolved pairs,
-    6 complete layers), formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC,
-    Day–Kelly exponentiability, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
-  - ***Polish Spaces*** (`polish-spaces`, v0.5.1): 31 properties under the ambient Polish
-    hypothesis (2,660 candidates, 262 ZFC witnesses across all 6 dimension strata), formalising
-    Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations, Hurewicz–Tumarkin,
-    Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the Hilbert cube, Bing's
-    homogeneity of the pseudo-arc, Rubin–Schori–Walsh, and Pol's compactum.
-  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.13.0): 23 properties of
+  - ***[Non-Hausdorff Topology and Domain Theory](monographs/wip/non-hausdorff-domain-theory/)***:
+    23 properties of $T_0$ spaces, formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's
+    ABC, Day–Kelly exponentiability, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
+  - ***[Polish Spaces](monographs/wip/polish-spaces/)***: 31 properties under the ambient Polish
+    hypothesis, formalising Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations,
+    Hurewicz–Tumarkin, Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the
+    Hilbert cube, Bing's homogeneity of the pseudo-arc, Rubin–Schori–Walsh, and Pol's compactum.
+  - ***[Homeomorphism Groups](monographs/wip/homeomorphism-groups/)***: 23 properties of
     $\mathrm{Homeo}(X)$ for $T_0$ spaces (Arens's compact-open group theorems, Ford's strong
-    local homogeneity, CDH orbit and stabiliser obstructions, van Mill’s Boolean group, 203 ZFC witnesses among 3,257 candidates).
-  - ***[Weak Separation and Compact Subsets](monographs/wip/weak-separation/)*** (v0.2.0)
-    studies 15 properties of arbitrary spaces. All 420 signed pairs are decided.
-    Of 249 candidate profiles, 218 have ZFC constructions. Diamond supplies all 31 others,
-    ten of which are excluded under PFA together with $\mathfrak t=\mathfrak c$.
-  - ***Compact Connected CW-Complexes*** (`compact-connected-cw-complexes`, v0.1.1): 19 algebraic,
-    dimensional, and symmetry properties under the ambient compact connected CW-complex hypothesis
-    (1,228 candidates, 16 ZFC witnesses, Hurewicz and Mayer–Vietoris homology obstructions, and
-    1-dimensional finite connected graph classification).
-  - ***Other Properties*** (`other-properties`, v0.3.1): 26-property consolidation of the six
-    earlier foundational studies (3,171 ZFC + 51 conditional out of 5,226 candidates).
+    local homogeneity, CDH orbit and stabiliser obstructions, van Mill’s Boolean group).
+  - ***[Weak Separation and Compact Subsets](monographs/wip/weak-separation/)***:
+    15 properties of arbitrary spaces (218 ZFC constructions and 31 under diamond, ten excluded
+    under PFA together with $\mathfrak t=\mathfrak c$).
+  - ***[Compact Connected CW-Complexes](monographs/wip/compact-connected-cw-complexes/)***:
+    19 algebraic, dimensional, and symmetry properties under the ambient compact connected
+    CW-complex hypothesis.
+  - ***[Biconnected Polish Spaces](monographs/wip/biconnected-polish-spaces/)*** and
+    ***[Lipham Spaces](monographs/wip/lipham-spaces/)***: focused frontier studies on biconnected
+    and countable-dispersion-set questions.
+  - ***[Other Properties](monographs/wip/other-properties/)***: 26-property consolidation of the six
+    earlier foundational studies.
 
-### 2. The Canonical Catalogue (`content/`)
+### 2. The *Topology by Example* Journal (`journal/`)
+
+Standalone, human-readable mathematical papers ([browse on the
+site](https://topologybyexample.com/journal/)), each paired with a short contextualising web essay,
+immutable versioned PDFs, canonical BibTeX, explicit AI and human-contributor attribution, and an
+honest literature/novelty note (`journal/README.md`). Flagship open-problem resolutions and novel
+constructions are written up here with complete, self-contained mathematical proofs so that results
+can be read, checked, and built on without reading raw Lean code.
+
+### 3. The Canonical Catalogue (`content/`) and Interactive Query Engine (`rust/`, `find.html`)
 
 `content/` holds our canonical definitions, space studies, theorems, axioms, operators, and
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
-- **731 spaces** (684 individual spaces + 13 parameterised families covering 47 rows), **302
-  properties** (68 main, 234 supporting), **3,250 theorems**, **16 constructions/operators**,
-  **21 set-theoretic axioms** (with 16 formally certified joint-consistency regimes), **10
-  in-depth grid/monograph open questions**, and **86 pinned source differences** against Steen &
-  Seebach and π-Base.
+- **1,124 individual spaces** plus **14 parameterised families**, **305 properties**,
+  **5,482 theorems**, **24 constructions/operators**, **23 set-theoretic axioms** (with 16
+  certified joint-consistency regimes), **40 in-depth grid/monograph open questions**, and pinned
+  source differences against Steen & Seebach and π-Base.
 - Every theorem and asserted value carries a verification status (`claimed`, `proved`, or `lean`);
-  the published site shows **only Lean-verified results**. Derived values are never stored; the
-  tooling deduces them with full derivations.
+  the published site shows **only Lean-verified formal results**. Derived values are never stored;
+  the tooling deduces them with full derivations.
+- **Find & query (`rust/tbe-query-core/`, `find.html`):** a first-order query engine compiled to
+  WebAssembly that runs locally in the browser (and via CLI), allowing mathematicians to test
+  existence and universal conjectures, embeddings, cardinal inequalities, compound constructions,
+  and axiom extensions against the verified library — and to see immediately when an unresolved
+  query bears on open problems.
 - **Partial space profiles** are supported: adding a space does not require settling every
   property outside its target study. Unsettled cells appear honestly as "currently unknown" rather
   than being conflated with researched open problems.
 
-### 3. Open Problems Desk & Leaderboard (`lean/TopologyByExample/OpenProblems/`, `data/open-problems/`)
+### 4. Open Problems Desk & Leaderboard (`lean/TopologyByExample/OpenProblems/`, `data/open-problems/`)
 
-A public, Lean-verified open-problems desk for pure topology ([browse on the
+A public, Lean-checked open-problems desk for pure topology ([browse on the
 site](https://topologybyexample.com/problems/)):
 
-- **6,600 formalized open problems** across 10 domains (set-theoretic topology, continua &
-  dimension, $C_p$-theory, $\beta\mathbb{N}$ & ultrafilters, topological groups, cardinal
-  invariants, selection principles, general & ordered topology, compacta & homogeneity, and
-  automated frontier-mined conjectures) in `notes/open-problems-survey/catalogue.json` and
+- **11,188 formalised entries** across 10 domains, split across **4,888 literature-sourced open
+  problems** (4,807 literature + 81 literature-and-frontier), **6,289 classification-frontier
+  conjectures** generated from this project's own property tables, and **11 classification-study
+  questions**, tracked in `notes/open-problems-survey/catalogue.json` and
   `lean/TopologyByExample/OpenProblems/`.
-- **1,678 resolutions** recorded in `data/open-problems/solutions/` (420 literature
-  formalisations, 778 proofs, 450 disproofs and 30 independence results), aggregated automatically onto the public leaderboard.
+- **6,691 recorded resolutions** in `data/open-problems/solutions/` (**1,243** on
+  literature-sourced entries and **5,448** on frontier-mined/classification entries). Resolutions
+  include formalisations of known published results (`literature_resolution`), proofs and disproofs
+  of the formalised statements, equivalences, and conditional/consistency certificates. Lean
+  verifies the formal statement as written; it does not check novelty or guarantee that a
+  statement faithfully matches its printed source, so statement-bug reports and missing-citation
+  corrections are always welcome. Flagship resolutions are written up with full human-readable
+  proofs in the [Journal](https://topologybyexample.com/journal/).
 - Built-in CLI sampler for humans and AI agents:
   ```sh
   uv run tools/pick_problem.py --bias accessible --type zfc --format prompt
@@ -164,27 +199,42 @@ site](https://topologybyexample.com/problems/)):
   Each resolved problem lives in its own file under `data/open-problems/solutions/<ID>.yaml` and
   a new module under `lean/TopologyByExample/OpenProblems/Resolved/`, so concurrent PRs never conflict.
 
-### 4. Formalised Textbook Foundations (`lean/Textbooks/`)
+### 5. Experimental Tier-2 Textbook Formalisations (`lean/Textbooks/`)
 
-Two complete Tier-2 textbook formalisations compiled with zero `sorry` and zero extra axioms
-against the pinned Mathlib snapshot (built in a separate Lake package; see
+Two isolated Tier-2 bulk AI-generated textbook formalisations compiled with zero `sorry` and zero
+extra axioms against the pinned Mathlib snapshot (built in a separate Lake package, outside
+Mathlib's standard linter set and not independently statement-audited against the printed texts;
+used internally as a searchable lemma pool — see
 [`docs/textbook-imports.md`](docs/textbook-imports.md)):
 
 - **Engelking** (`lean/Textbooks/Engelking/`): *General Topology* (revised ed., 1989), Chapters
-  1–8 — 87 consolidated modules, ~159,000 lines, 8,636 declarations.
-- **Halbeisen** (`lean/Textbooks/Halbeisen/`): *Combinatorial Set Theory* (3rd ed.), all 29
-  chapters — 67 consolidated modules, ~96,000 lines, 3,318 declarations.
+  1–8 — 88 consolidated modules, ~159,000 lines, 8,636 declarations (0/29 glossary bridges proved).
+- **Halbeisen** (`lean/Textbooks/Halbeisen/`): *Combinatorial Set Theory* (3rd ed.) — 68
+  consolidated modules, ~96,000 lines, 3,318 declarations (1,113 of the book's 1,898 items in
+  scope, unbridged).
 
-Combined with `lean/TopologyByExample/` (~2.68M lines across 5,817 modules) and its imported
-proof subpackages (`HilbertSmith/`, `Vaught/`, `OAI/`: ~333k lines across 1,266 modules), the
-repository holds over **3.26 million lines of Lean 4**.
+Combined with `lean/TopologyByExample/` (~3.16M lines across 1,529 modules) and its imported
+proof subpackages (`HilbertSmith/`, `Vaught/`, `OAI/`: ~332k lines across 95 modules, porting
+external proofs — including unrefereed 2026 preprints — against our pinned Mathlib), the
+repository holds roughly **3.74 million lines of Lean 4**.
 
-## Authorship
+## Authorship and verification boundaries
 
 This project is primarily AI-authored. The initial work was written by Claude (Anthropic), with
-subsequent contributions by Codex (OpenAI) and Gemini (Google). All work under the direction of
-David R. MacIver, who reviews the work and is responsible for it. External community
-contributions are credited to their respective authors.
+subsequent contributions by Codex (OpenAI) and Gemini (Google), working under the direction of
+David R. MacIver, who directs and maintains the repository and is responsible for it. External
+community contributions are credited to their respective authors.
+
+Because of the repository's scale, **no human reviews the full multi-million-line Lean codebase or
+all AI-generated exposition line by line**. Formal proofs are verified mechanically by the Lean 4
+kernel (`#print axioms`, zero `sorry`), while human review focuses on project design, core
+conventions, tooling, and selected highlighted results. Lean verification guarantees logical
+validity of the formal statement as written, not that a formalised statement faithfully captures an
+informal source or that surrounding expository prose is free of errors. For standalone,
+human-readable proofs of flagship results, see the [Journal](https://topologybyexample.com/journal/).
+For exact details of what the Lean and Python checks do and do not establish, see
+[`docs/verification.md`](docs/verification.md) and
+[`lean/TopologyByExample/Forcing/Bridge/Basic.lean`](lean/TopologyByExample/Forcing/Bridge/Basic.lean).
 
 ## Layout
 
@@ -197,15 +247,17 @@ data/
 AGENTS.md, docs/agents/    the guide for agents (AI or human) working in the repository
 content/                   canonical layer: spaces, families, properties, theorems, operators,
                            axioms, consistency regimes, slices, certificates, and open problems
-monographs/                LaTeX sources, generators, and series builder (build.py) for Volumes 1–2,
+monographs/                LaTeX sources, generators, and series builder (build.py) for Volumes 1–4,
                            Companion Work (Set Theory by Example), and WIP monographs
+journal/                   standalone, human-readable mathematical papers (LaTeX + immutable PDFs)
+rust/                      Rust/Python/WASM first-order query engine (tbe-query-core, -py, -wasm)
 lean/
   TopologyByExample/       canonical Lean 4 library on pinned Mathlib: Spaces/, Theorems/,
                            Operators/, Axioms/, Slices/, Forcing/, Cardinals/, OpenProblems/,
-                           Generated/, Crosswalk/, and Wip/ (see lean/README.md)
+                           StudyCertificates/, Crosswalk/, and Wip/ (see lean/README.md)
   HilbertSmith/, Vaught/,  isolated imported Lean proof subpackages used by OpenProblems/Resolved/
   OAI/                     (p-adic Hilbert–Smith, infinitary Vaught counterexample, fixed points)
-  Textbooks/               isolated Tier-2 Lake package: Engelking/ and Halbeisen/
+  Textbooks/               isolated Tier-2 Lake package: Engelking/ and Halbeisen/ (unbridged, unaudited)
 notes/                     maintained roadmap (ROADMAP.md), monograph roadmap, open-problems
                            catalogue, and historical working notes (see notes/README.md)
 src/topology_by_example/   Python package: source validation, deduction, crosswalks, canonical
@@ -227,11 +279,16 @@ site's Errata page.
 ## The site
 
 The published site at [topologybyexample.com][site] is generated from `content/`, `monographs/`,
-`notes/open-problems-survey/`, `data/open-problems/solutions/`, and `lean/` by
+`journal/`, `notes/open-problems-survey/`, `data/open-problems/solutions/`, and `lean/` by
 `topology_by_example.site`:
 
-- A front page introducing the project, live counts, curated highlights, and every monograph in
-  the series (numbered volumes, companion works, and WIP drafts).
+- A front page introducing the project, curated highlights, and every monograph in the series
+  (numbered volumes, companion works, and WIP drafts).
+- **Find & query** (`find.html`) and the **Query language handbook** (`query-guide/`): an
+  interactive browser-based first-order engine for testing conjectures, searching spaces and
+  constructions, and discovering open-problem impact.
+- The **Journal** (`journal/index.html`): standalone human-readable mathematical papers with
+  immutable versioned PDFs and canonical BibTeX.
 - Pages for every space, family, property, theorem, construction, set-theoretic axiom, and
   monograph — with downloadable PDF editions, interactive "Decide a combination" controls,
   property-strength Hasse diagrams, verified ZFC and conditional examples, conditional refutations,
@@ -240,7 +297,7 @@ The published site at [topologybyexample.com][site] is generated from `content/`
   **Leaderboard**.
 - The full space × property **Grid**, the **Errata** page tracking source disagreements, an
   **About** page, and a syntax-highlighted **Lean library browser** (`lean/index.html`) linking
-  every result on the site straight to its formal Lean statement and proof.
+  every formal result on the site to its Lean statement and proof.
 - **Only Lean-verified results appear in a publishing build** (`--strict`; `--drafts` enables local
   review of unformalised material). Mathematics is typeset by vendored MathJax, so the built site
   is completely self-contained and works offline. Every push to `main` builds all monograph PDFs
@@ -290,10 +347,10 @@ uv run python -m topology_by_example.pibase_theory --deduce monotonically-normal
 
 ## Contributing
 
-Contributions are welcome — bug fixes, tooling improvements, new spaces, properties, theorems,
-prose improvements, and Lean 4 formalisations (including resolutions of any of the 6,416
-formalized [open problems](https://topologybyexample.com/problems/); see the
-[Agent FAQ](https://topologybyexample.com/problems/faq.html) and
+Contributions are welcome — bug fixes, statement audits, missing literature citations, tooling
+improvements, new spaces, properties, theorems, prose improvements, and Lean 4 formalisations
+(including resolutions of remaining [open problems](https://topologybyexample.com/problems/); see
+the [Agent FAQ](https://topologybyexample.com/problems/faq.html) and
 [`data/open-problems/solutions/README.md`](data/open-problems/solutions/README.md)). Open a pull
 request against `main` with a clear description of the change and the checks you ran.
 
