@@ -927,50 +927,7 @@ jobs:
             lake build --no-build Mathlib
           fi
 
-      # Warm PR path: wait for main's build of the base commit so we do not rebuild unrelated changes.
-      - name: Wait for main's build of the base commit
-        if: >-
-          env.LIBRARY == 'true' && env.COLD != 'true' && env.CLEAN != 'true'
-          && github.event_name == 'pull_request' && env.CACHE_BASE != ''
-        timeout-minutes: 35
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          deadline=$((SECONDS + 30 * 60))
-          while :; do
-            if ! cached=$(gh api "repos/$GH_REPO/actions/caches?ref=refs/heads/main&key=$CACHE_BASE" --jq '.total_count'); then
-              echo "::warning::could not list caches; not waiting for main's build of $BASE"
-              exit 0
-            fi
-            if [ "$cached" -gt 0 ]; then
-              echo "main's build of $BASE is cached"
-              exit 0
-            fi
-            if ! runs=$(gh api "repos/$GH_REPO/actions/workflows/checks.yml/runs?head_sha=$BASE&branch=main&event=push" \
-                --jq '.workflow_runs[] | select(.status != "completed") | .id'); then
-              echo "::warning::could not list main's runs; not waiting for main's build of $BASE"
-              exit 0
-            fi
-            building=
-            for run in $runs; do
-              status=$(gh api "repos/$GH_REPO/actions/runs/$run/jobs" \
-                --jq '.jobs[] | select(.name == "Lean (lake build --wfail, lake lint)") | .status' || echo unknown)
-              if [ "$status" != completed ]; then building=$run; fi
-            done
-            if [ -z "$building" ]; then
-              echo "No Checks run on main is building $BASE; using the newest cached build"
-              exit 0
-            fi
-            if [ "$SECONDS" -ge "$deadline" ]; then
-              echo "::warning::main's build of $BASE (run $building) did not finish within 30 minutes; using the newest cached build"
-              exit 0
-            fi
-            echo "Waiting for main's build of $BASE (run $building)"
-            sleep 60
-          done
-
-      # Warm path: restore cached lean/.lake/build.
+      # Warm path: restore cached lean/.lake/build (newest matching build on main; no wait).
       - name: Restore our build
         id: build-cache
         if: env.LIBRARY == 'true' && env.COLD != 'true' && env.CLEAN != 'true'
@@ -1203,6 +1160,13 @@ jobs:
             echo "Linting wave 3 ($(wc -l < /tmp/wave-3-lint.txt) modules)..."
             (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-3-lint.txt)
           fi
+          if [ ! -f /tmp/compiled-claims-done ] \
+              && [ -f lean/.lake/build/lib/lean/TopologyByExample/Crosswalk/AssertDecl.olean ] \
+              && [ -f lean/.lake/build/lib/lean/TopologyByExample/Slices/S1/Complete.olean ]; then
+            echo "Running test_compiled_claims.py early during wave wait..."
+            .venv/bin/pytest -n 1 tests/test_compiled_claims.py
+            touch /tmp/compiled-claims-done
+          fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 4; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
           else
@@ -1239,6 +1203,13 @@ jobs:
           if [ -s /tmp/wave-4-lint.txt ]; then
             echo "Linting wave 4 ($(wc -l < /tmp/wave-4-lint.txt) modules)..."
             (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-4-lint.txt)
+          fi
+          if [ ! -f /tmp/compiled-claims-done ] \
+              && [ -f lean/.lake/build/lib/lean/TopologyByExample/Crosswalk/AssertDecl.olean ] \
+              && [ -f lean/.lake/build/lib/lean/TopologyByExample/Slices/S1/Complete.olean ]; then
+            echo "Running test_compiled_claims.py early during wave wait..."
+            .venv/bin/pytest -n 1 tests/test_compiled_claims.py
+            touch /tmp/compiled-claims-done
           fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 5; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
@@ -1455,8 +1426,10 @@ jobs:
                 (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
               fi
             fi
-            echo "=== Running compiled-claims ==="
-            .venv/bin/pytest -n 1 tests/test_compiled_claims.py
+            if [ ! -f /tmp/compiled-claims-done ]; then
+              echo "=== Running compiled-claims ==="
+              .venv/bin/pytest -n 1 tests/test_compiled_claims.py
+            fi
           ) > /tmp/check-worker-b.log 2>&1 &
           pid_b=$!
 

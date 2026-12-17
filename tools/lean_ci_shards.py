@@ -69,10 +69,11 @@ MERGE_SEED_EXACT = frozenset({
 DEFAULT_TIMINGS_PATH = Path(__file__).resolve().with_name("lean_ci_timings.json")
 EFF_CORES_PER_RUNNER = 2.95
 WAVE0_BUDGET_S = 36.0
+WAVE0_MAX_DUP_S = 16.0
 SYNC_OVERHEAD_S = 14.0
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
-SILO_PREFIXES = ("HilbertSmith.", "HSFormal.", "TauCeti.")
+SILO_PREFIXES = ("HilbertSmith.", "HSFormal.", "TauCeti.", "OAI.")
 
 
 def _load_lake_libs(lean_dir: Path) -> tuple[list[dict], list[str]]:
@@ -275,8 +276,9 @@ def _sim_4cpu(
                     heapq.heappush(ready, (-rcp[w], w))
 
     tot = sum(cpu[u] for u in nodes)
+    heavy = sum(cpu[u] for u in nodes if cpu[u] >= 25.0)
     mcp = max(rcp.values(), default=0.0)
-    wall = max(mcp, tot / EFF_CORES_PER_RUNNER, max_t)
+    wall = max(mcp, (tot + 0.18 * heavy) / EFF_CORES_PER_RUNNER, max_t)
     return tot, mcp, wall
 
 
@@ -977,7 +979,7 @@ def compute_plan(
         cpu,
         rcp0,
         budget=WAVE0_BUDGET_S,
-        max_dup=0.0,
+        max_dup=WAVE0_MAX_DUP_S,
     )
     w0_records = _make_wave_records(
         0, worker_ids, w0_nodes, uniform_speeds, deps, rdeps, cpu
