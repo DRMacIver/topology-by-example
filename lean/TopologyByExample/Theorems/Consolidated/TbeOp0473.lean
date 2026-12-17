@@ -5,7 +5,6 @@ Authors: Deklan Webster, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.MooreLSpace.Bundle01
 public import TopologyByExample.Theorems.Consolidated.TbeOp0326
 
 /-!

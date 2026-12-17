@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.CoSober.Bundle01
+public import TopologyByExample.Spaces.CoSober.VanDouwen
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.CoSober`

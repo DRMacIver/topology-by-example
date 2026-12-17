@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: CofiniteTopology ℝ × ℝ × ℝ
-  module: TopologyByExample.Spaces.General.Bundle16
+  module: TopologyByExample.Spaces.LeafBundle014
 forms:
   subject: the product of the cofinite real line with the Euclidean plane
 ---

@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HyperbolicRegion
-  module: TopologyByExample.Spaces.General.Bundle07
+  module: TopologyByExample.Spaces.HyperbolicRegionProperties
 references:
   - {source: steen-seebach-2e, locator: 'Example 33, item 1, p. 61'}
 forms:

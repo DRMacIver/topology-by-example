@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.RealLine.nonempty}
 lean:
   type: ℝ
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle03
+  module: TopologyByExample.Spaces.SparseTwin001
 references:
   - {source: willard, locator: "26.9", note: "the real line is connected"}
 forms:

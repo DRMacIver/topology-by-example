@@ -10,7 +10,7 @@ public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part02
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part03
 public import TopologyByExample.Theorems.Consolidated.Bohr
 public import TopologyByExample.Theorems.Consolidated.BohrPart02
-public import TopologyByExample.Theorems.Consolidated.GeneralPart12
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer024
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part04`

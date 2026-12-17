@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.LongRay
 import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Theorems.SparseTwin011
 
 /-!
 # The long line

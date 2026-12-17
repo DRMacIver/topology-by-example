@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver, Deklan Webster, Evgenii Pavlov, Lucas Wiman
 -/
@@ -25,12 +25,16 @@ public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Theorems.Consolidated.Bohr
 public import TopologyByExample.Theorems.Consolidated.FreeBoolean
-public import TopologyByExample.Theorems.Consolidated.General
-public import TopologyByExample.Theorems.Consolidated.GeneralPart02
-public import TopologyByExample.Theorems.Consolidated.GeneralPart03
-public import TopologyByExample.Theorems.Consolidated.GeneralPart04
-public import TopologyByExample.Theorems.Consolidated.GeneralPart06
-import TopologyByExample.Theorems.Consolidated.GeneralPart07
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
+import TopologyByExample.Theorems.Consolidated.GeneralLayer017
+import TopologyByExample.Theorems.Consolidated.GeneralLayer020
+import TopologyByExample.Theorems.Consolidated.GeneralLayer021
 public import TopologyByExample.Theorems.Consolidated.Glasner
 public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
 public import TopologyByExample.Theorems.Consolidated.TbeOp1003
@@ -104,7 +108,8 @@ private theorem mem_Ioi_of_lt_xi {w : Ultrafilter ENNReal} {r : ENNReal} (h : r 
     {x : ENNReal | r < x} ∈ w := by
   by_contra hnot
   have hcompl : {x : ENNReal | x ≤ r} ∈ w := by
-    have : {x : ENNReal | x ≤ r} = {x : ENNReal | r < x}ᶜ := by ext x; simp
+    have : {x : ENNReal | x ≤ r} = {x : ENNReal | r < x}ᶜ := by ext x; simp only [mem_ofPred_eq,
+        mem_compl_iff, not_lt]
     rw [this]
     exact Ultrafilter.compl_mem_iff_notMem.2 hnot
   exact not_le_of_gt h (xi_le_of_mem hcompl)
@@ -113,7 +118,8 @@ private theorem mem_Iio_of_xi_lt {w : Ultrafilter ENNReal} {r : ENNReal} (h : xi
     {x : ENNReal | x < r} ∈ w := by
   by_contra hnot
   have hcompl : {x : ENNReal | r ≤ x} ∈ w := by
-    have : {x : ENNReal | r ≤ x} = {x : ENNReal | x < r}ᶜ := by ext x; simp
+    have : {x : ENNReal | r ≤ x} = {x : ENNReal | x < r}ᶜ := by ext x; simp only [mem_ofPred_eq,
+        mem_compl_iff, not_lt]
     rw [this]
     exact Ultrafilter.compl_mem_iff_notMem.2 hnot
   exact not_le_of_gt h (le_xi_of_mem hcompl)
@@ -249,7 +255,7 @@ private theorem isApproachConvergence_singleConv {α : Type} (p : Ultrafilter α
   classical
   refine ⟨fun z ↦ by simp [singleConv], fun Ψ u m z hjoin ↦ ?_⟩
   by_cases hm : m = pure z
-  · simp [singleConv, hm]
+  · simp only [singleConv, hm, ↓reduceIte, zero_le]
   by_cases hu : u = pure z
   · subst hu
     by_cases hzn : z = none ∧ m = p.map some
@@ -259,13 +265,14 @@ private theorem isApproachConvergence_singleConv {α : Type} (p : Ultrafilter α
         have h1 : range (some : α → Option α) ∈ p.map some :=
           Ultrafilter.mem_map.2 (p.sets_of_superset p.univ_sets fun a _ ↦ ⟨a, rfl⟩)
         rw [h] at h1
-        simp at h1
+        simp only [Ultrafilter.mem_pure, mem_range, reduceCtorEq, exists_false] at h1
       simp only [singleConv, hmp, hne_pure, ↓reduceIte, and_self, add_zero]
       -- Show `r ≤ approachLift (singleConv p r) Ψ (pure none)`.
       by_cases hmem : ({pure none, p.map some} : Set (Ultrafilter (Option α))) ∈ Ψ
       · have hunion : ({pure none} ∪ {p.map some} : Set (Ultrafilter (Option α))) ∈ Ψ := by
           have heq : ({pure none, p.map some} : Set (Ultrafilter (Option α))) =
-              {pure none} ∪ {p.map some} := by ext x; simp [or_comm]
+              {pure none} ∪ {p.map some} := by ext x; simp only [mem_insert_iff, mem_singleton_iff,
+                  union_singleton, or_comm]
           rwa [← heq]
         rcases Ultrafilter.union_mem_iff.1 hunion with h1 | h2
         · -- `{pure none} ∈ Ψ` implies `m = pure none`, contradiction.
@@ -286,7 +293,7 @@ private theorem isApproachConvergence_singleConv {α : Type} (p : Ultrafilter α
           refine le_iSup₂_of_le ({p.map some} : Set _) h2 (le_iSup₂_of_le ({none} : Set _)
             (by simp) (le_iInf₂ fun v y ↦ ?_))
           rw [mem_singleton_iff.1 v.property, mem_singleton_iff.1 y.property]
-          simp [singleConv, hne_pure]
+          simp only [singleConv, hne_pure, ↓reduceIte, and_self, Std.le_refl]
       · have hcompl : ({pure none, p.map some} : Set (Ultrafilter (Option α)))ᶜ ∈ Ψ :=
           Ultrafilter.compl_mem_iff_notMem.2 hmem
         refine le_iSup₂_of_le _ hcompl (le_iSup₂_of_le ({none} : Set _) (by simp)
@@ -294,7 +301,7 @@ private theorem isApproachConvergence_singleConv {α : Type} (p : Ultrafilter α
         rw [mem_singleton_iff.1 y.property]
         have hv1 : v.val ≠ pure none := fun h ↦ v.property (by simp [h])
         have hv2 : v.val ≠ p.map some := fun h ↦ v.property (by simp [h])
-        simp [singleConv, hv1, hv2]
+        simp only [singleConv, hv1, ↓reduceIte, hv2, and_false, le_top]
     · -- `m` is neither `pure z` nor `(z = none ∧ m = p.map some)`
       have hne_pure : ∀ h : z = none, m ≠ p.map some := fun hz hm' ↦ hzn ⟨hz, hm'⟩
       -- Show `approachLift (singleConv p r) Ψ (pure z) = ⊤`:
@@ -332,14 +339,15 @@ private theorem isApproachConvergence_singleConv {α : Type} (p : Ultrafilter α
         refine top_unique (le_iSup₂_of_le _ hA (le_iSup₂_of_le ({z} : Set _) (by simp)
           (le_iInf₂ fun v y ↦ ?_)))
         rw [mem_singleton_iff.1 y.property]
-        simp [singleConv, v.property.1, v.property.2]
+        simp only [singleConv, ne_eq, mem_ofPred_eq, v.property.1, ↓reduceIte, v.property.2,
+            Std.le_refl]
       rw [htop]
-      simp
+      simp only [top_add, le_top]
   · -- `u ≠ pure z`
     by_cases huz : z = none ∧ u = p.map some
     · rcases huz with ⟨rfl, hup⟩
       by_cases hmp : m = p.map some
-      · simp [singleConv, hup, hmp]
+      · simp only [singleConv, hmp, and_self, ↓reduceIte, hup, self_le_add_left]
       · have hne_mu : m ≠ u := fun h ↦ hmp (h.trans hup)
         obtain ⟨B, hBu, hBm⟩ : ∃ B ∈ u, B ∉ m := by
           by_contra h
@@ -362,12 +370,12 @@ private theorem isApproachConvergence_singleConv {α : Type} (p : Ultrafilter α
             exact this y.property.1
           have hyne : y.val ≠ none := by
             obtain ⟨a, ha⟩ := y.property.2
-            rw [← ha]; simp
-          simp [singleConv, hvne, hyne]
+            rw [← ha]; simp only [ne_eq, reduceCtorEq, not_false_eq_true]
+          simp only [singleConv, mem_ofPred_eq, hvne, ↓reduceIte, hyne, false_and, Std.le_refl]
         rw [htop]
-        simp
+        simp only [top_add, le_top]
     · -- `singleConv p r u z = ⊤`
-      simp [singleConv, hu, huz]
+      simp only [singleConv, hu, ↓reduceIte, huz, add_top, le_top]
 
 /-! ### Helper lemmas for Hofmann–Seal Theorem 6.1 -/
 
@@ -396,7 +404,8 @@ private theorem isApproachContraction_a {X : Type} {a : Ultrafilter X → X → 
     IsApproachContraction a sierpConv (a v) := by
   intro w x
   rw [sierpConv, tsub_le_iff_left]
-  have hjoin : IsApproachUltrafilterJoin (pure v) v := fun s ↦ by simp
+  have hjoin : IsApproachUltrafilterJoin (pure v) v := fun s ↦ by simp only [Ultrafilter.mem_pure,
+      mem_ofPred_eq]
   have htr := ha.2 (pure v) w v x hjoin
   rw [approachLift_pure_left] at htr
   exact htr.trans (by rw [add_comm])
@@ -430,9 +439,9 @@ private theorem isApproachContraction_phi {X : Type} {a : Ultrafilter X → X �
   change ϕ x - xi (w₀.map ϕ) ≤ a w₀ x
   rw [tsub_le_iff_left]
   by_cases htop : xi (w₀.map ϕ) = ⊤
-  · simp [htop]
+  · simp only [htop, top_add, le_top]
   by_cases hatop : a w₀ x = ⊤
-  · simp [hatop]
+  · simp only [hatop, add_top, le_top]
   -- Show `ϕ x ≤ a w₀ x + xi (w₀.map ϕ) + δ` for all `δ > 0`.
   refine ENNReal.le_of_forall_pos_le_add fun δ hδpos _ ↦ ?_
   have hδpos' : (0 : ENNReal) < (δ : ENNReal) := ENNReal.coe_pos.2 hδpos
@@ -467,7 +476,7 @@ private theorem isApproachContraction_phi {X : Type} {a : Ultrafilter X → X �
   have hliftΨ : approachLift a Ψ w₀ ≤ A := by
     refine iSup₂_le fun C hC ↦ iSup₂_le fun D hD ↦ ?_
     by_cases hAtop : A = ⊤
-    · simp [hAtop]
+    · simp only [hAtop, le_top]
     refine ENNReal.le_of_forall_pos_le_add fun ε hεpos _ ↦ ?_
     have hεpos' : (0 : ENNReal) < (ε : ENNReal) := ENNReal.coe_pos.2 hεpos
     have hA_lt : A < A + ε := ENNReal.lt_add_right hAtop hεpos'.ne'
@@ -483,7 +492,7 @@ private theorem isApproachContraction_phi {X : Type} {a : Ultrafilter X → X �
   have hliftΦ : approachLift a Φ w ≤ B' := by
     refine iSup₂_le fun M hM ↦ iSup₂_le fun N hN ↦ ?_
     by_cases hB'top : B' = ⊤
-    · simp [hB'top]
+    · simp only [hB'top, le_top]
     refine ENNReal.le_of_forall_pos_le_add fun ε hεpos _ ↦ ?_
     have hεpos' : (0 : ENNReal) < (ε : ENNReal) := ENNReal.coe_pos.2 hεpos
     have hB'_lt : B' < B' + ε := ENNReal.lt_add_right hB'top hεpos'.ne'
@@ -602,12 +611,12 @@ theorem tbe_op_4642 : ClementinoHofmannExponentiableApproachSpaceCriterion := by
           rw [hqF, ← hq2]
           have hdval : d (q'.map Prod.fst) none = r := by
             have hne : p.map some ≠ pure none := by rw [← hproj]; exact h1
-            simp [d, singleConv, hproj, hne]
+            simp only [hproj, singleConv, hne, ↓reduceIte, and_self, d]
           rw [hdval]
           exact hcond q hq1 x
-        · have hdtop : d (q'.map Prod.fst) z = ⊤ := by simp [d, singleConv, h1, h2]
+        · have hdtop : d (q'.map Prod.fst) z = ⊤ := by simp only [singleConv, h1, ↓reduceIte, h2, d]
           rw [hdtop]
-          simp
+          simp only [le_top, sup_of_le_left]
     obtain ⟨g, ⟨hg_contr, hg_eq⟩, _⟩ := hc_univ (Option E) d F hd hF
     have hg_some : ∀ ψ : E, g (some ψ) = ψ := fun ψ ↦
       Subtype.ext (funext fun x ↦ hg_eq (some ψ) x)
@@ -647,7 +656,8 @@ theorem tbe_op_4642 : ClementinoHofmannExponentiableApproachSpaceCriterion := by
     refine le_antisymm (c_le_of_eval (v.map y₀) (y v) 0 fun q hq1 x ↦ ?_) zero_le
     rw [sierpConv, max_eq_right zero_le, tsub_le_iff_left]
     let Ψv : Ultrafilter (Ultrafilter X) := v.map pure
-    have hjoin_v : IsApproachUltrafilterJoin Ψv v := fun s ↦ by simp [Ψv]
+    have hjoin_v : IsApproachUltrafilterJoin Ψv v := fun s ↦ by simp only [Ultrafilter.mem_map,
+        preimage_ofPred_eq, Ultrafilter.mem_pure, ofPred_mem_eq, Ψv]
     have hlift_le : approachLift a Ψv (q.map Prod.snd) ≤
         xi (q.map fun pair ↦ pair.1.val pair.2) := by
       refine iSup₂_le fun A hA ↦ iSup₂_le fun B hB ↦ ?_
@@ -793,7 +803,7 @@ private theorem words_append (γ : I → G) {m n : ℕ} (u : Fin m → I) (v : F
 private theorem words_pad {γ : I → G} (h₀ : γ 0 = 1) {m : ℕ} (u : Fin m → I) (n : ℕ) :
     words γ (m + n) (Fin.append u (fun _ => 0)) = words γ m u := by
   rw [words_append]
-  simp [words, h₀]
+  simp only [words, h₀, Finset.prod_const_one, mul_one]
 
 section Topology
 
@@ -933,7 +943,7 @@ private theorem group_topology (h₀ : γ 0 = 1) (hb : ∀ x : G, x * x = 1)
         simpa [hb, Tendsto] using ht.tendsto x
       have hcomp : (fun y => x * y) ∘ (fun y => x * y) = id := by
         ext y
-        simp [← mul_assoc, hb]
+        simp only [comp_apply, ← mul_assoc, hb, one_mul, id_eq]
       simpa only [Filter.map_map, hcomp, Filter.map_id] using
         (Filter.map_mono (m := fun y => x * y) hle)
     · simpa [Tendsto] using ht.tendsto 1
@@ -947,7 +957,7 @@ private abbrev Letters := {t : I // t ≠ 0}
 private def letter (t : I) : FreeBoolean Letters :=
   if h : t = 0 then 1 else FreeBoolean.ι ⟨t, h⟩
 
-private theorem letter_zero : letter 0 = 1 := by simp [letter]
+private theorem letter_zero : letter 0 = 1 := by simp only [letter, ↓reduceDIte]
 
 private theorem letter_one : letter 1 ≠ 1 := by
   rw [letter, dite_eq_right one_ne_zero]
@@ -979,7 +989,7 @@ private theorem lift_letter (r : I → I) (hr : r 0 = 0) (t : I) :
     FreeBoolean.lift FreeBoolean.mul_self (fun x : Letters => letter (r x.val)) (letter t) =
       letter (r t) := by
   by_cases ht : t = 0
-  · simp [ht, hr, letter_zero]
+  · simp only [ne_eq, ht, letter_zero, map_one, hr]
   · rw [letter, dite_eq_right ht, FreeBoolean.lift_ι]
 
 private theorem word_relation (m n : ℕ) :
@@ -1084,7 +1094,7 @@ theorem compact_unitary (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℂ
     constructor
     · rintro ⟨g, rfl⟩
       refine ⟨fun x => ?_, fun x y => map_add (toLIE g) x y, fun c x => map_smul (toLIE g) c x⟩
-      simp [F, norm_apply]
+      simp only [mem_sphere_iff_norm, sub_zero, norm_apply, F]
     · rintro ⟨hM, hA, hB⟩
       let e : V →ₗᵢ[ℂ] V :=
         { toFun := f
@@ -1123,7 +1133,7 @@ theorem extend_unitary (E : Submodule ℂ H) [E.HasOrthogonalProjection] (u : Un
   have fE (x : E) : f x = (u x : H) := by
     rw [fe, Submodule.orthogonalProjectionOnto_mem_subspace_eq_self,
       Submodule.orthogonalProjectionOnto_orthogonal]
-    simp [Submodule.starProjection_eq_self_iff.mpr x.property]
+    simp only [Submodule.starProjection_eq_self_iff.mpr x.property, sub_self, add_zero]
   have fO (x : H) (hx : x ∈ Eᗮ) : f x = x := by
     rw [fe, Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal hx,
       Submodule.orthogonalProjectionOnto_orthogonal]
@@ -1178,7 +1188,7 @@ theorem embed_finite {b : ℕ → H} (hb : Orthonormal ℂ b) (V : Type)
   let a := (stdOrthonormalBasis ℂ V).toBasis
   let F := a.constr ℂ (fun i => b i.val)
   have ha : Orthonormal ℂ a := by
-    simp [a]
+    simp only [OrthonormalBasis.coe_toBasis, OrthonormalBasis.orthonormal, a]
   have hf : Orthonormal ℂ (F ∘ a) := by
     rw [show F ∘ a = b ∘ Fin.val by funext i; exact a.constr_basis _ _ i]
     exact hb.comp _ Fin.val_injective
@@ -1241,7 +1251,7 @@ private theorem frames_cost (hn : 0 < n) (x : V) (z : Fin n → UnitarySOT V) (i
     rw [norm_apply, norm_apply, ← two_mul] at h
     exact (sub_le_self _ (sq_nonneg _)).trans (pow_le_pow_left₀ dist_nonneg h _)
   · intro j _ hji
-    simp [hvw _ hji]
+    simp only [hvw _ hji, sub_self]
 
 /-- A compact group product supplies a family of unitaries whose inverse evaluation on a
 finite-dimensional subspace is a normalized diagonal frame. We retain the squared-distance
@@ -1510,8 +1520,9 @@ private theorem algebraic_eq_univ {A F : Set R} (hA : A.Infinite) (hAF : A ⊆ F
     · left
       exact eq_univ_of_forall fun x => by simpa [elementarySet, h, hn] using hc
     · right
-      have hz : elementarySet w = ∅ := by ext x; simp [elementarySet, h, hn, hc]
-      simp [hz]
+      have hz : elementarySet w = ∅ := by ext x; simp only [elementarySet, h, hn, zpow_ofNat,
+          pow_zero, mul_one, hc, ofPred_false, mem_empty_iff_false]
+      simp only [hz, empty_subset, inf_of_le_right, finite_empty]
   · right
     apply Set.Subsingleton.finite
     intro x hx y hy
@@ -1616,7 +1627,7 @@ theorem isReflexivelyRep_of_posDefFun [TopologicalSpace G] [IsTopologicalAddGrou
   have hcomp : (fun g : Multiplicative G => gnsVec φ g.toAdd) =
       (fun T : LinIsoOp (GNSSpace φ) => T.val (gnsVec φ 0)) ∘ gnsLinIsoOp φ := by
     ext g
-    simp [gnsLinIsoOp, gnsRep_gnsVec]
+    simp only [comp_apply, gnsLinIsoOp, gnsRep_gnsVec, zero_add]
   have hind' : IsInducing (fun g : Multiplicative G => gnsVec φ g.toAdd) :=
     hind.comp (Homeomorph.ofAdd.symm.isInducing)
   have hindh : IsInducing (gnsLinIsoOp φ) := by
@@ -1716,13 +1727,14 @@ private lemma residual_axis (q : ℍ) :
 
 private lemma phase_axis (q : ℍ) :
     phase q * (axisJ : ℍ) = (axisJ : ℍ) * star (phase q) := by
-  have he : (phase q).imJ = 0 := by simp [phase, NormedSpace.normalize, plane]
+  have he : (phase q).imJ = 0 := by simp only [phase, NormedSpace.normalize, plane,
+      QuaternionAlgebra.smul_mk, smul_eq_mul, mul_zero]
   generalize phase q = b at *
   apply Quaternion.ext <;> simp [axisJ, he]
 
 private lemma star_mul_of_norm {q : ℍ} (hq : ‖q‖ = 1) : star q * q = 1 := by
   rw [Quaternion.star_mul_self, Quaternion.normSq_eq_norm_mul_self, hq]
-  simp
+  simp only [mul_one, Quaternion.coe_one]
 
 /-- A normalized bisector gives the required commutator whenever conjugation by `y`
 acts on `q` by inversion. -/
@@ -1755,9 +1767,9 @@ private lemma supported_axis {s U : Set ThreeSphere} (hs : IsClosed s) (hU : IsO
       map_one_left := ?_
     }⟩
     · intro x
-      simp [b]
+      simp only [unitInterval.symm_zero, one_mul, ContinuousMap.coe_mk, b]
     · intro x
-      simp
+      simp only [unitInterval.symm_one, zero_mul, Path.source, ContinuousMap.one_apply]
   refine ⟨G.mk b hb, ?_, ?_⟩
   · intro x hx
     change p (t x) = 1
@@ -1810,7 +1822,7 @@ private lemma supported_commutator {s U : Set ThreeSphere} (hs : IsClosed s) (hU
     · rw [hb' x hx, ha' x]
       exact bisector_mul (hn x) (hy x)
     · rw [ha x hx, hfs x hx]
-      simp
+      simp only [unitSphere.coe_one, one_mul, mul_one]
   rw [he, mul_inv_cancel_right₀ (ne_zero_of_mem_unit_sphere (b.toMap x * a.toMap x))]
 
 /-- Every supported map into the open hemisphere about the identity is the product
@@ -2101,8 +2113,9 @@ private theorem supported_commute {U V : Set ThreeSphere} (hd : Disjoint U V) {g
   apply G.ext
   intro x
   by_cases hx : x ∈ U
-  · simp [hh x (disjoint_left.mp hd hx)]
-  · simp [hg x hx]
+  · simp only [G.toMap_mul, ContinuousMap.mul_apply, hh x (disjoint_left.mp hd hx), mul_one,
+      one_mul]
+  · simp only [G.toMap_mul, ContinuousMap.mul_apply, hg x hx, one_mul, mul_one]
 
 private theorem matrix_independent {ι : Type} [Finite ι] (A B : ι → Matrix (Fin n) (Fin n) ℂ)
     (h : ∀ i, A i * B i ≠ B i * A i) (hc : ∀ i j, i ≠ j → A i * B j = B j * A i) :
@@ -2110,7 +2123,8 @@ private theorem matrix_independent {ι : Type} [Finite ι] (A B : ι → Matrix 
   classical
   let := Fintype.ofFinite ι
   refine Fintype.linearIndependent_iff.mpr fun w hw i ↦ ?_
-  have he : (∑ j, w j • A j) * B i - B i * (∑ j, w j • A j) = 0 := by simp [hw]
+  have he : (∑ j, w j • A j) * B i - B i * (∑ j, w j • A j) = 0 := by simp only [hw, zero_mul,
+      mul_zero, sub_self]
   rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_sub_distrib, Finset.sum_eq_single i] at he
   · rw [smul_mul_assoc, mul_smul_comm, ← smul_sub] at he
     exact (smul_eq_zero.mp he).resolve_right (sub_ne_zero.mpr (h i))
@@ -2538,11 +2552,11 @@ theorem action_spec : Opit2Ch38To55.IsGAction act ∧
           ((continuous_shift g).comp (continuous_snd.comp (continuous_snd.comp e))))
       convert hc using 1
       ext1 z
-      simp [model, act, shift_tag, mul_assoc, Function.comp_def]
+      simp only [act, comp_apply, model, mul_assoc, comp_def, shift_tag]
     · rintro ⟨p, s⟩
-      simp [act]
+      simp only [act, one_mul]
     · rintro g h ⟨p, s⟩
-      simp [act, mul_assoc]
+      simp only [act, mul_assoc]
   · rintro ⟨p, s⟩ ⟨q, t⟩
     constructor
     · rintro (rfl : p = q)
@@ -2689,7 +2703,7 @@ noncomputable abbrev bv (k : ℕ) (a : ℝ) : E4 := lp.single 4 k a
 
 /-- Coordinates of a scaled basis vector. -/
 theorem bv_apply (k : ℕ) (a : ℝ) (i : ℕ) : bv k a i = if i = k then a else 0 := by
-  simp [bv, lp.single_apply, Pi.single_apply]
+  simp only [bv, lp.single_apply, Pi.single_apply]
 
 /-- A basis vector is not a sum of two nonzero disjointly supported vectors. -/
 theorem eq_zero_or_eq_zero_of_add_eq_bv {k : ℕ} {u w : E4} (h : u + w = bv k 1)
@@ -2725,7 +2739,7 @@ theorem tc_pos (n : ℕ) : 0 < tc n := by positivity
 
 /-- The coefficients `t n` are at most `1`. -/
 theorem tc_le_one (n : ℕ) : tc n ≤ 1 := by
-  rw [tc, div_le_one (by positivity)]; simp
+  rw [tc, div_le_one (by positivity)]; simp only [le_add_iff_nonneg_left, Nat.cast_nonneg]
 
 /-- The unnormalised vectors `w n = e (2n) + t n e (2n + 1)`. -/
 noncomputable abbrev wv (n : ℕ) : E4 := bv (2 * n) 1 + bv (2 * n + 1) (tc n)
@@ -2825,7 +2839,7 @@ theorem isClosed_setA : IsClosed setA := by
     simpa using norm_le_dist_single (E := ℝ) (p := 4) hmn (1 : ℝ) 1
   convert this.preimage continuous_subtypeVal using 1
   ext x
-  simp [eq_comm]
+  simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_range, eq_comm]
 
 /-- `B` is closed in the sphere. -/
 theorem isClosed_setB : IsClosed setB := by
@@ -2845,10 +2859,10 @@ theorem isClosed_setB : IsClosed setB := by
     rw [dist_eq_norm]
     refine hinv.trans (le_trans ?_ h)
     rw [Real.norm_eq_abs]
-    simp
+    simp only [add_zero, mul_one, mul_zero, sub_zero, abs_inv, abs_norm, Std.le_refl]
   convert this.preimage continuous_subtypeVal using 1
   ext x
-  simp [eq_comm]
+  simp only [Set.mem_ofPred_eq, smul_add, one_div, Set.mem_preimage, Set.mem_range, eq_comm]
 
 /-- `A` and `B` are `π`-disjoint, with the whole group as neighbourhood. -/
 theorem arePiDisjoint_setA_setB : ArePiDisjoint act setA setB := by
@@ -3160,7 +3174,7 @@ lemma forth {P : Finset (X × X)} (hP : IsPI (P : Set (X × X))) (x : X) :
   have key : ∀ q ∈ P, dist x q.1 = dist y q.2 := fun q hq ↦ by
     rw [hy q.2 (mem_image_of_mem _ hq), hf q hq]
   rcases mem_insert.1 hp with rfl | hp <;> rcases mem_insert.1 hp' with rfl | hp'
-  · simp
+  · simp only [dist_self]
   · exact key p' hp'
   · rw [dist_comm, key p hp, dist_comm]
   · exact hP p hp p' hp'
@@ -3221,7 +3235,7 @@ lemma invStep {P : Finset (X × X)} (hP : IsPI (P : Set (X × X))) (hsym : ∀ p
     simp only [g, h, ↓reduceDIte]
     rw [hP.snd_inj (Classical.choose_spec h).1 hp (Classical.choose_spec h).2]
   let f : X → ℝ := fun z ↦ if z = x then t else g z
-  have hfx : f x = t := by simp [f]
+  have hfx : f x = t := by simp only [↓reduceIte, f]
   have hfp : ∀ p ∈ P, f p.2 = dist x p.1 := fun p hp ↦ by
     simp only [f, hx2 p hp, ↓reduceIte]; exact hg p hp
   -- the pair condition between `x` and the old points
@@ -3245,7 +3259,8 @@ lemma invStep {P : Finset (X × X)} (hP : IsPI (P : Set (X × X))) (hsym : ∀ p
   obtain ⟨y, hy⟩ := hE (insert x (P.image Prod.snd)) f (by
     refine ⟨fun a ha b hb ↦ ?_, fun a ha ↦ ?_⟩
     · rcases mem_insert.1 ha with rfl | ha1 <;> rcases mem_insert.1 hb with rfl | hb1
-      · simp [hfx, ht0]
+      · simp only [hfx, sub_self, abs_zero, dist_self, Std.le_refl, nonneg_add_self_iff, ht0,
+          and_self]
       · obtain ⟨p, hp, rfl⟩ := mem_image.1 hb1
         rw [hfx, hfp p hp]; exact hpair p hp
       · obtain ⟨p, hp, rfl⟩ := mem_image.1 ha1
@@ -3279,7 +3294,7 @@ lemma invStep {P : Finset (X × X)} (hP : IsPI (P : Set (X × X))) (hsym : ∀ p
     intro q hq q' hq'
     rcases mem_insert.1 hq' with rfl | hq''
     · rcases mem_insert.1 hq with rfl | hq'''
-      · simp
+      · simp only [dist_self]
       rcases mem_insert.1 hq''' with rfl | hq4
       · exact dist_comm _ _
       · rw [dist_comm, key (x, y) (mem_insert_self _ _) q hq4, dist_comm]
@@ -3287,7 +3302,7 @@ lemma invStep {P : Finset (X × X)} (hP : IsPI (P : Set (X × X))) (hsym : ∀ p
     · rcases mem_insert.1 hq with rfl | hq'''
       · exact dist_comm _ _
       rcases mem_insert.1 hq''' with rfl | hq4
-      · simp
+      · simp only [dist_self]
       · rw [dist_comm, key (y, x) (mem_insert_of_mem (mem_insert_self _ _)) q hq4, dist_comm]
     · exact key q hq q' hq5
   · intro p hp
@@ -3460,7 +3475,7 @@ theorem universal (M : Type*) [MetricSpace M] [Finite M] (hM : ∀ x y : M, dist
       refine ⟨Function.update e m y, fun a ha c hc ↦ ?_⟩
       have hne : ∀ s ∈ S, s ≠ m := fun s hs h ↦ hm (h ▸ hs)
       rcases mem_insert.1 ha with rfl | ha1 <;> rcases mem_insert.1 hc with rfl | hc1
-      · simp
+      · simp only [Function.update_self, dist_self]
       · rw [Function.update_self, Function.update_of_ne (hne c hc1)]; exact hy' c hc1
       · rw [Function.update_self, Function.update_of_ne (hne a ha1), dist_comm, hy' a ha1,
           dist_comm]
@@ -3585,7 +3600,7 @@ theorem disproved :
   have hpow : ∀ k : ℤ, σ ^ k = 1 ∨ σ ^ k = σ := by
     intro k
     induction k using Int.induction_on with
-    | zero => left; simp
+    | zero => left; simp only [zpow_ofNat, pow_zero]
     | succ k ih =>
       rw [zpow_add_one]
       rcases ih with h | h <;> rw [h]
@@ -3993,7 +4008,7 @@ private theorem basis_blocks [CompleteSpace H] (b : HilbertBasis ℕ ℂ H)
     refine lp.ext <| funext fun i => b.repr.injective <| lp.ext <| funext fun j => ?_
     have h := hx (v (i, j)) (Submodule.subset_span (mem_range_self (i, j)))
     simp only [v, lp.inner_single_left] at h
-    simp [HilbertBasis.repr_apply_apply, h]
+    simp only [HilbertBasis.repr_apply_apply, h, ZeroMemClass.coe_zero, PreLp.zero_apply, map_zero]
   exact ⟨(HilbertBasis.mkOfOrthogonalEqBot hv hs).reindex (Denumerable.eqv _)⟩
 
 variable {ι : Type}
@@ -4024,7 +4039,7 @@ private theorem diag_put [DecidableEq ι] (f : ι → UnitarySOT K) (i : ι) (x 
   refine lp.ext <| funext fun j => ?_
   change f j (lp.single (E := fun _ => K) 2 i x j) = lp.single (E := fun _ => K) 2 i (f i x) j
   by_cases h : j = i
-  · subst j; simp
+  · subst j; simp only [lp.single_apply, Pi.single_eq_same]
   · simp [lp.single_apply, h, show f j 0 = 0 from map_zero (toLIE (f j))]
 
 /-- A unitary preserves the orthogonal complement of a block whenever its restriction to
@@ -4106,8 +4121,8 @@ private abbrev I := ℕ × ℤ
 private def rot (r : ℕ → ℤ) : Equiv.Perm I where
   toFun j := (j.1, j.2 + r j.1)
   invFun j := (j.1, j.2 - r j.1)
-  left_inv j := by simp
-  right_inv j := by simp
+  left_inv j := by simp only [add_sub_cancel_right, Prod.mk.eta]
+  right_inv j := by simp only [sub_add_cancel, Prod.mk.eta]
 
 private theorem get_shift (L : Displacement (UnitarySOT H)) {ε : ℝ} (hε : 0 < ε)
     (e : Blocks I H →ₗᵢ[ℂ] H) :
@@ -4193,9 +4208,9 @@ private theorem commutator (i : ℕ) (r : ℕ → ℤ) (hr : r i = 1)
         simp [f, hk', UnitarySOT.one_apply]
       · rw [hg _ (block_orth e (by simpa using hk) _)]
         have hiff : 0 ≤ k + 1 ↔ 0 ≤ k := by omega
-        simp [f, hiff]
+        simp only [hiff, true_and, f]
     · rw [hg _ (block_orth e (by simp [rot, h]) _)]
-      simp [rot, f, h]
+      simp only [rot, Equiv.coe_fn_mk, h, false_and, ↓reduceIte, f]
   · intro y hy
     have hd : D y ∈ (LinearMap.range e.toLinearMap)ᗮ := by
       rintro _ ⟨x, rfl⟩
@@ -4329,7 +4344,8 @@ theorem eventually_phase (hi : ¬ FiniteDimensional ℂ H) {u : H} (hu : ‖u‖
   refine ⟨a,hn,?_⟩
   have hwv : (‖v‖ : ℂ) • w = v := by
     rw [show w = _ by rfl,smul_smul]
-    simp [hv]
+    simp only [ne_eq, Complex.ofReal_eq_zero, norm_eq_zero, hv, not_false_eq_true, mul_inv_cancel₀,
+        one_smul]
   rw [← hwv, smul_comm a, e]
   exact (g.toLIE.map_smul _ _).symm
 

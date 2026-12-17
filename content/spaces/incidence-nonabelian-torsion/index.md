@@ -11,7 +11,7 @@ witness_proofs:
 example: '$S_3\times\bigoplus_{\mathbb N} C_2$'
 construction: base
 lean:
-  module: TopologyByExample.Spaces.General.Bundle04
+  module: TopologyByExample.Spaces.IncidenceExamples
 forms:
   subject: an incidence space of a nonabelian torsion group
 ---

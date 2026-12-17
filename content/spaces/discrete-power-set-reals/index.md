@@ -18,7 +18,7 @@ cross_ids:
   pi-base: S000219
 construction: base
 lean:
-  module: TopologyByExample.Spaces.General.Bundle06
+  module: TopologyByExample.Spaces.DiscreteSourceCardinalities
 forms:
   subject: the discrete power set of the reals
 ---

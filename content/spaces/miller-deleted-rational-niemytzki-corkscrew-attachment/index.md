@@ -14,7 +14,7 @@ conditions:
     lean_proof: TopologyByExample.S2MillerRefinements.MillerDeletedRatNiemytzki.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.S2MillerRefinements.MillerDeletedRatNiemytzki required_pos_ch
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle06
+  module: TopologyByExample.Spaces.MillerCorkscrewAttachments
 forms:
   subject: the Miller attachment of the deleted rational Niemytzki corkscrew
 references:

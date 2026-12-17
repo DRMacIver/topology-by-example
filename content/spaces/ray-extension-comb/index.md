@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.RayExtensionComb.nontrivial
 lean:
   type: TopologyByExample.RayExtensionComb
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle10
+  module: TopologyByExample.Spaces.RayExtensionComb
 forms:
   subject: the right-order real extension of the comb space
 ---

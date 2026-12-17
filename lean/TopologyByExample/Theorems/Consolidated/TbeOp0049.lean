@@ -5,14 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.CharP.Two
 public import Mathlib.Algebra.Field.ZMod
-public import Mathlib.Algebra.Module.Projective
 public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Data.Finset.Card
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 
 /-!

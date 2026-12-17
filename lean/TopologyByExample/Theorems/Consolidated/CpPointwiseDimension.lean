@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import Mathlib.Data.Set.Countable
-public import Mathlib.Order.Monotone.Basic
+import Mathlib.Tactic.Lemma
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.CpPointwiseDimension`

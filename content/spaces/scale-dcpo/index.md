@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ScaleDcpo
-  module: TopologyByExample.Spaces.DomainTheory.Bundle05
+  module: TopologyByExample.Spaces.ScaleDcpo
 forms:
   subject: the dominating scale dcpo
 references:

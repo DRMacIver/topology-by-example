@@ -5,24 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Homology.HomologySequenceLemmas
-public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Data.Fintype.Perm
-public import Mathlib.Data.Nat.Bitwise
-public import Mathlib.Order.Basic
-public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Topology.Homotopy.HSpaces
-public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.BundlePart01
 public import TopologyByExample.Slices.FiniteT0.BundlePart02
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle04
-public import TopologyByExample.Theorems.General.Bundle13
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.BundlePart03`

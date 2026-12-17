@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.FanBridgeTreeBase
-public import TopologyByExample.Spaces.FanBridgeTreeConnected
+public import TopologyByExample.Spaces.TinyBundle022
 public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
 
 /-!

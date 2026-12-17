@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver, Evgenii Pavlov, Deklan Webster, Lucas Wiman
 -/
@@ -14,9 +14,9 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
-import TopologyByExample.Spaces.CompactHausdorff.Bundle01
+import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Theorems.Consolidated.TbeOp0051
-public import TopologyByExample.Theorems.IndecomposableInverseLimits
+public import TopologyByExample.Theorems.TinyBundle037
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit1GeneralContinuaAlgCp`

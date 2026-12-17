@@ -8,8 +8,8 @@ module
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Topology.MetricSpace.Polish
-import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Completeness and category

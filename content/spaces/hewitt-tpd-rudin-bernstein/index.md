@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HewittTPDRudinBernstein.Space
-  module: TopologyByExample.Spaces.Polish.Bundle13
+  module: TopologyByExample.Spaces.HewittTPDRudinBernstein
 forms:
   subject: the Hewitt TPD condensation over Rudin's Bernstein space
 ---

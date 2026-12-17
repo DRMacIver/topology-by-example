@@ -7,21 +7,21 @@ module
 
 public import Mathlib.GroupTheory.Perm.ViaEmbedding
 public import TopologyByExample.OpenProblems.FrontierMined.NamedNOPQ
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Spaces.SetTheoretic.Bundle09
-public import TopologyByExample.Spaces.General.Bundle24
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer001
+public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.OpcHewittCondensations
+public import TopologyByExample.Spaces.OscillatoryGraph
+public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle07
-public import TopologyByExample.Theorems.Polish.Bundle04
-public import TopologyByExample.Theorems.Polish.Bundle06
-public import TopologyByExample.Theorems.Polish.Bundle17
+public import TopologyByExample.Theorems.HewittBaseCondensation
+public import TopologyByExample.Theorems.HomeomorphismGroupOperators
+public import TopologyByExample.Theorems.LinearHomeomorphisms
+public import TopologyByExample.Theorems.PolishSpacesCompactDim
+public import TopologyByExample.Theorems.PolishSpacesDimDecomp
+public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
 public import TopologyByExample.Theorems.PolishSpacesPseudoArc
 import all TopologyByExample.Theorems.PolishSpacesPseudoArc
-public import TopologyByExample.Theorems.Polish.Bundle15
+public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedNOPQ`

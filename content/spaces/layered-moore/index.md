@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LayeredMoore.Space
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle09
+  module: TopologyByExample.Spaces.LeafBundle024
 forms:
   subject: the layered Moore space
 ---

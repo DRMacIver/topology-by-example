@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.MixedRay
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle06
+  module: TopologyByExample.Spaces.MixedRay
 forms:
   subject: the real line with a lower-ray positive half
 ---

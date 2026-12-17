@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HewittCondensedRudinArc
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle08
+  module: TopologyByExample.Spaces.HewittCondensedRudinArc
 forms:
   subject: the Hewitt condensation of the complete arc space over Rudin’s Dowker space
 ---

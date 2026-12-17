@@ -10,7 +10,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.Ellentuck
-  module: TopologyByExample.Spaces.General.Bundle07
+  module: TopologyByExample.Spaces.Ellentuck
 references:
 - source: pi-base
   locator: S000223

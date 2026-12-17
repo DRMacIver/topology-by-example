@@ -10,7 +10,7 @@ witness_proofs: {four: rfl}
 example: 'the matrix with the finiteness test twice'
 example_name: 'the $\alpha_{4}$ matrix space failing $\alpha_{3}$'
 lean:
-  module: TopologyByExample.Spaces.General.Bundle24
+  module: TopologyByExample.Spaces.LeafBundle013
 forms:
   subject: 'the $\alpha_{4}$ matrix space failing $\alpha_{3}$'
 ---

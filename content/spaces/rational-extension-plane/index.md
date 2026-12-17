@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RationalExtensionPlane"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle03
+  module: TopologyByExample.Spaces.RealExtensions
 forms:
   subject: the rational extension of the plane
 ---

@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.OmegaOneTailOmegaOne.nontrivial
 lean:
   type: TopologyByExample.OmegaOneTailOmegaOne
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+  module: TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 forms:
   subject: 'the $\omega_1$ tail extension of $\omega_1$'
 ---

@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.BetaHalfLineRemainder.nontrivial
 lean:
   type: TopologyByExample.BetaHalfLineRemainder.Space
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle05
+  module: TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 forms:
   subject: the Stone–Čech remainder of $[0, \infty)$
 ---

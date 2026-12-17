@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BranchVectors.Space
-  module: TopologyByExample.Spaces.General.Bundle21
+  module: TopologyByExample.Spaces.LeafBundle012
 forms:
   subject: the span of branch indicators
 ---

@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ErdosSpace
-  module: TopologyByExample.Spaces.Polish.Bundle04
+  module: TopologyByExample.Spaces.RationalErdosDimension
 references:
   - {source: pi-base, locator: S000142}
   - {source: erdos-1940, locator: "pp. 734–735"}

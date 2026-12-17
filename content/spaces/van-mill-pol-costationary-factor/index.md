@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.CoreProductTransfers.vanMillPolCostationaryFactor_nonempty}
 lean:
   type: "TopologyByExample.OpenProblems.Solutions.StationaryBaire.SupSpace TopologyByExample.CoreProductTransfers.vanMillPolStationaryᶜ"
-  module: TopologyByExample.Operators.ConsolidatedPart03
+  module: TopologyByExample.Operators.CoreProductTransfers
 forms:
   subject: the van Mill–Pol co-stationary sequence space
 ---

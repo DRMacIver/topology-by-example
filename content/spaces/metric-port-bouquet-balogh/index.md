@@ -13,7 +13,7 @@ conditions:
     lean_proof: TopologyByExample.CHBouquet.BaloghOnly.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.CHBouquet.BaloghOnly required_pos_ch
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle08
+  module: TopologyByExample.Spaces.CHBouquetProfiles
 forms:
   subject: the metric port bouquet over the Balogh space
 ---

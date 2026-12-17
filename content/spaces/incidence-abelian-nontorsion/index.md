@@ -11,7 +11,7 @@ witness_proofs:
 example: 'the additive group of integers'
 construction: base
 lean:
-  module: TopologyByExample.Spaces.General.Bundle04
+  module: TopologyByExample.Spaces.IncidenceExamples
 forms:
   subject: an incidence space of an abelian group with an element of infinite order
 ---

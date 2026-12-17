@@ -7,7 +7,7 @@ conditions:
 - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle01
+  module: TopologyByExample.Spaces.FragaRodriguesWallace
 forms:
   subject: the Fraga–Rodrigues countably compact group
 references:

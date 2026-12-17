@@ -22,19 +22,19 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Order.ScottTopology
 public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.OpenProblems.RecentProgress2
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007
 public import TopologyByExample.OpenProblems.Resolved.Helpers.KorovinOrbits
-public import TopologyByExample.Spaces.RealAndMetric.Bundle01
+public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.Consolidated.GeneralPart06
-public import TopologyByExample.Theorems.Consolidated.GeneralPart08
-public import TopologyByExample.Theorems.Consolidated.GeneralPart09
-public import TopologyByExample.Theorems.Consolidated.GeneralPart11
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer035
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer018
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer022
 public import TopologyByExample.Theorems.Consolidated.KorovinOrbits
 import TopologyByExample.Theorems.Consolidated.TbeOp1672
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.Compactness.Bundle04
+public import TopologyByExample.Theorems.SigmaDiscreteBase
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.RecentProgress2`

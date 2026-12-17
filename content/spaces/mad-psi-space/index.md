@@ -9,7 +9,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.MADPsiSpace
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
+  module: TopologyByExample.Spaces.MADPsiSpace
 references:
 - source: gillman-jerison
   locator: Problem 5I, p. 79

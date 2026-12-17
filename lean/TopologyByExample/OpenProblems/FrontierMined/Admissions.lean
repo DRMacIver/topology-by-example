@@ -6,20 +6,26 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Cardinals.ConsolidatedPart09
+public import TopologyByExample.Cardinals.CoreCoverage
 public import TopologyByExample.Forcing.LargeCardinals.Supercompact
-public import TopologyByExample.Forcing.ConsolidatedPart10
+public import TopologyByExample.Forcing.Layer037
 public import TopologyByExample.Cardinals.Basic
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
-public import TopologyByExample.Cardinals.ConsolidatedPart11
-public import TopologyByExample.Operators.ConsolidatedPart03
-public import TopologyByExample.Cardinals.ConsolidatedPart12
-public import TopologyByExample.Cardinals.ConsolidatedPart07
-public import TopologyByExample.Spaces.SetTheoretic.Bundle04
+public import TopologyByExample.Spaces.StoneCechRemainder
+public import TopologyByExample.Cardinals.TinyBundle005
+public import TopologyByExample.Operators.CorePowerTransfers
+public import TopologyByExample.Cardinals.StandardFanReduction
+public import TopologyByExample.Cardinals.StandardTightBounds
+public import TopologyByExample.Cardinals.TinyBundle002
+public import TopologyByExample.Cardinals.TinyBundle003
+public import TopologyByExample.Cardinals.TinyBundle001
+public import TopologyByExample.Spaces.TinyBundle012
+public import TopologyByExample.Spaces.TinyBundle019
+public import TopologyByExample.Spaces.TinyBundle016
+public import TopologyByExample.Spaces.TinyBundle013
+public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Theorems.BabelCubeBrouwer
 public import TopologyByExample.Theorems.BabelCubeRefinement
-public import TopologyByExample.Spaces.DomainTheory.Bundle06
-public import TopologyByExample.Spaces.SetTheoretic.Bundle11
+public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Theorems.FinitePosetRefinement.Components
 
 /-!
@@ -27,6 +33,7 @@ public import TopologyByExample.Theorems.FinitePosetRefinement.Components
 
 `tools/expand_open_problems.py` appends statements here. The other files in this directory
 group earlier questions by subject and named space.
+Some space and cardinal imports are consolidated through bundled modules.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

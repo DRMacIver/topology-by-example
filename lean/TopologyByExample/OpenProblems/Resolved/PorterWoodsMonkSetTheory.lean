@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Evgenii Pavlov, David R. MacIver, Deklan Webster, Lucas Wiman
 -/
@@ -15,16 +15,19 @@ import Mathlib.Topology.Baire.BaireMeasurable
 import Mathlib.Topology.Compactification.StoneCech
 import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.Diamond
+public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.Independence.SquareOmegaOne
+public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Spaces.SpecialWalkTree.Bundle01
-public import TopologyByExample.Theorems.General.Bundle02
-import TopologyByExample.Theorems.SetTheoretic.Bundle02
-public import TopologyByExample.Theorems.SquareSequence.Bundle01
-import TopologyByExample.Theorems.General.Bundle12
+import TopologyByExample.Spaces.OmegaOnePlusOne
+public import TopologyByExample.Spaces.SparseTwin032
+public import TopologyByExample.Theorems.SparseTwin009
+import TopologyByExample.Theorems.SparseTwin046
+public import TopologyByExample.Theorems.SquareSequence.FanTightness
+import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PorterWoodsMonkSetTheory`

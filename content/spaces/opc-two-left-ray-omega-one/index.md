@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)
-  module: TopologyByExample.Operators.ConsolidatedPart02
+  module: TopologyByExample.Operators.CoreOnePointTransfers
 forms:
   subject: 'the one-point compactification of two copies of the left ray topology on $\omega_1$'
 ---

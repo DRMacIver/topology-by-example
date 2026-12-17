@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.OpenNatKhalimskyOmegaOne.nontrivial
 lean:
   type: TopologyByExample.OpenNatKhalimskyOmegaOne
-  module: TopologyByExample.Spaces.DomainTheory.Bundle04
+  module: TopologyByExample.Spaces.OpenNatKhalimskyOmegaOne
 forms:
   subject: 'the open-natural extension of the Khalimsky topology on $\omega_1 + 1$'
 ---

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.InfiniteSimplexWeak
-  module: TopologyByExample.Spaces.General.Bundle29
+  module: TopologyByExample.Spaces.LeafBundle009
 forms:
   subject: 'the infinite simplex with absorbing weak topology'
 ---

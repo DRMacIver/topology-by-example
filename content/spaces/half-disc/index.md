@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.HalfDisc"
-  module: TopologyByExample.Spaces.General.Bundle02
+  module: TopologyByExample.Spaces.SparseTwin028
 ---
 ## Definition
 

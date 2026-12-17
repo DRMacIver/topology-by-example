@@ -8,7 +8,7 @@ conditions:
 - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
+  module: TopologyByExample.Spaces.CompactSuslinInterval
 forms: {subject: the compact Suslin interval}
 references:
 - source: handbook-set-theoretic-topology

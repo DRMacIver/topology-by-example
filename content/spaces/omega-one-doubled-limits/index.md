@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OmegaOneDoubledLimits
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
+  module: TopologyByExample.Spaces.LeafBundle018
 forms:
   subject: '$\omega_1$ with $\omega$-fold doubled limit ordinals'
 ---

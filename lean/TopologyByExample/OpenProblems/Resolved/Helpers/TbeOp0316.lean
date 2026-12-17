@@ -14,8 +14,8 @@ public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242Part02
 public import TopologyByExample.Theorems.Consolidated.TbeOp0316
-import all TopologyByExample.OpenProblems.Resolved.Helpers.General
-import all TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
+import all TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
+import all TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
 import Mathlib.Topology.UniformSpace.OfCompactT2
 import Mathlib.Topology.UniformSpace.Pi
 

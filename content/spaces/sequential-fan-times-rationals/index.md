@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.SequentialFan × ℚ"
-  module: TopologyByExample.Operators.ConsolidatedPart03
+  module: TopologyByExample.Operators.CoreProductTransfers
 forms:
   subject: the product of the sequential fan and the rationals
 ---

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.Bundle03
+public import TopologyByExample.Theorems.SparseTwin024
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.Metacompactness

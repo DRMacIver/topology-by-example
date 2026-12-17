@@ -7,15 +7,15 @@ module
 
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.CWComplexes.Bundle03
+public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle01
-public import TopologyByExample.Spaces.Polish.Bundle08
-public import TopologyByExample.Spaces.General.Bundle15
-public import TopologyByExample.Spaces.General.Bundle30
-public import TopologyByExample.Spaces.General.Bundle09
+public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.TopologistsSineCurveChain
+public import TopologyByExample.Spaces.TwoLimitLattice
+public import TopologyByExample.Spaces.UniversalDendrite
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!

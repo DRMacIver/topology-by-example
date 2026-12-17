@@ -14,7 +14,7 @@ conditions:
   lean_proof: TopologyByExample.MillerNyikosDeletedCorkscrewBlowUp.nontrivial required_pos_diamond
 lean:
   type: TopologyByExample.MillerNyikosDeletedCorkscrewBlowUp required_pos_diamond
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle07
+  module: TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 forms:
   subject: the Miller cone blow-up over Nyikos’s diamond Dowker space and the deleted Sorgenfrey corkscrew
 references:

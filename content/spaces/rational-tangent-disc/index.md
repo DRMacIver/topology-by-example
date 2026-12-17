@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RationalTangentDisc"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle02
+  module: TopologyByExample.Spaces.RationalTangentDisc
 references:
   - {source: steen-seebach-2e, locator: "Example 83", note: "defined for any countable set of points of the axis; here the rational points"}
 forms:

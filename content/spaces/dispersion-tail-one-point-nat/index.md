@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DispersionTailOnePointNat
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle08
+  module: TopologyByExample.Spaces.DispersionTailOnePointNat
 forms:
   subject: the dispersion tail over the one-point compactification of the naturals
 ---

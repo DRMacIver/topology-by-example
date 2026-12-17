@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.ReverseNatExtensionCantor.nontrivial
 lean:
   type: TopologyByExample.ReverseNatExtensionCantor
-  module: TopologyByExample.Spaces.Polish.Bundle07
+  module: TopologyByExample.Spaces.ReverseNatExtensionCantor
 forms:
   subject: the reverse-natural extension of the Cantor set
 ---

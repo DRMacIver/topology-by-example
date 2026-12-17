@@ -6,7 +6,7 @@ construction:
   args: [rationals, sierpinski-space]
 lean:
   type: TopologyByExample.ClosedPointWedge ℚ Prop
-  module: TopologyByExample.Operators.ConsolidatedPart03
+  module: TopologyByExample.Operators.Wedge
 ---
 ## Definition
 

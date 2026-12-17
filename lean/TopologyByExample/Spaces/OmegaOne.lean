@@ -6,22 +6,14 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Order.WithTop
-import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
-import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.Separation.Bundle01
-import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.ForcingBaseTwin092
+import TopologyByExample.Theorems.SparseTwin003
+import TopologyByExample.Theorems.SparseTwin004
+import TopologyByExample.Theorems.SparseTwin007
 
 /-!
 # The first uncountable ordinal `ω₁`

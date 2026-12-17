@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.ColumnLimitGrid.nontrivial_onePoint}
 lean:
   type: OnePoint TopologyByExample.ColumnLimitGrid
-  module: TopologyByExample.Spaces.General.Bundle06
+  module: TopologyByExample.Spaces.ColumnLimitProfile
 forms:
   subject: the one-point compactification of the column-limit grid
 ---

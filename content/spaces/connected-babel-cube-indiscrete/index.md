@@ -7,7 +7,7 @@ construction:
   args: [connected-babel-cube, countable-power-indiscrete-pair]
 lean:
   type: "TopologyByExample.ConnectedBabelCube × (ℕ → WithTopology Bool ⊤)"
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle11
+  module: TopologyByExample.Spaces.LeafBundle027
 forms:
   subject: the product of the connected Babel cube and the indiscrete continuum
 ---

@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.HalfOpenInterval.nonempty}
 lean:
   type: "Set.Ico (0 : ℝ) 1"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle03
+  module: TopologyByExample.Spaces.HalfOpenInterval
 forms:
   subject: 'the interval $[0, 1)$'
 ---

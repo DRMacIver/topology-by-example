@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.TychonoffCorkscrew.Space
-  module: TopologyByExample.Spaces.General.Bundle23
+  module: TopologyByExample.Spaces.TychonoffCorkscrew
 forms:
   subject: the Tychonoff corkscrew
 references:

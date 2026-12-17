@@ -22,7 +22,7 @@ DEFINITION = re.compile(r"^def (\w+)\s*:\s*Prop\s*:=\s*([^\n]*(?:\n[ \t]+[^\n]*)
 
 
 # Some implications use a named witness and have no common binder shape.
-PSEUDO_ARC_SWAPS = "TopologyByExample.OpenProblems.Resolved.MultiCataloguePart12"
+PSEUDO_ARC_SWAPS = "TopologyByExample.OpenProblems.Resolved.MultiCatLayer015"
 EXPLICIT_IMPLICATIONS = {
     ("TBE-OP-5697", "TBE-OP-5586"): (PSEUDO_ARC_SWAPS, "countablePower_bihomogeneous"),
     ("TBE-OP-5697", "TBE-OP-5382"): (PSEUDO_ARC_SWAPS, "polish_witness"),

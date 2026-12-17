@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.RudinBernsteinSpace
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
+  module: TopologyByExample.Spaces.RudinPart04
 forms:
   subject: the complete Bernstein space over Rudin’s Dowker space
 references:

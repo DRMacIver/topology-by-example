@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.AttachedDispersionCantorChain
-  module: TopologyByExample.Spaces.Polish.Bundle06
+  module: TopologyByExample.Spaces.ParacompactCantorChains
 forms:
   subject: the dispersion Cantor chain with an attached open point
 ---

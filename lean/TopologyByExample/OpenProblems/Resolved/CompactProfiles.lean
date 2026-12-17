@@ -5,36 +5,41 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Axioms.ConsolidatedPart04
-public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.Independence.Diamond
+public import TopologyByExample.Axioms.Independence.DiamondStat
+public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.Independence.PFA
 public import TopologyByExample.OpenProblems.CompactProfiles
 public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle09
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle02
+public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
+public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
+public import TopologyByExample.Theorems.CompactHausdorffBatch9Exclusions
+public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.Compactness.Bundle09
+public import TopologyByExample.Theorems.CompactSequenceClosure
+public import TopologyByExample.Theorems.CompactSequentiality
 import all TopologyByExample.OpenProblems.Resolved.FrontierMinedCompactHausdorff
-import TopologyByExample.Theorems.Compactness.Bundle05
-import TopologyByExample.Spaces.CompactHausdorff.Bundle03
+import TopologyByExample.Theorems.UniformConeCompact
+import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
-import TopologyByExample.Theorems.Compactness.Bundle03
-import TopologyByExample.Theorems.General.Bundle12
-import TopologyByExample.Spaces.CompactHausdorff.Bundle04
-import TopologyByExample.Theorems.CompactHausdorff.Bundle07
-import TopologyByExample.Theorems.CompactHausdorff.Bundle06
-import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+import TopologyByExample.Theorems.SparseTwin009
+import TopologyByExample.Theorems.OpenProblemTheorems
+import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
+import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+import TopologyByExample.Theorems.CompactHausdorffExamples
+import TopologyByExample.Theorems.CompactHausdorffTransfers
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Operators.Sum
-import TopologyByExample.Operators.ConsolidatedPart04
-import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
+import TopologyByExample.Operators.WedgeBlowUpCovering
+import TopologyByExample.Spaces.CompactSuslinInterval
 import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
-import TopologyByExample.Spaces.General.Bundle17
-import TopologyByExample.Spaces.RealAndMetric.Bundle04
+import TopologyByExample.Spaces.CompactUncountableStar
+import TopologyByExample.Spaces.DiscreteReals
 import TopologyByExample.Theorems.CompactHausdorffClasses
-import TopologyByExample.Theorems.SetTheoretic.Bundle07
+import TopologyByExample.Theorems.FortSpaces
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CompactProfiles`
@@ -405,7 +410,9 @@ private theorem intervalBase : Base true true true true false unitInterval := by
 private theorem fortBase :
     Base true false false false true (OnePoint (WithDiscreteTopology ℝ)) := by
   let Z := OnePoint (WithDiscreteTopology ℝ)
-  have hunc : Uncountable (WithDiscreteTopology ℝ) := ⟨by simp⟩
+  have hunc : Uncountable (WithDiscreteTopology ℝ) :=
+    (⟨WithTopology.ofTopology, WithTopology.toTopology (⊥ : TopologicalSpace ℝ),
+      fun _ ↦ rfl, fun _ ↦ rfl⟩ : WithDiscreteTopology ℝ ≃ ℝ).uncountable_iff.mpr inferInstance
   have hnccc : ¬ CCC Z := FortSpaces.not_countableChainCondition
   have hns : ¬ SeparableSpace Z := fun _ ↦ hnccc countableChainCondition_of_separableSpace
   have hnh : ¬ HereditarilySeparableSpace Z := fun _ ↦ hns hereditarilySeparable_separable

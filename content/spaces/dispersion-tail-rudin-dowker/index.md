@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DispersionTailRudinDowker
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
+  module: TopologyByExample.Spaces.DispersionTailRudinDowker
 forms:
   subject: the dispersion tail over Rudin’s Dowker space
 ---

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.MixedLimits
-  module: TopologyByExample.Spaces.General.Bundle08
+  module: TopologyByExample.Spaces.LeafBundle009
 forms:
   subject: the dispersion point space with two kinds of limits
 ---

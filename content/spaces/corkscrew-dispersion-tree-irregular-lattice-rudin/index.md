@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.S1ClusterCUrysohnNonRegNonCM.nontrivial}
 lean:
   type: TopologyByExample.S1ClusterCUrysohnNonRegNonCM
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
+  module: TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRudin
 forms:
   subject: the Tychonoff corkscrew dispersion tree over the irregular lattice and Rudin’s Dowker space
 references:

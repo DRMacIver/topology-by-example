@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.RudinArcSpace
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
+  module: TopologyByExample.Spaces.RudinPart04
 forms:
   subject: the complete arc space over Rudin’s Dowker space
 references:

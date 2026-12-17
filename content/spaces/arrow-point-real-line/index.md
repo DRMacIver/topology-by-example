@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ArrowPointRealLine.Space
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle01
+  module: TopologyByExample.Spaces.LeafBundle024
 forms:
   subject: the arrow-point real line
 ---

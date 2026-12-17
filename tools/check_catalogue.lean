@@ -34,7 +34,7 @@ structure Claim where
   target : Json
   proof : String
   args : Array String
-  deriving FromJson
+  deriving FromJson, Inhabited
 
 private def parse (src : String) : TermElabM Term := do
   return ⟨← ofExcept (Parser.runParserCategory (← getEnv) `term src)⟩
@@ -113,12 +113,15 @@ private partial def formula (j : Json) : TermElabM Term := do
   | "=" => `($x = $(← formula a[2]!))
   | _ => throwError "unknown catalogue relation {op}"
 
-private def standard (n : Name) : TermElabM Unit := do
+private def standard (verified : IO.Ref (Std.HashSet Name)) (n : Name) : TermElabM Unit := do
+  if (← verified.get).contains n then return
   discard <| getConstInfo n
   let bad := (← collectAxioms n).filter (· ∉ standardAxioms)
   unless bad.isEmpty do throwError "{n} depends on {bad}"
+  verified.modify (·.insert n)
 
-private def verify (c : Claim) (xs : Array Expr) : TermElabM Unit := do
+private def verify (verified : IO.Ref (Std.HashSet Name)) (c : Claim) (xs : Array Expr) :
+    TermElabM Unit := do
   let expected ← elabType (← formula c.target)
   let mut pr ← parse c.proof
   for name in c.args do
@@ -135,7 +138,7 @@ private def verify (c : Claim) (xs : Array Expr) : TermElabM Unit := do
   if t.hasMVar || t.hasFVar || t.hasSorry then throwError "incomplete proof"
   if let .error _ := Kernel.check (← getEnv) {} t then
     throwError "kernel rejected the proof of {expected}"
-  for n in t.getUsedConstants do standard n
+  for n in t.getUsedConstants do standard verified n
 
 private def parameters (b : String) : TermElabM (Array Syntax) := do
   let env ← getEnv
@@ -163,17 +166,18 @@ private def binders (inputs : Array Json) : TermElabM (Array Syntax) := do
       out := out.push b.raw
   return out
 
-private def checkClaim (c : Claim) : TermElabM Unit := withLevelNames [`u, `v] do
+private def checkClaim (verified : IO.Ref (Std.HashSet Name)) (c : Claim) : TermElabM Unit :=
+    withLevelNames [`u, `v] do
   if c.target == .null then
     let n := c.proof.toName
-    standard n
+    standard verified n
     if let #[kind, mod] := c.args then
       let env ← getEnv
       let some i := env.getModuleIdxFor? n | throwError "no defining module for {n}"
       unless (← declKind n) == kind && env.header.moduleNames[i.toNat]! == mod.toName do
         throwError "expected {kind} {n} in {mod}"
   else
-    elabBinders (← binders c.vars) (verify c)
+    elabBinders (← binders c.vars) (verify verified c)
 
 -- A structural index for problem matching. This deliberately discards universe
 -- levels and binder names. It is never used to decide whether a proof passes.
@@ -198,6 +202,7 @@ private def indexTerm (c : Claim) : TermElabM Json := do
 
 def test (checks : Array Claim) (scopes : List Name) (mode : String) : MetaM Nat := do
   for ns in scopes do activateScoped ns
+  let verified ← IO.mkRef (∅ : Std.HashSet Name)
   let mut failures := 0
   for c in checks do
     try
@@ -205,7 +210,7 @@ def test (checks : Array Claim) (scopes : List Name) (mode : String) : MetaM Nat
         let data ← if mode == "terms" then
             (withoutErrToSorry <| indexTerm c).run'
           else do
-            (withoutErrToSorry <| checkClaim c).run'
+            (withoutErrToSorry <| checkClaim verified c).run'
             pure Json.null
         if (← Core.getMessageLog).hasErrors then
           for msg in (← Core.getMessageLog).toList do
@@ -233,7 +238,25 @@ unsafe def main (args : List String) : IO UInt32 := do
   let ctx : Core.Context := {
     fileName := path, fileMap := default, maxHeartbeats := 0,
     maxRecDepth := 8000, openDecls := scopes.map fun n => .simple n [] }
-  let (count, _, _) ← (Catalogue.test checks scopes mode).toIO ctx {env}
+  let count ← if mode == "check" && checks.size >= 256 then do
+    let nWorkers := 4
+    let mut buckets : Array (Array Catalogue.Claim) := Array.replicate nWorkers #[]
+    for i in [:checks.size] do
+      let b := i % nWorkers
+      buckets := buckets.set! b (buckets[b]!.push checks[i]!)
+    let mut tasks : Array (Task (Except IO.Error Nat)) := #[]
+    for chunk in buckets do
+      let t ← IO.asTask (prio := .dedicated) do
+        let (c, _, _) ← (Catalogue.test chunk scopes mode).toIO ctx {env}
+        return c
+      tasks := tasks.push t
+    let mut total := 0
+    for t in tasks do
+      total := total + (← IO.ofExcept t.get)
+    pure total
+  else do
+    let (c, _, _) ← (Catalogue.test checks scopes mode).toIO ctx {env}
+    pure c
   if mode == "probe" then return 0
   if mode == "check" then IO.println s!"Checked {checks.size} claims with {count} failures"
   return if count == 0 then 0 else 1

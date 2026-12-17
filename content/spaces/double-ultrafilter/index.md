@@ -4,7 +4,7 @@ aliases: []
 construction: base
 lean:
   type: TopologyByExample.DoubleUltrafilter.Space
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle06
+  module: TopologyByExample.Spaces.DoubleUltrafilter
 forms:
   subject: 'the space $\beta\mathbb{N}$ with a free ultrafilter doubled'
 ---

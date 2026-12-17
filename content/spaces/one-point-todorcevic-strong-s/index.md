@@ -11,7 +11,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.OnePointTodorcevicStrongS
-  module: TopologyByExample.Theorems.CompactHausdorff.Bundle05
+  module: TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 forms:
   subject: the one-point compactification of Todorčević's strong S-space
 ---

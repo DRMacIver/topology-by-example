@@ -5,22 +5,12 @@ Authors: Mira, David R. MacIver
 -/
 module
 
-public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.Data.Set.Finite.Lemmas
-public import Mathlib.Logic.Equiv.Nat
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.SetTheory.Cardinal.Order
-public import Mathlib.Tactic.Choose
 public import Mathlib.Topology.Baire.BaireMeasurable
 public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.Neighborhoods
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Vendor.TallIdealPart01`

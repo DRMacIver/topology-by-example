@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CorePowerTransfers.RealCofiniteFan
-  module: TopologyByExample.Operators.ConsolidatedPart03
+  module: TopologyByExample.Operators.CorePowerTransfers
 forms:
   subject: the real cofinite fan
 ---

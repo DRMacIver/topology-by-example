@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CompactDispersionCantor
-  module: TopologyByExample.Spaces.Polish.Bundle06
+  module: TopologyByExample.Spaces.CompactCantorBiconnected
 forms:
   subject: the compactified Cantor-fibre dispersion space
 ---

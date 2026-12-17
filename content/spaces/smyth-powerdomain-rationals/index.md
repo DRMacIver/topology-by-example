@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SmythPowerdomain ℚ
-  module: TopologyByExample.Operators.ConsolidatedPart02
+  module: TopologyByExample.Operators.SmythPowerdomain
 forms:
   subject: the Smyth powerdomain of the rationals
 ---

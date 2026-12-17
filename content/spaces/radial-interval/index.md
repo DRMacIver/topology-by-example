@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RadialInterval"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle04
+  module: TopologyByExample.Spaces.RadialInterval
 forms:
   subject: the radial interval topology
 ---

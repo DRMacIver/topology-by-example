@@ -11,7 +11,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.CompactAbelian.Bundle01
+public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # Open Problems in Topology II (Chapters 38--44, 52--53, and 55)

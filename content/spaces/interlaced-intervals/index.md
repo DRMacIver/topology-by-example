@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.PolishInterlace.nonempty}
 lean:
   type: "TopologyByExample.PolishInterlace.Space"
-  module: TopologyByExample.Spaces.Polish.Bundle02
+  module: TopologyByExample.Spaces.PolishInterlace
 forms:
   subject: the space of interlaced intervals
 ---

@@ -1193,7 +1193,7 @@ pub fn proof_from_contradiction(
             match reason {
                 CardReason::BuiltinOrder { desc, lean } => {
                     if lean.contains("CardinalCharacteristics") || lean.contains("towerNumber") {
-                        imports.insert("TopologyByExample.Axioms.ConsolidatedPart02".to_string());
+                        imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
                     }
                     let lean_lines = if !lean.contains(" _")
                         && !lean.starts_with("by ")
@@ -1725,7 +1725,7 @@ fn collect_card_imports(expr: &CardExpr, kb: &KbIndex, imports: &mut BTreeSet<St
                 id.as_str(),
                 "bounding" | "dominating" | "splitting" | "tower" | "pseudoIntersection"
             ) {
-                imports.insert("TopologyByExample.Axioms.ConsolidatedPart02".to_string());
+                imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
             }
         }
         CardExpr::Nat { .. } | CardExpr::Var { .. } => {}
@@ -1982,7 +1982,7 @@ fn cardinal_bridge_lean_lines(
             if lean.contains("hereditaryDensity_countable")
                 || lean.contains("hereditaryLindelof_countable")
             {
-                imports.insert("TopologyByExample.Cardinals.ConsolidatedPart01".to_string());
+                imports.insert("TopologyByExample.Cardinals.SparseTwin002".to_string());
             }
             *step_counter += 1;
             out.push(format!("have _cb{k} := {lean} (X := {sp_lean})"));
@@ -2071,7 +2071,7 @@ fn cardinal_general_rule_lean_lines(
     if lean == "TopologyByExample.Cardinals.card_le_cellularity_of_discrete"
         || lean == "TopologyByExample.Cardinals.card_le_extent_of_discrete"
     {
-        imports.insert("TopologyByExample.Cardinals.ConsolidatedPart01".to_string());
+        imports.insert("TopologyByExample.Cardinals.SparseTwin002".to_string());
         let k = *step_counter;
         *step_counter += 1;
         if has_discrete_inst {

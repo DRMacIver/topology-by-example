@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.DeLaVega.Bundle01
+public import TopologyByExample.Theorems.DeLaVega.VanMill
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.VanMill`

@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofiniteWithDiscreteTail
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle01
+  module: TopologyByExample.Spaces.CofiniteWithDiscreteTail
 forms:
   subject: the cofinite line with a discrete tail
 ---

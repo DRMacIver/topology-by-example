@@ -5,7 +5,7 @@ construction:
   args: [large-block-tree-power, sierpinski-space]
 lean:
   type: TopologyByExample.ClosedPointWedge (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) Prop
-  module: TopologyByExample.Operators.ConsolidatedPart03
+  module: TopologyByExample.Operators.Wedge
 forms:
   subject: the marked power-set block tree
 ---

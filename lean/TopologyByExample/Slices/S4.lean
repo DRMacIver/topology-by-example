@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Slices.Horn
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
-public import TopologyByExample.Spaces.General.Bundle05
-public import TopologyByExample.Spaces.General.Bundle08
+public import TopologyByExample.Spaces.CofiniteNat
+public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Theorems.Separation
 
 /-!

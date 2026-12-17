@@ -10,7 +10,7 @@ public import TopologyByExample.Wip.FiniteT0FastCylinderGlue
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 import TopologyByExample.Wip.FiniteT0FullHigmanAsphericalBlock
-import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
+import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

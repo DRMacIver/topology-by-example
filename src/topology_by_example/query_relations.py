@@ -218,7 +218,7 @@ RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
         "premise_prop": "hereditarily-separable",
         "conclusion_prop": "hereditarily-separable",
         "lean_term": "TopologyByExample.MapConsequences.hereditarySeparable hf hp",
-        "lean_module": "TopologyByExample.Theorems.General.Bundle19",
+        "lean_module": "TopologyByExample.Theorems.MapConsequences",
     },
     {
         "id": "hereditary-anticompact",
@@ -227,7 +227,7 @@ RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
         "premise_prop": "anticompact",
         "conclusion_prop": "anticompact",
         "lean_term": "TopologyByExample.MapConsequences.anticompactOfInjection hf.continuous hf.injective hp",
-        "lean_module": "TopologyByExample.Theorems.General.Bundle19",
+        "lean_module": "TopologyByExample.Theorems.MapConsequences",
     },
     {
         "id": "hereditary-cardinality-less-than-c",
@@ -236,7 +236,7 @@ RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
         "premise_prop": "cardinality-less-than-c",
         "conclusion_prop": "cardinality-less-than-c",
         "lean_term": "TopologyByExample.MapConsequences.smallOfInjective hf.injective hp",
-        "lean_module": "TopologyByExample.Theorems.General.Bundle19",
+        "lean_module": "TopologyByExample.Theorems.MapConsequences",
     },
     # --- Closed-hereditary (`embeds closed`: P(Y) -> P(X)) ---
     {
@@ -419,7 +419,7 @@ RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
         "premise_prop": "cardinality-less-than-c",
         "conclusion_prop": "cardinality-less-than-c",
         "lean_term": "TopologyByExample.MapConsequences.smallOfSurjective hsurj hp",
-        "lean_module": "TopologyByExample.Theorems.General.Bundle19",
+        "lean_module": "TopologyByExample.Theorems.MapConsequences",
     },
     {
         "id": "image-cardinality-at-most-c",
@@ -428,7 +428,7 @@ RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
         "premise_prop": "cardinality-at-most-c",
         "conclusion_prop": "cardinality-at-most-c",
         "lean_term": "TopologyByExample.MapConsequences.boundedOfSurjective hsurj hp",
-        "lean_module": "TopologyByExample.Theorems.General.Bundle19",
+        "lean_module": "TopologyByExample.Theorems.MapConsequences",
     },
 )
 

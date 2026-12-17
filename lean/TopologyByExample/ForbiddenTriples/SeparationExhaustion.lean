@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Compactness.Bundle06
-import Mathlib.Topology.TietzeExtension
+public import TopologyByExample.Theorems.CompactTests
 
 /-!
 # Normality from a compact Hausdorff exhaustion

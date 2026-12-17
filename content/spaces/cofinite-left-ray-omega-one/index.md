@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.CofiniteLeftRayOmegaOne"
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+  module: TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 forms:
   subject: 'the join of the cofinite and left ray topologies on $\omega_1$'
 ---

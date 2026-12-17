@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.BundlePart04
-public import TopologyByExample.Slices.FiniteT0.BundlePart05
-public import TopologyByExample.Slices.FiniteT0.BundlePart09
+public import TopologyByExample.Slices.FiniteT0.WitnessesCore
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.BundlePart10`
 
-Consolidated from 3 module(s) to reduce build overhead.
+Finite T₀ witness batches 23–25.
 
-This file was consolidated by Antigravity (Google's AI model) working under the
+This file was refactored by Antigravity (Google's AI model) working under the
 direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 -- Source: TopologyByExample.Slices.FiniteT0.Witnesses.Batch23

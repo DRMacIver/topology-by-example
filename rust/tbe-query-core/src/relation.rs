@@ -343,13 +343,13 @@ impl RelationGraph {
                 (
                     "weight",
                     "TopologyByExample.Cardinals.Standard.weight_le_of_embedding hf",
-                    "TopologyByExample.Cardinals.ConsolidatedPart10",
+                    "TopologyByExample.Cardinals.StandardCompact",
                 ),
                 ("character", "TopologyByExample.Cardinals.character_le_of_isEmbedding hf", ""),
                 (
                     "tightness",
                     "TopologyByExample.Cardinals.tightness_le_of_isEmbedding hf",
-                    "TopologyByExample.Cardinals.ConsolidatedPart07",
+                    "TopologyByExample.Cardinals.SparseTwin002",
                 ),
             ] {
                 let u = cards.intern(CardKey::Func(e.source, func.to_string()));

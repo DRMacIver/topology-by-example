@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.UncountablePetalBouquet.nontrivial
 lean:
   type: TopologyByExample.UncountablePetalBouquet
-  module: TopologyByExample.Spaces.General.Bundle09
+  module: TopologyByExample.Spaces.UncountablePetalBouquet
 forms:
   subject: the uncountable petal bouquet
 ---

@@ -1054,7 +1054,7 @@ def _discover_operator_relations(
         "map_quals": {},
         "lean_embed_expr": "TopologyByExample.isEmbedding_const_pi_nat",
         "lean_bare_proof": "⟨fun x _ ↦ x, TopologyByExample.isEmbedding_const_pi_nat⟩",
-        "lean_module": "TopologyByExample.Operators.ConsolidatedPart01",
+        "lean_module": "TopologyByExample.Operators.CountablePower",
         "desc": "diagonal embedding into its countable power",
     })
     add({
@@ -1080,7 +1080,7 @@ def _discover_operator_relations(
         "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.isClosedEmbedding_base",
         "lean_closed_proof": "TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding",
         "lean_bare_proof": "let ⟨f, hf⟩ := TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding; ⟨f, hf.isEmbedding⟩",
-        "lean_module": "TopologyByExample.Spaces.General.Bundle01",
+        "lean_module": "TopologyByExample.Spaces.ConcentricCircles",
         "desc": "closed embedding into its Alexandroff duplicate",
     })
     add({
@@ -1092,7 +1092,7 @@ def _discover_operator_relations(
         "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
         "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.continuous_proj",
         "lean_bare_proof": "⟨TopologyByExample.AlexandroffDuplicate.proj, TopologyByExample.AlexandroffDuplicate.continuous_proj, TopologyByExample.AlexandroffDuplicate.surjective_proj⟩",
-        "lean_module": "TopologyByExample.Spaces.General.Bundle01",
+        "lean_module": "TopologyByExample.Spaces.ConcentricCircles",
         "desc": "continuous projection from its Alexandroff duplicate",
     })
     add({
@@ -1105,7 +1105,7 @@ def _discover_operator_relations(
         "lean_embed_expr": "TopologyByExample.UniformCone.isClosedEmbedding_base",
         "lean_closed_proof": "⟨TopologyByExample.UniformCone.base, TopologyByExample.UniformCone.isClosedEmbedding_base⟩",
         "lean_bare_proof": "⟨TopologyByExample.UniformCone.base, TopologyByExample.UniformCone.isClosedEmbedding_base.isEmbedding⟩",
-        "lean_module": "TopologyByExample.Theorems.MetricAndDimension.Bundle01",
+        "lean_module": "TopologyByExample.Theorems.SparseTwin013",
         "desc": "closed embedding into its uniform cone",
     })
 

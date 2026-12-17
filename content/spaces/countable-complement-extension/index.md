@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.CountableComplementExtension"
-  module: TopologyByExample.Spaces.General.Bundle06
+  module: TopologyByExample.Spaces.CountableComplementExtension
 references:
   - {source: steen-seebach-2e, locator: "Example 63, pp. 85–86"}
 forms:

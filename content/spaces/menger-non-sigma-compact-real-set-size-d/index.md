@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.SatSEMengerSet.MengerSetSpace"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle13
+  module: TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
 forms:
   subject: a Menger set of reals of size $\mathfrak{d}$ that is not $\sigma$-compact
 ---

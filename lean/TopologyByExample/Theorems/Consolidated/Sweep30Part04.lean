@@ -5,38 +5,22 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Data.Rat.Denumerable
-public import Mathlib.NumberTheory.Real.Irrational
-public import TopologyByExample.Spaces.General.Bundle17
-public import TopologyByExample.Spaces.General.Bundle24
-public import TopologyByExample.Spaces.General.Bundle22
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Spaces.RealAndMetric.Bundle01
-public import TopologyByExample.Spaces.General.Bundle13
-public import TopologyByExample.Spaces.RealAndMetric.Bundle05
-public import TopologyByExample.Spaces.General.Bundle26
-public import TopologyByExample.Spaces.Polish.Bundle07
-public import TopologyByExample.Spaces.General.Bundle14
-public import TopologyByExample.Spaces.RigidAttachments
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle04
-public import TopologyByExample.Spaces.Polish.Bundle08
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
-public import TopologyByExample.Spaces.Polish.Bundle02
-public import TopologyByExample.Theorems.Polish.Bundle07
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+public import TopologyByExample.Spaces.ClopenTransversalSeed
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
+public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
+public import TopologyByExample.Theorems.SparseTwin045
 public import TopologyByExample.Theorems.Consolidated.Sweep30
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
-public import TopologyByExample.Theorems.General.Bundle18
-public import TopologyByExample.Theorems.General.Bundle19
-public import TopologyByExample.Theorems.General.Bundle23
-public import TopologyByExample.Theorems.Polish.Bundle14
-public import TopologyByExample.Theorems.Polish.Bundle08
-public import TopologyByExample.Theorems.Polish.Bundle04
-public import TopologyByExample.Theorems.Polish.Bundle13
+public import TopologyByExample.Theorems.MediumCluster2MainClosures
+public import TopologyByExample.Theorems.PolishSpacesAtlasV3
+public import TopologyByExample.Theorems.HewittTPDCondensation
+public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesGlue
 public import TopologyByExample.Theorems.PolishSpacesPseudoArc
-public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
-public import TopologyByExample.Theorems.General.Bundle21
+public import TopologyByExample.Theorems.SolenoidProducts
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30Part04`
@@ -83,157 +67,9 @@ namespace TopologyByExample.OpenProblems.Solutions.Sweep30BConstructions
 open TopologyByExample
 open TopologyByExample.OpenProblems.Solutions.Sweep30BCompactness
 
-/-! ### `BiconnectedBridgeTree` obstructions -/
-
-/-- `BiconnectedBridgeTree B` is never countably compact: every subset of the global apexes is
-closed. -/
-theorem biconnectedBridgeTree_not_countablyCompactSpace {B : Type} [TopologicalSpace B] :
-    ¬CountablyCompactSpace (BiconnectedBridgeTree B) := by
-  intro _
-  have hfin : (range (BiconnectedBridgeTree.apex (B := B))).Finite := by
-    refine finite_of_forall_isClosed fun T hT ↦ ?_
-    have hTeq : T = BiconnectedBridgeTree.apex '' (BiconnectedBridgeTree.apex ⁻¹' T) :=
-      (image_preimage_eq_iff.2 hT).symm
-    rw [hTeq]
-    exact BiconnectedBridgeTree.isClosed_apex_image _
-  exact Set.infinite_range_of_injective BiconnectedBridgeTree.apex_injective hfin
-
-/-- The root base point (if any) of a node in `BiconnectedBridgeTree B`. -/
-private def bridgeRoot {B : Type} : BiconnectedBridgeTree B → Option B
-  | .apex _ => none
-  | .base b => some b
-  | .child w _ => bridgeRoot w
-
-/-- A concrete ordinary point of `BiconnectedBridge.Space`. -/
-private def witnessBridgeOrd : BiconnectedBridge.Ord :=
-  ⟨BiconnectedBridge.slice 0 BiconnectedBridge.p,
-    fun h ↦ BiconnectedBridge.neg_notMem_row 0
-      (h ▸ (BiconnectedBridge.range_slice 0 ▸ mem_range_self BiconnectedBridge.p)),
-    fun _ h ↦ BiconnectedBridge.p_ne_q (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.1) h)⟩
-
-/-- `BiconnectedBridgeTree B` is not separable whenever `B` is uncountable: the strict descendant
-subtrees of distinct base points form pairwise disjoint nonempty open sets. -/
-theorem biconnectedBridgeTree_not_separableSpace_of_uncountable {B : Type} [TopologicalSpace B]
-    (hB : ¬Countable B) : ¬SeparableSpace (BiconnectedBridgeTree B) := by
-  let U (b : B) : Set (BiconnectedBridgeTree B) :=
-    { x | bridgeRoot x = some b ∧ x ≠ .base b }
-  refine not_separableSpace_of_pairwiseDisjoint_open hB U (fun b ↦ ?_) (fun b ↦ ?_) ?_
-  · rw [BiconnectedBridgeTree.isOpen_iff]
-    refine ⟨?_, fun w ↦ ?_⟩
-    · have hpre : BiconnectedBridgeTree.base ⁻¹' U b = ∅ := by
-        ext c
-        simp [U, bridgeRoot]
-      rw [hpre]
-      exact isOpen_empty
-    · by_cases hw : bridgeRoot w = some b
-      · rw [← isClosed_compl_iff]
-        refine BiconnectedBridge.isClosed_of_subset_ports fun x hx ↦ ?_
-        rw [mem_compl_iff, BiconnectedBridgeTree.mem_copy_preimage] at hx
-        rcases BiconnectedBridgeTree.bridge_cases x with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-        · exact Or.inl rfl
-        · exact Or.inr (mem_range_self n)
-        · exfalso
-          exact hx (Or.inr (Or.inr ⟨p, rfl, hw, fun h ↦ by cases h⟩))
-      · have hpre : BiconnectedBridgeTree.copy w ⁻¹' U b = ∅ := by
-          ext x
-          rw [BiconnectedBridgeTree.mem_copy_preimage, mem_empty_iff_false, iff_false]
-          rintro (⟨_, hwU⟩ | ⟨n, _, hnU⟩ | ⟨p, _, hpU⟩)
-          · exact hw hwU.1
-          · cases hnU.1
-          · exact hw hpU.1
-        rw [hpre]
-        exact isOpen_empty
-  · exact ⟨.child (.base b) witnessBridgeOrd, rfl, fun h ↦ by cases h⟩
-  · intro b₁ b₂ hne
-    rw [disjoint_left]
-    rintro x ⟨h1, _⟩ ⟨h2, _⟩
-    exact hne (Option.some.inj (h1.symm.trans h2))
+/-! ### `BiconnectedBridgeTree` obstructions moved to `BiconnectedBridgeTreeBasic` -/
 
 /-! ### `HewittBaseCondensation` and `HewittTPDCondensation` obstructions -/
-
-/-- The corkscrew copy index of a point in `HewittBaseCondensation.Condensed B attach`, if it is
-not a base point. -/
-private def hewittBaseIdx {B : Type} {attach : (B ⊕ ℝ) → HewittBaseCondensation.RawPoint B ×
-    HewittBaseCondensation.RawPoint B}
-    (x : HewittBaseCondensation.Condensed B attach) : Option (B ⊕ ℝ) :=
-  match x.toRaw with
-  | .base _ => none
-  | .cork i _ _ => some i
-
-/-- `HewittBaseCondensation.Condensed B attach` is never separable (for any `B` and `attach`). -/
-theorem hewittBaseCondensation_not_separableSpace {B : Type} [TopologicalSpace B]
-    (attach : (B ⊕ ℝ) → HewittBaseCondensation.RawPoint B × HewittBaseCondensation.RawPoint B) :
-    ¬SeparableSpace (HewittBaseCondensation.Condensed B attach) := by
-  open HewittBaseCondensation in
-  intro _
-  obtain ⟨D, hDcount, hDdense⟩ := exists_countable_dense (Condensed B attach)
-  let J : ℕ → Set (B ⊕ ℝ) := Nat.rec
-    { i | ∃ x ∈ D, hewittBaseIdx x = some i }
-    (fun _ prev ↦ { i | ∃ j ∈ prev, ∃ b : Bool, hewittBaseIdx (anchor attach j b) = some i })
-  have hJcount : ∀ n, (J n).Countable := by
-    intro n
-    induction n with
-    | zero =>
-      have hsub : J 0 ⊆ (fun o : Option (B ⊕ ℝ) ↦ o.elim (Sum.inr 0) id) ''
-          (hewittBaseIdx '' D) := by
-        rintro i ⟨x, hxD, hxi⟩
-        exact ⟨some i, ⟨x, hxD, hxi⟩, rfl⟩
-      exact ((hDcount.image hewittBaseIdx).image _).mono hsub
-    | succ n ih =>
-      let f : (B ⊕ ℝ) × Bool → Option (B ⊕ ℝ) := fun p ↦ hewittBaseIdx (anchor attach p.1 p.2)
-      have hprod : (J n ×ˢ (univ : Set Bool)).Countable := ih.prod Set.countable_univ
-      have hsub : J (n + 1) ⊆ (fun o : Option (B ⊕ ℝ) ↦ o.elim (Sum.inr 0) id) ''
-          (f '' (J n ×ˢ (univ : Set Bool))) := by
-        rintro i ⟨j, hj, b, hjb⟩
-        exact ⟨some i, ⟨(j, b), ⟨hj, trivial⟩, hjb⟩, rfl⟩
-      exact ((hprod.image f).image _).mono hsub
-  let Jall : Set (B ⊕ ℝ) := ⋃ n, J n
-  have hJall_count : Jall.Countable := Set.countable_iUnion hJcount
-  have hex : ∃ i₀ : B ⊕ ℝ, i₀ ∉ Jall := by
-    by_contra h
-    push Not at h
-    have hcount : Countable (B ⊕ ℝ) :=
-      (Set.countable_univ_iff.1 (by rwa [eq_univ_of_forall h] at hJall_count))
-    have hR : Countable ℝ := Function.Injective.countable (Sum.inr_injective (α := B) (β := ℝ))
-    exact (not_le_of_gt Cardinal.aleph0_lt_continuum) (Cardinal.mk_real ▸ Cardinal.mk_le_aleph0)
-  obtain ⟨i₀, hi₀⟩ := hex
-  let W : Set (Condensed B attach) := { x | ∃ i ∉ Jall, hewittBaseIdx x = some i }
-  have hWopen : IsOpen W := by
-    rw [isOpen_iff]
-    refine ⟨?_, fun j ↦ ?_⟩
-    · have hpre : base attach ⁻¹' W = ∅ := by
-        ext b
-        simp [W, hewittBaseIdx, base]
-      rw [hpre]
-      exact isOpen_empty
-    · by_cases hj : j ∈ Jall
-      · obtain ⟨n, hjn⟩ := mem_iUnion.1 hj
-        have hpre : copy attach j ⁻¹' W = ∅ := by
-          ext t
-          simp only [mem_preimage, mem_empty_iff_false, iff_false]
-          rintro ⟨i, hi, hti⟩
-          cases t with
-          | neg =>
-            exact hi (mem_iUnion.2 ⟨n + 1, j, hjn, false, hti⟩)
-          | pos =>
-            exact hi (mem_iUnion.2 ⟨n + 1, j, hjn, true, hti⟩)
-          | point k y =>
-            have hji : j = i := Option.some.inj hti
-            exact hi (hji ▸ hj)
-        rw [hpre]
-        exact isOpen_empty
-      · rw [← isClosed_compl_iff]
-        have hsub : (copy attach j ⁻¹' W)ᶜ ⊆ {DoubleJones.Space.neg, DoubleJones.Space.pos} := by
-          intro t ht
-          cases t with
-          | neg => exact Or.inl rfl
-          | pos => exact Or.inr rfl
-          | point k y => exact (ht ⟨j, hj, rfl⟩).elim
-        exact ((Set.finite_singleton _).union (Set.finite_singleton _)).subset hsub |>.isClosed
-  have hWne : W.Nonempty :=
-    ⟨⟨.cork i₀ 0 (Niemytzki.axisPt 0)⟩, i₀, hi₀, rfl⟩
-  obtain ⟨x, ⟨i, hi, hxi⟩, hxD⟩ := hDdense.inter_open_nonempty W hWopen hWne
-  exact hi (mem_iUnion.2 ⟨0, x, hxD, hxi⟩)
 
 /-- `HewittBaseCondensation.Condensed B attach` is never countably compact: picking one ordinary
 point per real-indexed corkscrew copy yields an infinite closed discrete subset. -/

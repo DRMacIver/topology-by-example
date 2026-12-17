@@ -28,7 +28,7 @@ conditions:
 lean:
   binders: "(X : Type u) [LinearOrder X]"
   space: Topology.WithUpperSet X
-  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+  module: TopologyByExample.Theorems.ClosedRayTopologies
 references: []
 forms:
   subject: a closed-ray topology

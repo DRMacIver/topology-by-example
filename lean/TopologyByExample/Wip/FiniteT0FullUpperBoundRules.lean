@@ -10,7 +10,7 @@ public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Wip.FiniteT0FullUpperBoundEasy
 public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionRules
 public import TopologyByExample.Wip.FiniteT0FullFixedPointSimplyConnected
-public import TopologyByExample.Theorems.AlgebraicTopology.Hurewicz
+public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
 
 /-!
 # The exclusion rules of the 32-coordinate upper bound, as clauses on rows

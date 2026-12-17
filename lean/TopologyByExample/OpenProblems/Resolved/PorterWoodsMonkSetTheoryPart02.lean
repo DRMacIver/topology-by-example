@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver, Evgenii Pavlov, Deklan Webster, Lucas Wiman
 -/
@@ -18,10 +18,10 @@ import Mathlib.Topology.MetricSpace.Closeds
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 import TopologyByExample.OpenProblems.Resolved.Helpers.FreeBoolean
 public import TopologyByExample.OpenProblems.Resolved.PorterWoodsMonkSetTheory
-import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+import TopologyByExample.Spaces.SparseTwin001
 import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-import TopologyByExample.Theorems.Consolidated.GeneralPart05
-public import TopologyByExample.Theorems.Consolidated.GeneralPart10
+import TopologyByExample.Theorems.Consolidated.GeneralLayer013
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PorterWoodsMonkSetTheoryPart02`

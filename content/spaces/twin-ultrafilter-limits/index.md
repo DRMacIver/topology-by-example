@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.TwinUltrafilterLimits.Space
-  module: TopologyByExample.Spaces.General.Bundle24
+  module: TopologyByExample.Spaces.DoorPairs
 forms:
   subject: the discrete sequence with two limits along the same free ultrafilter
 ---

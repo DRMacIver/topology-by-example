@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ListWedge.BetaBouquet
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle13
+  module: TopologyByExample.Spaces.RealcompactBetaBouquet
 forms:
   subject: the Knaster–Kuratowski bouquet over βℕ
 ---

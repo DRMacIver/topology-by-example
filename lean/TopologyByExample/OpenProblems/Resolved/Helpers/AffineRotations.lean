@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.AffineRotations`

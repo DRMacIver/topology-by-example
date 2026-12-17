@@ -11,7 +11,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals
-  module: TopologyByExample.Spaces.Polish.Bundle14
+  module: TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 forms:
   subject: the ultrafilter-attached doubled rationals
 ---

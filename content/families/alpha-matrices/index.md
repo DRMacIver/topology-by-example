@@ -9,7 +9,7 @@ conditions:
 lean:
   binders: '(p : TopologyByExample.Alpha.Matrix.Plan)'
   space: TopologyByExample.Alpha.Matrix.Point p
-  module: TopologyByExample.Spaces.General.Bundle24
+  module: TopologyByExample.Spaces.LeafBundle013
 forms:
   subject: a matrix space for sequence amalgamation
 references:

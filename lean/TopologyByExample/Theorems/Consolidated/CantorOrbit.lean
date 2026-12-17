@@ -5,7 +5,14 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Tactic.LinearCombination
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import Mathlib.Topology.MetricSpace.Pseudo.Pi
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Topology.Algebra.Ring.Real
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.CantorOrbit`
@@ -672,7 +679,16 @@ theorem good_step {I : Degree n} {j : Fin n} (hj : 0 < I j) {x : Block n}
 theorem dist_flip (j : Fin n) (x y : Block n) : dist (flip j x) (flip j y) = dist x y := by
   have hcoord (i : Fin n) : dist (flip j x i) (flip j y i) = dist (x i) (y i) := by
     by_cases hi : i = j
-    · simp [flip, hi, Subtype.dist_eq, antipode]
+    · simp only [flip, hi, ↓reduceIte, Subtype.dist_eq, antipode]
+      have hneg (k : Fin (2 ^ i.val + 1)) : dist (-(x i).val k) (-(y i).val k) =
+          dist ((x i).val k) ((y i).val k) := by
+        rw [Real.dist_eq, Real.dist_eq, neg_sub_neg, abs_sub_comm]
+      exact le_antisymm ((dist_pi_le_iff dist_nonneg).mpr fun k ↦ by
+          simpa only [Pi.neg_apply, hneg] using
+            (dist_pi_le_iff dist_nonneg).mp (le_refl (dist (x i).val (y i).val)) k)
+        ((dist_pi_le_iff dist_nonneg).mpr fun k ↦ by
+          simpa only [Pi.neg_apply, ← hneg] using
+            (dist_pi_le_iff dist_nonneg).mp (le_refl (dist (-(x i).val) (-(y i).val))) k)
     · simp [flip, hi]
   exact le_antisymm ((dist_pi_le_iff dist_nonneg).mpr fun i ↦
     (hcoord i).trans_le ((dist_pi_le_iff dist_nonneg).mp le_rfl i))

@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.OpenNatBernsteinIndiscrete.nontrivial
 lean:
   type: TopologyByExample.OpenNatBernsteinIndiscrete
-  module: TopologyByExample.Spaces.Polish.Bundle06
+  module: TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 forms:
   subject: the open-natural extension of Bernstein's connected set times the two-point indiscrete space
 ---

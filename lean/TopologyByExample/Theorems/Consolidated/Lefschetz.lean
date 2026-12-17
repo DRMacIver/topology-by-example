@@ -5,13 +5,12 @@ Authors: Lucas Wiman
 -/
 module
 
+public import Mathlib.Data.Finsupp.Pointwise
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Topology.Homotopy.LocallyContractible
-public import TopologyByExample.Theorems.CWComplexes.Bundle01
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.CWCompactTheorems
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Lefschetz`

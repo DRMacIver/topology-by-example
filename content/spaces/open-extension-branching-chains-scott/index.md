@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OpenExtension TopologyByExample.BranchingChains.Point
-  module: TopologyByExample.Spaces.General.Bundle06
+  module: TopologyByExample.Spaces.BranchingChains
 forms:
   subject: the space of branching chains with a least element
 ---

@@ -12,7 +12,7 @@ witness_proofs:
 example: 'the direct sum of countably many copies of $C_3$'
 construction: base
 lean:
-  module: TopologyByExample.Spaces.General.Bundle04
+  module: TopologyByExample.Spaces.IncidenceExamples
 forms:
   subject: an incidence space of a non-Boolean abelian torsion group
 ---

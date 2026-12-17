@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: "⟨⟨TopologyByExample.ClubFan.apex 0, TopologyByExample.ClubFan.apex 1, fun h ↦ absurd (TopologyByExample.ClubFan.apex_injective h) (by decide)⟩⟩"}
 lean:
   type: TopologyByExample.ClubFan ℕ
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+  module: TopologyByExample.Spaces.ClubFan
 forms:
   subject: the club fan
 ---
