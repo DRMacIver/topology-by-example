@@ -1,31 +1,31 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-15",
+  "generated": "2026-12-17",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11186,
+  "total_problems": 11188,
   "total_modules": 61,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 941,
-      "B": 5457,
-      "C": 4655
+      "B": 5459,
+      "C": 4692
     },
     "by_logical_type": {
       "Type C (Consistency)": 893,
-      "Type A (ZFC)": 10144,
+      "Type A (ZFC)": 10183,
       "Type B (Conditional)": 112
     },
     "by_provenance": {
       "literature": 4807,
       "literature-and-frontier": 81,
-      "frontier-mined": 6252,
-      "classification": 9
+      "frontier-mined": 6289,
+      "classification": 11
     },
     "by_wave": {
-      "Core": 6975,
+      "Core": 7014,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1158,
       "Wave 3 (Monographs)": 1018,
@@ -38,7 +38,7 @@
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 2492
+        "count": 2528
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -62,11 +62,11 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1260
+        "count": 1262
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
-        "count": 2809
+        "count": 2810
       },
       "frontier-mined": {
         "label": "Project Frontier & Dataset-Mined Conjectures",
@@ -352,32 +352,32 @@
       "Curated100Shard04": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04",
-        "count": 564
+        "count": 568
       },
       "Curated100Shard05": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05",
-        "count": 564
+        "count": 567
       },
       "Curated100Shard06": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06",
-        "count": 564
+        "count": 574
       },
       "Curated100Shard07": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07",
-        "count": 564
+        "count": 571
       },
       "Curated100Shard08": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08",
-        "count": 557
+        "count": 570
       },
       "Admissions": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
-        "count": 9
+        "count": 11
       }
     }
   },
@@ -318579,7 +318579,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.FirstCountableSmallCellularityAndDegree",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 42,
+      "lean_line": 47,
       "wave": "Core",
       "title": "A first-countable space above the continuum with small cellularity and Lindelöf degree",
       "domain": "cardinal-invariants-partitions",
@@ -318610,7 +318610,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ModelWithLargeCountablePowerAtAlephOmega",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 49,
+      "lean_line": 54,
       "wave": "Core",
       "title": "Formalising a large countable power at ℵω from a supercompact cardinal",
       "domain": "cardinal-invariants-partitions",
@@ -318640,7 +318640,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SmallRemainderPiCharacter",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 62,
+      "lean_line": 67,
       "wave": "Core",
       "title": "Formalising a Stone–Čech remainder of small π-character",
       "domain": "cardinal-invariants-partitions",
@@ -318672,7 +318672,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SmallCofiniteFanPowerTightness",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 69,
+      "lean_line": 74,
       "wave": "Core",
       "title": "Small tightness in the countable power of the real cofinite fan",
       "domain": "cardinal-invariants-partitions",
@@ -318704,7 +318704,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TreeLayerTwoPiWeights",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 78,
+      "lean_line": 83,
       "wave": "Core",
       "title": "Formalising two π-weights for the countable rigid tree layer",
       "domain": "cardinal-invariants-partitions",
@@ -318735,7 +318735,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TwoOrdinalFanCofinalities",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 87,
+      "lean_line": 92,
       "wave": "Core",
       "title": "Formalising two threshold cofinalities for the ordinal fan",
       "domain": "cardinal-invariants-partitions",
@@ -318766,7 +318766,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NovakTwoExtentPairs",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 96,
+      "lean_line": 101,
       "wave": "Core",
       "title": "Formalising two extents for the square and countable power of Novák’s space",
       "domain": "cardinal-invariants-partitions",
@@ -318797,7 +318797,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TightNovakCharacterBound",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 103,
+      "lean_line": 108,
       "wave": "Core",
       "title": "Bounding character in the countable modification of Novák’s space",
       "domain": "cardinal-invariants-partitions",
@@ -318828,7 +318828,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TightNovakCountablePseudocharacter",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 111,
+      "lean_line": 116,
       "wave": "Core",
       "title": "Isolating points in the countable modification of Novák’s space",
       "domain": "cardinal-invariants-partitions",
@@ -319927,6 +319927,66 @@
       "rank": 11189,
       "id": "TBE-OP-11236",
       "follow_up_to": "TBE-OP-11056"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SingleCompactOpenFactorSplitting",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 127,
+      "wave": "Core",
+      "title": "Single compact open finite-factor splitting for disconnected second-countable spectral spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Let X be a nonempty second-countable spectral space in which every single compact open subset depends on a finite T0 direct factor of X. Must every finite family of compact open subsets of X depend on a single finite T0 direct factor (equivalently, must X be homeomorphic to a countable product of nonempty finite T0 spaces)?",
+      "standing_assumptions": [
+        "Nonempty second-countable spectral space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Babel cube Brouwer-type characterisation",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Solved affirmatively for connected spaces (TopologyByExample.BabelCubeRefinement.dependsOnSingleFiniteFactor_iff_dependsOnFiniteFactor_of_connected). For general second-countable spectral spaces, every connected component inherits single-set splitting (dependsOnSingleFiniteFactor_connectedComponent) and is therefore a countable product of connected finite T0 spaces. What remains open is gluing or refining factorisations in the disconnected case.",
+      "rank": 11190,
+      "id": "TBE-OP-11237",
+      "difficulty": "D3",
+      "difficulty_reason": "For connected T0 spaces, Hashimoto slice closure and discreteness of monotone rectangular bands on finite posets yield topological strict refinement and settle the equivalence. In disconnected spaces the rectangular-band map is only locally constant, leaving a genuine gluing obstruction across clopen pieces.",
+      "literature_search": "We have not found this question in the literature on spectral spaces, Priestley duality, or poset factorisation, though we have not searched exhaustively."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.BabelCubeSingleFactorCharacterisation",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 136,
+      "wave": "Core",
+      "title": "Single compact open characterisation of the Babel cube",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Let X be a nonempty second-countable spectral space in which every single compact open subset depends on a finite T0 direct factor of X and every nonempty finite T0 space is a direct factor of X. Must X be homeomorphic to the Babel cube?",
+      "standing_assumptions": [
+        "Nonempty second-countable spectral space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Babel cube Brouwer-type characterisation",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The connected analogue holds (TopologyByExample.BabelCubeRefinement.connectedBabelCube_nonempty_homeomorph_iff_brouwer_single), and under these hypotheses every connected component of X is homeomorphic to the connected Babel cube and no component is open (connectedComponent_homeomorph_connectedBabelCube_of_single). An affirmative answer to SingleCompactOpenFactorSplitting implies this statement.",
+      "rank": 11191,
+      "id": "TBE-OP-11238",
+      "difficulty": "D3",
+      "difficulty_reason": "Every connected component of such a space is already proved homeomorphic to the connected Babel cube and no component is open (TopologyByExample.BabelCubeRefinement.connectedComponent_homeomorph_connectedBabelCube_of_single). What remains is whether the space splits globally as a product of the Cantor set and the connected Babel cube without assuming simultaneous splitting of finite families of compact open subsets.",
+      "literature_search": "We have not found this question in the literature on spectral spaces, Priestley duality, or poset factorisation, though we have not searched exhaustively."
     }
   ],
   "legacy_points": {

@@ -308,6 +308,8 @@ public import TopologyByExample.Theorems.AlgebraicTopology.Bundle05
 public import TopologyByExample.Theorems.Separation.Bundle06
 public import TopologyByExample.Theorems.General.Bundle13
 public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.BabelCubeBrouwer
+public import TopologyByExample.Theorems.BabelCubeRefinement
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BanachCK.Bundle01
 public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
