@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Metrizable.Basic
-public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Disconnectedness

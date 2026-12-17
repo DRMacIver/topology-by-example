@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Basic.Denumerable
-public import TopologyByExample.Theorems.MADPCollection
+public import TopologyByExample.Theorems.TinyBundle004
 
 /-!
 # `TopologyByExample.Theorems.MADLabelled`

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CompleteErdosTruncation
+public import TopologyByExample.Spaces.TinyBundle013
 
 /-!
 # Conditional coordinate swaps of complete dyadic Erdős space

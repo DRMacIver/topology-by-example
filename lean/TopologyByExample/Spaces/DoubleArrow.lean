@@ -15,7 +15,7 @@ import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.LexicographicSquare
 import TopologyByExample.Theorems.ForcingBaseTwin092
-import TopologyByExample.Theorems.OrdConnectedCofinal
+import TopologyByExample.Theorems.TinyBundle002
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SparseTwin083
 

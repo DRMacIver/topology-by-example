@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-public import TopologyByExample.Spaces.SparseTwin019
-public import TopologyByExample.Theorems.Composants
+public import TopologyByExample.Spaces.TinyBundle013
+public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.SparseTwin011
 
 /-!

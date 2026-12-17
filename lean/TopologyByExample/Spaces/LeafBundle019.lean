@@ -22,7 +22,7 @@ public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.SparseTwin050
 import all TopologyByExample.Spaces.SparseTwin050
-public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableChainCondition

@@ -30,7 +30,7 @@ public import TopologyByExample.OpenProblems.Resolved.SpmAndArxivSurveys
 import all TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos
 public import TopologyByExample.Spaces.NiemytzkiOver
-public import TopologyByExample.Theorems.BetaNatPermutations
+public import TopologyByExample.Theorems.TinyBundle058
 public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
 import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems

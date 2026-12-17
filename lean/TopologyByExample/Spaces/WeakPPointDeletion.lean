@@ -9,8 +9,8 @@ import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.StoneCechRemainderCopies
-public import TopologyByExample.Theorems.WeakPPoints
+public import TopologyByExample.Theorems.TinyBundle033
+public import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # Removing a weak P-point which is not a P-point

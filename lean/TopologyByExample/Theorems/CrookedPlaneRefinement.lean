@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Algebra.Order.Floor.Ring
-public import TopologyByExample.Theorems.PlaneChainCharts
+public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.SparseTwin006
 
 /-!

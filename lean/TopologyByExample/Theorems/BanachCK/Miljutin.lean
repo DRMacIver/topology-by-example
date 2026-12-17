@@ -27,7 +27,7 @@ public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Theorems.BanachCK.ContinuousFunctions
+public import TopologyByExample.Theorems.TinyBundle001
 public import TopologyByExample.Theorems.SparseTwin010
 
 /-!

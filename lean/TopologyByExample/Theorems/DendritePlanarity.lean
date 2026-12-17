@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ArcAttachmentMaps
+public import TopologyByExample.Theorems.TinyBundle056
 public import TopologyByExample.Theorems.DendritePrefixAttachments
-public import TopologyByExample.Theorems.SparseTwin018
+public import TopologyByExample.Theorems.TinyBundle045
 
 /-!
 # `TopologyByExample.Theorems.DendritePlanarity`

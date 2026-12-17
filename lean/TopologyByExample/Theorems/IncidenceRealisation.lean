@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.IncidenceExamples
-public import TopologyByExample.Theorems.CdhOrbits
+public import TopologyByExample.Theorems.TinyBundle063
 public import TopologyByExample.Theorems.UltrafilterIncidenceActions
 
 /-!

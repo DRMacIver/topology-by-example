@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Normed.Group.Uniform
-public import TopologyByExample.Theorems.NaturalsPowerMetacompact
+public import TopologyByExample.Theorems.TinyBundle049
 public import TopologyByExample.Theorems.SparseTwin010
 
 /-!

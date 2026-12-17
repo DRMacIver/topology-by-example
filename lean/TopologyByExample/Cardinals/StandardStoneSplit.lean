@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.StandardStoneCompact
-public import TopologyByExample.Cardinals.StandardStoneValues
+public import TopologyByExample.Cardinals.TinyBundle005
+public import TopologyByExample.Cardinals.TinyBundle007
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters
 public import TopologyByExample.Spaces.DoubleUltrafilter

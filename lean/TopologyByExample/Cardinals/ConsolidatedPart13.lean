@@ -9,7 +9,7 @@ public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
 public import TopologyByExample.Cardinals.SparseTwin002
 public import TopologyByExample.Cardinals.BranchSums
-public import TopologyByExample.Cardinals.LargeContinuumWitness
+public import TopologyByExample.Cardinals.TinyBundle010
 public import TopologyByExample.Cardinals.LargePowerPeak
 public import TopologyByExample.Cardinals.LargePowerPeakApex
 public import TopologyByExample.Cardinals.LargePowerPeakCone
@@ -529,14 +529,16 @@ private theorem mergeBalanced_perm : ∀ (n : Nat) (xss : List (List Nat)),
         exact (mergeBalanced_perm n (mergePairs (a :: b :: rest))).trans
           (mergePairs_perm (a :: b :: rest))
 
-/-- Pure structural merge-sort of a small list of `Nat`s. -/
-private def sortNatList : List Nat → List Nat
-  | [] => []
-  | x :: xs => fastMerge [x] (sortNatList xs)
+/-- Balanced bottom-up `O(n log n)` merge-sort of a list of `Nat`s (handles up to `2^11 = 2048`). -/
+private def sortNatList (xs : List Nat) : List Nat :=
+  mergeBalanced 11 (xs.map fun x ↦ [x])
 
-private theorem sortNatList_perm : ∀ xs : List Nat, (sortNatList xs).Perm xs
-  | [] => List.Perm.refl _
-  | x :: xs => (fastMerge_perm [x] (sortNatList xs)).trans ((sortNatList_perm xs).cons x)
+private theorem sortNatList_perm (xs : List Nat) : (sortNatList xs).Perm xs := by
+  have hflat : (xs.map fun x ↦ [x]).flatten = xs := by
+    induction xs with
+    | nil => rfl
+    | cons a l ih => simp [ih]
+  exact (mergeBalanced_perm 11 (xs.map fun x ↦ [x])).trans (by rw [hflat])
 
 /-- Single kernel verification that all 19 witness lists have pairwise distinct keys. -/
 private theorem all19_keys_nodup :

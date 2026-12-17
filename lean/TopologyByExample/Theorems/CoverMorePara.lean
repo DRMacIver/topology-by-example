@@ -19,7 +19,7 @@ public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
+public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.SparseTwin044

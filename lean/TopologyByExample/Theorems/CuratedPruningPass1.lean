@@ -17,7 +17,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
-public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
+public import TopologyByExample.Theorems.TinyBundle013
 
 /-!
 # Pruning Pass 1: elementary resolutions for the curated 100-property frontier

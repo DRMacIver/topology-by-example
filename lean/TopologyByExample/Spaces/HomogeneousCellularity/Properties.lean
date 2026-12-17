@@ -12,7 +12,7 @@ public import Mathlib.SetTheory.Cardinal.Regular
 public import TopologyByExample.Spaces.HomogeneousCellularity.Extensions
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SeparatedActions
+public import TopologyByExample.Theorems.TinyBundle039
 public import TopologyByExample.Theorems.SparseTwin021
 
 /-!

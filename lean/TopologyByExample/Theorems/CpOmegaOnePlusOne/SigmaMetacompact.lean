@@ -11,7 +11,7 @@ public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.Compact
 public import TopologyByExample.Spaces.OmegaOnePlusOne
-public import TopologyByExample.Theorems.CpDefinitions
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.SparseTwin062
 
 /-!

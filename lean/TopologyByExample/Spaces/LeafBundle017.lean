@@ -23,7 +23,7 @@ public import TopologyByExample.Spaces.SparseTwin025
 import all TopologyByExample.Spaces.SparseTwin025
 public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.SparseTwin057
-public import TopologyByExample.Theorems.AdjoinIsolatedPoint
+public import TopologyByExample.Theorems.TinyBundle063
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.DomainTheoryProperties

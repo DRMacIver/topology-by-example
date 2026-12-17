@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
-public import TopologyByExample.Spaces.DeletedOrdinalSquare
+public import TopologyByExample.Spaces.TinyBundle007
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega

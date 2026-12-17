@@ -27,7 +27,7 @@ public import TopologyByExample.Spaces.SparseTwin032
 public import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Theorems.SparseTwin046
 public import TopologyByExample.Theorems.SquareSequence.FanTightness
-import TopologyByExample.Theorems.WeakPPoints
+import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PorterWoodsMonkSetTheory`

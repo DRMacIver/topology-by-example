@@ -12,7 +12,7 @@ public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
+public import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # Batch 7 Parcel B (Part 3): Nyikos–Bella `CH` radial scattered separable compactum

@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Topology.Baire.Lemmas
-public import TopologyByExample.Spaces.SparseTwin031
+public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.SparseTwin004
 

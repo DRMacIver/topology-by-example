@@ -13,7 +13,7 @@ import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import TopologyByExample.Spaces.SparseTwin011
 import TopologyByExample.Spaces.VanMill.Main
-import TopologyByExample.Theorems.CdhOrbits
+import TopologyByExample.Theorems.TinyBundle063
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart04`

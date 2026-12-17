@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Separation.AlexandrovDiscrete
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.NagataSmirnov
+public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.Paracompactness
 
 /-!

@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
+public import TopologyByExample.Slices.FiniteT0.BundlePart09
 public import TopologyByExample.Slices.FiniteT0.BundlePart12
+public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch17
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.PromotedCorePart06`

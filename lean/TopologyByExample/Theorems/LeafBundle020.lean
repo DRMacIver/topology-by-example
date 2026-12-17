@@ -26,7 +26,7 @@ public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.MysiorPlaneCovering
+public import TopologyByExample.Spaces.TinyBundle007
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
@@ -41,7 +41,7 @@ import all TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.FiniteDimensionalSobriety
+public import TopologyByExample.Theorems.TinyBundle049
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 public import TopologyByExample.Theorems.MeasurableExamples

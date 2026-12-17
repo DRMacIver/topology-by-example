@@ -23,11 +23,11 @@ public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.WithTopology
-public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.TinyBundle012
 public import TopologyByExample.Spaces.MillerBiconnectedSet
 public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Spaces.SparseTwin038
-public import TopologyByExample.Theorems.AlternatingReciprocals
+public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions

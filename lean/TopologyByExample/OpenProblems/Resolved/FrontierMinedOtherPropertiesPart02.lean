@@ -15,7 +15,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Spaces.SparseTwin007
 public import TopologyByExample.Spaces.BernsteinConnectedSet
-public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.IrrationalCoordinateProperties
@@ -35,13 +35,13 @@ public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.TopologistsSineCurveChain
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.CombBroomArcs
-public import TopologyByExample.Theorems.FinalTopologyArcs
+public import TopologyByExample.Theorems.TinyBundle021
+public import TopologyByExample.Theorems.TinyBundle032
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Connectedness
@@ -55,8 +55,8 @@ public import TopologyByExample.Theorems.Consolidated.Sweep29
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part02
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Katetov
-public import TopologyByExample.Theorems.SparseTwin073
+public import TopologyByExample.Theorems.TinyBundle019
+public import TopologyByExample.Theorems.TinyBundle005
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.SparseTwin003
 public import TopologyByExample.Theorems.Paracompactness

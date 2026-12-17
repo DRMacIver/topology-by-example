@@ -14,7 +14,7 @@ public import TopologyByExample.Spaces.CWThetaProductsTubes
 public import TopologyByExample.Spaces.CWWildTwins
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.CWCylinders
+public import TopologyByExample.Theorems.TinyBundle066
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.GridProperties

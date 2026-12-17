@@ -37,9 +37,9 @@ public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.RealCardinalities
+public import TopologyByExample.Theorems.TinyBundle001
 public import TopologyByExample.Theorems.TailCleanupMainClosures
-public import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # Additional main-property closures for small-tail base spaces

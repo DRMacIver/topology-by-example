@@ -82,7 +82,7 @@ Lucas Wiman (lucaswiman).
 
 namespace TopologyByExample.Morita
 
-open Balogh
+open _root_.TopologyByExample.Morita.Balogh
 
 /-- **Balogh.** For every `κ ≥ ℵ₁` there is a normal `T₁` Morita P-space with an increasing
 open `ω₁`-cover, continuous at limits, with no refinement by at most `κ` closed sets. -/

@@ -60,7 +60,7 @@ public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
-public import TopologyByExample.Theorems.HyperconnectedSobriety
+public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
@@ -118,7 +118,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
-public import TopologyByExample.Theorems.TriageBatch5Theorems
+public import TopologyByExample.Theorems.TinyBundle024
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.ZeroSetCompactness

@@ -17,7 +17,7 @@ public import TopologyByExample.Theorems.CompactHausdorffHereditarilyParacompact
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
+public import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # CH compact Hausdorff sequential, scattered, hereditarily separable, non-Fréchet–Urysohn space

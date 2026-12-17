@@ -13,7 +13,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.SparseTwin025
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohn
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
+public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Spaces.DispersionTailRudinDowker
 public import TopologyByExample.Spaces.SparseTwin040
 public import TopologyByExample.Spaces.SparseTwin041

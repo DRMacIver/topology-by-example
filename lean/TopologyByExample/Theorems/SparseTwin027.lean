@@ -6,7 +6,7 @@ Authors: Deklan Webster, David R. MacIver
 module
 
 public import Mathlib.Topology.ExtremallyDisconnected
-public import TopologyByExample.Theorems.SparseTwin028
+public import TopologyByExample.Theorems.TinyBundle008
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin027`

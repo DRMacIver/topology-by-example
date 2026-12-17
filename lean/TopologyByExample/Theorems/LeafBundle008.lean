@@ -34,20 +34,20 @@ public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.DendriteFiniteTrees
+public import TopologyByExample.Theorems.TinyBundle064
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.IndecomposableInverseLimits
+public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.LocalOrder
 import all TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.OrderExtra
 import all TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.PlaneChainCharts
-public import TopologyByExample.Theorems.SparseTwin018
-public import TopologyByExample.Theorems.SparseTwin019
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle045
+public import TopologyByExample.Theorems.TinyBundle020
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle008`

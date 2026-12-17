@@ -9,7 +9,7 @@ public import Mathlib.Order.Zorn
 public import Mathlib.Topology.Compactness.CountablyCompact
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactCharacter
+public import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # Proper Forcing Axiom (`PFA`) base and ZFC Ismail–Nyikos / Booth / Balogh bridges

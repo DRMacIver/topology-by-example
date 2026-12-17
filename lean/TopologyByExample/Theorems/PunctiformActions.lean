@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.AbelianOrbitCore
-public import TopologyByExample.Theorems.CdhOrbits
+public import TopologyByExample.Theorems.TinyBundle037
+public import TopologyByExample.Theorems.TinyBundle063
 public import TopologyByExample.Theorems.CountableOpenOrbits
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.PolishSpacesCompactDim

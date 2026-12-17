@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.ContinuousMap.Compact
-public import TopologyByExample.Theorems.IndecomposableInverseLimits
+public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SparseTwin003
 

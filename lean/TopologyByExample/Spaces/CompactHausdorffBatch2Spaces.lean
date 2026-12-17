@@ -14,7 +14,7 @@ import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.ConcentricCircles
-import TopologyByExample.Spaces.SparseTwin044
+import TopologyByExample.Spaces.TinyBundle006
 import TopologyByExample.Spaces.StoneCechNaturals
 import TopologyByExample.Spaces.StoneCechRemainder
 import TopologyByExample.Theorems.BiconnectedBridgeParacompact

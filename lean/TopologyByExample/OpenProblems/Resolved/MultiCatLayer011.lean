@@ -27,15 +27,15 @@ import TopologyByExample.Spaces.TwoLimitSequence
 import TopologyByExample.Theorems.CWComplexExclusions
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableObstructions
-import TopologyByExample.Theorems.CuratedPruningPass2
+import TopologyByExample.Theorems.TinyBundle064
 import TopologyByExample.Theorems.DispersionHomotopy
 import TopologyByExample.Theorems.DomainTheoryCore
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.EngelkingIntegration
-import TopologyByExample.Theorems.ExtensionDispersion
-import TopologyByExample.Theorems.FixedPointProperty
+import TopologyByExample.Theorems.TinyBundle024
+import TopologyByExample.Theorems.TinyBundle021
 import TopologyByExample.Theorems.HomeomorphismGroupOperators
-public import TopologyByExample.Theorems.HomogeneousMoreArithmetic
+public import TopologyByExample.Theorems.TinyBundle013
 import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.OrderedCountableClosed
 import TopologyByExample.Theorems.OrderedTreeProperties
@@ -46,7 +46,7 @@ import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.SparseTwin029
 import TopologyByExample.Theorems.UniqueSequentialLimits
 import TopologyByExample.Theorems.UniqueSequentialPaths
-import TopologyByExample.Theorems.WeakConvergence
+import TopologyByExample.Theorems.TinyBundle015
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer011`

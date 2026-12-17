@@ -14,8 +14,8 @@ public import TopologyByExample.Spaces.HewittCondensedLongPlank
 public import TopologyByExample.Spaces.HewittCondensedRudinArc
 public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
 public import TopologyByExample.Spaces.HewittStarIndiscreteTail
-public import TopologyByExample.Spaces.HighDimDispersionPartition
-import TopologyByExample.Spaces.IrrationalCoordinatePlane
+public import TopologyByExample.Spaces.TinyBundle021
+import TopologyByExample.Spaces.TinyBundle006
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 import TopologyByExample.Theorems.Consolidated.GeneralLayer029

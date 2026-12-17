@@ -8,7 +8,7 @@ module
 import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Data.Set.Card
 public import Mathlib.Topology.WithTopology
-public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.TinyBundle012
 public import TopologyByExample.Spaces.CountableExceptionHedgehog
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CountableDispersionSet

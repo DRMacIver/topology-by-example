@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.TinyBundle010
 
 /-!
 # Finite removal in biconnected spaces without a dispersion point

@@ -18,7 +18,7 @@ public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Katetov
+public import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.SparseTwin011
 public import TopologyByExample.Theorems.SparseTwin012

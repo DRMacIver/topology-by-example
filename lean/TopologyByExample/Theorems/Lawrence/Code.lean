@@ -7,7 +7,7 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.Lawrence.PressingDown
+public import TopologyByExample.Theorems.TinyBundle001
 public import TopologyByExample.Theorems.SparseTwin005
 public import TopologyByExample.Theorems.SparseTwin023
 

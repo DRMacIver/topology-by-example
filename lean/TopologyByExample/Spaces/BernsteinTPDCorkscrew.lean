@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
-public import TopologyByExample.Spaces.BernsteinPlane
-public import TopologyByExample.Theorems.CountableClosedMetacompactCover
+public import TopologyByExample.Spaces.TinyBundle003
+public import TopologyByExample.Theorems.TinyBundle018
 
 /-!
 # The Bernstein totally path-disconnected corkscrew

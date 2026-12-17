@@ -8,12 +8,12 @@ module
 import TopologyByExample.Theorems.BiconnectedFiniteRemoval
 public import TopologyByExample.Theorems.BinaryHomology
 public import TopologyByExample.Theorems.CWComplexExclusions
-import TopologyByExample.Theorems.CompactBiconnectedObstructions
+import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.CutPoints
 import all TopologyByExample.Theorems.NotT1BiconnectedNoDispersion
 public import TopologyByExample.Theorems.PairLoops
-public import TopologyByExample.Theorems.PathDispersion
-import TopologyByExample.Theorems.T1BiconnectedTPD
+public import TopologyByExample.Theorems.TinyBundle007
+import TopologyByExample.Theorems.TinyBundle008
 
 /-!
 # Homotopy groups of biconnected spaces

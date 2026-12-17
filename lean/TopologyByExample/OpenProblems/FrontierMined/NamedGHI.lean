@@ -18,7 +18,7 @@ public import TopologyByExample.Spaces.HewittStarIndiscreteTail
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.IntegerBroom
-public import TopologyByExample.Spaces.IrrationalCoordinatePlane
+public import TopologyByExample.Spaces.TinyBundle006
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 

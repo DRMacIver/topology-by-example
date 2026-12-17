@@ -17,8 +17,8 @@ import TopologyByExample.Spaces.CompleteErdosHomeomorphisms
 public import TopologyByExample.Spaces.DeletedRatNiemytzkiHomeomorphisms
 public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.SeqCompactCorkscrewHomeomorphisms
-public import TopologyByExample.Spaces.DispersionDoubleHomeomorphisms
-public import TopologyByExample.Spaces.RSWHomeoGroup
+public import TopologyByExample.Spaces.TinyBundle018
+public import TopologyByExample.Spaces.TinyBundle016
 import TopologyByExample.Spaces.DuncanSpaceHomeomorphisms
 import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.CompactOpen
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
@@ -28,12 +28,12 @@ public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
 public import TopologyByExample.Spaces.KnasterOmegaOneBouquet
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
-public import TopologyByExample.Spaces.KuleszaComposition
+public import TopologyByExample.Spaces.TinyBundle010
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Theorems.Consolidated.CompactOpen
 import TopologyByExample.Theorems.HomeomorphismGroupExamples3
-public import TopologyByExample.Theorems.IsolatedComposition
+public import TopologyByExample.Theorems.TinyBundle036
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CompactOpenQuestions`

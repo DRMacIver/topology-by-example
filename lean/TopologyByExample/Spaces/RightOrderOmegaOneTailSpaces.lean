@@ -23,7 +23,7 @@ public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Spaces.SparseTwin028
 import TopologyByExample.Spaces.SparseTwin029
 public import TopologyByExample.Spaces.SparseTwin034
-import TopologyByExample.Theorems.HalfDiscArcs
+import TopologyByExample.Theorems.TinyBundle033
 public import TopologyByExample.Theorems.HasClosedPoint
 import TopologyByExample.Theorems.Indiscrete
 import TopologyByExample.Theorems.PathToArc

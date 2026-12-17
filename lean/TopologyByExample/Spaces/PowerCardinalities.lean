@@ -13,7 +13,7 @@ public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.OmegaOnePower
-public import TopologyByExample.Theorems.CardinalityTransfers
+public import TopologyByExample.Theorems.TinyBundle026
 
 /-!
 # `TopologyByExample.Spaces.PowerCardinalities`

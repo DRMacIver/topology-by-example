@@ -13,7 +13,7 @@ public import Mathlib.Topology.Separation.Connected
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
+public import TopologyByExample.Theorems.TinyBundle029
 public import TopologyByExample.Theorems.SparseTwin005
 
 /-!

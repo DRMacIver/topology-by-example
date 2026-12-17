@@ -8,8 +8,8 @@ module
 public import Mathlib.Topology.Separation.PerfectlyNormal
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CoordinateCardinalities
-public import TopologyByExample.Theorems.DoubleJonesMetacompact
-public import TopologyByExample.Theorems.DoubleJonesProperties
+public import TopologyByExample.Theorems.TinyBundle014
+public import TopologyByExample.Theorems.TinyBundle010
 
 /-!
 # Thomas's corkscrew

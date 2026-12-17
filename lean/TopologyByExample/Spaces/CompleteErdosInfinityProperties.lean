@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CompleteErdosClopen
-public import TopologyByExample.Spaces.CompleteErdosInfinity
+public import TopologyByExample.Spaces.TinyBundle012
+public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
+public import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # `TopologyByExample.Spaces.CompleteErdosInfinityProperties`

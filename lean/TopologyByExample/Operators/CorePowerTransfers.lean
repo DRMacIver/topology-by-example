@@ -10,7 +10,7 @@ public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.NovakNotNormal
-public import TopologyByExample.Spaces.NovakProducts
+public import TopologyByExample.Spaces.TinyBundle017
 public import TopologyByExample.Spaces.OpcSequentialFan
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.SequentialFan

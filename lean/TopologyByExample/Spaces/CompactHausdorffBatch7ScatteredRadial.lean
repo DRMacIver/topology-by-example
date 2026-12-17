@@ -17,9 +17,9 @@ public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Katetov
+public import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
+public import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # Batch 7 Parcel B: Arhangel'skiĭ free sequences, `TodorcevicStrongS × (ω + 1)`, and Nyikos–Bella

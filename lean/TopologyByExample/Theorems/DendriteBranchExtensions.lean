@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.FiniteArcCovers
-public import TopologyByExample.Theorems.SinglePointBoundaries
+public import TopologyByExample.Theorems.TinyBundle066
+public import TopologyByExample.Theorems.TinyBundle056
 public import TopologyByExample.Theorems.SparseTwin005
 
 /-!

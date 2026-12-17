@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.SparseTwin022
-public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.TinyBundle036
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.SparseTwin044

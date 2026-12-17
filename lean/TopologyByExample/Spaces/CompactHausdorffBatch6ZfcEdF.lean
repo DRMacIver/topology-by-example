@@ -20,7 +20,7 @@ import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.TinyBundle019
 import TopologyByExample.Theorems.SeparationVariants
 
 /-!

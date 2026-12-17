@@ -14,21 +14,20 @@ public import TopologyByExample.Spaces.SparseTwin008
 public import TopologyByExample.Spaces.SparseTwin034
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CdhOrbits
+public import TopologyByExample.Theorems.TinyBundle063
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
-public import TopologyByExample.Theorems.PolishHomogeneousDispersion
+public import TopologyByExample.Theorems.TinyBundle017
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
 public import TopologyByExample.Theorems.PolishSpacesProperties
 import all TopologyByExample.Theorems.PolishSpacesSmallStrata
-public import TopologyByExample.Theorems.SeparatedActions
+public import TopologyByExample.Theorems.TinyBundle039
 public import TopologyByExample.Theorems.SparseTwin007
-public import TopologyByExample.Theorems.TriageBatch5Theorems
-public import TopologyByExample.Theorems.TriageBatch6Theorems
+public import TopologyByExample.Theorems.TinyBundle024
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle029`

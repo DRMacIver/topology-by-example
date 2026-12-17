@@ -16,19 +16,19 @@ public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ClopenTransversalSeed
-public import TopologyByExample.Spaces.CompleteErdosInfinity
+public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Spaces.CompleteQBranchingTree.Noncompact
 public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Spaces.DyadicL2Group
 public import TopologyByExample.Spaces.RSWPol
 import TopologyByExample.Spaces.RigidCompactCombAttachment
-import TopologyByExample.Theorems.BiconnectedProducts
+import TopologyByExample.Theorems.TinyBundle018
 import TopologyByExample.Theorems.SparseTwin045
-import TopologyByExample.Theorems.CompactBiconnectedObstructions
+import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.Consolidated.Deep
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
-public import TopologyByExample.Theorems.DendriteArcs
+public import TopologyByExample.Theorems.TinyBundle053
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesCore

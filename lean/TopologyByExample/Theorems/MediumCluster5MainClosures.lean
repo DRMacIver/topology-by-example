@@ -27,7 +27,7 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RayExtensionComb
 public import TopologyByExample.Spaces.ScatteredDoubleInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
-public import TopologyByExample.Spaces.SolomonCovering
+public import TopologyByExample.Spaces.TinyBundle008
 public import TopologyByExample.Spaces.SolomonVariant
 public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Theorems.ArcConnectedness

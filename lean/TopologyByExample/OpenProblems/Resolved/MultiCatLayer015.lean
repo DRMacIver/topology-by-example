@@ -33,8 +33,8 @@ import TopologyByExample.Theorems.CompactParacompactProfiles
 import TopologyByExample.Theorems.Consolidated.Sweep29
 import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.ExcludedPointTopologies
-import TopologyByExample.Theorems.FinalTopologyArcs
-import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.TinyBundle032
+import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OrderIntervals
 import TopologyByExample.Theorems.PolishSpacesExclusionsV3
@@ -43,10 +43,10 @@ import TopologyByExample.Theorems.PolishSpacesOperators2
 public import TopologyByExample.Theorems.PolishSpacesPseudoArc
 import TopologyByExample.Theorems.PolishSpacesSmallStrata
 import TopologyByExample.Theorems.RightOrderSourceRepresentatives
-import TopologyByExample.Theorems.ScatteredObstructions
-import TopologyByExample.Theorems.TriageBatch3Theorems
-public import TopologyByExample.Theorems.TriageBatch5Theorems
-public import TopologyByExample.Theorems.TriageBatch9Theorems
+import TopologyByExample.Theorems.TinyBundle008
+import TopologyByExample.Theorems.TinyBundle046
+public import TopologyByExample.Theorems.TinyBundle024
+public import TopologyByExample.Theorems.TinyBundle055
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer015`

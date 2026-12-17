@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Theorems.PerfectlyNormalCompact
-public import TopologyByExample.Theorems.UniformConeLocalProperties
-public import TopologyByExample.Theorems.UniformConeProduct
+public import TopologyByExample.Theorems.TinyBundle019
+public import TopologyByExample.Theorems.TinyBundle044
 
 /-!
 # Compact perfectly normal uniform cones

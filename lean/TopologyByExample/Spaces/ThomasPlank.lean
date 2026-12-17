@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.DeletedProduct
+public import TopologyByExample.Theorems.TinyBundle040
 
 /-!
 # The Thomas plank

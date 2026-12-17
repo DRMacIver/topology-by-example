@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.PerfectlyNormalCompact
+public import TopologyByExample.Theorems.TinyBundle019
 
 /-!
 # Compact cones with a pathless height

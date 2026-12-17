@@ -13,7 +13,7 @@ public import TopologyByExample.Spaces.DowVanMillEDDowker.Main
 public import TopologyByExample.Spaces.DowVanMillEDDowker.PSpaceLift
 public import TopologyByExample.Spaces.SigmaProductCantorCube
 public import TopologyByExample.Spaces.TychonoffPlank
-public import TopologyByExample.Theorems.BoundingScale
+public import TopologyByExample.Theorems.TinyBundle047
 public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Theorems.SparseTwin010
 

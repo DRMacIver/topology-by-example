@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.ScottCompleteLattice
+public import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # A nonsober countable Scott lattice

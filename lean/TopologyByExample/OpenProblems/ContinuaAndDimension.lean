@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Definitions
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Theorems.Dendrites
+public import TopologyByExample.Theorems.TinyBundle052
 
 /-!
 # Open Problems in Continuum Theory, Vietoris Hyperspaces, and Classical Dimension Theory

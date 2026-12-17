@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.Spaces.SorgenfreyPlane
-public import TopologyByExample.Theorems.ConvexLocalArcs
+public import TopologyByExample.Theorems.TinyBundle007
 public import TopologyByExample.Theorems.SparseTwin003
 public import TopologyByExample.Theorems.SparseTwin009
 

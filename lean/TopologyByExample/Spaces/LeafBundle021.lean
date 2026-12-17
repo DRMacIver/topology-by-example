@@ -31,7 +31,7 @@ public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.PolishBiconnectedVL.MetricIdentification
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.StoneCechClosedCopies
+public import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle021`

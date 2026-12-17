@@ -8,7 +8,7 @@ module
 public import Mathlib.Data.Nat.Pairing
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableClopenSeparation
-public import TopologyByExample.Theorems.DiscreteCompactExtensionHeightPreservation
+public import TopologyByExample.Theorems.TinyBundle043
 public import TopologyByExample.Theorems.OrdinalLadderDiscrete
 public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.SparseTwin048
@@ -43,6 +43,7 @@ open Set Filter Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- Positions of the new points inside a countable block. -/
 abbrev NewIndex := ℕ × ℕ
@@ -138,6 +139,7 @@ open Set Filter Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- An earlier separation set and the exact part of the space where it is closed. -/
 structure SeparationSet (a : OmegaOne) [TopologicalSpace (InitialStrip a)] where
@@ -262,6 +264,7 @@ open Set
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- Block index, finite ordinal position, and vertical height. -/
 abbrev Point := OmegaOne × NewIndex
@@ -362,6 +365,7 @@ open Set Filter Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- The coherent completed stages strictly before a specified block. -/
 structure History (a : OmegaOne) where
@@ -504,6 +508,7 @@ open Set Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- Open initial rectangles give open initial first-coordinate strips. -/
 theorem isOpen_first_lt {a : OmegaOne} [TopologicalSpace (InitialStrip a)]
@@ -615,6 +620,7 @@ open Set Filter Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 namespace SuccessorPieces
 
@@ -769,6 +775,7 @@ open Set Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- A fixed bounded subset of the original carrier, with its closedness height. -/
 structure Record where
@@ -900,6 +907,7 @@ open Set Filter Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- Indices for the one `Z` record and the two sequences `W` and `G`. -/
 abbrev BookIndex := Unit ⊕ (ℕ ⊕ ℕ)
@@ -1034,6 +1042,7 @@ open Set Filter Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- The actual countable set scheduled at a nonzero block boundary. -/
 def scheduled (E : StripEnumeration) (a : OmegaOne) (ha : 0 < a.toOrd.val) : Set Point :=
@@ -1094,6 +1103,7 @@ open Set Filter Topology
 namespace TopologyByExample.NyikosDowker.StageDatum
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable {a : OmegaOne} (h : ∀ b, b < a → StageDatum b)
 variable (hg : ∀ b (hb : b < a), (h b hb).Good (fun c hc ↦ h c (hc.trans hb)))

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Spaces.CompleteErdosTruncation
+public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.SparseTwin053

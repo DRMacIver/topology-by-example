@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
-public import TopologyByExample.Cardinals.LargePowerPlateauBase
+public import TopologyByExample.Cardinals.TinyBundle005
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

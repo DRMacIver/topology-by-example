@@ -35,7 +35,7 @@ public import TopologyByExample.Operators.WedgeBlowUpCovering
 import TopologyByExample.Spaces.CWManifoldLandmarks
 import TopologyByExample.Spaces.CofiniteNat
 import TopologyByExample.Spaces.DomainTheorySpaces
-import TopologyByExample.Spaces.DoubleEndpointUS
+import TopologyByExample.Spaces.TinyBundle011
 import TopologyByExample.Spaces.TopologistsSineCurveChain
 import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Consolidated.PseudoArcExtension
@@ -45,7 +45,7 @@ import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.HomeomorphismGroupBoost
 import TopologyByExample.Theorems.HomeomorphismGroupExamples
 import TopologyByExample.Theorems.HomeomorphismGroupOperators
-import TopologyByExample.Theorems.LongOrderArcs
+import TopologyByExample.Theorems.TinyBundle035
 import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim

@@ -28,7 +28,7 @@ public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
 public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
 public import TopologyByExample.Spaces.MooreLSpace.Oscillation
 public import TopologyByExample.Spaces.MooreLSpace.Space
-public import TopologyByExample.Spaces.NovakScattered
+public import TopologyByExample.Spaces.TinyBundle017
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.OrdinalFan
@@ -46,7 +46,7 @@ public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 import all TopologyByExample.Spaces.WilanskyUltrafilterSpace
-public import TopologyByExample.Theorems.ClosedDiscreteContinuum
+public import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.ClosedRetracts
 import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.CoordinateCardinalities
@@ -54,7 +54,7 @@ public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.ExactCardinalityTransfers
+public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RightOrderTopologies

@@ -12,7 +12,7 @@ public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.MichaelLine
-public import TopologyByExample.Spaces.NovakProperties
+public import TopologyByExample.Spaces.TinyBundle016
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
 public import TopologyByExample.Spaces.SorgenfreyLine

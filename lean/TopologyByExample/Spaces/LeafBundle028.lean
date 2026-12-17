@@ -9,7 +9,7 @@ public import Mathlib.Topology.Homotopy.Path
 import Mathlib.Topology.MetricSpace.CantorScheme
 public import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.Metrizable.Real
-public import TopologyByExample.Spaces.VanMill.Connected
+public import TopologyByExample.Spaces.TinyBundle002
 public import TopologyByExample.Spaces.VanMill.Main
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.Disconnectedness

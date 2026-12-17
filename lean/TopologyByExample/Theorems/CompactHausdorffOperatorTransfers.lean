@@ -17,15 +17,13 @@ public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Katetov
+public import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.StoneCechClosedCopies
-public import TopologyByExample.Theorems.StoneCechRemainderInterface
+public import TopologyByExample.Theorems.TinyBundle023
+public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.UniformConeCovering
-public import TopologyByExample.Theorems.UniformConeLocalProperties
-public import TopologyByExample.Theorems.UniformConeMetacompact
-public import TopologyByExample.Theorems.UniformConePaths
-public import TopologyByExample.Theorems.UniformConeProduct
+public import TopologyByExample.Theorems.TinyBundle044
+public import TopologyByExample.Theorems.TinyBundle039
 public import TopologyByExample.Theorems.UniformConeTransfers
 
 /-!

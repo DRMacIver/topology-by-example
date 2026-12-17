@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.ComponentHomology
 public import TopologyByExample.Theorems.Develop
 import all TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SmallCardinalities
+public import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # Homotopy and dimension of spaces with at most three points

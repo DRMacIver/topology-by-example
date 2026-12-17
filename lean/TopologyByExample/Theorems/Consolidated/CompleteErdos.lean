@@ -11,7 +11,7 @@ public import Mathlib.Data.Set.Countable
 public import Mathlib.Order.Filter.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import TopologyByExample.Spaces.SparseTwin013
-public import TopologyByExample.Spaces.ErdosNormTopology
+public import TopologyByExample.Spaces.TinyBundle001
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin021
 

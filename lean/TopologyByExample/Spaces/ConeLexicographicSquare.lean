@@ -20,7 +20,7 @@ import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.TinyBundle019
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.SeparationVariants
 

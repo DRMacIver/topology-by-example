@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Spaces.NonseparableRigidCW
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
 public import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.SparseTwin019
+public import TopologyByExample.Theorems.TinyBundle020
 
 /-!
 # Doubling a cut point on one side

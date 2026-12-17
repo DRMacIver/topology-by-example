@@ -11,7 +11,7 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
 import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.SparseTwin001
-public import TopologyByExample.Spaces.CompleteErdosInfinity
+public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 import TopologyByExample.Spaces.CompleteQBranchingTree.FixedPoint
 import TopologyByExample.Spaces.CompleteQBranchingTree.Noncompact
@@ -39,7 +39,7 @@ public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesDimDecomp
 public import TopologyByExample.Theorems.PolishSpacesOperators
 public import TopologyByExample.Theorems.PolishSpacesSphereRP2
-public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
+public import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedPolishPart02`

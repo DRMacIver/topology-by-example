@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.TinyBundle012
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.HomeomorphInvariance

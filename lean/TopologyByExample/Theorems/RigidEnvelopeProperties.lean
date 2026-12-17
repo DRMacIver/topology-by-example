@@ -12,7 +12,7 @@ public import TopologyByExample.Theorems.ApexConsequences
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CountableObstructions
 public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.WeakConvergence
+public import TopologyByExample.Theorems.TinyBundle015
 
 /-!
 # Local and global obstructions in the rigid envelope

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CountablyMetacompactProducts
+public import TopologyByExample.Theorems.TinyBundle027
 import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.SolomonVariantLevels
+public import TopologyByExample.Theorems.TinyBundle042
 
 /-!
 # A countably metacompact variant of Solomon's space

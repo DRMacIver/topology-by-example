@@ -16,7 +16,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.ClopenBackAndForth
+public import TopologyByExample.Theorems.TinyBundle016
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
@@ -30,7 +30,7 @@ public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.SparseTwin083
-public import TopologyByExample.Theorems.RemainderParovicenko
+public import TopologyByExample.Theorems.TinyBundle033
 public import TopologyByExample.Theorems.ScatteredMetricRefinement
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SuslinTreeCompletion

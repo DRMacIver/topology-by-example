@@ -50,8 +50,8 @@ import TopologyByExample.Theorems.SparseTwin085
 import TopologyByExample.Theorems.TriageBatch2Theorems
 import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-import TopologyByExample.Theorems.WeakConvergence
-import TopologyByExample.Theorems.WeightBounds
+import TopologyByExample.Theorems.TinyBundle015
+import TopologyByExample.Theorems.TinyBundle067
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer001`

@@ -11,6 +11,7 @@ public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.PuncturedPlane
 import all TopologyByExample.Theorems.SingularHomologyMayerVietoris
+import all TopologyByExample.Theorems.SingularHomologySubdivision
 public import TopologyByExample.Theorems.SparseTwin029
 public import TopologyByExample.Theorems.WeaklyLindelof
 

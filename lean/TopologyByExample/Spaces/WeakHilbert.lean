@@ -11,8 +11,8 @@ public import Mathlib.Analysis.LocallyConvex.WeakSpace
 public import Mathlib.Analysis.Normed.Module.WeakDual
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.ConvexLocalArcs
-public import TopologyByExample.Theorems.RealCardinalities
+public import TopologyByExample.Theorems.TinyBundle007
+public import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # The real separable Hilbert space in its weak topology

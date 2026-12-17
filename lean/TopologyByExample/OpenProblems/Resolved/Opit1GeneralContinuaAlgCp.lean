@@ -16,7 +16,7 @@ import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
 import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Theorems.Consolidated.TbeOp0051
-public import TopologyByExample.Theorems.IndecomposableInverseLimits
+public import TopologyByExample.Theorems.TinyBundle037
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit1GeneralContinuaAlgCp`

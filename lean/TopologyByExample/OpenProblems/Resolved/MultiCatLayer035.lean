@@ -39,8 +39,8 @@ import TopologyByExample.Spaces.DiscreteReals
 import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.StationaryStaircase
 public import TopologyByExample.Spaces.TsabanDSpace
-public import TopologyByExample.Theorems.AnticompactCoherent
-import TopologyByExample.Theorems.BingMetrization
+public import TopologyByExample.Theorems.TinyBundle012
+import TopologyByExample.Theorems.TinyBundle044
 import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
@@ -48,7 +48,7 @@ import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Consolidated.OcaTrivial
 public import TopologyByExample.Theorems.CorsonCcc.Independence
-public import TopologyByExample.Theorems.CorsonCompactGroups
+public import TopologyByExample.Theorems.TinyBundle060
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DomainTheoryCore
@@ -58,10 +58,10 @@ public import TopologyByExample.Theorems.FewerThanContinuum
 import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.LindelofSubparacompact
+public import TopologyByExample.Theorems.TinyBundle004
 import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.PerfectCardinality
+import TopologyByExample.Theorems.TinyBundle005
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
 public import TopologyByExample.Theorems.SparseTwin044

@@ -13,8 +13,8 @@ public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Defs
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Theorems.Composants
-public import TopologyByExample.Theorems.NestedSubcontinua
+public import TopologyByExample.Theorems.TinyBundle045
+public import TopologyByExample.Theorems.TinyBundle008
 public import TopologyByExample.Theorems.SparseTwin011
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import all TopologyByExample.Theorems.PolishSpacesPseudoArc

@@ -11,9 +11,9 @@ public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.HahnMazurkiewicz
-public import TopologyByExample.Theorems.MetricSigmaBasis
+public import TopologyByExample.Theorems.TinyBundle009
 import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.WeightBounds
+public import TopologyByExample.Theorems.TinyBundle067
 
 /-!
 # A nonseparable completely metrizable rigid space

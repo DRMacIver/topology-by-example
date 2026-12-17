@@ -30,8 +30,8 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.NowhereSeparable
-public import TopologyByExample.Theorems.OrdConnectedCofinal
+public import TopologyByExample.Theorems.TinyBundle004
+public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.SparseTwin083
 
 /-!

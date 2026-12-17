@@ -40,7 +40,7 @@ public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
-import TopologyByExample.Theorems.CuratedPruningPass2
+import TopologyByExample.Theorems.TinyBundle064
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
@@ -103,7 +103,7 @@ public import TopologyByExample.Theorems.SparseTwin059
 public import TopologyByExample.Theorems.SparseTwin061
 public import TopologyByExample.Theorems.SparseTwin064
 public import TopologyByExample.Theorems.SparseTwin070
-import TopologyByExample.Theorems.SparseTwin073
+import TopologyByExample.Theorems.TinyBundle005
 public import TopologyByExample.Theorems.SparseTwin076
 public import TopologyByExample.Theorems.SparseTwin077
 public import TopologyByExample.Theorems.SparseTwin078

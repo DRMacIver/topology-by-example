@@ -10,10 +10,10 @@ public import Mathlib.Topology.ClopenBox
 public import Mathlib.Topology.MetricSpace.Perfect
 public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.Perfect
-public import TopologyByExample.Theorems.MillerComposants
+public import TopologyByExample.Theorems.TinyBundle047
 public import TopologyByExample.Theorems.MillerFreshPoints
 public import TopologyByExample.Theorems.SparseTwin038
-public import TopologyByExample.Theorems.SparseTwin040
+public import TopologyByExample.Theorems.TinyBundle002
 
 /-!
 # Complete metric biconnected space theorems (part 1)

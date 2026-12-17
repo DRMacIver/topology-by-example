@@ -8,7 +8,7 @@ module
 import Mathlib.Topology.TietzeExtension
 import Mathlib.Topology.UrysohnsLemma
 import TopologyByExample.Operators.OnePoint
-import TopologyByExample.Spaces.SparseTwin044
+import TopologyByExample.Spaces.TinyBundle006
 public import TopologyByExample.Spaces.StoneCechNaturals
 import TopologyByExample.Spaces.StoneCechRemainder
 import TopologyByExample.Theorems.CompactHausdorffClasses
@@ -19,7 +19,7 @@ import TopologyByExample.Theorems.CompactHausdorffTransfers
 import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SparseTwin002
-import TopologyByExample.Theorems.StoneCechClosedCopies
+import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # Landmark Convergence and F-Space ZFC Compact Hausdorff Spaces

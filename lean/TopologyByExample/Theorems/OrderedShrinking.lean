@@ -7,7 +7,7 @@ module
 
 import all TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
-public import TopologyByExample.Theorems.OmegaOneShrinking
+public import TopologyByExample.Theorems.TinyBundle057
 public import TopologyByExample.Theorems.OrderPairs
 
 /-!

@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.EuclideanEmbedding
+public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomologyPairs
 import all TopologyByExample.Theorems.HomologyPairs

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.CpDefinitions
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.GridProperties
 
 /-!

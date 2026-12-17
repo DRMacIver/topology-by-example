@@ -7,12 +7,12 @@ module
 
 public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 public import Mathlib.Topology.UniformSpace.HeineCantor
-public import TopologyByExample.Theorems.LocalArcBasics
+public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.SparseTwin003
 public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.SparseTwin008
-public import TopologyByExample.Theorems.SparseTwin019
+public import TopologyByExample.Theorems.TinyBundle020
 
 /-!
 # `TopologyByExample.Theorems.HahnMazurkiewicz`

@@ -12,7 +12,7 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.OnePointCompactification
+import TopologyByExample.Theorems.TinyBundle012
 import TopologyByExample.Theorems.OrderIntervals
 import TopologyByExample.Theorems.Paracompactness
 

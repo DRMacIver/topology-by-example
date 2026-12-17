@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.OscillatoryGraphTopology
 public import TopologyByExample.Theorems.SparseTwin009

@@ -18,7 +18,7 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
+public import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # Nyikos–Soukup–Veličković `T₅*` `γℕ` compactum and `OCA` refutation

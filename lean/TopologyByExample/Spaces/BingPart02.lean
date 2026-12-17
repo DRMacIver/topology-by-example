@@ -12,7 +12,7 @@ public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
-import TopologyByExample.Theorems.DoubleJonesMetacompact
+import TopologyByExample.Theorems.TinyBundle014
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.KnasterDowkerBouquet

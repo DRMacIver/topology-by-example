@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.DoubleEndpointUS
+public import TopologyByExample.Spaces.TinyBundle011
 public import TopologyByExample.Spaces.StoneCechNaturals
 
 /-!

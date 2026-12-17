@@ -7,12 +7,11 @@ module
 
 public import Mathlib.Topology.Order.OrderClosed
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Theorems.CountablyMetacompactProducts
+public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.PathlessCone
-public import TopologyByExample.Theorems.PathlessConeConnected
-public import TopologyByExample.Theorems.PathlessConeRegular
+public import TopologyByExample.Theorems.TinyBundle019
+public import TopologyByExample.Theorems.TinyBundle028
 import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
 

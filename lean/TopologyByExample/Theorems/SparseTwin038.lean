@@ -8,7 +8,7 @@ module
 public import Mathlib.Data.Finset.Image
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.Topology.Perfect
-public import TopologyByExample.Theorems.SparseTwin040
+public import TopologyByExample.Theorems.TinyBundle002
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin038`

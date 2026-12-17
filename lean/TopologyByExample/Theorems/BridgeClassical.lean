@@ -8,7 +8,7 @@ module
 import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.FanCardinality
+public import TopologyByExample.Theorems.TinyBundle014
 public import TopologyByExample.Theorems.SparseTwin025
 
 /-!

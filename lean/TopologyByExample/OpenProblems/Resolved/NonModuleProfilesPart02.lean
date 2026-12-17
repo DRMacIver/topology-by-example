@@ -16,17 +16,17 @@ import TopologyByExample.Spaces.CofiniteNat
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.StoneCechNaturals
 import TopologyByExample.Theorems.CompactHausdorffProperties
-import TopologyByExample.Theorems.FixedPointProperty
+import TopologyByExample.Theorems.TinyBundle021
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.MetricRealcompactness
-import TopologyByExample.Theorems.PSpaceAnticompact
+import TopologyByExample.Theorems.TinyBundle015
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PseudoProperties
 import TopologyByExample.Theorems.SparseTwin085
 import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.StoneCechClosedCopies
+import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.NonModuleProfilesPart02`

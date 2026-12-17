@@ -31,8 +31,8 @@ public import TopologyByExample.OpenProblems.TopologicalGroups
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.DiscreteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportFilters
-public import TopologyByExample.Spaces.HomogeneousCellularity.CardinalInvariants
-import TopologyByExample.Theorems.AnticompactCoherent
+public import TopologyByExample.Spaces.TinyBundle014
+import TopologyByExample.Theorems.TinyBundle012
 import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 import TopologyByExample.Theorems.CompactHausdorffCore
@@ -54,8 +54,8 @@ import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Theorems.SparseTwin016
 import TopologyByExample.Theorems.SparseTwin047
-public import TopologyByExample.Theorems.TailCompactness
-import TopologyByExample.Theorems.WeakConvergence
+public import TopologyByExample.Theorems.TinyBundle069
+import TopologyByExample.Theorems.TinyBundle015
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer003`

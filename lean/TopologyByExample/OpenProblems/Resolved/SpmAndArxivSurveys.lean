@@ -24,7 +24,7 @@ import TopologyByExample.Theorems.Consolidated.GeneralLayer013
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer038
 import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.MrowkaBoundingNonEmbedding
+public import TopologyByExample.Theorems.TinyBundle031
 import TopologyByExample.Theorems.SparseTwin012
 
 /-!

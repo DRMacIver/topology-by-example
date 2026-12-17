@@ -11,7 +11,7 @@ public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Spaces.MooreLSpace.HereditarilyLindelof
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Morita.LemmaG
+public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.SparseTwin042
 public import TopologyByExample.Theorems.SparseTwin062
 

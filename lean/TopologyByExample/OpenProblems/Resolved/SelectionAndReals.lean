@@ -20,7 +20,7 @@ public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.OrdinalCardinalities
-import TopologyByExample.Theorems.SpecialLuzinProduct
+import TopologyByExample.Theorems.TinyBundle065
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SelectionAndReals`

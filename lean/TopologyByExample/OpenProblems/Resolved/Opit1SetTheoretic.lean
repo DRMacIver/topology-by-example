@@ -20,7 +20,7 @@ public import TopologyByExample.OpenProblems.Opit1SetTheoretic
 public import TopologyByExample.OpenProblems.Resolved.Helpers.MaMetaLindelof
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Spaces.SpecialWalkTree.Tree
+public import TopologyByExample.Spaces.TinyBundle019
 public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
@@ -35,8 +35,8 @@ public import TopologyByExample.Theorems.SparseTwin059
 public import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
 public import TopologyByExample.Theorems.FirstCountableNormalCwhSingular
-public import TopologyByExample.Theorems.MooreProductNotCountableUnionMetrizable
-public import TopologyByExample.Theorems.NovakDisjointSupports
+public import TopologyByExample.Theorems.TinyBundle037
+public import TopologyByExample.Theorems.TinyBundle033
 public import TopologyByExample.Theorems.SparseTwin023
 public import TopologyByExample.Theorems.SparseTwin001
 public import TopologyByExample.Theorems.TorontoTraces

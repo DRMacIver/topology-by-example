@@ -12,7 +12,7 @@ public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Theorems.SparseTwin003
 public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.StonePower
+public import TopologyByExample.Theorems.TinyBundle043
 
 /-!
 # The continuum power of the discrete natural numbers

@@ -7,13 +7,13 @@ module
 
 public import TopologyByExample.Spaces.SorgenfreyLine
 import TopologyByExample.Spaces.SorgenfreyPlane
-public import TopologyByExample.Theorems.SpaceProperties.ArclessDispersion
-public import TopologyByExample.Theorems.SpaceProperties.CofinitePowerCoherent
+public import TopologyByExample.Theorems.TinyBundle058
+public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.SpaceProperties.DeletedPlankRadial
 public import TopologyByExample.Theorems.SpaceProperties.LineTwoOriginsPowerArc
-public import TopologyByExample.Theorems.SpaceProperties.MysiorCantorBendixson
+public import TopologyByExample.Theorems.TinyBundle016
 public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
-public import TopologyByExample.Theorems.SpaceProperties.PseudoArcPowerDim
+public import TopologyByExample.Theorems.TinyBundle025
 public import TopologyByExample.Theorems.SparseTwin075
 
 /-!

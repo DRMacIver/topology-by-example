@@ -9,7 +9,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.SparseTwin029
 public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.SparseTwin057
+public import TopologyByExample.Theorems.TinyBundle012
 
 /-!
 # Closed-subspace inheritance and a divisor obstruction for fully T₄

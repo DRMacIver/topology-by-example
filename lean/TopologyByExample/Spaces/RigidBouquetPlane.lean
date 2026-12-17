@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.Theorems.BinaryHomotopy
-public import TopologyByExample.Theorems.FixedPointProduct
+public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.RigidRetraction
 
 /-!

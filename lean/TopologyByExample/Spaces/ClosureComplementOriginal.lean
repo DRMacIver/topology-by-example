@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Separation.PerfectlyNormal
-public import TopologyByExample.Spaces.ClosureComplementSubsets
-public import TopologyByExample.Spaces.Rationals
+public import TopologyByExample.Spaces.TinyBundle012
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.SparseTwin009

@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.CountableDenseLinearOrder
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableDispersionSet

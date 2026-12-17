@@ -9,7 +9,7 @@ public import TopologyByExample.Spaces.MillerBiconnectedSet
 public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.T1BiconnectedTPD
+public import TopologyByExample.Theorems.TinyBundle008
 
 /-!
 # Biconnectedness-preserving refinements of Miller's planar biconnected set

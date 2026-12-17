@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.TietzeExtension
-public import TopologyByExample.Spaces.NovakCompleteNormal
+public import TopologyByExample.Spaces.TinyBundle019
 
 /-!
 # An extension obstruction to normality of Novak's space

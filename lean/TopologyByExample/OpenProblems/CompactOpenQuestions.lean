@@ -9,7 +9,7 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
-public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.KnasterRudinBouquet
@@ -33,9 +33,9 @@ public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.HewittCondensedComb
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
-public import TopologyByExample.Spaces.CompleteErdosInfinity
+public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
-public import TopologyByExample.Spaces.CompleteErdosSpace
+public import TopologyByExample.Spaces.TinyBundle010
 public import TopologyByExample.Spaces.ErdosNormExtension
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.SparseTwin006
@@ -43,7 +43,7 @@ public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.SparseTwin013
-public import TopologyByExample.Spaces.SparseTwin030
+public import TopologyByExample.Spaces.TinyBundle001
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.RSWPol
@@ -51,7 +51,7 @@ public import TopologyByExample.Spaces.KnasterOmegaOneBouquet
 public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.HewittCondensedCorkscrew
-public import TopologyByExample.Spaces.HewittNeighbourhoods
+public import TopologyByExample.Spaces.TinyBundle017
 public import TopologyByExample.Spaces.HewittCondensedLongPlank
 public import TopologyByExample.Spaces.LexicographicDowkerCone
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
@@ -59,8 +59,7 @@ public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.HewittCondensedRudinArc
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.SparseTwin018
-public import TopologyByExample.Spaces.IrrationalCoordinateArcs
-public import TopologyByExample.Spaces.IrrationalCoordinatePlane
+public import TopologyByExample.Spaces.TinyBundle006
 public import TopologyByExample.Spaces.IrrationalCoordinateProperties
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.RudinPart04
@@ -70,11 +69,10 @@ public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
 public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Spaces.NovakCompleteNormal
+public import TopologyByExample.Spaces.TinyBundle019
 public import TopologyByExample.Spaces.NovakNotNormal
-public import TopologyByExample.Spaces.NovakPair
-public import TopologyByExample.Spaces.NovakProperties
-public import TopologyByExample.Spaces.NovakSpace
+public import TopologyByExample.Spaces.TinyBundle016
+public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Spaces.RudinPart01
@@ -82,7 +80,7 @@ public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.UniformCorkscrewCone
-public import TopologyByExample.Spaces.WheelAdditionalProperties
+public import TopologyByExample.Spaces.TinyBundle009
 public import TopologyByExample.Spaces.WheelWithoutHub
 
 /-!

@@ -11,7 +11,7 @@ public import TopologyByExample.Spaces.SparseTwin032
 import TopologyByExample.Spaces.MooreLSpace.Space
 import TopologyByExample.Theorems.Consolidated.TbeOp0326
 public import TopologyByExample.Theorems.SparseTwin012
-import TopologyByExample.Theorems.Morita.LemmaG
+import TopologyByExample.Theorems.TinyBundle004
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0442`

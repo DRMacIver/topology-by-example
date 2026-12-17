@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.SequentialBridgeTree
+public import TopologyByExample.Spaces.TinyBundle017
 public import TopologyByExample.Theorems.SequentialCube
 
 /-!

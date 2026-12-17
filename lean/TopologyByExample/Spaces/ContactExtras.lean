@@ -10,7 +10,7 @@ public import TopologyByExample.Spaces.ContactAction
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.HomeomorphismGroupOperators
 import TopologyByExample.Theorems.SeparationVariants
-import TopologyByExample.Theorems.TriageBatch9Theorems
+import TopologyByExample.Theorems.TinyBundle055
 
 /-!
 # Adding isolated points to a connected translation space

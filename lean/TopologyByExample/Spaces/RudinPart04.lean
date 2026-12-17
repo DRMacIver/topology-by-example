@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
-import TopologyByExample.Theorems.DenseSubspaces
-import TopologyByExample.Theorems.NormalCountablyMetacompact
+import TopologyByExample.Theorems.TinyBundle001
+import TopologyByExample.Theorems.TinyBundle022
 
 /-!
 # Rudin's Dowker and related spaces (part 4)

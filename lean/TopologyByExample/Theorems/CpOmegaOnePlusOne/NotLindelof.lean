@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Algebra.Indicator
 public import TopologyByExample.Spaces.OmegaOnePlusOne
-public import TopologyByExample.Theorems.CpDefinitions
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!

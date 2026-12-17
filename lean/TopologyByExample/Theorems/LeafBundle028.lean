@@ -41,10 +41,10 @@ public import TopologyByExample.Spaces.SparseTwin025
 import all TopologyByExample.Spaces.SparseTwin025
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.CdhOrbits
-public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.TinyBundle063
+public import TopologyByExample.Theorems.TinyBundle036
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.PolishSmallContinuum
+public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesProperties

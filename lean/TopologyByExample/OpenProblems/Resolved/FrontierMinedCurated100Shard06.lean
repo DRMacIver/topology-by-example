@@ -104,7 +104,7 @@ public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HewittSequential
+public import TopologyByExample.Theorems.TinyBundle068
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -131,7 +131,7 @@ public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
 public import TopologyByExample.Theorems.SparseTwin004
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin050
+public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.SparseTwin083
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Separation

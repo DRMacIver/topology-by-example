@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.SparseTwin082
+public import TopologyByExample.Theorems.TinyBundle002
 
 /-!
 # Bridges from the catalogue definitions to the library

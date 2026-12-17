@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.DispersionExamples
+public import TopologyByExample.Theorems.TinyBundle035
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SmallClasses
 

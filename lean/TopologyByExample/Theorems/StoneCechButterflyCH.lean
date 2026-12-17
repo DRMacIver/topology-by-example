@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.StoneCechRemainder
+public import TopologyByExample.Theorems.TinyBundle016
 
 /-!
 # `TopologyByExample.Theorems.StoneCechButterflyCH`

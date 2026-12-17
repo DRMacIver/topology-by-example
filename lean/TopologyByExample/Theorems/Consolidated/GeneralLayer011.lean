@@ -25,7 +25,7 @@ public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Spaces.SparseTwin043
 public import TopologyByExample.Theorems.DeLaVega.GdeltaDensity
 public import TopologyByExample.Theorems.DowkerAlephTwo.Space
-public import TopologyByExample.Theorems.RemainderParovicenko
+public import TopologyByExample.Theorems.TinyBundle033
 public import TopologyByExample.Theorems.SparseTwin049
 public import TopologyByExample.Theorems.SparseTwin051
 public import TopologyByExample.Theorems.SparseTwin089

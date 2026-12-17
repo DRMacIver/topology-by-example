@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.OnePointCompactification
+public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.TwinPoints
 
 /-!

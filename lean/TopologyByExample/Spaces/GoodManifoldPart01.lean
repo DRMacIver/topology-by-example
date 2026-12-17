@@ -11,7 +11,7 @@ public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Theorems.ClubGuessingStarLevels
+public import TopologyByExample.Theorems.TinyBundle050
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.SparseTwin004
 public import TopologyByExample.Theorems.SparseTwin044

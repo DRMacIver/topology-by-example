@@ -11,7 +11,7 @@ public import Mathlib.Topology.Instances.ZMod
 public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.KatetovSequence
+public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishSpacesProperties

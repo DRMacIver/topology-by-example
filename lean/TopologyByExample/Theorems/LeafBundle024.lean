@@ -24,15 +24,15 @@ import all TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 import all TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.CutPoints
-public import TopologyByExample.Theorems.DieudonneRealcompact
+public import TopologyByExample.Theorems.TinyBundle061
 import all TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.EuclideanEmbedding
+public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 import all TopologyByExample.Theorems.MetricRealcompactness
-public import TopologyByExample.Theorems.MetricSigmaBasis
+public import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.ParacompactRealcompactness
 public import TopologyByExample.Theorems.PiBases
@@ -44,7 +44,7 @@ public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SeparationMore
 import all TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SparseTwin007
-public import TopologyByExample.Theorems.SparseTwin057
+public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.UltranormalAndRealcompact
 
 /-!

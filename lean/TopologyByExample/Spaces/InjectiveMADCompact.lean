@@ -8,8 +8,8 @@ module
 public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Order.Zorn
 public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Theorems.OnePointTightness
-public import TopologyByExample.Theorems.WeakConvergence
+public import TopologyByExample.Theorems.TinyBundle025
+public import TopologyByExample.Theorems.TinyBundle015
 
 /-!
 # `TopologyByExample.Spaces.InjectiveMADCompact`

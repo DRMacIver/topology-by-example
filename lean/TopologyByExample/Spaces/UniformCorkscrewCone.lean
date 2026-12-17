@@ -9,9 +9,9 @@ public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.UniformConeCategory
-public import TopologyByExample.Theorems.UniformConeMetacompact
-public import TopologyByExample.Theorems.UniformConeProduct
+public import TopologyByExample.Theorems.TinyBundle009
+public import TopologyByExample.Theorems.TinyBundle039
+public import TopologyByExample.Theorems.TinyBundle044
 
 /-!
 # The uniform cone over the Tychonoff corkscrew

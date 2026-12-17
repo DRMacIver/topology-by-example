@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.UniformAttachment
 public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.CountablyMetacompactProducts
+public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.SmallClasses
 
 /-!

@@ -79,7 +79,7 @@ public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.SparseTwin021
 public import TopologyByExample.Theorems.SparseTwin045
 public import TopologyByExample.Theorems.SparseTwin085
-public import TopologyByExample.Theorems.BiconnectedWellFiltered
+public import TopologyByExample.Theorems.TinyBundle020
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.SparseTwin006
@@ -151,14 +151,14 @@ public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
 public import TopologyByExample.Theorems.SparseTwin004
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin050
+public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.SparseTwin083
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.SparseTwin090
+public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion

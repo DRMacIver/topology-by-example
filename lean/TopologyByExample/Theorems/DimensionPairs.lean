@@ -11,7 +11,7 @@ public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.EuclideanEmbedding
+public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishSpacesOperators
 

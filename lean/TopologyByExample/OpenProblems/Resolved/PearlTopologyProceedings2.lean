@@ -17,7 +17,7 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.JonesTContinuous
 public import TopologyByExample.OpenProblems.Resolved.Helpers.OcaTrivial
 import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.DowVanMillEDDowker
-public import TopologyByExample.Spaces.SouslinBranchSpace
+public import TopologyByExample.Spaces.TinyBundle006
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer013

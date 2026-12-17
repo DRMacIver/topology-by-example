@@ -9,7 +9,7 @@ public import Mathlib.Topology.NatEmbedding
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # A countably compact irreducible space with finite compact sets

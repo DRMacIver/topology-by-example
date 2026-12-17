@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 public import TopologyByExample.OpenProblems.Opit1SetTheoretic
-public import TopologyByExample.Theorems.PContinuumPointHomogeneity
+public import TopologyByExample.Theorems.TinyBundle054
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer025`

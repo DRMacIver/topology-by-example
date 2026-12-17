@@ -18,7 +18,7 @@ import all TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.NormalParacompactScattered
 import all TopologyByExample.Theorems.NormalParacompactScattered
-public import TopologyByExample.Theorems.OmegaOneShrinking
+public import TopologyByExample.Theorems.TinyBundle057
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PiCharts
 public import TopologyByExample.Theorems.PointGames

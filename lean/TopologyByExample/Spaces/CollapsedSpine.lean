@@ -9,7 +9,7 @@ import Mathlib.Topology.Piecewise
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Spaces.WeakPPointDeletion
-public import TopologyByExample.Theorems.OnePointCompactlyGenerated
+public import TopologyByExample.Theorems.TinyBundle015
 
 /-!
 # A compact sequentially discrete KC space which is not Hausdorff

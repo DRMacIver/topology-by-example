@@ -19,8 +19,8 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.CofiniteReal
-public import TopologyByExample.Spaces.IrrationalCoordinateArcs
-public import TopologyByExample.Spaces.IrrationalCoordinateCategory
+public import TopologyByExample.Spaces.TinyBundle010
+public import TopologyByExample.Spaces.TinyBundle012
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.SparseTwin025
 import all TopologyByExample.Spaces.SparseTwin025
@@ -32,7 +32,7 @@ public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CompactHausdorffExamples
@@ -55,7 +55,7 @@ public import TopologyByExample.Theorems.PolishSpacesOperators2
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 public import TopologyByExample.Theorems.SparseTwin010
 public import TopologyByExample.Theorems.SparseTwin091
-public import TopologyByExample.Theorems.TriageBatch6Theorems
+public import TopologyByExample.Theorems.TinyBundle017
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep29`

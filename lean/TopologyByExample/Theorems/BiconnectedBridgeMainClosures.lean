@@ -9,9 +9,9 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.FanCardinality
+public import TopologyByExample.Theorems.TinyBundle014
 public import TopologyByExample.Theorems.FullNormalityTransfers
-public import TopologyByExample.Theorems.OnePointTightness
+public import TopologyByExample.Theorems.TinyBundle025
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.SparseTwin016
 

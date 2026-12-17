@@ -26,7 +26,7 @@ public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.CWWild
-public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.TinyBundle020
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWTheta
 public import TopologyByExample.Spaces.CWThetaProductsCircle
@@ -60,10 +60,10 @@ public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.SparseTwin014
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.SparseTwin028
+public import TopologyByExample.Theorems.TinyBundle008
 public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.CollectionwiseNormal
-public import TopologyByExample.Theorems.FullNormalCountableParacompact
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.SparseTwin005
 public import TopologyByExample.Theorems.SparseTwin006
 public import TopologyByExample.Theorems.SparseTwin013
@@ -98,7 +98,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CutPoints
-public import TopologyByExample.Theorems.DispersionExamples
+public import TopologyByExample.Theorems.TinyBundle035
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.Compactness
@@ -113,12 +113,12 @@ public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CuratedPruningPass1
-public import TopologyByExample.Theorems.CuratedPruningPass3
+public import TopologyByExample.Theorems.TinyBundle064
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.SparseTwin061
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-public import TopologyByExample.Theorems.OrderCountablyMetacompact
+public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.DispersionPoint
@@ -133,7 +133,7 @@ public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.SparseTwin012
 public import TopologyByExample.Theorems.SparseTwin064
 public import TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.EuclideanEmbedding
+public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.SparseTwin010
 public import TopologyByExample.Theorems.SparseTwin083
@@ -141,15 +141,15 @@ public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FewerThanContinuum
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.SmallCardinalities
+public import TopologyByExample.Theorems.TinyBundle029
 public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.FullParacompact
+public import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.SparseTwin054
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
-public import TopologyByExample.Theorems.OpenOrbitSeparation
+public import TopologyByExample.Theorems.TinyBundle023
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.KCSquare
@@ -159,7 +159,6 @@ public import TopologyByExample.Theorems.SparseTwin023
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 public import TopologyByExample.Theorems.MediumCluster1MainClosures
 public import TopologyByExample.Theorems.Metacompactness
@@ -170,12 +169,12 @@ public import TopologyByExample.Theorems.SparseTwin078
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.SparseTwin058
-public import TopologyByExample.Theorems.OpenOrbitDomain
+public import TopologyByExample.Theorems.TinyBundle030
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PathlessDegreeZero
+public import TopologyByExample.Theorems.TinyBundle041
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
@@ -189,7 +188,7 @@ public import TopologyByExample.Theorems.PolishSpacesOperators
 public import TopologyByExample.Theorems.PolishSpacesOperators2
 public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin090
+public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.SparseTwin053
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
@@ -197,8 +196,6 @@ public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
-public import TopologyByExample.Theorems.UpperMetacompactness
-public import TopologyByExample.Theorems.ScottCompleteLattice
 public import TopologyByExample.Theorems.SpecializationContractions
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
@@ -206,7 +203,7 @@ public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
-public import TopologyByExample.Theorems.TriageBatch6Theorems
+public import TopologyByExample.Theorems.TinyBundle017
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.StationaryGraphTail
@@ -216,9 +213,8 @@ public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TailCleanupMainClosures
-public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
-public import TopologyByExample.Theorems.TriageBatch3Theorems
-public import TopologyByExample.Theorems.TriageBatch9Theorems
+public import TopologyByExample.Theorems.TinyBundle046
+public import TopologyByExample.Theorems.TinyBundle055
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.ZeroSetCompactness
 

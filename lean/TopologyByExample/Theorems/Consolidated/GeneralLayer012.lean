@@ -20,14 +20,13 @@ public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Spaces.SparseTwin032
 public import TopologyByExample.Spaces.SparseTwin043
-import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotient
 public import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.DeLaVega.Pseudobase
 public import TopologyByExample.Theorems.DowkerAlephTwo.Combinatorics
-import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.ScottBridge
 public import TopologyByExample.Theorems.SparseTwin023
 public import TopologyByExample.Theorems.SparseTwin064

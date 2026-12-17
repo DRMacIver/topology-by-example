@@ -23,7 +23,7 @@ public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CutPoints
-public import TopologyByExample.Theorems.DowkerInterval
+public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
@@ -33,7 +33,7 @@ public import TopologyByExample.Theorems.LocalProperties
 import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointGames
 import all TopologyByExample.Theorems.PointGames
-public import TopologyByExample.Theorems.SmallCardinalities
+public import TopologyByExample.Theorems.TinyBundle029
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin029
 import all TopologyByExample.Theorems.SparseTwin029

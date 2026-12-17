@@ -20,12 +20,12 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.SparseTwin018
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.CardinalityTransfers
-public import TopologyByExample.Theorems.CdhOrbits
+public import TopologyByExample.Theorems.TinyBundle026
+public import TopologyByExample.Theorems.TinyBundle063
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.CountableClopenCovers
+public import TopologyByExample.Theorems.TinyBundle042
 public import TopologyByExample.Theorems.CountableOpenOrbits
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DispersionPoint
@@ -35,14 +35,14 @@ import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.LocalArcBasics
+public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.LongOrderArcs
+public import TopologyByExample.Theorems.TinyBundle035
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.SparseTwin019
+public import TopologyByExample.Theorems.TinyBundle020
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle007`

@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.TietzeExtension
-public import TopologyByExample.Theorems.MillerBoundaries
+public import TopologyByExample.Theorems.TinyBundle053
 public import TopologyByExample.Theorems.MillerPlaneContinuum
 
 /-!

@@ -56,7 +56,7 @@ import TopologyByExample.Spaces.ConcentricCircles
 import TopologyByExample.Spaces.DoubleArrow
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.Consolidated.Sweep29
-import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.TinyBundle019
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCompactHausdorff`

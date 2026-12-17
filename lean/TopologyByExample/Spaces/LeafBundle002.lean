@@ -14,13 +14,13 @@ public import TopologyByExample.Spaces.CWGraphProducts
 public import TopologyByExample.Spaces.CWSuspendedPlane
 public import TopologyByExample.Spaces.CWThetaProductsTubes
 public import TopologyByExample.Spaces.CWWildAttach
-public import TopologyByExample.Theorems.CWProductStabilizer
+public import TopologyByExample.Theorems.TinyBundle069
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.SparseTwin004
 public import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.SparseTwin035
+public import TopologyByExample.Theorems.TinyBundle050
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle002`

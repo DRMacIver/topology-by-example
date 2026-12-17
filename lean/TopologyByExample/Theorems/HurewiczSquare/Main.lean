@@ -17,10 +17,10 @@ public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 public import Mathlib.Topology.Instances.CantorSet
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.ContinuousSelections
+public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Theorems.MengerNotHurewicz
-public import TopologyByExample.Theorems.SelectionBasic
+public import TopologyByExample.Theorems.TinyBundle005
 public import TopologyByExample.Theorems.SparseTwin009
 
 /-!

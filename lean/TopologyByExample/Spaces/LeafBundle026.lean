@@ -8,9 +8,9 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Spaces.HewittNeighbourhoods
+public import TopologyByExample.Spaces.TinyBundle017
 public import TopologyByExample.Spaces.NovakNormalReduction
-public import TopologyByExample.Spaces.NovakProperties
+public import TopologyByExample.Spaces.TinyBundle016
 public import TopologyByExample.Spaces.SparseTwin010
 public import TopologyByExample.Spaces.SparseTwin043
 public import TopologyByExample.Spaces.TightNovak
@@ -23,7 +23,7 @@ public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.PrespectralPower
+public import TopologyByExample.Theorems.TinyBundle029
 public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.SparseTwin051
 public import TopologyByExample.Theorems.SpecializationPairs

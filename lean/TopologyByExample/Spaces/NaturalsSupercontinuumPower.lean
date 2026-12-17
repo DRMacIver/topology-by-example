@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
-public import TopologyByExample.Theorems.NaturalsPowerMetacompact
+public import TopologyByExample.Theorems.TinyBundle049
 public import TopologyByExample.Theorems.SparseTwin022
 
 /-!

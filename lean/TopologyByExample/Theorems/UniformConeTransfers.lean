@@ -14,8 +14,8 @@ import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.SparseTwin014
-public import TopologyByExample.Theorems.UniformConeLocalProperties
-public import TopologyByExample.Theorems.UniformConeMetacompact
+public import TopologyByExample.Theorems.TinyBundle044
+public import TopologyByExample.Theorems.TinyBundle039
 
 /-!
 # Additional transfer theorems for the uniform-height cone

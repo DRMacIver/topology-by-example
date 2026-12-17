@@ -11,7 +11,7 @@ public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Theorems.ClopenDispersionTreePorts
-public import TopologyByExample.Theorems.ClopenTransversalSeedPorts
+public import TopologyByExample.Theorems.TinyBundle072
 
 /-!
 # `TopologyByExample.Theorems.ClopenFunctionSpaceTree`

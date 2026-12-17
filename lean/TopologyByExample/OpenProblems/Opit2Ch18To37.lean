@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Theorems.Dendrites
+public import TopologyByExample.Theorems.TinyBundle052
 
 /-!
 # Remaining Open Pure-Topology Problems from *Open Problems in Topology II*, Chapters 18–37

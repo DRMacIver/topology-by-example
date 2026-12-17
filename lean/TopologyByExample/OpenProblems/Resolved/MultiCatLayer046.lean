@@ -27,7 +27,7 @@ import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.EngelkingIntegration
 import TopologyByExample.Theorems.Metacompactness
-import TopologyByExample.Theorems.MetricSigmaBasis
+import TopologyByExample.Theorems.TinyBundle009
 import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.SparseTwin006
 import TopologyByExample.Theorems.SparseTwin072

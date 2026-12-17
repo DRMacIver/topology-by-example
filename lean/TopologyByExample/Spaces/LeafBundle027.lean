@@ -15,7 +15,7 @@ public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Spaces.HewittCondensedCorkscrew
 public import TopologyByExample.Spaces.KannanPropagation
 import all TopologyByExample.Spaces.KannanPropagation
-public import TopologyByExample.Spaces.NovakSquare
+public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Spaces.SparseTwin010
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CountableMapsPairs

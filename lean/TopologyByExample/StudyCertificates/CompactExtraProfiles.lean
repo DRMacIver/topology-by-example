@@ -48,7 +48,7 @@ import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer065
 import TopologyByExample.Spaces.DoubleArrow
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.TinyBundle019
 import TopologyByExample.Operators.Sum
 import TopologyByExample.Theorems.Consolidated.Sweep29
 

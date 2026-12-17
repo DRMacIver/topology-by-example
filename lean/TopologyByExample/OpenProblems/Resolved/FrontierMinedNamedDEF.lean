@@ -17,7 +17,7 @@ public import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
-public import TopologyByExample.Theorems.DispersionDoubleFixed
+public import TopologyByExample.Theorems.TinyBundle058
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.ScatteredOpenOrbits

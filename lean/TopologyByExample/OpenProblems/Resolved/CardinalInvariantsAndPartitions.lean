@@ -16,7 +16,7 @@ public import TopologyByExample.Theorems.NumberOfOpenSets.CountablePower
 public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
 public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
 public import TopologyByExample.Theorems.ParacompactScattered
-public import TopologyByExample.Theorems.ScatteredMetricGDelta
+public import TopologyByExample.Theorems.TinyBundle013
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CardinalInvariantsAndPartitions`

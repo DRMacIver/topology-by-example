@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.FinitePowerSelection
+public import TopologyByExample.Theorems.TinyBundle007
 public import TopologyByExample.Theorems.LuzinSets
-public import TopologyByExample.Theorems.SparseTwin082
+public import TopologyByExample.Theorems.TinyBundle002
 
 /-!
 # `TopologyByExample.Spaces.GenericLuzinSelection`

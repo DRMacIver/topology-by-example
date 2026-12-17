@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.NagataSmirnov
+public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.SparseTwin007
 
 /-!

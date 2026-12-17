@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.RealUltrafilters
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Order.Zorn
 public import Mathlib.Topology.Algebra.InfiniteSum.Module
@@ -18,7 +19,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.RealUltrafilters
+public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.UniqueSequentialLimits

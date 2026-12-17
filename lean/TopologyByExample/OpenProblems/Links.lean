@@ -79,7 +79,7 @@ public import TopologyByExample.Theorems.SparseTwin014
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.SparseTwin006
 public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin057
+public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.SparseTwin059
 public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexExclusions
@@ -145,7 +145,7 @@ public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.LeafBundle029
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
-public import TopologyByExample.Theorems.PolishHomogeneousDispersion
+public import TopologyByExample.Theorems.TinyBundle017
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesDimDecomp

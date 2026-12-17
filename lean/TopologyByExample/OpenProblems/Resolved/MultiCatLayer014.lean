@@ -46,7 +46,7 @@ public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Operators.SparseTwin002
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.LongLine
-public import TopologyByExample.Spaces.LongOrderBounds
+public import TopologyByExample.Spaces.TinyBundle010
 import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.SolomonVariantDouble

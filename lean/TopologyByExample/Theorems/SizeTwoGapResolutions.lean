@@ -12,7 +12,7 @@ public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.NoetherianSpace
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.ClosedDiscreteContinuum
+public import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.DomainTheoryProperties

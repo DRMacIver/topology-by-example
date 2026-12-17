@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.SolomonScattered
-public import TopologyByExample.Theorems.ScatteredDoubleGraph
+public import TopologyByExample.Theorems.TinyBundle038
 
 /-!
 # A double of Solomon's scattered space

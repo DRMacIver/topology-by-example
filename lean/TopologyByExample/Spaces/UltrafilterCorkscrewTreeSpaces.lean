@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Spaces.IrregularLattice
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.RudinPart04
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
+public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.UltrafilterCorkscrewTree

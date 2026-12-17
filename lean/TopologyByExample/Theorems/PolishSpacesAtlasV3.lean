@@ -14,7 +14,7 @@ public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.SparseTwin018
 public import TopologyByExample.Spaces.DispersionDouble
-public import TopologyByExample.Spaces.ErdosDimension
+public import TopologyByExample.Spaces.TinyBundle008
 public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Spaces.SparseTwin005

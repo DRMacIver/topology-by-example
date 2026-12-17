@@ -28,7 +28,7 @@ public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
+public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryProperties

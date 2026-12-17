@@ -7,13 +7,13 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Cardinals.FiniteProfileCheck
+public import TopologyByExample.Cardinals.TinyBundle003
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.FinitePresentation22851dff
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.Pseudocircle
-public import TopologyByExample.Theorems.SmallCardinalities
+public import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # `TopologyByExample.Cardinals.FiniteProfileTables`

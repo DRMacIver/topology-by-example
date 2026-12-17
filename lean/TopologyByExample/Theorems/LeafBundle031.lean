@@ -26,10 +26,10 @@ import all TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.CountableClosedMetacompactCover
+public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.DowkerCompactProduct
+public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GenericPoints
@@ -38,7 +38,7 @@ public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.Networks
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
+public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.OrderExtra
 import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.SeparationMore

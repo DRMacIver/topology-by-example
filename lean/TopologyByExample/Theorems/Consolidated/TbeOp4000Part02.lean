@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-import TopologyByExample.Spaces.BernsteinPlane
+import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.Consolidated.TbeOp4000
 
 /-!

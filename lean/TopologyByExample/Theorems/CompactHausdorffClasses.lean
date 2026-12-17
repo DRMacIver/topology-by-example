@@ -15,7 +15,7 @@ import TopologyByExample.Spaces.ContinuumCube
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.UltrafilterCardinalities
+import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # Structural classes of Compact Hausdorff spaces

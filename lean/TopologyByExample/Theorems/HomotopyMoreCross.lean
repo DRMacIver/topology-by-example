@@ -15,7 +15,7 @@ public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 import all TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.SparseTwin050
+public import TopologyByExample.Theorems.TinyBundle002
 
 /-!
 # Detecting nontrivial paths by open covers

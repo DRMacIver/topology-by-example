@@ -8,7 +8,7 @@ module
 import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Topology.Metrizable.Uniformity
 public import TopologyByExample.Theorems.CollectionwiseNormal
-public import TopologyByExample.Theorems.DowkerInterval
+public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.PointGames
 import all TopologyByExample.Theorems.PointGames
 

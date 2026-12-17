@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Separation.Basic
-public import TopologyByExample.Spaces.KannanConvergence
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.SparseTwin042
 
 /-!

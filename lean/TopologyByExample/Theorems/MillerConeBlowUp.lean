@@ -10,8 +10,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SparseTwin028
-public import TopologyByExample.Theorems.T1BiconnectedTPD
+public import TopologyByExample.Theorems.TinyBundle008
 public import TopologyByExample.Theorems.UniformConeTransfers
 
 /-!

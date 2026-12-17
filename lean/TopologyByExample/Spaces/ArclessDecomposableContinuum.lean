@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ContinuumwiseDenseSets
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.SineResolutionSelectedSets
 
 /-!

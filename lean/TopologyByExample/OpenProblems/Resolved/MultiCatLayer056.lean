@@ -29,7 +29,7 @@ import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin010
 public import TopologyByExample.Theorems.SparseTwin086
 import TopologyByExample.Theorems.TriageBatch4Theorems
-import TopologyByExample.Theorems.WeightBounds
+import TopologyByExample.Theorems.TinyBundle067
 public import TopologyByExample.Theorems.WellOrderLowerSet
 
 /-!

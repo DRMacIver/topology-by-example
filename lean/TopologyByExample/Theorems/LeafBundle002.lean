@@ -25,7 +25,7 @@ public import TopologyByExample.Theorems.BinaryHomology
 public import TopologyByExample.Theorems.CountableMapsPairs
 public import TopologyByExample.Theorems.CozeroComplements
 import all TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.FixedPointProduct
+public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HomotopyMoreLong

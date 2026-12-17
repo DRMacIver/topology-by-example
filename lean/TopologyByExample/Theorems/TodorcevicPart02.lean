@@ -22,7 +22,7 @@ public import Mathlib.Topology.MetricSpace.PiNat
 import Mathlib.Topology.Separation.Basic
 import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.BoundingScale
+import TopologyByExample.Theorems.TinyBundle047
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness

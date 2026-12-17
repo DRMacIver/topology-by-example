@@ -45,7 +45,7 @@ public import TopologyByExample.Theorems.CWComplexExclusionsBase
 public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.FinitePosetDimension
+public import TopologyByExample.Theorems.TinyBundle048
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties

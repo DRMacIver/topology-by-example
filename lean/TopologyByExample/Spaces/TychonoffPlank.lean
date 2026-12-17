@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Theorems.FortSpaces
-import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.TinyBundle019
 import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.SparseTwin015
 

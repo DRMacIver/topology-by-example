@@ -26,7 +26,7 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
 public import TopologyByExample.Theorems.Consolidated.HomogeneousED
 public import TopologyByExample.Theorems.Consolidated.TbeOp4000
-public import TopologyByExample.Theorems.WeakPPoints
+public import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer017`

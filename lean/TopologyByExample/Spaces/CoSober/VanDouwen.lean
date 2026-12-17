@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Spaces.CoSober.Basic
-public import TopologyByExample.Spaces.VanDouwenFrechet
+public import TopologyByExample.Spaces.TinyBundle006
 
 /-!
 # Van Douwen's space is KC, `k`-irreducible and not co-sober

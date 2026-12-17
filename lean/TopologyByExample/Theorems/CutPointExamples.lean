@@ -15,7 +15,7 @@ public import TopologyByExample.Theorems.CutPoints
 import TopologyByExample.Theorems.DomainProducts
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.FixedPointProduct
+public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.PairLoops

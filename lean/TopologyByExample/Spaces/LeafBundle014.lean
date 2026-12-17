@@ -25,7 +25,7 @@ public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.SparseTwin004
 public import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.SparseTwin019
+public import TopologyByExample.Theorems.TinyBundle020
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle014`

@@ -17,7 +17,7 @@ public import Mathlib.Topology.Algebra.Group.Subgroup
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.MetricSpace.Perfect
 public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Spaces.VanMill.Connected
+public import TopologyByExample.Spaces.TinyBundle002
 
 /-!
 # `TopologyByExample.Spaces.VanMill.Construction`

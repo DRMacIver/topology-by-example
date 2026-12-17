@@ -9,10 +9,10 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffPlank
-public import TopologyByExample.Theorems.BiconnectedBridgeCover
-public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
+public import TopologyByExample.Theorems.TinyBundle059
+public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Theorems.SparseTwin025
-public import TopologyByExample.Theorems.SparseTwin026
+public import TopologyByExample.Theorems.TinyBundle053
 public import TopologyByExample.Theorems.SparseTwin044
 
 /-!

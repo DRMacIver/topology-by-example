@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BetaNatRemainder
+public import TopologyByExample.Theorems.TinyBundle053
 public import TopologyByExample.Theorems.SparseTwin024
 public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.CpDefinitions
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.SparseTwin062
 public import Mathlib.Analysis.SpecialFunctions.Bernstein
 public import Mathlib.MeasureTheory.Covering.Besicovitch

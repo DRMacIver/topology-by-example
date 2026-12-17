@@ -7,7 +7,7 @@ module
 
 import Mathlib.Topology.ContinuousMap.Bounded.Basic
 import Mathlib.Topology.PartitionOfUnity
-import TopologyByExample.Theorems.FullParacompact
+import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.MetricRealcompactness
 
 /-!

@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Theorems.DoubleJonesConnected
 public import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
+public import TopologyByExample.Theorems.TinyBundle018
 
 /-!
 # The Bernstein–Niemytzki corkscrew and its deleted variant

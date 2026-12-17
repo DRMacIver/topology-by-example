@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Spaces.IndiscretePair
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.OpenNatExtension

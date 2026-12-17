@@ -19,7 +19,7 @@ public import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.Consolidated.KorovinOrbits
 public import TopologyByExample.Theorems.Consolidated.TbeOp3279Part02
 public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
-import TopologyByExample.Theorems.UltrafilterCardinalities
+import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part05`

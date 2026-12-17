@@ -12,7 +12,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Operators.WedgeBlowUpCovering
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.HasClosedPoint

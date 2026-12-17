@@ -9,7 +9,7 @@ public import Mathlib.Order.Filter.Ultrafilter.Defs
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
+public import TopologyByExample.Theorems.TinyBundle022
 
 /-!
 # Ultrafilter closed extension of Rudin's Dowker space

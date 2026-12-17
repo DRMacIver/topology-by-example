@@ -29,7 +29,7 @@ import TopologyByExample.Operators.WedgeAt
 import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Theorems.BiconnectedObstructions
-import TopologyByExample.Theorems.CompactBiconnectedObstructions
+import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.ParacompactRealcompactness

@@ -35,10 +35,10 @@ public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.FiniteZeroCover
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PairLoops
-public import TopologyByExample.Theorems.PowerDimensions
+public import TopologyByExample.Theorems.TinyBundle039
 public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.SparseTwin062
-public import TopologyByExample.Theorems.StrongZeroPairs
+public import TopologyByExample.Theorems.TinyBundle054
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 

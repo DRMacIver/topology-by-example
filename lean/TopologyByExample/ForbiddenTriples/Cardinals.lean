@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-public import TopologyByExample.Theorems.SparseTwin090
+public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Cardinals.Inequalities
 
 /-!

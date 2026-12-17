@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Topology.Maps.Proper.Basic
-public import TopologyByExample.Cardinals.Bases
+public import TopologyByExample.Cardinals.TinyBundle004
 public import TopologyByExample.Cardinals.CoreCoverage
 public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Cardinals.Operators
@@ -24,7 +24,7 @@ public import TopologyByExample.Cardinals.StandardOnePoint
 public import TopologyByExample.Cardinals.StandardOrdered
 public import TopologyByExample.Cardinals.StandardPlank
 public import TopologyByExample.Cardinals.StandardSequentialFan
-public import TopologyByExample.Cardinals.StandardTail
+public import TopologyByExample.Cardinals.TinyBundle007
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Layer023
 public import TopologyByExample.Forcing.Layer026

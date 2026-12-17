@@ -26,8 +26,8 @@ public import TopologyByExample.OpenProblems.Resolved.FrontierMinedPolish
 public import TopologyByExample.Operators.Product
 import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.ColumnRefinement
-public import TopologyByExample.Spaces.CountableUltrafilterGroup
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.TinyBundle005
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CompactHausdorffClasses

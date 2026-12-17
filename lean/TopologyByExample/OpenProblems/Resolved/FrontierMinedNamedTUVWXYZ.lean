@@ -11,7 +11,7 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer001
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 import TopologyByExample.Spaces.TopologistsSineCurveChain
-public import TopologyByExample.Spaces.VanDouwenCompact
+public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.Sweep29

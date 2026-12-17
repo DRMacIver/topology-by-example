@@ -48,7 +48,7 @@ public import TopologyByExample.Spaces.SparseTwin048
 public import TopologyByExample.Spaces.SparseTwin035
 public import TopologyByExample.Spaces.UnitIntervalUpperENat
 public import TopologyByExample.Spaces.UpperUnitIntervalHalf
-public import TopologyByExample.Theorems.ArcJoining
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.SparseTwin011
 public import TopologyByExample.Theorems.SparseTwin021
 public import TopologyByExample.Theorems.CWComplexExclusions
@@ -60,7 +60,7 @@ import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.SparseTwin015
 import TopologyByExample.Theorems.Consolidated.KorovinOrbits
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.CountablyCompactSeqCompact
+public import TopologyByExample.Theorems.TinyBundle015
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.SparseTwin004
 import TopologyByExample.Theorems.GridProperties

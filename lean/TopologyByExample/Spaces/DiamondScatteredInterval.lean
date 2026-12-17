@@ -13,7 +13,7 @@ public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.ScatteredZeroDimensional
+public import TopologyByExample.Theorems.TinyBundle020
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SparseTwin059

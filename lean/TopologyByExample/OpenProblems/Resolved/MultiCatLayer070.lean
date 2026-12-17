@@ -11,10 +11,10 @@ public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
 public import TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer067
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer068
-import TopologyByExample.Theorems.ClosedDiscreteContinuum
+import TopologyByExample.Theorems.TinyBundle009
 import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.Consolidated.GeneralLayer011
-public import TopologyByExample.Theorems.SparseTwin019
+public import TopologyByExample.Theorems.TinyBundle020
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer070`

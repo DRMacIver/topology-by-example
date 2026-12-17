@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Theorems.DispersionTail
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
+public import TopologyByExample.Theorems.TinyBundle022
 
 /-!
 # The dispersion tail over Rudin's Dowker space

@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.Metrizable.Basic
-public import TopologyByExample.Theorems.IndecomposableContinua
-public import TopologyByExample.Theorems.SineResolution
+public import TopologyByExample.Theorems.TinyBundle043
+public import TopologyByExample.Theorems.TinyBundle047
 public import TopologyByExample.Theorems.SparseTwin011
 
 /-!

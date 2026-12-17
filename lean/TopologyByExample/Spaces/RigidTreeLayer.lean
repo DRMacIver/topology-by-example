@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.KannanConvergence
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.Separation

@@ -23,14 +23,14 @@ public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.LongLexicographicOrder
+public import TopologyByExample.Spaces.TinyBundle009
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.SparseTwin011
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Spaces.TopologistsSineCurveChain
-public import TopologyByExample.Theorems.CombBroomArcs
+public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Connected.LocallyConnected
-public import TopologyByExample.Theorems.SparseTwin067
+public import TopologyByExample.Theorems.TinyBundle043
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin017`

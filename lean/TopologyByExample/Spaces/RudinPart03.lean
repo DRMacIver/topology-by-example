@@ -10,7 +10,7 @@ public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CollectionwiseNormal
-public import TopologyByExample.Theorems.FullNormalCountableParacompact
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.SparseTwin058
 public import TopologyByExample.Theorems.RealUltrafilters
 

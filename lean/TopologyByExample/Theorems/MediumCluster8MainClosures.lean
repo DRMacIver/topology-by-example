@@ -17,8 +17,8 @@ public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRu
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohnRudin
 public import TopologyByExample.Spaces.DispersionTailSolomonScattered
 public import TopologyByExample.Spaces.DoubleNovak
-public import TopologyByExample.Spaces.NovakProperties
-public import TopologyByExample.Spaces.NovakScattered
+public import TopologyByExample.Spaces.TinyBundle016
+public import TopologyByExample.Spaces.TinyBundle017
 public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
 public import TopologyByExample.Spaces.KnasterDeletedCorkscrewBouquet
 public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
@@ -32,7 +32,7 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.NagataSmirnov
+public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SwingleMillerMainClosures

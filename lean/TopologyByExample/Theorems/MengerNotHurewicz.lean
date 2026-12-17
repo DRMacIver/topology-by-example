@@ -14,12 +14,11 @@ public import Mathlib.Topology.Instances.Nat
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.Lattice
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Theorems.CompactPrefixes
-public import TopologyByExample.Theorems.ContinuousSelections
-public import TopologyByExample.Theorems.GammaImplications
-public import TopologyByExample.Theorems.ScaleCodes
-public import TopologyByExample.Theorems.SelectionImages
-public import TopologyByExample.Theorems.SparseTwin020
+public import TopologyByExample.Theorems.TinyBundle004
+public import TopologyByExample.Theorems.TinyBundle021
+public import TopologyByExample.Theorems.TinyBundle014
+public import TopologyByExample.Theorems.TinyBundle051
+public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.SparseTwin036
 
 /-!

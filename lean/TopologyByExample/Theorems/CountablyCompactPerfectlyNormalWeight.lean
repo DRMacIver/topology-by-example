@@ -11,7 +11,7 @@ public import TopologyByExample.Theorems.HarvestedImplications
 import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SparseTwin006
 public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.WeightBounds
+public import TopologyByExample.Theorems.TinyBundle067
 
 /-!
 # `TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight`

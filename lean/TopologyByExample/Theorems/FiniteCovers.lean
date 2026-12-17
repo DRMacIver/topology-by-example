@@ -12,7 +12,7 @@ public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.HomologyPairs
-public import TopologyByExample.Theorems.PathlessDegreeZero
+public import TopologyByExample.Theorems.TinyBundle041
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SparseTwin029
 public import TopologyByExample.Theorems.SparseTwin031

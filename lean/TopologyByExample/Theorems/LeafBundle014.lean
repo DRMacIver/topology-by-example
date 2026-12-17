@@ -57,7 +57,7 @@ public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 import all TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.EuclideanEmbedding
+public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.KCSquare

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import TopologyByExample.Spaces.ClosureComplementOriginal
-public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.TinyBundle012
 public import TopologyByExample.Theorems.SparseTwin004
 
 /-!

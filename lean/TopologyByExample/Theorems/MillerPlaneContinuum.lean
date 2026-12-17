@@ -11,8 +11,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.Instances.CantorSet
 public import Mathlib.Topology.Piecewise
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Spaces.SparseTwin019
-public import TopologyByExample.Theorems.Composants
+public import TopologyByExample.Spaces.TinyBundle013
+public import TopologyByExample.Theorems.TinyBundle045
 
 /-!
 # `TopologyByExample.Theorems.MillerPlaneContinuum`

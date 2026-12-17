@@ -15,7 +15,7 @@ public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.TopologistsSineCurveChain
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.UniversalDendrite
-public import TopologyByExample.Spaces.VanDouwenTopology
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!

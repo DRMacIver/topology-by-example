@@ -7,7 +7,7 @@ module
 
 import Mathlib.Order.Zorn
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CdhSigmaCompactLocallyCompact
+public import TopologyByExample.Theorems.TinyBundle030
 public import TopologyByExample.Theorems.DeLaVega
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DomainTheoryCore

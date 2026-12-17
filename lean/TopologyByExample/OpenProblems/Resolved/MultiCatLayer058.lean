@@ -25,15 +25,15 @@ public import TopologyByExample.Spaces.ForkPower
 import TopologyByExample.Spaces.OmegaOnePlusOne
 import TopologyByExample.Spaces.OrderedRigidity
 public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
-import TopologyByExample.Theorems.ClosedDiscreteContinuum
-import TopologyByExample.Theorems.CompactBiconnectedObstructions
+import TopologyByExample.Theorems.TinyBundle009
+import TopologyByExample.Theorems.TinyBundle010
 import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.ContractibleOrder
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.FullParacompact
+import TopologyByExample.Theorems.TinyBundle019
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PolishSpacesCore
@@ -43,10 +43,10 @@ import TopologyByExample.Theorems.SparseTwin006
 import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Theorems.SparseTwin013
 import TopologyByExample.Theorems.SparseTwin016
-import TopologyByExample.Theorems.SparseTwin028
+import TopologyByExample.Theorems.TinyBundle008
 import TopologyByExample.Theorems.SparseTwin059
 import TopologyByExample.Theorems.SparseTwin085
-import TopologyByExample.Theorems.WeightConstructions
+import TopologyByExample.Theorems.TinyBundle006
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer058`

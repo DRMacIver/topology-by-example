@@ -33,20 +33,20 @@ public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactTests
 import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.ContinuumwiseDenseSets
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.DomainTheorySeedValues
-public import TopologyByExample.Theorems.EndomorphismSeries
-public import TopologyByExample.Theorems.ExtensionHSpace
+public import TopologyByExample.Theorems.TinyBundle021
+public import TopologyByExample.Theorems.TinyBundle046
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.SineResolution
+public import TopologyByExample.Theorems.TinyBundle047
 import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.SparseTwin046
 public import TopologyByExample.Theorems.SparseTwin059

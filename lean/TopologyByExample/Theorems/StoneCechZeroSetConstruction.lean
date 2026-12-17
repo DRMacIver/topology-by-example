@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ZeroSetExtension
+public import TopologyByExample.Theorems.TinyBundle005
 
 /-!
 # Identifying the zero-set-filter compactification

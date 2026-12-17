@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import Mathlib.Topology.Algebra.Group.Basic
-public import TopologyByExample.Theorems.SparseTwin037
+public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.SparseTwin041
 public import TopologyByExample.Theorems.TotallySeparatedInversion
 

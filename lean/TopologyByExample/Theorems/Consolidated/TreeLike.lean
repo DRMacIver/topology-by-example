@@ -35,7 +35,7 @@ public import Mathlib.Topology.Separation.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Theorems.InverseLimitConjugacy
+public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.SequentialInverseLimit
 
 /-!

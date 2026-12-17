@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.KannanPorts
+public import TopologyByExample.Spaces.TinyBundle001
 import all TopologyByExample.Spaces.SparseTwin014
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CozeroComplements

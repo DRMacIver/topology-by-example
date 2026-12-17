@@ -10,8 +10,8 @@ public import Mathlib.Order.Zorn
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Connected.Basic
 import Mathlib.Topology.LocallyConstant.Basic
-public import TopologyByExample.Theorems.CountablyMetacompactProducts
-public import TopologyByExample.Theorems.MillerWideConnected
+public import TopologyByExample.Theorems.TinyBundle027
+public import TopologyByExample.Theorems.TinyBundle050
 
 /-!
 # `TopologyByExample.Theorems.DenseFilterExpansion`

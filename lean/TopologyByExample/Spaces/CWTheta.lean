@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SparseTwin035
+public import TopologyByExample.Theorems.TinyBundle050
 
 /-!
 # The theta graph

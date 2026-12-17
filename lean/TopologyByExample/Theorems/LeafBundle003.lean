@@ -20,17 +20,17 @@ public import TopologyByExample.Theorems.BinaryCW
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWNormal
-import TopologyByExample.Theorems.CompactOrbitCounts
+import TopologyByExample.Theorems.TinyBundle055
 public import TopologyByExample.Theorems.DimensionPairs
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.FiniteArcCovers
+public import TopologyByExample.Theorems.TinyBundle066
 public import TopologyByExample.Theorems.FiniteZeroCover
 import TopologyByExample.Theorems.HomeomorphismGroupExamples
 import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 import all TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import all TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.SparseTwin019
+public import TopologyByExample.Theorems.TinyBundle020
 import TopologyByExample.Theorems.SparseTwin042
 
 /-!

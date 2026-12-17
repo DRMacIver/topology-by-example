@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.StandardDominatingOne
-public import TopologyByExample.Cardinals.StandardStoneTrace
+public import TopologyByExample.Cardinals.TinyBundle007
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 

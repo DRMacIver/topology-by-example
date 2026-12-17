@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
-public import TopologyByExample.Theorems.FirstCountableNormalCwh
+public import TopologyByExample.Theorems.TinyBundle071
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SparseTwin059
 

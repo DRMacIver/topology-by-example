@@ -8,7 +8,7 @@ module
 import Mathlib.Order.Zorn
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Theorems.PathlessConeTransfers
-public import TopologyByExample.Theorems.UniformConeMetacompact
+public import TopologyByExample.Theorems.TinyBundle039
 
 /-!
 # Spaces with a closed point

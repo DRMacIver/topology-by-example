@@ -34,7 +34,7 @@ public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 import TopologyByExample.Theorems.Consolidated.GeneralLayer030
 public import TopologyByExample.Theorems.Consolidated.TbeOp0149
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.StoneCechRemainderCopies
+import TopologyByExample.Theorems.TinyBundle033
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.GroupTheory.SemidirectProduct

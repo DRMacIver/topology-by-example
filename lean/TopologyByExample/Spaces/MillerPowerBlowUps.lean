@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Theorems.MillerConeBlowUp
 public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
-public import TopologyByExample.Theorems.NaturalsPowerMetacompact
+public import TopologyByExample.Theorems.TinyBundle049
 
 /-!
 # Three Miller cone blow-ups under the continuum hypothesis

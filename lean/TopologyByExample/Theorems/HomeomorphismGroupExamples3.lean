@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.WheelWithoutHub
-public import TopologyByExample.Theorems.SparseTwin037
+public import TopologyByExample.Theorems.TinyBundle021
 
 /-!
 # Further failures of compact-open topological homeomorphism groups

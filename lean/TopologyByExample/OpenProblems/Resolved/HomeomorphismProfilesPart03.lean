@@ -11,7 +11,7 @@ import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import TopologyByExample.Spaces.VanMill.Main
-import TopologyByExample.Theorems.CdhOrbits
+import TopologyByExample.Theorems.TinyBundle063
 import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!

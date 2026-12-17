@@ -12,7 +12,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.NowhereSeparable
+import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.SparseTwin083
 
 /-!

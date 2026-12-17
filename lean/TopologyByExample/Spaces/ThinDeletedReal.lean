@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.SparseTwin050
+public import TopologyByExample.Theorems.TinyBundle002
 
 /-!
 # The real line with thin sets removable

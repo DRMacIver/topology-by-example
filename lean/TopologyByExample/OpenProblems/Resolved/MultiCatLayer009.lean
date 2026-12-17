@@ -14,7 +14,7 @@ import Mathlib.Topology.WithTopology
 public import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.ForbiddenTriples.LocalChains
 import TopologyByExample.ForbiddenTriples.Separation
-import TopologyByExample.ForbiddenTriples.SeparationRadial
+import TopologyByExample.ForbiddenTriples.TinyBundle001
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
@@ -37,12 +37,12 @@ public import TopologyByExample.Operators.SparseTwin002
 public import TopologyByExample.Operators.Sum
 import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-public import TopologyByExample.Spaces.CountableUltrafilterGroup
+public import TopologyByExample.Spaces.TinyBundle005
 import TopologyByExample.Spaces.OpenLongRayUpper
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.ClopenTransversalSeedPorts
+public import TopologyByExample.Theorems.TinyBundle072
 import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CollectionwiseNormal
@@ -55,8 +55,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CuratedPruningPass1
-import TopologyByExample.Theorems.CuratedPruningPass2
-public import TopologyByExample.Theorems.CuratedPruningPass3
+public import TopologyByExample.Theorems.TinyBundle064
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
@@ -79,7 +78,7 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.MediumCluster1MainClosures
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
-public import TopologyByExample.Theorems.NagataSmirnov
+public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.ParaDirected

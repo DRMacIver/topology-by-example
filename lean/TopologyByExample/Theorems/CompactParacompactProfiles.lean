@@ -18,7 +18,7 @@ public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 import TopologyByExample.Theorems.BiconnectedObstructions
-import TopologyByExample.Theorems.NormalCountablyMetacompact
+import TopologyByExample.Theorems.TinyBundle022
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Theorems.SparseTwin059

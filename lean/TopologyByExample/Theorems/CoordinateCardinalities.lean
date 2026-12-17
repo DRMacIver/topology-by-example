@@ -19,7 +19,7 @@ public import TopologyByExample.Spaces.SparseTwin051
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
-public import TopologyByExample.Theorems.ExactCardinalityTransfers
+public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.LinesWithOrigins
 
 /-!

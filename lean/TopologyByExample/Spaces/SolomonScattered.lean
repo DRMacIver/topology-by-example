@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.SolomonCovering
-public import TopologyByExample.Spaces.SolomonMaximality
+public import TopologyByExample.Spaces.TinyBundle008
+public import TopologyByExample.Spaces.TinyBundle003
 
 /-!
 # `TopologyByExample.Spaces.SolomonScattered`

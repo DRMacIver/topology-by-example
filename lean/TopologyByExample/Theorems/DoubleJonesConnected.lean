@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Order.SuccPred.Int
 public import Mathlib.Topology.Connected.LocallyConnected
-public import TopologyByExample.Theorems.CountableClosedMetacompactCover
-public import TopologyByExample.Theorems.DoubleJonesProperties
+public import TopologyByExample.Theorems.TinyBundle018
+public import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.PathToArc
 
 /-!

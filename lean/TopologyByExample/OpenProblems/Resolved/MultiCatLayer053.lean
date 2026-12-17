@@ -26,7 +26,7 @@ import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.ConvexLocalArcs
+import TopologyByExample.Theorems.TinyBundle007
 import TopologyByExample.Theorems.DomainTheoryMainClosures
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GenericPoints

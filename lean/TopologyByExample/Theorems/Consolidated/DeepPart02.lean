@@ -31,14 +31,14 @@ public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
-public import TopologyByExample.Spaces.DeletedOrdinalFunctions
-public import TopologyByExample.Spaces.DeletedOrdinalSquare
+public import TopologyByExample.Spaces.TinyBundle010
+public import TopologyByExample.Spaces.TinyBundle007
 public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.DoubleJonesProperties
+public import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.SparseTwin009
 
 /-!

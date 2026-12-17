@@ -14,7 +14,7 @@ public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Spaces.BernsteinConnectedSet
-public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
@@ -47,11 +47,10 @@ public import TopologyByExample.Spaces.TopologistsSineCurveChain
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.ButterflyArcs
-public import TopologyByExample.Theorems.CombBroomArcs
-public import TopologyByExample.Theorems.DeletedDiscArcs
-public import TopologyByExample.Theorems.DoubleOriginPlaneArcs
-public import TopologyByExample.Theorems.FinalTopologyArcs
+public import TopologyByExample.Theorems.TinyBundle029
+public import TopologyByExample.Theorems.TinyBundle021
+public import TopologyByExample.Theorems.TinyBundle031
+public import TopologyByExample.Theorems.TinyBundle032
 public import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
@@ -62,7 +61,7 @@ import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.LongOrderArcs
+public import TopologyByExample.Theorems.TinyBundle035
 import TopologyByExample.Theorems.SparseTwin003
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishSpacesClassic1

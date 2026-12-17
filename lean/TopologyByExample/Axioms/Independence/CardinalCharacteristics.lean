@@ -13,7 +13,7 @@ public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Forcing.Examples.RandomAndLargeMA
 public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
 public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SplittingNumber
+public import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # Cardinal characteristics of the continuum: faithfulness and independence

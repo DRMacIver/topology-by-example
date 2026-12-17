@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Order.Filter.Ultrafilter.Basic
 public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Theorems.BetaNatPermutations
+public import TopologyByExample.Theorems.TinyBundle058
 
 /-!
 # `TopologyByExample.Theorems.TowerUltrafilterPoints`

@@ -35,27 +35,26 @@ public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
-public import TopologyByExample.Spaces.DeletedOrdinalFunctions
+public import TopologyByExample.Spaces.TinyBundle010
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SparseTwin012
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.ClopenBackAndForth
-public import TopologyByExample.Theorems.ClosedSetCollapse
+public import TopologyByExample.Theorems.TinyBundle016
+public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.CountableExtentEmbeddings
-public import TopologyByExample.Theorems.LocalParovicenko
+public import TopologyByExample.Theorems.TinyBundle026
+public import TopologyByExample.Theorems.TinyBundle050
 public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.OrdinalFamilyInterior
-public import TopologyByExample.Theorems.PPointHomogeneity
-public import TopologyByExample.Theorems.ParovicenkoCH
-public import TopologyByExample.Theorems.PointedClopenExtension
+public import TopologyByExample.Theorems.TinyBundle057
+public import TopologyByExample.Theorems.TinyBundle051
+public import TopologyByExample.Theorems.TinyBundle047
+public import TopologyByExample.Theorems.TinyBundle006
 public import TopologyByExample.Theorems.SparseTwin008
 public import TopologyByExample.Theorems.SparseTwin010
 public import TopologyByExample.Theorems.SparseTwin038
-public import TopologyByExample.Theorems.SpecialPoints
-public import TopologyByExample.Theorems.UltrafilterCardinalities
-public import TopologyByExample.Theorems.WeightConstructions
+public import TopologyByExample.Theorems.TinyBundle003
+public import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle033`

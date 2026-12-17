@@ -10,7 +10,7 @@ public import Mathlib.Data.Fin.Basic
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Topology.Covering.Quotient
 public import Mathlib.Topology.Order.IsLUB
-public import TopologyByExample.Cardinals.Density
+public import TopologyByExample.Cardinals.TinyBundle005
 public import TopologyByExample.Cardinals.FiniteProfileBounds
 public import TopologyByExample.Cardinals.FiniteProfileTables
 public import TopologyByExample.Cardinals.Inequalities
@@ -21,11 +21,9 @@ public import TopologyByExample.Cardinals.StandardLimits
 public import TopologyByExample.Cardinals.StandardLoopCube
 public import TopologyByExample.Cardinals.StandardMixedProducts
 public import TopologyByExample.Cardinals.StandardOrdinals
-public import TopologyByExample.Cardinals.StandardProducts
-public import TopologyByExample.Cardinals.StandardStoneCompact
-public import TopologyByExample.Cardinals.StandardStoneDiscrete
-public import TopologyByExample.Cardinals.StandardStoneValues
-public import TopologyByExample.Cardinals.StandardTail
+public import TopologyByExample.Cardinals.TinyBundle008
+public import TopologyByExample.Cardinals.TinyBundle009
+public import TopologyByExample.Cardinals.TinyBundle007
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Operators.SparseTwin002
 public import TopologyByExample.Spaces.CofiniteReal
@@ -1334,7 +1332,7 @@ theorem weight_khalimsky : weight KhalimskyOmegaOne ≤ ℵ₁ := by
     exact ⟨_, Or.inl (mem_image_of_mem _ h), mem_image_of_mem _ hy, image_subset_iff.mpr hs⟩
 
 theorem piCharacter_khalimsky : ℵ₁ ≤ piCharacter KhalimskyOmegaOne := by
-  have hd : DenseRange ofOrd := by
+  have hd : DenseRange KhalimskyOmegaOne.ofOrd := by
     rintro ⟨x⟩
     cases x with
     | coe a => exact subset_closure (mem_range_self a)

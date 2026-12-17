@@ -7,8 +7,8 @@ module
 
 import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.NoetherianSpace
-public import TopologyByExample.Spaces.NovakSpace
-import TopologyByExample.Spaces.NovakSquare
+public import TopologyByExample.Spaces.TinyBundle013
+import TopologyByExample.Spaces.TinyBundle014
 import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.SparseTwin044

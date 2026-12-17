@@ -91,7 +91,7 @@ public import TopologyByExample.Theorems.SparseTwin048
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
-public import TopologyByExample.Theorems.ExtensionDispersion
+public import TopologyByExample.Theorems.TinyBundle024
 public import TopologyByExample.Theorems.SparseTwin054
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -103,7 +103,7 @@ public import TopologyByExample.Theorems.SparseTwin061
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-public import TopologyByExample.Theorems.OrderCountablyMetacompact
+public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers

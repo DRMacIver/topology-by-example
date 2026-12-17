@@ -8,8 +8,7 @@ module
 public import Mathlib.Order.Antichain
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Cardinals.FiniteBases
-public import TopologyByExample.Cardinals.FiniteLindelof
+public import TopologyByExample.Cardinals.TinyBundle002
 
 /-!
 # `TopologyByExample.Cardinals.FiniteProfile`

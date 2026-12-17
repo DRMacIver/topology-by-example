@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.NatEmbedding
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # An anticompact countably compact space of cardinality `𝔠`

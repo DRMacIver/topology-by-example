@@ -10,7 +10,7 @@ public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.ScatteredObstructions
+public import TopologyByExample.Theorems.TinyBundle008
 public import TopologyByExample.Theorems.SpecializationPairs
 
 /-!

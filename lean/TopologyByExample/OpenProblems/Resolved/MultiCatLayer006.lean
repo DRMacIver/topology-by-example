@@ -48,7 +48,7 @@ public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.Consolidated.Sweep29
-public import TopologyByExample.Theorems.ContinuumSequentialFanWeight
+public import TopologyByExample.Theorems.TinyBundle069
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -68,14 +68,14 @@ public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.Indiscrete
 import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Normal
-import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
 public import TopologyByExample.Theorems.NewHelperBaseMainClosures
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrderConnectedIntervals
-import TopologyByExample.Theorems.OrdinalPerfectNormality
+import TopologyByExample.Theorems.TinyBundle016
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.ParacompactScattered
 public import TopologyByExample.Theorems.Paracompactness
@@ -137,7 +137,7 @@ import TopologyByExample.Theorems.TripleCW
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 import TopologyByExample.Theorems.UniqueSequentialLimits
-import TopologyByExample.Theorems.WeakConvergence
+import TopologyByExample.Theorems.TinyBundle015
 public import TopologyByExample.Theorems.ZeroSetCompactness
 
 /-!

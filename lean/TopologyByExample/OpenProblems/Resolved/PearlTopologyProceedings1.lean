@@ -23,7 +23,7 @@ public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Theorems.SparseTwin023
 public import TopologyByExample.Theorems.SparseTwin088
-public import TopologyByExample.Theorems.StonePower
+public import TopologyByExample.Theorems.TinyBundle043
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings1`

@@ -10,7 +10,7 @@ public import Mathlib.Topology.Metrizable.Uniformity
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Slices.Horn
 public import TopologyByExample.Spaces.DiscreteReals
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.TinyBundle004
 
 /-!
 # The slice S1: countability, metrizability and the Hausdorff property

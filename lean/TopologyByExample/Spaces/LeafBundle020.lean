@@ -28,7 +28,7 @@ public import TopologyByExample.Spaces.SparseTwin006
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.DenseOpenRefinement
+public import TopologyByExample.Theorems.TinyBundle030
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.LocalProperties
 import TopologyByExample.Theorems.Paracompactness

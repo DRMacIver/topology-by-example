@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import TopologyByExample.Spaces.SparseTwin019
+public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Theorems.Dendrites
+public import TopologyByExample.Theorems.TinyBundle052
 public import TopologyByExample.Theorems.Metacompactness
 
 /-!

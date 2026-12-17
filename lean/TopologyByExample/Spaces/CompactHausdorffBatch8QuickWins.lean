@@ -20,7 +20,7 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.UniformConeCompact
-public import TopologyByExample.Theorems.UniformConeProduct
+public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Theorems.UniformConeTransfers
 
 /-!

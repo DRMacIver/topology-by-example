@@ -15,7 +15,7 @@ public import TopologyByExample.Theorems.GridProperties
 import all TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.PathlessDegreeZero
+public import TopologyByExample.Theorems.TinyBundle041
 
 /-!
 # Homology and connectedness; real functions on connected spaces

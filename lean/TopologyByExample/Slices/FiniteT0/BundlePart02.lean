@@ -28,7 +28,7 @@ public import TopologyByExample.Slices.FiniteT0.BundlePart01
 public import TopologyByExample.Spaces.CWWedgeBase
 public import TopologyByExample.Theorems.CWComplexExclusionsBase
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.FinitePosetDimension
+public import TopologyByExample.Theorems.TinyBundle048
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris

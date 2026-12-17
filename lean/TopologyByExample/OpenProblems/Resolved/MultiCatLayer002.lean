@@ -15,7 +15,7 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.Consolidated.HSpaceObstruction
-public import TopologyByExample.Theorems.FixedPointProduct
+public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 
 /-!

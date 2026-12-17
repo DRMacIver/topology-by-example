@@ -19,7 +19,7 @@ public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.NovakCofiniteExtension
 import all TopologyByExample.Spaces.NovakCofiniteExtension
-public import TopologyByExample.Spaces.NovakProperties
+public import TopologyByExample.Spaces.TinyBundle016
 public import TopologyByExample.Spaces.NovakTightness
 public import TopologyByExample.Spaces.VanMillPolBaire.BaireStationary
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace

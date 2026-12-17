@@ -27,7 +27,7 @@ import TopologyByExample.Theorems.CuratedPruningPass1
 import TopologyByExample.Theorems.DomainTheoryCore
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.KCSquare
-import TopologyByExample.Theorems.MetricSigmaBasis
+import TopologyByExample.Theorems.TinyBundle009
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase

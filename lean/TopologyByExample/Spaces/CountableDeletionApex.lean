@@ -9,8 +9,8 @@ public import Mathlib.Topology.Algebra.Module.Cardinality
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableComplementMetacompact
-public import TopologyByExample.Theorems.OnePointCompactification
+public import TopologyByExample.Theorems.TinyBundle031
+public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!

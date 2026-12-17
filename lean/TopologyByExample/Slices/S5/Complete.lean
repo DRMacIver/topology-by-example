@@ -22,7 +22,7 @@ public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.RationalSequenceCompactification
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Theorems.SparseTwin013

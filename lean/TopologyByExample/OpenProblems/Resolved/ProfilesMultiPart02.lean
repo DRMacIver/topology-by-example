@@ -45,7 +45,7 @@ public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.SparseTwin021
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.NonRealcompactMeasurable
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
+public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.Submetrizable
 

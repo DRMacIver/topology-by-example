@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.RudinPart01
-public import TopologyByExample.Theorems.DowkerInterval
+public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SparseTwin002
 

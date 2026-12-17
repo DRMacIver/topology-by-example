@@ -9,7 +9,7 @@ public import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TopologyByExample.Spaces.RealsContinuumPower
-public import TopologyByExample.Theorems.ArcJoining
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.EuclideanCharts
@@ -17,7 +17,7 @@ import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.OrderCountablyMetacompact
+public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.Refinements

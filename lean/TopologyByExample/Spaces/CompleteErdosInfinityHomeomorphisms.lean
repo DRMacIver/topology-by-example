@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CompleteErdosInfinity
+public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Spaces.CompleteErdosSpaceSwaps
 public import TopologyByExample.Theorems.SparseTwin042
 

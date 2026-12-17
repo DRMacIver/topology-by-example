@@ -36,7 +36,7 @@ public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Spaces.SparseTwin008
 public import TopologyByExample.Spaces.SparseTwin028
 public import TopologyByExample.Spaces.TwoLimitLattice
-public import TopologyByExample.Theorems.ArcJoining
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.ArcPathTools
 import all TopologyByExample.Theorems.BiconnectedFiniteRemoval
 public import TopologyByExample.Theorems.ConnectednessExtremes
@@ -46,12 +46,12 @@ public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.FewMapsConsequences
+public import TopologyByExample.Theorems.TinyBundle059
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.UniformConePaths
+public import TopologyByExample.Theorems.TinyBundle039
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle009`

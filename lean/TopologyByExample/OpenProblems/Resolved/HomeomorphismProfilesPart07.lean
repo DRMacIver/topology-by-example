@@ -11,8 +11,8 @@ import TopologyByExample.OpenProblems.Resolved.HomeomorphismProfiles
 import TopologyByExample.Spaces.CountableSpectrum
 import TopologyByExample.Spaces.SparseTwin057
 import TopologyByExample.Spaces.VanMill.Construction
-import TopologyByExample.Theorems.CdhOrbits
-import TopologyByExample.Theorems.CompactAbelianFinite
+import TopologyByExample.Theorems.TinyBundle063
+import TopologyByExample.Theorems.TinyBundle030
 import TopologyByExample.Theorems.CompactComponentSums
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.HomeomorphismGroupCore
@@ -20,8 +20,8 @@ import TopologyByExample.Theorems.HomeomorphismGroupExamples
 import TopologyByExample.Theorems.HomeomorphismGroupOperators
 import TopologyByExample.Theorems.IsolatedComponent
 import TopologyByExample.Theorems.SeparationVariants
-import TopologyByExample.Theorems.SparseTwin037
-import TopologyByExample.Theorems.TriageBatch9Theorems
+import TopologyByExample.Theorems.TinyBundle021
+import TopologyByExample.Theorems.TinyBundle055
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart07`

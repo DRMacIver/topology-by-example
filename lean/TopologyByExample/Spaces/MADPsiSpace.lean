@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
-public import TopologyByExample.Spaces.PsiSpace
+public import TopologyByExample.Spaces.TinyBundle005
+public import TopologyByExample.Spaces.TinyBundle007
 import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.Paracompactness

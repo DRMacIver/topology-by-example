@@ -25,11 +25,11 @@ public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.ParovicenkoCH
-public import TopologyByExample.Theorems.StoneCechRemainderInterface
+public import TopologyByExample.Theorems.TinyBundle047
+public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.StoneCechClosedCopies
-public import TopologyByExample.Theorems.StoneCechRemainder
+public import TopologyByExample.Theorems.TinyBundle023
+public import TopologyByExample.Theorems.TinyBundle016
 public import TopologyByExample.Theorems.SparseTwin010
 
 /-!

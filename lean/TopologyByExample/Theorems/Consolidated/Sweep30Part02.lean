@@ -31,9 +31,9 @@ public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.ClosedDiscreteContinuum
+public import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes

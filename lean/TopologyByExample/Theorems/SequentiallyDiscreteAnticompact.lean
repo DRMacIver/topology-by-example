@@ -20,7 +20,7 @@ public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.WeakConvergence
+public import TopologyByExample.Theorems.TinyBundle015
 
 /-!
 # `TopologyByExample.Theorems.SequentiallyDiscreteAnticompact`

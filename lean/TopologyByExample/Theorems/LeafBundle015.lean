@@ -15,10 +15,10 @@ public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Theorems.AbelianOrbitCore
+public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.BrownMonotoneUnion
+public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CompactHausdorffProperties

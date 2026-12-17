@@ -31,20 +31,20 @@ import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.NoetherianSemiregular
+public import TopologyByExample.Theorems.TinyBundle048
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.SparseTwin016
-public import TopologyByExample.Theorems.SparseTwin028
+public import TopologyByExample.Theorems.TinyBundle008
 import TopologyByExample.Theorems.SparseTwin047
-public import TopologyByExample.Theorems.SparseTwin065
+public import TopologyByExample.Theorems.TinyBundle003
 import TopologyByExample.Theorems.SparseTwin068
 public import TopologyByExample.Theorems.SpecializationContractions
-public import TopologyByExample.Theorems.StoneFactors
+public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.TriageBatch4Theorems
-public import TopologyByExample.Theorems.TriageBatch5Theorems
+public import TopologyByExample.Theorems.TinyBundle024
 import TopologyByExample.Theorems.UniqueSequentialPaths
-import TopologyByExample.Theorems.WeakConvergence
+import TopologyByExample.Theorems.TinyBundle015
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer057`

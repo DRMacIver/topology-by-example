@@ -19,11 +19,11 @@ public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SparseTwin012
-public import TopologyByExample.Theorems.BingMetrization
+public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SparseTwin085
-public import TopologyByExample.Theorems.SparseTwin090
+public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.Submetrizable
 
 /-!

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Composants
+public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!

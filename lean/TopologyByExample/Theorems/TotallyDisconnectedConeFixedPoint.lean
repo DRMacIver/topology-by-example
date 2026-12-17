@@ -6,9 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.BingExampleHCone
-public import TopologyByExample.Theorems.FullParacompact
+public import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.UniformConePaths
+public import TopologyByExample.Theorems.TinyBundle039
 
 /-!
 # A perfectly normal space with the fixed-point property that is not fully normal

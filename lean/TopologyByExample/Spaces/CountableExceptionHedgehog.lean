@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.SparseTwin050
+public import TopologyByExample.Theorems.TinyBundle002
 
 /-!
 # A hedgehog with continuum many spines and a countable-exception hub

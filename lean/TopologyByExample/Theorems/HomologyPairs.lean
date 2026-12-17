@@ -17,7 +17,7 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.PairLoops
 import all TopologyByExample.Theorems.PairLoops
-public import TopologyByExample.Theorems.PathlessDegreeZero
+public import TopologyByExample.Theorems.TinyBundle041
 
 /-!
 # Two-level spaces with large fundamental groups

@@ -11,7 +11,7 @@ public import TopologyByExample.ForbiddenTriples.GamesCompact
 public import TopologyByExample.Spaces.SparseTwin033
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.DiscreteReals
-public import TopologyByExample.Spaces.Rationals
+public import TopologyByExample.Spaces.TinyBundle004
 import Mathlib.Data.Set.FiniteExhaustion
 
 /-!

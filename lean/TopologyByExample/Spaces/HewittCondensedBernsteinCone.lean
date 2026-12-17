@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Theorems.HewittBaseCondensation
-public import TopologyByExample.Theorems.UniformConeLocalProperties
-public import TopologyByExample.Theorems.UniformConeMetacompact
+public import TopologyByExample.Theorems.TinyBundle044
+public import TopologyByExample.Theorems.TinyBundle039
 
 /-!
 # The Hewitt base condensation over the uniform cone of Bernstein's connected set

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.Cofinite
-public import TopologyByExample.Spaces.KannanSpace
+public import TopologyByExample.Spaces.TinyBundle002
 
 /-!
 # `TopologyByExample.Spaces.KannanHausdorff`

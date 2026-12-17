@@ -7,7 +7,7 @@ module
 
 import Mathlib.Topology.Baire.LocallyCompactRegular
 public import TopologyByExample.Spaces.ErdosProfile
-public import TopologyByExample.Spaces.ErdosProperties
+public import TopologyByExample.Spaces.TinyBundle006
 public import TopologyByExample.Theorems.TotallySeparatedInversion
 
 /-!

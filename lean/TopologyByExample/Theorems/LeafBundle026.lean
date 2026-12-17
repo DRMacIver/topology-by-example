@@ -20,10 +20,9 @@ public import TopologyByExample.Theorems.AlexandrovDSpaceScattered
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.CountablyMetacompactProducts
+public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.Developments
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.Door

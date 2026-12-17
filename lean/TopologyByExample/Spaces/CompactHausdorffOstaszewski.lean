@@ -17,7 +17,7 @@ import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.DiamondScatteredConstruction
-import TopologyByExample.Theorems.OnePointCompactification
+import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.ScatteredMetricRefinement
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SparseTwin012

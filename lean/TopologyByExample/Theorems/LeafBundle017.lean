@@ -24,7 +24,7 @@ public import TopologyByExample.Spaces.SparseTwin027
 import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.ExtensionHSpace
+public import TopologyByExample.Theorems.TinyBundle046
 import TopologyByExample.Theorems.ForcingBaseTwin092
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.GoodManifoldPairs
@@ -37,7 +37,7 @@ import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
 import TopologyByExample.Theorems.SparseTwin011
 public import TopologyByExample.Theorems.SparseTwin021
-public import TopologyByExample.Theorems.TailCompactness
+public import TopologyByExample.Theorems.TinyBundle069
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle017`

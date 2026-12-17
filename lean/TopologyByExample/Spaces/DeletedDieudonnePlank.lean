@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.DeletedProduct
+public import TopologyByExample.Theorems.TinyBundle040
 
 /-!
 # The deleted Dieudonné plank

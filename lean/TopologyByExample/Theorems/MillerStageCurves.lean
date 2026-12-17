@@ -12,7 +12,7 @@ public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Perfect
 public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Theorems.MillerFreshPoints
-public import TopologyByExample.Theorems.MillerVerticalFibres
+public import TopologyByExample.Theorems.TinyBundle050
 public import TopologyByExample.Theorems.SparseTwin006
 
 /-!

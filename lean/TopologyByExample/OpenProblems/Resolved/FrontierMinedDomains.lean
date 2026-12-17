@@ -9,7 +9,7 @@ public import TopologyByExample.OpenProblems.FrontierMined.Domains
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
 public import TopologyByExample.Operators.SmythPowerdomain
 public import TopologyByExample.Spaces.ChenDcpo
-public import TopologyByExample.Spaces.CountableCoreExample
+public import TopologyByExample.Spaces.TinyBundle010
 import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.ManyChainsTop.Basic
 import TopologyByExample.Spaces.OmegaOne

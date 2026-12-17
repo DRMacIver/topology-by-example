@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ChenCore
+public import TopologyByExample.Spaces.TinyBundle020
 public import TopologyByExample.Theorems.SecondScottSobriety
 public import TopologyByExample.Theorems.SparseTwin051
 

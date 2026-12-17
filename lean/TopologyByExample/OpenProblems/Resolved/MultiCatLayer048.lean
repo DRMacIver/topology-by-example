@@ -29,10 +29,10 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CollectionwiseNormal
-import TopologyByExample.Theorems.CompactBiconnectedObstructions
+import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
@@ -58,7 +58,7 @@ public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
-public import TopologyByExample.Theorems.HyperconnectedSobriety
+public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.Indiscrete
 import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -102,7 +102,7 @@ public import TopologyByExample.Theorems.SparseTwin023
 public import TopologyByExample.Theorems.SparseTwin045
 public import TopologyByExample.Theorems.SparseTwin046
 public import TopologyByExample.Theorems.SparseTwin048
-public import TopologyByExample.Theorems.SparseTwin057
+public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.SparseTwin058
 public import TopologyByExample.Theorems.SparseTwin059
 public import TopologyByExample.Theorems.SparseTwin061

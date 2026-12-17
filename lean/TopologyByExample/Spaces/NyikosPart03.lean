@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Spaces.NyikosPart01
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
-public import TopologyByExample.Theorems.CountableClopenEnvelopes
+public import TopologyByExample.Theorems.TinyBundle043
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DowkerInterval
+public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.SparseTwin059
 
@@ -56,6 +56,7 @@ open Set Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- The earlier records together with the current `Z` and `W` records. -/
 def attachmentRecord {a : OmegaOne} [TopologicalSpace (InitialStrip a)] {ι : Type*}
@@ -127,6 +128,7 @@ open Set Topology
 namespace TopologyByExample.NyikosDowker.StageDatum
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable {a : OmegaOne} (h : ∀ b, b < a → StageDatum b)
 variable (hg : ∀ b (hb : b < a), (h b hb).Good (fun c hc ↦ h c (hc.trans hb)))
@@ -185,6 +187,7 @@ open Set Topology
 namespace TopologyByExample.NyikosDowker.SuccessorPieces
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable {a : OmegaOne} [TopologicalSpace (InitialStrip (blockCoordinate a 0))]
 variable {L : Ladder (blockCoordinate a 0)} {R : ℕ → SeparationSet (blockCoordinate a 0)}
@@ -339,6 +342,7 @@ open Set Filter Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 namespace SuccessorPieces
 
@@ -513,6 +517,7 @@ open Set Filter Topology
 namespace TopologyByExample.NyikosDowker.StageDatum
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- No block precedes the index representing ordinal zero. -/
 theorem not_lt_of_toOrd_zero {a : OmegaOne} (ha : a.toOrd.val = 0) (b : OmegaOne) : ¬ b < a := by
@@ -607,6 +612,7 @@ open Set Topology
 namespace TopologyByExample.NyikosDowker.StageDatum
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable {a : OmegaOne} (h : ∀ b, b < a → StageDatum b)
 variable (hg : ∀ b (hb : b < a), (h b hb).Good (fun c hc ↦ h c (hc.trans hb)))
@@ -690,6 +696,7 @@ open Set Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 namespace SuccessorPieces
 
@@ -792,6 +799,7 @@ noncomputable section
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- The concrete recursive step, using the valid earlier topology whenever it is available. -/
 def stageStep (E : StripEnumeration) (G : GuessingLadderSystem) (a : OmegaOne)
@@ -857,6 +865,7 @@ open scoped Cardinal
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- The coherent open family of all actual completed stages. -/
 def globalData (E : StripEnumeration) (G : GuessingLadderSystem) :
@@ -969,6 +978,7 @@ open Set Filter Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable (E : StripEnumeration) (G : GuessingLadderSystem)
 
@@ -1099,6 +1109,7 @@ open Set Filter Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable (E : StripEnumeration) (G : GuessingLadderSystem)
 
@@ -1215,6 +1226,7 @@ open scoped Cardinal
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable (E : StripEnumeration) (G : GuessingLadderSystem)
 
@@ -1356,6 +1368,7 @@ open Set Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable (E : StripEnumeration) (G : GuessingLadderSystem)
 
@@ -1527,6 +1540,7 @@ open Set Filter Topology TopologicalSpace
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable (E : StripEnumeration) (G : GuessingLadderSystem)
 
@@ -1600,6 +1614,7 @@ open Set Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable (E : StripEnumeration) (G : GuessingLadderSystem)
 
@@ -1691,6 +1706,7 @@ open Set Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable (E : StripEnumeration) (G : GuessingLadderSystem)
 
@@ -1788,6 +1804,7 @@ open scoped Cardinal
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable (E : StripEnumeration) (G : GuessingLadderSystem)
 
@@ -1881,6 +1898,7 @@ open Set Filter Topology
 namespace TopologyByExample.NyikosDowker
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 variable (E : StripEnumeration) (G : GuessingLadderSystem)
 
@@ -1938,6 +1956,7 @@ noncomputable section
 namespace TopologyByExample
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- The complete arc space over Nyikos's diamond Dowker space. -/
 abbrev NyikosArcSpace (hdiam : Diamond) : Type := CompleteArcSpace (NyikosDowker.Space hdiam)
@@ -2002,6 +2021,7 @@ noncomputable section
 namespace TopologyByExample
 
 open OrdinalCombinatorics
+local notation "OmegaOne" => OrdinalCombinatorics.OmegaOne
 
 /-- The complete Bernstein space over Nyikos's diamond Dowker space. -/
 abbrev NyikosBernsteinSpace (hdiam : Diamond) : Type :=

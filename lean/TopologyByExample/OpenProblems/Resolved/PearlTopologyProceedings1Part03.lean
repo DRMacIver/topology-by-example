@@ -27,7 +27,7 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer018
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer020
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer021
 public import TopologyByExample.Theorems.Consolidated.TbeOp0219
-import TopologyByExample.Theorems.PseudocompactCovers
+import TopologyByExample.Theorems.TinyBundle010
 import TopologyByExample.Theorems.SparseTwin004
 import all TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings2
 

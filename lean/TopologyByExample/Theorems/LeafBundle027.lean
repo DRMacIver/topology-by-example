@@ -15,7 +15,7 @@ import TopologyByExample.Axioms.SetTheoryFoundation
 import all TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.ArcConnectedObstructions
+public import TopologyByExample.Theorems.TinyBundle056
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactTests
@@ -39,14 +39,14 @@ import all TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.RadialMore
 import all TopologyByExample.Theorems.RadialMore
-public import TopologyByExample.Theorems.SmallCardinalityPathDisconnected
+public import TopologyByExample.Theorems.TinyBundle061
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin005
 public import TopologyByExample.Theorems.SparseTwin042
 public import TopologyByExample.Theorems.TelgarskyMenger
 import all TopologyByExample.Theorems.TelgarskyMenger
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import TopologyByExample.Theorems.WeakConvergence
+public import TopologyByExample.Theorems.TinyBundle015
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle027`

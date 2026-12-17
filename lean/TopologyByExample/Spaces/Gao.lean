@@ -13,7 +13,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.SpecializationPairs
-public import TopologyByExample.Theorems.UpperMetacompactness
+public import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # Gao's space of binary functions on integer initial segments

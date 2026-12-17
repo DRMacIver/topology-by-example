@@ -11,7 +11,7 @@ public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.IndecomposableContinua
+public import TopologyByExample.Theorems.TinyBundle043
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail

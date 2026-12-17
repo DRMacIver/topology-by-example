@@ -22,7 +22,7 @@ public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Theorems.DiamondLadders
 public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SplittingNumber
+public import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # Combinatorial set theory foundation: cardinal characteristics and set-theoretic principles

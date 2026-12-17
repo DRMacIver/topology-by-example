@@ -11,7 +11,7 @@ public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer050
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer055
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37
-public import TopologyByExample.Theorems.ArcLikeOntoRepresentation
+public import TopologyByExample.Theorems.TinyBundle052
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer013
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
 public import TopologyByExample.Theorems.GridProperties

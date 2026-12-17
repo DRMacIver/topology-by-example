@@ -9,7 +9,7 @@ import Mathlib.Algebra.Group.Equiv.Opposite
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.ZMod.Basic
-public import TopologyByExample.Spaces.CWKleinCover
+public import TopologyByExample.Spaces.TinyBundle016
 import TopologyByExample.Theorems.CWCompact1D
 import TopologyByExample.Theorems.CWTorsion
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties

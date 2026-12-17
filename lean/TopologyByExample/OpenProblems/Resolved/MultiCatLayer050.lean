@@ -20,7 +20,7 @@ public import TopologyByExample.OpenProblems.QagtPartQ3
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
 public import TopologyByExample.Spaces.FiniteSupportFilters
-import TopologyByExample.Theorems.ClosedDiscreteContinuum
+import TopologyByExample.Theorems.TinyBundle009
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.BoolValued
@@ -31,7 +31,7 @@ import TopologyByExample.Theorems.DomainTheoryCore
 import TopologyByExample.Theorems.EngelkingIntegration
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OnePointCompactlyGenerated
+public import TopologyByExample.Theorems.TinyBundle015
 public import TopologyByExample.Theorems.OrderConnectedIntervals
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.SparseTwin009

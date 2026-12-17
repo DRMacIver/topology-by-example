@@ -13,7 +13,7 @@ public import TopologyByExample.Theorems.SparseTwin062
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 import TopologyByExample.Theorems.NetworkExtensions
-import TopologyByExample.Theorems.SparseTwin066
+import TopologyByExample.Theorems.TinyBundle006
 import TopologyByExample.Theorems.Compactness
 
 /-!

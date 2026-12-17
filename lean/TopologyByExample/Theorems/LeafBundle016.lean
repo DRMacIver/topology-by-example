@@ -37,7 +37,7 @@ import all TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.Collectionwise
 import all TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CompactCharacter
+public import TopologyByExample.Theorems.TinyBundle001
 import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
@@ -45,21 +45,21 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DowkerCompactProduct
+public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.HasClosedPoint
 import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.IndiscreteFactorArcs
+public import TopologyByExample.Theorems.TinyBundle038
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.PerfectCardinality
+public import TopologyByExample.Theorems.TinyBundle005
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.ProximalCovers
 import all TopologyByExample.Theorems.ProximalCovers
 public import TopologyByExample.Theorems.SampleTrivialResolutions
-public import TopologyByExample.Theorems.SmallCardinalities
+public import TopologyByExample.Theorems.TinyBundle029
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.SpecialPoints
-public import TopologyByExample.Theorems.WeakConvergence
+public import TopologyByExample.Theorems.TinyBundle003
+public import TopologyByExample.Theorems.TinyBundle015
 public import TopologyByExample.Vendor.TallIdealPart01
 
 /-!

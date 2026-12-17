@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
-public import TopologyByExample.Theorems.ClopenHomeoGroup
-public import TopologyByExample.Theorems.CompactOpenHomeoProducts
+public import TopologyByExample.Theorems.TinyBundle062
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!

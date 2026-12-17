@@ -13,7 +13,7 @@ import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import TopologyByExample.Spaces.ConcentricCircles
 import TopologyByExample.Theorems.CompactHausdorffTransfers
 import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
-import TopologyByExample.Theorems.Katetov
+import TopologyByExample.Theorems.TinyBundle019
 import TopologyByExample.Theorems.Consolidated.Sweep29
 import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer006
 import all TopologyByExample.OpenProblems.Resolved.MultiCatLayer011

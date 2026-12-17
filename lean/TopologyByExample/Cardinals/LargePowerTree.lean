@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.BranchCubeRank
+public import TopologyByExample.Cardinals.TinyBundle010
 public import TopologyByExample.Cardinals.ForcingBaseTwin006
 import TopologyByExample.Crosswalk.AssertDecl
 

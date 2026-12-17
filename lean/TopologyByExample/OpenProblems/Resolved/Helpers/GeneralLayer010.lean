@@ -20,7 +20,7 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer016
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer017
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
 import TopologyByExample.Theorems.Consolidated.GeneralLayer021
-public import TopologyByExample.Theorems.WeakPPoints
+public import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010`

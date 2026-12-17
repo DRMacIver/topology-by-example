@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.Spaces.SparseTwin019
+public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Theorems.Consolidated.UniformlyPathConnected
 
 /-!

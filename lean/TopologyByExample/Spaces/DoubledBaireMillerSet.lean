@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import TopologyByExample.Spaces.CompleteMetricBiconnected
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.MillerCHRecursion
 public import TopologyByExample.Theorems.OpenProblemTheorems

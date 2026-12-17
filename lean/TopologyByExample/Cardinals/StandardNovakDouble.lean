@@ -6,12 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.StandardSequentialFan
-public import TopologyByExample.Cardinals.StandardStoneCompact
-public import TopologyByExample.Cardinals.StandardStoneHyper
+public import TopologyByExample.Cardinals.TinyBundle005
+public import TopologyByExample.Cardinals.TinyBundle008
 public import TopologyByExample.Cardinals.StandardStoneSplit
-public import TopologyByExample.Cardinals.StandardStoneValues
+public import TopologyByExample.Cardinals.TinyBundle007
 import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Spaces.NovakSquare
+public import TopologyByExample.Spaces.TinyBundle014
 import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.UltrafilterCofinite

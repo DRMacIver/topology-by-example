@@ -10,7 +10,7 @@ public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Theorems.Composants
+public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.PolishSpacesProperties
 

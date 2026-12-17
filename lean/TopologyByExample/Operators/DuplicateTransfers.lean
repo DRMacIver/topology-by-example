@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ConcentricCircles
-public import TopologyByExample.Theorems.CoreCompactTransfers
+public import TopologyByExample.Theorems.TinyBundle048
 
 /-!
 # The Alexandroff duplicate and core compactness

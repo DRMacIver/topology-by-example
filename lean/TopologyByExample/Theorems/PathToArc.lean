@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Theorems.SparseTwin019
+public import TopologyByExample.Theorems.TinyBundle020
 
 /-!
 # `TopologyByExample.Theorems.PathToArc`

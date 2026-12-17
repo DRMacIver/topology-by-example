@@ -37,10 +37,10 @@ public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.FullNormalCountableParacompact
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoryMulti`

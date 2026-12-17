@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.LongLexicographicOrder
+public import TopologyByExample.Spaces.TinyBundle009
 
 /-!
 # `TopologyByExample.Spaces.LongLexicographicOrdinals`

@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Complex.Circle
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.GillmanJerisonLambda
-public import TopologyByExample.Spaces.Rationals
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RigidTreeProperties
 public import TopologyByExample.Spaces.SparseTwin013
@@ -16,7 +16,7 @@ public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.RigidRetraction
 import all TopologyByExample.Theorems.RigidRetraction
-public import TopologyByExample.Theorems.StoneCechUniversal
+public import TopologyByExample.Theorems.TinyBundle002
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle015`

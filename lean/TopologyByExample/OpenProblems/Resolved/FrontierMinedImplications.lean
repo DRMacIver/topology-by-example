@@ -30,7 +30,7 @@ import TopologyByExample.Spaces.SparseTwin055
 import TopologyByExample.Spaces.SorgenfreyPlane
 import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Theorems.SparseTwin015
-public import TopologyByExample.Theorems.CdhSigmaCompactLocallyCompact
+public import TopologyByExample.Theorems.TinyBundle030
 import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer006
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
@@ -43,12 +43,12 @@ public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 import TopologyByExample.Theorems.HomeomorphismGroupExamples
 import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.SpaceProperties.ArclessDispersion
-public import TopologyByExample.Theorems.SpaceProperties.CofinitePowerCoherent
+public import TopologyByExample.Theorems.TinyBundle058
+public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.SpaceProperties.LineTwoOriginsPowerArc
-public import TopologyByExample.Theorems.SpaceProperties.MysiorCantorBendixson
+public import TopologyByExample.Theorems.TinyBundle016
 public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
-public import TopologyByExample.Theorems.SpaceProperties.PseudoArcPowerDim
+public import TopologyByExample.Theorems.TinyBundle025
 public import TopologyByExample.Theorems.SparseTwin075
 public import TopologyByExample.Theorems.SpaceProperties.DeletedPlankRadial
 

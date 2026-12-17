@@ -32,9 +32,9 @@ import TopologyByExample.Theorems.CWSums
 import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.ContractibleOrder
 import TopologyByExample.Theorems.CountableDispersionSet
-import TopologyByExample.Theorems.CuratedPruningPass2
-import TopologyByExample.Theorems.MetricSigmaBasis
-import TopologyByExample.Theorems.OrdinalPerfectNormality
+import TopologyByExample.Theorems.TinyBundle064
+import TopologyByExample.Theorems.TinyBundle009
+import TopologyByExample.Theorems.TinyBundle016
 public import TopologyByExample.Theorems.SparseTwin001
 
 /-!

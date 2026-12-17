@@ -41,11 +41,11 @@ public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.Strands
 public import TopologyByExample.Spaces.ThinDeletedReal
 public import TopologyByExample.Spaces.UpperNatRigidSum
-public import TopologyByExample.Theorems.ArcJoining
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.SparseTwin014
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.BiconnectedWellFiltered
+public import TopologyByExample.Theorems.TinyBundle020
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.ConnectednessExtremes
@@ -58,7 +58,7 @@ public import TopologyByExample.Theorems.HairyDendrite
 public import TopologyByExample.Theorems.SparseTwin012
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
-public import TopologyByExample.Theorems.LocalArcBasics
+public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.SparseTwin058
 public import TopologyByExample.Theorems.SparseTwin074
 public import TopologyByExample.Theorems.LutzerGDeltaDiagonal
@@ -66,14 +66,13 @@ import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.RealPowerNotCompletelyNormal
-public import TopologyByExample.Theorems.SparseTwin050
+public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.RigidT0
 import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
 import TopologyByExample.Theorems.SigmaCompactPerfectlyNormalWeight
 public import TopologyByExample.Theorems.SmallSetTopology
-public import TopologyByExample.Theorems.WeakOnePoint
 public import TopologyByExample.Theorems.StronglyConnectedPower
-public import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Theorems.TinyBundle031
 public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 import TopologyByExample.Theorems.UniqueSequentialPaths

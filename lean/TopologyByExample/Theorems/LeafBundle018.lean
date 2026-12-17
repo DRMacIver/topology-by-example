@@ -30,12 +30,12 @@ public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Spaces.SparseTwin008
 public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.WheelWithoutHub
-public import TopologyByExample.Theorems.AbelianOrbitCore
+public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
-public import TopologyByExample.Theorems.CdhOrbits
-public import TopologyByExample.Theorems.CompactAbelianFinite
-public import TopologyByExample.Theorems.CompactOrbitCounts
+public import TopologyByExample.Theorems.TinyBundle063
+public import TopologyByExample.Theorems.TinyBundle030
+public import TopologyByExample.Theorems.TinyBundle055
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CountableOpenOrbits
 import all TopologyByExample.Theorems.CountableOpenOrbits
@@ -44,7 +44,7 @@ public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin037
+public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.SparseTwin042
 public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
 public import TopologyByExample.Theorems.UniqueSequentialLimits

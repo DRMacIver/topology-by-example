@@ -17,7 +17,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.SparseTwin012
 public import TopologyByExample.Theorems.SparseTwin027
 public import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
-public import TopologyByExample.Theorems.DispersionExamples
+public import TopologyByExample.Theorems.TinyBundle035
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.KCSquareSober

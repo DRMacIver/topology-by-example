@@ -28,7 +28,7 @@ public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.PathDispersion
+public import TopologyByExample.Theorems.TinyBundle007
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 import all TopologyByExample.Theorems.PointGames

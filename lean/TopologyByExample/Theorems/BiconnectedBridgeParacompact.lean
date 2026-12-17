@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SparseTwin026
+public import TopologyByExample.Theorems.TinyBundle053
 
 /-!
 # Paracompactness of the ultrafilter bridge tree

@@ -25,7 +25,7 @@ public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import TopologyByExample.Theorems.AlternatingReciprocals
+public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.CompactHausdorffExamples

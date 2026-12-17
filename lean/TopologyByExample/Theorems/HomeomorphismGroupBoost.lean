@@ -10,10 +10,10 @@ public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.Sphere
-public import TopologyByExample.Spaces.Rationals
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.SparseTwin019
+public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators

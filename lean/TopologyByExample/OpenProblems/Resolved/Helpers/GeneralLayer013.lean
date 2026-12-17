@@ -11,11 +11,11 @@ import Mathlib.Topology.Sets.OpenCover
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242Part02
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
-public import TopologyByExample.Spaces.Rationals
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
-public import TopologyByExample.Theorems.ArcLikeCharacterization
+public import TopologyByExample.Theorems.TinyBundle053
 public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.IndecomposableContinua
+public import TopologyByExample.Theorems.TinyBundle043
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesExamples
 

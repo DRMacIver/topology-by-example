@@ -30,7 +30,7 @@ public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1Fact
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1FactsClaim
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1FactsFour
 public import TopologyByExample.Theorems.Morita.Hurewicz
-public import TopologyByExample.Theorems.Morita.LemmaG
+public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.Morita.Pairs
 public import TopologyByExample.Theorems.SparseTwin005
 public import TopologyByExample.Theorems.SparseTwin007

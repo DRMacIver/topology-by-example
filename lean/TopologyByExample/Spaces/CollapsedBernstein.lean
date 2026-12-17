@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BernsteinConnectedSet
-public import TopologyByExample.Theorems.CollapseDispersion
+public import TopologyByExample.Theorems.TinyBundle001
 public import TopologyByExample.Theorems.SparseTwin012
 
 /-!

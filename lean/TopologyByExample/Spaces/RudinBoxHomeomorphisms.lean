@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.RudinPart01
-public import TopologyByExample.Theorems.AnticompactHomeoGroups
+public import TopologyByExample.Theorems.TinyBundle043
 public import TopologyByExample.Theorems.EngelkingIntegration
 
 /-!

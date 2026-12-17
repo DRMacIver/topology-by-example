@@ -11,12 +11,12 @@ public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.OnePointCompactification
+public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin069
-public import TopologyByExample.Theorems.StoneCechHomeoFixed
-public import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Theorems.TinyBundle062
+public import TopologyByExample.Theorems.TinyBundle022
+public import TopologyByExample.Theorems.TinyBundle031
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!

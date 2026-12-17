@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Theorems.Dendrites
-public import TopologyByExample.Theorems.IndecomposableContinua
+public import TopologyByExample.Theorems.TinyBundle052
+public import TopologyByExample.Theorems.TinyBundle043
 
 /-!
 # `TopologyByExample.Theorems.DendriteArcAttachments`

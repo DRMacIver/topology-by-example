@@ -25,11 +25,11 @@ public import TopologyByExample.OpenProblems.GeneralAndOrdered
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
 public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
 import TopologyByExample.Spaces.KnasterKuratowskiFan
-public import TopologyByExample.Spaces.NovakSquare
+public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Spaces.RudinTree
 import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.CountableComplementMetacompact
+import TopologyByExample.Theorems.TinyBundle031
 import TopologyByExample.Theorems.DomainTheoryCore
 import TopologyByExample.Theorems.FactorTransfers
 import TopologyByExample.Theorems.ForcingBaseTwin092

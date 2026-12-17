@@ -10,8 +10,8 @@ public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Homotopy.Contractible
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Theorems.CardinalityTransfers
-public import TopologyByExample.Theorems.ClosedDiscreteContinuum
+public import TopologyByExample.Theorems.TinyBundle026
+public import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.SmallClasses

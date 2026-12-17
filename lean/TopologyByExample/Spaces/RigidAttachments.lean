@@ -10,7 +10,7 @@ public import Mathlib.Data.Nat.Log
 public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Spaces.SparseTwin019
+public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1

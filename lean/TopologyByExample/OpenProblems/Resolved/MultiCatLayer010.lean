@@ -18,7 +18,7 @@ public import TopologyByExample.Spaces.CocountableAttachment
 public import TopologyByExample.Spaces.CountableDeletionApex
 public import TopologyByExample.Spaces.DiagonalSequenceLine
 public import TopologyByExample.Spaces.SparseTwin047
-import TopologyByExample.Theorems.AnticompactCoherent
+import TopologyByExample.Theorems.TinyBundle012
 import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.ClosedRetracts
 import TopologyByExample.Theorems.CompactHausdorffCore
@@ -27,15 +27,15 @@ import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CuratedPruningPass2
+import TopologyByExample.Theorems.TinyBundle064
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 import TopologyByExample.Theorems.DomainTheoryCore
 import TopologyByExample.Theorems.EngelkingIntegration
 import TopologyByExample.Theorems.ForcingBaseTwin092
-import TopologyByExample.Theorems.FullNormalCountableParacompact
+import TopologyByExample.Theorems.TinyBundle011
 import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.HyperconnectedSobriety
+import TopologyByExample.Theorems.TinyBundle028
 import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PolishSpacesCore
@@ -50,7 +50,7 @@ import TopologyByExample.Theorems.SparseTwin059
 import TopologyByExample.Theorems.SpecializationContractions
 import TopologyByExample.Theorems.Submetrizable
 import TopologyByExample.Theorems.UniqueSequentialLimits
-import TopologyByExample.Theorems.WeakConvergence
+import TopologyByExample.Theorems.TinyBundle015
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer010`

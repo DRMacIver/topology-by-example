@@ -39,7 +39,7 @@ public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.BiconnectedObstructions
 import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.ExtensionDispersion
+public import TopologyByExample.Theorems.TinyBundle024
 public import TopologyByExample.Theorems.ExtensionTransfers
 import TopologyByExample.Theorems.ParacompactRealcompactness
 public import TopologyByExample.Theorems.PathToArc

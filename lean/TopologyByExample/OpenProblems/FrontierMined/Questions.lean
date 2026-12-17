@@ -10,7 +10,7 @@ public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.Ellentuck
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
-public import TopologyByExample.Spaces.NovakSpace
+public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.Metacompactness

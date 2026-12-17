@@ -16,7 +16,7 @@ public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.SplittingNumber
+public import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # Fedorchuk (1977) compacta under `𝔰 = ℵ₁ ∧ 2^{ℵ₁} = 𝔠`

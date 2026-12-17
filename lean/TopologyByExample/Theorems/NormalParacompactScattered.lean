@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ParacompactScattered
-public import TopologyByExample.Theorems.ScatteredMetricGDelta
+public import TopologyByExample.Theorems.TinyBundle013
 
 /-!
 # Strong connectedness of normal, paracompact, connected, scattered spaces

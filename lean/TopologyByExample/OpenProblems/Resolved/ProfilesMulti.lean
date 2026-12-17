@@ -42,14 +42,14 @@ public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 public import TopologyByExample.OpenProblems.TkachukCpVol4
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.BingMetrization
+public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Theorems.SparseTwin021
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.NonRealcompactMeasurable
 public import TopologyByExample.Theorems.SparseTwin085
 public import TopologyByExample.Theorems.SparseTwin024
-public import TopologyByExample.Theorems.StoneCechClosedCopies
+public import TopologyByExample.Theorems.TinyBundle023
 public import TopologyByExample.Theorems.Submetrizable
 
 /-!

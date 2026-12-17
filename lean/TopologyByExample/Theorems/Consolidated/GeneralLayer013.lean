@@ -34,10 +34,10 @@ import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.Theorems.Consolidated.MooreLSpace
 import all TopologyByExample.Theorems.Consolidated.TbeOp0322
 public import TopologyByExample.Theorems.DeLaVega.Traces
-public import TopologyByExample.Theorems.IndecomposableInverseLimits
+public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.SparseTwin005
 public import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.SparseTwin067
+public import TopologyByExample.Theorems.TinyBundle043
 public import TopologyByExample.Theorems.SparseTwin089
 
 /-!

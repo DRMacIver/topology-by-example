@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Resolved.Helpers.WijsmanBaire
-public import TopologyByExample.Theorems.Composants
+public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 
 /-!

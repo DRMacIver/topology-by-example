@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Completion
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
-public import TopologyByExample.Theorems.DowkerInterval
+public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.SparseTwin024
 
 /-!

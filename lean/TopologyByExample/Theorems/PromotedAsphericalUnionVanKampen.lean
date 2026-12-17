@@ -10,7 +10,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 public import TopologyByExample.Slices.FiniteT0.BundlePart03
 public import TopologyByExample.Slices.FiniteT0.BundlePart05
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
-public import TopologyByExample.Theorems.PromotedAsphericalUnion
+public import TopologyByExample.Theorems.TinyBundle070
 
 /-!
 # `TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen`

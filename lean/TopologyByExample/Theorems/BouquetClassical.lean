@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.FanCardinality
+public import TopologyByExample.Theorems.TinyBundle014
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim

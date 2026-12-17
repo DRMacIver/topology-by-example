@@ -13,7 +13,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointAttachment
-public import TopologyByExample.Theorems.T1BiconnectedTPD
+public import TopologyByExample.Theorems.TinyBundle008
 
 /-!
 # Paracompact non-compact strongly connected biconnected spaces

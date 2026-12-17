@@ -13,10 +13,10 @@ public import Mathlib.Topology.Spectral.Prespectral
 import all TopologyByExample.ForbiddenTriples.Games
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Spaces.DuplicateBranchSpace
-public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
+public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.OddEven
-public import TopologyByExample.Spaces.PsiSpace
+public import TopologyByExample.Spaces.TinyBundle007
 public import TopologyByExample.Spaces.UltrafilterCofinite
 import all TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Theorems.CantorBendixsonRank

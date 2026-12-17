@@ -25,7 +25,7 @@ public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 public import TopologyByExample.OpenProblems.Resolved.Opit1GeneralContinuaAlgCp
 public import TopologyByExample.OpenProblems.TopologicalGroups
 public import TopologyByExample.Spaces.ForkTips
-import TopologyByExample.Spaces.NovakProducts
+import TopologyByExample.Spaces.TinyBundle017
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Consolidated.TbeOp0049

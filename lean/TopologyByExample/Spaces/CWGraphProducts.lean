@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CWThetaProductsStick
 public import TopologyByExample.Spaces.CWThetaProductsTubes
-public import TopologyByExample.Theorems.CWBranchProducts
+public import TopologyByExample.Theorems.TinyBundle068
 public import TopologyByExample.Theorems.SparseTwin030
 public import TopologyByExample.Theorems.SparseTwin033
 

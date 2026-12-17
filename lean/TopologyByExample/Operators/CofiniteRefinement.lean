@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Compactness.CountablyCompact
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Compactness.SigmaCompact
-public import TopologyByExample.Theorems.CoreCompactTransfers
+public import TopologyByExample.Theorems.TinyBundle048
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SmallClasses

@@ -13,7 +13,7 @@ public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.PolLocalMetric
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.TinyBundle009
 
 /-!
 # Weakly Lindelöf spaces

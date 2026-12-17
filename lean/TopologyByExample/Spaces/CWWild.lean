@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.TinyBundle020
 
 /-!
 # `TopologyByExample.Spaces.CWWild`

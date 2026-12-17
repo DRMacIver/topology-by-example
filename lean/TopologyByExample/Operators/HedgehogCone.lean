@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.RealUltrafilters
 public import Mathlib.Topology.MetricSpace.Bounded
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.FullNormality
@@ -12,7 +13,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.RealUltrafilters
+public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.Submetrizable
 

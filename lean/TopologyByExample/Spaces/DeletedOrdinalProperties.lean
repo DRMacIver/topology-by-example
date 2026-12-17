@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.DeletedOrdinalFunctions
+public import TopologyByExample.Spaces.TinyBundle010
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.StoneCechUniversal
+public import TopologyByExample.Theorems.TinyBundle002
 
 /-!
 # `TopologyByExample.Spaces.DeletedOrdinalProperties`

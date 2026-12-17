@@ -11,7 +11,7 @@ public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DensePointMetacompact
+public import TopologyByExample.Theorems.TinyBundle034
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 

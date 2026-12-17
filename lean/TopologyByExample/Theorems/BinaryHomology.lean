@@ -7,7 +7,7 @@ module
 
 import Mathlib.RingTheory.Finiteness.Prod
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.PathlessDegreeZero
+public import TopologyByExample.Theorems.TinyBundle041
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 
 /-!

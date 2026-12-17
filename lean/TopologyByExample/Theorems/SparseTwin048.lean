@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactOpenRefinement
+public import TopologyByExample.Theorems.TinyBundle027
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin048`

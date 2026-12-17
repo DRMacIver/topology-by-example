@@ -8,7 +8,7 @@ module
 import Mathlib.Data.Set.Card.Arithmetic
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.NoetherianSemiregular
+public import TopologyByExample.Theorems.TinyBundle048
 
 /-!
 # Dispersion sets and biconnectedness in Noetherian spaces

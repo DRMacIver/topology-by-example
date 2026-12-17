@@ -7,7 +7,7 @@ module
 
 import Mathlib.Topology.Order
 import Mathlib.Topology.Order.LowerUpperTopology
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.TinyBundle004
 import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.GridProperties

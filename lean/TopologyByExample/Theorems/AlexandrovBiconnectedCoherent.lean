@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.AlexandrovDiscrete
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.SparseTwin028
+public import TopologyByExample.Theorems.TinyBundle008
 
 /-!
 # Alexandrov biconnected spaces are coherent

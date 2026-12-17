@@ -21,7 +21,7 @@ public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
-public import TopologyByExample.Spaces.EllentuckNormality
+public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.LongRay
@@ -37,26 +37,23 @@ public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.ContinuousSelections
+public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.FinitePowerSelection
-public import TopologyByExample.Theorems.GammaImplications
+public import TopologyByExample.Theorems.TinyBundle007
+public import TopologyByExample.Theorems.TinyBundle014
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.MengerNotHurewicz
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.SelectionImages
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SmallSelection
 public import TopologyByExample.Theorems.SparseTwin012
 public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin020
+public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.SparseTwin066
-public import TopologyByExample.Theorems.SparseTwin082
-public import TopologyByExample.Theorems.SplittingNumber
+public import TopologyByExample.Theorems.TinyBundle006
+public import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle006`

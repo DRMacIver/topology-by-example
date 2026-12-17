@@ -14,8 +14,8 @@ public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Spaces.SparseTwin024
 public import TopologyByExample.Spaces.DisjointCubes
-public import TopologyByExample.Spaces.IrrationalCoordinateArcs
-public import TopologyByExample.Spaces.IrrationalCoordinateCategory
+public import TopologyByExample.Spaces.TinyBundle010
+public import TopologyByExample.Spaces.TinyBundle012
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.RSWPol

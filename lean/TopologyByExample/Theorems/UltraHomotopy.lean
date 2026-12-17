@@ -8,13 +8,13 @@ module
 public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.PairLoops
-public import TopologyByExample.Theorems.PathlessDegreeZero
+public import TopologyByExample.Theorems.TinyBundle041
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.SpecializationContractions
-public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
+public import TopologyByExample.Theorems.TinyBundle013
 
 /-!
 # Ultraparacompact spaces have the homotopy type of their component spaces

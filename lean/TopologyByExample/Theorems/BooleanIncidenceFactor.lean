@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.AxisCompact
+public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Theorems.BooleanAxes
 import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.SparseTwin042

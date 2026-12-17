@@ -27,7 +27,7 @@ public import TopologyByExample.OpenProblems.SelectionAndReals
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.SplittingNumber
+public import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoryMultiPart03`

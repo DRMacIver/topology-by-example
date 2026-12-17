@@ -19,7 +19,7 @@ public import TopologyByExample.Spaces.SparseTwin025
 import all TopologyByExample.Spaces.SparseTwin025
 public import TopologyByExample.Spaces.SparseTwin057
 public import TopologyByExample.Theorems.ClosedRayTopologies
-public import TopologyByExample.Theorems.Composants
+public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndecomposableHomogeneity

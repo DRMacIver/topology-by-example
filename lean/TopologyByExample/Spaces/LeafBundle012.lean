@@ -25,7 +25,7 @@ public import TopologyByExample.Spaces.SparseTwin037
 public import TopologyByExample.Spaces.SparseTwin040
 public import TopologyByExample.Spaces.SparseTwin056
 import all TopologyByExample.Spaces.SparseTwin056
-public import TopologyByExample.Theorems.ClubGuessingStarLevels
+public import TopologyByExample.Theorems.TinyBundle050
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.DiamondLadders

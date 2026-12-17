@@ -27,7 +27,7 @@ public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.Order.WithTop
 public import Mathlib.Topology.Separation.GDelta
 public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Spaces.DeletedOrdinalSquare
+public import TopologyByExample.Spaces.TinyBundle007
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer029

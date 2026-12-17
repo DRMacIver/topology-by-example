@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
-public import TopologyByExample.Spaces.Rationals
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.TwoLimitSequence
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
+public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.PSpaces
 
 /-!

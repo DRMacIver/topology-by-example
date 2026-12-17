@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Theorems.CorkscrewDispersionTreeSeparation
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
+public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.PSpaces
 
 /-!

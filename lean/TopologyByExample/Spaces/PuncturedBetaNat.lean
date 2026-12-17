@@ -10,7 +10,7 @@ public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin006
-public import TopologyByExample.Theorems.WeakPPoints
+public import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # `βℕ` minus a weak P-point, with the compact sets as closed sets

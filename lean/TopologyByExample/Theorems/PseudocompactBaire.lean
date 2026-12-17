@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.UniformSpace.Uniformizable
-public import TopologyByExample.Theorems.PseudocompactCovers
+public import TopologyByExample.Theorems.TinyBundle010
 
 /-!
 # Completely regular pseudocompact spaces are Baire

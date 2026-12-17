@@ -9,9 +9,9 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.SparseTwin007
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.MillerCHRecursion
-public import TopologyByExample.Theorems.NaturalsPowerMetacompact
-public import TopologyByExample.Theorems.RadialGraph
-public import TopologyByExample.Theorems.SwingleComposants
+public import TopologyByExample.Theorems.TinyBundle049
+public import TopologyByExample.Theorems.TinyBundle071
+public import TopologyByExample.Theorems.TinyBundle050
 
 /-!
 # `TopologyByExample.Spaces.SwingleProfiles`

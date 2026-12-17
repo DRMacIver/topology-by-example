@@ -9,17 +9,16 @@ public import TopologyByExample.Spaces.SparseTwin033
 public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.ExtensionHSpace
+public import TopologyByExample.Theorems.TinyBundle046
 public import TopologyByExample.Theorems.HomotopyMore
-public import TopologyByExample.Theorems.OrderCountablyMetacompact
-public import TopologyByExample.Theorems.PathlessDegreeZero
+public import TopologyByExample.Theorems.TinyBundle028
+public import TopologyByExample.Theorems.TinyBundle041
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin031
-public import TopologyByExample.Theorems.SparseTwin039
+public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.SparseTwin062
-public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 
 /-!
 # Covering properties and almost discrete spaces

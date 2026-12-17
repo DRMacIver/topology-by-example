@@ -29,10 +29,10 @@ public import Mathlib.Topology.Separation.GDelta
 import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
 public import TopologyByExample.Spaces.OmegaOnePlusOne
-public import TopologyByExample.Spaces.VaughanLocalCountability
+public import TopologyByExample.Spaces.TinyBundle006
 public import TopologyByExample.Theorems.Consolidated.TbeOp0149
 public import TopologyByExample.Theorems.Consolidated.TbeOp0322
-public import TopologyByExample.Theorems.PSets
+public import TopologyByExample.Theorems.TinyBundle006
 public import TopologyByExample.Theorems.SparseTwin005
 import TopologyByExample.Theorems.SparseTwin012
 public import TopologyByExample.Theorems.SparseTwin022

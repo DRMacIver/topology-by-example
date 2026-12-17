@@ -24,7 +24,7 @@ public import TopologyByExample.Spaces.CantorSet
 import TopologyByExample.Theorems.Consolidated.TbeOp0326
 public import TopologyByExample.Theorems.Consolidated.TbeOp0473
 public import TopologyByExample.Theorems.Consolidated.TbeOp3236
-public import TopologyByExample.Theorems.IndecomposableInverseLimits
+public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.SparseTwin004
 
 /-!

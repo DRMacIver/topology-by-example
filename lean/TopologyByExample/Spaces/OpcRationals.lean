@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Instances.RatLemmas
-public import TopologyByExample.Spaces.Rationals
-public import TopologyByExample.Theorems.OnePointCompactification
+public import TopologyByExample.Spaces.TinyBundle004
+public import TopologyByExample.Theorems.TinyBundle012
 
 /-!
 # The one-point compactification of the rationals

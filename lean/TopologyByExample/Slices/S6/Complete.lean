@@ -14,7 +14,7 @@ public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.SparseTwin051
-public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Spaces.TwoLimitSequence
 
 /-!

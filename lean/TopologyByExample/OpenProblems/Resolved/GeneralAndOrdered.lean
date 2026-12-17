@@ -23,7 +23,7 @@ public import TopologyByExample.Spaces.MADPsiSpace
 import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.LindelofSubparacompact
+public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.SparseTwin002
 public import TopologyByExample.Theorems.Paracompactness
 

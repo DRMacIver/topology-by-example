@@ -8,14 +8,14 @@ module
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.CuratedPruningPass2
+public import TopologyByExample.Theorems.TinyBundle064
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.TightnessNetworkBounds
-public import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # Obstructions from the Stone–Čech compactification of the naturals

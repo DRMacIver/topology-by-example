@@ -28,7 +28,7 @@ public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.SparseTwin017
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PseudocompactCovers
+public import TopologyByExample.Theorems.TinyBundle010
 import TopologyByExample.Theorems.SparseTwin004
 
 /-!

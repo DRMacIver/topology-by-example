@@ -29,7 +29,7 @@ import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SparseTwin012
 public import TopologyByExample.Theorems.SparseTwin010
-public import TopologyByExample.Theorems.StoneCechClosedCopies
+public import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TkachukCpVol4`

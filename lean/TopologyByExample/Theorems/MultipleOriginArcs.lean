@@ -11,7 +11,7 @@ public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.ConvexLocalArcs
+public import TopologyByExample.Theorems.TinyBundle007
 
 /-!
 # Local arcs and obstructions at multiple origins

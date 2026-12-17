@@ -11,7 +11,7 @@ public import TopologyByExample.Spaces.PolLocalMetric
 public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.WeakHilbert
-public import TopologyByExample.Theorems.BingMetrization
+public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Develop

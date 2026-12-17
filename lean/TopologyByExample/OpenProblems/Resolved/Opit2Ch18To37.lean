@@ -14,7 +14,7 @@ import Mathlib.Topology.Sets.VietorisTopology
 public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.OpenProblems.Opit2Ch18To37
 public import TopologyByExample.OpenProblems.Resolved.Helpers.IllanesContinuum
-public import TopologyByExample.Spaces.SparseTwin019
+public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Theorems.SparseTwin003
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
 public import TopologyByExample.Theorems.Consolidated.TbeOp2900

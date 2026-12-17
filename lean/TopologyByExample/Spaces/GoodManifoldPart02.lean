@@ -9,7 +9,7 @@ public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.GoodManifoldPart01
-public import TopologyByExample.Theorems.BrownMonotoneUnion
+public import TopologyByExample.Theorems.TinyBundle004
 import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.SparseTwin010
 public import TopologyByExample.Theorems.SparseTwin044

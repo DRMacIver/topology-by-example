@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.ScottDefinitions
+public import TopologyByExample.Theorems.TinyBundle020
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
