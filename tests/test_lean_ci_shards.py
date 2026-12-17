@@ -96,21 +96,28 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     assert p1["rebalanced"] is True
     assert p1["waves"][0] == init_plan["waves"][0]
 
-    # The fastest VM (03, 0.74x) is assigned the barrier-free HS silo after Wave 0.
+    # A fast VM is assigned the barrier-free HS silo after Wave 0 (smart-rank picks the slowest
+    # VM that still finishes safely before waves end, keeping the absolute fastest VM(s) in waves).
     assert p1["silo"] is not None
-    assert p1["silo"]["worker"] == "03"
-    assert p1["silo"]["shard_id"] == "silo-03"
-    assert p1["silo"]["modules"] >= 100
+    silo_w = p1["silo"]["worker"]
+    assert p1["silo"]["shard_id"] == f"silo-{silo_w}"
+    assert p1["silo"]["modules"] >= 80
+    assert p1["worker_speeds"][silo_w] <= 1.0
     assert all(
-        p1["shards"][sid]["worker"] != "03"
+        p1["shards"][sid]["worker"] != silo_w
         for wi in range(1, p1["num_waves"])
         for sid in p1["waves"][wi]
     )
 
-    # Across Waves 1..W-1, the fastest remaining wave VM (00, 0.89x) should do significantly more
+    # Across Waves 1..W-1, the fastest remaining wave VM should do significantly more
     # total CPU than the slowest VM (12, 1.44x), while keeping wave wall times tightly balanced.
+    fastest_wave_w = min(
+        (w for w in p1["workers"] if w != silo_w), key=lambda w: p1["worker_speeds"][w]
+    )
     fast_tot = sum(
-        s["est_cpu_s"] for s in p1["shards"].values() if s["wave_index"] >= 1 and s["worker"] == "00"
+        s["est_cpu_s"]
+        for s in p1["shards"].values()
+        if s["wave_index"] >= 1 and s["worker"] == fastest_wave_w
     )
     slow_tot = sum(
         s["est_cpu_s"] for s in p1["shards"].values() if s["wave_index"] >= 1 and s["worker"] == "12"
@@ -120,10 +127,14 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     assert max(w1_walls) - min(w1_walls) < 25.0
 
     # Wave 1 full-load speed files (w1-*.json) must override w0-*.json, preserve Waves 0..1,
-    # and keep the already-running silo worker ("03") locked.
-    w1_speeds = [round(1.0 + (0.20 if idx == 0 else -0.20 if idx == 12 else 0.0), 3) for idx in range(17)]
+    # and keep the already-running silo worker locked.
+    non_silo_idx = int(fastest_wave_w)
+    w1_speeds = [
+        round(1.0 + (0.20 if idx == non_silo_idx else -0.20 if idx == 12 else 0.0), 3)
+        for idx in range(17)
+    ]
     for idx, ratio in enumerate(w1_speeds):
-        if idx == 3:
+        if f"{idx:02d}" == silo_w:
             continue
         (speeds_dir / f"w1-{idx:02d}.json").write_text(
             json.dumps({"worker": f"{idx:02d}", "wave_index": 1, "speed_ratio": ratio}),
@@ -133,8 +144,8 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     p3 = shards.rebalance_plan(out1, lean_dir, build_dir, out3, after_wave=1)
     assert p3["waves"][0] == p1["waves"][0]
     assert p3["waves"][1] == p1["waves"][1]
-    assert p3["silo"]["worker"] == "03"
-    assert abs(p3["worker_speeds"]["00"] - 1.2) < 1e-3
+    assert p3["silo"]["worker"] == silo_w
+    assert abs(p3["worker_speeds"][fastest_wave_w] - 1.2) < 1e-3
     assert abs(p3["worker_speeds"]["12"] - 0.8) < 1e-3
 
 
@@ -174,8 +185,8 @@ def test_record_speed_parses_lake_build_log(tmp_path: Path):
     assert rec0["method"] == "w0_shrunk_median"
     assert rec0["samples"] == 3
     assert abs(rec0["raw_ratio"] - 0.75) < 1e-3
-    # Bayesian shrinkage with prior weight 3 toward 1.0: (3*0.75 + 3*1.0)/6 = 0.875.
-    assert abs(rec0["speed_ratio"] - (3 * 0.75 + 3.0) / 6.0) < 1e-3
+    # Bayesian shrinkage with prior weight 1.5 toward 1.0: (3*0.75 + 1.5*1.0)/4.5 = 0.8333.
+    assert abs(rec0["speed_ratio"] - (3 * 0.75 + 1.5) / 4.5) < 1e-3
     assert (build_dir / "_ci_speeds" / "w0-03.json").is_file()
 
     # Wave 1 records full-load module ratios; Wave 2 accumulates Wave 1 + Wave 2 ratios.

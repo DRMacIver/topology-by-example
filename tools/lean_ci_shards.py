@@ -68,8 +68,8 @@ MERGE_SEED_EXACT = frozenset({
 
 DEFAULT_TIMINGS_PATH = Path(__file__).resolve().with_name("lean_ci_timings.json")
 EFF_CORES_PER_RUNNER = 3.2
-WAVE0_BUDGET_S = 20.0
-SYNC_OVERHEAD_S = 11.0
+WAVE0_BUDGET_S = 36.0
+SYNC_OVERHEAD_S = 9.0
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
 SILO_PREFIXES = ("HilbertSmith.", "HSFormal.", "TauCeti.")
@@ -348,6 +348,34 @@ def _compute_silo_set(
     return silo_cand, eff_merge
 
 
+def _pick_silo_worker(
+    worker_ids: list[str],
+    speed_by_w: dict[str, float],
+    silo_rem: set[str],
+    rem_wave_cpu: float,
+    deps: dict[str, set[str]],
+    cpu: dict[str, float],
+) -> str:
+    """Pick the slowest worker that still finishes ``silo_rem`` safely before waves end.
+
+    Keeping the absolute fastest VM(s) in the wave pool boosts multi-wave throughput
+    and shortens the main critical path instead of letting the fastest VM sit idle
+    after finishing the silo early.
+    """
+    if not silo_rem:
+        return min(worker_ids, key=lambda w: (speed_by_w[w], w))
+    _, _, silo_1x = _sim_4cpu(silo_rem, deps, cpu)
+    n_wave = max(1, len(worker_ids) - 1)
+    avg_s = sum(speed_by_w.values()) / max(len(worker_ids), 1)
+    est_waves = (rem_wave_cpu * 1.18) / (n_wave * EFF_CORES_PER_RUNNER) * avg_s + 55.0
+    margin = max(40.0, est_waves * 0.12)
+    cap = est_waves - margin
+    safe = [w for w in worker_ids if silo_1x * speed_by_w[w] <= cap]
+    if safe:
+        return max(safe, key=lambda w: (speed_by_w[w], w))
+    return min(worker_ids, key=lambda w: (speed_by_w[w], w))
+
+
 def _make_silo_record(
     silo_worker: str,
     silo_mods: set[str],
@@ -608,11 +636,11 @@ def _plan_remaining_waves(
         leftover = rem0 - wd
         return [(wn, wd)], leftover, {"mode": "single_tail", "budget_s": 0.0, "md1": 45.0, "md": 45.0}
 
-    # Compact, fast 10-combo auto-tune grid (~1.5s total on 2,550 modules).
+    # Compact, fast 6-combo auto-tune grid (~1.2s total on 2,350 modules).
     best: tuple | None = None
-    for b_base in (50.0, 56.0, 62.0, 70.0, 78.0):
+    for b_base in (52.0, 58.0, 64.0):
         budget = round(b_base * avg_s, 1)
-        for md1, md in ((20.0, 38.0), (32.0, 55.0)):
+        for md1, md in ((25.0, 38.0), (35.0, 50.0)):
             rem = set(rem0)
             done = set(done0)
             waves_out: list[tuple[list[set[str]], set[str]]] = []
@@ -622,10 +650,11 @@ def _plan_remaining_waves(
             for wi in range(start_wave, max_waves):
                 if not rem:
                     break
-                # Fold tiny remaining tail directly into Merge instead of paying a sync barrier.
-                if len(rem) <= 25:
+                # Fold tiny remaining tail directly into Merge instead of paying a sync barrier,
+                # while keeping Merge lake build fast (~12-15s).
+                if len(rem) <= 14:
                     _, _, mw_cand = _sim_4cpu(rem | base_merge_set, deps, cpu)
-                    if mw_cand <= max(26.0, base_mw + 16.0):
+                    if mw_cand <= max(18.0, base_mw + 6.0):
                         extra_merge = set(rem)
                         rem = set()
                         break
@@ -875,24 +904,24 @@ def compute_plan(
     silo_mods, eff_merge_set = _compute_silo_set(
         main_pool, base_merge_set, deps, rdeps, cpu, workers
     )
-    wave_pool = main_pool - silo_mods - (eff_merge_set - base_merge_set)
+    pool0 = main_pool - (eff_merge_set - base_merge_set)
 
-    order = _topo_order(wave_pool, deps)
-    rcp: dict[str, float] = {}
+    order = _topo_order(pool0, deps)
+    rcp0: dict[str, float] = {}
     for u in reversed(order):
-        rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in wave_pool), default=0.0)
+        rcp0[u] = cpu[u] + max((rcp0[w] for w in rdeps[u] if w in pool0), default=0.0)
     fcp: dict[str, float] = {}
     for u in order:
-        fcp[u] = cpu[u] + max((fcp[v] for v in deps[u] if v in wave_pool), default=0.0)
+        fcp[u] = cpu[u] + max((fcp[v] for v in deps[u] if v in pool0), default=0.0)
     max_cp = max(fcp.values(), default=0.0)
 
     worker_ids = [f"{i:02d}" for i in range(workers)]
     uniform_speeds = [1.0] * workers
     live_speeds = list(worker_speeds) if worker_speeds is not None else list(uniform_speeds)
 
-    if len(wave_pool) <= 30 or max_cp <= 20.0 or max_waves <= 1:
+    if len(pool0) <= 30 or max_cp <= 20.0 or max_waves <= 1:
         w0_nodes, w0_done = _pack_wave_cp_first(
-            main_pool, set(), uniform_speeds, deps, rdeps, cpu, rcp if not silo_mods else {
+            main_pool, set(), uniform_speeds, deps, rdeps, cpu, {
                 u: cpu[u] for u in main_pool
             }, budget=1e9, max_dup=0.0
         )
@@ -916,14 +945,16 @@ def compute_plan(
             rebalanced=worker_speeds is not None,
         )
 
+    # Big Wave 0 on all N workers (including bottom of silo_mods) overlaps deps download
+    # variance with real work and yields full 4-core speed samples right away.
     w0_nodes, w0_done = _pack_wave_cp_first(
-        wave_pool,
+        pool0,
         set(),
         uniform_speeds,
         deps,
         rdeps,
         cpu,
-        rcp,
+        rcp0,
         budget=WAVE0_BUDGET_S,
         max_dup=0.0,
     )
@@ -931,19 +962,28 @@ def compute_plan(
         0, worker_ids, w0_nodes, uniform_speeds, deps, rdeps, cpu
     )
 
+    silo_rem = silo_mods - w0_done
+    rem0 = pool0 - w0_done - silo_rem
+    ord_r = _topo_order(rem0, deps)
+    rcp: dict[str, float] = {}
+    for u in reversed(ord_r):
+        rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in rem0), default=0.0)
+
     silo_record: dict | None = None
     rem_worker_ids = list(worker_ids)
     rem_speeds = list(live_speeds)
-    if silo_mods:
+    if silo_rem:
         speed_by_w = {worker_ids[i]: live_speeds[i] for i in range(workers)}
-        silo_w = min(worker_ids, key=lambda w: (speed_by_w[w], w))
+        rem_wave_cpu = sum(cpu[m] for m in rem0)
+        silo_w = _pick_silo_worker(
+            worker_ids, speed_by_w, silo_rem, rem_wave_cpu, deps, cpu
+        )
         silo_record = _make_silo_record(
-            silo_w, silo_mods, speed_by_w[silo_w], deps, rdeps, cpu
+            silo_w, silo_rem, speed_by_w[silo_w], deps, rdeps, cpu
         )
         rem_worker_ids = [w for w in worker_ids if w != silo_w]
         rem_speeds = [speed_by_w[w] for w in rem_worker_ids]
 
-    rem0 = wave_pool - w0_done
     rem_waves, _, chosen_params = _plan_remaining_waves(
         rem0,
         w0_done,
@@ -1033,9 +1073,9 @@ def record_speed(
     if n >= 3:
         raw_ratio = statistics.median(all_ratios)
         if wi == 0:
-            # Wave 0 is short & partially single-core: mild shrinkage toward 1.0 avoids bias
-            # while still letting Wave 1 shed load from slow VMs.
-            shrunk = (n * raw_ratio + 3.0 * 1.0) / (n + 3.0)
+            # Big Wave 0 runs under 4-core load (~10-25 samples); light shrinkage avoids bias
+            # while keeping Wave 1 tightly balanced.
+            shrunk = (n * raw_ratio + 1.5 * 1.0) / (n + 1.5)
             method = "w0_shrunk_median"
         elif n < 10:
             shrunk = (n * raw_ratio + 2.0 * 1.0) / (n + 2.0)
@@ -1134,38 +1174,44 @@ def rebalance_plan(
     silo_mods, eff_merge_set = _compute_silo_set(
         main_pool, base_merge_set, deps, rdeps, cpu, len(worker_ids)
     )
-    wave_pool = main_pool - silo_mods - (eff_merge_set - base_merge_set)
-
-    order = _topo_order(wave_pool, deps)
-    rcp: dict[str, float] = {}
-    for u in reversed(order):
-        rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in wave_pool), default=0.0)
+    pool0 = main_pool - (eff_merge_set - base_merge_set)
 
     preserved_waves: list[list[dict]] = []
     already_owned: set[str] = set()
+    w0_owned: set[str] = set()
     for wi in range(after_wave + 1):
         recs = [dict(old_plan["shards"][sid]) for sid in old_plan["waves"][wi]]
         preserved_waves.append(recs)
         for s in recs:
             already_owned.update(s["upload_modules"])
+            if wi == 0:
+                w0_owned.update(s["upload_modules"])
+
+    silo_rem = silo_mods - w0_owned
+    rem = pool0 - already_owned - silo_rem
+    order = _topo_order(rem, deps)
+    rcp: dict[str, float] = {}
+    for u in reversed(order):
+        rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in rem), default=0.0)
 
     speed_by_w = {worker_ids[i]: speeds[i] for i in range(len(worker_ids))}
     silo_record: dict | None = None
     rem_worker_ids = list(worker_ids)
     rem_speeds = list(speeds)
-    if silo_mods:
+    if silo_rem:
         old_silo = old_plan.get("silo")
         if after_wave >= 1 and isinstance(old_silo, dict) and old_silo.get("worker") in speed_by_w:
             silo_w = str(old_silo["worker"])
         else:
-            silo_w = min(worker_ids, key=lambda w: (speed_by_w[w], w))
+            silo_w = _pick_silo_worker(
+                worker_ids, speed_by_w, silo_rem, sum(cpu[m] for m in rem), deps, cpu
+            )
         silo_record = _make_silo_record(
-            silo_w, silo_mods, speed_by_w[silo_w], deps, rdeps, cpu
+            silo_w, silo_rem, speed_by_w[silo_w], deps, rdeps, cpu
         )
         rem_worker_ids = [w for w in worker_ids if w != silo_w]
         rem_speeds = [speed_by_w[w] for w in rem_worker_ids]
 
-    rem = wave_pool - already_owned
     rem_waves, _, chosen_params = _plan_remaining_waves(
         rem,
         already_owned,
@@ -1241,11 +1287,12 @@ def verify_plan(
                 raise AssertionError(f"Module {m} owned by both {seen[m]} and {sid}")
             seen[m] = sid
             silo_mods.add(m)
+        w0_set = wave_mods[0] if wave_mods else set()
         for m in silo_mods:
-            bad = deps[m] - silo_mods
+            bad = deps[m] - (silo_mods | w0_set)
             if bad:
                 raise AssertionError(
-                    f"Silo module {m} depends outside silo: {sorted(bad)[:5]}"
+                    f"Silo module {m} depends outside silo+w0: {sorted(bad)[:5]}"
                 )
 
     for m in plan["merge"]["modules"]:
@@ -1536,7 +1583,7 @@ def wait_wave(
     wave_idx: int | None = None,
     silo: bool = False,
     timeout_s: int = 1500,
-    poll_s: float = 5.0,
+    poll_s: float = 1.5,
     job_check_s: float = 60.0,
 ) -> float:
     """Wait (using ETag-cached polling) until all artifacts for wave/silo are uploaded."""
@@ -1572,7 +1619,7 @@ def wait_wave(
             _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
             last_job_check = now
         base_sleep = 12.0 if (min_rem is not None and min_rem < 200) else poll_s
-        time.sleep(base_sleep + random.uniform(0.0, 2.0))
+        time.sleep(base_sleep + random.uniform(0.0, 0.5))
 
     wait_s = time.monotonic() - t0
     print(
@@ -1945,7 +1992,7 @@ def main(argv: list[str] | None = None) -> int:
     p_wait.add_argument("--wave", type=int, default=None)
     p_wait.add_argument("--silo", action="store_true")
     p_wait.add_argument("--timeout", type=int, default=1500)
-    p_wait.add_argument("--poll", type=float, default=5.0)
+    p_wait.add_argument("--poll", type=float, default=1.5)
 
     p_unpack = sub.add_parser(
         "unpack-wave", help="Unpack downloaded .tar.zst archives for a wave or silo"

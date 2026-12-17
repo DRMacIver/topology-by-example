@@ -25,7 +25,7 @@ runs:
       id: key
       shell: bash
       run: |
-        echo "key=lean-sqfs-v4-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}" >> "$GITHUB_OUTPUT"
+        echo "key=lean-sqfs-v5-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}" >> "$GITHUB_OUTPUT"
 
     - name: Restore SquashFS dependencies image
       id: sqfs
@@ -99,7 +99,7 @@ runs:
         # Strip only the 117 MB mathlib cache binary (keep packages/*/.git intact for Lake).
         rm -f /tmp/sqfs-stage/packages/mathlib/.lake/build/bin/cache
         mksquashfs /tmp/sqfs-stage /tmp/lean-deps-cache/lean-deps.sqfs \
-          -b 128K -comp zstd -Xcompression-level 1 -processors "$(nproc)" -noappend -quiet
+          -b 1M -comp zstd -Xcompression-level 12 -processors "$(nproc)" -noappend -quiet
         mv /tmp/sqfs-stage/elan "$HOME/.elan"
         mv /tmp/sqfs-stage/packages lean/.lake/packages
         rmdir /tmp/sqfs-stage

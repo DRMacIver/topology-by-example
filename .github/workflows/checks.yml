@@ -1001,6 +1001,12 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
 
+      # Counterexamples/ declarations only inspect Mathlib sources from SquashFS, so on cold runs
+      # this runs during Wave 0 (0s critical-path cost) and also covers library-only PRs.
+      - name: Check Counterexamples declarations
+        if: env.LIBRARY == 'true'
+        run: .venv/bin/pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
+
       # Cold path: stream completed waves via actions/download-artifact@v4 (zero REST zip quota),
       # rebalance identically after w0/w1/w2, and lint waves 0..W-2 while workers build.
       - name: Download shard plan
@@ -1387,58 +1393,41 @@ jobs:
         working-directory: lean
         run: lake build --wfail --fail-fast
 
-      # Run post-build checks across 3 balanced buckets (~32-40s each, well within 16 GiB RAM):
-      # bucket A = catalogue (~40s)
-      # bucket B = awards + rank-export (~33s)
-      # bucket C = counterexamples + merge-lint + compiled-claims (~32s)
-      - name: Check claims, awards, rank data, and Counterexamples declarations
-        if: env.LIBRARY == 'true'
+      # Run post-build checks across 2 balanced, non-thrashing buckets (~32-44s each):
+      # bucket A = catalogue (runs check_catalogue || study_inputs in parallel, ~32s)
+      # bucket B = awards + rank-export + merge-lint + compiled-claims (serial, ~42s)
+      - name: Check claims, awards, and rank data
+        if: env.BUILD == 'true'
         run: |
           set -euo pipefail
 
           (
             set -euo pipefail
-            if [ "$BUILD" = "true" ]; then
-              echo "=== Running catalogue ==="
-              .venv/bin/python -m topology_by_example.catalogue
-            else
-              echo "=== Running counterexamples ==="
-              .venv/bin/pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
-            fi
+            echo "=== Running catalogue ==="
+            .venv/bin/python -m topology_by_example.catalogue
           ) > /tmp/check-worker-a.log 2>&1 &
           pid_a=$!
 
-          pid_b=
-          pid_c=
-          if [ "$BUILD" = "true" ]; then
-            (
-              set -euo pipefail
-              echo "=== Running awards ==="
-              .venv/bin/python tools/check_awards.py
-              echo "=== Running rank-export ==="
-              (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
-            ) > /tmp/check-worker-b.log 2>&1 &
-            pid_b=$!
-
-            (
-              set -euo pipefail
-              echo "=== Running counterexamples ==="
-              .venv/bin/pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
-              if [ "$COLD" = "true" ]; then
-                echo "=== Running merge lint (final wave + merge roots) ==="
-                python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge > /tmp/merge-lint.txt
-                if [ -s /tmp/merge-lint.txt ]; then
-                  (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
-                fi
+          (
+            set -euo pipefail
+            echo "=== Running awards ==="
+            .venv/bin/python tools/check_awards.py
+            echo "=== Running rank-export ==="
+            (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
+            if [ "$COLD" = "true" ]; then
+              echo "=== Running merge lint (final wave + merge roots) ==="
+              python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge > /tmp/merge-lint.txt
+              if [ -s /tmp/merge-lint.txt ]; then
+                (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
               fi
-              echo "=== Running compiled-claims ==="
-              .venv/bin/pytest -n 2 tests/test_compiled_claims.py
-            ) > /tmp/check-worker-c.log 2>&1 &
-            pid_c=$!
-          fi
+            fi
+            echo "=== Running compiled-claims ==="
+            .venv/bin/pytest -n 1 tests/test_compiled_claims.py
+          ) > /tmp/check-worker-b.log 2>&1 &
+          pid_b=$!
 
           failed=0
-          for entry in "A:$pid_a:/tmp/check-worker-a.log" "B:$pid_b:/tmp/check-worker-b.log" "C:$pid_c:/tmp/check-worker-c.log"; do
+          for entry in "A:$pid_a:/tmp/check-worker-a.log" "B:$pid_b:/tmp/check-worker-b.log"; do
             label=${entry%%:*}
             rest=${entry#*:}
             pid=${rest%%:*}
@@ -1455,10 +1444,8 @@ jobs:
           done
           if [ "$failed" -ne 0 ]; then exit 1; fi
 
-          if [ "$BUILD" = "true" ]; then
-            git diff --exit-code -- '*.lean'
-            test -z "$(git ls-files --others --exclude-standard -- '*.lean')"
-          fi
+          git diff --exit-code -- '*.lean'
+          test -z "$(git ls-files --others --exclude-standard -- '*.lean')"
 
       # Only main publishes the unified build cache.
       - name: Drop build-setup files before saving
