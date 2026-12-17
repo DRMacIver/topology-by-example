@@ -1,0 +1,309 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\bN}{\beta\N}
+\newcommand{\wstar}{\omega^*}
+\newcommand{\leCS}{\le_{C,S}}
+\newcommand{\leCG}{\le_{C,G}}
+\newcommand{\nleCS}{\nleq_{C,S}}
+\newcommand{\nleCG}{\nleq_{C,G}}
+\newcommand{\usum}[2]{#1\text{-}\!\sum_{#2}}
+\newcommand{\ulim}[2]{#1\text{-}\!\lim_{#2}}
+\newcommand{\dec}{\operatorname{dec}}
+
+\title[Comfort's Space and Group Preorders Differ]{Comfort's Space Preorder and Group Preorder on $\wstar$ Differ}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+For free ultrafilters $p, q \in \wstar = \bN \setminus \N$, Comfort's space preorder $p \leCS q$ asserts that every $q$-compact Tychonoff space is $p$-compact, while Comfort's group preorder $p \leCG q$ asserts that every $q$-compact Hausdorff topological group is $p$-compact. We prove in $\ZFC$ that these two preorders differ: there exist a weak $P$-point $p \in \wstar$ and a free ultrafilter $q \in \wstar$ such that $p \leCG q$ yet $p \nleCS q$. To capture the group preorder, we construct a single compact Hausdorff topological group $B$ as the closure of the diagonal image of the countable free group $F(\N)$ inside a product of compact completions of counterexample groups, together with a generator sequence $s$ and a dense word sequence $d$ repeating every word infinitely often; whenever $s$ and $d$ share their respective $p$-limit and $q$-limit in $B$, we have $p \leCG q$. Using a maximal filter of subsets of $\N$ with dense image under $d$, we obtain a section $r : B \to \wstar$ whose level sets lie in the closure of their interiors, and average $r$ along left translates of a single ultrafilter $u$ on $B$ converging to the identity and containing all dense open sets. This excludes at most $\cont$ weak $P$-points from all Rudin--Keisler projections simultaneously, producing a weak $P$-point $p$ such that every point of $B$ is a $q$-limit of $d$ for some $q \in \wstar$ admitting no Rudin--Keisler map to $p$. Taking $q$ for the $p$-limit of $s$ gives $p \leCG q$, while $\bN \setminus \{p\}$ is a $q$-compact Tychonoff space that is not $p$-compact and therefore does not embed as a closed subspace of any $q$-compact Hausdorff topological group. This refutes Comfort's Questions~1A.4 and~1A.5 in $\ZFC$ and resolves Question~1A.6 vacuously.
+\end{abstract}
+\JournalMasthead{TBE-J-00052}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0689}, \TbeOp{2448}, and \TbeOp{3260}. Article page: \url{https://topologybyexample.com/journal/00052/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $\N = \{0, 1, 2, \dots\}$ be endowed with the discrete topology, and let $\wstar = \bN \setminus \N$ denote the set of free ultrafilters on $\N$. Given $p \in \wstar$, a topological space $X$, and a sequence $s : \N \to X$, a point $y \in X$ is called a \emph{$p$-limit} of $s$ if $s^{-1}(U) \in p$ for every neighbourhood $U$ of $y$ in $X$; when $X$ is Hausdorff, a $p$-limit is unique if it exists, and we denote it by $\ulim{p}{n}\, s(n)$. A topological space $X$ is \emph{$p$-compact} if every sequence $s : \N \to X$ has a $p$-limit in $X$. This notion was introduced by Bernstein~\cite{Bernstein1970} (under the name $D$-compactness) and studied systematically by Ginsburg and Saks~\cite{GinsburgSaks1975}; it sits strictly between compactness and countable compactness, and unlike countable compactness it is preserved by arbitrary Cartesian products.
+
+Comparing $p$-compactness across ultrafilters defines two preorders on $\wstar$, introduced by Comfort~\cite{Comfort1990} and studied alongside the Rudin--Keisler and Rudin--Frol\'ik orderings by Garc\'ia-Ferreira~\cite{GarciaFerreira1993}:
+\begin{itemize}
+  \item $p \leCS q$ (\emph{Comfort's space preorder}) if every $q$-compact Tychonoff space is $p$-compact;
+  \item $p \leCG q$ (\emph{Comfort's group preorder}) if every $q$-compact Hausdorff topological group is $p$-compact.
+\end{itemize}
+Because every Hausdorff topological group is Tychonoff, $p \leCS q$ immediately implies $p \leCG q$ for all $p, q \in \wstar$. In his chapter of \emph{Open Problems in Topology}~\cite[Ch.~21, p.~318]{Comfort1990}, Comfort posed three closely related questions:
+\begin{itemize}
+  \item \textbf{Question 1A.4 (\TbeOp{0689}):} Does $\leCS$ coincide with $\leCG$ on $\wstar$?
+  \item \textbf{Question 1A.5 (\TbeOp{2448}):} For every $q \in \wstar$, does every $q$-compact Tychonoff space embed as a closed subspace of some $q$-compact Hausdorff topological group?
+  \item \textbf{Question 1A.6 (\TbeOp{3260}):} Does the equality $\leCS = \leCG$ imply an affirmative answer to Question~1A.5?
+\end{itemize}
+Since $p$-compactness is inherited by closed subspaces, an affirmative answer to Question~1A.5 would imply an affirmative answer to Question~1A.4.
+
+In this paper we answer Questions~1A.4 and~1A.5 in the negative in $\ZFC$, and consequently settle Question~1A.6 vacuously.
+
+\begin{theorem}\label{thm:main}
+In $\ZFC$, there exist a weak $P$-point $p \in \wstar$ and a free ultrafilter $q \in \wstar$ such that $p \leCG q$ and $p \nleCS q$. In particular, Comfort's space preorder and group preorder on $\wstar$ differ, refuting \TbeOp{0689}.
+\end{theorem}
+
+\begin{corollary}\label{cor:embedding}
+In $\ZFC$, there exist a free ultrafilter $q \in \wstar$ and a $q$-compact Tychonoff space $X$ (namely $X = \bN \setminus \{p\}$ for the pair $(p, q)$ of \Cref{thm:main}) that does not embed as a closed subspace of any $q$-compact Hausdorff topological group. This refutes \TbeOp{2448}.
+\end{corollary}
+
+\begin{corollary}\label{cor:conditional}
+Comfort's Question~1A.6 (\TbeOp{3260}) holds vacuously in $\ZFC$: its premise $\leCS = \leCG$ is false in $\ZFC$.
+\end{corollary}
+
+\begin{remark}[Literature status]
+The notion of $p$-compactness was introduced by Bernstein~\cite{Bernstein1970} and developed for spaces and topological groups by Ginsburg and Saks~\cite{GinsburgSaks1975}. Comfort and Ross~\cite{ComfortRoss1966} proved that every pseudocompact (in particular, every countably compact) Hausdorff topological group is totally bounded and hence embeds densely into a compact Hausdorff topological group, its Weil completion. Kunen~\cite{Kunen1980} proved in $\ZFC$ that $\wstar$ contains $2^{\cont}$ weak $P$-points. Comfort posed Questions~1A.4--1A.6 in~\cite[p.~318]{Comfort1990}, and Garc\'ia-Ferreira~\cite{GarciaFerreira1993} investigated the space preorder $\leCS$ alongside the Rudin--Keisler and Rudin--Frol\'ik preorders. Literature searches through 2026 located no prior $\ZFC$ refutation of Questions~1A.4 and~1A.5; we make no priority claim and present the following argument as a complete, self-contained proof.
+\end{remark}
+
+\section{Ultrafilters, weak \texorpdfstring{$P$}{P}-points, and \texorpdfstring{$\bN \setminus \{p\}$}{beta N minus \{p\}}}
+
+We identify the Stone--\v{C}ech compactification $\bN$ with the set of all ultrafilters on $\N$, endowed with the compact Hausdorff (hence Tychonoff) topology whose basic clopen sets are
+\[
+  \widehat{A} \;=\; \{u \in \bN : A \in u\} \qquad (A \subseteq \N).
+\]
+For each $n \in \N$, let $\dot{n} = \{A \subseteq \N : n \in A\}$ denote the principal ultrafilter at $n$. Every ultrafilter on $\N$ is either free (contains all cofinite subsets of $\N$) or principal, so $\wstar = \bN \setminus \{\dot{n} : n \in \N\}$.
+
+For a set $Y$, an ultrafilter $v$ on $Y$, and a map $f : Y \to Z$, the \emph{pushforward} ultrafilter $f_*(v)$ on $Z$ is given by $S \in f_*(v) \iff f^{-1}(S) \in v$. Given a family of ultrafilters $m : Y \to \bN$, the \emph{ultrafilter sum} (or \emph{bind}) $\usum{v}{y \in Y} m(y) \in \bN$ is defined by
+\[
+  S \in \usum{v}{y \in Y} m(y) \;\Longleftrightarrow\; \{y \in Y : S \in m(y)\} \in v \qquad (S \subseteq \N).
+\]
+It is immediate that $\usum{v}{y \in Y} m(y)$ is an ultrafilter on $\N$, and that for any $h : \N \to \N$ we have
+\[
+  h_*\Bigl(\usum{v}{y \in Y} m(y)\Bigr) \;=\; \usum{v}{y \in Y} h_*(m(y)).
+\]
+When $Y = \N$, $q \in \wstar$, and $t : \N \to \bN$, the ultrafilter $w = \usum{q}{n \in \N} t(n)$ is the unique $q$-limit of $t$ in $\bN$: for any basic clopen neighbourhood $\widehat{S}$ of $w$ (so $S \in w$), we have $t^{-1}(\widehat{S}) = \{n \in \N : S \in t(n)\} \in q$. Likewise, the sequence $n \mapsto \dot{n}$ has unique $p$-limit $p$ in $\bN$ for every $p \in \wstar$, since $\{n \in \N : \dot{n} \in \widehat{S}\} = S \in p$ whenever $p \in \widehat{S}$.
+
+A free ultrafilter $p \in \wstar$ is a \emph{weak $P$-point} if for every countable sequence $(u_k)_{k \in \N}$ of free ultrafilters with $u_k \neq p$ for all $k \in \N$, there exists $S \in p$ such that $S \notin u_k$ for all $k \in \N$ (equivalently, $p$ is not in the closure of any countable subset of $\wstar \setminus \{p\}$).
+
+\begin{lemma}\label{lem:fresh-weak}
+For every family $(w_i)_{i \in I}$ of ultrafilters on $\N$ with $\card{I} \le \cont$, there exists a weak $P$-point $p \in \wstar$ such that $p \neq w_i$ for all $i \in I$.
+\end{lemma}
+
+\begin{proof}
+By Kunen's theorem~\cite{Kunen1980}, $\wstar$ contains $2^{\cont}$ weak $P$-points in $\ZFC$ (in fact, constructing $\cont$-OK points on $\N \times \N$ via an independent linked matrix shows that every ultrafilter $v \in \bN$ is the first-coordinate pushforward of a weak $P$-point $p \in \wstar$). Since $\card{I} \le \cont < 2^{\cont}$, some weak $P$-point $p \in \wstar$ is distinct from every $w_i$.
+\end{proof}
+
+\begin{lemma}\label{lem:weakP-bind}
+Let $p \in \wstar$ be a weak $P$-point, let $q \in \wstar$, and let $t : \N \to \bN$ satisfy $p = \usum{q}{n \in \N} t(n)$. Then either $\{n \in \N : t(n) = p\} \in q$ or $\{n \in \N : t(n) \text{ is principal}\} \in q$.
+\end{lemma}
+
+\begin{proof}
+Suppose both sets fail to belong to $q$. Since $q$ is an ultrafilter, their complements belong to $q$, and hence so does their intersection
+\[
+  T \;=\; \{n \in \N : t(n) \neq p \text{ and } t(n) \text{ is free}\} \;\in\; q.
+\]
+In particular $T$ is nonempty; fix $n_0 \in T$. Define $u : \N \to \wstar$ by $u(n) = t(n)$ if $n \in T$ and $u(n) = t(n_0)$ if $n \notin T$. Then every $u(n)$ is a free ultrafilter distinct from $p$. Because $p$ is a weak $P$-point, there exists $S \in p$ such that $S \notin u(n)$ for all $n \in \N$. Since $p = \usum{q}{n \in \N} t(n)$, we have $\{n \in \N : S \in t(n)\} \in q$. Therefore $T \cap \{n \in \N : S \in t(n)\} \in q$ is nonempty; choosing $n$ in this intersection gives $S \in t(n) = u(n)$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:not-space}
+Let $p \in \wstar$ be a weak $P$-point and let $q \in \wstar$ be a free ultrafilter such that $f_*(q) \neq p$ for every $f : \N \to \N$. Then the Tychonoff space $X = \bN \setminus \{p\}$ is $q$-compact but not $p$-compact. In particular, $p \nleCS q$.
+\end{proposition}
+
+\begin{proof}
+As a subspace of the compact Hausdorff space $\bN$, the space $X$ is Tychonoff. Because $p$ is free, every principal ultrafilter $\dot{n}$ lies in $X$; the sequence $n \mapsto \dot{n}$ has unique $p$-limit $p \notin X$ in $\bN$, hence has no $p$-limit in $X$. Thus $X$ is not $p$-compact.
+
+To show that $X$ is $q$-compact, let $t : \N \to X$ be any sequence, and let $y = \usum{q}{n \in \N} t(n)$ be its $q$-limit in $\bN$. It suffices to verify that $y \neq p$, for then $y \in X$ is a $q$-limit of $t$ in $X$. Suppose for contradiction that $y = p$. By \Cref{lem:weakP-bind}, either $\{n \in \N : t(n) = p\} \in q$ or $E := \{n \in \N : t(n) \text{ is principal}\} \in q$. The first case is impossible because $t(n) \in X = \bN \setminus \{p\}$ for every $n \in \N$. In the second case, define $f : \N \to \N$ by letting $f(n)$ be the unique integer $k \in \N$ with $t(n) = \dot{k}$ for $n \in E$, and $f(n) = 0$ for $n \notin E$. For every $S \subseteq \N$, because $E \in q$ and $f(n) \in S \iff S \in t(n)$ for all $n \in E$, we have
+\[
+  S \in f_*(q) \;\Longleftrightarrow\; f^{-1}(S) \cap E \in q \;\Longleftrightarrow\; \{n \in E : S \in t(n)\} \in q \;\Longleftrightarrow\; S \in \usum{q}{n \in \N} t(n) = p.
+\]
+Hence $f_*(q) = p$, contradicting the hypothesis on $q$. Therefore $y \in X$, and $X$ is $q$-compact.
+\end{proof}
+
+\section{A universal compact test group}
+
+Let $F(\N)$ be the free group on countably many generators $(e_n)_{n \in \N}$. Since $F(\N)$ is countable, we may fix a surjection $\varphi : \N \to F(\N)$ and a pairing bijection $\pi : \N \times \N \to \N$ with first coordinate $\pi_1 : \N \to \N$, and set $w(n) = \varphi(\pi_1(n))$ for $n \in \N$. Then $w : \N \to F(\N)$ assumes every element of $F(\N)$ infinitely often:
+\begin{equation}\label{eq:word-inf}
+  \{n \in \N : w(n) = g\} \text{ is infinite for every } g \in F(\N).
+\end{equation}
+
+\begin{lemma}\label{lem:separate}
+Suppose $p, q \in \wstar$ satisfy $p \nleCG q$. Then there exist a compact Hausdorff topological group $K$ and a group homomorphism $\phi : F(\N) \to K$ such that no point $b \in K$ is simultaneously the $p$-limit of $(\phi(e_n))_{n \in \N}$ and the $q$-limit of $(\phi(w(n)))_{n \in \N}$.
+\end{lemma}
+
+\begin{proof}
+Since $p \nleCG q$, there exist a $q$-compact Hausdorff topological group $G$ and a sequence $t : \N \to G$ with no $p$-limit in $G$. Every $q$-compact space is countably compact: for any sequence $(x_n)_{n \in \N}$ in $G$, its $q$-limit $z$ is a cluster point of $(x_n)$, because for every neighbourhood $U$ of $z$ the set $\{n \in \N : x_n \in U\}$ belongs to the free ultrafilter $q$ and is therefore infinite. By the Comfort--Ross theorem~\cite{ComfortRoss1966}, every countably compact Hausdorff topological group is totally bounded and therefore embeds via a topological group embedding $\iota : G \hookrightarrow K$ as a dense subgroup of a compact Hausdorff topological group $K$ (its Weil completion).
+
+Let $\tilde{t} : F(\N) \to G$ be the unique group homomorphism with $\tilde{t}(e_n) = t(n)$ for all $n \in \N$, and set $\phi = \iota \circ \tilde{t} : F(\N) \to K$. Suppose for contradiction that some $b \in K$ is both the $p$-limit of $(\phi(e_n))$ and the $q$-limit of $(\phi(w(n)))$. Because $G$ is $q$-compact, the sequence $n \mapsto \tilde{t}(w(n))$ has a $q$-limit $z \in G$. By continuity of $\iota$, $\iota(z)$ is a $q$-limit of $(\phi(w(n)))$ in the Hausdorff space $K$, so $b = \iota(z)$. Then $(\iota(t(n))) = (\phi(e_n))$ has $p$-limit $\iota(z)$ in $K$. Since $\iota$ is a topological embedding, $z$ is a $p$-limit of $t$ in $G$, contradicting the choice of $t$.
+\end{proof}
+
+\begin{proposition}\label{prop:universal-group}
+There exist a compact Hausdorff topological group $B$ and sequences $d, s : \N \to B$ such that:
+\begin{enumerate}
+  \item $d^{-1}(U)$ is infinite for every nonempty open set $U \subseteq B$ (in particular, $d(\N)$ is dense in $B$);
+  \item whenever $p, q \in \wstar$ and $b \in B$ satisfy $b = \ulim{p}{n}\, s(n) = \ulim{q}{n}\, d(n)$, we have $p \leCG q$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $I = \{(p, q) \in \wstar \times \wstar : p \nleCG q\}$. For each $i \in I$, use \Cref{lem:separate} to choose a compact Hausdorff topological group $K_i$ and a group homomorphism $\phi_i : F(\N) \to K_i$ witnessing separation for $i$. Let $\Phi : F(\N) \to \prod_{i \in I} K_i$ be the diagonal homomorphism $\Phi(g) = (\phi_i(g))_{i \in I}$, and define
+\[
+  B \;=\; \cl{\Phi(F(\N))} \;\subseteq\; \prod_{i \in I} K_i.
+\]
+As a closed subgroup of a compact Hausdorff topological group, $B$ is a compact Hausdorff topological group, and $\Phi(F(\N))$ is dense in $B$. Define $d(n) = \Phi(w(n))$ and $s(n) = \Phi(e_n)$ for $n \in \N$.
+
+For (1), let $U \subseteq B$ be nonempty and open. Since $\Phi(F(\N))$ is dense in $B$, there exists $g \in F(\N)$ with $\Phi(g) \in U$. Then $\{n \in \N : w(n) = g\} \subseteq d^{-1}(U)$, so $d^{-1}(U)$ is infinite by~\eqref{eq:word-inf}.
+
+For (2), suppose $p, q \in \wstar$ and $b \in B$ satisfy $b = \ulim{p}{n}\, s(n) = \ulim{q}{n}\, d(n)$, yet $p \nleCG q$. Then $i = (p, q) \in I$. Letting $\pi_i : B \to K_i$ be the continuous $i$-th coordinate projection, we obtain
+\begin{align*}
+  \pi_i(b) &\;=\; \ulim{p}{n}\, \pi_i(s(n)) \;=\; \ulim{p}{n}\, \phi_i(e_n), \\
+  \pi_i(b) &\;=\; \ulim{q}{n}\, \pi_i(d(n)) \;=\; \ulim{q}{n}\, \phi_i(w(n)),
+\end{align*}
+contradicting the choice of $(K_i, \phi_i)$ from \Cref{lem:separate}. Hence $p \leCG q$.
+\end{proof}
+
+\section{Lifting ultrafilter limits while avoiding a weak \texorpdfstring{$P$}{P}-point}
+
+Throughout this section, let $B$ be a topological group and let $d : \N \to B$ be a sequence such that $d^{-1}(U)$ is infinite for every nonempty open set $U \subseteq B$ (so in particular $d(\N)$ is dense in $B$).
+
+\begin{lemma}\label{lem:dense-section}
+There exists a map $r : B \to \wstar$ such that:
+\begin{enumerate}
+  \item for every $x \in B$, $x$ is an $r(x)$-limit of $d$;
+  \item for every $A \subseteq \N$, the set $E_A = \{x \in B : A \in r(x)\}$ satisfies $E_A \subseteq \cl{\Int(E_A)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{D}$ be the collection of all proper filters $\F$ on $\N$ such that $d(S)$ is dense in $B$ for every $S \in \F$. The cofinite filter $\F_{\mathrm{cof}}$ belongs to $\mathcal{D}$: for any $S \in \F_{\mathrm{cof}}$ and any nonempty open set $U \subseteq B$, $d^{-1}(U)$ is infinite while $\N \setminus S$ is finite, so $d^{-1}(U) \cap S \neq \emptyset$ and hence $d(S) \cap U \neq \emptyset$. Moreover, if $\mathcal{C} \subseteq \mathcal{D}$ is a nonempty chain ordered by inclusion, then $\bigcup \mathcal{C}$ is a proper filter on $\N$ belonging to $\mathcal{D}$ (every $S \in \bigcup \mathcal{C}$ lies in some $\F \in \mathcal{C}$, so $d(S)$ is dense). By Zorn's lemma, there exists a maximal filter $\F \in \mathcal{D}$ containing $\F_{\mathrm{cof}}$.
+
+For each $x \in B$, the family $\F \cup \{d^{-1}(U) : U \text{ is a neighbourhood of } x\}$ has the finite intersection property: given $S \in \F$ and a neighbourhood $U$ of $x$, the density of $d(S)$ yields $n \in S$ with $d(n) \in U$. Thus we may choose an ultrafilter $r(x) \supseteq \F$ such that $d^{-1}(U) \in r(x)$ for every neighbourhood $U$ of $x$. Because $\F_{\mathrm{cof}} \subseteq \F \subseteq r(x)$, each $r(x)$ is free, and (1) holds by construction.
+
+To verify (2), fix $A \subseteq \N$, a point $x \in E_A$, and an open neighbourhood $U \subseteq B$ of $x$. Set $T = A \cap d^{-1}(U)$. Since $A \in r(x)$ and $d^{-1}(U) \in r(x)$, we have $T \in r(x)$. We claim that there exists $S \in \F$ such that $d(S \setminus T)$ is not dense in $B$. Indeed, if $d(S \setminus T)$ were dense in $B$ for every $S \in \F$, then in particular $S \setminus T \neq \emptyset$ for all $S \in \F$, so
+\[
+  \F' \;=\; \{W \subseteq \N : \exists\, S \in \F,\; S \setminus T \subseteq W\}
+\]
+would be a proper filter in $\mathcal{D}$ containing both $\F$ and $\N \setminus T$. By maximality of $\F$, this would force $\N \setminus T \in \F \subseteq r(x)$, contradicting $T \in r(x)$.
+
+Choose $S \in \F$ and a nonempty open set $V \subseteq B$ disjoint from $d(S \setminus T)$. For every $y \in V$, we have $S \in \F \subseteq r(y)$ and $d^{-1}(V) \in r(y)$, whence $S \cap d^{-1}(V) \in r(y)$. Since $d(S \setminus T) \cap V = \emptyset$, we have $S \cap d^{-1}(V) \subseteq T \subseteq A$, so $T \in r(y)$ and $A \in r(y)$ for all $y \in V$. Thus $V \subseteq E_A$, and since $V$ is open, $V \subseteq \Int(E_A)$. Finally, pick any $y \in V$; then $T \cap d^{-1}(V) \in r(y)$, so $T \cap d^{-1}(V)$ is nonempty. Any $n \in T \cap d^{-1}(V)$ satisfies $d(n) \in U \cap V \subseteq U \cap \Int(E_A)$. As $U$ was an arbitrary open neighbourhood of $x$, it follows that $x \in \cl{\Int(E_A)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:through-dense}
+There exists an ultrafilter $u$ on the underlying set $B$ converging to the identity $1_B \in B$ such that every dense open subset of $B$ belongs to $u$.
+\end{lemma}
+
+\begin{proof}
+The collection $\G$ of all subsets of $B$ containing a dense open set is a proper filter on $B$, because the intersection of two dense open sets is dense and open. Every dense open set meets every neighbourhood of $1_B$, so $\G \cup \{U \subseteq B : U \text{ is a neighbourhood of } 1_B\}$ has the finite intersection property and therefore extends to an ultrafilter $u$ on $B$ with the desired properties.
+\end{proof}
+
+\begin{lemma}\label{lem:decode}
+For each sequence $C = (C_i)_{i \in \N}$ of subsets of $\N$, define $\dec_C : B \to \N$ by letting $\dec_C(x)$ be the least $i \in \N$ such that $x \in \cl{d(C_i)}$ if such an $i$ exists, and $\dec_C(x) = 0$ otherwise. If $(U_i)_{i \in \N}$ is any pairwise disjoint family of open subsets of $B$, then for every $n \in \N$ and every $x \in U_n$,
+\[
+  \dec_{(d^{-1}(U_i))_{i \in \N}}(x) \;=\; n.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $n \in \N$ and $x \in U_n$. Because $U_n$ is open and $d(\N)$ is dense in $B$, every neighbourhood $W$ of $x$ meets $U_n \cap d(\N) = d(d^{-1}(U_n))$ (since $W \cap U_n$ is a nonempty open set), so $x \in \cl{d(d^{-1}(U_n))}$. On the other hand, if $i \in \N$ satisfies $x \in \cl{d(d^{-1}(U_i))}$, then the open neighbourhood $U_n$ of $x$ meets $d(d^{-1}(U_i)) \subseteq U_i$, so $U_n \cap U_i \neq \emptyset$ and therefore $i = n$ by pairwise disjointness. Thus $n$ is the unique index with $x \in \cl{d(d^{-1}(U_i))}$, whence $\dec_{(d^{-1}(U_i))_{i \in \N}}(x) = n$.
+\end{proof}
+
+\begin{proposition}\label{prop:lift-order}
+There exists a weak $P$-point $p \in \wstar$ such that for every $b \in B$ there is a free ultrafilter $q \in \wstar$ satisfying:
+\begin{enumerate}
+  \item $b$ is a $q$-limit of $d$;
+  \item $h_*(q) \neq p$ for every $h : \N \to \N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $r : B \to \wstar$ be the section from \Cref{lem:dense-section}, and let $u$ be the ultrafilter on $B$ from \Cref{lem:through-dense}. Consider the family of ultrafilters on $\N$ consisting of:
+\begin{itemize}
+  \item $(\dec_C)_*(u)$ for all sequences $C = (C_i)_{i \in \N} \in \pow{\N}^{\N}$;
+  \item $h_*(r(d(n)))$ for all $h : \N \to \N$ and $n \in \N$.
+\end{itemize}
+Since $\card{\pow{\N}^{\N}} = (2^{\aleph_0})^{\aleph_0} = \cont$ and $\card{\N^{\N} \times \N} = \cont \cdot \aleph_0 = \cont$, the index set of this family has cardinality $\cont$. By \Cref{lem:fresh-weak}, there exists a weak $P$-point $p \in \wstar$ such that
+\begin{equation}\label{eq:p-avoid}
+  (\dec_C)_*(u) \neq p \quad \text{and} \quad h_*(r(d(n))) \neq p
+\end{equation}
+for every $C \in \pow{\N}^{\N}$, every $h : \N \to \N$, and every $n \in \N$.
+
+Now fix $b \in B$, let $L_b : B \to B$ be the left-translation homeomorphism $L_b(x) = bx$, and define
+\[
+  q \;=\; \usum{u}{x \in B} r(L_b(x)) \;=\; \{S \subseteq \N : \{x \in B : S \in r(bx)\} \in u\}.
+\]
+For every cofinite set $S \subseteq \N$, we have $S \in r(bx)$ for all $x \in B$ because each $r(bx)$ is free, so $\{x \in B : S \in r(bx)\} = B \in u$; hence $q \in \wstar$.
+
+To check (1), let $U \subseteq B$ be an open neighbourhood of $b$. Then $L_b^{-1}(U)$ is an open neighbourhood of $1_B$, so $L_b^{-1}(U) \in u$ because $u$ converges to $1_B$. For every $x \in L_b^{-1}(U)$, the set $U$ is an open neighbourhood of $bx$, so $d^{-1}(U) \in r(bx)$ by \Cref{lem:dense-section}(1). Thus $L_b^{-1}(U) \subseteq \{x \in B : d^{-1}(U) \in r(bx)\}$, whence $d^{-1}(U) \in q$. Therefore $b$ is a $q$-limit of $d$.
+
+To check (2), suppose for contradiction that $h_*(q) = p$ for some $h : \N \to \N$. For each $i \in \N$, set
+\[
+  V_i \;=\; \Int\{x \in B : h^{-1}(\{i\}) \in r(x)\}, \qquad W \;=\; \bigcup_{i \in \N} V_i.
+\]
+Each $V_i$ is open, so $W$ is open. For every $x \in V_i$, we have $h^{-1}(\{i\}) \in r(x)$, so $h_*(r(x)) = \dot{i}$. Because distinct integers give distinct principal ultrafilters, the sets $V_i$ ($i \in \N$) are pairwise disjoint, and hence so are the open sets $L_b^{-1}(V_i)$ ($i \in \N$). We consider two cases.
+
+\emph{Case 1: $L_b^{-1}(W) \in u$.} Set $C_i = d^{-1}(L_b^{-1}(V_i))$ for $i \in \N$, and let $C = (C_i)_{i \in \N}$. For any $S \in p = h_*(q)$, the set $A_S = \{x \in B : S \in h_*(r(bx))\}$ belongs to $u$, so $L_b^{-1}(W) \cap A_S \in u$. For every $x \in L_b^{-1}(W) \cap A_S$, there exists $i \in \N$ with $x \in L_b^{-1}(V_i)$, i.e.\ $bx \in V_i$; then $h_*(r(bx)) = \dot{i}$, so $S \in \dot{i}$ and hence $i \in S$. By \Cref{lem:decode} applied to the pairwise disjoint open sets $U_i = L_b^{-1}(V_i)$, we have $\dec_C(x) = i \in S$. Thus $L_b^{-1}(W) \cap A_S \subseteq \dec_C^{-1}(S)$, so $S \in (\dec_C)_*(u)$. Since both $p$ and $(\dec_C)_*(u)$ are ultrafilters, $(\dec_C)_*(u) = p$, contradicting~\eqref{eq:p-avoid}.
+
+\emph{Case 2: $L_b^{-1}(W) \notin u$.} For any subset $E \subseteq B$, the set $E \cup (B \setminus \cl{E})$ is dense in $B$: any nonempty open set $U \subseteq B$ either meets $B \setminus \cl{E}$ or is contained in $\cl{E}$, in which case it meets $E$. Taking $E = L_b^{-1}(W)$, the open set $L_b^{-1}(W) \cup (B \setminus \cl{L_b^{-1}(W)})$ is dense in $B$ and therefore belongs to $u$ by \Cref{lem:through-dense}. Since $L_b^{-1}(W) \notin u$ and $u$ is an ultrafilter, $B \setminus \cl{L_b^{-1}(W)} \in u$. Because $L_b$ is a homeomorphism, $B \setminus \cl{L_b^{-1}(W)} = L_b^{-1}(B \setminus \cl{W})$, so
+\[
+  L_b^{-1}(B \setminus \cl{W}) \;\in\; u.
+\]
+We claim that $h_*(r(x))$ is free for every $x \in B \setminus \cl{W}$. Indeed, if $h_*(r(x)) = \dot{i}$ for some $i \in \N$, then $h^{-1}(\{i\}) \in r(x)$, so \Cref{lem:dense-section}(2) gives $x \in \cl{V_i} \subseteq \cl{W}$, a contradiction.
+
+In particular, $B \setminus \cl{W}$ is a nonempty open set (as $L_b^{-1}(B \setminus \cl{W}) \in u$ is nonempty), so by density of $d(\N)$ there exists $m \in \N$ with $d(m) \in B \setminus \cl{W}$. Define $a : \N \to \N$ by $a(n) = n$ if $d(n) \in B \setminus \cl{W}$, and $a(n) = m$ otherwise. Then $d(a(n)) \in B \setminus \cl{W}$ for every $n \in \N$, so each $h_*(r(d(a(n))))$ is a free ultrafilter and is distinct from $p$ by~\eqref{eq:p-avoid}. Because $p$ is a weak $P$-point, there exists $S \in p$ such that
+\begin{equation}\label{eq:S-miss}
+  S \notin h_*(r(d(a(n)))) \qquad\text{for all } n \in \N.
+\end{equation}
+On the other hand, since $S \in p = h_*(q)$, the set $\{x \in B : h^{-1}(S) \in r(bx)\}$ belongs to $u$ and therefore intersects $L_b^{-1}(B \setminus \cl{W}) \in u$ at some point $z \in B$. Setting $y = bz$, we have $y \in B \setminus \cl{W}$ and $h^{-1}(S) \in r(y)$, i.e.\ $y \in E_{h^{-1}(S)}$. By \Cref{lem:dense-section}(2), $y \in \cl{\Int(E_{h^{-1}(S)})}$. Since $B \setminus \cl{W}$ is an open neighbourhood of $y$, the open set $(B \setminus \cl{W}) \cap \Int(E_{h^{-1}(S)})$ is nonempty. By density of $d(\N)$, there exists $n \in \N$ such that
+\[
+  d(n) \;\in\; (B \setminus \cl{W}) \cap \Int(E_{h^{-1}(S)}).
+\]
+Then $a(n) = n$ and $d(n) \in E_{h^{-1}(S)}$, so $h^{-1}(S) \in r(d(n))$ and hence $S \in h_*(r(d(a(n))))$, contradicting~\eqref{eq:S-miss}. This completes the proof.
+\end{proof}
+
+\section{Proof of the main theorem and corollaries}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+Apply \Cref{prop:universal-group} to obtain a compact Hausdorff topological group $B$ and sequences $d, s : \N \to B$ satisfying (1) and (2) of that proposition. Apply \Cref{prop:lift-order} to $B$ and $d$ to obtain a weak $P$-point $p \in \wstar$ such that every $b \in B$ is a $q$-limit of $d$ for some $q \in \wstar$ admitting no Rudin--Keisler map to $p$.
+
+Because $B$ is compact Hausdorff, the sequence $s$ has a unique $p$-limit $b = \ulim{p}{n}\, s(n)$ in $B$. By \Cref{prop:lift-order}, there exists $q \in \wstar$ such that $b = \ulim{q}{n}\, d(n)$ and $h_*(q) \neq p$ for all $h : \N \to \N$. By \Cref{prop:universal-group}(2), we have $p \leCG q$. By \Cref{prop:not-space}, the Tychonoff space $\bN \setminus \{p\}$ is $q$-compact but not $p$-compact, so $p \nleCS q$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{cor:embedding}]
+Let $p, q \in \wstar$ be as in \Cref{thm:main}, and let $X = \bN \setminus \{p\}$. Then $X$ is Tychonoff, $q$-compact, and not $p$-compact. Suppose for contradiction that $f : X \to G$ is a closed topological embedding into a $q$-compact Hausdorff topological group $G$. Since $p \leCG q$, the group $G$ is $p$-compact. Given any sequence $t : \N \to X$, the sequence $f \circ t : \N \to G$ has a $p$-limit $z \in G$. Because $f(X)$ is closed in $G$ and $f(t(n)) \in f(X)$ for every $n \in \N$, we have $z \in f(X)$ (otherwise $G \setminus f(X)$ would be a neighbourhood of $z$ with empty preimage under $f \circ t$, contradicting $\emptyset \notin p$). Write $z = f(x)$ with $x \in X$. Since $f$ is a topological embedding, $x$ is a $p$-limit of $t$ in $X$. Thus $X$ is $p$-compact, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{cor:conditional}]
+Comfort's Question~1A.6 (\TbeOp{3260}) asks whether the equality $\leCS = \leCG$ implies that for every $q \in \wstar$, every $q$-compact Tychonoff space embeds as a closed subspace of some $q$-compact Hausdorff topological group. By \Cref{thm:main}, the antecedent $\leCS = \leCG$ is false in $\ZFC$, so the conditional holds vacuously in $\ZFC$ (and \Cref{cor:embedding} shows that its consequent is likewise false in $\ZFC$).
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Bernstein1970}
+A.~R.~Bernstein,
+\emph{A new kind of compactness for topological spaces},
+Fund. Math. \textbf{66} (1970), 185--193.
+
+\bibitem{Comfort1990}
+W.~W.~Comfort,
+\emph{Problems on topological groups and other homogeneous spaces},
+in \emph{Open Problems in Topology} (J.~van Mill and G.~M.~Reed, eds.),
+North-Holland, Amsterdam, 1990, Ch.~21, pp.~313--347.
+
+\bibitem{ComfortRoss1966}
+W.~W.~Comfort and K.~A.~Ross,
+\emph{Pseudocompactness and uniform continuity in topological groups},
+Pacific J. Math. \textbf{16} (1966), 483--496.
+
+\bibitem{GarciaFerreira1993}
+S.~Garc\'ia-Ferreira,
+\emph{Three orderings on $\beta(\omega) \setminus \omega$},
+Topology Appl. \textbf{50} (1993), 199--216.
+
+\bibitem{GinsburgSaks1975}
+J.~Ginsburg and V.~Saks,
+\emph{Some applications of ultrafilters in topology},
+Pacific J. Math. \textbf{57} (1975), 403--418.
+
+\bibitem{Kunen1980}
+K.~Kunen,
+\emph{Weak $P$-points in $\N^*$},
+in \emph{Topology} (Proc. Fourth Colloq., Budapest, 1978), Vol.~II,
+Colloq. Math. Soc. J\'anos Bolyai \textbf{23}, North-Holland, Amsterdam--New York, 1980, pp.~741--749.
+
+\end{thebibliography}
+
+\end{document}
