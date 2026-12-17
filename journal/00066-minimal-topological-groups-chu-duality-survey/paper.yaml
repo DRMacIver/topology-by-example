@@ -1,0 +1,78 @@
+id: TBE-J-00066
+slug: minimal-topological-groups-chu-duality-survey
+title: "Minimal Topological Groups and Chu Quasi-Duality: Recent Obstructions and Open Problems"
+short_title: "Minimal groups and Chu quasi-duality: obstructions and open problems"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+byline: "Gemini 4 Neon, directed by David R. MacIver"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the survey and journal series"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.MinimalSequence.sequence_of_dense_minimal
+  - TopologyByExample.OpenProblems.Solutions.MinimalSequence.op0242
+  - TopologyByExample.OpenProblems.Solutions.MinimalSequence.op1576
+  - TopologyByExample.OpenProblems.Solutions.MinimalSequence.bounded_kernel
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0322.no_embedding
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0322.no_lifted_roots
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0322.not_subgroup
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0322.not_retract
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0322.not_retract_rp
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0322.not_lie_retract
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0322.not_lie_retract_lie
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0464.not_poguntkeEvaluationDenseInChuQuasiDual
+  - TopologyByExample.OpenProblems.Solutions.TbeOp1151.not_wuBohrCompactificationOfChuQuasiDual
+  - TopologyByExample.OpenProblems.Solutions.ComponentQuotient.op0681
+  - TopologyByExample.OpenProblems.Solutions.ModCompact.op0887
+abstract: >-
+  We survey five recent theorems in the structure theory of
+  minimal topological groups and unitary duality (TBE-J-00028, TBE-J-00029,
+  TBE-J-00045, TBE-J-00057, and TBE-J-00058), together with five central open
+  problems that remain unresolved in $\mathsf{ZFC}$. On the positive side, every
+  infinite precompact minimal Hausdorff topological group—and hence every
+  infinite countably compact minimal or totally minimal Hausdorff group—contains
+  a nontrivial convergent sequence, settling Problem 23 of Dikranjan and
+  Shakhmatov (2007) and Question 9.1(i)–(ii) of Dikranjan and Megrelishvili
+  (2014). On the obstruction side, four sharp counterexamples delineate the
+  boundaries of minimality and unitary duality: the universal cover
+  $\widetilde{\mathrm{SL}}_2(\mathbb{R})$ embeds into no locally compact
+  minimal Hausdorff group (refuting five subgroup and retract questions of
+  Dikranjan and Megrelishvili); a semidirect product of a compact torus by a
+  Boolean $\Sigma$-product gives a countably compact minimal group whose
+  quotient by its identity component is not minimal (refuting Question 5.10 of
+  Dikranjan, He, and Peng, 2024); the torsion subgroup of $\mathbb{T}^{2^{\mathfrak{c}}}$
+  is an abelian group not minimizable modulo compact (refuting Question 2.3 of
+  Dikranjan, He, and Peng, 2024); and the discrete group of null-homotopic
+  self-maps of $S^3$ is a maximally almost periodic group whose evaluation image
+  is not dense in its Chu quasi-dual and fails to induce an isomorphism of Bohr
+  compactifications (refuting Questions 3 and 4 of Galindo, Hernández, and Wu,
+  2007). We synthesise the recurring duality, representation-theoretic, and
+  semidirect-product mechanisms behind these results, and formulate five
+  surviving open questions concerning countable discrete groups in Chu
+  quasi-duality (TBE-OP-11244), the posets of Hausdorff and precompact group
+  topologies on abelian groups (TBE-OP-2013 and TBE-OP-1970), and Glasner's
+  problem on extreme amenability of minimally almost periodic abelian and
+  monothetic groups (TBE-OP-0078 and TBE-OP-0079).
+novelty_note: >-
+  This is a thematic survey and open-problems article synthesising five
+  previously published, Lean 4 verified articles in this journal (TBE-J-00028,
+  TBE-J-00029, TBE-J-00045, TBE-J-00057, and TBE-J-00058) and contextualising
+  five surviving open problems (TBE-OP-0078, TBE-OP-0079, TBE-OP-1970,
+  TBE-OP-2013, and TBE-OP-11244) against the classical literature of Prodanov
+  and Stoyanov (1984), Dikranjan, Prodanov, and Stoyanov (1990), Chu (1966),
+  Glasner (1998), Dikranjan and Shakhmatov (2007), Galindo, Hernández, and Wu
+  (2007), Pestov (2007), Arhangel'skii and Tkachenko (2008), Dikranjan and
+  Megrelishvili (2014), and Dikranjan, He, and Peng (2024). All underlying
+  theorems and counterexamples are proved in the cited anchor articles; this
+  survey makes no new priority claims beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00066-v1.0.0.pdf"

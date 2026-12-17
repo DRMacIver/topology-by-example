@@ -1,0 +1,72 @@
+id: TBE-J-00064
+slug: dimension-theory-groups-metrizable-spaces-survey
+title: "Dimension Theory of Topological Groups and Metrizable Spaces: Recent Resolutions and Open Problems"
+short_title: "Dimension theory of groups and metrizable spaces"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Dimension Theory"
+models:
+  - "Gemini 4 Neon"
+byline: "Gemini 4 Neon, directed by David R. MacIver"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the thematic survey"
+    bib_role: "director"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.HomogeneousCellularity.exists_homogeneous_compact_cellularity
+  - TopologyByExample.OpenProblems.DimensionGap.exists_gap
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0316.sigma_compact
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0316.k_omega
+  - TopologyByExample.OpenProblems.TierS.Op0081.not_arhangelskiiCountableNetworkGroupIndEqDim
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0460.not_arhangelskiiUniversalSeparableMetricGroupDimN
+  - TopologyByExample.OpenProblems.Solutions.TbeOp1972And2401.not_dikranjanShakhmatovUniversalGroupWeightTauDimN
+abstract: >-
+  We survey five recent $\mathsf{ZFC}$ resolutions in the dimension theory of
+  topological groups, metrizable spaces, and homogeneous compact Hausdorff spaces, and map the
+  frontier of five surviving classical open problems in the area. On the side
+  of metrizable spaces, a $\mathsf{ZFC}$ iterated labeled-lifting construction
+  realizes $\operatorname{ind}(X_n) = 0$ and $\dim(X_n) = \operatorname{Ind}(X_n) = n$
+  for every positive integer $n$, settling the longstanding dimension-gap
+  problems of Roy, Pol, and Kulesza (TBE-J-00005). For topological groups, a
+  sharp structural dichotomy has emerged: all three classical dimensions
+  coincide for every $\sigma$-compact Hausdorff topological group and every
+  Hausdorff $k_\omega$-group, extending Pasynkov's locally compact theorem
+  (TBE-J-00013), whereas there exists a Hausdorff abelian topological group with
+  a countable network satisfying $\dim G = 1 < \operatorname{ind} G$, refuting
+  Arhangel'skii's question for cosmic groups (TBE-J-00014). Complementing these
+  coincidence results, an elementary non-abelian closed-square obstruction
+  rules out universal $n$-dimensional topological groups for all $n \ge 1$ in
+  both the separable metrizable and general weight-$\tau$ cozero-dimension
+  settings (TBE-J-00037), while a transfinite gated-coordinate hierarchy
+  produces zero-dimensional homogeneous compacta of arbitrary cellularity,
+  separating compact homogeneity from the countable chain condition forced by a
+  compact group structure (TBE-J-00001). Against this backdrop, we examine five
+  prominent open problems that remain unresolved in $\mathsf{ZFC}$: the
+  existence of a completely metrizable topological group with
+  $\operatorname{ind} G = 0 < \dim G$ (TBE-OP-0116), the logarithmic product
+  inequality for paracompact products (TBE-OP-0085), products of weakly
+  infinite-dimensional compacta (TBE-OP-0086), the equivalence of weak
+  infinite-dimensionality and Haver's property C for compacta (TBE-OP-0090),
+  and whether every nondegenerate homogeneous indecomposable metric continuum is
+  one-dimensional (TBE-OP-0118).
+novelty_note: >-
+  This is a thematic survey and open-problems synthesis anchored by five
+  published articles in Topology by Example: TBE-J-00001 (van Douwen's
+  cellularity problem), TBE-J-00005 (arbitrary finite $\dim - \operatorname{ind}$
+  gaps in metrizable spaces), TBE-J-00013 (Shakhmatov's dimension coincidence
+  for $\sigma$-compact and $k_\omega$-groups), TBE-J-00014 (failure of
+  $\operatorname{ind} = \dim$ for cosmic topological groups), and TBE-J-00037
+  (non-existence of universal $n$-dimensional topological groups). It introduces
+  no new standalone theorems beyond those cited articles; rather, it synthesizes
+  their proof mechanisms, places them in the classical literature of Katětov,
+  Morita, Pasynkov, Roy, Wage, Przymusiński, Pol, Haver, Kulesza, Shakhmatov,
+  Engelking, and Dikranjan–Shakhmatov, and surveys five surviving open problems
+  (TBE-OP-0085, TBE-OP-0086, TBE-OP-0090, TBE-OP-0116, and TBE-OP-0118).
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00064-v1.0.0.pdf"

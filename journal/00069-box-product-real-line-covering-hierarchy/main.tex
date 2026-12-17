@@ -1,0 +1,456 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\boxR}{\square\R^\omega}
+\newcommand{\boxset}{\operatorname{box}}
+\newcommand{\nablaR}{\nabla\R^\omega}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\bnum}{\mathfrak{b}}
+\newcommand{\dnum}{\mathfrak{d}}
+
+\title[Covering Hierarchy of \texorpdfstring{$\square\mathbb{R}^\omega$}{box R\textasciicircum omega}]{The Intermediate Covering Hierarchy of the Countable Box Product \texorpdfstring{$\square\mathbb{R}^\omega$}{box R\textasciicircum omega}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize directed by David R. MacIver}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+The countable box product $\boxR$ of copies of the real line stands at the centre of the classical box-product problem: it is unknown in $\ZFC$ whether $\boxR$ is normal (\TbeOp{0062}) or paracompact (\TbeOp{0095}), whereas M.~E.\ Rudin proved in 1972 that the Continuum Hypothesis ($\CH$) makes it paracompact. Between paracompactness and the bottom of the covering hierarchy lie four natural intermediate properties---full normality (\TbeOp{4880}), metacompactness (\TbeOp{4942}), countable paracompactness (\TbeOp{4943}), and countable metacompactness (\TbeOp{4881})---none of which is currently decided in $\ZFC$ for $\boxR$. We give a self-contained account of the complete $\ZFC$ implication lattice linking these six properties, including a separation-free proof of A.~H.\ Stone's theorem that every fully $T_4$ space is paracompact, its converse for normal paracompact spaces, Ishikawa's decreasing-closed-sequence characterization of countable paracompactness, and C.~H.\ Dowker's theorem that every normal countably metacompact space is countably paracompact. On the submetrizable space $\boxR$, Stone's theorem collapses paracompactness and full normality into a single $\ZFC$ equivalence class, while Dowker's theorem couples normality and countable metacompactness to countable paracompactness. Alongside $\ZFC$ proofs that $\boxR$ is a completely regular Baire space that fails to be perfectly normal or completely normal, we present a complete proof of Rudin's $\CH$ paracompactness theorem via the closed Lindel\"of-fibre nabla quotient $\nablaR$, and clarify how $\CH$ and $\dnum = \cont$ collapse the top of the lattice while leaving all six problems open in $\ZFC$.
+\end{abstract}
+\JournalMasthead{TBE-J-00069}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Written by Gemini 4 Neon, directed by David R.\ MacIver. All theorems and proofs reported here are machine-checked in Lean~4. Article page: \url{https://topologybyexample.com/journal/00069/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $\boxR$ denote the set $\R^\omega$ of real sequences equipped with the \emph{box topology}, whose basis consists of all Cartesian products $\prod_{n \in \omega} U_n$ of open subsets $U_n \subseteq \R$. Unlike the Tychonoff product $\R^\omega$, which is Polish and hence metrizable, $\boxR$ is neither first-countable nor locally compact nor locally connected, yet it remains a completely regular, submetrizable (in particular Hausdorff and $T_1$) topological abelian group and a Baire space.
+
+The central open problem in the theory of box products---raised in the wake of A.~H.\ Stone's work on products of metrizable spaces and crystallized by M.~E.\ Rudin~\cite{Rudin1972} and E.~K.\ van Douwen~\cite{vanDouwen1975,vanDouwen1980}---asks whether $\boxR$ is normal (\TbeOp{0062}) or paracompact (\TbeOp{0095}) in $\ZFC$; see~\cite{Williams1984,vanMillReed1990,RoitmanWilliams2015}. Rudin~\cite{Rudin1972} proved that $\CH$ implies $\boxR$ is paracompact, and subsequent work by K.~Kunen~\cite{Kunen1978}, J.~Roitman~\cite{Roitman1979}, S.~W.\ Williams~\cite{Williams1984}, and L.~B.\ Lawrence~\cite{Lawrence1988} showed that weaker cardinal-characteristic hypotheses such as $\dnum = \cont$ (and $\bnum = \dnum$) also force paracompactness. On the other hand, no model of $\ZFC$ is known in which $\boxR$ fails to be normal or paracompact.
+
+Between paracompactness and the weakest countable covering condition sit four intermediate properties of $\boxR$:
+\begin{enumerate}
+  \item \emph{full normality} (\TbeOp{4880}),
+  \item \emph{metacompactness} (\TbeOp{4942}),
+  \item \emph{countable paracompactness} (\TbeOp{4943}), and
+  \item \emph{countable metacompactness} (\TbeOp{4881}).
+\end{enumerate}
+Because leaving a stronger property unresolved in $\ZFC$ does not by itself leave a weaker one unresolved, each of these four properties represents a distinct test of how far $\ZFC$ methods can reach on $\boxR$---and, conversely, any consistent failure of a weaker property would immediately yield a consistent non-paracompact (or non-normal) model.
+
+The purpose of this paper is to place these six open questions within a single, completely self-contained and rigorously verified structural framework. Our main structural summary is as follows.
+
+\begin{theorem}[Covering hierarchy of $\boxR$]\label{thm:summary}
+In $\ZFC$, the countable box product $\boxR$ satisfies the following:
+\begin{enumerate}
+  \item $\boxR$ is a completely regular, submetrizable (hence Hausdorff and $T_1$) Baire space, and is neither perfectly normal nor completely normal.
+  \item Among the six properties paracompactness, full normality, normality, metacompactness, countable paracompactness, and countable metacompactness, the following $\ZFC$ implications hold for $\boxR$ (and indeed for every Hausdorff space):
+  \begin{enumerate}
+    \item paracompactness $\iff$ full $T_4$ $\iff$ full normality;
+    \item paracompactness $\implies$ normality, metacompactness, and countable paracompactness;
+    \item metacompactness $\implies$ countable metacompactness, and countable paracompactness $\implies$ countable metacompactness;
+    \item normality $+$ countable metacompactness $\implies$ countable paracompactness (hence normality $+$ metacompactness $\implies$ countable paracompactness).
+  \end{enumerate}
+  \item Under $\CH$, $\boxR$ is paracompact, and therefore satisfies all six properties simultaneously.
+\end{enumerate}
+\end{theorem}
+
+The paper is organised as follows. \Cref{sec:lattice} defines all six covering and normality properties without hidden separation axioms and proves the complete $\ZFC$ implication lattice: Stone's theorem (\cref{thm:stone-forward,thm:stone-converse}), Ishikawa's characterization (\cref{thm:ishikawa}), and Dowker's theorem (\cref{thm:dowker}). \Cref{sec:baseline} establishes the $\ZFC$ baseline properties of $\boxR$, including its Baire property and the proofs that it is neither perfectly normal nor completely normal. \Cref{sec:ch} constructs the nabla quotient $\nablaR$, proves that the quotient map $\pi \colon \boxR \to \nablaR$ is closed with Lindel\"of fibres, deduces Rudin's $\CH$ paracompactness theorem, and discusses the literature on $\dnum = \cont$ and $\bnum = \dnum$. Finally, \Cref{sec:problems} catalogues the six open problems and their mutual logical dependencies.
+
+\section{Definitions and the general implication lattice}\label{sec:lattice}
+
+Throughout this section, $X$ is an arbitrary topological space; no separation axiom is assumed unless stated explicitly.
+
+\begin{definition}\label{def:covers}
+Let $\mathcal{U}$ be an open cover of $X$.
+\begin{enumerate}
+  \item A family $\mathcal{V}$ of subsets of $X$ is \emph{locally finite} if every $x \in X$ has a neighbourhood meeting only finitely many $V \in \mathcal{V}$, and \emph{point-finite} if every $x \in X$ belongs to only finitely many $V \in \mathcal{V}$.
+  \item A family $\mathcal{V}$ \emph{refines} $\mathcal{U}$ if every $V \in \mathcal{V}$ is contained in some $U \in \mathcal{U}$.
+  \item For $x \in X$, the \emph{star} of $x$ with respect to $\mathcal{V}$ is $\st(x,\mathcal{V}) = \bigcup \{V \in \mathcal{V} : x \in V\}$. We say that $\mathcal{V}$ is a \emph{point-star refinement} of $\mathcal{U}$ if $\mathcal{V}$ covers $X$ and for every $x \in X$ there exists $U \in \mathcal{U}$ such that $\st(x,\mathcal{V}) \subseteq U$.
+\end{enumerate}
+Using these notions, we define:
+\begin{itemize}
+  \item $X$ is \emph{paracompact}~\cite{Dieudonne1944} (respectively, \emph{countably paracompact}~\cite{Dowker1951}) if every open cover (respectively, every countable open cover) of $X$ has a locally finite open refinement covering $X$.
+  \item $X$ is \emph{metacompact} (respectively, \emph{countably metacompact}) if every open cover (respectively, every countable open cover) of $X$ has a point-finite open refinement covering $X$.
+  \item $X$ is \emph{fully $T_4$} if every open cover of $X$ has an open point-star refinement; $X$ is \emph{fully normal}~\cite{Stone1948} if it is both fully $T_4$ and $T_1$.
+  \item $X$ is \emph{normal} if any two disjoint closed subsets $A,B \subseteq X$ admit disjoint open neighbourhoods $U \supseteq A$ and $V \supseteq B$.
+\end{itemize}
+\end{definition}
+
+The immediate implications
+\[
+  \text{paracompact} \implies \text{metacompact} \implies \text{countably metacompact}
+\]
+and
+\[
+  \text{paracompact} \implies \text{countably paracompact} \implies \text{countably metacompact}
+\]
+follow directly from \cref{def:covers}, since every locally finite family is point-finite and every countable cover is a cover. The nontrivial edges of the implication lattice are Dieudonn\'e's theorem (paracompact Hausdorff spaces are normal), Ishikawa's characterization, Dowker's theorem, and Stone's equivalence between paracompactness and full $T_4$. We prove each in turn.
+
+\begin{lemma}\label{lem:fullyt4-normal}
+Every fully $T_4$ space $X$ is normal.
+\end{lemma}
+
+\begin{proof}
+Let $A,B \subseteq X$ be disjoint closed sets. Then $\mathcal{U} = \{A^c, B^c\}$ is an open cover of $X$. Let $\mathcal{V}$ be an open point-star refinement of $\mathcal{U}$, and set
+\[
+  G = \bigcup \{V \in \mathcal{V} : V \cap A \neq \emptyset\}, \qquad
+  H = \bigcup \{V \in \mathcal{V} : V \cap B \neq \emptyset\}.
+\]
+Both $G$ and $H$ are open, and because $\mathcal{V}$ covers $X$ we have $A \subseteq G$ and $B \subseteq H$. Suppose for contradiction that $x \in G \cap H$. Then there exist $V,W \in \mathcal{V}$ with $x \in V \cap W$, $V \cap A \neq \emptyset$, and $W \cap B \neq \emptyset$. By the point-star property, either $\st(x,\mathcal{V}) \subseteq A^c$ or $\st(x,\mathcal{V}) \subseteq B^c$. The first gives $V \subseteq A^c$, contradicting $V \cap A \neq \emptyset$; the second gives $W \subseteq B^c$, contradicting $W \cap B \neq \emptyset$. Hence $G \cap H = \emptyset$.
+\end{proof}
+
+\begin{theorem}[Ishikawa~\cite{Ishikawa1955}]\label{thm:ishikawa}
+A topological space $X$ is countably paracompact if and only if for every decreasing sequence $(F_n)_{n \in \N}$ of closed subsets of $X$ with $\bigcap_{n \in \N} F_n = \emptyset$, there exists a sequence $(G_n)_{n \in \N}$ of open subsets of $X$ such that $F_n \subseteq G_n$ for all $n$ and $\bigcap_{n \in \N} \cl{G_n} = \emptyset$.
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) Suppose $X$ is countably paracompact and $(F_n)$ is a decreasing sequence of closed sets with $\bigcap_n F_n = \emptyset$. Then $\{F_n^c : n \in \N\}$ is a countable open cover of $X$, so it admits a locally finite open refinement $\mathcal{V}$ covering $X$. For each $V \in \mathcal{V}$, pick $m(V) \in \N$ with $V \subseteq F_{m(V)}^c$. Define $G_n = \bigcup \{V \in \mathcal{V} : V \cap F_n \neq \emptyset\}$. Clearly each $G_n$ is open and $F_n \subseteq G_n$. Given $x \in X$, choose an open neighbourhood $T$ of $x$ meeting only finitely many $V \in \mathcal{V}$, and let $N \in \N$ bound $m(V)$ over all $V \in \mathcal{V}$ with $V \cap T \neq \emptyset$. If $T$ met $G_N$, there would exist $V \in \mathcal{V}$ with $V \cap T \neq \emptyset$ and $V \cap F_N \neq \emptyset$; since $m(V) \le N$ and $(F_n)$ is decreasing, $F_N \subseteq F_{m(V)}$, contradicting $V \subseteq F_{m(V)}^c$. Thus $T \cap G_N = \emptyset$, so $x \notin \cl{G_N}$. Hence $\bigcap_n \cl{G_n} = \emptyset$.
+
+($\Leftarrow$) Assume the closed-sequence condition, and let $\mathcal{U}$ be a nonempty countable open cover of $X$, enumerated as $\mathcal{U} = \{U_n : n \in \N\}$. Set $F_n = \bigl(\bigcup_{i \le n} U_i\bigr)^c$. Then $(F_n)$ is a decreasing sequence of closed sets with $\bigcap_n F_n = \emptyset$, so there exist open sets $G_n \supseteq F_n$ with $\bigcap_n \cl{G_n} = \emptyset$. Define
+\[
+  W_0 = U_0, \qquad W_{k+1} = U_{k+1} \cap \bigcap_{i \le k} G_i \quad (k \in \N).
+\]
+Each $W_n$ is open and satisfies $W_n \subseteq U_n$. For any $x \in X$, let $n$ be least with $x \in U_n$. If $n = 0$ then $x \in W_0$; if $n = k+1$, then for every $i \le k$ we have $x \notin \bigcup_{j \le i} U_j$, so $x \in F_i \subseteq G_i$, whence $x \in W_{k+1}$. Thus $\{W_n : n \in \N\}$ covers $X$. To see local finiteness, given $x \in X$ choose $m \in \N$ with $x \notin \cl{G_m}$. Then $(\cl{G_m})^c$ is an open neighbourhood of $x$ disjoint from $G_m$, and hence disjoint from $W_{k+1}$ for all $k \ge m$. Therefore $(\cl{G_m})^c$ meets at most $W_0,\dots,W_m$.
+\end{proof}
+
+\begin{lemma}\label{lem:fullyt4-cp}
+Every fully $T_4$ space $X$ is countably paracompact.
+\end{lemma}
+
+\begin{proof}
+We verify Ishikawa's criterion (\cref{thm:ishikawa}). Let $(F_n)_{n \in \N}$ be a decreasing sequence of closed sets with $\bigcap_n F_n = \emptyset$. Then $\{F_n^c : n \in \N\}$ is an open cover of $X$; let $\mathcal{V}$ be an open point-star refinement of it, and put
+\[
+  U_n = \bigcup \{V \in \mathcal{V} : V \cap F_n \neq \emptyset\}.
+\]
+Each $U_n$ is open and contains $F_n$. Moreover $\bigcap_n U_n = \emptyset$: for any $x \in X$, there exists $n \in \N$ with $\st(x,\mathcal{V}) \subseteq F_n^c$, so no $V \in \mathcal{V}$ containing $x$ can meet $F_n$, giving $x \notin U_n$. By \cref{lem:fullyt4-normal}, $X$ is normal, so for each $n$ there is an open set $G_n$ with $F_n \subseteq G_n \subseteq \cl{G_n} \subseteq U_n$. Then $\bigcap_n \cl{G_n} \subseteq \bigcap_n U_n = \emptyset$.
+\end{proof}
+
+We can now prove A.~H.\ Stone's theorem in its sharpest form: the forward direction requires no separation axiom at all.
+
+\begin{theorem}[Stone~\cite{Stone1948}, forward direction]\label{thm:stone-forward}
+Every fully $T_4$ space $X$ is paracompact.
+\end{theorem}
+
+\begin{proof}
+Let $\{U_i : i \in I\}$ be an open cover of $X$. By the well-ordering theorem, fix a well-order $\le$ on $I$. Recursively construct a sequence $(\mathcal{V}_n)_{n \in \N}$ of open covers of $X$ by setting $\mathcal{V}_0 = \{U_i : i \in I\}$ and letting $\mathcal{V}_{n+1}$ be an open point-star refinement of $\mathcal{V}_n$. Note that for every $n \in \N$ and $x,y,z \in X$, if $y \in \st(x,\mathcal{V}_{n+1})$ and $z \in \st(y,\mathcal{V}_{n+1})$, then both $x$ and $z$ lie in $\st(y,\mathcal{V}_{n+1})$, which is contained in some $V \in \mathcal{V}_n$, whence $z \in \st(x,\mathcal{V}_n)$.
+
+For each $x \in X$, the set $A(x) = \{i \in I : \exists n \in \N,\; \st(x,\mathcal{V}_n) \subseteq U_i\}$ is nonempty (since $\mathcal{V}_1$ point-star refines $\mathcal{V}_0$). Let $c(x) = \min A(x)$ with respect to $\le$. For each $n \in \N$ and $i \in I$, define the open set
+\[
+  W_{n,i} = \bigcup \bigl\{\st(x,\mathcal{V}_{n+3}) : x \in X,\; c(x) = i,\; \st(x,\mathcal{V}_n) \subseteq U_i\bigr\}.
+\]
+We verify three properties of the family $\{W_{n,i}\}$:
+\begin{enumerate}
+  \item $W_{n,i} \subseteq U_i$: if $y \in \st(x,\mathcal{V}_{n+3})$ with $\st(x,\mathcal{V}_n) \subseteq U_i$, applying the chaining property three times with $x \in \st(x,\mathcal{V}_k)$ gives $y \in \st(x,\mathcal{V}_n) \subseteq U_i$.
+  \item $\bigcup_{n \in \N} \bigcup_{i \in I} W_{n,i} = X$: for each $x \in X$, by definition of $c(x)$ there exists $n \in \N$ with $\st(x,\mathcal{V}_n) \subseteq U_{c(x)}$, so $x \in \st(x,\mathcal{V}_{n+3}) \subseteq W_{n,c(x)}$.
+  \item For each fixed $n \in \N$, the family $\{W_{n,i} : i \in I\}$ is locally finite: in fact, for any $x \in X$, the open neighbourhood $\st(x,\mathcal{V}_{n+3})$ meets at most one $W_{n,i}$. Indeed, suppose $a \in W_{n,i} \cap \st(x,\mathcal{V}_{n+3})$ and $b \in W_{n,j} \cap \st(x,\mathcal{V}_{n+3})$. Choose $y,z \in X$ witnessing $a \in W_{n,i}$ and $b \in W_{n,j}$, so $c(y) = i$, $a \in \st(y,\mathcal{V}_{n+3})$, $b \in \st(z,\mathcal{V}_{n+3})$, and $\st(z,\mathcal{V}_n) \subseteq U_j$. Since $a \in \st(y,\mathcal{V}_{n+3})$ and $x \in \st(a,\mathcal{V}_{n+3})$, chaining gives $x \in \st(y,\mathcal{V}_{n+2})$. Similarly $z \in \st(x,\mathcal{V}_{n+2})$, so chaining once more yields $z \in \st(y,\mathcal{V}_{n+1})$, and by symmetry $y \in \st(z,\mathcal{V}_{n+1})$. Hence for every $t \in \st(y,\mathcal{V}_{n+1})$ we have $t \in \st(z,\mathcal{V}_n) \subseteq U_j$, i.e., $\st(y,\mathcal{V}_{n+1}) \subseteq U_j$. Therefore $j \in A(y)$, which gives $i = c(y) \le j$. By symmetry $j \le i$, so $i = j$.
+\end{enumerate}
+
+Finally, set $L_n = \bigcup_{i \in I} W_{n,i}$. Then $\{L_n : n \in \N\}$ is a countable open cover of $X$. By \cref{lem:fullyt4-cp}, $X$ is countably paracompact, so $\{L_n : n \in \N\}$ admits a locally finite open refinement $\mathcal{T}$ covering $X$. For each $T \in \mathcal{T}$, pick $n(T) \in \N$ with $T \subseteq L_{n(T)}$, and form the open family
+\[
+  \mathcal{G} = \{T \cap W_{n(T),i} : T \in \mathcal{T},\; i \in I\}.
+\]
+Every member $T \cap W_{n(T),i}$ is contained in $U_i$, and $\mathcal{G}$ covers $X$ because every $x \in X$ belongs to some $T \in \mathcal{T}$ and hence to $L_{n(T)} = \bigcup_i W_{n(T),i}$. For local finiteness at $x \in X$, pick an open neighbourhood $A$ of $x$ meeting only a finite set $\mathcal{F} \subseteq \mathcal{T}$, and for each $T \in \mathcal{F}$ pick an open neighbourhood $B_T$ of $x$ meeting only finitely many sets $W_{n(T),i}$. Then $A \cap \bigcap_{T \in \mathcal{F}} B_T$ is an open neighbourhood of $x$ meeting only finitely many members of $\mathcal{G}$.
+\end{proof}
+
+\begin{theorem}[Stone~\cite{Stone1948}, converse]\label{thm:stone-converse}
+Every normal paracompact space $X$ is fully $T_4$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{U}$ be an open cover of $X$. Since $X$ is paracompact, $\mathcal{U}$ admits a locally finite open refinement $\{W_U : U \in \mathcal{U}\}$ covering $X$ with $W_U \subseteq U$ for each $U \in \mathcal{U}$ (obtained by taking any locally finite open refinement $\mathcal{V}$, choosing for each $V \in \mathcal{V}$ one $U(V) \in \mathcal{U}$ with $V \subseteq U(V)$, and setting $W_U = \bigcup \{V \in \mathcal{V} : U(V) = U\}$). Because $X$ is normal and $\{W_U : U \in \mathcal{U}\}$ is point-finite, the shrinking lemma yields open sets $F_U \subseteq X$ ($U \in \mathcal{U}$) covering $X$ such that $\cl{F_U} \subseteq W_U$ for all $U \in \mathcal{U}$.
+
+The closed family $\{\cl{F_U} : U \in \mathcal{U}\}$ is locally finite, because $\cl{F_U} \subseteq W_U$ and $\{W_U\}$ is locally finite. Therefore, for each $x \in X$, the set $\{U \in \mathcal{U} : x \in \cl{F_U}\}$ is finite and the union $\bigcup \{\cl{F_U} : U \in \mathcal{U},\; x \notin \cl{F_U}\}$ is closed and does not contain $x$. Hence
+\[
+  V_x = \bigcap_{\substack{U \in \mathcal{U} \\ x \in \cl{F_U}}} W_U \;\cap\; \bigcap_{\substack{U \in \mathcal{U} \\ x \notin \cl{F_U}}} (\cl{F_U})^c
+\]
+is an open neighbourhood of $x$. The open family $\mathcal{V} = \{V_x : x \in X\}$ covers $X$. To check the point-star property at $x \in X$, choose $U_0 \in \mathcal{U}$ with $x \in F_{U_0} \subseteq \cl{F_{U_0}}$. For any $y \in X$ with $x \in V_y$, we must have $y \in \cl{F_{U_0}}$ (otherwise $V_y \subseteq (\cl{F_{U_0}})^c$, contradicting $x \in V_y \cap \cl{F_{U_0}}$). By definition of $V_y$, this forces $V_y \subseteq W_{U_0} \subseteq U_0$. Thus $\st(x,\mathcal{V}) \subseteq U_0$.
+\end{proof}
+
+\begin{corollary}[Dieudonn\'e~\cite{Dieudonne1944} and Stone~\cite{Stone1948}]\label{cor:t2-equiv}
+For any Hausdorff space $X$, the following are equivalent:
+\begin{enumerate}
+  \item $X$ is paracompact;
+  \item $X$ is fully $T_4$;
+  \item $X$ is fully normal.
+\end{enumerate}
+Moreover, each implies that $X$ is normal, metacompact, countably paracompact, and countably metacompact.
+\end{corollary}
+
+\begin{proof}
+Since $X$ is Hausdorff, it is $T_1$, so (2) $\iff$ (3) by definition. By \cref{thm:stone-forward}, (2) $\implies$ (1). Conversely, if $X$ is paracompact and Hausdorff, then $X$ is normal by Dieudonn\'e's theorem~\cite{Dieudonne1944} (a standard two-step separation using locally finite open refinements: first separating a point from a closed set to obtain regularity, then separating two disjoint closed sets), so (1) $\implies$ (2) by \cref{thm:stone-converse}. The remaining implications are immediate from \cref{def:covers}.
+\end{proof}
+
+Finally, we prove Dowker's theorem coupling normality and countable metacompactness to countable paracompactness.
+
+\begin{lemma}\label{lem:cm-decreasing}
+In any countably metacompact space $X$, for every decreasing sequence $(F_n)_{n \in \N}$ of closed sets with $\bigcap_n F_n = \emptyset$, there exists a sequence $(H_n)_{n \in \N}$ of open sets such that $F_n \subseteq H_n$ for all $n$ and $\bigcap_n H_n = \emptyset$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{V}$ be a point-finite open refinement of the countable open cover $\{F_n^c : n \in \N\}$, and for each $V \in \mathcal{V}$ choose $k(V) \in \N$ with $V \subseteq F_{k(V)}^c$. Define
+\[
+  H_n = \bigcup \{V \in \mathcal{V} : n < k(V)\}.
+\]
+Each $H_n$ is open. If $x \in F_n$, pick $V \in \mathcal{V}$ with $x \in V$; if $k(V) \le n$ then $F_n \subseteq F_{k(V)}$ would give $x \in F_{k(V)} \cap V = \emptyset$, impossible, so $n < k(V)$ and hence $x \in H_n$. On the other hand, for any $x \in X$ the set $\{V \in \mathcal{V} : x \in V\}$ is finite, so $k(V)$ is bounded above on it by some $N \in \N$; then $x \notin H_N$. Thus $\bigcap_n H_n = \emptyset$.
+\end{proof}
+
+\begin{theorem}[Dowker~\cite{Dowker1951}]\label{thm:dowker}
+Every normal, countably metacompact space $X$ is countably paracompact.
+\end{theorem}
+
+\begin{proof}
+Let $(F_n)_{n \in \N}$ be a decreasing sequence of closed subsets of $X$ with $\bigcap_n F_n = \emptyset$. By \cref{lem:cm-decreasing}, there exist open sets $H_n \supseteq F_n$ with $\bigcap_n H_n = \emptyset$. Since $X$ is normal, for each $n$ there is an open set $G_n$ with $F_n \subseteq G_n \subseteq \cl{G_n} \subseteq H_n$. Then $\bigcap_n \cl{G_n} \subseteq \bigcap_n H_n = \emptyset$, so $X$ is countably paracompact by Ishikawa's criterion (\cref{thm:ishikawa}).
+\end{proof}
+
+The resulting $\ZFC$ implication lattice for any Hausdorff space is summarized in \Cref{tab:lattice}.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.6cm}l@{}}
+\toprule
+Property & $\ZFC$ implications (Hausdorff $X$) & Open problem \\
+\midrule
+Paracompact & $\iff$ Fully normal ($\iff$ Fully $T_4$); $\implies$ Normal, MC, CP & \TbeOp{0095} \\
+Fully normal & $\iff$ Paracompact (\cref{cor:t2-equiv}) & \TbeOp{4880} \\
+Normal & $+$ CM $\implies$ CP (\cref{thm:dowker}) & \TbeOp{0062} \\
+Metacompact (MC) & $\implies$ CM; $+$ Normal $\implies$ CP & \TbeOp{4942} \\
+Countably paracompact (CP) & $\implies$ CM & \TbeOp{4943} \\
+Countably metacompact (CM) & $+$ Normal $\implies$ CP (\cref{thm:dowker}) & \TbeOp{4881} \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{The six covering and normality properties for a Hausdorff space $X$, their $\ZFC$ implications, and the corresponding open problems for $\boxR$.}\label{tab:lattice}
+\end{table}
+
+\section{Baseline structure of \texorpdfstring{$\square\mathbb{R}^\omega$}{box R\textasciicircum omega} and obstructions above paracompactness}\label{sec:baseline}
+
+For a sequence $U = (U_n)_{n \in \N}$ of subsets of $\R$, write $\boxset(U) = \{x \in \R^\omega : \forall n \in \N,\; x_n \in U_n\}$. The family of all $\boxset(U)$ with each $U_n \subseteq \R$ open is closed under finite intersections and contains $\R^\omega$, so it forms a basis for the box topology $\boxR$.
+
+\begin{proposition}\label{prop:baseline}
+In $\ZFC$, the space $\boxR$ is submetrizable (hence Hausdorff and $T_1$), completely regular, and a Baire space.
+\end{proposition}
+
+\begin{proof}
+Each coordinate projection $x \mapsto x_i$ is continuous (the preimage of an open $V \subseteq \R$ is $\boxset(U)$ with $U_i = V$ and $U_n = \R$ for $n \neq i$), so the identity map from $\boxR$ to the metrizable Tychonoff product $\R^\omega$ is a continuous bijection. Thus $\boxR$ is submetrizable, and in particular Hausdorff and $T_1$.
+
+Under coordinatewise addition and negation, $\boxR$ is a topological abelian group: given $a + b \in \boxset(U)$ with each $U_n$ open in $\R$, continuity of addition on $\R$ gives for each $n$ open intervals $V_n \ni a_n$ and $W_n \ni b_n$ with $V_n + W_n \subseteq U_n$, whence $\boxset(V) + \boxset(W) \subseteq \boxset(U)$; similarly $-\boxset(U) = \boxset((-U_n))$. Every topological group is uniformizable and therefore completely regular.
+
+To prove that $\boxR$ is a Baire space, define a \emph{block} to be a pair of sequences $a,b \in \R^\omega$ with $a_n < b_n$ for all $n$, with open part $B^\circ = \prod_n (a_n, b_n)$ and closed part $\cl{B} = \prod_n [a_n, b_n]$. Every box-open neighbourhood $W$ of a point $x \in \boxR$ contains $\cl{B}$ for some block $B$ with $x \in B^\circ$: pick a basic open box $\boxset(U) \subseteq W$ around $x$, choose $\varepsilon_n > 0$ with $(x_n - \varepsilon_n, x_n + \varepsilon_n) \subseteq U_n$, and set $a_n = x_n - \varepsilon_n/2$, $b_n = x_n + \varepsilon_n/2$. Now let $(G_n)_{n \in \N}$ be dense open subsets of $\boxR$ and let $W \subseteq \boxR$ be nonempty and open. Choose a block $B_0$ with $\cl{B_0} \subseteq W$, and recursively choose blocks $B_{n+1}$ with $\cl{B_{n+1}} \subseteq B_n^\circ \cap G_n$ (possible because $B_n^\circ \cap G_n$ is nonempty and open). In the Tychonoff product topology on $\R^\omega$, the sets $\cl{B_n} = \prod_k [a^{(n)}_k, b^{(n)}_k]$ form a decreasing sequence of nonempty compact closed sets, so by Tychonoff's theorem there exists $x \in \bigcap_{n \in \N} \cl{B_n}$. Then $x \in \cl{B_0} \subseteq W$ and $x \in \cl{B_{n+1}} \subseteq G_n$ for every $n$, proving $\bigcap_n G_n$ is dense.
+\end{proof}
+
+Next we show that in $\ZFC$, $\boxR$ lies strictly below both perfect normality and complete normality. Recall that a space is \emph{perfectly normal} if it is normal and every closed set is a $G_\delta$ (equivalently, every open set is an $F_\sigma$), and \emph{completely normal} if every subspace is normal.
+
+\begin{proposition}\label{prop:not-t6}
+In $\ZFC$, $\boxR$ is not perfectly normal.
+\end{proposition}
+
+\begin{proof}
+Let $P = \{x \in \boxR : \forall n \in \N,\; x_n > 0\} = \boxset((0,\infty)_{n \in \N})$. Then $P$ is open in $\boxR$. We show that $P$ is not an $F_\sigma$ set. Suppose for contradiction that $P = \bigcup_{n \in \N} F_n$ with each $F_n$ closed in $\boxR$.
+
+We construct recursively a sequence of blocks $B_n$ and points $c^{(n)} \in B_n^\circ$ such that $c^{(n)}_i = 0$ for all $i \ge n$, and
+\[
+  \cl{B_{n+1}} \;\subseteq\; (B_n^\circ \setminus F_n) \cap \{x \in \boxR : x_n > 0\}.
+\]
+Start with the block $B_0$ having $\cl{B_0} = [-1,1]^\omega$ and $c^{(0)} = (0,0,\dots) \in B_0^\circ$. Given $B_n$ and $c^{(n)} \in B_n^\circ$ with $c^{(n)}_i = 0$ for all $i \ge n$, varying only the $n$-th coordinate of $c^{(n)}$ gives a continuous line $t \mapsto c^{(n)}(t)$ into $\boxR$ with $c^{(n)}(0) = c^{(n)} \in B_n^\circ$. Choose $\varepsilon > 0$ small enough that $y = c^{(n)}(\varepsilon)$ lies in $B_n^\circ$. Then $y_n = \varepsilon > 0$, while $y_i = 0$ for all $i \ge n+1$. In particular $y_{n+1} = 0$, so $y \notin P$ and hence $y \notin F_n$. Thus $y$ lies in the open set $(B_n^\circ \setminus F_n) \cap \{x : x_n > 0\}$, so we may choose a block $B_{n+1}$ with $y \in B_{n+1}^\circ$ and $\cl{B_{n+1}} \subseteq (B_n^\circ \setminus F_n) \cap \{x : x_n > 0\}$, and set $c^{(n+1)} = y$.
+
+As in \cref{prop:baseline}, the nested compact closed sets $\cl{B_n}$ in the Tychonoff product $\R^\omega$ have a common point $x \in \bigcap_{n \in \N} \cl{B_n}$. For every $n \in \N$, $x \in \cl{B_{n+1}}$ gives both $x_n > 0$ and $x \notin F_n$. Thus $x \in P \setminus \bigcup_n F_n$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:not-t5}
+In $\ZFC$, $\boxR$ is not completely normal.
+\end{proposition}
+
+\begin{proof}
+Splitting off the zeroth coordinate yields a homeomorphism $\boxR \cong \boxR \times \R$, because a basic open box $\boxset(U)$ corresponds to $U_0 \times \boxset((U_{n+1})_{n \in \N})$. By Kat\v{e}tov's theorem~\cite{Katetov1948}, whenever $X \times Y$ is completely normal and $Y$ is $T_1$ and contains a nontrivial convergent sequence $(y_n)$ converging to $y_\infty$ with $y_n \neq y_\infty$, every open subset $U \subseteq X$ is an $F_\sigma$. Indeed, in the subspace $Z = (X \times Y) \setminus (U^c \times \{y_\infty\})$, the sets $A = U \times \{y_\infty\}$ and $B = U^c \times \{y_n : n \in \N\}$ are separated in $Z$ (the closure of $A$ in $X \times Y$ is $\cl{U} \times \{y_\infty\}$, disjoint from $B$, while the closure of $B$ in $X \times Y$ is contained in $U^c \times Y$, disjoint from $A$). Complete normality of $X \times Y$ separates $A$ and $B$ by disjoint open sets $G \supseteq A$ and $H \supseteq B$ in $Z$ (which are open in $X \times Y$ if we take $Z$ as a subspace, i.e., $G = \widetilde{G} \cap Z$, $H = \widetilde{H} \cap Z$ with $\widetilde{G},\widetilde{H}$ open in $X \times Y$ and $\widetilde{G} \cap \widetilde{H} \cap Z = \emptyset$). Setting $K_n = \{x \in X : (x, y_n) \notin \widetilde{H}\}$, each $K_n$ is closed in $X$ and contained in $U$ (since $U^c \times \{y_n\} \subseteq B \subseteq \widetilde{H}$); moreover, every $x \in U$ satisfies $(x, y_\infty) \in A \subseteq \widetilde{G}$, so $(x, y_n) \in \widetilde{G}$ for sufficiently large $n$, which forces $(x, y_n) \notin \widetilde{H}$ (as $(x, y_n) \in Z$) and hence $x \in K_n$. Thus $U = \bigcup_n K_n$ is an $F_\sigma$.
+
+Taking $X = \boxR$ and $Y = \R$ with $y_n = 1/(n+1) \to 0$, complete normality of $\boxR \cong \boxR \times \R$ would force the open set $P$ of \cref{prop:not-t6} to be an $F_\sigma$, a contradiction.
+\end{proof}
+
+\section{The nabla quotient and collapse under \texorpdfstring{$\CH$}{CH} and \texorpdfstring{$\dnum = \cont$}{d = c}}\label{sec:ch}
+
+We now present a complete proof of Rudin's theorem~\cite{Rudin1972} that $\CH$ implies $\boxR$ is paracompact, using the eventual-equality quotient $\nablaR$ (see~\cite{Kunen1978,vanDouwen1980,Williams1984}).
+
+\begin{definition}\label{def:nabla}
+Define an equivalence relation $\sim^*$ on $\boxR$ by
+\[
+  x \sim^* y \iff \exists N \in \N,\; \forall n \ge N,\; x_n = y_n.
+\]
+Let $\nablaR = \boxR / {\sim^*}$ be the quotient space equipped with the quotient topology, and let $\pi \colon \boxR \to \nablaR$ be the canonical projection. A subset $S \subseteq \boxR$ is \emph{finite-change invariant} if $x \in S$ and $x \sim^* y$ imply $y \in S$. For a sequence $U = (U_n)_{n \in \N}$ of subsets of $\R$, the \emph{eventual box} is
+\[
+  \nabla(U) = \{x \in \boxR : \exists N \in \N,\; \forall n \ge N,\; x_n \in U_n\}.
+\]
+\end{definition}
+
+Note that $\nabla(U)$ is finite-change invariant, $\boxset(U) \subseteq \nabla(U)$, and if $S \subseteq \boxR$ is finite-change invariant and contains a nonempty box $\boxset(U)$, then $\nabla(U) \subseteq S$ (modify the first $N$ coordinates of any $y \in \nabla(U)$ to agree with a fixed point of $\boxset(U)$). Furthermore, if every $U_n$ is open (respectively, closed) in $\R$, then $\nabla(U)$ is open (respectively, closed) in $\boxR$: for open $U_n$, any $x \in \nabla(U)$ witnessed by $N$ lies in the open box $\prod_{n < N} \R \times \prod_{n \ge N} U_n \subseteq \nabla(U)$; for closed $U_n$, any $x \notin \nabla(U)$ has $x_n \notin U_n$ for infinitely many $n$, so the open box with $V_n = U_n^c$ when $x_n \notin U_n$ and $V_n = \R$ otherwise contains $x$ and is disjoint from $\nabla(U)$.
+
+\begin{lemma}[Properties of $\nablaR$]\label{lem:nabla-pspace}
+In $\ZFC$, the quotient space $\nablaR$ is a $T_1$, regular, zero-dimensional $P$-space (i.e., every countable intersection of open subsets of $\nablaR$ is open).
+\end{lemma}
+
+\begin{proof}
+Each equivalence class $[x] = \{y \in \boxR : x \sim^* y\}$ is closed in $\boxR$: if $y \notin [x]$, then the open box $\boxset(V)$ with $V_n = \R$ when $y_n = x_n$ and $V_n = \R \setminus \{x_n\}$ otherwise contains $y$ and misses $[x]$. Hence $\nablaR$ is $T_1$.
+
+Next, let $(S_k)_{k \in \N}$ be open subsets of $\nablaR$, and set $U_k = \pi^{-1}(S_k)$, which are open and finite-change invariant in $\boxR$. We show that $\bigcap_{k \in \N} U_k$ is open in $\boxR$, whence $\bigcap_k S_k$ is open in $\nablaR$. Given $x \in \bigcap_k U_k$, pick for each $k$ an open box $\boxset(V^{(k)}) \subseteq U_k$ containing $x$, and define $W_n = \bigcap_{k \le n} V^{(k)}_n$. Then each $W_n$ is open, $x \in \boxset(W)$, and for any $y \in \boxset(W)$ and any $k \in \N$, the point $z$ agreeing with $x$ on $n < k$ and with $y$ on $n \ge k$ lies in $\boxset(V^{(k)}) \subseteq U_k$ and satisfies $z \sim^* y$, whence $y \in U_k$ by finite-change invariance. Thus $\boxset(W) \subseteq \bigcap_k U_k$, proving $\nablaR$ is a $P$-space.
+
+To prove regularity of $\nablaR$, let $q = \pi(x) \in W$ with $W \subseteq \nablaR$ open. By the block argument of \cref{prop:baseline}, there exists a block $B$ with $x \in B^\circ$ and $\cl{B} \subseteq \pi^{-1}(W)$. Write $O_n = (a_n, b_n)$ and $C_n = [a_n, b_n]$. By finite-change invariance of $\pi^{-1}(W)$, we have $\nabla(O) \subseteq \nabla(C) \subseteq \pi^{-1}(W)$. Because $\nabla(O)$ is open and finite-change invariant and $\nabla(C)$ is closed and finite-change invariant, $\pi(\nabla(O))$ is an open neighbourhood of $q$ contained in the closed set $\pi(\nabla(C)) \subseteq W$.
+
+Finally, in any regular $P$-space every open neighbourhood $W$ of a point $q$ contains a clopen neighbourhood: recursively choose closed neighbourhoods $K_0 \supseteq K_1 \supseteq \cdots$ of $q$ with $K_0 \subseteq W$ and $K_{n+1} \subseteq \Int(K_n)$. Then $\bigcap_n K_n = \bigcap_n \Int(K_n)$ is both closed and (by the $P$-space property) open, contains $q$, and lies in $W$. Thus $\nablaR$ is zero-dimensional.
+\end{proof}
+
+\begin{lemma}[Fibres and closedness of $\pi$]\label{lem:pi-closed}
+In $\ZFC$, every fibre $\pi^{-1}(q)$ ($q \in \nablaR$) is Lindel\"of, and $\pi \colon \boxR \to \nablaR$ is a closed map.
+\end{lemma}
+
+\begin{proof}
+For $N \in \N$, $v \in \R^N$, and $x \in \boxR$, let $\rho_N(v, x) \in \boxR$ be the sequence obtained by replacing the first $N$ coordinates of $x$ with $v$. The map $\rho_N \colon \R^N \times \boxR \to \boxR$ is continuous: the preimage of a basic open box $\boxset(U)$ is $\bigl(\prod_{i < N} U_i\bigr) \times \boxset(V)$, where $V_n = \R$ for $n < N$ and $V_n = U_n$ for $n \ge N$. Each fibre $[x] = \pi^{-1}(\pi(x))$ equals $\bigcup_{N \in \N} \rho_N(\R^N \times \{x\})$, a countable union of continuous images of the Lindel\"of spaces $\R^N$, hence Lindel\"of.
+
+To prove that $\pi$ is a closed map, let $F \subseteq \boxR$ be closed and let $q = \pi(x) \notin \pi(F)$, so that $[x] \subseteq G = F^c$. We construct an open eventual box $\nabla(W)$ containing $x$ with $\nabla(W) \subseteq G$; then $\pi(\nabla(W))$ is an open neighbourhood of $q$ disjoint from $\pi(F)$.
+
+For each $N \in \N$, the cube $K_N = \prod_{i < N} [x_i - (N+1),\, x_i + (N+1)] \subseteq \R^N$ is compact and satisfies $\rho_N(K_N \times \{x\}) \subseteq [x] \subseteq G$. By the generalized tube lemma applied to the open set $\rho_N^{-1}(G)$ around $K_N \times \{x\}$, there exists an open box $\boxset(U^{(N)})$ containing $x$ such that $\rho_N(v, y) \in G$ whenever $v \in K_N$ and $y \in \boxset(U^{(N)})$. Define
+\[
+  W_n = (x_n - 1,\, x_n + 1) \cap \bigcap_{k \le n} U^{(k)}_n.
+\]
+Then each $W_n$ is open and $x \in \boxset(W)$. Let $z \in \nabla(W)$, witnessed by $M \in \N$ so that $z_n \in W_n$ for all $n \ge M$. Choose $K \in \N$ strictly exceeding $\sum_{i < M} |z_i - x_i|$, and set $N = \max(M, K)$. Then $|z_i - x_i| \le N + 1$ for every $i < N$: for $i < M$ this holds by choice of $K \le N$, and for $M \le i < N$ we have $z_i \in W_i \subseteq (x_i - 1, x_i + 1)$. Let $y = \rho_N((x_0,\dots,x_{N-1}), z)$. For $n < N$ we have $y_n = x_n \in U^{(N)}_n$, and for $n \ge N \ge M$ we have $y_n = z_n \in W_n \subseteq U^{(N)}_n$; hence $y \in \boxset(U^{(N)})$. Since $z = \rho_N((z_0,\dots,z_{N-1}), y)$ and $(z_0,\dots,z_{N-1}) \in K_N$, we conclude $z \in G$. Thus $\nabla(W) \subseteq G$.
+\end{proof}
+
+\begin{theorem}[Rudin~\cite{Rudin1972}]\label{thm:rudin-ch}
+Under $\CH$, both $\nablaR$ and $\boxR$ are paracompact. In particular, under $\CH$, $\boxR$ satisfies all six properties in \Cref{tab:lattice}.
+\end{theorem}
+
+\begin{proof}
+First we show that under $\CH$, every open cover $\mathcal{H}$ of $\nablaR$ has a pairwise disjoint clopen refinement covering $\nablaR$ (in particular, $\nablaR$ is paracompact). Since $|\nablaR| \le |\boxR| = \cont^{\aleph_0} = \cont = \aleph_1$, fix a surjection $\alpha \mapsto q_\alpha$ from $\omega_1$ onto $\nablaR$. By \cref{lem:nabla-pspace}, for each $\alpha < \omega_1$ we may choose a clopen set $C_\alpha \subseteq \nablaR$ containing $q_\alpha$ and contained in some member of $\mathcal{H}$. Set
+\[
+  P_\alpha = C_\alpha \setminus \bigcup_{\beta < \alpha} C_\beta \qquad (\alpha < \omega_1).
+\]
+Because $\alpha$ is countable and $\nablaR$ is a $P$-space, $\bigcup_{\beta < \alpha} C_\beta$ is clopen (its complement is a countable intersection of open sets), so each $P_\alpha$ is clopen. The sets $P_\alpha$ are pairwise disjoint, each refines $\mathcal{H}$, and every $q \in \nablaR$ lies in $P_\alpha$ for the least $\alpha < \omega_1$ with $q \in C_\alpha$.
+
+Now let $\mathcal{U}$ be any open cover of $\boxR$. Since $\boxR$ is regular (\cref{prop:baseline}), for each $x \in \boxR$ choose an open neighbourhood $A_x$ of $x$ and a member $U(x) \in \mathcal{U}$ with $\cl{A_x} \subseteq U(x)$. By \cref{lem:pi-closed}, every fibre $\pi^{-1}(q)$ is Lindel\"of, so for each $q \in \nablaR$ there exists a sequence $(e(q,n))_{n \in \N}$ in $\boxR$ with $\pi^{-1}(q) \subseteq \bigcup_{n \in \N} A_{e(q,n)}$. Because $\pi$ is a closed map (\cref{lem:pi-closed}), the set
+\[
+  H_q = \{r \in \nablaR : \pi^{-1}(r) \subseteq \bigcup_{n \in \N} A_{e(q,n)}\} = \nablaR \setminus \pi\Bigl(\boxR \setminus \bigcup_{n \in \N} A_{e(q,n)}\Bigr)
+\]
+is an open neighbourhood of $q$ in $\nablaR$.
+
+By the first paragraph, the open cover $\{H_q : q \in \nablaR\}$ admits a pairwise disjoint clopen refinement $\{P_\alpha : \alpha < \omega_1\}$ covering $\nablaR$; for each $\alpha < \omega_1$, pick $q_\alpha \in \nablaR$ with $P_\alpha \subseteq H_{q_\alpha}$. Pulling back along $\pi$ gives a pairwise disjoint clopen cover $\{C_\alpha = \pi^{-1}(P_\alpha) : \alpha < \omega_1\}$ of $\boxR$ such that
+\[
+  C_\alpha \;\subseteq\; \bigcup_{n \in \N} A_{e(q_\alpha,n)}.
+\]
+For each fixed $\alpha < \omega_1$, write $A_{\alpha,n} = A_{e(q_\alpha,n)}$ and $U_{\alpha,n} = U(e(q_\alpha,n))$, so that $\cl{A_{\alpha,n}} \subseteq U_{\alpha,n}$, and define
+\[
+  V_{\alpha,n} = C_\alpha \cap \Bigl(U_{\alpha,n} \setminus \bigcup_{k < n} \cl{A_{\alpha,k}}\Bigr) \qquad (n \in \N).
+\]
+Each $V_{\alpha,n}$ is open and satisfies $V_{\alpha,n} \subseteq C_\alpha \cap U_{\alpha,n}$. Every $x \in C_\alpha$ lies in $V_{\alpha,n}$ for the least $n \in \N$ with $x \in \cl{A_{\alpha,n}}$, so $\bigcup_n V_{\alpha,n} = C_\alpha$. Moreover, for a fixed $\alpha$, the family $\{V_{\alpha,n} : n \in \N\}$ is locally finite: if $x \in C_\alpha$, pick $m$ with $x \in A_{\alpha,m}$, and observe that $A_{\alpha,m}$ is disjoint from $V_{\alpha,n}$ for all $n > m$; if $x \notin C_\alpha$, then $C_\alpha^c$ is an open neighbourhood of $x$ disjoint from all $V_{\alpha,n}$.
+
+Finally, since $\{C_\alpha : \alpha < \omega_1\}$ is a pairwise disjoint open cover of $\boxR$ and $V_{\alpha,n} \subseteq C_\alpha$, the combined open family $\{V_{\alpha,n} : \alpha < \omega_1,\; n \in \N\}$ covers $\boxR$, refines $\mathcal{U}$, and is locally finite (every $x \in C_\alpha$ has an open neighbourhood inside $C_\alpha$ meeting only finitely many $V_{\alpha,n}$ and no $V_{\beta,n}$ with $\beta \neq \alpha$). Hence $\boxR$ is paracompact. By \cref{cor:t2-equiv}, all six properties in \Cref{tab:lattice} follow.
+\end{proof}
+
+\begin{remark}[Beyond $\CH$: $\dnum = \cont$ and $\bnum = \dnum$]\label{rem:beyond-ch}
+The only place where $\CH$ enters the proof of \cref{thm:rudin-ch} is in showing that $\nablaR$ is paracompact (equivalently, that $\nablaR$ admits a pairwise disjoint clopen refinement of every open cover, or more generally a locally finite refinement). In the literature, Kunen~\cite{Kunen1978}, Roitman~\cite{Roitman1979}, van Douwen~\cite{vanDouwen1980}, Williams~\cite{Williams1984}, and Lawrence~\cite{Lawrence1988} showed that $\nablaR$---and hence $\boxR$---is paracompact under weaker cardinal-characteristic assumptions, including $\dnum = \cont$ and $\bnum = \dnum$, where $\bnum$ and $\dnum$ denote the bounding and dominating numbers of $\omega^\omega$ under eventual domination. The proof mechanism is the same: once $\nablaR$ is paracompact, the closed Lindel\"of-fibre projection $\pi \colon \boxR \to \nablaR$ (\cref{lem:pi-closed}) transfers paracompactness back up to $\boxR$. Conversely, it is open whether $\nablaR$ itself is paracompact (or even normal) in $\ZFC$; see~\cite{RoitmanWilliams2015}.
+\end{remark}
+
+\section{The six open problems and their logical structure}\label{sec:problems}
+
+We conclude by recording the six open problems in the covering hierarchy of $\boxR$, organized by their $\ZFC$ equivalence classes from \cref{thm:summary} and \Cref{tab:lattice}.
+
+\begin{openproblem}[Top of the lattice: paracompactness and full normality]\label{oq:top}
+Is $\boxR$ paracompact in $\ZFC$ (\TbeOp{0095})? Equivalently, by \cref{cor:t2-equiv}, is $\boxR$ fully normal in $\ZFC$ (\TbeOp{4880})?
+\end{openproblem}
+
+\begin{openproblem}[Normality]\label{oq:normal}
+Is $\boxR$ normal in $\ZFC$ (\TbeOp{0062})?
+\end{openproblem}
+
+\begin{openproblem}[Metacompactness]\label{oq:mc}
+Is $\boxR$ metacompact in $\ZFC$ (\TbeOp{4942})?
+\end{openproblem}
+
+\begin{openproblem}[Countable paracompactness]\label{oq:cp}
+Is $\boxR$ countably paracompact in $\ZFC$ (\TbeOp{4943})?
+\end{openproblem}
+
+\begin{openproblem}[Bottom of the lattice: countable metacompactness]\label{oq:cm}
+Is $\boxR$ countably metacompact in $\ZFC$ (\TbeOp{4881})?
+\end{openproblem}
+
+Two structural observations highlight the interplay among these problems:
+\begin{enumerate}
+  \item \emph{Collapse of \TbeOp{0095} and \TbeOp{4880}.} Because $\boxR$ is Hausdorff (\cref{prop:baseline}), Stone's theorem (\cref{cor:t2-equiv}) proves in $\ZFC$ that \TbeOp{0095} and \TbeOp{4880} are logically equivalent. Any $\ZFC$ resolution or consistent countermodel for either immediately settles the other.
+  \item \emph{Dowker coupling.} By Dowker's theorem (\cref{thm:dowker}), a positive answer to both normality (\TbeOp{0062}) and countable metacompactness (\TbeOp{4881})---in particular, to normality and metacompactness (\TbeOp{4942})---forces countable paracompactness (\TbeOp{4943}). Contrapositively, any model of $\ZFC$ in which $\boxR$ is normal yet not countably paracompact would make $\boxR$ a Dowker space and would simultaneously refute countable metacompactness and metacompactness.
+\end{enumerate}
+At the same time, none of the five $\ZFC$ equivalence classes---paracompactness/full normality, normality, metacompactness, countable paracompactness, and countable metacompactness---is known to be provable in $\ZFC$ or refutable in a consistent extension of $\ZFC$. Even establishing countable metacompactness (\TbeOp{4881}) unconditionally in $\ZFC$, or constructing a forcing model in which paracompactness (\TbeOp{0095}) fails, would mark a major advance on the box-product problem.
+
+\begin{thebibliography}{10}
+
+\bibitem{Dieudonne1944}
+J.~Dieudonn\'e,
+\emph{Une g\'en\'eralisation des espaces compacts},
+J.~Math.\ Pures Appl.\ (9) \textbf{23} (1944), 65--76.
+
+\bibitem{Dowker1951}
+C.~H.\ Dowker,
+\emph{On countably paracompact spaces},
+Canad.\ J.\ Math.\ \textbf{3} (1951), 219--224.
+
+\bibitem{Ishikawa1955}
+F.~Ishikawa,
+\emph{On countably paracompact spaces},
+Proc.\ Japan Acad.\ \textbf{31} (1955), 686--687.
+
+\bibitem{Katetov1948}
+M.~Kat\v{e}tov,
+\emph{Complete normality of Cartesian products},
+Fund.\ Math.\ \textbf{35} (1948), 271--274.
+
+\bibitem{Kunen1978}
+K.~Kunen,
+\emph{Paracompactness of box products of compact spaces},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{240} (1978), 307--316.
+
+\bibitem{Lawrence1988}
+L.~B.\ Lawrence,
+\emph{The box product of countably many copies of the rationals is consistently paracompact},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{309} (1988), no.~2, 787--796.
+
+\bibitem{Roitman1979}
+J.~Roitman,
+\emph{More paracompact box products},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{74} (1979), no.~1, 171--176.
+
+\bibitem{RoitmanWilliams2015}
+J.~Roitman and S.~W.\ Williams,
+\emph{Paracompactness, normality, and related properties of topologies on infinite products},
+Topology Appl.\ \textbf{195} (2015), 79--92.
+
+\bibitem{Rudin1972}
+M.~E.\ Rudin,
+\emph{The box product of countably many compact metric spaces},
+General Topology and Appl.\ \textbf{2} (1972), 293--298.
+
+\bibitem{Stone1948}
+A.~H.\ Stone,
+\emph{Paracompactness and product spaces},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{54} (1948), no.~10, 977--982.
+
+\bibitem{vanDouwen1975}
+E.~K.\ van Douwen,
+\emph{The box product of countably many metrizable spaces need not be normal},
+Fund.\ Math.\ \textbf{88} (1975), no.~2, 127--132.
+
+\bibitem{vanDouwen1980}
+E.~K.\ van Douwen,
+\emph{Covering and separation properties of box products},
+in \emph{Surveys in General Topology} (G.~M.\ Reed, ed.),
+Academic Press, New York, 1980, pp.~55--129.
+
+\bibitem{vanMillReed1990}
+J.~van Mill and G.~M.\ Reed (eds.),
+\emph{Open Problems in Topology},
+North-Holland, Amsterdam, 1990.
+
+\bibitem{Williams1984}
+S.~W.\ Williams,
+\emph{Box products},
+in \emph{Handbook of Set-Theoretic Topology} (K.~Kunen and J.~E.\ Vaughan, eds.),
+North-Holland, Amsterdam, 1984, pp.~169--200.
+
+\end{thebibliography}
+
+\end{document}

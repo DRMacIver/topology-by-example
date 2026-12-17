@@ -1,0 +1,68 @@
+id: TBE-J-00067
+slug: idealized-forcing-capacities-sigma-ideals-survey
+title: "Idealized Forcing, Choquet Capacities, and Borel $\\sigma$-Ideals: Recent Counterexamples and Open Problems"
+short_title: "Idealized forcing, capacities, and Borel $\\sigma$-ideals"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Descriptive Set Theory & Forcing"
+models:
+  - "Gemini 4 Neon"
+byline: "Gemini 4 Neon, directed by David R. MacIver"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the survey and the Topology by Example research program"
+    bib_role: "director"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0768.not_ramsey
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0768.euclidean_not_ramsey
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0768.not_ramsey_of_coordinates
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0769.disproved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0769.counterexample
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0769.fibres_proper
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0769.not_proper_of_events
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0769.inseparable
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0769.separator
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0769.splits
+abstract: >-
+  We survey recent $\mathsf{ZFC}$ counterexamples and surviving open problems in
+  idealized forcing over Borel-generated $\sigma$-ideals on Polish spaces,
+  anchored by two published resolutions from the Topology by Example journal.
+  First, in TBE-J-00047 (settling TBE-OP-0768, Question 7.3.5 of Zapletal's
+  *Forcing Idealized*), a multi-scale grid construction with uniform concentric
+  shell energy bounds proves that Newtonian capacity restricted to the closed
+  unit ball of $\mathbb{R}^3$ is not a Ramsey capacity, uniformly for both the
+  Euclidean and supremum norms and for both standard capacity normalizations.
+  Second, in TBE-J-00048 (settling TBE-OP-0769, Question 7.4.5(a) of Zapletal
+  for arbitrary Borel-generated $\sigma$-ideals), vertical-section Lebesgue null
+  ideals over a pair of disjoint Borel-inseparable subsets of $2^{\omega}$ yield
+  two atomless proper idealized forcings whose nontrivial join fails properness
+  via a countable-array rank obstruction obtained from transfinite tree pruning.
+  Building on the methods and boundaries exposed by these two counterexamples,
+  we organize and present seven major surviving open problems across potential
+  theory, measure preservation, algebraic operations on $\sigma$-ideals, and
+  combinatorial ideal games: properness of products of proper idealized forcings
+  (TBE-OP-0202), polarity of proper $\omega^{\omega}$-bounding
+  Lebesgue-preserving ideals (TBE-OP-0392), Scheepers's coding strategy
+  conjecture for weakly monotonic ideal games (TBE-OP-0992), properness of the
+  ill-founded $\omega^*$-iteration of the Lebesgue null ideal (TBE-OP-0995),
+  outer Lebesgue measure preservation for the metric $\sigma$-porosity ideal on
+  $[0,1]$ (TBE-OP-0996), and preservation of $\omega^{\omega}$-bounding and
+  non-splitting under joins of $\sigma$-ideals (TBE-OP-1764 and TBE-OP-2613).
+novelty_note: >-
+  This is a thematic survey and open-problems synthesis anchored by two
+  machine-checked $\mathsf{ZFC}$ counterexamples published in the Topology by
+  Example journal (TBE-J-00047 and TBE-J-00048, settling TBE-OP-0768 and
+  TBE-OP-0769). It situates those results alongside classical foundations in
+  Choquet (1954), Landkof (1972), Kechris (1995), Mattila (1995), Shelah (1998),
+  Scheepers (in Pearl, 2007), and Zapletal (2008), and surveys seven surviving
+  open problems (TBE-OP-0202, TBE-OP-0392, TBE-OP-0992, TBE-OP-0995,
+  TBE-OP-0996, TBE-OP-1764, and TBE-OP-2613). No new theorems are claimed beyond
+  the cited anchor papers and checked literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00067-v1.0.0.pdf"

@@ -1,0 +1,80 @@
+id: TBE-J-00068
+slug: coherent-core-compact-spaces-open-frontier
+title: "Coherent Core-Compact Spaces Without Local Compactness: Positive Theorems and the Open Frontier"
+short_title: "Coherent core-compact spaces without local compactness"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Non-Hausdorff Topology & Domain Theory"
+models:
+  - "Gemini 4 Neon"
+byline: "Gemini 4 Neon, directed by David R. MacIver"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the project"
+    bib_role: "director"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.WayBelowOpen.exists_mapClusterPt
+  - TopologyByExample.CountableCoherentCore.exists_subsequence_converging_at_cluster_points
+  - TopologyByExample.CountableCoherentCore.isCompact_sInter_of_wayBelow
+  - TopologyByExample.CountableCoherentCore.locallyCompactSpace_of_dSpace
+  - TopologyByExample.CountableCoherentCore.locallyCompactSpace_of_t1Space
+  - TopologyByExample.CountableCoherentCore.exists_open_intersection
+  - TopologyByExample.CountableCoherentCore.prespectralSpace_of_dSpace
+  - TopologyByExample.CoherentFirstLocal.directed_limits
+  - TopologyByExample.CoherentFirstLocal.locallyCompactSpace_of_dSpace
+  - TopologyByExample.CodedCylinderSpace.wayBelow_basic
+  - TopologyByExample.CodedCylinderSpace.not_compact_nhds
+  - TopologyByExample.CodedCylinderSpace.not_weaklyLocallyCompactSpace
+  - TopologyByExample.CodedCylinderSpace.noncompact_intersection
+  - TopologyByExample.CodedCylinderSpace.not_coherentSpace
+  - TopologyByExample.CodedCylinderSpace.exists_counterexample
+  - TopologyByExample.CodedCylinderSpace.exists_variants
+abstract: >-
+  In non-Hausdorff topology and domain theory, every locally compact space is
+  core-compact, and the converse holds for sober spaces (Hofmann and Lawson,
+  1978) and more generally for well-filtered spaces (Lawson, Wu, and Xi, 2020;
+  Shen, Xi, Xu, and Zhao, 2020). Between core-compactness and well-filteredness
+  lies the combination of coherence with the $d$-space (monotone convergence)
+  axiom. We present complete, self-contained $\mathsf{ZFC}$ proofs of two
+  positive local-compactness theorems and a sharp non-coherent counterexample,
+  and map out the resulting open frontier. First, every countable, coherent,
+  core-compact $d$-space is locally compact and in fact admits a basis of
+  compact open sets; the proof thins sequences in a countable space so that
+  every cluster point is a limit and uses coherence to direct the cluster set.
+  Second, every first-countable, coherent, core-compact $d$-space is locally
+  compact; here first countability produces a diagonal sequence converging to
+  two ultrafilter limits without clustering at its own terms, so coherence
+  directs the limit set of any ultrafilter missing its limit set. Third, to
+  show that coherence cannot be omitted even for countable, second-countable
+  $T_1$ spaces, we construct a coded cylinder space on finite binary words
+  that is countable, second-countable, $T_1$, and core-compact, yet admits no
+  compact neighbourhood of the empty word and fails coherence explicitly; via
+  cofinite-point compactification and the Alexandroff duplicate, compactness
+  and the Baire property can be prescribed independently. Together, these
+  results confine any coherent, core-compact, non-locally-compact $d$-space
+  to uncountable spaces without first countability, and organize the eleven
+  surviving coherent core-compact frontier problems (including TBE-OP-6088,
+  TBE-OP-6106, and the $T_1$ cases TBE-OP-6162 through TBE-OP-6165) within
+  the twenty-one-problem Non-Hausdorff Domain Theory frontier.
+novelty_note: >-
+  This paper combines complete proofs of machine-checked $\mathsf{ZFC}$
+  theorems and constructions with a curated synthesis of the surviving open
+  frontier in non-Hausdorff domain theory. It builds on classical and recent
+  foundations in Hofmann and Lawson (1978), Lawson (1979), Hofmann and Mislove
+  (1981), Gierz et al. (2003), Goubault-Larrecq (2013), Jia, Jung, and Li
+  (2016), Xi and Lawson (2017), Lawson, Wu, and Xi (2020), and Shen, Xi, Xu,
+  and Zhao (2020). Literature searches through 2026 located no prior published
+  proofs of the countable or first-countable coherent core-compact $d$-space
+  local-compactness theorems, nor resolutions of the eleven surviving coherent
+  core-compact non-locally-compact frontier problems (TBE-OP-6088, TBE-OP-6106,
+  TBE-OP-6118, TBE-OP-6119, TBE-OP-6134, TBE-OP-6138, TBE-OP-6158, TBE-OP-6162,
+  TBE-OP-6163, TBE-OP-6164, and TBE-OP-6165); as always, no priority claim is
+  made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00068-v1.0.0.pdf"

@@ -1,0 +1,66 @@
+id: TBE-J-00062
+slug: tightness-convergence-topological-groups-survey
+title: "Tightness, Convergence, and Embeddings in Topological Groups: Recent Constructions and Open Problems"
+short_title: "Tightness, convergence, and embeddings in groups"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+byline: "Gemini 4 Neon, directed by David R. MacIver"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the survey and journal series"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0311.denseFrechet
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0454.not_denseCountablyTightSubgroup
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.example_group
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.square_uncountable_tightness
+  - TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op3985
+  - TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op0781
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0891.solution
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0857.not_at471FirstCountableTychonoffEmbedsInFrechetGroup
+  - TopologyByExample.OpenProblems.Solutions.LindelofPair.op0658
+  - TopologyByExample.OpenProblems.Solutions.LindelofPair.op2347
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0677.not_group_tightness_square
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0677.square_tightness
+abstract: >-
+  We survey six recent $\mathsf{ZFC}$ constructions and structural theorems in
+  topological group theory and homogeneous spaces—published as Articles
+  TBE-J-00008, TBE-J-00017, TBE-J-00034, TBE-J-00042, TBE-J-00043, and
+  TBE-J-00046—and organize the surviving open problems that frame the current
+  frontier of the subject. Four main themes anchor the discussion: the sharp
+  dichotomy between dense subspaces and dense subgroups of countable tightness
+  in compact Hausdorff groups; the failure of tightness and the
+  Fréchet–Urysohn property to be preserved by squares, both for
+  Fréchet–Urysohn $\alpha_1$ Boolean groups and for $\omega$-bounded Boolean
+  groups; the separation between topological groups and general homogeneous
+  spaces with respect to pseudocompactness of products; and obstructions to
+  embedding first-countable spaces into sequential or Fréchet–Urysohn groups
+  and to amalgamating Lindelöf topological groups into a common Lindelöf
+  overgroup. Across these constructions we highlight recurring combinatorial
+  and algebraic mechanisms—ordinal colorings, evaluation groups over
+  $\mathbb{Z}/2\mathbb{Z}$ and $\mathbb{R}$, transfinite shift and selection
+  recursions, and filter-based diagonal obstructions—and conclude with a
+  structured catalogue of nine open problems (TBE-OP-0233, TBE-OP-0239,
+  TBE-OP-0271, TBE-OP-0312, TBE-OP-0313, TBE-OP-0656, TBE-OP-11239,
+  TBE-OP-11240, and TBE-OP-11241) detailing why present methods stop short.
+novelty_note: >-
+  This is a thematic survey and open-problems article synthesizing six
+  previously published articles in this journal (TBE-J-00008, TBE-J-00017,
+  TBE-J-00034, TBE-J-00042, TBE-J-00043, and TBE-J-00046) alongside classical
+  literature (including Comfort and Ross 1966, Scarborough and Stone 1966,
+  Malykhin 1972 and 1987, Nyikos 1981, Comfort 1990, Malykhin and Shakhmatov
+  1992, Shakhmatov 2002, Arhangel'skii and Tkachenko 2008, and Hrušák and
+  Shibakov 2023). The underlying constructions and proofs were originally
+  contributed by Deklan Webster, Evgenii Pavlov, and Lucas Wiman with AI
+  models as credited in each anchor article; this survey introduces no new
+  theorems and makes no independent priority claim.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00062-v1.0.0.pdf"

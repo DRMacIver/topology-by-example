@@ -1,0 +1,63 @@
+id: TBE-J-00063
+slug: connected-irresolvable-biconnected-filter-spaces-survey
+title: "Connected Irresolvable, Biconnected, and Filter-Connected Spaces: New Constructions and Open Problems"
+short_title: "Connected irresolvable, biconnected, and filter-connected spaces"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "General Topology"
+models:
+  - "Gemini 4 Neon"
+byline: "Gemini 4 Neon, directed by David R. MacIver"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the survey and editorial synthesis"
+    bib_role: "director"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.hasCountableDispersionSet_of_polishSpace_biconnected
+  - TopologyByExample.Conj5Complete.exists_counterexample
+  - TopologyByExample.Conj5Complete.isTotallyDisconnected_of_isSeparable
+  - TopologyByExample.PolishBiconnectedVL.Space.biconnectedSpace
+  - TopologyByExample.PolishBiconnectedVL.Space.not_hasDispersionPoint
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0075.pavlovRegularConnectedIrresolvable
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0075.connected_dense_of_countable_projections
+  - TopologyByExample.OpenProblems.Solutions.ConnectedFilter.op0622
+  - TopologyByExample.FilterCuts.exists_cuts
+  - TopologyByExample.FilterCuts.topology_of_cuts
+abstract: >-
+  We survey recent constructions and structural theorems for three closely
+  related classes of connected topological spaces that resist decomposition:
+  biconnected spaces without a dispersion point, regular and Tychonoff
+  connected irresolvable spaces, and countable connected Hausdorff spaces whose
+  nondegenerate connected subsets form a filter. Anchored by three recent
+  articles (TBE-J-00002, TBE-J-00032, and TBE-J-00054), we synthesize a ZFC
+  countable-dispersion-set theorem together with CH and V = L complete-metric
+  and Polish biconnected constructions, a ZFC construction of an infinite
+  Tychonoff connected irresolvable subspace of the Tychonoff cube
+  $[0,1]^{2^{\mathfrak{c}}}$ answering Question 1 of Pavlov (2007) and Comfort
+  and García-Ferreira (1996), and a ZFC construction of a countable connected
+  Hausdorff filter space answering Cvid's question as recorded by Watson (2003).
+  We compare the combinatorial mechanisms underlying these three results—complete-metric
+  amalgamations over countable cores, countable-projection preservation in
+  Tychonoff cubes, and ranked-cut topologies built from Engelking–Karłowicz
+  independent families—and present a structured catalogue of eight surviving
+  open problems at the frontier of separation, compactness, metrizability, and
+  set-theoretic independence (TBE-OP-0169, TBE-OP-0700, TBE-OP-1372, TBE-OP-1390,
+  TBE-OP-2232, TBE-OP-2664, TBE-OP-11245, and TBE-OP-11246).
+novelty_note: >-
+  This is a thematic survey and open-problems synthesis anchored by three
+  published Topology by Example articles: TBE-J-00002 (biconnected completely
+  metrizable and Polish spaces under CH and V = L, with a ZFC countable-dispersion-set
+  theorem), TBE-J-00032 (an infinite Tychonoff connected irresolvable space in
+  ZFC settling TBE-OP-0075), and TBE-J-00054 (a countable connected Hausdorff
+  filter space in ZFC settling TBE-OP-0622). All underlying theorems are
+  machine-checked in Lean 4 in those anchor articles, and classical literature
+  references and open-problem statuses were checked through 2026. No priority
+  claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00063-v1.0.0.pdf"

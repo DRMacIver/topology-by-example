@@ -1,0 +1,441 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\MA}{\mathsf{MA}}
+\newcommand{\PFA}{\mathsf{PFA}}
+\newcommand{\OCA}{\mathsf{OCA}}
+\newcommand{\Diam}{\diamondsuit}
+\newcommand{\RO}{\mathrm{RO}}
+\newcommand{\Tfive}{T_5}
+\newcommand{\Tsix}{T_6}
+
+\title[The $\ZFC$ Boundary of Compact Hausdorff Spaces]{The $\ZFC$ Boundary of Compact Hausdorff Spaces: Conditional Realisations and Surviving Open Problems}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proofs by GPT-6 and Claude, directed by David R. MacIver and Lucas Wiman}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We map the boundary between $\ZFC$ and independent set-theoretic axioms for compact Hausdorff spaces around ten benchmark frontier problems: \TbeOp{1339}, \TbeOpNum{1341}, \TbeOpNum{4521}, \TbeOpNum{4523}, \TbeOpNum{4634}, \TbeOpNum{4911}, \TbeOpNum{4912}, \TbeOpNum{4997}, \TbeOpNum{5795}, and \TbeOpNum{5796}. Our main unconditional theorem proves in $\ZFC$ that \TbeOp{4997} (existence of a hereditarily separable compact Hausdorff space that is not perfectly normal) is equivalent to \TbeOp{4634} (existence of a hereditarily separable compact Hausdorff space $X$ satisfying $t(X) \le \aleph_0 < \chi(X)$). The forward direction collapses a closed non-$G_\delta$ subset to a single point to produce a compact Hausdorff hereditarily separable quotient with a point of uncountable character, while the converse uses the fact that every compact Hausdorff perfectly normal space is first-countable. Combined with Fedorchuk's $\Diam$ compactum and Szentmikl\'ossy's $\MA(\aleph_1)$ theorem, this yields a two-sided conditional split between $\Diam$ and $\MA(\aleph_1)$ for both problems. We then establish and organise the companion conditional obstructions and realisations across the remaining boundary sectors: the $2^{\aleph_1} > \cont$ tightness collapse versus the $\MA(\aleph_1)$ plus Nyikos--Soukup--Veli\v{c}kovi\'c tower realisation for \TbeOp{4521}, the Ostaszewski versus Dow--Tall radiality split for \TbeOp{1341}, the Efimov and non-sequential-compactness frontier (\TbeOp{1339} and \TbeOp{4523}), the completely normal ccc compacta frontier (\TbeOp{4911} and \TbeOp{4912}), and the sequence-closure obstruction under $\PFA + \mathfrak{t} = \cont + \OCA(\aleph_1)$ excluding \TbeOp{5795} and \TbeOp{5796}.
+\end{abstract}
+\JournalMasthead{TBE-J-00070}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proofs and Lean~4 formalisations by GPT-6 and Claude, directed by David R.\ MacIver and Lucas Wiman. Article page: \url{https://topologybyexample.com/journal/00070/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Compact Hausdorff spaces sit at the centre of general topology: they are simultaneously normal, regular, and completely regular, and their cardinal invariants satisfy tight structural inequalities. Yet beyond the metrizable class, a striking proportion of basic existence questions for compact Hausdorff spaces remain undecided in $\ZFC$ alone. Many admit conditional realisations under Jensen's diamond principle $\Diam$, the Continuum Hypothesis $\CH$, cardinal-characteristic assumptions such as $\mathfrak{s} = \aleph_1$ or $\mathfrak{b} = \aleph_1$, or Martin's Axiom $\MA(\aleph_1)$ combined with combinatorial towers, while simultaneously facing conditional obstructions under $2^{\aleph_1} > \cont$, $\MA(\aleph_1)$, the Open Coloring Axiom $\OCA$, or the Proper Forcing Axiom $\PFA$.
+
+This paper charts that $\ZFC$ boundary around ten focal open problems:
+\begin{itemize}
+  \item \emph{Hereditarily separable compacta:} \TbeOp{4997} and \TbeOp{4634};
+  \item \emph{Completely normal ($\Tfive$) ccc compacta:} \TbeOp{4521}, \TbeOp{4911}, and \TbeOp{4912};
+  \item \emph{Radiality of completely normal compacta:} \TbeOp{1341};
+  \item \emph{Efimov spaces and non-sequential compactness:} \TbeOp{1339} and \TbeOp{4523};
+  \item \emph{Large-weight non-ccc completely normal Efimov compacta:} \TbeOp{5795} and \TbeOp{5796}.
+\end{itemize}
+
+Our primary unconditional result (\Cref{thm:4997-iff-4634}) is a self-contained $\ZFC$ equivalence identifying \TbeOp{4997} with \TbeOp{4634}: a hereditarily separable compact Hausdorff space failing perfect normality exists if and only if a hereditarily separable compact Hausdorff space of countable tightness and uncountable character exists. The forward implication uses a simple one-subset quotient collapse $X / A$ of a closed non-$G_\delta$ subset $A \subseteq X$, verifying that compactness, the Hausdorff property, hereditary separability, and countable tightness all pass to $X / A$ while the collapsed point acquires uncountable character. The reverse implication follows from the classical theorem that every countably compact perfectly normal space is first-countable. Together with Fedorchuk's $\Diam$ compactum~\cite{Fedorchuk1975,Fedorchuk1976} and Szentmikl\'ossy's $\MA(\aleph_1)$ theorem~\cite{Szentmiklossy1980}, this equips both problems with a clean two-sided conditional split (\Cref{cor:4997-4634-split}).
+
+In \Cref{sec:t5-ccc-radial}, we present the companion $\Tfive$ boundary results: the two-sided conditional split for \TbeOp{4521} (with a complete proof of the $2^{\aleph_1} > \cont$ exclusion via Arhangel'ski\u{\i}'s free-sequence theorem and \v{S}apirovski\u{\i}'s regular-open bound), the radiality split for \TbeOp{1341} contrasting Ostaszewski's $\Diam$ compactum~\cite{Ostaszewski1976} with the Dow--Tall radiality reduction~\cite{DowTall2018}, and the ccc $\Tfive$ frontier (\TbeOp{4911} and \TbeOp{4912}). In \Cref{sec:efimov-seqclosure}, we treat the Efimov frontier (\TbeOp{1339} and \TbeOp{4523}) and prove the sequence-closure obstruction (\Cref{thm:seqclosure-5795-5796}) showing that under $\PFA + \mathfrak{t} = \cont + \OCA(\aleph_1)$, every completely normal compact Hausdorff space is sequentially compact, thereby refuting both \TbeOp{5795} and \TbeOp{5796}. \Cref{sec:summary} gathers all ten problems into a unified boundary map highlighting which questions remain open in $\ZFC$ and which remain open even for consistency.
+
+\section{Preliminaries and Conventions}
+
+Throughout this paper, a \emph{compactum} means a compact Hausdorff topological space. We recall the standard topological properties and cardinal invariants used below, following Engelking~\cite{Engelking1989} and Juh\'asz~\cite{Juhasz1980}.
+
+\begin{definition}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \emph{completely normal} ($\Tfive$) if every subspace of $X$ is normal (equivalently, whenever $A, B \subseteq X$ satisfy $\cl{A} \cap B = A \cap \cl{B} = \emptyset$, there exist disjoint open sets $U \supseteq A$ and $V \supseteq B$).
+  \item $X$ is \emph{perfectly normal} ($\Tsix$) if $X$ is normal and every closed subset of $X$ is a $G_\delta$-set (a countable intersection of open sets).
+  \item $X$ is \emph{hereditarily separable} if every subspace of $X$ has a countable dense subset; $X$ is \emph{hereditarily paracompact} if every subspace of $X$ is paracompact.
+  \item $X$ satisfies the \emph{countable chain condition} (is \emph{ccc}) if every pairwise disjoint family of nonempty open subsets of $X$ is countable.
+  \item The \emph{tightness} $t(X)$ is the least infinite cardinal $\kappa$ such that for every $A \subseteq X$ and $x \in \cl{A}$, there exists $B \subseteq A$ with $|B| \le \kappa$ and $x \in \cl{B}$. We say $X$ has \emph{countable tightness} if $t(X) \le \aleph_0$.
+  \item The \emph{character} $\chi(X)$ is $\sup_{x \in X} \chi(x, X)$, where $\chi(x, X)$ is the least cardinality of a neighbourhood base at $x$. Thus $X$ is \emph{first-countable} if and only if $\chi(X) \le \aleph_0$.
+  \item The \emph{weight} $w(X)$ is the least cardinality of a base for the topology of $X$.
+  \item $X$ is \emph{sequentially compact} if every sequence in $X$ has a convergent subsequence. A \emph{nontrivial convergent sequence} in $X$ is an injective sequence $(x_n)_{n < \omega}$ converging to a point of $X$.
+  \item $X$ is \emph{radial} if for every $A \subseteq X$ and $x \in \cl{A}$, there is a regular cardinal $\kappa$ and a transfinite sequence $(a_\alpha)_{\alpha < \kappa}$ in $A$ converging to $x$ (meaning every neighbourhood of $x$ contains a tail $\{a_\alpha : \alpha_0 \le \alpha < \kappa\}$).
+  \item An \emph{Efimov space} is an infinite compact Hausdorff space that contains neither a nontrivial convergent sequence nor a topological copy of $\beta\N$, the Stone--\v{C}ech compactification of the discrete natural numbers.
+\end{enumerate}
+\end{definition}
+
+We denote by $\cont = 2^{\aleph_0}$ the cardinality of the continuum, by $\mathfrak{t}$ the tower number, by $\mathfrak{b}$ the bounding number, and by $\mathfrak{s}$ the splitting number. Whenever we record a \emph{two-sided conditional split} for a topological statement $\Phi$, we mean that $\Phi$ is proved in $\ZFC$ from a hypothesis $H_+$ consistent with $\ZFC$, and $\neg\Phi$ is proved in $\ZFC$ from a hypothesis $H_-$ consistent with $\ZFC$; this establishes that $\Phi$ cannot be decided in $\ZFC$ without falsifying one of $H_+, H_-$, while remaining distinct from an internal forcing-model proof of independence for the formalised sentence $\Phi$ itself.
+
+\section{A \texorpdfstring{$\ZFC$}{ZFC} Equivalence for Hereditarily Separable Compacta}\label{sec:equiv}
+
+We begin with the two benchmark questions on hereditarily separable compacta:
+\begin{itemize}
+  \item \TbeOp{4997}: Does there exist in $\ZFC$ a hereditarily separable compact Hausdorff space that is not perfectly normal?
+  \item \TbeOp{4634}: Does there exist in $\ZFC$ a hereditarily separable compact Hausdorff space $X$ with $t(X) \le \aleph_0 < \chi(X)$?
+\end{itemize}
+
+To connect these two problems in $\ZFC$, we recall the one-subset quotient collapse and verify the exact properties it preserves.
+
+\begin{construction}[One-subset quotient collapse]
+Let $X$ be a topological space and let $A \subseteq X$ be a nonempty subset. Define the set
+\[
+  X / A \;=\; \{\, p \,\} \sqcup (X \setminus A),
+\]
+where $p$ is a fresh point representing $A$, and let $q \colon X \to X / A$ be the surjection sending every $a \in A$ to $p$ and every $x \in X \setminus A$ to itself. Equip $X / A$ with the quotient topology: a subset $U \subseteq X / A$ is open if and only if $q^{-1}(U)$ is open in $X$.
+\end{construction}
+
+\begin{lemma}\label{lem:collapse-props}
+Let $X$ be a normal $T_1$ topological space and let $A \subseteq X$ be a nonempty closed subset. Let $q \colon X \to X / A$ be the quotient map. Then:
+\begin{enumerate}
+  \item If $U \subseteq X$ is open and either $A \subseteq U$ or $U \cap A = \emptyset$, then $q(U)$ is open in $X / A$ and $q^{-1}(q(U)) = U$.
+  \item $X / A$ is Hausdorff.
+  \item If $X$ is compact, then $X / A$ is compact.
+  \item If $X$ is hereditarily separable, then $X / A$ is hereditarily separable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), suppose first that $A \subseteq U$. Clearly $U \subseteq q^{-1}(q(U))$. Conversely, if $x \in q^{-1}(q(U))$, then $q(x) = q(y)$ for some $y \in U$. If $x \in A$, then $x \in U$ since $A \subseteq U$; if $x \notin A$, then $q(x) = x \neq p$, so $y \notin A$ and $y = x \in U$. Hence $q^{-1}(q(U)) = U$, which is open in $X$, so $q(U)$ is open in $X / A$. Next suppose $U \cap A = \emptyset$. If $x \in q^{-1}(q(U))$, then $q(x) = q(y)$ for some $y \in U$; since $y \notin A$, we have $q(y) = y \neq p$, hence $x \notin A$ and $x = y \in U$. Thus again $q^{-1}(q(U)) = U$ is open, so $q(U)$ is open in $X / A$.
+
+For (2), let $u, v \in X / A$ be distinct points.
+\begin{itemize}
+  \item \emph{Case 1: $u = p$ and $v = y \in X \setminus A$ (or symmetrically $v = p$ and $u = x \in X \setminus A$).} Since $X$ is $T_1$, $\{y\}$ is closed and disjoint from the closed set $A$. By normality of $X$, there exist disjoint open sets $U, V \subseteq X$ with $A \subseteq U$ and $y \in V$. Then $V \cap A = \emptyset$, so by (1) both $q(U)$ and $q(V)$ are open in $X / A$, with $p \in q(U)$ (as $A \neq \emptyset$) and $y \in q(V)$. If $z \in q(U) \cap q(V)$, pick $x_1 \in U$ and $x_2 \in V$ with $q(x_1) = q(x_2) = z$; then $x_1 \in q^{-1}(q(V)) = V$, contradicting $U \cap V = \emptyset$. Hence $q(U)$ and $q(V)$ are disjoint open neighbourhoods of $p$ and $y$.
+  \item \emph{Case 2: $u = x \in X \setminus A$ and $v = y \in X \setminus A$ with $x \neq y$.} Since $X$ is $T_1$, the sets $\{x\}$ and $\{y\} \cup A$ are disjoint closed subsets of $X$. By normality, there exist disjoint open sets $U, V \subseteq X$ with $x \in U$ and $\{y\} \cup A \subseteq V$. Set $V' = V \setminus A$. Since $A$ is closed, $V'$ is open in $X$; moreover $U \cap A = \emptyset$, $V' \cap A = \emptyset$, and $U \cap V' = \emptyset$. By (1), $q(U)$ and $q(V')$ are open neighbourhoods of $x$ and $y$ in $X / A$, and they are disjoint because $q^{-1}(q(V')) = V'$ is disjoint from $U$.
+\end{itemize}
+Thus $X / A$ is Hausdorff.
+
+For (3), $q \colon X \to X / A$ is a continuous surjection, so compactness of $X$ immediately implies compactness of $X / A$.
+
+For (4), let $S \subseteq X / A$ be any subspace. Since $X$ is hereditarily separable, the subspace $q^{-1}(S) \subseteq X$ admits a countable dense subset $D$. The restriction $q|_{q^{-1}(S)} \colon q^{-1}(S) \to S$ is a continuous surjection, so $q(D)$ is a countable dense subset of $S$. Hence $X / A$ is hereditarily separable.
+\end{proof}
+
+We also record the two standard $\ZFC$ lemmas needed for the equivalence.
+
+\begin{lemma}\label{lem:hsep-tight}
+Every hereditarily separable topological space has countable tightness.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be hereditarily separable, let $S \subseteq X$, and let $x \in \cl{S}$. By hereditary separability, the subspace $S$ has a countable dense subset $D \subseteq S$. Then $S \subseteq \cl{D}$ (taking closures in $X$), and since $\cl{D}$ is closed in $X$ we obtain $\cl{S} \subseteq \cl{D}$, hence $x \in \cl{D}$.
+\end{proof}
+
+\begin{lemma}\label{lem:compact-t6-first-countable}
+Every compact Hausdorff perfectly normal space is first-countable.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be compact Hausdorff and perfectly normal, and fix $x \in X$. Since $X$ is Hausdorff, $\{x\}$ is closed, so by perfect normality there exist open sets $(U_n)_{n < \omega}$ such that $\{x\} = \bigcap_{n < \omega} U_n$. Because $X$ is regular, we construct recursively a sequence of open neighbourhoods $(V_n)_{n < \omega}$ of $x$ by setting $V_0 = U_0$ and choosing open $V_{n+1} \ni x$ with $\cl{V_{n+1}} \subseteq V_n \cap U_{n+1}$. Then $\cl{V_{n+1}} \subseteq \cl{V_n}$ for every $n$, and
+\[
+  \bigcap_{n < \omega} \cl{V_n} \;\subseteq\; \bigcap_{n < \omega} U_n \;=\; \{x\}.
+\]
+We claim that $\{V_n : n < \omega\}$ is a neighbourhood base at $x$. Let $W \subseteq X$ be any open neighbourhood of $x$. The closed sets $F_n = \cl{V_n} \setminus W$ form a decreasing sequence with $\bigcap_{n < \omega} F_n \subseteq \{x\} \setminus W = \emptyset$. By compactness of $X$, some $F_n$ is empty, so $V_n \subseteq \cl{V_n} \subseteq W$. Thus $\chi(x, X) \le \aleph_0$.
+\end{proof}
+
+We can now prove the main $\ZFC$ equivalence.
+
+\begin{theorem}\label{thm:4997-iff-4634}
+In $\ZFC$, the following two statements are equivalent:
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{(\TbeOp{4997})} There exists a hereditarily separable compact Hausdorff space that is not perfectly normal.
+  \item[\emph{(b)}] \emph{(\TbeOp{4634})} There exists a hereditarily separable compact Hausdorff space $Y$ satisfying $t(Y) \le \aleph_0 < \chi(Y)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Assume (a), and let $X$ be a hereditarily separable compact Hausdorff space that is not perfectly normal. Because $X$ is compact Hausdorff, $X$ is normal and $T_1$. Since $X$ fails perfect normality, there exists a closed subset $A \subseteq X$ that is not a $G_\delta$-set. Necessarily $A \neq \emptyset$, because $\emptyset$ is open and therefore a $G_\delta$-set.
+
+Form the quotient space $Y = X / A$ with quotient map $q \colon X \to Y$ collapsing $A$ to $p$. By \Cref{lem:collapse-props}, $Y$ is compact, Hausdorff, and hereditarily separable. By \Cref{lem:hsep-tight}, $Y$ has countable tightness, i.e., $t(Y) \le \aleph_0$. It remains to show that $\chi(Y) > \aleph_0$, i.e., that $Y$ is not first-countable. Suppose for contradiction that $Y$ is first-countable. Then $p$ admits a countable neighbourhood base $\{W_n : n < \omega\}$ of open sets in $Y$. Since $Y$ is Hausdorff (hence $T_1$), $\{p\} = \bigcap_{n < \omega} W_n$ is a $G_\delta$-set in $Y$. Because $q$ is continuous and $q^{-1}(\{p\}) = A$, we obtain
+\[
+  A \;=\; q^{-1}\!\left(\bigcap_{n < \omega} W_n\right) \;=\; \bigcap_{n < \omega} q^{-1}(W_n),
+\]
+expressing $A$ as a countable intersection of open sets in $X$, contrary to our choice of $A$. Therefore $\chi(Y) > \aleph_0$, establishing (b).
+
+Conversely, assume (b), and let $Y$ be a hereditarily separable compact Hausdorff space with $t(Y) \le \aleph_0 < \chi(Y)$. If $Y$ were perfectly normal, then \Cref{lem:compact-t6-first-countable} would imply that $Y$ is first-countable, contradicting $\chi(Y) > \aleph_0$. Thus $Y$ is not perfectly normal, establishing (a).
+\end{proof}
+
+\begin{corollary}[Two-sided conditional split for \TbeOp{4997} and \TbeOp{4634}]\label{cor:4997-4634-split}
+Both \TbeOp{4997} and \TbeOp{4634} hold under Jensen's diamond principle $\Diam$ and fail under Martin's Axiom $\MA(\aleph_1)$.
+\end{corollary}
+
+\begin{proof}
+Under $\Diam$, Fedorchuk's compactum~\cite{Fedorchuk1975,Fedorchuk1976} is compact Hausdorff, hereditarily separable, countably tight, and not first-countable, witnessing \TbeOp{4634} and hence (by \Cref{thm:4997-iff-4634}) \TbeOp{4997}. Conversely, under $\MA(\aleph_1)$, Szentmikl\'ossy's theorem~\cite[Theorem~2.2]{Szentmiklossy1980} states that every hereditarily separable compact Hausdorff space is perfectly normal (equivalently, there are no compact $S$-spaces). This refutes \TbeOp{4997}, and by \Cref{thm:4997-iff-4634} (or directly by \Cref{lem:compact-t6-first-countable}) also refutes \TbeOp{4634}.
+\end{proof}
+
+\begin{remark}
+\Cref{cor:4997-4634-split} packages opposing $\ZFC$ implications from two individually $\ZFC$-consistent hypotheses ($\Diam$ and $\MA(\aleph_1)$). Notice that the tightness hypothesis $t(Y) \le \aleph_0$ in \TbeOp{4634} is redundant by \Cref{lem:hsep-tight}, whereas the quotient collapse in \Cref{thm:4997-iff-4634} is genuinely needed in the forward direction: a hereditarily separable compactum failing perfect normality need not fail first countability prior to collapsing a non-$G_\delta$ closed set.
+\end{remark}
+
+\section{Completely Normal Compacta: Tightness, Radiality, and the ccc Frontier}\label{sec:t5-ccc-radial}
+
+We now turn to the completely normal ($\Tfive$) sector of the $\ZFC$ boundary, which hosts four of our benchmark problems: \TbeOp{4521}, \TbeOp{1341}, \TbeOp{4911}, and \TbeOp{4912}.
+
+\subsection{Tightness of ccc completely normal compacta (\TbeOp{4521})}
+
+Problem \TbeOp{4521} asks whether there exists a compact Hausdorff, completely normal, ccc space of uncountable tightness. Like \TbeOp{4997} and \TbeOp{4634}, this question admits a sharp two-sided conditional split, governed on the negative side by the cardinal-arithmetic inequality $2^{\aleph_1} > \cont$ (in particular by $\CH$) and on the positive side by $\MA(\aleph_1)$ together with a Nyikos--Soukup--Veli\v{c}kovi\'c (NSV) tower~\cite{NSV1995}.
+
+We give the complete proof of the negative side. Recall that a \emph{regular open} subset of a space $X$ is an open set $U$ with $U = \Int(\cl{U})$, and $\RO(X)$ denotes the family of regular open subsets of $X$.
+
+\begin{theorem}[$2^{\aleph_1} > \cont$ tightness collapse for ccc $\Tfive$ compacta]\label{thm:ccc-t5-tight}
+Assume $2^{\aleph_1} > \cont$ (in particular, assume $\CH$). Then every compact Hausdorff, completely normal, ccc space has countable tightness. Consequently, \TbeOp{4521} fails under $2^{\aleph_1} > \cont$ and under $\CH$.
+\end{theorem}
+
+\begin{proof}
+Suppose toward a contradiction that $X$ is a compact Hausdorff, completely normal, ccc space with uncountable tightness. By Arhangel'ski\u{\i}'s free-sequence theorem~\cite{Arhangelskii1971}, $X$ contains a free sequence $(x_\alpha)_{\alpha < \omega_1}$ of length $\omega_1$: for every $\alpha < \omega_1$,
+\[
+  \cl{\{x_\beta : \beta < \alpha\}} \cap \cl{\{x_\beta : \beta \ge \alpha\}} \;=\; \emptyset.
+\]
+Let $D = \{x_\alpha : \alpha < \omega_1\}$. For each $\alpha < \omega_1$, the point $x_\alpha$ is disjoint from both $\cl{\{x_\beta : \beta < \alpha\}}$ and $\cl{\{x_\beta : \beta > \alpha\}}$, hence $x_\alpha \notin \cl{D \setminus \{x_\alpha\}}$. Thus $D$ is a discrete subspace of $X$ of cardinality $\aleph_1$.
+
+Because $D$ is discrete in itself, for every subset $E \subseteq D$ we have $\cl{E} \cap (D \setminus E) = \emptyset$ and $E \cap \cl{D \setminus E} = \emptyset$. By complete normality of $X$, there exist disjoint open sets $U_E, V_E \subseteq X$ with $E \subseteq U_E$ and $D \setminus E \subseteq V_E$. Set $R_E = \Int(\cl{U_E}) \in \RO(X)$. We verify that the assignment $E \mapsto R_E$ injects $\pow{D}$ into $\RO(X)$:
+\begin{itemize}
+  \item First, $E \subseteq U_E \subseteq R_E$ because $U_E$ is open.
+  \item Second, $R_E \cap V_E = \emptyset$: since $U_E \cap V_E = \emptyset$ and $V_E$ is open, we have $\cl{U_E} \cap V_E = \emptyset$, and hence $R_E \cap V_E = \emptyset$. In particular, $R_E \cap (D \setminus E) = \emptyset$.
+\end{itemize}
+Therefore $R_E \cap D = E$ for every $E \subseteq D$, so $E \mapsto R_E$ is injective and $2^{\aleph_1} = |\pow{D}| \le |\RO(X)|$.
+
+On the other hand, we claim that $|\RO(X)| \le \cont$. Because $X$ is completely normal, $X$ cannot contain a topological copy of $\beta\N$: indeed, $\beta\N$ is separable, so $|\RO(\beta\N)| \le 2^{\aleph_0} = \cont$ (every regular open set is $\Int(\cl{U \cap \N})$ for some $U \subseteq \beta\N$), whereas $\N^* \subseteq \beta\N$ contains a discrete subspace of cardinality $\cont$ (for example, from an almost-disjoint family of size $\cont$ on $\N$), which by the same injection $E \mapsto R_E$ above would force $2^{\cont} \le |\RO(\beta\N)| \le \cont$ if $\beta\N$ were completely normal. By \v{S}apirovski\u{\i}'s weight theorem for compacta omitting $\beta\N$~\cite{Sapirovskii1974} (see also Juh\'asz~\cite{Juhasz1980}), every compact Hausdorff ccc space without a copy of $\beta\N$ has weight $w(X) \le \cont$. Fixing a base $\mathcal{B}$ of $X$ of cardinality at most $\cont$, every regular open set $R \in \RO(X)$ equals $\Int(\cl{\bigcup \mathcal{C}})$ for a countable maximal pairwise disjoint subfamily $\mathcal{C} \subseteq \{B \in \mathcal{B} : B \subseteq R\}$, yielding $|\RO(X)| \le |\mathcal{B}|^{\aleph_0} \le \cont^{\aleph_0} = \cont$. Hence
+\[
+  2^{\aleph_1} \;\le\; |\RO(X)| \;\le\; \cont,
+\]
+contradicting $2^{\aleph_1} > \cont$.
+\end{proof}
+
+\begin{corollary}[Two-sided conditional split for \TbeOp{4521}]\label{cor:4521-split}
+Problem \TbeOp{4521} holds under $\MA(\aleph_1)$ together with an NSV tower, and fails under $2^{\aleph_1} > \cont$ (in particular under $\CH$).
+\end{corollary}
+
+\begin{proof}
+Under $\MA(\aleph_1)$ plus an NSV tower (a forcing-consistent principle constructed by Nyikos, Soukup, and Veli\v{c}kovi\'c~\cite{NSV1995}), the one-point compactification of the resulting locally compact $\gamma\N$-space is compact Hausdorff, separable (hence ccc), completely normal, and fails countable tightness, witnessing \TbeOp{4521}. The negative side is \Cref{thm:ccc-t5-tight}.
+\end{proof}
+
+\subsection{Radiality of completely normal compacta (\TbeOp{1341})}
+
+Problem \TbeOp{1341} asks whether there exists in $\ZFC$ a completely normal compact Hausdorff space that is not radial. Under $\Diam$, the one-point compactification $O^*$ of Ostaszewski's 1976 space~\cite{Ostaszewski1976} is compact Hausdorff, completely normal, and not radial. In the opposite direction, an unconditional $\ZFC$ reduction shows that two local properties realised in Dow and Tall's 2018 forcing model~\cite{DowTall2018} force every completely normal compactum to be radial.
+
+\begin{theorem}[Radiality reduction for $\Tfive$ compacta]\label{thm:t5-radial}
+Let $X$ be a completely normal compact Hausdorff space. Suppose that:
+\begin{enumerate}
+  \item[\emph{(i)}] every discrete subspace $D \subseteq X$ of cardinality at most $\aleph_1$ can be expanded to pairwise disjoint open neighbourhoods $\{U_d : d \in D\}$ in $X$ (a consequence of $\aleph_1$-collectionwise Hausdorffness of open subspaces); and
+  \item[\emph{(ii)}] every separable closed subspace of $X$ is first-countable.
+\end{enumerate}
+Then $X$ is radial.
+\end{theorem}
+
+\begin{proof}
+We follow the expansion-and-sampling argument inspired by Nyikos, \v{S}apirovski\u{\i}, Szentmikl\'ossy, and Veli\v{c}kovi\'c~\cite[Lemma~1]{NSSV1992}. First, let $D \subseteq X$ be any discrete subspace with $|D| \le \aleph_1$. Notice that $D$ is closed discrete in the open subspace $W = X \setminus (\cl{D} \setminus D)$. By (i), pick pairwise disjoint open sets $V_d \ni d$ ($d \in D$) contained in $W$. Since $X$ is completely normal, $W$ is normal, so there is an open set $G \subseteq W$ with $D \subseteq G$ and $\cl{G} \cap W \subseteq \bigcup_{d \in D} V_d$. Setting $U_d = V_d \cap G$, every compact set $K \subseteq X \setminus \cl{D}$ is contained in $W$ and covered by $\{W \setminus \cl{G}\} \cup \{V_d : d \in D\}$, so $K$ meets only finitely many $U_d$.
+
+From this we deduce a sampling property: for any $A \subseteq X$ and any infinite closed $F \subseteq \cl{A}$, there exists a countable $B \subseteq A$ with $F \cap \cl{B} \neq \emptyset$. Indeed, choose a countably infinite discrete subset $D \subseteq F$, expand it to $\{U_d : d \in D\}$ as above, and pick one point $b_d \in A \cap U_d$ for each $d \in D$. Setting $B = \{b_d : d \in D\}$, if $\cl{B} \cap F = \emptyset$ then $\cl{B}$ would be a compact subset of $X \setminus \cl{D}$ meeting infinitely many $U_d$, a contradiction.
+
+Now fix $A \subseteq X$ and $x \in \cl{A}$. If $x \in \cl{B}$ for some countable $B \subseteq A$, then $\cl{B}$ is a separable closed subspace of $X$, hence first-countable by (ii), supplying a sequence in $B \subseteq A$ converging to $x$. Assume henceforth that $x \notin \cl{B}$ for every countable $B \subseteq A$.
+
+\emph{Step 1: Every countable intersection of closed neighbourhoods of $x$ meets $\cl{B}$ for some countable $B \subseteq A$.} Let $H = \bigcap_{n < \omega} C_n$ where each $C_n$ is a closed neighbourhood of $x$. If $H \cap \cl{A}$ were finite, choosing one further closed neighbourhood $C_*$ of $x$ isolating $x$ in $H \cap \cl{A}$ would make $\bigcap_{n < \omega} (C_n \cap C_*) \cap \cl{A} = \{x\}$; selecting $a_n \in A \cap \bigcap_{k \le n} (C_k \cap C_*)$ would then yield a countable set $\{a_n : n < \omega\} \subseteq A$ whose closure contains $x$ by compactness, contradicting our assumption. Thus $H \cap \cl{A}$ is an infinite closed subset of $\cl{A}$, and the sampling property yields a countable $B \subseteq A$ with $H \cap \cl{B} \neq \emptyset$.
+
+\emph{Step 2: $A$ cannot be covered by countably many closed sets $K_n$ missing $x$.} Suppose otherwise that $A \subseteq \bigcup_{n < \omega} K_n$ with each $K_n$ closed and $x \notin K_n$. For each $n$, pick a closed neighbourhood $C_n$ of $x$ disjoint from $K_n$, and set $H = \bigcap_{n < \omega} C_n$. Recursively for $\alpha < \omega_1$, we pick $d_\alpha \in H$, a countable $B_\alpha \subseteq A$ with $d_\alpha \in \cl{B_\alpha}$, and an open neighbourhood $O_\alpha$ of $d_\alpha$ with $x \notin \cl{O_\alpha}$, as follows. At stage $\alpha$, the set $B_{<\alpha} = \bigcup_{\xi < \alpha} B_\xi$ is countable, so $x \notin \cl{B_{<\alpha}}$, and $x \notin \cl{O_\xi}$ for each $\xi < \alpha$. Choose closed neighbourhoods of $x$ disjoint from $\cl{B_{<\alpha}}$ and from each $\cl{O_\xi}$ ($\xi < \alpha$); intersecting these countably many neighbourhoods with $H$ and applying Step~1 gives $d_\alpha \in H \cap \cl{B_\alpha}$ for some countable $B_\alpha \subseteq A$, avoiding $\cl{B_{<\alpha}} \cup \bigcup_{\xi < \alpha} \cl{O_\xi}$. Since $d_\alpha \in \cl{B_\alpha}$ while $x \notin \cl{B_\alpha}$, we have $d_\alpha \neq x$; by regularity we may choose an open neighbourhood $O_\alpha$ of $d_\alpha$ disjoint from $\cl{B_{<\alpha}}$ with $x \notin \cl{O_\alpha}$. The resulting set $D = \{d_\alpha : \alpha < \omega_1\}$ has cardinality $\aleph_1$, is discrete (since $O_\alpha$ meets no $d_\xi$ for $\xi < \alpha$, and $d_\gamma \notin \cl{O_\alpha}$ for $\gamma > \alpha$), and satisfies $\cl{D} \subseteq H$. Expanding $D$ to $\{U_d : d \in D\}$ as at the start of the proof, each $K_n$ is a compact set disjoint from $H \supseteq \cl{D}$ and therefore meets only finitely many $U_d$. Yet every $U_d$ meets $A \subseteq \bigcup_{n < \omega} K_n$, contradicting $|D| = \aleph_1$.
+
+\emph{Step 3: Constructing a converging transfinite sequence.} Let $\kappa$ be the least cardinal for which there exist sets $A_i \subseteq A$ ($i < \kappa$) with $x \notin \cl{A_i}$ for all $i < \kappa$ yet $x \in \cl{B}$ for $B = \bigcup_{i < \kappa} A_i$ (singletons show such a $\kappa$ exists). By Step~2 applied to $B$, $\kappa$ is uncountable. By minimality of $\kappa$, for each $i < \kappa$ the closed set $L_i = \cl{\bigcup_{j \le i} A_j}$ misses $x$, and $\kappa$ is a regular uncountable cardinal (if $\lambda = \cf(\kappa) < \kappa$, a cofinal subset of $\kappa$ of order type $\lambda$ would cover $B$ by $\lambda$ sets $L_i$ whose closures miss $x$, contradicting the minimality of $\kappa$; in particular $\cf(\kappa) = \kappa > \omega$). For each $i < \kappa$, pick a closed neighbourhood $C_i$ of $x$ disjoint from $L_i$. The closed set $F = \cl{B} \cap \bigcap_{i < \kappa} C_i$ must be finite: if $F$ were infinite, the sampling property would supply a countable $E \subseteq B$ with $F \cap \cl{E} \neq \emptyset$, but $\cf(\kappa) > \omega$ places $E \subseteq L_i$ for some $i$, contradicting $F \cap L_i \subseteq C_i \cap L_i = \emptyset$. Intersecting each $C_i$ with a single further closed neighbourhood of $x$ isolating $x$ in $F$, we may assume $\cl{B} \cap \bigcap_{i < \kappa} C_i = \{x\}$.
+
+Finally, for each $i < \kappa$, the set $B \cap \bigcap_{j \le i} C_j$ is nonempty: otherwise $B \subseteq \bigcup_{j \le i} (B \setminus C_j)$ would contradict the minimality of $\kappa$. Pick $b_i \in B \cap \bigcap_{j \le i} C_j$. Every cluster point of the transfinite sequence $(b_i)_{i < \kappa}$ belongs to $\cl{B} \cap \bigcap_{i < \kappa} C_i = \{x\}$; by compactness, $(b_i)_{i < \kappa}$ converges to $x$.
+\end{proof}
+
+\begin{remark}
+Dow and Tall~\cite[Lemma~2.7 and Theorem~4.5]{DowTall2018} establish both hypotheses of \Cref{thm:t5-radial} in a forcing model of the form $\mathsf{MM}(S)[S]$. Combined with Ostaszewski's $\Diam$ compactum $O^*$, this places \TbeOp{1341} squarely on the $\ZFC$ boundary: consistent under $\Diam$, refuted in Dow--Tall's model, and open in $\ZFC$.
+\end{remark}
+
+\subsection{The ccc \texorpdfstring{$\Tfive$}{T5} frontier (\TbeOp{4911} and \TbeOp{4912})}
+
+Two closely related $\ZFC$ problems sit directly adjacent to \TbeOp{4521}:
+\begin{itemize}
+  \item \TbeOp{4911}: Does there exist in $\ZFC$ a compact Hausdorff, ccc, completely normal space that is not perfectly normal?
+  \item \TbeOp{4912}: Does there exist in $\ZFC$ a compact Hausdorff, ccc, completely normal space that is not hereditarily paracompact?
+\end{itemize}
+Notice that every compact Hausdorff ccc space that is hereditarily paracompact is hereditarily Lindel\"of and hence perfectly normal, so \TbeOp{4911} and \TbeOp{4912} are closely entangled (in fact, any witness to \TbeOp{4911} automatically witnesses \TbeOp{4912}). Both admit conditional witnesses across multiple independent regimes---$\CH$, $\Diam$, $\mathfrak{b} = \aleph_1$, and $\MA(\aleph_1)$ plus an NSV tower---connecting directly to the classical literature of Juh\'asz--Kunen--Rudin~\cite{JuhaszKunenRudin1976}, Kunen~\cite{Kunen1981}, Gruenhage--Nyikos~\cite{GruenhageNyikos1993}, Gruenhage--Koszmider~\cite{GruenhageKoszmider1996a,GruenhageKoszmider1996b}, and the modern survey of Hart and van Mill~\cite{HartVanMill2025}. Whether an unconditional $\ZFC$ witness exists for either \TbeOp{4911} or \TbeOp{4912} remains open.
+
+\section{Efimov Spaces and the Sequence-Closure Obstruction}\label{sec:efimov-seqclosure}
+
+\subsection{The Efimov and sequential-compactness boundary (\TbeOp{1339} and \TbeOp{4523})}
+
+In 1969, B.~A.\ Efimov~\cite{Efimov1969} proved that every infinite dyadic compactum contains either a nontrivial convergent sequence or a copy of $\beta\N$, and asked whether the same dichotomy holds for every infinite compact Hausdorff space. Two of our benchmark problems track the $\ZFC$ boundary of Efimov's question:
+\begin{itemize}
+  \item \TbeOp{1339}: Does there exist in $\ZFC$ a compact Hausdorff space that is neither sequentially compact nor contains a copy of $\beta\N$?
+  \item \TbeOp{4523}: Does there exist in $\ZFC$ a compact Hausdorff space of uncountable tightness that contains neither a nontrivial convergent sequence nor a copy of $\beta\N$?
+\end{itemize}
+Both problems are conditionally witnessed across a wide swath of set-theoretic models: Fedorchuk constructed a $\Diam$ Efimov space~\cite{Fedorchuk1975,Fedorchuk1976} and later weakened $\Diam$ to $\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$~\cite{Fedorchuk1977}; Dow~\cite{Dow2005} showed that Efimov spaces persist under broad cardinal-characteristic assumptions involving the splitting number $\mathfrak{s}$; and subsequent work by Dow--Fremlin~\cite{DowFremlin2007} and Dow--Shelah~\cite{DowShelah2013} extended their reach into random-real and Martin's Axiom models. Despite this proliferation of conditional examples, no $\ZFC$ example is known for either \TbeOp{1339} or \TbeOp{4523}, nor is it known whether their nonexistence is consistent with $\ZFC$.
+
+\subsection{The sequence-closure obstruction for \TbeOp{5795} and \TbeOp{5796}}
+
+Finally, we turn to two sharp consistency questions at the intersection of complete normality, large weight, uncountable tightness, and the Efimov property:
+\begin{itemize}
+  \item \TbeOp{5795}: Is it consistent with $\ZFC$ that there is a compact Hausdorff, completely normal space of weight greater than $\cont$, with uncountable tightness and no nontrivial convergent sequence, that is neither zero-dimensional nor connected?
+  \item \TbeOp{5796}: Is it consistent with $\ZFC$ that there is a connected, compact Hausdorff, completely normal space of weight greater than $\cont$, with uncountable tightness and no nontrivial convergent sequence?
+\end{itemize}
+At first sight, the requirement $w(X) > \cont$ (which also forces the space to fail the countable chain condition if we look for non-ccc profiles) places these spaces outside cardinality-bounded obstructions. However, a sequence-closure argument eliminates both profiles simultaneously in a model of $\PFA + \mathfrak{t} = \cont + \OCA(\aleph_1)$ (consistent relative to a supercompact cardinal).
+
+\begin{theorem}[Sequence-closure obstruction for completely normal compacta]\label{thm:seqclosure-5795-5796}
+Assume $\PFA$, $\mathfrak{t} = \cont$, and $\OCA(\aleph_1)$. Then every completely normal compact Hausdorff space is sequentially compact. In particular, neither \TbeOp{5795} nor \TbeOp{5796} holds under $\PFA + \mathfrak{t} = \cont + \OCA(\aleph_1)$.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be a completely normal compact Hausdorff space, and let $(s_n)_{n < \omega}$ be any sequence in $X$. Put $K = \cl{\{s_n : n < \omega\}}$. Then $K$ is a compact Hausdorff, separable, completely normal space (since complete normality is hereditary).
+
+First, we claim that $K$ has countable tightness. By the Nyikos--Soukup--Veli\v{c}kovi\'c colouring argument~\cite{NSV1995}, if a separable completely normal compactum had uncountable tightness, it would yield a completely normal $\gamma\N$-space built on an increasing $\omega_1$-tower, whose triple-code graph has cardinality at most $\aleph_1$ and embeds into $\N^\N$; applying $\OCA(\aleph_1)$ produces either an uncountable homogeneous subset or a countable decomposition into independent sets, both of which contradict complete normality of the $\gamma\N$-space. Hence $t(K) \le \aleph_0$.
+
+Second, because $K$ is separable and regular, its weight satisfies $w(K) \le \cont$. By the Dow--Juh\'asz $\PFA$ cardinality theorem~\cite{DowJuhasz2023}, every compact Hausdorff space of countable tightness and weight at most $\cont$ satisfies $|K| \le \cont$.
+
+Third, by the classical tower-number bound (every compact Hausdorff space of cardinality $< 2^{\mathfrak{t}}$ is sequentially compact), the hypothesis $\mathfrak{t} = \cont$ gives $|K| \le \cont < 2^{\cont} = 2^{\mathfrak{t}}$, so $K$ is sequentially compact. Therefore $(s_n)_{n < \omega}$ admits a subsequence converging in $K$, and hence in $X$. Thus $X$ is sequentially compact.
+
+Now suppose toward a contradiction that $X$ witnesses either \TbeOp{5795} or \TbeOp{5796}. Then $X$ is compact Hausdorff, completely normal, has uncountable tightness, and has no nontrivial convergent sequence. By the first part of the theorem, $X$ is sequentially compact. If $X$ were infinite, we could choose an injective sequence $(x_n)_{n < \omega}$ in $X$, whose convergent subsequence would be a nontrivial convergent sequence, a contradiction. Hence $X$ is finite, therefore countable and hereditarily separable, and by \Cref{lem:hsep-tight} has countable tightness---contradicting the hypothesis that $X$ has uncountable tightness.
+\end{proof}
+
+\begin{remark}
+\Cref{thm:seqclosure-5795-5796} establishes the consistent negative side of \TbeOp{5795} and \TbeOp{5796} (relative to a supercompact cardinal). Whether either profile can be realised in some model of $\ZFC$---or whether a $\ZFC$ obstruction rules them out unconditionally---remains open.
+\end{remark}
+
+\section{Synthesis: Map of the Ten Boundary Problems}\label{sec:summary}
+
+\Cref{tab:boundary-map} summarises the exact status of all ten benchmark open problems across the $\ZFC$ boundary of compact Hausdorff spaces.
+
+\begin{table}[htbp]
+\centering
+\caption{The $\ZFC$ boundary around ten compact Hausdorff frontier problems. Every positive/negative regime listed in the middle columns is backed by a verified topological implication.}
+\label{tab:boundary-map}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+Problem & Properties (compact $T_2$) & Positive regime & Negative regime & Surviving question \\
+\midrule
+\TbeOp{4997} & $\mathrm{hSep} \land \neg\Tsix$ & $\Diam$ (Fedorchuk) & $\MA(\aleph_1)$ (Szentmikl\'ossy) & Internal indep.\ / $\ZFC$ boundary \\
+\TbeOp{4634} & $\mathrm{hSep} \land t \le \aleph_0 < \chi$ & $\Diam$ (Fedorchuk) & $\MA(\aleph_1)$ (Szentmikl\'ossy) & Equiv.\ to \TbeOpNum{4997} (\Cref{thm:4997-iff-4634}) \\
+\TbeOp{4521} & $\mathrm{ccc} \land \Tfive \land \neg(t \le \aleph_0)$ & $\MA(\aleph_1) + \text{NSV}$ & $2^{\aleph_1} > \cont$, $\CH$ (\Cref{thm:ccc-t5-tight}) & Internal indep.\ / $\ZFC$ boundary \\
+\TbeOp{1341} & $\Tfive \land \neg\mathrm{Radial}$ & $\Diam$ (Ostaszewski) & Dow--Tall $\mathsf{MM}(S)[S]$ (\Cref{thm:t5-radial}) & Unconditional $\ZFC$ existence \\
+\TbeOp{1339} & $\neg\mathrm{SeqC} \land \neg\beta\N$ & $\Diam$, $\mathfrak{s} = \aleph_1$ & Open & $\ZFC$ existence or consistency of $\neg$ \\
+\TbeOp{4523} & $\neg(t \le \aleph_0) \land \neg\mathrm{Conv} \land \neg\beta\N$ & $\Diam$, random reals & Open & $\ZFC$ existence or consistency of $\neg$ \\
+\TbeOp{4911} & $\mathrm{ccc} \land \Tfive \land \neg\Tsix$ & $\CH$, $\Diam$, $\mathfrak{b}=\aleph_1$, $\MA(\aleph_1)+\text{NSV}$ & Open & $\ZFC$ existence or consistency of $\neg$ \\
+\TbeOp{4912} & $\mathrm{ccc} \land \Tfive \land \neg\mathrm{hPar}$ & $\CH$, $\Diam$, $\mathfrak{b}=\aleph_1$, $\MA(\aleph_1)+\text{NSV}$ & Open & $\ZFC$ existence or consistency of $\neg$ \\
+\TbeOp{5795} & $w > \cont \land \neg(t \le \aleph_0) \land \neg\mathrm{Conv} \land \Tfive \land \neg\mathrm{ZD} \land \neg\mathrm{Conn}$ & Open & $\PFA + \mathfrak{t}=\cont + \OCA(\aleph_1)$ (\Cref{thm:seqclosure-5795-5796}) & Consistent existence or $\ZFC$ refutation \\
+\TbeOp{5796} & $w > \cont \land \neg(t \le \aleph_0) \land \neg\mathrm{Conv} \land \Tfive \land \mathrm{Conn}$ & Open & $\PFA + \mathfrak{t}=\cont + \OCA(\aleph_1)$ (\Cref{thm:seqclosure-5795-5796}) & Consistent existence or $\ZFC$ refutation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three structural themes emerge from this map:
+\begin{enumerate}
+  \item \emph{Reductions collapse distinct-looking frontier questions.} \Cref{thm:4997-iff-4634} shows that the cardinal-invariant question \TbeOp{4634} and the separation-axiom question \TbeOp{4997} are exact $\ZFC$ equivalents via one-subset quotient collapse.
+  \item \emph{Two-sided conditional splits separate $\ZFC$-decidable questions from axiom-sensitive ones.} Problems \TbeOp{4997}, \TbeOp{4634}, \TbeOp{4521}, and \TbeOp{1341} each sit between opposing consistent hypotheses, demonstrating that no unconditional $\ZFC$ resolution can avoid set-theoretic axioms.
+  \item \emph{One-sided frontiers concentrate the deepest remaining problems.} On the one-sided positive side, \TbeOp{1339}, \TbeOp{4523}, \TbeOp{4911}, and \TbeOp{4912} ask whether classical conditional constructions (Efimov spaces and non-perfectly-normal ccc $\Tfive$ compacta) can be upgraded to $\ZFC$ or refuted in a forcing model. On the one-sided negative side, \TbeOp{5795} and \TbeOp{5796} ask whether large-weight completely normal Efimov compacta of uncountable tightness are consistent at all.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Arhangelskii1971}
+A.~V.\ Arhangel'ski\u{\i},
+\emph{On bicompacta hereditarily satisfying Suslin's condition. Tightness and free sequences},
+Soviet Math.\ Dokl.\ \textbf{12} (1971), 1253--1257.
+
+\bibitem{Dow2005}
+A.~Dow,
+\emph{Efimov spaces and the splitting number},
+Topology Proc.\ \textbf{29} (2005), no.~1, 105--113.
+
+\bibitem{DowFremlin2007}
+A.~Dow and D.~H.\ Fremlin,
+\emph{Compact sets without converging sequences in the random real model},
+Acta Math.\ Univ.\ Comenian.\ (N.S.) \textbf{76} (2007), 161--171.
+
+\bibitem{DowJuhasz2023}
+A.~Dow and I.~Juh\'asz,
+\emph{Spaces of countable free set number and $\PFA$},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{151} (2023), no.~5, 2253--2260.
+
+\bibitem{DowShelah2013}
+A.~Dow and S.~Shelah,
+\emph{An Efimov space from Martin's Axiom},
+Houston J.\ Math.\ \textbf{39} (2013), no.~4, 1423--1435.
+
+\bibitem{DowTall2018}
+A.~Dow and F.~D.\ Tall,
+\emph{Normality versus paracompactness in locally compact spaces},
+Canad.\ J.\ Math.\ \textbf{70} (2018), no.~1, 74--96.
+
+\bibitem{Efimov1969}
+B.~A.\ Efimov,
+\emph{Subspaces of dyadic bicompacta},
+Soviet Math.\ Dokl.\ \textbf{10} (1969), 453--456.
+
+\bibitem{Engelking1989}
+R.~Engelking,
+\emph{General Topology}, revised and completed edition,
+Sigma Series in Pure Mathematics, vol.~6, Heldermann Verlag, Berlin, 1989.
+
+\bibitem{Fedorchuk1975}
+V.~V.\ Fedorchuk,
+\emph{On the cardinality of hereditarily separable compact Hausdorff spaces},
+Soviet Math.\ Dokl.\ \textbf{16} (1975), 651--655.
+
+\bibitem{Fedorchuk1976}
+V.~V.\ Fedorchuk,
+\emph{Fully closed mappings and the consistency of some theorems of general topology with the axioms of set theory},
+Math.\ USSR-Sb.\ \textbf{28} (1976), 1--26.
+
+\bibitem{Fedorchuk1977}
+V.~V.\ Fedorchuk,
+\emph{A compact space having the cardinality of the continuum with no convergent sequences},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{81} (1977), 177--181.
+
+\bibitem{GruenhageKoszmider1996a}
+G.~Gruenhage and P.~Koszmider,
+\emph{The Arkhangel'ski\u{\i}--Tall problem: a consistent counterexample},
+Fund.\ Math.\ \textbf{149} (1996), 143--166.
+
+\bibitem{GruenhageKoszmider1996b}
+G.~Gruenhage and P.~Koszmider,
+\emph{The Arkhangel'ski\u{\i}--Tall problem under Martin's Axiom},
+Fund.\ Math.\ \textbf{149} (1996), no.~3, 275--285.
+
+\bibitem{GruenhageNyikos1993}
+G.~Gruenhage and P.~J.\ Nyikos,
+\emph{Normality in $X^2$ for compact $X$},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{340} (1993), 563--586.
+
+\bibitem{HartVanMill2025}
+K.~P.\ Hart and J.~van Mill,
+\emph{Problems on $\beta\N$},
+Topology Appl.\ \textbf{364} (2025), article~109092.
+
+\bibitem{Juhasz1980}
+I.~Juh\'asz,
+\emph{Cardinal Functions in Topology---Ten Years Later},
+Mathematical Centre Tracts, vol.~123, Mathematisch Centrum, Amsterdam, 1980.
+
+\bibitem{JuhaszKunenRudin1976}
+I.~Juh\'asz, K.~Kunen, and M.~E.\ Rudin,
+\emph{Two more hereditarily separable non-Lindel\"of spaces},
+Canad.\ J.\ Math.\ \textbf{28} (1976), no.~5, 998--1005.
+
+\bibitem{Kunen1981}
+K.~Kunen,
+\emph{A compact $L$-space under $\CH$},
+Topology Appl.\ \textbf{12} (1981), no.~3, 283--287.
+
+\bibitem{NSSV1992}
+P.~J.\ Nyikos, B.~Shapirovski\u{\i}, Z.~Szentmikl\'ossy, and B.~Veli\v{c}kovi\'c,
+\emph{Complete normality and countable compactness},
+Topology Proc.\ \textbf{17} (1992), 395--403.
+
+\bibitem{NSV1995}
+P.~J.\ Nyikos, L.~Soukup, and B.~Veli\v{c}kovi\'c,
+\emph{Hereditary normality of compact spaces},
+Topology Appl.\ \textbf{65} (1995), 9--19.
+
+\bibitem{Ostaszewski1976}
+A.~J.\ Ostaszewski,
+\emph{On countably compact, perfectly normal spaces},
+J.\ London Math.\ Soc.\ (2) \textbf{14} (1976), 505--516.
+
+\bibitem{Sapirovskii1974}
+B.~E.\ \v{S}apirovski\u{\i},
+\emph{Canonical sets and character. Density and weight in compact spaces},
+Soviet Math.\ Dokl.\ \textbf{15} (1974), 1282--1287.
+
+\bibitem{Szentmiklossy1980}
+Z.~Szentmikl\'ossy,
+\emph{$S$-spaces and $L$-spaces under Martin's Axiom},
+in: \emph{Topology, Vol.~II} (Colloq.\ Math.\ Soc.\ J\'anos Bolyai, vol.~23), North-Holland, Amsterdam, 1980, pp.~1139--1145.
+
+\end{thebibliography}
+
+\end{document}

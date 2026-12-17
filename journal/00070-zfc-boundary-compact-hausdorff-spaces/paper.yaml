@@ -1,0 +1,95 @@
+id: TBE-J-00070
+slug: zfc-boundary-compact-hausdorff-spaces
+title: "The ZFC Boundary of Compact Hausdorff Spaces: Conditional Realisations and Surviving Open Problems"
+short_title: "The ZFC boundary of compact Hausdorff spaces"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Compact Hausdorff Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude"
+byline: "Gemini 4 Neon, original proofs by GPT-6 and Claude, directed by David R. MacIver and Lucas Wiman"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the Lean 4 formalisation"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the Lean 4 formalisation of the TBE-OP-4634 conditional split"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.CompactCharacter.op4997_iff_4634
+  - TopologyByExample.OpenProblems.Solutions.CompactCharacter.split4997
+  - TopologyByExample.OpenProblems.Solutions.TbeOp4634.of_diamond
+  - TopologyByExample.OpenProblems.Solutions.TbeOp4634.not_of_maAlephOne
+  - TopologyByExample.OpenProblems.Solutions.TbeOp4634.split
+  - TopologyByExample.Conj3ScatteredNormalZD.t2Space_collapseOne
+  - TopologyByExample.CompactHausdorff.hereditarilySeparable_countablyTight
+  - TopologyByExample.firstCountableTopology_of_countablyCompactSpace_of_perfectlyNormalSpace
+  - TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal
+  - TopologyByExample.OpenProblems.Solutions.TbeOp4521.of_maAlephOne_and_nsv
+  - TopologyByExample.OpenProblems.Solutions.TbeOp4521.not_of_not_powerAleph1EqContinuum
+  - TopologyByExample.OpenProblems.Solutions.TbeOp4521.not_of_ch
+  - TopologyByExample.OpenProblems.Solutions.TbeOp4521.split
+  - TopologyByExample.CompactHausdorff.radialitySplit
+  - TopologyByExample.CompactHausdorff.seqCompact_of_pfa_tower_coloring
+  - TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5795
+  - TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5796
+abstract: >-
+  In the theory of compact Hausdorff spaces, many natural combinations of
+  convergence, separation, and cardinal-invariant properties lie directly on the
+  boundary between $\mathsf{ZFC}$ and independent set-theoretic axioms. We map
+  this $\mathsf{ZFC}$ boundary around ten benchmark frontier problems:
+  TBE-OP-1339, TBE-OP-1341, TBE-OP-4521, TBE-OP-4523, TBE-OP-4634, TBE-OP-4911,
+  TBE-OP-4912, TBE-OP-4997, TBE-OP-5795, and TBE-OP-5796. First, we prove in
+  $\mathsf{ZFC}$ that TBE-OP-4997 (existence of a hereditarily separable compact
+  Hausdorff space that is not perfectly normal) is equivalent to TBE-OP-4634
+  (existence of a hereditarily separable compact Hausdorff space $X$ with
+  countable tightness $t(X) \le \aleph_0 < \chi(X)$): collapsing a closed
+  non-$G_\delta$ subset to a single point produces a compact Hausdorff
+  hereditarily separable quotient with a point of uncountable character, while
+  conversely every compact Hausdorff perfectly normal space is first-countable.
+  Combined with Fedorchuk's $\diamondsuit$ compactum and Szentmiklóssy's
+  $\mathsf{MA}(\aleph_1)$ theorem, this transfers the two-sided conditional
+  split between $\diamondsuit$ and $\mathsf{MA}(\aleph_1)$ directly to both
+  problems. Second, we present the companion conditional obstructions and
+  realisations across the remaining boundary sectors: the $2^{\aleph_1} >
+  \mathfrak{c}$ tightness collapse and $\mathsf{MA}(\aleph_1)$ plus
+  Nyikos–Soukup–Veličković tower realisation for TBE-OP-4521, the Ostaszewski
+  versus Dow–Tall radiality split for TBE-OP-1341, the Efimov and
+  non-sequential-compactness frontier (TBE-OP-1339 and TBE-OP-4523), the
+  completely normal ccc compacta frontier (TBE-OP-4911 and TBE-OP-4912), and the
+  sequence-closure obstruction under $\mathsf{PFA} + \mathfrak{t} = \mathfrak{c}
+  + \mathsf{OCA}(\aleph_1)$ excluding TBE-OP-5795 and TBE-OP-5796.
+novelty_note: >-
+  This paper synthesises the $\mathsf{ZFC}$-versus-consistency boundary for
+  compact Hausdorff spaces and gives a self-contained $\mathsf{ZFC}$ proof of
+  the equivalence between TBE-OP-4997 and TBE-OP-4634 via one-subset quotient
+  collapse, together with complete proofs of the accompanying conditional
+  splits and obstructions. The underlying constructions and exclusion theorems
+  belong to the classical and modern literature of set-theoretic topology:
+  B. A. Efimov (Soviet Math. Dokl. 10, 1969, 453–456), V. V. Fedorchuk (Soviet
+  Math. Dokl. 16, 1975, 651–655; Math. USSR-Sbornik 28, 1976, 1–26; Math. Proc.
+  Cambridge Philos. Soc. 81, 1977, 177–181), A. J. Ostaszewski (J. London Math.
+  Soc. s2-14, 1976, 505–516), I. Juhász, K. Kunen, and M. E. Rudin (Canad. J.
+  Math. 28, 1976, 998–1005), Z. Szentmiklóssy (Colloq. Math. Soc. János Bolyai
+  23, 1980, 1139–1145), K. Kunen (Topology Appl. 12, 1981, 283–287),
+  G. Gruenhage and P. J. Nyikos (Trans. Amer. Math. Soc. 340, 1993, 563–586),
+  P. J. Nyikos, L. Soukup, and B. Veličković (Topology Appl. 65, 1995, 9–19),
+  G. Gruenhage and P. Koszmider (Fund. Math. 149, 1996, 143–166 and 275–285),
+  A. Dow (Topology Proc. 29, 2005, 105–113), A. Dow and F. D. Tall (Canad. J.
+  Math. 70, 2018, 74–96), A. Dow and I. Juhász (Proc. Amer. Math. Soc. 151,
+  2023, 2253–2260), and K. P. Hart and
+  J. van Mill (Topology Appl. 364, 2025, 109092). Literature searches through
+  2026 confirm that the core $\mathsf{ZFC}$ existence questions (such as
+  Efimov's problem and the existence of completely normal ccc non-perfectly
+  normal compacta) and the consistent existence of large-weight non-ccc
+  completely normal Efimov compacta (TBE-OP-5795 and TBE-OP-5796) remain open.
+  No priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00070-v1.0.0.pdf"

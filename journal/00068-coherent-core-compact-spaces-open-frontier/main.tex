@@ -1,0 +1,521 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\cyl}{\operatorname{cyl}}
+\newcommand{\Paths}{2^{\N}}
+
+\title[Coherent Core-Compact Spaces Without Local Compactness]{Coherent Core-Compact Spaces Without Local Compactness: Positive Theorems and the Open Frontier}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize directed by David R. MacIver}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+In non-Hausdorff topology and domain theory, every locally compact space is core-compact, and the converse holds for sober spaces (Hofmann and Lawson, 1978) and more generally for well-filtered spaces (Lawson, Wu, and Xi, 2020; Shen, Xi, Xu, and Zhao, 2020). Between core-compactness and well-filteredness sits the combination of coherence with the $d$-space (monotone convergence) axiom. We give complete, self-contained $\ZFC$ proofs of two positive local-compactness theorems and a sharp non-coherent counterexample, and organize the resulting open frontier. First, every countable, coherent, core-compact $d$-space is locally compact and in fact admits a basis of compact open sets; the proof thins sequences so that every cluster point is a limit and uses coherence to direct the cluster set. Second, every first-countable, coherent, core-compact $d$-space is locally compact; here first countability builds a diagonal sequence converging to two ultrafilter limits while avoiding an open neighbourhood of each of its own terms, so coherence directs the limit set of any ultrafilter missing its limit set. Third, to show that coherence cannot be omitted even for countable, second-countable $T_1$ spaces, we construct a coded cylinder space on finite binary words that is countable, second-countable, $T_1$, and core-compact, yet admits no compact neighbourhood of the empty word and fails coherence explicitly; via cofinite-point compactification and the Alexandroff duplicate, compactness and the Baire property can be prescribed independently. Together, these results confine any coherent, core-compact, non-locally-compact $d$-space to uncountable spaces without first countability and delineate the eleven surviving coherent core-compact frontier problems within the twenty-one-problem Non-Hausdorff Domain Theory frontier.
+\end{abstract}
+\JournalMasthead{TBE-J-00068}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon, directed by David R. MacIver. Machine-checked in Lean~4. Article page: \url{https://topologybyexample.com/journal/00068/}. CC BY 4.0.}
+
+\section{Introduction}
+
+In non-Hausdorff topology and domain theory, local compactness has a natural lattice-theoretic counterpart: a topological space $X$ is \emph{core-compact} if its open-set lattice $\mathcal{O}(X)$ is a continuous lattice, meaning that every open neighbourhood $U$ of a point $x \in X$ contains an open neighbourhood $V$ of $x$ that is \emph{way below} $U$ (written $V \ll U$): every open cover of $U$ admits a finite subcover of $V$. Core-compact spaces are precisely the exponentiable objects in the category of topological spaces; see Gierz et al.~\cite{GHKLMS2003} and Goubault-Larrecq~\cite{GoubaultLarrecq2013}.
+
+Every locally compact space---meaning that every point has a neighbourhood basis of compact sets---is core-compact. In their foundational paper on the spectral theory of distributive continuous lattices, Hofmann and Lawson~\cite{HofmannLawson1978} proved that every \emph{sober} core-compact space is locally compact (see also Hofmann and Mislove~\cite{HofmannMislove1981} and Lawson~\cite{Lawson1979}), and constructed a core-compact space failing local compactness, showing that sobriety cannot be omitted. Following the development of coherence and well-filteredness for dcpos and $T_0$ spaces by Jia, Jung, and Li~\cite{JiaJungLi2016} and Xi and Lawson~\cite{XiLawson2017}, Lawson, Wu, and Xi~\cite{LawsonWuXi2020} and Shen, Xi, Xu, and Zhao~\cite{ShenXiXuZhao2020} resolved the Jia--Jung problem by proving that every \emph{well-filtered} core-compact space is locally compact, and hence sober whenever it is $T_0$.
+
+This leaves a sharp intermediate regime between well-filtered spaces and arbitrary $T_0$ spaces: spaces that are \emph{coherent} (the intersection of any two compact saturated sets is compact) and \emph{$d$-spaces}, also called monotone convergence spaces ($T_0$ spaces in which every nonempty directed subset under the specialization order has a least upper bound lying in its closure). Because the specialization order of any $T_1$ space is discrete, every $T_1$ space is automatically a $d$-space. It is therefore natural to ask when a coherent, core-compact $d$-space (or $T_1$ space) must be locally compact.
+
+In this paper we prove in $\ZFC$ two positive local-compactness theorems that rule out all countable and all first-countable counterexamples among $d$-spaces, construct a sharp non-coherent counterexample demonstrating that coherence is essential even in the countable, second-countable $T_1$ setting, and map out the surviving open frontier.
+
+\begin{theorem}[Countable coherent core-compact $d$-spaces]\label{thm:countable-main}
+Every countable, coherent, core-compact $d$-space is locally compact, and in fact has a basis of compact open sets. In particular, every countable, coherent, core-compact $T_1$ space is locally compact with a basis of compact open sets.
+\end{theorem}
+
+\begin{theorem}[First-countable coherent core-compact $d$-spaces]\label{thm:first-countable-main}
+Every first-countable, coherent, core-compact $d$-space is locally compact. In particular, every first-countable, coherent, core-compact $T_1$ space is locally compact.
+\end{theorem}
+
+\begin{theorem}[Sharpness of coherence]\label{thm:coded-cylinder-main}
+There exists a countable, second-countable, $T_1$ (hence $d$-space), core-compact space $X$ that is not weakly locally compact---indeed, it has a point with no compact neighbourhood---and is not coherent. Moreover, all four combinations of compactness and the Baire property are realized among countable, second-countable, $T_1$, core-compact, non-locally-compact (necessarily non-coherent) spaces.
+\end{theorem}
+
+\begin{remark}[Literature status]
+The equivalence of local compactness and core-compactness for sober spaces is classical~\cite{HofmannLawson1978,HofmannMislove1981,GHKLMS2003,GoubaultLarrecq2013}, and its extension to well-filtered spaces is due to Lawson, Wu, and Xi~\cite{LawsonWuXi2020} and Shen, Xi, Xu, and Zhao~\cite{ShenXiXuZhao2020}, building on~\cite{JiaJungLi2016,XiLawson2017}. Literature searches through 2026 located no prior published proofs of \cref{thm:countable-main,thm:first-countable-main}, nor resolutions of the eleven surviving coherent core-compact non-locally-compact frontier problems catalogued in \cref{sec:frontier}. No claim of priority is made beyond the checked references.
+\end{remark}
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $X$ denotes a topological space; no separation axiom is assumed unless stated explicitly.
+
+\subsection{Specialization order, saturation, and coherence}
+
+The \emph{specialization preorder} $\le$ on $X$ is defined by
+\[
+  x \le y \iff x \in \cl{\{y\}}.
+\]
+Equivalently, $x \le y$ if and only if every open set containing $x$ also contains $y$. The relation $\le$ is reflexive and transitive, and is antisymmetric (a partial order) precisely when $X$ is $T_0$. In a $T_1$ space, $x \le y$ holds if and only if $x = y$.
+
+For any subset $S \subseteq X$, the \emph{saturation} of $S$ is the intersection of all open supersets of $S$:
+\[
+  \up S \;=\; \bigcap \{U \subseteq X : U \text{ is open and } S \subseteq U\}.
+\]
+A straightforward check shows that $y \in \up S$ if and only if there exists $x \in S$ with $x \le y$; in particular, $\up\{x\} = \{y \in X : x \le y\}$. A set $S \subseteq X$ is \emph{saturated} if $\up S = S$, equivalently if $S$ is upward-closed under $\le$. Every open set is saturated, arbitrary intersections and unions of saturated sets are saturated, and in a $T_1$ space every subset is saturated.
+
+\begin{lemma}[Saturation and compactness]\label{lem:sat-compact}
+For every subset $K \subseteq X$, if $K$ is compact then $\up K$ is compact and saturated. In particular, every principal upper set $\up\{x\}$ is compact and saturated.
+\end{lemma}
+
+\begin{proof}
+Saturation of $\up K$ follows from transitivity of $\le$. If $\{U_i\}_{i \in I}$ is an open cover of $\up K$, then it covers $K \subseteq \up K$, so finitely many sets $U_{i_1}, \dots, U_{i_m}$ cover $K$. Their union $W = \bigcup_{k=1}^m U_{i_k}$ is open, hence saturated, so $\up K \subseteq W$.
+\end{proof}
+
+A space $X$ is \emph{coherent} if whenever $K_1, K_2 \subseteq X$ are compact and saturated, their intersection $K_1 \cap K_2$ is compact (and hence compact and saturated).
+
+\subsection{\texorpdfstring{$d$}{d}-spaces, well-filtered spaces, and sober spaces}
+
+A subset $D \subseteq X$ is \emph{directed} (with respect to $\le$) if $D$ is nonempty and for all $a, b \in D$ there exists $c \in D$ with $a \le c$ and $b \le c$. An element $s \in X$ is a \emph{least upper bound} of $D$ under $\le$ if $d \le s$ for all $d \in D$ and $s \le u$ whenever $d \le u$ for all $d \in D$.
+
+\begin{definition}
+A topological space $X$ is a \emph{$d$-space} (or \emph{monotone convergence space}) if $X$ is $T_0$ and every directed subset $D \subseteq X$ has a least upper bound $s$ under $\le$ satisfying $s \in \cl{D}$.
+\end{definition}
+
+\begin{lemma}\label{lem:t1-dspace}
+Every $T_1$ space is a $d$-space.
+\end{lemma}
+
+\begin{proof}
+In a $T_1$ space, $\le$ is equality, so every directed subset $D$ is a singleton $\{x\}$, which has least upper bound $x \in \cl{\{x\}}$.
+\end{proof}
+
+A space $X$ is \emph{well-filtered} if whenever $\mathcal{K}$ is a nonempty filtered family of compact saturated sets (meaning that for all $K_1, K_2 \in \mathcal{K}$ there exists $K_3 \in \mathcal{K}$ with $K_3 \subseteq K_1 \cap K_2$) and $U \subseteq X$ is open with $\bigcap \mathcal{K} \subseteq U$, there exists $K \in \mathcal{K}$ with $K \subseteq U$. A space is \emph{sober} if it is $T_0$ and every nonempty irreducible closed subset is the closure of a (unique) point. Every sober space is well-filtered, and every well-filtered $T_0$ space is a $d$-space. Finally, $X$ is \emph{$T_D$} if every singleton $\{x\}$ is locally closed (the intersection of an open set and a closed set), and $X$ has the \emph{Scott topology} if its open sets are precisely the saturated sets $U$ such that every directed set $D$ with least upper bound $s \in U$ meets $U$.
+
+\subsection{Core-compactness, local compactness, and way-below interpolation}
+
+For subsets $V, U \subseteq X$, we write $V \ll U$ (read \emph{$V$ is way below $U$}) if $V \subseteq U$ and every family $\mathcal{U}$ of open subsets of $X$ satisfying $U \subseteq \bigcup \mathcal{U}$ has a finite subfamily $\mathcal{F} \subseteq \mathcal{U}$ such that $V \subseteq \bigcup \mathcal{F}$. Clearly $\ll$ is monotone: if $V' \subseteq V$, $V \ll U$, and $U \subseteq U'$, then $V' \ll U'$. Moreover, finite unions preserve $\ll$: if $V_i \ll U_i$ for $i = 1, \dots, m$, then $\bigcup_{i=1}^m V_i \ll \bigcup_{i=1}^m U_i$.
+
+\begin{definition}
+A topological space $X$ is:
+\begin{itemize}
+  \item \emph{core-compact} if for every open set $U \subseteq X$ and every $x \in U$, there exists an open set $V$ with $x \in V$ and $V \ll U$;
+  \item \emph{locally compact} if for every $x \in X$ and every open neighbourhood $U$ of $x$, there exists a compact neighbourhood $K$ of $x$ with $K \subseteq U$;
+  \item \emph{weakly locally compact} if every point $x \in X$ has at least one compact neighbourhood.
+\end{itemize}
+\end{definition}
+
+Every locally compact space is core-compact: if $K$ is a compact neighbourhood of $x$ contained in $U$ and $V$ is an open neighbourhood of $x$ with $V \subseteq K$, then $V \ll U$.
+
+\begin{lemma}[Way-below interpolation]\label{lem:interpolate}
+Let $X$ be a core-compact space, and let $V, U \subseteq X$ with $U$ open and $V \ll U$. Then there exists an open set $W \subseteq X$ such that $V \ll W$ and $W \ll U$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{U}$ be the family of all open sets $A \subseteq X$ for which there exists an open set $B \subseteq X$ with $A \ll B$ and $B \ll U$. For each $y \in U$, core-compactness yields an open set $B_y$ with $y \in B_y \ll U$, and a second application yields an open set $A_y$ with $y \in A_y \ll B_y$. Thus $U \subseteq \bigcup \mathcal{U}$. Since $V \ll U$, there exist finitely many $A_1, \dots, A_m \in \mathcal{U}$ with $V \subseteq \bigcup_{i=1}^m A_i$. For each $i$, pick an open set $B_i$ with $A_i \ll B_i \ll U$, and set $W = \bigcup_{i=1}^m B_i$. Then $W$ is open, $V \subseteq \bigcup_{i=1}^m A_i \ll \bigcup_{i=1}^m B_i = W$, and $W = \bigcup_{i=1}^m B_i \ll U$.
+\end{proof}
+
+We also record the cluster-point behaviour of the way-below relation for both sequences and ultrafilters. Recall that $x \in X$ is a \emph{cluster point} of a sequence $(s_n)_{n \in \N}$ if for every neighbourhood $N$ of $x$ and every $m \in \N$, there exists $n \ge m$ with $s_n \in N$; similarly, $x$ is a \emph{cluster point} of a filter $\mathcal{F}$ on $X$ if every neighbourhood of $x$ meets every member of $\mathcal{F}$ (for an ultrafilter $\mathcal{F}$, $x$ is a cluster point of $\mathcal{F}$ if and only if $\mathcal{F}$ converges to $x$). The set of cluster points of a sequence or filter is always closed.
+
+\begin{lemma}[Cluster points and way-below sets]\label{lem:wb-cluster}
+Let $V, U \subseteq X$ satisfy $V \ll U$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $(s_n)_{n \in \N}$ is a sequence eventually in $V$, then $(s_n)$ has a cluster point in $U$.
+  \item If $\mathcal{F}$ is an ultrafilter on $X$ with no cluster point in $U$, then there exists a closed set $C \in \mathcal{F}$ disjoint from $V$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), suppose for contradiction that no $x \in U$ is a cluster point of $(s_n)$. Then each $x \in U$ has an open neighbourhood $W_x$ containing $s_n$ for only finitely many $n$. Since $V \ll U$, finitely many such sets $W_{x_1}, \dots, W_{x_m}$ cover $V$. Then $s_n \notin V$ for all sufficiently large $n$, contradicting that $(s_n)$ is eventually in $V$.
+
+For (ii), suppose no $x \in U$ is a cluster point of $\mathcal{F}$. Then each $x \in U$ has an open neighbourhood $W_x$ with $W_x \notin \mathcal{F}$, hence $W_x^c \in \mathcal{F}$ because $\mathcal{F}$ is an ultrafilter. Since $V \ll U$, finitely many sets $W_{x_1}, \dots, W_{x_m}$ cover $V$. Setting $C = \bigl(\bigcup_{i=1}^m W_{x_i}\bigr)^c = \bigcap_{i=1}^m W_{x_i}^c$, we see that $C$ is closed, $C \in \mathcal{F}$, and $C \cap V = \emptyset$.
+\end{proof}
+
+Note that if $K \subseteq X$ is compact, then $K \ll K$, so \cref{lem:wb-cluster}(ii) applies in particular to any compact set $K$ containing no cluster point of $\mathcal{F}$: there exists a closed set $C \in \mathcal{F}$ with $C \cap K = \emptyset$.
+
+\section{Countable Coherent Core-Compact \texorpdfstring{$d$}{d}-Spaces}\label{sec:countable}
+
+In this section we prove \cref{thm:countable-main}. The key step is a thinning lemma that converts arbitrary sequences in a countable space into sequences whose cluster points are all limits.
+
+\begin{lemma}[Sequence thinning in countable spaces]\label{lem:thinning}
+Let $X$ be a countable topological space and let $(s_n)_{n \in \N}$ be a sequence in $X$. There exists a map $\varphi : \N \to \N$ with $\lim_{n \to \infty} \varphi(n) = \infty$ such that every cluster point of the sequence $(s_{\varphi(n)})_{n \in \N}$ is a limit of $(s_{\varphi(n)})_{n \in \N}$.
+\end{lemma}
+
+\begin{proof}
+Since $X$ is nonempty (containing $s_0$) and countable, fix a surjection $u : \N \to X$. Let $\mathcal{T}$ be the collection of all maps $\psi : \N \to \N$ with $\lim_{j \to \infty} \psi(j) = \infty$. For each $i \in \N$ and $\psi \in \mathcal{T}$, we define $\mathrm{next}(i, \psi) \in \mathcal{T}$ as follows:
+\begin{itemize}
+  \item if $(s_{\psi(j)})_{j \in \N}$ converges to $u(i)$, set $\mathrm{next}(i, \psi) = \psi$;
+  \item otherwise, there exist a neighbourhood $W_i$ of $u(i)$ and a strictly increasing sequence $f : \N \to \N$ such that $s_{\psi(f(j))} \notin W_i$ for all $j \in \N$; set $\mathrm{next}(i, \psi) = \psi \circ f$.
+\end{itemize}
+In both cases $\mathrm{range}(\mathrm{next}(i, \psi)) \subseteq \mathrm{range}(\psi)$. Define $\psi_0 = \mathrm{id}_{\N}$ and $\psi_{i+1} = \mathrm{next}(i, \psi_i)$ recursively. Then the ranges $\mathrm{range}(\psi_i)$ form a decreasing chain of subsets of $\N$. For each $n \in \N$, since $\lim_{j \to \infty} \psi_n(j) = \infty$, pick $j_n \in \N$ with $\psi_n(j_n) \ge n$, and define $\varphi(n) = \psi_n(j_n)$. Then $\varphi(n) \ge n$, so $\lim_{n \to \infty} \varphi(n) = \infty$.
+
+Now let $x \in X$ be a cluster point of $(s_{\varphi(n)})$, and pick $i \in \N$ with $u(i) = x$. For all $n \ge i + 1$, we have $\varphi(n) \in \mathrm{range}(\psi_n) \subseteq \mathrm{range}(\psi_{i+1})$. In the second branch of the definition of $\psi_{i+1}$, there is a neighbourhood $W_i$ of $x$ avoiding $s_m$ for all $m \in \mathrm{range}(\psi_{i+1})$, so $s_{\varphi(n)} \notin W_i$ for all $n \ge i + 1$, contradicting that $x$ is a cluster point of $(s_{\varphi(n)})$. Hence the first branch must hold: $(s_{\psi_{i+1}(l)})_{l \in \N}$ converges to $x$. Given any neighbourhood $U$ of $x$, pick $k \in \N$ so that $s_{\psi_{i+1}(l)} \in U$ for all $l \ge k$. Let $M = \max\{\psi_{i+1}(l) : l < k\}$ (or $0$ if $k = 0$). For all sufficiently large $n$, we have both $n \ge i + 1$ and $\varphi(n) > M$; writing $\varphi(n) = \psi_{i+1}(l)$, we must have $l \ge k$, hence $s_{\varphi(n)} \in U$. Thus $(s_{\varphi(n)})$ converges to $x$.
+\end{proof}
+
+\begin{lemma}[Directedness of cluster points]\label{lem:countable-directed}
+Let $X$ be a coherent space, let $K \subseteq X$ be saturated, and let $(s_n)_{n \in \N}$ be a sequence in $K$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item every cluster point of $(s_n)$ is a limit of $(s_n)$; and
+  \item no point of $K$ is a cluster point of $(s_n)$.
+\end{enumerate}
+Then the set $D = \{p \in X : p \text{ is a cluster point of } (s_n)\}$, if nonempty, is directed under $\le$.
+\end{lemma}
+
+\begin{proof}
+Let $x, y \in D$. By (i), $(s_n)$ converges to both $x$ and $y$, so $\{x\} \cup \{s_n : n \in \N\}$ and $\{y\} \cup \{s_n : n \in \N\}$ are compact. By \cref{lem:sat-compact}, their saturations
+\[
+  A_x = \up\bigl(\{x\} \cup \{s_n : n \in \N\}\bigr)
+  \qquad\text{and}\qquad
+  A_y = \up\bigl(\{y\} \cup \{s_n : n \in \N\}\bigr)
+\]
+are compact and saturated. By coherence, $A_x \cap A_y$ is compact. Since $s_n \in A_x \cap A_y$ for every $n \in \N$, the sequence $(s_n)$ has a cluster point $z \in A_x \cap A_y$.
+
+We claim that $x \le z$. Since $z \in A_x$, either $x \le z$ or $s_i \le z$ for some $i \in \N$. In the latter case, because $s_i \in K$ and $K$ is saturated, we would obtain $z \in K$, contradicting (ii) since $z$ is a cluster point of $(s_n)$. Thus $x \le z$, and symmetrically $y \le z$. Hence $z \in D$ is an upper bound for $x$ and $y$ in $D$.
+\end{proof}
+
+\begin{proposition}[Compactness of way-below intersections]\label{prop:countable-compact}
+Let $X$ be a countable, coherent $d$-space, and let $\mathcal{B}$ be a nonempty family of open subsets of $X$ whose intersection $K = \bigcap \mathcal{B}$ satisfies $K \ll O$ for every $O \in \mathcal{B}$. Then $K$ is compact.
+\end{proposition}
+
+\begin{proof}
+Because $K$ is an intersection of open sets, $K$ is saturated. Since $K$ is countable, it is Lindel\"of, so to show that $K$ is compact it suffices to prove that $K$ is countably compact, i.e., every sequence $(s_n)$ in $K$ has a cluster point in $K$.
+
+Suppose for contradiction that $(s_n)$ is a sequence in $K$ with no cluster point in $K$. By \cref{lem:thinning}, choose $\varphi : \N \to \N$ with $\lim_{n \to \infty} \varphi(n) = \infty$ such that every cluster point of $t_n = s_{\varphi(n)}$ is a limit of $(t_n)$. Every cluster point of $(t_n)$ is also a cluster point of $(s_n)$, so $(t_n)$ has no cluster point in $K$. Let $D$ be the set of cluster points of $(t_n)$.
+
+For every $O \in \mathcal{B}$, since $K \ll O$ and $t_n \in K$ for all $n$, \cref{lem:wb-cluster}(i) yields a point $p_O \in O \cap D$. In particular, since $\mathcal{B}$ is nonempty, $D$ is nonempty. By \cref{lem:countable-directed}, $D$ is directed under $\le$. Since $X$ is a $d$-space, $D$ has a least upper bound $q \in \cl{D}$. Because the set $D$ of cluster points of $(t_n)$ is closed, we have $q \in D$. For every $O \in \mathcal{B}$, we have $p_O \in O$ and $p_O \le q$, whence $q \in O$ because $O$ is open. Therefore $q \in \bigcap \mathcal{B} = K$, contradicting that $(t_n)$ has no cluster point in $K$.
+\end{proof}
+
+\begin{proof}[Proof of the local-compactness part of \cref{thm:countable-main}]
+Let $X$ be a countable, coherent, core-compact $d$-space, let $x \in X$, and let $U$ be an open neighbourhood of $x$. By core-compactness, choose an open set $V$ with $x \in V$ and $V \ll U$. Set
+\[
+  \mathcal{B} = \{O \subseteq X : O \text{ is open and } V \ll O\},
+  \qquad
+  K = \bigcap \mathcal{B}.
+\]
+Then $U \in \mathcal{B}$ (so $\mathcal{B}$ is nonempty), $V \subseteq K \subseteq U$ (so $K$ is a neighbourhood of $x$ contained in $U$), and for every $O \in \mathcal{B}$, \cref{lem:interpolate} yields an open $W \in \mathcal{B}$ with $V \ll W \ll O$, whence $K \subseteq W \ll O$ and thus $K \ll O$. By \cref{prop:countable-compact}, $K$ is compact.
+\end{proof}
+
+In fact, countability allows us to upgrade local compactness to a basis of compact \emph{open} sets.
+
+\begin{lemma}[Open way-below intersections]\label{lem:open-inter}
+Let $X$ be a countable core-compact space, let $U \subseteq X$ be open, and let $x \in U$. There exists a sequence $(A_n)_{n \in \N}$ of open subsets of $X$ such that $A_0 = U$, $A_{n+1} \ll A_n$ for all $n \in \N$, $x \in \bigcap_{n \in \N} A_n$, and $\bigcap_{n \in \N} A_n$ is open.
+\end{lemma}
+
+\begin{proof}
+Fix a surjection $e : \N \to X$. By core-compactness, pick an open set $V$ with $x \in V$ and $V \ll U$. Consider pairs $(L, R)$ of open sets with $L \ll R$. Given $n \in \N$ and such a pair $(L, R)$, \cref{lem:interpolate} gives an open set $B$ with $L \ll B \ll R$:
+\begin{itemize}
+  \item if $e(n) \in B$, apply \cref{lem:interpolate} again to find an open set $C$ with $B \ll C \ll R$, and define $\mathrm{step}(n, (L, R)) = (B, C)$;
+  \item if $e(n) \notin B$, define $\mathrm{step}(n, (L, R)) = (L, B)$.
+\end{itemize}
+In both cases, writing $(L', R') = \mathrm{step}(n, (L, R))$, we have $L \subseteq L'$, $R' \ll R$, and $e(n) \in R' \implies e(n) \in L'$. Starting from $(L_0, R_0) = (V, U)$ and setting $(L_{n+1}, R_{n+1}) = \mathrm{step}(n, (L_n, R_n))$, we obtain an increasing sequence $(L_n)$ and a decreasing sequence $(R_n)$ of open sets with $L_n \ll R_n$ and $R_{n+1} \ll R_n$ for all $n$.
+
+We claim that $\bigcap_{n \in \N} R_n = \bigcup_{n \in \N} L_n$. If $y \in \bigcup_{n \in \N} L_n$, pick $i$ with $y \in L_i$; then for every $j \in \N$, letting $m = \max(i, j)$, we have $y \in L_i \subseteq L_m \subseteq R_m \subseteq R_j$, so $y \in \bigcap_{j \in \N} R_j$. Conversely, if $y \in \bigcap_{n \in \N} R_n$, pick $i$ with $e(i) = y$; then $e(i) \in R_{i+1}$ implies $y = e(i) \in L_{i+1} \subseteq \bigcup_{n \in \N} L_n$. Setting $A_n = R_n$, we have $A_0 = U$, $A_{n+1} \ll A_n$, $x \in L_0 \subseteq \bigcap_{n \in \N} A_n$, and $\bigcap_{n \in \N} A_n = \bigcup_{n \in \N} L_n$ is open.
+\end{proof}
+
+\begin{proof}[Proof of the compact-open basis part of \cref{thm:countable-main}]
+Given $x \in U$ with $U$ open, \cref{lem:open-inter} yields a sequence $(A_n)_{n \in \N}$ of open sets with $A_0 = U$, $A_{n+1} \ll A_n$, $x \in K := \bigcap_{n \in \N} A_n$, and $K$ open. For every $n \in \N$, $K \subseteq A_{n+1} \ll A_n$ implies $K \ll A_n$, so $K$ is compact by \cref{prop:countable-compact}. Since $x \in K \subseteq A_0 = U$, the compact open sets form a basis for $X$. The $T_1$ corollary follows immediately from \cref{lem:t1-dspace}.
+\end{proof}
+
+\section{First-Countable Coherent Core-Compact \texorpdfstring{$d$}{d}-Spaces}\label{sec:first-countable}
+
+We now drop countability of the space and assume only first countability, proving \cref{thm:first-countable-main}. Here ultrafilters replace sequences in the compactness criterion, and first countability enters by building a diagonal sequence converging to two prescribed ultrafilter limits.
+
+\begin{lemma}[Diagonal sequence avoiding cluster points]\label{lem:diagonal}
+Let $X$ be a first-countable space, let $\mathcal{F}$ be an ultrafilter on $X$, and let $K \in \mathcal{F}$ be a set containing no cluster point of $\mathcal{F}$. Suppose $\mathcal{F}$ converges to both $x \in X$ and $y \in X$. Then there exists a sequence $(s_i)_{i \in \N}$ in $K$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $(s_i)$ converges to $x$ and to $y$; and
+  \item for every $i \in \N$, $s_i$ is not a cluster point of $(s_n)_{n \in \N}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $X$ is first-countable, choose decreasing countable neighbourhood bases $(U_i)_{i \in \N}$ at $x$ and $(V_i)_{i \in \N}$ at $y$. Because $\mathcal{F}$ converges to $x$ and $y$, we have $U_i, V_i \in \mathcal{F}$ for every $i \in \N$.
+
+We construct recursively a decreasing sequence of sets $B_i \in \mathcal{F}$, points $s_i \in K$, and closed sets $C_i \in \mathcal{F}$. Set $B_0 = X$. Given $B_i \in \mathcal{F}$, the intersection $B_i \cap K \cap U_i \cap V_i$ belongs to $\mathcal{F}$ and is therefore nonempty; pick $s_i \in B_i \cap K \cap U_i \cap V_i$. Since $s_i \in K$, $s_i$ is not a cluster point of $\mathcal{F}$. Applying \cref{lem:wb-cluster}(ii) to the compact singleton $\{s_i\}$, choose a closed set $C_i \in \mathcal{F}$ with $s_i \notin C_i$, and set $B_{i+1} = B_i \cap C_i \in \mathcal{F}$.
+
+For every $i \in \N$, we have $s_i \in K$, $s_i \in U_i$, and $s_i \in V_i$. Since $(U_i)$ and $(V_i)$ are decreasing neighbourhood bases at $x$ and $y$, $(s_i)$ converges to both $x$ and $y$. Finally, for each $i \in \N$, the set $C_i^c$ is an open neighbourhood of $s_i$; yet for every $j \ge i + 1$, we have $s_j \in B_j \subseteq B_{i+1} \subseteq C_i$, so $s_j \notin C_i^c$. Thus $s_i$ is not a cluster point of $(s_n)$.
+\end{proof}
+
+\begin{theorem}[Directedness of ultrafilter limits]\label{thm:directed-limits}
+Let $X$ be a first-countable coherent space and let $\mathcal{F}$ be an ultrafilter on $X$. Write $D = \{p \in X : p \text{ is a cluster point of } \mathcal{F}\}$. If $D$ is nonempty and $D \notin \mathcal{F}$, then $D$ is directed under $\le$.
+\end{theorem}
+
+\begin{proof}
+Let $x, y \in D$, and suppose for contradiction that no $z \in D$ satisfies both $x \le z$ and $y \le z$. Consider the set $L = \up\{x\} \cap \up\{y\}$. By \cref{lem:sat-compact} and coherence, $L$ is compact. By assumption, no point of $L$ lies in $D$, i.e., $L$ contains no cluster point of $\mathcal{F}$. Applying \cref{lem:wb-cluster}(ii) to $L \ll L$, choose a closed set $C \in \mathcal{F}$ disjoint from $L$.
+
+Since $D \notin \mathcal{F}$ and $\mathcal{F}$ is an ultrafilter, we have $D^c \in \mathcal{F}$, and hence $K := C \cap D^c \in \mathcal{F}$. By definition, $K$ contains no cluster point of $\mathcal{F}$, while $\mathcal{F}$ converges to both $x$ and $y$ (since $x, y \in D$ and $\mathcal{F}$ is an ultrafilter). By \cref{lem:diagonal}, there exists a sequence $(s_i)_{i \in \N}$ in $K$ converging to both $x$ and $y$ such that no $s_i$ is a cluster point of $(s_n)$.
+
+For $p \in \{x, y\}$, the set $\{p\} \cup \{s_i : i \in \N\}$ is compact, so its saturation $A_p = \up(\{p\} \cup \{s_i : i \in \N\})$ is compact and saturated by \cref{lem:sat-compact}. By coherence, $A_x \cap A_y$ is compact, and since $C$ is closed, the intersection $(A_x \cap A_y) \cap C$ is compact. Every term $s_i$ belongs to $(A_x \cap A_y) \cap C$, so $(s_i)$ has a cluster point $z \in (A_x \cap A_y) \cap C$.
+
+We claim that $z \in \up\{x\}$. Since $z \in A_x$, either $x \le z$ or $s_i \le z$ for some $i \in \N$. In the latter case, every open neighbourhood of $s_i$ is also an open neighbourhood of $z$; because $z$ is a cluster point of $(s_n)$, it follows that $s_i$ is also a cluster point of $(s_n)$, contradicting property (ii) of \cref{lem:diagonal}. Hence $x \le z$, and symmetrically $y \le z$. Thus $z \in L \cap C$, contradicting $L \cap C = \emptyset$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:first-countable-main}]
+Let $X$ be a first-countable, coherent, core-compact $d$-space, let $x \in X$, and let $U$ be an open neighbourhood of $x$. By core-compactness, choose an open set $V$ with $x \in V$ and $V \ll U$, and set
+\[
+  \mathcal{B} = \{O \subseteq X : O \text{ is open and } V \ll O\},
+  \qquad
+  K = \bigcap \mathcal{B}.
+\]
+As in \cref{sec:countable}, $V \subseteq K \subseteq U$ and $K \ll O$ for every $O \in \mathcal{B}$. To prove that $K$ is compact, let $\mathcal{F}$ be an ultrafilter on $X$ with $K \in \mathcal{F}$; we must show that $\mathcal{F}$ converges to some point of $K$.
+
+Let $D = \{p \in X : p \text{ is a cluster point of } \mathcal{F}\}$. If $D \in \mathcal{F}$, then $K \cap D \in \mathcal{F}$ is nonempty, and any $z \in K \cap D$ is a limit of $\mathcal{F}$ in $K$. Suppose therefore that $D \notin \mathcal{F}$. For every $O \in \mathcal{B}$, we claim that $O \cap D \neq \emptyset$: otherwise \cref{lem:wb-cluster}(ii) applied to $K \ll O$ would yield a closed set $C \in \mathcal{F}$ disjoint from $K$, contradicting $C \cap K \in \mathcal{F}$. In particular, taking $O = U \in \mathcal{B}$ shows that $D$ is nonempty.
+
+By \cref{thm:directed-limits}, $D$ is directed under $\le$. Since $X$ is a $d$-space, $D$ has a least upper bound $q \in \cl{D}$. Because $D$ is closed, $q \in D$, so $\mathcal{F}$ converges to $q$. Finally, for each $O \in \mathcal{B}$, pick $z \in O \cap D$; then $z \le q$ and $O$ is open, so $q \in O$. Thus $q \in \bigcap \mathcal{B} = K$, completing the proof. The $T_1$ corollary follows from \cref{lem:t1-dspace}.
+\end{proof}
+
+\section{The Coded Cylinder Space: Coherence Cannot Be Dropped}\label{sec:coded-cylinder}
+
+We now prove \cref{thm:coded-cylinder-main} by constructing a countable, second-countable, $T_1$, core-compact space whose coherence failure is witnessed directly and in which the root has no compact neighbourhood.
+
+\subsection{Construction}
+
+Let $\Paths = \{0, 1\}^{\N}$ be the Cantor space of infinite binary sequences, endowed with the product topology of the discrete two-point space $\{0, 1\}$. For $p \in \Paths$ and $n \in \N$, write
+\[
+  \cyl(p, n) = \{q \in \Paths : q(i) = p(i) \text{ for all } i < n\}
+\]
+for the clopen cylinder of length $n$ around $p$.
+
+Let $X$ be the countable set of all finite binary words $x = (b_0, \dots, b_{d-1})$ of length $|x| = d \in \N$. Write $r = \varepsilon \in X$ for the empty word (the \emph{root}, of length $0$). For $p \in \Paths$ and $n \in \N$, write $p \upharpoonright n = (p(0), \dots, p(n-1)) \in X$ for the length-$n$ prefix of $p$.
+
+Fix an injection $\operatorname{idx} : X \to \N$ and let $\langle \cdot, \cdot \rangle : \N \times \N \to \N$ be the Cantor pairing bijection, which satisfies $a \le \langle a, b \rangle$ and $b \le \langle a, b \rangle$ for all $a, b \in \N$. Define the \emph{code position} of a word $x \in X$ by
+\[
+  \operatorname{pos}(x) = \langle |x|,\, \operatorname{idx}(x) \rangle.
+\]
+Then $\operatorname{pos} : X \to \N$ is injective and $|x| \le \operatorname{pos}(x)$ for every $x \in X$.
+
+Fix a surjection $\lambda_0 : \N \to \Q \times \Q \times \N$, and define $\lambda(n) = \lambda_0(\pi_1(n))$, where $\pi_1 : \N \to \N$ is the first unpairing projection of $\langle \cdot, \cdot \rangle$. Write $\lambda(n) = (h_n, r_n, N_n)$. By construction, every triple $(q, r', N) \in \Q \times \Q \times \N$ repeats at arbitrarily large depths: for every $d \in \N$, choosing $k \in \N$ with $\lambda_0(k) = (q, r', N)$ and setting $n = \langle k, d + 1 \rangle$ gives $n > d$ and $\lambda(n) = (q, r', N)$. Define the \emph{height} of a word $x \in X$ by
+\[
+  h(x) = h_{|x|} \in \Q.
+\]
+
+For $p \in \Paths$, $q, r' \in \Q$, and $N \in \N$, say that $p$ is \emph{full on $(q, r')$ above $N$}, written $\operatorname{full}(p, q, r', N)$, if
+\[
+  \forall k \ge N,\quad q < h_k < r' \implies p(\operatorname{pos}(p \upharpoonright k)) = 1.
+\]
+Define the \emph{support} $\supp(x) \subseteq \Paths$ of a word $x = (b_0, \dots, b_{d-1}) \in X$ to be the set of all $p \in \Paths$ such that $p \upharpoonright d = x$ and at least one of the following holds:
+\begin{enumerate}[label=(\alph*)]
+  \item $d = 0$ (i.e., $x = \varepsilon$);
+  \item $p(\operatorname{pos}(x)) = 0$; or
+  \item $h_d < r_d$ and $\operatorname{full}(p, h_d, r_d, N_d)$.
+\end{enumerate}
+
+\begin{lemma}[Properties of supports]\label{lem:supp}
+For every $x \in X$:
+\begin{enumerate}[label=(\roman*)]
+  \item $\supp(x)$ is a nonempty closed subset of $\Paths$, and $\supp(\varepsilon) = \Paths$;
+  \item if $p \in \supp(x)$, then $\supp(x) \subseteq \cyl(p, |x|)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), given $x = (b_0, \dots, b_{d-1})$, define $p \in \Paths$ by $p(i) = b_i$ for $i < d$ and $p(i) = 0$ for $i \ge d$. Since $\operatorname{pos}(x) \ge d$, we have $p(\operatorname{pos}(x)) = 0$, so $p \in \supp(x)$ by (b). Condition (a) gives $\supp(\varepsilon) = \Paths$. To see that $\supp(x)$ is closed in $\Paths$, observe that $\{p : p \upharpoonright d = x\}$ and $\{p : p(\operatorname{pos}(x)) = 0\}$ are clopen, and for each fixed $k \in \N$ the map $p \mapsto p(\operatorname{pos}(p \upharpoonright k))$ is continuous (it depends only on $p \upharpoonright k$ and the single coordinate $\operatorname{pos}(p \upharpoonright k)$); hence $\{p : \operatorname{full}(p, h_d, r_d, N_d)\}$ is an intersection of closed sets, and $\supp(x)$ is closed. Part (ii) is immediate from the prefix requirement $q \upharpoonright |x| = x = p \upharpoonright |x|$.
+\end{proof}
+
+\begin{lemma}[Deep supported words]\label{lem:deep-word}
+Let $p \in \Paths$, $a, b \in \Q$ with $a < b$, and $d \in \N$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $\operatorname{full}(p, a, b, N)$ holds for some $N \in \N$, then there exists $n > d$ such that $a < h(p \upharpoonright n) < b$, $p \in \supp(p \upharpoonright n)$, and $p(\operatorname{pos}(p \upharpoonright n)) = 1$.
+  \item Unconditionally, there exists $n > d$ such that $a < h(p \upharpoonright n) < b$ and $p \in \supp(p \upharpoonright n)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), pick $q \in \Q$ with $a < q < b$, and choose $n > \max(N, d)$ with $\lambda(n) = (q, b, N)$. Then $h(p \upharpoonright n) = q \in (a, b)$, and $p(\operatorname{pos}(p \upharpoonright n)) = 1$ by $\operatorname{full}(p, a, b, N)$ since $n \ge N$. Moreover, $h_n = q < b = r_n$, and $\operatorname{full}(p, q, b, N)$ follows from $\operatorname{full}(p, a, b, N)$ since $a < q$; thus $p \in \supp(p \upharpoonright n)$ by condition (c).
+
+For (ii), if $\operatorname{full}(p, a, b, d + 1)$ holds, apply (i). Otherwise, there exists $n \ge d + 1$ with $a < h_n < b$ and $p(\operatorname{pos}(p \upharpoonright n)) = 0$, which gives $p \in \supp(p \upharpoonright n)$ by condition (b).
+\end{proof}
+
+Now define the \emph{basic sets} in $X$: for each clopen subset $U \subseteq \Paths$, each rational $a \in \Q$, and each finite subset $F \subseteq X$, put
+\[
+  B(U, a, F) = \{x \in X : \supp(x) \subseteq U,\ h(x) < a,\text{ and } x \notin F\}.
+\]
+Since $B(U, a, F) \cap B(V, b, G) = B(U \cap V, \min(a, b), F \cup G)$ and $x \in B(\Paths, h(x) + 1, \emptyset)$ for every $x \in X$, the family $\{B(U, a, F)\}$ is a basis for a topology on $X$. Because $\Paths$ is second-countable and compact, it has only countably many clopen subsets; since $\Q$ and the finite subsets of $X$ are countable, this basis is countable, so $X$ is second-countable. Moreover, for distinct $x, y \in X$, $B(\Paths, h(y) + 1, \{x\})$ is an open neighbourhood of $y$ omitting $x$, so $X$ is $T_1$ (and hence a $d$-space by \cref{lem:t1-dspace}).
+
+\subsection{Core-compactness}
+
+\begin{proposition}\label{prop:coded-core-compact}
+For every clopen $U \subseteq \Paths$, every $a, b \in \Q$ with $a < b$, and every finite $F \subseteq X$, we have $B(U, a, F) \ll B(U, b, F)$. Consequently, $X$ is core-compact.
+\end{proposition}
+
+\begin{proof}
+Clearly $B(U, a, F) \subseteq B(U, b, F)$. Let $\mathcal{W}$ be an open cover of $B(U, b, F)$.
+
+We first establish a local patching claim: for each $p \in U$, there exist $W_p \in \mathcal{W}$ and $k_p \in \N$ such that every $x \in X$ with $h(x) < a$, $|x| > k_p$, and $\supp(x) \cap \cyl(p, k_p) \neq \emptyset$ belongs to $W_p$. Indeed, since $U$ is open in $\Paths$, pick $d \in \N$ with $\cyl(p, d) \subseteq U$, and let $l = \max(\{0\} \cup \{|y| : y \in F\})$. By \cref{lem:deep-word}(ii), pick $n > \max(d, l)$ with $a < h(p \upharpoonright n) < b$ and $p \in \supp(p \upharpoonright n)$. By \cref{lem:supp}(ii), $\supp(p \upharpoonright n) \subseteq \cyl(p, n) \subseteq \cyl(p, d) \subseteq U$; also $h(p \upharpoonright n) < b$ and $|p \upharpoonright n| = n > l$ forces $p \upharpoonright n \notin F$. Hence $p \upharpoonright n \in B(U, b, F)$, so there exists $W_p \in \mathcal{W}$ containing $p \upharpoonright n$. Choose a basic set $B(V, c, G) \subseteq W_p$ containing $p \upharpoonright n$. Then $p \in \supp(p \upharpoonright n) \subseteq V$, so pick $e \in \N$ with $\cyl(p, e) \subseteq V$, and let $j = \max(\{0\} \cup \{|y| : y \in G\})$. Put $k_p = \max(e, j)$. Now let $x \in X$ satisfy $h(x) < a$, $|x| > k_p$, and $z \in \supp(x) \cap \cyl(p, k_p)$. Then
+\[
+  \supp(x) \subseteq \cyl(z, |x|) \subseteq \cyl(z, k_p) = \cyl(p, k_p) \subseteq \cyl(p, e) \subseteq V,
+\]
+$h(x) < a < h(p \upharpoonright n) < c$, and $|x| > k_p \ge j$ forces $x \notin G$. Hence $x \in B(V, c, G) \subseteq W_p$, proving the claim.
+
+Since $U$ is a closed subset of the compact space $\Paths$, $U$ is compact, so the open cover $\{\cyl(p, k_p) : p \in U\}$ of $U$ has a finite subcover $\{\cyl(p, k_p) : p \in I\}$ for a finite set $I \subseteq U$. Set $N = \max(\{0\} \cup \{k_p : p \in I\})$. Every word $x \in B(U, a, F)$ with $|x| > N$ has some $z \in \supp(x) \subseteq U$ by \cref{lem:supp}(i); picking $p \in I$ with $z \in \cyl(p, k_p)$ gives $|x| > N \ge k_p$ and hence $x \in W_p$. Thus $B(U, a, F) \setminus \bigcup_{p \in I} W_p$ consists solely of words of length at most $N$, which is a finite set. Covering those finitely many remaining points by a finite subfamily $\mathcal{J} \subseteq \mathcal{W}$ gives the finite subcover $\{W_p : p \in I\} \cup \mathcal{J}$ of $B(U, a, F)$.
+
+Finally, for any open $O \subseteq X$ and $x \in O$, choose $B(U, b, F) \subseteq O$ containing $x$, pick $a \in \Q$ with $h(x) < a < b$, and note that $x \in B(U, a, F) \ll B(U, b, F) \subseteq O$. Thus $X$ is core-compact.
+\end{proof}
+
+\subsection{Failure of weak local compactness and coherence}
+
+\begin{lemma}[Closed slices and upper semicontinuity]\label{lem:slice-usc}
+\begin{enumerate}[label=(\roman*)]
+  \item For every $p \in \Paths$, the slice $S_p = \{x \in X : p \in \supp(x)\}$ is closed in $X$.
+  \item The height function $h : X \to \Q$ is upper semicontinuous: for every $a \in \Q$, the set $\{x \in X : h(x) < a\} = B(\Paths, a, \emptyset)$ is open. Consequently, $h$ attains a maximum on every nonempty compact subset of $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), let $x \notin S_p$, so $p \notin \supp(x)$. Since $\supp(x)$ is closed in $\Paths$ by \cref{lem:supp}(i), there exists $n \in \N$ with $\cyl(p, n) \cap \supp(x) = \emptyset$. Setting $U = \Paths \setminus \cyl(p, n)$, which is clopen, we see that $B(U, h(x) + 1, \emptyset)$ is an open neighbourhood of $x$ disjoint from $S_p$. Part (ii) is immediate from the definition of $B(\Paths, a, \emptyset)$: if $K \subseteq X$ is nonempty and compact and $h$ had no maximum on $K$, then $\{B(\Paths, h(y), \emptyset) : y \in K\}$ would be an open cover of $K$ with no finite subcover.
+\end{proof}
+
+\begin{proposition}\label{prop:not-wlc}
+No neighbourhood of the root $\varepsilon \in X$ is compact. In particular, $X$ is not weakly locally compact (and hence not locally compact).
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that $K$ is a compact neighbourhood of $\varepsilon$. Since $\operatorname{pos} : X \to \N$ is injective, we may define a path $p \in \Paths$ coding $K$: set $p(m) = 1$ if $m = \operatorname{pos}(x)$ for some $x \in K$, and $p(m) = 0$ otherwise. Thus $p(\operatorname{pos}(x)) = 1 \iff x \in K$ for all $x \in X$.
+
+By \cref{lem:slice-usc}(i), $K \cap S_p$ is compact, and it contains $\varepsilon$ since $\supp(\varepsilon) = \Paths$. By \cref{lem:slice-usc}(ii), choose $x \in K \cap S_p$ maximizing $h$ on $K \cap S_p$. We claim there exist $b \in \Q$ and $N \in \N$ with $h(x) < b$ and $\operatorname{full}(p, h(x), b, N)$. Consider the three clauses in the definition of $p \in \supp(x)$:
+\begin{itemize}
+  \item If $|x| = 0$, then $h(x) = h(\varepsilon)$. Since $K$ is a neighbourhood of $\varepsilon$, pick a basic open set $B(U, b, F) \subseteq K$ containing $\varepsilon$. Since $\Paths = \supp(\varepsilon) \subseteq U$, we have $U = \Paths$ and $h(\varepsilon) < b$. Setting $N = 1 + \max(\{0\} \cup \{|y| : y \in F\})$, every $k \ge N$ with $h_k < b$ satisfies $p \upharpoonright k \in B(\Paths, b, F) \subseteq K$, whence $p(\operatorname{pos}(p \upharpoonright k)) = 1$. Thus $\operatorname{full}(p, h(x), b, N)$ holds.
+  \item Clause (b), $p(\operatorname{pos}(x)) = 0$, is impossible because $x \in K$ forces $p(\operatorname{pos}(x)) = 1$.
+  \item If clause (c) holds, we immediately have $h(x) < r_{|x|}$ and $\operatorname{full}(p, h(x), r_{|x|}, N_{|x|})$.
+\end{itemize}
+In all cases, \cref{lem:deep-word}(i) yields $n > 0$ such that $h(x) < h(p \upharpoonright n) < b$, $p \in \supp(p \upharpoonright n)$, and $p(\operatorname{pos}(p \upharpoonright n)) = 1$. By the coding property of $p$, $p \upharpoonright n \in K \cap S_p$ has strictly greater height than $x$, contradicting the maximality of $h(x)$.
+\end{proof}
+
+\begin{proposition}\label{prop:not-coherent}
+For every $p \in \Paths$, there exist compact saturated sets $K_1, K_2 \subseteq X$ whose intersection $K_1 \cap K_2 = \{y \in S_p : h(y) < 0\}$ is not compact. In particular, $X$ is not coherent.
+\end{proposition}
+
+\begin{proof}
+We first note a local convergence fact: if $p \in \supp(x)$ and $W$ is a neighbourhood of $x$, then there exists $m \in \N$ such that every $y \in S_p$ with $|y| > m$ and $h(y) \le h(x)$ belongs to $W$. Indeed, choosing $B(U, c, F) \subseteq W$ containing $x$, we have $p \in \supp(x) \subseteq U$, so pick $m_1$ with $\cyl(p, m_1) \subseteq U$, let $m_2 = \max(\{0\} \cup \{|z| : z \in F\})$, and set $m = \max(m_1, m_2)$. For any $y \in S_p$ with $|y| > m$ and $h(y) \le h(x)$, we have $\supp(y) \subseteq \cyl(p, |y|) \subseteq \cyl(p, m_1) \subseteq U$, $h(y) \le h(x) < c$, and $y \notin F$, so $y \in B(U, c, F) \subseteq W$.
+
+It follows that for any $x \in S_p$ and any $a \le h(x)$, the set $K(x, a) = \{x\} \cup \{y \in S_p : h(y) < a\}$ is compact: any open neighbourhood of $x$ contains all but those elements of $K(x, a)$ of length at most some $m$, and there are only finitely many binary words of length at most $m$.
+
+Now fix $p \in \Paths$. By \cref{lem:deep-word}(ii), choose $n, m \in \N$ such that $x_1 = p \upharpoonright n$ and $x_2 = p \upharpoonright m$ both lie in $S_p$, with $0 < h(x_1) < 1$ and $1 < h(x_2) < 2$. Then $x_1 \neq x_2$. Set $S = \{y \in S_p : h(y) < 0\}$, $K_1 = \{x_1\} \cup S$, and $K_2 = \{x_2\} \cup S$. Both $K_1$ and $K_2$ are compact by the preceding paragraph, and saturated because $X$ is $T_1$. Their intersection is $K_1 \cap K_2 = S$. By \cref{lem:deep-word}(ii) with $(-1, 0)$, $S$ is nonempty; yet for every $y \in S$, applying \cref{lem:deep-word}(ii) to $(h(y), 0)$ produces $z \in S$ with $h(z) > h(y)$, so $h$ has no maximum on $S$. By \cref{lem:slice-usc}(ii), $S$ is not compact.
+\end{proof}
+
+\subsection{Prescribing compactness and the Baire property}
+
+To complete \cref{thm:coded-cylinder-main}, we show that all four combinations of compactness and the Baire property occur among countable, second-countable, $T_1$, core-compact, non-locally-compact spaces.
+
+First, $X$ itself is noncompact (being not weakly locally compact) and fails to be a Baire space: every open neighbourhood of any $x \in X$ contains words of strictly greater length (by \cref{lem:deep-word}(ii) and the convergence fact in \cref{prop:not-coherent}), so $X$ has no isolated points; since $X$ is countable and $T_1$, $X$ is meagre in itself.
+
+Second, given any topological space $Y$, let $Y^* = Y \cup \{\infty\}$ ($\infty \notin Y$) be its \emph{cofinite-point compactification}, where $W \subseteq Y^*$ is open if and only if $W \cap Y$ is open in $Y$ and $\infty \in W \implies Y^* \setminus W$ is finite. Then $Y$ embeds as an open subspace of $Y^*$, every subset containing $\infty$ is compact, and $Y^*$ is compact. Countability, second countability (when $Y$ is countable and second-countable, the cofinite open sets containing $\infty$ form a countable family), $T_1$, core-compactness, local compactness, and the Baire property all pass from $Y$ to $Y^*$ (and local compactness, coherence, and the Baire property pass back to the open subspace $Y$). Thus $X^*$ is compact, non-Baire, countable, second-countable, $T_1$, core-compact, and not locally compact.
+
+Third, given any space $Y$, let $A(Y) = Y \times \{0, 1\}$ be its \emph{Alexandroff duplicate}, where points of $Y \times \{1\}$ are isolated and basic open neighbourhoods of $(y, 0)$ have the form $(U \times \{0, 1\}) \setminus F$ for $U$ open in $Y$ containing $y$ and $F \subseteq Y \times \{1\}$ finite. Because $Y \times \{1\}$ is a dense open set of isolated points, $A(Y)$ is always a Baire space. When $Y$ is countable and second-countable, $A(Y)$ is countable and second-countable; moreover, $T_1$, compactness, core-compactness, and failure of local compactness and coherence all transfer from $Y$ to $A(Y)$. Applying $A(\cdot)$ to $X$ and $X^*$ yields the noncompact Baire and compact Baire variants, completing the proof of \cref{thm:coded-cylinder-main}.
+
+\section{The Open Frontier}\label{sec:frontier}
+
+\Cref{thm:countable-main,thm:first-countable-main}, together with the Hofmann--Lawson theorem (sober and core-compact implies locally compact) and the Lawson--Wu--Xi / Shen--Xi--Xu--Zhao theorem (well-filtered and core-compact implies locally compact), sharply constrain where coherent, core-compact spaces without local compactness can exist. Every such space must fail to be well-filtered, and if it is a $d$-space then it must be both \emph{uncountable} and \emph{not first-countable}.
+
+Across the standard lattice of non-Hausdorff domain-theoretic properties (under ambient $T_0$: core-compactness, local compactness, coherence, sobriety, well-filteredness, the $d$-space and Scott-topology axioms, $T_D$, $T_1$, countability, first and second countability, compactness, and the Baire property), twenty-one combinations remain unresolved. Exactly eleven of these twenty-one problems form the surviving \emph{coherent core-compact non-locally-compact frontier}, split cleanly into two branches.
+
+\subsection{Branch I: Second-countable non-\texorpdfstring{$d$}{d}-spaces (3 problems)}
+
+When the $d$-space axiom is dropped, \cref{thm:countable-main,thm:first-countable-main} do not apply, and non-first-countable examples (even countable ones) exist. What remains open in the non-$d$-space regime is the \emph{second-countable} case:
+
+\begin{openproblem}[Second-countable non-$d$-spaces]\label{oq:non-dspace}
+Does there exist a coherent, core-compact, second-countable, non-locally-compact (non-$d$-space, non-Scott, noncompact, non-Baire) $T_0$ space in any of the following three regimes?
+\begin{enumerate}[label=(\roman*)]
+  \item countable and non-$T_D$ (\TbeOp{6088});
+  \item countable and $T_D$ (\TbeOp{6138});
+  \item uncountable and $T_D$ (\TbeOp{6134}).
+\end{enumerate}
+\end{openproblem}
+
+In each of these three cases, the corresponding compact and Baire variants have already been shown to be equivalent to the noncompact non-Baire representative listed above. As \cref{sec:coded-cylinder} illustrates, the coded cylinder construction realizes the countable second-countable non-locally-compact profile without coherence, so the obstruction in \cref{oq:non-dspace} is specifically reconciling second countability with coherence while destroying local compactness.
+
+\subsection{Branch II: Uncountable non-first-countable \texorpdfstring{$d$}{d}-spaces (8 problems)}
+
+In the $d$-space regime, \cref{thm:countable-main,thm:first-countable-main} eliminate all countable and all first-countable profiles. Every surviving candidate must therefore be uncountable and fail first countability (and fail well-filteredness). The eight open problems partition by separation ($T_1$, $T_D$ without $T_1$, and non-$T_D$) and whether the topology is the Scott topology of its specialization order:
+
+\begin{openproblem}[Coherent core-compact $d$-spaces without local compactness]\label{oq:dspace}
+Does there exist an uncountable, non-first-countable, coherent, core-compact, non-locally-compact $d$-space in any of the following regimes?
+\begin{enumerate}[label=(\roman*)]
+  \item non-$T_D$, non-Scott, noncompact, non-Baire (\TbeOp{6106});
+  \item non-$T_D$, Scott, noncompact, either non-Baire (\TbeOp{6118}) or Baire (\TbeOp{6119});
+  \item $T_D$ (non-$T_1$), non-Scott, noncompact, non-Baire (\TbeOp{6158});
+  \item $T_1$ (hence $T_D$ and non-Scott), in any of the four compactness/Baire combinations: noncompact non-Baire (\TbeOp{6162}), noncompact Baire (\TbeOp{6163}), compact non-Baire (\TbeOp{6164}), or compact Baire (\TbeOp{6165}).
+\end{enumerate}
+\end{openproblem}
+
+The $T_1$ subproblem (\TbeOp{6162}--\TbeOpNum{6165}) is perhaps the single cleanest standalone question left open by our results: \emph{must every coherent, core-compact $T_1$ space be locally compact?} By \cref{thm:countable-main,thm:first-countable-main}, any counterexample must be uncountable and not first-countable, and by Lawson--Wu--Xi~\cite{LawsonWuXi2020} it cannot be well-filtered (in particular, it cannot be KC or Hausdorff).
+
+\begin{table}[ht]
+\centering
+\caption{The eleven surviving open problems in the coherent, core-compact, non-locally-compact frontier.}
+\label{tab:frontier}
+\small
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Problem & Separation & Scott & $d$-space & Compact & Countability & Baire \\
+\midrule
+\TbeOp{6088} & non-$T_D$ & no & no & no & countable, 2nd-ctbl. & no \\
+\TbeOp{6138} & $T_D$, non-$T_1$ & no & no & no & countable, 2nd-ctbl. & no \\
+\TbeOp{6134} & $T_D$, non-$T_1$ & no & no & no & unctbl., 2nd-ctbl. & no \\
+\midrule
+\TbeOp{6106} & non-$T_D$ & no & yes & no & unctbl., not 1st-ctbl. & no \\
+\TbeOp{6118} & non-$T_D$ & yes & yes & no & unctbl., not 1st-ctbl. & no \\
+\TbeOp{6119} & non-$T_D$ & yes & yes & no & unctbl., not 1st-ctbl. & yes \\
+\TbeOp{6158} & $T_D$, non-$T_1$ & no & yes & no & unctbl., not 1st-ctbl. & no \\
+\TbeOp{6162} & $T_1$ & no & yes & no & unctbl., not 1st-ctbl. & no \\
+\TbeOp{6163} & $T_1$ & no & yes & no & unctbl., not 1st-ctbl. & yes \\
+\TbeOp{6164} & $T_1$ & no & yes & yes & unctbl., not 1st-ctbl. & no \\
+\TbeOp{6165} & $T_1$ & no & yes & yes & unctbl., not 1st-ctbl. & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Complementary Scott-dcpo frontier]
+For completeness, the remaining ten open problems of the twenty-one-problem Non-Hausdorff Domain Theory frontier all concern non-sober or non-well-filtered Scott dcpos rather than the gap between core-compactness and local compactness: four ask for first-countable, coherent, noncompact, uncountable Scott dcpos failing well-filteredness and core-compactness (\TbeOp{6110}--\TbeOpNum{6113}); four ask for locally compact, first-countable (not second-countable), noncompact, uncountable, non-sober Scott dcpos, both non-coherent and coherent (\TbeOp{6120}--\TbeOpNum{6123}); and two ask for noncompact, coherent, locally compact, non-sober Scott dcpos without first countability (\TbeOp{6166} and \TbeOp{6167}).
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{GHKLMS2003}
+G.~Gierz, K.~H.~Hofmann, K.~Keimel, J.~D.~Lawson, M.~Mislove, and D.~S.~Scott,
+\emph{Continuous Lattices and Domains},
+Encyclopedia of Mathematics and its Applications, vol.~93,
+Cambridge University Press, Cambridge, 2003.
+
+\bibitem{GoubaultLarrecq2013}
+J.~Goubault-Larrecq,
+\emph{Non-Hausdorff Topology and Domain Theory: Selected Topics in Point-Set Topology},
+New Mathematical Monographs, vol.~22,
+Cambridge University Press, Cambridge, 2013.
+
+\bibitem{HofmannLawson1978}
+K.~H.~Hofmann and J.~D.~Lawson,
+\emph{The spectral theory of distributive continuous lattices},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{246} (1978), 285--310.
+
+\bibitem{HofmannMislove1981}
+K.~H.~Hofmann and M.~W.~Mislove,
+\emph{Local compactness and continuous lattices},
+in: Continuous Lattices (Bremen, 1979), Lecture Notes in Math., vol.~871,
+Springer, Berlin, 1981, pp.~209--248.
+
+\bibitem{JiaJungLi2016}
+X.~Jia, A.~Jung, and Q.~Li,
+\emph{A note on coherence of dcpos},
+Topology Appl.\ \textbf{209} (2016), 235--238.
+
+\bibitem{Lawson1979}
+J.~D.~Lawson,
+\emph{The duality of continuous posets},
+Houston J.\ Math.\ \textbf{5} (1979), no.~3, 357--386.
+
+\bibitem{LawsonWuXi2020}
+J.~Lawson, G.~Wu, and X.~Xi,
+\emph{Well-filtered spaces, compactness, and the lower topology},
+Houston J.\ Math.\ \textbf{46} (2020), no.~1, 283--294.
+
+\bibitem{ShenXiXuZhao2020}
+C.~Shen, X.~Xi, X.~Xu, and D.~Zhao,
+\emph{On open well-filtered spaces},
+Log.\ Methods Comput.\ Sci.\ \textbf{16} (2020), no.~4, Paper No.~18, 1--10.
+
+\bibitem{XiLawson2017}
+X.~Xi and J.~Lawson,
+\emph{On well-filtered spaces and ordered sets},
+Topology Appl.\ \textbf{228} (2017), 139--144.
+
+\end{thebibliography}
+
+\end{document}
