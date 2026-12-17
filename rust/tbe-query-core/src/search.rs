@@ -193,13 +193,18 @@ fn collect_local_hints(
                 collect_local_hints(var, item, rels, family, card_funcs);
             }
         }
-        Formula::Not(inner) => {
-            if let Formula::Atom(Atom::Embeds { source, target, .. }) = inner.as_ref() {
+        Formula::Not(inner) => match inner.as_ref() {
+            Formula::Atom(Atom::Embeds { source, target, .. }) => {
                 if matches!(source, SpaceExpr::Var { name } if name == var) {
                     rels.push(RelHint::NotEmbedsIn(target.clone()));
                 }
             }
-        }
+            Formula::Atom(Atom::CardCmp { left, right, .. }) => {
+                collect_card_funcs_for_var(var, left, card_funcs);
+                collect_card_funcs_for_var(var, right, card_funcs);
+            }
+            _ => {}
+        },
         Formula::Quant {
             quant: Quantifier::Exists,
             var: inner_var,
@@ -484,6 +489,140 @@ fn bits_match(
     true
 }
 
+/// Collect pairs `(f_lo, f_hi, symmetric)` of cardinal functions on `var` whose separation
+/// (`f_lo < f_hi`, or `f_lo != f_hi` when `symmetric = true`) is required by top-level `CardCmp`
+/// or `Not(CardCmp)` conjuncts in `f`.
+fn collect_card_sep_pairs(var: &str, f: &Formula, out: &mut Vec<(String, String, bool)>) {
+    fn func_of<'a>(var: &str, expr: &'a CardExpr) -> Option<&'a str> {
+        match expr {
+            CardExpr::Func { func, space }
+                if matches!(space.as_ref(), SpaceExpr::Var { name } if name == var) =>
+            {
+                Some(func.as_str())
+            }
+            _ => None,
+        }
+    }
+    match f {
+        Formula::And(items) => {
+            for item in items {
+                collect_card_sep_pairs(var, item, out);
+            }
+        }
+        Formula::Atom(Atom::CardCmp { left, op, right }) => {
+            if let (Some(fl), Some(fr)) = (func_of(var, left), func_of(var, right)) {
+                if fl != fr {
+                    match op {
+                        CmpOp::Lt => out.push((fl.to_string(), fr.to_string(), false)),
+                        CmpOp::Gt => out.push((fr.to_string(), fl.to_string(), false)),
+                        CmpOp::Ne => out.push((fl.to_string(), fr.to_string(), true)),
+                        _ => {}
+                    }
+                }
+            }
+        }
+        Formula::Not(inner) => {
+            if let Formula::Atom(Atom::CardCmp { left, op, right }) = inner.as_ref() {
+                if let (Some(fl), Some(fr)) = (func_of(var, left), func_of(var, right)) {
+                    if fl != fr {
+                        match op {
+                            CmpOp::Eq => out.push((fl.to_string(), fr.to_string(), true)),
+                            CmpOp::Ge => out.push((fl.to_string(), fr.to_string(), false)),
+                            CmpOp::Le => out.push((fr.to_string(), fl.to_string(), false)),
+                            _ => {}
+                        }
+                    }
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
+/// Fast O(1) bitmask check: does space `si`'s boolean profile (including active `independent_cases`)
+/// already separate any required `(f_lo, f_hi)` pair via `kb.kb.cardinal_bridges`
+/// (e.g. `f_lo <= aleph0` via `countable-chain-condition` and `f_hi > aleph0` via `~separable`)?
+fn space_separates_card_pairs(
+    si: usize,
+    env: &DpllEnv,
+    pairs: &[(String, String, bool)],
+    kb: &KbIndex,
+) -> bool {
+    if pairs.is_empty() {
+        return false;
+    }
+    let sp = &kb.kb.spaces[si];
+    let has_bit = |pi: usize, want_pos: bool| -> bool {
+        let w = pi / 64;
+        let bit = 1u64 << (pi % 64);
+        let base = if want_pos {
+            (kb.space_pos_bits[si][w] & bit) != 0
+        } else {
+            (kb.space_neg_bits[si][w] & bit) != 0
+        };
+        if base {
+            return true;
+        }
+        if !env.axioms.is_empty() {
+            for ic in &sp.independent_cases {
+                if ic.value == want_pos
+                    && kb.prop_idx.get(&ic.property) == Some(&pi)
+                    && ic.axioms.iter().all(|a| env.axioms.contains(a))
+                {
+                    return true;
+                }
+            }
+        }
+        false
+    };
+    let dir_sep = |f_lo: &str, f_hi: &str| -> bool {
+        for b_lo in &kb.kb.cardinal_bridges {
+            if b_lo.left != f_lo || !matches!(b_lo.op.as_str(), "=" | "<=" | "≤" | "<") {
+                continue;
+            }
+            if let Some(ref dom) = b_lo.domain {
+                if !kb.prop_idx.get(dom).is_some_and(|&di| has_bit(di, true)) {
+                    continue;
+                }
+            }
+            let Some(&pi_lo) = kb.prop_idx.get(&b_lo.property) else {
+                continue;
+            };
+            if !has_bit(pi_lo, true) {
+                continue;
+            }
+            for b_hi in &kb.kb.cardinal_bridges {
+                if b_hi.left != f_hi || b_hi.right != b_lo.right {
+                    continue;
+                }
+                if !matches!(b_hi.op.as_str(), "=" | "<=" | "≤") {
+                    continue;
+                }
+                // `b_hi` false implies `f_hi > threshold` when `b_hi.op` is `<=`, OR when `b_hi.op`
+                // is `=` and `b_hi.right == "aleph0"` for standard invariants floored at `aleph0`.
+                if b_hi.op == "=" && (b_hi.right != "aleph0" || f_hi == "size" || f_hi == "card") {
+                    continue;
+                }
+                if let Some(ref dom) = b_hi.domain {
+                    if !kb.prop_idx.get(dom).is_some_and(|&di| has_bit(di, true)) {
+                        continue;
+                    }
+                }
+                let Some(&pi_hi) = kb.prop_idx.get(&b_hi.property) else {
+                    continue;
+                };
+                if has_bit(pi_hi, false) {
+                    return true;
+                }
+            }
+        }
+        false
+    };
+    pairs
+        .iter()
+        .any(|(fl, fr, sym)| dir_sep(fl, fr) || (*sym && dir_sep(fr, fl)))
+}
+
 /// Generate ranked candidate `SpaceExpr` instantiations for an existential variable `var`.
 pub fn generate_space_candidates(
     env: &DpllEnv,
@@ -494,10 +633,18 @@ pub fn generate_space_candidates(
     kb: &KbIndex,
     budget: SearchBudget,
     deadline: Deadline,
+    allowed_named_spaces: Option<&HashSet<String>>,
 ) -> Result<Vec<SpaceExpr>, String> {
     deadline.check()?;
     let (req_pos, req_neg, rel_hints, family_hint, card_funcs) =
         extract_var_hints(env, var, body, kb);
+    // If bitset propagation already found `P(var) ∧ ¬P(var)` in the active axiom theory,
+    // no space can satisfy `body`; return immediately before scanning spaces or constructions.
+    if (0..kb.prop_words).any(|w| (req_pos[w] & req_neg[w]) != 0) {
+        return Ok(Vec::new());
+    }
+    let mut card_sep_pairs = Vec::new();
+    collect_card_sep_pairs(var, body, &mut card_sep_pairs);
     let op_var_targets = extract_op_var_targets(var, body, kb);
     let mut candidates: Vec<SpaceExpr> = Vec::new();
     let mut seen: HashSet<SpaceExpr> = HashSet::new();
@@ -1282,6 +1429,9 @@ pub fn generate_space_candidates(
         if !sp.requires.iter().all(|r| env.axioms.contains(r)) {
             continue;
         }
+        if allowed_named_spaces.is_some_and(|allowed| !allowed.contains(&sp.id)) {
+            continue;
+        }
         if let Some(ref fam) = family_hint {
             if sp.family.as_deref() != Some(fam.as_str()) {
                 continue;
@@ -1324,9 +1474,18 @@ pub fn generate_space_candidates(
             }
         }
     }
+    let bridge_sep_flags: HashMap<usize, bool> = if card_sep_pairs.is_empty() {
+        HashMap::new()
+    } else {
+        exact_spaces
+            .iter()
+            .map(|&si| (si, space_separates_card_pairs(si, env, &card_sep_pairs, kb)))
+            .collect()
+    };
     exact_spaces.sort_by_key(|&si| {
         let sp = &kb.kb.spaces[si];
-        let card_priority = if card_funcs.is_empty() {
+        let bridge_sep = bridge_sep_flags.get(&si).copied().unwrap_or(false);
+        let card_priority = if card_funcs.is_empty() || bridge_sep {
             0u8
         } else if sp
             .cardinals
@@ -1334,9 +1493,9 @@ pub fn generate_space_candidates(
             .any(|cf| card_funcs.iter().any(|f| cf.left == *f || cf.right == *f))
             || sp.simplicity_rank < 300
         {
-            0u8
-        } else {
             1u8
+        } else {
+            2u8
         };
         (
             card_priority,
@@ -1353,12 +1512,14 @@ pub fn generate_space_candidates(
         if candidates.len() >= budget.max_candidates_per_var {
             break;
         }
-        if !card_funcs.is_empty() {
+        if !card_funcs.is_empty() && allowed_named_spaces.is_none() {
             let sp = &kb.kb.spaces[si];
-            let has_rel_card = sp
-                .cardinals
-                .iter()
-                .any(|cf| card_funcs.iter().any(|f| cf.left == *f || cf.right == *f));
+            let bridge_sep = bridge_sep_flags.get(&si).copied().unwrap_or(false);
+            let has_rel_card = bridge_sep
+                || sp
+                    .cardinals
+                    .iter()
+                    .any(|cf| card_funcs.iter().any(|f| cf.left == *f || cf.right == *f));
             if !has_rel_card {
                 if non_card_count >= 12 {
                     continue;
@@ -1403,7 +1564,7 @@ pub fn generate_space_candidates(
     //    when no named space satisfies the target (or we have fewer than 4 total candidates)!
     let req_contradictory = (0..kb.prop_words).any(|w| (req_pos[w] & req_neg[w]) != 0);
     if !req_contradictory
-        && (exact_count == 0 || candidates.len() < 4)
+        && (exact_count == 0 || candidates.len() < 4.min(budget.max_candidates_per_var))
         && op_var_targets.is_empty()
         && budget.max_construction_depth > 0
         && family_hint.is_none()
