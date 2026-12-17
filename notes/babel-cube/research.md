@@ -136,18 +136,10 @@ The informal proofs are in the session notebooks M1 and C1; C1 is the independen
 
 ## Questions
 
-- **A Brouwer-type characterisation (conjecture).** For nonempty connected finite T₀ spaces
-  $X_0, X_1, \dots$, is $\prod_n X_n \cong \mathcal C$ if and only if every nonempty connected finite
-  T₀ space is a retract of $\prod_n X_n$? The same question can be asked for $\mathcal B$. Here is
-  what is known:
-  - The "only if" direction holds.
-  - The "if" direction holds when every class occurs infinitely often among the factors (the
-    normal form).
-  - The analogue for finite discrete factors and the Cantor set is Brouwer's theorem.
-
-  A further question: is $\mathcal C$ characterised among the second-countable connected spectral
-  spaces by such retract conditions on its compact open subsets? Neither question has been searched
-  for in the literature.
+- **A Brouwer-type characterisation (resolved).**
+  - *Retracts fail even locally on countable products of finite T₀ spaces* (`Theorems/FinitePosetRefinement/BabelTail.lean`, Volume 3 Epilogue): adjoining a two-point chain $m_P < a_P < b_P$ above a point $m_P$ of each factor of $\mathcal C^{\mathbb N}$ (or $\mathcal B^{\mathbb N}$) produces a countable product of nonempty (connected) finite T₀ spaces in which every nonempty (connected) finite T₀ space is a retract of every nonempty open (in particular, compact open) subset, yet the maximal tuple $(b_P)$ has every lower cover midway in a three-point interval, ruling out a homeomorphism with $\mathcal C$ or $\mathcal B$.
+  - *Direct factors characterise both cubes among countable products of finite T₀ spaces* (`Theorems/FinitePosetRefinement/Classification.lean`, `Arbitrary.lean`, Volume 3 Epilogue): a countable product $\prod_n F_n$ of nonempty (connected) finite T₀ spaces is homeomorphic to $\mathcal C$ (respectively $\mathcal B$) iff every nonempty (connected) finite T₀ space is a direct factor.
+  - *Intrinsic Brouwer-type characterisation among all second-countable spectral spaces* (`Theorems/BabelCubeBrouwer.lean`, 2026-12-17): a nonempty second-countable spectral space $X$ is homeomorphic to a countable product of nonempty finite T₀ spaces iff every finite collection of compact open subsets of $X$ depends on a finite T₀ direct factor of $X$ (`DependsOnFiniteFactor`, equivalently every spectral map from $X$ to a finite T₀ space factors through a finite T₀ direct factor, `SpectralMapFactors`). Combining this with the direct-factor classification characterises $\mathcal B$ and $\mathcal C$ intrinsically among all second-countable spectral spaces. Neither condition can be dropped: $\mathcal C \times S_\omega$ and $\mathcal B \times S_\omega$ (where $S_\omega = \omega + 1$ with the Scott topology) are second-countable (connected, resp.) spectral spaces with all (connected) finite T₀ spaces as direct factors and a base of open copies at every point, yet fail to be homeomorphic to any product of finite T₀ spaces because they contain an infinite totally ordered specialisation interval.
 - Whether $\pi_n(\mathcal C)$ contains every $\pi_n(S^k)$ as a direct factor: it would need a
   homeomorphism from the realisation of a finite model of $S^k$ onto the sphere, which the library
   does not have.
@@ -192,5 +184,5 @@ ingredients are standard:
 
 Per the project rules, the pages make no claim that the space is new.
 
-This note was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This note was written by Claude (Anthropic's AI model) and updated by Gemini (Google's AI model)
+working under the direction of David R. MacIver, who reviews it and is responsible for it.

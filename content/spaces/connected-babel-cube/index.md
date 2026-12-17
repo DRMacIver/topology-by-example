@@ -58,6 +58,9 @@ Like the Babel cube it is self-similar: it is
 [homeomorphic to its countable power](results/power.md) and to
 [its product with any countable product of nonempty connected finite T₀ spaces](results/product-with-finite-spaces.md),
 and [every point has a base of open neighbourhoods homeomorphic to it](results/open-copies.md).
+Among second-countable spectral spaces, it is
+[characterised by being nonempty and connected, satisfying finite-factor exhaustion, and having
+every nonempty connected finite T₀ space as a direct factor](results/brouwer-characterisation.md).
 It and the Babel cube are each homeomorphic to a subspace of the other
 ([the Babel cube in the connected cube](results/embeds-babel-cube.md),
 [the connected cube in the Babel cube](../babel-cube/results/embeds-connected-cube.md)), but

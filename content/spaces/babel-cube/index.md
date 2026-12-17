@@ -54,7 +54,10 @@ The Babel cube is strongly self-similar. It is
 [every nonempty compact open subset is homeomorphic to it](results/compact-open-sets.md). It is homeomorphic to
 [the product of the Cantor set and the connected Babel cube](results/cantor-decomposition.md), so
 [its components are copies of the connected Babel cube](results/components.md) and
-[its space of components is the Cantor set](results/component-space.md).
+[its space of components is the Cantor set](results/component-space.md). Among nonempty
+second-countable spectral spaces, it is
+[characterised by finite-factor exhaustion and having every nonempty finite T₀ space as a direct
+factor](results/brouwer-characterisation.md).
 
 The product of the connected factors alone is the
 [connected Babel cube](../connected-babel-cube/index.md). Each of the two spaces is homeomorphic to
