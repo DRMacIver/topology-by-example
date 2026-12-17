@@ -337,12 +337,20 @@ impl RelationGraph {
 
         // Minimal fallback for synthetic unit-test KBs without `relational_cardinal_laws`.
         for e in self.embeds.values() {
-            for &(func, lean) in &[
-                ("size", "Cardinal.mk_le_of_injective hf.injective"),
-                ("card", "TopologyByExample.Cardinals.card_le_of_injective hf.injective"),
-                ("weight", "TopologyByExample.Cardinals.weight_le_of_isEmbedding hf"),
-                ("character", "TopologyByExample.Cardinals.character_le_of_isEmbedding hf"),
-                ("tightness", "TopologyByExample.Cardinals.tightness_le_of_isEmbedding hf"),
+            for &(func, lean, lean_module) in &[
+                ("size", "Cardinal.mk_le_of_injective hf.injective", ""),
+                ("card", "TopologyByExample.Cardinals.card_le_of_injective hf.injective", ""),
+                (
+                    "weight",
+                    "TopologyByExample.Cardinals.Standard.weight_le_of_embedding hf",
+                    "TopologyByExample.Cardinals.ConsolidatedPart10",
+                ),
+                ("character", "TopologyByExample.Cardinals.character_le_of_isEmbedding hf", ""),
+                (
+                    "tightness",
+                    "TopologyByExample.Cardinals.tightness_le_of_isEmbedding hf",
+                    "TopologyByExample.Cardinals.ConsolidatedPart07",
+                ),
             ] {
                 let u = cards.intern(CardKey::Func(e.source, func.to_string()));
                 let v = cards.intern(CardKey::Func(e.target, func.to_string()));
@@ -362,7 +370,7 @@ impl RelationGraph {
                         guards: Vec::new(),
                         desc: format!("{func} is monotone under embedding"),
                         lean: lean.to_string(),
-                        lean_module: String::new(),
+                        lean_module: lean_module.to_string(),
                     },
                 )?;
             }

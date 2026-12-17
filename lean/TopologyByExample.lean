@@ -613,6 +613,7 @@ public import TopologyByExample.Theorems.SetTheoretic.Bundle06
 public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
 public import TopologyByExample.Theorems.Compactness.Bundle08
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.UniversalSpaces
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Slices.FiniteT0.BundlePart11
