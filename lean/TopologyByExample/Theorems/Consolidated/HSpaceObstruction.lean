@@ -57,7 +57,7 @@ private theorem changeCoeff_boundary (f : R →+* S) (n : ℕ)
     changeCoeff f X n (concreteBoundary R X n c) =
       concreteBoundary S X n (changeCoeff f X (n + 1) c) := by
   induction c using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero]
   | add a b ha hb => simp only [map_add, ha, hb]
   | single s r =>
     classical
@@ -78,7 +78,7 @@ private theorem changeCoeff_d (f : R →+* S) (i j : ℕ) (c : ConcreteChain R X
     exact changeCoeff_boundary f j c
   · rw [(concreteSingularChainComplex R X).shape i j h,
       (concreteSingularChainComplex S X).shape i j h]
-    simp
+    simp only [ModuleCat.hom_zero, LinearMap.zero_apply, map_zero]
 
 private theorem quotientCoeff_surjective (I : Ideal ℤ) (j : ℕ) :
     Surjective (changeCoeff (Ideal.Quotient.mk I) X j) :=
@@ -259,7 +259,7 @@ private theorem eulerData_empty (K X : Type) [Field K] [TopologicalSpace X] [IsE
   finite n := by
     have := isEmpty_singularHomology_subsingleton K (X := X) n
     exact module_finite_of_subsingleton
-  euler := by simp [eulerSum]
+  euler := by simp only [eulerSum, Finset.range_zero, Int.reduceNeg, Finset.sum_empty]
 
 private theorem eulerData_contractible (K X : Type) [Field K] [TopologicalSpace X]
     [ContractibleSpace X] : EulerData K X 1 1 := by
@@ -313,7 +313,7 @@ private theorem eulerData_euclSphere (K : Type) [Field K] (k : ℕ) :
         · subst n
           simp [eₖ.finrank_eq]
         have := hzero n h₀ hₖ
-        simp [h₀, hₖ, Module.finrank_eq_zero_of_subsingleton]
+        simp only [Module.finrank_eq_zero_of_subsingleton, h₀, ↓reduceIte, hₖ, add_zero]
       simp only [eulerSum, hrank, Nat.cast_add, mul_add, Finset.sum_add_distrib]
       push_cast
       simp [mul_ite]
@@ -578,7 +578,7 @@ theorem proj_gen_of_ne {m n : ℕ} (h : m ≠ n) (f : C(Delta m, X)) :
 
 @[simp] theorem push_gen {n : ℕ} (f : C(Delta n, X)) (g : C(X, Y)) :
     push g (gen f : Total K X) = gen (g.comp f) := by
-  simp [push, gen]
+  simp only [push, gen, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
 
 @[simp] theorem aug_gen {n : ℕ} (f : C(Delta n, X)) :
     aug (gen f : Total K X) = if n = 0 then 1 else 0 := by
@@ -597,41 +597,42 @@ theorem total_induction {P : Total K X → Prop} (x : Total K X)
 
 @[simp] theorem proj_inc (n : ℕ) (x : ConcreteChain K X n) : proj n (inc n x) = x := by
   induction x using Finsupp.induction_linear with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | single a r => simp [Finsupp.smul_single]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | single a r => simp only [inc_single, map_smul, proj_gen, Finsupp.smul_single, smul_eq_mul,
+      mul_one]
 
 theorem proj_inc_of_ne {m n : ℕ} (h : m ≠ n) (x : ConcreteChain K X m) :
     proj n (inc m x) = 0 := by
   induction x using Finsupp.induction_linear with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | single a r => simp [proj_gen_of_ne h]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb, add_zero]
+  | single a r => simp only [inc_single, map_smul, proj_gen_of_ne h, smul_zero]
 
 @[simp] theorem bd_inc (n : ℕ) (x : ConcreteChain K X (n + 1)) :
     bd (inc (n + 1) x) = inc n (concreteBoundary K X n x) := by
   induction x using Finsupp.induction_linear with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
   | single a r =>
     rw [inc_single, map_smul, bd_gen_succ, ← map_smul, ← map_smul, Finsupp.smul_single,
       smul_eq_mul, mul_one]
 
 @[simp] theorem bd_inc_zero (x : ConcreteChain K X 0) : bd (inc 0 x) = 0 := by
   induction x using Finsupp.induction_linear with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | single a r => simp
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [Nat.reduceAdd, map_add, ha, hb, add_zero]
+  | single a r => simp only [Nat.reduceAdd, inc_single, map_smul, bd_gen_zero, smul_zero]
 
 @[simp] theorem proj_bd (n : ℕ) (x : Total K X) :
     proj n (bd x) = concreteBoundary K X n (proj (n + 1) x) := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | smul r a ha => simp only [map_smul, ha]
   | single m f =>
     cases m with
-    | zero => simp [proj_gen_of_ne (Nat.zero_ne_add_one n)]
+    | zero => simp only [bd_gen_zero, map_zero, proj_gen_of_ne (Nat.zero_ne_add_one n)]
     | succ m =>
       by_cases h : m = n
       · subst m; simp
@@ -640,13 +641,13 @@ theorem proj_inc_of_ne {m n : ℕ} (h : m ≠ n) (x : ConcreteChain K X m) :
 @[simp] theorem proj_push (n : ℕ) (f : C(X, Y)) (x : Total K X) :
     proj n (push f x) = concreteMapChain K f n (proj n x) := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | smul r a ha => simp only [map_smul, ha]
   | single m g =>
     by_cases h : m = n
-    · subst m; simp
-    · simp [proj_gen_of_ne h]
+    · subst m; simp only [push_gen, proj_gen, concreteMapChain_single]
+    · simp only [push_gen, proj_gen_of_ne h, map_zero]
 
 end TopologyByExample.OpenProblems.Solutions.HSpaceObstruction
 
@@ -700,16 +701,16 @@ theorem euler_trace {K X : Type} [Field K] [TopologicalSpace X] (k N : ℕ)
     change t (k + n) - (-1 : K) ^ k * t n = _ at htrace
     have hsign : (-1 : K) ^ (k + n) * (-1 : K) ^ k = (-1 : K) ^ n := by
       rw [pow_add, mul_right_comm, ← mul_pow]
-      simp
+      simp only [mul_neg, mul_one, neg_neg, one_pow, one_mul]
     dsimp only [a, b]
     rw [← htrace, mul_sub, ← mul_assoc, hsign]
   have ha (n : ℕ) (hn : N ≤ n) : a n = 0 := by
     have := hvan n hn
     have heq : (D n).comp (L n) = 0 := LinearMap.ext fun _ ↦ Subsingleton.elim _ _
-    simp [a, t, heq]
+    simp only [heq, map_zero, mul_zero, a, t]
   have hb (n : ℕ) (hn : N ≤ n) : b n = 0 := by
     have := hvan n hn
-    simp [b, Module.finrank_eq_zero_of_subsingleton]
+    simp only [Module.finrank_eq_zero_of_subsingleton, Nat.cast_zero, mul_zero, b]
   have hextend (f : ℕ → K) (hf : ∀ n ≥ N, f n = 0) :
       ∑ n ∈ Finset.range N, f n = ∑ n ∈ Finset.range (k + N), f n :=
     Finset.sum_subset (Finset.range_mono (Nat.le_add_left N k)) fun n _ hn ↦
@@ -756,9 +757,9 @@ theorem ext_proj {x y : Total K X} (h : ∀ n, proj n x = proj n y) : x = y := b
   have he (n : ℕ) (f : C(Delta n, X)) (a : Total K X) :
       proj n a f = a ⟨n, f⟩ := by
     induction a using total_induction with
-    | zero => simp
-    | add a b ha hb => simp [ha, hb]
-    | smul r a ha => simp [ha]
+    | zero => simp only [map_zero, Finsupp.coe_zero, Pi.zero_apply]
+    | add a b ha hb => simp only [map_add, Finsupp.coe_add, Pi.add_apply, ha, hb]
+    | smul r a ha => simp only [map_smul, Finsupp.coe_smul, Pi.smul_apply, ha, smul_eq_mul]
     | single m g =>
       by_cases hm : m = n
       · subst m
@@ -788,113 +789,117 @@ theorem ext_proj {x y : Total K X} (h : ∀ n, proj n x = proj n y) : x = y := b
 @[simp] theorem parity_inc (n : ℕ) (x : ConcreteChain K X n) :
     parity (inc n x) = (-1 : K)^n • inc n x := by
   induction x using Finsupp.induction_linear with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb, smul_add]
+  | zero => simp only [map_zero, smul_zero]
+  | add a b ha hb => simp only [map_add, ha, hb, smul_add]
   | single a r => rw [inc_single, map_smul, parity_gen, smul_comm]
 
 @[simp] theorem parity_bd (x : Total K X) : parity (bd x) = -bd (parity x) := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb, add_comm]
-  | smul r a ha => simp [ha]
+  | zero => simp only [map_zero, neg_zero]
+  | add a b ha hb => simp only [map_add, ha, hb, neg_add_rev, add_comm]
+  | smul r a ha => simp only [map_smul, ha, smul_neg]
   | single m g =>
     cases m with
-    | zero => simp
+    | zero => simp only [bd_gen_zero, map_zero, parity_gen, pow_zero, one_smul, neg_zero]
     | succ n =>
       rw [parity_gen, map_smul, bd_gen_succ, parity_inc, pow_succ, mul_neg_one, neg_smul,
         neg_neg]
 
 @[simp] theorem parity_parity (x : Total K X) : parity (parity x) = x := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
-  | single n f => simp [smul_smul, ← mul_pow]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | smul r a ha => simp only [map_smul, ha]
+  | single n f => simp only [parity_gen, map_smul, smul_smul, ← mul_pow, mul_neg, mul_one, neg_neg,
+      one_pow, one_smul]
 
 @[simp] theorem parity_push (f : C(X, Y)) (x : Total K X) :
     parity (push f x) = push f (parity x) := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
-  | single n g => simp
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | smul r a ha => simp only [map_smul, ha]
+  | single n g => simp only [push_gen, parity_gen, map_smul]
 
 @[simp] theorem aug_bd (x : Total K X) : aug (bd x) = 0 := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb, add_zero]
+  | smul r a ha => simp only [map_smul, ha, smul_eq_mul, mul_zero]
   | single n g =>
     match n with
-    | 0 => simp
+    | 0 => simp only [bd_gen_zero, map_zero]
     | 1 => simp [Fin.sum_univ_two]
     | _ + 2 => simp
 
 @[simp] theorem aug_push (f : C(X, Y)) (x : Total K X) : aug (push f x) = aug x := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
-  | single n g => simp
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | smul r a ha => simp only [map_smul, ha, smul_eq_mul]
+  | single n g => simp only [push_gen, aug_gen]
 
 @[simp] theorem push_push (g : C(Y, Z)) (f : C(X, Y)) (x : Total K X) :
     push g (push f x) = push (g.comp f) x := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
-  | single n a => simp [ContinuousMap.comp_assoc]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | smul r a ha => simp only [map_smul, ha]
+  | single n a => simp only [push_gen, ContinuousMap.comp_assoc]
 
 @[simp] theorem push_id (x : Total K X) : push (ContinuousMap.id X) x = x := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
-  | single n a => simp
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | smul r a ha => simp only [map_smul, ha]
+  | single n a => simp only [push_gen, ContinuousMap.id_comp]
 
 @[simp] theorem push_inc (n : ℕ) (f : C(X, Y)) (x : ConcreteChain K X n) :
     push f (inc n x) = inc n (concreteMapChain K f n x) := by
   induction x using Finsupp.induction_linear with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | single a r => simp
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | single a r => simp only [inc_single, map_smul, push_gen, concreteMapChain_single]
 
 /-- Augmentation only sees the even part in degree zero. -/
 theorem aug_parity (x : Total K X) : aug (parity x) = aug x := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | smul r a ha => simp only [map_smul, ha, smul_eq_mul]
   | single n f => cases n <;> simp
 
 /-- The degree-`n` part, as a total chain. -/
 def part (n : ℕ) : Total K X →ₗ[K] Total K X := (inc n).comp (proj n)
 
 @[simp] theorem part_gen (n : ℕ) (f : C(Delta n, X)) :
-    part n (gen f : Total K X) = gen f := by simp [part]
+    part n (gen f : Total K X) = gen f := by simp only [part, LinearMap.coe_comp,
+        Function.comp_apply, proj_gen, inc_single, one_smul]
 
 theorem part_gen_of_ne {n m : ℕ} (h : n ≠ m) (f : C(Delta n, X)) :
-    part m (gen f : Total K X) = 0 := by simp [part, proj_gen_of_ne h]
+    part m (gen f : Total K X) = 0 := by simp only [part, LinearMap.coe_comp, Function.comp_apply,
+        proj_gen_of_ne h, map_zero]
 
 @[simp] theorem part_push (n : ℕ) (f : C(X, Y)) (x : Total K X) :
-    part n (push f x) = push f (part n x) := by simp [part]
+    part n (push f x) = push f (part n x) := by simp only [part, LinearMap.coe_comp,
+        Function.comp_apply, proj_push, push_inc]
 
 theorem part_bd (n : ℕ) (x : Total K X) : part n (bd x) = bd (part (n + 1) x) := by
-  simp [part]
+  simp only [part, LinearMap.coe_comp, Function.comp_apply, proj_bd, bd_inc]
 
 @[simp] theorem aug_part_zero (x : Total K X) : aug (part 0 x) = aug x := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | smul r a ha => simp only [map_smul, ha, smul_eq_mul]
   | single n g => cases n <;> simp [part_gen_of_ne]
 
 @[simp] theorem aug_part_succ (n : ℕ) (x : Total K X) : aug (part (n + 1) x) = 0 := by
   simp only [part, LinearMap.comp_apply]
   generalize proj (n + 1) x = y
   induction y using Finsupp.induction_linear with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb, add_zero]
   | single a r => simp
 
 theorem sum_parts (x : Total K X) :
@@ -1010,7 +1015,7 @@ private theorem proj_lift (n : ℕ) (x : Total K X) (h : bd x = 0) :
   cases n with
   | zero =>
     apply proj_lift_of_d 0 0 ChainComplex.next_nat_zero
-    simp
+    simp only [zero_add, one_ne_zero, ↓reduceDIte, ModuleCat.hom_zero, LinearMap.zero_apply]
   | succ n =>
     apply proj_lift_of_d (n + 1) n (ChainComplex.next_nat_succ n)
     rw [d_succ_apply, ← proj_bd, h, map_zero]
@@ -1125,7 +1130,8 @@ theorem hc_push (n : ℕ) (f : C(X, Y)) (x : Total K X) (h : bd x = 0) :
 private theorem aug_rep_hc_zero (x : Total K X) : aug (rep 0 (hc 0 x)) = aug x := by
   have hclass : hc 0 (part 0 x) = hc 0 x := hc_inc_proj 0 x
   have hcycle : bd (part 0 x) = 0 := bd_inc_zero _
-  have hdegree : inc 0 (proj 0 (part 0 x)) = part 0 x := by simp [part]
+  have hdegree : inc 0 (proj 0 (part 0 x)) = part 0 x := by simp only [part, Nat.reduceAdd,
+      LinearMap.coe_comp, Function.comp_apply, proj_inc]
   obtain ⟨y, hy⟩ := rep_hc 0 (part 0 x) hcycle hdegree
   have he := congrArg (aug : Total K X →ₗ[K] K) hy
   rw [map_sub, aug_bd, sub_eq_zero, aug_part_zero, hclass] at he
@@ -1146,7 +1152,7 @@ theorem aug_hc_zero [PathConnectedSpace X] (x : Total K X) : aug x = 0 ↔ hc 0 
     let v : Total K X := gen (ContinuousMap.const (Delta 0) p)
     have hv : φ (hc 0 v) = aug v := aug_rep_hc_zero v
     rw [hφ, h0, smul_zero] at hv
-    simp [v] at hv
+    simp only [aug_gen, ↓reduceIte, zero_ne_one, v] at hv
   have he : aug x = φ (hc 0 x) := (aug_rep_hc_zero x).symm
   rw [he, hφ, smul_eq_mul, mul_eq_zero, or_iff_left hne, LinearEquiv.map_eq_zero_iff]
 
@@ -1164,7 +1170,8 @@ theorem fill [ContractibleSpace X] (x : Total K X) (h : bd x = 0) (ha : aug x = 
         contractible_singularHomology_subsingleton K (Nat.succ_pos n)
       exact Subsingleton.elim _ _
   have hpart (n : ℕ) : ∃ y : Total K X, bd y = part n x ∧ aug y = 0 := by
-    have hdegree : inc n (proj n (part n x)) = part n x := by simp [part]
+    have hdegree : inc n (proj n (part n x)) = part n x := by simp only [part, LinearMap.coe_comp,
+        Function.comp_apply, proj_inc]
     have hcycle : bd (part n x) = 0 := by
       cases n with
       | zero => exact bd_inc_zero _
@@ -1179,7 +1186,7 @@ theorem fill [ContractibleSpace X] (x : Total K X) (h : bd x = 0) (ha : aug x = 
   refine ⟨∑ n ∈ S, y n, ?_, ?_⟩
   · simp only [map_sum, fun n ↦ (hy n).1]
     exact hS S (Finset.Subset.refl S)
-  · simp [fun n ↦ (hy n).2]
+  · simp only [map_sum, fun n ↦ (hy n).2, Finset.sum_const_zero]
 
 end TopologyByExample.OpenProblems.Solutions.HSpaceObstruction
 
@@ -1288,7 +1295,7 @@ theorem Op.diff_nat (F : Op K X j) (f : C(A, X)) (g : C(B, X))
 def top (n : ℕ) : Total K (Delta n) := gen (ContinuousMap.id _)
 
 @[simp] theorem push_top {n : ℕ} (f : C(Delta n, A)) :
-    push f (top n : Total K _) = gen f := by simp [top]
+    push f (top n : Total K _) = gen f := by simp only [top, push_gen, ContinuousMap.comp_id]
 
 theorem Op.on_gen (F : Op K X j) (f : C(A, X)) (g : C(B, X))
     {m n : ℕ} (p : C(Delta m, A)) (q : C(Delta n, B)) :
@@ -1309,26 +1316,28 @@ def extendApp (v : Values K X j) (f : C(A, X)) (g : C(B, X)) :
 @[simp] theorem extendApp_gen (v : Values K X j) (f : C(A, X)) (g : C(B, X))
     {m n : ℕ} (p : C(Delta m, A)) (q : C(Delta n, B)) :
     extendApp v f g (gen p) (gen q) = push (j.map p q) (v m n (f.comp p) (g.comp q)) := by
-  simp [extendApp, gen]
+  simp only [extendApp, gen, Finsupp.lift_apply, zero_smul, Finsupp.sum_single_index, one_smul]
 
 /-- Naturality of the extension. -/
 def extendOp (v : Values K X j) : Op K X j where
   app := extendApp v
   nat f g p q a b := by
     induction a using total_induction with
-    | zero => simp
-    | add a a' ha ha' => simp [ha, ha']
-    | smul r a ha => simp [ha]
+    | zero => simp only [map_zero, LinearMap.zero_apply]
+    | add a a' ha ha' => simp only [map_add, LinearMap.add_apply, ha, ha']
+    | smul r a ha => simp only [map_smul, LinearMap.smul_apply, ha]
     | single m s =>
       induction b using total_induction with
-      | zero => simp
+      | zero => simp only [push_gen, map_zero]
       | add b b' hb hb' => simp only [map_add, hb, hb']
       | smul r b hb => simp only [map_smul, hb]
-      | single n t => simp [ContinuousMap.comp_assoc]
+      | single n t => simp only [push_gen, extendApp_gen, ContinuousMap.comp_assoc, push_push,
+          Target.map_comp]
 
 @[simp] theorem extendOp_top (v : Values K X j) (m n : ℕ)
     (f : C(Delta m, X)) (g : C(Delta n, X)) :
-    (extendOp v).app f g (top m) (top n) = v m n f g := by simp [extendOp, top]
+    (extendOp v).app f g (top m) (top n) = v m n f g := by simp only [extendOp, top, extendApp_gen,
+        Target.map_id, ContinuousMap.comp_id, push_id]
 
 end TopologyByExample.OpenProblems.Solutions.HSpaceObstruction
 
@@ -1385,7 +1394,7 @@ theorem scalar_homotopy (F : Total K X →ₗ[K] Total K Y →ₗ[K] K)
   have hPbd (x : Total K X) : P (bd x) = 0 := by
     simp [P, hT]
   have hPparbd (x : Total K X) : P (parity (bd x)) = 0 := by
-    simp [hPbd]
+    simp only [parity_bd, map_neg, hPbd, neg_zero]
   let G := F.comp t + (LinearMap.lcomp K K u).comp (F.comp (P.comp parity))
   refine ⟨G, fun x y ↦ ?_⟩
   have hy := hz (P x) (y - u (bd y)) (hP x) (by simp [hu])
@@ -1429,8 +1438,9 @@ variable {K X Y : Type} [Field K] [TopologicalSpace X] [TopologicalSpace Y]
 theorem twist_bd (k : ℕ) (x : Total K X) :
     twist k (bd x) = (-1 : K) ^ k • bd (twist k x) := by
   by_cases he : Even k
-  · simp [twist, he, he.neg_one_pow]
-  · simp [twist, he, (Nat.not_even_iff_odd.mp he).neg_one_pow]
+  · simp only [twist, he, ↓reduceIte, LinearMap.id_coe, id_eq, he.neg_one_pow, one_smul]
+  · simp only [twist, he, ↓reduceIte, parity_bd, (Nat.not_even_iff_odd.mp he).neg_one_pow,
+      neg_smul, one_smul]
 
 /-- Parity commutes with every twist. -/
 theorem parity_twist (k : ℕ) (x : Total K X) : parity (twist k x) = twist k (parity x) := by
@@ -1449,7 +1459,7 @@ theorem aug_twist (k : ℕ) (x : Total K X) : aug (twist k x) = aug x := by
 theorem twist_part (k : ℕ) (x : Total K X) (h : part k x = x) :
     twist k x = (-1 : K) ^ k • x := by
   by_cases he : Even k
-  · simp [twist, he, he.neg_one_pow]
+  · simp only [twist, he, ↓reduceIte, LinearMap.id_coe, id_eq, he.neg_one_pow, one_smul]
   · rw [twist, ite_eq_right he]
     calc
       parity x = parity (inc k (proj k x)) := congrArg parity h.symm
@@ -1464,12 +1474,12 @@ theorem raise_parts (k : ℕ) (L : Total K X →ₗ[K] Total K X)
   have hproj (x : Total K X) {i j : ℕ} (hij : i ≠ j) (hx : part i x = x) :
       part j x = 0 := by
     rw [← hx]
-    simp [part, proj_inc_of_ne hij]
+    simp only [part, LinearMap.coe_comp, Function.comp_apply, proj_inc_of_ne hij, map_zero]
   refine ⟨fun n x ↦ ?_, fun i hi x ↦ ?_⟩
   · induction x using total_induction with
-    | zero => simp
-    | add a b ha hb => simp [ha, hb]
-    | smul r a ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add a b ha hb => simp only [map_add, ha, hb]
+    | smul r a ha => simp only [map_smul, ha]
     | single m f =>
       have hm := h m (gen f) (part_gen m f)
       by_cases hmn : m = n
@@ -1477,9 +1487,9 @@ theorem raise_parts (k : ℕ) (L : Total K X →ₗ[K] Total K X)
         simpa only [part_gen] using hm
       · rw [hproj _ (by omega : k + m ≠ k + n) hm, part_gen_of_ne hmn, map_zero]
   · induction x using total_induction with
-    | zero => simp
-    | add a b ha hb => simp [ha, hb]
-    | smul r a ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add a b ha hb => simp only [map_add, ha, hb, add_zero]
+    | smul r a ha => simp only [map_smul, ha, smul_zero]
     | single m f =>
       exact hproj _ (by omega : k + m ≠ i) (h m (gen f) (part_gen m f))
 
@@ -1535,7 +1545,8 @@ theorem trace_of_chains (k N : ℕ)
       cases i with
       | zero => exact bd_inc_zero _
       | succ i => rw [← part_bd i x, hx, map_zero]
-    have hhomogeneous : inc i (proj i (part i x)) = part i x := by simp [part]
+    have hhomogeneous : inc i (proj i (part i x)) = part i x := by simp only [part,
+        LinearMap.coe_comp, Function.comp_apply, proj_inc]
     obtain ⟨y, hy⟩ := rep_hc i (part i x) hcycle hhomogeneous
     have hboundary : hc j (F (bd y)) = 0 := by
       have h := congrArg (hc j) (hF y)
@@ -1591,29 +1602,29 @@ namespace TopologyByExample.OpenProblems.Solutions.HSpaceObstruction
 variable {K X : Type} [Field K] [TopologicalSpace X]
 
 private theorem part_part_same (n : ℕ) (x : Total K X) : part n (part n x) = part n x := by
-  simp [part]
+  simp only [part, LinearMap.coe_comp, Function.comp_apply, proj_inc]
 
 private theorem part_part_ne {m n : ℕ} (h : m ≠ n) (x : Total K X) :
     part n (part m x) = 0 := by
-  simp [part, proj_inc_of_ne h]
+  simp only [part, LinearMap.coe_comp, Function.comp_apply, proj_inc_of_ne h, map_zero]
 
 private theorem bd_part_of_bd_eq_zero (x : Total K X) (hx : bd x = 0) (n : ℕ) :
     bd (part n x) = 0 := by
   cases n with
-  | zero => simp [part]
+  | zero => simp only [part, Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, bd_inc_zero]
   | succ n => rw [← part_bd, hx, map_zero]
 
 private theorem part_parity' (n : ℕ) (x : Total K X) :
     part n (parity x) = (-1 : K) ^ n • part n x := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb, smul_add]
-  | smul r a ha => simp [ha, smul_comm r]
+  | zero => simp only [map_zero, smul_zero]
+  | add a b ha hb => simp only [map_add, ha, hb, smul_add]
+  | smul r a ha => simp only [map_smul, ha, smul_comm r]
   | single m f =>
     by_cases h : m = n
     · subst m
-      simp [parity_gen]
-    · simp [parity_gen, part_gen_of_ne h]
+      simp only [parity_gen, map_smul, part_gen]
+    · simp only [parity_gen, map_smul, part_gen_of_ne h, smul_zero]
 
 /-- A functional in the first nonzero positive homology degree is primitive for any graded
 chain multiplication that has a two-sided unit on homology. -/
@@ -1634,7 +1645,8 @@ theorem primitive [PathConnectedSpace X] (k : ℕ) (hk : 0 < k)
   obtain ⟨v, hv⟩ := exists_ne (0 : SingularHomology K X k)
   obtain ⟨f, hf⟩ := Module.Projective.exists_dual_eq_one K hv
   let a := f.comp (hc k)
-  have habd (x : Total K X) : a (bd x) = 0 := by simp [a]
+  have habd (x : Total K X) : a (bd x) = 0 := by simp only [LinearMap.coe_comp,
+      Function.comp_apply, hc_bd, map_zero, a]
   have hak (x : Total K X) : a (part k x) = a x :=
     congrArg f (hc_inc_proj k x)
   have haoff {i : ℕ} (hi : i ≠ k) (x : Total K X) : a (part i x) = 0 := by
@@ -1656,11 +1668,12 @@ theorem primitive [PathConnectedSpace X] (k : ℕ) (hk : 0 < k)
     rw [← h, habd]
   have hzero (x : Total K X) : ∃ b, part 0 x - aug x • e = bd b := by
     let c := part 0 x - aug x • e
-    have hc0 : part 0 c = c := by simp [c, part_part_same, he0]
+    have hc0 : part 0 c = c := by simp only [map_sub, part_part_same, map_smul, he0, c]
     have hb : bd c = 0 := by
       rw [← hc0]
-      simp [part]
-    have haug : aug c = 0 := by simp [c, he, smul_eq_mul]
+      simp only [part, Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, bd_inc_zero]
+    have haug : aug c = 0 := by simp only [map_sub, aug_part_zero, map_smul, he, smul_eq_mul,
+        mul_one, sub_self, c]
     have hh := (aug_hc_zero c).mp haug
     obtain ⟨b, hb'⟩ := rep_hc 0 c hb hc0
     exact ⟨b, by simpa [hh] using hb'⟩
@@ -1686,10 +1699,11 @@ theorem primitive [PathConnectedSpace X] (k : ℕ) (hk : 0 < k)
     by_cases hi : i = 0
     · subst i
       rw [hunit_left x (part j y) (bd_part_of_bd_eq_zero y hy j)]
-      simp [haoff (by omega : 0 ≠ k)]
+      simp only [↓reduceIte, haoff (by omega : 0 ≠ k), zero_mul, ite_self, add_zero]
     · by_cases hj : j = 0
       · subst j
-        simp [hi, hunit_right (part i x) y (bd_part_of_bd_eq_zero x hx i)]
+        simp only [hunit_right (part i x) y (bd_part_of_bd_eq_zero x hx i), hi, ↓reduceIte,
+            zero_add]
       · simp only [hi, hj, ite_false, add_zero]
         by_cases hdeg : i + j = k
         · have hsmall : hc i (part i x) = 0 :=
@@ -1759,12 +1773,12 @@ theorem bilinear_ext {M : Type} [AddCommGroup M] [Module K M]
       F (gen p) (gen q) = G (gen p) (gen q)) (x : Total K A) (y : Total K B) :
     F x y = G x y := by
   induction x using total_induction with
-  | zero => simp
-  | add x x' hx hx' => simp [hx, hx']
-  | smul r x hx => simp [hx]
+  | zero => simp only [map_zero, LinearMap.zero_apply]
+  | add x x' hx hx' => simp only [map_add, LinearMap.add_apply, hx, hx']
+  | smul r x hx => simp only [map_smul, LinearMap.smul_apply, hx]
   | single m p =>
     induction y using total_induction with
-    | zero => simp
+    | zero => simp only [map_zero]
     | add y y' hy hy' => simp only [map_add, hy, hy']
     | smul r y hy => simp only [map_smul, hy]
     | single n q => exact h m n p q
@@ -1782,7 +1796,7 @@ theorem diff_congr {F G : Op K X j} {m n : ℕ}
   rw [diff_apply, diff_apply]
   congr 1
   · cases m with
-    | zero => simp [top]
+    | zero => simp only [top, bd_gen_zero, map_zero, LinearMap.zero_apply]
     | succ m =>
       simp only [top, bd_gen_succ, concreteBoundary_single, map_sum, map_smul,
         LinearMap.sum_apply, LinearMap.smul_apply, inc_single, one_smul]
@@ -1807,7 +1821,7 @@ theorem Op.vanish (F : Op K X j)
       rintro m n rfl u v
       apply h
       rw [diff_congr (F := F) (G := Z) (fun i l hl ↦ ih (i + l) hl i l rfl)]
-      simp [Z, diff_apply]
+      simp only [diff_apply, LinearMap.zero_apply, add_zero, Z]
   refine bilinear_ext (G := 0) ?_ x y
   intro m n p q
   rw [F.on_gen]
@@ -1882,18 +1896,18 @@ theorem left_scalar [PathConnectedSpace X] (M : Total K X →ₗ[K] Total K X �
   classical
   have hpartCycle (i : ℕ) : bd (part i w) = 0 := by
     cases i with
-    | zero => simp [part]
+    | zero => simp only [part, Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, bd_inc_zero]
     | succ i => rw [← part_bd, hw, map_zero]
   have heCycle : bd e = 0 := by
     rw [← he0]
-    simp [part]
+    simp only [part, Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, bd_inc_zero]
   let c := part 0 w - e
   have hc0 : part 0 c = c := by
     change part 0 (part 0 w - e) = _
     rw [map_sub, he0]
-    simp [c, part]
-  have hcCycle : bd c = 0 := by simp [c, hpartCycle, heCycle]
-  have hcAug : aug c = 0 := by simp [c, ha, he]
+    simp only [part, Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, proj_inc, c]
+  have hcCycle : bd c = 0 := by simp only [map_sub, hpartCycle, heCycle, sub_self, c]
+  have hcAug : aug c = 0 := by simp only [map_sub, aug_part_zero, ha, he, sub_self, c]
   have hcClass := (aug_hc_zero c).mp hcAug
   obtain ⟨b, hb⟩ := rep_hc 0 c hcCycle hc0
   have hcBoundary : c = bd b := by simpa [hcClass] using hb
@@ -1910,13 +1924,13 @@ theorem left_scalar [PathConnectedSpace X] (M : Total K X →ₗ[K] Total K X �
       hc n (M (part i w) x) = hc n (part n (M (part i w) x)) := (hc_inc_proj _ _).symm
       _ = 0 := by
         rw [← hdeg]
-        simp [part, proj_inc_of_ne hne]
+        simp only [part, LinearMap.coe_comp, Function.comp_apply, proj_inc_of_ne hne, map_zero]
   obtain ⟨S, hS⟩ := sum_parts w
   have hs : ∑ i ∈ insert 0 S, part i w = w := hS _ (Finset.subset_insert _ _)
   calc
     hc n (M w x) = ∑ i ∈ insert 0 S, hc n (M (part i w) x) := by
       conv_lhs => rw [← hs]
-      simp [map_sum, LinearMap.sum_apply]
+      simp only [map_sum, LinearMap.sum_apply]
     _ = hc n (M (part 0 w) x) := by
       exact Finset.sum_eq_single_of_mem 0 (Finset.mem_insert_self _ _) fun i _ hi ↦ hpositive i hi
     _ = hc n x := hleft
@@ -1988,8 +2002,8 @@ private theorem graded_part (F : Op K X .both) (f : C(A, X)) (g : C(B, X))
     by_cases hj : j = n
     · subst j
       simpa only [part_gen] using graded_gen F f g p q
-    · simp [part_gen_of_ne hj]
-  · simp [part_gen_of_ne hi]
+    · simp only [part_gen, part_gen_of_ne hj, map_zero]
+  · simp only [part_gen_of_ne hi, map_zero, LinearMap.zero_apply]
 
 private theorem graded_of_degree (F : Op K X .both) (f : C(A, X)) (g : C(B, X))
     (m n : ℕ) (x : Total K A) (y : Total K B) (hx : part m x = x) (hy : part n y = y) :
@@ -2012,7 +2026,7 @@ private theorem graded_bd_gen (F : Op K X .both) (f : C(A, X)) (g : C(B, X))
   rw [graded_gen, hk, ← part_bd, hd, diff_apply, diff_apply, map_add]
   congr 1
   · cases m with
-    | zero => simp
+    | zero => simp only [bd_gen_zero, map_zero, LinearMap.zero_apply]
     | succ m =>
       have hm : part m (bd (gen p : Total K A)) = bd (gen p) := by
         rw [part_bd, part_gen]
@@ -2061,7 +2075,7 @@ theorem graded_cross (F : Op K X .both)
       simp
   · intro A B _ _ f g m n x y hx hy
     rw [graded_of_degree F f g m n x y hx hy]
-    simp [part]
+    simp only [part, LinearMap.coe_comp, Function.comp_apply, proj_inc]
 
 end TopologyByExample.OpenProblems.Solutions.HSpaceObstruction
 
@@ -2110,7 +2124,7 @@ private theorem exists_filler (j : Target) (m n : ℕ) (a : K)
   let := model_contractible j m n
   let b : j.obj (Delta m) (Delta n) := Classical.arbitrary _
   let p : Total K (j.obj (Delta m) (Delta n)) := a • gen (ContinuousMap.const (Delta 0) b)
-  have hp : aug p = a := by simp [p]
+  have hp : aug p = a := by simp only [map_smul, aug_gen, ↓reduceIte, smul_eq_mul, mul_one, p]
   by_cases h : bd x = 0 ∧ aug x = 0
   · obtain ⟨z, hz, ha⟩ := fill x h.1 h.2
     exact ⟨z + p, by simp [hp, ha], fun _ _ ↦ by simp [p, hz]⟩
@@ -2261,7 +2275,7 @@ theorem null_op (T : Op K X j) (s : K) (hs : s * s = 1) (hd : ChainRule T s)
     rw [neg_neg, hd]) haug
   refine ⟨H.app i i x y, ?_⟩
   rw [hH, diff_apply, hx, hy]
-  simp [i]
+  simp only [map_zero, LinearMap.zero_apply, add_zero, smul_zero, i]
 
 end TopologyByExample.OpenProblems.Solutions.HSpaceObstruction
 
@@ -2314,17 +2328,17 @@ structure Cap (a : Total K X →ₗ[K] K) (s : K) where
 private theorem parity_of_two (h : (2 : K) = 0) (x : Total K A) : parity x = x := by
   have he : (-1 : K) = 1 := neg_eq_iff_add_eq_zero.mpr (by rw [one_add_one_eq_two, h])
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
-  | single n f => simp [he]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | smul r a ha => simp only [map_smul, ha]
+  | single n f => simp only [parity_gen, he, one_pow, one_smul]
 
 /-- Lift a homogeneous cocycle to a cap operation of the same parity. -/
 theorem exists_cap (a : Total K X →ₗ[K] K) (ha : ∀ x, a (bd x) = 0)
     (k : ℕ) (hp : ∀ x, a (parity x) = (-1 : K) ^ k * a x) (e : X) :
     Nonempty (Cap a ((-1 : K) ^ k)) := by
   let s : K := (-1 : K) ^ k
-  have hs : s * s = 1 := by simp [s, ← mul_pow]
+  have hs : s * s = 1 := by simp only [← mul_pow, mul_neg, mul_one, neg_neg, one_pow, s]
   let u : Total K X →ₗ[K] Total K X →ₗ[K] K := a.smulRight aug
   have hu (x y : Total K X) : diff u x y = 0 := by
     simp [diff_apply, u, ha]
@@ -2351,7 +2365,7 @@ theorem exists_cap (a : Total K X →ₗ[K] K) (ha : ∀ x, a (bd x) = 0)
   · refine ⟨D, dn, dd, ?_, da⟩
     intro A _ f x
     have he : (-1 : K) = 1 := neg_eq_iff_add_eq_zero.mpr (by rw [one_add_one_eq_two, h])
-    simp [parity_of_two h, he]
+    simp only [parity_of_two h, he, one_pow, one_smul]
   let E {A : Type} [TopologicalSpace A] (f : C(A, X)) : Total K A →ₗ[K] Total K A :=
     (2 : K)⁻¹ • (D f + s • parity.comp ((D f).comp parity))
   have he {A : Type} [TopologicalSpace A] (f : C(A, X)) (x : Total K A) :
@@ -2445,7 +2459,8 @@ private theorem hc_projectedRight (F : Cross K X) (n : ℕ) (x y : Total K X)
     abel
   have ha (a b : Total K X) :
       aug ((projectedRight F).app (ContinuousMap.id X) (ContinuousMap.id X) a b) = 0 := by
-    simp [projectedRight_apply, F.augmentation, smul_eq_mul]
+    simp only [projectedRight_apply, map_sub, aug_push, F.augmentation, map_smul, smul_eq_mul,
+        sub_self]
   obtain ⟨z, hz⟩ := null_op (projectedRight F) 1 (one_mul 1) hd (fun a b _ _ ↦ ha a b) x y hx hy
   have h := congrArg (hc n) hz
   simpa only [projectedRight_apply, map_sub, map_smul, hc_bd, sub_eq_zero] using h
@@ -2475,7 +2490,7 @@ theorem left_unit (F : Cross K X) [HSpace X] (k : ℕ) (x : Total K X) (hx : bd 
   let f : C(X, X) := HSpace.hmul.comp (c.prodMk i)
   let w : Total K (X × X) := F.app i i (pt HSpace.e) x
   have hw : bd w = 0 := by
-    simp [w, F.boundary, diff_apply, hx]
+    simp only [F.boundary, diff_apply, bd_pt, map_zero, LinearMap.zero_apply, hx, add_zero, w]
   have hnat : w = push (Target.both.map c i) (F.app c i (pt HSpace.e) x) := by
     simpa [w, i, c, pt] using F.nat i i c i (pt HSpace.e) x
   have hpush : push HSpace.hmul w = push f (push ContinuousMap.snd w) := by
@@ -2497,7 +2512,7 @@ theorem right_unit (F : Cross K X) [HSpace X] (k : ℕ) (x : Total K X) (hx : bd
   let f : C(X, X) := HSpace.hmul.comp (i.prodMk c)
   let w : Total K (X × X) := F.app i i x (pt HSpace.e)
   have hw : bd w = 0 := by
-    simp [w, F.boundary, diff_apply, hx]
+    simp only [F.boundary, diff_apply, hx, map_zero, LinearMap.zero_apply, bd_pt, add_zero, w]
   have hnat : w = push (Target.both.map i c) (F.app i c x (pt HSpace.e)) := by
     simpa [w, i, c, pt] using F.nat i i i c x (pt HSpace.e)
   have hpush : push HSpace.hmul w = push f (push ContinuousMap.fst w) := by
@@ -2552,7 +2567,7 @@ theorem exists_cross (K X : Type) [Field K] [TopologicalSpace X] :
     rw [hd, one_smul]
   · intro A B _ _ f g x y
     rw [ha]
-    simp [u]
+    simp only [LinearMap.coe_smulRight, aug_push, LinearMap.smul_apply, smul_eq_mul, u]
 
 variable {a : Total K X →ₗ[K] K} {k : ℕ}
   (F : Cross K X) (μ : C(X × X, X)) (D : Cap a ((-1 : K) ^ k))
@@ -2577,7 +2592,8 @@ private def errorOp : Op K X .both where
 private theorem chain_rule_error : ChainRule (errorOp F μ D) ((-1 : K) ^ k) := by
   intro A B _ _ f g x y
   change bd (errorApp F μ D f g x y) = (-1 : K) ^ k • diff (errorApp F μ D f g) x y
-  have hs : (-1 : K) ^ k * (-1 : K) ^ k = 1 := by simp [← mul_pow]
+  have hs : (-1 : K) ^ k * (-1 : K) ^ k = 1 := by simp only [← mul_pow, mul_neg, mul_one, neg_neg,
+      one_pow]
   simp only [diff_apply, errorApp_apply, map_sub, map_add, D.boundary, F.boundary,
     D.sign, parity_twist, twist_bd, map_smul, LinearMap.smul_apply,
     smul_sub, smul_add, smul_smul, hs, one_smul]
@@ -2736,11 +2752,12 @@ private theorem euler_of_hSpace {X : Type} [TopologicalSpace X] [CompactSpace X]
         (∑ n ∈ Finset.range N,
           (-1 : ℤ) ^ n * (Module.finrank ℚ (SingularHomology ℚ X n) : ℤ)) = 1 := by
       rw [Finset.sum_eq_single 0]
-      · simp [h0]
+      · simp only [Int.reduceNeg, pow_zero, h0, Nat.cast_one, mul_one]
       · intro m _ hm
         have : Subsingleton (SingularHomology ℚ X m) := not_nontrivial_iff_subsingleton.mp
           fun hnontriv ↦ hQ ⟨m, Nat.pos_of_ne_zero hm, hnontriv⟩
-        simp [Module.finrank_eq_zero_of_subsingleton]
+        simp only [Int.reduceNeg, Module.finrank_eq_zero_of_subsingleton, CharP.cast_eq_zero,
+            mul_zero]
       · exact fun hmissing ↦ (hmissing (Finset.mem_range.mpr hN)).elim
     rw [hQsum] at hsum
     have heq := congrArg (Int.cast : ℤ → K) hsum
