@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10832
+resolution: disproved
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineBatch01.not_curated100Frontier10832"
+notes: >-
+  Every completely metrizable scattered space is paracompact Hausdorff and scattered, hence ultranormal, ultraparacompact, and linearly orderable. Found by the topological space query engine in ZFC.
+points: 10

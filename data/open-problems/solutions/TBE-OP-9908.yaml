@@ -1,0 +1,11 @@
+problem_id: TBE-OP-9908
+resolution: disproved
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineBatch01.not_curated100Frontier9908"
+notes: >-
+  Every linearly orderable submetrizable space has a G_delta-diagonal and is therefore metrizable, hence perfectly normal. Found by the topological space query engine in ZFC.
+points: 10

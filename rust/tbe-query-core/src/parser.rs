@@ -2197,6 +2197,15 @@ impl<'a> Parser<'a> {
                     }
                 }
                 self.expect(&TokKind::RParen, "`)` after operator arguments")?;
+                // Unary shorthand `cp(x)` / `c_p(x)` -> `pointwise-function-space(x, real-line)`.
+                if op_id == "pointwise-function-space"
+                    && args.len() == 1
+                    && self.kb.space_idx.contains_key("real-line")
+                {
+                    args.push(SpaceExpr::Named {
+                        id: "real-line".to_string(),
+                    });
+                }
                 return Ok(SpaceExpr::Op { op: op_id, args });
             }
             if let Some(fam_id) = self.kb.resolve_family(&raw) {

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10486
+resolution: disproved
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineBatch01.not_curated100Frontier10486"
+notes: >-
+  Every linearly orderable metacompact space is collectionwise normal and metacompact, hence paracompact by Nagami theorem. Found by the topological space query engine in ZFC.
+points: 10
