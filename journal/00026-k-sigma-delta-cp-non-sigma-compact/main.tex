@@ -1,0 +1,426 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Compat}{\operatorname{Compat}}
+\newcommand{\rec}{\operatorname{rec}}
+
+\title[Non-$\sigma$-Compact Spaces with $K_{\sigma\delta}$ Function Spaces]{Non-$\sigma$-Compact Spaces with $K_{\sigma\delta}$ Function Spaces $\Cp{X}$}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ a zero-dimensional Lindel\"of Tychonoff space $X$ with a single non-isolated point such that $X$ is not $\sigma$-bounded (and in particular not $\sigma$-compact), while its pointwise function space $\Cp{X}$ is a $K_{\sigma\delta}$-space. The construction modifies the one-point adequate-family method of Leiderman (1988) and Talagrand (1984) by replacing bare sequences in $\N^{\N}$ with sequences of symbols in which each member of a fan encodes all members of the fan with smaller label. A direct diagonal recursion shows that every countable cover of $X$ has a piece containing an infinite coded fan, on which a continuous real-valued function is unbounded. Compressing $\Cp{X}$ into the compact cube $[-1, 1] \times [-1, 1]^{\Gamma}$, the predecessor-coding property allows both ideal-smallness of superlevel sets and strict membership in the open cube $(-1, 1) \times (-1, 1)^{\Gamma}$ to be expressed by countably many closed conditions; pulling this presentation back along the Stone--\v{C}ech extension shows that $\Cp{X}$ is $K_{\sigma\delta}$. This answers in the negative both Arhangel'skii's question on whether $\Cp{X}$ being $K_{\sigma\delta}$ implies $\sigma$-compactness of $X$ (Tkachuk, Vol.~2, Open Problem~4.1.7) and the $K_{\sigma\delta}$-framed $\sigma$-boundedness question of Arhangel'skii and Calbrix (Tkachuk, Vol.~2, Open Problem~4.1.4).
+\end{abstract}
+\JournalMasthead{TBE-J-00026}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0440} and \TbeOp{1458}. Article page: \url{https://topologybyexample.com/journal/00026/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a Tychonoff space $X$, let $\Cp{X}$ denote the space of all continuous real-valued functions on $X$ endowed with the topology of pointwise convergence, viewed as a subspace of $\R^X$. Recall that a Tychonoff space $Y$ is a \emph{$K_{\sigma\delta}$-space} if its image in its Stone--\v{C}ech compactification $\beta Y$ is a countable intersection of $\sigma$-compact subsets of $\beta Y$, that is,
+\[
+  Y \;=\; \bigcap_{n=0}^{\infty} \bigcup_{m=0}^{\infty} K_{n,m}
+\]
+in $\beta Y$ for a doubly indexed family of compact subsets $K_{n,m} \subseteq \beta Y$; and $Y$ is \emph{$K$-analytic} if it is a continuous image of a $K_{\sigma\delta}$-space. A subset $B \subseteq X$ is \emph{functionally bounded} in $X$ if every continuous function $f : X \to \R$ is bounded on $B$, and $X$ is \emph{$\sigma$-bounded} if $X$ is a countable union of functionally bounded subsets. Every compact set is functionally bounded, so every $\sigma$-compact space is $\sigma$-bounded.
+
+A classical line of research in $\Cp{X}$-theory asks when descriptive set-theoretic regularity of $\Cp{X}$ forces $\sigma$-compactness or $\sigma$-boundedness of $X$. Calbrix~\cite{Calbrix1985a,Calbrix1985b} proved that if $\Cp{X}$ is analytic (a continuous image of $\N^{\N}$), then $X$ is $\sigma$-compact. Arhangel'skii and Calbrix~\cite{AC1999} proved that for a cosmic space $X$, $\sigma$-compactness is equivalent to the existence of a $K_{\sigma\delta}$ (or $K$-analytic) subspace $Y \subseteq \R^X$ containing $\Cp{X}$. In \emph{A $C_p$-Theory Problem Book: Special Features of Function Spaces}~\cite[Vol.~2, Sec.~4.1, pp.~540--541]{Tkachuk2014}, V.\ V.\ Tkachuk records the following open problems concerning arbitrary Tychonoff spaces:
+\begin{itemize}
+  \item \emph{Open Problem~4.1.7} (Arhangel'skii~\cite{Arhangelskii1988}; \TbeOp{0440}): If $\Cp{X}$ is a $K_{\sigma\delta}$-space for a Tychonoff space $X$, must $X$ be $\sigma$-compact?
+  \item \emph{Open Problem~4.1.4, $K_{\sigma\delta}$ case} (Arhangel'skii and Calbrix~\cite{AC1999}; \TbeOp{1458}): If there exists a $K_{\sigma\delta}$ subspace $Y \subseteq \R^X$ containing $\Cp{X}$, must $X$ be $\sigma$-bounded?
+\end{itemize}
+
+Earlier, building on Talagrand's~\cite{Talagrand1979,Talagrand1984} study of weakly $K$-analytic and countably determined Banach spaces, A.\ G.\ Leiderman~\cite[Theorem~2 and Example~2]{Leiderman1988} constructed a Lindel\"of one-point space from an adequate family of fan-sets on $\N^{\N}$ that fails to be $\sigma$-bounded while $\Cp{X}$ is $K$-analytic, answering Tkachuk's Open Problem~4.1.5 (\TbeOp{0640}). However, Leiderman's construction represents $\Cp{X}$ only as a continuous image of a $K_{\sigma\delta}$-space, not as a $K_{\sigma\delta}$-space itself.
+
+In this paper we modify Leiderman's one-point method by equipping every member of a fan with an explicit encoding of all predecessors in the same fan. This self-coding allows us to express strict membership in the open cube $(-1, 1) \times (-1, 1)^{\Gamma}$ directly via countably many closed cylinder tests, upgrading $\Cp{X}$ from $K$-analytic to $K_{\sigma\delta}$.
+
+\begin{theorem}\label{thm:main}
+There exists in $\ZFC$ a zero-dimensional Lindel\"of Tychonoff space $X$ with a single non-isolated point such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $X$ is not $\sigma$-bounded (and in particular not $\sigma$-compact);
+  \item $\Cp{X}$ is a $K_{\sigma\delta}$-space.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:problems}
+The answers to Open Problem~4.1.7 (\TbeOp{0440}) and the $K_{\sigma\delta}$ case of Open Problem~4.1.4 (\TbeOp{1458}) of~\cite{Tkachuk2014} are both negative in $\ZFC$.
+\end{corollary}
+
+\begin{proof}
+Part~(i) and~(ii) of \cref{thm:main} immediately refute Open Problem~4.1.7. Taking $Y = \Cp{X}$ as a subspace of $\R^X$, part~(ii) gives a $K_{\sigma\delta}$ subspace of $\R^X$ containing $\Cp{X}$, while part~(i) shows that $X$ is not $\sigma$-bounded, refuting the $K_{\sigma\delta}$ case of Open Problem~4.1.4.
+\end{proof}
+
+\begin{remark}[Literature status]
+The construction adapts the adequate-family one-point space of Leiderman~\cite{Leiderman1988} (building on Talagrand~\cite{Talagrand1984}), which already resolves the $K$-analytic Lindel\"of problem (\TbeOp{0640}). Literature searches through 2026 across published papers and arXiv preprints located no prior resolution of Open Problem~4.1.7 or the $K_{\sigma\delta}$ case of Open Problem~4.1.4 of~\cite{Tkachuk2014}. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{The coded-fan space}
+
+Let $\Sigma = \N^{\N}$ be the set of \emph{symbols}, and let $\Gamma = \Sigma^{\N}$ be the set of sequences of symbols; for $x \in \Gamma$ and $d, k \in \N$, we write $x(d) \in \Sigma$ for the $d$-th symbol of $x$ and $x(d, k) = x(d)(k) \in \N$. Fix a bijection $\langle \cdot, \cdot \rangle : \N \times \N \to \N$ (for instance, the Cantor pairing function).
+
+\begin{definition}\label{def:coded-fan}
+For $d, i \in \N$ and $x \in \Gamma$:
+\begin{enumerate}[label=(\roman*)]
+  \item The \emph{level-$d$ label} of $x$ is $\ell_d(x) = x(d, 0) \in \N$.
+  \item The \emph{$i$-th slot at level $d$} of $x$ is the sequence $\sigma_{d, i}(x) \in \Gamma$ defined by
+  \[
+    \sigma_{d, i}(x)(j, k) \;=\; x\bigl(d,\, \langle i, \langle j, k \rangle \rangle + 1\bigr) \qquad (j, k \in \N).
+  \]
+  \item Two points $x, y \in \Gamma$ satisfy $\Compat_d(x, y)$ if both
+  \[
+    \ell_d(x) = \ell_d(y) \implies x = y
+    \qquad\text{and}\qquad
+    \ell_d(x) < \ell_d(y) \implies \sigma_{d, \ell_d(x)}(y) = x.
+  \]
+  \item A subset $A \subseteq \Gamma$ is a \emph{(coded) $d$-fan} if $\Compat_d(x, y)$ holds for all $x, y \in A$. A subset $A \subseteq \Gamma$ is \emph{adequate} if it is a $d$-fan for some $d \in \N$.
+\end{enumerate}
+\end{definition}
+
+Let $\mathcal{I}$ be the family of all subsets $S \subseteq \Gamma$ that are covered by finitely many adequate sets:
+\[
+  S \in \mathcal{I} \iff \exists q \in \N,\; \exists A_0, \dots, A_{q-1} \subseteq \Gamma \text{ adequate such that } S \subseteq \bigcup_{i < q} A_i.
+\]
+It is immediate that $\emptyset \in \mathcal{I}$ (taking $q = 0$), that every singleton $\{\alpha\}$ is a $0$-fan and hence belongs to $\mathcal{I}$, that $\mathcal{I}$ is downward closed under inclusion, and that $\mathcal{I}$ is closed under finite unions.
+
+\begin{construction}\label{con:space}
+Let $X = \Gamma \cup \{\infty\}$, where $\infty \notin \Gamma$ is a single additional point. Define a subset $U \subseteq X$ to be open if and only if
+\[
+  \infty \in U \implies \Gamma \setminus U \in \mathcal{I}.
+\]
+\end{construction}
+
+\begin{proposition}\label{prop:basic-X}
+\Cref{con:space} defines a topology on $X$ with the following properties:
+\begin{enumerate}[label=(\roman*)]
+  \item Every point $\alpha \in \Gamma$ is isolated in $X$, and $\infty$ is the unique non-isolated point of $X$.
+  \item $X$ is zero-dimensional and $T_1$, hence Tychonoff.
+  \item $X$ is Lindel\"of.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\emptyset \in \mathcal{I}$, $X$ is open. If $U, V \subseteq X$ are open and $\infty \in U \cap V$, then $\Gamma \setminus (U \cap V) = (\Gamma \setminus U) \cup (\Gamma \setminus V) \in \mathcal{I}$, so $U \cap V$ is open. If $\mathcal{U}$ is a family of open subsets of $X$ and $\infty \in \bigcup \mathcal{U}$, pick $U \in \mathcal{U}$ with $\infty \in U$; then $\Gamma \setminus \bigcup \mathcal{U} \subseteq \Gamma \setminus U \in \mathcal{I}$, so $\bigcup \mathcal{U}$ is open. Thus $X$ is a topological space.
+
+For any $\alpha \in \Gamma$, $\{\alpha\}$ does not contain $\infty$, so $\{\alpha\}$ is open; its complement $X \setminus \{\alpha\}$ has $\Gamma \setminus (X \setminus \{\alpha\}) = \{\alpha\} \in \mathcal{I}$, so $\{\alpha\}$ is also closed. Likewise, $X \setminus \{\infty\} = \Gamma$ does not contain $\infty$, so $\{\infty\}$ is closed. Hence $X$ is $T_1$. Moreover, every open neighbourhood $U$ of $\infty$ is clopen (its complement $X \setminus U$ does not contain $\infty$, so is open). Thus every point $x \in X$ and every closed set $F \subseteq X$ with $x \notin F$ are separated by a clopen neighbourhood $V$ of $x$ disjoint from $F$ (taking $V = \{x\}$ if $x \in \Gamma$ and $V = X \setminus F$ if $x = \infty$). The indicator function $1_{X \setminus V} : X \to [0, 1]$ is continuous and takes value $0$ at $x$ and $1$ on $F$, showing that $X$ is zero-dimensional and Tychonoff.
+
+Finally, if $A \subseteq \Gamma$ is a $d$-fan, then $\ell_d|_A : A \to \N$ is injective, so $A$ is countable. Hence every $S \in \mathcal{I}$ is a finite union of countable sets and is therefore countable. Since $\Gamma = (\N^{\N})^{\N}$ is uncountable, $\Gamma \notin \mathcal{I}$; thus $\{\infty\}$ is not open, so $\infty$ is non-isolated. Given any open cover $\mathcal{U}$ of $X$, choose $U_0 \in \mathcal{U}$ with $\infty \in U_0$; then $X \setminus U_0 = \Gamma \setminus U_0 \in \mathcal{I}$ is countable, so it can be covered by countably many further members of $\mathcal{U}$. Thus $X$ is Lindel\"of.
+\end{proof}
+
+\section{Failure of \texorpdfstring{$\sigma$}{sigma}-boundedness}
+
+We show by a direct diagonal recursion on $\Gamma = \Sigma^{\N}$ that every countable cover of $\Gamma$ contains an infinite coded fan in one of its pieces.
+
+\begin{lemma}\label{lem:rich-piece}
+Let $\Gamma = \bigcup_{n=0}^{\infty} E_n$ be a countable cover of $\Gamma$. Then there exist $n, d \in \N$ and a finite sequence $s = (s_0, \dots, s_{d-1}) \in \Sigma^d$ such that for every symbol $m \in \Sigma$, there exists $\alpha \in E_n$ with $\alpha(i) = s_i$ for all $i < d$ and $\alpha(d) = m$.
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that no such $n$, $d$, and $s$ exist. Then for every $n \in \N$ and every finite sequence $s \in \Sigma^d$ ($d \in \N$), we may choose a symbol $\operatorname{nxt}(n, s) \in \Sigma$ such that no $\alpha \in E_n$ satisfies $\alpha(i) = s_i$ for all $i < d$ and $\alpha(d) = \operatorname{nxt}(n, s)$.
+
+Define finite prefixes $p_n \in \Sigma^n$ recursively by $p_0 = \emptyset$ and $p_{n+1} = (p_n(0), \dots, p_n(n-1), \operatorname{nxt}(n, p_n))$. By induction on $n$, the sequence $p_n$ has length $n$ and satisfies $(p_n)_i = \operatorname{nxt}(i, p_i)$ for every $i < n$. Define $\alpha \in \Gamma$ by
+\[
+  \alpha(i) \;=\; \operatorname{nxt}(i, p_i) \qquad (i \in \N).
+\]
+Since $\Gamma = \bigcup_{n=0}^{\infty} E_n$, there exists $n \in \N$ such that $\alpha \in E_n$. Then $\alpha(i) = (p_n)_i$ for every $i < n$ and $\alpha(n) = \operatorname{nxt}(n, p_n)$, contradicting the choice of $\operatorname{nxt}(n, p_n)$.
+\end{proof}
+
+\begin{lemma}\label{lem:fan-in-cover}
+For every countable cover $\Gamma = \bigcup_{n=0}^{\infty} E_n$, there exist $n, d \in \N$ and a sequence $(\alpha_m)_{m \in \N}$ in $E_n$ such that $\ell_d(\alpha_m) = m$ for all $m \in \N$ and $C = \{\alpha_m : m \in \N\}$ is a $d$-fan.
+\end{lemma}
+
+\begin{proof}
+Apply \cref{lem:rich-piece} to obtain $n, d \in \N$ and $s = (s_0, \dots, s_{d-1}) \in \Sigma^d$ such that for every symbol $r \in \Sigma$ there is $\alpha \in E_n$ extending $s$ with $\alpha(d) = r$. For each $m \in \N$ and each finite tuple $(g_0, \dots, g_{m-1}) \in \Gamma^m$, define the coding symbol $\rec_m(g_0, \dots, g_{m-1}) \in \Sigma$ by setting $\rec_m(g_0, \dots, g_{m-1})(0) = m$ and, for $k \in \N$ written uniquely as $k = \langle i, \langle a, b \rangle \rangle$ via the pairing bijection,
+\[
+  \rec_m(g_0, \dots, g_{m-1})(k + 1) \;=\;
+  \begin{cases}
+    g_i(a, b) & \text{if } i < m, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+By strong recursion on $m \in \N$, choose $\alpha_m \in E_n$ extending $s$ such that
+\[
+  \alpha_m(d) \;=\; \rec_m(\alpha_0, \dots, \alpha_{m-1}).
+\]
+Then $\alpha_m \in E_n$ and $\ell_d(\alpha_m) = \alpha_m(d, 0) = m$ for every $m \in \N$. To verify that $C = \{\alpha_m : m \in \N\}$ is a $d$-fan, let $i, j \in \N$:
+\begin{itemize}
+  \item If $\ell_d(\alpha_i) = \ell_d(\alpha_j)$, then $i = j$, so $\alpha_i = \alpha_j$.
+  \item If $\ell_d(\alpha_i) < \ell_d(\alpha_j)$, then $i < j$. For all $a, b \in \N$,
+  \[
+    \sigma_{d, \ell_d(\alpha_i)}(\alpha_j)(a, b)
+    \;=\; \alpha_j\bigl(d,\, \langle i, \langle a, b \rangle \rangle + 1\bigr)
+    \;=\; \rec_j(\alpha_0, \dots, \alpha_{j-1})\bigl(\langle i, \langle a, b \rangle \rangle + 1\bigr)
+    \;=\; \alpha_i(a, b),
+  \]
+  so $\sigma_{d, \ell_d(\alpha_i)}(\alpha_j) = \alpha_i$.
+\end{itemize}
+Hence $\Compat_d(\alpha_i, \alpha_j)$ holds for all $i, j \in \N$, and $C$ is a $d$-fan.
+\end{proof}
+
+\begin{theorem}\label{thm:not-sigma-bounded}
+The space $X$ is not $\sigma$-bounded, and in particular not $\sigma$-compact.
+\end{theorem}
+
+\begin{proof}
+Suppose towards a contradiction that $X = \bigcup_{n=0}^{\infty} B_n$, where each $B_n$ is functionally bounded in $X$. Set $E_n = B_n \cap \Gamma$ for each $n \in \N$; then $\Gamma = \bigcup_{n=0}^{\infty} E_n$. By \cref{lem:fan-in-cover}, there exist $n, d \in \N$ and a sequence $(\alpha_m)_{m \in \N}$ in $E_n$ such that $\ell_d(\alpha_m) = m$ for all $m \in \N$ and $C = \{\alpha_m : m \in \N\}$ is a $d$-fan. In particular, $C \in \mathcal{I}$.
+
+Define $f : X \to \R$ by
+\[
+  f(\infty) \;=\; 0, \qquad
+  f(\alpha) \;=\;
+  \begin{cases}
+    \ell_d(\alpha) & \text{if } \alpha \in C, \\
+    0 & \text{if } \alpha \in \Gamma \setminus C.
+  \end{cases}
+\]
+We check that $f$ is continuous. Every $\alpha \in \Gamma$ is isolated in $X$, so $f$ is continuous at every point of $\Gamma$. At $\infty$, the set $V = X \setminus C$ contains $\infty$ and satisfies $\Gamma \setminus V = C \in \mathcal{I}$, so $V$ is an open neighbourhood of $\infty$ on which $f$ is identically $0 = f(\infty)$; hence $f$ is continuous at $\infty$.
+
+Because $B_n$ is functionally bounded in $X$, there exists $M \in \R$ such that $|f(x)| \le M$ for all $x \in B_n$. Choose $m \in \N$ with $m > M$. Then $\alpha_m \in E_n \subseteq B_n$ and $\alpha_m \in C$, so $|f(\alpha_m)| = \ell_d(\alpha_m) = m > M$, a contradiction.
+
+Finally, if $X = \bigcup_{n=0}^{\infty} K_n$ were $\sigma$-compact, then for every continuous $f : X \to \R$ each image $f(K_n)$ would be a compact (hence bounded) subset of $\R$, making $X$ $\sigma$-bounded, a contradiction.
+\end{proof}
+
+\section{A \texorpdfstring{$K_{\sigma\delta}$}{K\_sigma-delta} presentation in a compact cube}
+
+Let $Q = [-1, 1] \times [-1, 1]^{\Gamma}$ equipped with the product topology; by Tychonoff's theorem, $Q$ is compact Hausdorff. We write a point $w \in Q$ as $w = (w_0, w')$, where $w_0 \in [-1, 1]$ and $w' : \Gamma \to [-1, 1]$. For $w \in Q$ and $j \in \N$, define the superlevel set
+\[
+  L_j(w) \;=\; \Bigl\{x \in \Gamma : |w'(x)| > \frac{1}{j + 2}\Bigr\}.
+\]
+Consider the subset $G \subseteq Q$ defined by
+\[
+  G \;=\; \bigl\{w = (w_0, w') \in Q : |w_0| < 1,\; (\forall x \in \Gamma,\, |w'(x)| < 1),\; \text{and } (\forall j \in \N,\, L_j(w) \in \mathcal{I})\bigr\}.
+\]
+In this section we prove that $G$ is a $K_{\sigma\delta}$ subset of $Q$.
+
+A \emph{test} is a finite subset $s \subseteq (\N \times \N) \times \N$, and its \emph{cylinder} is
+\[
+  [s] \;=\; \{x \in \Gamma : x(a, b) = c \text{ for all } ((a, b), c) \in s\}.
+\]
+Let $\mathcal{T}$ denote the set of all tests; clearly $\mathcal{T}$ is countable.
+
+\begin{lemma}[Cylinder isolation]\label{lem:isolate}
+\begin{enumerate}[label=(\roman*)]
+  \item If $A \subseteq \Gamma$ is a $d$-fan and $x \in \Gamma$, then there exists $s \in \mathcal{T}$ such that $x \in [s]$ and $A \cap [s] \subseteq \{x\}$.
+  \item If $S \in \mathcal{I}$ and $x \in \Gamma$, then there exists $s \in \mathcal{T}$ such that $x \in [s]$ and $S \cap [s] \subseteq \{x\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), suppose first that there exists $y \in A$ with $\ell_d(y) = \ell_d(x)$ and $y \neq x$. Choose $(i, j) \in \N \times \N$ with $y(i, j) \neq x(i, j)$, and set
+\[
+  s \;=\; \bigl\{((d, 0),\, x(d, 0)),\; ((i, j),\, x(i, j))\bigr\} \in \mathcal{T}.
+\]
+Clearly $x \in [s]$. If $z \in A \cap [s]$, then $\ell_d(z) = \ell_d(x) = \ell_d(y)$, so $\Compat_d(z, y)$ forces $z = y$, contradicting $z(i, j) = x(i, j) \neq y(i, j)$. Thus $A \cap [s] = \emptyset \subseteq \{x\}$.
+
+Suppose instead that no $y \in A \setminus \{x\}$ satisfies $\ell_d(y) = \ell_d(x)$. Set $s = \{((d, 0), x(d, 0))\} \in \mathcal{T}$. Then $x \in [s]$, and every $y \in A \cap [s]$ satisfies $\ell_d(y) = \ell_d(x)$, forcing $y = x$.
+
+For~(ii), write $S \subseteq \bigcup_{i < q} A_i$ where each $A_i$ is a $d_i$-fan. By~(i), for each $i < q$ choose $s_i \in \mathcal{T}$ with $x \in [s_i]$ and $A_i \cap [s_i] \subseteq \{x\}$. Setting $s = \bigcup_{i < q} s_i \in \mathcal{T}$, we have $x \in [s]$ and $S \cap [s] \subseteq \bigcup_{i < q} (A_i \cap [s_i]) \subseteq \{x\}$.
+\end{proof}
+
+Next we express the ideal-smallness condition $L_j(w) \in \mathcal{I}$ as a countable union of closed subsets of $Q$. A \emph{shape} is a finite tuple $\mathbf{d} = (d_0, \dots, d_{q-1}) \in \N^q$ for some $q \in \N$; let $\mathcal{S} = \bigcup_{q \in \N} \N^q$ be the countable set of all shapes. For $\mathbf{d} = (d_0, \dots, d_{q-1}) \in \mathcal{S}$ and $j \in \N$, define
+\[
+  C(\mathbf{d}, j) \;=\; \Bigl\{w \in Q : \exists A_0, \dots, A_{q-1} \subseteq \Gamma \text{ such that each } A_i \text{ is a } d_i\text{-fan and } L_j(w) \subseteq \bigcup_{i < q} A_i\Bigr\}.
+\]
+By definition of $\mathcal{I}$, we have $L_j(w) \in \mathcal{I}$ if and only if $w \in \bigcup_{\mathbf{d} \in \mathcal{S}} C(\mathbf{d}, j)$.
+
+\begin{lemma}\label{lem:closed-cover}
+For every shape $\mathbf{d} = (d_0, \dots, d_{q-1}) \in \mathcal{S}$ and every $j \in \N$, the set $C(\mathbf{d}, j)$ is closed in $Q$.
+\end{lemma}
+
+\begin{proof}
+Endow $\{0, 1\}$ with the discrete topology and consider the compact Hausdorff product space
+\[
+  W \;=\; Q \times \{0, 1\}^{\{0, \dots, q-1\} \times \Gamma}.
+\]
+Define subsets $F, H \subseteq W$ by
+\begin{align*}
+  F &\;=\; \bigcap_{i < q}\; \bigcap_{\substack{x, y \in \Gamma \\ \neg \Compat_{d_i}(x, y)}} \bigl(\{(w, v) \in W : v(i, x) = 0\} \cup \{(w, v) \in W : v(i, y) = 0\}\bigr), \\
+  H &\;=\; \bigcap_{x \in \Gamma} \Bigl(\Bigl\{(w, v) \in W : |w'(x)| \le \frac{1}{j + 2}\Bigr\} \cup \bigcup_{i < q} \{(w, v) \in W : v(i, x) = 1\}\Bigr).
+\end{align*}
+Every coordinate evaluation $(w, v) \mapsto v(i, x)$ and $(w, v) \mapsto |w'(x)|$ is continuous on $W$, so each set inside the finite unions is closed. Consequently $F$ and $H$ are closed in $W$, and $F \cap H$ is compact.
+
+Let $\pi_1 : W \to Q$ be the first projection. We claim that $C(\mathbf{d}, j) = \pi_1(F \cap H)$. Indeed, identifying a function $v \in \{0, 1\}^{\{0, \dots, q-1\} \times \Gamma}$ with the tuple of subsets $A_i = \{x \in \Gamma : v(i, x) = 1\}$ ($i < q$):
+\begin{itemize}
+  \item $(w, v) \in F$ holds if and only if whenever $i < q$ and $\neg\Compat_{d_i}(x, y)$, we cannot have both $x \in A_i$ and $y \in A_i$; that is, each $A_i$ is a $d_i$-fan.
+  \item $(w, v) \in H$ holds if and only if for every $x \in \Gamma$ with $|w'(x)| > \frac{1}{j + 2}$, there exists $i < q$ with $x \in A_i$; that is, $L_j(w) \subseteq \bigcup_{i < q} A_i$.
+\end{itemize}
+Thus $C(\mathbf{d}, j) = \pi_1(F \cap H)$. Since $\pi_1$ is continuous, $F \cap H$ is compact, and $Q$ is Hausdorff, $C(\mathbf{d}, j)$ is compact and therefore closed in $Q$.
+\end{proof}
+
+We now construct the closed predecessor-witness tests that capture the strict inequality $|w'(x)| < 1$ for all $x \in \Gamma$. For each $m \in \N$, set
+\[
+  b_m \;=\; \frac{m}{m + 1} \;<\; 1.
+\]
+Note that for every real number $t < 1$, there exists $N \in \N$ (any integer $N \ge t / (1 - t)$) such that $t \le b_m$ for all $m \ge N$.
+
+For a test $s \in \mathcal{T}$ and points $x, y \in \Gamma$, define
+\[
+  W(s, x, y) \;=\; \bigl\{w \in Q : y \neq x,\; y \in [s],\; \text{and } |w'(y)| \ge \tfrac{1}{2}\bigr\},
+\]
+and for each $m \in \N$ define
+\[
+  K(s, m) \;=\; \bigcap_{x \in [s]} \Bigl(\{w \in Q : |w'(x)| \le b_m\} \cup \bigcup_{r < m} \bigcup_{i < m} W\bigl(s, x, \sigma_{r, i}(x)\bigr)\Bigr).
+\]
+
+\begin{lemma}\label{lem:closed-check}
+For every $s \in \mathcal{T}$ and $m \in \N$, the set $K(s, m)$ is closed in $Q$.
+\end{lemma}
+
+\begin{proof}
+For fixed $s, x, y$, if $y \neq x$ and $y \in [s]$, then $W(s, x, y) = \{w \in Q : |w'(y)| \ge \tfrac{1}{2}\}$ is closed by continuity of $w \mapsto |w'(y)|$; otherwise $W(s, x, y) = \emptyset$ is closed. Thus $K(s, m)$ is an intersection of finite unions of closed sets in $Q$, hence closed.
+\end{proof}
+
+\begin{lemma}\label{lem:check-characterisation}
+Let $w = (w_0, w') \in Q$ satisfy $L_1(w) \in \mathcal{I}$. Then the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $|w'(x)| < 1$ for all $x \in \Gamma$;
+  \item for every test $s \in \mathcal{T}$, there exists $m \in \N$ such that $w \in K(s, m)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i)$\implies$(ii): Fix $s \in \mathcal{T}$. We first prove a claim for a single $d$-fan $A \subseteq \Gamma$: there exists $N_A \in \N$ such that for all $m \ge N_A$ and every $x \in A \cap [s]$ with $|w'(x)| \ge \tfrac{1}{2}$, either $|w'(x)| \le b_m$ or there exist $r, i < m$ with $w \in W(s, x, \sigma_{r, i}(x))$.
+
+To prove this claim, consider the set of natural numbers
+\[
+  I \;=\; \bigl\{\ell_d(y) : y \in A \cap [s] \text{ and } |w'(y)| \ge \tfrac{1}{2}\bigr\}.
+\]
+If $I = \emptyset$, take $N_A = 0$; the claim holds vacuously. Otherwise, let $i_0 = \min I$, and pick $y \in A \cap [s]$ with $|w'(y)| \ge \tfrac{1}{2}$ and $\ell_d(y) = i_0$. Since $|w'(y)| < 1$, choose $b \in \N$ such that $|w'(y)| \le b_m$ for all $m \ge b$, and set $N_A = \max(b, d + 1, i_0 + 1)$. Let $m \ge N_A$ and let $x \in A \cap [s]$ satisfy $|w'(x)| \ge \tfrac{1}{2}$. By minimality of $i_0$, we have $\ell_d(y) = i_0 \le \ell_d(x)$:
+\begin{itemize}
+  \item If $\ell_d(y) = \ell_d(x)$, then $\Compat_d(y, x)$ implies $x = y$, so $|w'(x)| = |w'(y)| \le b_m$.
+  \item If $\ell_d(y) < \ell_d(x)$, then $\Compat_d(y, x)$ implies $\sigma_{d, i_0}(x) = y$. Moreover $d < m$, $i_0 < m$, $y \neq x$ (as $\ell_d(y) < \ell_d(x)$), $y \in [s]$, and $|w'(y)| \ge \tfrac{1}{2}$, so $w \in W(s, x, \sigma_{d, i_0}(x))$.
+\end{itemize}
+This establishes the claim.
+
+Now write $L_1(w) \subseteq \bigcup_{k < q} A_k$ where each $A_k$ is a $d_k$-fan, and let $N_k = N_{A_k}$ be given by the claim. Since $\tfrac{1}{2} \le b_m$ for all $m \ge 1$, set $m = \max\bigl(\{1\} \cup \{N_k : k < q\}\bigr)$. Let $x \in [s]$. If $|w'(x)| \le \tfrac{1}{2}$, then $|w'(x)| \le b_m$. If $|w'(x)| > \tfrac{1}{2}$, then $|w'(x)| > \tfrac{1}{3} = \tfrac{1}{1 + 2}$, so $x \in L_1(w) \subseteq \bigcup_{k < q} A_k$; picking $k < q$ with $x \in A_k$, the claim for $A_k$ gives either $|w'(x)| \le b_m$ or $w \in W(s, x, \sigma_{r, i}(x))$ for some $r, i < m$. Hence $w \in K(s, m)$.
+
+(ii)$\implies$(i): Fix $x \in \Gamma$. Since $L_1(w) \in \mathcal{I}$, \cref{lem:isolate}(ii) yields a test $s \in \mathcal{T}$ with $x \in [s]$ and $L_1(w) \cap [s] \subseteq \{x\}$. By~(ii), choose $m \in \N$ with $w \in K(s, m)$. Because $x \in [s]$, either $|w'(x)| \le b_m < 1$, or there exist $r, i < m$ such that $y = \sigma_{r, i}(x)$ satisfies $w \in W(s, x, y)$. In the second case, $y \neq x$, $y \in [s]$, and $|w'(y)| \ge \tfrac{1}{2} > \tfrac{1}{3}$, so $y \in L_1(w) \cap [s] \subseteq \{x\}$, contradicting $y \neq x$. Hence $|w'(x)| < 1$.
+\end{proof}
+
+\begin{proposition}\label{prop:good-ksd}
+There exists a doubly indexed family $(E_{n, m})_{n, m \in \N}$ of compact subsets of $Q$ such that
+\[
+  G \;=\; \bigcap_{n=0}^{\infty} \bigcup_{m=0}^{\infty} E_{n, m}.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $\N \times \mathcal{T}$ and $\mathcal{S} \times \N \times \N$ are countable and nonempty, choose surjections $p : \N \to \N \times \mathcal{T}$, $p(n) = (j_n, s_n)$, and $r : \N \to \mathcal{S} \times \N \times \N$, $r(m) = (\mathbf{d}_m, k_m, c_m)$. Define
+\[
+  E_{n, m} \;=\; C(\mathbf{d}_m, j_n) \cap K(s_n, k_m) \cap \{w \in Q : |w_0| \le b_{c_m}\}.
+\]
+By \cref{lem:closed-cover,lem:closed-check} and continuity of $w \mapsto |w_0|$, each $E_{n, m}$ is closed in the compact space $Q$ and is therefore compact.
+
+If $w \in G$, then for every $n \in \N$: since $L_{j_n}(w) \in \mathcal{I}$, there exists $\mathbf{d} \in \mathcal{S}$ with $w \in C(\mathbf{d}, j_n)$; since $|w'(x)| < 1$ for all $x \in \Gamma$ and $L_1(w) \in \mathcal{I}$, \cref{lem:check-characterisation} gives $k \in \N$ with $w \in K(s_n, k)$; and since $|w_0| < 1$, there exists $c \in \N$ with $|w_0| \le b_c$. Choosing $m \in \N$ with $r(m) = (\mathbf{d}, k, c)$ gives $w \in E_{n, m}$. Thus $G \subseteq \bigcap_{n=0}^{\infty} \bigcup_{m=0}^{\infty} E_{n, m}$.
+
+Conversely, suppose $w \in \bigcap_{n=0}^{\infty} \bigcup_{m=0}^{\infty} E_{n, m}$.
+\begin{itemize}
+  \item For every $j \in \N$, choose $n \in \N$ with $p(n) = (j, \emptyset)$ and $m \in \N$ with $w \in E_{n, m}$; then $w \in C(\mathbf{d}_m, j)$, so $L_j(w) \in \mathcal{I}$.
+  \item For $n = 0$, pick $m \in \N$ with $w \in E_{0, m}$; then $|w_0| \le b_{c_m} < 1$.
+  \item For every test $s \in \mathcal{T}$, choose $n \in \N$ with $p(n) = (0, s)$ and $m \in \N$ with $w \in E_{n, m}$; then $w \in K(s, k_m)$. Since $L_1(w) \in \mathcal{I}$, \cref{lem:check-characterisation} yields $|w'(x)| < 1$ for all $x \in \Gamma$.
+\end{itemize}
+Therefore $w \in G$, completing the proof.
+\end{proof}
+
+\section{Embedding \texorpdfstring{$\Cp{X}$}{Cp(X)} into \texorpdfstring{$Q$}{Q} and pullback to \texorpdfstring{$\beta\Cp{X}$}{beta Cp(X)}}
+
+Define the homeomorphism $\tau : \R \to (-1, 1)$ and its inverse $\tau^{-1} : (-1, 1) \to \R$ by
+\[
+  \tau(t) \;=\; \frac{t}{1 + |t|}, \qquad \tau^{-1}(v) \;=\; \frac{v}{1 - |v|}.
+\]
+A direct calculation verifies that $|\tau(t)| < 1$ and $\tau^{-1}(\tau(t)) = t$ for all $t \in \R$, and that for every $j \in \N$:
+\begin{align}
+  |t| \le \frac{1}{j + 1} &\;\implies\; |\tau(t)| \le \frac{1}{j + 2}, \label{eq:tau-le} \\
+  |v| \le \frac{1}{j + 2} &\;\implies\; |\tau^{-1}(v)| \le \frac{1}{j + 1}. \label{eq:tauinv-le}
+\end{align}
+Indeed, $|t| \le \frac{1}{j+1}$ is equivalent to $|t|(j+1) \le 1$, hence $|t|(j+2) \le 1 + |t|$, giving $|\tau(t)| = \frac{|t|}{1+|t|} \le \frac{1}{j+2}$; similarly $|v| \le \frac{1}{j+2} < 1$ gives $|v|(j+2) \le 1$, hence $|v|(j+1) \le 1 - |v|$, giving $|\tau^{-1}(v)| = \frac{|v|}{1-|v|} \le \frac{1}{j+1}$.
+
+Define the encoding map $\Phi : \Cp{X} \to Q$ by
+\[
+  \Phi(f) \;=\; \bigl(\tau(f(\infty)),\; \alpha \mapsto \tau(f(\alpha) - f(\infty))\bigr),
+\]
+and the decoding map $\Psi : G \to \Cp{X}$ by
+\[
+  \Psi(w)(\infty) \;=\; \tau^{-1}(w_0), \qquad
+  \Psi(w)(\alpha) \;=\; \tau^{-1}(w_0) + \tau^{-1}(w'(\alpha)) \quad (\alpha \in \Gamma).
+\]
+
+\begin{lemma}\label{lem:encode-decode}
+\begin{enumerate}[label=(\roman*)]
+  \item $\Phi : \Cp{X} \to Q$ is continuous and satisfies $\Phi(\Cp{X}) \subseteq G$.
+  \item For every $w \in G$, the function $\Psi(w) : X \to \R$ is continuous, and the resulting map $\Psi : G \to \Cp{X}$ is continuous.
+  \item $\Psi(\Phi(f)) = f$ for every $f \in \Cp{X}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Continuity of $\Phi$ is immediate from the continuity of $\tau : \R \to [-1, 1]$ and of the point evaluations $f \mapsto f(x)$ on $\Cp{X}$. For any $f \in \Cp{X}$, we have $|\tau(f(\infty))| < 1$ and $|\tau(f(\alpha) - f(\infty))| < 1$ for all $\alpha \in \Gamma$. Fix $j \in \N$. Since $f$ is continuous at $\infty$, the set $U = \{x \in X : |f(x) - f(\infty)| < \frac{1}{j + 1}\}$ is an open neighbourhood of $\infty$, so $\Gamma \setminus U \in \mathcal{I}$. By the contrapositive of~\eqref{eq:tau-le}, every $\alpha \in L_j(\Phi(f))$ satisfies $|\tau(f(\alpha) - f(\infty))| > \frac{1}{j + 2}$ and hence $|f(\alpha) - f(\infty)| > \frac{1}{j + 1}$, so $\alpha \in \Gamma \setminus U$. Thus $L_j(\Phi(f)) \subseteq \Gamma \setminus U \in \mathcal{I}$, proving $\Phi(f) \in G$.
+
+(ii) Let $w = (w_0, w') \in G$. Every $\alpha \in \Gamma$ is isolated in $X$, so $\Psi(w)$ is continuous at every point of $\Gamma$. At $\infty$, given $\varepsilon > 0$, choose $j \in \N$ with $\frac{1}{j + 1} < \varepsilon$. Since $L_j(w) \in \mathcal{I}$, the set $V = X \setminus L_j(w)$ is an open neighbourhood of $\infty$. For every $\alpha \in V \cap \Gamma$ we have $|w'(\alpha)| \le \frac{1}{j + 2}$, so by~\eqref{eq:tauinv-le},
+\[
+  |\Psi(w)(\alpha) - \Psi(w)(\infty)| \;=\; |\tau^{-1}(w'(\alpha))| \;\le\; \frac{1}{j + 1} \;<\; \varepsilon.
+\]
+Hence $\Psi(w) \in \Cp{X}$. Because $|w_0| < 1$ and $|w'(\alpha)| < 1$ on $G$, the map $w \mapsto \Psi(w)(x)$ is continuous on $G$ for every $x \in X$, so $\Psi : G \to \Cp{X}$ is continuous.
+
+(iii) For any $f \in \Cp{X}$, $\Psi(\Phi(f))(\infty) = \tau^{-1}(\tau(f(\infty))) = f(\infty)$, and for $\alpha \in \Gamma$, $\Psi(\Phi(f))(\alpha) = \tau^{-1}(\tau(f(\infty))) + \tau^{-1}(\tau(f(\alpha) - f(\infty))) = f(\infty) + (f(\alpha) - f(\infty)) = f(\alpha)$.
+\end{proof}
+
+\begin{theorem}\label{thm:cp-ksd}
+The function space $\Cp{X}$ is a $K_{\sigma\delta}$-space.
+\end{theorem}
+
+\begin{proof}
+As a subspace of $\R^X$, $\Cp{X}$ is Tychonoff. Let $\iota : \Cp{X} \to \beta\Cp{X}$ be the canonical embedding of $\Cp{X}$ into its Stone--\v{C}ech compactification $\beta\Cp{X}$. Since $Q$ is compact Hausdorff and $\Phi : \Cp{X} \to Q$ is continuous, there exists a continuous extension $\widetilde{\Phi} : \beta\Cp{X} \to Q$ satisfying $\widetilde{\Phi} \circ \iota = \Phi$.
+
+Let $(E_{n, m})_{n, m \in \N}$ be the family of compact subsets of $Q$ given by \cref{prop:good-ksd}, so that $G = \bigcap_{n=0}^{\infty} \bigcup_{m=0}^{\infty} E_{n, m}$, and set
+\[
+  K_{n, m} \;=\; \widetilde{\Phi}^{-1}(E_{n, m}) \;\subseteq\; \beta\Cp{X} \qquad (n, m \in \N).
+\]
+Each $E_{n, m}$ is closed in the Hausdorff space $Q$, so $K_{n, m}$ is closed in the compact space $\beta\Cp{X}$ and is therefore compact. We claim that
+\[
+  \iota(\Cp{X}) \;=\; \bigcap_{n=0}^{\infty} \bigcup_{m=0}^{\infty} K_{n, m} \;=\; \widetilde{\Phi}^{-1}(G).
+\]
+
+For the inclusion $\iota(\Cp{X}) \subseteq \widetilde{\Phi}^{-1}(G)$, if $f \in \Cp{X}$ then $\widetilde{\Phi}(\iota(f)) = \Phi(f) \in G$ by \cref{lem:encode-decode}(i).
+
+For the reverse inclusion, let $p \in \beta\Cp{X}$ satisfy $\widetilde{\Phi}(p) \in G$, and put $g = \Psi(\widetilde{\Phi}(p)) \in \Cp{X}$. We show that $\iota(g) = p$. Suppose towards a contradiction that $\iota(g) \neq p$. Because $\beta\Cp{X}$ is Hausdorff, there exist disjoint open subsets $V, U \subseteq \beta\Cp{X}$ with $\iota(g) \in V$ and $p \in U$. By \cref{lem:encode-decode}(ii), $\iota \circ \Psi : G \to \beta\Cp{X}$ is continuous, so $(\iota \circ \Psi)^{-1}(V)$ is open in the subspace topology on $G$; choose an open subset $W \subseteq Q$ such that
+\[
+  W \cap G \;=\; (\iota \circ \Psi)^{-1}(V).
+\]
+Since $(\iota \circ \Psi)(\widetilde{\Phi}(p)) = \iota(g) \in V$, we have $\widetilde{\Phi}(p) \in W$. Thus $U \cap \widetilde{\Phi}^{-1}(W)$ is an open neighbourhood of $p$ in $\beta\Cp{X}$. Because $\iota(\Cp{X})$ is dense in $\beta\Cp{X}$, there exists $f \in \Cp{X}$ such that $\iota(f) \in U \cap \widetilde{\Phi}^{-1}(W)$. Then $\Phi(f) = \widetilde{\Phi}(\iota(f)) \in W \cap G$, so \cref{lem:encode-decode}(iii) gives
+\[
+  \iota(f) \;=\; \iota\bigl(\Psi(\Phi(f))\bigr) \;\in\; V.
+\]
+Hence $\iota(f) \in V \cap U$, contradicting $V \cap U = \emptyset$. Therefore $p = \iota(g) \in \iota(\Cp{X})$, and $\Cp{X}$ is a $K_{\sigma\delta}$-space.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Combine \cref{prop:basic-X}, \cref{thm:not-sigma-bounded}, and \cref{thm:cp-ksd}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Arhangelskii1988}
+A.\ V.\ Arhangel'skii, \emph{Some results and problems in $C_p(X)$-theory}, in \emph{General Topology and its Relations to Modern Analysis and Algebra~VI} (Prague, 1986), Heldermann Verlag, Berlin, 1988, pp.~11--31.
+
+\bibitem{AC1999}
+A.\ V.\ Arhangel'skii and J.\ Calbrix, \emph{A characterization of $\sigma$-compactness of a cosmic space $X$ by means of subspaces of $\R^X$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{127} (1999), no.~8, 2497--2504.
+
+\bibitem{Calbrix1985a}
+J.\ Calbrix, \emph{Espaces $K_\sigma$ et espaces des applications continues}, Bull.\ Soc.\ Math.\ France \textbf{113} (1985), no.~2, 183--203.
+
+\bibitem{Calbrix1985b}
+J.\ Calbrix, \emph{Classes de Baire et espaces d'applications continues}, C.\ R.\ Acad.\ Sci.\ Paris S\'er.~I Math.\ \textbf{301} (1985), no.~16, 759--762.
+
+\bibitem{Leiderman1988}
+A.\ G.\ Leiderman, \emph{Adequate families of sets and function spaces}, Comment.\ Math.\ Univ.\ Carolin.\ \textbf{29} (1988), no.~1, 31--39.
+
+\bibitem{Talagrand1979}
+M.\ Talagrand, \emph{Espaces de Banach faiblement $K$-analytiques}, Ann.\ of Math.\ (2) \textbf{110} (1979), no.~3, 407--438.
+
+\bibitem{Talagrand1984}
+M.\ Talagrand, \emph{A new countably determined Banach space}, Israel J.\ Math.\ \textbf{47} (1984), no.~1, 75--80.
+
+\bibitem{Tkachuk2014}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Special Features of Function Spaces}, Problem Books in Mathematics, Springer, Cham, 2014.
+\end{thebibliography}
+
+\end{document}

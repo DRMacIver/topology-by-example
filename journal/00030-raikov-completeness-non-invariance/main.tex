@@ -1,0 +1,352 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Rstar}{\mathbb{R}^*}
+\newcommand{\Pos}{P}
+\newcommand{\Ztwo}{\mathbb{Z}/2\mathbb{Z}}
+\newcommand{\concat}{\mathbin{\Vert}}
+\DeclareMathOperator{\dec}{dec}
+\DeclareMathOperator{\decP}{dec^+}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\flatmap}{flat}
+
+\title[Non-Invariance of Ra\u{\i}kov Completeness]{Non-Invariance of Ra\u{\i}kov Completeness Among Topological Groups}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by Claude Fable 5.2 (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that Ra\u{\i}kov completeness is not a topological invariant within the class of Hausdorff topological groups, answering in the negative Open Problem~3.6.3 of Arhangel'skii and Tkachenko (2008). Let $\Pos$ be the linearly ordered set of positive hyperreals in an ultrapower $\Rstar = \R^{\N}/\mathcal{U}$ by a free ultrafilter $\mathcal{U}$ on $\N$; then $\Pos$ has no largest element and every countable subset of $\Pos$ is bounded above. For any abelian group $M$, endow the group $M^{(\Pos)}$ of finitely supported functions $\Pos \to M$ with the tail topology, in which the basic neighbourhoods of a function consist of all functions agreeing with it below a given index in $\Pos$. Because countable subsets of $\Pos$ are bounded above, $G = (\Rstar)^{(\Pos)}$ is closed in every Hausdorff topological group containing it as a topological subgroup and is therefore Ra\u{\i}kov-complete. By contrast, the even-parity subgroup $K$ of $(\Ztwo)^{(\Pos)}$ is not closed in $(\Ztwo)^{(\Pos)}$, so $K$ is not Ra\u{\i}kov-complete. Using a bijection $\Pos \to \Rstar \setminus \{0\}$, we code both $G$ and $K$ bijectively by finite lists of pairs of positive hyperreals so that neighbourhoods correspond on both sides to extensions whose first new gap is arbitrarily large; composing the two codings yields a homeomorphism between $G$ and $K$.
+\end{abstract}
+\JournalMasthead{TBE-J-00030}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by Claude Fable 5.2 (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0160}. Article page: \url{https://topologybyexample.com/journal/00030/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Following D.\ A.\ Ra\u{\i}kov~\cite{Raikov1946}, a Hausdorff topological group $G$ is \emph{Ra\u{\i}kov-complete} if it is complete with respect to its two-sided uniformity. By Ra\u{\i}kov's fundamental characterization (see~\cite[Sec.~3.6]{AT2008} and~\cite{RD1981}), this is equivalent to the following absolute-closedness property: a Hausdorff topological group $G$ is Ra\u{\i}kov-complete if and only if for every Hausdorff topological group $H$ and every group homomorphism $\varphi : G \to H$ that is a topological embedding, the image $\varphi(G)$ is closed in $H$.
+
+For metrizable topological groups, Ra\u{\i}kov completeness coincides with \v{C}ech completeness (equivalently, complete metrizability of the underlying space) and is therefore a topological invariant within the metrizable class~\cite{Brown1972,RD1981,AT2008}. Whether Ra\u{\i}kov completeness is a topological invariant among arbitrary Hausdorff topological groups was posed by A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko in \emph{Topological Groups and Related Structures}~\cite[Open Problem~3.6.3, Sec.~3.6, p.~193]{AT2008} (\TbeOp{0160}):
+\begin{quote}
+\emph{Suppose that $G$ and $H$ are homeomorphic Hausdorff topological groups such that $G$ is Ra\u{\i}kov-complete. Must $H$ be Ra\u{\i}kov-complete?}
+\end{quote}
+
+In this paper we answer Open Problem~3.6.3 in the negative in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+There exist homeomorphic abelian Hausdorff topological groups $G$ and $K$ such that $G$ is Ra\u{\i}kov-complete and $K$ is not Ra\u{\i}kov-complete.
+\end{theorem}
+
+The groups $G$ and $K$ are realized as groups of finitely supported functions on the linearly ordered set $\Pos$ of positive hyperreals, endowed with the \emph{tail topology} in which a basic neighbourhood of a function consists of all functions agreeing with it on an initial segment of $\Pos$. Specifically, $G = (\Rstar)^{(\Pos)}$ is the full group of finitely supported functions $\Pos \to \Rstar$, while $K$ is the even-parity subgroup of $(\Ztwo)^{(\Pos)}$. Because every countable subset of $\Pos$ is bounded above, $G$ is Ra\u{\i}kov-complete; on the other hand, $K$ is dense in $(\Ztwo)^{(\Pos)}$ in a way that includes odd-parity singletons in its closure, so $K$ is not Ra\u{\i}kov-complete. Finally, both $G$ and $K$ are coded bijectively by finite lists of pairs of elements of $\Pos$ in a manner that identifies their neighbourhood bases, producing a homeomorphism $G \cong K$.
+
+\begin{remark}[Literature status and related problems]
+The completeness argument in \cref{sec:tail} follows the standard analysis of topological groups whose neighbourhood filter at the identity is generated by a linearly ordered family of open subgroups. Literature searches through 2026 across arXiv and general-topology venues located no prior published resolution of Open Problem~3.6.3 of~\cite{AT2008}. No priority claim is made beyond the checked references. Both groups $G$ and $K$ constructed below are abelian $P$-groups (every countable intersection of open sets is open) and are neither connected nor precompact; related questions in~\cite[Sec.~3.7, p.~202]{AT2008}---such as whether every Hausdorff topological group homeomorphic to an uncountable power of $\R$ is Ra\u{\i}kov-complete (Open Problem~3.7.1(b), \TbeOp{1122}), and whether every precompact Hausdorff topological group homeomorphic to a Ra\u{\i}kov-complete Hausdorff group is compact (Open Problem~3.7.2, \TbeOp{0452})---remain unaffected by this construction.
+\end{remark}
+
+\section{The tail topology on finitely supported functions}\label{sec:tail}
+
+Throughout this section, let $(I, <)$ be a nonempty linearly ordered set with no largest element, and let $M$ be an abelian group written additively. Denote by
+\[
+  M^{(I)} \;=\; \{x : I \to M \mid \supp(x) \text{ is finite}\}
+\]
+the abelian group of finitely supported functions from $I$ to $M$ under pointwise addition, where $\supp(x) = \{a \in I : x(a) \neq 0\}$. For each $a \in I$ and $d \in M$, let $\delta_{a,d} \in M^{(I)}$ denote the function taking value $d$ at $a$ and $0$ on $I \setminus \{a\}$.
+
+\begin{definition}[Tail topology]\label{def:tail}
+For each $x \in M^{(I)}$ and $\beta \in I$, set
+\[
+  B(x, \beta) \;=\; \{y \in M^{(I)} : y(a) = x(a) \text{ for all } a < \beta\}.
+\]
+The \emph{tail topology} on $M^{(I)}$ declares a subset $U \subseteq M^{(I)}$ to be open if for every $x \in U$ there exists $\beta \in I$ such that $B(x, \beta) \subseteq U$.
+\end{definition}
+
+\begin{proposition}\label{prop:tail-group}
+For every nonempty linearly ordered set $(I, <)$ with no largest element and every abelian group $M$, the tail topology makes $M^{(I)}$ a Hausdorff abelian topological group with neighbourhood base $\{B(x, \beta) : \beta \in I\}$ at each $x \in M^{(I)}$.
+\end{proposition}
+
+\begin{proof}
+We first verify the topology axioms. Since $I$ is nonempty, $M^{(I)}$ is open. If $U, V \subseteq M^{(I)}$ are open and $x \in U \cap V$, choose $\beta, \beta' \in I$ with $B(x, \beta) \subseteq U$ and $B(x, \beta') \subseteq V$; then $\gamma = \max(\beta, \beta')$ satisfies $B(x, \gamma) \subseteq B(x, \beta) \cap B(x, \beta') \subseteq U \cap V$, so $U \cap V$ is open. Arbitrary unions of open sets are visibly open.
+
+For any $x \in M^{(I)}$ and $\beta \in I$, the set $B(x, \beta)$ is open: if $y \in B(x, \beta)$ and $z \in B(y, \beta)$, then $z(a) = y(a) = x(a)$ for all $a < \beta$, so $B(y, \beta) \subseteq B(x, \beta)$. Since $x \in B(x, \beta)$, the sets $\{B(x, \beta) : \beta \in I\}$ form an open neighbourhood base at $x$.
+
+To verify continuity of addition, let $x_1, x_2 \in M^{(I)}$ and $\beta \in I$. Whenever $y_1 \in B(x_1, \beta)$ and $y_2 \in B(x_2, \beta)$, we have $(y_1 + y_2)(a) = y_1(a) + y_2(a) = x_1(a) + x_2(a) = (x_1 + x_2)(a)$ for all $a < \beta$, so $B(x_1, \beta) + B(x_2, \beta) \subseteq B(x_1 + x_2, \beta)$. Similarly, if $y \in B(x, \beta)$ then $(-y)(a) = -y(a) = -x(a) = (-x)(a)$ for all $a < \beta$, so $-B(x, \beta) \subseteq B(-x, \beta)$, giving continuity of negation.
+
+Finally, $M^{(I)}$ is Hausdorff: if $x, y \in M^{(I)}$ are distinct, there exists $a \in I$ with $x(a) \neq y(a)$. Because $I$ has no largest element, choose $\beta \in I$ with $a < \beta$. Then $B(x, \beta)$ and $B(y, \beta)$ are disjoint open neighbourhoods of $x$ and $y$, since any $z \in B(x, \beta) \cap B(y, \beta)$ would satisfy $x(a) = z(a) = y(a)$.
+\end{proof}
+
+We now show that bounding countable subsets of $I$ forces $M^{(I)}$ to be Ra\u{\i}kov-complete.
+
+\begin{proposition}\label{prop:tail-complete}
+Suppose $(I, <)$ is a nonempty linearly ordered set with no largest element such that every countable subset of $I$ is bounded above (that is, for every sequence $(a_n)_{n \in \N}$ in $I$ there exists $b \in I$ with $a_n < b$ for all $n \in \N$). Then for every abelian group $M$, the topological group $M^{(I)}$ with the tail topology is Ra\u{\i}kov-complete.
+\end{proposition}
+
+\begin{proof}
+Let $H$ be a Hausdorff topological group (written multiplicatively, with identity $1$), and let $\psi : M^{(I)} \to H$ be a group homomorphism that is a topological embedding. We prove that $\psi(M^{(I)})$ is closed in $H$. Let $z \in \cl{\psi(M^{(I)})}$; then every neighbourhood $N$ of $z$ in $H$ contains $\psi(g)$ for some $g \in M^{(I)}$.
+
+\emph{Step 1: Local agreement on initial segments.}
+Fix $\beta \in I$. Since $B(0, \beta)$ is a neighbourhood of $0$ in $M^{(I)}$ and $\psi$ is a topological embedding with $\psi(0) = 1$, there exists a neighbourhood $W$ of $1$ in $H$ such that $\psi^{-1}(W) \subseteq B(0, \beta)$. Because the map $(u, v) \mapsto u v^{-1}$ from $H \times H$ to $H$ is continuous and sends $(z, z)$ to $1$, there exists a neighbourhood $N_\beta$ of $z$ in $H$ such that $u v^{-1} \in W$ for all $u, v \in N_\beta$. Whenever $g, g' \in M^{(I)}$ satisfy $\psi(g), \psi(g') \in N_\beta$, we have
+\[
+  \psi(g - g') \;=\; \psi(g)\,\psi(g')^{-1} \;\in\; W,
+\]
+whence $g - g' \in B(0, \beta)$, i.e., $g(a) = g'(a)$ for all $a < \beta$.
+
+\emph{Step 2: Coherent limit function.}
+For each $\beta \in I$, choose $g_\beta \in M^{(I)}$ with $\psi(g_\beta) \in N_\beta$. Because $I$ has no largest element, for each $a \in I$ choose $b(a) \in I$ with $a < b(a)$, and define $c : I \to M$ by $c(a) = g_{b(a)}(a)$. We claim that for every $\beta \in I$ and every $a < \beta$,
+\begin{equation}\label{eq:coherent}
+  g_\beta(a) \;=\; c(a).
+\end{equation}
+Indeed, $N_\beta \cap N_{b(a)}$ is a neighbourhood of $z$ in $H$, so we may pick $g' \in M^{(I)}$ with $\psi(g') \in N_\beta \cap N_{b(a)}$. Applying Step~1 to $N_\beta$ (with $a < \beta$) and to $N_{b(a)}$ (with $a < b(a)$) yields $g_\beta(a) = g'(a) = g_{b(a)}(a) = c(a)$.
+
+\emph{Step 3: Finiteness of $\supp(c)$.}
+Suppose towards a contradiction that $\supp(c) = \{a \in I : c(a) \neq 0\}$ is infinite. Choose a sequence $(a_n)_{n \in \N}$ of pairwise distinct elements of $\supp(c)$. By hypothesis, there exists $\beta \in I$ such that $a_n < \beta$ for all $n \in \N$. By~\eqref{eq:coherent}, $g_\beta(a_n) = c(a_n) \neq 0$ for every $n \in \N$, so $\{a_n : n \in \N\} \subseteq \supp(g_\beta)$, contradicting the finiteness of $\supp(g_\beta)$. Thus $c \in M^{(I)}$.
+
+\emph{Step 4: $\psi(c) = z$.}
+Suppose towards a contradiction that $\psi(c) \neq z$. Since $H$ is Hausdorff, $H \setminus \{\psi(c)\}$ is an open neighbourhood of $z$. By continuity of multiplication at $(1, z)$, there exist neighbourhoods $N_1$ of $1$ and $N_2$ of $z$ in $H$ such that $N_1 \cdot N_2 \subseteq H \setminus \{\psi(c)\}$. By continuity of $\psi$ at $0$, there exists $\beta \in I$ such that $\psi(B(0, \beta)) \subseteq N_1$. Pick $g' \in M^{(I)}$ with $\psi(g') \in N_2 \cap N_\beta$. For every $a < \beta$, equation~\eqref{eq:coherent} and Step~1 give
+\[
+  c(a) \;=\; g_\beta(a) \;=\; g'(a),
+\]
+so $c - g' \in B(0, \beta)$ and therefore $\psi(c - g') \in N_1$. Hence
+\[
+  \psi(c) \;=\; \psi(c - g')\,\psi(g') \;\in\; N_1 \cdot N_2 \;\subseteq\; H \setminus \{\psi(c)\},
+\]
+a contradiction. Therefore $z = \psi(c) \in \psi(M^{(I)})$, showing that $\psi(M^{(I)})$ is closed in $H$.
+\end{proof}
+
+Next, take $M = \Ztwo$ (with elements $0$ and $1$) and define the \emph{parity homomorphism} $\sigma : (\Ztwo)^{(I)} \to \Ztwo$ by
+\[
+  \sigma(x) \;=\; \sum_{a \in \supp(x)} x(a) \;\in\; \Ztwo.
+\]
+Let
+\[
+  K(I) \;=\; \ker(\sigma) \;=\; \{x \in (\Ztwo)^{(I)} : \sigma(x) = 0\},
+\]
+equipped with the subspace topology inherited from the tail topology on $(\Ztwo)^{(I)}$.
+
+\begin{proposition}\label{prop:even-not-complete}
+For every nonempty linearly ordered set $(I, <)$ with no largest element, $K(I)$ is an abelian Hausdorff topological group that is not Ra\u{\i}kov-complete.
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:tail-group}, $(\Ztwo)^{(I)}$ is an abelian Hausdorff topological group, and hence so is its topological subgroup $K(I)$. Since the inclusion $K(I) \hookrightarrow (\Ztwo)^{(I)}$ is a topological group embedding, it suffices to show that $K(I)$ is not closed in $(\Ztwo)^{(I)}$.
+
+Pick any $a_0 \in I$ and consider the singleton function $\delta_{a_0, 1} \in (\Ztwo)^{(I)}$. Then $\sigma(\delta_{a_0, 1}) = 1 \neq 0$, so $\delta_{a_0, 1} \notin K(I)$. On the other hand, let $\beta \in I$ be arbitrary. Because $I$ has no largest element, choose $b \in I$ with $\beta < b$, and set $y = \delta_{a_0, 1} + \delta_{b, 1}$. Then
+\[
+  \sigma(y) \;=\; \sigma(\delta_{a_0, 1}) + \sigma(\delta_{b, 1}) \;=\; 1 + 1 \;=\; 0
+\]
+in $\Ztwo$, so $y \in K(I)$. Moreover, for every $a < \beta$ we have $a < b$, hence $a \neq b$ and $y(a) = \delta_{a_0, 1}(a) + 0 = \delta_{a_0, 1}(a)$, so $y \in B(\delta_{a_0, 1}, \beta)$. Since $\beta \in I$ was arbitrary, $\delta_{a_0, 1} \in \cl{K(I)} \setminus K(I)$. Thus $K(I)$ is not closed in $(\Ztwo)^{(I)}$ and therefore not Ra\u{\i}kov-complete.
+\end{proof}
+
+\section{The positive hyperreals as an index order}\label{sec:pos}
+
+Fix a free (non-principal) ultrafilter $\mathcal{U}$ on $\N$, and let $\Rstar = \R^{\N}/\mathcal{U}$ be the corresponding hyperreal ordered field, whose elements are equivalence classes $[g]$ of sequences $g : \N \to \R$ modulo agreement on a set in $\mathcal{U}$, ordered by $[g] < [h]$ if and only if $\{k \in \N : g(k) < h(k)\} \in \mathcal{U}$. Let
+\[
+  \Pos \;=\; \{a \in \Rstar : a > 0\}
+\]
+be the set of positive hyperreals with the induced linear order. Clearly $\Pos$ is nonempty ($1 \in \Pos$) and has no largest element ($a < a + 1$ for every $a \in \Pos$).
+
+\begin{lemma}\label{lem:pos-bounded}
+Every countable subset of $\Pos$ is bounded above: for every sequence $(f_n)_{n \in \N}$ in $\Pos$, there exists $b \in \Pos$ such that $f_n < b$ for all $n \in \N$.
+\end{lemma}
+
+\begin{proof}
+For each $n \in \N$, choose a representative sequence $g_n : \N \to \R$ with $f_n = [g_n]$ in $\Rstar$. Define $h : \N \to \R$ by
+\[
+  h(k) \;=\; \sum_{i=0}^{k} |g_i(k)| + 1,
+\]
+and set $b = [h] \in \Rstar$. Since $h(k) \ge 1 > 0$ for every $k \in \N$, we have $b > 0$, so $b \in \Pos$. For any fixed $n \in \N$ and every $k \ge n$,
+\[
+  g_n(k) \;\le\; |g_n(k)| \;\le\; \sum_{i=0}^{k} |g_i(k)| \;<\; h(k).
+\]
+Because $\mathcal{U}$ is a free ultrafilter on $\N$, every cofinite subset of $\N$ belongs to $\mathcal{U}$; in particular $\{k \in \N : k \ge n\} \in \mathcal{U}$, and hence $f_n = [g_n] < [h] = b$.
+\end{proof}
+
+\begin{lemma}\label{lem:label-bijection}
+There exists a bijection $e : \Pos \to \Rstar \setminus \{0\}$.
+\end{lemma}
+
+\begin{proof}
+By the Cantor--Schr\"oder--Bernstein theorem, it suffices to exhibit injections in both directions. The inclusion $\Pos \hookrightarrow \Rstar \setminus \{0\}$ is injective. In the reverse direction, define $f_0 : \Rstar \setminus \{0\} \to \Pos$ by
+\[
+  f_0(d) \;=\;
+  \begin{cases}
+    d + 1 & \text{if } d > 0, \\
+    (1 - d)^{-1} & \text{if } d < 0.
+  \end{cases}
+\]
+For $d > 0$ we have $f_0(d) > 1$, whereas for $d < 0$ we have $1 - d > 1$ and hence $0 < f_0(d) < 1$. Because $d \mapsto d + 1$ is injective on $\{d \in \Rstar : d > 0\}$ and $d \mapsto (1 - d)^{-1}$ is injective on $\{d \in \Rstar : d < 0\}$, the map $f_0$ is injective.
+\end{proof}
+
+\section{Coding by finite lists of gaps and the homeomorphism}\label{sec:coding}
+
+For any set $T$, let $(P \times T)^{<\omega}$ denote the set of finite lists (possibly empty) of pairs $(\rho, t) \in \Pos \times T$. We write $[]$ for the empty list, $p :: s$ for prepending a pair $p$ to a list $s$, $s \concat u$ for the concatenation of two lists $s$ and $u$, and $|s|$ for the length of $s$.
+
+Fix a set $T$, an abelian group $D$, and a function $e : T \to D \setminus \{0\}$. For a list $s \in (\Pos \times T)^{<\omega}$, define its \emph{total length} $\ell(s) \in \Rstar$ recursively by
+\[
+  \ell([]) \;=\; 0, \qquad \ell((\rho, t) :: s) \;=\; \rho + \ell(s).
+\]
+Clearly $\ell(s) \ge 0$ for every $s \in (\Pos \times T)^{<\omega}$. For an offset $o \in \Rstar$ and a list $s \in (\Pos \times T)^{<\omega}$, define the \emph{decoded function} $\dec_e(o, s) \in D^{(\Rstar)}$ recursively by
+\[
+  \dec_e(o, []) \;=\; 0, \qquad \dec_e(o, (\rho, t) :: s) \;=\; \delta_{o + \rho,\, e(t)} + \dec_e(o + \rho, s).
+\]
+We write $\decP_e(s) \in D^{(\Pos)}$ for the restriction of $\dec_e(0, s)$ to $\Pos$.
+
+Finally, for $b \in \Rstar$ and $u \in (\Pos \times T)^{<\omega}$, write $\Ext(b, u)$ to mean that either $u = []$ or $u = (\rho, t) :: u'$ with $b \le \rho$.
+
+\begin{lemma}\label{lem:dec-basic}
+Let $o, b \in \Rstar$ and $s, u \in (\Pos \times T)^{<\omega}$.
+\begin{enumerate}[label=(\roman*)]
+  \item For all $a \in \Rstar$ with $a \le o$, $\dec_e(o, s)(a) = 0$.
+  \item For any $(\rho, t) \in \Pos \times T$, $\dec_e(o, (\rho, t) :: s)(a) = 0$ for all $a < o + \rho$, and $\dec_e(o, (\rho, t) :: s)(o + \rho) = e(t)$.
+  \item $\dec_e(o, s \concat u) = \dec_e(o, s) + \dec_e(o + \ell(s), u)$.
+  \item If $\Ext(b, u)$ holds, then $\dec_e(o, s \concat u)(a) = \dec_e(o, s)(a)$ for all $a < o + \ell(s) + b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By induction on $s$. The empty case is trivial. For $(\rho, t) :: s'$ and $a \le o$, since $\rho > 0$ we have $a < o + \rho$, so $\delta_{o + \rho,\, e(t)}(a) = 0$ and $\dec_e(o + \rho, s')(a) = 0$ by the induction hypothesis.
+
+(ii) If $a < o + \rho$, then $\delta_{o + \rho,\, e(t)}(a) = 0$ and $\dec_e(o + \rho, s)(a) = 0$ by~(i). At $a = o + \rho$, we have $\delta_{o + \rho,\, e(t)}(o + \rho) = e(t)$ and $\dec_e(o + \rho, s)(o + \rho) = 0$ by~(i).
+
+(iii) By induction on $s$. For $s = []$, $\ell([]) = 0$ and $\dec_e(o, []) = 0$. For $s = (\rho, t) :: s'$, using the induction hypothesis at offset $o + \rho$,
+\begin{align*}
+  \dec_e(o, ((\rho, t) :: s') \concat u)
+  &\;=\; \delta_{o + \rho,\, e(t)} + \dec_e(o + \rho, s' \concat u) \\
+  &\;=\; \delta_{o + \rho,\, e(t)} + \dec_e(o + \rho, s') + \dec_e(o + \rho + \ell(s'), u) \\
+  &\;=\; \dec_e(o, (\rho, t) :: s') + \dec_e(o + \ell((\rho, t) :: s'), u).
+\end{align*}
+
+(iv) By~(iii), $\dec_e(o, s \concat u)(a) = \dec_e(o, s)(a) + \dec_e(o + \ell(s), u)(a)$. If $u = []$ the second term is $0$. If $u = (\rho, t) :: u'$ with $b \le \rho$, then $a < o + \ell(s) + b \le o + \ell(s) + \rho$, so $\dec_e(o + \ell(s), u)(a) = 0$ by~(ii).
+\end{proof}
+
+\begin{lemma}[Prefix recovery]\label{lem:prefix-recovery}
+Suppose $e : T \to D \setminus \{0\}$ is injective. Let $s, s' \in (\Pos \times T)^{<\omega}$ and $o, \beta \in \Rstar$ satisfy $o + \ell(s) < \beta$ and $\dec_e(o, s')(a) = \dec_e(o, s)(a)$ for all $a < \beta$. Then there exists $u \in (\Pos \times T)^{<\omega}$ such that $s' = s \concat u$ and $\Ext(\beta - (o + \ell(s)), u)$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $s$.
+
+If $s = []$, set $u = s'$. We must verify $\Ext(\beta - o, s')$. If $s' = (\rho, t) :: u'$ with $\rho < \beta - o$, then $o + \rho < \beta$, so by hypothesis and \cref{lem:dec-basic}(ii),
+\[
+  e(t) \;=\; \dec_e(o, s')(o + \rho) \;=\; \dec_e(o, [])(o + \rho) \;=\; 0,
+\]
+contradicting $e(t) \neq 0$.
+
+Now suppose $s = (\sigma, r) :: s_1$. Since $\ell(s_1) \ge 0$, we have $o + \sigma \le o + \ell(s) < \beta$. If $s' = []$, evaluating at $a = o + \sigma < \beta$ gives $0 = \dec_e(o, [])(o + \sigma) = \dec_e(o, s)(o + \sigma) = e(r)$, contradicting $e(r) \neq 0$. Thus $s' = (\rho, t) :: s_1'$ for some $(\rho, t) \in \Pos \times T$ and $s_1'$.
+
+We claim that $\rho = \sigma$. If $\rho < \sigma$, then $o + \rho < o + \sigma < \beta$, so \cref{lem:dec-basic}(ii) gives $e(t) = \dec_e(o, s')(o + \rho) = \dec_e(o, s)(o + \rho) = 0$, impossible. Symmetrically, if $\sigma < \rho$, then $o + \sigma < \beta$ and $o + \sigma < o + \rho$, so $e(r) = \dec_e(o, s)(o + \sigma) = \dec_e(o, s')(o + \sigma) = 0$, impossible. Hence $\rho = \sigma$. Evaluating at $a = o + \sigma < \beta$ then yields $e(t) = e(r)$, so $t = r$ by injectivity of $e$.
+
+Consequently, for every $a < \beta$, cancelling $\delta_{o + \sigma,\, e(r)}(a)$ from $\dec_e(o, s')(a) = \dec_e(o, s)(a)$ gives $\dec_e(o + \sigma, s_1')(a) = \dec_e(o + \sigma, s_1)(a)$. Since $(o + \sigma) + \ell(s_1) = o + \ell(s) < \beta$, the induction hypothesis supplies $u \in (\Pos \times T)^{<\omega}$ with $s_1' = s_1 \concat u$ and $\Ext(\beta - (o + \ell(s)), u)$. Then $s' = (\sigma, r) :: (s_1 \concat u) = s \concat u$.
+\end{proof}
+
+\begin{lemma}\label{lem:decP-bijective}
+If $e : T \to D \setminus \{0\}$ is a bijection, then $\decP_e : (\Pos \times T)^{<\omega} \to D^{(\Pos)}$ is a bijection.
+\end{lemma}
+
+\begin{proof}
+\emph{Injectivity.} Suppose $\decP_e(s) = \decP_e(s')$. By \cref{lem:dec-basic}(i), both $\dec_e(0, s)$ and $\dec_e(0, s')$ vanish at every $a \le 0$, and by assumption they agree on $\Pos$; hence $\dec_e(0, s) = \dec_e(0, s')$. Applying \cref{lem:prefix-recovery} with $o = 0$ and $\beta = \ell(s) + 1$ yields $s' = s \concat u$ for some $u$, and applying it with $\beta = \ell(s') + 1$ yields $s = s' \concat u'$ for some $u'$. Comparing lengths gives $|u| = 0$, so $u = []$ and $s' = s$.
+
+\emph{Surjectivity.} We prove by induction on $|\supp(f)|$ that for every $f \in D^{(\Rstar)}$ and every $o \in \Rstar$ with $\supp(f) \subseteq (o, \infty)$, there exists $s \in (\Pos \times T)^{<\omega}$ with $\dec_e(o, s) = f$. If $\supp(f) = \emptyset$, take $s = []$. Otherwise, let $a = \min \supp(f) > o$, and let $f_1 = f - \delta_{a, f(a)}$. Then $\supp(f_1) = \supp(f) \setminus \{a\} \subseteq (a, \infty)$ has strictly smaller cardinality. Choose $t \in T$ with $e(t) = f(a) \neq 0$, and by the induction hypothesis choose $s_1$ with $\dec_e(a, s_1) = f_1$. Setting $\rho = a - o \in \Pos$ gives $\dec_e(o, (\rho, t) :: s_1) = \delta_{a, f(a)} + f_1 = f$.
+
+Given any $g \in D^{(\Pos)}$, extend $g$ by $0$ on $(-\infty, 0]$ to obtain $f \in D^{(\Rstar)}$ with $\supp(f) \subseteq (0, \infty)$; the claim at $o = 0$ yields $s \in (\Pos \times T)^{<\omega}$ with $\dec_e(0, s) = f$, whence $\decP_e(s) = g$.
+\end{proof}
+
+\begin{lemma}\label{lem:decP-nhds}
+Let $D^{(\Pos)}$ carry the tail topology.
+\begin{enumerate}[label=(\roman*)]
+  \item For every $s \in (\Pos \times T)^{<\omega}$ and every neighbourhood $M$ of $\decP_e(s)$ in $D^{(\Pos)}$, there exists $b \in \Rstar$ such that $\decP_e(s \concat u) \in M$ whenever $u \in (\Pos \times T)^{<\omega}$ satisfies $\Ext(b, u)$.
+  \item If $e : T \to D \setminus \{0\}$ is injective, then for every $s \in (\Pos \times T)^{<\omega}$ and every $b \in \Rstar$, there exists a neighbourhood $N$ of $\decP_e(s)$ in $D^{(\Pos)}$ such that whenever $\decP_e(s') \in N$, there exists $u \in (\Pos \times T)^{<\omega}$ with $s' = s \concat u$ and $\Ext(b, u)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Choose $\beta \in \Pos$ such that $B(\decP_e(s), \beta) \subseteq M$, and put $b = \beta - \ell(s) \in \Rstar$. If $\Ext(b, u)$ holds, then for every $a \in \Pos$ with $a < \beta = 0 + \ell(s) + b$, \cref{lem:dec-basic}(iv) gives $\decP_e(s \concat u)(a) = \decP_e(s)(a)$, so $\decP_e(s \concat u) \in B(\decP_e(s), \beta) \subseteq M$.
+
+(ii) Set $\beta = \ell(s) + |b| + 1$. Since $\ell(s) \ge 0$ and $|b| \ge 0$, we have $\beta \in \Pos$ and $\ell(s) < \beta$. Let $N = B(\decP_e(s), \beta)$, which is a neighbourhood of $\decP_e(s)$ in $D^{(\Pos)}$. Suppose $\decP_e(s') \in N$. For every $a < \beta$ in $\Rstar$, either $a \le 0$---in which case $\dec_e(0, s')(a) = 0 = \dec_e(0, s)(a)$ by \cref{lem:dec-basic}(i)---or $a \in \Pos$, in which case $\dec_e(0, s')(a) = \decP_e(s')(a) = \decP_e(s)(a) = \dec_e(0, s)(a)$. By \cref{lem:prefix-recovery} with $o = 0$, there exists $u \in (\Pos \times T)^{<\omega}$ such that $s' = s \concat u$ and $\Ext(\beta - \ell(s), u)$. Since $b \le |b| + 1 = \beta - \ell(s)$, this implies $\Ext(b, u)$.
+\end{proof}
+
+The two conditions in \cref{lem:decP-nhds} yield a general continuity criterion for maps induced by codings.
+
+\begin{lemma}\label{lem:tree-continuous}
+Let $X$ and $Y$ be topological spaces, let $d_X : (\Pos \times T)^{<\omega} \to X$ be surjective, let $d_Y : (\Pos \times T)^{<\omega} \to Y$, and let $f : X \to Y$ satisfy $f(d_X(s)) = d_Y(s)$ for all $s \in (\Pos \times T)^{<\omega}$. Suppose that:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $s \in (\Pos \times T)^{<\omega}$ and every $b \in \Rstar$, there exists a neighbourhood $N$ of $d_X(s)$ in $X$ such that whenever $d_X(s') \in N$, there exists $u$ with $s' = s \concat u$ and $\Ext(b, u)$; and
+  \item for every $s \in (\Pos \times T)^{<\omega}$ and every neighbourhood $M$ of $d_Y(s)$ in $Y$, there exists $b \in \Rstar$ such that $d_Y(s \concat u) \in M$ whenever $\Ext(b, u)$ holds.
+\end{enumerate}
+Then $f$ is continuous.
+\end{lemma}
+
+\begin{proof}
+Let $x \in X$ and let $M$ be a neighbourhood of $f(x)$ in $Y$. By surjectivity of $d_X$, write $x = d_X(s)$; then $M$ is a neighbourhood of $d_Y(s)$. Choose $b \in \Rstar$ by~(ii) and then a neighbourhood $N$ of $d_X(s) = x$ in $X$ by~(i). For any $x' \in N$, write $x' = d_X(s')$. By~(i) there exists $u$ with $s' = s \concat u$ and $\Ext(b, u)$, so $f(x') = f(d_X(s \concat u)) = d_Y(s \concat u) \in M$ by~(ii). Thus $f(N) \subseteq M$, proving continuity at $x$.
+\end{proof}
+
+We now apply this coding framework to $K(\Pos) \subseteq (\Ztwo)^{(\Pos)}$. Take $T = \{*\}$, $D = \Ztwo$, and $e_2 : \{*\} \to \Ztwo \setminus \{0\}$ given by $e_2(*) = 1$. Define the \emph{flattening map} $\flatmap : (\Pos \times \Pos)^{<\omega} \to (\Pos \times \{*\})^{<\omega}$ recursively by
+\[
+  \flatmap([]) \;=\; [], \qquad \flatmap((\rho_1, \rho_2) :: s) \;=\; (\rho_1, *) :: (\rho_2, *) :: \flatmap(s).
+\]
+Straightforward structural inductions establish four elementary properties of $\flatmap$:
+\begin{enumerate}[label=(F\arabic*)]
+  \item $\flatmap(s \concat u) = \flatmap(s) \concat \flatmap(u)$ and $|\flatmap(s)| = 2|s|$ for all $s, u \in (\Pos \times \Pos)^{<\omega}$.
+  \item $\Ext(b, \flatmap(u))$ holds if and only if $\Ext(b, u)$ holds (since $u$ and $\flatmap(u)$ are simultaneously empty, and when nonempty they share the same first gap).
+  \item If $\flatmap(s') = \flatmap(s) \concat v$ for some $v \in (\Pos \times \{*\})^{<\omega}$, then there exists $u \in (\Pos \times \Pos)^{<\omega}$ such that $s' = s \concat u$ and $v = \flatmap(u)$.
+  \item The map $\flatmap$ is a bijection from $(\Pos \times \Pos)^{<\omega}$ onto the set of lists in $(\Pos \times \{*\})^{<\omega}$ of even length.
+\end{enumerate}
+
+\begin{lemma}\label{lem:parity-length}
+For every $l \in (\Pos \times \{*\})^{<\omega}$, the parity sum $\sigma(\decP_{e_2}(l))$ equals $|l| \bmod 2$ in $\Ztwo$.
+\end{lemma}
+
+\begin{proof}
+We prove more generally by induction on $l$ that for every $o \in \Rstar$ with $o \ge 0$, the restriction $r(o, l)$ of $\dec_{e_2}(o, l)$ to $\Pos$ satisfies $\sigma(r(o, l)) = |l| \bmod 2$. For $l = []$ both sides are $0$. For $l = (\rho, *) :: l'$, since $o \ge 0$ and $\rho > 0$ we have $o + \rho > 0$, so the restriction of $\delta_{o + \rho, 1}$ to $\Pos$ is $\delta_{o + \rho, 1} \in (\Ztwo)^{(\Pos)}$. By the induction hypothesis at offset $o + \rho > 0$,
+\[
+  \sigma(r(o, (\rho, *) :: l')) \;=\; \sigma(\delta_{o + \rho, 1}) + \sigma(r(o + \rho, l')) \;=\; 1 + (|l'| \bmod 2) \;=\; |(\rho, *) :: l'| \bmod 2.
+\]
+Taking $o = 0$ yields the lemma.
+\end{proof}
+
+By~(F1) and \cref{lem:parity-length}, $\sigma(\decP_{e_2}(\flatmap(s))) = 2|s| \bmod 2 = 0$ for every $s \in (\Pos \times \Pos)^{<\omega}$, so the map
+\[
+  d_K : (\Pos \times \Pos)^{<\omega} \longrightarrow K(\Pos), \qquad d_K(s) \;=\; \decP_{e_2}(\flatmap(s)),
+\]
+is well-defined.
+
+\begin{lemma}\label{lem:decK}
+The map $d_K : (\Pos \times \Pos)^{<\omega} \to K(\Pos)$ is a bijection, and:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $s \in (\Pos \times \Pos)^{<\omega}$ and every neighbourhood $M$ of $d_K(s)$ in $K(\Pos)$, there exists $b \in \Rstar$ such that $d_K(s \concat u) \in M$ whenever $\Ext(b, u)$ holds;
+  \item for every $s \in (\Pos \times \Pos)^{<\omega}$ and every $b \in \Rstar$, there exists a neighbourhood $N$ of $d_K(s)$ in $K(\Pos)$ such that whenever $d_K(s') \in N$, there exists $u \in (\Pos \times \Pos)^{<\omega}$ with $s' = s \concat u$ and $\Ext(b, u)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $e_2 : \{*\} \to \Ztwo \setminus \{0\}$ is a bijection, $\decP_{e_2} : (\Pos \times \{*\})^{<\omega} \to (\Ztwo)^{(\Pos)}$ is a bijection by \cref{lem:decP-bijective}. By \cref{lem:parity-length}, $\decP_{e_2}(l) \in K(\Pos)$ if and only if $|l|$ is even. Combining this with~(F4) shows that $d_K = \decP_{e_2} \circ \flatmap$ is a bijection onto $K(\Pos)$.
+
+For~(i), since $K(\Pos)$ carries the subspace topology from $(\Ztwo)^{(\Pos)}$, choose a neighbourhood $M_0$ of $d_K(s) = \decP_{e_2}(\flatmap(s))$ in $(\Ztwo)^{(\Pos)}$ with $M_0 \cap K(\Pos) \subseteq M$. By \cref{lem:decP-nhds}(i), there exists $b \in \Rstar$ such that $\decP_{e_2}(\flatmap(s) \concat v) \in M_0$ whenever $\Ext(b, v)$ holds. If $u \in (\Pos \times \Pos)^{<\omega}$ satisfies $\Ext(b, u)$, then $\Ext(b, \flatmap(u))$ holds by~(F2), so by~(F1),
+\[
+  d_K(s \concat u) \;=\; \decP_{e_2}(\flatmap(s) \concat \flatmap(u)) \;\in\; M_0 \cap K(\Pos) \;\subseteq\; M.
+\]
+
+For~(ii), apply \cref{lem:decP-nhds}(ii) to $\flatmap(s)$ and $b$ to obtain a neighbourhood $N_0$ of $\decP_{e_2}(\flatmap(s))$ in $(\Ztwo)^{(\Pos)}$ such that whenever $\decP_{e_2}(l) \in N_0$, there exists $v$ with $l = \flatmap(s) \concat v$ and $\Ext(b, v)$. Set $N = N_0 \cap K(\Pos)$, a neighbourhood of $d_K(s)$ in $K(\Pos)$. If $d_K(s') \in N$, then $\decP_{e_2}(\flatmap(s')) \in N_0$, so $\flatmap(s') = \flatmap(s) \concat v$ for some $v$ with $\Ext(b, v)$. By~(F3) there exists $u \in (\Pos \times \Pos)^{<\omega}$ with $s' = s \concat u$ and $v = \flatmap(u)$, and~(F2) gives $\Ext(b, u)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $\Pos$ be the ordered set of positive hyperreals from \cref{sec:pos}, and set $G = (\Rstar)^{(\Pos)}$ (with the tail topology) and $K = K(\Pos) \subseteq (\Ztwo)^{(\Pos)}$ (with the subspace topology).
+
+By \cref{prop:tail-group}, $G$ and $K$ are abelian Hausdorff topological groups. By \cref{lem:pos-bounded} and \cref{prop:tail-complete}, $G$ is Ra\u{\i}kov-complete. By \cref{prop:even-not-complete}, $K$ is not Ra\u{\i}kov-complete.
+
+Finally, choose a bijection $e : \Pos \to \Rstar \setminus \{0\}$ by \cref{lem:label-bijection}, and put $d_G = \decP_e : (\Pos \times \Pos)^{<\omega} \to G$. By \cref{lem:decP-bijective} and \cref{lem:decK}, both $d_G$ and $d_K$ are bijections, so $h = d_K \circ d_G^{-1} : G \to K$ is a bijection satisfying $h(d_G(s)) = d_K(s)$ and $h^{-1}(d_K(s)) = d_G(s)$ for all $s \in (\Pos \times \Pos)^{<\omega}$. By \cref{lem:decP-nhds}, \cref{lem:decK}, and \cref{lem:tree-continuous}, both $h$ and $h^{-1}$ are continuous. Hence $G$ and $K$ are homeomorphic.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AT2008}
+A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko, \emph{Topological Groups and Related Structures}, Atlantis Studies in Mathematics, vol.~1, Atlantis Press / World Scientific, Paris--Hackensack, 2008.
+
+\bibitem{Brown1972}
+L.\ G.\ Brown, \emph{Topologically complete groups}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{35} (1972), 593--600.
+
+\bibitem{Raikov1946}
+D.\ A.\ Ra\u{\i}kov, \emph{On the completion of topological groups}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{10} (1946), no.~6, 513--528 (Russian).
+
+\bibitem{RD1981}
+W.\ Roelcke and S.\ Dierolf, \emph{Uniform Structures on Topological Groups and Their Quotients}, McGraw-Hill, New York, 1981.
+\end{thebibliography}
+
+\end{document}
