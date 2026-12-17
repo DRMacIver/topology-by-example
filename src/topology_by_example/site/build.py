@@ -164,7 +164,8 @@ NAV_GROUPS = (
                    ("theorems/index.html", "Theorems", "theorem"),
                    ("constructions/index.html", "Constructions", "operator"))),
     ("Explore", (("grid.html", "The grid", None), ("implications/index.html", "Implications", None),
-                 ("find.html", "Find an example", None))),
+                 ("find.html", "Find & query", None),
+                 ("query-guide/index.html", "Query handbook", None))),
     ("Research", (("monographs/index.html", "Monographs", "slice"), ("problems/index.html", "Open problems", "problem"),
                   ("axioms/index.html", "Axioms beyond ZFC", "axiom"), ("lean/index.html", "The Lean library", None))),
     ("About", (("about.html", "About this site", None), ("bibliography.html", "Bibliography", "bibliography"),
@@ -3836,6 +3837,13 @@ class Site:
                         ("problems/resolved/index.html", "Resolved log"),
                         ("problems/faq.html", "Agent FAQ"),
                     ]
+                elif path == "query-guide/index.html":
+                    children = [
+                        ("query-guide/tutorial.html", "1. Tutorial"),
+                        ("query-guide/syntax.html", "2. Language reference"),
+                        ("query-guide/axioms-and-models.html", "3. Axioms & models"),
+                        ("query-guide/examples.html", "4. Worked examples"),
+                    ]
                 else:
                     children = []
                 count = ((len(self.monographs) if self.monographs else len(self.c.slices))
@@ -5058,6 +5066,34 @@ class Site:
             html = html.replace(marker, text)
         return html
 
+    def query_space_shorthands(self) -> list[dict[str, Any]]:
+        """Built-in shorthand space aliases accepted by the query engine, for the language reference."""
+        entries = [
+            (("R", "ℝ", "reals"), "real-line"),
+            (("I",), "unit-interval"),
+            (("Q", "ℚ", "rationals"), "rationals"),
+            (("N", "ℕ", "nat"), "discrete-naturals"),
+            (("R2",), "plane"),
+            (("S1",), "circle"),
+            (("S2",), "sphere"),
+            (("S3",), "three-sphere"),
+            (("RP2",), "real-projective-plane"),
+            (("cantor",), "cantor-set"),
+            (("sierpinski",), "sierpinski-space"),
+            (("sorgenfrey",), "sorgenfrey-line"),
+            (("beta-nat", "beta-n", "betan"), "stone-cech-naturals"),
+            (("omega_1", "omega1", "w1"), "omega-one"),
+            (("omega_1_plus_1",), "omega-one-plus-one"),
+            (("long-line", "alexandroff-line"), "long-line"),
+            (("point", "singleton"), "one-point-space"),
+            (("empty-space",), "empty-space"),
+        ]
+        out: list[dict[str, Any]] = []
+        for aliases, sid in entries:
+            if sid in self.c.spaces:
+                out.append({"aliases": aliases, "id": sid})
+        return out
+
     def page_specs(self) -> list[tuple[str, str, Any]]:
         """Every page, in the order the build renders them: (path, template, a function giving the
         template's arguments). The arguments are computed when the page is rendered (the front
@@ -5071,6 +5107,16 @@ class Site:
             ("grid.html", "grid.html", dict),
             ("implications/index.html", "implications.html", dict),
             ("find.html", "find.html", dict),
+            ("query.html", "query.html", dict),
+            ("query-guide/index.html", "query_guide_index.html", dict),
+            ("query-guide/tutorial.html", "query_guide_tutorial.html", dict),
+            ("query-guide/syntax.html", "query_guide_syntax.html",
+             lambda: {
+                 "space_shorthands": self.query_space_shorthands(),
+                 "named_space_ids": sorted(self.c.spaces),
+             }),
+            ("query-guide/axioms-and-models.html", "query_guide_axioms.html", dict),
+            ("query-guide/examples.html", "query_guide_examples.html", dict),
             ("errata.html", "errata.html", dict),
         ]
         if self.cardinals:
@@ -5173,6 +5219,12 @@ class Site:
                                         encoding="utf-8")
         (out / GRID_DATA).write_text("window.TBX_GRID = " + json_script(self.grid_client_data()) + ";\n",
                                      encoding="utf-8")
+        from ..query_kb import compile_kb_json
+
+        (out / QUERY_KB).write_text(
+            compile_kb_json(self.c, lean_only=not self.drafts),
+            encoding="utf-8",
+        )
         if self.catalogue is not None:
             (out / PROBLEMS_INDEX).write_text(
                 "window.TBX_PROBLEMS = " + json_script(self.catalogue_client_index()) + ";\n",
@@ -5200,6 +5252,7 @@ class Site:
 
 SEARCH_INDEX = "static/search-index.js"
 GRID_DATA = "static/grid-data.js"
+QUERY_KB = "static/query-kb.json"
 PROBLEMS_INDEX = "static/problems-index.js"
 RESOLVED_INDEX = "static/resolved-index.js"
 

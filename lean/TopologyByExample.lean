@@ -852,6 +852,7 @@ public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
 public import TopologyByExample.Theorems.UniformBridgeProfile
 public import TopologyByExample.Theorems.UniformConeMetric
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.UniversalSpaces
 public import TopologyByExample.Theorems.WedgeCategory
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.ZeroSetCompactness

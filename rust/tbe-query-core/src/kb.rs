@@ -1,0 +1,1167 @@
+//! Compiled Knowledge Base (KB) data structures.
+//!
+//! Produced by `topology_by_example.query_kb` from `content/`, `cardinals.yaml`,
+//! `consistency.yaml`, structured relational lemmas, and the open-problems snapshot.
+//! Both Python (PyO3) and WebAssembly load this exact same representation.
+
+use crate::ast::{EmbedQuals, MapQuals};
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+
+/// Schema version for compiled KB snapshots.
+pub const KB_VERSION: u32 = 1;
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct PropForms {
+    pub predicate: String,
+    pub negation: String,
+    pub plural: String,
+    pub plural_negation: String,
+    pub adjective: Option<String>,
+    pub noun: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PropertyDef {
+    pub id: String,
+    pub name: String,
+    #[serde(default)]
+    pub aliases: Vec<String>,
+    pub role: String,
+    pub lean: Option<String>,
+    #[serde(default)]
+    pub is_class: bool,
+    pub lean_invariant: Option<String>,
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
+    #[serde(default)]
+    pub forms: PropForms,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConditionDef {
+    pub id: String,
+    pub lean: String,
+    #[serde(default)]
+    pub is_class: bool,
+    #[serde(default)]
+    pub forms: PropForms,
+    /// Property literals `(prop_id, positive)` that imply this condition for every space.
+    #[serde(default)]
+    pub implied_by: Vec<(String, bool)>,
+    pub implied_by_proof: Option<String>,
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AxiomDef {
+    pub id: String,
+    pub name: String,
+    pub abbreviation: String,
+    pub negation: Option<String>,
+    pub lean: Option<String>,
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
+    #[serde(default)]
+    pub consistent_pos: bool,
+    #[serde(default)]
+    pub consistent_neg: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AxiomImplication {
+    pub theorem_id: String,
+    pub hypothesis: String,
+    pub conclusion: String,
+    pub lean: Option<String>,
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConsistencyRegime {
+    pub axioms: Vec<String>,
+    #[serde(default)]
+    pub large_cardinal: bool,
+    #[serde(default)]
+    pub note: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OperatorDef {
+    pub id: String,
+    pub name: String,
+    pub arity: usize,
+    pub lean: Option<String>,
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
+    pub notation: Option<String>,
+    pub phrase: Option<String>,
+    #[serde(default)]
+    pub stub: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FamilyConditionDef {
+    pub id: String,
+    pub statement: String,
+    pub lean: String,
+    #[serde(default)]
+    pub implies: Vec<String>,
+    pub property: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FamilyValueDef {
+    pub id: String,
+    pub property: Option<String>,
+    pub condition: Option<String>,
+    pub value: bool,
+    #[serde(default)]
+    pub when: Vec<String>,
+    pub lean: Option<String>,
+    pub lean_proof: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FamilyDef {
+    pub id: String,
+    pub name: String,
+    #[serde(default)]
+    pub aliases: Vec<String>,
+    pub parameters: String,
+    #[serde(default)]
+    pub conditions: Vec<FamilyConditionDef>,
+    #[serde(default)]
+    pub values: Vec<FamilyValueDef>,
+    pub lean_binders: Option<String>,
+    pub lean_space: Option<String>,
+    pub lean_module: Option<String>,
+    pub subject: String,
+    /// Optional symbolic parametric kind: `"discrete"`, `"indiscrete"`, `"cofinite"`,
+    /// `"cocountable"`, `"fort"`, `"ordinal"`, etc.
+    pub parametric_kind: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SpaceFact {
+    pub property: String,
+    pub value: bool,
+    pub lean: Option<String>,
+    pub lean_proof: Option<String>,
+    #[serde(default)]
+    pub lean_expr: Option<String>,
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
+    /// True if directly proved/inherited on the space (not merely derived via general theorems).
+    #[serde(default)]
+    pub direct: bool,
+    /// Optional source family value id if inherited.
+    pub from_family: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct IndependentCase {
+    pub property: String,
+    pub axioms: Vec<String>,
+    pub value: bool,
+    pub lean: Option<String>,
+    pub lean_proof: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SpaceCondition {
+    pub condition: String,
+    pub lean: Option<String>,
+    pub lean_proof: Option<String>,
+    #[serde(default)]
+    pub lean_expr: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SpaceCardinalFact {
+    pub left: String,
+    /// `"="`, `"<="`, `"<"`
+    pub op: String,
+    pub right: String,
+    pub lean: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SpaceConstruction {
+    pub operator: String,
+    pub args: Vec<String>,
+}
+
+fn default_simplicity_rank() -> u32 {
+    1000
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SpaceDef {
+    pub id: String,
+    pub name: String,
+    #[serde(default)]
+    pub aliases: Vec<String>,
+    pub subject: String,
+    pub family: Option<String>,
+    #[serde(default)]
+    pub family_hypothesis: Vec<String>,
+    pub construction: Option<SpaceConstruction>,
+    #[serde(default)]
+    pub requires: Vec<String>,
+    pub lean_type: Option<String>,
+    pub lean_module: Option<String>,
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
+    #[serde(default)]
+    pub needs_shrink: bool,
+    #[serde(default = "default_simplicity_rank")]
+    pub simplicity_rank: u32,
+    #[serde(default)]
+    pub conditions: Vec<SpaceCondition>,
+    /// All known Lean-verified facts (direct facts carrying Lean declarations).
+    #[serde(default)]
+    pub facts: Vec<SpaceFact>,
+    /// Compact indices of all known-true properties (direct + derived under `requires`).
+    #[serde(default)]
+    pub pos_props: Vec<usize>,
+    /// Compact indices of all known-false properties (direct + derived under `requires`).
+    #[serde(default)]
+    pub neg_props: Vec<usize>,
+    #[serde(default)]
+    pub independent_cases: Vec<IndependentCase>,
+    #[serde(default)]
+    pub cardinals: Vec<SpaceCardinalFact>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ImplicationDef {
+    pub id: String,
+    pub name: String,
+    #[serde(default)]
+    pub axioms: Vec<String>,
+    /// Side conditions `(role_ignored_or_self, cond_id)`.
+    #[serde(default)]
+    pub conditions: Vec<String>,
+    /// Hypotheses `(prop_id, positive)`.
+    pub hypotheses: Vec<(String, bool)>,
+    /// Conclusion `Some((prop_id, positive))`, or `None` for `False`.
+    pub conclusion: Option<(String, bool)>,
+    pub lean: Option<String>,
+    pub lean_proof: Option<String>,
+    #[serde(default)]
+    pub lean_expr: Option<String>,
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
+    #[serde(default)]
+    pub is_induced: bool,
+}
+
+/// One literal in a transfer clause: `(role, prop_id, positive)` where role is `"result"` or `"arg1"`, `"arg2"`, ...
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TransferLit {
+    pub role: String,
+    pub property: String,
+    pub positive: bool,
+}
+
+/// A single disjunctive clause of a transfer theorem.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TransferClause {
+    pub literals: Vec<TransferLit>,
+    /// Conditions `(role, cond_id)` required for this clause.
+    #[serde(default)]
+    pub conditions: Vec<(String, String)>,
+    pub lean: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TransferDef {
+    pub id: String,
+    pub name: String,
+    pub operator: String,
+    #[serde(default)]
+    pub axioms: Vec<String>,
+    #[serde(default)]
+    pub rule: Option<String>,
+    #[serde(default)]
+    pub rule_property: Option<String>,
+    #[serde(default)]
+    pub conditions: Vec<(String, String)>,
+    pub clauses: Vec<TransferClause>,
+    pub lean: Option<String>,
+    pub lean_proof: Option<String>,
+    #[serde(default)]
+    pub lean_expr: Option<String>,
+    #[serde(default)]
+    pub forward_lean_expr: Option<String>,
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
+    /// True only for temporary hypothetical transfer laws supplied via research APIs.
+    #[serde(default)]
+    pub hypothetical: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CharacterisationDef {
+    pub id: String,
+    pub name: String,
+    pub hypotheses: Vec<(String, bool)>,
+    #[serde(default)]
+    pub conditions: Vec<String>,
+    pub spaces: Vec<String>,
+    pub lean: Option<String>,
+}
+
+/// Bridge between a binary property and a cardinal comparison.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CardinalBridgeDef {
+    pub property: String,
+    pub left: String,
+    /// `"="`, `"<="`, `"<"`
+    pub op: String,
+    pub right: String,
+    pub lean: String,
+    pub domain: Option<String>,
+}
+
+/// General ZFC cardinal inequality rule for any space.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CardinalRuleDef {
+    pub left: String,
+    pub right: String,
+    pub lean: String,
+    #[serde(default)]
+    pub guards: Vec<String>,
+    /// Additional weak inequalities `(a, b)` meaning `a <= b` required to fire this rule.
+    #[serde(default)]
+    pub needs: Vec<(String, String)>,
+}
+
+/// Declarative cardinal expression template used in `ConstructionCardinalLaw`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum CardTermSpec {
+    ResultFunc { func: String },
+    ArgFunc { arg: usize, func: String },
+    Exp,
+    Const { id: String },
+    Max {
+        left: Box<CardTermSpec>,
+        right: Box<CardTermSpec>,
+    },
+}
+
+/// Declarative cardinal bound/identity for a topological construction (`sum`, `product`, `power`, ...).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConstructionCardinalLaw {
+    pub id: String,
+    pub operator: String,
+    pub left: CardTermSpec,
+    /// `"="`, `"<="`, `">="`
+    pub op: String,
+    pub right: CardTermSpec,
+    /// Optional property guards on arguments: `(role: "arg0"|"arg1", prop_id, positive)`.
+    #[serde(default)]
+    pub guards: Vec<(String, String, bool)>,
+    #[serde(default)]
+    pub exp_gt_zero: bool,
+    pub desc: String,
+    #[serde(default)]
+    pub lean_lines: Vec<String>,
+    #[serde(default)]
+    pub lean_module: String,
+}
+
+/// Declarative cardinal monotonicity law along an embedding or continuous surjection.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RelationalCardinalLaw {
+    pub id: String,
+    /// `"embeds"` or `"surjects"`
+    pub relation: String,
+    pub func: String,
+    /// `"source_le_target"`, `"target_le_source"`, or `"eq"`
+    pub direction: String,
+    #[serde(default)]
+    pub embed_quals: EmbedQuals,
+    #[serde(default)]
+    pub map_quals: MapQuals,
+    /// Optional property guards: `(role: "source"|"target", prop_id, positive)`.
+    #[serde(default)]
+    pub guards: Vec<(String, String, bool)>,
+    pub desc: String,
+    pub lean: String,
+    #[serde(default)]
+    pub lean_module: String,
+}
+
+/// Structural embedding or surjection between a registered operator's argument and result.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OperatorRelationDef {
+    pub id: String,
+    pub operator: String,
+    /// `"embeds"` (arg ↪ op(arg)) or `"surjects"` (op(arg) ↠ arg)
+    pub relation: String,
+    pub arg_index: usize,
+    #[serde(default)]
+    pub embed_quals: EmbedQuals,
+    #[serde(default)]
+    pub map_quals: MapQuals,
+    #[serde(default)]
+    pub lean_embed_expr: String,
+    #[serde(default)]
+    pub lean_closed_proof: Option<String>,
+    #[serde(default)]
+    pub lean_open_proof: Option<String>,
+    #[serde(default)]
+    pub lean_clopen_proof: Option<String>,
+    #[serde(default)]
+    pub lean_bare_proof: Option<String>,
+    #[serde(default)]
+    pub lean_module: String,
+    #[serde(default)]
+    pub desc: String,
+}
+
+/// Pattern describing the universal space in a `UniversalRelationLaw`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum UniversalSpacePattern {
+    Named { id: String },
+    Power { base: String },
+    CountablePower { base: String },
+    DiscreteParam,
+}
+
+/// Declarative universality theorem (`embeds(Y, U)` or `surjects(U, Y)`).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UniversalRelationLaw {
+    pub id: String,
+    /// `"embeds"` (`Y ↪ U`) or `"surjects"` (`U ↠ Y`)
+    pub relation: String,
+    #[serde(default)]
+    pub embed_quals: EmbedQuals,
+    #[serde(default)]
+    pub map_quals: MapQuals,
+    pub universal_space: UniversalSpacePattern,
+    #[serde(default)]
+    pub required_props: Vec<String>,
+    #[serde(default)]
+    pub required_conds: Vec<String>,
+    #[serde(default)]
+    pub card_func: Option<String>,
+    #[serde(default)]
+    pub card_bound: Option<String>,
+    pub lean_term: String,
+    #[serde(default)]
+    pub lean_module: String,
+    #[serde(default)]
+    pub theorem_id: Option<String>,
+    pub desc: String,
+}
+
+/// Relational property transfer rule (hereditary, closed-hereditary, continuous-image, etc.).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RelationalPropTransfer {
+    pub id: String,
+    /// `"embeds"` (target -> source) or `"surjects"` (source -> target)
+    pub relation: String,
+    #[serde(default)]
+    pub embed_quals: EmbedQuals,
+    #[serde(default)]
+    pub map_quals: MapQuals,
+    pub premise_prop: String,
+    pub conclusion_prop: String,
+    /// Optional extra property guards on source or target: `("source"|"target", prop_id, positive)`.
+    #[serde(default)]
+    pub guards: Vec<(String, String, bool)>,
+    pub lean_term: String,
+    pub lean_module: String,
+}
+
+/// Concrete verified relation between two named spaces (or universal conditional map).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConcreteRelation {
+    pub id: String,
+    /// `"embeds"`, `"surjects"`, `"homeo"`
+    pub relation: String,
+    pub source: String,
+    pub target: String,
+    #[serde(default)]
+    pub embed_quals: EmbedQuals,
+    #[serde(default)]
+    pub map_quals: MapQuals,
+    #[serde(default)]
+    pub axioms: Vec<String>,
+    pub lean_proof: String,
+    pub lean_module: String,
+    pub note: String,
+}
+
+/// Open problem entry for impact analysis (`If YES` / `If NO`).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OpenProblemDef {
+    pub id: String,
+    pub title: String,
+    /// `"existence"`, `"projection"`, `"cell"`, `"opaque"`
+    pub kind: String,
+    #[serde(default)]
+    pub facts: Vec<(String, bool)>,
+    pub carrier: Option<String>,
+    #[serde(default)]
+    pub counterexample: bool,
+    #[serde(default)]
+    pub necessary_only: bool,
+    /// `Some(true)` = proved, `Some(false)` = disproved, `None` = open.
+    pub resolved: Option<bool>,
+    #[serde(default)]
+    pub domain: String,
+    #[serde(default)]
+    pub tier: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ProblemLinkDef {
+    /// Signed answer id (`TBE-OP-0001` or `~TBE-OP-0001`)
+    pub from: String,
+    pub to: String,
+    pub proof: String,
+}
+
+/// The complete compiled Knowledge Base.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct KnowledgeBase {
+    pub version: u32,
+    pub fingerprint: String,
+    pub properties: Vec<PropertyDef>,
+    pub conditions: Vec<ConditionDef>,
+    pub axioms: Vec<AxiomDef>,
+    pub axiom_implications: Vec<AxiomImplication>,
+    pub consistency_regimes: Vec<ConsistencyRegime>,
+    pub operators: Vec<OperatorDef>,
+    pub families: Vec<FamilyDef>,
+    pub spaces: Vec<SpaceDef>,
+    pub implications: Vec<ImplicationDef>,
+    pub transfers: Vec<TransferDef>,
+    pub characterisations: Vec<CharacterisationDef>,
+    pub cardinal_bridges: Vec<CardinalBridgeDef>,
+    pub cardinal_rules: Vec<CardinalRuleDef>,
+    #[serde(default)]
+    pub construction_cardinal_laws: Vec<ConstructionCardinalLaw>,
+    #[serde(default)]
+    pub relational_cardinal_laws: Vec<RelationalCardinalLaw>,
+    #[serde(default)]
+    pub operator_relations: Vec<OperatorRelationDef>,
+    #[serde(default)]
+    pub universal_relations: Vec<UniversalRelationLaw>,
+    pub relational_transfers: Vec<RelationalPropTransfer>,
+    pub concrete_relations: Vec<ConcreteRelation>,
+    #[serde(default)]
+    pub open_problems: Vec<OpenProblemDef>,
+    #[serde(default)]
+    pub problem_links: Vec<ProblemLinkDef>,
+}
+
+/// Pre-compiled integer-indexed implication for fast `DpllEnv::intern_space` and bitset propagation.
+#[derive(Debug, Clone)]
+pub struct CompiledImplication {
+    pub imp_idx: usize,
+    /// Clause literals as `(offset, positive)` (`offset < num_props` for prop, `num_props + ci` for cond).
+    pub clause: Vec<(usize, bool)>,
+    /// Property hypotheses `(prop_idx, positive)` when `has_conditions == false`.
+    pub hyps: Vec<(usize, bool)>,
+    pub concl: Option<(usize, bool)>,
+    pub has_conditions: bool,
+    pub axioms: Vec<String>,
+}
+
+/// Pre-compiled integer-indexed transfer clause for fast bitset forward evaluation & backward search.
+/// Role ids: `0` = `"result"`, `1` = `"arg1"`, `2` = `"arg2"`, ...
+#[derive(Debug, Clone)]
+pub struct CompiledTransferClause {
+    pub transfer_idx: usize,
+    pub transfer_id: String,
+    pub operator: String,
+    /// Disjunctive literals `(role_id, prop_idx, positive)`.
+    pub literals: Vec<(u8, usize, bool)>,
+    /// Required side conditions `(role_id, cond_idx)`.
+    pub conditions: Vec<(u8, usize)>,
+    pub axioms: Vec<String>,
+    pub hypothetical: bool,
+}
+
+/// Fast indexed view over a `KnowledgeBase`.
+#[derive(Clone)]
+pub struct KbIndex {
+    pub kb: KnowledgeBase,
+    pub prop_idx: HashMap<String, usize>,
+    pub prop_aliases: HashMap<String, (String, bool)>,
+    pub cond_idx: HashMap<String, usize>,
+    pub axiom_idx: HashMap<String, usize>,
+    pub axiom_aliases: HashMap<String, String>,
+    pub op_idx: HashMap<String, usize>,
+    pub op_aliases: HashMap<String, String>,
+    pub family_idx: HashMap<String, usize>,
+    pub family_aliases: HashMap<String, String>,
+    pub space_idx: HashMap<String, usize>,
+    pub space_aliases: HashMap<String, String>,
+    /// Precomputed bitmask of known-true and known-false properties per space (for ZFC-usable spaces).
+    pub space_pos_bits: Vec<Vec<u64>>,
+    pub space_neg_bits: Vec<Vec<u64>>,
+    /// Precomputed bitmask of known side-conditions (`nonempty`, etc.) per space.
+    pub space_cond_bits: Vec<u64>,
+    pub prop_words: usize,
+    /// Properties that participate in cardinal bridges, cardinal rules, or relation upgrades.
+    pub trigger_props: Vec<usize>,
+    /// Pre-compiled implications (zero HashMap lookups / zero String clones during space interning!).
+    pub compiled_implications: Vec<CompiledImplication>,
+    /// Pre-compiled `(cond_idx, prop_idx, positive)` pairs from `conditions[ci].implied_by`.
+    pub compiled_cond_implied_by: Vec<(usize, usize, bool)>,
+    /// Trigger index: `imp_by_falsified_lit[pi * 2 + usize::from(val)]` lists indices into
+    /// `compiled_implications` whose clause contains `(pi, !val)` (so setting `pi = val` falsifies it).
+    pub imp_by_falsified_lit: Vec<Vec<usize>>,
+    /// Trigger index: `imp_by_cond[ci]` lists indices into `compiled_implications` guarded by condition `ci`.
+    pub imp_by_cond: Vec<Vec<usize>>,
+    /// Indices into `compiled_implications` with `clause.len() <= 1`.
+    pub unit_implications: Vec<usize>,
+    /// Trigger index: `cond_by_lit[pi * 2 + usize::from(val)]` lists `ci` implied when `pi = val`.
+    pub cond_by_lit: Vec<Vec<usize>>,
+    /// Pre-compiled transfer clauses indexed by canonical operator id.
+    pub transfers_by_op: HashMap<String, Vec<CompiledTransferClause>>,
+}
+
+pub fn parse_transfer_role(role: &str) -> Option<u8> {
+    if role == "result" {
+        Some(0)
+    } else if let Some(rest) = role.strip_prefix("arg") {
+        rest.parse::<u8>().ok().filter(|&n| n >= 1)
+    } else {
+        None
+    }
+}
+
+pub(crate) fn norm_key(s: &str) -> String {
+    s.trim()
+        .to_lowercase()
+        .replace(' ', "-")
+        .replace('_', "-")
+}
+
+impl KbIndex {
+    pub fn build(mut kb: KnowledgeBase) -> Self {
+        // Order implications by fewest hypotheses/conditions first so SAT prefers short direct
+        // derivations (e.g. 1-step `metrizable -> t2`) over complex multi-hypothesis detours.
+        kb.implications.sort_by(|a, b| {
+            let ka = (a.axioms.len(), a.hypotheses.len() + a.conditions.len(), &a.id);
+            let kb_key = (b.axioms.len(), b.hypotheses.len() + b.conditions.len(), &b.id);
+            ka.cmp(&kb_key)
+        });
+        let mut prop_idx = HashMap::new();
+        let mut prop_aliases: HashMap<String, (String, bool)> = HashMap::new();
+        for (i, p) in kb.properties.iter().enumerate() {
+            prop_idx.insert(p.id.clone(), i);
+            prop_aliases.insert(norm_key(&p.id), (p.id.clone(), true));
+            prop_aliases.insert(norm_key(&p.name), (p.id.clone(), true));
+            for a in &p.aliases {
+                prop_aliases.entry(norm_key(a)).or_insert((p.id.clone(), true));
+            }
+        }
+        // Standard convenient negative/math aliases.
+        for (alias, target, pos) in [
+            ("uncountable", "countable", false),
+            ("infinite", "finite", false),
+            ("nontrivial", "subsingleton", false),
+            ("hausdorff", "t2", true),
+            ("lindelof", "lindelof", true),
+            ("tychonoff", "tychonoff", true),
+            ("ccc", "countable-chain-condition", true),
+            ("lots", "linearly-orderable", true),
+            ("go-space", "suborderable", true),
+            ("first-countable", "first-countable", true),
+            ("second-countable", "second-countable", true),
+            ("metrisable", "metrizable", true),
+            ("empty", "empty-space-property", true),
+        ] {
+            if prop_idx.contains_key(target) {
+                prop_aliases.insert(norm_key(alias), (target.to_string(), pos));
+            }
+        }
+
+        let mut cond_idx = HashMap::new();
+        for (i, c) in kb.conditions.iter().enumerate() {
+            cond_idx.insert(c.id.clone(), i);
+        }
+
+        let mut axiom_idx = HashMap::new();
+        let mut axiom_aliases = HashMap::new();
+        for (i, a) in kb.axioms.iter().enumerate() {
+            axiom_idx.insert(a.id.clone(), i);
+            axiom_aliases.insert(norm_key(&a.id), a.id.clone());
+            axiom_aliases.insert(norm_key(&a.abbreviation), a.id.clone());
+            axiom_aliases.insert(norm_key(&a.name), a.id.clone());
+        }
+        for (alias, target) in [
+            ("ch", "ch"),
+            ("pfa", "pfa"),
+            ("oca", "oca"),
+            ("diamond", "diamond"),
+            ("ma", "martins-axiom-aleph-one"),
+            ("ma-aleph-1", "martins-axiom-aleph-one"),
+            ("ma(aleph_1)", "martins-axiom-aleph-one"),
+        ] {
+            if axiom_idx.contains_key(target) {
+                axiom_aliases.insert(norm_key(alias), target.to_string());
+            }
+        }
+
+        let mut op_idx = HashMap::new();
+        let mut op_aliases = HashMap::new();
+        for (i, o) in kb.operators.iter().enumerate() {
+            op_idx.insert(o.id.clone(), i);
+            op_aliases.insert(norm_key(&o.id), o.id.clone());
+            op_aliases.insert(norm_key(&o.name), o.id.clone());
+        }
+        for (alias, target) in [
+            ("cp", "pointwise-function-space"),
+            ("c-p", "pointwise-function-space"),
+            ("c_p", "pointwise-function-space"),
+            ("ck", "compact-open-function-space"),
+            ("c-k", "compact-open-function-space"),
+            ("c_k", "compact-open-function-space"),
+            ("vietoris", "vietoris-hyperspace"),
+            ("exp", "vietoris-hyperspace"),
+            ("hyperspace", "vietoris-hyperspace"),
+            ("subcontinua", "subcontinua-hyperspace"),
+            ("prod", "product"),
+            ("coproduct", "sum"),
+            ("disjoint-union", "sum"),
+        ] {
+            if op_idx.contains_key(target) {
+                op_aliases.insert(norm_key(alias), target.to_string());
+            }
+        }
+
+        let mut family_idx = HashMap::new();
+        let mut family_aliases = HashMap::new();
+        for (i, f) in kb.families.iter().enumerate() {
+            family_idx.insert(f.id.clone(), i);
+            family_aliases.insert(norm_key(&f.id), f.id.clone());
+            family_aliases.insert(norm_key(&f.name), f.id.clone());
+            if let Some(ref pk) = f.parametric_kind {
+                family_aliases.insert(norm_key(pk), f.id.clone());
+            }
+            for a in &f.aliases {
+                family_aliases.entry(norm_key(a)).or_insert(f.id.clone());
+            }
+        }
+        for (alias, target) in [
+            ("discrete", "discrete-spaces"),
+            ("indiscrete", "indiscrete-spaces"),
+            ("cofinite", "cofinite-topology"),
+            ("cocountable", "cocountable-topology"),
+            ("ordinal", "countable-ordinal-spaces"),
+            ("ordinals", "countable-ordinal-spaces"),
+            ("fort", "fort-spaces"),
+            ("fortissimo", "fortissimo-spaces"),
+            ("particular-point", "particular-point-topologies"),
+            ("excluded-point", "excluded-point-topologies"),
+        ] {
+            if family_idx.contains_key(target) {
+                family_aliases.insert(norm_key(alias), target.to_string());
+            }
+        }
+
+        let mut space_idx = HashMap::new();
+        let mut space_aliases = HashMap::new();
+        for (i, s) in kb.spaces.iter().enumerate() {
+            space_idx.insert(s.id.clone(), i);
+            space_aliases.insert(norm_key(&s.id), s.id.clone());
+            space_aliases.insert(norm_key(&s.name), s.id.clone());
+            for a in &s.aliases {
+                space_aliases.entry(norm_key(a)).or_insert(s.id.clone());
+            }
+        }
+        for (alias, target) in [
+            ("r", "real-line"),
+            ("ℝ", "real-line"),
+            ("reals", "real-line"),
+            ("r2", "plane"),
+            ("i", "unit-interval"),
+            ("q", "rationals"),
+            ("ℚ", "rationals"),
+            ("rationals", "rationals"),
+            ("rational-numbers", "rationals"),
+            ("n", "discrete-naturals"),
+            ("ℕ", "discrete-naturals"),
+            ("nat", "discrete-naturals"),
+            ("s1", "circle"),
+            ("s2", "sphere"),
+            ("s3", "three-sphere"),
+            ("rp2", "real-projective-plane"),
+            ("sierpinski", "sierpinski-space"),
+            ("cantor", "cantor-set"),
+            ("beta-n", "stone-cech-naturals"),
+            ("beta-nat", "stone-cech-naturals"),
+            ("betan", "stone-cech-naturals"),
+            ("omega-1", "omega-one"),
+            ("omega1", "omega-one"),
+            ("w1", "omega-one"),
+            ("omega-1-plus-1", "omega-one-plus-one"),
+            ("alexandroff-line", "long-line"),
+            ("long-line", "long-line"),
+            ("sorgenfrey", "sorgenfrey-line"),
+            ("empty-space", "empty-space"),
+            ("point", "one-point-space"),
+            ("singleton", "one-point-space"),
+        ] {
+            if space_idx.contains_key(target) {
+                space_aliases.insert(norm_key(alias), target.to_string());
+            }
+        }
+
+        let prop_words = kb.properties.len().div_ceil(64).max(1);
+        let mut space_pos_bits = Vec::with_capacity(kb.spaces.len());
+        let mut space_neg_bits = Vec::with_capacity(kb.spaces.len());
+        for s in &kb.spaces {
+            let mut pos = vec![0u64; prop_words];
+            let mut neg = vec![0u64; prop_words];
+            for &pi in &s.pos_props {
+                if pi < kb.properties.len() {
+                    pos[pi / 64] |= 1u64 << (pi % 64);
+                }
+            }
+            for &pi in &s.neg_props {
+                if pi < kb.properties.len() {
+                    neg[pi / 64] |= 1u64 << (pi % 64);
+                }
+            }
+            for fact in &s.facts {
+                if let Some(&pi) = prop_idx.get(&fact.property) {
+                    if fact.value {
+                        pos[pi / 64] |= 1u64 << (pi % 64);
+                    } else {
+                        neg[pi / 64] |= 1u64 << (pi % 64);
+                    }
+                }
+            }
+            space_pos_bits.push(pos);
+            space_neg_bits.push(neg);
+        }
+
+        let mut trigger_set = std::collections::BTreeSet::new();
+        for p in ["compact", "t1", "t2", "empty-space-property", "metrizable"] {
+            if let Some(&pi) = prop_idx.get(p) {
+                trigger_set.insert(pi);
+            }
+        }
+        for b in &kb.cardinal_bridges {
+            if let Some(&pi) = prop_idx.get(&b.property) {
+                trigger_set.insert(pi);
+            }
+            if let Some(ref d) = b.domain {
+                if let Some(&pi) = prop_idx.get(d) {
+                    trigger_set.insert(pi);
+                }
+            }
+        }
+        for r in &kb.cardinal_rules {
+            for g in &r.guards {
+                if let Some(&pi) = prop_idx.get(g) {
+                    trigger_set.insert(pi);
+                }
+            }
+        }
+        let trigger_props: Vec<usize> = trigger_set.into_iter().collect();
+
+        let num_props = kb.properties.len();
+        let mut compiled_implications = Vec::with_capacity(kb.implications.len());
+        for (imp_idx, imp) in kb.implications.iter().enumerate() {
+            let mut clause = Vec::with_capacity(imp.hypotheses.len() + imp.conditions.len() + 1);
+            let mut hyps = Vec::with_capacity(imp.hypotheses.len());
+            let mut ok = true;
+            for (p, pos) in &imp.hypotheses {
+                if let Some(&pi) = prop_idx.get(p) {
+                    clause.push((pi, !*pos));
+                    hyps.push((pi, *pos));
+                } else {
+                    ok = false;
+                    break;
+                }
+            }
+            if !ok {
+                continue;
+            }
+            for cid in &imp.conditions {
+                if let Some(&ci) = cond_idx.get(cid) {
+                    clause.push((num_props + ci, false));
+                } else {
+                    ok = false;
+                    break;
+                }
+            }
+            if !ok {
+                continue;
+            }
+            let concl = if let Some((cp, cpos)) = &imp.conclusion {
+                if let Some(&pi) = prop_idx.get(cp) {
+                    clause.push((pi, *cpos));
+                    Some((pi, *cpos))
+                } else {
+                    ok = false;
+                    None
+                }
+            } else {
+                None
+            };
+            if ok {
+                compiled_implications.push(CompiledImplication {
+                    imp_idx,
+                    clause,
+                    hyps,
+                    concl,
+                    has_conditions: !imp.conditions.is_empty(),
+                    axioms: imp.axioms.clone(),
+                });
+            }
+        }
+        let mut compiled_cond_implied_by = Vec::new();
+        let mut cond_by_lit = vec![Vec::new(); num_props * 2];
+        for (ci, cond) in kb.conditions.iter().enumerate() {
+            // Put `empty-space-property` first so `~empty-space-property -> nonempty` is always preferred
+            // over longer property-implication detours during SAT unit propagation.
+            let mut entries: Vec<&(String, bool)> = cond.implied_by.iter().collect();
+            entries.sort_by_key(|(p, _)| if p == "empty-space-property" { 0u8 } else { 1u8 });
+            for (p, pos) in entries {
+                if let Some(&pi) = prop_idx.get(p) {
+                    compiled_cond_implied_by.push((ci, pi, *pos));
+                    cond_by_lit[pi * 2 + usize::from(*pos)].push(ci);
+                }
+            }
+        }
+
+        // Build literal/condition trigger index for O(touched) bitset unit propagation.
+        let mut imp_by_falsified_lit = vec![Vec::new(); num_props * 2];
+        let mut imp_by_cond = vec![Vec::new(); kb.conditions.len()];
+        let mut unit_implications = Vec::new();
+        for (cidx, cimp) in compiled_implications.iter().enumerate() {
+            if cimp.clause.len() <= 1 {
+                unit_implications.push(cidx);
+            }
+            for &(off, lpos) in &cimp.clause {
+                if off < num_props {
+                    // Clause literal `(off, lpos)` is falsified when `off` takes value `!lpos`.
+                    imp_by_falsified_lit[off * 2 + usize::from(!lpos)].push(cidx);
+                } else {
+                    let ci = off - num_props;
+                    if ci < imp_by_cond.len() {
+                        imp_by_cond[ci].push(cidx);
+                    }
+                }
+            }
+        }
+
+        // Precompute side-condition bitmask per space (direct conditions + property-implied conditions).
+        let mut space_cond_bits = vec![0u64; kb.spaces.len()];
+        for (si, sp) in kb.spaces.iter().enumerate() {
+            let mut mask = 0u64;
+            for sc in &sp.conditions {
+                if let Some(&ci) = cond_idx.get(&sc.condition) {
+                    if ci < 64 {
+                        mask |= 1u64 << ci;
+                    }
+                }
+            }
+            for &(ci, pi, pos) in &compiled_cond_implied_by {
+                if ci < 64 {
+                    let bit = 1u64 << (pi % 64);
+                    let holds = if pos {
+                        (space_pos_bits[si][pi / 64] & bit) != 0
+                    } else {
+                        (space_neg_bits[si][pi / 64] & bit) != 0
+                    };
+                    if holds {
+                        mask |= 1u64 << ci;
+                    }
+                }
+            }
+            space_cond_bits[si] = mask;
+        }
+
+        // Pre-compile all transfer clauses indexed by operator id.
+        let mut transfers_by_op: HashMap<String, Vec<CompiledTransferClause>> = HashMap::new();
+        for (ti, tr) in kb.transfers.iter().enumerate() {
+            let entry = transfers_by_op.entry(tr.operator.clone()).or_default();
+            for cl in &tr.clauses {
+                let mut lits = Vec::with_capacity(cl.literals.len());
+                let mut ok = true;
+                for l in &cl.literals {
+                    let Some(role_id) = parse_transfer_role(&l.role) else {
+                        ok = false;
+                        break;
+                    };
+                    let Some(&pi) = prop_idx.get(&l.property) else {
+                        ok = false;
+                        break;
+                    };
+                    lits.push((role_id, pi, l.positive));
+                }
+                if !ok || lits.is_empty() {
+                    continue;
+                }
+                let mut conds = Vec::with_capacity(tr.conditions.len() + cl.conditions.len());
+                for (role, cname) in tr.conditions.iter().chain(cl.conditions.iter()) {
+                    let Some(role_id) = parse_transfer_role(role) else {
+                        ok = false;
+                        break;
+                    };
+                    let Some(&ci) = cond_idx.get(cname) else {
+                        ok = false;
+                        break;
+                    };
+                    if !conds.contains(&(role_id, ci)) {
+                        conds.push((role_id, ci));
+                    }
+                }
+                if !ok {
+                    continue;
+                }
+                entry.push(CompiledTransferClause {
+                    transfer_idx: ti,
+                    transfer_id: tr.id.clone(),
+                    operator: tr.operator.clone(),
+                    literals: lits,
+                    conditions: conds,
+                    axioms: tr.axioms.clone(),
+                    hypothetical: tr.hypothetical,
+                });
+            }
+        }
+
+        Self {
+            kb,
+            prop_idx,
+            prop_aliases,
+            cond_idx,
+            axiom_idx,
+            axiom_aliases,
+            op_idx,
+            op_aliases,
+            family_idx,
+            family_aliases,
+            space_idx,
+            space_aliases,
+            space_pos_bits,
+            space_neg_bits,
+            space_cond_bits,
+            prop_words,
+            trigger_props,
+            compiled_implications,
+            compiled_cond_implied_by,
+            imp_by_falsified_lit,
+            imp_by_cond,
+            unit_implications,
+            cond_by_lit,
+            transfers_by_op,
+        }
+    }
+
+    pub fn resolve_property(&self, raw: &str) -> Option<(String, bool)> {
+        self.prop_aliases.get(&norm_key(raw)).cloned()
+    }
+
+    pub fn resolve_condition(&self, raw: &str) -> Option<String> {
+        let k = norm_key(raw);
+        if self.cond_idx.contains_key(&k) {
+            Some(k)
+        } else {
+            None
+        }
+    }
+
+    pub fn resolve_axiom(&self, raw: &str) -> Option<String> {
+        self.axiom_aliases.get(&norm_key(raw)).cloned()
+    }
+
+    pub fn resolve_operator(&self, raw: &str) -> Option<String> {
+        self.op_aliases.get(&norm_key(raw)).cloned()
+    }
+
+    pub fn resolve_family(&self, raw: &str) -> Option<String> {
+        self.family_aliases.get(&norm_key(raw)).cloned()
+    }
+
+    pub fn resolve_space(&self, raw: &str) -> Option<String> {
+        self.space_aliases.get(&norm_key(raw)).cloned()
+    }
+
+    /// Resolve a cardinal function alias to its canonical identifier in `cardinals.py`.
+    pub fn resolve_card_func(raw: &str) -> Option<&'static str> {
+        match norm_key(raw).as_str() {
+            "size" | "card" | "cardinality" => Some("size"),
+            "w" | "weight" => Some("weight"),
+            "d" | "density" => Some("density"),
+            "c" | "cell" | "cellularity" => Some("cellularity"),
+            "l" | "lindelof-degree" | "lindelofdegree" => Some("lindelofDegree"),
+            "chi" | "χ" | "character" => Some("character"),
+            "piw" | "pi-w" | "πw" | "piweight" | "pi-weight" => Some("piWeight"),
+            "nw" | "network-weight" | "networkweight" => Some("networkWeight"),
+            "pichi" | "pi-chi" | "πχ" | "picharacter" | "pi-character" => Some("piCharacter"),
+            "psi" | "ψ" | "pseudocharacter" => Some("pseudocharacter"),
+            "t" | "tightness" => Some("tightness"),
+            "s" | "spread" => Some("spread"),
+            "e" | "extent" => Some("extent"),
+            "hd" | "hereditary-density" | "hereditarydensity" => Some("hereditaryDensity"),
+            "hl" | "hereditary-lindelof" | "hereditarylindelof" => Some("hereditaryLindelof"),
+            _ => None,
+        }
+    }
+
+    /// Resolve a cardinal constant alias to its canonical identifier in `cardinals.py`.
+    pub fn resolve_card_const(raw: &str) -> Option<&'static str> {
+        match norm_key(raw).as_str() {
+            "zero" => Some("zero"),
+            "one" => Some("one"),
+            "aleph0" | "aleph-0" | "ℵ0" | "ℵ₀" | "omega" | "omega0" | "omega-0" | "ω" | "ω₀" => {
+                Some("aleph0")
+            }
+            "aleph1" | "aleph-1" | "ℵ1" | "ℵ₁" | "omega1" | "omega-1" | "ω1" | "ω₁" => {
+                Some("aleph1")
+            }
+            "aleph2" | "aleph-2" | "ℵ2" | "ℵ₂" | "omega2" | "omega-2" | "ω2" | "ω₂" => {
+                Some("aleph2")
+            }
+            "alephomega" | "aleph-omega" | "ℵω" | "ℵ-ω" => Some("alephOmega"),
+            "c" | "continuum" | "𝔠" => Some("c"),
+            "succc" | "succ-c" | "c+" | "𝔠⁺" => Some("succC"),
+            "powerone" | "power-one" => Some("powerOne"),
+            "power" => Some("power"),
+            "doublepowerone" | "double-power-one" => Some("doublePowerOne"),
+            "doublepower" | "double-power" => Some("doublePower"),
+            "cofcontinuum" | "cof-c" | "cf-c" => Some("cofContinuum"),
+            "logpower" | "log-power" => Some("logPower"),
+            "sepcountable" | "sep-countable" => Some("sepCountable"),
+            "dominatingreal" | "dominating-real" => Some("dominatingReal"),
+            "uniformweight" | "uniform-weight" => Some("uniformWeight"),
+            "boundingstar" | "bounding-star" | "b*" => Some("boundingStar"),
+            "densityzerocof" | "density-zero-cof" => Some("densityZeroCof"),
+            "ordinalfancof" | "ordinal-fan-cof" => Some("ordinalFanCof"),
+            "b" | "bounding" | "boundingnumber" | "bounding-number" | "𝔟" => Some("bounding"),
+            "d" | "dominating" | "dominatingnumber" | "dominating-number" | "𝔡" => {
+                Some("dominating")
+            }
+            "s" | "splitting" | "splittingnumber" | "splitting-number" | "𝔰" => Some("splitting"),
+            "t" | "tower" | "towernumber" | "tower-number" | "𝔱" => Some("tower"),
+            "p"
+            | "pseudointersection"
+            | "pseudo-intersection"
+            | "pseudo-intersection-number"
+            | "𝔭" => Some("pseudoIntersection"),
+            "dominatingone" | "dominating-one" => Some("dominatingOne"),
+            "hypercharacter" | "hyper-character" => Some("hyperCharacter"),
+            "uniformcharacter" | "uniform-character" => Some("uniformCharacter"),
+            _ => None,
+        }
+    }
+}

@@ -1,0 +1,1185 @@
+"""Tests for the Rust-backed Topological Space Query Engine."""
+from __future__ import annotations
+
+import json
+import pytest
+
+from topology_by_example.query import QueryEngine
+from topology_by_example.query_kb import KB_VERSION, compile_kb_json
+
+
+def _prop(pid: str, pred: str, neg: str, lean: str) -> dict:
+    return {
+        "id": pid,
+        "name": pid,
+        "aliases": [],
+        "role": "main",
+        "lean": lean,
+        "lean_invariant": f"{pid}_invariant",
+        "forms": {
+            "predicate": pred,
+            "negation": neg,
+            "plural": pred,
+            "plural_negation": neg,
+            "adjective": pid,
+            "noun": None,
+        },
+    }
+
+
+def _synthetic_kb() -> dict:
+    return {
+        "version": KB_VERSION,
+        "fingerprint": "synthetic",
+        "properties": [
+            _prop("compact", "is compact", "is not compact", "CompactSpace X"),
+            _prop("t2", "is Hausdorff", "is not Hausdorff", "T2Space X"),
+            _prop("normal", "is normal", "is not normal", "NormalSpace X"),
+            _prop("metrizable", "is metrizable", "is not metrizable", "TopologicalSpace.MetrizableSpace X"),
+            _prop("connected", "is connected", "is not connected", "ConnectedSpace X"),
+            _prop("biconnected", "is biconnected", "is not biconnected", "BiconnectedSpace X"),
+            _prop("countable", "is countable", "is not countable", "Countable X"),
+            _prop("second-countable", "is second countable", "is not second countable", "SecondCountableTopology X"),
+            _prop("linearly-orderable", "is linearly orderable", "is not linearly orderable", "LinearlyOrderable X"),
+            _prop("suborderable", "is suborderable", "is not suborderable", "Suborderable X"),
+            _prop("efimov", "is Efimov", "is not Efimov", "EfimovSpace X"),
+            _prop("mysterious", "is mysterious", "is not mysterious", "MysteriousSpace X"),
+        ],
+        "conditions": [
+            {
+                "id": "nonempty",
+                "lean": "Nonempty X",
+                "forms": {"predicate": "is nonempty", "negation": "is empty", "plural": "are nonempty", "plural_negation": "are empty"},
+                "implied_by": [],
+                "implied_by_proof": None,
+            }
+        ],
+        "axioms": [
+            {
+                "id": "ch",
+                "name": "Continuum Hypothesis",
+                "abbreviation": "CH",
+                "negation": "~CH",
+                "lean": "Cardinal.continuum = Cardinal.aleph 1",
+                "consistent_pos": True,
+                "consistent_neg": True,
+            }
+        ],
+        "axiom_implications": [],
+        "consistency_regimes": [],
+        "operators": [
+            {
+                "id": "sum",
+                "name": "Disjoint sum",
+                "arity": 2,
+                "lean": "{arg1} ⊕ {arg2}",
+                "notation": None,
+                "phrase": "the disjoint sum of {arg1} and {arg2}",
+                "stub": False,
+            },
+            {
+                "id": "product",
+                "name": "Binary product",
+                "arity": 2,
+                "lean": "{arg1} × {arg2}",
+                "notation": None,
+                "phrase": "the product of {arg1} and {arg2}",
+                "stub": False,
+            },
+        ],
+        "families": [
+            {
+                "id": "discrete-spaces",
+                "name": "Discrete spaces",
+                "aliases": ["discrete"],
+                "parameters": "a set X",
+                "conditions": [],
+                "values": [
+                    {
+                        "id": "metrizable",
+                        "property": "metrizable",
+                        "condition": None,
+                        "value": True,
+                        "when": [],
+                        "lean": "discrete_metrizable",
+                        "lean_proof": None,
+                    }
+                ],
+                "lean_binders": None,
+                "lean_space": None,
+                "lean_module": None,
+                "subject": "a discrete space",
+                "parametric_kind": "discrete",
+            }
+        ],
+        "spaces": [
+            {
+                "id": "unit-interval",
+                "name": "Unit interval",
+                "aliases": ["I"],
+                "subject": "the unit interval",
+                "family": None,
+                "family_hypothesis": [],
+                "construction": None,
+                "requires": [],
+                "lean_type": "Set.Icc (0 : ℝ) 1",
+                "lean_module": "TopologyByExample.Spaces.UnitInterval",
+                "conditions": [],
+                "facts": [
+                    {"property": "compact", "value": True, "lean": "inferInstance", "lean_proof": None, "direct": True, "from_family": None},
+                    {"property": "t2", "value": True, "lean": "inferInstance", "lean_proof": None, "direct": True, "from_family": None},
+                    {"property": "connected", "value": True, "lean": "inferInstance", "lean_proof": None, "direct": True, "from_family": None},
+                    {"property": "metrizable", "value": True, "lean": "inferInstance", "lean_proof": None, "direct": True, "from_family": None},
+                    {"property": "countable", "value": False, "lean": "not_countable_Icc", "lean_proof": None, "direct": True, "from_family": None},
+                ],
+                "pos_props": [0, 1, 3, 4],
+                "neg_props": [6],
+                "independent_cases": [],
+                "cardinals": [{"left": "size", "op": "=", "right": "c", "lean": "mk_Icc"}],
+            },
+            {
+                "id": "omega-one",
+                "name": "First uncountable ordinal",
+                "aliases": ["omega_1"],
+                "subject": "the first uncountable ordinal",
+                "family": None,
+                "family_hypothesis": [],
+                "construction": None,
+                "requires": [],
+                "lean_type": "Set.Iio Ordinal.omega1",
+                "lean_module": "TopologyByExample.Spaces.OmegaOne",
+                "conditions": [],
+                "facts": [
+                    {"property": "compact", "value": False, "lean": "not_compact_omega1", "lean_proof": None, "direct": True, "from_family": None},
+                    {"property": "t2", "value": True, "lean": "inferInstance", "lean_proof": None, "direct": True, "from_family": None},
+                    {"property": "metrizable", "value": False, "lean": "not_metrizable_omega1", "lean_proof": None, "direct": True, "from_family": None},
+                    {"property": "countable", "value": False, "lean": "not_countable_omega1", "lean_proof": None, "direct": True, "from_family": None},
+                    {"property": "linearly-orderable", "value": True, "lean": "inferInstance", "lean_proof": None, "direct": True, "from_family": None},
+                ],
+                "pos_props": [1, 8],
+                "neg_props": [0, 3, 6],
+                "independent_cases": [],
+                "cardinals": [{"left": "size", "op": "=", "right": "aleph1", "lean": "mk_omega1"}],
+            },
+            {
+                "id": "ch-efimov",
+                "name": "Fedorchuk-like CH Efimov space",
+                "aliases": [],
+                "subject": "the CH Efimov space",
+                "family": None,
+                "family_hypothesis": [],
+                "construction": None,
+                "requires": ["ch"],
+                "lean_type": "CHEfimov",
+                "lean_module": None,
+                "conditions": [],
+                "facts": [
+                    {"property": "compact", "value": True, "lean": "ch_efimov_compact", "lean_proof": None, "direct": True, "from_family": None},
+                    {"property": "t2", "value": True, "lean": "ch_efimov_t2", "lean_proof": None, "direct": True, "from_family": None},
+                    {"property": "efimov", "value": True, "lean": "ch_efimov_efimov", "lean_proof": None, "direct": True, "from_family": None},
+                ],
+                "pos_props": [0, 1, 10],
+                "neg_props": [],
+                "independent_cases": [],
+                "cardinals": [],
+            },
+        ],
+        "implications": [
+            {
+                "id": "compact-t2-implies-normal",
+                "name": "Compact Hausdorff spaces are normal",
+                "axioms": [],
+                "conditions": [],
+                "hypotheses": [["compact", True], ["t2", True]],
+                "conclusion": ["normal", True],
+                "lean": "normalSpace_of_compactSpace_t2Space",
+                "lean_proof": None,
+                "is_induced": False,
+            },
+            {
+                "id": "lots-implies-suborderable",
+                "name": "Linearly orderable spaces are suborderable",
+                "axioms": [],
+                "conditions": [],
+                "hypotheses": [["linearly-orderable", True]],
+                "conclusion": ["suborderable", True],
+                "lean": "suborderable_of_linearlyOrderable",
+                "lean_proof": None,
+                "is_induced": False,
+            },
+            {
+                "id": "no-uncountable-suborderable-biconnected",
+                "name": "No uncountable suborderable space is biconnected",
+                "axioms": [],
+                "conditions": [],
+                "hypotheses": [["countable", False], ["suborderable", True], ["biconnected", True]],
+                "conclusion": None,
+                "lean": "not_biconnected_of_uncountable_suborderable",
+                "lean_proof": None,
+                "is_induced": False,
+            },
+        ],
+        "transfers": [],
+        "characterisations": [],
+        "cardinal_bridges": [
+            {
+                "property": "countable",
+                "left": "size",
+                "op": "<=",
+                "right": "aleph0",
+                "lean": "Cardinal.mk_le_aleph0_iff",
+                "domain": None,
+            }
+        ],
+        "cardinal_rules": [],
+        "relational_transfers": [
+            {
+                "id": "hereditary-metrizable",
+                "relation": "embeds",
+                "embed_quals": {"closed": False, "open": False, "dense": False},
+                "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
+                "premise_prop": "metrizable",
+                "conclusion_prop": "metrizable",
+                "guards": [],
+                "lean_term": "hf.metrizableSpace",
+                "lean_module": "Mathlib.Topology.Metrizable.Basic",
+            },
+            {
+                "id": "hereditary-suborderable",
+                "relation": "embeds",
+                "embed_quals": {"closed": False, "open": False, "dense": False},
+                "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
+                "premise_prop": "suborderable",
+                "conclusion_prop": "suborderable",
+                "guards": [],
+                "lean_term": "suborderable_of_isEmbedding hf",
+                "lean_module": "TopologyByExample.Theorems.Order",
+            },
+        ],
+        "operator_relations": [
+            {
+                "id": "sum-inl-clopen-embedding",
+                "operator": "sum",
+                "relation": "embeds",
+                "arg_index": 0,
+                "embed_quals": {"closed": True, "open": True, "dense": False},
+                "map_quals": {},
+                "lean_embed_expr": "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inl",
+                "lean_closed_proof": "⟨Sum.inl, Topology.IsClosedEmbedding.inl⟩",
+                "lean_open_proof": "⟨Sum.inl, Topology.IsOpenEmbedding.inl⟩",
+                "lean_clopen_proof": "⟨Sum.inl, Topology.IsClosedEmbedding.inl, Topology.IsOpenEmbedding.inl⟩",
+                "lean_bare_proof": "⟨Sum.inl, Topology.IsOpenEmbedding.inl.isEmbedding⟩",
+                "lean_module": "",
+                "desc": "clopen summand embedding (left)",
+            },
+            {
+                "id": "sum-inr-clopen-embedding",
+                "operator": "sum",
+                "relation": "embeds",
+                "arg_index": 1,
+                "embed_quals": {"closed": True, "open": True, "dense": False},
+                "map_quals": {},
+                "lean_embed_expr": "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inr",
+                "lean_closed_proof": "⟨Sum.inr, Topology.IsClosedEmbedding.inr⟩",
+                "lean_open_proof": "⟨Sum.inr, Topology.IsOpenEmbedding.inr⟩",
+                "lean_clopen_proof": "⟨Sum.inr, Topology.IsClosedEmbedding.inr, Topology.IsOpenEmbedding.inr⟩",
+                "lean_bare_proof": "⟨Sum.inr, Topology.IsOpenEmbedding.inr.isEmbedding⟩",
+                "lean_module": "",
+                "desc": "clopen summand embedding (right)",
+            },
+        ],
+        "concrete_relations": [],
+        "open_problems": [
+            {
+                "id": "TBE-OP-0001",
+                "title": "Existence of an Efimov space in ZFC",
+                "kind": "existence",
+                "facts": [["compact", True], ["t2", True], ["efimov", True]],
+                "carrier": None,
+                "counterexample": False,
+                "necessary_only": False,
+                "resolved": None,
+                "domain": "set-theoretic-topology",
+                "tier": "S",
+            },
+            {
+                "id": "TBE-OP-9999",
+                "title": "Consequence of Efimov space",
+                "kind": "opaque",
+                "facts": [],
+                "carrier": None,
+                "counterexample": False,
+                "necessary_only": False,
+                "resolved": None,
+                "domain": "set-theoretic-topology",
+                "tier": "B",
+            },
+        ],
+        "problem_links": [
+            {"from": "TBE-OP-0001", "to": "TBE-OP-9999", "proof": "Links.implies0001_9999"}
+        ],
+    }
+
+
+@pytest.fixture(scope="module")
+def synth_engine() -> QueryEngine:
+    return QueryEngine(json.dumps(_synthetic_kb()))
+
+
+def test_parse_rejects_bare_property(synth_engine: QueryEngine) -> None:
+    with pytest.raises(ValueError, match="requires an explicit space argument"):
+        synth_engine.parse("connected & compact")
+
+
+def test_parse_explicit_quantifiers_and_relations(synth_engine: QueryEngine) -> None:
+    canon = synth_engine.parse("exists(x, y, ~connected(x) & compact(y) & embeds(closed, x, y))")
+    assert "exists(x, y," in canon
+    assert "embeds closed in" in canon
+
+    canon2 = synth_engine.parse("exists(x, contains(dense, x, I) & embeds(closed, x, omega_1))")
+    assert "unit-interval embeds dense in x" in canon2
+    assert "x embeds closed in omega-one" in canon2
+
+
+def test_existential_witness_and_proofs(synth_engine: QueryEngine) -> None:
+    res = synth_engine.run("exists(x, connected(x) & compact(x))")
+    assert res["status"] == "yes"
+    assert res["proof"]["witness_assignments"] == [["x", "unit-interval"]]
+    assert "theorem query_result" in res["proof"]["lean"]
+    assert "unit interval" in res["proof"]["english"]
+
+
+def test_universal_theorem_and_refutation(synth_engine: QueryEngine) -> None:
+    yes = synth_engine.run("forall(x, compact(x) & t2(x) -> normal(x))")
+    assert yes["status"] == "yes"
+    assert "compact-t2-implies-normal" in yes["proof"]["cited_theorems"]
+
+    no = synth_engine.run("exists(x, compact(x) & t2(x) & ~normal(x))")
+    assert no["status"] == "no"
+    assert "compact-t2-implies-normal" in no["proof"]["cited_theorems"]
+
+
+def test_multi_space_relational_refutation(synth_engine: QueryEngine) -> None:
+    res = synth_engine.run(
+        "exists(x, y, ~countable(x) & second-countable(x) & biconnected(x) "
+        "& ~metrizable(y) & linearly-orderable(y) & embeds(x, y))"
+    )
+    assert res["status"] == "no"
+    assert "lots-implies-suborderable" in res["proof"]["cited_theorems"]
+    assert "no-uncountable-suborderable-biconnected" in res["proof"]["cited_theorems"]
+    assert "hereditary-suborderable" in res["proof"]["english"]
+
+
+def test_arbitrary_quantifier_alternation(synth_engine: QueryEngine) -> None:
+    # ∃∀
+    r1 = synth_engine.run("exists(x, ~countable(x) & forall(y, metrizable(y) -> ~embeds(x, y)))")
+    assert r1["status"] == "yes"
+    assert r1["proof"]["witness_assignments"] == [["x", "omega-one"]]
+
+    # ∀∃ with parametric witness
+    r2 = synth_engine.run("forall(x, exists(y, embeds(closed, x, y) & |y| > |x|))")
+    assert r2["status"] == "yes"
+    assert any("discrete-spaces" in v for _, v in r2["proof"]["witness_assignments"])
+
+
+def test_independent_and_axiom_filtering(synth_engine: QueryEngine) -> None:
+    ind = synth_engine.run("|omega_1| < |I|", sweep_axioms=True)
+    assert ind["status"] == "independent"
+    assert ind["yes_branch"]["axioms"] == ["~ch"]
+    assert ind["no_branch"]["axioms"] == ["ch"]
+
+    under_ch = synth_engine.run("assuming ch: |omega_1| < |I|", sweep_axioms=True)
+    assert under_ch["status"] == "no"
+    assert under_ch["axioms"] == ["ch"]
+
+    under_not_ch = synth_engine.run("assuming ~ch: |omega_1| < |I|", sweep_axioms=True)
+    assert under_not_ch["status"] == "yes"
+    assert under_not_ch["axioms"] == ["~ch"]
+
+
+def test_unknown_with_conditional_and_open_problem_impact(synth_engine: QueryEngine) -> None:
+    res = synth_engine.run("exists(x, compact(x) & t2(x) & efimov(x))", sweep_axioms=True)
+    assert res["status"] == "unknown"
+    # Conditional CH witness found automatically!
+    assert any(c["answer"] == "yes" and c["axioms"] == ["ch"] for c in res["conditional"])
+    # Open problem impact reports both direct TBE-OP-0001 and linked TBE-OP-9999!
+    if_yes_ids = {item["id"]: item["resolution"] for item in res["impact"]["if_yes"]}
+    if_no_ids = {item["id"]: item["resolution"] for item in res["impact"]["if_no"]}
+    assert if_yes_ids.get("TBE-OP-0001") == "proved"
+    assert if_yes_ids.get("TBE-OP-9999") == "proved"
+    assert if_no_ids.get("TBE-OP-0001") == "disproved"
+
+    # Under `assuming ~ch`, the CH conditional witness MUST NOT be returned!
+    under_not_ch = synth_engine.run("assuming ~ch: exists(x, compact(x) & t2(x) & efimov(x))", sweep_axioms=True)
+    assert under_not_ch["status"] == "unknown"
+    assert not any("ch" in c["axioms"] for c in under_not_ch["conditional"])
+
+
+def test_describe_and_search(synth_engine: QueryEngine) -> None:
+    prop_info = synth_engine.describe("compact")
+    assert prop_info["kind"] == "property"
+    assert prop_info["id"] == "compact"
+    assert prop_info["count_yes"] >= 1
+
+    space_info = synth_engine.describe("I")
+    assert space_info["kind"] == "space"
+    assert space_info["id"] == "unit-interval"
+    assert "compact" in space_info["true_properties"]
+
+    hits = synth_engine.search("comp")
+    assert any(h["kind"] == "property" and h["id"] == "compact" for h in hits)
+
+
+@pytest.mark.integration
+def test_timeout_raises_timeout_error() -> None:
+    engine = QueryEngine(compile_kb_json(lean_only=True, include_open_problems=False))
+    with pytest.raises(TimeoutError, match="query timed out after 1ms"):
+        engine.run(
+            "exists(x, y, ~connected(x) & compact(y) & surjects(x, y))",
+            timeout_ms=1,
+        )
+
+
+@pytest.mark.integration
+def test_real_content_kb_queries() -> None:
+    engine = QueryEngine(compile_kb_json(lean_only=True, include_open_problems=True))
+    stats = engine.stats()
+    assert stats["spaces"] > 500
+    assert stats["properties"] > 200
+    assert stats["implications"] > 1000
+
+    assert engine.run("exists(x, connected(x) & compact(x))")["status"] == "yes"
+    r_univ = engine.run("forall(x, compact(x) & t2(x) -> normal(x))")
+    assert r_univ["status"] == "yes"
+    assert "arbitrary space" not in (r_univ["proof"]["english"] or "")
+
+    # `!` alias for negation (coexisting with `!=`) and built-in shorthand/Unicode space aliases
+    assert engine.parse("exists(x, !compact(x) & |x| != 0)") == "exists(x, ~compact(x) & |x| != 0)"
+    assert engine.parse("assuming !ch : |omega_1| < |I|") == "assuming ~ch: |omega-one| < |unit-interval|"
+    for alias, target in [
+        ("R", "real-line"),
+        ("ℝ", "real-line"),
+        ("I", "unit-interval"),
+        ("Q", "rationals"),
+        ("ℚ", "rationals"),
+        ("N", "discrete-naturals"),
+        ("ℕ", "discrete-naturals"),
+        ("S1", "circle"),
+        ("S2", "sphere"),
+        ("S3", "three-sphere"),
+        ("R2", "plane"),
+        ("RP2", "real-projective-plane"),
+    ]:
+        assert engine.parse(f"compact({alias})") == f"compact({target})"
+
+    # Simplicity ordering prefers elementary spaces over exotic constructions.
+    r_big = engine.run("exists(x, aleph_1 < |x|)")
+    assert r_big["status"] == "yes"
+    assert r_big["proof"]["witness_assignments"] == [["x", "discrete-supercontinuum"]]
+    r_unc = engine.run("exists(x, |x| > aleph_0)")
+    assert r_unc["status"] == "yes"
+    assert r_unc["proof"]["witness_assignments"] == [["x", "discrete-reals"]]
+    r_nn = engine.run("exists(x, ~normal(x))")
+    assert r_nn["status"] == "yes"
+    assert r_nn["proof"]["witness_assignments"] == [["x", "cofinite-naturals"]]
+    assert engine.run("exists(x, compact(x) & t2(x) & ~normal(x))")["status"] == "no"
+    assert engine.run("exists(x, compact(x) & t2(x) & separable(x) & ~metrizable(x) & w(x) = aleph_1)")["status"] == "yes"
+    assert engine.run("forall(x, exists(y, embeds(closed, x, y) & |y| > |x|))")["status"] == "yes"
+    assert engine.run("forall(x, exists(y, contractible(y) & embeds(closed, x, y)))")["status"] == "yes"
+    assert engine.run("forall(x, compact(x) & metrizable(x) & ~empty-space-property(x) -> surjects(cantor-set, x))")["status"] == "yes"
+    assert engine.run("exists(x, polish(x) & menger(x) & ~sigma-compact(x))")["status"] == "unknown"
+    assert engine.run("|omega_1| < |I|")["status"] == "independent"
+
+    # Regression: axiom sweep must NEVER combine incompatible base+extra axioms (e.g. ch + pfa)!
+    r48 = engine.run(
+        "assuming ch : forall(x, compact(x) & t2(x) & countable-tightness(x) -> sequential(x))",
+        sweep_axioms=True,
+        timeout_ms=3000,
+    )
+    assert r48["status"] == "unknown"
+    assert not any("pfa" in c["axioms"] for c in r48["conditional"])
+    assert any(c["answer"] == "no" and "diamond" in c["axioms"] for c in r48["conditional"])
+
+    # Regression: ground cell open-problem impact & Efimov catalogue impact
+    r_box = engine.run("normal(countable-box-product-reals)", sweep_axioms=True)
+    assert r_box["status"] == "unknown"
+    assert any(p["id"] == "TBE-OP-0062" for p in r_box["impact"]["if_yes"])
+    assert any(p["id"] == "TBE-OP-0095" for p in r_box["impact"]["if_no"])
+
+    r_efimov = engine.run(
+        "forall(x, ~finite(x) & compact(x) & t2(x) -> has-nontrivial-convergent-sequence(x) | contains-beta-nat(x))",
+        sweep_axioms=True,
+    )
+    assert r_efimov["status"] == "unknown"
+    assert any(p["id"] == "TBE-OP-0001" for p in r_efimov["impact"]["if_yes"])
+
+    # New language features: arbitrary products, covering dimension + nat quantifiers, map qualifiers, hyperspaces
+    assert engine.run("forall(f : family, forall(x in f, compact(x)) -> compact(prod(f)))")["status"] == "yes"
+    assert engine.run("forall(f : family, forall(x in f, locally-compact(x)) -> locally-compact(prod(f)))")["status"] == "no"
+    assert engine.run("forall(x, dim-at-most-one(x) -> dim(x) <= 2)")["status"] == "yes"
+    assert engine.run("forall(x, finite-dimensional(x) -> exists(n : nat, dim(x) <= n))")["status"] == "yes"
+    assert engine.run("forall(x, subsingleton(x) -> dim(x) = 0)")["status"] == "yes"
+    assert engine.run("forall(x, y, surjects(proper, x, y) -> surjects(closed, x, y))")["status"] == "yes"
+    assert engine.run("homogeneous(vietoris(double-arrow))")["status"] == "unknown"
+    assert engine.run("lindelof(ck(real-line))")["status"] == "unknown"
+
+    # Richer ambient-model constraints (`assuming` cardinal arithmetic + inline 0-ary axiom propositions)
+    assert engine.run("assuming c = aleph_1 : |omega_1| = |I|")["status"] == "yes"
+    assert engine.run("assuming c = aleph_2 : |omega_1| < |I|")["status"] == "yes"
+    assert engine.run("assuming c > aleph_1 : |omega_1| < |I|")["status"] == "yes"
+    assert engine.run("assuming b < d : b < c")["status"] == "yes"
+    assert engine.run("assuming t = c : p <= c")["status"] == "yes"
+    assert engine.run("ch -> |omega_1| = |I|")["status"] == "yes"
+    assert engine.run("diamond -> ch")["status"] == "yes"
+    assert engine.run("pfa -> ~binary-souslin-tree")["status"] == "yes"
+    assert engine.run("ch | ~ch")["status"] == "yes"
+    assert engine.run("ch & ~ch")["status"] == "no"
+    assert engine.run("diamond -> exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))")["status"] == "yes"
+    assert engine.run("ch & exists(x, compact(x) & t2(x) & ~sequential(x) & countable-tightness(x))")["status"] == "independent"
+
+    # One-sided consistency stays `unknown` with explicit partial-answer note
+    r_efimov_ex = engine.run(
+        "exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))",
+        sweep_axioms=True,
+    )
+    assert r_efimov_ex["status"] == "unknown"
+    assert any(c["answer"] == "yes" and "diamond" in c["axioms"] for c in r_efimov_ex["conditional"])
+    assert "consistent (YES holds under" in r_efimov_ex["note"]
+
+    # Equivalence of cardinal-bridged vs property forms + multiple/partial match enumeration
+    r_ef_card = engine.run(
+        "exists(x, size(x) >= aleph_0 & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))",
+        sweep_axioms=True,
+        max_witnesses=200,
+        include_partial=True,
+    )
+    r_ef_prop = engine.run(
+        "exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))",
+        sweep_axioms=True,
+        max_witnesses=200,
+        include_partial=True,
+    )
+    assert r_ef_card["status"] == "unknown"
+    assert r_ef_card["conditional_matches"] == r_ef_prop["conditional_matches"]
+    assert len(r_ef_card["conditional_matches"]) >= 20
+    assert r_ef_card["partial_matches"] == r_ef_prop["partial_matches"]
+    assert len(r_ef_card["partial_matches"]) >= 5
+    assert r_ef_card["impact"] == r_ef_prop["impact"]
+    assert any(p["id"] == "TBE-OP-0001" for p in r_ef_card["impact"]["if_yes"])
+
+    # Multi-witness collection on ZFC existential queries
+    r_many = engine.run(
+        "exists(x, aleph_1 < |x|)",
+        max_witnesses=20,
+        include_partial=True,
+    )
+    assert r_many["status"] == "yes"
+    assert len(r_many["matches"]) >= 3
+    many_ids = [m["assignments"][0][1] for m in r_many["matches"]]
+    assert "stone-cech-naturals" in many_ids
+    assert "discrete-supercontinuum" in many_ids
+
+    # Cardinal construction bounds (powers, products, sums, one-point compactification) + max/min lattice closure
+    assert engine.run("exists(x, y, weight(x) < weight(x^aleph_0))")["status"] == "no"
+    assert engine.run("forall(x, weight(x^aleph_0) = weight(x))")["status"] == "yes"
+    assert engine.run("forall(x, k : card, weight(x^k) <= max(k, weight(x)))")["status"] == "yes"
+    assert engine.run("forall(x, k : card, k >= 1 -> weight(x) <= weight(x^k))")["status"] == "yes"
+    assert engine.run("forall(x, k : card, k <= weight(x) -> weight(x^k) <= weight(x))")["status"] == "yes"
+    assert engine.run("forall(x, t1(x) & nondegenerate(x) -> aleph_1 <= tightness(x^aleph_1))")["status"] == "yes"
+    assert engine.run("forall(x, y, weight(x + y) = max(weight(x), weight(y)))")["status"] == "yes"
+    assert engine.run("forall(x, y, character(x + y) = max(character(x), character(y)))")["status"] == "yes"
+    assert engine.run("forall(x, y, density(x + y) = max(density(x), density(y)))")["status"] == "yes"
+    assert engine.run("exists(x, y, weight(x * y) > max(weight(x), weight(y)))")["status"] == "no"
+    assert engine.run("exists(x, y, density(x * y) > max(density(x), density(y)))")["status"] == "no"
+    assert engine.run("exists(x, y, character(x * y) > max(character(x), character(y)))")["status"] == "no"
+    assert engine.run("forall(x, y, ~empty-space-property(x) & ~empty-space-property(y) -> weight(x * y) = max(weight(x), weight(y)))")["status"] == "yes"
+    assert engine.run("forall(x, y, compact(y) -> extent(x * y) <= extent(x))")["status"] == "yes"
+    assert engine.run("forall(x, y, compact(x) -> extent(x * y) <= extent(y))")["status"] == "yes"
+    assert engine.run("forall(x, character(x) <= character(one-point-compactification(x)))")["status"] == "yes"
+
+    # Declarative relational cardinal monotonicity laws
+    assert engine.run("forall(x, y, embeds(open, x, y) -> pi-character(x) <= pi-character(y))")["status"] == "yes"
+    assert engine.run("forall(x, y, t1(x) & surjects(x, y) -> extent(y) <= extent(x))")["status"] == "yes"
+    assert engine.run("forall(x, y, surjects(closed, x, y) -> tightness(y) <= tightness(x))")["status"] == "yes"
+
+    # Auto-discovered relational property transfers & structural operator embeddings/projections
+    assert engine.run("forall(x, y, embeds(closed, x, y) & fully-t4(y) -> fully-t4(x))")["status"] == "yes"
+    assert engine.run("forall(x, y, surjects(quotient, x, y) & p-space(x) -> p-space(y))")["status"] == "yes"
+    assert engine.run("forall(x, y, surjects(open, x, y) & p-space(x) -> p-space(y))")["status"] == "yes"
+    assert engine.run("forall(x, y, embeds(dense, x, y) & extremally-disconnected(y) -> extremally-disconnected(x))")["status"] == "yes"
+    assert engine.run("forall(x, y, compact(x) & locally-connected(x) & t2(y) & surjects(x, y) -> locally-connected(y))")["status"] == "yes"
+    assert engine.run("forall(x, y, embeds(open, x, y) & k2-space(y) -> k2-space(x))")["status"] == "yes"
+    assert engine.run("forall(x, embeds(closed, x, attached-lines(x)))")["status"] == "yes"
+    assert engine.run("forall(x, embeds(closed, x, interval-fan(x)))")["status"] == "yes"
+    assert engine.run("forall(x, embeds(open, x, two-pole-extension(x)))")["status"] == "yes"
+    assert engine.run("forall(x, surjects(open, countable-power(x), x))")["status"] == "yes"
+
+    # Universal spaces: embeddings into Alexandroff/Tychonoff/Hilbert/Cantor cubes and universal surjections
+    r_univ_t0 = engine.run(
+        "exists(x, forall(y, (t0(y) and weight(y) < 2^aleph_0) -> y is a subspace of x))"
+    )
+    assert r_univ_t0["status"] == "yes"
+    assert r_univ_t0["proof"]["witness_assignments"] == [["x", "(sierpinski-space)^c"]]
+
+    r_univ_t0_compact = engine.run(
+        "exists(x, compact(x) & t0(x) & weight(x) <= 2^aleph_0 & forall(y, (t0(y) and weight(y) < 2^aleph_0) -> y is a subspace of x))"
+    )
+    assert r_univ_t0_compact["status"] == "yes"
+
+    r_univ_no_sc = engine.run(
+        "exists(x, second-countable(x) and forall(y, (t0(y) and weight(y) <= 2^aleph_0) -> y is a subspace of x))"
+    )
+    assert r_univ_no_sc["status"] == "no"
+    assert engine.run(
+        "exists(x, weight(x) < c & forall(y, (t0(y) & weight(y) <= c) -> embeds(y, x)))"
+    )["status"] == "no"
+    assert engine.run(
+        "exists(x, weight(x) <= aleph_0 & forall(y, (t0(y) & weight(y) <= aleph_1) -> embeds(y, x)))"
+    )["status"] == "no"
+    assert engine.run(
+        "forall(k : card, ~exists(x, weight(x) < k & forall(y, (t0(y) & weight(y) <= k) -> embeds(y, x))))"
+    )["status"] == "yes"
+
+    r_univ_hilbert = engine.run(
+        "exists(x, compact(x) & metrizable(x) & forall(y, (tychonoff-space(y) & second-countable(y)) -> embeds(y, x)))"
+    )
+    assert r_univ_hilbert["status"] == "yes"
+    assert r_univ_hilbert["proof"]["witness_assignments"] == [["x", "hilbert-cube"]]
+
+    assert engine.run(
+        "forall(k : card, exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) <= k) -> embeds(y, x))))"
+    )["status"] == "yes"
+    assert engine.run(
+        "exists(x, compact(x) & t2(x) & zero-dimensional(x) & forall(y, (zero-dimensional(y) & t0(y) & weight(y) <= c) -> embeds(y, x)))"
+    )["status"] == "yes"
+    assert engine.run(
+        "exists(x, compact(x) & t2(x) & forall(y, (compact(y) & t2(y) & separable(y) & ~empty-space-property(y)) -> surjects(x, y)))"
+    )["status"] == "yes"
+    assert engine.run(
+        "exists(x, polish(x) & forall(y, (polish(y) & ~empty-space-property(y)) -> surjects(x, y)))"
+    )["status"] == "yes"
+    assert engine.run(
+        "forall(k : card, exists(x, forall(y, (|y| <= k & ~empty-space-property(y)) -> surjects(x, y))))"
+    )["status"] == "yes"
+
+    # Performance regressions: heavy multi-space relational, family-product, and hyperspace queries under 1s
+    assert engine.run(
+        "forall(x, forall(y, compact(x) & metrizable(x) & compact(y) & metrizable(y) & finite-dimensional(x) & surjects(cell-like, x, y) -> finite-dimensional(y)))",
+        sweep_axioms=True,
+    )["status"] == "unknown"
+    assert engine.run(
+        "forall(y, compact(y) & metrizable(y) & surjects(cell-like, cantor-set, y) -> dim(y) <= 1)",
+        sweep_axioms=True,
+    )["status"] == "unknown"
+    assert engine.run(
+        "exists(x, compact(x) & t2(x) & ~metrizable(x) & compact(vietoris(x)))",
+        sweep_axioms=True,
+    )["status"] == "unknown"
+    assert engine.run(
+        "forall(f : family, forall(x in f, sequentially-compact(x)) -> countably-compact(prod(f)))",
+        sweep_axioms=True,
+    )["status"] == "unknown"
+    assert engine.run(
+        "exists(x, y, connected(x) & compact(x) & weight(x) < weight(y) and x surjects onto y)",
+        sweep_axioms=True,
+    )["status"] == "unknown"
+
+
+def test_parse_error_diagnostics(synth_engine: QueryEngine) -> None:
+    with pytest.raises(ValueError) as exc1:
+        synth_engine.parse("exists(x, y, x surjects y)")
+    msg1 = str(exc1.value)
+    assert "line 1, column 25" in msg1
+    assert "found `y`" in msg1
+    assert "x surjects onto y" in msg1
+    assert "^" in msg1
+
+    with pytest.raises(ValueError) as exc2:
+        synth_engine.parse("exists(x, compct(x))")
+    msg2 = str(exc2.value)
+    assert "Did you mean `compact`" in msg2
+    assert "^~~~~~" in msg2
+
+    with pytest.raises(ValueError) as exc3:
+        synth_engine.parse("exists(x, compact(z))")
+    msg3 = str(exc3.value)
+    assert "unknown symbol `z`" in msg3
+    assert "forget to bind it" in msg3
+
+    with pytest.raises(ValueError) as exc4:
+        synth_engine.parse("exists(x, compact(x) connected(x))")
+    msg4 = str(exc4.value)
+    assert "Did you forget a connective" in msg4
+
+    # Natural forms that now parse directly
+    assert synth_engine.parse("exists(x, !compact(x) & |x| != 0)") == "exists(x, ~compact(x) & |x| != 0)"
+    assert synth_engine.parse("assuming !ch : |omega_1| < |I|") == "assuming ~ch: |omega-one| < |unit-interval|"
+    assert synth_engine.parse("exists(x, y, y is homeomorphic to x)") == "exists(x, y, y ~= x)"
+    assert synth_engine.parse("exists(x, y, y is not homeomorphic to x)") == "exists(x, y, ~(y ~= x))"
+    assert synth_engine.parse("exists(x, y, y ≃ x)") == "exists(x, y, y ~= x)"
+    assert synth_engine.parse("exists(x, y, x is a closed subspace of y)") == "exists(x, y, x embeds closed in y)"
+    assert synth_engine.parse("exists(x, y, x is a dense subset of y)") == "exists(x, y, x embeds dense in y)"
+    assert synth_engine.parse("exists(x, y, y is a continuous image of x)") == "exists(x, y, y is continuous image of x)"
+    assert synth_engine.parse("forall(x, compact(x) implies normal(x))") == "forall(x, (compact(x) -> normal(x)))"
+    assert synth_engine.parse("forall(x, compact(x) iff normal(x))") == "forall(x, (compact(x) <-> normal(x)))"
+
+    # Targeted diagnostics for common mistakes
+    for bad, expected_substr in [
+        ("exists(x, y, k : card, y = x^k)", "cannot use `=` to compare space"),
+        ("exists(x, y, y == x)", "unexpected operator `==`"),
+        ("exists(x, y, y ~ x)", "is homeomorphic to"),
+        ("exists(x, compact(x) && connected(x))", "unexpected operator `&&`"),
+        ("exists(x, compact(x) || connected(x))", "unexpected operator `||`"),
+        ("forall(x, compact(x) => normal(x))", "unexpected operator `=>`"),
+        ("forall(x, compact(x) <=> normal(x))", "unexpected operator `<=>`"),
+        ("exists x, y. connected(x) & compact(y)", "unexpected character `.`"),
+        ("exists x, y such that connected(x) & compact(y)", "such that"),
+        ("exists x, connected(x)", "Use parentheses"),
+        ("there exists x such that connected(x)", "unexpected `there exists`"),
+        ("for all x, compact(x) -> normal(x)", "unexpected `for all`"),
+        ("given CH : |omega_1| = c", "unexpected `given`"),
+        ("exists(x, y, x maps onto y)", "surjects onto"),
+        ("exists(x, y, x -> y)", "logical implication"),
+        ("exists(x, y, k : card, y ~= x^(k+1))", "postfix `+`"),
+        ("exists(x, compact(x) & )", "expected a formula"),
+    ]:
+        with pytest.raises(ValueError) as exc:
+            synth_engine.parse(bad)
+        assert expected_substr in str(exc.value), f"{bad!r} -> {exc.value}"
+
+
+def _research_kb() -> dict:
+    """Synthetic KB modelling the custom constructions from the 5 desiderata:
+    - `decorated-bridge-bouquet(discrete-reals)` introduces 5 properties that `discrete-reals` lacks
+    - `fan-test-bouquet(x)` has two incomparable minimal sufficient conditions on `x`
+    """
+    kb = _synthetic_kb()
+    extra_props = [
+        _prop("discrete", "is discrete", "is not discrete", "DiscreteTopology X"),
+        _prop("fully-normal", "is fully normal", "is not fully normal", "FullyNormalSpace X"),
+        _prop("dispersion-free", "is dispersion-free", "is not dispersion-free", "DispersionFree X"),
+        _prop(
+            "has-countable-dispersion-set",
+            "has a countable dispersion set",
+            "has no countable dispersion set",
+            "HasCountableDispersionSet X",
+        ),
+        _prop("second-category", "is second category", "is not second category", "SecondCategory X"),
+        _prop("perfectly-normal", "is perfectly normal", "is not perfectly normal", "PerfectlyNormalSpace X"),
+        _prop("sequential", "is sequential", "is not sequential", "SequentialSpace X"),
+        _prop("countable-tightness", "has countable tightness", "lacks countable tightness", "CountableTightness X"),
+        _prop("scattered", "is scattered", "is not scattered", "ScatteredSpace X"),
+    ]
+    kb["properties"].extend(extra_props)
+    kb["operators"].extend(
+        [
+            {
+                "id": "decorated-bridge-bouquet",
+                "name": "Decorated bridge bouquet",
+                "arity": 1,
+                "lean": "DecoratedBridgeBouquet {arg1}",
+                "notation": None,
+                "phrase": "the decorated bridge bouquet of {arg1}",
+                "stub": False,
+            },
+            {
+                "id": "fan-test-bouquet",
+                "name": "Fan test bouquet",
+                "arity": 1,
+                "lean": "FanTestBouquet {arg1}",
+                "notation": None,
+                "phrase": "the fan test bouquet of {arg1}",
+                "stub": False,
+            },
+        ]
+    )
+    kb["spaces"].extend(
+        [
+            {
+                "id": "discrete-reals",
+                "name": "Discrete reals",
+                "aliases": [],
+                "subject": "the discrete reals",
+                "family": "discrete-spaces",
+                "construction": None,
+                "requires": [],
+                "lean_type": "DiscreteReals",
+                "lean_module": "TopologyByExample.Spaces.DiscreteReals",
+                "needs_shrink": False,
+                "conditions": [{"condition": "nonempty", "lean": "inferInstance"}],
+                "facts": [
+                    {"property": "discrete", "value": True, "lean": "inferInstance", "direct": True},
+                    {"property": "countable", "value": False, "lean": "not_countable", "direct": True},
+                    {"property": "connected", "value": False, "lean": "not_connected", "direct": True},
+                    {"property": "biconnected", "value": False, "lean": "not_biconnected", "direct": True},
+                    {"property": "dispersion-free", "value": False, "lean": "not_df", "direct": True},
+                    {"property": "metrizable", "value": True, "lean": "inferInstance", "direct": True},
+                ],
+                "pos_props": [],
+                "neg_props": [],
+                "independent_cases": [],
+                "cardinals": [],
+            },
+            {
+                "id": "scattered-compact-nonmetrizable",
+                "name": "Scattered compact non-metrizable space",
+                "aliases": [],
+                "subject": "a scattered compact non-metrizable space",
+                "family": None,
+                "construction": None,
+                "requires": [],
+                "lean_type": "ScatteredCompactNonMetrizable",
+                "lean_module": "TopologyByExample.Spaces.ScatteredCompact",
+                "needs_shrink": False,
+                "conditions": [{"condition": "nonempty", "lean": "inferInstance"}],
+                "facts": [
+                    {"property": "scattered", "value": True, "lean": "inferInstance", "direct": True},
+                    {"property": "compact", "value": True, "lean": "inferInstance", "direct": True},
+                    {"property": "metrizable", "value": False, "lean": "not_metr", "direct": True},
+                    {"property": "discrete", "value": False, "lean": "not_disc", "direct": True},
+                ],
+                "pos_props": [],
+                "neg_props": [],
+                "independent_cases": [],
+                "cardinals": [],
+            },
+            {
+                "id": "partial-target-space",
+                "name": "Partial target space",
+                "aliases": [],
+                "subject": "the partial target space",
+                "family": None,
+                "construction": None,
+                "requires": [],
+                "lean_type": "PartialTargetSpace",
+                "lean_module": None,
+                "needs_shrink": False,
+                "conditions": [],
+                "facts": [
+                    {"property": "compact", "value": True, "lean": "inferInstance", "direct": True},
+                    {"property": "connected", "value": True, "lean": "inferInstance", "direct": True},
+                ],
+                "pos_props": [],
+                "neg_props": [],
+                "independent_cases": [],
+                "cardinals": [],
+            },
+        ]
+    )
+
+    def _tr(tid: str, op: str, prem: list[tuple[str, str, bool]], concl: tuple[str, bool]) -> dict:
+        lits = [{"role": r, "property": p, "positive": not v} for r, p, v in prem]
+        lits.append({"role": "result", "property": concl[0], "positive": concl[1]})
+        return {
+            "id": tid,
+            "name": tid,
+            "operator": op,
+            "axioms": [],
+            "conditions": [],
+            "clauses": [{"literals": lits, "conditions": [], "lean": "inferInstance"}],
+            "lean": "inferInstance",
+            "lean_modules": [],
+        }
+
+    # Transfer laws for `decorated-bridge-bouquet`: uncountable discrete arg => all 5 target properties!
+    for prop_id, val in [
+        ("fully-normal", True),
+        ("biconnected", True),
+        ("dispersion-free", True),
+        ("has-countable-dispersion-set", False),
+        ("second-category", True),
+    ]:
+        kb["transfers"].append(
+            _tr(
+                f"dbb-{prop_id}",
+                "decorated-bridge-bouquet",
+                [("arg1", "discrete", True), ("arg1", "countable", False)],
+                (prop_id, val),
+            )
+        )
+
+    # Transfer laws for `fan-test-bouquet`: TWO incomparable sufficient condition paths!
+    # Path A: `discrete & ~countable`
+    # Path B: `scattered & compact & ~metrizable`
+    for prop_id, val in [
+        ("perfectly-normal", True),
+        ("sequential", False),
+        ("countable-tightness", True),
+    ]:
+        kb["transfers"].append(
+            _tr(
+                f"ftb-a-{prop_id}",
+                "fan-test-bouquet",
+                [("arg1", "discrete", True), ("arg1", "countable", False)],
+                (prop_id, val),
+            )
+        )
+        kb["transfers"].append(
+            _tr(
+                f"ftb-b-{prop_id}",
+                "fan-test-bouquet",
+                [("arg1", "scattered", True), ("arg1", "compact", True), ("arg1", "metrizable", False)],
+                (prop_id, val),
+            )
+        )
+
+    return kb
+
+
+def test_desideratum1_generic_backward_construction_search() -> None:
+    """Generic transfer-driven backward construction search finds `decorated-bridge-bouquet(discrete-reals)`
+    even though `discrete-reals` lacks the desired properties of the result."""
+    eng = QueryEngine(json.dumps(_research_kb()))
+    q = (
+        "exists(x, "
+        "fully-normal(x) & "
+        "biconnected(x) & "
+        "dispersion-free(x) & "
+        "~has-countable-dispersion-set(x) & "
+        "second-category(x))"
+    )
+    res = eng.run(q, sweep_axioms=False)
+    assert res["status"] == "yes", res
+    witnesses = dict(res["proof"]["witness_assignments"])
+    assert witnesses["x"] == "decorated-bridge-bouquet(discrete-reals)"
+
+
+def test_desideratum3_construction_argument_search_and_sufficient_conditions() -> None:
+    """Argument search for `exists(x, ... op(x) ...)` plus all incomparable minimal sufficient conditions."""
+    eng = QueryEngine(json.dumps(_research_kb()))
+    q = (
+        "exists(x, "
+        "perfectly-normal(fan-test-bouquet(x)) & "
+        "~sequential(fan-test-bouquet(x)) & "
+        "countable-tightness(fan-test-bouquet(x)))"
+    )
+    res = eng.run(q, sweep_axioms=False)
+    assert res["status"] == "yes", res
+    witnesses = dict(res["proof"]["witness_assignments"])
+    assert witnesses["x"] in {"discrete-reals", "scattered-compact-nonmetrizable"}
+
+    report = eng.sufficient_conditions(
+        "fan-test-bouquet",
+        ["perfectly-normal", "~sequential", "countable-tightness"],
+    )
+    assert report["possible"] is True
+    assert report["arity"] == 1
+    req_sets = [frozenset(c["arg_requirements"].get("arg1", ())) for c in report["minimal_conditions"]]
+    assert frozenset({"discrete", "~countable"}) in req_sets
+    assert frozenset({"scattered", "compact", "~metrizable"}) in req_sets
+    all_wits = {w[0] for c in report["minimal_conditions"] for w in c["example_witnesses"]}
+    assert {"discrete-reals", "scattered-compact-nonmetrizable"} <= all_wits
+
+
+def test_desideratum4_partial_matches_and_missing_obligations() -> None:
+    """Partial matches rank closest spaces, compute minimal missing facts, and diagnose missing transfers."""
+    eng = QueryEngine(json.dumps(_research_kb()))
+    # `partial-target-space` knows `compact` & `connected`, missing `t2` and `normal`.
+    # Since `compact & t2 -> normal`, minimal missing facts reduces `[t2, normal]` to `[t2]`!
+    pm = eng.partial_matches(
+        ["compact", "connected", "t2", "normal"],
+        max_contradicted=1,
+        limit=10,
+        include_constructions=False,
+    )
+    by_recipe = {m["recipe"]: m for m in pm["matches"]}
+    assert "partial-target-space" in by_recipe
+    pts = by_recipe["partial-target-space"]
+    assert pts["contradicted_count"] == 0
+    assert pts["unknown_count"] == 2
+    assert pts["consistent_with_unknowns"] is True
+    assert pts["minimal_missing_facts"] == ["t2"]
+
+    # Construction partial match diagnoses missing transfer law for an unestablished target (`metrizable`).
+    pm_c = eng.partial_matches(
+        ["fully-normal", "biconnected", "dispersion-free", "metrizable"],
+        max_contradicted=0,
+        max_unknown=2,
+        include_constructions=True,
+    )
+    c_by_recipe = {m["recipe"]: m for m in pm_c["matches"] if m["is_construction"]}
+    assert "decorated-bridge-bouquet(discrete-reals)" in c_by_recipe
+    dbb = c_by_recipe["decorated-bridge-bouquet(discrete-reals)"]
+    assert dbb["satisfied_count"] == 3
+    assert dbb["unknown"] == ["metrizable"]
+    assert any("Add transfer law for `decorated-bridge-bouquet`" in s for s in dbb["missing_transfer_suggestions"])
+
+
+def test_desideratum2_and_5_profiles_batch_and_hypothetical_separation() -> None:
+    """Batch recipe evaluation, profile enumeration, exclusions, and strict hypothetical coverage separation."""
+    base = QueryEngine(json.dumps(_research_kb()))
+    assert not base.has_hypothetical_transfers
+
+    # Direct space_profile & batch eval_recipes_batch without parsing textual queries
+    sp = base.space_profile("discrete-reals", properties=["discrete", "countable", "biconnected"])
+    assert sp["true_properties"] == ["discrete"]
+    assert set(sp["false_properties"]) == {"countable", "biconnected"}
+    assert sp["pos_mask_hex"] == "0x1"
+    assert sp["neg_mask_hex"] == "0x6"
+    assert sp["uses_hypothetical"] is False
+
+    batch = base.eval_recipes_batch(
+        [
+            "decorated-bridge-bouquet(discrete-reals)",
+            ("fan-test-bouquet", "scattered-compact-nonmetrizable"),
+            {"op": "fan-test-bouquet", "args": ["discrete-reals"]},
+        ],
+        properties=["fully-normal", "biconnected", "perfectly-normal", "sequential"],
+    )
+    assert len(batch) == 3
+    assert "fully-normal" in batch[0]["true_properties"]
+    assert "biconnected" in batch[0]["true_properties"]
+    assert "perfectly-normal" in batch[1]["true_properties"]
+    assert "sequential" in batch[1]["false_properties"]
+    assert all(not item["uses_hypothetical"] for item in batch)
+
+    # Fork with a brand-new temporary hypothetical operator not yet in content/operators/
+    props = ["compact", "t2", "normal", "connected"]
+    before = base.enumerate_profiles(props, max_depth=1, exclude_open_problems=True)
+    assert before["hypothetical_new_count"] == 0
+    assert before["hypothetical_witnessed"] == []
+
+    hyp_laws = [
+        {
+            "id": "hyp-magic-compactifier",
+            "operator": "magic-compactifier",
+            "if": {"arg1": ["discrete", "~countable"]},
+            "then": ["compact", "~t2", "~normal", "connected"],
+        }
+    ]
+    forked = base.with_hypothetical_transfers(hyp_laws)
+    assert forked.has_hypothetical_transfers
+    assert not base.has_hypothetical_transfers  # base engine completely untouched
+
+    prof_hyp = forked.eval_recipe("magic-compactifier(discrete-reals)", properties=props)
+    assert prof_hyp["uses_hypothetical"] is True
+    assert prof_hyp["hypothetical_laws_used"] == ["hyp-magic-compactifier"]
+    assert set(prof_hyp["hypothetical_only_true"]) == {"compact", "connected"}
+    assert set(prof_hyp["hypothetical_only_false"]) == {"t2", "normal"}
+
+    after = forked.enumerate_profiles(props, max_depth=1, exclude_open_problems=True)
+    # Verified coverage stays identical; the new row appears ONLY in `hypothetical_witnessed`!
+    assert after["verified_witnessed_count"] == before["verified_witnessed_count"]
+    assert after["hypothetical_new_count"] >= 1
+    ver_masks = {w["mask_hex"] for w in after["verified_witnessed"]}
+    hyp_masks = {w["mask_hex"] for w in after["hypothetical_witnessed"]}
+    assert ver_masks.isdisjoint(hyp_masks)
+    assert any(w["recipe"] == "magic-compactifier(discrete-reals)" and w["uses_hypothetical"] for w in after["hypothetical_witnessed"])
+    # Unwitnessed masks must exclude both verified and hypothetical witnessed masks
+    unwit_masks = set(after["unwitnessed_masks_hex"])
+    assert unwit_masks.isdisjoint(ver_masks)
+    assert unwit_masks.isdisjoint(hyp_masks)
+
+    # Explicit mask exclusion (e.g. exclude all `~compact & t2` rows)
+    excl = forked.enumerate_profiles(props, max_depth=0, exclude_masks=[(0b0010, 0b0001)])
+    for mh in excl["unwitnessed_masks_hex"]:
+        m = int(mh, 16)
+        assert not ((m & 0b0010) == 0b0010 and (~m & 0b0001) == 0b0001)
+
+
+@pytest.mark.integration
+def test_real_kb_research_workflows() -> None:
+    """End-to-end verification of all 5 desiderata on the full real Knowledge Base."""
+    engine = QueryEngine(compile_kb_json(lean_only=True, include_open_problems=True))
+    main_props = engine.properties(role="main")
+    assert len(main_props) >= 60
+    ops = engine.operators()
+    assert len(ops) >= 15
+
+    # Desideratum 2: enumerate 68-property profiles (depth=0 + DPLL unwitnessed) well under 2s
+    rep = engine.enumerate_profiles(
+        main_props,
+        max_depth=0,
+        exclude_open_problems=True,
+        max_unwitnessed=5000,
+        timeout_ms=3000,
+    )
+    assert rep["verified_witnessed_count"] > 200
+    assert rep["hypothetical_new_count"] == 0
+    assert rep["unwitnessed_count"] > 0
+
+    # Desideratum 3: sufficient conditions on a real operator (`countable-power`)
+    sc = engine.sufficient_conditions("countable-power", ["compact", "metrizable"])
+    assert sc["possible"] is True
+    assert len(sc["minimal_conditions"]) >= 1
+    assert len(sc["direct_witnesses"]) >= 1
+
+    # Desideratum 4: partial matches against an unwitnessed 68-property profile
+    m = int(rep["unwitnessed_masks_hex"][0], 16)
+    targets = [p if (m >> i) & 1 else f"~{p}" for i, p in enumerate(main_props)]
+    pm = engine.partial_matches(targets, max_contradicted=1, limit=5)
+    assert len(pm["matches"]) >= 1
+
+    # Desideratum 5: batch evaluation of real recipes + hypothetical transfer ROI check
+    sample_spaces = [w["recipe"] for w in rep["verified_witnessed"][:50]]
+    batch = engine.eval_recipes_batch(
+        [f"alexandroff-duplicate({s})" for s in sample_spaces],
+        properties=main_props,
+    )
+    assert len(batch) == len(sample_spaces)
+    assert all(not b["uses_hypothetical"] for b in batch)
+
+    # Cardinal power queries (`exists(x, y, k : card, y homeomorphic to x^k)` etc.)
+    assert engine.run("exists(x, y, k : card, y homeomorphic to x^k)", sweep_axioms=False)["status"] == "yes"
+    assert engine.run("exists(x, y, exists(k : card, y homeomorphic to x^k))", sweep_axioms=False)["status"] == "yes"
+    assert engine.run("exists(x, y, k : card, normal(x) & ~normal(y) & y homeomorphic to x^k)", sweep_axioms=False)["status"] == "yes"
+    assert engine.run("exists(x, y, exists(k : card, y ~= x^k) & normal(x) & ~normal(y))", sweep_axioms=False)["status"] == "yes"
+    assert engine.run("exists(x, y, k : card, ~compact(x) & compact(y) & y homeomorphic to x^k)", sweep_axioms=False)["status"] == "yes"
+    assert engine.run("exists(x, y, k : card, k >= 1 & ~compact(x) & compact(y) & y homeomorphic to x^k)", sweep_axioms=False)["status"] == "no"
+    assert engine.run("exists(x, y, k : card, compact(x) & ~compact(y) & y homeomorphic to x^k)", sweep_axioms=False)["status"] == "no"
+    assert engine.run("forall(x, y, k : card, compact(x) & y homeomorphic to x^k -> compact(y))", sweep_axioms=False)["status"] == "yes"
+    assert engine.run("forall(x, y, k : card, k >= 1 & compact(y) & y homeomorphic to x^k -> compact(x))", sweep_axioms=False)["status"] == "yes"
+
+
+def test_cardinal_power_quantifiers(synth_engine: QueryEngine) -> None:
+    """Explicit `k : card` power queries (`y homeomorphic to x^k`) and sort/unbound error hints."""
+    with pytest.raises(ValueError) as exc1:
+        synth_engine.parse("exists(x, y, y homeomorphic to x^k)")
+    assert "k : card" in str(exc1.value)
+    assert "Did you mean" not in str(exc1.value)
+
+    with pytest.raises(ValueError) as exc2:
+        synth_engine.parse("exists(x, y, y homeomorphic to k^k)")
+    assert "both base and exponent" in str(exc2.value)
+    assert "k : card" in str(exc2.value)
+
+    with pytest.raises(ValueError) as exc3:
+        synth_engine.parse("exists(x, y, k, y homeomorphic to k^k)")
+    assert "variable `k` is a space, expected a cardinal" in str(exc3.value)
+    assert "k : card" in str(exc3.value)
+    assert "|k|" in str(exc3.value)
+
+    with pytest.raises(ValueError) as exc4:
+        synth_engine.parse("exists(x, y, k, y homeomorphic to x^k)")
+    assert "variable `k` is a space, expected a cardinal" in str(exc4.value)
+
+    with pytest.raises(ValueError) as exc5:
+        synth_engine.parse("exists(x, y, k : card, y homeomorphic to k^k)")
+    assert "expected a space as the base" in str(exc5.value)
+
+    with pytest.raises(ValueError) as exc6:
+        synth_engine.parse("exists(x, y, k, k >= 1 & y homeomorphic to x^k)")
+    assert "cannot compare space variable `k` with `>=`" in str(exc6.value)
+    assert "k : card" in str(exc6.value)
+
+    with pytest.raises(ValueError) as exc7:
+        synth_engine.parse("exists(x, n, dim(x) <= n)")
+    assert "variable `n` is a space, expected a natural number" in str(exc7.value)
+    assert "n : nat" in str(exc7.value)
+
+    r1 = synth_engine.run("exists(x, y, k : card, y homeomorphic to x^k)", sweep_axioms=False)
+    assert r1["status"] == "yes"
+    r2 = synth_engine.run("exists(x, y, exists(k : card, y homeomorphic to x^k))", sweep_axioms=False)
+    assert r2["status"] == "yes"
+    r3 = synth_engine.run("forall(x, y, k : card, compact(x) & y homeomorphic to x^k -> compact(y))", sweep_axioms=False)
+    assert r3["status"] == "yes"
+    assert "Pi.compactSpace" in r3["proof"]["lean"]
+    assert "_inv" in r3["proof"]["lean"]
+    r4 = synth_engine.run("exists(x, y, k : card, compact(x) & ~compact(y) & y homeomorphic to x^k)", sweep_axioms=False)
+    assert r4["status"] == "no"
+    r5 = synth_engine.run("forall(x, y, k : card, k >= 1 & metrizable(y) & y homeomorphic to x^k -> metrizable(x))", sweep_axioms=False)
+    assert r5["status"] == "yes"
+    assert "LeftInverse.isEmbedding" in r5["proof"]["lean"]
+
+
+

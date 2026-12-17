@@ -1,0 +1,298 @@
+//! PyO3 Python bindings (`topology_by_example._query`) for `tbe-query-core`.
+
+use pyo3::exceptions::{PyTimeoutError, PyValueError};
+use pyo3::prelude::*;
+use tbe_query_core::{HypotheticalTransferSpec, QueryEngine, Recipe, SearchBudget};
+
+#[pyclass(name = "Engine")]
+struct PyEngine {
+    inner: QueryEngine,
+}
+
+#[pymethods]
+impl PyEngine {
+    /// Load a compiled Knowledge Base from its JSON string representation.
+    #[staticmethod]
+    fn from_json(kb_json: &str) -> PyResult<Self> {
+        let inner = QueryEngine::from_json(kb_json)
+            .map_err(|e| PyValueError::new_err(format!("invalid KB JSON: {e}")))?;
+        Ok(Self { inner })
+    }
+
+    /// True if this engine carries temporary hypothetical transfer laws.
+    fn has_hypothetical_transfers(&self) -> bool {
+        self.inner.has_hypothetical_transfers()
+    }
+
+    /// Return a forked Engine with temporary hypothetical transfer laws (base Engine untouched).
+    fn with_hypothetical_transfers_json(&self, specs_json: &str) -> PyResult<Self> {
+        let specs: Vec<HypotheticalTransferSpec> = serde_json::from_str(specs_json)
+            .map_err(|e| PyValueError::new_err(format!("invalid hypothetical transfers JSON: {e}")))?;
+        let inner = self
+            .inner
+            .with_hypothetical_transfers(&specs)
+            .map_err(PyValueError::new_err)?;
+        Ok(Self { inner })
+    }
+
+    /// Return canonical property ids (optionally filtered by role, e.g. `"main"`).
+    #[pyo3(signature = (role=None))]
+    fn properties(&self, role: Option<&str>) -> Vec<String> {
+        self.inner
+            .index
+            .kb
+            .properties
+            .iter()
+            .filter(|p| role.map_or(true, |r| p.role == r))
+            .map(|p| p.id.clone())
+            .collect()
+    }
+
+    /// Return canonical non-stub operator metadata `(id, arity, transfer_count)` as JSON.
+    fn operators_json(&self) -> PyResult<String> {
+        let ops: Vec<serde_json::Value> = self
+            .inner
+            .index
+            .kb
+            .operators
+            .iter()
+            .filter(|op| !op.stub)
+            .map(|op| {
+                let n_transfers = self
+                    .inner
+                    .index
+                    .kb
+                    .transfers
+                    .iter()
+                    .filter(|t| t.operator == op.id)
+                    .count();
+                serde_json::json!({
+                    "id": op.id,
+                    "name": op.name,
+                    "arity": op.arity,
+                    "transfer_count": n_transfers,
+                    "has_lean": op.lean.is_some(),
+                })
+            })
+            .collect();
+        serde_json::to_string(&ops).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Parse a query string and return its canonical formatted form (or raise ValueError).
+    fn parse(&self, query: &str) -> PyResult<String> {
+        let q = self
+            .inner
+            .parse(query)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        Ok(q.to_string())
+    }
+
+    /// Parse a query string and return its AST as JSON.
+    fn parse_json(&self, query: &str) -> PyResult<String> {
+        let q = self
+            .inner
+            .parse(query)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        serde_json::to_string(&q).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Execute a query and return the structured `QueryResult` serialized as JSON.
+    #[pyo3(signature = (query, *, max_depth=2, max_nodes=256, max_candidates=120, max_prover_nodes=2000, timeout_ms=1000, sweep_axioms=true, max_witnesses=None, include_partial=false))]
+    #[allow(clippy::too_many_arguments)]
+    fn run_json(
+        &self,
+        query: &str,
+        max_depth: usize,
+        max_nodes: usize,
+        max_candidates: usize,
+        max_prover_nodes: usize,
+        timeout_ms: u64,
+        sweep_axioms: bool,
+        max_witnesses: Option<usize>,
+        include_partial: bool,
+    ) -> PyResult<String> {
+        let budget = SearchBudget {
+            max_construction_depth: max_depth,
+            max_construction_nodes: max_nodes,
+            max_candidates_per_var: max_candidates,
+            max_prover_nodes,
+            timeout_ms,
+            max_witnesses,
+            include_partial,
+        };
+        let res = self.inner.run(query, budget, sweep_axioms).map_err(|e| {
+            if e.starts_with("query timed out") {
+                PyTimeoutError::new_err(e)
+            } else {
+                PyValueError::new_err(e)
+            }
+        })?;
+        serde_json::to_string(&res).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Direct signed property profile of a named space without parsing a textual query.
+    #[pyo3(signature = (space_id, *, axioms=vec![], properties=None))]
+    fn space_profile_json(
+        &self,
+        space_id: &str,
+        axioms: Vec<String>,
+        properties: Option<Vec<String>>,
+    ) -> PyResult<String> {
+        let prof = self
+            .inner
+            .space_profile(space_id, &axioms, properties.as_deref())
+            .map_err(PyValueError::new_err)?;
+        serde_json::to_string(&prof).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Evaluate a single construction recipe JSON (`"space-id"` or `{"op": "...", "args": [...]}`).
+    #[pyo3(signature = (recipe_json, *, axioms=vec![], properties=None))]
+    fn eval_recipe_json(
+        &self,
+        recipe_json: &str,
+        axioms: Vec<String>,
+        properties: Option<Vec<String>>,
+    ) -> PyResult<String> {
+        let recipe: Recipe = serde_json::from_str(recipe_json)
+            .map_err(|e| PyValueError::new_err(format!("invalid recipe JSON: {e}")))?;
+        let prof = self
+            .inner
+            .eval_recipe(&recipe, &axioms, properties.as_deref())
+            .map_err(PyValueError::new_err)?;
+        serde_json::to_string(&prof).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Batch-evaluate a JSON list of construction recipes.
+    #[pyo3(signature = (recipes_json, *, axioms=vec![], properties=None))]
+    fn eval_recipes_batch_json(
+        &self,
+        recipes_json: &str,
+        axioms: Vec<String>,
+        properties: Option<Vec<String>>,
+    ) -> PyResult<String> {
+        let recipes: Vec<Recipe> = serde_json::from_str(recipes_json)
+            .map_err(|e| PyValueError::new_err(format!("invalid recipes JSON: {e}")))?;
+        let profs = self
+            .inner
+            .eval_recipes_batch(&recipes, &axioms, properties.as_deref())
+            .map_err(PyValueError::new_err)?;
+        serde_json::to_string(&profs).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Compute incomparable minimal sufficient conditions on `operator`'s argument(s).
+    #[pyo3(signature = (operator, targets, *, axioms=vec![], max_witnesses=5))]
+    fn sufficient_conditions_json(
+        &self,
+        operator: &str,
+        targets: Vec<String>,
+        axioms: Vec<String>,
+        max_witnesses: usize,
+    ) -> PyResult<String> {
+        let rep = self
+            .inner
+            .sufficient_conditions(operator, &targets, &axioms, max_witnesses)
+            .map_err(PyValueError::new_err)?;
+        serde_json::to_string(&rep).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Find closest named spaces (and optionally unary constructions) with missing proof obligations.
+    #[pyo3(signature = (targets, *, axioms=vec![], max_contradicted=1, max_unknown=None, limit=20, include_constructions=false))]
+    fn partial_matches_json(
+        &self,
+        targets: Vec<String>,
+        axioms: Vec<String>,
+        max_contradicted: usize,
+        max_unknown: Option<usize>,
+        limit: usize,
+        include_constructions: bool,
+    ) -> PyResult<String> {
+        let rep = self
+            .inner
+            .partial_matches(
+                &targets,
+                &axioms,
+                max_contradicted,
+                max_unknown,
+                limit,
+                include_constructions,
+            )
+            .map_err(PyValueError::new_err)?;
+        serde_json::to_string(&rep).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Enumerate witnessed (verified + strictly separated hypothetical) and unwitnessed consistent profiles.
+    #[pyo3(signature = (properties, *, axioms=vec![], operators=None, max_depth=1, exclude_masks=vec![], exclude_open_problems=false, enumerate_unwitnessed=true, max_unwitnessed=100000, timeout_ms=5000))]
+    #[allow(clippy::too_many_arguments)]
+    fn enumerate_profiles_json(
+        &self,
+        properties: Vec<String>,
+        axioms: Vec<String>,
+        operators: Option<Vec<String>>,
+        max_depth: usize,
+        exclude_masks: Vec<(String, String)>,
+        exclude_open_problems: bool,
+        enumerate_unwitnessed: bool,
+        max_unwitnessed: usize,
+        timeout_ms: u64,
+    ) -> PyResult<String> {
+        let rep = self
+            .inner
+            .enumerate_profiles(
+                &properties,
+                &axioms,
+                operators.as_deref(),
+                max_depth,
+                &exclude_masks,
+                exclude_open_problems,
+                enumerate_unwitnessed,
+                max_unwitnessed,
+                timeout_ms,
+            )
+            .map_err(PyValueError::new_err)?;
+        serde_json::to_string(&rep).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Inspect a property, space, axiom, family, or operator by id or alias.
+    fn describe_json(&self, name: &str) -> PyResult<String> {
+        let val = self
+            .inner
+            .describe(name)
+            .map_err(PyValueError::new_err)?;
+        serde_json::to_string(&val).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Substring search across properties, spaces, axioms, families, and operators.
+    #[pyo3(signature = (query, *, limit=20))]
+    fn search_json(&self, query: &str, limit: usize) -> PyResult<String> {
+        let val = self.inner.search_symbols(query, limit);
+        serde_json::to_string(&val).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Return basic KB statistics as JSON.
+    fn stats_json(&self) -> PyResult<String> {
+        let kb = &self.inner.index.kb;
+        let obj = serde_json::json!({
+            "version": kb.version,
+            "fingerprint": kb.fingerprint,
+            "properties": kb.properties.len(),
+            "spaces": kb.spaces.len(),
+            "families": kb.families.len(),
+            "operators": kb.operators.len(),
+            "implications": kb.implications.len(),
+            "transfers": kb.transfers.len(),
+            "hypothetical_transfers": kb.transfers.iter().filter(|t| t.hypothetical).count(),
+            "relational_transfers": kb.relational_transfers.len(),
+            "concrete_relations": kb.concrete_relations.len(),
+            "open_problems": kb.open_problems.len(),
+            "problem_links": kb.problem_links.len(),
+        });
+        serde_json::to_string(&obj).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+}
+
+#[pymodule]
+fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<PyEngine>()?;
+    m.add("KB_VERSION", tbe_query_core::KB_VERSION)?;
+    Ok(())
+}

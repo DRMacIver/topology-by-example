@@ -1,0 +1,781 @@
+//! Pure-Rust incremental CDCL SAT solver with assumption-based UNSAT core extraction.
+//!
+//! Zero C/C++ dependencies so `tbe-query-core` compiles cleanly to `wasm32-unknown-unknown`.
+//! Supports selector-guarded clauses so UNSAT queries return the exact minimal subset of
+//! KB theorems, transfers, and assumptions that caused the contradiction.
+
+use std::collections::HashSet;
+
+/// A literal is encoded as `2 * var + (negated as u32)` (0-indexed variables).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct Lit(pub u32);
+
+impl Lit {
+    #[inline]
+    pub fn pos(var: usize) -> Self {
+        Lit((var as u32) << 1)
+    }
+
+    #[inline]
+    pub fn neg(var: usize) -> Self {
+        Lit(((var as u32) << 1) | 1)
+    }
+
+    #[inline]
+    pub fn from_signed(var: usize, positive: bool) -> Self {
+        if positive {
+            Self::pos(var)
+        } else {
+            Self::neg(var)
+        }
+    }
+
+    #[inline]
+    pub fn var(self) -> usize {
+        (self.0 >> 1) as usize
+    }
+
+    #[inline]
+    pub fn is_neg(self) -> bool {
+        (self.0 & 1) == 1
+    }
+
+    #[inline]
+    pub fn is_pos(self) -> bool {
+        (self.0 & 1) == 0
+    }
+
+    #[inline]
+    pub fn not(self) -> Self {
+        Lit(self.0 ^ 1)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Val {
+    Unassigned,
+    True,
+    False,
+}
+
+#[derive(Debug, Clone)]
+struct Clause {
+    lits: Vec<Lit>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum SolveResult {
+    Sat,
+    /// Subset of the passed-in assumption literals responsible for unsatisfiability.
+    Unsat(Vec<Lit>),
+}
+
+/// Incremental CDCL SAT solver with 2-watched-literals, 1-UIP learning, and UNSAT cores.
+#[derive(Clone)]
+pub struct SatSolver {
+    num_vars: usize,
+    clauses: Vec<Clause>,
+    watches: Vec<Vec<usize>>, // indexed by Lit.0
+    assigns: Vec<Val>,
+    level: Vec<usize>,
+    reason: Vec<Option<usize>>,
+    trail: Vec<Lit>,
+    trail_lim: Vec<usize>,
+    qhead: usize,
+    activity: Vec<f64>,
+    var_inc: f64,
+    /// Non-selector variables eligible for branching (`pick_branch_lit` skips ~5,000+ selector vars!).
+    decision_vars: Vec<usize>,
+    /// Default decision polarity (`false` = `Lit::neg`, `true` = `Lit::pos` for fast `forced_literals`).
+    prefer_pos: bool,
+    ok: bool,
+}
+
+impl Default for SatSolver {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl SatSolver {
+    pub fn new() -> Self {
+        Self {
+            num_vars: 0,
+            clauses: Vec::new(),
+            watches: Vec::new(),
+            assigns: Vec::new(),
+            level: Vec::new(),
+            reason: Vec::new(),
+            trail: Vec::new(),
+            trail_lim: Vec::new(),
+            qhead: 0,
+            activity: Vec::new(),
+            var_inc: 1.0,
+            decision_vars: Vec::new(),
+            prefer_pos: false,
+            ok: true,
+        }
+    }
+
+    fn alloc_var(&mut self, is_decision: bool) -> usize {
+        let v = self.num_vars;
+        self.num_vars += 1;
+        self.watches.push(Vec::new());
+        self.watches.push(Vec::new());
+        self.assigns.push(Val::Unassigned);
+        self.level.push(0);
+        self.reason.push(None);
+        self.activity.push(0.0);
+        if is_decision {
+            self.decision_vars.push(v);
+        }
+        v
+    }
+
+    pub fn new_var(&mut self) -> usize {
+        self.alloc_var(true)
+    }
+
+    pub fn ensure_vars(&mut self, count: usize) {
+        while self.num_vars < count {
+            self.new_var();
+        }
+    }
+
+    pub fn num_vars(&self) -> usize {
+        self.num_vars
+    }
+
+    #[inline]
+    fn lit_val(&self, lit: Lit) -> Val {
+        match (self.assigns[lit.var()], lit.is_neg()) {
+            (Val::Unassigned, _) => Val::Unassigned,
+            (Val::True, false) | (Val::False, true) => Val::True,
+            (Val::True, true) | (Val::False, false) => Val::False,
+        }
+    }
+
+    pub fn model_value(&self, var: usize) -> Option<bool> {
+        match self.assigns.get(var).copied().unwrap_or(Val::Unassigned) {
+            Val::True => Some(true),
+            Val::False => Some(false),
+            Val::Unassigned => None,
+        }
+    }
+
+    fn decision_level(&self) -> usize {
+        self.trail_lim.len()
+    }
+
+    fn enqueue(&mut self, lit: Lit, reason: Option<usize>) {
+        let v = lit.var();
+        self.assigns[v] = if lit.is_pos() { Val::True } else { Val::False };
+        self.level[v] = self.decision_level();
+        self.reason[v] = reason;
+        self.trail.push(lit);
+    }
+
+    fn backtrack(&mut self, target_level: usize) {
+        if self.decision_level() <= target_level {
+            return;
+        }
+        let lim = self.trail_lim[target_level];
+        for &lit in &self.trail[lim..] {
+            let v = lit.var();
+            self.assigns[v] = Val::Unassigned;
+            self.reason[v] = None;
+        }
+        self.trail.truncate(lim);
+        self.trail_lim.truncate(target_level);
+        self.qhead = self.trail.len();
+    }
+
+    /// Add a permanent clause at decision level 0.
+    pub fn add_clause(&mut self, mut lits: Vec<Lit>) -> bool {
+        self.backtrack(0);
+        if !self.ok {
+            return false;
+        }
+        // Sort and remove duplicates; detect tautologies.
+        lits.sort_unstable();
+        lits.dedup();
+        for i in 0..lits.len() {
+            if i + 1 < lits.len() && lits[i] == lits[i + 1].not() {
+                return true; // tautology
+            }
+            let v = lits[i].var();
+            if v >= self.num_vars {
+                self.ensure_vars(v + 1);
+            }
+        }
+        // Filter level-0 assigned literals.
+        let mut filtered = Vec::with_capacity(lits.len());
+        for lit in lits {
+            match self.lit_val(lit) {
+                Val::True => return true,
+                Val::False => {}
+                Val::Unassigned => filtered.push(lit),
+            }
+        }
+        match filtered.len() {
+            0 => {
+                self.ok = false;
+                false
+            }
+            1 => {
+                self.enqueue(filtered[0], None);
+                if self.propagate().is_some() {
+                    self.ok = false;
+                    return false;
+                }
+                true
+            }
+            _ => {
+                let cid = self.clauses.len();
+                let l0 = filtered[0];
+                let l1 = filtered[1];
+                self.clauses.push(Clause { lits: filtered });
+                self.watches[l0.not().0 as usize].push(cid);
+                self.watches[l1.not().0 as usize].push(cid);
+                true
+            }
+        }
+    }
+
+    /// Add a clause guarded by a fresh selector variable `s` (`~s ∨ clause`).
+    /// Returns the selector literal `Lit::pos(s)`.
+    pub fn add_guarded_clause(&mut self, mut lits: Vec<Lit>) -> Lit {
+        let sel = Lit::pos(self.alloc_var(false));
+        lits.push(sel.not());
+        self.add_clause(lits);
+        sel
+    }
+
+    fn propagate(&mut self) -> Option<usize> {
+        while self.qhead < self.trail.len() {
+            let p = self.trail[self.qhead];
+            self.qhead += 1;
+
+            let mut ws = std::mem::take(&mut self.watches[p.0 as usize]);
+            let mut i = 0;
+            let mut j = 0;
+            let mut conflict = None;
+
+            while i < ws.len() {
+                let cid = ws[i];
+                i += 1;
+                let false_lit = p.not();
+                if self.clauses[cid].lits[0] == false_lit {
+                    self.clauses[cid].lits.swap(0, 1);
+                }
+                let first = self.clauses[cid].lits[0];
+                if self.lit_val(first) == Val::True {
+                    ws[j] = cid;
+                    j += 1;
+                    continue;
+                }
+                // Try to find a replacement watched literal.
+                let mut found = false;
+                let len = self.clauses[cid].lits.len();
+                for k in 2..len {
+                    let lk = self.clauses[cid].lits[k];
+                    if self.lit_val(lk) != Val::False {
+                        self.clauses[cid].lits.swap(1, k);
+                        self.watches[lk.not().0 as usize].push(cid);
+                        found = true;
+                        break;
+                    }
+                }
+                if found {
+                    continue;
+                }
+                // Keep watching `false_lit`.
+                ws[j] = cid;
+                j += 1;
+                if self.lit_val(first) == Val::False {
+                    conflict = Some(cid);
+                    // Copy remaining watches untouched.
+                    while i < ws.len() {
+                        ws[j] = ws[i];
+                        j += 1;
+                        i += 1;
+                    }
+                    self.qhead = self.trail.len();
+                    break;
+                } else {
+                    self.enqueue(first, Some(cid));
+                }
+            }
+            ws.truncate(j);
+            self.watches[p.0 as usize] = ws;
+            if conflict.is_some() {
+                return conflict;
+            }
+        }
+        None
+    }
+
+    fn bump_var(&mut self, v: usize) {
+        self.activity[v] += self.var_inc;
+        if self.activity[v] > 1e100 {
+            for a in &mut self.activity {
+                *a *= 1e-100;
+            }
+            self.var_inc *= 1e-100;
+        }
+    }
+
+    fn analyze_conflict(&mut self, mut confl_cid: usize) -> (Vec<Lit>, usize) {
+        let cur_level = self.decision_level();
+        let mut seen = vec![false; self.num_vars];
+        let mut learnt = vec![Lit(0)]; // slot 0 for asserting literal
+        let mut path_c = 0usize;
+        let mut idx = self.trail.len();
+        let mut p: Option<Lit> = None;
+
+        loop {
+            let lits = self.clauses[confl_cid].lits.clone();
+            let start = if p.is_some() { 1 } else { 0 };
+            for &q in &lits[start..] {
+                let v = q.var();
+                if !seen[v] && self.level[v] > 0 {
+                    seen[v] = true;
+                    self.bump_var(v);
+                    if self.level[v] == cur_level {
+                        path_c += 1;
+                    } else {
+                        learnt.push(q);
+                    }
+                }
+            }
+
+            // Pick next seen literal from the trail.
+            let next_p = loop {
+                idx -= 1;
+                let candidate = self.trail[idx];
+                if seen[candidate.var()] {
+                    break candidate;
+                }
+            };
+            seen[next_p.var()] = false;
+            path_c -= 1;
+            if path_c == 0 {
+                learnt[0] = next_p.not();
+                break;
+            }
+            confl_cid = self.reason[next_p.var()].expect("non-decision literal must have reason");
+            p = Some(next_p);
+        }
+
+        // Compute backtrack level & put highest-level literal at index 1.
+        let bt_level = if learnt.len() == 1 {
+            0
+        } else {
+            let mut max_i = 1;
+            let mut max_lvl = self.level[learnt[1].var()];
+            for i in 2..learnt.len() {
+                let lvl = self.level[learnt[i].var()];
+                if lvl > max_lvl {
+                    max_lvl = lvl;
+                    max_i = i;
+                }
+            }
+            learnt.swap(1, max_i);
+            max_lvl
+        };
+
+        self.var_inc *= 1.05;
+        (learnt, bt_level)
+    }
+
+    /// Extract the subset of assumptions that implied `failed_lit.not()`.
+    fn analyze_final(&self, failed_lit: Lit) -> Vec<Lit> {
+        let mut core = vec![failed_lit];
+        if self.decision_level() == 0 {
+            return core;
+        }
+        let mut seen = vec![false; self.num_vars];
+        seen[failed_lit.var()] = true;
+        for &p in self.trail.iter().rev() {
+            let v = p.var();
+            if !seen[v] {
+                continue;
+            }
+            if self.level[v] == 0 {
+                continue;
+            }
+            match self.reason[v] {
+                None => {
+                    // Decision/assumption literal
+                    core.push(p);
+                }
+                Some(cid) => {
+                    for &q in &self.clauses[cid].lits[1..] {
+                        let qv = q.var();
+                        if self.level[qv] > 0 {
+                            seen[qv] = true;
+                        }
+                    }
+                }
+            }
+            seen[v] = false;
+        }
+        core.sort_unstable();
+        core.dedup();
+        core
+    }
+
+    fn pick_branch_lit(&self) -> Option<Lit> {
+        let mut best_var = None;
+        let mut best_act = -1.0f64;
+        for &v in &self.decision_vars {
+            if self.assigns[v] == Val::Unassigned && self.activity[v] > best_act {
+                best_act = self.activity[v];
+                best_var = Some(v);
+            }
+        }
+        best_var.map(|v| {
+            if self.prefer_pos {
+                Lit::pos(v)
+            } else {
+                Lit::neg(v)
+            }
+        })
+    }
+
+    /// Solve under the given assumption literals.
+    /// Returns `SolveResult::Sat` (with model readable via `model_value`) or
+    /// `SolveResult::Unsat(core)` where `core` is a subset of `assumptions`.
+    pub fn solve(&mut self, assumptions: &[Lit]) -> SolveResult {
+        self.backtrack(0);
+        if !self.ok {
+            return SolveResult::Unsat(Vec::new());
+        }
+        for &a in assumptions {
+            if a.var() >= self.num_vars {
+                self.ensure_vars(a.var() + 1);
+            }
+        }
+
+        loop {
+            if let Some(confl) = self.propagate() {
+                if self.decision_level() == 0 {
+                    self.ok = false;
+                    return SolveResult::Unsat(Vec::new());
+                }
+                let (learnt, bt_level) = self.analyze_conflict(confl);
+                self.backtrack(bt_level);
+                if learnt.len() == 1 {
+                    self.enqueue(learnt[0], None);
+                } else {
+                    let cid = self.clauses.len();
+                    let l0 = learnt[0];
+                    let l1 = learnt[1];
+                    self.clauses.push(Clause { lits: learnt });
+                    self.watches[l0.not().0 as usize].push(cid);
+                    self.watches[l1.not().0 as usize].push(cid);
+                    self.enqueue(l0, Some(cid));
+                }
+            } else {
+                // First satisfy assumptions in order.
+                let mut next_decision = None;
+                while self.decision_level() < assumptions.len() {
+                    let a = assumptions[self.decision_level()];
+                    match self.lit_val(a) {
+                        Val::True => {
+                            // Dummy decision level to keep assumption index aligned.
+                            self.trail_lim.push(self.trail.len());
+                        }
+                        Val::False => {
+                            let core = self.analyze_final(a);
+                            self.backtrack(0);
+                            return SolveResult::Unsat(core);
+                        }
+                        Val::Unassigned => {
+                            next_decision = Some(a);
+                            break;
+                        }
+                    }
+                }
+                if next_decision.is_none() {
+                    next_decision = self.pick_branch_lit();
+                    if next_decision.is_none() {
+                        return SolveResult::Sat;
+                    }
+                }
+                self.trail_lim.push(self.trail.len());
+                self.enqueue(next_decision.unwrap(), None);
+            }
+        }
+    }
+
+    /// Minimize an UNSAT core by greedily dropping assumptions that are not needed.
+    pub fn minimize_core(&mut self, mut core: Vec<Lit>, fixed: &[Lit]) -> Vec<Lit> {
+        let fixed_set: HashSet<Lit> = fixed.iter().copied().collect();
+        let mut i = 0;
+        while i < core.len() {
+            if fixed_set.contains(&core[i]) {
+                i += 1;
+                continue;
+            }
+            let mut trial: Vec<Lit> = Vec::with_capacity(core.len() + fixed.len());
+            trial.extend_from_slice(fixed);
+            for (j, &lit) in core.iter().enumerate() {
+                if j != i && !fixed_set.contains(&lit) {
+                    trial.push(lit);
+                }
+            }
+            match self.solve(&trial) {
+                SolveResult::Unsat(smaller) => {
+                    let keep: HashSet<Lit> = smaller.into_iter().collect();
+                    core.retain(|l| keep.contains(l) || fixed_set.contains(l));
+                    // Element at i was removed; re-check the new element at index i without resetting to 0.
+                }
+                SolveResult::Sat => {
+                    i += 1;
+                }
+            }
+        }
+        core
+    }
+
+    /// Fast unit-propagation-only pass under `assumptions` (no branching).
+    /// Returns `Ok(propagated_literals)` or `Err(())` if a conflict occurs at assumption level.
+    pub fn unit_propagate_under(&mut self, assumptions: &[Lit]) -> Result<Vec<(usize, bool)>, ()> {
+        self.backtrack(0);
+        if !self.ok {
+            return Err(());
+        }
+        for &a in assumptions {
+            if a.var() >= self.num_vars {
+                self.ensure_vars(a.var() + 1);
+            }
+        }
+        if !self.enter_level1_assumptions(assumptions) {
+            return Err(());
+        }
+        let out: Vec<(usize, bool)> = self
+            .trail
+            .iter()
+            .map(|l| (l.var(), l.is_pos()))
+            .collect();
+        self.backtrack(0);
+        Ok(out)
+    }
+
+    /// Helper for `forced_literals`: push all `assumptions` together at decision level 1 and propagate once.
+    /// Returns `false` if propagation conflicts (impossible when `assumptions` is already known SAT).
+    fn enter_level1_assumptions(&mut self, assumptions: &[Lit]) -> bool {
+        debug_assert_eq!(self.decision_level(), 0);
+        self.trail_lim.push(self.trail.len());
+        for &a in assumptions {
+            match self.lit_val(a) {
+                Val::True => {}
+                Val::False => {
+                    self.backtrack(0);
+                    return false;
+                }
+                Val::Unassigned => {
+                    self.enqueue(a, None);
+                }
+            }
+        }
+        if self.propagate().is_some() {
+            self.backtrack(0);
+            return false;
+        }
+        true
+    }
+
+    /// Helper for `forced_literals`: assuming level 1 already holds `assumptions` (known SAT),
+    /// test satisfiability of `assumptions ∧ extra` without tearing down level 1 between probes.
+    /// Leaves a satisfying model on the trail when returning `true` (caller backtracks to level 1).
+    fn solve_under_level1(&mut self, assumptions: &[Lit], extra: Option<Lit>) -> bool {
+        if self.decision_level() > 1 {
+            self.backtrack(1);
+        } else if self.decision_level() == 0 && !self.enter_level1_assumptions(assumptions) {
+            return false;
+        }
+        if let Some(lit) = extra {
+            match self.lit_val(lit) {
+                Val::False => return false,
+                Val::True => {}
+                Val::Unassigned => {
+                    self.trail_lim.push(self.trail.len());
+                    self.enqueue(lit, None);
+                }
+            }
+        }
+        loop {
+            if let Some(confl) = self.propagate() {
+                if self.decision_level() <= 1 {
+                    return false;
+                }
+                let (learnt, bt_level) = self.analyze_conflict(confl);
+                self.backtrack(bt_level);
+                if learnt.len() == 1 {
+                    self.enqueue(learnt[0], None);
+                } else {
+                    let cid = self.clauses.len();
+                    let l0 = learnt[0];
+                    let l1 = learnt[1];
+                    self.clauses.push(Clause { lits: learnt });
+                    self.watches[l0.not().0 as usize].push(cid);
+                    self.watches[l1.not().0 as usize].push(cid);
+                    self.enqueue(l0, Some(cid));
+                }
+                if bt_level == 0 {
+                    if self.propagate().is_some() {
+                        self.ok = false;
+                        return false;
+                    }
+                    if !self.enter_level1_assumptions(assumptions) {
+                        return false;
+                    }
+                }
+            } else {
+                if let Some(lit) = extra {
+                    match self.lit_val(lit) {
+                        Val::False => return false,
+                        Val::True => {}
+                        Val::Unassigned => {
+                            self.trail_lim.push(self.trail.len());
+                            self.enqueue(lit, None);
+                            continue;
+                        }
+                    }
+                }
+                let Some(dec) = self.pick_branch_lit() else {
+                    return true;
+                };
+                self.trail_lim.push(self.trail.len());
+                self.enqueue(dec, None);
+            }
+        }
+    }
+
+    /// Compute the exact set of forced literals among `probe_vars` under `assumptions`.
+    /// Uses fast model-guided filtering plus persistent level-1 assumptions so the selector
+    /// vector is propagated once instead of on every probe.
+    pub fn forced_literals(&mut self, assumptions: &[Lit], probe_vars: &[usize]) -> Result<Vec<(usize, bool)>, Vec<Lit>> {
+        self.backtrack(0);
+        if !self.ok {
+            return Err(Vec::new());
+        }
+        for &a in assumptions {
+            if a.var() >= self.num_vars {
+                self.ensure_vars(a.var() + 1);
+            }
+        }
+        // Propagate all `assumptions` ONCE at decision level 1 and keep them on the trail!
+        if !self.enter_level1_assumptions(assumptions) || !self.solve_under_level1(assumptions, None) {
+            self.backtrack(0);
+            return match self.solve(assumptions) {
+                SolveResult::Unsat(core) => Err(core),
+                SolveResult::Sat => Ok(Vec::new()),
+            };
+        }
+        // Initial model from the first SAT call (negative-polarity default).
+        let mut candidate: Vec<(usize, bool)> = probe_vars
+            .iter()
+            .filter_map(|&v| self.model_value(v).map(|val| (v, val)))
+            .collect();
+        if self.decision_level() > 1 {
+            self.backtrack(1);
+        }
+        if candidate.is_empty() {
+            self.backtrack(0);
+            return Ok(Vec::new());
+        }
+
+        // Fast opposite-polarity probe: ONE SAT call with `prefer_pos = true` flips ~90%+ of
+        // unconstrained variables simultaneously, slashing the candidate loop dramatically!
+        if candidate.len() > 2 {
+            self.prefer_pos = true;
+            let opp_sat = self.solve_under_level1(assumptions, None);
+            self.prefer_pos = false;
+            if opp_sat {
+                candidate.retain(|&(cv, cval)| self.model_value(cv) == Some(cval));
+            }
+            if self.decision_level() > 1 {
+                self.backtrack(1);
+            }
+        }
+
+        let mut forced = Vec::new();
+        let mut i = 0;
+        while i < candidate.len() {
+            let (v, val) = candidate[i];
+            if self.solve_under_level1(assumptions, Some(Lit::from_signed(v, !val))) {
+                // Any remaining candidate whose value flipped in this model is also NOT forced!
+                let mut j = i + 1;
+                let mut keep = Vec::with_capacity(candidate.len() - i);
+                while j < candidate.len() {
+                    let (cv, cval) = candidate[j];
+                    if self.model_value(cv) == Some(cval) {
+                        keep.push((cv, cval));
+                    }
+                    j += 1;
+                }
+                candidate.truncate(i);
+                candidate.extend(keep);
+                if self.decision_level() > 1 {
+                    self.backtrack(1);
+                }
+            } else {
+                forced.push((v, val));
+                i += 1;
+                if self.decision_level() > 1 {
+                    self.backtrack(1);
+                }
+            }
+        }
+        self.backtrack(0);
+        Ok(forced)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_sat_and_unsat_core() {
+        let mut s = SatSolver::new();
+        let a = s.new_var();
+        let b = s.new_var();
+        let c = s.new_var();
+        let d = s.new_var();
+
+        // a -> b, b -> c, c -> ~a, unrelated d
+        let s1 = s.add_guarded_clause(vec![Lit::neg(a), Lit::pos(b)]);
+        let s2 = s.add_guarded_clause(vec![Lit::neg(b), Lit::pos(c)]);
+        let s3 = s.add_guarded_clause(vec![Lit::neg(c), Lit::neg(a)]);
+        let s4 = s.add_guarded_clause(vec![Lit::pos(d)]);
+
+        let res = s.solve(&[s1, s2, s3, s4, Lit::pos(a)]);
+        match res {
+            SolveResult::Unsat(core) => {
+                let min_core = s.minimize_core(core, &[Lit::pos(a)]);
+                assert!(min_core.contains(&s1));
+                assert!(min_core.contains(&s2));
+                assert!(min_core.contains(&s3));
+                assert!(!min_core.contains(&s4));
+            }
+            SolveResult::Sat => panic!("expected UNSAT"),
+        }
+    }
+
+    #[test]
+    fn test_forced_literals() {
+        let mut s = SatSolver::new();
+        let a = s.new_var();
+        let b = s.new_var();
+        let c = s.new_var();
+        s.add_clause(vec![Lit::neg(a), Lit::pos(b)]);
+        let forced = s.forced_literals(&[Lit::pos(a)], &[a, b, c]).unwrap();
+        assert!(forced.contains(&(a, true)));
+        assert!(forced.contains(&(b, true)));
+        assert!(!forced.iter().any(|&(v, _)| v == c));
+    }
+}
