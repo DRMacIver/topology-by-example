@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.Submetrizable
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Cardinality bound for ccc submetrizable spaces

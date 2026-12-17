@@ -5,11 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # A submetrizable pseudonormal space that is not countably metacompact

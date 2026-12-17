@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.ForbiddenTriples.Generated.Exclusions0
 public import TopologyByExample.ForbiddenTriples.Generated.Exclusions1
 public import TopologyByExample.ForbiddenTriples.Generated.Exclusions2

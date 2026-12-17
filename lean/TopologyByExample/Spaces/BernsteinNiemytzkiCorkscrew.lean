@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Theorems.DoubleJonesConnected
-public import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.TinyBundle018
+public import Mathlib.Tactic.Linter.HaveILetI
 
 /-!
 # The Bernstein–Niemytzki corkscrew and its deleted variant

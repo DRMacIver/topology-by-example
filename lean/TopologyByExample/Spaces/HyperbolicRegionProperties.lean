@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Instances.Real.Lemmas
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.TinyBundle007
 public import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.SparseTwin022
 
 /-!
 # `TopologyByExample.Spaces.HyperbolicRegionProperties`

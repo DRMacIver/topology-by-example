@@ -6,19 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.RealUltrafilters
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Algebra.InfiniteSum.Module
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Spaces.SorgenfreyPlane
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.Submetrizable

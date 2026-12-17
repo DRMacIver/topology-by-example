@@ -5,18 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Set.Countable
-public import Mathlib.Order.Cover
-public import Mathlib.Order.Filter.CountablyGenerated
-public import Mathlib.Order.SuccPred.Basic
-public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Order.Basic
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.IsLUB
-public import Mathlib.Topology.Order.LeftRightNhds
-public import Mathlib.Topology.Separation.Regular
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.ForcingBaseTwin092`

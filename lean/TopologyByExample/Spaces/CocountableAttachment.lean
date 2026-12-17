@@ -5,13 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Topology.Constructions.SumProd
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CoverMore
 import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Adjoining a cocountable open subspace

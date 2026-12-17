@@ -5,11 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ContactAction
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.HomeomorphismGroupOperators
-import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.TinyBundle055
 
 /-!

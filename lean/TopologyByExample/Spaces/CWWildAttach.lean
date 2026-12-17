@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.CWThetaProductsStick
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
+import Mathlib.Tactic.Lemma
 
 /-!
 # Attaching the oscillating cylinder at a vertex

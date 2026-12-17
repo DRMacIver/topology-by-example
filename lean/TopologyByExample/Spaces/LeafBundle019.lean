@@ -5,11 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Instances.Real.Lemmas
 public import TopologyByExample.Spaces.CoherentFan
 public import TopologyByExample.Spaces.CrossFan
 import all TopologyByExample.Spaces.CrossFan
@@ -17,28 +12,17 @@ public import TopologyByExample.Spaces.FewMapsLimits
 import all TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.InjectiveMADCompact
 import all TopologyByExample.Spaces.LargeBlockTrees
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.SparseTwin050
 import all TopologyByExample.Spaces.SparseTwin050
-public import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.CutPoints
-public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.ExtensionTransfers
-public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.OrderedOrbitCounts
-public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PairDensity
-public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 import all TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.RigidStarTree
 import all TopologyByExample.Theorems.RigidStarTree
-public import TopologyByExample.Theorems.WellOrderUpperSets
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle019`

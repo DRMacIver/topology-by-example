@@ -5,56 +5,23 @@ Authors: David R. MacIver, The Formal Conjectures Authors
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Topology.Homeomorph.Defs
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
-public import Mathlib.Topology.KrullDimension
-public import Mathlib.Topology.MetricSpace.Basic
 public import TopologyByExample.Operators.CofinitePoint
-public import TopologyByExample.Operators.DuplicateTransfers
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Spaces.ButterflySpace
-public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementComplement
-public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DoubleOriginPlane
-public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.InfiniteCage
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.TinyBundle007
-public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Spaces.RadialMetric
-public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RealDirectSumCountability
-public import TopologyByExample.Spaces.SparseTwin027
 public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.ThomasPlank
-public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.WheelWithoutHub
 import all TopologyByExample.Theorems.BelowMeasurable
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.TinyBundle049
-public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 public import TopologyByExample.Theorems.MeasurableExamples
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic1
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesDimDecomp
 public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin046
-public import TopologyByExample.Theorems.SparseTwin085
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle020`

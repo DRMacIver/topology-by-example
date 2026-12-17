@@ -5,8 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Instances.ZMod
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.PolishSpacesExamples

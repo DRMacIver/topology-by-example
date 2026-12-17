@@ -5,18 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Set.Finite.Basic
-public import Mathlib.Order.ConditionallyCompleteLattice.Group
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Instances.CantorSet
-public import Mathlib.Topology.MetricSpace.Completion
-public import Mathlib.Topology.MetricSpace.Gluing
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.Semicontinuity.Basic
-public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.Theorems.CompleteBiconnectedPart02
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Complete metric biconnected space theorems (part 4)

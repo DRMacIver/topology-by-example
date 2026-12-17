@@ -5,14 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Order.WellFoundedSet
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CuratedPruningPass1
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Curated-100 pruning pass 2 spaces

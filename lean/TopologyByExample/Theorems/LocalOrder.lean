@@ -5,31 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-public import TopologyByExample.Spaces.BoxRealPower
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.ClosureComplementClosure
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.IrregularLattice
-public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Spaces.RealProjectivePlane
-public import TopologyByExample.Spaces.SparseTwin014
-public import TopologyByExample.Spaces.SparseTwin018
-public import TopologyByExample.Spaces.SparseTwin038
-public import TopologyByExample.Spaces.Sphere
-public import TopologyByExample.Spaces.SuslinCantorCone
-public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.UniversalDendrite
 public import TopologyByExample.Theorems.CompactHausdorffExamples
-public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.PolishSpacesOrderDim
-public import TopologyByExample.Theorems.SparseTwin004
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.LocalOrder`

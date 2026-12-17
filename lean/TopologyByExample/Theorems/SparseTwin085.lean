@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Theorems.CompactnessVariants
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin085`

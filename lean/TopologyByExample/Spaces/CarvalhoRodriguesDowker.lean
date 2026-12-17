@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.InductiveDimension.Classes
 public import TopologyByExample.Theorems.DowkerAlephTwo.Space
 public import TopologyByExample.Theorems.PSpaces
 

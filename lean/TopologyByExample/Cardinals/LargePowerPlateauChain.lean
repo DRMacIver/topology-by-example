@@ -11,7 +11,6 @@ public import TopologyByExample.Cardinals.LargePowerMarkedVec
 public import TopologyByExample.Cardinals.TinyBundle005
 public import TopologyByExample.Cardinals.LargePowerPlateauDense
 public import TopologyByExample.Cardinals.SparseTwin005
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # `TopologyByExample.Cardinals.LargePowerPlateauChain`

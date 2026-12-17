@@ -6,12 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.LongLexicographicOrdinals
-public import TopologyByExample.Theorems.TinyBundle018
-public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.TinyBundle027
-public import TopologyByExample.Theorems.Metacompactness
-import TopologyByExample.Theorems.SparseTwin003
-public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # The product of a long lexicographic sum and its compact extension

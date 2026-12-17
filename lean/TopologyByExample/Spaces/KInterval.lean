@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Algebra.Module.Cardinality
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Theorems.FixedMore
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Submetrizable
 
 /-!

@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.RankExtension
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A countably tight space with unique sequential limits that is not well-filtered

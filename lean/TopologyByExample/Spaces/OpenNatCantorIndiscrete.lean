@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Topology.Metrizable.Urysohn
 public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.IndiscretePair
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.OpenNatExtension

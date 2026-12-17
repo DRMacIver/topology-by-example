@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Finsupp.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.SeparationMore
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Local homogeneity and disconnected quasicomponents

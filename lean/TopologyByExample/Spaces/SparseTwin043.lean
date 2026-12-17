@@ -6,9 +6,9 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Data.Stream.Init
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Order.T5
 public import TopologyByExample.Spaces.SparseTwin032
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin043`

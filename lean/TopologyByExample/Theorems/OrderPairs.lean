@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorffCore
 import all TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
 public import TopologyByExample.Theorems.LocalOrder
-public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.SeparationMore
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Convex neighbourhoods and radial convergence

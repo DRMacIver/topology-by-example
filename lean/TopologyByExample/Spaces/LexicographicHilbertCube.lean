@@ -8,7 +8,6 @@ module
 public import Mathlib.Order.CompleteLattice.PiLex
 public import TopologyByExample.Spaces.LexicographicSquare
 import TopologyByExample.Spaces.UnitInterval
-import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.SparseTwin009
 
 /-!

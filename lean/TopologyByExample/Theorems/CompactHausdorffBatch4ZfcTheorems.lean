@@ -5,16 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.CantorBendixson
-public import Mathlib.Topology.NatEmbedding
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
-public import TopologyByExample.Theorems.SparseTwin005
 
 /-!
 # Batch 4 ZFC implication theorems for Compact Hausdorff spaces

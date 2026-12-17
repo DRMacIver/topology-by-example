@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Operators.PointBlowUp
 import TopologyByExample.Operators.ProductTransfers
-import TopologyByExample.Operators.Wedge
-import TopologyByExample.Operators.WedgeAt
 import TopologyByExample.Theorems.Compactness
 
 /-!

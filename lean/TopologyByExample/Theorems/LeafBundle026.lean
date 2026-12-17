@@ -6,45 +6,17 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
 public import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Order.Sigma
-public import Mathlib.SetTheory.Cardinal.Finsupp
-public import Mathlib.SetTheory.Cardinal.Order
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
-public import Mathlib.Topology.Order.ProjIcc
-public import Mathlib.Topology.Spectral.Basic
-public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Theorems.AlexandrovDSpaceScattered
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
 public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.TinyBundle027
-public import TopologyByExample.Theorems.CutPoints
-public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.GenericPoints
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PiBases
-public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.RadialMore
-public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.SparseTwin031
 import all TopologyByExample.Theorems.SparseTwin031
-public import TopologyByExample.Theorems.SpecializationContractions
 public import TopologyByExample.Theorems.TriageBatch2Theorems
 import all TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.WeaklyLindelof

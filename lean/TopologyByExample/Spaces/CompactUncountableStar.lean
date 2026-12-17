@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.WithTopology
 public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.SparseTwin012
 
 /-!
 # The compact uncountable star (one-point compactification of uncountably many half-open intervals)

@@ -8,6 +8,7 @@ module
 public import Mathlib.Data.Nat.Prime.Infinite
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.DomainTheoryCore
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Canonical non-Hausdorff and domain-theory spaces

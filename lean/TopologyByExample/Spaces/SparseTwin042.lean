@@ -5,10 +5,8 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Topology.Covering.Quotient
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin042`

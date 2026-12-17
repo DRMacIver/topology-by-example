@@ -5,37 +5,14 @@ Authors: Evgenii Pavlov, Lucas Wiman, Deklan Webster
 -/
 module
 
-public import Mathlib.Algebra.Group.Finsupp
-public import Mathlib.Algebra.Order.Group.Synonym
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Data.Finsupp.Lex
 public import Mathlib.Data.Fintype.Order
-public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Order.Filter.Cocardinal
-public import Mathlib.Order.Filter.Cofinite
-public import Mathlib.Order.Filter.Finite
-public import Mathlib.Order.Filter.Ultrafilter.Defs
-public import Mathlib.Order.Interval.Set.OrdConnectedComponent
 public import Mathlib.Order.SuccPred.Fin
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Algebra.Order.Group
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Instances.ENat
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.LeftRight
-public import Mathlib.Topology.Piecewise
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.Ultrafilter
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer033`

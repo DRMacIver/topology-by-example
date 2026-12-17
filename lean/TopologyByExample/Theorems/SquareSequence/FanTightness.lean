@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Set.Finite.Lattice
-public import Mathlib.Topology.Constructions.SumProd
 public import TopologyByExample.Theorems.SparseTwin024
 public import TopologyByExample.Theorems.SparseTwin064
 

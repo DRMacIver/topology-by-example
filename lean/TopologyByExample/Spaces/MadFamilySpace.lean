@@ -5,9 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.HereditaryCovering
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # A hereditarily separable space with unique sequential limits of cardinality above `2 ^ 𝔠`

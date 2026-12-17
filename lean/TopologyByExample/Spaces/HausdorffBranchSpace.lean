@@ -5,7 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Connected.TotallyDisconnected
 public import TopologyByExample.Spaces.BranchSpace
 
 /-!

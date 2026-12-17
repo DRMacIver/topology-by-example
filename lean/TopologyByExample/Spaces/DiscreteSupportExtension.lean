@@ -5,12 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.WithTopology
 public import TopologyByExample.Spaces.FiniteSupportExtension
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.UltraconnectedFixedPoints
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Finite support extensions of discrete spaces

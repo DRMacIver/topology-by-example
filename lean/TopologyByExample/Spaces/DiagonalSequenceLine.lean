@@ -5,7 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.MetricSpace.Perfect
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.SparseTwin022

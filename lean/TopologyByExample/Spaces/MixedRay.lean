@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.TinyBundle032
 
 /-!

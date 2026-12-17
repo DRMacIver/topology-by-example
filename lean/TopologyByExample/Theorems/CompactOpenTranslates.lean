@@ -5,10 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.Algebra.Group.Basic
-public import TopologyByExample.Theorems.TinyBundle021
-public import TopologyByExample.Theorems.SparseTwin041
 public import TopologyByExample.Theorems.TotallySeparatedInversion
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Permuting the translates of a compact open set

@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part02
 public import TopologyByExample.Spaces.DiagonalSequenceLine
-public import TopologyByExample.Theorems.Metacompactness
-import Mathlib.Topology.Compactification.OnePoint.Basic
 
 /-!
 # The continuum cube with one point removed

@@ -5,9 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.HereditarySeparability
-public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # Hereditary separability and hereditary covering properties

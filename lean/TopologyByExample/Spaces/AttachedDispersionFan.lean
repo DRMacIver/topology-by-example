@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.KnasterKuratowskiFan
-import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.PointAttachment
 

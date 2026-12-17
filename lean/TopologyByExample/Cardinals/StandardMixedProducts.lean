@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.StandardCubeValues
-public import TopologyByExample.Cardinals.StandardLimits
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.DeletedFortCube

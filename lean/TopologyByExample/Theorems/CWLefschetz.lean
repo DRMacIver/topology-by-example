@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SparseTwin029
 import TopologyByExample.Theorems.SparseTwin032
 public import TopologyByExample.Theorems.SparseTwin033
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CWLefschetz`

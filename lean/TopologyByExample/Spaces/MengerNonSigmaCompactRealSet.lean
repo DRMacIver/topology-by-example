@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.MetricSpace.Pseudo.Basic
-public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.MengerNotHurewicz
-public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # A Menger set of reals that is not σ-compact

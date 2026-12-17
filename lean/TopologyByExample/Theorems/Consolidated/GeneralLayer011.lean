@@ -6,30 +6,17 @@ Authors: Lucas Wiman, Evgenii Pavlov, David R. MacIver, Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.AddCircle
-public import Mathlib.Logic.Function.DependsOn
-public import Mathlib.Order.Filter.Ultrafilter.Defs
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.ProductMeasure
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Algebra.Group.Quotient
-public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
-public import Mathlib.Topology.EMetricSpace.Paracompact
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.PartitionOfUnity
-public import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Moves
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.SparseTwin012
 public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Spaces.SparseTwin043
 public import TopologyByExample.Theorems.DeLaVega.GdeltaDensity
 public import TopologyByExample.Theorems.DowkerAlephTwo.Space
 public import TopologyByExample.Theorems.TinyBundle033
 public import TopologyByExample.Theorems.SparseTwin049
-public import TopologyByExample.Theorems.SparseTwin051
 public import TopologyByExample.Theorems.SparseTwin089
-public import TopologyByExample.Theorems.Submetrizable
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer011`

@@ -5,14 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Algebra.Group.Subgroup
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Spaces.SparseTwin057
 public import TopologyByExample.Spaces.VanMill.Construction
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.ForcingBaseTwin092
 
 /-!
 # `TopologyByExample.Spaces.VanMill.Main`

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.SparseTwin041
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compact-open inversion on totally separated spaces

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.AxiomConsistency
 public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Layer011
 
 /-!
 # The continuum hypothesis and cardinal arithmetic: faithfulness and independence

@@ -5,11 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.SmallClasses
 

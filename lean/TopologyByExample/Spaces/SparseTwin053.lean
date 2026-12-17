@@ -5,11 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Order.WithBot
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.PolishSpacesProperties
 

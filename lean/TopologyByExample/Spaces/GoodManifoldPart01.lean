@@ -5,17 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Axioms.ClubGuessingStar
-public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Theorems.TinyBundle050
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.SparseTwin004
-public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.SparseTwin048
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # `TopologyByExample.Spaces.GoodManifoldPart01`

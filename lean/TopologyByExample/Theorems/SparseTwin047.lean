@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.CountablyCompact
 public import TopologyByExample.Theorems.DomainTheoryCore
+public import Mathlib.Tactic.Linter.HaveILetI
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin047`

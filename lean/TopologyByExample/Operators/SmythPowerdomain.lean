@@ -6,10 +6,10 @@ Authors: David R. MacIver, Lucas Wiman
 module
 
 public import Mathlib.Topology.MetricSpace.Thickening
-public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SparseTwin002
 public import TopologyByExample.Theorems.DomainTheoryCore
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Operators.SmythPowerdomain`

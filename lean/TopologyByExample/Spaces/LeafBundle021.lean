@@ -5,33 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.Interval.Finset.Basic
-public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.CompactlyCoherentSpace
-public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.IsLUB
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
-public import TopologyByExample.Spaces.Ellentuck
 public import TopologyByExample.Spaces.FiniteRSWSum
-public import TopologyByExample.Spaces.HewittCondensedCorkscrew
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DiamondLadders
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.ErdosFamilyDimension
-public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.PolishBiconnectedVL.MetricIdentification
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.TinyBundle023
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle021`

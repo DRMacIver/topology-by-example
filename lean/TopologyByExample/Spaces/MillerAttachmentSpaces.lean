@@ -5,16 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import TopologyByExample.Spaces.ArensFort
-public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.KModifiedMiller
 public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.SparseTwin007
-public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
-public import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SparseTwin009
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Miller separable-remainder attachment functor

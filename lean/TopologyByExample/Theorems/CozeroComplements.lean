@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Algebra.Indicator
-import Mathlib.Topology.Metrizable.Basic
-import Mathlib.Topology.Separation.PerfectlyNormal
-import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.SparseTwin005
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Cozero complements and separation by zero sets

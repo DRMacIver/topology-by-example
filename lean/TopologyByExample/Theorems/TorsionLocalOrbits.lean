@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.SparseTwin042
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Periodic homeomorphisms on strongly locally homogeneous spaces

@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Q-set Mrówka–Cantor-tree compactification under `MA(σ-centred) ∧ ¬CH`

@@ -5,32 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Data.Nat.Nth
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Separation.Basic
-public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
-public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
-public import TopologyByExample.Spaces.ConcentricCircles
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Spaces.StoneCechRemainder
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.TinyBundle047
-public import TopologyByExample.Theorems.TinyBundle022
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.TinyBundle023
-public import TopologyByExample.Theorems.TinyBundle016
-public import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Efimov compacta diversity under diamond: stalk duplicates, Parovičenko, and sums

@@ -12,6 +12,7 @@ public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Fixed points on long orders, one-point extensions and cubes

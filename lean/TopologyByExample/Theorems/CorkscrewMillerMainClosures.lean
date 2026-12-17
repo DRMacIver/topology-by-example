@@ -5,20 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.Lemmas
-public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Spaces.DispersionCardinality
-public import TopologyByExample.Spaces.MillerAttachmentSpaces
-public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
-public import TopologyByExample.Theorems.TinyBundle010
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.TinyBundle067
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for the ultrafilter corkscrew trees and Miller attachments

@@ -5,36 +5,16 @@ Authors: Deklan Webster
 -/
 module
 
-import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 public import Mathlib.Analysis.CStarAlgebra.GelfandDuality
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Algebra.Group.Quotient
-public import Mathlib.Topology.Algebra.Group.Subgroup
-public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.Algebra.PontryaginDual
-public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Topology.Separation.Regular
-import Mathlib.Topology.UrysohnsLemma
 import TopologyByExample.Theorems.SparseTwin012
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0322`

@@ -5,70 +5,14 @@ Authors: Lucas Wiman
 -/
 module
 
-import Mathlib.Data.Finset.Max
-import Mathlib.Order.Fin.Basic
 import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Analysis.Normed.Group.Constructions
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Choose
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Field.ZMod
-public import Mathlib.Algebra.Group.Basic
-public import Mathlib.Algebra.Group.Defs
-public import Mathlib.Algebra.Group.DivInvMonoid
-public import Mathlib.Algebra.Group.Monoid
-public import Mathlib.Algebra.Group.Nat.Defs
-public import Mathlib.Algebra.Group.Semigroup
-public import Mathlib.Algebra.GroupWithZero.Defs
-public import Mathlib.Algebra.GroupWithZero.Nat
-public import Mathlib.Algebra.Notation.Pi.Defs
-public import Mathlib.Algebra.Order.Group.Unbundled.Abs
-public import Mathlib.Algebra.Ring.Defs
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Basic.SetLike.Basic
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Finset.Dedup
-public import Mathlib.Data.Finset.Defs
-public import Mathlib.Data.Finset.Empty
-public import Mathlib.Data.Finset.Erase
-public import Mathlib.Data.Finset.Filter
-public import Mathlib.Data.Fintype.Basic
-public import Mathlib.Data.Fintype.Defs
-public import Mathlib.Data.Fintype.Pi
-public import Mathlib.Data.Fintype.Powerset
-public import Mathlib.Data.Fintype.Sets
-public import Mathlib.Data.Int.Cast.Defs
-public import Mathlib.Data.Nat.Cast.Defs
-public import Mathlib.Data.Nat.Init
-public import Mathlib.Data.Nat.Prime.Defs
-public import Mathlib.Data.Set.Defs
-public import Mathlib.Data.ZMod.Defs
 public import Mathlib.GroupTheory.Nilpotent
-public import Mathlib.GroupTheory.SpecificGroups.Cyclic
-public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
-public import Mathlib.Logic.Function.Basic
-public import Mathlib.Order.Interval.Set.Defs
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.Defs.Basic
-public import Mathlib.Topology.Defs.Filter
-public import Mathlib.Topology.Defs.Induced
 public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
-public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.MetricSpace.Pseudo.Pi
-public import Mathlib.Topology.UniformSpace.Defs
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Topology.Algebra.Ring.Real
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.CantorOrbit`

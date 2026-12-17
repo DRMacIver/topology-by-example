@@ -6,12 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MillerBiconnectedSet
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.TinyBundle008
 public import TopologyByExample.Theorems.UniformConeTransfers
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Strong biconnectedness of Miller's set and the Miller cone blow-up functor

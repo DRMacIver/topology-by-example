@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin015
 
 /-!

@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Theorems.CompleteBiconnectedPart05
 
 /-!

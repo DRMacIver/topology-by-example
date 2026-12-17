@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.SparseTwin014
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable path images in ray topologies on the first uncountable ordinal

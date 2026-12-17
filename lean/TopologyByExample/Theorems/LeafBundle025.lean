@@ -5,37 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.AlexandrovDiscrete
-public import Mathlib.Topology.Compactness.NhdsKer
-public import Mathlib.Topology.DiscreteSubset
-import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Sequences
-import Mathlib.Topology.ShrinkingLemma
 import TopologyByExample.ForbiddenTriples.SeparationTransitive
-public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CollectionwiseNormal
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.CutPoints
-public import TopologyByExample.Theorems.TinyBundle018
-public import TopologyByExample.Theorems.GenericPoints
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.LocalProperties
-import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointGames
 import all TopologyByExample.Theorems.PointGames
-public import TopologyByExample.Theorems.TinyBundle029
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin029
 import all TopologyByExample.Theorems.SparseTwin029
 public import TopologyByExample.Theorems.StronglyConnectedCovering
 

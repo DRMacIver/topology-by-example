@@ -6,14 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.CofinitePoint
-public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.DomainTheorySpaces
-public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 import all TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.RadialMore
-public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.SparseTwin088
 
 /-!

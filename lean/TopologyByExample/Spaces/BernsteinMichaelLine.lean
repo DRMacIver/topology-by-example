@@ -5,7 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Compactness.Lindelof
 public import TopologyByExample.Theorems.SparseTwin023
 public import TopologyByExample.Theorems.Submetrizable
 

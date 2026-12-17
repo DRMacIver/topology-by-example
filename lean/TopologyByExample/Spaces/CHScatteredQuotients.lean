@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.CHScatteredPlane
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
-public import TopologyByExample.Theorems.SparseTwin002
 
 /-!
 # Quotients of the scattered refinement of the plane

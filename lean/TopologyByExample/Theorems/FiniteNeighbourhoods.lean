@@ -6,13 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CocountableBouquet
-public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PseudoProperties
-public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.LeafBundle025
 
 /-!
 # Small neighbourhoods and the action of homeomorphisms

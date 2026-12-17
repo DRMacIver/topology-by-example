@@ -5,17 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A convergent sequence with two limits

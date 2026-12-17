@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.Compact
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.SparseTwin003
 

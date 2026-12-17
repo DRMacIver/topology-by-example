@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Aleph
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.Lemma
 
 /-!
 # The `(ℵ₁, ℵ₂)` cocountable–co-`ℵ₁` P-space

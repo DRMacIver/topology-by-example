@@ -5,13 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Tactic.DeriveCountable
 public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Instances.EReal.Lemmas
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin047`

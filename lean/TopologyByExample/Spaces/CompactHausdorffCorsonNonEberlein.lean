@@ -5,16 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Order.WellFoundedSet
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Order.Real
-public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Separation
 
 /-!
 # Todorčević's ZFC Corson non-Eberlein compactum

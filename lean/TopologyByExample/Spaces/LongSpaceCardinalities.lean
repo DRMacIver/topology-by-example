@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Spaces.AlteredLongRay
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLine

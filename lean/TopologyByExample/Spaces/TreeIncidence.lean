@@ -5,8 +5,6 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Maps.Proper.Basic
 public import TopologyByExample.Spaces.IncidenceEmbed
 public import TopologyByExample.Theorems.SparseTwin012
 

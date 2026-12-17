@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.UniformConeCompact
-public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Theorems.UniformConeTransfers
 
 /-!

@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Basic
-public import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Theorems.HomeomorphInvariance
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin053`

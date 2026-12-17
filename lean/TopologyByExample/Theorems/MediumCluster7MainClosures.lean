@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.HewittBernsteinTPD
@@ -20,18 +17,9 @@ public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.ReverseNatExtensionCantor
 public import TopologyByExample.Spaces.ScaleDcpo
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
-public import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for medium cluster 7 base spaces

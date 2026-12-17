@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DiamondLadders
+import Mathlib.Tactic.Lemma
 
 /-!
 # Dow–Juhász (2022) `PFA` bound for spaces of countable free-set number

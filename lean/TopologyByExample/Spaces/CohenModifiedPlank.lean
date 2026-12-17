@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
 public import TopologyByExample.Spaces.SparseTwin033
 public import TopologyByExample.Theorems.FullNormalityTransfers

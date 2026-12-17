@@ -5,7 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Convex.Contractible
 public import TopologyByExample.Theorems.PolishSpacesExamples
 
 /-!

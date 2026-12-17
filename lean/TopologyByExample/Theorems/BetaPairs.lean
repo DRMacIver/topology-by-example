@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
-public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.TinyBundle064
-public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.SampleTrivialResolutions

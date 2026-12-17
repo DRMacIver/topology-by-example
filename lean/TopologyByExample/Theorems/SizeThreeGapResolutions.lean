@@ -5,24 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Spaces.CWStar
-public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.SparseTwin024
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.ArcPathTools
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.PolishSpacesClassic1
-public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Resolutions of elementary size-3 main-68 frontier gaps

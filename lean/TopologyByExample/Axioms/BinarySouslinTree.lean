@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Int.Order.Basic
 public import Mathlib.Order.PiLex
 public import TopologyByExample.Spaces.OmegaOne
 

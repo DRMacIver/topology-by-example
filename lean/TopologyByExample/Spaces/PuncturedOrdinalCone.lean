@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.Homotopy.Contractible
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Metacompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The cone over `[0, ω₁]` with the bottom endpoint removed

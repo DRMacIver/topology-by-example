@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Theorems.TinyBundle021
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Further failures of compact-open topological homeomorphism groups

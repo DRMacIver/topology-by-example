@@ -5,34 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.Fintype.Order
-public import Mathlib.Data.Nat.Nth
-public import Mathlib.Order.CompleteLatticeIntervals
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.MonotoneContinuity
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CompactSuslinInterval
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.TinyBundle004
-public import TopologyByExample.Theorems.TinyBundle002
-public import TopologyByExample.Theorems.SparseTwin083
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Conditional compact Hausdorff cubes and independence theorems

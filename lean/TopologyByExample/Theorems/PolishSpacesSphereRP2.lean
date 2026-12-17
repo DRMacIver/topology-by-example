@@ -5,27 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Polynomial.RingDivision
-public import Mathlib.Analysis.Calculus.ContDiff.Basic
-public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.Calculus
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Basic.Complex.Basic
-public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-public import Mathlib.MeasureTheory.Function.Jacobian
-public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Topology.MetricSpace.Contracting
 public import TopologyByExample.Spaces.RealProjectivePlane
-public import TopologyByExample.Spaces.Sphere
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
-public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesDimDecomp
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Hairy Ball Theorem and Polish-space properties of `S²` and `ℝP²`

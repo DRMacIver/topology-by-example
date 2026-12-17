@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.SingularHomologyBase
-import Mathlib.Tactic.TypeStar
 
 /-!
 # Hurewicz theorem in degree 1

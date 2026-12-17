@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.TinyBundle008
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Non-T₁ biconnected spaces without a dispersion point have exactly three points

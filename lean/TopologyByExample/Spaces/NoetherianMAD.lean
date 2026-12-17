@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.NoetherianSpace
 public import TopologyByExample.Spaces.MADPsiSpace
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 
 /-!
 # A countable nonsequential Noetherian space

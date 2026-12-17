@@ -5,9 +5,7 @@ Authors: Lucas Wiman, David R. MacIver, Evgenii Pavlov
 -/
 module
 
-import Mathlib.Data.Rat.Denumerable
 import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Order.Interval.Finset.Nat
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 
 /-!

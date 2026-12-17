@@ -5,42 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Category.TopCat.Basic
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Sets.OpenCover
-public import TopologyByExample.Operators.PointBlowUp
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.BernsteinConnectedSet
-public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Spaces.SparseTwin001
-public import TopologyByExample.Spaces.SparseTwin028
-public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
-public import TopologyByExample.Spaces.OpenNatHewittStar
 public import TopologyByExample.Spaces.IndiscretePair
-public import TopologyByExample.Spaces.SparseTwin034
-public import TopologyByExample.Spaces.KhalimskyOmegaOne
-public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.NovakTightness
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.SparseTwin029
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
-public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CoordinateCardinalities
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.RightOrderOmegaOneTail
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Generic property transfers and closures for `RightOrderOmegaOneTail` spaces

@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.Compact
-public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.HewittBaseCondensation
 
 /-!

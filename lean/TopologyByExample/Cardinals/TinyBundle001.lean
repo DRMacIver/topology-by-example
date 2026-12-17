@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Cofinality.Basic
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.StandardDominatingOne
 public import TopologyByExample.Spaces.RigidTreeLayer
 public import TopologyByExample.Spaces.VaughanSpace
-import Mathlib.SetTheory.Cardinal.Pigeonhole
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

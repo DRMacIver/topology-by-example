@@ -6,13 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.SetTheory.Ordinal.Topology
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.SparseTwin012
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The closed ordinal space `[0, ω₁]`

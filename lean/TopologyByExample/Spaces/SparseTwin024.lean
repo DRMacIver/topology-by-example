@@ -6,18 +6,9 @@ Authors: Deklan Webster, Lucas Wiman, Evgenii Pavlov
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Algebra.Module.Basic
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Topology.Instances.RatLemmas
-import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Aesop.Frontend.Tactic
+import Aesop.Main
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin024`

@@ -5,9 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-import Mathlib.LinearAlgebra.Countable
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Tactic.Linarith
 public import TopologyByExample.Spaces.BiconnectedGroups.Recursion
 
 /-!

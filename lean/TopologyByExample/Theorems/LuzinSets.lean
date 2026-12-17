@@ -5,22 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Algebra.Group.ContinuousDiv
-public import Mathlib.Topology.Algebra.Group.Pointwise
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.Instances.Int
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.MetricSpace.Perfect
-public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
-public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.SparseTwin022
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Luzin sets and related constructions

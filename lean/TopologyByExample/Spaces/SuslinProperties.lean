@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.TinyBundle035
 public import TopologyByExample.Theorems.LindelofCharacterBound
-public import TopologyByExample.Theorems.OrderIntervals
-public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SuslinCarrier
 
 /-!

@@ -5,17 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Finite
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.UniformConeCovering
 
 /-!
 # Batch 3 Compact Hausdorff operator transfer theorems

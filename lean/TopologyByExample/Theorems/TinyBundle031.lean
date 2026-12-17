@@ -6,16 +6,13 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.Ultrafilter.Cardinality
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Spaces.CountableComplementExtension
 public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.SparseTwin027
 public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.TinyBundle007
-public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.TinyBundle011
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle031`

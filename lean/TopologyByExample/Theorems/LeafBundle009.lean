@@ -5,41 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Convex.Star
 public import Mathlib.Analysis.Normed.Module.Normalize
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Order.SuccPred
-public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.ClosedHalfPlane
-public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
-public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.Gustin
-public import TopologyByExample.Spaces.InterlockingInterval
-public import TopologyByExample.Spaces.KnasterKuratowskiFan
-public import TopologyByExample.Spaces.MichaelLine
-public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Spaces.NestedIntervalContinuum
-public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.RadialMetric
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.SimpleProducts
-public import TopologyByExample.Spaces.SparseTwin001
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Spaces.SparseTwin008
-public import TopologyByExample.Spaces.SparseTwin028
-public import TopologyByExample.Spaces.TwoLimitLattice
-public import TopologyByExample.Theorems.TinyBundle011
-public import TopologyByExample.Theorems.ArcPathTools
 import all TopologyByExample.Theorems.BiconnectedFiniteRemoval
-public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CutPointExamples
 import all TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.DomainTheorySeedValues
@@ -47,11 +20,6 @@ public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.TinyBundle059
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.TinyBundle039
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle009`

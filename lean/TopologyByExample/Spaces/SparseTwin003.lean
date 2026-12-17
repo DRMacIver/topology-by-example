@@ -6,14 +6,12 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.Nat.Nth
 public import Mathlib.Order.Interval.Set.Nat
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import TopologyByExample.Theorems.SmallClasses
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin003`

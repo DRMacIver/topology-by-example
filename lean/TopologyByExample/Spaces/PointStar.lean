@@ -5,16 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.CofiniteSuspension
-public import TopologyByExample.Spaces.RealProjectivePlane
-public import TopologyByExample.Theorems.BinaryHomology
 import all TopologyByExample.Theorems.BinaryHomology
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin031
-public import TopologyByExample.Theorems.SpecializationContractions
 
 /-!
 # A star of spaces attached to an isolated point

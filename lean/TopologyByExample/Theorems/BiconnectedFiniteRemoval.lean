@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.TinyBundle010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Finite removal in biconnected spaces without a dispersion point

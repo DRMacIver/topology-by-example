@@ -5,21 +5,11 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Algebra.FreeMonoid.Basic
-public import Mathlib.Algebra.Group.Submonoid.Membership
 public import Mathlib.Analysis.InnerProductSpace.Completion
-public import Mathlib.Analysis.InnerProductSpace.Dual
-public import Mathlib.Analysis.LocallyConvex.SeparatingDual
-public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.Normed.Module.DoubleDual
-public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Algebra.LinearMapCompletion
-public import Mathlib.Topology.Algebra.Module.Basic
-public import Mathlib.Topology.UniformSpace.UniformApproximation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability`

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SingularHomologyBase
 public import TopologyByExample.Theorems.SingularHomologyHurewicz
 public import TopologyByExample.Theorems.SingularHomologySubdivision
-import Mathlib.Tactic.TypeStar
+public import Mathlib.Tactic.Linter.HaveILetI
 
 /-!
 # Mayer–Vietoris sequence and singular homology of spheres and tori

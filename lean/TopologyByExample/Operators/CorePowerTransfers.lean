@@ -5,25 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.NovakNotNormal
-public import TopologyByExample.Spaces.TinyBundle017
-public import TopologyByExample.Spaces.OpcSequentialFan
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
-public import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Spaces.VanMillPolBaire.Product
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.FullNormalityTransfers
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Remaining transfer theorems and counterexamples for countable powers

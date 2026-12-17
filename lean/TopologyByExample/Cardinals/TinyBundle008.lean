@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.SpacesCore
 public import TopologyByExample.Cardinals.StandardOrdinals
 public import TopologyByExample.Cardinals.TinyBundle007
-public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.SigmaProductCantorCube

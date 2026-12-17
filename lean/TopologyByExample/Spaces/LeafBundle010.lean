@@ -5,35 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Tactic.FinCases
-public import Mathlib.Topology.Inseparable
-public import Mathlib.Topology.UrysohnsLemma
-public import Mathlib.Topology.WithTopology
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.DeletedFortCube
 import all TopologyByExample.Spaces.DeletedFortCube
 public import TopologyByExample.Spaces.IncidenceChain
 import all TopologyByExample.Spaces.IncidenceChain
 public import TopologyByExample.Spaces.IndiscretePair
-public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.TwoEndedQuadrant
 public import TopologyByExample.Theorems.BlockWords
 import all TopologyByExample.Theorems.BlockWords
-public import TopologyByExample.Theorems.EmbeddedArcs
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.SparseTwin042
-public import TopologyByExample.Theorems.SparseTwin051
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle010`

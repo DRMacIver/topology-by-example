@@ -5,9 +5,6 @@ Authors: Evgenii Pavlov
 -/
 module
 
-import Mathlib.Topology.TietzeExtension
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
 
 /-!

@@ -5,39 +5,44 @@ Authors: Evgenii Pavlov, Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Convex.Topology
-public import Mathlib.Analysis.Normed.Group.AddCircle
-public import Mathlib.Analysis.Normed.Group.Constructions
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.Data.Rat.Encodable
-public import Mathlib.Logic.Function.DependsOn
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Order.Zorn
-import Mathlib.Tactic
-public import Mathlib.Topology.Algebra.Group.Pointwise
 public import Mathlib.Topology.Baire.BaireMeasurable
 public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.CompactOpen
-public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Topology.Instances.RatLemmas
-public import Mathlib.Topology.Maps.Proper.Basic
-public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.UniformSpace.HeineCantor
-public import Mathlib.Topology.UniformSpace.Pi
-public import Mathlib.Topology.UniformSpace.Separation
-public import Mathlib.Topology.UnitInterval
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Echelon.Zsqrtd
+import Mathlib.Tactic.Inclusion.Extension.Core.Core
+import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
+import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
+import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.NormNum.Irrational
+import Mathlib.Tactic.NormNum.IsCoprime
+import Mathlib.Tactic.NormNum.IsSquare
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic.NormNum.ModEq
+import Mathlib.Tactic.NormNum.NatFib
+import Mathlib.Tactic.NormNum.NatLog
+import Mathlib.Tactic.NormNum.NatSqrt
+import Mathlib.Tactic.NormNum.Ordinal
+import Mathlib.Tactic.NormNum.Parity
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer029`

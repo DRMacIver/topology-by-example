@@ -8,10 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Theorems.ArcConnectedness
-import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.HomotopyMoreCross
-import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Two paths in a finite support extension

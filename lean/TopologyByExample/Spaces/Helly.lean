@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.LocallyConvex.Basic
-public import Mathlib.Topology.Order.IsLUB
-public import Mathlib.Topology.Order.Monotone
 public import TopologyByExample.Spaces.ContinuumCube
 
 /-!

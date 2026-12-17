@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.LocallyCompact
 public import TopologyByExample.Spaces.ChenDcpo
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
 public import TopologyByExample.Spaces.HewittCondensedComb
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Spaces.FedorchukSpine
 public import TopologyByExample.Spaces.GoodManifoldPart05
 public import TopologyByExample.Spaces.HewittCondensedBernsteinCone
@@ -20,22 +16,11 @@ public import TopologyByExample.Spaces.HewittCondensedBernsteinNiemytzki
 public import TopologyByExample.Spaces.HewittTPDRudinBernstein
 public import TopologyByExample.Spaces.HewittCondensedLongPlank
 public import TopologyByExample.Spaces.JiaDcpo
-public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SparseGapGrid
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for medium cluster 9 base spaces

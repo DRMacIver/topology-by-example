@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.SigmaCompact
 public import TopologyByExample.Theorems.TinyBundle048
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The cofinite refinement

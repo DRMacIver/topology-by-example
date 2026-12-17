@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.TinyBundle063
 public import TopologyByExample.Theorems.CountableOpenOrbits
-public import TopologyByExample.Theorems.HomeomorphismGroupBoost
-public import TopologyByExample.Theorems.PolishSpacesCompactDim
 import all TopologyByExample.Theorems.PolishSpacesCompactDim
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 import all TopologyByExample.Theorems.ScatteredActions

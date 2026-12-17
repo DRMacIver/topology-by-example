@@ -5,22 +5,6 @@ Authors: Lucas Wiman, Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Algebra.Group.Subgroup.Defs
-public import Mathlib.Data.List.Infix
-public import Mathlib.Data.Set.Countable
-public import Mathlib.GroupTheory.Perm.Basic
-public import Mathlib.Logic.Equiv.Nat
-public import Mathlib.Topology.Algebra.Group.Defs
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Clopen
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer013
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
@@ -28,8 +12,6 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer038
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.TinyBundle006
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer016`

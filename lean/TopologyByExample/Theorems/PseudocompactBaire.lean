@@ -5,10 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.Theorems.TinyBundle010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Completely regular pseudocompact spaces are Baire

@@ -5,15 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-import Mathlib.Order.Zorn
-public import Mathlib.Topology.Maps.Proper.Basic
 public import TopologyByExample.Spaces.SparseTwin015
-public import TopologyByExample.Spaces.UnitInterval
-public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # `TopologyByExample.Spaces.RigidCubeQuotient.Properties`

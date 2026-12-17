@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Complex.Cardinality
-import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.RadialMetric
-public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.Submetrizable
 
 /-!

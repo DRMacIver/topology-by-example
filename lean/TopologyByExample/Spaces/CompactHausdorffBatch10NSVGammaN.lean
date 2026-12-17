@@ -5,20 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.MetricSpace.PiNat
-public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QSetCompacta
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.TodorcevicStrongS
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.TinyBundle029
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Nyikos–Soukup–Veličković `T₅*` `γℕ` compactum and `OCA` refutation

@@ -5,7 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Order.Zorn
 public import TopologyByExample.Theorems.Sapirovskii.Mapping
 
 /-!

@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Irreducible
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.Metacompactness
 

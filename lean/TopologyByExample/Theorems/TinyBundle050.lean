@@ -5,16 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.CWComplex.Classical.Finite
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Theorems.CWCompact1D
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.MillerPlaneContinuum
-public import TopologyByExample.Theorems.TinyBundle003
 public import TopologyByExample.Theorems.TinyBundle047
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle050`

@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.SparseTwin009
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Cofinite right rays on the successor of the first uncountable ordinal

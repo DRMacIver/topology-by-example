@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.TinyBundle048
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Adjoining a point with cofinite neighbourhoods

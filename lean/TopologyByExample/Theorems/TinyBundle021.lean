@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Factorial.Basic
-public import Mathlib.Topology.InductiveDimension.Classes
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.SparseTwin018
 public import TopologyByExample.Spaces.SparseTwin034
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin042
-public import TopologyByExample.Theorems.TinyBundle007
 public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.TinyBundle014
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle021`

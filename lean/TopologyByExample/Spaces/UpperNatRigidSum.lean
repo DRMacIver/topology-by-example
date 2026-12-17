@@ -6,8 +6,7 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.UpperNatRigidSum`

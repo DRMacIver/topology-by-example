@@ -5,19 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Group.TransferInstance
-public import Mathlib.Topology.Algebra.Group.Neighborhood
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Order
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.TinyBundle021
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle030`

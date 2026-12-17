@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Instances.RatLemmas
 public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Theorems.TinyBundle012
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The one-point compactification of the rationals

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Bases
-import Mathlib.Topology.ContinuousMap.Basic
 public import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Theorems.SparseTwin007
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Sequential inverse limits

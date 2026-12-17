@@ -5,32 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Cardinals.TinyBundle004
-public import TopologyByExample.Cardinals.Basic
-public import TopologyByExample.Cardinals.TinyBundle002
-public import TopologyByExample.Cardinals.FiniteProfile
-public import TopologyByExample.Cardinals.FiniteProfileBounds
 public import TopologyByExample.Cardinals.TinyBundle003
-public import TopologyByExample.Cardinals.SparseTwin002
 public import TopologyByExample.Cardinals.StandardCountArens
-public import TopologyByExample.Cardinals.TinyBundle001
-public import TopologyByExample.Cardinals.StandardLimits
-public import TopologyByExample.Cardinals.StandardLong
 public import TopologyByExample.Cardinals.TinyBundle009
-public import TopologyByExample.Cardinals.TinyBundle008
-import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Spaces.BoxRealPower
-public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
-public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.FinitePresentation22851dff
-public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.OpenLongRayUpper
 public import TopologyByExample.Spaces.OrdinalFan
-public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # `TopologyByExample.Cardinals.LeafBundle002`

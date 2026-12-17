@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Separation.AlexandrovDiscrete
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.TinyBundle001
 public import TopologyByExample.Theorems.Sapirovskii.Basic

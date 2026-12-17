@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.NoetherianSpace
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.SparseTwin021
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle060`

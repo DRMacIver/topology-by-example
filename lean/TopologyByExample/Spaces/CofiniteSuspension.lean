@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.HomologyPairs
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A Noetherian space with infinitely generated fundamental group

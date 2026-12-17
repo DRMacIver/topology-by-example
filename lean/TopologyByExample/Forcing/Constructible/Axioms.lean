@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Layer012
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Gödel's `GCH`, `♢*`, and `♢` in Constructible Models of `ZFC + V = L`

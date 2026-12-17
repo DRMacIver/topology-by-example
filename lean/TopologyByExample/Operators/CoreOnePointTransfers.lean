@@ -5,18 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.SparseTwin003
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Remaining transfer theorems and counterexamples for one-point compactification

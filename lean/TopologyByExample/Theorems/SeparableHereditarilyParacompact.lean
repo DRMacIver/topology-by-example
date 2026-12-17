@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Metacompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A separable hereditarily paracompact space is hereditarily Lindelöf

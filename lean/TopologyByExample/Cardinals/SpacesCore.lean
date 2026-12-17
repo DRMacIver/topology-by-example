@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.Ultrafilter.Cardinality
-public import Mathlib.Topology.Compactness.SigmaCompact
 public import TopologyByExample.Cardinals.Operators
 
 /-!

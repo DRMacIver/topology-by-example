@@ -7,10 +7,7 @@ module
 
 public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.Club
 public import TopologyByExample.Axioms.Independence.Diamond
-public import TopologyByExample.Forcing.AxiomConsistency
-public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 
 /-!

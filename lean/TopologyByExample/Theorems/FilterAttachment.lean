@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.SparseTwin044
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Spaces obtained by attaching filter limits to a discrete set

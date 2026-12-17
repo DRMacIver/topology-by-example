@@ -5,12 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Basic
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Order.ScottTopology
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.Spectral.Prespectral
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.TinyBundle006
@@ -18,6 +12,7 @@ public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DomainProducts
 public import TopologyByExample.Theorems.SparseTwin047
 public import TopologyByExample.Theorems.TinyBundle020
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle029`

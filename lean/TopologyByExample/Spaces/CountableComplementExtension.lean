@@ -5,15 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin046
 public import TopologyByExample.Theorems.Submetrizable
 

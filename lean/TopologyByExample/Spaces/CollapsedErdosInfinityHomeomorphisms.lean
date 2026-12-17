@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosInfinityHomeomorphisms
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compact-open composition on the collapsed Erdős dispersion space

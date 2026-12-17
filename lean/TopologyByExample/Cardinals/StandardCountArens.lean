@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Cardinals.Basic
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
-public import TopologyByExample.Spaces.SparseTwin006
-public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # The character of Arens space

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.BelowMeasurable
-public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 
 /-!
 # Sequentially continuous two-valued maps on cubes

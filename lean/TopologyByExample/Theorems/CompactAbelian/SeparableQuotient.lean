@@ -5,7 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientOnto
 public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.SparseTwin010

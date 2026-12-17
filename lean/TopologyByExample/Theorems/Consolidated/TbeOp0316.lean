@@ -6,16 +6,10 @@ Authors: Deklan Webster, Lucas Wiman
 module
 
 import Mathlib.Algebra.Category.Grp.Injective
-import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-public import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import Mathlib.Topology.Instances.Matrix
-public import TopologyByExample.Theorems.CompactAbelian.L2ConvolutionCompact
 public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientOnto
-public import TopologyByExample.Theorems.SparseTwin012
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0316`

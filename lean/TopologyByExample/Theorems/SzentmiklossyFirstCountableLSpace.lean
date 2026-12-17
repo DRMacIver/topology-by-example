@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Spaces.OmegaOne
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SzentmiklossyFirstCountableLSpace`

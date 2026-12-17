@@ -5,10 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Spaces.RigidAttachments
-public import TopologyByExample.Spaces.SparseTwin001
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A rigid compact contractible space which is not locally connected

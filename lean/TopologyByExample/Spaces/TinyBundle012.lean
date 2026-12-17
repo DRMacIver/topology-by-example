@@ -5,16 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.Order.DenselyOrdered
-public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Spaces.TinyBundle006
 public import TopologyByExample.Spaces.TinyBundle010
 public import TopologyByExample.Spaces.TinyBundle011
 public import TopologyByExample.Theorems.ReciprocalSubsets
-public import TopologyByExample.Theorems.SparseTwin023
 public import TopologyByExample.Theorems.TinyBundle033
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle012`

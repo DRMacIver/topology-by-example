@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Ordinal
 public import TopologyByExample.Spaces.MisraPart01
 public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.Paracompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Misra's spaces and related constructions (part 2)

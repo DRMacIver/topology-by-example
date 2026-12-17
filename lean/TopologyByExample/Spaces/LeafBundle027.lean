@@ -5,27 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-public import Mathlib.SetTheory.Cardinal.SchroederBernstein
-public import Mathlib.Topology.CompactOpen
-import Mathlib.Topology.DiscreteSubset
-import Mathlib.Topology.Irreducible
 public import TopologyByExample.Operators.CorePowerTransfers
-public import TopologyByExample.Spaces.BabelCube
-public import TopologyByExample.Spaces.HewittCondensedCorkscrew
-public import TopologyByExample.Spaces.KannanPropagation
 import all TopologyByExample.Spaces.KannanPropagation
-public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Spaces.SparseTwin010
-public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CountableMapsPairs
-public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.HahnMazurkiewicz
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SparseTwin051
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle027`

@@ -5,18 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Instances.Irrational
-public import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
-public import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SparseTwin002
 public import TopologyByExample.Theorems.Submetrizable
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Extensions of the real line and of the plane

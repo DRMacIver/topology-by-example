@@ -6,26 +6,15 @@ Authors: David R. MacIver, Evgenii Pavlov, Lucas Wiman
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Finset.Basic
-public import Mathlib.Data.Set.Countable
-public import Mathlib.Data.Set.Finite.Basic
-public import Mathlib.Logic.Equiv.List
 public import Mathlib.Order.Completion
-public import Mathlib.Order.Lattice.Nat
-public import Mathlib.Order.Zorn
-public import Mathlib.SetTheory.Cardinal.Aleph
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Continuum
 import Mathlib.SetTheory.Ordinal.FixedPoint
 public import Mathlib.Tactic.DeriveCountable
-public import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Order.ScottTopology
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Separation.Regular
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin013`

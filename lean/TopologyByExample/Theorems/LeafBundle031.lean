@@ -5,48 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.Inseparable
-import Mathlib.Topology.MetricSpace.Contracting
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Operators.PointwiseFunctionSpace
-public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Spaces.DoubledBridgePoint
-public import TopologyByExample.Spaces.HartModifiedProperties
-public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.SigmaProductCantorCube
 public import TopologyByExample.Spaces.SolomonVariantDouble
-public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Theorems.BridgeClassical
 import all TopologyByExample.Theorems.BridgeClassical
-public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.CutPointExamples
-public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.TinyBundle027
-public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GDeltaProperties
-public import TopologyByExample.Theorems.GenericPoints
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.Networks
-public import TopologyByExample.Theorems.TinyBundle022
-public import TopologyByExample.Theorems.OrderExtra
 import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.SparseTwin021
-public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.SparseTwin059
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle031`

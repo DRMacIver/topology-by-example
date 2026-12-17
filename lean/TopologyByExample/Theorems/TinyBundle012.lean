@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.DispersionPoint
@@ -15,6 +12,7 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.TinyBundle006
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle012`

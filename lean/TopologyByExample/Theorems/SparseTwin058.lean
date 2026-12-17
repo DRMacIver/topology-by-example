@@ -5,13 +5,8 @@ Authors: Deklan Webster, David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Ordinal.Basic
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Theorems.PSpaces
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin058`

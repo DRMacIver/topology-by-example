@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Theorems.DoubleJonesConnected
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.SparseTwin044
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The connected long-plank corkscrew

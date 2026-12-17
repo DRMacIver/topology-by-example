@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.SparseTwin017
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin006
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.VanMillEberlein.Homogeneous`

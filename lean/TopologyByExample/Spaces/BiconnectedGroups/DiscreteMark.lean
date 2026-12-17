@@ -5,7 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-import Mathlib.Topology.DiscreteSubset
 public import TopologyByExample.Spaces.BiconnectedGroups.Parabola
 
 /-!

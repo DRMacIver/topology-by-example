@@ -5,57 +5,25 @@ Authors: Lucas Wiman
 -/
 module
 
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.LocallyConstant.Algebra
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.ProjIcc
-public import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.ArclessDecomposableContinuum
-public import TopologyByExample.Spaces.CompactUncountableStar
-public import TopologyByExample.Spaces.CofiniteReal
-public import TopologyByExample.Spaces.TinyBundle010
-public import TopologyByExample.Spaces.TinyBundle012
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.SparseTwin025
 import all TopologyByExample.Spaces.SparseTwin025
-public import TopologyByExample.Spaces.DisjointCubes
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
-public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
-public import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
-public import TopologyByExample.Spaces.TinyBundle004
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CompactHausdorffExamples
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesGlue
-public import TopologyByExample.Theorems.PolishSpacesCompactDim
-public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesKeller
-public import TopologyByExample.Theorems.PolishSpacesOperators
 public import TopologyByExample.Theorems.PolishSpacesOperators2
-public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
-public import TopologyByExample.Theorems.SparseTwin010
 public import TopologyByExample.Theorems.SparseTwin091
 public import TopologyByExample.Theorems.TinyBundle017
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep29`

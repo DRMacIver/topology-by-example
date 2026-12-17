@@ -5,17 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
-public import Mathlib.Topology.Metrizable.Urysohn
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.SigmaDiscreteBase
-public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.SparseTwin085
-public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.TinyBundle039
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle044`

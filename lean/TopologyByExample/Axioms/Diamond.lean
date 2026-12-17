@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Spaces.RudinPart03
 
 /-!

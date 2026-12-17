@@ -6,7 +6,6 @@ Authors: Evgenii Pavlov
 module
 
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
-public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 

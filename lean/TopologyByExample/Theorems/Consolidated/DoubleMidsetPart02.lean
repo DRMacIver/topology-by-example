@@ -5,10 +5,9 @@ Authors: Lucas Alves de Almeida, David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Tactic.IntervalCases
-public import Mathlib.Topology.Maps.Proper.Basic
 public import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.DoubleMidsetPart02`

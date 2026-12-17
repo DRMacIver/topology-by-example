@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Dual
-public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.LocallyConvex.WeakSpace
 public import Mathlib.Analysis.Normed.Module.WeakDual
 public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.TinyBundle007
-public import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # The real separable Hilbert space in its weak topology

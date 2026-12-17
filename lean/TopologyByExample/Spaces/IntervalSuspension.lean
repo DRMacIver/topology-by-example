@@ -5,8 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.Compactness.Compact
 public import TopologyByExample.Theorems.SparseTwin014
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 

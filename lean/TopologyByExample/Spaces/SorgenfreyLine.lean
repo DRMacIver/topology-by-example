@@ -5,22 +5,17 @@ Authors: Yury Kudryashov, David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Order.Interval.Set.Monotone
-public import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.Metrizable.Uniformity
-import Mathlib.Topology.Order.Basic
-public import Mathlib.Topology.Separation.Regular
 import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.ForcingBaseTwin092
-import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationVariants
+import Aesop.Frontend.Attribute
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Sorgenfrey line

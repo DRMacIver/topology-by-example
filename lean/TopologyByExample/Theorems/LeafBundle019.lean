@@ -5,33 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Order.Archimedean.Basic
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Order.Interval.Set.IsoIoo
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Topology.Homeomorph.Defs
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Topology.MetricSpace.Bounded
-public import Mathlib.Topology.MetricSpace.Cauchy
-public import Mathlib.Topology.MetricSpace.Isometry
-public import Mathlib.Topology.Order.DenselyOrdered
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.MonotoneContinuity
-public import Mathlib.Topology.WithTopology
-public import TopologyByExample.Spaces.TinyBundle012
 public import TopologyByExample.Spaces.MillerBiconnectedSet
-public import TopologyByExample.Spaces.SparseTwin001
-public import TopologyByExample.Spaces.SparseTwin038
-public import TopologyByExample.Theorems.TinyBundle037
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
-public import TopologyByExample.Theorems.SparseTwin009
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle019`

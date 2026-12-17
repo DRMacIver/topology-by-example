@@ -5,51 +5,25 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.SpecialFunctions.Exp
-public import Mathlib.Data.Finset.Max
-public import Mathlib.Data.Set.Finite.Lemmas
-public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import Mathlib.MeasureTheory.MeasurableSpace.Basic
-public import Mathlib.MeasureTheory.MeasurableSpace.Defs
-public import Mathlib.Order.Filter.Finite
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.IsLUB
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 import all TopologyByExample.Spaces.CompactCantorBiconnected
-public import TopologyByExample.Spaces.CountableComplementExtension
-public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.NovakCofiniteExtension
 import all TopologyByExample.Spaces.NovakCofiniteExtension
-public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.PrimeIdealTopology
-public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.SparseGapGrid
 import all TopologyByExample.Spaces.SparseGapGrid
 public import TopologyByExample.Spaces.SparseTwin025
 import all TopologyByExample.Spaces.SparseTwin025
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
-public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.TinyBundle063
-public import TopologyByExample.Theorems.TinyBundle036
-public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PolishSpacesSmallStrata
-public import TopologyByExample.Theorems.SparseTwin012
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle028`

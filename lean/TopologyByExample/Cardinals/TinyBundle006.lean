@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.StoneCech
-public import TopologyByExample.Cardinals.SpacesCore
-public import TopologyByExample.Cardinals.SparseTwin002
 public import TopologyByExample.Cardinals.StandardLimits
 public import TopologyByExample.Cardinals.TinyBundle005
 import TopologyByExample.Crosswalk.AssertDecl

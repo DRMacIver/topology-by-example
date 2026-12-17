@@ -5,23 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Algebra.GroupWithZero.Units.Equiv
-public import Mathlib.Algebra.Order.Field.Basic
-public import Mathlib.Data.Fin.VecNotation
-public import Mathlib.Data.Rat.Cast.Order
-public import Mathlib.GroupTheory.Commutator.Basic
 public import Mathlib.GroupTheory.IsPerfect
-public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.PresentedGroup
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 public import TopologyByExample.Theorems.SparseTwin011
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.PromotedGroupTheoryHigman`

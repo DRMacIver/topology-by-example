@@ -5,15 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.TinyBundle020
-public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.DendriteBranchExtensions
 public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
 public import TopologyByExample.Theorems.TinyBundle068
-import TopologyByExample.Theorems.CountableChainCondition
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle069`

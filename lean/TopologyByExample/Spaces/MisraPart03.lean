@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Connected.LocallyConnected
 public import TopologyByExample.Spaces.MisraPart02
-import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Metacompactness
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Misra's spaces and related constructions (part 3)

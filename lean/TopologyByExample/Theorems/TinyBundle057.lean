@@ -5,27 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.FunProp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.Tauto
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.ShrinkingLemma
-public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SeparatedFamilyLocal
-public import TopologyByExample.Theorems.SparseTwin059
 public import TopologyByExample.Theorems.TinyBundle053
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle057`

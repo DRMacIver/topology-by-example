@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Order.CountableDenseLinearOrder
 public import TopologyByExample.Theorems.SparseTwin036
 
 /-!

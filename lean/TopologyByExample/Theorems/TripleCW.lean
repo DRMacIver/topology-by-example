@@ -11,6 +11,7 @@ import TopologyByExample.Theorems.CWSubmetrizable
 public import TopologyByExample.Theorems.CompactTests
 import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable k-networks for CW-complexes of countable extent

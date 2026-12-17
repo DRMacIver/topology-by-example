@@ -5,23 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Order.Zorn
 public import Mathlib.Probability.ProductMeasure
-public import Mathlib.Topology.ExtremallyDisconnected
 import Mathlib.Topology.InductiveDimension.Functions
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Separation.Regular
 import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.TinyBundle019
-import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.CategoryTheory.Category.Init
+import Mathlib.Combinatorics.Matroid.Basic
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Tactic.TypeStar
+import TopologyByExample.Operators.Product
 
 /-!
 # Batch 6 ZFC Compact Hausdorff theorems and spaces (`ED`, `F`, and connected Eberlein comb)

@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.TinyBundle020
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Scott topology of a poset as a Scott space of its specialisation order

@@ -6,15 +6,11 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Data.Finset.Sort
-public import Mathlib.Data.Set.Card
-public import Mathlib.LinearAlgebra.LinearIndependent.Defs
-public import Mathlib.Order.WellFounded
-public import Mathlib.Order.WellFoundedSet
-public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Order.SuccPred
 public import TopologyByExample.Spaces.OmegaOne
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin032`

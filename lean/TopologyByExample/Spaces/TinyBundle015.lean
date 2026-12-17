@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Prod.Lex.Basic
-public import TopologyByExample.Spaces.TinyBundle001
 public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Theorems.OrdinalCardinalities
 

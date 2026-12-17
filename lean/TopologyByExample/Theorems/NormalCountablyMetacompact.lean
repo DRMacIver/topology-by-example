@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.SparseTwin059
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable metacompactness in normal spaces

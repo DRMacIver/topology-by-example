@@ -5,13 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Order.Filter.Cocardinal
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Theta spaces: many arcs between two points, with filtered neighbourhoods

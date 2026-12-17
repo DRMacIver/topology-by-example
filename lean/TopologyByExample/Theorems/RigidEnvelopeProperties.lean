@@ -5,7 +5,6 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.ExtremallyDisconnected
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Spaces.RigidEnvelope
 public import TopologyByExample.Theorems.ApexConsequences

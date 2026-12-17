@@ -5,11 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-import Mathlib.Topology.Baire.LocallyCompactRegular
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.TinyBundle012
-public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # A sequentially compact Hausdorff space that is not Urysohn

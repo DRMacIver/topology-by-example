@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.GroupTheory.FreeGroup.Reduce
-public import Mathlib.SetTheory.Cardinal.Free
 public import TopologyByExample.Spaces.FewMapsLimits
 import all TopologyByExample.Spaces.FewMapsLimits
-public import TopologyByExample.Theorems.CutPoints
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!
 # Trees of hyperconnected blocks

@@ -5,9 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Instances.ENat
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.SparseTwin062

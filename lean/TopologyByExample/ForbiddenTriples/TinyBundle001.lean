@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # `TopologyByExample.ForbiddenTriples.TinyBundle001`

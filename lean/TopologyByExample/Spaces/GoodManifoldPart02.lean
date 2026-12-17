@@ -5,14 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Order.IsLocallyClosed
-public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.GoodManifoldPart01
-public import TopologyByExample.Theorems.TinyBundle004
-import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.SparseTwin010
-public import TopologyByExample.Theorems.SparseTwin044
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Good's manifold and Prüfer-attached spaces (part 2)

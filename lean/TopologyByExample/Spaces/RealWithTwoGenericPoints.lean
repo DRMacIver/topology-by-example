@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.SparseTwin014
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The real line with two topologically indistinguishable generic points

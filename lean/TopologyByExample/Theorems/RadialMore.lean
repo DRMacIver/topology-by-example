@@ -6,32 +6,20 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ArensFort
-public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.InfiniteCage
-public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.NaturalsContinuumPower
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Spaces.SparseTwin018
 public import TopologyByExample.Spaces.SparseTwin022
-public import TopologyByExample.Spaces.SparseTwin033
 public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.ThomasPlank
-public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DoubleJonesConnected
-public import TopologyByExample.Theorems.ForcingBaseTwin092
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Local bases, transfinite convergence and countable closed partitions

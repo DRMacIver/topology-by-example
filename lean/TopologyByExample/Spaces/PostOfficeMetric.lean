@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Topology.InductiveDimension.Classes
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin009
 

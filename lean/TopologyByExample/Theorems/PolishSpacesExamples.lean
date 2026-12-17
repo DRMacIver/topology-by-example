@@ -5,17 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 public import TopologyByExample.Spaces.BaireSpace
-public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.SparseTwin015
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Seed Polish space evaluations for the Polish spaces study

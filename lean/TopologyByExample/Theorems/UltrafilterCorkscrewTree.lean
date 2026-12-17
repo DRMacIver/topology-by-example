@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CorkscrewDispersionTreeSeparation
-public import TopologyByExample.Theorems.TinyBundle018
-public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The ultrafilter corkscrew tree

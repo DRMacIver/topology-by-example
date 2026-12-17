@@ -5,58 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.CountableDenseLinearOrder
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Inseparable
-import Mathlib.Topology.ShrinkingLemma
-public import Mathlib.Topology.Spectral.Basic
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.Collectionwise
 import all TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.TinyBundle015
-public import TopologyByExample.Theorems.CozeroComplements
 import all TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.TinyBundle035
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.GDeltaProperties
-public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
 public import TopologyByExample.Theorems.HomotopyMoreLong
-public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.TinyBundle004
-public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.TinyBundle041
 public import TopologyByExample.Theorems.NotT1BiconnectedNoDispersion
-public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.PolishSpacesCore
 import all TopologyByExample.Theorems.PolishSpacesOrderDim
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.PseudoProperties
-public import TopologyByExample.Theorems.RadialMore
-public import TopologyByExample.Theorems.SigmaDiscreteBase
-public import TopologyByExample.Theorems.TinyBundle029
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin006
-public import TopologyByExample.Theorems.TinyBundle008
-public import TopologyByExample.Theorems.SparseTwin059
-public import TopologyByExample.Theorems.SparseTwin083
-import TopologyByExample.Theorems.TinyBundle023
-public import TopologyByExample.Theorems.Submetrizable
 import TopologyByExample.Theorems.TinyBundle031
 
 /-!

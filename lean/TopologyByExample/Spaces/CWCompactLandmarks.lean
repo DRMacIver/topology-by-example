@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.RingTheory.Finiteness.Prod
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PuncturedLoops
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SparseTwin031
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compact connected CW-complex landmarks: products with `S¹`, bounded 2-manifolds, and stick spaces

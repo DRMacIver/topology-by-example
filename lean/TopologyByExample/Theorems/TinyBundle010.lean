@@ -5,19 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.TinyBundle002
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle010`

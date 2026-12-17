@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.DiscreteSubset
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 

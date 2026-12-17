@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.LocalOrder
-import TopologyByExample.Theorems.PathToArc
 
 /-!
 # Charts on the half-line

@@ -5,10 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.GDelta.Basic
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.PSpaces
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Biconnected P-spaces are coherent

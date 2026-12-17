@@ -5,43 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Topology.Maps.Proper.Basic
-public import TopologyByExample.Cardinals.TinyBundle004
 public import TopologyByExample.Cardinals.CoreCoverage
-public import TopologyByExample.Cardinals.GchConsistency
-public import TopologyByExample.Cardinals.Operators
-public import TopologyByExample.Cardinals.SpacesAdvanced
-public import TopologyByExample.Cardinals.SparseTwin002
-public import TopologyByExample.Cardinals.SparseTwin003
-public import TopologyByExample.Cardinals.StandardCompact
 public import TopologyByExample.Cardinals.StandardCountArens
-public import TopologyByExample.Cardinals.StandardDominatingOne
 public import TopologyByExample.Cardinals.StandardLines
-public import TopologyByExample.Cardinals.StandardLong
 public import TopologyByExample.Cardinals.StandardNovakDouble
-public import TopologyByExample.Cardinals.StandardOnePoint
 public import TopologyByExample.Cardinals.StandardOrdered
 public import TopologyByExample.Cardinals.StandardPlank
-public import TopologyByExample.Cardinals.StandardSequentialFan
-public import TopologyByExample.Cardinals.TinyBundle007
-import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.Layer023
 public import TopologyByExample.Forcing.Layer026
-public import TopologyByExample.Operators.CofinitePoint
 import all TopologyByExample.Operators.DuplicateTransfers
-import TopologyByExample.Operators.WedgeBlowUpCovering
-public import TopologyByExample.Spaces.CountableCoreProfile
 import all TopologyByExample.Spaces.CountableCoreProfile
-public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
-public import TopologyByExample.Spaces.DomainTheorySpaces
 import all TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.LongLexicographicProduct
 public import TopologyByExample.Spaces.NoetherianMAD
 import all TopologyByExample.Spaces.NoetherianMAD
-public import TopologyByExample.Spaces.NovakCofiniteExtension
 import all TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
@@ -51,12 +29,8 @@ import all TopologyByExample.Spaces.ScaleDcpo
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.SparseGapGrid
 import all TopologyByExample.Spaces.SparseGapGrid
-public import TopologyByExample.Spaces.SparseTwin023
 import all TopologyByExample.Spaces.SparseTwin023
 import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.MediumCluster9MainClosures
 
 /-!

@@ -5,13 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-import Mathlib.Order.Minimal
-import Mathlib.Topology.Baire.Lemmas
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.SparseTwin016
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Finite support extensions of two ultrafilter spaces

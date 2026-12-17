@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohn
 public import TopologyByExample.Spaces.DispersionTailOnePointNat
@@ -14,11 +13,9 @@ public import TopologyByExample.Spaces.DispersionTailSolomonScattered
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.SparseTwin025
-public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
-public import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!
 # Cardinalities of dispersion spaces and ultrafilter constructions

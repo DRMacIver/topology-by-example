@@ -9,15 +9,11 @@ public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.TinyBundle007
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
-public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
 import all TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
-public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.OrderedOrbitCounts`

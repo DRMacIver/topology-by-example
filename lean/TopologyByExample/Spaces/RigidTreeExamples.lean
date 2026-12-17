@@ -5,14 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.NaturalsContinuumPower
 public import TopologyByExample.Spaces.RigidTreeAttachment
-public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactHausdorffClasses
-import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.TinyBundle049
-public import TopologyByExample.Theorems.TinyBundle013
 
 /-!
 # Rigid spaces with a prescribed closed retract

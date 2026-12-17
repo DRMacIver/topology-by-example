@@ -5,13 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SparseTwin001
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A coarsening of `βℕ` that is compact, sequentially discrete and not Baire

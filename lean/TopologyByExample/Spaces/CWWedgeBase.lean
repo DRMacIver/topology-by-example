@@ -6,15 +6,13 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.GroupTheory.FreeGroup.Reduce
-public import Mathlib.Topology.Covering.Quotient
-public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CWComplexExclusionsBase
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.SparseTwin031
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # 1-dimensional CW-complex wedge landmarks: bouquets of circles and the tadpole

@@ -5,10 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.Algebra.Indicator
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Theorems.TinyBundle011
-public import TopologyByExample.Theorems.HomeomorphInvariance
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `C_p([0, ω₁])` is not Lindelöf

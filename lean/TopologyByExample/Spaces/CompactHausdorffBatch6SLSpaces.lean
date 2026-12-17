@@ -5,35 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.CompleteLatticeIntervals
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.MonotoneContinuity
-public import TopologyByExample.Axioms.BinarySouslinTree
-public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-public import TopologyByExample.Spaces.CompactSuslinInterval
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.TinyBundle016
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
-public import TopologyByExample.Theorems.SparseTwin038
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.SparseTwin083
 public import TopologyByExample.Theorems.TinyBundle033
 public import TopologyByExample.Theorems.ScatteredMetricRefinement
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SuslinTreeCompletion
 public import TopologyByExample.Theorems.UniformConeCompact
 
 /-!

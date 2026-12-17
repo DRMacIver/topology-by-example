@@ -5,23 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.Fintype.Sum
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import TopologyByExample.Slices.FiniteT0.BundlePart03
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.SparseTwin008
-public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.TinyBundle021
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle016`

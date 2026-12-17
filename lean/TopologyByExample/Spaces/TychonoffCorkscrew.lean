@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.TinyBundle044
-public import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.OrdinalCardinalities
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Tychonoff corkscrew

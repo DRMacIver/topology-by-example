@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.DoubleArrow
@@ -21,6 +20,7 @@ public import TopologyByExample.Spaces.SparseTwin027
 public import TopologyByExample.Spaces.SparseTwin051
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Theorems.SparseTwin053
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Developments and symmetric neighbourhood systems

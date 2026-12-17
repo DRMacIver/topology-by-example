@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.Forcing.Layer016
-public import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Countable-Support Iterated Proper Forcing, Shelah's Preservation Theorem, and Chain Conditions

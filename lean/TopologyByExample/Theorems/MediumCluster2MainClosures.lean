@@ -7,28 +7,13 @@ module
 
 public import TopologyByExample.Theorems.ParaDirected
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.DeletedFortCube
 public import TopologyByExample.Spaces.HeDcpo
-public import TopologyByExample.Spaces.HewittStarDoubledCircle
 public import TopologyByExample.Spaces.HewittTelophase
-public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.PuncturedFedorchuk
-public import TopologyByExample.Spaces.SparseTwin037
-public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.MediumCluster1MainClosures
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for medium-cluster-2 base spaces

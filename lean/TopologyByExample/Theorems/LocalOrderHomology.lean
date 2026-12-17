@@ -5,18 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Homotopy.Product
 public import TopologyByExample.Operators.GapTransfers
-public import TopologyByExample.Spaces.RealProjectivePlane
 import all TopologyByExample.Spaces.UltraconnectedSupports
 import all TopologyByExample.Theorems.ComponentHomology
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.CuratedPruningPass1
-public import TopologyByExample.Theorems.TinyBundle045
-public import TopologyByExample.Theorems.HomotopyMoreLong
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.LocalOrder
-public import TopologyByExample.Theorems.PairLoops
 import all TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.WeakSphere
 

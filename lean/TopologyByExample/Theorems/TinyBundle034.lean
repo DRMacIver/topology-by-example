@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.BaireMeasurable
-public import Mathlib.Topology.Order.IsLUB
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
-public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.TinyBundle019
 import TopologyByExample.Theorems.Compactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle034`

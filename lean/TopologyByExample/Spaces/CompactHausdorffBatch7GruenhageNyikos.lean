@@ -5,18 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Order.Prod.Lex.Basic
-public import Mathlib.Topology.Order.Compact
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Gruenhage–Nyikos (1993): squares of partial double arrows `D(Q)^2` under `MA(σ-centred) ∧ ¬CH`

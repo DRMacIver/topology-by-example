@@ -5,41 +5,16 @@ Authors: David R. MacIver, Lucas Wiman, Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Rat.Denumerable
-public import Mathlib.Data.Set.Countable
-public import Mathlib.Order.Filter.AtTopBot.Basic
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.SetTheory.Cardinal.Defs
-public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.CompactOpen
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Connected.Basic
-public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Topology.EMetricSpace.Paracompact
-public import Mathlib.Topology.Homeomorph.Defs
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Inseparable
-public import Mathlib.Topology.Maps.OpenQuotient
-public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.Sequences
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin009`

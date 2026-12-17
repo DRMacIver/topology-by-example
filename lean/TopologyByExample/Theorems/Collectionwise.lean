@@ -7,15 +7,7 @@ module
 
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.CohenModifiedPlank
-public import TopologyByExample.Spaces.PolLocalMetric
-public import TopologyByExample.Spaces.RudinPart03
-public import TopologyByExample.Spaces.SimpleProducts
-public import TopologyByExample.Spaces.WeakHilbert
-public import TopologyByExample.Theorems.TinyBundle044
-public import TopologyByExample.Theorems.CollectionwiseNormal
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Collectionwise and monotone normality

@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DispersionPoint
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Unique sequential limits (US) and KC spaces

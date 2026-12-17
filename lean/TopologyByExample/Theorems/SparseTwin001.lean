@@ -5,14 +5,8 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.AlexandrovDiscrete
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.Order.Basic
 public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin001`

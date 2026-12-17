@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TinyBundle056
 public import TopologyByExample.Theorems.DendriteBranchExtensions
 public import TopologyByExample.Theorems.DendritePrefixAttachments
-public import TopologyByExample.Theorems.TinyBundle045
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.DendriteUniversality`

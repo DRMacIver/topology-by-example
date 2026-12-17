@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.SparseTwin016
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Paths without injective convergent sequences

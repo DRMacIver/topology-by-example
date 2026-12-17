@@ -5,17 +5,6 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import Mathlib.Algebra.Module.LinearMap.Defs
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Data.Finsupp.Basic
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Ordinal.FixedPoint
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.RigidAttachments
@@ -24,22 +13,9 @@ import all TopologyByExample.Spaces.SparseTwin025
 public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.SparseTwin057
 public import TopologyByExample.Theorems.TinyBundle063
-public import TopologyByExample.Theorems.ArcPathTools
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupBoost
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
-public import TopologyByExample.Theorems.HahnMazurkiewicz
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndecomposableHomogeneity
-public import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.PolishSpacesExamples
-public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 public import TopologyByExample.Theorems.SolenoidProducts
-public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SparseTwin042
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle017`

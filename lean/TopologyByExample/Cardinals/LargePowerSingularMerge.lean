@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.LargePowerLayer
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # `TopologyByExample.Cardinals.LargePowerSingularMerge`

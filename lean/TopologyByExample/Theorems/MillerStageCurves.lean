@@ -5,15 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.Perfect
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Theorems.MillerFreshPoints
-public import TopologyByExample.Theorems.TinyBundle050
-public import TopologyByExample.Theorems.SparseTwin006
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.MillerStageCurves`

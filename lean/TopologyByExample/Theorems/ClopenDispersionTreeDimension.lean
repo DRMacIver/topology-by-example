@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.ClopenDispersionTree
 public import TopologyByExample.Theorems.FiniteZeroCover
-public import TopologyByExample.Theorems.PolishSpacesDimDecomp
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Finite and countable dimension of the clopen dispersion tree

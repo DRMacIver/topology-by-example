@@ -5,20 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Topology.Spectral.ConstructibleTopology
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 import all TopologyByExample.Spaces.DomainTheoryFrontierSpaces
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.ScottRanks
 import all TopologyByExample.Theorems.ScottRanks
 public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.SparseTwin051
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle011`

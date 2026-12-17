@@ -5,14 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Convex.Segment
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.TietzeExtension
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.SobolewskiContinuum`

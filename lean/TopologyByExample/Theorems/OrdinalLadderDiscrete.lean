@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DiamondLadders
-public import TopologyByExample.Theorems.SparseTwin002
 
 /-!
 # `TopologyByExample.Theorems.OrdinalLadderDiscrete`

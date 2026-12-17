@@ -5,20 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.UniformSpace.CompactConvergence
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Theorems.TinyBundle053
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.TinyBundle012
-public import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.PolishSpacesOrderDim
-public import TopologyByExample.Theorems.SparseTwin007
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Polish space exclusions v0.3.0: FPP obstruction, Effros, and Ungar's theorems

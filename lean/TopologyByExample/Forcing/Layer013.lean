@@ -5,10 +5,9 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
-public import Mathlib.Order.DirSupClosed
 public import Mathlib.Order.Interval.Set.InitialSeg
-public import Mathlib.Order.SuccPred.InitialSeg
 public import TopologyByExample.Forcing.Layer011
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Forcing.Layer013`

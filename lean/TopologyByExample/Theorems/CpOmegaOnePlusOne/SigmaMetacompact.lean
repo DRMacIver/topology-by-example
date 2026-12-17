@@ -5,14 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Data.Rat.Cast.Order
-public import Mathlib.Order.SuccPred.Basic
-public import Mathlib.Topology.Algebra.Order.Field
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Order.Compact
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Theorems.TinyBundle011
-public import TopologyByExample.Theorems.SparseTwin062
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CpOmegaOnePlusOne.SigmaMetacompact`

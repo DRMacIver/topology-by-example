@@ -7,10 +7,7 @@ module
 
 public import TopologyByExample.Spaces.TinyBundle018
 public import TopologyByExample.Theorems.BiconnectedBridgeParacompact
-public import TopologyByExample.Theorems.TinyBundle018
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Networks
-public import Mathlib.Topology.Separation.GDelta
 
 /-!
 # A σ-discrete closed network for the uniform bridge tree

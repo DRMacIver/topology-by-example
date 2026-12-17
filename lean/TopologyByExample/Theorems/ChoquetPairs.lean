@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.RealDirectSum
-public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.PointGames
 import all TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.RadialMore
-public import TopologyByExample.Theorems.TinyBundle013
 
 /-!
 # The strong Choquet game on scattered and countable spaces

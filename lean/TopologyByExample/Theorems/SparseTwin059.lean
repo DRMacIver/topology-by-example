@@ -5,20 +5,11 @@ Authors: David R. MacIver, Lucas Wiman, Deklan Webster
 -/
 module
 
-import Mathlib.Data.Nat.Pairing
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
-public import Mathlib.Order.WellFoundedSet
-public import Mathlib.SetTheory.Cardinal.Order
-public import Mathlib.Topology.Algebra.Group.Quotient
-public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.EMetricSpace.Paracompact
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Order.T5
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Theorems.Paracompactness
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin059`

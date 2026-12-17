@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Ultraconnected extensions by finite supports

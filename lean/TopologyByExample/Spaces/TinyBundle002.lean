@@ -5,18 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Order.Filter.AtTopBot.Basic
-public import Mathlib.Topology.Algebra.Group.Subgroup
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.MetricSpace.Perfect
-public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Spaces.TinyBundle001
 public import TopologyByExample.Theorems.SparseTwin022
-import Mathlib.SetTheory.Cardinal.Continuum
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle002`

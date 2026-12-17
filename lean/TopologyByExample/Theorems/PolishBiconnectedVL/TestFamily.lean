@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.PolishBiconnectedVL.CoanalyticInduction
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A separable family of tests (Lemma 6)

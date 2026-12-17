@@ -6,12 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.HomogeneousCellularity.Properties
-public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Spaces.TinyBundle013
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.SparseTwin004
-public import TopologyByExample.Theorems.SparseTwin024
-public import TopologyByExample.Theorems.SparseTwin062
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle014`

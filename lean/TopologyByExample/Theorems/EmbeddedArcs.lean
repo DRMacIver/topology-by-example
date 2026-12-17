@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.SparseTwin014
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Connectedness by embedded arcs

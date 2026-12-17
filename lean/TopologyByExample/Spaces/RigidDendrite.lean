@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Nat.Log
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Topology.Algebra.InfiniteSum.Real
-public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
 public import TopologyByExample.Theorems.PolishSpacesExamples
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A rigid compact Polish dendrite and its open root-deleted subspace

@@ -6,7 +6,6 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.TinyBundle004
-public import TopologyByExample.Theorems.SparseTwin012
 
 /-!
 # Products with Bing's Example H and uncountable families of compact pairs

@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Spaces.UnitInterval
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Interval witnesses and transport of smallness properties

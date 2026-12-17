@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Spaces.CofiniteNat
 

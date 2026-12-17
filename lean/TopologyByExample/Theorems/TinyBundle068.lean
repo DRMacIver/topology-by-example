@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.TinyBundle015
 public import TopologyByExample.Theorems.TinyBundle066
 public import TopologyByExample.Theorems.UniformConeCovering
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle068`

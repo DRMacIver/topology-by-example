@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Topology.Separation.Connected
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
-public import TopologyByExample.Theorems.TinyBundle010
 
 /-!
 # The ultrafilter bridge tree with its base point doubled

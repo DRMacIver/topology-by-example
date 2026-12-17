@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.CofiniteTopology
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The cofinite topology on the real line

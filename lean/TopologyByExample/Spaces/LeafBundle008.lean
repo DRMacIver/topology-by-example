@@ -5,27 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Order.Zorn
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Compactness.CompactlyCoherentSpace
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.NoetherianSpace
-public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.PolishInterlace
 import all TopologyByExample.Spaces.PolishInterlace
-public import TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CozeroComplements
 import all TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.Door
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.RigidStarTree
 

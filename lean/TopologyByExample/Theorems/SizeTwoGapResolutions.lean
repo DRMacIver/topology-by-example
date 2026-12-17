@@ -5,22 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.NoetherianSpace
-public import TopologyByExample.Spaces.DiscreteReals
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.TinyBundle009
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Resolutions of elementary size-2 frontier gaps

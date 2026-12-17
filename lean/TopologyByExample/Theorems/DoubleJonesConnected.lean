@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.SuccPred.Int
-public import Mathlib.Topology.Connected.LocallyConnected
 public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.PathToArc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Connectedness, countable metacompactness, and deletion in the double Jones construction

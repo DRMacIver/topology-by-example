@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
 public import TopologyByExample.Spaces.BranchingChains
 public import TopologyByExample.Spaces.CoherentFan
@@ -19,21 +16,7 @@ public import TopologyByExample.Spaces.SparseTwin050
 public import TopologyByExample.Spaces.OrdinalFan
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 
 /-!

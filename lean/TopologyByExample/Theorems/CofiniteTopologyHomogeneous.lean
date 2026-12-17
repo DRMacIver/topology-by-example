@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Homogeneity and weight of the cofinite topology

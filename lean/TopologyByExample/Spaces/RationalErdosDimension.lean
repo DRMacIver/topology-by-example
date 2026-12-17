@@ -8,7 +8,6 @@ module
 public import Mathlib.Topology.InductiveDimension.Functions
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.TinyBundle006
-public import TopologyByExample.Theorems.SparseTwin013
 
 /-!
 # The small inductive dimension of rational-coordinate Erdős space

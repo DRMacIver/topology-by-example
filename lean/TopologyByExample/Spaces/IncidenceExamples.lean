@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.Data.Fintype.Perm
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.Perm.Basic
 public import TopologyByExample.Spaces.IncidenceActions
 

@@ -5,10 +5,8 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import Mathlib.Data.Set.Card
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Theorems.SparseTwin007
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin078`

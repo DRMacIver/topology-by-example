@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.NoetherianSpace
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.IntegerBroom
@@ -13,10 +12,9 @@ public import TopologyByExample.Spaces.SparseTwin024
 public import TopologyByExample.Spaces.SparseTwin025
 import all TopologyByExample.Spaces.SparseTwin025
 import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Noetherian spaces and subspaces

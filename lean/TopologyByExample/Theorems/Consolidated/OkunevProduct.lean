@@ -5,13 +5,12 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Instances.ZMod
-public import Mathlib.Topology.MetricSpace.PiNat
 public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.OkunevProduct`

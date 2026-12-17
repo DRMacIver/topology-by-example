@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.TinyBundle006
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.TinyBundle006
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.VanDouwenProperties`

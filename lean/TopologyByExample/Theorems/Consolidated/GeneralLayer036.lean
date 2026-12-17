@@ -5,37 +5,19 @@ Authors: Evgenii Pavlov, Lucas Wiman, Deklan Webster
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Algebra.CharP.Two
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Combinatorics.Hall.Basic
-public import Mathlib.Data.Finset.Powerset
-public import Mathlib.Data.Finset.Sum
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Nat.GCD.BigOperators
-public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.ZMod.QuotientRing
-public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.NumberTheory.PrimeCounting
-public import Mathlib.Order.Filter.AtTopBot.Archimedean
 public import Mathlib.SetTheory.Cardinal.Free
 public import Mathlib.Topology.Algebra.FilterBasis
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Algebra.Group.Defs
-import Mathlib.Topology.Algebra.Group.Neighborhood
 public import Mathlib.Topology.Algebra.Order.Floor
-public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Order.AtTopBotIxx
 public import TopologyByExample.Theorems.SparseTwin006
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer036`

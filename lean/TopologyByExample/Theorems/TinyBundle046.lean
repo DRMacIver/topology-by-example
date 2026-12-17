@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle046`

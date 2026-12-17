@@ -5,36 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Order.Sum.Order
-import Mathlib.Topology.Subpath
-public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.AlexandroffPlank
-public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Spaces.ConcentricCircles
-public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RigidBouquetPlane
-public import TopologyByExample.Spaces.SimpleProducts
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Spaces.SparseTwin018
-public import TopologyByExample.Spaces.SparseTwin022
 public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Theorems.BinaryHomology
 public import TopologyByExample.Theorems.CountableMapsPairs
 public import TopologyByExample.Theorems.CozeroComplements
 import all TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.TinyBundle013
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HomotopyMoreLong
-public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 import all TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.SparseTwin013
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle002`

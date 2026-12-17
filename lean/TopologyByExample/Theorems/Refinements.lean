@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.LeftRightNhds
-public import Mathlib.Topology.ShrinkingLemma
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.ModifiedFort
@@ -14,10 +12,8 @@ public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.PolLocalMetric
 public import TopologyByExample.Spaces.RudinPart03
-public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Paracompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Open cover refinements

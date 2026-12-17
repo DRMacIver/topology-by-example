@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.TinyBundle004
-public import TopologyByExample.Theorems.SparseTwin007
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A σ-locally finite base from the data of Proposition 1 of Chiba–Przymusiński–Rudin

@@ -5,10 +5,10 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.AlexandrovDiscrete
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable tightness and dense subsets of P-spaces

@@ -5,12 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.Order.T5
-public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
-public import TopologyByExample.Theorems.OrderExtra
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Linearly ordered spaces with a `Gδ` diagonal are metrizable

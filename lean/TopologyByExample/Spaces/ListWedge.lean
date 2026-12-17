@@ -5,16 +5,13 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
 public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.SparseTwin047
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactParacompactProfiles
-import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.MediumCluster8MainClosures
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Wedges of the list space with Knaster–Kuratowski bouquets

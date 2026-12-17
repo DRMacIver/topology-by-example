@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.TinyBundle011
-public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Linear homeomorphisms of function spaces

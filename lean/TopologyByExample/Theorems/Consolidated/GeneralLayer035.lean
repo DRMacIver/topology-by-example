@@ -5,36 +5,20 @@ Authors: Evgenii Pavlov, Deklan Webster, Lucas Wiman
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Finsupp.Basic
-public import Mathlib.Algebra.DirectSum.Module
-public import Mathlib.Algebra.Group.Shrink
 public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Analysis.Real.OfDigits
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Finset.Image
 public import Mathlib.Data.Finsupp.Encodable
-public import Mathlib.Data.Nat.Find
-public import Mathlib.Data.Set.Countable
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import Mathlib.LinearAlgebra.LinearPMap
-public import Mathlib.Logic.Small.Basic
 public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Order.CompactlyGenerated.Basic
 public import Mathlib.Order.Filter.Ultrafilter.Cardinality
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Algebra.Group.Neighborhood
-public import Mathlib.Topology.Algebra.Group.Subgroup
-public import Mathlib.Topology.Clopen
-public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Instances.Shrink
 public import Mathlib.Topology.MetricSpace.Sequences
-public import Mathlib.Topology.Neighborhoods
-public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.UrysohnsLemma
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer035`

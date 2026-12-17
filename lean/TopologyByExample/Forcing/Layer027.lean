@@ -5,11 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Forcing.Examples.HigherSouslinGCH
-public import TopologyByExample.Forcing.Layer015
-public import TopologyByExample.Forcing.Layer020
 public import TopologyByExample.Forcing.Layer026
 
 /-!

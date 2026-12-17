@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Instances.Irrational
-public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.PolishSpacesCore
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Disjoint union of finite-dimensional cubes and its one-point compactification

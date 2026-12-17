@@ -5,30 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Fin.Tuple.Basic
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Logic.Equiv.Nat
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-public import Mathlib.Topology.Algebra.Module.Equiv.Prod
-public import Mathlib.Topology.CompactOpen
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.MetricSpace.Perfect
-public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.TinyBundle001
-public import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.BanachCK.Miljutin`

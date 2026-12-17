@@ -10,7 +10,7 @@ public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TorontoTraces`

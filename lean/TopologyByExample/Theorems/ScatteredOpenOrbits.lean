@@ -5,10 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Theorems.CompactParacompactTransfers
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A scattered space with open homeomorphism orbits is discrete

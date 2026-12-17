@@ -5,19 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Data.Fintype.Order
-import Mathlib.Order.CompleteLatticeIntervals
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.Metrizable.Basic
-import Mathlib.Topology.Order.MonotoneContinuity
-import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.LexicographicSquare
-import TopologyByExample.Theorems.ForcingBaseTwin092
 import TopologyByExample.Theorems.TinyBundle002
 import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SparseTwin083
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Alexandroff's double arrow space

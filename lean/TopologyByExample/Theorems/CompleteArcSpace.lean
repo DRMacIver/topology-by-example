@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.Metrizable.Basic
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.PathToArc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The complete arc space over a topological space

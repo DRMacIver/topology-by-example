@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.ClassicSix
-public import TopologyByExample.Cardinals.SpacesGchFrontier
 public import TopologyByExample.Cardinals.GchConsistency
-public import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Kernel-checked ZFC, CH, GCH, and conditional witnesses for the Classic Six classification

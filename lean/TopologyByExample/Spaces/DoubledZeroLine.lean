@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Topology.Algebra.Order.Archimedean
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DomainTheoryProperties

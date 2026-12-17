@@ -5,22 +5,13 @@ Authors: Evgenii Pavlov, Deklan Webster, Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Convex.Caratheodory
-public import Mathlib.Analysis.Convex.Topology
-import Mathlib.Tactic
-public import Mathlib.Topology.Category.LightProfinite.Sequence
-import Mathlib.Topology.Covering.AddCircle
-public import Mathlib.Topology.DenseEmbedding
-import Mathlib.Topology.Homotopy.Lifting
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 public import TopologyByExample.Theorems.Consolidated.DoubleMidset
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer026`

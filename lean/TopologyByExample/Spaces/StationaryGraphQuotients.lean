@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryOrdinal
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Collapsed endpoint fibres of a stationary graph

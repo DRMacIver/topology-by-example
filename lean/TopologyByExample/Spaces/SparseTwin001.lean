@@ -6,23 +6,14 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Baire.CompleteMetrizable
-import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Topology.Instances.Nat
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.Connectedness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin001`

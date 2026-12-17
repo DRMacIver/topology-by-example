@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.Compact
 public import TopologyByExample.Spaces.SparseTwin011
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Pointed extension lemmas for the row space

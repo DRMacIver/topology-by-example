@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.UniformSpace.Cauchy
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SemimetrizableProperties
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Generalized ordered spaces, semimetrizable spaces and Dieudonné completeness

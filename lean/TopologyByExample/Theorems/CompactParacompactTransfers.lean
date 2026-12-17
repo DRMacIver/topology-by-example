@@ -8,14 +8,8 @@ module
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.PointBlowUp
 public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Theorems.TinyBundle027
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PathlessConeTransfers
-public import TopologyByExample.Theorems.SparseTwin003
-public import TopologyByExample.Theorems.SparseTwin059
-public import TopologyByExample.Theorems.TinyBundle039
 public import TopologyByExample.Theorems.UniformConeTransfers
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compactness, paracompactness, and perfect normality operator transfers

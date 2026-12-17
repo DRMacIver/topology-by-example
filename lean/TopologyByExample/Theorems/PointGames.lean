@@ -5,25 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.Topology.MetricSpace.Kuratowski
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
-public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
-public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
-public import TopologyByExample.Spaces.LongLine
-public import TopologyByExample.Spaces.MichaelLine
-public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Spaces.SparseTwin027
 public import TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.GenericPoints
-public import TopologyByExample.Theorems.PolishSpacesExamples
 
 /-!
 # Point selection games

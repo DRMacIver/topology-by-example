@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Theorems.CWComplexExclusionsBase
 public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Sphere CW structures and `Circle` landmark study properties

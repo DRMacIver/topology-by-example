@@ -5,12 +5,10 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.NoetherianSpace
 public import TopologyByExample.Theorems.BooleanIncidenceFactor
 public import TopologyByExample.Theorems.IncidenceNeighbours
 public import TopologyByExample.Theorems.IncidenceRealisation
 public import TopologyByExample.Theorems.OmegaIncidenceFactor
-public import TopologyByExample.Theorems.SparseTwin042
 public import TopologyByExample.Theorems.SplitHomeomorphisms
 public import TopologyByExample.Theorems.UltrafilterIncidenceConvergence
 

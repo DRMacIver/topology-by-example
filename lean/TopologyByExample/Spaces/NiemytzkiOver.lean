@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Theorems.SparseTwin059
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Niemytzki plane over a set of reals

@@ -5,13 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Instances.Discrete
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A hereditarily Lindelöf refinement of the Cantor topology of weight above `𝔠`

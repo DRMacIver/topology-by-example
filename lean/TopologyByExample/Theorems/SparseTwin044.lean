@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.Irreducible
 public import TopologyByExample.Theorems.Metacompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin044`

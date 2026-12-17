@@ -7,14 +7,10 @@ module
 
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
-public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
-public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.PiBases
-public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.WellOrderUpperSets
 
 /-!

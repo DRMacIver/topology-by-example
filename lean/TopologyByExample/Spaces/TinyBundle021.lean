@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.TinyBundle017
-public import TopologyByExample.Theorems.BiconnectedBridge
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.SequentialCube
 
 /-!

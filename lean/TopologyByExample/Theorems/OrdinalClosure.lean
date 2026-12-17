@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Topology.Order.IntermediateValue
-public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.SparseTwin012
 
 /-!
 # Endpoints of complete orders

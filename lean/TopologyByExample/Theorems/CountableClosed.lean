@@ -5,11 +5,10 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.Compactness.Lindelof
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Spaces in which every countable subset is closed

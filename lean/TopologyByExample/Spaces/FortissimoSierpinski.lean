@@ -5,15 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Order
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OpcSequentialFan
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin046
 
 /-!

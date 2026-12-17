@@ -6,21 +6,15 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
-public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.GroupTheory.EckmannHilton
-public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.Topology.CWComplex.Classical.Finite
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Covering.Basic
-public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.MetricSpace.Contracting
 public import Mathlib.Topology.ShrinkingLemma
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
-public import TopologyByExample.Theorems.PolishSpacesProperties
+public import Mathlib.Tactic.Linter.HaveILetI
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Core exclusion theorems for connected CW-complexes

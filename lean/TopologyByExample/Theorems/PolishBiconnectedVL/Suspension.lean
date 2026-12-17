@@ -6,38 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Normed.Group.AddCircle
-public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Logic.Encodable.Pi
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-public import Mathlib.Order.Bounds.Basic
-public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Order.Interval.Set.IsoIoo
-public import Mathlib.Order.SuccPred.Basic
-public import Mathlib.Order.WellFounded
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.FunProp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Connected.Basic
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.Order.Basic
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.MonotoneContinuity
-public import Mathlib.Topology.Perfect
-public import Mathlib.Topology.Separation.GDelta
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
 public import Mathlib.Topology.UrysohnsLemma
 
 /-!

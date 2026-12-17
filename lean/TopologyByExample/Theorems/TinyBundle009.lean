@@ -5,12 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
-public import Mathlib.Topology.Baire.BaireMeasurable
-public import Mathlib.Topology.MetricSpace.Pseudo.Defs
-public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.Separation.NotNormal
 public import TopologyByExample.Theorems.Category
@@ -20,6 +15,7 @@ public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.SparseTwin022
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle009`

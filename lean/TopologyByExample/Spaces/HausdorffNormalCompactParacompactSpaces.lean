@@ -5,16 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.LongLexicographicOrdinals
-public import TopologyByExample.Spaces.MillerAttachmentSpaces
-public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
-public import TopologyByExample.Spaces.OmegaOnePlusOne
-public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactParacompactProfiles
-public import TopologyByExample.Theorems.KnasterDowkerBouquet
-public import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.SparseTwin044
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Remaining Hausdorff T₄/T₅ witness spaces for the 30-property study (Parcel 3D)

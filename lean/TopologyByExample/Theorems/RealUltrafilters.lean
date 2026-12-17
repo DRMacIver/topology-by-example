@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Topology.Ultrafilter
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.PSpaces
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Real-convergent ultrafilters and countable clopen intersections

@@ -5,56 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.SetTheory.Cardinal.Continuum
-import Mathlib.SetTheory.Cardinal.Ordinal
-import Mathlib.Topology.Connected.Basic
-public import Mathlib.Topology.Separation.Regular
-import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch12SuslinFedorchuk77
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
-public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-public import TopologyByExample.Spaces.CompactHausdorffBatch6ChCorson
-public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
-public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
-public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
 public import TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos
 public import TopologyByExample.Spaces.CompactHausdorffBatch7NyikosBella
-public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Spaces.CompactHausdorffBatch8ChSequentialS
-public import TopologyByExample.Spaces.CompactHausdorffBatch8QSetCompacta
 public import TopologyByExample.Spaces.CompactHausdorffBatch9LuzinCompactS
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
-public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
-public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
-public import TopologyByExample.Spaces.TinyBundle010
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
-public import TopologyByExample.Spaces.SimpleProducts
-public import TopologyByExample.Spaces.SparseTwin012
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.TinyBundle016
-public import TopologyByExample.Theorems.TinyBundle012
-public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.TinyBundle026
-public import TopologyByExample.Theorems.TinyBundle050
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.TinyBundle057
-public import TopologyByExample.Theorems.TinyBundle051
-public import TopologyByExample.Theorems.TinyBundle047
-public import TopologyByExample.Theorems.TinyBundle006
-public import TopologyByExample.Theorems.SparseTwin008
-public import TopologyByExample.Theorems.SparseTwin010
-public import TopologyByExample.Theorems.SparseTwin038
-public import TopologyByExample.Theorems.TinyBundle003
 public import TopologyByExample.Theorems.TinyBundle031
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle033`

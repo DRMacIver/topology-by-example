@@ -5,16 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Maps.Basic
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Separation.GDelta
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.TinyBundle012
-import Mathlib.SetTheory.Cardinal.Order
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle019`

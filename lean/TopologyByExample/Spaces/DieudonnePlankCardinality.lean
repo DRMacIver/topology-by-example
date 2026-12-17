@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.DieudonnePlank
 public import TopologyByExample.Spaces.SparseTwin033
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Cardinally precise Dieudonné plank representatives

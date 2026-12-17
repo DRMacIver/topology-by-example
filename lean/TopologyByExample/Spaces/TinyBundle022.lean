@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.TinyBundle021
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle022`

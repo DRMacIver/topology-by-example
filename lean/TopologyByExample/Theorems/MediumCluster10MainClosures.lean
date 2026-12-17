@@ -5,10 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import TopologyByExample.Spaces.SparseTwin012
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.GapGrid
@@ -20,7 +16,6 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8ConnectedOstaszewsk
 import all TopologyByExample.Spaces.CompactHausdorffBatch8ConnectedOstaszewski
 public import TopologyByExample.Spaces.DispersionTailOnePointNat
 public import TopologyByExample.Spaces.HartModifiedProperties
-public import TopologyByExample.Spaces.HewittCondensedCorkscrew
 public import TopologyByExample.Spaces.HewittCondensedRudinArc
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
@@ -28,27 +23,10 @@ public import TopologyByExample.Spaces.KnasterNyikosBouquet
 public import TopologyByExample.Spaces.KnasterRudinBouquet
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.NoetherianMAD
-public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
-public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.UltrafilterCofinite
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # Main-property closures for medium-cluster-10 base spaces

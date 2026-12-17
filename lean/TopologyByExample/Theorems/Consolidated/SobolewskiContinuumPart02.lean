@@ -5,9 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
 
 /-!

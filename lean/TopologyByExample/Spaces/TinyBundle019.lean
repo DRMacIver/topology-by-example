@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.SparseTwin032
 public import TopologyByExample.Spaces.TinyBundle017
 public import TopologyByExample.Theorems.FleissnerAronszajnNormal
-import TopologyByExample.Theorems.Separation
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle019`

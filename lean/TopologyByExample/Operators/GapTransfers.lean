@@ -5,17 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Homotopy.Contractible
-public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Theorems.TinyBundle026
-public import TopologyByExample.Theorems.TinyBundle009
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.SpecializationContractions
 
 /-!

@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.Paracompact
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Theorems.CollectionwiseNormal
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SparseTwin046
 public import TopologyByExample.Theorems.TinyBundle029
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle040`

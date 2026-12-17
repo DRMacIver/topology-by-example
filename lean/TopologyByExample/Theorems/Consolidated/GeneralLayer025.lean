@@ -6,32 +6,22 @@ Authors: Evgenii Pavlov, David R. MacIver, Deklan Webster, Lucas Wiman
 -/
 module
 
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Topology.Separation.AlexandrovDiscrete
-public import Mathlib.Topology.UniformSpace.HeineCantor
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.ColumnRefinement
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Rigid
 public import TopologyByExample.Spaces.CompleteQBranchingTree.FixedPoint
 public import TopologyByExample.Spaces.CompleteQBranchingTree.Noncompact
 public import TopologyByExample.Spaces.OmegaOneInitialCantor
 public import TopologyByExample.Spaces.SeqCompactTychonoffCorkscrew
-public import TopologyByExample.Spaces.SparseTwin024
 public import TopologyByExample.Spaces.VanMillPolBaire.BaireStationary
-public import TopologyByExample.Spaces.VanMillPolBaire.Basic
 public import TopologyByExample.Spaces.VanMillPolBaire.Product
 import all TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Consolidated.RigidPseudoArcTree
 public import TopologyByExample.Theorems.Consolidated.TreeLike
-public import TopologyByExample.Theorems.MillerGlobalSeparator
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PuncturedLoops
 import TopologyByExample.Theorems.SparseTwin016
 import TopologyByExample.Theorems.SubmetrizableRadial
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer025`

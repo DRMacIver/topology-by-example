@@ -5,10 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import TopologyByExample.Theorems.BelowMeasurable
-public import TopologyByExample.Theorems.TinyBundle022
-import TopologyByExample.Theorems.SigmaDiscreteBase
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Realcompactness of metrizable spaces below the first measurable cardinal

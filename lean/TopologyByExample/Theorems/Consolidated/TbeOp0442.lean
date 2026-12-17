@@ -7,8 +7,6 @@ module
 
 import Mathlib.Topology.NatEmbedding
 public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
-public import TopologyByExample.Spaces.SparseTwin032
-import TopologyByExample.Spaces.MooreLSpace.Space
 import TopologyByExample.Theorems.Consolidated.TbeOp0326
 public import TopologyByExample.Theorems.SparseTwin012
 import TopologyByExample.Theorems.TinyBundle004

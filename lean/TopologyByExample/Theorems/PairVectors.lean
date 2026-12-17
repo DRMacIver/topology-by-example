@@ -5,25 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
-public import Mathlib.Analysis.SpecialFunctions.Exp
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TopologyByExample.Spaces.RealsContinuumPower
-public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
-public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # Neighbourhoods and examples of real topological vector spaces

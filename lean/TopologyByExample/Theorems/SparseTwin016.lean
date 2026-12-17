@@ -5,10 +5,9 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Separation.GDelta
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin016`

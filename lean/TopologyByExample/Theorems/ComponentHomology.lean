@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 import all TopologyByExample.Slices.FiniteT0.BundlePart01
-public import TopologyByExample.Theorems.TinyBundle041
 public import TopologyByExample.Theorems.WeakSphere
 
 /-!

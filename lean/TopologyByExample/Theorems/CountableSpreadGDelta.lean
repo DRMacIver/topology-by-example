@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.DiscreteSubset
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.Networks
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable spread, locally finite families and hereditary separability

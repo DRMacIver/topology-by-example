@@ -7,13 +7,9 @@ module
 
 public import Mathlib.Topology.JacobsonSpace
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
-public import TopologyByExample.Theorems.CantorBendixsonRank
 import all TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin062
 
 /-!
 # Closed discrete kernels for neighbourhood assignments

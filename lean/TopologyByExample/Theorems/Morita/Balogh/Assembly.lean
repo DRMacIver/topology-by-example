@@ -6,9 +6,6 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.Morita.Balogh.ChoiceDefs
-public import TopologyByExample.Theorems.SparseTwin076
-public import TopologyByExample.Theorems.SparseTwin077
-public import TopologyByExample.Theorems.SparseTwin080
 
 /-!
 # Balogh's spaces: assembly

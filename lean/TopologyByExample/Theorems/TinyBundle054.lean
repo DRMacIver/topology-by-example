@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.TinyBundle051
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle054`

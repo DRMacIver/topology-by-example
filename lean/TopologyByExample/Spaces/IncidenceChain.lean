@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Topology.DiscreteSubset
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SeparationMore
+import Mathlib.Tactic.TypeStar
 
 /-!
 # An incidence chain

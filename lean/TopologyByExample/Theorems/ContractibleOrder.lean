@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.OrderClosed
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.Category
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Path-connected and contractible linearly ordered spaces

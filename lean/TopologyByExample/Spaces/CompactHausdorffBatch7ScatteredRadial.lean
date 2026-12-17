@@ -5,21 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.TodorcevicStrongS
-public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.TinyBundle019
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # Batch 7 Parcel B: Arhangel'skiĭ free sequences, `TodorcevicStrongS × (ω + 1)`, and Nyikos–Bella

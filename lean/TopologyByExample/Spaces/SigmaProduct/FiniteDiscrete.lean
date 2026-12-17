@@ -5,10 +5,8 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.Order.Basic
 public import TopologyByExample.Spaces.SparseTwin017
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Σ-product of a finite discrete group

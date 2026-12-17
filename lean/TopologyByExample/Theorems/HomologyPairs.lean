@@ -5,19 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import TopologyByExample.ForbiddenTriples.LocalSpheres
-public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CutPointExamples
 import all TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.DispersionHomotopy
 import all TopologyByExample.Theorems.DispersionHomotopy
-public import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.PairLoops
 import all TopologyByExample.Theorems.PairLoops
-public import TopologyByExample.Theorems.TinyBundle041
 
 /-!
 # Two-level spaces with large fundamental groups

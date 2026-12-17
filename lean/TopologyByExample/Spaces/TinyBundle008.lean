@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.InductiveDimension.Functions
 public import Mathlib.Topology.Instances.Irrational
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Spaces.TinyBundle001
 public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.SparseTwin044
 

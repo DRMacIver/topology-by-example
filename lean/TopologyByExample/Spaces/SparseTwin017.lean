@@ -5,20 +5,9 @@ Authors: Deklan Webster, Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Order.Filter.Ultrafilter.Cardinality
-public import Mathlib.Order.WellQuasiOrder
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.SetTheory.Ordinal.Arithmetic
-public import Mathlib.Topology.Algebra.Group.Subgroup
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Separation.GDelta
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin017`

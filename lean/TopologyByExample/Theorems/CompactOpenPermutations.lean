@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Finite tests for the compact-open topology on homeomorphisms

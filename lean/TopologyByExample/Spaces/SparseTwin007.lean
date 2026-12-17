@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Basic.Denumerable
-public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.NumberTheory.PrimeCounting
 public import Mathlib.NumberTheory.Real.Irrational
 public import TopologyByExample.Spaces.SparseTwin004

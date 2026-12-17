@@ -5,11 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Algebra.Indicator
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Separation.PerfectlyNormal
 public import TopologyByExample.Theorems.ScatteredMetricRefinement
-public import TopologyByExample.Theorems.Separation
 
 /-!
 # A scattered refinement of the real plane under CH

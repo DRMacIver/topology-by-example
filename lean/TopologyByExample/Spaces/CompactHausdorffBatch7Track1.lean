@@ -5,23 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.CompleteLatticeIntervals
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Order.Basic
-public import Mathlib.Topology.Separation.Basic
-public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Batch 7 Track 1: Dyadic closed-Gδ reflection, non-orderable products, and Fedorchuk cones

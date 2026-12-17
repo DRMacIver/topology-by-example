@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.LocallyConstant.Basic
-public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.TinyBundle050
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.DenseFilterExpansion`

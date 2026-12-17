@@ -5,43 +5,25 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.AlteredLongRay
-public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DoubleOriginPlane
-public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.Gustin
-public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Spaces.RadialMetric
-public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RationalTangentDisc
-public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Spaces.SparseTwin008
-public import TopologyByExample.Spaces.SparseTwin011
-public import TopologyByExample.Spaces.SparseTwin018
-public import TopologyByExample.Spaces.SparseTwin027
 public import TopologyByExample.Spaces.SparseTwin029
-public import TopologyByExample.Spaces.SparseTwin034
 public import TopologyByExample.Spaces.SparseTwin052
-public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Spaces.WheelWithoutHub
-public import TopologyByExample.Theorems.CutPoints
-public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.ManyOriginsCardinality
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CutMore`

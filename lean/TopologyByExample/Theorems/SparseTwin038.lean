@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Finset.Image
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Perfect
 public import TopologyByExample.Theorems.TinyBundle002
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin038`

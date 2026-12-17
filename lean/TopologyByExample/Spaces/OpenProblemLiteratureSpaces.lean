@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.DowVanMillEDDowker
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
-public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.SparseTwin056
 public import TopologyByExample.Theorems.PolishSpacesCore
 

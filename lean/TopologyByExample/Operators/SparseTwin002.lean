@@ -5,9 +5,9 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Instances.RatLemmas
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Operators.SparseTwin002`

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Spaces.SparseTwin051
 
 /-!

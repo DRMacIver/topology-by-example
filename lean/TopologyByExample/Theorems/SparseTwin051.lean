@@ -5,11 +5,9 @@ Authors: David R. MacIver, Deklan Webster, Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Compactness.CompactlyCoherentSpace
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Theorems.DomainTheoryProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin051`

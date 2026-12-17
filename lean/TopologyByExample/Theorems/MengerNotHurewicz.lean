@@ -5,21 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Nth
-public import Mathlib.Logic.Equiv.Nat
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Instances.Nat
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.Lattice
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Theorems.TinyBundle004
-public import TopologyByExample.Theorems.TinyBundle021
-public import TopologyByExample.Theorems.TinyBundle014
-public import TopologyByExample.Theorems.TinyBundle051
-public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.SparseTwin036
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.MengerNotHurewicz`

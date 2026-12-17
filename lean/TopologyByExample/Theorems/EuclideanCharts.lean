@@ -5,17 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Geometry.Manifold.Instances.Sphere
-public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.CircleTwoOrigins
-public import TopologyByExample.Spaces.EverywhereDoubledLine
-public import TopologyByExample.Spaces.HalfOpenInterval
-public import TopologyByExample.Spaces.LongLine
-public import TopologyByExample.Spaces.Sphere
-public import TopologyByExample.Spaces.Telophase
-public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.LocalProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Local Euclidean models

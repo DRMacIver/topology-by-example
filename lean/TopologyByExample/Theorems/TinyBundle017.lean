@@ -5,15 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.NoetherianSpace
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.TinyBundle002
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle017`

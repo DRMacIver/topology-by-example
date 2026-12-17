@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Topology.NatEmbedding
 public import TopologyByExample.Spaces.StoneCechRemainder
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.SparseTwin051
-public import TopologyByExample.Theorems.TinyBundle003
 public import TopologyByExample.Theorems.TinyBundle006
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle023`

@@ -5,15 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Slices.FiniteT0.BundlePart02
-public import TopologyByExample.Spaces.Pseudocircle
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.HomotopyMoreCross
-public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 
 /-!

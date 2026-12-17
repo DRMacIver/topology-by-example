@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Order.Filter.Cocardinal
 public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.SparseTwin059
 
 /-!
 # Fleissner: under `MA(ℵ₁)` special Aronszajn trees are normal

@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Topology.Homotopy.Lifting
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.SparseTwin031
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin034`

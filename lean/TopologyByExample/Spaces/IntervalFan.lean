@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Spaces.MarkedBalogh
 public import TopologyByExample.Spaces.PointStar
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.WeakSphere
 
 /-!

@@ -7,17 +7,7 @@ module
 
 public import TopologyByExample.Operators.DuplicateTransfers
 import all TopologyByExample.Operators.DuplicateTransfers
-public import TopologyByExample.Theorems.CantorBendixsonRank
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.TinyBundle026
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin046
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # Covering properties of the Alexandroff duplicate

@@ -6,11 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.SparseTwin075
-public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.TinyBundle063
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle067`

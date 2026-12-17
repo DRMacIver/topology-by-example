@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.CountablyCompact
 public import TopologyByExample.Spaces.AlexandroffPlank
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
@@ -14,15 +13,10 @@ public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OpcArensFort
-public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.TinyBundle044
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin044
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CoverMorePara`

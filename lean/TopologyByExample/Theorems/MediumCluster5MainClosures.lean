@@ -5,18 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Instances.Irrational
-public import Mathlib.Topology.Order.Real
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 import all TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
@@ -27,16 +15,7 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RayExtensionComb
 public import TopologyByExample.Spaces.ScatteredDoubleInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
-public import TopologyByExample.Spaces.TinyBundle008
-public import TopologyByExample.Spaces.SolomonVariant
 public import TopologyByExample.Spaces.SolomonVariantDouble
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.SmallClasses
 
 /-!
 # Main-property closures for fifteen base spaces (medium cluster 5)

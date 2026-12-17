@@ -5,9 +5,6 @@ Authors: David R. MacIver, Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Rat.Denumerable
-import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Theorems.DomainTheoryCore
 

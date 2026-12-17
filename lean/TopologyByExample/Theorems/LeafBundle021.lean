@@ -5,47 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.Order.SuccPred.Fin
-import Mathlib.Order.Sum.Order
-public import Mathlib.Topology.Order.DenselyOrdered
-public import Mathlib.Topology.Order.Lattice
-public import Mathlib.Topology.Order.OrderClosed
 public import TopologyByExample.Spaces.AlteredLongRay
-public import TopologyByExample.Spaces.BoxRealPower
-public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
-public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
-public import TopologyByExample.Spaces.CohenModifiedPlank
-public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
-public import TopologyByExample.Spaces.HartModifiedProperties
-public import TopologyByExample.Spaces.LeftRay
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.OpcArensFort
-public import TopologyByExample.Spaces.SimpleProducts
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import TopologyByExample.Theorems.TinyBundle037
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.ClosedRayTopologies
-public import TopologyByExample.Theorems.CompactHausdorffExamples
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.HomotopyMoreLong
 import all TopologyByExample.Theorems.HomotopyMoreLong
 public import TopologyByExample.Theorems.LocalOrderCover
 import all TopologyByExample.Theorems.LocalOrderCover
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.RightOrderOmegaOneTail
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
-public import TopologyByExample.Theorems.RightOrderTopologies
 import all TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SparseTwin015
-public import TopologyByExample.Theorems.SparseTwin046
 public import TopologyByExample.Theorems.UltrametricPairs
 import all TopologyByExample.Theorems.UltrametricPairs
-public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import TopologyByExample.Theorems.WeakSphere
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle021`

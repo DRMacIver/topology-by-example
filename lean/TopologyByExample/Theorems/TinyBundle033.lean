@@ -5,12 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.Ultrafilter.Cardinality
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import TopologyByExample.Spaces.NovakInvolution
 public import TopologyByExample.Spaces.SparseTwin028
-public import TopologyByExample.Theorems.SparseTwin038
-public import TopologyByExample.Theorems.TinyBundle003
 public import TopologyByExample.Theorems.TinyBundle020
 public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.TinyBundle023

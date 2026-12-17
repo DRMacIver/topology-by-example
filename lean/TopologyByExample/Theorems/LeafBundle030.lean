@@ -5,25 +5,10 @@ Authors: Vinicius de Oliveira Rodrigues, David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Preimage
 public import Mathlib.Analysis.Real.OfDigits
-public import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Data.Finset.Sort
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Data.Set.Countable
-public import Mathlib.Logic.Encodable.Lattice
-public import Mathlib.Order.Filter.Cofinite
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Tactic
 public import Mathlib.Topology.Baire.BaireMeasurable
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Perfect
 public import TopologyByExample.Theorems.RearrangementNumber.Catalogue
 public import TopologyByExample.Theorems.RearrangementNumber.RiemannBaire
-public import TopologyByExample.Theorems.SparseTwin005
-public import TopologyByExample.Theorems.SparseTwin087
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle030`

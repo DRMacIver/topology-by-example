@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Separation.PerfectlyNormal
-public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CoordinateCardinalities
-public import TopologyByExample.Theorems.TinyBundle014
-public import TopologyByExample.Theorems.TinyBundle010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Thomas's corkscrew

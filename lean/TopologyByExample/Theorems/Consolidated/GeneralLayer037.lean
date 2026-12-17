@@ -6,25 +6,13 @@ Authors: Lucas Wiman, Evgenii Pavlov, David R. MacIver
 module
 
 public import Mathlib.Analysis.Complex.Circle
-public import Mathlib.Data.Fintype.Basic
-public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
-public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.SetTheory.Ordinal.Family
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Clopen
 public import Mathlib.Topology.DerivedSet
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.Homeomorph.Defs
-public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.NatEmbedding
-public import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.Separation.Hausdorff
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer037`

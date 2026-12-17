@@ -5,11 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.RCLike.Real
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.Lemma
 
 /-!
 # A rigid CW-complex

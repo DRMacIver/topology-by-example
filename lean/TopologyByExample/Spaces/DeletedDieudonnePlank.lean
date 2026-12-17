@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.TinyBundle040
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The deleted Dieudonné plank

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Theorems.TinyBundle048
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Alexandroff duplicate and core compactness

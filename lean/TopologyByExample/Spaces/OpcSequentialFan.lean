@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SparseTwin003
+import Mathlib.Tactic.TypeStar
 
 /-!
 # One-point compactification of the sequential fan

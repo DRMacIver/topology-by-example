@@ -8,10 +8,7 @@ module
 public import TopologyByExample.Spaces.ListWedge
 import TopologyByExample.Theorems.BouquetClassical
 import TopologyByExample.Theorems.CompactHausdorffClasses
-import TopologyByExample.Theorems.TinyBundle064
 public import TopologyByExample.Theorems.ParacompactRealcompactness
-import TopologyByExample.Theorems.SizeTwoGapResolutions
-public import TopologyByExample.Theorems.Submetrizable
 import TopologyByExample.Theorems.TinyBundle031
 
 /-!

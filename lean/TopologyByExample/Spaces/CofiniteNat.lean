@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The cofinite topology on the natural numbers

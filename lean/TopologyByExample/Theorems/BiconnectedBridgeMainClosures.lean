@@ -6,14 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
-public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.TinyBundle014
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.TinyBundle025
-public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.SparseTwin016
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for ultrafilter bridge trees

@@ -5,22 +5,11 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import Mathlib.Data.Fintype.Pigeonhole
-public import Mathlib.Order.OrderIsoNat
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.Order.MonotoneConvergence
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactSequentiality
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.TinyBundle015
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SequentiallyDiscreteAnticompact`

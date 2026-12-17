@@ -5,10 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Compactness.Paracompact
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.KCSquare
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Paracompact spaces with KC square are sober

@@ -5,23 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Ordinal.Arithmetic
-public import Mathlib.SetTheory.Ordinal.Exponential
-public import Mathlib.Topology.Baire.CompleteMetrizable
 public import TopologyByExample.Spaces.BlockTrees
 import all TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.CHBouquetProfiles
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.SparseTwin044
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle018`

@@ -5,14 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Normed.Operator.Banach
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CpLinear
-public import TopologyByExample.Theorems.SparseTwin004
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.BetaNatLEquivalence`

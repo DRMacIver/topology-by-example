@@ -5,19 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Nth
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.TodorcevicStrongS
-public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffHereditarilyParacompactTheorems
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # CH compact Hausdorff sequential, scattered, hereditarily separable, non-Fréchet–Urysohn space

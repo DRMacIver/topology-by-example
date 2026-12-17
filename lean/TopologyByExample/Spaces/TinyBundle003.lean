@@ -5,23 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Analysis.Normed.Module.RCLike.Real
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.DenseEmbedding
-public import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Spaces.KannanHausdorff
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.MADLabelled
-public import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.TinyBundle005
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle003`

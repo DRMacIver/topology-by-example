@@ -5,17 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.AlexandrovDiscrete
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.FiniteT0
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin047
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle048`

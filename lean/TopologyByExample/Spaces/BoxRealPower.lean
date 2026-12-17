@@ -5,23 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Group.TransferInstance
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Connected.Basic
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.UniformSpace.Uniformizable
-public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.SparseTwin011
-public import TopologyByExample.Theorems.SparseTwin012
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable box product of the reals and its properties

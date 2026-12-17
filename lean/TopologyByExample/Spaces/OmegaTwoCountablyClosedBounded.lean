@@ -6,9 +6,6 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.Sober
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.KCSquare
 

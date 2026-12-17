@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.AlexandrovDiscrete
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.TinyBundle008
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Alexandrov biconnected spaces are coherent

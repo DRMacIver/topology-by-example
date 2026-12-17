@@ -8,11 +8,7 @@ module
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.NyikosPart03
-public import TopologyByExample.Spaces.SorgenfreyPlane
-public import TopologyByExample.Theorems.TinyBundle004
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin022
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Separable totally disconnected building blocks for `MillerConeBlowUp`

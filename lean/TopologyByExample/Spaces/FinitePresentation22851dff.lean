@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.BundlePart11
-public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
 
 /-!

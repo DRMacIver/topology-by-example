@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.TinyBundle010
-import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-!
 # Completeness and pseudocompactness

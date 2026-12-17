@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.SparseTwin085
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A uniformly dense realcompact subspace of a non-realcompact `C_p(X)`

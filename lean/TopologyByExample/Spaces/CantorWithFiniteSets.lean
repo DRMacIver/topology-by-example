@@ -5,12 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.Instances.Discrete
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.GridProperties
 
 /-!
 # The Cantor space with an open copy of the finite-set indicators

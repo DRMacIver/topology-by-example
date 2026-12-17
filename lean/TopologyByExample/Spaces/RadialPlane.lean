@@ -5,17 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.Polynomial.Degree.SmallDegree
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Analysis.Normed.Group.Continuity
-import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Sequences
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SparseTwin012
 public import TopologyByExample.Theorems.Submetrizable
 

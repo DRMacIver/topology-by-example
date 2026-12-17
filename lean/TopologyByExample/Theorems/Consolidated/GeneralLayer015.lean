@@ -6,35 +6,14 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Algebra.Order.Group.End
-public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Fintype.Order
-public import Mathlib.Data.Rat.Encodable
-public import Mathlib.SetTheory.Ordinal.Basic
-public import Mathlib.Tactic.Group
-public import Mathlib.Topology.Algebra.Group.Neighborhood
-public import Mathlib.Topology.Algebra.Group.Pointwise
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Connected.Separation
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.Instances.Int
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.MonotoneContinuity
-public import Mathlib.Topology.UniformSpace.Real
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer030
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer035
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer038
-public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.SparseTwin083
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer015`

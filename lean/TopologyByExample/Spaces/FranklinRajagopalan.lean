@@ -5,25 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Order.OrderIsoNat
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.CountablyCompact
-import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Order.Basic
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Axioms.TowerNumber
-import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SparseTwin004
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Franklin–Rajagopalan space

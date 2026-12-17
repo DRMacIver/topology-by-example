@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Coding a real in the heights of unmarked points (Lemma 3)

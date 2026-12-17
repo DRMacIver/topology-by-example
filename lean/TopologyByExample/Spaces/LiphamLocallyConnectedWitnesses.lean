@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Connected.LocallyConnected
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Six ZFC locally connected Lipham spaces

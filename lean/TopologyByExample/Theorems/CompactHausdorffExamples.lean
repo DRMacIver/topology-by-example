@@ -5,27 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Topology.TietzeExtension
-import TopologyByExample.Spaces.CantorSet
-import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ContinuumCube
-import TopologyByExample.Spaces.LongCircle
-import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
-import TopologyByExample.Spaces.StoneCechNaturals
-import TopologyByExample.Spaces.StoneCechRemainder
-import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UncountablePetalBouquet
-import TopologyByExample.Spaces.UnitInterval
 import TopologyByExample.Theorems.BiconnectedBridgeParacompact
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
-import TopologyByExample.Theorems.FortSpaces
 
 /-!
 # Evaluations of Compact Hausdorff spaces on the study properties

@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.TinyBundle011
-public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 

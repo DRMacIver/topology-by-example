@@ -6,7 +6,6 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.PolishSpacesClassic2
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # TBE-OP-4919: a locally compact noncompact Polish space with the fixed-point property

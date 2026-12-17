@@ -5,18 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.BingPart02
-public import TopologyByExample.Spaces.DeletedDieudonnePlank
-public import TopologyByExample.Spaces.ThomasPlank
-public import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.TinyBundle029
-public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CollectionwisePairs`

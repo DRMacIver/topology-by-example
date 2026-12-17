@@ -5,16 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
 public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
 public import TopologyByExample.Theorems.CompactHausdorffBatch7Yakovlev
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.Lemma
 
 /-!
 # Batch 9 literature exclusion theorems for compact Hausdorff spaces

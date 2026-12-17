@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.RadialMore
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SmallClasses
 
 /-!
 # Bases in chains and selection in Cantor spaces

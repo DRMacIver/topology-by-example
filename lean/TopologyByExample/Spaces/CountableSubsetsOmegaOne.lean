@@ -5,9 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Spaces.VanMillPolBaire.BaireStationary
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SparseTwin044
 
 /-!

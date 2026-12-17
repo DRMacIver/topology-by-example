@@ -5,18 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DiamondScatteredProperties
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.TinyBundle020
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SparseTwin059
 
 /-!
 # Counterexamples to Conjectures 3a and 3b under the diamond principle

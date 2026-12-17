@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Metrizable.Urysohn
 public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.SparseTwin053
 
 /-!

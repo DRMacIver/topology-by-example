@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.DiscreteSubset
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.SparseTwin010

@@ -6,11 +6,6 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import TopologyByExample.Theorems.CountableLocalOrder
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
 public import TopologyByExample.Theorems.Develop
@@ -19,6 +14,7 @@ public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SparseTwin041
 public import TopologyByExample.Theorems.TinyBundle028
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle037`

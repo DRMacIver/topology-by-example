@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MillerBiconnectedSet
-public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.TinyBundle008
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Biconnectedness-preserving refinements of Miller's planar biconnected set

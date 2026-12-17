@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.ScottRanks
 public import TopologyByExample.Theorems.SparseTwin051
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SecondScottSobriety`

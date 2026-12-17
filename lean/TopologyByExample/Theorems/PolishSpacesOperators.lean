@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Data.Nat.Pairing
-import Mathlib.Topology.Homotopy.Contractible
 public import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.Product
-import TopologyByExample.Operators.Sum
 public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.SparseTwin013
 
 /-!
 # Operator transfer theorems for Polish-space properties

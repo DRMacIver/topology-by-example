@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.DenseEmbedding
 public import TopologyByExample.Theorems.SparseTwin085
 
 /-!

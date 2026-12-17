@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.Topology.Baire.CompleteMetrizable
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
 

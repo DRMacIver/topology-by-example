@@ -5,34 +5,17 @@ Authors: Evgenii Pavlov, Lucas Wiman
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-public import Mathlib.Algebra.Group.Basic
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-public import Mathlib.Analysis.Normed.Ring.Units
 public import Mathlib.Combinatorics.Compactness
-public import Mathlib.Data.Fintype.Card
-public import Mathlib.Data.Fintype.Fin
-public import Mathlib.Data.Nat.Init
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.GroupTheory.Commutator.Basic
 public import Mathlib.GroupTheory.FreeGroup.Reduce
-public import Mathlib.Order.Setoid.Basic
 public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
-public import Mathlib.Tactic.Group
-public import Mathlib.Tactic.Order
 public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.Algebra.GroupCompletion
-public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Separation.Regular
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer030`

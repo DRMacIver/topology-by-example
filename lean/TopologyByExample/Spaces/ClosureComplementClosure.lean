@@ -7,11 +7,6 @@ module
 
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.TinyBundle012
-public import TopologyByExample.Spaces.UnitInterval
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.SparseTwin004
-public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # The compact closure in the fourteen-set example

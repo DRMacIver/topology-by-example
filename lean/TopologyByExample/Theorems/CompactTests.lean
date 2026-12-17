@@ -8,19 +8,13 @@ module
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
-public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
-public import TopologyByExample.Spaces.NaturalsContinuumPower
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
 public import TopologyByExample.Spaces.OpcArensFort
-public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Spaces.SparseTwin006
 public import TopologyByExample.Spaces.WeakHilbert
 import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compact tests for closed sets and the diagonal

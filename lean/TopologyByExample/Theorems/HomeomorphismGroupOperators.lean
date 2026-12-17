@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Operator transfer theorems for homeomorphism group properties

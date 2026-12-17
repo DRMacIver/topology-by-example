@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Order.CountableDenseLinearOrder
-public import Mathlib.Order.Sum.Order
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.SparseTwin009
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Further right order representatives

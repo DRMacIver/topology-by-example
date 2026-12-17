@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Spaces.HewittCondensedBernsteinCone
 public import TopologyByExample.Spaces.HewittCondensedComb
 public import TopologyByExample.Spaces.HewittStarDoubledCircle
 public import TopologyByExample.Spaces.HewittTelophase
-public import TopologyByExample.Theorems.ArcConnectedness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # One-point compactifications of Hewitt condensations

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CWHopfBase
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Augmented graded chains in a homogeneous basis

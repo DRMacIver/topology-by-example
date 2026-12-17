@@ -10,8 +10,8 @@ public import TopologyByExample.Theorems.TinyBundle014
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesOperators
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.BouquetClassical`

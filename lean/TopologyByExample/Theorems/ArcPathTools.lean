@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Theorems.SparseTwin014
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Injective paths on the circle

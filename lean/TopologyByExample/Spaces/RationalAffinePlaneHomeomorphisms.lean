@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.SparseTwin025
 import all TopologyByExample.Spaces.SparseTwin025
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!
 # Countably many homeomorphisms of the rational co-line plane

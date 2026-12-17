@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.StoneCech
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.SparseTwin005
 
 /-!
 # `βℕ` with an open point over two free ultrafilters

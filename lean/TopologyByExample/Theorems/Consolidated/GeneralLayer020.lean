@@ -5,19 +5,7 @@ Authors: Evgenii Pavlov, David R. MacIver, Lucas Wiman
 -/
 module
 
-import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import Mathlib.Order.Filter.Cofinite
-import Mathlib.Order.Zorn
-import Mathlib.SetTheory.Cardinal.Continuum
-import Mathlib.Tactic
-public import Mathlib.Topology.Order.IsLUB
 import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer029

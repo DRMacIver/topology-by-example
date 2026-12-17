@@ -5,12 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Separation.PerfectlyNormal
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin016
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A hairy interval

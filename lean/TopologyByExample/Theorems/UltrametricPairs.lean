@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.PiLex
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.PolishSpacesOrderDim
 import all TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.SparseTwin062
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Ultrametric spaces, orders and discrete kernels

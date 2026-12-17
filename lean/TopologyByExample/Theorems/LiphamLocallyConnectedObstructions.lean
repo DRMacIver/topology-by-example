@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.SetTheory.Cardinal.Ordinal
-public import Mathlib.Topology.Compactness.SigmaCompact
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!

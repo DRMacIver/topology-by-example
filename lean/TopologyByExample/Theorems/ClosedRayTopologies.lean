@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Order.Ring.Rat
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin015
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Closed-ray topologies

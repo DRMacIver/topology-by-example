@@ -8,10 +8,8 @@ module
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Spaces.SpecialLuzinMenger
-import TopologyByExample.Theorems.TinyBundle002
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle065`

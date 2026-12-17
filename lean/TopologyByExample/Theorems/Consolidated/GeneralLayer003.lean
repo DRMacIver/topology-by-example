@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.MetricSpace.Basic
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer003`

@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SparseTwin003

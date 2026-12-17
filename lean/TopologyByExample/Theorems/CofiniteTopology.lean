@@ -5,16 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The cofinite topology

@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Finset.Sort
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Spaces.MooreLSpace.HereditarilyLindelof
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.SparseTwin042
-public import TopologyByExample.Theorems.SparseTwin062
 
 /-!
 # `TopologyByExample.Spaces.TsabanDSpace`

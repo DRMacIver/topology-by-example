@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Analysis.Real.Cardinality
-public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.SparseTwin047
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Frontier ZFC Obstruction Theorems for Non-Hausdorff Topology and Domain Theory

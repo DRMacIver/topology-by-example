@@ -5,10 +5,7 @@ Authors: Vinicius de Oliveira Rodrigues, David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Finset.Sort
-public import Mathlib.Logic.Equiv.Fintype
 public import Mathlib.Tactic
-public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import TopologyByExample.Theorems.SparseTwin005
 

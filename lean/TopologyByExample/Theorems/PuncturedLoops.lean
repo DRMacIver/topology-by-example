@@ -6,6 +6,7 @@ Authors: David R. MacIver, Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Null-homotopic punctured loops: boundary versus interior points

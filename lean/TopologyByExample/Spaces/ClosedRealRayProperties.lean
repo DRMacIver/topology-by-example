@@ -5,17 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Compactness.LocallyCompact
-public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.TinyBundle012
-public import TopologyByExample.Spaces.HalfOpenInterval
-public import TopologyByExample.Spaces.UnitInterval
-import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.TinyBundle007
-public import TopologyByExample.Theorems.SparseTwin004
-public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.TinyBundle037
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.ClosedRealRayProperties`

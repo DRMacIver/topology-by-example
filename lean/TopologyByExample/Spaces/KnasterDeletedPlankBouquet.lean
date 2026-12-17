@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
-import TopologyByExample.Theorems.Separation
 
 /-!
 # The Knaster–Kuratowski bouquet over the deleted Tychonoff plank

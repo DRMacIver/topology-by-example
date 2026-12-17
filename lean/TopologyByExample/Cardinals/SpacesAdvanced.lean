@@ -5,10 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Order.Filter.Ultrafilter.Cardinality
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.Instances.Real.Lemmas
 public import TopologyByExample.Cardinals.SpacesCore
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.SorgenfreyLine

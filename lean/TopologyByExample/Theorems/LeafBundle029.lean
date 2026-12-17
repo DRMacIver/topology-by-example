@@ -5,29 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.Germ.Basic
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.PathConnected
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Spaces.SparseTwin008
-public import TopologyByExample.Spaces.SparseTwin034
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.TinyBundle063
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.TinyBundle017
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
-public import TopologyByExample.Theorems.PolishSpacesProperties
 import all TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.TinyBundle039
-public import TopologyByExample.Theorems.SparseTwin007
-public import TopologyByExample.Theorems.TinyBundle024
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle029`

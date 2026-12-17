@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CuratedPruningPass1
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SparseTwin008
 public import TopologyByExample.Theorems.SparseTwin027
 public import TopologyByExample.Theorems.TinyBundle056
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle064`

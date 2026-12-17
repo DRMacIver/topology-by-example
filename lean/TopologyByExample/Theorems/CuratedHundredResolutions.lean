@@ -5,15 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.WellFounded
-public import Mathlib.Topology.Order.LowerUpperTopology
 public import TopologyByExample.Spaces.LeftRay
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.ClosedRayTopologies
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
 
 /-!

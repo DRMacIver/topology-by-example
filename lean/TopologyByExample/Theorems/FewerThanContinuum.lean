@@ -5,8 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.MapConsequences
 
 /-!

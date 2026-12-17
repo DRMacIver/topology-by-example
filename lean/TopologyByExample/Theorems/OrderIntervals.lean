@@ -6,14 +6,10 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.CountableDenseLinearOrder
-public import Mathlib.Order.Hom.Set
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.MonotoneContinuity
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.UnitInterval
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.Paracompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Closed intervals of conditionally complete orders that look like `[0, 1]`

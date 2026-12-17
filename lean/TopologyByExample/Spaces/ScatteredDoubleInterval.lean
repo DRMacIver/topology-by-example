@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.SpecializationPairs
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The scattered double of the unit interval

@@ -8,6 +8,7 @@ module
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Normality of the countable power of the Franklin–Rajagopalan space

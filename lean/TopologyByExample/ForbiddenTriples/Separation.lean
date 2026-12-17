@@ -5,17 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.TinyBundle003
-public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.LeafBundle031
-public import TopologyByExample.Theorems.Refinements
-import TopologyByExample.Theorems.TinyBundle005
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Clopen separation, metrization and compact tests

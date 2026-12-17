@@ -5,19 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.TinyBundle017
-public import TopologyByExample.Spaces.KnasterKuratowskiFan
-public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.TinyBundle018
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CorkscrewDispersionTree`

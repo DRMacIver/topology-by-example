@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Constructions.SumProd
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
 public import TopologyByExample.Theorems.CompleteBiconnectedPart02
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SparseTwin009
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle070`

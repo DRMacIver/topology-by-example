@@ -6,36 +6,16 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-public import Mathlib.SetTheory.Cardinal.Basic
-public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.Spaces.BernsteinConnectedSet
-public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.DomainTheorySpaces
-public import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Theorems.SparseTwin042
-public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
-public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.OrderIntervals
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
-public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
-public import TopologyByExample.Theorems.RightOrderTopologies
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30`

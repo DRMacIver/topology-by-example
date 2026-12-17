@@ -5,14 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Data.Fintype.Sum
-public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
-public import TopologyByExample.Cardinals.SpacesCore
 public import TopologyByExample.Cardinals.SparseTwin005
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # `TopologyByExample.Cardinals.LargePowerPeakCone`

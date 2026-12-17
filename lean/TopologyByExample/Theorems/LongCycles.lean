@@ -5,11 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Logic.Equiv.Fin.Rotate
-public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin042
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Long cycles on second countable totally separated spaces

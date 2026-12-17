@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Theorems.HewittBaseCondensation
 
 /-!

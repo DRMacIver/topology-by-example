@@ -9,8 +9,6 @@ public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Spaces.TinyBundle007
 import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SparseTwin002
 public import TopologyByExample.Theorems.SparseTwin085
 
 /-!

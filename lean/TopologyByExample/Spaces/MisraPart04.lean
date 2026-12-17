@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Connected.LocallyConnected
-public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart03
-public import TopologyByExample.Theorems.Category
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Misra's spaces and related constructions (part 4)

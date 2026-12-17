@@ -5,40 +5,7 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.BImpliesC
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Assembly
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1
 public import TopologyByExample.Theorems.Morita.ConjecturesBC
-public import TopologyByExample.Theorems.Morita.PerfectlyNormal
-public import TopologyByExample.Theorems.Morita.Reduction
-public import TopologyByExample.Theorems.Morita.Balogh.Assembly
-public import TopologyByExample.Theorems.Morita.Balogh.Cardinals
-public import TopologyByExample.Theorems.Morita.Balogh.Choice
-public import TopologyByExample.Theorems.Morita.Balogh.ChoiceDefs
-public import TopologyByExample.Theorems.Morita.Balogh.Ctrl
-public import TopologyByExample.Theorems.Morita.Balogh.Lemma32
-public import TopologyByExample.Theorems.Morita.Balogh.MainLemma
-public import TopologyByExample.Theorems.Morita.Balogh.Models
-public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
-public import TopologyByExample.Theorems.Morita.Balogh.Orderly
-public import TopologyByExample.Theorems.Morita.Balogh.Prop31
-public import TopologyByExample.Theorems.SparseTwin076
-public import TopologyByExample.Theorems.SparseTwin077
-public import TopologyByExample.Theorems.SparseTwin079
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1Base
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1Facts
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1FactsClaim
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1FactsFour
-public import TopologyByExample.Theorems.Morita.Hurewicz
-public import TopologyByExample.Theorems.TinyBundle004
-public import TopologyByExample.Theorems.Morita.Pairs
-public import TopologyByExample.Theorems.SparseTwin005
-public import TopologyByExample.Theorems.SparseTwin007
-public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SparseTwin010
-public import TopologyByExample.Theorems.SparseTwin059
-public import TopologyByExample.Theorems.SparseTwin078
-public import TopologyByExample.Theorems.SparseTwin080
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Morita`

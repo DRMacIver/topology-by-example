@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.LocallyClosed
-import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.Topology.Order.IntermediateValue
 import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Theorems.Connectedness
 

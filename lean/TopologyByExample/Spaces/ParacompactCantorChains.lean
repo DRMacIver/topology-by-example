@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Instances.Nat
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.TinyBundle008
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Paracompact non-compact strongly connected biconnected spaces

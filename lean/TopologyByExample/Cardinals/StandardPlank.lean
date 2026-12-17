@@ -6,16 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.StandardCofinality
-public import TopologyByExample.Cardinals.StandardLimits
 public import TopologyByExample.Cardinals.StandardLoopCube
-public import TopologyByExample.Cardinals.StandardOrdinals
 public import TopologyByExample.Cardinals.StandardStoneSplit
 import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
 public import TopologyByExample.Spaces.OpenNatTychonoffPlank
-public import TopologyByExample.Spaces.SparseTwin033
-public import TopologyByExample.Theorems.SparseTwin046
 
 /-!
 # `TopologyByExample.Cardinals.StandardPlank`

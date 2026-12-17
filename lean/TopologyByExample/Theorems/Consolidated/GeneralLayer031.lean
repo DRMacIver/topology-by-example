@@ -5,35 +5,15 @@ Authors: Lucas Wiman, Evgenii Pavlov
 -/
 module
 
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Group.Pointwise.Set.Finite
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Complex.OperatorNorm
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Int.Interval
-public import Mathlib.Data.List.Basic
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Card
-public import Mathlib.Order.Filter.CountablyGenerated
-public import Mathlib.Order.Monotone.Basic
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.Tactic.Abel
-public import Mathlib.Tactic.Group
-import Mathlib.Tactic.Linarith
-public import Mathlib.Topology.Algebra.FilterBasis
-public import Mathlib.Topology.Algebra.Group.Pointwise
-public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.ContinuousOn
-public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Separation.Regular
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer031`

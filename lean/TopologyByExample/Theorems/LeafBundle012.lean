@@ -7,39 +7,26 @@ module
 
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BingPart01
-public import TopologyByExample.Spaces.CWStar
-public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.CocountableFibreProperties
-public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.CountableScottLattice
-public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.Gao
-public import TopologyByExample.Spaces.IntegerBroom
-public import TopologyByExample.Spaces.InterlockingInterval
-public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.LambdaProfile
 public import TopologyByExample.Spaces.MisraPart03
-public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.OpenNatKhalimskyOmegaOne
 public import TopologyByExample.Spaces.OpenNatTychonoffPlank
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.RankExtension
-public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Spaces.SparseTwin055
-public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.WeakPPointDeletion
-public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffExamples
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.TinyBundle001
 public import TopologyByExample.Theorems.TailCleanupMainClosures
-public import TopologyByExample.Theorems.TinyBundle031
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Additional main-property closures for small-tail base spaces

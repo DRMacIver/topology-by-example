@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Homotopy.Contractible
 public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.EmbeddedArcs
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Two-ended quadrant

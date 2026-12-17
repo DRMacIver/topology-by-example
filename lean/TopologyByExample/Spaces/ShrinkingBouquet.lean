@@ -5,11 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DomainTheoryProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A locally arc connected space with a countable dispersion set that is not well-filtered

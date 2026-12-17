@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Data.W.Cardinal
 public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 public import TopologyByExample.Spaces.DoubleNovak
 public import TopologyByExample.Spaces.DoubleUltrafilter

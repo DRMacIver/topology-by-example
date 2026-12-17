@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Sober
-public import Mathlib.Topology.Spectral.Prespectral
 public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
 public import TopologyByExample.Theorems.MillerConeBlowUp
 public import TopologyByExample.Theorems.PointGames
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle071`

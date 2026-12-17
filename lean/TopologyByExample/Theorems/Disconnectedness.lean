@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Sequences
-import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.ForcingBaseTwin092
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Discrete, scattered, extremally disconnected and totally path disconnected spaces

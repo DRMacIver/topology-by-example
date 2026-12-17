@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.ForcingBaseTwin006
-public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Cardinals.LargePowerSingularRecipes
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Layer038
 
 /-!

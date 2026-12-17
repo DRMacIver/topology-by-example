@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ComponentHomology
-public import TopologyByExample.Theorems.Develop
 import all TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.TinyBundle029
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Homotopy and dimension of spaces with at most three points

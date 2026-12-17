@@ -5,10 +5,6 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Order.Filter.Ultrafilter.Basic
-import Mathlib.Order.Ideal
-public import Mathlib.Topology.Separation.Hausdorff
 import all TopologyByExample.Spaces.IncidenceActions
 public import TopologyByExample.Spaces.IncidenceExamples
 import all TopologyByExample.Spaces.SparseTwin037

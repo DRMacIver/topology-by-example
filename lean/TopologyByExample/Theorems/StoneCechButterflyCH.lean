@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.TinyBundle016
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.StoneCechButterflyCH`

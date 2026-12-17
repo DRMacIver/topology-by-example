@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import TopologyByExample.Theorems.BinaryCW
 public import TopologyByExample.Theorems.CWNormal
-public import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.ParacompactRealcompactness
 
 /-!

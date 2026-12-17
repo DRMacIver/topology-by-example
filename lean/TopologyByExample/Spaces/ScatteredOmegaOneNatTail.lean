@@ -5,11 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # Scattered product of `[0, 1]` and `ω₁` with a left-order natural tail

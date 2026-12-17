@@ -5,23 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Spectral.Prespectral
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.Indiscrete
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin046
-public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.Lemma
 
 /-!
 # Elementary resolutions from the 1,000-triple size-3 sample audit

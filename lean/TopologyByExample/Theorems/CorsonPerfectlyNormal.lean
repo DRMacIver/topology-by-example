@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.TinyBundle019
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Perfectly normal Corson compact spaces and nonseparable perfectly normal compacta

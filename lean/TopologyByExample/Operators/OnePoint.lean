@@ -5,19 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Topology.Sequences
-import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countability and separation properties of the one-point compactification

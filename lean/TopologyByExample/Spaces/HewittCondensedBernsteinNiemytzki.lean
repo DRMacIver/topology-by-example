@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.TinyBundle017
-public import TopologyByExample.Theorems.TinyBundle018
 
 /-!
 # Hewitt's condensed Bernstein–Niemytzki corkscrew

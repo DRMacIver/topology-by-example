@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.FortissimoSierpinski
-public import TopologyByExample.Spaces.SparseTwin022
-public import TopologyByExample.Theorems.SparseTwin015
-public import TopologyByExample.Theorems.SparseTwin058
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Isolated points and countable intersections of open sets

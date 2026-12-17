@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Data.Set.Card
-import Mathlib.Order.Interval.Finset.Fin
 public import TopologyByExample.Theorems.PiBases
-public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.TriageBatch4Theorems
 
 /-!

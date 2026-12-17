@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable homeomorphism groups and partitions into open sets

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Irreducible
 public import TopologyByExample.Spaces.LargeBlockTrees
 import all TopologyByExample.Spaces.LargeBlockTrees
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Uniquely homogeneous trees from rigid hyperconnected spaces

@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.SigmaCompact
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.SparseTwin028
-public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.TinyBundle011
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle018`

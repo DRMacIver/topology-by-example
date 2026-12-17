@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Theorems.CWComplexExclusionsBase
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
 public import TopologyByExample.Theorems.PolishSpacesOperators2
 public import TopologyByExample.Theorems.TinyBundle024
 public import TopologyByExample.Theorems.TinyBundle030
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle063`

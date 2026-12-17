@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.Metrizable.Urysohn
-public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.SparseTwin024
 public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.TinyBundle013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle020`

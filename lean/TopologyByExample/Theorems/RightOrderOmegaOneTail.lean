@@ -5,18 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The `ω₁` right-order tail extension functor

@@ -5,23 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Data.Set.Finite.Basic
-public import Mathlib.LinearAlgebra.Dimension.Constructions
-public import Mathlib.Logic.Encodable.Basic
-public import Mathlib.Order.Filter.Cofinite
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Connected.Basic
-public import Mathlib.Topology.LocallyFinite
 public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Separation.Regular
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.KanHomotopy`

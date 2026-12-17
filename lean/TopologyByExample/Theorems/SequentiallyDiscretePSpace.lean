@@ -5,13 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Order.LeftRightNhds
-public import Mathlib.Topology.Order.MonotoneConvergence
-public import Mathlib.Topology.Order.T5
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Sequentially discrete radial and linearly ordered spaces are P-spaces

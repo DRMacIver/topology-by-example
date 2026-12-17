@@ -5,7 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.UrysohnsLemma
 
 /-!

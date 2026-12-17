@@ -5,21 +5,12 @@ Authors: Lucas Wiman, Evgenii Pavlov
 -/
 module
 
-public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
-public import Mathlib.MeasureTheory.Measure.Haar.Unique
-public import Mathlib.MeasureTheory.Measure.SeparableMeasure
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.MetricSpace.Isometry
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer015
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer016
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer017
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer020
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer021
-public import TopologyByExample.Theorems.Consolidated.TbeOp4000
-public import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.SparseTwin022
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer022`

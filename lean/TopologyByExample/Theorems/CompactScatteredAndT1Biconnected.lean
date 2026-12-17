@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Order.IntermediateValue
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Paracompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Covering, scattered, and biconnected obstructions

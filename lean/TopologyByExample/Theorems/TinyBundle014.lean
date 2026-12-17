@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.Instances.Nat
-public import Mathlib.Topology.NoetherianSpace
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.TinyBundle007
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle014`

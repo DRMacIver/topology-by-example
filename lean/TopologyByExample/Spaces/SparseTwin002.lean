@@ -5,9 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.PSpaces
 

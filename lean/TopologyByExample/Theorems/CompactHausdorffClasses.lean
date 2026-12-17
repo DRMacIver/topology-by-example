@@ -5,15 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Nat.Nth
-import Mathlib.Order.Zorn
-import Mathlib.SetTheory.Ordinal.Arithmetic
-import TopologyByExample.Spaces.CantorSet
-import TopologyByExample.Spaces.ContinuumCube
-import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.TinyBundle031
 

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesExamples
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # CW-stars: countable and uncountable wedges of unit intervals

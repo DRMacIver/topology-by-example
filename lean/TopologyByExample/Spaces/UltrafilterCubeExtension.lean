@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
-public import Mathlib.Topology.Compactness.LocallyCompact
 
 /-!
 # A locally compact biconnected space with no countable dispersion set

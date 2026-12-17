@@ -5,16 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Topology.Compactness.Compact
-public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Theorems.ArcConnectedness
-import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
-import TopologyByExample.Theorems.Separation
 
 /-!
 # The Sierpiński circle

@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Interval.Set.OrdConnectedComponent
-public import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
-public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CutPoints`

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Finite injective coordinate codes for Stone's theorem

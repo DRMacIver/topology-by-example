@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.TinyBundle034
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Remaining transfer theorems for open and closed extensions

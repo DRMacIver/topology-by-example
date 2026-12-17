@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.DiscreteSubset
-import Mathlib.Topology.ExtremallyDisconnected
-import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.Separation.Basic
 import Mathlib.Topology.WithTopology
 public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin046`

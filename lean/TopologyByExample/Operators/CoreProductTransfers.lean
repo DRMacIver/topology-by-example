@@ -5,28 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Sequences
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.CoherentFan
-public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Spaces.VanMillPolBaire.BaireStationary
 public import TopologyByExample.Spaces.VanMillPolBaire.Product
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Remaining transfer theorems and counterexamples for binary products

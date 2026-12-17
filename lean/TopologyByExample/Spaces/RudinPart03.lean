@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart02
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CollectionwiseNormal
-public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.SparseTwin058
 public import TopologyByExample.Theorems.RealUltrafilters
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Rudin's Dowker and related spaces (part 3)

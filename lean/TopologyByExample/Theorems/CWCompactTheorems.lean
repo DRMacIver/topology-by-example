@@ -5,16 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.GroupTheory.Finiteness
-public import Mathlib.RingTheory.Noetherian.Basic
-public import Mathlib.Topology.CWComplex.Classical.Finite
-public import Mathlib.Topology.Homotopy.HSpaces
-public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Foundational theorems for compact CW-complexes

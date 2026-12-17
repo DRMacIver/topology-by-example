@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.CompleteErdosSpaceSwaps
 public import TopologyByExample.Spaces.ErdosNormExtension
-public import TopologyByExample.Theorems.SparseTwin042
 
 /-!
 # Compact-open composition on the Erdős norm-graph extension

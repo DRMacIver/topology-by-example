@@ -5,20 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.Order.Prod.Lex.Basic
-public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.IndecomposableExamples
-public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SparseTwin011
-public import TopologyByExample.Spaces.SparseTwin014
-public import TopologyByExample.Spaces.SparseTwin018
 public import TopologyByExample.Spaces.SparseTwin038
 public import TopologyByExample.Spaces.Torus
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesExamples
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Polish-study evaluations for classic spaces (part 1)

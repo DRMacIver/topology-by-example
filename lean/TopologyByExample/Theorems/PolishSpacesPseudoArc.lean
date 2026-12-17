@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.MetricSpace.Thickening
-public import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Theorems.TinyBundle045
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Polish study properties of the pseudo-arc

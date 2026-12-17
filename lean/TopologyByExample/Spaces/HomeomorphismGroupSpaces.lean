@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.LowerUpperTopology
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.RightOrderTopologies

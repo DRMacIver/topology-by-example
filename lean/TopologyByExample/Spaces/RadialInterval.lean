@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.SparseTwin008
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The radial interval topology

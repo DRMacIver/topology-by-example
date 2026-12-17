@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import TopologyByExample.Theorems.PolishBiconnectedVL.HeightCoding
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.PolishBiconnectedVL.CoanalyticInduction`

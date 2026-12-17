@@ -6,13 +6,13 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.FiniteSupportExtension
-import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.SparseTwin046
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Finite support extensions of cocountable spaces

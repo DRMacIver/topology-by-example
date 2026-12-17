@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CorkscrewDispersionTree
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Additional separation and dispersion properties of the corkscrew dispersion tree

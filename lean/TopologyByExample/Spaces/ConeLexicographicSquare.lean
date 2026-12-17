@@ -5,24 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.UnitInterval
-import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.TinyBundle019
-import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The cone over the lexicographic square

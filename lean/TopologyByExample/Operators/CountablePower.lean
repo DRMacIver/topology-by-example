@@ -5,19 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Compactness.CountablyCompact
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.MetricSpace.PiNat
 public import TopologyByExample.Operators.Product
-import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SparseTwin009
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable powers

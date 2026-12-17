@@ -8,7 +8,6 @@ module
 public import Mathlib.GroupTheory.SemidirectProduct
 import all TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.SignSphereHomotopy
-public import TopologyByExample.Theorems.SparseTwin031
 
 /-!
 # A finite space with finite nonabelian fundamental group

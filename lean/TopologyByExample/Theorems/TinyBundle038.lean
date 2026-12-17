@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.SimpleProducts
-public import TopologyByExample.Theorems.ArcPathTools
-public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.TinyBundle035
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle038`

@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.LocalProperties
 
 /-!
 # $C$-spaces, Scott spaces, quasi-sober spaces and $k_2$-Hausdorff spaces

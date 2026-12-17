@@ -5,8 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Order.FixedPoints
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties

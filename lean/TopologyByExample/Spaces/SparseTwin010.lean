@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
-public import Mathlib.Data.Nat.Pairing
 public import Mathlib.NumberTheory.PrimeCounting
 public import TopologyByExample.Spaces.BabelCube
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin010`

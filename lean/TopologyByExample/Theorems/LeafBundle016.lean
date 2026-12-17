@@ -5,60 +5,29 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Ordinal
-public import Mathlib.Topology.Algebra.Group.Defs
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.GDelta.MetrizableSpace
-import Mathlib.Topology.ShrinkingLemma
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Operators.CofinitePoint
-public import TopologyByExample.Operators.PointwiseFunctionSpace
-public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
-public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
 public import TopologyByExample.Spaces.KnasterDeletedCorkscrewBouquet
 public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
 public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
 public import TopologyByExample.Spaces.KnasterNyikosBouquet
-public import TopologyByExample.Spaces.KnasterOmegaOneBouquet
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 public import TopologyByExample.Spaces.KnasterRudinBouquet
 public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
-public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
-public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
-public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.StoneCechRemainder
-public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Theorems.BouquetClassical
 import all TopologyByExample.Theorems.BridgeClassicalProfiles
-public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.Collectionwise
 import all TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.TinyBundle001
 import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.TinyBundle027
-public import TopologyByExample.Theorems.HasClosedPoint
-import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.TinyBundle038
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.TinyBundle005
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.ProximalCovers
 import all TopologyByExample.Theorems.ProximalCovers
 public import TopologyByExample.Theorems.SampleTrivialResolutions
-public import TopologyByExample.Theorems.TinyBundle029
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.TinyBundle003
 public import TopologyByExample.Theorems.TinyBundle015
 public import TopologyByExample.Vendor.TallIdealPart01
 

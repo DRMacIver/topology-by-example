@@ -5,11 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Data.Fintype.Pi
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.SparseTwin036
 
 /-!

@@ -7,14 +7,9 @@ module
 
 import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Analysis.Normed.Module.WeakDual
-import Mathlib.Order.Interval.Set.IsoIoo
-import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TopologyByExample.Cardinals.SpacesCore
-import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Theorems.Consolidated.Sapirovskii
-import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.DeLaVega.ClosingOff
-public import TopologyByExample.Theorems.GridProperties
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer001`

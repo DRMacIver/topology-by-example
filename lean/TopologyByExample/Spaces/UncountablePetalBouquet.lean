@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Order.Compact
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.SparseTwin012

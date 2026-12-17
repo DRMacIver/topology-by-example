@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Spaces.CountableDeletion
 public import TopologyByExample.Spaces.RigidAttachments
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Rigidity and dispersion sets under countable deletion

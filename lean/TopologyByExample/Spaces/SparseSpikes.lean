@@ -7,10 +7,10 @@ module
 
 public import Mathlib.Analysis.Calculus.Darboux
 public import Mathlib.Analysis.Calculus.Deriv.Slope
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin085
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The real line refined by thin spikes

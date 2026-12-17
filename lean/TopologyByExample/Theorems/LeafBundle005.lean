@@ -5,33 +5,13 @@ Authors: The Formal Conjectures Authors, David R. MacIver
 -/
 module
 
-public import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Topology.Algebra.Module.Basic
-public import Mathlib.Topology.Order
-public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Axioms.SetTheoryFoundation
 import all TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
-public import TopologyByExample.Spaces.EverywhereDoubledLine
-public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.SparseTwin027
-public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.TinyBundle030
 public import TopologyByExample.Theorems.CompactHausdorffBatch9Exclusions
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.TinyBundle048
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.TinyBundle018
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DowkerTransfers
 import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
@@ -39,13 +19,7 @@ public import TopologyByExample.Theorems.MengerTree
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.PointGames
 import all TopologyByExample.Theorems.PointGames
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin007
-import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SparseTwin042
-public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.SparseTwin091
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle005`

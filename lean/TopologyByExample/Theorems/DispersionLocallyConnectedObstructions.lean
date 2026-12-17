@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.PathConnected
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Obstructions for locally connected spaces with a dispersion point

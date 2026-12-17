@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.LinearAlgebra.FreeModule.PID
-public import Mathlib.Topology.Covering.Quotient
-public import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Theorems.CWCompact1D
-public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWTorsion
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CWTorus`

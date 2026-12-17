@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Tactic.FunProp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Topology.Instances.CantorSet
-public import Mathlib.Topology.Piecewise
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Theorems.TinyBundle045
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.MillerPlaneContinuum`

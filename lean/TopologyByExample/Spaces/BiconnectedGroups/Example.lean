@@ -5,25 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Fin.VecNotation
 import Mathlib.LinearAlgebra.Countable
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Order.Zorn
-public import Mathlib.SetTheory.Cardinal.Continuum
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Maps.Proper.Basic
-public import Mathlib.Topology.MetricSpace.Polish
-import Mathlib.Topology.MetricSpace.Pseudo.Pi
-public import Mathlib.Topology.Perfect
 public import TopologyByExample.Spaces.BiconnectedGroups.DiscreteMark
-public import TopologyByExample.Spaces.BiconnectedGroups.Parabola
-public import TopologyByExample.Spaces.BiconnectedGroups.Recursion
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PolishSpacesExamples
-import TopologyByExample.Theorems.SparseTwin007
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.BiconnectedGroups.Example`

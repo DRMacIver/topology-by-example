@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.GroupTheory.FreeGroup.Reduce
 public import Mathlib.Order.Filter.Cocardinal
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.SetTheory.Cardinal.Free
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.CutPoints
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.WeaklyLindelof
 

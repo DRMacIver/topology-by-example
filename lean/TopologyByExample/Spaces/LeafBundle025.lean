@@ -5,25 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Data.Set.SymmDiff
-public import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Spaces.ClusterSequenceBase
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.CozeroComplements
 import all TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 import all TopologyByExample.Theorems.CozeroMore
-public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic1
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle025`

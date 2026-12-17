@@ -5,13 +5,13 @@ Authors: Deklan Webster
 -/
 module
 
-import Mathlib.Topology.DiscreteSubset
 public import TopologyByExample.Spaces.RigidCW
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.BinaryCW
-import TopologyByExample.Theorems.CWComplexExclusions
 import TopologyByExample.Theorems.PathToArc
 import TopologyByExample.Theorems.PolishSpacesOperators
+import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.CWComplexExclusionsBase
 
 /-!
 # Connected components of the rigid CW complex

@@ -6,13 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.HahnMazurkiewicz
-public import TopologyByExample.Theorems.SparseTwin003
-public import TopologyByExample.Theorems.SparseTwin011
-public import TopologyByExample.Theorems.SparseTwin017
-public import TopologyByExample.Theorems.TinyBundle037
-public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.TinyBundle047
-import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle052`

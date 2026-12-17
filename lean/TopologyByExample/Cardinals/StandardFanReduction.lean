@@ -5,16 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.StandardLimits
 public import TopologyByExample.Cardinals.StandardMixedProducts
 public import TopologyByExample.Cardinals.StandardPlank
 public import TopologyByExample.Cardinals.StandardSequentialFan
 import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
-public import TopologyByExample.Spaces.NaturalsContinuumPower
-public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # `TopologyByExample.Cardinals.StandardFanReduction`

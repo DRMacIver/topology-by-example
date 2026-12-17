@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Homotopy.Contractible
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Contractions and fixed points from specialisation extrema

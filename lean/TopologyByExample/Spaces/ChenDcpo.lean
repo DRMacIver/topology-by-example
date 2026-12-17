@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.TinyBundle020
 public import TopologyByExample.Theorems.SecondScottSobriety
-public import TopologyByExample.Theorems.SparseTwin051
 
 /-!
 # A compact second-countable core-compact non-sober Scott dcpo

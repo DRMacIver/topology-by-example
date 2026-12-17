@@ -5,12 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.MooreLSpace.HereditarilyLindelof
 public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
 public import TopologyByExample.Spaces.MooreLSpace.Oscillation
-public import TopologyByExample.Spaces.SparseTwin014
-public import TopologyByExample.Spaces.SparseTwin032
-public import TopologyByExample.Spaces.SparseTwin049
 public import TopologyByExample.Spaces.MooreLSpace.Space
 
 /-!

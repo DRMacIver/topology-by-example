@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Rigid continuum cube

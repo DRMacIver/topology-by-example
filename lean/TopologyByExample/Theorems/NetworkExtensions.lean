@@ -5,17 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.OpcRationals
-public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.SparseTwin006
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
-public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.NetworkValues
-public import TopologyByExample.Theorems.Paracompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # k-networks on extensions

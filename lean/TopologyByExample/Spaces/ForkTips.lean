@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.ForkTools
-import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.SparseTwin046
 

@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Paracompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The deleted Tychonoff plank

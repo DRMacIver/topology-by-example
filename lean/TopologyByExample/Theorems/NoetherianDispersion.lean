@@ -6,9 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 import Mathlib.Data.Set.Card.Arithmetic
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.TinyBundle048
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Dispersion sets and biconnectedness in Noetherian spaces

@@ -6,8 +6,6 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.Morita.Balogh.ChoiceDefs
-public import TopologyByExample.Theorems.SparseTwin010
-public import TopologyByExample.Theorems.SparseTwin076
 
 /-!
 # Balogh's spaces: the closure sets replacing elementary submodels

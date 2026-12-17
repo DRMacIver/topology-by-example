@@ -5,12 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Basic.Denumerable
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Spaces.OmegaOne
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0149`

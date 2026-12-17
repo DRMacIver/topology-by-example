@@ -6,30 +6,19 @@ Authors: Evgenii Pavlov, David R. MacIver, Lucas Wiman
 module
 
 public import Mathlib.Algebra.Module.CharacterModule
-import Mathlib.Analysis.Normed.Group.Quotient
-import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Analysis.Normed.Module.WeakDual
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
-import Mathlib.Topology.Baire.Lemmas
-import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.MooreLSpace.Oscillation
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Spaces.SparseTwin013
-public import TopologyByExample.Spaces.SparseTwin032
 public import TopologyByExample.Spaces.SparseTwin043
 import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotient
 public import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.DeLaVega.Pseudobase
 public import TopologyByExample.Theorems.DowkerAlephTwo.Combinatorics
 public import TopologyByExample.Theorems.ScottBridge
-public import TopologyByExample.Theorems.SparseTwin023
-public import TopologyByExample.Theorems.SparseTwin064
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer012`

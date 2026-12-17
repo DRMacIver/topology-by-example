@@ -5,16 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Order.Prod.Lex.Basic
-public import Mathlib.Order.WellFoundedSet
-public import Mathlib.Topology.Compactness.Compact
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # First-countable ZFC Corson non-Eberlein compactum and Eberlein covering structure

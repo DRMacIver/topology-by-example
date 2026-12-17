@@ -5,33 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.ShrinkingLemma
-import Mathlib.Topology.TietzeExtension
-public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosureComplementClosure
-import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
-public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Spaces.RealProjectivePlane
-public import TopologyByExample.Spaces.SparseTwin018
-public import TopologyByExample.Spaces.UniversalDendrite
 public import TopologyByExample.Theorems.BinaryCW
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWNormal
-import TopologyByExample.Theorems.TinyBundle055
 public import TopologyByExample.Theorems.DimensionPairs
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.TinyBundle066
 public import TopologyByExample.Theorems.FiniteZeroCover
-import TopologyByExample.Theorems.HomeomorphismGroupExamples
-import TopologyByExample.Theorems.HomeomorphismGroupOperators
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 import all TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import all TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.TinyBundle020
-import TopologyByExample.Theorems.SparseTwin042
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle003`

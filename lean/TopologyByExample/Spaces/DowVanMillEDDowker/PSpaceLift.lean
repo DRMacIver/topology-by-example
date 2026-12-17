@@ -6,10 +6,10 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.DowVanMillEDDowker.CantorCube
 public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Theorems.PSpaces
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Lifting a normal P-space into an extremally disconnected compactum

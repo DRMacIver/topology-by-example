@@ -5,24 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.BoxRealPower
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
-public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
-public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Spaces.NaturalsContinuumPower
-public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
-public import TopologyByExample.Spaces.OpcArensFort
-public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.ThomasPlank
-public import TopologyByExample.Spaces.WeakHilbert
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompleteBiconnectedPart02
-public import TopologyByExample.Theorems.FortSpaces
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The α-properties of converging sets

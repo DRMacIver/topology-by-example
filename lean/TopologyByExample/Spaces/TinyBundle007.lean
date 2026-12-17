@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Instances.Irrational
 public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.OmegaOnePlusOne

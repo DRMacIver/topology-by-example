@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.CWThetaProductsCircle
 public import TopologyByExample.Spaces.TinyBundle020
-public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.PolishSpacesOperators
 
 /-!

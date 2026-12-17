@@ -5,11 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Spaces.TinyBundle014
-public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.MetricRealcompactness
-public import TopologyByExample.Theorems.SparseTwin022
 
 /-!
 # A meagre realcompact space with a dispersion point

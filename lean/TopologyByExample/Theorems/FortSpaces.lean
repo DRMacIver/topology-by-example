@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Order.SuccPred.Nat
 public import Mathlib.SetTheory.Ordinal.Topology
-import Mathlib.Topology.Instances.Discrete
 public import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin012
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Fort spaces

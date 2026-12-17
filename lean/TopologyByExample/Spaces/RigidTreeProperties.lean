@@ -5,29 +5,17 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.GDelta.Basic
 import Mathlib.Topology.Separation.Connected
 public import TopologyByExample.Spaces.OrderedRigidity
 public import TopologyByExample.Spaces.RigidBranch
 public import TopologyByExample.Spaces.SparseTwin050
 public import TopologyByExample.Theorems.ApexConsequences
-public import TopologyByExample.Theorems.BranchP
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableClosed
 public import TopologyByExample.Theorems.CountableObstructions
 public import TopologyByExample.Theorems.DenseApex
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.OrderedCountableClosed
 public import TopologyByExample.Theorems.OrderedTreeProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin043
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # `TopologyByExample.Spaces.RigidTreeProperties`

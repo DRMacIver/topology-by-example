@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SparseTwin006
-public import TopologyByExample.Theorems.SparseTwin029
 public import TopologyByExample.Theorems.LocalOrderHomology
-public import TopologyByExample.Spaces.CWManifoldLandmarks
 import all TopologyByExample.Theorems.PairLoops
 
 /-!

@@ -5,20 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Monotone.Basic
-public import Mathlib.SetTheory.Cardinal.Aleph
-public import Mathlib.SetTheory.Cardinal.Ordinal
-public import Mathlib.Topology.MetricSpace.ProperSpace
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.SparseTwin017
-public import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.TinyBundle016
 public import TopologyByExample.Theorems.TinyBundle033
 public import TopologyByExample.Theorems.TinyBundle045
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle047`

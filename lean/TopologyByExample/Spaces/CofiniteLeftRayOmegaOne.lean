@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Set.Countable
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.Compact
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 
 /-!
 # The join of the cofinite and left ray topologies on `ω₁`

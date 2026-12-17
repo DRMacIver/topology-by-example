@@ -5,7 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import TopologyByExample.Spaces.CountableExceptionHedgehog
 public import TopologyByExample.Theorems.Submetrizable
 

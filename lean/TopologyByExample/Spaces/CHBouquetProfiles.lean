@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Theorems.TinyBundle072
-public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
 public import TopologyByExample.Theorems.TinyBundle038
 public import TopologyByExample.Theorems.TinyBundle070
-public import TopologyByExample.Theorems.SparseTwin044
 
 /-!
 # Three biconnected spaces under the continuum hypothesis

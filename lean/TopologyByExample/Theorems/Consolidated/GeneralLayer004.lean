@@ -5,8 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Complex.Circle
-public import Mathlib.Topology.Maps.Proper.Basic
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Theorems.SparseTwin017
 

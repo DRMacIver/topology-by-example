@@ -5,10 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.Haar.Basic
 public import TopologyByExample.Theorems.CompactAbelian.L2ConvolutionCompact
 public import TopologyByExample.Theorems.SparseTwin008
-public import TopologyByExample.Theorems.SparseTwin012
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Characters separate the points of a compact Hausdorff abelian group

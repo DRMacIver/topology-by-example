@@ -10,8 +10,6 @@ import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.FewerThanContinuum
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # Local properties of Euclidean and half-space charts

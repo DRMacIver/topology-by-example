@@ -5,22 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.NestedIntervalContinuum
-public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SparseTwin029
 public import TopologyByExample.Theorems.ClosedRayTopologies
-public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.SecondLimitOrdinal
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin046
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Door, Toronto and Artinian spaces

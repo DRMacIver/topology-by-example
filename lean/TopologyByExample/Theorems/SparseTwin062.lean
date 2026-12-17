@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.Homeomorph.Defs
-public import Mathlib.Topology.Homeomorph.Lemmas
 public import TopologyByExample.Theorems.SparseTwin002
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin062`

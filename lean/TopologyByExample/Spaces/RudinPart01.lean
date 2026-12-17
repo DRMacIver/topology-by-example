@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Cardinal.Ordinal
 public import Mathlib.SetTheory.Cardinal.Regular
 public import Mathlib.SetTheory.Ordinal.FundamentalSequence
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.DenseEmbedding
-public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.SparseTwin003
 

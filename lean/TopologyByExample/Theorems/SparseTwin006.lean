@@ -5,40 +5,17 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Algebra.Order.Floor.Ring
-public import Mathlib.Algebra.Order.Ring.Abs
-public import Mathlib.Data.Int.Basic
-public import Mathlib.Data.Set.Finite.Lattice
-public import Mathlib.Order.ConditionallyCompleteLattice.Basic
-public import Mathlib.Order.Filter.Ultrafilter.Basic
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.Covering.Quotient
-public import Mathlib.Topology.DenseEmbedding
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.MetricSpace.Closeds
-public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Topology.Perfect
 public import Mathlib.Topology.Separation.GDelta
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Sequences
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin006`

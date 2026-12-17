@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
 public import TopologyByExample.Cardinals.TinyBundle005
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Character above the size of a space larger than the continuum

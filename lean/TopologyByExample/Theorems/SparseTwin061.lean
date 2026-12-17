@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Homeomorph.Lemmas
 public import TopologyByExample.Theorems.SparseTwin062
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin061`

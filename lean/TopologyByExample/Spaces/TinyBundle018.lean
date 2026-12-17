@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Spaces.CompleteErdosInfinityHomeomorphisms
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.UniformBridgeTree
-public import TopologyByExample.Theorems.CollectionwiseNormal
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle018`

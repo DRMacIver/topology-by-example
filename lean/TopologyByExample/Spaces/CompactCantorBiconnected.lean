@@ -5,17 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Connected.LocallyConnected
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
-public import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.TinyBundle008
 

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.HewittCondensedBernsteinNiemytzki
-public import TopologyByExample.Theorems.SparseTwin044
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin041`

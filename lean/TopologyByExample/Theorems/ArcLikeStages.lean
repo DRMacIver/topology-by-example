@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Topology.ContinuousMap.Compact
 public import TopologyByExample.Theorems.TinyBundle037
-public import TopologyByExample.Theorems.SequentialInverseLimit
-public import TopologyByExample.Theorems.SparseTwin003
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.ArcLikeStages`

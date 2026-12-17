@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SparseTwin011
 import all TopologyByExample.Theorems.SparseTwin011
 public import TopologyByExample.Spaces.BaloghLayers
 public import TopologyByExample.Theorems.GDeltaProperties
-public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RealcompactFibres
-import TopologyByExample.Theorems.EngelkingIntegration
 
 /-!
 # A marked layered Dowker space

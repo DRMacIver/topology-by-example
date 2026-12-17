@@ -6,24 +6,14 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Quaternion
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.LinearAlgebra.Quotient.Basic
-public import Mathlib.Topology.Covering.Quotient
 public import TopologyByExample.Spaces.CWCircleBase
-public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.ClosedHalfPlane
-public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.Plane
-public import TopologyByExample.Spaces.SparseTwin001
-public import TopologyByExample.Spaces.RealProjectivePlane
-public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.Torus
-public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # CW-complex manifold landmarks, Hurewicz exclusions, `S³`, and `ℝP³`

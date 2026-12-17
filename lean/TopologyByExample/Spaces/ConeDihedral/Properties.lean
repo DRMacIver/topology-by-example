@@ -5,22 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Order.Ring.Int
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
-public import Mathlib.Order.Filter.Cofinite
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Homeomorph.Defs
-public import Mathlib.Topology.Irreducible
-public import Mathlib.Topology.Separation.Basic
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.SparseTwin008
-public import TopologyByExample.Theorems.SparseTwin042
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.ConeDihedral.Properties`

@@ -5,14 +5,10 @@ Authors: Deklan Webster, David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Ordinal.Rank
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin024`

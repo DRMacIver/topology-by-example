@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import TopologyByExample.Theorems.SparseTwin008
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.MillerStripGraphs`

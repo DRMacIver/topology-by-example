@@ -5,20 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PrueferPart01
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Order.IsLUB
-public import TopologyByExample.Spaces.GoodManifoldPart01
-public import TopologyByExample.Spaces.GoodManifoldPart02
 public import TopologyByExample.Spaces.GoodManifoldPart03
-public import TopologyByExample.Theorems.TinyBundle007
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.TinyBundle041
 public import TopologyByExample.Theorems.PrueferPart02
-public import TopologyByExample.Theorems.SparseTwin003
-public import TopologyByExample.Theorems.SparseTwin004
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Good's manifold and Prüfer-attached spaces (part 4)

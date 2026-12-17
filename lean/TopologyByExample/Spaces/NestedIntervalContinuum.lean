@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.WithTopology
 public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Theorems.SparseTwin009

@@ -5,22 +5,8 @@ Authors: Vinicius de Oliveira Rodrigues, David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Group.Tannery
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Finset.Sort
-public import Mathlib.Data.Set.Finite.Basic
-public import Mathlib.Tactic
-public import Mathlib.Tactic.Convert
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Algebra.InfiniteSum.Order
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import TopologyByExample.Theorems.SparseTwin005
 public import TopologyByExample.Theorems.SparseTwin087
 
 /-!

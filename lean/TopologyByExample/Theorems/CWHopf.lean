@@ -5,20 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Nat.Factorization.Induction
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.GroupTheory.FiniteAbelian.Basic
-public import Mathlib.LinearAlgebra.Trace
-public import Mathlib.Topology.Homotopy.HSpaces
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.CWHopfBase
 public import TopologyByExample.Theorems.CWHopfProducts
 public import TopologyByExample.Theorems.CWHopfProjection
-public import TopologyByExample.Theorems.CWHopfTensorMap
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
 public import TopologyByExample.Theorems.SparseTwin029
 import TopologyByExample.Theorems.SparseTwin032
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CWHopf`

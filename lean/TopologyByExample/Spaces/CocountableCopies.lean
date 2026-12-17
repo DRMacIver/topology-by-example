@@ -9,9 +9,6 @@ public import TopologyByExample.Spaces.UltraconnectedSupports
 import all TopologyByExample.Spaces.UltraconnectedSupports
 import all TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.PairLoops
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin031
-public import TopologyByExample.Theorems.SpecializationContractions
 
 /-!
 # Cocountably many copies in each central neighbourhood

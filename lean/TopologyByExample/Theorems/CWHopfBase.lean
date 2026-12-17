@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.SparseTwin033
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Coefficients for the Hopf algebra argument

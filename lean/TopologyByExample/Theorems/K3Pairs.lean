@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.RadialMore

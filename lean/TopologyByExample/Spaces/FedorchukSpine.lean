@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.CollapsedSpine
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable tightness for the compactified collapsed spine

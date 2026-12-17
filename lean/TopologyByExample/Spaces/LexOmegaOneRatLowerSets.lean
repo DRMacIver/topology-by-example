@@ -5,12 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Order.CountableDenseLinearOrder
-public import Mathlib.Order.Hom.Lex
-public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.HereditaryCovering
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # A homogeneous hereditarily separable space that is not hereditarily Lindelöf

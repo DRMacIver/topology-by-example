@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.TinyBundle053
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Paracompactness of the ultrafilter bridge tree

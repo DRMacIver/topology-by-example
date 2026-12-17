@@ -5,11 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Order.Real
-public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
 public import TopologyByExample.Spaces.KModifiedMiller
 public import TopologyByExample.Spaces.MixedRay
@@ -21,14 +16,9 @@ public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.SparseTwin025
 import all TopologyByExample.Spaces.SparseTwin025
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for ten base spaces

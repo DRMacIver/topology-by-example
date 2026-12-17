@@ -5,10 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Data.ENat.Lattice
-public import Mathlib.Order.FixedPoints
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Instances.RatLemmas
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 

@@ -5,20 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Topology.Bases
 public import Mathlib.Topology.MetricSpace.Contracting
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
-public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.DisjointCubes
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
-public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.SparseTwin011
-public import TopologyByExample.Spaces.SparseTwin014
 public import TopologyByExample.Spaces.SparseTwin038
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable dense homogeneity, residual base-space facts, and the Hilbert cube with a tail

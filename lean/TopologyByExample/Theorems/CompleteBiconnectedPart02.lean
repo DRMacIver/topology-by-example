@@ -5,16 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Set.Finite.Basic
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.GDelta.Basic
 public import TopologyByExample.Theorems.CompleteBiconnectedPart01
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.MillerStageCurves
-public import TopologyByExample.Theorems.MillerStripGraphs
-public import TopologyByExample.Theorems.SparseTwin008
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Complete metric biconnected space theorems (part 2)

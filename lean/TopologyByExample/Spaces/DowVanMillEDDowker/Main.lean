@@ -5,9 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Order.Filter.Ultrafilter.Basic
 public import TopologyByExample.Spaces.DowVanMillEDDowker.PSpaceLift
 public import TopologyByExample.Theorems.SparseTwin059
+import Mathlib.Tactic.TypeStar
 
 /-!
 # An extremally disconnected space containing a normal P-space as a closed subspace

@@ -9,6 +9,10 @@ public import Mathlib.Order.PiLex
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin009
+import Aesop.BuiltinRules
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The lexicographic integer power indexed by the countable ordinals

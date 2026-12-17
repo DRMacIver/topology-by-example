@@ -5,10 +5,7 @@ Authors: Deklan Webster, David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.PolishSpacesProperties

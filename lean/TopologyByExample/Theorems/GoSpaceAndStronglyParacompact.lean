@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Spectral.Prespectral
 public import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.OrderExtra
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Values on the doubled ultrafilter space

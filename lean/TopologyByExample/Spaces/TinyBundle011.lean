@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.TinyBundle006
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.SparseTwin085
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle011`

@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Order.CountableDenseLinearOrder
-public import Mathlib.Topology.Order.OrderClosed
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.NetworkExtensions
-public import TopologyByExample.Theorems.Networks
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The long rational ray

@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
-public import TopologyByExample.Theorems.TinyBundle001
-public import TopologyByExample.Theorems.SparseTwin012
 
 /-!
 # A perfectly normal nonmetrizable dispersion-point space

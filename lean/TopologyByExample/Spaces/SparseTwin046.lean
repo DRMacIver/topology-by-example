@@ -6,9 +6,9 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin046`

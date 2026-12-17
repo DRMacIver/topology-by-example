@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.CompactlyCoherentSpace
 import all TopologyByExample.ForbiddenTriples.Games
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!
 # Finite sets in compact neighbourhoods and relative compactness

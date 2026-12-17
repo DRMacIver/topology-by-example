@@ -5,19 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Topology.MetricSpace.PiNat
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.LuzinSets
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Completely normal compact S-space from a Luzin set under `CH`

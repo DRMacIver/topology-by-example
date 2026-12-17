@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.DendriteArcAttachments
-public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.TinyBundle062
 public import TopologyByExample.Theorems.TinyBundle064
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle066`

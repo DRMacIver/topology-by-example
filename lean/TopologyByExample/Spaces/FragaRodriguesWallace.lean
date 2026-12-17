@@ -5,11 +5,10 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman, Dav
 -/
 module
 
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import TopologyByExample.Spaces.SparseTwin011
 public import TopologyByExample.Spaces.Wallace.FullTopologyMain
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.FragaRodriguesWallace`

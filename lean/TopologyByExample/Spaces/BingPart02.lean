@@ -5,19 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
-import TopologyByExample.Theorems.TinyBundle014
-import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
-import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Bing's Examples G and H and derived spaces (part 2)

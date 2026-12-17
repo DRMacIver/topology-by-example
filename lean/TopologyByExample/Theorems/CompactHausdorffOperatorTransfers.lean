@@ -5,26 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Topology.Order.Basic
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Operators.WedgeBlowUpCovering
-public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
-public import TopologyByExample.Theorems.CompactParacompactTransfers
-import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.TinyBundle019
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.TinyBundle023
-public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.UniformConeCovering
-public import TopologyByExample.Theorems.TinyBundle044
-public import TopologyByExample.Theorems.TinyBundle039
-public import TopologyByExample.Theorems.UniformConeTransfers
 
 /-!
 # Additional Compact Hausdorff operator transfer theorems

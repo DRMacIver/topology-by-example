@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Cardinal.Ordinal
-public import Mathlib.Topology.MetricSpace.Perfect
 public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
 
 /-!

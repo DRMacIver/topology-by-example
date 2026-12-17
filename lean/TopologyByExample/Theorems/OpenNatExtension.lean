@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Topology.Compactness.CountablyCompact
-import Mathlib.Topology.Connected.PathConnected
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.BiconnectedObstructions
-import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
-import TopologyByExample.Theorems.Separation
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Extending a space by an upward-closed tail `ℕ`

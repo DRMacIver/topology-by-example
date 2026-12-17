@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.TinyBundle044
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compact perfectly normal uniform cones

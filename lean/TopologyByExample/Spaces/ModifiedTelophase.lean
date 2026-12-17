@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Instances.ENNReal.Lemmas
-public import Mathlib.Topology.Instances.Nat
-public import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.SparseTwin002

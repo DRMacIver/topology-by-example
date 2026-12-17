@@ -5,20 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.CantorBendixson
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.InductiveDimension.Classes
 public import TopologyByExample.Spaces.SparseTwin034
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin053
 public import TopologyByExample.Theorems.Submetrizable
 import Mathlib.SetTheory.Cardinal.Free
 import Mathlib.Topology.Homotopy.Product
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle013`

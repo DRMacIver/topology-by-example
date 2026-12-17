@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
-public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Nyikos–Soukup–Veličković `OCA` tightness and sequential compactness theorems

@@ -5,47 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Order.OrderIsoNat
-import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Compactness.NhdsKer
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.GDelta.Basic
-import Mathlib.Topology.UrysohnsLemma
-import TopologyByExample.Axioms.SetTheoryFoundation
 import all TopologyByExample.Cardinals.Inequalities
-public import TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.TinyBundle056
-public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
-public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.EmbeddedArcs
-public import TopologyByExample.Theorems.FewerThanContinuum
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 import all TopologyByExample.Theorems.PointGames
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.RadialMore
 import all TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.TinyBundle061
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin005
-public import TopologyByExample.Theorems.SparseTwin042
 public import TopologyByExample.Theorems.TelgarskyMenger
 import all TopologyByExample.Theorems.TelgarskyMenger
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.TinyBundle015
 
 /-!

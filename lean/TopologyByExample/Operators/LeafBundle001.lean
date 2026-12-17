@@ -5,36 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.InductiveDimension.Classes
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
-public import Mathlib.Topology.NoetherianSpace
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
-public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.TinyBundle026
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DomainProducts
-public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin047
-public import TopologyByExample.Theorems.TinyBundle003
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Operators.LeafBundle001`

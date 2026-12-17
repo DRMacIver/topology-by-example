@@ -12,6 +12,7 @@ public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.TinyBundle007
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Local arcs and obstructions at multiple origins

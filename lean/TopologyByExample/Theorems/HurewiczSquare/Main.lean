@@ -6,22 +6,10 @@ Authors: Evgenii Pavlov
 module
 
 public import Mathlib.Algebra.Ring.BooleanRing
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Card
-public import Mathlib.MeasureTheory.Measure.Haar.Unique
-public import Mathlib.MeasureTheory.Measure.Prod
-public import Mathlib.MeasureTheory.Measure.Regular
-public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
-public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-public import Mathlib.Topology.Instances.CantorSet
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Theorems.MengerNotHurewicz
-public import TopologyByExample.Theorems.TinyBundle005
-public import TopologyByExample.Theorems.SparseTwin009
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.HurewiczSquare.Main`

@@ -5,11 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.Axioms.Independence.NSVTower
-public import TopologyByExample.Forcing.Examples.OCAModel
-public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 
 /-!
 # Todorčević's Open Coloring Axiom at `ℵ₁` (`OCA(ℵ₁)`): faithfulness and independence

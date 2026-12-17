@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Cardinals.TinyBundle010
 public import TopologyByExample.Cardinals.ForcingBaseTwin006
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # A first-countable Hausdorff space with more than continuum many isolated points

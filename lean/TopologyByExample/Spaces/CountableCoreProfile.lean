@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.TinyBundle010
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Further properties of the countable branch space

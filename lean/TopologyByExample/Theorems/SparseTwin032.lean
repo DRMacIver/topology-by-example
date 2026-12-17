@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Module.Submodule.LinearMap
-public import Mathlib.Algebra.Module.Submodule.Range
-public import Mathlib.GroupTheory.SpecificGroups.Cyclic
-public import Mathlib.LinearAlgebra.Finsupp.Defs
-public import Mathlib.Topology.Homotopy.Lifting
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin032`

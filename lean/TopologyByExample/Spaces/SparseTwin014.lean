@@ -6,40 +6,19 @@ Authors: Deklan Webster, David R. MacIver, Lucas Wiman, Juliane Trianon Fraga,
 -/
 module
 
-public import Mathlib.Algebra.Category.Grp.Injective
-public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.Analysis.Fourier.AddCircleMulti
-public import Mathlib.Analysis.Normed.Group.AddCircle
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Fin.Tuple.Basic
-public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.Data.Nat.Prime.Defs
-public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.MeasureTheory.Group.Integral
 public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
-public import Mathlib.MeasureTheory.Measure.Haar.Basic
-public import Mathlib.Order.Filter.Cofinite
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import Mathlib.Topology.Instances.ZMod
 public import Mathlib.Topology.MetricSpace.Closeds
 public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 public import Mathlib.Topology.MetricSpace.UniformConvergence
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.Sets.VietorisTopology
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin014`

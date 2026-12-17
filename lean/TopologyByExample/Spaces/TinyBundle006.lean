@@ -5,21 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Instances.Irrational
-public import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.TietzeExtension
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Spaces.VaughanSpace
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.TinyBundle011
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle006`

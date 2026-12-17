@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.SparseTwin062
 import Mathlib.Data.Set.FiniteExhaustion
 
 /-!

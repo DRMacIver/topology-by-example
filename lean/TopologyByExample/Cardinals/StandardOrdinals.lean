@@ -9,8 +9,7 @@ public import TopologyByExample.Cardinals.StandardLong
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.AlexandroffPlank
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Spaces.TychonoffPlank
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Cardinal functions on ordinal products

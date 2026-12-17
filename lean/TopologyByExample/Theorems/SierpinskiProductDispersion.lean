@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.SierpinskiProduct
 public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Anticompactness and dispersion sets of products with the Sierpiński space

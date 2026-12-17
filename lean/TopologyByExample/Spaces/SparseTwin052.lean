@@ -5,23 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.CharP.Defs
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Real.Pi.Irrational
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Data.Rat.Denumerable
-public import Mathlib.Topology.Baire.BaireMeasurable
 public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.GDelta.Basic
-import Mathlib.Topology.Instances.Nat
-public import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin052`

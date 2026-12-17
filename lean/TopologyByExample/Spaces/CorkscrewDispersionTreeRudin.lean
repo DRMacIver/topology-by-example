@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Theorems.CorkscrewDispersionTree
-public import TopologyByExample.Theorems.TinyBundle022
-public import TopologyByExample.Theorems.PSpaces
 
 /-!
 # The Tychonoff corkscrew dispersion tree over Rudin's Dowker space

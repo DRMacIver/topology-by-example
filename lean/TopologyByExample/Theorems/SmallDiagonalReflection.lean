@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.ConvergentFreeSequence
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.TinyBundle020
 
 /-!
 # Reflecting Lindelöf covers off a small diagonal

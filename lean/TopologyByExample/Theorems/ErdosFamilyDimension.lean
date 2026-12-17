@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Theorems.ErdosFamily
 import all TopologyByExample.Theorems.ErdosFamily
 public import TopologyByExample.Theorems.FiniteZeroCover
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 
 /-!
 # Dimension bounds for stars with a Polish space of labels

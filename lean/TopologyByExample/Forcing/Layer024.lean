@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.Examples.PFAModel
-public import TopologyByExample.Forcing.Layer021
 public import TopologyByExample.Forcing.Layer022
 public import TopologyByExample.Forcing.Layer023
 

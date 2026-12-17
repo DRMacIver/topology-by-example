@@ -5,22 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Order.Filter.AtTopBot.Basic
-public import Mathlib.Order.Filter.Cofinite
-public import Mathlib.Order.Filter.Ultrafilter.Defs
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Maps.Basic
-public import Mathlib.Topology.NhdsSet
-public import Mathlib.Topology.Order.Basic
-public import Mathlib.Topology.Perfect
-public import TopologyByExample.Theorems.SparseTwin008
 public import TopologyByExample.Theorems.SparseTwin023
 public import TopologyByExample.Theorems.SparseTwin038
-public import TopologyByExample.Theorems.TinyBundle001
-public import TopologyByExample.Theorems.TinyBundle003
 public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.TinyBundle005
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle006`

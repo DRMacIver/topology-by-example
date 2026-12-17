@@ -5,41 +5,26 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.ExtremallyDisconnected
-import Mathlib.Topology.Order.SuccPred
-public import Mathlib.Topology.Spectral.Prespectral
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.GapTransfers
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.CWManifoldLandmarks
 import all TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CofiniteSuspension
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.PeriodicSpectrum
-public import TopologyByExample.Spaces.SparseTwin012
-public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.ThreeColourGraph
-public import TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.BinaryHomology
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DowkerTransfers
 public import TopologyByExample.Theorems.FiniteCovers
 import all TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
-public import TopologyByExample.Theorems.HomologyPairs
 public import TopologyByExample.Theorems.K3Pairs
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.LuzinSets
 import all TopologyByExample.Theorems.PairLoops
 import all TopologyByExample.Theorems.PolishSpacesProperties
 import all TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.ScottPairs
 import TopologyByExample.Theorems.SparseTwin001
-public import TopologyByExample.Theorems.SpecializationContractions
 public import TopologyByExample.Theorems.StronglyConnectedHomology
 public import TopologyByExample.Theorems.WeakSphere
 

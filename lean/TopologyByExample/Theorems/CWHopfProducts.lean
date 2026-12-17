@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CWHopfChains
-public import TopologyByExample.Theorems.CWHopfMorphism
 public import TopologyByExample.Theorems.CWHopfTensorMap
 public import TopologyByExample.Theorems.CWHopfTotal
 

@@ -8,12 +8,8 @@ module
 public import TopologyByExample.Cardinals.TinyBundle008
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
-public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
-public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
-public import TopologyByExample.Spaces.SparseTwin012
 
 /-!
 # Cantor cubes, Tychonoff cubes and finite supports

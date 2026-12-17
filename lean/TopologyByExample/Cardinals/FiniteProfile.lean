@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Antichain
-public import Mathlib.Order.ConditionallyCompleteLattice.Finset
-public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.Cardinals.TinyBundle002
 
 /-!

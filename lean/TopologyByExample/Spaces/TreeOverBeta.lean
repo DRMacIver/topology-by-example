@@ -5,8 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactification.StoneCech
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.Disconnectedness
 

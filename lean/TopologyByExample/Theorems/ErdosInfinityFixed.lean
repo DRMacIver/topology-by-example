@@ -5,15 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Continuous
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Topology.LocallyFinite
-public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
-public import TopologyByExample.Spaces.TinyBundle014
-public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
-public import TopologyByExample.Spaces.TinyBundle013
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.ErdosInfinityFixed`

@@ -6,10 +6,9 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Axioms.Independence.BinarySouslinTree
-public import TopologyByExample.Axioms.Independence.Joint
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Forcing.Layer017
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Axioms.Independence.MartinAxiomAleph1`

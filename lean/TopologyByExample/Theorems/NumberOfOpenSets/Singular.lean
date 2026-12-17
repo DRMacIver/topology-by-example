@@ -5,10 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.SetTheory.Ordinal.FundamentalSequence
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Theorems.NumberOfOpenSets.Directed
 

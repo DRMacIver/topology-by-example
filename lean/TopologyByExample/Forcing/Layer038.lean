@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.ForcingBaseTwin006
-import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.Layer025
 public import TopologyByExample.Forcing.Layer037
 
 /-!

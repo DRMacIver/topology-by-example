@@ -5,18 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.Data.ZMod.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Algebra.Group.Subgroup
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.MetricSpace.Perfect
-public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Spaces.TinyBundle002
 
 /-!

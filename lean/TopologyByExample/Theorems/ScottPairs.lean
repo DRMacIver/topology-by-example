@@ -7,10 +7,7 @@ module
 
 public import TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DomainTheoryCore
 import all TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.SmallClasses
 
 /-!
 # Paths in Scott spaces and a power of the Sierpiński space

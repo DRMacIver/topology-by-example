@@ -5,17 +5,11 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-import Mathlib.Order.Zorn
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.TinyBundle030
 public import TopologyByExample.Theorems.DeLaVega
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.KappaDowker
 public import TopologyByExample.Theorems.Morita.ConjecturesBC
-public import TopologyByExample.Theorems.SparseTwin051
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Canonical theorems integrated from solved open problems

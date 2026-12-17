@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Cardinals.LargePowerLayerSpaceRank
 public import TopologyByExample.Cardinals.LargePowerSingularMerge
-public import TopologyByExample.Cardinals.LargePowerTree
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # `TopologyByExample.Cardinals.LargePowerBranchClassification`

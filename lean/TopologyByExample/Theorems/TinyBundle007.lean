@@ -5,18 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.AtTopBot.Finite
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Constructions
 public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.UnitInterval
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.SparseTwin014
 public import TopologyByExample.Theorems.TinyBundle006
 public import TopologyByExample.Theorems.UltraconnectedDispersion
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle007`

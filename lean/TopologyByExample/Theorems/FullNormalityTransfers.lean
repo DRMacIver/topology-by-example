@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.SparseTwin029
-public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.TinyBundle012
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Closed-subspace inheritance and a divisor obstruction for fully T₄

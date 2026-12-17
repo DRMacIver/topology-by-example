@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.TinyBundle012
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin015
 
 /-!

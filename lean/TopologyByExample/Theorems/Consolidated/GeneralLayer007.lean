@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer006
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer038
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer007`

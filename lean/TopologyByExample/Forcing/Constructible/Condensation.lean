@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Layer007
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Sentence `axL`, Condensation Lemma, and Constructible CTM

@@ -5,44 +5,19 @@ Authors: David R. MacIver, Lucas Wiman, Deklan Webster
 -/
 module
 
-public import Mathlib.Algebra.Order.Ring.Int
-public import Mathlib.Algebra.Ring.Divisibility.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Set.Finite.Lattice
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Algebra.Monoid.Defs
 public import Mathlib.Topology.Algebra.PontryaginDual
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.DenseEmbedding
 public import Mathlib.Topology.EMetricSpace.Paracompact
 public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.InductiveDimension.Classes
-import Mathlib.Topology.Irreducible
 public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import Mathlib.Topology.Piecewise
-import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
+import Aesop.Frontend.Attribute
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin008`

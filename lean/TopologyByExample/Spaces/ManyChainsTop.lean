@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.ManyChainsTop.Basic
 import all TopologyByExample.Spaces.ManyChainsTop.Basic
 public import TopologyByExample.Theorems.Category
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countably many chains below a common top

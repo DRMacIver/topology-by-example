@@ -5,15 +5,9 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin004`

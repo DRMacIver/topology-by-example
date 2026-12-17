@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PolishSpacesDimDecomp
 import all TopologyByExample.Theorems.PolishSpacesDimDecomp

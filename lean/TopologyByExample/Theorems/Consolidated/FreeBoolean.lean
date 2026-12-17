@@ -6,29 +6,13 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Finsupp.Basic
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Algebra.Group.Subgroup.Pointwise
-public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Order.Setoid.Basic
-public import Mathlib.SetTheory.Ordinal.Basic
-public import Mathlib.Tactic.Group
-public import Mathlib.Topology.Algebra.Group.GroupTopology
-public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
-public import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Instances.ZMod
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.MetricSpace.CantorScheme
-public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.Topology.MetricSpace.Pseudo.Pi
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Separation.Hausdorff
+import Aesop.Frontend.Attribute
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.FreeBoolean`

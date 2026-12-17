@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.CountableInter
 public import TopologyByExample.Spaces.BingPart02
-public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
-public import TopologyByExample.Spaces.RudinPart03
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Cardinalities below every measurable cardinal

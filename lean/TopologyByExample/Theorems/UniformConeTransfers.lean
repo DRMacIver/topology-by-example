@@ -5,17 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Theorems.ArcPathTools
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Metacompactness
-import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin014
 public import TopologyByExample.Theorems.TinyBundle044
-public import TopologyByExample.Theorems.TinyBundle039
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Additional transfer theorems for the uniform-height cone

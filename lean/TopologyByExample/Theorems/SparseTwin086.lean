@@ -5,11 +5,8 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Metrizable.Basic
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Submetrizable
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin086`

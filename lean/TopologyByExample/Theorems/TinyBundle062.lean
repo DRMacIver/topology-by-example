@@ -6,22 +6,14 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Convex.GaugeRescale
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Order.CountableDenseLinearOrder
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Inseparable
-public import Mathlib.Topology.Instances.Irrational
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.MillerStripGraphs
-public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 public import TopologyByExample.Theorems.TinyBundle055
 public import TopologyByExample.Theorems.TinyBundle057
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle062`

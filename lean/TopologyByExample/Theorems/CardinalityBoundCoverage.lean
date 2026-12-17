@@ -9,9 +9,7 @@ public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicSquare
-public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Theorems.TinyBundle026
-public import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # Upper cardinal bounds for retopologized ordinal and real spaces

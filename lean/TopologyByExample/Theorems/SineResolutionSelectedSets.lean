@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.Metrizable.Basic
-public import TopologyByExample.Theorems.TinyBundle043
 public import TopologyByExample.Theorems.TinyBundle047
-public import TopologyByExample.Theorems.SparseTwin011
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SineResolutionSelectedSets`

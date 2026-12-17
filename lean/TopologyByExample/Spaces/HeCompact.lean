@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Instances.Rat
 public import TopologyByExample.Spaces.HeOrder
-public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!
 # `TopologyByExample.Spaces.HeCompact`

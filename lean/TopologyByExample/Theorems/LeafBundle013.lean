@@ -5,52 +5,26 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Logic.Equiv.Sum
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-import Mathlib.SetTheory.Cardinal.Cofinality.Basic
-public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Topology.Order.AtTopBotIxx
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 import all TopologyByExample.Spaces.CWManifoldBase
 import all TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
-public import TopologyByExample.Spaces.CountableBouquetOfCircles
-public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.OddEven
-public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Spaces.RadialPlane
-public import TopologyByExample.Spaces.SparseTwin022
 public import TopologyByExample.Spaces.SparseTwin033
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 import all TopologyByExample.Spaces.StationaryGraphQuotients
-public import TopologyByExample.Theorems.CantorBendixsonRank
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactTests
-import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.DomainTheorySeedValues
-public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.TinyBundle046
-public import TopologyByExample.Theorems.GenericPoints
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.TinyBundle047
-import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SparseTwin046
-public import TopologyByExample.Theorems.SparseTwin059
-public import TopologyByExample.Theorems.SpecializationContractions
 import all TopologyByExample.Theorems.StationaryOrdinal
 
 /-!

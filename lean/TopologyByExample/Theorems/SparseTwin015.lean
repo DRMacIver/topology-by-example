@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.SetTheory.Cardinal.Ordinal
 public import Mathlib.SetTheory.Ordinal.Topology
 public import Mathlib.Topology.MetricSpace.CantorScheme
-public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import Mathlib.Topology.Perfect
 public import TopologyByExample.Theorems.Disconnectedness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin015`

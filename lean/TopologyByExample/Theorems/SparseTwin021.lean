@@ -5,13 +5,9 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Topology.Algebra.IsUniformGroup.Defs
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.NoetherianSpace
-import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin021`

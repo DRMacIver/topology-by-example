@@ -5,19 +5,7 @@ Authors: Evgenii Pavlov, Lucas Wiman, Deklan Webster
 -/
 module
 
-public import Mathlib.Algebra.Order.Floor.Ring
-public import Mathlib.Algebra.Order.Ring.Rat
-public import Mathlib.Basic.Denumerable
-public import Mathlib.Data.Fintype.Pi
-public import Mathlib.Data.Rat.Floor
-public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.Order.Extension.Well
-public import Mathlib.Order.OrderIsoNat
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-import Mathlib.Topology.Compactification.OnePoint.Sphere
-public import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Instances.Real.Lemmas
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer013
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
@@ -27,6 +15,7 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
 public import TopologyByExample.Theorems.Consolidated.HomogeneousED
 public import TopologyByExample.Theorems.Consolidated.TbeOp4000
 public import TopologyByExample.Theorems.TinyBundle023
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer017`

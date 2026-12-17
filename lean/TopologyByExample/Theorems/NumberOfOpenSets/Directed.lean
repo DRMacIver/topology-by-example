@@ -5,17 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Order.OrderIsoNat
-public import Mathlib.Order.WellQuasiOrder
-public import Mathlib.Order.Zorn
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.DerivedSet
 public import Mathlib.Topology.NatEmbedding
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Cardinals.Basic
 
 /-!

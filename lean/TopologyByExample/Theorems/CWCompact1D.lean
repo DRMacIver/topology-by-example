@@ -8,9 +8,8 @@ module
 public import TopologyByExample.Spaces.CWCircleBase
 public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.CWWedgeBase
-public import TopologyByExample.Theorems.CWComplexExclusionsBase
-public import TopologyByExample.Theorems.SparseTwin031
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Classification theorems for compact 1-dimensional CW-complexes (finite graphs)

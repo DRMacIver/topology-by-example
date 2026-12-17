@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Layer011
-public import TopologyByExample.Forcing.Layer023
 public import TopologyByExample.Forcing.Layer031
 public import TopologyByExample.Theorems.SparseTwin064
 

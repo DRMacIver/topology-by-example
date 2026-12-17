@@ -5,16 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.MetricSpace.Perfect
-public import Mathlib.Topology.Sets.Opens
-public import Mathlib.Topology.Spectral.Basic
-public import Mathlib.Topology.WithTopology
 public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Rigid
 public import TopologyByExample.Spaces.FiniteRSWSum
@@ -25,22 +15,10 @@ import all TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.RigidBouquetPlane
 public import TopologyByExample.Spaces.SparseTwin025
 import all TopologyByExample.Spaces.SparseTwin025
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.FiniteZeroCover
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PairLoops
-public import TopologyByExample.Theorems.TinyBundle039
-public import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.SparseTwin062
 public import TopologyByExample.Theorems.TinyBundle054
-public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle011`

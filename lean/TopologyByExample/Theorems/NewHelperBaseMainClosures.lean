@@ -5,36 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.MetricSpace.Cauchy
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Metrizable.Urysohn
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.MarkerSeparation
-public import TopologyByExample.Spaces.NovakCofiniteExtension
 import all TopologyByExample.Spaces.NovakCofiniteExtension
-public import TopologyByExample.Spaces.TinyBundle016
 public import TopologyByExample.Spaces.NovakTightness
-public import TopologyByExample.Spaces.VanMillPolBaire.BaireStationary
-public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 import all TopologyByExample.Spaces.WilanskyUltrafilterSpace
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for seven transfer-counterexample base spaces

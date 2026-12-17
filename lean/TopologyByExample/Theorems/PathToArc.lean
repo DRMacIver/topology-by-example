@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Theorems.TinyBundle020
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.PathToArc`

@@ -5,13 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SparseTwin001
 public import TopologyByExample.Theorems.SparseTwin074
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Well-orders topologised by the ideal of finite unions of `ω`-like sets

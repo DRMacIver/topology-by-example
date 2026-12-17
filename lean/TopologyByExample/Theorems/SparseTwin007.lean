@@ -6,53 +6,18 @@ Authors: David R. MacIver, Lucas Wiman, Evgenii Pavlov, Deklan Webster
 -/
 module
 
-public import Mathlib.Algebra.Group.Pointwise.Set.Finite
-import Mathlib.Algebra.Group.Units.Equiv
-import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Set.Countable
-public import Mathlib.GroupTheory.FreeGroup.Basic
-public import Mathlib.Order.OrderIsoNat
-public import Mathlib.Order.Preorder.Finite
-import Mathlib.Order.Zorn
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Cardinal.Free
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Topology.Algebra.Constructions
-public import Mathlib.Topology.Algebra.ContinuousMonoidHom
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Algebra.Group.Subgroup
-public import Mathlib.Topology.Algebra.InfiniteSum.Real
-public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.EMetricSpace.Paracompact
-public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Completion
-public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Order.Basic
-public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Order.WithTop
 public import Mathlib.Topology.Perfect
-public import Mathlib.Topology.Piecewise
-public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Separation.PerfectlyNormal
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin007`

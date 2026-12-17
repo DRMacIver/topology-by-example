@@ -5,11 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Order.WellQuasiOrder
-public import Mathlib.Topology.Compactification.StoneCech
 public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # A Ψ-like space over `ω₁` from disjoint stationary sets

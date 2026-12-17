@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.Layer026
 public import TopologyByExample.Forcing.Layer034
 
 /-!

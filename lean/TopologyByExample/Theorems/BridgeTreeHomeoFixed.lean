@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.SparseTwin025
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Fixed points of homeomorphisms of bridge trees

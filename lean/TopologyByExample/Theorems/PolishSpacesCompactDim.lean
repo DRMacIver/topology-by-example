@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Theorems.PolishSpacesCore
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compactness, punctiformity, dimension, CDH, and discrete groups for Polish spaces

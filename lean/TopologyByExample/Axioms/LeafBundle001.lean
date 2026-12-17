@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 
 /-!

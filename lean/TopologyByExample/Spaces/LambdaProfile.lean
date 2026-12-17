@@ -5,20 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Connected.LocallyConnected
-public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.TinyBundle013
-public import TopologyByExample.Spaces.TinyBundle012
-public import TopologyByExample.Spaces.TinyBundle011
-public import TopologyByExample.Spaces.TinyBundle006
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.TinyBundle010
-public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.TinyBundle029
-public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.TinyBundle031
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.LambdaProfile`

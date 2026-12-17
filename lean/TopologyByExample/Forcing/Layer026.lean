@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.LargePowerSingularFamily
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Examples.BucketDGCH
-import TopologyByExample.Forcing.LargeCardinals.Supercompact
-import TopologyByExample.Forcing.Layer020
 public import TopologyByExample.Forcing.Layer025
 
 /-!

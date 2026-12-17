@@ -5,20 +5,14 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.SmallClasses
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
 
 /-!
 # Refinements of the real line by deleting convergent sequences

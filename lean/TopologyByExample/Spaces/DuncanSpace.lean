@@ -5,17 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.Data.Nat.Sqrt
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.Order.Basic
-public import Mathlib.Topology.Perfect
 public import TopologyByExample.Spaces.BaireSpace
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SparseTwin010
 public import TopologyByExample.Theorems.SparseTwin022
 

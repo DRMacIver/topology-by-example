@@ -5,24 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-public import TopologyByExample.Slices.FiniteT0.BundlePart03
-public import TopologyByExample.Slices.FiniteT0.BundlePart04
-public import TopologyByExample.Slices.FiniteT0.BundlePart11
 public import TopologyByExample.Slices.FiniteT0.BundlePart12
-public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
-public import TopologyByExample.Spaces.TinyBundle016
-public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWSuspendedPlane
 public import TopologyByExample.Spaces.CocountableCopies
 public import TopologyByExample.Spaces.PointStar
 import all TopologyByExample.Spaces.PointStar
 public import TopologyByExample.Spaces.Presentation.Results
-public import TopologyByExample.Spaces.SparseTwin042
-public import TopologyByExample.Theorems.CWComplexExclusions
 import all TopologyByExample.Theorems.PairLoops
-public import TopologyByExample.Theorems.SparseTwin029
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle001`

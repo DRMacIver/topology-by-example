@@ -5,16 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.InductiveDimension.Classes
 public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.BiconnectedObstructions
 import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers`

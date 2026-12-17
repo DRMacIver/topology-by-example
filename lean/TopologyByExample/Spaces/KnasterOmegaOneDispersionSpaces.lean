@@ -5,15 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.KnasterOmegaOneBouquet
-public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactParacompactProfiles
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.PointAttachment
-public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.TinyBundle008
 
 /-!
 # Non-paracompact normal dispersion-point examples over `ω₁`

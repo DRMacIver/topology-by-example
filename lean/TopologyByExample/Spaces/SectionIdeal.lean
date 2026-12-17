@@ -5,11 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Algebra.Group.End
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A separable, countable dense homogeneous space that is not countably metacompact

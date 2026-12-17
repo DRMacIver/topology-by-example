@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
-public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Seed profile completions for Lipham spaces

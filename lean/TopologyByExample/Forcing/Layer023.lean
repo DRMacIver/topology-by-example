@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.AxiomConsistency
 public import TopologyByExample.Forcing.Examples.HigherSouslinGCH
 import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.LargeCardinals.Supercompact

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.SparseBounds
-public import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
 # Classification from sparse witness and candidate families

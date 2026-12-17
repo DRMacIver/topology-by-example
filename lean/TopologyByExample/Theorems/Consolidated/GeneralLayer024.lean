@@ -5,14 +5,6 @@ Authors: Evgenii Pavlov, Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.InfiniteSum
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.LinearAlgebra.Matrix.Permutation
-public import Mathlib.Logic.Equiv.Fintype
-public import Mathlib.Tactic.IntervalCases
-public import Mathlib.Topology.Instances.AddCircle.Defs
-public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
-public import TopologyByExample.Spaces.SparseTwin049
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer022
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
 

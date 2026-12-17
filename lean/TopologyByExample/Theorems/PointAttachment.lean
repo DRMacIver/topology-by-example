@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Order
 import Mathlib.Topology.Order.LowerUpperTopology
 public import TopologyByExample.Spaces.TinyBundle004
-import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Paracompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Attaching an open point above a specified point

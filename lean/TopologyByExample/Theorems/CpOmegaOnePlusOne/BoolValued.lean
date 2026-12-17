@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The `{0, 1}`-valued functions on `[0, ω₁]`

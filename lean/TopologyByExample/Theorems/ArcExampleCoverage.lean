@@ -10,6 +10,7 @@ public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.Indiscrete
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Further examples of injective paths

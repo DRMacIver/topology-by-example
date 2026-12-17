@@ -5,23 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Group.Equiv.Basic
-public import Mathlib.Algebra.Group.ULift
-public import Mathlib.Data.Finsupp.Defs
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Order.WellFoundedSet
-public import Mathlib.SetTheory.Cardinal.Finsupp
-public import Mathlib.SetTheory.Cardinal.Ordinal
-public import Mathlib.Topology.CompactOpen
-public import Mathlib.Topology.Order.OrderClosed
-public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.LeftRay
-public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DomainTheoryFrontierTheorems
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Sharpenings and Counterexamples from Open-Problem Triage Batch 2

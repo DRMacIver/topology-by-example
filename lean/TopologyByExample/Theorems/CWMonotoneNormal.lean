@@ -6,11 +6,10 @@ Authors: David R. MacIver
 module
 
 import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Topology.Maps.Proper.Basic
-public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Theorems.CWMonotoneNormal`

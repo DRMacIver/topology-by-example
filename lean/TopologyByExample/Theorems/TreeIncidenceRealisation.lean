@@ -5,19 +5,11 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Instances.Nat
-public import TopologyByExample.Spaces.IncidenceEmbed
 import all TopologyByExample.Spaces.SparseTwin037
 public import TopologyByExample.Spaces.TreeIncidence
-public import TopologyByExample.Theorems.BooleanAxes
 public import TopologyByExample.Theorems.BooleanIncidenceFactor
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-import TopologyByExample.Theorems.IncidenceAxesRigidity
 public import TopologyByExample.Theorems.IncidenceRealisation
 public import TopologyByExample.Theorems.OmegaIncidenceFactor
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin012
 public import TopologyByExample.Theorems.SplitHomeomorphisms
 
 /-!

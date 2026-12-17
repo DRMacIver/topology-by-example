@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.SparseTwin058
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Misra's spaces and related constructions (part 1)

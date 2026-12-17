@@ -6,8 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.OmegaOneInitialCantor
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.HereditaryCovering
 
 /-!
 # A hereditarily separable space with a dispersion point that is not hereditarily Lindelöf

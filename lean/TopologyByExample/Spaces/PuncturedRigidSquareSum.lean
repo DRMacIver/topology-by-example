@@ -5,15 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
-public import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.HahnMazurkiewicz
-public import TopologyByExample.Theorems.TinyBundle009
-import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.TinyBundle067
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A nonseparable completely metrizable rigid space

@@ -5,17 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Nat.Log
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Topology.Algebra.InfiniteSum.Real
-public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesDimDecomp
-public import TopologyByExample.Theorems.PolishSpacesOrderDim
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Rigid dendrite attachments and landmark rigid Polish spaces

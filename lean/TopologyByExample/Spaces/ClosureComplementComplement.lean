@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Exp
 public import TopologyByExample.Spaces.ClosureComplementOriginal
-public import TopologyByExample.Spaces.TinyBundle012
-public import TopologyByExample.Theorems.SparseTwin004
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.ClosureComplementComplement`

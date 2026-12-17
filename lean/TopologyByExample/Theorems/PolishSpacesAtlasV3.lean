@@ -5,27 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Topology.Covering.AddCircle
-public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Topology.InductiveDimension.Functions
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Spaces.SparseTwin018
 public import TopologyByExample.Spaces.DispersionDouble
-public import TopologyByExample.Spaces.TinyBundle008
-public import TopologyByExample.Spaces.IndecomposableExamples
-public import TopologyByExample.Spaces.RationalErdosDimension
-public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Spaces.UniversalDendrite
-public import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesClassic2
-public import TopologyByExample.Theorems.PolishSpacesCompactDim
-public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PolishSpacesOrderDim
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Polish-space atlas v3: operator transfers, dimension engines, and classic space evaluations

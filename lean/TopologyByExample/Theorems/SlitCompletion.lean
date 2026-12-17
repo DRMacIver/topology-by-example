@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.SparseTwin011
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Completing an open embedding on an exact sum carrier

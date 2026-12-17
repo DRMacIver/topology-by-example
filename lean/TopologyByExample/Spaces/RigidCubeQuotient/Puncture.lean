@@ -7,7 +7,6 @@ module
 
 import TopologyByExample.Spaces.PuncturedRigidSquareSum
 public import TopologyByExample.Spaces.RigidCubeQuotient.Properties
-import TopologyByExample.Theorems.SparseTwin011
 public import TopologyByExample.Theorems.SparseTwin044
 import TopologyByExample.Theorems.TriageBatch10Theorems
 

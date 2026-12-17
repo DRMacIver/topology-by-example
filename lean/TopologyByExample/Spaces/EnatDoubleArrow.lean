@@ -5,9 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Instances.ENat
-public import Mathlib.Topology.Order.MonotoneContinuity
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Theorems.PolishSpacesProperties
 

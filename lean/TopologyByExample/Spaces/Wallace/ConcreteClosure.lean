@@ -5,9 +5,7 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import Mathlib.Data.Set.Countable
 public import TopologyByExample.Spaces.Wallace.BlockFilters
-public import TopologyByExample.Spaces.Wallace.TriangularPreprocess
 
 /-!
 # `TopologyByExample.Spaces.Wallace.ConcreteClosure`

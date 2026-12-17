@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Zorn
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
-public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Irreducible Suslin–Fedorchuk compactum under `ST ∧ 𝔰 = ℵ₁ ∧ 2^{ℵ₁} = 𝔠`

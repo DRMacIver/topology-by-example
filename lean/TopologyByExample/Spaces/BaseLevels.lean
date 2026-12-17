@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Developments and countably many locally finite families

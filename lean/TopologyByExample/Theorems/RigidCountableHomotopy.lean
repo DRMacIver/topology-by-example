@@ -9,9 +9,7 @@ import all TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.RigidBouquetPlane
 import all TopologyByExample.Spaces.RigidBouquetPlane
 public import TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.BinaryHomology
 import all TopologyByExample.Theorems.BinaryHomology
-public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
 import all TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.HomotopyMoreCross

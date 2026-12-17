@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.SparseTwin044
 

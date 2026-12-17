@@ -5,9 +5,6 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Algebra.ContinuousMonoidHom
-public import Mathlib.Topology.MetricSpace.Perfect
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!

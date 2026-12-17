@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.SparseTwin042
-public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Klein bottle is countable dense homogeneous

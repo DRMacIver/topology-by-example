@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.BiconnectedBridge
 public import TopologyByExample.Theorems.BiconnectedObstructions
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The tree of ultrafilter bridges

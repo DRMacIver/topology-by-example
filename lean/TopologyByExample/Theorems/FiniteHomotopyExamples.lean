@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.Spaces.AntipodalSequences
 import all TopologyByExample.Spaces.AntipodalSequences
 import all TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.HomologyPairs
 import all TopologyByExample.Theorems.PairLoops
-public import TopologyByExample.Theorems.SpecializationContractions
 
 /-!
 # Sign triples and finite homotopy examples

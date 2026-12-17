@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.PartitionOfUnity
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.GenericPoints
-public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SeparationMore
 

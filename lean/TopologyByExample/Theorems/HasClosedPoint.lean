@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Order.Zorn
-public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Theorems.PathlessConeTransfers
 public import TopologyByExample.Theorems.TinyBundle039
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Spaces with a closed point

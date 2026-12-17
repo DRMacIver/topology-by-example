@@ -6,14 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Analysis.Real.Cardinality
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Right-order real and reverse-natural extensions

@@ -5,13 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Nat.Pairing
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Order.Filter.Curry
-import Mathlib.Order.Hom.Set
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!

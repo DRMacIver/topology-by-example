@@ -5,11 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Basic.Denumerable
 public import Mathlib.Data.Nat.Prime.Int
-public import Mathlib.Data.Nat.PrimeFin
-public import Mathlib.Data.PNat.Basic
-public import Mathlib.Topology.Connected.LocallyConnected
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.SparseTwin005
 

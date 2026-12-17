@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.OrderClosed
 public import TopologyByExample.Spaces.HalfOpenInterval
 
 /-!

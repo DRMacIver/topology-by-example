@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Theorems.CompleteBiconnectedPart02
 public import TopologyByExample.Theorems.MillerCHRecursion
-public import TopologyByExample.Theorems.MillerGlobalSeparator
-public import TopologyByExample.Theorems.MillerStageCurves
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Complete metric biconnected space theorems (part 3)

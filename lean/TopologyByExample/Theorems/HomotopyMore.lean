@@ -5,19 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.Contractible
 public import TopologyByExample.Spaces.Helly
 import all TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.InterlockingInterval
-public import TopologyByExample.Spaces.KhalimskyLine
-public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Spaces.SparseTwin029
 public import TopologyByExample.Spaces.Telophase
-public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.GenericPoints
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Contractions in examples

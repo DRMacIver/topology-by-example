@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The complete Bernstein space over a topological space

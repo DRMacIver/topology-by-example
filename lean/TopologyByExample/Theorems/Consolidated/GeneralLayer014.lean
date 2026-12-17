@@ -6,38 +6,15 @@ Authors: Deklan Webster, Evgenii Pavlov, Lucas Wiman
 module
 
 public import Mathlib.Algebra.Order.Group.End
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Data.List.GetD
-import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-public import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.Group.Pointwise
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.ClopenBox
-public import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.Instances.Discrete
-public import Mathlib.Topology.MetricSpace.Closeds
-public import Mathlib.Topology.MetricSpace.Completion
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.Instances.Nat
-public import Mathlib.Topology.MetricSpace.Polish
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Piecewise
-public import Mathlib.Topology.Separation.GDelta
-import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.TinyBundle006
 public import TopologyByExample.Theorems.Consolidated.TbeOp0149
 public import TopologyByExample.Theorems.Consolidated.TbeOp0322
-public import TopologyByExample.Theorems.TinyBundle006
-public import TopologyByExample.Theorems.SparseTwin005
-import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.SparseTwin085
-public import TopologyByExample.Theorems.Submetrizable
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer014`

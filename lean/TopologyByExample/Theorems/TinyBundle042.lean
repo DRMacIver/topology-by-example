@@ -6,13 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Theorems.CountableLocalOrder
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin042
 public import TopologyByExample.Theorems.TinyBundle018
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle042`

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Homotopy.HSpaces
 public import TopologyByExample.Theorems.CWComplexExclusionsBase
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin031`

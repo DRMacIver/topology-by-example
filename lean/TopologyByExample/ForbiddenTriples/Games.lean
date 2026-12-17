@@ -8,13 +8,7 @@ module
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin062
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.HasClosedPoint
 import TopologyByExample.Theorems.NetworkExtensions
-import TopologyByExample.Theorems.TinyBundle006
-import TopologyByExample.Theorems.Compactness
 
 /-!
 # Cover games and neighbourhood assignments

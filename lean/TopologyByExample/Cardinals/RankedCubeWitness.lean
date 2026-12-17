@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.BranchCube
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
-public import TopologyByExample.Cardinals.SpacesGchSuccessors
 public import TopologyByExample.Cardinals.SparseTwin001
 
 /-!

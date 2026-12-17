@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Topology.Algebra.Module.LocallyConvex
-public import Mathlib.Topology.Algebra.Order.Archimedean
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.TwinPoints
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The everywhere doubled line

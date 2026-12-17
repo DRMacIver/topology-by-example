@@ -6,14 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CountableClopenSeparation
-public import Mathlib.Topology.Baire.Lemmas
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.StoneFiniteCode
-public import TopologyByExample.Theorems.TinyBundle008
 public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.TinyBundle040
 public import TopologyByExample.Theorems.TotallySeparatedInversion
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle043`

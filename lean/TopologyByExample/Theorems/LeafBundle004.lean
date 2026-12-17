@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Topology.EMetricSpace.Paracompact
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.TinyBundle033
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.TorontoTraces
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle004`

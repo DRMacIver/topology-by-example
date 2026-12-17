@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Theorems.CorkscrewDispersionTreeSeparation
-public import TopologyByExample.Theorems.SparseTwin044
 
 /-!
 # Tychonoff corkscrew dispersion tree over the countable non-Urysohn space

@@ -5,15 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Data.Finset.Preimage
-public import Mathlib.Data.Set.Countable
-public import Mathlib.Order.Filter.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Spaces.TinyBundle001
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin021
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.CompleteErdos`

@@ -5,16 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Homotopy.Path
-import Mathlib.Topology.MetricSpace.CantorScheme
-public import Mathlib.Topology.MetricSpace.Polish
-import Mathlib.Topology.Metrizable.Real
-public import TopologyByExample.Spaces.TinyBundle002
 public import TopologyByExample.Spaces.VanMill.Main
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle028`

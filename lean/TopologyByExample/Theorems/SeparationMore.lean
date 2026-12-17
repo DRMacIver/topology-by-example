@@ -5,46 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Spectral.Basic
-public import TopologyByExample.Spaces.CircleTwoOrigins
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Spaces.EverywhereDoubledLine
-public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
-public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OpcArensFort
-public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpcRationalsSquare
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.SorgenfreyPlane
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Spaces.SparseTwin027
 public import TopologyByExample.Spaces.SparseTwin052
-public import TopologyByExample.Spaces.StrongUltrafilter
-public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
-public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.GenericPoints
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.Networks
-public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PseudoProperties
-public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.SparseTwin003
-public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.SparseTwin046
-public import TopologyByExample.Theorems.SparseTwin047
-public import TopologyByExample.Theorems.TwinPoints
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SeparationMore`

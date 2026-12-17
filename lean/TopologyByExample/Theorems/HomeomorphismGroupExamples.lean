@@ -5,18 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Topology.Instances.AddCircle.Real
-public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.SparseTwin046
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Homeomorphism group properties of landmark spaces

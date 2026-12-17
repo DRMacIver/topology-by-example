@@ -5,7 +5,6 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.BlockChain
 public import TopologyByExample.Theorems.BooleanAxes

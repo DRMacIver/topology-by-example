@@ -8,32 +8,21 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.GroupTheory.CosetCover
-public import Mathlib.GroupTheory.Index
 public import Mathlib.Logic.Encodable.Pi
 public import Mathlib.Order.CompletePartialOrder
-public import Mathlib.Order.Hom.Basic
-public import Mathlib.Order.OrderIsoNat
 public import Mathlib.Order.TransfiniteIteration
-public import Mathlib.Order.WellFounded
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Cardinal.Finsupp
 public import Mathlib.SetTheory.Cardinal.Regular
 public import Mathlib.SetTheory.Ordinal.Topology
-public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
-public import Mathlib.Topology.Order.MonotoneConvergence
-public import Mathlib.Topology.Order.T5
-public import Mathlib.Topology.Separation.Regular
+public import Mathlib.Tactic.Linter.HaveILetI
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin012`

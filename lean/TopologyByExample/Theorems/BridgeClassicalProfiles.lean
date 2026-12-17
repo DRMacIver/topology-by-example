@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Theorems.BridgeClassical
 import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
-public import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!
 # Cardinality and tightness of classical bridge trees

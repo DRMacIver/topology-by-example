@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TinyBundle056
-public import TopologyByExample.Theorems.DendriteArcAttachments
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendriteUniversality
 public import TopologyByExample.Theorems.TinyBundle069
-public import TopologyByExample.Theorems.TinyBundle008
-public import TopologyByExample.Theorems.TinyBundle043
-public import TopologyByExample.Theorems.TinyBundle045
-public import TopologyByExample.Theorems.TinyBundle068
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The universal dendrite and its properties

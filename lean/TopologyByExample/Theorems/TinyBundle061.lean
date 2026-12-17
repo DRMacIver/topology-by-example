@@ -5,17 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.UniformSpace.Cauchy
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.FewerThanContinuum
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle061`

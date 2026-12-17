@@ -10,18 +10,8 @@ import TopologyByExample.Operators.CoherentRetract
 import all TopologyByExample.Spaces.RigidBouquetPlane
 import all TopologyByExample.Theorems.BiconnectedFiniteRemoval
 import all TopologyByExample.Theorems.BinaryHomology
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CutPoints
-import TopologyByExample.Theorems.DomainProducts
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.TinyBundle013
-public import TopologyByExample.Theorems.GenericPoints
-public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.PairLoops
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.RadialMore
-public import TopologyByExample.Theorems.SparseTwin031
 
 /-!
 # Cut-point spaces and attaching lines

@@ -5,13 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Int.Interval
-public import Mathlib.Order.Int.LeastGreatest
-public import Mathlib.Topology.Homotopy.Contractible
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.TinyBundle023
 

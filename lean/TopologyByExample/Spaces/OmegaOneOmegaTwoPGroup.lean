@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Finsupp.Basic
-public import Mathlib.Data.ZMod.Defs
-public import Mathlib.SetTheory.Cardinal.Aleph
-public import Mathlib.Topology.Algebra.Group.Basic
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.Lemma
 
 /-!
 # A non-radial Hausdorff topological P-group

@@ -6,17 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SparseTwin008
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The left ray topology on `ω₁`

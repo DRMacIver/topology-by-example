@@ -5,13 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Separation.NotNormal
-public import Mathlib.Topology.TietzeExtension
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Theorems.SparseTwin003
-public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.TinyBundle043
 
 /-!

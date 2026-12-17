@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.SetTheory.Cardinal.Order
-public import Mathlib.Topology.Bases
 public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffProperties
+import Mathlib.Tactic.Lemma
 
 /-!
 # Yakovlev's theorem: every Corson compactum is hereditarily meta-Lindelöf

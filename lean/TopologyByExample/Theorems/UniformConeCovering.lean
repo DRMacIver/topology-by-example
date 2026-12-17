@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.SparseTwin006
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.TinyBundle039
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countability and compactness transfers for the uniform-height cone and products

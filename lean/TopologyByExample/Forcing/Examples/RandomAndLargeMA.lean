@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Data.Finset.Max
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Dominating Number (`𝔡 = ℵ₁`), Random Forcing (Model 9), and Large-Continuum `MA(ℵ₁)` (Model 10)

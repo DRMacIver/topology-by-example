@@ -5,22 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Instances.Nat
-import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SparseTwin004
 
 /-!

@@ -5,24 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.BundlePart01
-public import TopologyByExample.Slices.FiniteT0.BundlePart02
-public import TopologyByExample.Slices.FiniteT0.BundlePart03
-public import TopologyByExample.Slices.FiniteT0.BundlePart04
-public import TopologyByExample.Slices.FiniteT0.BundlePart05
 public import TopologyByExample.Slices.FiniteT0.UpperBoundMaps
 public import TopologyByExample.Slices.FiniteT0.BundlePart11
-public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
-public import TopologyByExample.Theorems.TinyBundle070
 public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
-public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
-public import TopologyByExample.Theorems.SparseTwin011
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
-public import TopologyByExample.Theorems.HomeomorphInvariance
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.BundlePart12`

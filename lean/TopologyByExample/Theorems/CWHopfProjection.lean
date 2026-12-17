@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CWHopfBase
 public import TopologyByExample.Theorems.CWHopfMorphism
 public import TopologyByExample.Theorems.CWHopfTotal
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CWHopfProjection`

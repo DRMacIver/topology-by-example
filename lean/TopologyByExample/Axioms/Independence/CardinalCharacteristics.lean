@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.BinarySouslinTree
-public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Forcing.Examples.RandomAndLargeMA
 public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
-public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # Cardinal characteristics of the continuum: faithfulness and independence

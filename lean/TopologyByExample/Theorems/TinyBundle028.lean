@@ -5,17 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.SetAccumulate
-public import Mathlib.Topology.Order.T5
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Theorems.ArcExampleCoverage
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.ScatteredSobriety
 public import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.TinyBundle022
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle028`

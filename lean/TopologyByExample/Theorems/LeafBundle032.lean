@@ -5,60 +5,32 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Order.OrderIsoNat
 public import Mathlib.Topology.Algebra.Order.Floor
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.BingPart02
-public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.DeletedFortCube
-public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.FranklinRajagopalanPlank
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
-public import TopologyByExample.Spaces.FranklinRajagopalanPower
-public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
-public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
-public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
-public import TopologyByExample.Spaces.MooreLSpace.Oscillation
-public import TopologyByExample.Spaces.MooreLSpace.Space
 public import TopologyByExample.Spaces.TinyBundle017
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.OrdinalFan
 import all TopologyByExample.Spaces.OrdinalFan
 public import TopologyByExample.Spaces.PengWu
-public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Spaces.RankExtension
-public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Spaces.SparseTwin025
 import all TopologyByExample.Spaces.SparseTwin025
 public import TopologyByExample.Spaces.SparseTwin033
-public import TopologyByExample.Spaces.SparseTwin049
 public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 import all TopologyByExample.Spaces.WilanskyUltrafilterSpace
-public import TopologyByExample.Theorems.TinyBundle009
-public import TopologyByExample.Theorems.ClosedRetracts
 import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.CoordinateCardinalities
-public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.TinyBundle027
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.SmallClasses
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle032`

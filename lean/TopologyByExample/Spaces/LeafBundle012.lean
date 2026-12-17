@@ -5,13 +5,8 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.SetTheory.Cardinal.Pigeonhole
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
-public import TopologyByExample.Spaces.Circle
 import all TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
@@ -20,25 +15,15 @@ public import TopologyByExample.Spaces.OpenNatTychonoffPlank
 public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.ReverseNatExtensionCantor
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
-public import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Spaces.SparseTwin037
 public import TopologyByExample.Spaces.SparseTwin040
 public import TopologyByExample.Spaces.SparseTwin056
 import all TopologyByExample.Spaces.SparseTwin056
-public import TopologyByExample.Theorems.TinyBundle050
-public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CutMore
-public import TopologyByExample.Theorems.DiamondLadders
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.K3Pairs
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderedOrbitCounts
-public import TopologyByExample.Theorems.PathToArc
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle012`

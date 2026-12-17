@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.TinyBundle005
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Identifying the zero-set-filter compactification

@@ -6,6 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Axioms.SetTheoryFoundation
+import Mathlib.Tactic.Lemma
 
 /-!
 # Pseudo-intersections of families of size `ℵ₁` under `MA(ℵ₁)`

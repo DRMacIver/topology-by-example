@@ -5,25 +5,9 @@ Authors: Deklan Webster, Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Basic.Countable.Basic
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Fintype.Pi
-public import Mathlib.Data.List.OfFn
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Data.Set.Countable
-public import Mathlib.Data.Set.Finite.Basic
-public import Mathlib.Order.Filter.AtTopBot.Finset
-public import Mathlib.Order.Filter.Cofinite
-public import Mathlib.Order.Filter.Finite
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Closure
 public import Mathlib.Topology.MetricSpace.Perfect
-public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Theorems.SparseTwin022
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin023`

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.TinyBundle020
 public import TopologyByExample.Spaces.CWWild
+import Mathlib.Tactic.Lemma
 
 /-!
 # Wedges of compact CW-complexes

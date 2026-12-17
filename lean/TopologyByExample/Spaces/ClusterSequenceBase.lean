@@ -5,20 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Module.Submodule.Ker
-public import Mathlib.RingTheory.Noetherian.Basic
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.MetricSpace.Basic
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.EmbeddedArcs
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Shared infrastructure for cofinite-cluster and absorbing-point topologies

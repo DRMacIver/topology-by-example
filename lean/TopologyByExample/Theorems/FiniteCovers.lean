@@ -5,17 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.GroupTheory.SpecificGroups.Cyclic
-public import Mathlib.RingTheory.Finiteness.Finsupp
-public import TopologyByExample.Spaces.Pseudocircle
-public import TopologyByExample.Theorems.CWCompact1D
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.HomologyPairs
-public import TopologyByExample.Theorems.TinyBundle041
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SparseTwin029
-public import TopologyByExample.Theorems.SparseTwin031
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Homology and fundamental groups of finite topologies

@@ -17,6 +17,7 @@ public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.Networks
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Examples of networks

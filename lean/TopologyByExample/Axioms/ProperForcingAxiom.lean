@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Compactness.CountablyCompact
 public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.TinyBundle001
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Proper Forcing Axiom (`PFA`) base and ZFC Ismail–Nyikos / Booth / Balogh bridges

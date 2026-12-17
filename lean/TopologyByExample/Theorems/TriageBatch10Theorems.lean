@@ -5,14 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.NoetherianSpace
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Triage batch 10 theorems

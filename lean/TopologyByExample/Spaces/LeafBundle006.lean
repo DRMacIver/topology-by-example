@@ -5,17 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Sym.Sym2
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Spectral.Prespectral
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.DoubledBaireMillerSet
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle006`

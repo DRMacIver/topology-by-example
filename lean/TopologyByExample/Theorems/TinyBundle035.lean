@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Set.Card
-public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Order.Separable
 public import Mathlib.Topology.WithTopology
 public import TopologyByExample.Operators.SparseTwin001
@@ -17,6 +15,7 @@ public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Indiscrete
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle035`

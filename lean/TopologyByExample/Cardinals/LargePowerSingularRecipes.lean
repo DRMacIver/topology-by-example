@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.Basic
-public import TopologyByExample.Cardinals.ForcingBaseTwin006
 public import TopologyByExample.Cardinals.LargePowerLayerSpaceRank
 public import TopologyByExample.Cardinals.LargePowerPlateauDense
 public import TopologyByExample.Cardinals.LargePowerSingularFamily
 public import TopologyByExample.Cardinals.LargePowerSingularMerge
-public import TopologyByExample.Cardinals.SpacesGchCore
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # `TopologyByExample.Cardinals.LargePowerSingularRecipes`

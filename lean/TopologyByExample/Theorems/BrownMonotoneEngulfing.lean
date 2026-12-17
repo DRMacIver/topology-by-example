@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Order.GroupWithZero.OrderIso
 public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Order.Hom.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.MetricSpace.ProperSpace
-public import Mathlib.Topology.Order.MonotoneContinuity
 public import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.BrownMonotoneEngulfing`

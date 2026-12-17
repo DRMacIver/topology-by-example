@@ -5,16 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Sequences
-public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.TodorcevicStrongSResults
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compact Hausdorff study Batch 3 harvest

@@ -6,11 +6,6 @@ Authors: David R. MacIver
 module
 
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Topology.Homotopy.Product
-import Mathlib.Topology.InductiveDimension.Classes
-public import TopologyByExample.Theorems.CWComplexProperties
-import TopologyByExample.Theorems.CuratedPruningPass1
 import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy

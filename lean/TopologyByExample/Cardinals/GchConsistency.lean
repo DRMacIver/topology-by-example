@@ -5,16 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Int.Order.Basic
-public import Mathlib.Order.CompleteLatticeIntervals
 public import Mathlib.Order.PiLex
-public import Mathlib.Topology.Order.Compact
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Cardinals.SpacesGchFrontier
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Examples.BucketDGCH
-public import TopologyByExample.Forcing.Examples.HigherSouslinGCH
-public import TopologyByExample.Forcing.Layer014
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Cardinals.GchConsistency`

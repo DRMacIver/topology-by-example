@@ -5,37 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.Spectral.Prespectral
 import all TopologyByExample.ForbiddenTriples.Games
-public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Spaces.DuplicateBranchSpace
-public import TopologyByExample.Spaces.TinyBundle005
-public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.OddEven
-public import TopologyByExample.Spaces.TinyBundle007
 public import TopologyByExample.Spaces.UltrafilterCofinite
 import all TopologyByExample.Spaces.UltrafilterCofinite
-public import TopologyByExample.Theorems.CantorBendixsonRank
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompleteProperties
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverPairs
 import TopologyByExample.Theorems.DimensionPairs
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.KCSquare
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle004`

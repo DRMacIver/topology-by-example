@@ -5,9 +5,8 @@ Authors: Lucas Wiman, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactPerfectlyNormalSeparable
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Hereditary separability from closed and compact pieces

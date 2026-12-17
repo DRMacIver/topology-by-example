@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CocountableCopies
 import all TopologyByExample.Spaces.CocountableCopies
-public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.FiniteCovers
-public import TopologyByExample.Theorems.HasClosedPoint
 
 /-!
 # Closed points and a fixed-point example with Euler characteristic zero

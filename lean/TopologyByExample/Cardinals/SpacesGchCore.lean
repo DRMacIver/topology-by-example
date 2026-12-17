@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.CompleteLatticeIntervals
-public import Mathlib.Topology.Order.Compact
 public import TopologyByExample.Cardinals.SpacesFrontier
 
 /-!

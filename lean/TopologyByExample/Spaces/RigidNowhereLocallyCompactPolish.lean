@@ -5,14 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-import Mathlib.Topology.Baire.Lemmas
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.Separation.Connected
-import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # A rigid nowhere locally compact Polish space

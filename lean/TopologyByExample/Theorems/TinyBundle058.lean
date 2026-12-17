@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.Cofinite
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Theorems.ErdosInfinityFixed
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.TinyBundle023
 public import TopologyByExample.Theorems.TinyBundle053
-import Mathlib.Topology.Algebra.Module.Cardinality
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle058`

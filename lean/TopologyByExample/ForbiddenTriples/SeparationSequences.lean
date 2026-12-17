@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Theorems.CozeroComplements
 import TopologyByExample.Theorems.CompactHausdorffCore
-import Mathlib.Topology.Separation.PerfectlyNormal
-import Mathlib.Topology.Metrizable.Basic
 
 /-!
 # Convergent sequences in functionally Hausdorff F-spaces

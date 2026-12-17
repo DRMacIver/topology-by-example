@@ -5,11 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 public import TopologyByExample.Theorems.CompactParacompactTransfers
-public import TopologyByExample.Theorems.PolishSpacesOperators
 
 /-!
 # The cone over Bing's Example H

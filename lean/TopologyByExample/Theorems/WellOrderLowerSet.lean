@@ -5,13 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.SetTheory.Ordinal.Basic
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.HereditaryCovering
-public import TopologyByExample.Theorems.SparseTwin008
-public import TopologyByExample.Theorems.SparseTwin015
 
 /-!
 # The lower set topology of a well-order

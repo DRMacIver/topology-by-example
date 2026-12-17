@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.LocalOrder
-import Mathlib.Topology.Order.Separable
-import Mathlib.Topology.Order.LeftRightNhds
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Alternating isolated points and open intervals

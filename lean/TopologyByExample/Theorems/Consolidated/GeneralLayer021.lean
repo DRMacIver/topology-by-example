@@ -5,29 +5,6 @@ Authors: Evgenii Pavlov, Lucas Wiman, David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Group.Pointwise.Set.Finite
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.Normed.Group.Uniform
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Nat.Factorial.Basic
-public import Mathlib.Data.Rat.Encodable
-public import Mathlib.Data.Set.Card
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Algebra.Group.Subgroup
-public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-public import Mathlib.Topology.Baire.BaireMeasurable
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.ContinuousMap.Bounded.Normed
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
@@ -35,7 +12,6 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer030
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer035
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
-public import TopologyByExample.Theorems.SparseTwin013
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer021`

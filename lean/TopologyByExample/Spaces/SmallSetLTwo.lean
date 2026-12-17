@@ -6,10 +6,6 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Sequences
-public import Mathlib.Topology.Sober
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits

@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWTheta
 public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.Theorems.PuncturedLoops
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.CWThetaProductsCircle`

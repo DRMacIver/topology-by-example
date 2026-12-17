@@ -5,23 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.MetricSpace.Gluing
-import Mathlib.Topology.Metrizable.Uniformity
-import Mathlib.Topology.Separation.CompletelyRegular
-import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Separation.PerfectlyNormal
-import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countability properties, metrizability, separation axioms and connectedness of a disjoint sum

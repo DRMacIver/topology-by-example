@@ -5,10 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Logic.Equiv.List
-public import Mathlib.Topology.Compactness.NhdsKer
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.NoetherianSpace
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 

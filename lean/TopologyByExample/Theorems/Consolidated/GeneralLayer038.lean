@@ -5,47 +5,45 @@ Authors: Evgenii Pavlov, Lucas Wiman
 -/
 module
 
-public import Mathlib.Algebra.Module.BigOperators
-public import Mathlib.Algebra.Order.Group.OrderIso
-public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Algebra.Polynomial.SpecificDegree
-public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Basic.Countable.Basic
-public import Mathlib.Basic.NNReal.Basic
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Data.Finset.Powerset
-public import Mathlib.Data.List.Infix
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Data.Set.Finite.Lattice
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.FieldTheory.AlgebraicClosure
-public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
-public import Mathlib.GroupTheory.Subgroup.Center
-public import Mathlib.Logic.Encodable.Basic
-public import Mathlib.Logic.Equiv.List
 public import Mathlib.Order.CountableDenseLinearOrder
-public import Mathlib.Order.Lattice.Nat
-public import Mathlib.Order.Prod.Lex.Basic
-public import Mathlib.Order.SymmDiff
 public import Mathlib.RingTheory.Algebraic.Cardinality
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.SetTheory.Cardinal.Rat
-import Mathlib.Tactic
 public import Mathlib.Topology.Algebra.FilterBasis
-public import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.Group.ClosedSubgroup
-public import Mathlib.Topology.Compactness.CountablyCompact
 public import Mathlib.Topology.EMetricSpace.Paracompact
-public import Mathlib.Topology.Instances.Discrete
-public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.PartitionOfUnity
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Spaces.OmegaOne
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Echelon.Zsqrtd
+import Mathlib.Tactic.Inclusion.Extension.Core.Core
+import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
+import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
+import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.NormNum.Irrational
+import Mathlib.Tactic.NormNum.IsCoprime
+import Mathlib.Tactic.NormNum.IsSquare
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic.NormNum.ModEq
+import Mathlib.Tactic.NormNum.NatFib
+import Mathlib.Tactic.NormNum.NatLog
+import Mathlib.Tactic.NormNum.NatSqrt
+import Mathlib.Tactic.NormNum.Ordinal
+import Mathlib.Tactic.NormNum.Parity
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer038`

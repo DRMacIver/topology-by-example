@@ -5,11 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.Compactness.LocallyCompact
 public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
 
 /-!
 # A core-compact space with countably many layers of ultrafilters

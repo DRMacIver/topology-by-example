@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TinyBundle056
 public import TopologyByExample.Theorems.TinyBundle066
-public import TopologyByExample.Theorems.SparseTwin003
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.DendritePrefixAttachments`

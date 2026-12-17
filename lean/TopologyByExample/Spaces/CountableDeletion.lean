@@ -6,8 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.TinyBundle035
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SmallClasses
 
 /-!
 # The countable-deletion refinement of a topology

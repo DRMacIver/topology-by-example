@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
 public import TopologyByExample.Spaces.NaturalsContinuumPower
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.SparseTwin011
-public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.SpecializationContractions
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle049`

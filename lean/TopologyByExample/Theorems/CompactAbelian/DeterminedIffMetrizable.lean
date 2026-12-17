@@ -5,23 +5,12 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-public import Mathlib.Topology.Algebra.Group.CompactOpen
-public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-public import Mathlib.Topology.Algebra.PontryaginDual
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-public import Mathlib.Topology.UniformSpace.CompactConvergence
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotient
-public import TopologyByExample.Theorems.SparseTwin007
-public import TopologyByExample.Theorems.SparseTwin008
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.SparseTwin049
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable`

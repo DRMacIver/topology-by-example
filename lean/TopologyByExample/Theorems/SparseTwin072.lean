@@ -5,9 +5,9 @@ Authors: Evgenii Pavlov, Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Connected.TotallyDisconnected
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin072`

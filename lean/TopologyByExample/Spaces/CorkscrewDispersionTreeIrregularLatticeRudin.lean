@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Spaces.IrregularLattice
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Theorems.CorkscrewDispersionTreeSeparation
-public import TopologyByExample.Theorems.TinyBundle022
-public import TopologyByExample.Theorems.PSpaces
 
 /-!
 # Tychonoff corkscrew dispersion tree over the irregular lattice and Rudin's Dowker space

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin060
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A rigid space without nontrivial convergent sequences is a $d$-space

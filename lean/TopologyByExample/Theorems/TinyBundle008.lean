@@ -5,19 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Inseparable
 public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle008`

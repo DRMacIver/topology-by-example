@@ -6,31 +6,15 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import Lean.Data.Json
-public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.CategoryTheory.Groupoid.FreeGroupoidOfCategory
 public import Mathlib.CategoryTheory.Groupoid.VertexGroup
-public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.Data.List.GetD
 public import Mathlib.GroupTheory.FinitelyPresentedGroup
-public import Mathlib.GroupTheory.FreeGroup.Reduce
 public import Mathlib.Order.Birkhoff
-public import Mathlib.Order.Hom.BoundedLattice
-public import Mathlib.Tactic.DeriveFintype
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import Mathlib.Topology.Sets.Opens
-public import Mathlib.Topology.TietzeExtension
-public import TopologyByExample.Slices.FiniteT0.BundlePart01
-public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Slices.FiniteT0.BundlePart03
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.FiniteT0
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.TinyBundle001
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SmallClasses
+public import Aesop.BuiltinRules
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.BundlePart04`

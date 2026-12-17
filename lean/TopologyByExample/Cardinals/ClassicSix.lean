@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Fin.Tuple.Basic
-public import Mathlib.Data.Set.Card
 public import TopologyByExample.Cardinals.SpacesAdvanced
 
 /-!

@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
-public import Mathlib.Topology.Homotopy.Lifting
-public import TopologyByExample.Theorems.CWCompactTheorems
-public import TopologyByExample.Theorems.SparseTwin006
 public import TopologyByExample.Theorems.SparseTwin029
 public import TopologyByExample.Theorems.SparseTwin032
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.CWTorsion`

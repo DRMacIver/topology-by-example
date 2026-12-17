@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.SparseTwin062
+import Mathlib.Tactic.Lemma
 
 /-!
 # Rudin's cyclic monotonically normal space

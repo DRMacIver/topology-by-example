@@ -5,14 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import TopologyByExample.Cardinals.SpacesAdvanced
 public import TopologyByExample.Cardinals.SparseTwin002
 public import TopologyByExample.Cardinals.TinyBundle004
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.StoneCechRemainder
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

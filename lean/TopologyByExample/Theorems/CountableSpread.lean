@@ -9,9 +9,7 @@ public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
 public import TopologyByExample.Spaces.TinyBundle019
 public import TopologyByExample.Spaces.SolomonScattered
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable spread

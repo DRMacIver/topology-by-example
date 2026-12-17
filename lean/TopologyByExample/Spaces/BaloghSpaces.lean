@@ -9,7 +9,6 @@ public import TopologyByExample.Spaces.BaloghLayers
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
-public import TopologyByExample.Theorems.SparseTwin011
 
 /-!
 # Balogh's Dowker space and three connected spaces over it

@@ -9,17 +9,13 @@ public import TopologyByExample.Spaces.CoSober.VanDouwen
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Rigid
 public import TopologyByExample.Spaces.CompleteQBranchingTree.FixedPoint
 public import TopologyByExample.Spaces.CompleteQBranchingTree.Noncompact
-public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
 public import TopologyByExample.Spaces.MooreLSpace.Oscillation
 public import TopologyByExample.Spaces.MooreLSpace.Space
 public import TopologyByExample.Spaces.SeqCompactNonUrysohn
 public import TopologyByExample.Spaces.SeqCompactTychonoffCorkscrew
 public import TopologyByExample.Spaces.SigmaProductCantorCube
-public import TopologyByExample.Spaces.SparseTwin012
-public import TopologyByExample.Spaces.SparseTwin043
 public import TopologyByExample.Spaces.SparseTwin045
-public import TopologyByExample.Spaces.SparseTwin049
 public import TopologyByExample.Spaces.UncountableJohnstone
 public import TopologyByExample.Spaces.VanDouwenProperties
 public import TopologyByExample.Spaces.VanMillPolBaire.BaireStationary

@@ -6,28 +6,13 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Complex.BranchLogRoot
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.Normed.Field.Lemmas
-public import Mathlib.Analysis.Normed.Group.Uniform
-public import Mathlib.Analysis.Normed.MulAction
-public import Mathlib.Basic.Sign.Basic
-public import Mathlib.Data.Set.Card
-public import Mathlib.Order.Interval.Set.OrdConnected
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.ContinuousMap.Bounded.Basic
-public import Mathlib.Topology.Homeomorph.Defs
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Instances.Nat
-public import Mathlib.Topology.Instances.Sign
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Separation.Basic
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.SparseTwin004
 public import TopologyByExample.Theorems.SparseTwin006
 public import TopologyByExample.Theorems.SparseTwin011
 public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle002`

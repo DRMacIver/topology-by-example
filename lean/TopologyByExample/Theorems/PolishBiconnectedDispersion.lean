@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.PolishBiconnectedSeparators
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable dispersion sets in Polish biconnected spaces

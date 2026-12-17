@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Nth
-public import Mathlib.Topology.Order.Basic
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.TinyBundle023

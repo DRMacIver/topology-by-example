@@ -5,10 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Topology.Algebra.InfiniteSum.Basic
-public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesExamples
 
 /-!

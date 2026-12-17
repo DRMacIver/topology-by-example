@@ -7,15 +7,14 @@ module
 
 public import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.PiLex
-import Mathlib.Tactic.NormNum
 public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Layer009
-public import TopologyByExample.Forcing.Layer014
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.Layer010
-public import TopologyByExample.Forcing.Layer012
-import TopologyByExample.Forcing.Iteration.FiniteSupport
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.PerfectNormal`

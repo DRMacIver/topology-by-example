@@ -5,13 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Topologies of upper sets on well-orders

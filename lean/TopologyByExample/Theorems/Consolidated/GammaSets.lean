@@ -5,9 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.SetTheory.Cardinal.Aleph
 public import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.GammaSets`

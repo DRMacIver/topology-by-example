@@ -7,19 +7,14 @@ module
 
 public import Mathlib.Topology.Algebra.Module.PerfectSpace
 public import Mathlib.Topology.Instances.RatLemmas
-public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SeparationVariants
-import Mathlib.Topology.Order
 import Mathlib.Topology.Order.LowerUpperTopology
-import TopologyByExample.Theorems.Separation
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle004`

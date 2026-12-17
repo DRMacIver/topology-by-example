@@ -5,17 +5,13 @@ Authors: Yury Kudryashov, David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.Instances.Irrational
-public import Mathlib.Topology.Separation.NotNormal
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SparseTwin013

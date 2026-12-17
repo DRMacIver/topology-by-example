@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.OrderClosed
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Theorems.TinyBundle027
-public import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.TinyBundle028
-import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Additional transfer theorems for the pathless cone

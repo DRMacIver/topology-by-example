@@ -5,43 +5,13 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Separation.PerfectlyNormal
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Spaces.CofiniteNat
-public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.DoubleArrow
-public import TopologyByExample.Spaces.Helly
-public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.TinyBundle004
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.TinyBundle009
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.Indiscrete
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30Part02`

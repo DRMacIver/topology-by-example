@@ -5,17 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Spaces.BingPart02
-public import TopologyByExample.Spaces.EverywhereDoubledLine
-public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
-public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.Submetrizable
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Gδ points and diagonals

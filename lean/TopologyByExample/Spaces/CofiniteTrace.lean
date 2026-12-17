@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.PathToArc
 
 /-!

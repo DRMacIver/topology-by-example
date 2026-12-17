@@ -6,10 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.DoubleUltrafilter
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
 
 /-!
 # A normal space that is not coherent and has no nontrivial convergent sequence

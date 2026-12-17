@@ -6,17 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.CoreExtensionTransfers
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Values on recorded spaces, parcel V3: closed extensions

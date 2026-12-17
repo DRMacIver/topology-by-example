@@ -5,28 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Topology.Compactification.StoneCech
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.TietzeExtension
-import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.ConcentricCircles
-import TopologyByExample.Spaces.TinyBundle006
-import TopologyByExample.Spaces.StoneCechNaturals
-import TopologyByExample.Spaces.StoneCechRemainder
 import TopologyByExample.Theorems.BiconnectedBridgeParacompact
-import TopologyByExample.Theorems.CompactHausdorffClasses
-import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.CompactHausdorffExamples
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-import TopologyByExample.Theorems.CompactHausdorffTransfers
-import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Batch 2 ZFC compact Hausdorff spaces

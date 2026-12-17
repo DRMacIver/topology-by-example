@@ -6,15 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PrueferPart01
-public import TopologyByExample.Spaces.GoodManifoldPart01
 public import TopologyByExample.Spaces.GoodManifoldPart02
 public import TopologyByExample.Spaces.SparseTwin052
-import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.SlitCompletion
-public import TopologyByExample.Theorems.SparseTwin003
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin014
-public import TopologyByExample.Theorems.TinyBundle020
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Good's manifold and Prüfer-attached spaces (part 3)

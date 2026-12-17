@@ -5,9 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 public import TopologyByExample.Theorems.SparseTwin064
 
 /-!

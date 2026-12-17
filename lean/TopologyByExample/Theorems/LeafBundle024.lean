@@ -5,47 +5,26 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-public import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Geometry.Manifold.SmoothApprox
-import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Irreducible
 import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Topology.Metrizable.Uniformity
-import Mathlib.Topology.TietzeExtension
 import all TopologyByExample.Cardinals.Inequalities
-public import TopologyByExample.Theorems.CWCompactTheorems
-public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CozeroComplements
 import all TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 import all TopologyByExample.Theorems.CozeroMore
-public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.TinyBundle061
 import all TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.TinyBundle045
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
 import all TopologyByExample.Theorems.MetricRealcompactness
-public import TopologyByExample.Theorems.TinyBundle009
-public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.ParacompactRealcompactness
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PiCharts
 import all TopologyByExample.Theorems.PiCharts
-public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.RadialMore
-public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SeparationMore
 import all TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SparseTwin007
-public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.UltranormalAndRealcompact
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle024`

@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Theorems.TinyBundle050
 public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.SparseTwin044
 
 /-!
 # The stationary staircase

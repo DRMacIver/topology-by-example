@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Spaces.CompleteErdosSpaceSwaps
-public import TopologyByExample.Theorems.SparseTwin042
 
 /-!
 # Compact-open composition on the complete Erdős dispersion space

@@ -5,27 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Data.Rat.Init
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Order.Real
-import Mathlib.Topology.Sequences
 public import TopologyByExample.Spaces.IncidenceExamples
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin046
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for topological families

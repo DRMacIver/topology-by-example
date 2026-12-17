@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.CountablyCompact
 public import TopologyByExample.Theorems.KCSquare
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A Fréchet–Urysohn space with KC square which is not Hausdorff

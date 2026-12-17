@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 
 /-!

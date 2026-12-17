@@ -5,34 +5,17 @@ Authors: David R. MacIver, Deklan Webster, Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Finset.Lattice.Basic
-public import Mathlib.Data.Set.Countable
-public import Mathlib.Data.Set.Pairwise.Lattice
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.PushoutI
-public import Mathlib.Order.ConditionallyCompleteLattice.Basic
-public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-public import Mathlib.Order.Sum.Order
-public import Mathlib.Order.Zorn
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Cardinal.Pigeonhole
 import Mathlib.Tactic.Group
-import Mathlib.Tactic.Push
-public import Mathlib.Topology.Closure
 public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.MetricSpace.Thickening
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.LeftRightNhds
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.UnitInterval
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin011`

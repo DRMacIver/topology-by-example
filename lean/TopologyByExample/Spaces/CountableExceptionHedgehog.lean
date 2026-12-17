@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.TinyBundle002
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A hedgehog with continuum many spines and a countable-exception hub

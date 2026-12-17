@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.MillerGlobalSeparator
 public import TopologyByExample.Theorems.MillerStageCurves
-public import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!
 # The CH transfinite recursion for Miller's biconnected set

@@ -6,38 +6,13 @@ Authors: Evgenii Pavlov, Deklan Webster, Juliane Trianon Fraga, Vinicius de Oliv
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.Module.BigOperators
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Algebra.Order.Field.Rat
-public import Mathlib.Algebra.Order.GroupWithZero.Submonoid
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Analysis.Real.Hyperreal
-public import Mathlib.Data.Finsupp.Defs
-public import Mathlib.Data.Fintype.Pi
-public import Mathlib.Data.Fintype.Sigma
-public import Mathlib.Data.Int.Interval
-public import Mathlib.Data.Set.Card
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.LinearAlgebra.Dimension.Finite
-public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-public import Mathlib.Order.Lattice.Nat
-public import Mathlib.Order.Zorn
-public import Mathlib.RingTheory.Localization.FractionRing
-public import Mathlib.RingTheory.Localization.Integer
-public import Mathlib.SetTheory.Cardinal.Aleph
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.SchroederBernstein
-public import Mathlib.SetTheory.Ordinal.FixedPoint
-public import Mathlib.Tactic.DeriveFintype
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Sequences
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin015`

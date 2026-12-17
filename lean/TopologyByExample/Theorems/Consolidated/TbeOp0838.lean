@@ -5,11 +5,6 @@ Authors: David R. MacIver, Lucas Wiman, Deklan Webster
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Prod
-public import Mathlib.Data.Finset.Union
-public import Mathlib.SetTheory.Cardinal.Aleph
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Cardinal.Regular

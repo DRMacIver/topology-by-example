@@ -5,31 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Basic.NNReal.Basic
 public import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Order.Interval.Set.Infinite
-import Mathlib.Topology.Algebra.Indicator
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.DiscreteSubset
-import Mathlib.Topology.Instances.Int
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Metrizable.Uniformity
-import Mathlib.Topology.Separation.CompletelyRegular
-import Mathlib.Topology.Separation.GDelta
 import Mathlib.Topology.Separation.NotNormal
-import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin051`

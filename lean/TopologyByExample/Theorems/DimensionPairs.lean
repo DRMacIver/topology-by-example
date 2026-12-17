@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
-public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.TinyBundle045
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishSpacesOperators
 

@@ -5,18 +5,12 @@ Authors: Evgenii Pavlov, David R. MacIver, Lucas Wiman
 -/
 module
 
-public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.W.Cardinal
-public import Mathlib.Order.CompleteBooleanAlgebra
-public import Mathlib.Order.Zorn
-public import Mathlib.SetTheory.Cardinal.Basic
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.NatEmbedding
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Theorems.SparseTwin005
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound`

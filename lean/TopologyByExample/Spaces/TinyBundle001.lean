@@ -6,17 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Normed.Group.Tannery
-public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.Data.List.Infix
-public import Mathlib.Order.Zorn
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Basic
-public import Mathlib.Topology.Order.MonotoneConvergence
-public import Mathlib.Topology.Perfect
 public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Spaces.SparseTwin014
 public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle001`

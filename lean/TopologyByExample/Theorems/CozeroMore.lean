@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Topology.Order.Separable
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.EverywhereDoubledLine
-public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LexicographicHilbertCube
-public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.MichaelLine

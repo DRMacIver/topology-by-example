@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Submetrizable
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Radial spaces with Gδ points

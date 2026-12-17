@@ -5,23 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
-public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch7NyikosBella
-public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.Helly
-public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.UniformConeCompact
-public import TopologyByExample.Theorems.TinyBundle044
-public import TopologyByExample.Theorems.UniformConeTransfers
 
 /-!
 # Batch 8 Worker 8A: Quotient transfers, Helly quotient, cones, and Fedorchuk cone variants

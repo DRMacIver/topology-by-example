@@ -7,36 +7,15 @@ module
 
 public import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-public import Mathlib.Basic.Denumerable
-public import Mathlib.Data.Set.Card
-public import Mathlib.Data.ZMod.Defs
-public import Mathlib.SetTheory.Cardinal.Aleph
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 public import Mathlib.Topology.AlexandrovDiscrete
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Closure
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Topology.ExtremallyDisconnected
-import Mathlib.Topology.LocallyFinite
-import Mathlib.Topology.MetricSpace.ProperSpace.Real
-public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Order.Basic
-public import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.PartitionOfUnity
 public import Mathlib.Topology.Separation.PerfectlyNormal
-public import Mathlib.Topology.UnitInterval
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.PrueferPart01`

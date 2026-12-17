@@ -5,24 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Module.TransferInstance
-public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Order.Separable
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.TinyBundle016
-public import TopologyByExample.Spaces.OmegaOnePlusOne
-public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
-public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SparseTwin033
 public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SparseTwin015
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compatible orders, real vector spaces and hereditary realcompactness

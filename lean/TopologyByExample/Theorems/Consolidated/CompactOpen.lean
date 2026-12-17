@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 public import TopologyByExample.Theorems.TinyBundle021
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.CompactOpen`

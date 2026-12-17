@@ -5,19 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Algebra.Group.Equiv.Defs
-public import Mathlib.Data.Set.Countable
-public import Mathlib.Order.Filter.Ultrafilter.Cardinality
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.SetTheory.Cardinal.Finsupp
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Constructions
 public import TopologyByExample.Spaces.TinyBundle012
-public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Consolidated.FreeBoolean
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SparseTwin023
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.KorovinOrbits`

@@ -6,9 +6,6 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 module
 
 public import Mathlib.Data.Finsupp.Encodable
-public import Mathlib.Data.Nat.Nth
-public import TopologyByExample.Spaces.SparseTwin011
-public import TopologyByExample.Spaces.Wallace.ConcreteClosure
 public import TopologyByExample.Spaces.Wallace.LocalFusion
 
 /-!

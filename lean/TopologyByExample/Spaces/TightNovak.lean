@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.DoubleNovak
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The countable tightness modification of Novák's space

@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Order
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.ShrinkingLemma
 public import TopologyByExample.Spaces.UltrafilterAttachment
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.SparseTwin062
 public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.TinyBundle026
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle027`

@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Analysis.SpecialFunctions.Complex.Log
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.Theorems.TinyBundle053
-public import TopologyByExample.Theorems.MillerPlaneContinuum
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Global connected-separator criterion for compact planar subsets

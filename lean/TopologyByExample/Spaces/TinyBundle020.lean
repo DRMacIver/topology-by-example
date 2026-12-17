@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.ChenScott
-public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWCompactTheorems
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle020`

@@ -6,8 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.RigidTreeLayer
-import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.SeparationVariants
 

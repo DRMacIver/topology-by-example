@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.Axioms
-public import TopologyByExample.Forcing.Layer018
 public import TopologyByExample.Forcing.Examples.MartinAxiom
 
 /-!

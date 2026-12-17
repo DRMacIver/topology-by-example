@@ -10,7 +10,7 @@ public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.SparseTwin029
-public import TopologyByExample.Theorems.BiconnectedObstructions
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Biconnectedness obstructions from disjoint specialization pairs

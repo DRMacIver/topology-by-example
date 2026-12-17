@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import TopologyByExample.Spaces.SparseTwin001
 
 /-!

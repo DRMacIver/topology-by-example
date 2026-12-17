@@ -5,22 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.SetTheory.Ordinal.Arithmetic
-public import Mathlib.SetTheory.Ordinal.Exponential
-public import Mathlib.Topology.Compactness.LocallyFinite
-import Mathlib.Topology.Metrizable.Basic
-import Mathlib.Topology.Separation.Connected
-public import Mathlib.Topology.TietzeExtension
-public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.BranchingChains
 import all TopologyByExample.Spaces.BranchingChains
-public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CodedCylinderSpace
 import all TopologyByExample.Spaces.CodedCylinderSpace
-public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeTwoLimitRudin
 public import TopologyByExample.Spaces.CrossFan
 import all TopologyByExample.Spaces.CrossFan
@@ -30,47 +19,20 @@ import all TopologyByExample.Spaces.FiniteSupportScott
 public import TopologyByExample.Spaces.HewittStarDoubledCircle
 import all TopologyByExample.Spaces.HewittStarDoubledCircle
 public import TopologyByExample.Spaces.HewittTelophase
-public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Spaces.KatetovSubspace
-public import TopologyByExample.Spaces.KhalimskyLine
-public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.MarkerSeparation
-public import TopologyByExample.Spaces.MichaelLine
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOneOmegaTwoPSpace
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.RationalTangentDisc
-public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Spaces.SparseTwin023
-public import TopologyByExample.Spaces.SparseTwin027
-public import TopologyByExample.Spaces.SparseTwin029
-public import TopologyByExample.Spaces.SparseTwin034
-public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.SparseTwin056
 import all TopologyByExample.Spaces.SparseTwin056
-public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.UltrafilterCofinite
 import all TopologyByExample.Spaces.UltrafilterCofinite
-public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 import all TopologyByExample.Spaces.WilanskyUltrafilterSpace
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.TinyBundle045
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedSeparators
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.RadialMore
 import all TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
-public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.SparseTwin042
-public import TopologyByExample.Theorems.Submetrizable
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle014`

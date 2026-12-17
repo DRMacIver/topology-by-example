@@ -5,7 +5,6 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.MartinAxiom
 public import TopologyByExample.Forcing.Examples.OCAModel
 public import TopologyByExample.Forcing.Layer020
 public import TopologyByExample.Forcing.Layer021

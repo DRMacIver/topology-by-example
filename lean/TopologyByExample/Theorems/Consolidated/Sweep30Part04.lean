@@ -5,42 +5,20 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Data.Rat.Denumerable
-public import Mathlib.NumberTheory.Real.Irrational
-public import TopologyByExample.Spaces.ArclessDecomposableContinuum
-public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.ClopenTransversalSeed
-public import TopologyByExample.Spaces.SparseTwin001
-public import TopologyByExample.Spaces.SparseTwin024
-public import TopologyByExample.Spaces.DisjointCubes
-public import TopologyByExample.Spaces.TinyBundle010
-public import TopologyByExample.Spaces.TinyBundle012
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
-public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Spaces.RSWPol
-public import TopologyByExample.Spaces.RigidAttachments
-public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
 public import TopologyByExample.Theorems.SparseTwin045
 public import TopologyByExample.Theorems.Consolidated.Sweep30
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
-public import TopologyByExample.Theorems.HewittBaseCondensation
 public import TopologyByExample.Theorems.HewittTPDCondensation
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
-public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
-public import TopologyByExample.Theorems.PolishSpacesClassic1
-public import TopologyByExample.Theorems.PolishSpacesClassic2
-public import TopologyByExample.Theorems.PolishSpacesCompactDim
-public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesGlue
 public import TopologyByExample.Theorems.PolishSpacesPseudoArc
-public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 public import TopologyByExample.Theorems.SolenoidProducts
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30Part04`

@@ -8,36 +8,15 @@ module
 import Mathlib.Algebra.Group.MinimalAxioms
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Fin.Basic
-public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-public import Mathlib.Order.Bounds.OrderIso
-public import Mathlib.Order.CompleteBooleanAlgebra
-public import Mathlib.Order.CompleteLatticeIntervals
-public import Mathlib.Order.Directed
-public import Mathlib.Order.Hom.Set
-public import Mathlib.Order.Interval.Set.OrderIso
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 public import Mathlib.SetTheory.Cardinal.Regular
-import Mathlib.Tactic.Group
-public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Algebra.Group.Pointwise
-public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
-public import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
 import Mathlib.Topology.MetricSpace.Completion
-public import Mathlib.Topology.MetricSpace.Isometry
-public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.MetricSpace.Sequences
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.UniformSpace.Completion
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer032`

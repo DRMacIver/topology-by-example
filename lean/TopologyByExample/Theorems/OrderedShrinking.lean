@@ -7,8 +7,8 @@ module
 
 import all TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
-public import TopologyByExample.Theorems.TinyBundle057
 public import TopologyByExample.Theorems.OrderPairs
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Shrinking open covers of generalized ordered spaces

@@ -7,39 +7,16 @@ Authors: David R. MacIver, Lucas Wiman, Deklan Webster, Vinicius de Oliveira Rod
 module
 
 public import Mathlib.Analysis.PSeries
-public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.Data.Set.Card
-public import Mathlib.Order.CompleteBooleanAlgebra
-public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import Mathlib.Order.CountableDenseLinearOrder
-import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Order.OrderIsoNat
 public import Mathlib.Order.PrimeIdeal
-public import Mathlib.Order.Sublattice
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Basic
 public import Mathlib.SetTheory.Cardinal.Ordinal
-public import Mathlib.SetTheory.Ordinal.Arithmetic
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Algebra.Ring.Real
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.EMetricSpace.Paracompact
-public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Neighborhoods
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.UnitInterval
 public import Mathlib.Topology.UrysohnsLemma
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin005`

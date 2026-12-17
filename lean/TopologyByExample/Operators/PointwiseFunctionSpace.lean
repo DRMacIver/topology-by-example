@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.ContinuousMap.Basic
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Theorems.SeparationVariants
 
 /-!

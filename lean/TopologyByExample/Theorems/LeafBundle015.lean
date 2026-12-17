@@ -5,40 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.NoetherianSpace
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Spaces.ButterflySpace
-public import TopologyByExample.Spaces.FreeUltrafilterTopology
-public import TopologyByExample.Spaces.OpcRationalsSquare
-public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.TinyBundle004
-public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CutPointExamples
-public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.Door
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.Networks
-public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PiBases
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.SparseTwin048
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle015`

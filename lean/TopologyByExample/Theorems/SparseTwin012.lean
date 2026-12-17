@@ -7,49 +7,20 @@ Authors: Deklan Webster, David R. MacIver, Lucas Wiman, Evgenii Pavlov
 module
 
 public import Mathlib.Analysis.Complex.Polynomial.Basic
-public import Mathlib.Analysis.InnerProductSpace.Continuous
-public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
-public import Mathlib.Analysis.Normed.Operator.Compact.Basic
-public import Mathlib.Analysis.Normed.Order.Lattice
-public import Mathlib.Basic.Countable.Basic
-public import Mathlib.Basic.Denumerable
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Data.Finset.Sort
-public import Mathlib.Data.Fintype.Pi
-public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.Rat.Denumerable
-public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.Order.ConditionallyCompleteLattice.WithTop
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.SetTheory.Cardinal.Aleph
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.Topology.AlexandrovDiscrete
 public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import Mathlib.Topology.Homotopy.Product
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.MetricSpace.Equicontinuity
-public import Mathlib.Topology.NhdsKer
-import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.WithTop
-public import Mathlib.Topology.Perfect
-public import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UniformSpace.Ascoli
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin012`

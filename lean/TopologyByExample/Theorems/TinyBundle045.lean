@@ -5,18 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Maps.Basic
-public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Theorems.ArcLikeStages
 public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.TinyBundle043
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle045`

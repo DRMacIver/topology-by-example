@@ -5,11 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.SparseTwin014
 

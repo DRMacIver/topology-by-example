@@ -6,13 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.NyikosPart03
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.GenericPoints
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.Networks
-public import TopologyByExample.Theorems.SparseTwin062
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Networks in CW-complexes and discrete kernels

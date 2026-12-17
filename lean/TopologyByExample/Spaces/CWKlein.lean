@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.Group.Equiv.Opposite
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Data.ZMod.Basic
 public import TopologyByExample.Spaces.TinyBundle016
 import TopologyByExample.Theorems.CWCompact1D
 import TopologyByExample.Theorems.CWTorsion
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.SparseTwin030
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.CWKlein`

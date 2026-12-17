@@ -8,9 +8,8 @@ module
 public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.CompleteMetricBiconnected
 public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CompleteBiconnectedPart04
 public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.TinyBundle028
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle072`

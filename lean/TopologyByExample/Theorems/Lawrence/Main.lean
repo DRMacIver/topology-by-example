@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.ENat.Lattice
-public import Mathlib.Order.SuccPred.ENat
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Instances.ENat
-public import Mathlib.Topology.Order.Compact
 public import TopologyByExample.Theorems.Lawrence.Code
-public import TopologyByExample.Theorems.SparseTwin008
 
 /-!
 # `TopologyByExample.Theorems.Lawrence.Main`

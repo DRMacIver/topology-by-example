@@ -5,20 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
-public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
-public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.IrrationalCoordinateProperties
 public import TopologyByExample.Spaces.RationalTangentDisc
-public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Spaces.SparseTwin003
-public import TopologyByExample.Theorems.PolishSpacesCompactDim
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Polish study properties for classical and constructed spaces (part 3)

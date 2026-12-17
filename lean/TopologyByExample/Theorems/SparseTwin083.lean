@@ -5,16 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Basic.Countable.Defs
-import Mathlib.Data.Set.Countable
-import Mathlib.Order.CompleteLattice.Basic
-import Mathlib.Order.Heyting.Basic
-public import Mathlib.Order.Prod.Lex.Basic
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Defs.Basic
-public import Mathlib.Topology.Order.Basic
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.ForcingBaseTwin092
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin083`

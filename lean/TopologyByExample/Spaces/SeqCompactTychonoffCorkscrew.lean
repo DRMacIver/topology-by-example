@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
-public import TopologyByExample.Spaces.TychonoffPlank
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Regular spaces that are not completely regular: first countable and sequentially compact

@@ -5,15 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-public import Mathlib.GroupTheory.Perm.Basic
-public import Mathlib.Topology.Covering.Basic
-public import Mathlib.Topology.Subpath
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.Presentation.Petals
 public import TopologyByExample.Spaces.SparseTwin042
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.Presentation.Results`

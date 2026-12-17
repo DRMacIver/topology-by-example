@@ -5,11 +5,6 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.Topology.Order.T5
-public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.Submetrizable

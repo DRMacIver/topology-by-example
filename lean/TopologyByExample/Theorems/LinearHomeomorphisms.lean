@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import TopologyByExample.Spaces.RealDirectSum
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Affine homeomorphisms of real topological vector spaces

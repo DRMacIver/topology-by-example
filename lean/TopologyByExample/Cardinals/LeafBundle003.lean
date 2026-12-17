@@ -5,59 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.Fin.Basic
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Topology.Covering.Quotient
-public import Mathlib.Topology.Order.IsLUB
-public import TopologyByExample.Cardinals.TinyBundle005
-public import TopologyByExample.Cardinals.FiniteProfileBounds
 public import TopologyByExample.Cardinals.FiniteProfileTables
-public import TopologyByExample.Cardinals.Inequalities
-public import TopologyByExample.Cardinals.SparseTwin002
-public import TopologyByExample.Cardinals.StandardCofinality
-public import TopologyByExample.Cardinals.StandardDominatingOne
-public import TopologyByExample.Cardinals.StandardLimits
 public import TopologyByExample.Cardinals.StandardLoopCube
 public import TopologyByExample.Cardinals.StandardMixedProducts
-public import TopologyByExample.Cardinals.StandardOrdinals
-public import TopologyByExample.Cardinals.TinyBundle008
 public import TopologyByExample.Cardinals.TinyBundle009
-public import TopologyByExample.Cardinals.TinyBundle007
-import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Operators.SparseTwin002
-public import TopologyByExample.Spaces.CofiniteReal
-public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
-public import TopologyByExample.Spaces.DiscreteReals
-public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.FiniteNonabelian
-public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
-public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.KhalimskyOmegaOneOpen
-public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LineWithDoubledRationals
-public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.RationalKTopology
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
-public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidTreeExamples
-public import TopologyByExample.Spaces.SimpleProducts
-public import TopologyByExample.Spaces.SparseTwin022
-public import TopologyByExample.Spaces.StrongUltrafilter
-public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Theorems.ExcludedPointTopologies
-public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.MediumCluster2MainClosures
 public import TopologyByExample.Theorems.SampleTrivialResolutions
-public import TopologyByExample.Theorems.SizeTwoGapResolutions
-public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SparseTwin046
 
 /-!
 # `TopologyByExample.Cardinals.LeafBundle003`

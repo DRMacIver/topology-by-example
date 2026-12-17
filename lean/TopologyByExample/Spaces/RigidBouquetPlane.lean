@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.RigidRetraction
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Fundamental groups of retracts and a rigid example

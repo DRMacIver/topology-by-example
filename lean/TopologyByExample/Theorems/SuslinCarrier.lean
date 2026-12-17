@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Order.CompleteLatticeIntervals
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.T5
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.SparseTwin083
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SuslinCarrier`

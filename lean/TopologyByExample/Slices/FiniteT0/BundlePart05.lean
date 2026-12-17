@@ -5,27 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.CategoryTheory.Groupoid.FreeGroupoid
-public import Mathlib.CategoryTheory.Groupoid.FreeGroupoidOfCategory
-public import Mathlib.Data.List.GetD
-public import Mathlib.Data.Set.Card
 public import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Homotopy.Lifting
-public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.Topology.Specialization
-public import Mathlib.Topology.Subpath
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.BundlePart01
-public import TopologyByExample.Slices.FiniteT0.BundlePart02
-public import TopologyByExample.Slices.FiniteT0.BundlePart03
 public import TopologyByExample.Slices.FiniteT0.BundlePart04
-public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.TinyBundle048
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.BundlePart05`

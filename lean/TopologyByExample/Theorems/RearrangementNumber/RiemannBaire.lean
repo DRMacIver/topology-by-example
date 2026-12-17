@@ -5,7 +5,6 @@ Authors: Vinicius de Oliveira Rodrigues, David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.LiminfLimsup
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 
 /-!

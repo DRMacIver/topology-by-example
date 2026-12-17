@@ -5,10 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-import Mathlib.Topology.ContinuousMap.Bounded.Basic
-import Mathlib.Topology.PartitionOfUnity
-import TopologyByExample.Theorems.TinyBundle019
 public import TopologyByExample.Theorems.MetricRealcompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Realcompactness of paracompact Hausdorff spaces below the first measurable cardinal

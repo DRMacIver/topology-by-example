@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.DiscreteReals
-public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.TinyBundle040
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Thomas plank

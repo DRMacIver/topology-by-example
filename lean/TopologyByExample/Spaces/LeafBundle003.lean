@@ -5,21 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Slices.FiniteT0.BundlePart05
 public import TopologyByExample.Spaces.CWGraphProducts
 public import TopologyByExample.Spaces.CWKlein
-public import TopologyByExample.Spaces.CWThetaProductsTubes
 public import TopologyByExample.Spaces.CWWildTwins
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.TinyBundle066
-public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.FiniteT0
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SparseTwin032
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
+import TopologyByExample.Spaces.LeafBundle002
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle003`

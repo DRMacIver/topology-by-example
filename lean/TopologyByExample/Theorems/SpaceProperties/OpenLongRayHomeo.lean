@@ -5,7 +5,6 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-import Mathlib.Order.Interval.Set.IsoIoo
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 

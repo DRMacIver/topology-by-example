@@ -5,10 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.SparseTwin010
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Extracting arcs using uniqueness of sequential limits

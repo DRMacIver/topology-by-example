@@ -6,14 +6,14 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.AlexandrovDiscrete
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Connected.Separation
-public import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.Irreducible
-public import Mathlib.Topology.Order.T5
 import TopologyByExample.Theorems.ForcingBaseTwin092
-import TopologyByExample.Theorems.Separation
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.Bound
+import Mathlib.Tactic.TypeStar
+import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 /-!
 # Implications between the connectedness properties

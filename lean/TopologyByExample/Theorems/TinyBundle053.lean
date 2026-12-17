@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.Compact
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Theorems.SparseTwin025
-public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.TinyBundle050
 public import TopologyByExample.Theorems.TinyBundle051
 public import TopologyByExample.Theorems.TinyBundle052
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle053`

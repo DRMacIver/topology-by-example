@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.LargeCardinals.Supercompact
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.Examples.OCAModel
-public import TopologyByExample.Forcing.Layer017
-public import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
 # Model 12: Baumgartner's Consistency of Full `PFA` from a Supercompact Cardinal

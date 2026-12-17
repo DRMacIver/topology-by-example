@@ -6,8 +6,6 @@ Authors: Lucas Wiman, Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.TinyBundle006
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.SparseTwin021
 public import TopologyByExample.Theorems.SparseTwin041

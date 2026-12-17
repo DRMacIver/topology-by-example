@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart01
-public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Theorems.BiconnectedBridgeParacompact
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 

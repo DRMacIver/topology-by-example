@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.Morita.BImpliesC
 public import TopologyByExample.Theorems.SparseTwin079
-public import TopologyByExample.Theorems.SparseTwin080
 
 /-!
 # Assembling Morita's conjecture M(b) from three statements

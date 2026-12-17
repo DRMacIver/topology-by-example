@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.SparseTwin036
 
 /-!

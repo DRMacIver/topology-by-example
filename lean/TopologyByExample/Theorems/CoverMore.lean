@@ -5,18 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Instances.Irrational
-import Mathlib.Topology.MetricSpace.Perfect
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SolomonScattered
 import all TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Spaces.SparseTwin012
 public import TopologyByExample.Spaces.SparseTwin022
 public import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.ParticularPointTopologies
 
 /-!

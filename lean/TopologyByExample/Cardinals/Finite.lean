@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Preorder.Finite
-public import Mathlib.Topology.AlexandrovDiscrete
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Theorems.SparseTwin024
 

@@ -7,38 +7,13 @@ Authors: David R. MacIver, Evgenii Pavlov, Deklan Webster, Lucas Wiman, Juliane 
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Algebra.Group.Finsupp
-public import Mathlib.Algebra.Group.Units.Defs
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Algebra.Order.Ring.WithTop
 public import Mathlib.Analysis.Normed.Group.AddCircle
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.ENat.Basic
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Fintype.Option
-public import Mathlib.Data.Nat.Cast.Order.Ring
-public import Mathlib.Data.Nat.Factorial.Basic
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.SetTheory.Ordinal.Arithmetic
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Algebra.Group.ZPow
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Clopen
-public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.Perfect
-public import Mathlib.Topology.Separation.Hausdorff
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin011`

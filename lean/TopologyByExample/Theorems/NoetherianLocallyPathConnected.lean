@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Connected.LocallyPathConnected
 public import TopologyByExample.Theorems.SparseTwin051
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Noetherian well-filtered spaces are locally path connected

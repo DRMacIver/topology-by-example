@@ -5,12 +5,8 @@ Authors: Lucas Wiman, David R. MacIver, Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.ContinuousMap.Basic
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.Irreducible
-public import Mathlib.Topology.UniformSpace.CompactConvergence
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin042`

@@ -5,21 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Topology.Order.Real
-public import Mathlib.Topology.Spectral.Prespectral
 public import TopologyByExample.Spaces.ClusterSequenceBase
-public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Theorems.BlockWords
-public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.PseudoProperties
 

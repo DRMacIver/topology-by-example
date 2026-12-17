@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.Instances.CantorSet
 public import Mathlib.Topology.Instances.Irrational
-import Mathlib.Topology.MetricSpace.Polish
 import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.HomeomorphInvariance
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Knaster–Kuratowski fan

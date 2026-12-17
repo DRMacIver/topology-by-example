@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Theorems.MillerConeBlowUp
 public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
-public import TopologyByExample.Theorems.SparseTwin059
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Eight non-countably-metacompact dispersion-free biconnected spaces under diamond

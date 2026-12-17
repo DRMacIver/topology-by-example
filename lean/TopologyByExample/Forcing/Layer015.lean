@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer008
 public import TopologyByExample.Forcing.Layer014
 
 /-!

@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
-public import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # Under `♢`, special Aronszajn trees are not countably paracompact

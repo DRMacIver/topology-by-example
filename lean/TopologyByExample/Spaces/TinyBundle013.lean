@@ -5,15 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Tactic.FunProp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.TinyBundle012
 public import TopologyByExample.Theorems.BlockData
 public import TopologyByExample.Theorems.TinyBundle037

@@ -6,14 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.BranchSums
-public import TopologyByExample.Cardinals.ClassicSixWitnesses
-public import TopologyByExample.Cardinals.LargeContinuumBernstein
 public import TopologyByExample.Cardinals.LargePowerMarkedVec
 public import TopologyByExample.Cardinals.LargePowerTree
 public import TopologyByExample.Cardinals.RankedCubeWitness
-public import TopologyByExample.Cardinals.SpacesGchFrontier
 public import TopologyByExample.Cardinals.SparseTwin003
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # `TopologyByExample.Cardinals.CoreCoverage`

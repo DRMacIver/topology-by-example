@@ -7,10 +7,7 @@ module
 
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Spaces.RealsContinuumPower
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle055`

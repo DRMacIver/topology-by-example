@@ -5,25 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Order.SuccPred
-public import Mathlib.Topology.Spectral.Prespectral
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Theorems.AlphaProperties
 import all TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.CozeroComplements
 import all TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.NormalDimension
 import all TopologyByExample.Theorems.NormalDimension
 public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.RadialMore
 import all TopologyByExample.Theorems.RadialMore
-public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.SparseTwin013
 
 /-!
 # Well orders with their order topologies

@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Instances.Int
 public import TopologyByExample.Spaces.SparseTwin018
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.SparseTwin008
 
 /-!

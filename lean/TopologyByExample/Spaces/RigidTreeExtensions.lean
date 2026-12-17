@@ -7,18 +7,12 @@ module
 
 public import TopologyByExample.Spaces.RigidTreeLayer
 import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.TinyBundle034
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.TinyBundle024
 public import TopologyByExample.Theorems.ExtensionTransfers
-public import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.HomeomorphismGroupOperators
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 
 /-!
 # Two rigid spaces with a dispersion point

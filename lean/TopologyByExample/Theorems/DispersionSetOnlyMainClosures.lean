@@ -6,49 +6,25 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Instances.Irrational
 public import TopologyByExample.Spaces.BernsteinConnectedSet
-public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ConeLexicographicSquare
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DoubleOriginPlane
-public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FiniteSupportSequences
 public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.InfiniteCage
-public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Spaces.LexicographicHilbertCube
-public import TopologyByExample.Spaces.LexicographicSquare
-public import TopologyByExample.Spaces.LongLine
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Spaces.RadialMetric
-public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
-public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Spaces.SparseTwin024
-public import TopologyByExample.Spaces.SparseTwin027
-public import TopologyByExample.Spaces.SparseTwin028
 public import TopologyByExample.Spaces.SparseTwin052
-public import TopologyByExample.Spaces.SuslinCantorCone
-public import TopologyByExample.Spaces.SuslinLine
 public import TopologyByExample.Spaces.TangoraProperties
-public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.UncountablePetalBouquet
 public import TopologyByExample.Spaces.WheelWithoutHub
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.PolishSpacesClassic1
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable dispersion set closures for standalone base spaces

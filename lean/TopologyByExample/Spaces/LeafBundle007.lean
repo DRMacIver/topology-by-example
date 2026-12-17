@@ -5,26 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.PathConnected
 public import TopologyByExample.Spaces.ChenDcpo
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
-public import TopologyByExample.Spaces.KhalimskyLine
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOneTopNoetherian
-public import TopologyByExample.Theorems.CantorBendixsonRank
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
-public import TopologyByExample.Theorems.GridProperties
 import all TopologyByExample.Theorems.PairLoops
-public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle007`

@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.NSVTower
 public import TopologyByExample.Forcing.Examples.SuslinNSVModel
-public import TopologyByExample.Forcing.Layer017
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `MA(σ-centred)` and `σ`-centred NSV towers: faithfulness and independence

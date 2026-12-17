@@ -5,15 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Theorems.CompleteBiconnectedPart01
-public import TopologyByExample.Theorems.CompleteBiconnectedPart04
 public import TopologyByExample.Theorems.CompleteBiconnectedPart05
-public import TopologyByExample.Theorems.ForcingBaseTwin092
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Complete metric biconnected space theorems (part 6)

@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Order.Filter.Cocardinal
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.TwinPoints
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.CocountableFibreProperties`

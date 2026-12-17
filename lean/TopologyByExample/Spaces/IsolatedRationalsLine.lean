@@ -5,9 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Instances.Rat
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.Submetrizable

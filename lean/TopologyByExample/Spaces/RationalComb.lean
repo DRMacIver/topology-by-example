@@ -6,9 +6,9 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Topology.Baire.Lemmas
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.CountableDispersionSet
+import Mathlib.Tactic.Lemma
 
 /-!
 # The rational comb

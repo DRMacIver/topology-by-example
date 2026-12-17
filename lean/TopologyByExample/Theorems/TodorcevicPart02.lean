@@ -5,32 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Fintype.Lattice
-import Mathlib.Data.Nat.Pairing
-import Mathlib.Data.Set.Card
-import Mathlib.Data.Set.Countable
-import Mathlib.Order.Filter.AtTopBot.Tendsto
-import Mathlib.Order.Filter.Finite
-import Mathlib.Order.Filter.Ultrafilter.Basic
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.MetricSpace.PiNat
-import Mathlib.Topology.Separation.Basic
-import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Theorems.TinyBundle047
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.Submetrizable
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TodorcevicPart02`

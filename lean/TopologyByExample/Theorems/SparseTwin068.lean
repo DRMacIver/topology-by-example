@@ -6,6 +6,7 @@ Authors: Deklan Webster, David R. MacIver
 module
 
 public import TopologyByExample.Theorems.KCSquare
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin068`

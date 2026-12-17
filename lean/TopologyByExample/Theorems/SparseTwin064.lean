@@ -5,11 +5,8 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Theorems.SparseTwin012
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin064`

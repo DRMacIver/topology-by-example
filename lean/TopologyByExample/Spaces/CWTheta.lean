@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.TinyBundle050
+import Mathlib.Tactic.Lemma
 
 /-!
 # The theta graph

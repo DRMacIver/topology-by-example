@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.SparseTwin042
 public import TopologyByExample.Spaces.IndiscretePair
-public import Mathlib.SetTheory.Cardinal.Basic
 
 /-!
 # Inseparable points and continuous self-maps

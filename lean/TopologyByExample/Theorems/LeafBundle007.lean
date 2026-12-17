@@ -5,44 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Topology.UnitInterval
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Operators.CofinitePoint
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.ButterflySpace
-public import TopologyByExample.Spaces.SparseTwin018
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.TinyBundle026
 public import TopologyByExample.Theorems.TinyBundle063
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.TinyBundle042
 public import TopologyByExample.Theorems.CountableOpenOrbits
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.TinyBundle035
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.TinyBundle020
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle007`

@@ -6,8 +6,8 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.SparseTwin012
 public import TopologyByExample.Spaces.Wallace.TriangularPreprocess
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Block-density filters for the Wallace construction

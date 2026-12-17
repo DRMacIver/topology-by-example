@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.SparseTwin010
-public import TopologyByExample.Theorems.TinyBundle001
-public import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Slices.FiniteT0.BundlePart05
-public import TopologyByExample.Slices.FiniteT0.BundlePart04
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Homotopy groups of the connected Babel cube

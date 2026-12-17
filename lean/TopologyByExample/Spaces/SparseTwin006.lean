@@ -6,12 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin006`

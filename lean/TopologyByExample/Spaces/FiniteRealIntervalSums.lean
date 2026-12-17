@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.TinyBundle012
-public import TopologyByExample.Theorems.SparseTwin004
 
 /-!
 # Finite interval sums in the closure–complement example

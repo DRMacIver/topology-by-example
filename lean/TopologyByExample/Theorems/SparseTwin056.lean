@@ -5,9 +5,9 @@ Authors: Deklan Webster, Lucas Wiman
 -/
 module
 
-import Mathlib.Order.Filter.Cofinite
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin056`

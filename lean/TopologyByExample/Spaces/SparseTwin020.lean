@@ -5,15 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Order.Interval.Finset.Defs
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.Instances.RatLemmas
-public import Mathlib.Topology.Sequences
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!

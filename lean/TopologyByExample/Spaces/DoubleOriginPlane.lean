@@ -5,16 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.SparseTwin002
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The double origin plane

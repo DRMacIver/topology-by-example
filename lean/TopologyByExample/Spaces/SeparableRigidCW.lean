@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Tactic.IntervalCases
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties

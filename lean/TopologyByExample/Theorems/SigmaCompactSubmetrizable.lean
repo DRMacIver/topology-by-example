@@ -5,10 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.Submetrizable
+import Mathlib.Tactic.TypeStar
 
 /-!
 # σ-compact submetrizable spaces have a countable network

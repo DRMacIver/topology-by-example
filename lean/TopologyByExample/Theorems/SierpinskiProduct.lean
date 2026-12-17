@@ -5,10 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Order.Basic
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Products with the Sierpiński space

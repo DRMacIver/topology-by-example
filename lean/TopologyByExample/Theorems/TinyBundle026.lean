@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.TinyBundle005
-public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle026`

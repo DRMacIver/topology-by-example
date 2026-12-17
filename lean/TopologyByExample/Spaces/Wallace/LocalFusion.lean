@@ -5,15 +5,10 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.AddCircle
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Finset.Lattice.Basic
-public import Mathlib.Data.Finset.SDiff
 public import TopologyByExample.Spaces.SparseTwin011
 public import TopologyByExample.Spaces.SparseTwin014
-public import TopologyByExample.Spaces.SparseTwin015
-public import TopologyByExample.Spaces.Wallace.BlockFilters
 public import TopologyByExample.Spaces.Wallace.ConcreteClosure
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.Wallace.LocalFusion`

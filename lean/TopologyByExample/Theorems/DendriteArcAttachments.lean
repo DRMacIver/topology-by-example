@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Theorems.TinyBundle052
-public import TopologyByExample.Theorems.TinyBundle043
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.DendriteArcAttachments`

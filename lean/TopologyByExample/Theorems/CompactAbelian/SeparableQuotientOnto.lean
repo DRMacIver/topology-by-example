@@ -5,9 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.Algebra.Group.Quotient
 public import TopologyByExample.Theorems.SparseTwin008
 public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Onto maps into products from independent families of characters

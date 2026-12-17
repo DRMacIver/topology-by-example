@@ -5,13 +5,10 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import Mathlib.Data.Rat.Encodable
 public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Topology.Instances.Rat
-import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Topology.MetricSpace.Gluing
 public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Theorems.DispersionPoint
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin045`

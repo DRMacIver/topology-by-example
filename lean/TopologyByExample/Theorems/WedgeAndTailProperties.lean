@@ -5,18 +5,11 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
-public import TopologyByExample.Operators.PointBlowUp
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Shared wedge, blow-up, sum, tail, and zero-dimensionality helpers for Sweep30 E2

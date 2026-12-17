@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Examples.BucketDGCH
-public import TopologyByExample.Forcing.Examples.HigherSouslinGCH
 public import TopologyByExample.Forcing.Layer024
 
 /-!

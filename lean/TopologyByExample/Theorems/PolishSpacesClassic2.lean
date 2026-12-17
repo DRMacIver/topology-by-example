@@ -9,11 +9,8 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Spaces.SparseTwin001
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Spaces.SparseTwin018
-public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesExamples
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Polish-study evaluations for classic continua and Erdős spaces

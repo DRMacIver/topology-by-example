@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Theorems.SparseTwin011
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Arbitrary powers of the discrete naturals

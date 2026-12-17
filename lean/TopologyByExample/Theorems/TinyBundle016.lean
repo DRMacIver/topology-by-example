@@ -12,9 +12,7 @@ public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.SparseTwin010
 public import TopologyByExample.Theorems.SparseTwin038
-public import TopologyByExample.Theorems.TinyBundle002
-import Mathlib.Topology.Order.T5
-import Mathlib.Topology.Separation.GDelta
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle016`

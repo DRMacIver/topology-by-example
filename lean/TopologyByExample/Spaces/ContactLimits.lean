@@ -5,8 +5,6 @@ Authors: Evgenii Pavlov
 -/
 module
 
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.Spaces.ContactAction
 import TopologyByExample.Spaces.SparseTwin011
 

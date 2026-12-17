@@ -5,9 +5,6 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Irreducible
-public import Mathlib.Topology.Separation.Basic
 import all TopologyByExample.Spaces.NoncompactIncidence
 public import TopologyByExample.Spaces.SparseTwin036
 import all TopologyByExample.Spaces.SparseTwin036

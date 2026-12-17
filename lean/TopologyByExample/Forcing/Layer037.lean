@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LargeCardinals.Supercompact
 public import TopologyByExample.Forcing.Layer036
 
 /-!

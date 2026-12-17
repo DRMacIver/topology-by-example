@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.TinyBundle005
 public import TopologyByExample.Cardinals.TinyBundle007
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters

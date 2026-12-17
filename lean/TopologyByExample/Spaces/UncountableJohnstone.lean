@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.TinyBundle020
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # TBE-OP-0427: A well-filtered dcpo whose Scott space is not sober

@@ -5,21 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.TietzeExtension
-import Mathlib.Topology.UrysohnsLemma
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Spaces.TinyBundle006
 public import TopologyByExample.Spaces.StoneCechNaturals
-import TopologyByExample.Spaces.StoneCechRemainder
-import TopologyByExample.Theorems.CompactHausdorffClasses
-import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactHausdorffTransfers
-import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SparseTwin002
-import TopologyByExample.Theorems.TinyBundle023
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # Landmark Convergence and F-Space ZFC Compact Hausdorff Spaces

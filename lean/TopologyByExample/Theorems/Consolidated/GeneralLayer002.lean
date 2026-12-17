@@ -5,34 +5,15 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-public import Mathlib.Order.Interval.Finset.Fin
 public import Mathlib.Order.Sigma
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.FortissimoSierpinski
-public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Spaces.LexicographicHilbertCube
-public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MisraPart01
-public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Spaces.SparseTwin003
-public import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer002`

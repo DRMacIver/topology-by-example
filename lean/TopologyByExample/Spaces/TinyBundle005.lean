@@ -5,21 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.Bounded
-public import Mathlib.Data.Finsupp.Encodable
-public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.Nat.Prime.Int
-public import Mathlib.Data.ZMod.Defs
-public import Mathlib.Logic.Equiv.List
-public import Mathlib.Order.Filter.CountablyGenerated
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Algebra.FilterBasis
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Instances.Irrational
-public import Mathlib.Topology.Instances.RatLemmas
-public import Mathlib.Topology.Irreducible
-public import Mathlib.Topology.Order.Real
-public import Mathlib.Topology.Separation.NotNormal
 public import TopologyByExample.Spaces.Ellentuck
 public import TopologyByExample.Spaces.SparseTwin006
 public import TopologyByExample.Spaces.TinyBundle003

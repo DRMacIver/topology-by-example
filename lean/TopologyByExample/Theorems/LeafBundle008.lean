@@ -5,49 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.Nat.Factorization.Basic
-public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.ContinuousMap.Basic
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.AlteredLongRay
-public import TopologyByExample.Spaces.ConcentricCircles
-public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Spaces.EverywhereDoubledLine
-public import TopologyByExample.Spaces.ModifiedTelophase
-public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.RationalTangentDisc
-public import TopologyByExample.Spaces.SorgenfreyPlane
-public import TopologyByExample.Spaces.SparseTwin027
-public import TopologyByExample.Spaces.SparseTwin034
 public import TopologyByExample.Spaces.SparseTwin052
-public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.ThomasPlank
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.TinyBundle064
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.TinyBundle037
 public import TopologyByExample.Theorems.LocalOrder
 import all TopologyByExample.Theorems.LocalOrder
-public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.OrderExtra
 import all TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.TinyBundle002
-public import TopologyByExample.Theorems.TinyBundle045
-public import TopologyByExample.Theorems.TinyBundle020
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle008`

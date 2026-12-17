@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Operators
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Sapirovskii.Basic
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Small π-bases and density

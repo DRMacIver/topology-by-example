@@ -5,16 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Cardinal.Finsupp
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Algebra.Module.Basic
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Connected.Basic
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.SparseTwin022
 

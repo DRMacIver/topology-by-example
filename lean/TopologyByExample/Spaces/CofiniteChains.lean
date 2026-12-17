@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Connected.LocallyConnected
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcPathTools
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Locally finite `ℤ`-chains of cofinite spaces

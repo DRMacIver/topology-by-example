@@ -5,15 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SparseTwin044
 
 /-!
 # The line with doubled rationals

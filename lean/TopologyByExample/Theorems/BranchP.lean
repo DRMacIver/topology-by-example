@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Spaces.SparseTwin015
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PSpaces
 
 /-!

@@ -8,10 +8,7 @@ module
 public import TopologyByExample.Spaces.CountableSpectrum
 public import TopologyByExample.Theorems.TinyBundle063
 public import TopologyByExample.Theorems.CompactComponentSums
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.IsolatedComponent
-public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.TinyBundle055
 
 /-!

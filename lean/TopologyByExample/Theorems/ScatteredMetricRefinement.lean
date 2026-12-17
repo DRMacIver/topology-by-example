@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Topology.MetricSpace.Basic
 public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Theorems.Disconnectedness
 
 /-!
 # Scattered refinements over a metric target

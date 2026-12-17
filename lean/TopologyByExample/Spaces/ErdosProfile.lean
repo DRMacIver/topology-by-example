@@ -5,16 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Logic.Equiv.Nat
-public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.MetricSpace.Perfect
 public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Spaces.TinyBundle008
-public import TopologyByExample.Spaces.SparseTwin013
-public import TopologyByExample.Spaces.TinyBundle001
-public import TopologyByExample.Theorems.SparseTwin022
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.ErdosProfile`

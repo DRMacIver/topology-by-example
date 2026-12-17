@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Factorization.Basic
-public import Mathlib.Data.Nat.Prime.Infinite
 public import Mathlib.Data.Nat.Squarefree
-public import Mathlib.Data.PNat.Basic
 public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Connected.LocallyConnected
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SparseTwin005
 

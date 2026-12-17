@@ -5,18 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Instances.ZMod
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
-public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.TinyBundle028
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin024
-public import TopologyByExample.Theorems.SparseTwin085
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SigmaProduct.LargeIndex`

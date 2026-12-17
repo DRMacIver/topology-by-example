@@ -5,16 +5,11 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Logic.Relation
 public import Mathlib.Order.Filter.Cocardinal
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.SetTheory.Cardinal.Aleph
-public import Mathlib.SetTheory.Cardinal.Ordinal
 public import Mathlib.SetTheory.Ordinal.Rank
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Axioms.SetTheoryFoundation
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.MaMetaLindelof`

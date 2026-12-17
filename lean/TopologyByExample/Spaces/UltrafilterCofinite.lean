@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
-public import TopologyByExample.Spaces.SparseTwin003
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Isolated points accumulating along an ultrafilter on a cofinite copy of the naturals

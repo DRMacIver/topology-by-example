@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.SpacesGchCore
-import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.SparseTwin083
+public import Mathlib.Tactic.Linter.HaveILetI
 
 /-!
 # Successor-Cardinal and Split-Lexicographic Families for the Classic Six

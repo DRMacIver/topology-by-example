@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DomainTheoryProperties
 import all TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.PairVectors
-public import TopologyByExample.Theorems.PseudoProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Generic points from minimal open sets and local pseudometrics

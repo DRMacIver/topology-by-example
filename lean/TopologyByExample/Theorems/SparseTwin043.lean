@@ -5,9 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.GDelta.Basic
-public import TopologyByExample.Spaces.SparseTwin013
-public import TopologyByExample.Spaces.SparseTwin015
+public import TopologyByExample.Theorems.BranchP
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin043`

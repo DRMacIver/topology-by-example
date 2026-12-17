@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Baire.Lemmas
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Theorems.ExtensionTransfers
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Recovering properties of factors

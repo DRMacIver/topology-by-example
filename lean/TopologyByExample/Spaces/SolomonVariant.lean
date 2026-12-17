@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.TinyBundle027
-import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.TinyBundle042
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A countably metacompact variant of Solomon's space

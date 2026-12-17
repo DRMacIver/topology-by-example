@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWWedgeLandmarks
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Homology of a bouquet map given by relator loops

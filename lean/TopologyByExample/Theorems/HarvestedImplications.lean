@@ -14,12 +14,11 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.ScatteredOpenOrbits
 import TopologyByExample.Theorems.ScatteredPSpaceHomeomorphisms
-import TopologyByExample.Theorems.ScatteredSobriety
-import TopologyByExample.Theorems.SparseTwin051
 import TopologyByExample.Theorems.SparseTwin056
 import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 import TopologyByExample.Theorems.WedgeAndTailProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Property implications from cardinal inequalities and open-problem solutions

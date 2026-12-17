@@ -5,12 +5,10 @@ Authors: Deklan Webster, David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.AlexandrovDiscrete
-public import Mathlib.Topology.Constructions.SumProd
 public import TopologyByExample.Theorems.ArcConnectedness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin014`

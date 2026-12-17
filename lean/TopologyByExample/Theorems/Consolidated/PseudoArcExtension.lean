@@ -5,17 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-import Mathlib.Data.Finset.Max
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Topology.MetricSpace.Defs
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Theorems.TinyBundle045
-public import TopologyByExample.Theorems.TinyBundle008
-public import TopologyByExample.Theorems.SparseTwin011
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import all TopologyByExample.Theorems.PolishSpacesPseudoArc
 

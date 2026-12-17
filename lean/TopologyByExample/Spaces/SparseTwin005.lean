@@ -5,23 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.Zorn
 public import Mathlib.Topology.Algebra.Indicator
-public import Mathlib.Topology.Algebra.Order.Field
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.IsLUB
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin005`

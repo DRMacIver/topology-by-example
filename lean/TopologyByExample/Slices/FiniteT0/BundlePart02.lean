@@ -6,32 +6,12 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
-public import Mathlib.Algebra.Homology.HomologySequenceLemmas
-public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-public import Mathlib.Combinatorics.SimpleGraph.Paths
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
 public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
-public import Mathlib.GroupTheory.FreeGroup.Reduce
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
-public import Mathlib.LinearAlgebra.FreeModule.PID
-public import Mathlib.LinearAlgebra.Matrix.Trace
-public import Mathlib.LinearAlgebra.Trace
-public import Mathlib.Order.Minimal
-public import Mathlib.Order.Preorder.Chain
-public import Mathlib.RingTheory.Noetherian.Basic
-public import Mathlib.Topology.Order.UpperLowerSetTopology
 public meta import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Slices.FiniteT0.BundlePart01
-public import TopologyByExample.Spaces.CWWedgeBase
-public import TopologyByExample.Theorems.CWComplexExclusionsBase
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.TinyBundle048
-public import TopologyByExample.Theorems.FiniteT0
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.BundlePart02`

@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Strongly locally homogeneous completely metrizable spaces are countable dense homogeneous

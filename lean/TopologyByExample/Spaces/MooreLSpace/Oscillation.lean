@@ -6,6 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Spaces.SparseTwin049
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Moore's oscillation theorem

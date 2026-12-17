@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.SparseTwin024
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin089`

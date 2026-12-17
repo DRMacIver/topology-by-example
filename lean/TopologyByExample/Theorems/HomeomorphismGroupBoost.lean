@@ -5,19 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
-public import TopologyByExample.Spaces.Torus
-public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.TinyBundle004
-public import TopologyByExample.Spaces.RealProjectivePlane
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.TinyBundle013
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
-public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.PolishSpacesSphereRP2
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Additional obstruction theorems, operator transfers, and landmark evaluations

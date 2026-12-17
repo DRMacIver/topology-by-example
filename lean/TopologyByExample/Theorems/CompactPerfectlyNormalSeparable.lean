@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
-public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compact perfectly normal spaces under `MA(ℵ₁)`, without a separation axiom

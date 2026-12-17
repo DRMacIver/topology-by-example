@@ -5,16 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.AtTopBot.Archimedean
 public import Mathlib.Topology.Order.AtTopBotIxx
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SparseTwin010
 public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.TinyBundle027
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Finite
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle041`

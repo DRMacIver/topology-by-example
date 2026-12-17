@@ -5,26 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.CircleTwoOrigins
-public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.ArcPathTools
 import TopologyByExample.Theorems.BinaryCW
-public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CountableMapsPairs
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.FiniteCovers
 import all TopologyByExample.Theorems.FiniteCovers
-public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-import TopologyByExample.Theorems.SparseTwin029
-public import TopologyByExample.Theorems.SpecializationContractions
 public import TopologyByExample.Theorems.WeakSphere
 
 /-!

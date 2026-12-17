@@ -5,16 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Complex.Cardinality
-public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.DenseEmbedding
-public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.SparseTwin002
 public import TopologyByExample.Theorems.SparseTwin005
@@ -23,6 +13,8 @@ public import TopologyByExample.Theorems.SparseTwin008
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.SparseTwin010
 public import TopologyByExample.Theorems.SparseTwin012
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle001`

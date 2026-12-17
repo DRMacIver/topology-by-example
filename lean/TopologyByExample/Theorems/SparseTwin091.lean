@@ -5,9 +5,9 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Algebra.Group.Basic
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin091`

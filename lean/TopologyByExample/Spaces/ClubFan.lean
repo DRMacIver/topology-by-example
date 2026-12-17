@@ -8,9 +8,7 @@ module
 public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.SparseTwin054
-public import TopologyByExample.Theorems.SparseTwin058
 
 /-!
 # The club fan

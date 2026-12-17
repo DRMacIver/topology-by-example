@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.EMetricSpace.Lipschitz
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.SparseTwin009
 

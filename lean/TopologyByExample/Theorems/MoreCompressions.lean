@@ -5,17 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Spaces.BoxRealPower
-public import TopologyByExample.Spaces.Ellentuck
-public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.SparseTwin051
 public import TopologyByExample.Spaces.WheelWithoutHub
-public import TopologyByExample.Theorems.TinyBundle013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Continuous injections into separable metrizable spaces

@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import TopologyByExample.Spaces.CoCompact
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
@@ -17,25 +14,13 @@ public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRu
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohnRudin
 public import TopologyByExample.Spaces.DispersionTailSolomonScattered
 public import TopologyByExample.Spaces.DoubleNovak
-public import TopologyByExample.Spaces.TinyBundle016
-public import TopologyByExample.Spaces.TinyBundle017
 public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
 public import TopologyByExample.Spaces.KnasterDeletedCorkscrewBouquet
 public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
 public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
-public import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.TinyBundle004
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SwingleMillerMainClosures
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for medium cluster 8 base spaces

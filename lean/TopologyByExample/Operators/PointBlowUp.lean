@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Spaces.Circle
-import TopologyByExample.Theorems.ArcPathTools
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Single-point indiscrete blow-up, tail blow-up, and loop blow-up

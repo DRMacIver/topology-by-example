@@ -5,22 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Axioms.Diamond
-import TopologyByExample.Operators.OnePoint
-import TopologyByExample.Theorems.CompactHausdorffClasses
-import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.DiamondScatteredConstruction
 import TopologyByExample.Theorems.TinyBundle012
-public import TopologyByExample.Theorems.ScatteredMetricRefinement
-import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SparseTwin012
 
 /-!
 # Ostaszewski's space and its one-point compactification under diamond

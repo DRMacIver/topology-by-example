@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.ContinuousMap.Algebra
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.TinyBundle040
-public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Alexandroff plank

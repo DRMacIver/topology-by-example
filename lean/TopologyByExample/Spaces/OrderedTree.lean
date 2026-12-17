@@ -5,14 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Data.List.Infix
-public import Mathlib.Order.Prod.Lex.Basic
-public import Mathlib.Order.RelClasses
-public import Mathlib.Order.Sum.Order
-public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.Topology.Order.Basic
 public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.Linter.HaveILetI
 
 /-!
 # `TopologyByExample.Spaces.OrderedTree`

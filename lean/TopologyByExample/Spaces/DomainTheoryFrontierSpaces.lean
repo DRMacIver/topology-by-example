@@ -6,12 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.DomainTheorySpaces
-public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.DomainTheoryFrontierTheorems
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
-public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.SparseTwin047
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Frontier non-Hausdorff and domain-theory spaces

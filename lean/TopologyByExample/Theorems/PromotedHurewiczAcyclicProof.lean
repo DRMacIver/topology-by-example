@@ -6,19 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.KanHomotopy
-public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic
-public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
-public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct
-public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
-public import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Homotopy.HomotopyGroup
-public import Mathlib.Topology.LocallyFinite
-public import Mathlib.Topology.Order.Lattice
-public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
-public import TopologyByExample.Theorems.SparseTwin002
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.PromotedHurewiczAcyclicProof`

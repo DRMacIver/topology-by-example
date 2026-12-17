@@ -5,19 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.DendriteArcAttachments
 public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.TinyBundle011
-public import TopologyByExample.Theorems.TinyBundle043
 public import TopologyByExample.Theorems.TinyBundle053
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle056`

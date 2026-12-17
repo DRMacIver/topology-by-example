@@ -6,7 +6,7 @@ Authors: David R. MacIver, Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.KappaDowker.Cone
-public import TopologyByExample.Theorems.SparseTwin070
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Rudin's κ-Dowker space is collectionwise normal

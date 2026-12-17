@@ -5,30 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.AlexandrovDiscrete
-import Mathlib.Topology.Baire.BaireMeasurable
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Compactness.CountablyCompact
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Compactness.Paracompact
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Inseparable
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.Sequences
 import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Operators.SparseTwin001`

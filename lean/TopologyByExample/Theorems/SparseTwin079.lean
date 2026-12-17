@@ -5,9 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.EMetricSpace.Paracompact
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Separation.SeparatedNhds
 public import TopologyByExample.Theorems.SparseTwin080
 
 /-!

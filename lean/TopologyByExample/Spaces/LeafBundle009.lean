@@ -5,38 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.Finsupp.Defs
-public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.Data.Finsupp.Pointwise
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Order.Sum.Order
-public import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Order.Basic
-public import TopologyByExample.Spaces.BingPart01
-public import TopologyByExample.Spaces.Ellentuck
-public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Theorems.BingSupport
-public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 import all TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.EmbeddedArcs
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.TinyBundle007
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 import all TopologyByExample.Theorems.PointGames
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle009`

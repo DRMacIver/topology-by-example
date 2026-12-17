@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Cardinals.TinyBundle004
-public import TopologyByExample.Cardinals.Operators
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.SparseTwin003
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
 

@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SparseTwin046
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The modified Fort space

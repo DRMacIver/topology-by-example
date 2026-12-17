@@ -5,10 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.NoetherianSpace
-import Mathlib.Topology.Separation.AlexandrovDiscrete
 public import TopologyByExample.Theorems.CountableClosed
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Obstructions in one-point extensions

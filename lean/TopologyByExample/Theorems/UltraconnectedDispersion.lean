@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compactness from ultraconnectedness and dispersion

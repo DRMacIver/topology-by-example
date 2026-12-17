@@ -8,9 +8,8 @@ module
 public import TopologyByExample.Spaces.HewittCondensedCorkscrew
 public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.TinyBundle016
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.TinyBundle050
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle017`

@@ -5,38 +5,12 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Algebra.Order.Floor.Ring
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import Mathlib.Basic.Finite.Sum
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
-public import Mathlib.Data.Set.Card
-public import Mathlib.Data.Set.Defs
 public import Mathlib.NumberTheory.Primorial
-public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Order.Filter.AtTopBot.Basic
-public import Mathlib.Order.Fin.Basic
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Topology.Basic
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.ContinuousMap.Basic
-public import Mathlib.Topology.Homeomorph.Defs
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Order.Real
-public import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.TinyBundle037
-public import TopologyByExample.Theorems.SequentialInverseLimit
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TreeLike`

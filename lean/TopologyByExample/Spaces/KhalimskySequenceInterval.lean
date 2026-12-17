@@ -5,12 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
 
 /-!

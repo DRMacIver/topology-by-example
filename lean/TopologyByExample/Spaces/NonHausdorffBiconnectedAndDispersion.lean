@@ -5,17 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Spaces.HewittStarDoubledCircle
-import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
-import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Spaces.TwoLimitSequence
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.DispersionTail
-import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.SparseTwin044
 
 /-!
 # Basic cluster-B constructions: `DispersionTailNat`, `MillerTwoLimitMadPsi`, and

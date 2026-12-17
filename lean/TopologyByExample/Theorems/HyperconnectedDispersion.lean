@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CountableDispersionSet
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Hyperconnected spaces with a countable dispersion set are separable

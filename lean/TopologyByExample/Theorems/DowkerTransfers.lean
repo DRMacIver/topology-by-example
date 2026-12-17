@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.RadialMore
-public import TopologyByExample.Theorems.SparseTwin006
-public import TopologyByExample.Theorems.SparseTwin062
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Disjoint sums with Dowker summands

@@ -5,27 +5,13 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Data.Int.ModEq
-import Mathlib.Data.Nat.Factorial.Basic
-public import Mathlib.Topology.Sober
-public import TopologyByExample.Spaces.CofiniteReal
 import all TopologyByExample.Spaces.KannanPropagation
 public import TopologyByExample.Spaces.NonseparableRigidCW
-public import TopologyByExample.Spaces.SparseTwin029
 public import TopologyByExample.Spaces.ThreeColourGraph
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableMapsPairs
-public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.EmbeddedArcs
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.SparseTwin004
-public import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.TinyBundle020
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle014`

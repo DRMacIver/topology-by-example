@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.Morita.Hurewicz
 public import TopologyByExample.Theorems.Morita.Reduction
-public import TopologyByExample.Theorems.SparseTwin059
 
 /-!
 # Morita's conjecture M(b) implies M(c)

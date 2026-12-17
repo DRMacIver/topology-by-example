@@ -5,9 +5,6 @@ Authors: Vinicius de Oliveira Rodrigues, David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Tactic
 public import TopologyByExample.Theorems.SparseTwin005
 

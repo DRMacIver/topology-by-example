@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.TinyBundle001
 import all TopologyByExample.Spaces.SparseTwin014
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CozeroComplements
 import all TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.SparseTwin042
 
 /-!
 # Countably many continuous self-maps and disconnected quasicomponents

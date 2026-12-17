@@ -9,8 +9,7 @@ public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Assembly
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1Base
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1FactsClaim
 public import TopologyByExample.Theorems.Morita.PerfectlyNormal
-public import TopologyByExample.Theorems.SparseTwin005
-public import TopologyByExample.Theorems.SparseTwin079
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Proposition 1 of Chiba–Przymusiński–Rudin and Morita's conjectures M(b), M(c)

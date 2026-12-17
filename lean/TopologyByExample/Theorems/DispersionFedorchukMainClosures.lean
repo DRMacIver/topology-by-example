@@ -5,30 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-public import Mathlib.Topology.Baire.Lemmas
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
-public import TopologyByExample.Spaces.NaturalsContinuumPower
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
-public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.SmallFedorchuk
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.CompactHausdorffExamples
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.TinyBundle014
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.FullNormalityTransfers
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SwingleMillerMainClosures
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for dispersion, Fedorchuk, and ultrafilter-attachment spaces

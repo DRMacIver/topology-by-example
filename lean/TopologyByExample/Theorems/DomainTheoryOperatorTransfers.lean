@@ -5,21 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.AlexandrovDiscrete
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Spectral.Prespectral
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Operator transfer theorems for non-Hausdorff topology and domain theory

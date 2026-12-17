@@ -5,10 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
+import Mathlib.Tactic.Lemma
 
 /-!
 # Isolated reals with countably many copies of countably supported ultrafilters

@@ -9,10 +9,9 @@ public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.SparseTwin046
 public import TopologyByExample.Theorems.TinyBundle021
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle036`

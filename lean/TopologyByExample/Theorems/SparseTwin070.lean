@@ -5,12 +5,6 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import Mathlib.Logic.Small.Set
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Ordinal.FixedPoint
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Clopen
-public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Theorems.SparseTwin010
 
 /-!

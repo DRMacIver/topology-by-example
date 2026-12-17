@@ -5,17 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.NoetherianSpace
-public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Spaces.TinyBundle017
 public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
-public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.SparseTwin042
-public import TopologyByExample.Theorems.SparseTwin044
-import Mathlib.Order.OrderIsoNat
-import Mathlib.Topology.Algebra.Order.Floor
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle059`

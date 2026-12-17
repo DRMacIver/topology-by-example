@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.TinyBundle015
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle025`

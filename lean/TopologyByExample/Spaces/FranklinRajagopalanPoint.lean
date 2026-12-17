@@ -5,18 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Connected.Separation
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Franklin–Rajagopalan space with a point at infinity on the integers

@@ -9,8 +9,6 @@ public import TopologyByExample.Cardinals.StandardOnePoint
 public import TopologyByExample.Cardinals.StandardOrdinals
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Operators.CorePowerTransfers
-public import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # The sequential fan and its countable powers

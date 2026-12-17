@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Axioms.Independence.OCA
 public import TopologyByExample.Axioms.ProperForcingAxiom
-public import TopologyByExample.Forcing.Layer017
 public import TopologyByExample.Forcing.Examples.PFAModel
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Proper Forcing Axiom (`PFA`): faithfulness and relative consistency from a supercompact cardinal

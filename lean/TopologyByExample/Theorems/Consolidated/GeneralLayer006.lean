@@ -5,17 +5,13 @@ Authors: Lucas Wiman, Evgenii Pavlov
 -/
 module
 
-public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.Topology.LocalAtTarget
-public import TopologyByExample.Spaces.DowVanMillEDDowker.CantorCube
 public import TopologyByExample.Spaces.DowVanMillEDDowker.Main
-public import TopologyByExample.Spaces.DowVanMillEDDowker.PSpaceLift
 public import TopologyByExample.Spaces.SigmaProductCantorCube
-public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Theorems.TinyBundle047
 public import TopologyByExample.Theorems.LuzinSets
-public import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer006`

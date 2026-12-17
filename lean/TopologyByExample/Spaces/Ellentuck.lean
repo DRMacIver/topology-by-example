@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Set.Finite.Basic
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Bases
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.SparseTwin009
 

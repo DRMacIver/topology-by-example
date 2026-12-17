@@ -5,12 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Logic.Small.Defs
 public import Mathlib.SetTheory.Cardinal.Ordinal
-public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin071`

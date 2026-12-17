@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.DeLaVega.ClosingOff
 public import TopologyByExample.Theorems.DeLaVega.VanMill
-public import TopologyByExample.Theorems.SparseTwin024
 
 /-!
 # Homogeneous compacta of countable tightness have at most `𝔠` points

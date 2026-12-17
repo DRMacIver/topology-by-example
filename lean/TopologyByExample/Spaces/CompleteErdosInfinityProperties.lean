@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.TinyBundle012
 public import TopologyByExample.Spaces.TinyBundle014
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.TinyBundle029
 
 /-!

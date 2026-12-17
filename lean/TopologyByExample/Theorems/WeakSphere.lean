@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.BundlePart05
-public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.GoodManifoldPairs
 public import TopologyByExample.Theorems.HomologyPairs
 public import TopologyByExample.Theorems.HomotopyMoreLong

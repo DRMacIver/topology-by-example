@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Layer006
+import Aesop.Frontend.Tactic
+import Aesop.Main
 
 /-!
 # `TopologyByExample.Forcing.Layer008`

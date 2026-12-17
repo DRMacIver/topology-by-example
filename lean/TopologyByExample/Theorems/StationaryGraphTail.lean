@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
 public import TopologyByExample.Theorems.StationaryGraphTopology
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The tail of a stationary graph

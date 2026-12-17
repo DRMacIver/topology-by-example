@@ -5,9 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-import Mathlib.Topology.Homeomorph.Lemmas
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesOperators
 
 /-!

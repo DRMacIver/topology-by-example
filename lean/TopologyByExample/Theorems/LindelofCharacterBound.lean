@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.AtTopBot.Finset
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Theorems.SparseTwin005
 public import TopologyByExample.Theorems.SparseTwin007
 

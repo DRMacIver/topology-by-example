@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Covering.Quotient
-public import Mathlib.Topology.Homotopy.Lifting
 public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.TinyBundle015
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.SparseTwin029
-public import TopologyByExample.Theorems.TinyBundle027
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle016`

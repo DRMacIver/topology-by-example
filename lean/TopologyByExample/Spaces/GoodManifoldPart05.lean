@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.GoodManifoldPart03
 public import TopologyByExample.Spaces.GoodManifoldPart04
-public import TopologyByExample.Theorems.PrueferPart02
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Good's manifold and Prüfer-attached spaces (part 5)

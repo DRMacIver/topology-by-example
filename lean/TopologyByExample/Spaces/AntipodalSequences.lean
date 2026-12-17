@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.MetricSpace.Polish
 import all TopologyByExample.Spaces.CWManifoldBase
 import all TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.Connectedness
 
 /-!
 # Nonzero real sequences modulo sign

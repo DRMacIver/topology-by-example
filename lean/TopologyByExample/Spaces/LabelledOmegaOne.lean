@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.GridProperties
 
 /-!
 # A hereditarily separable, sequentially discrete space that is not Lindelöf

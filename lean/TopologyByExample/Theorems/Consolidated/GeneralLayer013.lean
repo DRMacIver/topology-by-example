@@ -6,37 +6,13 @@ Authors: Deklan Webster, Evgenii Pavlov, David R. MacIver, Lucas Wiman
 -/
 module
 
-import Mathlib.Algebra.Module.CharacterModule
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.Normed.Group.AddCircle
-public import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Data.Finset.Max
-public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Algebra.Group.Subgroup
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.DiscreteSubset
-import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Instances.AddCircle.Real
-public import Mathlib.Topology.Instances.Matrix
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Sets.VietorisTopology
-public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ConcentricCircles
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.SeqCompactNonUrysohn
-public import TopologyByExample.Spaces.SparseTwin032
 public import TopologyByExample.Spaces.SparseTwin043
 import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.Theorems.Consolidated.MooreLSpace
 import all TopologyByExample.Theorems.Consolidated.TbeOp0322
 public import TopologyByExample.Theorems.DeLaVega.Traces
-public import TopologyByExample.Theorems.TinyBundle037
-public import TopologyByExample.Theorems.SparseTwin005
-public import TopologyByExample.Theorems.SparseTwin012
 public import TopologyByExample.Theorems.TinyBundle043
 public import TopologyByExample.Theorems.SparseTwin089
 

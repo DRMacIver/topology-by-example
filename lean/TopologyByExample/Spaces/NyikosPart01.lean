@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.CountableClopenSeparation
 public import TopologyByExample.Theorems.TinyBundle043
 public import TopologyByExample.Theorems.OrdinalLadderDiscrete
-public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.SparseTwin048
-public import TopologyByExample.Theorems.SparseTwin061
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Nyikos's spaces and related constructions (part 1)

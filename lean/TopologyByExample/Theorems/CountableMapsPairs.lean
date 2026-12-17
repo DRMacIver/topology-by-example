@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Piecewise
 public import TopologyByExample.Spaces.KannanPropagation
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.PiBases
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Spaces with countably many continuous self-maps

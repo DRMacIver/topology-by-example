@@ -5,12 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.Instances.Real.Lemmas
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.GridProperties
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin016`

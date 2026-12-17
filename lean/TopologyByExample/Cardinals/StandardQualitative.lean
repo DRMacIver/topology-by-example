@@ -5,16 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.SparseTwin002
 public import TopologyByExample.Cardinals.StandardCompact
 public import TopologyByExample.Cardinals.StandardLimits
 public import TopologyByExample.Cardinals.StandardOnePoint
 public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
 public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SparseTwin009
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Cardinals.StandardQualitative`

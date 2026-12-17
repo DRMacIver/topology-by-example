@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Spaces.SparseTwin055
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.GapGrid`

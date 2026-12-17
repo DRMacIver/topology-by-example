@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.Lindelof
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.Refinements
 
 /-!
 # Strongly connected spaces, normality without `T₁`, and related implications

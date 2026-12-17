@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Separation.GDelta
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+import Mathlib.Tactic.TypeStar
 
 /-!
 # P-spaces

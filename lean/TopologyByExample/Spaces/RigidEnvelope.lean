@@ -6,8 +6,6 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.RigidBranch
-public import TopologyByExample.Spaces.SparseTwin015
-public import TopologyByExample.Theorems.GridProperties
 
 /-!
 # Embedding spaces in rigid spaces without adding convergent sequences

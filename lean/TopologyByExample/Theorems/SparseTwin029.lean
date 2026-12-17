@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.Category.ModuleCat.Products
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Homotopy.LocallyContractible
-import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.Subpath
 public import TopologyByExample.Theorems.CWCompactTheorems
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin029`

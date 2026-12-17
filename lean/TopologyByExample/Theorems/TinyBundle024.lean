@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SparseTwin027
-import Mathlib.Topology.Connected.TotallyDisconnected
 import TopologyByExample.Theorems.ConnectednessExtremes
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle024`

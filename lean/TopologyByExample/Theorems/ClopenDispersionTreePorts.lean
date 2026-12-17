@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.LocallyFinite
 public import TopologyByExample.Theorems.TinyBundle072
-public import TopologyByExample.Theorems.CompleteBiconnectedPart04
 
 /-!
 # `TopologyByExample.Theorems.ClopenDispersionTreePorts`

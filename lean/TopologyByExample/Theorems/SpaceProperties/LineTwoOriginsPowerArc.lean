@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.MultipleOriginArcs
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Arc connectedness of the countable power of the line with two origins

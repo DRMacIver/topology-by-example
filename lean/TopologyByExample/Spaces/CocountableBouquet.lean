@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.LocalProperties
 import all TopologyByExample.Theorems.PairLoops
 public import TopologyByExample.Theorems.RigidCountableHomotopy
 import all TopologyByExample.Theorems.RigidCountableHomotopy
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin084
 
 /-!

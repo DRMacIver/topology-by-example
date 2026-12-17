@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.TinyBundle020
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Spaces.CWWild`

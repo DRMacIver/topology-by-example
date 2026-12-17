@@ -6,23 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Order.Filter.Cofinite
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Order.Ideal
-public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.MetricSpace.PiNat
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.ClubGuessingStar
-public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Theorems.DiamondLadders
-public import TopologyByExample.Theorems.SparseTwin009
-public import TopologyByExample.Theorems.TinyBundle001
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Combinatorial set theory foundation: cardinal characteristics and set-theoretic principles

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Normed.Lp.lpSpace
 public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.Submetrizable
+import Mathlib.Tactic.TypeStar
 
 /-!
 # CW-complexes are submetrizable

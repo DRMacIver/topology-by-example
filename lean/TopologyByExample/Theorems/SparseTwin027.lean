@@ -5,8 +5,8 @@ Authors: Deklan Webster, David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.ExtremallyDisconnected
 public import TopologyByExample.Theorems.TinyBundle008
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin027`

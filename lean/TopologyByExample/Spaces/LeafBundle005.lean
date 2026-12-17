@@ -5,19 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Connected.PathConnected
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.PairDensity
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.TinyBundle062
-public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.TinyBundle031
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle005`

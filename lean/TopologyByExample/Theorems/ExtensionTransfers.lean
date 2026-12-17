@@ -5,20 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.NoetherianSpace
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.DuplicateTransfers
 import all TopologyByExample.Operators.DuplicateTransfers
-public import TopologyByExample.Operators.SparseTwin001
-public import TopologyByExample.Theorems.CantorBendixsonRank
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
 import all TopologyByExample.Theorems.DuplicateCovering
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SmallClasses
 
 /-!
 # Convergence and hereditary properties of one-point extensions

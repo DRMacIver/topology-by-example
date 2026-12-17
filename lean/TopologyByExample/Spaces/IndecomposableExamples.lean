@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Theorems.TinyBundle045
-public import TopologyByExample.Theorems.SparseTwin011
 
 /-!
 # `TopologyByExample.Spaces.IndecomposableExamples`

@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Finsupp.Basic
-public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.Pointwise
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Baire.Lemmas
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The countable direct sum of real lines `ℝ^∞`

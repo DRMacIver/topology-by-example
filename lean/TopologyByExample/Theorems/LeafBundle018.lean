@@ -5,49 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Ideal
-public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Spectral.Prespectral
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
-public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.Gao
-public import TopologyByExample.Spaces.InterlockingInterval
-public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Spaces.RadialMetric
-public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.SparseTwin001
-public import TopologyByExample.Spaces.SparseTwin008
 public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.WheelWithoutHub
-public import TopologyByExample.Theorems.TinyBundle037
-public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.TinyBundle063
-public import TopologyByExample.Theorems.TinyBundle030
 public import TopologyByExample.Theorems.TinyBundle055
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CountableOpenOrbits
 import all TopologyByExample.Theorems.CountableOpenOrbits
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.HomeomorphismGroupOperators
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.TinyBundle021
-public import TopologyByExample.Theorems.SparseTwin042
 public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Aesop.Frontend.Tactic
+import Aesop.Main
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle018`

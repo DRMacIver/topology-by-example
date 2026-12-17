@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.SparseTwin004
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The pseudo-arc is not pseudo-contractible

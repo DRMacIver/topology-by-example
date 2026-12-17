@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Topology.MetricSpace.Perfect
 public import TopologyByExample.Cardinals.ClassicSix
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Theorems.SparseTwin022
+public import TopologyByExample.Theorems.SparseTwin022
 
 /-!
 # A first-countable Lindelöf ccc space of density continuum

@@ -6,9 +6,8 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.OrdinalCardinalities
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Cardinal criteria for nonmetrizable dyadic compacta

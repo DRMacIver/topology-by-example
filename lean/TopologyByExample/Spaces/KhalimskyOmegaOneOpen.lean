@@ -5,11 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Connected.LocallyConnected
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
-public import TopologyByExample.Theorems.TinyBundle008
 
 /-!
 # The Khalimsky topology on `ω₁`

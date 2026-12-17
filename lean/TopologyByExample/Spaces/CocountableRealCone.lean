@@ -7,16 +7,12 @@ module
 
 import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Spaces.SparseTwin022
-import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.DomainTheoryProperties
 import TopologyByExample.Theorems.TinyBundle028
-import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.PolishSpacesOperators
-import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SparseTwin068
-import TopologyByExample.Theorems.TinyBundle039
 public import TopologyByExample.Theorems.UniformConeTransfers
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Uniform cones with KC square

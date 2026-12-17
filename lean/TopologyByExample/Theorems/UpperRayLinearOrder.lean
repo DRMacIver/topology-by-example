@@ -5,11 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The upper topology of a linear order

@@ -5,8 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 import TopologyByExample.Operators.Product
 import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.PolishSpacesProperties

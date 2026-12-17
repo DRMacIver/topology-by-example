@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Topology.Order.Completion
 public import TopologyByExample.Axioms.BinarySouslinTree
-public import TopologyByExample.Theorems.SparseTwin083
 public import TopologyByExample.Theorems.SuslinCarrier
 
 /-!

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.TinyBundle017
-public import TopologyByExample.Theorems.TinyBundle018
 
 /-!
 # Hewitt TPD base condensation over an arbitrary space

@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
-public import TopologyByExample.Forcing.Layer018
 
 /-!
 # A cardinal below the continuum with more than continuum many subsets

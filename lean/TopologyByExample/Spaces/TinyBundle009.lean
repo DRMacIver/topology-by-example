@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.MonotoneContinuity
 public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.WheelWithoutHub
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.SparseTwin007

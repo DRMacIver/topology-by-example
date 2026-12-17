@@ -5,9 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-import Mathlib.Topology.MetricSpace.PiNat
-import Mathlib.Topology.Order.T5
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 

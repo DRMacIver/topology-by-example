@@ -6,22 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-public import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.SetTheory.Cardinal.Pigeonhole
-public import Mathlib.SetTheory.Cardinal.Regular
 public import Mathlib.Topology.Baire.BaireMeasurable
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.ContinuousMap.Basic
-public import Mathlib.Topology.ContinuousMap.Bounded.Basic
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Instances.CantorSet
-public import Mathlib.Topology.LocallyFinite
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Theorems.BrownMonotoneEngulfing
 public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.SparseTwin062
@@ -30,6 +15,7 @@ public import TopologyByExample.Theorems.SparseTwin083
 public import TopologyByExample.Theorems.TinyBundle001
 public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.TinyBundle003
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle004`

@@ -7,11 +7,10 @@ module
 
 public import TopologyByExample.Spaces.DoubledBridgePoint
 public import TopologyByExample.Spaces.ParacompactCantorChains
-public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
 
 /-!
 # Lipham-space profile harvest: four additional ZFC families

@@ -6,29 +6,8 @@ Authors: Evgenii Pavlov, Lucas Wiman
 module
 
 public import Mathlib.MeasureTheory.Measure.RegularityCompacts
-public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
-public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
-public import Mathlib.Order.Zorn
-public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
-public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.Topology.Algebra.Group.Quotient
-public import Mathlib.Topology.Algebra.SeparationQuotient.Basic
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.Completion
-public import Mathlib.Topology.Order.DenselyOrdered
-public import Mathlib.Topology.Order.MonotoneConvergence
-public import Mathlib.Topology.Order.OrderClosed
-public import Mathlib.Topology.Order.T5
-public import Mathlib.Topology.Order.WithTop
-public import Mathlib.Topology.Separation.GDelta
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Spaces.TinyBundle007
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
@@ -36,7 +15,7 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer032
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer035
-public import TopologyByExample.Theorems.SparseTwin009
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.Consolidated.GeneralLayer018`

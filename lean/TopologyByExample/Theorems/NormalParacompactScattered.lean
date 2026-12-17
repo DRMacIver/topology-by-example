@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ParacompactScattered
 public import TopologyByExample.Theorems.TinyBundle013
 

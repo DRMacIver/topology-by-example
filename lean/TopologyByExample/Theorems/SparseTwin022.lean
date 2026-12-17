@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.SetTheory.Cardinal.Ordinal
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Theorems.SparseTwin009
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin022`

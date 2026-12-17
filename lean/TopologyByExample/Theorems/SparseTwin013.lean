@@ -6,42 +6,15 @@ Authors: David R. MacIver, Lucas Wiman
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.InnerProductSpace.Continuous
 public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Basic.Denumerable
-import Mathlib.Data.Int.Interval
-public import Mathlib.Data.Set.Countable
-public import Mathlib.Order.WellFounded
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Algebra.ContinuousMonoidHom
-public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
-public import Mathlib.Topology.Algebra.Order.Group
-public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.Topology.Maps.Basic
-public import Mathlib.Topology.Maps.Proper.Basic
-public import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Topology.MetricSpace.Pseudo.Pi
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Separation.CompletelyRegular
-import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.Sets.Closeds
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin013`

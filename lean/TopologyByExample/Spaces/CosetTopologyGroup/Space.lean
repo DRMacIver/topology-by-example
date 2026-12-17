@@ -6,12 +6,13 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Finsupp.Encodable
-public import Mathlib.Data.Finsupp.Fintype
-public import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Topology.NatEmbedding
 public import TopologyByExample.Spaces.SparseTwin012
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # `TopologyByExample.Spaces.CosetTopologyGroup.Space`

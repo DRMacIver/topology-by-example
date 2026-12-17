@@ -6,29 +6,16 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.PointBlowUp
-import TopologyByExample.Operators.Product
 import TopologyByExample.Operators.ProductTransfers
-import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BernsteinConnectedSet
-import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
-import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.NovakNotNormal
-import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OpenNatHewittStar
 public import TopologyByExample.Spaces.SierpinskiCircle
-public import TopologyByExample.Spaces.SparseTwin001
-public import TopologyByExample.Spaces.SparseTwin028
-import TopologyByExample.Spaces.SparseTwin029
-public import TopologyByExample.Spaces.SparseTwin034
-import TopologyByExample.Theorems.TinyBundle033
-public import TopologyByExample.Theorems.HasClosedPoint
-import TopologyByExample.Theorems.Indiscrete
-import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
-import TopologyByExample.Theorems.SparseTwin012
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Minimal `RightOrderOmegaOneTail` instantiations for Parcel 3A

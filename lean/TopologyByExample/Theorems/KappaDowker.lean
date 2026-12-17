@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.KappaDowker.Closed
 public import TopologyByExample.Theorems.KappaDowker.Normal
-public import TopologyByExample.Theorems.SparseTwin070
 public import TopologyByExample.Theorems.SparseTwin071
 
 /-!

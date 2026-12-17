@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Order.Interval.Set.OrdConnectedComponent
-import Mathlib.Topology.ShrinkingLemma
 public import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
 import all TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.OrderedBound`

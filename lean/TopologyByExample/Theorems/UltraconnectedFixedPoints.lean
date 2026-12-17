@@ -5,10 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.SpecializationContractions
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Fixed points and countable dispersion in ultraconnected spaces

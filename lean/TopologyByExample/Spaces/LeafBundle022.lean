@@ -5,17 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Logic.Equiv.List
-public import Mathlib.Topology.Instances.Irrational
 import TopologyByExample.ForbiddenTriples.GamesCompact
 public import TopologyByExample.Spaces.DoubledBaireMillerSet
 public import TopologyByExample.Spaces.SparseTwin010
-public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
-public import TopologyByExample.Theorems.Refinements
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle022`

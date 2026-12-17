@@ -5,12 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.MeasureTheory.Function.L2Space
-public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-public import Mathlib.MeasureTheory.Group.Measure
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Theorems.SparseTwin012
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Translations and convolution operators on `L²` of a compact abelian group

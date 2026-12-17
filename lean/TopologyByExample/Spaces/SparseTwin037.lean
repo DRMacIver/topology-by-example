@@ -5,11 +5,9 @@ Authors: David R. MacIver, Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Data.Set.Card
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.SparseTwin037`

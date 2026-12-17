@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.SpacesCore
 public import TopologyByExample.Cardinals.SpacesFrontier
 import TopologyByExample.Crosswalk.AssertDecl
 

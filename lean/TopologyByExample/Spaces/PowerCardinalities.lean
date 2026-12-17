@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Logic.Equiv.Nat
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Instances.Rat
 public import TopologyByExample.Spaces.BaireSpace
-public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Theorems.TinyBundle026
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.PowerCardinalities`

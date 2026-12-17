@@ -5,19 +5,6 @@ Authors: David R. MacIver, Evgenii Pavlov, Lucas Wiman
 -/
 module
 
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Mathlib.LinearAlgebra.UnitaryGroup
-public import Mathlib.RingTheory.Localization.FractionRing
-public import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.Tactic
-public import Mathlib.Topology.Algebra.Field
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.Separation.GDelta
-public import Mathlib.Topology.Separation.Regular
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer015
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer016
@@ -26,7 +13,6 @@ public import TopologyByExample.Theorems.Consolidated.GeneralLayer018
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer020
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer021
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer030
 public import TopologyByExample.Theorems.Consolidated.TreeLike
 
 /-!

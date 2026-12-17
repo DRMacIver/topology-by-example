@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 public import TopologyByExample.Slices.Basic
-public import Mathlib.Data.Fintype.Pi
 
 /-!
 # Sparse certificates for candidate rows

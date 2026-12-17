@@ -6,19 +6,6 @@ Authors: Lucas Wiman, David R. MacIver, Evgenii Pavlov
 module
 
 public import Mathlib
-public import Mathlib.Algebra.Order.Field.Rat
-public import Mathlib.Analysis.Normed.Group.AddCircle
-public import Mathlib.Data.Fintype.Card
-public import Mathlib.Tactic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Instances.AddCircle.Defs
-public import Mathlib.Topology.Instances.AddCircle.Real
-public import Mathlib.Topology.Order
 public import TopologyByExample.Spaces.OmegaOne
 
 /-!

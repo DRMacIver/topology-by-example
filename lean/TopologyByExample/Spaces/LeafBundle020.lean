@@ -5,36 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.Interval.Set.OrdConnectedComponent
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Topology.Order.Separable
-public import Mathlib.Topology.Spectral.Prespectral
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.PolSpace
 public import TopologyByExample.Spaces.PolishInterlace
-public import TopologyByExample.Spaces.SparseTwin006
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.TinyBundle030
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.LocalProperties
-import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SparseTwin002
-public import TopologyByExample.Theorems.SparseTwin006
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle020`

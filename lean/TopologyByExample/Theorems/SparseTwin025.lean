@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin025`

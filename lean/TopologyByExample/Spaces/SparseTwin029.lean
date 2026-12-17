@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.NumberTheory.Divisors
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SparseTwin015
 

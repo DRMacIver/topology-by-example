@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Order.LeftRightNhds
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.TinyBundle066
-public import TopologyByExample.Theorems.TinyBundle047
-public import TopologyByExample.Theorems.TinyBundle050
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.MillerFreshPoints`

@@ -8,11 +8,7 @@ module
 public import TopologyByExample.Spaces.NyikosPart01
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
-public import TopologyByExample.Theorems.TinyBundle043
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.TinyBundle018
-public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.SparseTwin059
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.NyikosPart03`

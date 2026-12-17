@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.PointBlowUp
-public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Theorems.OpenNatExtension
-public import TopologyByExample.Theorems.PathToArc
 
 /-!
 # The open-natural extension of the indiscrete loop blow-up of the circle

@@ -8,41 +8,19 @@ module
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Basic.Countable.Basic
-public import Mathlib.Data.Fin.Basic
-public import Mathlib.Data.Finset.Order
 public import Mathlib.Data.Finsupp.Encodable
-public import Mathlib.Data.Nat.Factorization.Induction
-public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-public import Mathlib.Order.Cofinal
-public import Mathlib.Order.Filter.Cofinite
-public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Order.Monotone.Defs
-public import Mathlib.Order.WellFoundedSet
-public import Mathlib.Order.Zorn
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.SetTheory.Ordinal.Arithmetic
-public import Mathlib.SetTheory.Ordinal.Family
-public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Basic
-public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.ExtremallyDisconnected
-public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.MetricSpace.Sequences
-public import Mathlib.Topology.Order.Basic
-public import Mathlib.Topology.Order.OrderClosed
-public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.WithTopology
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.SparseTwin010`

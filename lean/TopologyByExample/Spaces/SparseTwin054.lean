@@ -5,9 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.PSpaces
 

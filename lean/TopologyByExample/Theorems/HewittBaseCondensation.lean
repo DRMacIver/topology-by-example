@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.TinyBundle017
-public import TopologyByExample.Theorems.TinyBundle018
 
 /-!
 # Hewitt base condensation over an arbitrary space

@@ -6,12 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Algebra.Ring.BooleanRing
-public import Mathlib.Topology.Compactness.LocallyFinite
-public import Mathlib.Topology.ContinuousMap.Algebra
-public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Theorems.ClopenDispersionTreePorts
-public import TopologyByExample.Theorems.TinyBundle072
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.ClopenFunctionSpaceTree`

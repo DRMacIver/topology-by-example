@@ -5,25 +5,14 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Topology.MetricSpace.Isometry
-public import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PolishSpacesProperties
 import all TopologyByExample.Spaces.RSWPol
 import all TopologyByExample.Theorems.PolishSpacesDimDecomp
+import Aesop.Main
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Deep`

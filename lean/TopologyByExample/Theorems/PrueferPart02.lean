@@ -6,16 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PrueferPart01
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.LocallyFinite
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import TopologyByExample.Theorems.BrownMonotoneEngulfing
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SparseTwin003
 public import TopologyByExample.Theorems.SparseTwin004
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.PrueferPart02`

@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Theorems.DiamondScatteredConstruction
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Global properties of the diamond scattered space over `[0, 1]`

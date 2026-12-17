@@ -5,16 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.Data.Set.Countable
 public import Mathlib.Topology.MetricSpace.CantorScheme
-public import Mathlib.Topology.Perfect
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.TinyBundle001
 public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.ZeroSetCompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle005`

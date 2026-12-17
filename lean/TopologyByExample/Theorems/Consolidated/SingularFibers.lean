@@ -5,19 +5,11 @@ Authors: Lucas Wiman
 -/
 module
 
-import Mathlib.Data.Nat.Pairing
 import Mathlib.Order.Interval.Set.Infinite
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Separation.PerfectlyNormal
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.SparseTwin007
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.SingularFibers`

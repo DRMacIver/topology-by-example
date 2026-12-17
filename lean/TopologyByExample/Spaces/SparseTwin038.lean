@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Tactic.NormNum
 public import TopologyByExample.Theorems.SparseTwin004
 
 /-!

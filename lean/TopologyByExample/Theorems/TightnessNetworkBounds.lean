@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Zorn
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.Paracompact
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.Networks
-public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Anticompactness without separation, and σ-locally finite networks of locally countable spaces

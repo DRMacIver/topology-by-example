@@ -5,10 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.MetricSpace.Completion
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
 public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.SparseTwin024
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Morita's conjecture M(b) implies M(c), modulo two classical constructions

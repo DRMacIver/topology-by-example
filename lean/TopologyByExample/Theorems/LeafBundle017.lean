@@ -5,39 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-public import TopologyByExample.Operators.PointwiseFunctionSpace
-public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.EverywhereDoubledLine
-public import TopologyByExample.Spaces.FreeUltrafilterTopology
-public import TopologyByExample.Spaces.RadialPlane
-public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Spaces.SparseTwin018
-public import TopologyByExample.Spaces.SparseTwin027
-import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.TinyBundle046
-import TopologyByExample.Theorems.ForcingBaseTwin092
-import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.GoodManifoldPairs
-import TopologyByExample.Theorems.HomeomorphismGroupExamples
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.OpenNatExtension
-public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesKeller
 import TopologyByExample.Theorems.PuncturedPlane
-public import TopologyByExample.Theorems.RightOrderOmegaOneTail
-import TopologyByExample.Theorems.SparseTwin011
-public import TopologyByExample.Theorems.SparseTwin021
 public import TopologyByExample.Theorems.TinyBundle069
+import Mathlib.Tactic.Lemma
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle017`

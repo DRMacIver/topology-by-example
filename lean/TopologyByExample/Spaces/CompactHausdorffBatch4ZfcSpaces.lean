@@ -5,36 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Regular
-import Mathlib.Order.ConditionallyCompleteLattice.WithTop
-import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.ExtremallyDisconnected
 import Mathlib.Topology.InductiveDimension.Functions
-import Mathlib.Topology.MetricSpace.CantorScheme
-import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.WithTop
-import Mathlib.Topology.Separation.Regular
-import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
-import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongRay
-import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
-import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
-import TopologyByExample.Theorems.CompactHausdorffTransfers
-import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.ForcingBaseTwin092
-public import TopologyByExample.Theorems.SparseTwin083
 
 /-!
 # Batch 4 ZFC compact Hausdorff spaces

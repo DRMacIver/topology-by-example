@@ -5,31 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.ShrinkingLemma
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CompactHausdorffBatch11LocallyCompactParacompact
 import all TopologyByExample.Theorems.CompactHausdorffBatch11LocallyCompactParacompact
-public import TopologyByExample.Theorems.CompleteProperties
 import all TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.NormalParacompactScattered
 import all TopologyByExample.Theorems.NormalParacompactScattered
-public import TopologyByExample.Theorems.TinyBundle057
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PiCharts
 public import TopologyByExample.Theorems.PointGames
 import all TopologyByExample.Theorems.PointGames
-public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SemimetrizableProperties
-public import TopologyByExample.Theorems.SparseTwin002
-public import TopologyByExample.Theorems.SparseTwin053
-public import TopologyByExample.Theorems.SparseTwin059
 public import TopologyByExample.Theorems.SparseTwin088
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle023`

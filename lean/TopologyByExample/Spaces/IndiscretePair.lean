@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Connected.Basic
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The two-point indiscrete space

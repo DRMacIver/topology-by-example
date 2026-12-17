@@ -5,8 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Connected.LocallyPathConnected
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.PSpaces
 

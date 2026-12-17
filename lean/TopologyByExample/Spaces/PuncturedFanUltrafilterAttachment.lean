@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.EMetricSpace.Paracompact
-public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Theorems.TinyBundle049
-public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.TinyBundle027
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Attaching the legs of the punctured Knaster–Kuratowski fan

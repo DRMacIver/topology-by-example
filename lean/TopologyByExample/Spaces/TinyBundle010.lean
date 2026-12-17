@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.SparseTwin023
 public import TopologyByExample.Spaces.SparseTwin043
 public import TopologyByExample.Spaces.TinyBundle006
 public import TopologyByExample.Spaces.TinyBundle007
-public import TopologyByExample.Theorems.SparseTwin003
 public import TopologyByExample.Theorems.TinyBundle021
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Spaces.TinyBundle010`

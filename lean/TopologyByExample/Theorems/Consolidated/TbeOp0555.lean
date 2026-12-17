@@ -5,15 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Data.Set.Finite.Basic
-public import TopologyByExample.Forcing.AxiomConsistency
-public import TopologyByExample.Forcing.Layer009
-public import TopologyByExample.Forcing.Layer011
-public import TopologyByExample.Forcing.Layer018
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Forcing.Layer004
-public import TopologyByExample.Forcing.Layer015
 public import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0555`

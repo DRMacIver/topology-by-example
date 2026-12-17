@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Topology.Ultrafilter
 public import TopologyByExample.Spaces.NovakInvolution
 public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Theorems.HewittRealcompactification
@@ -16,6 +14,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.SparseTwin059
 public import TopologyByExample.Theorems.TinyBundle016
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Theorems.TinyBundle022`
