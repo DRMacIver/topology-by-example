@@ -17,6 +17,7 @@ This file was refactored by Antigravity (Google's AI model) working under the
 direction of David R. MacIver.
 -/
 
+-- Source: TopologyByExample.Wip.FiniteT0Acyclic84
 @[expose] public section
 
 namespace TopologyByExample.FinitePoset.HomologyCert
